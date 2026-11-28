@@ -112,6 +112,10 @@ def main(argv=None, *, capture_context=None):
             e=events[g['away']+' @ '+g['home']]
             g.update(source=source,event_id=e['event_id'],event_last_modified_utc=e['event_last_modified_utc'],
                      book_time_basis='CAPTURED_FEED_UTC',quote_last_modified_utc=None)
+        if spec is not None:
+            gs=capture_context.get('grand_salami',{})
+            if gs.get('status')!='CAPTURED_COMPLETE_PAIRS_RESEARCH':raise ValueError('unverified captured aggregate spec')
+            spec.update(source=source,quote_status=quote_status)
         for r in blocked:
             r['quote_source']=source
             if r['american_odds'] is not None:r['quote_status']=quote_status
