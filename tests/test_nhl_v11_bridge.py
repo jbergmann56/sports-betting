@@ -94,6 +94,29 @@ class TestV11Bridge(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "shared modeldata mismatch"):
             v11.resolve_models(store, members)
 
+    def test_real_migrated_store_roundtrip(self):
+        from gambling.modeldata import open_store
+        with tempfile.TemporaryDirectory() as d:
+            store = open_store(Path(d) / "gambling.sqlite")
+            try:
+                releases_before = store.fetchall("SELECT * FROM model_releases ORDER BY release_id")
+                statuses_before = store.fetchall("SELECT * FROM model_release_status ORDER BY status_id")
+                members = {name: (name.encode() + b"x" * 1100000
+                           if i == 0 else name.encode()) for i, name in enumerate(v11.MODEL_FILES)}
+                members["ledgers/actual.csv"] = b"synthetic forbidden account evidence"
+                first = v11.register_models(store, members, "synthetic-test")
+                second = v11.register_models(store, members, "synthetic-test")
+                self.assertEqual(len(first["new"]), 8)
+                self.assertEqual(len(second["duplicates"]), 8)
+                self.assertEqual(v11.resolve_models(store, members), members)
+                self.assertEqual(store.fetchone("SELECT COUNT(*) FROM md_source_files")[0], 8)
+                self.assertEqual(store.fetchone("SELECT SUM(chunk_count) FROM md_source_files")[0], 9)
+                self.assertEqual(store.fetchall("SELECT * FROM model_releases ORDER BY release_id"), releases_before)
+                self.assertEqual(store.fetchall("SELECT * FROM model_release_status ORDER BY status_id"), statuses_before)
+                self.assertEqual(store.fetchone("PRAGMA integrity_check")[0], "ok")
+            finally:
+                store.con.close()
+
     def test_failed_import_is_atomic(self):
         store = FakeStore()
         members = {name: name.encode() for name in v11.MODEL_FILES[:-1]}
