@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sqlite3
 import sys
 import tempfile
 import zipfile
@@ -99,6 +100,10 @@ def run_daily(members, *, date, board, source, nhl_db, accounts_db, output,
         raise ValueError("NHL state and accounts databases must be separate")
     if not all(p.is_file() for p in (board, nhl_db, accounts_db)):
         raise FileNotFoundError("board and both explicit state databases are required")
+    for db, required in ((accounts_db, 'actual_tickets'), (nhl_db, 'games')):
+        with sqlite3.connect(db.as_uri() + '?mode=ro', uri=True) as con:
+            if not con.execute('SELECT 1 FROM sqlite_master WHERE type=? AND name=?', ('table', required)).fetchone():
+                raise ValueError(f'Not a compatible V11 database: {required}')
     if output.exists():
         raise FileExistsError(output)
     with tempfile.TemporaryDirectory(prefix="nhl-v11-") as temp:
@@ -106,8 +111,11 @@ def run_daily(members, *, date, board, source, nhl_db, accounts_db, output,
         for name, data in members.items():
             # The archive is private. Do not stage account records, runtime DBs
             # or nested evidence archives other than the required model source.
-            if name.startswith("state/") or name == "ledgers/actual.csv":
+            if name.startswith("state/"):
                 continue
+            if name == "ledgers/actual.csv":
+                # V11 reads the schema from this CSV at import; keep header only.
+                data = data.splitlines(keepends=True)[0]
             if name.startswith("source_archives/") and name != "source_archives/NHL_MODEL_CURRENT_AUTHORITATIVE.zip":
                 continue
             dest = root / name
