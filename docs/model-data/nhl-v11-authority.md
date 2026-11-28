@@ -74,3 +74,23 @@ The original archive is not required for the last two commands. Keep the origina
 - A full-migrator integration regression was added to CI; it has not yet been executed in this container because direct GitHub clone DNS is unavailable. GitHub PR checks and actual operational DB import are still pending.
 
 The exact original archive is available in the user's private ChatGPT Library; an independently accessible private remote artifact location for Claude is not verified. After one successful real shared-store runtime registration, daily runtime resolution does not require that archive. GitHub contains the code and pins, not the private bytes.
+
+## Research-state checkpoints (2026-11-28)
+
+`v11_state.py` imports a known V11 research-only SQLite schema (game finals, source imports, canonical forecast snapshots, legacy paper signals and paper settlements, optional GS snapshots/grades) as canonical content-addressed JSON into existing md_source_files. It rejects unexpected tables/columns and nonzero authorized forecasts; actual wager databases are not accepted. Explicit parent hashes reconcile new rows and matched rows, reject removed or conflicting history, and permit only the existing matching-score official evidence upgrades. Duplicate checkpoint imports report no new rows. It does not publish or automatically select a latest checkpoint.
+
+The runtime can now read both frozen assets and a specified research-state digest from modeldata, reconstructing a disposable V11-compatible SQLite file. No permanent second NHL state DB is needed for this replay path. The separate local accounts DB is still required. This is an interim compatibility layer, not yet a normalized shared current-season event/result/forecast adapter.
+
+```bash
+python -m gambling.betsheets.nhl.v11_state --modeldata-db /private/gambling.sqlite --state-db /private/nhl.sqlite --actor local-import
+# Subsequent checkpoint: supply the previous checkpoint SHA-256 as --parent-sha256.
+python -m gambling.betsheets.nhl.v11_runtime --modeldata-db /private/gambling.sqlite run --date 2026-11-23 --board /private/board.json --source "Archived Bovada research board" --state-sha256 CHECKPOINT_SHA --accounts-db /private/actual.sqlite --gs-spec /private/gs_totals.json --output /private/replay-20261123 --csv-only
+```
+
+### Local checkpoint verification
+
+- Git blob verified exact state code. The isolated source-table test DB held the 33 real runtime inputs plus immutable research checkpoints; the operational database was not accessed.
+- Initial checkpoint: 384 games, 111 legacy paper records and 26 settled forecasts (137 total). Round trip and duplicate import passed. Derived-state Nov 23 replay produced 126 individual + 2 GS rows, identical individual, GS, all-scored/P&L, and both actual/paper segment outputs to the earlier stored-runtime replay.
+- Appended 30 completed games from the archived Nov 28 results CSV; 384 matches, zero changes to earlier finals; total 414 through Nov 27. Evidence remains staged, not native official-certified.
+- Recovered 42 actual archived research forecast rows from the Nov 25 workbook, not retroactive forecasts. Its exported UTC time lost time-of-day; reconstructed from saved CT tipoff plus slate date, verified against the stored UTC date. Classified ARCHIVED_PUBLIC_WEB_RESEARCH (not independently certified pregame). Frozen settlement routine inserted 42 rows; outcomes, prices, tiers, EV and units matched saved paper records. 179 total research settlements (111 legacy + 68 settlements); retained all original earlier row provenance. The private portable state SQLite is an import source, not an additional authority.
+- CI run 32: existing modeldata and golden-replay jobs passed; all 13 V11 bridge/runtime tests including full shared-migrator test passed. Whole offline suite failed on 16 exact float assertions and one byte-for-byte fixture assertion in the pre-existing Day-0 adapter on Python 3.11 (last-bit differences). No historical fixture or scoring code changed. Align contract job with the pinned Python 3.13 golden replay environment; full CI must pass before merge. Added six full-migrator state tests; their CI status remains pending at this writing.
