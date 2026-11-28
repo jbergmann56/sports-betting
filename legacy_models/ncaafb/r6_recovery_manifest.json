@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "Recovery inventory; artifacts not yet imported by this manifest",
+  "production_authorized": false,
+  "package": {
+    "filename": "NCAAFB_BETSHEET_AUTHORITY_V1_RECOVERY_CANDIDATE_R6.zip",
+    "sha256": "b9196d3d687a9269ebfc7d3e5b7dbb530a74b03ae6f3611c02351e2891e373b5"
+  },
+  "source": {
+    "drive_archive_id": "1bukKyKTKtHe0-nQytaePhJEtfD6l_tf3",
+    "platform_archive_id": "1hHefuXBxaMMqkMD-yFpthjkYIkCDRIqj"
+  },
+  "artifacts": {
+    "models/NCAAFB_week11_complete_dual_score.zip": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb",
+    "tools/daily.py": "1c85028fcee28f85ea8d757caae2c79e17e73aa439e8a49e7f37585696a90d13",
+    "tools/refresh_features.py": "949b16e93547fc0280673ded90d4c7805a25f0b0b46b1188287e5b148574525c",
+    "tools/history.py": "d7f7f6b59d1bb4076980c1d9eed91b2fb5dd4bd277b6597ed93e0f804638955d",
+    "tools/score_all.py": "c9ad7ae5dd8c2aec4b9b7b377bfdfc0cf6695e4e6e6273caa8714d2ee9fa4547",
+    "tools/score_shadow.py": "98c35acb58c476c5ef9c0cae19112c2a78df7a20d5775cfd4a9859b5a90ff382",
+    "tools/render_betsheet.py": "7392b28e49818db5276c72ca7615ffed681e2b6fa024b3e8531647b245226d84"
+  },
+  "historical_replay": {
+    "games": 67,
+    "market_records": 201,
+    "max_numeric_error": 0,
+    "tiers": "exact",
+    "test_scope": "R6 archived local receipt; not GitHub CI"
+  },
+  "restrictions": [
+    "Research-only current authority",
+    "No account records or personal sizing inputs in public repository",
+    "Paper P&L excluded from daily betsheets",
+    "No new model registry; use existing release IDs and status history"
+  ]
+}
