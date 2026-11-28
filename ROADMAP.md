@@ -152,3 +152,12 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Replay fault-injected board: 198 native rows exactly matched, 42 blocked, 240 conserved; partial Excel renderer verification passed.
 - [ ] Confirm updated CI and complete one-command Excel acceptance in target environment. Within-game partial markets, native live retrieval, model-specific calibration/GS and adjusted Kelly remain separate gates.
 - SQLite integration remains deferred.
+
+### NHL market-level independence
+
+- [x] Prior partial-slate CI run 47 passed.
+- [x] Audit Day-0 market dependencies; support independently complete ML/OU pairs and PL with required ML pair.
+- [x] Fault-test 39 archived scenarios: 130 recovered model records with exact frozen probability, EV, Kelly, tier, baseline and historical P&L parity.
+- [x] Integrated wrapper CSV acceptance: 198 native + 2 recovered + 40 blocked = 240 conserved; 35 positive research records.
+- [ ] Confirm updated CI, validate V15 and Week 8 partial-market dependencies, native live quote capture and Excel end-to-end acceptance.
+- SQLite integration remains deferred.
