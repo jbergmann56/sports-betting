@@ -91,3 +91,5 @@ Acceptance scope: prior PR 23 CI run 66 passed. Six new synthetic regression tes
 ### Original aggregate model recovery
 
 Recovered byte-identical V14 source package, reproduced five bucket statistics and October 10 totals probabilities exactly. Historical residual equality at half-goal lines is not legal push probability; preserve original for audit only, not operational scoring. V11 reconstructed margin PMFs reproduce November 4 winner checkpoint but original source bytes and independent spread checkpoint remain missing. See [Grand Salami original authority recovery](nhl-grand-salami-recovery.md). No change to current betsheet scorer or model authority.
+
+Settlement-consistent empirical GS research: 728 chronological proxy-line slates; both integer-goal challengers remove all impossible half-line pushes, but do not beat a simple market-sum Poisson proxy. Original V14 remains audit-only, V11 scoring unchanged. Matched historical V15 comparison and direct GS price evidence still missing; see [research evidence](nhl-grand-salami-recovery.md).
