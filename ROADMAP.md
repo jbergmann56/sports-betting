@@ -170,3 +170,11 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Correct recovered-row audit count and cross-check normalized board digest; add regression.
 - [ ] Verify current CI and real one-command Excel success in target runtime (notebook renderer still failed); live Bovada HTTP verification, automated Grand Salami, original GS/adjusted Kelly remain outstanding.
 - SQLite integration deferred.
+
+### Grand Salami capture automation
+
+- [x] Prior NHL delivery CI run 66 passed.
+- [x] Commit strict raw aggregate capture adapter using selected shared capture attempt, explicit official-time rule, six paired main sides, source checksum and freshness.
+- [x] Add six synthetic regression tests, including actual shared parser placeholder round trip and full-slate gate.
+- [ ] Confirm current CI; obtain real pre-tipoff raw aggregate response and certify actual source rule/schema (not available in current archive); retain pasted fallback.
+- [ ] Recover original aggregate spread/total authority and test parity separately; no model promotion, SQLite integration deferred.
