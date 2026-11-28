@@ -178,3 +178,37 @@ The import produced 48 sources and 37 versions. The runs reference 13 registered
 - **Size:** each source is stored once as chunks and once as parsed rows. Importing the NCAABB externals (the 51.6 MB master plus the 29.6 MB schedule) grows the file by about 260 MB; the proof copy went from 42 MB to 304 MB. The user decided the master stays in the live database. Appends add only their delta.
 - The NCAABB master carries user-observation flags (`CONTAINS_USER_OBSERVATION_FLAGS`). A snapshot that includes it must not be shared publicly.
 - `md_dataset_rows.game_key` is not a foreign key, because `events` is keyed by `(batch_id, sport, event_id)` and a game appears in many batches. Joins go through `md_rows_by_game`.
+
+## NFL R2 candidate import (draft, 2026-11-28)
+
+The checksum-pinned recovery ZIP is in the shared private migration folder. The
+new `gambling.modeldata.nfl_recovery` module uses the existing Store and
+migration 0006; it never creates a second database, applies a migration to a
+live database, publishes a dataset, changes release authority, or writes account data.
+
+On a verified, locally stored, already migrated copy of the history database:
+
+```sh
+python -m gambling.modeldata.nfl_recovery --db COPY.sqlite --archive NFL_BETSHEET_RECOVERY_CANDIDATE_R2_20261128.zip --report nfl_import.json
+python -m gambling.modeldata --db COPY.sqlite materialize-run NFL_RECOVERY_R2_20261128_W12 WORK_W12
+python -m gambling.modeldata --db COPY.sqlite materialize-run NFL_RECOVERY_R2_20261128_W11 WORK_W11
+```
+
+The import verifies the pinned archive hash and all 23 manifest members,
+registers the original archive and all members as content-addressed evidence,
+stages the history and two normalized quote CSVs, and pins two separate RESEARCH
+runs against the existing release IDs. The entire import is transactional;
+duplicates are reconciled, conflicts roll back. The report records sources,
+versions, runs, pins and checksum status. No historical cutoff or book quote
+timestamp is inferred from the import time. R2 is not a live scoring authority.
+
+Run the existing R2 README commands in each materialized directory (Week 11 uses
+its own quotes and no research push proxy). Compare the respective summary to
+the pinned expected summary. Do not insert proxy scores into model_scores.
+No account ledger or cash P&L is included. The candidate's archived runner
+remains outside Git as pinned evidence; a future integration PR must implement
+the shared scoring interface without changing model authority.
+
+Tests: `python -m unittest discover -s tests -p test_nfl_recovery_modeldata.py -v`.
+The tests are staged; execution on a GitHub checkout and real candidate
+import/materialized replay are still required. See the NFL checkpoint PR #19.
