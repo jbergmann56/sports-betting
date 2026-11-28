@@ -144,3 +144,11 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Commit one-command wrapper and regression tests independent of database migration.
 - [ ] Confirm clean-checkout wrapper and CI tests; authenticated native capture, safe partial-market handling, original GS totals/spread validation, adjusted Kelly recovery and prospective monitoring remain pending.
 - Database synchronization/migration is explicitly deferred to its separate workstream.
+
+### NHL standalone acceptance and partial-slate intake
+
+- [x] Initial PR 23 GitHub CI passed; execute exact committed wrapper in local CSV mode, byte-identical Nov 28 score ledger.
+- [x] Optional partial-board mode: isolate complete games, retain blocked model slots and disable Grand Salami on missing coverage.
+- [x] Replay fault-injected board: 198 native rows exactly matched, 42 blocked, 240 conserved; partial Excel renderer verification passed.
+- [ ] Confirm updated CI and complete one-command Excel acceptance in target environment. Within-game partial markets, native live retrieval, model-specific calibration/GS and adjusted Kelly remain separate gates.
+- SQLite integration remains deferred.
