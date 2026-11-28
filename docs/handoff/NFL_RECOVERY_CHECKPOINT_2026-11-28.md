@@ -33,3 +33,13 @@ Use existing gambling/models/nfl/rev2_legacy.py and gambling/betsheets/nfl packa
 - Executed the documented command from a newly extracted candidate directory. The output summary matched expected/summary.json exactly: 11 games, 66 contracts, 132 model records, 39 rule records, 11 calibrated records, four positive proxy records.
 - Compared all 132 CSV records to the prior integrated replay: all fields matched except `quote_source` and `feature_scope`, which reflect the relocated input filenames. Thus scoring-value parity passed; byte-for-byte CSV parity did not.
 - `python -m unittest test_nfl_checkpoint_export -v` in the local checkpoint workspace: four synthetic exporter tests passed. The GitHub repository-wide test suite, CI and independent second-slate replay remain unverified.
+
+## Second-slate execution and R2 candidate
+
+The November 22 morning archived board (source `NFL_WEEK11_ALL_MARKETS_20261122_MORNING_CT.csv`, SHA-256 `cbded32efc4e549a80006461a9155138dd68c8a189cb3e35c81db8208c68fba2`) exposed numeric event IDs being inferred as integers by pandas, while the CSV join expected strings. The original candidate failed closed with "Unmatched rule record". Fix: read quotes with `pd.read_csv(p.quotes, dtype={'event_id':str})`. No changes to the frozen models, calibration or output arithmetic.
+
+- Week 11: 12 games, 72 quotes, 144 unique model-contract rows, 36 original rules, seven calibrated records, two positive no-push proxy records. No push-proxy file used. Excel ZIP integrity passed.
+- Week 12: 132/132 ledger rows exactly equal to pre-fix execution; counts unchanged; Excel ZIP integrity passed.
+- R2 archive: `NFL_BETSHEET_RECOVERY_CANDIDATE_R2_20261128.zip`, 12,500,729 bytes, SHA-256 `170f1b5da2e7b17438a34967c71a07c0acb1282ae40e3b8a64b71a877c32c40d`. All 23 manifest entries verified. Stored in the existing shared Drive migration folder, original archive retained. R2 runner SHA-256 `5ef57ce83c0db987bb3360d34d4900941b9176bb3999dbb851b3ff1fe49d88c8`.
+- R2 includes normalized Week 11 quote fixture (SHA-256 `032d4b91c6ac8f38d17278235465b12a3fb226179e40c11986926f816e406524`) and expected summary. Clean extraction rerun matched the independent Week 11 replay except relocated quote-source path. Follow the R2 README to reproduce.
+- This is a cross-slate execution test, not independent historical model-score parity or live input certification. Both slates are provisional; repository-wide tests and modeldata integration remain open. No change to production authority.
