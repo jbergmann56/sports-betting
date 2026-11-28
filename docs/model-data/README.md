@@ -212,3 +212,7 @@ the shared scoring interface without changing model authority.
 Tests: `python -m unittest discover -s tests -p test_nfl_recovery_modeldata.py -v`.
 The tests are staged; execution on a GitHub checkout and real candidate
 import/materialized replay are still required. See the NFL checkpoint PR #19.
+
+### Executed R2 database-backed reproduction (2026-11-28)
+
+Verified 32 source files at pinned Git commit 15ebc6bba78524ef786064a166c70f3c01d2310b using Git blob SHA-1. All four NFLRecoveryTests passed against the actual Store and migrations 0001–0006. On a freshly migrated disposable SQLite database (not the user's live history database), actual R2 imported 26 sources, 3 STAGED versions (7,239 history rows and 66/72 quote rows), 2 RESEARCH runs and 47 pins. Repeat import created zero objects and skipped 26 sources. Integrity check OK, zero foreign-key errors. Materialized all 47 pins and verified their hashes. Executed both R2 README commands from database-only materialized files: Week 11 144/144 and Week 12 132/132 model rows, both expected summaries exact; all scoring fields match previous replay. Week 11 quote_source metadata differs on 144 rows due to relocation; Week 12 every field identical. Both Excel ZIP integrity checks passed. Recorded PASSED_RESEARCH_REPLAY for both in md_run_results, no rows added to model_scores, no authority changes. Remaining: existing populated history DB copy, repository-wide test/CI, shared live adapter and current input provenance. No production certification.
