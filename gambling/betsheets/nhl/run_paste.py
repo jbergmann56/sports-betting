@@ -84,13 +84,19 @@ def main(argv=None):
     p.add_argument('--date',required=True);p.add_argument('--tolerance',type=int,default=15)
     p.add_argument('--external-spec',type=Path,action='append',default=[])
     p.add_argument('--csv-only',action='store_true')
+    p.add_argument('--allow-partial',action='store_true',help='Score complete games only; retain blocked slots; no partial Grand Salami')
     a=p.parse_args(argv)
     out=a.output.resolve()
     if out.exists(): raise FileExistsError(out)
     if a.nhl_db.resolve()==a.accounts_db.resolve(): raise ValueError('state and accounts input paths must be distinct')
     if not all(x.is_file() for x in [a.archive,a.paste,a.schedule,a.nhl_db,a.accounts_db,*a.external_spec]): raise FileNotFoundError('explicit input missing')
     raw=a.paste.read_bytes(); sch=a.schedule.read_bytes()
-    board,spec=pb.parse(raw,a.date,json.loads(sch),a.tolerance)
+    blocked,coverage=[],[]
+    if a.allow_partial:
+        from . import partial_board
+        board,spec,blocked,coverage=partial_board.parse(raw,a.date,json.loads(sch),a.tolerance)
+    else:
+        board,spec=pb.parse(raw,a.date,json.loads(sch),a.tolerance)
     out.mkdir(parents=True); intake=out/'paste_intake';intake.mkdir()
     receipt={'date':a.date,'raw_sha256':pb.sha(raw),'schedule_sha256':pb.sha(sch),'quote_status':'USER_PASTED_UNAUTHENTICATED','schedule_source':json.loads(sch)['source'],'live_certified':False,'model_promotion':False,'status':'STARTED'}
     def save(): (out/'paste_run_receipt.json').write_text(json.dumps(receipt,indent=2))
@@ -98,6 +104,11 @@ def main(argv=None):
         (intake/'raw.txt').write_bytes(raw);(intake/'schedule.json').write_bytes(sch)
         (intake/'board.json').write_text(json.dumps(board,indent=2))
         receipt['board_sha256']=pb.sha((intake/'board.json').read_bytes())
+        if a.allow_partial:
+            (intake/'coverage.json').write_text(json.dumps(coverage,indent=2))
+            receipt['coverage_sha256']=pb.sha((intake/'coverage.json').read_bytes())
+            receipt['scheduled_games']=len(coverage); receipt['complete_games']=len(board)
+            receipt['partial_slate']=bool(blocked)
         if spec:
             (intake/'gs.json').write_text(json.dumps(spec,indent=2));receipt['gs_sha256']=pb.sha((intake/'gs.json').read_bytes())
         with tempfile.TemporaryDirectory(prefix='nhl-v11-pasted-') as d:
@@ -112,13 +123,23 @@ def main(argv=None):
         if daily['status']!='COMPLETE_OFFLINE_RESEARCH':raise ValueError('native scoring incomplete')
         for file,digest in daily['outputs'].items():
             if pb.sha((scored/file).read_bytes())!=digest:raise ValueError('native output hash mismatch')
-        _,rows=ie.read(scored/'all_scored_with_pnl.csv')
+        fields,rows=ie.read(scored/'all_scored_with_pnl.csv')
         counts=verify_scores(board,spec,rows);receipt.update(counts)
+        if blocked:
+            # Native hashed outputs remain untouched; this is an explicit derived all-row view.
+            receipt['native_rows']=len(rows);receipt['blocked_rows']=len(blocked)
+            combined=rows+blocked
+            combined.sort(key=lambda r:(r['start_utc'],r['game'],r['market'],r['selection'],r['model']))
+            with (out/'all_rows_with_blocked.csv').open('w',newline='') as f:
+                w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(combined)
+            receipt['all_rows_with_blocked_sha256']=pb.sha((out/'all_rows_with_blocked.csv').read_bytes())
+            receipt['all_rows']=counts['all_rows']=len(combined)
+            receipt['gs_rows']=counts['gs_rows']=sum(r['market'].startswith('GS ') for r in combined)
         if not a.csv_only:
             workbook=out/'betsheet.xlsx'
-            ie.build(scored,native/'intake/board.json',receipt,daily,workbook)
+            ie.build(scored,native/'intake/board.json',receipt,daily,workbook,blocked_rows=blocked)
             receipt['worksheets']=verify_workbook(workbook,counts);receipt['workbook_sha256']=pb.sha(workbook.read_bytes())
-        receipt['status']='COMPLETE_OFFLINE_RESEARCH';save();return 0
+        receipt['status']='COMPLETE_PARTIAL_OFFLINE_RESEARCH' if blocked else 'COMPLETE_OFFLINE_RESEARCH';save();return 0
     except BaseException as exc:
         # Failed outputs are not advertised as complete.
         receipt.update(status='FAILED',error=str(exc));save();raise
