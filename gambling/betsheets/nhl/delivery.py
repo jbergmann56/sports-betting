@@ -112,7 +112,9 @@ def load_verified(root):
                      ('coverage_sha256','paste_intake/coverage.json'),('capture_evidence_sha256','paste_intake/capture_evidence.json'),
                      ('all_rows_with_blocked_sha256','all_rows_with_blocked.csv')]:
         if key in receipt and hashes.get(name)!=receipt[key]:raise ValueError('scoring receipt digest mismatch')
-    _,rows=ie.read(safe(root,expected))
+    headers,rows=ie.read(safe(root,expected))
+    from .output_contract import ordered_views
+    ordered_views(headers,rows)
     counts={'all_rows':len(rows),'positive_rows':sum(bool(r.get('internal_ev')) and float(r['internal_ev'])>0 for r in rows),
             'gs_rows':sum(r['market'].startswith('GS ') for r in rows)}
     if counts!=plan['counts'] or counts!={k:receipt[k] for k in counts}:
@@ -149,6 +151,9 @@ def deliver(root,timeout=180, *, runner=subprocess.run):
         load_verified(root)
         if digest(root/PLAN)!=plan_hash:raise ValueError('delivery manifest changed during rendering')
         report['worksheets']=verify_workbook(staged,plan['counts'])
+        from .output_contract import verify
+        headers,rows=ie.read(safe(root,plan['all_rows_path']))
+        report['standard_view_cells_verified']=verify(staged,headers,rows)
         report['workbook_sha256']=digest(staged)
         os.link(staged,final)  # same-filesystem, atomic, never overwrites another delivery
         report['status']='COMPLETE'
