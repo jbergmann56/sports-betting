@@ -91,7 +91,7 @@ def main(argv=None):
     if a.nhl_db.resolve()==a.accounts_db.resolve(): raise ValueError('state and accounts input paths must be distinct')
     if not all(x.is_file() for x in [a.archive,a.paste,a.schedule,a.nhl_db,a.accounts_db,*a.external_spec]): raise FileNotFoundError('explicit input missing')
     raw=a.paste.read_bytes(); sch=a.schedule.read_bytes()
-    blocked,coverage=[],[]
+    blocked,coverage,recovered=[],[],[]
     if a.allow_partial:
         from . import partial_board
         board,spec,blocked,coverage=partial_board.parse(raw,a.date,json.loads(sch),a.tolerance)
@@ -119,6 +119,22 @@ def main(argv=None):
             env={k:v for k,v in os.environ.items() if not k.startswith('NHL_')}
             env.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
             subprocess.run(cmd,cwd=d,env=env,check=True)
+            if blocked:
+                from . import partial_day0
+                frozen,params=partial_day0.load_frozen(d)
+                recovered=partial_day0.recover_pairs(frozen,params,blocked)
+                # Reuse the exact provider inputs saved by the frozen scorer, not a refreshed file.
+                saved=out/'native/run/scored'
+                ext_receipt=saved/'external_receipt.json'
+                if a.external_spec:
+                    ext=json.loads(ext_receipt.read_text())
+                    sidecars=[]
+                    for item in ext['inputs']:
+                        name={'PuckCast':'puckcast','MomentumNHL':'momentum'}[item['provider']]
+                        path=saved/f'external_{name}_input.json'
+                        if pb.sha(path.read_bytes())!=item['sha256']:raise ValueError('saved external input hash mismatch')
+                        sidecars.append(path)
+                    partial_day0.baseline(d,recovered,a.date,sidecars)
         native=out/'native'; scored=native/'run/scored'; daily=json.loads((native/'daily_receipt.json').read_text())
         if daily['status']!='COMPLETE_OFFLINE_RESEARCH':raise ValueError('native scoring incomplete')
         for file,digest in daily['outputs'].items():
@@ -127,8 +143,16 @@ def main(argv=None):
         counts=verify_scores(board,spec,rows);receipt.update(counts)
         if blocked:
             # Native hashed outputs remain untouched; this is an explicit derived all-row view.
-            receipt['native_rows']=len(rows);receipt['blocked_rows']=len(blocked)
+            receipt['native_rows']=len(rows)
+            if recovered:
+                partial_day0.enrich(recovered,scored)
+                replacements={id(before):after for before,after in recovered}
+                blocked=[replacements.get(id(r),r) for r in blocked]
+            receipt['partial_market_recovered_rows']=len(recovered)
+            receipt['blocked_rows']=len(blocked)-len(recovered)
             combined=rows+blocked
+            counts['positive_rows']=sum(bool(r.get('internal_ev')) and float(r['internal_ev'])>0 for r in combined)
+            receipt['positive_rows']=counts['positive_rows']
             combined.sort(key=lambda r:(r['start_utc'],r['game'],r['market'],r['selection'],r['model']))
             with (out/'all_rows_with_blocked.csv').open('w',newline='') as f:
                 w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(combined)
