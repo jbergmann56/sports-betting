@@ -7,7 +7,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from gambling.betsheets.nhl import delivery as d
+from gambling.betsheets.nhl import delivery as d, inline_export as ie, output_contract as oc
+from xml.etree import ElementTree as ET
 
 
 class DeliveryTests(unittest.TestCase):
@@ -23,7 +24,14 @@ class DeliveryTests(unittest.TestCase):
                           ('paste_intake/raw.txt','synthetic'),('paste_intake/schedule.json','{}')]:
             (self.root/name).write_text(data)
         self.csv=self.scored/'all_scored_with_pnl.csv'
-        self.csv.write_text('game,market,internal_ev\nA @ B,ML,0.1\nA @ B,ML,-0.1\n')
+        fields=[k for _,k in ie.FIELDS]
+        base=dict.fromkeys(fields,'')
+        base.update(game='A @ B',market='ML',start_utc='2026-11-28T21:00:00Z',
+                    model='Test',tier='Lean',authorized_stake_usd='0',scoring_status='RESEARCH')
+        with self.csv.open('w',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
+            writer.writerows([dict(base,selection='A',internal_ev='0.1'),
+                              dict(base,selection='B',internal_ev='-0.1')])
         self.daily={'status':'COMPLETE_OFFLINE_RESEARCH','outputs':{self.csv.name:d.digest(self.csv)},
                     'intake':{'normalized_sha256':d.digest(self.root/'native/intake/board.json')}}
         self.receipt={'status':'COMPLETE_OFFLINE_RESEARCH','all_rows':2,'positive_rows':1,'gs_rows':0,
@@ -42,10 +50,23 @@ class DeliveryTests(unittest.TestCase):
             z.writestr('xl/workbook.xml',f'<workbook xmlns="{n}"><sheets>'+
                        ''.join(f'<sheet name="{name}"/>' for name in ('Inline Betsheet','Inline All Scored','Grand Salami'))+
                        '</sheets></workbook>')
-            for i,count in enumerate((2,3,2),1):
-                z.writestr(f'xl/worksheets/sheet{i}.xml',f'<worksheet xmlns="{n}"><sheetData>'+
-                           ''.join('<row><c><v>1</v></c></row>' for _ in range(count))+
-                           '</sheetData></worksheet>')
+            headers,rows=ie.read(self.csv)
+            for i,(name,fields,data) in enumerate(oc.ordered_views(headers,rows),1):
+                if name=='Grand Salami' and not data:
+                    fields=[('Status','Status')];data=[{'Status':'NOT SUPPLIED'}]
+                matrix=[[h for h,k in fields]]+[[ie.value(k,r.get(k)) for h,k in fields] for r in data]
+                root=ET.Element('worksheet',xmlns=n)
+                sd=ET.SubElement(root,'sheetData')
+                for r,record in enumerate(matrix,1):
+                    row=ET.SubElement(sd,'row',r=str(r))
+                    for j,v in enumerate(record,1):
+                        if v is None:continue
+                        col='';k=j
+                        while k:
+                            k,digit=divmod(k-1,26);col=chr(65+digit)+col
+                        cell=ET.SubElement(row,'c',r=f'{col}{r}',t='n' if isinstance(v,(int,float)) else 'str')
+                        ET.SubElement(cell,'v').text=str(v)
+                z.writestr(f'xl/worksheets/sheet{i}.xml',ET.tostring(root))
 
     def test_timeout_then_success_does_not_rescore(self):
         def timeout(args,**kwargs):raise subprocess.TimeoutExpired(args,kwargs['timeout'])
@@ -79,6 +100,25 @@ class DeliveryTests(unittest.TestCase):
     def test_unpinned_optional_diagnostic_refused(self):
         (self.scored/'comparison.csv').write_text('new,unverified\n')
         with self.assertRaisesRegex(ValueError,'coverage mismatch'):d.load_verified(self.root)
+
+    def test_wrong_cell_with_right_counts_not_published(self):
+        def corrupt(args,**kwargs):
+            self.fake_renderer(args,**kwargs)
+            path=Path(args[-1])
+            with zipfile.ZipFile(path) as z:
+                files={name:z.read(name) for name in z.namelist()}
+            key='xl/worksheets/sheet1.xml'
+            files[key]=files[key].replace(b'>0.1<',b'>0.2<')
+            with zipfile.ZipFile(path,'w') as z:
+                for name,data in files.items():z.writestr(name,data)
+        self.assertEqual(d.deliver(self.root,1,runner=corrupt),2)
+        self.assertFalse((self.root/'betsheet.xlsx').exists())
+
+    def test_schema_guard(self):
+        h,r=ie.read(self.csv)
+        with self.assertRaisesRegex(ValueError,'required output fields'):oc.ordered_views(h[1:],r)
+        with self.assertRaisesRegex(ValueError,'duplicate output'):oc.ordered_views(h,r+[r[0]])
+        with self.assertRaisesRegex(ValueError,'blocked row'):oc.ordered_views(h,[dict(r[0],scoring_status='BLOCKED_TEST')])
 
     def test_renderer_corruption_not_published(self):
         def bad(args,**kwargs):Path(args[-1]).write_bytes(b'not an Excel file')
