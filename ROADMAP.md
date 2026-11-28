@@ -151,3 +151,10 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] M2: read-only import of capture history, ESPN finals and recovered feature inputs, keyed by `game_key`.
 - [ ] M3: dual-run period: frozen outputs remain authoritative.
 - [ ] M4: independent validation and recorded authority decision.
+
+## NFL R2 shared-store integration (2026-11-28, draft)
+
+- [x] Stage checksum-pinned NFL R2 candidate importer against the existing migration 0006 Store, with two RESEARCH run pins, STAGED dataset versions, transactional reconciliation and no authority changes.
+- [x] Add regression tests for import, duplicate handling, materialization, bad checksum and rollback.
+- [ ] Execute tests against a repository checkout; run real candidate import on a verified local history database copy, reconcile, and replay both slates from materialized inputs.
+- [ ] Merge reviewed shared-store and NFL workstreams; integrate normalized live quotes and shared scoring output. Do not certify the candidate as production authority before all remaining gates pass.
