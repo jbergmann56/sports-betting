@@ -136,4 +136,41 @@ class PartialPasteTests(unittest.TestCase):
             with self.subTest(bad=bad),self.assertRaises(ValueError):
                 part.parse(bad.encode(),DATE,sch)
 
+
+class PartialDay0Tests(unittest.TestCase):
+    def test_partial_pairs_equal_frozen_full_board(self):
+        import importlib.util
+        from pathlib import Path
+        from gambling.betsheets.nhl import partial_board as part, partial_day0 as pd
+        source=Path(__file__).resolve().parents[1]/'legacy_models/nhl_day0/day0_production.py'
+        spec=importlib.util.spec_from_file_location('test_frozen_day0',source)
+        frozen=importlib.util.module_from_spec(spec);spec.loader.exec_module(frozen)
+        # Synthetic coefficients exercise nonzero integer-total pushes and ML/PL routing.
+        params={f'OU|{side}|{side}_six':dict(shrunken_delta=delta,training_resolved=100,push_rate=.16)
+                for side,delta in [('over',.02),('under',-.01)]}
+        sch=deepcopy(SCHEDULE)
+        sch['games'].append({'away':'BOS','home':'NYR','start_utc':'2026-11-28T22:00:00Z','state':'PRE'})
+        game=GAME.replace('6.5','6')
+        other=GAME.replace('3:08 PM','4:08 PM').replace('Montreal Canadiens','Boston Bruins').replace('Vegas Golden Knights','New York Rangers')
+        board,_=pb.parse((game+other).encode(),DATE,sch)
+        full,_=frozen.score_games(board,params)
+        expected={(r['game'],r['market'],r['selection']):r for r in full if r['model_role']=='CHAMPION'}
+        for token,markets in [('-112',{'OU'}),('+235',{'ML','OU'}),('-103',{'ML','PL'})]:
+            with self.subTest(missing=token):
+                partial=game.replace(token,'N/A',1)+other
+                _,_,blocked,_=part.parse(partial.encode(),DATE,sch)
+                recovered=pd.recover_pairs(frozen,params,blocked)
+                self.assertEqual({r['market'] for _,r in recovered},markets)
+                self.assertEqual(len(recovered),2*len(markets))
+                for _,r in recovered:
+                    e=expected[r['game'],r['market'],r['selection']]
+                    self.assertEqual(r['p_win'],e['model_p_win'])
+                    self.assertEqual(r['p_push'],e['model_p_push'])
+                    self.assertEqual(r['internal_ev'],e['model_ev'])
+                    self.assertEqual(r['full_kelly_diagnostic'],e['full_kelly_diagnostic'])
+                    self.assertEqual(r['tier'],e['tier'])
+                    self.assertEqual(r['authorized_stake_usd'],0)
+        # Grand Salami and absent games cannot be recovered from incomplete inputs.
+        self.assertEqual(pd.recover_pairs(frozen,params,[{'model':'Day-0 Champion','scoring_status':'BLOCKED_GAME_NOT_IN_PASTE'}]),[])
+
 if __name__=='__main__':unittest.main()
