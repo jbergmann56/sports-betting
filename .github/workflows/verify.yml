@@ -1,7 +1,7 @@
 name: Verify repository contracts
 on:
   pull_request:
-    branches: [main]
+    branches: [main, sport/nhl]
   push:
     branches: [main]
 
@@ -16,7 +16,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.13' # exact frozen parity environment
       - name: Documentation review gate
         if: github.event_name == 'pull_request'
         env:
