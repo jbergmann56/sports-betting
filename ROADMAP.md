@@ -160,3 +160,12 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] Establish verified private remote artifact locator and import actual shared modeldata DB.
 - [ ] Execute committed bridge tests and clean-clone parity; reconcile release IDs, shared chronology and accounts schema, all-row output contract and cross-assistant execution.
 - [ ] Review/merge only after prerequisites and checks pass; no model promotion or live certification.
+
+### NHL V11 continuation
+
+- [x] Execute seven original bridge tests and five new runtime tests using Git-blob-verified local files.
+- [x] Exercise content-addressed import/readback on a temporary SQLite source-table excerpt: 33 pinned runtime assets, repeat import no-op.
+- [x] Remove full archive dependency from daily saved-board execution after registration; reconstruct only four needed nested members, exclude ledger rows.
+- [x] Reproduce Nov 23 (126 individual + 2 GS) and Nov 24 (18 individual, PuckCast) from store-only runtime with zero frozen numerical differences.
+- [ ] Full shared migrator regression and GitHub checks; actual operational DB import.
+- [ ] Shared current-game chronology, forecast settlement and accounts-schema adapters; private archive backup accessible to both assistants; clean-checkout and cross-assistant validation.
