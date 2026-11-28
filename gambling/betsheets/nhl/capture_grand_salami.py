@@ -9,13 +9,14 @@ import json
 import math
 
 from . import pasted_board as pb
-from .capture_intake import timestamp
+from .capture_intake import timestamp, FULL_PERIODS
 from gambling.bovada.transport import feed_events
 
 KEYS={'2W-12':('A','H'),'2W-HCAP':('A','H'),'2W-OU':('O','U')}
 
 
 def parse_event(raw, date, asof, meta, schedule, max_age):
+    if not 0<max_age<=900:raise ValueError('invalid freshness limit')
     day=dt.date.fromisoformat(date)
     title='NHL Grand Salami - '+day.strftime('%m/%d/%y')+' - All games must go official time'
     if raw.get('description')!=title:
@@ -23,7 +24,7 @@ def parse_event(raw, date, asof, meta, schedule, max_age):
     competitors=raw.get('competitors') or []
     if len(competitors)!=2 or {(c.get('home'),c.get('name')) for c in competitors}!={(False,'Away Goals'),(True,'Home Goals')}:
         raise ValueError('ambiguous aggregate sides')
-    if raw.get('status')!='O' or raw.get('live') is not False:
+    if raw.get('type','GAMEEVENT')!='GAMEEVENT' or raw.get('status')!='O' or raw.get('live') is not False:
         raise ValueError('aggregate event not open pregame')
     if schedule.get('date_ct')!=date or schedule.get('full_slate_attested') is not True or not schedule.get('source'):
         raise ValueError('full slate attestation missing')
@@ -46,6 +47,8 @@ def parse_event(raw, date, asof, meta, schedule, max_age):
             key=m.get('key'); period=m.get('period') or {}
             if key not in KEYS or period.get('main') is not True or period.get('live') is not False:
                 continue
+            if str(period.get('description','')).strip().lower() not in FULL_PERIODS | {'grand salami'}:
+                raise ValueError('unsupported aggregate period')
             if key in markets:raise ValueError('duplicate aggregate main market')
             markets[key]=m
     if set(markets)!=set(KEYS):raise ValueError('all three aggregate market pairs required')
@@ -82,10 +85,15 @@ def parse_event(raw, date, asof, meta, schedule, max_age):
 def extract(events,attempts,date,asof,schedule,max_age=300):
     """The selected placeholder event/attempt is the sole raw authority."""
     day=dt.date.fromisoformat(date)
-    selected=[e for e in events if e.get('sport')=='NHL' and e.get('physical_game') is False
-              and e.get('away')=='Away Goals' and e.get('home')=='Home Goals'
-              and e.get('start_utc') and timestamp(e['start_utc']).astimezone(pb.CT).date()==day]
+    selected=[]; undated=[]
+    for e in events:
+        if e.get('sport')!='NHL' or e.get('physical_game') is not False or e.get('away')!='Away Goals' or e.get('home')!='Home Goals':continue
+        try:
+            if timestamp(e.get('start_utc')).astimezone(pb.CT).date()==day:selected.append(e)
+        except (ValueError,TypeError):undated.append(e.get('event_id'))
     evidence={'status':'NOT_OFFERED_OR_NOT_IDENTIFIED','live_certified':False,'candidate_ids':[e['event_id'] for e in selected]}
+    if undated:
+        evidence.update(status='BLOCKED_UNDATED_AGGREGATE_EVENT',undated_ids=undated);return None,evidence
     if not selected:return None,evidence
     if len(selected)!=1:
         evidence.update(status='BLOCKED_AMBIGUOUS_AGGREGATE_EVENT');return None,evidence
