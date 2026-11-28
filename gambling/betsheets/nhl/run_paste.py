@@ -84,7 +84,7 @@ def main(argv=None):
     p.add_argument('--date',required=True);p.add_argument('--tolerance',type=int,default=15)
     p.add_argument('--external-spec',type=Path,action='append',default=[])
     p.add_argument('--csv-only',action='store_true')
-    p.add_argument('--allow-partial',action='store_true',help='Score complete games only; retain blocked slots; no partial Grand Salami')
+    p.add_argument('--allow-partial',action='store_true',help='Score complete games and validated independent market pairs; retain blocked slots; no partial Grand Salami')
     a=p.parse_args(argv)
     out=a.output.resolve()
     if out.exists(): raise FileExistsError(out)
@@ -123,6 +123,11 @@ def main(argv=None):
                 from . import partial_day0
                 frozen,params=partial_day0.load_frozen(d)
                 recovered=partial_day0.recover_pairs(frozen,params,blocked)
+                from . import partial_challengers
+                challenger_output=out/'partial_challengers'
+                recovered+=partial_challengers.recover(d,board,blocked,a.date,out/'native/run/asof/results.csv',challenger_output,env)
+                if challenger_output.exists():
+                    receipt['partial_challenger_hashes']={f.name:pb.sha(f.read_bytes()) for f in sorted(challenger_output.iterdir()) if f.is_file()}
                 # Reuse the exact provider inputs saved by the frozen scorer, not a refreshed file.
                 saved=out/'native/run/scored'
                 ext_receipt=saved/'external_receipt.json'
@@ -149,6 +154,7 @@ def main(argv=None):
                 replacements={id(before):after for before,after in recovered}
                 blocked=[replacements.get(id(r),r) for r in blocked]
             receipt['partial_market_recovered_rows']=len(recovered)
+            receipt['partial_market_recovered_by_model']=dict(collections.Counter(after['model'] for _,after in recovered))
             receipt['blocked_rows']=len(blocked)-len(recovered)
             combined=rows+blocked
             counts['positive_rows']=sum(bool(r.get('internal_ev')) and float(r['internal_ev'])>0 for r in combined)
