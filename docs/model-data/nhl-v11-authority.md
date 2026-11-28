@@ -31,10 +31,14 @@ Use a private local copy of the exact original ZIP. Never commit it: the outer a
 ```bash
 python -m gambling.betsheets.nhl.v11_bridge --archive /private/NHL_BETSHEET_AUTHORITY_V11.zip verify
 python -m gambling.betsheets.nhl.v11_bridge --archive /private/NHL_BETSHEET_AUTHORITY_V11.zip register --modeldata-db /private/gambling.sqlite --actor local-import
-python -m gambling.betsheets.nhl.v11_bridge --archive /private/NHL_BETSHEET_AUTHORITY_V11.zip run --date 2026-11-23 --board /private/board.json --source "Archived Bovada research board" --nhl-db /private/nhl.sqlite --accounts-db /private/actual.sqlite --output /private/replay-20261123 --csv-only
+python -m gambling.betsheets.nhl.v11_bridge --archive /private/NHL_BETSHEET_AUTHORITY_V11.zip run --date 2026-11-23 --board /private/board.json --source "Archived Bovada research board" --nhl-db /private/nhl.sqlite --accounts-db /private/actual.sqlite --output /private/replay-20261123 --modeldata-db /private/gambling.sqlite --csv-only
 ```
 
-The register command imports only eight explicitly enumerated model members into existing md_source_files, with byte-for-byte readback and a duplicate/new reconciliation receipt. It does not import accounts, nested archives, or register/promote model releases. The run command is an offline research bridge; it checks the full archive then stages the unchanged scorer in a temporary local directory and passes explicit state paths. Output and temporary execution are private. Use the original V11 pinned dependencies plus its workbook export dependency for Excel. The shared database is not yet directly consumable as V11 game-state or account-state schema.
+The register command imports only eight explicitly enumerated model members into existing md_source_files, with byte-for-byte readback and a duplicate/new reconciliation receipt. It does not import accounts, nested archives, or register/promote model releases. The run command is an offline research bridge; it checks the full archive then stages the unchanged scorer in a temporary local directory and passes explicit state paths. Output and temporary execution are private. Use the original V11 pinned dependencies plus its workbook export dependency for Excel. Run mode requires either --modeldata-db, which loads and checks every registered model member by digest against the trusted archive, or an explicit --archive-only offline replay. The shared database is not yet directly consumable as V11 game-state or account-state schema.
+
+## Local evidence (2026-11-28)
+
+An independent local staging check using the same exclusion rules and account-header-only staging executed the unchanged run_daily.py on the November 23 fixture with explicit V11 state snapshots. Exit 0, COMPLETE_OFFLINE_RESEARCH; all 126 individual rows match the archived probability, EV, Full Kelly and tiers exactly, with two Grand Salami totals rows. This is a staging/replay check, not execution of the committed bridge in a clean clone. The public-safe bridge tests are committed but not yet executed in a clean checkout; shared-store integration is pending.
 
 ## Remaining integration gate
 
