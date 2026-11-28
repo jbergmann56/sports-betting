@@ -1,0 +1,41 @@
+{
+  "nested_members": {
+    "nhl_validation/data/raw/modern_nhl_schedule.json": "79ddbe13affd746bb33044494258bcd51a80018c38f933072cca6338daa260e8",
+    "outputs/nhl_rebuild_2025/NHL_DB_CLEAN_REBUILT_2025.csv": "9eeb84d9a7a201380aa6118c14bfa03b59330172ee6ddbc351041274c2cb341f",
+    "outputs/nhl_segments_2025/NHL_BASE_OOS_PSEUDO_HISTORY_2021_2025.csv": "efbe22cf54d97d5c88ae32f216ab5df22988371716290c650eb4f64d9b22289b",
+    "outputs/nhl_segments_2025/nhl_segment_champion_challengers.pkl": "88002c603be3a74feb3b0f3e3d5b1fa891a0a45b7c369ee72a8ddb347c19f3e0"
+  },
+  "runtime_files": {
+    "ledgers/actual.csv": "022a3069a4b94c36d0a9d18209965d325fe27db46f5646fbdcdeb6f8f8c49b3d",
+    "ledgers/paper.csv": "f7d1ed84109bb9ed443311a365b1c98271460146ce637cdfdcda077229eb04a3",
+    "models/FROZEN_DAY0_SEGMENT_PARAMETERS.json": "32461fb1adf0e3dfa8ede4e2109522f6b00465bd7f2c94b8bc2a181c28e42437",
+    "models/FROZEN_day0_production.py": "ae1f9c5bf3b26deb5b421a235c14bbb28a259429edfa198db422f05265107579",
+    "models/NHL_OU_CONDITIONAL_COUNT_V6.joblib": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+    "models/PRIOR_SRS_FROZEN.csv": "717d8b0cd167a6ebfc0c3baa2e6541ee9ad8a70a5a142d0ee2245b02edc8acea",
+    "models/grand_salami/margin_pmf.json": "9ed135e6760440b576624a75f5a328a7fafe4f3e77d5f528a259f67c25a7049d",
+    "models/grand_salami/training_2621.csv": "e7ed2114efd02d78a47999138e43d3577de621f336af26353fd4f0a00422b25a",
+    "models/model_nhl.py": "e051d1665616c51e038a73cdc8a38f7c37c976bb4b73f3c8ab5d5aea71f90bfa",
+    "models/segment_nhl.py": "daff0ce38266d27d0567b1f452c1cda53743c6739acc18e4bf21470206e28657",
+    "pipeline/actual_state.py": "288ea07b3a74029aacc534d517fb396b0783a63060e259b1741ae16ddc3f6130",
+    "pipeline/benchmark_history.py": "3b6f02cc6630bc2a67f06e77a01b4401b7910e625383a206e4ff84cf3093b31c",
+    "pipeline/delivery.py": "e83a628b2a1bc991697a1199e7af636c6d316c900e89ee48139d757cf44ddfe0",
+    "pipeline/export_workbook.py": "e9b4712606bdd057d74ec2c660b847d23fe322aa943606b966e906a8bffe2f64",
+    "pipeline/external.py": "69a94134caaea7b1ef229faeb220814747e1b18fe813a786308b4f702704ece0",
+    "pipeline/grand_salami.py": "8565cc913c7a4fb5dc7894b30cf175ad1d7a874dd6dd75259a82ffea3afcf398",
+    "pipeline/gs_state.py": "47f2a75e891570089433364aeff9a264983d4605f73c5600a23977c2018b006a",
+    "pipeline/live_gate.py": "77672d919495de587d246e862abb52e26d5ee2e189d04baf63afdac184c10c6e",
+    "pipeline/markets.py": "15eacaa0194a7bf1730e5f0dbc66f5e13f1ade5ca8470792872ef4c46b932fab",
+    "pipeline/pnl.py": "58d8dc5555743853b1b1ea05552b97a3e6d8637e351f315dc345ff0460965dac",
+    "pipeline/score.py": "efe1f509b2a5f69f5baffffb8550348a67d5aaf571356993e9df7a3096ed8263",
+    "pipeline/source_bridge.py": "c9909d235b7673d7ab89faf6a03e26a90ecc489d97bc7ae6609630abd513320e",
+    "pipeline/state.py": "9188b2f0feb7fc35554779a952d1409ccf497125690414975ad7af05eeba90ef",
+    "pipeline/structural.py": "3f7e8aa3eb32685eab33231ef3293c2c020a08c40b8a7afa1d91ef2b3ef8c01e",
+    "pipeline/web_board.py": "0efe62e629e627bd3450d234914d0830ce2be5fa9c8b58e33772b24b24cac3d6",
+    "requirements.txt": "c8513d42a04635fdd9b0cca3517ceb82b9d97c1d3a55509140cda54435e7f3a6",
+    "run_betsheet.py": "bf5ca4eaa82f0e722ff39740849899f51bf35946455625c07cbd640560139e63",
+    "run_daily.py": "4682351e40bdc4bcf6d44cc574931324af3d96a01c030e79bf804c79bd5fda8e",
+    "run_state_betsheet.py": "5fdc11a953fb39e117347c25ea83e434bf8f283647b0ffdbb814adecd85a7f7a"
+  },
+  "source_archive_sha256": "9a07e822a91341d8a4f48825e48bba278ca67a7af401f8a69953f88c35ef879a",
+  "source_nested_archive_sha256": "4e0861ff5003608f8373d7b1ae8f3c26dbea2ef587dfb3f0814733dca4735255"
+}
