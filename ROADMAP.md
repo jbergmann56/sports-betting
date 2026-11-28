@@ -178,3 +178,12 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Add six synthetic regression tests, including actual shared parser placeholder round trip and full-slate gate.
 - [ ] Confirm current CI; obtain real pre-tipoff raw aggregate response and certify actual source rule/schema (not available in current archive); retain pasted fallback.
 - [ ] Recover original aggregate spread/total authority and test parity separately; no model promotion, SQLite integration deferred.
+
+### Original Grand Salami authority recovery
+
+- [x] Capture CI run 73 passed.
+- [x] Recover original V14 ZIP and authority workbook; verify nested and standalone copies identical.
+- [x] Reproduce all five original bucket statistics and October 10 probabilities; exact numerical parity on the documented method, not certified settlement.
+- [x] Recompute V11 margin PMFs from 2,621 rows, reproduce November 4 aggregate-winner checkpoint within 6e-17; compare two archived totals slates with V15.
+- [x] Commit original-method replay and four synthetic tests; explicitly flag impossible half-line pushes.
+- [ ] Confirm current CI, locate original V13 paired training source and independent spread checkpoint, evaluate coherent-lattice totals challenger with chronological holdout and actual paired quote coverage. No promotion or database migration.
