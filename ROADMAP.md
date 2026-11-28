@@ -133,3 +133,13 @@ See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and t
 - [ ] Still missing: NCAABB V5 freeze parameters, NBA R3, NHL ML V3/PL V1/V15, Grand Salami release evidence.
 
 No model was refit, re-tiered or promoted; no wager authorization changed.
+
+## NFL recovery candidate transfer (2026-11-28)
+
+- [x] Register external recovery candidate and transfer to shared migration folder; see `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`.
+- [x] Stage provisional Excel/Markdown ledger exporter and synthetic regression tests on draft NFL checkpoint branch.
+- [ ] Run repository tests and second-slate replay from extracted candidate with verified hashes.
+- [ ] Integrate into shared modeldata and scoring interfaces with real quote provenance and current features.
+- [ ] Resolve calibration coverage, benchmark and sizing inputs; certify release before naming NFL_BETSHEET_AUTHORITY_V1.zip.
+
+No promotion or cash-account data publication.
