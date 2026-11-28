@@ -104,6 +104,7 @@ def main(argv=None):
     for k in ('archive','schedule','nhl-db','accounts-db','output'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--date',required=True);p.add_argument('--max-age',type=int,default=300)
     p.add_argument('--external-spec',type=Path,action='append',default=[]);p.add_argument('--csv-only',action='store_true')
+    p.add_argument('--excel-timeout',type=int,default=180)
     a=p.parse_args(argv)
     from gambling.bovada import fetch_board,replay_run,FetchConfig
     if a.live and a.date!=dt.datetime.now(pb.CT).date().isoformat():raise ValueError('live capture requires current CT date')
@@ -123,17 +124,19 @@ def main(argv=None):
         (out/'capture_derived.txt').write_bytes(raw)
         (out/'capture_evidence.json').write_text(json.dumps(evidence,indent=2))
         args=['--date',a.date,'--archive',str(a.archive),'--paste',str(out/'capture_derived.txt'),'--schedule',str(a.schedule),
-              '--nhl-db',str(a.nhl_db),'--accounts-db',str(a.accounts_db),'--output',str(out/'scored'),'--allow-partial']
+              '--nhl-db',str(a.nhl_db),'--accounts-db',str(a.accounts_db),'--output',str(out/'scored'),'--allow-partial','--excel-timeout',str(a.excel_timeout)]
         for spec in a.external_spec:args+=['--external-spec',str(spec)]
         if a.csv_only:args+=['--csv-only']
         status=run_paste.main(args,capture_context=evidence)
-        if status:raise ValueError('saved-input scorer did not complete')
+        from .delivery import DELIVERY_FAILED
+        if status not in (0,DELIVERY_FAILED):raise ValueError('saved-input scorer did not complete')
+        receipt['delivery_status']='FAILED_RETRYABLE' if status==DELIVERY_FAILED else ('NOT_REQUESTED' if a.csv_only else 'COMPLETE')
         # Do not advertise an expired capture as a current board. Preserve research files.
         if a.live:
             now=dt.datetime.now(dt.timezone.utc)
             if any(not 0<=(now-timestamp(e['snapshot_as_of_utc'])).total_seconds()<=a.max_age or now>=min(timestamp(e['book_start_utc']),timestamp(e['schedule_start_utc'])) for e in evidence['accepted']):
                 receipt['status']='BLOCKED_STALE_OR_STARTED_DURING_SCORE';save();return 3
-        receipt['status']='COMPLETE_SAVED_INPUT_RESEARCH';save();return 0
+        receipt['status']='COMPLETE_SAVED_INPUT_RESEARCH';save();return status
     except Exception as ex:
         receipt.update(status='FAILED',error=str(ex));save();raise
 
