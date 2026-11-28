@@ -1,0 +1,33 @@
+{
+  "format": "modeldata-dataset-sync/1",
+  "datasets": [
+    {
+      "sport": "NFL",
+      "dataset": "nfl/research/20261128/original_scored",
+      "domain": "predictions",
+      "label": "NFL_SEGMENT_WALKFORWARD_V1_20261128",
+      "description": "Original retrospective score ledger for the Nov 28 research study; not live scores or a production release.",
+      "archive": "NFL_SEGMENT_RESEARCH_20261128_REPRODUCIBLE.zip",
+      "archive_sha256": "b105902a493fb578d29d94ecad202d9e6b886dcf58df9c7d4218ba688ef82aa7",
+      "member": "NFL_SEGMENT_RESEARCH_20261128/results/ALL_ORIGINAL_SCORED.csv",
+      "sha256": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+      "rows": 70718,
+      "columns": 29,
+      "sensitivity": "MODEL_INTERNAL"
+    },
+    {
+      "sport": "NFL",
+      "dataset": "nfl/research/20261128/feature_evidence",
+      "domain": "replay_input",
+      "label": "NFL_SEGMENT_WALKFORWARD_V1_20261128",
+      "description": "Historical research feature evidence contains final scores and outcome targets; never use as a live pregame feature source.",
+      "archive": "NFL_SEGMENT_RESEARCH_20261128_REPRODUCIBLE.zip",
+      "archive_sha256": "b105902a493fb578d29d94ecad202d9e6b886dcf58df9c7d4218ba688ef82aa7",
+      "member": "NFL_SEGMENT_RESEARCH_20261128/results/PREGAME_FEATURES.csv",
+      "sha256": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8",
+      "rows": 1329,
+      "columns": 37,
+      "sensitivity": "MODEL_INTERNAL"
+    }
+  ]
+}
