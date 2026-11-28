@@ -26,3 +26,10 @@ Expected counts in expected/summary.json. Check complete ledger, not just positi
 
 ## Remaining integration
 Use existing gambling/models/nfl/rev2_legacy.py and gambling/betsheets/nfl package; integrate candidate through shared scoring contracts and gambling/modeldata, not a competing database or duplicated authority. The candidate uses staged history, source-string parameterization and a research push proxy. Missing probability values remain missing. Current nfelo forecasts, adjusted Kelly inputs, exact cash segment attribution and live feature freshness are not certified. User-pasted odds lack verified quote timestamps. Independent second-slate validation, repo test suite and CI remain pending. Keep this work draft; no model promotion. Real accounts stay external to Git.
+
+## Clean extraction verification (November 28)
+
+- Archive SHA-256 matched the recorded digest; ZIP integrity passed; all 21 manifest-listed files matched SHA-256 and byte length.
+- Executed the documented command from a newly extracted candidate directory. The output summary matched expected/summary.json exactly: 11 games, 66 contracts, 132 model records, 39 rule records, 11 calibrated records, four positive proxy records.
+- Compared all 132 CSV records to the prior integrated replay: all fields matched except `quote_source` and `feature_scope`, which reflect the relocated input filenames. Thus scoring-value parity passed; byte-for-byte CSV parity did not.
+- `python -m unittest test_nfl_checkpoint_export -v` in the local checkpoint workspace: four synthetic exporter tests passed. The GitHub repository-wide test suite, CI and independent second-slate replay remain unverified.
