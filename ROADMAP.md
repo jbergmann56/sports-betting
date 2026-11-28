@@ -202,3 +202,10 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Recover historical V15 clone and reconcile 536 full slates/3911 games; 49 fully observed-input slates, no advantage over market-sum Poisson established.
 - [x] Commit pinned matched-evaluation driver and evidence; no model change.
 - [ ] Execute committed driver and current CI, recover exact historical V15 and original spread checkpoints; investigate strictly chronological recency weighting and genuine direct aggregate quote evidence. SQLite deferred.
+
+### Betsheet implementation focus reset
+
+- [x] CI run 88 passed; recover real archived Excel retry (18 worksheets; 240 rows; 37 positive; 34 blocked; 35 fields).
+- [x] Independently verify all 10,010 primary-view cells; commit schema and cell parity gate and regression tests.
+- [ ] Confirm integrated gate CI/real delivery; full one-command score + workbook acceptance; certify native timestamped Bovada and Grand Salami live feed; recover existing validated adjusted Kelly only; cross-assistant parity and final review.
+- Model research (including recency/seasonal calibration/new challengers) and SQLite/account migration are separate workstreams and not blockers for the existing frozen compatibility output.
