@@ -53,3 +53,7 @@ Dependency direction: adapters → `ScoreRow`; `scoring` reads `ScoreRow` + `Quo
 ## Model-input database (2026-11-25)
 
 `gambling/modeldata/` — versioned, append-only store for model inputs, in the same SQLite file as the rolling history (`data/gambling.sqlite`, migration `0006_model_data`, `md_*` tables): immutable source files by SHA-256, dataset versions with lossless rows and status events, time-safe retrieval, run input pins, column guard that rejects account/wager exports. It builds on the existing model: runs reference `model_releases`, link to `capture_batches`, `quote_cohorts` and `model_scores`, and rows carry `game_key`. Existing tables are not altered. Sportsbook account data stays out (separate accounts database). See `docs/model-data/README.md`.
+
+### NHL V11 private runtime source resolution (draft)
+
+The NHL saved-board adapter can reconstruct a minimal frozen runtime using the existing md_source_files store after one verified private archive import. See [NHL V11 authority](model-data/nhl-v11-authority.md). Working chronology and accounts require explicit compatible V11 state until reviewed shared-schema adapters are completed. No new authority registry or SQLite migration is introduced.
