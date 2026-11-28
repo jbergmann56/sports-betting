@@ -62,6 +62,9 @@ def create_manifest(root,receipt,daily):
     hashes={name:digest(safe(root,name)) for name in sorted(files)}
     for name,h in daily['outputs'].items():
         if hashes['native/run/scored/'+name]!=h:raise ValueError('native output digest changed')
+    native_board_hash=daily.get('intake',{}).get('normalized_sha256')
+    if native_board_hash and hashes['native/intake/board.json']!=native_board_hash:
+        raise ValueError('native normalized board digest changed')
     for key,name in [('raw_sha256','paste_intake/raw.txt'),('schedule_sha256','paste_intake/schedule.json'),
                      ('board_sha256','paste_intake/board.json'),('gs_sha256','paste_intake/gs.json'),
                      ('coverage_sha256','paste_intake/coverage.json'),('capture_evidence_sha256','paste_intake/capture_evidence.json'),
@@ -99,6 +102,9 @@ def load_verified(root):
         key='paste_intake/'+name
         if (root/key).exists():expected_paths.add(key)
     if set(hashes)!=expected_paths:raise ValueError('delivery input coverage mismatch')
+    native_board_hash=daily.get('intake',{}).get('normalized_sha256')
+    if native_board_hash and hashes['native/intake/board.json']!=native_board_hash:
+        raise ValueError('native normalized board digest mismatch')
     expected='all_rows_with_blocked.csv' if receipt.get('partial_slate') else 'native/run/scored/all_scored_with_pnl.csv'
     if plan['all_rows_path']!=expected:raise ValueError('incorrect all-row authority')
     for key,name in [('raw_sha256','paste_intake/raw.txt'),('schedule_sha256','paste_intake/schedule.json'),
