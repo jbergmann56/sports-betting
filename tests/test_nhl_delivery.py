@@ -24,7 +24,8 @@ class DeliveryTests(unittest.TestCase):
             (self.root/name).write_text(data)
         self.csv=self.scored/'all_scored_with_pnl.csv'
         self.csv.write_text('game,market,internal_ev\nA @ B,ML,0.1\nA @ B,ML,-0.1\n')
-        self.daily={'status':'COMPLETE_OFFLINE_RESEARCH','outputs':{self.csv.name:d.digest(self.csv)}}
+        self.daily={'status':'COMPLETE_OFFLINE_RESEARCH','outputs':{self.csv.name:d.digest(self.csv)},
+                    'intake':{'normalized_sha256':d.digest(self.root/'native/intake/board.json')}}
         self.receipt={'status':'COMPLETE_OFFLINE_RESEARCH','all_rows':2,'positive_rows':1,'gs_rows':0,
                       'raw_sha256':d.digest(self.root/'paste_intake/raw.txt'),
                       'schedule_sha256':d.digest(self.root/'paste_intake/schedule.json'),
@@ -64,6 +65,16 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(d.deliver(self.root,1,runner=forbidden),2)
         self.assertFalse((self.root/'betsheet.xlsx').exists())
         self.assertEqual((self.root/d.SCORING_RECEIPT).read_bytes(),self.original)
+
+    def test_native_board_tamper_refused_even_if_delivery_pin_changed(self):
+        board=self.root/'native/intake/board.json'
+        board.write_text('[{"synthetic":1}]')
+        manifest=self.root/d.PLAN
+        plan=json.loads(manifest.read_text())
+        plan['inputs']['native/intake/board.json']=d.digest(board)
+        manifest.write_text(json.dumps(plan))
+        with self.assertRaisesRegex(ValueError,'native normalized board digest'):
+            d.load_verified(self.root)
 
     def test_unpinned_optional_diagnostic_refused(self):
         (self.scored/'comparison.csv').write_text('new,unverified\n')
