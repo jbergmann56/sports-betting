@@ -166,6 +166,10 @@ def register(store, path, actor, parent=None):
                                     "V11 research-only state checkpoint", actor)
         if got != digest or store.read_source(got) != raw:
             raise ValueError("state readback mismatch")
+        if prior:
+            # Duplicate checkpoint: no new rows have been enrolled.
+            counts = {name: {"new": 0, "matched": len(rows), "evidence_upgrades": 0}
+                      for name, rows in obj["tables"].items()}
     return {"sha256": digest, "parent_sha256": parent, "tables": counts,
             "files_found": 1, "new": 0 if prior else 1, "duplicates": 1 if prior else 0,
             "conflicts": [], "missing": [], "checksum_verified": True, "model_promotion": False}
