@@ -119,7 +119,14 @@ def main(argv=None):
         if run.sports['NHL'].status!='OK':raise ValueError('shared fetcher returned no usable NHL board')
         asof=dt.datetime.now(dt.timezone.utc) if a.live else run.finished_utc
         sch=a.schedule.read_bytes()
-        raw,evidence=prepare(run.board(),json.loads(sch),a.date,asof,a.max_age)
+        events=run.board(); schedule=json.loads(sch)
+        raw,evidence=prepare(events,schedule,a.date,asof,a.max_age)
+        from gambling.bovada.capture import load_attempts
+        from .capture_grand_salami import extract
+        header,gs=extract(events,load_attempts(run.run_dir),a.date,asof,schedule,a.max_age)
+        evidence['grand_salami']=gs
+        evidence['grand_salami_status']=gs['status']
+        if header is not None:raw=header+raw
         evidence.update(raw_sha256=pb.sha(raw),schedule_sha256=pb.sha(sch),run_id=run.run_id,mode=receipt['mode'])
         (out/'capture_derived.txt').write_bytes(raw)
         (out/'capture_evidence.json').write_text(json.dumps(evidence,indent=2))
@@ -134,7 +141,7 @@ def main(argv=None):
         # Do not advertise an expired capture as a current board. Preserve research files.
         if a.live:
             now=dt.datetime.now(dt.timezone.utc)
-            if any(not 0<=(now-timestamp(e['snapshot_as_of_utc'])).total_seconds()<=a.max_age or now>=min(timestamp(e['book_start_utc']),timestamp(e['schedule_start_utc'])) for e in evidence['accepted']):
+            if any(not 0<=(now-timestamp(e['snapshot_as_of_utc'])).total_seconds()<=a.max_age or now>=min(timestamp(e['book_start_utc']),timestamp(e['schedule_start_utc'])) for e in evidence['accepted']+([gs] if header is not None else [])):
                 receipt['status']='BLOCKED_STALE_OR_STARTED_DURING_SCORE';save();return 3
         receipt['status']='COMPLETE_SAVED_INPUT_RESEARCH';save();return status
     except Exception as ex:
