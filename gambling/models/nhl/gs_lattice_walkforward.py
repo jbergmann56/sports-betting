@@ -12,23 +12,27 @@ def run(package, output):
     rows,_=v14.load_verified(package)
     # NHL season end = calendar year for January-June, next year otherwise.
     def season(day):return day.year+int(day.month>=7)
+    import io, zipfile
+    from datetime import date
+    source=Path(package).read_bytes()
+    if v14.sha(source)!=v14.PACKAGE_SHA:raise ValueError('source digest mismatch')
+    with zipfile.ZipFile(io.BytesIO(source)) as z:
+        raw=v14.read_csv(z.read('NHL_GRAND_SALAMI_DAILY_HISTORY_V1.csv'))
+    records={date.fromisoformat(r['date']):r for r in raw if r['phase']=='regular'}
+    def goals(r):
+        value=float(r['actual_goals'])
+        if value<0 or not value.is_integer():raise ValueError('invalid historical final goals')
+        return int(value)
     result=[]
     for year in range(2022,2026):
         train=[r for r in rows if season(r[0])<year]
         test=[r for r in rows if season(r[0])==year]
         assert max(r[0] for r in train)<min(r[0] for r in test)
-        # The original history loader retains residuals, not sum lines.
-        # Reload exact source CSV once to preserve parity and actual scores.
-        import zipfile
-        with zipfile.ZipFile(package) as z:
-            raw=v14.read_csv(z.read("NHL_GRAND_SALAMI_DAILY_HISTORY_V1.csv"))
-        from datetime import date
-        records={date.fromisoformat(r["date"]):r for r in raw if r["phase"]=="regular"}
-        h=[(n,float(records[day]["sum_individual_totals"]),int(records[day]["actual_goals"]),w)
+        h=[(n,float(records[day]["sum_individual_totals"]),goals(records[day]),w)
            for day,n,w,_ in train]
         for day,n,_,_ in sorted(test):
             s=float(records[day]["sum_individual_totals"])
-            y=int(records[day]["actual_goals"])
+            y=goals(records[day])
             old=v14.evaluate(train,n,s,s)
             p0=(old["p_over"],old["p_under"],old["p_push"])
             predictions=[("V14 residual reference",p0),
