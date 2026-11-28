@@ -71,6 +71,8 @@ def normalize(quotes, week, cutoff_utc):
             start = ts(first.start_utc)
             date = start.astimezone(CT).date().isoformat()
             lo, hi = ("2026-11-19","2026-11-23") if week == 11 else ("2026-11-26","2026-11-30")
+            if cutoff >= start:
+                raise ValueError("Cutoff is at or after game start")
             if not lo <= date <= hi:
                 raise ValueError("Game outside R2 archived week window")
             by_side = {(q.market,q.side):q for q in group}
