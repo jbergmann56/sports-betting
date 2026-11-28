@@ -36,3 +36,5 @@ Track missing artifacts, exceptions, and any observed discrepancy under the corr
 ### NHL Grand Salami V14 historical replay (2026-11-28)
 
 The original October 12 V14 source package and daily-residual method are recovered for audit. Exact archived checkpoint parity is not settlement certification: the historical method has nonzero residual equality on half-goal lines. It remains historical reference only, not a new release or promoted scorer. See [recovery evidence](sports/nhl-grand-salami-recovery.md). Any integer-goal distribution challenger is a separate research track; existing V11 authority is unchanged.
+
+Two integer-goal GS totals research challengers (symmetric split and parity-matched residuals) eliminate impossible half-goal pushes; neither is promoted. Season-forward 728-slate proxy-line comparison shows near-identical aggregate performance to market-sum Poisson baseline, not V15. No actual price ROI or staking/Kelly authorization. See [research evidence](sports/nhl-grand-salami-recovery.md).
