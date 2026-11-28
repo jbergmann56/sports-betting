@@ -194,3 +194,11 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Develop integer-split and parity-matched distributions separately; test on 728 season-forward slates and compare original V14 plus market-sum Poisson proxy. Zero impossible pushes in both corrected challengers, no proven advantage over proxy.
 - [x] Commit distribution, reproduction driver and three synthetic invariants; archive comparison probabilities against V15 on two saved slates.
 - [ ] Confirm current CI and committed driver acceptance. Recover matched historical V15 pregame prediction evidence and direct GS paired price history; review calibration before any integration/promotion. SQLite remains deferred.
+
+### Grand Salami matched V15 clone research and original V13 source
+
+- [x] CI run 85 passed.
+- [x] Recover exact original October 27 rollout/V13 training source; verify all 2621 game IDs, bin PMF and November 4 checkpoint.
+- [x] Recover historical V15 clone and reconcile 536 full slates/3911 games; 49 fully observed-input slates, no advantage over market-sum Poisson established.
+- [x] Commit pinned matched-evaluation driver and evidence; no model change.
+- [ ] Execute committed driver and current CI, recover exact historical V15 and original spread checkpoints; investigate strictly chronological recency weighting and genuine direct aggregate quote evidence. SQLite deferred.
