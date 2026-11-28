@@ -135,3 +135,12 @@ See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and t
 - [ ] Still missing: NCAABB V5 freeze parameters, NBA R3, NHL ML V3/PL V1/V15, Grand Salami release evidence.
 
 No model was refit, re-tiered or promoted; no wager authorization changed.
+
+## NHL standalone betsheet continuation (2026-11-28)
+
+- [x] Parse complete pasted Bovada main lines and optional six Grand Salami sides with exact market mapping, schedule match and source hashes.
+- [x] Replay Nov 28 with frozen V11 and existing state inputs: 13 games, 84 contracts, 240 rows, 43 positive research rows; parity to archived outputs.
+- [x] Render 18-sheet workbook with inline positive/all rows, baseline EV, actual/paper P&L and GS scope; ZIP/row/error-cell checks passed.
+- [x] Commit one-command wrapper and regression tests independent of database migration.
+- [ ] Confirm clean-checkout wrapper and CI tests; authenticated native capture, safe partial-market handling, original GS totals/spread validation, adjusted Kelly recovery and prospective monitoring remain pending.
+- Database synchronization/migration is explicitly deferred to its separate workstream.
