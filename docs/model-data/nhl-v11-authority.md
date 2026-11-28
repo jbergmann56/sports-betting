@@ -51,3 +51,26 @@ An independent local staging check using the same exclusion rules and account-he
 - Keep draft until verified; do not merge merely because source hashes match.
 
 No raw model coefficients, database, account records, workbook or user-specific paths are published by this change. No probability, EV, Kelly, tier, or actual P&L definition is changed.
+
+## Store-only runtime (2026-11-28)
+
+`gambling/betsheets/nhl/v11_runtime.py` and `v11_runtime_pins.json` now pin 33 runtime assets (29 outer files, including two ledger **headers only**, and four inner archive members). Registration needs the exact original ZIP once. Subsequent saved-board scoring resolves each byte stream from the existing md_source_files store using the public pins, verifies the digest, and reconstructs a derived nested archive of only four required members. It does not import the original nested archive, embedded wager ledger, actual/paper rows, or SQLite runtime files. The two historical input CSVs include observation-count flags and are classified CONTAINS_USER_OBSERVATION_FLAGS; they remain in private local modeldata. A derived runtime manifest explicitly distinguishes itself from the original V11 archive manifest.
+
+```bash
+# Existing local, migrated database; no automatic promotion or replacement.
+python -m gambling.betsheets.nhl.v11_runtime --modeldata-db /private/gambling.sqlite register --archive /private/NHL_BETSHEET_AUTHORITY_V11.zip --actor local-import
+python -m gambling.betsheets.nhl.v11_runtime --modeldata-db /private/gambling.sqlite verify
+python -m gambling.betsheets.nhl.v11_runtime --modeldata-db /private/gambling.sqlite run --date 2026-11-23 --board /private/board.json --source "Archived Bovada research board" --nhl-db /private/nhl.sqlite --accounts-db /private/actual.sqlite --gs-spec /private/gs_totals.json --output /private/replay-20261123 --csv-only
+```
+
+The original archive is not required for the last two commands. Keep the original private evidence backed up nonetheless. Current-game chronology and paper settlement still require explicit compatible V11 state; actual account state remains separate. This is not yet the shared chronology/accounts adapter, and the runtime does not claim authenticated live scoring.
+
+### Execution evidence
+
+- Seven previously committed bridge tests and five new runtime tests passed locally using connector-recovered files. The bridge, runtime code, pin manifest and five-test file Git blob hashes matched the fetched repository versions.
+- All 161 original archive manifest members verified. Committed bridge replay (November 23) reproduced 126 individual records and two Grand Salami records, with zero probability/EV/Full Kelly difference and exact tiers.
+- A temporary SQLite test used the source-table DDL and append-only triggers from migration 0006 and the repository Store's source registration, transaction and readback methods, copied as an isolated excerpt. This is not a clean checkout of the full migrator. Eight model sources registered and read back exactly; a second import skipped all eight. Runtime import added 25 further sources, reused eight, and a repeated import skipped all 33. Total bytes 32,045,577. SQLite integrity and append-only checks passed. No account data rows were imported.
+- Store-only replay (no archive passed to the resolver or scorer): November 23, 126 individual + 2 GS rows, byte-identical individual, GS, all-scored-with-P&L and actual/paper segment P&L CSVs versus the archive-backed bridge. November 24, 18 individual rows, exact frozen probability, EV, Full Kelly and tiers, two PuckCast benchmark contracts. Both run receipts COMPLETE_OFFLINE_RESEARCH; output hashes verified. Initial Nov 24 comparison attempted an individual_scored.csv filename that exists only with GS; corrected to all_scored.csv; scoring itself had succeeded.
+- A full-migrator integration regression was added to CI; it has not yet been executed in this container because direct GitHub clone DNS is unavailable. GitHub PR checks and actual operational DB import are still pending.
+
+The exact original archive is available in the user's private ChatGPT Library; an independently accessible private remote artifact location for Claude is not verified. After one successful real shared-store runtime registration, daily runtime resolution does not require that archive. GitHub contains the code and pins, not the private bytes.
