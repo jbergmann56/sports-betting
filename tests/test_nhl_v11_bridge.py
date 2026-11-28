@@ -85,6 +85,15 @@ class TestV11Bridge(unittest.TestCase):
         self.assertEqual(len(store.sources), 8)
         self.assertFalse(first["model_promotion"])
 
+    def test_resolve_models_from_shared_store(self):
+        store = FakeStore()
+        members = {name: name.encode() for name in v11.MODEL_FILES}
+        v11.register_models(store, members, "test")
+        self.assertEqual(v11.resolve_models(store, members), members)
+        store.sources[v11.sha(members[v11.MODEL_FILES[0]])] = b"corrupt"
+        with self.assertRaisesRegex(ValueError, "shared modeldata mismatch"):
+            v11.resolve_models(store, members)
+
     def test_failed_import_is_atomic(self):
         store = FakeStore()
         members = {name: name.encode() for name in v11.MODEL_FILES[:-1]}
