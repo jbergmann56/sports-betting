@@ -88,4 +88,52 @@ class PasteTests(unittest.TestCase):
         wrong=deepcopy(rows);wrong[0]['american_odds']=-120
         with self.assertRaises(ValueError):rp.verify_scores(b,s,wrong)
 
+
+class PartialPasteTests(unittest.TestCase):
+    def test_full_board_same_as_strict_parser(self):
+        from gambling.betsheets.nhl import partial_board as part
+        b,s=pb.parse((GS+GAME).encode(),DATE,SCHEDULE)
+        bb,ss,blocked,coverage=part.parse((GS+GAME).encode(),DATE,SCHEDULE)
+        self.assertEqual((b,s),(bb,ss))
+        self.assertEqual(blocked,[])
+        self.assertEqual(coverage[0]['priced_sides'],6)
+
+    def fixture(self):
+        sch=deepcopy(SCHEDULE)
+        sch['games'].extend([
+            {'away':'BOS','home':'NYR','start_utc':'2026-11-28T22:00:00Z','state':'PRE'},
+            {'away':'EDM','home':'SEA','start_utc':'2026-11-29T03:00:00Z','state':'PRE'}])
+        incomplete=GAME.replace('3:08 PM','4:08 PM').replace('Montreal Canadiens','Boston Bruins').replace('Vegas Golden Knights','New York Rangers').replace('-108','N/A')
+        return sch,incomplete
+
+    def test_incomplete_game_and_missing_game_block_grand_salami(self):
+        from gambling.betsheets.nhl import partial_board as part
+        sch,incomplete=self.fixture()
+        b,s,blocked,coverage=part.parse((GS+GAME+incomplete).encode(),DATE,sch)
+        self.assertEqual(len(b),1)
+        self.assertIsNone(s)
+        self.assertEqual(len(blocked),42)
+        self.assertEqual(len(coverage),3)
+        from collections import Counter
+        self.assertEqual(Counter(r['scoring_status'] for r in blocked),
+                         {'BLOCKED_INCOMPLETE_GAME_MARKETS':18,'BLOCKED_GAME_NOT_IN_PASTE':18,
+                          'BLOCKED_GRAND_SALAMI_INCOMPLETE_SLATE':6})
+        for r in blocked:
+            self.assertEqual(r['authorized_stake_usd'],0)
+            self.assertFalse(any(r.get(k) is not None for k in ('internal_ev','p_win','p_push','full_kelly_diagnostic')))
+        offered=[r for r in blocked if r['game']=='BOS @ NYR' and r['market']=='ML']
+        self.assertEqual(sum(r['american_odds']==-112 for r in offered),3)
+        self.assertEqual(sum(r['american_odds'] is None for r in offered),3)
+        self.assertEqual(sum(r['market']=='GS Total' and r['american_odds']==100 for r in blocked),1)
+
+    def test_partial_input_does_not_relax_schema_or_schedule(self):
+        from gambling.betsheets.nhl import partial_board as part
+        sch,incomplete=self.fixture()
+        for bad in [GS+GAME+GAME,GS+GAME+incomplete.replace('N/A','+20'),
+                    GS+GAME+incomplete.replace('N/A\n',''),
+                    GS.replace('11/28/26','11/29/26')+GAME+incomplete,
+                    incomplete]:
+            with self.subTest(bad=bad),self.assertRaises(ValueError):
+                part.parse(bad.encode(),DATE,sch)
+
 if __name__=='__main__':unittest.main()
