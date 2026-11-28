@@ -159,3 +159,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Execute four NFL importer tests from 32 hash-verified repository files; import actual R2 in a disposable migrated database, reconcile duplicates, and replay both slates from materialized inputs (276/276 scoring rows match).
 - [ ] Validate on a verified populated history database copy and execute repository-wide tests/CI.
 - [ ] Merge reviewed shared-store and NFL workstreams; integrate normalized live quotes and shared scoring output. Do not certify the candidate as production authority before all remaining gates pass.
+
+## Cross-sport dataset synchronization (2026-11-28)
+
+- [x] Verify existing architecture: SQLite, no configured MySQL target identified; account data separate.
+- [x] Stage all 19 omitted research tables (35,638 typed records) from pinned rolling archive in populated SQLite copy; exact value checks, duplicate import, existing table preservation and integrity passed.
+- [ ] Inventory and reconcile authoritative master/version coverage for every sport, including current external files, against the actual working database; document missing and conflicting inputs.
+- [ ] Run reviewed imports on a backed-up local working database, verify checksums and refresh consistent private backups after each successful import. No release promotion; no public account data.
+- [ ] Continue NFL capture bridge tests and production feature freshness certification; keep research rows outside authorized model_scores.
