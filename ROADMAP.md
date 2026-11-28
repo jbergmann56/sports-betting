@@ -169,3 +169,14 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Reproduce Nov 23 (126 individual + 2 GS) and Nov 24 (18 individual, PuckCast) from store-only runtime with zero frozen numerical differences.
 - [ ] Full shared migrator regression and GitHub checks; actual operational DB import.
 - [ ] Shared current-game chronology, forecast settlement and accounts-schema adapters; private archive backup accessible to both assistants; clean-checkout and cross-assistant validation.
+
+### NHL research state compatibility checkpoint
+
+- [x] Correct shared contract documentation gate.
+- [x] CI confirmed all 13 V11 bridge/runtime tests including full-migrator registration; modeldata and golden-replay jobs passed.
+- [x] Register and materialize explicit parent-linked NHL research state in the existing source store; repeat and row reconciliation checks.
+- [x] Replay Nov 23 from derived state and store-only runtime (128 rows; identical scores and segment P&L).
+- [x] Reconcile private test chronology to 414 games and paper history to 179 saved signals, preserve prior provenance.
+- [x] Commit six state checkpoint regression tests; align legacy parity CI with pinned Python 3.13 after Python 3.11 last-bit failures (do not change fixtures).
+- [ ] Confirm full CI at updated head; import actual shared operational DB and publish/reconcile release IDs.
+- [ ] Implement normalized shared results and forecast data contracts, account-schema adapter, and cross-assistant parity. Keep draft until verified.
