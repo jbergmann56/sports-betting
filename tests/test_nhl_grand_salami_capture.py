@@ -44,6 +44,18 @@ class GrandSalamiCaptureTests(unittest.TestCase):
              ('GS ML','Away Goals',None,220),('GS ML','Home Goals',None,-270),
              ('GS Total','Over',82.5,-120),('GS Total','Under',82.5,100)])
 
+    def test_shared_parser_placeholder_roundtrip(self):
+        from gambling.bovada.parse import parse_feed
+        raw,m,e=fixture()
+        meta,body=capture(raw,m)
+        selected=parse_feed(json.loads(body),'NHL',ASOF)[0].to_dict()
+        self.assertFalse(selected['physical_game'])
+        self.assertTrue(all(q['quote_status']=='SPECIAL_NON_GAME' for q in selected['quotes']))
+        selected['provenance']=e['provenance']
+        header,audit=gs.extract([selected],[(meta,body)],DATE,ASOF,SCHEDULE)
+        self.assertIsNotNone(header)
+        self.assertEqual(audit['event_id'],'gs')
+
     def test_incomplete_slate_blocks_all_six_aggregate_rows(self):
         raw,m,e=fixture()
         header,_=gs.extract([e],[capture(raw,m)],DATE,ASOF,SCHEDULE)
