@@ -156,5 +156,6 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 
 - [x] Stage checksum-pinned NFL R2 candidate importer against the existing migration 0006 Store, with two RESEARCH run pins, STAGED dataset versions, transactional reconciliation and no authority changes.
 - [x] Add regression tests for import, duplicate handling, materialization, bad checksum and rollback.
-- [ ] Execute tests against a repository checkout; run real candidate import on a verified local history database copy, reconcile, and replay both slates from materialized inputs.
+- [x] Execute four NFL importer tests from 32 hash-verified repository files; import actual R2 in a disposable migrated database, reconcile duplicates, and replay both slates from materialized inputs (276/276 scoring rows match).
+- [ ] Validate on a verified populated history database copy and execute repository-wide tests/CI.
 - [ ] Merge reviewed shared-store and NFL workstreams; integrate normalized live quotes and shared scoring output. Do not certify the candidate as production authority before all remaining gates pass.
