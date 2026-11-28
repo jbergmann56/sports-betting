@@ -165,6 +165,7 @@ See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and t
   - [ ] Dual-run period (M3) and validation decision (M4).
   - [x] 2026-11-27 PC run: ESPN NBA finals Nov 12–25 recorded (115 total); migrations 0008–0009 applied to the live database after backup. Windows fixes: LF-byte scorer inputs/manifest (a22faea); real-scorer test compares within 1e-9 (unpinned numpy/scipy differ by 2e-17); Excel test tolerates a transient file lock.
 - [x] NFL live pipeline (2026-11-28): nflverse `games.csv` identified as the frozen schedule source; capture→`board.json` converter; week driver (frozen `score.py`, only Week-10 literals parameterized); `daily NFL`. Week 10 reproduced. `UNVALIDATED_GENERALIZED_WRAPPER`.
+- [x] 2026-11-28: ChatGPT NBA V4.14 reconciliation (`docs/reconciliation/2026-11-28-chatgpt-v414-nba.md`): R4 package byte-identical; R3 challenger and V3 full-market layer recovered (`legacy_models/nba_r3`, `legacy_models/nba_v3_full_market`); `python -m gambling.pipeline.nba_fullmarket` builds the full-market workbook (Betsheet, All Scored, Current Lines, P&L Summary, Status, Line Changes); Nov 28 handoff regression reproduces tiers and Full Kelly exactly and push-aware EV within rounding. Next: registry migration for R3 artifact status, NBA_LIVE_LEDGER import into model-data, Dunks & Threes capture, accounts Nov 11+ import.
 - [ ] Still missing: NCAABB V5 freeze parameters, NBA R3, NHL ML V3/PL V1/V15, Grand Salami release evidence.
 
 No model was refit, re-tiered or promoted; no wager authorization changed.

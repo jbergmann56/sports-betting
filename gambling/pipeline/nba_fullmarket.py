@@ -1,0 +1,470 @@
+"""NBA full-market betsheet: R4 champion + R3 challenger, original-tier and V3 broad bases, Excel output.
+
+Input: one or more NBA daily run folders written by ``python -m gambling daily NBA`` (each holds the
+capture-derived scorer quotes, the history file and the R4 forecasts). For every run this module
+
+1. re-runs the frozen R4 scorer and checks it reproduces the run's forecasts (decisions exact, numbers 1e-9);
+2. runs the frozen R3 challenger on the SAME quotes and history;
+3. applies the frozen V3 full-market layer to each model's structural forecast, giving for all six sides a
+   broad P(win/push/loss) and, where the frozen V27 rule qualifies, the original-tier probability;
+4. writes one workbook (Betsheet, All Scored, Current Lines, P&L Summary, Status, Line Changes).
+
+Evidence columns are kept separate: frozen V27 historical hypothetical units; prospective paper units from
+a native prediction ledger re-settled against ESPN finals; actual dollars only from the accounts database
+and only for exact pre-bet production-qualified matches. Missing values carry an explicit status.
+Nothing is written to gambling.sqlite and nothing is promoted.
+
+Usage::
+
+    python -m gambling.pipeline.nba_fullmarket --run <run_dir>[=VERIFIED|PROVISIONAL[:note]] ... --out <dir>
+        [--ledger NBA_LIVE_LEDGER.sqlite] [--scoring-db data/gambling.sqlite] [--accounts-db data/accounts/accounts.sqlite]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import sqlite3
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+from zoneinfo import ZoneInfo
+
+from gambling.models.nba import fullmarket as fm
+
+CENTRAL = ZoneInfo("America/Chicago")
+PIPELINE_ID = "gambling.pipeline.nba_fullmarket/1"
+DUNKS_STATUS = ("UNAVAILABLE: no contemporaneous Dunks & Threes forecast captured (authenticated integration "
+                "not built; margin/total projections are not probabilities)")
+SEG_OF = {("Spread", "B"): "Spread B", ("Total", "B"): "Total Under B", ("Moneyline", "B+"): "Moneyline B+",
+          ("Moneyline", "Lean"): "Moneyline Lean"}
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _net(o: float) -> float:
+    return o / 100 if o > 0 else 100 / -o
+
+
+def _f(v) -> Optional[float]:
+    if v in (None, "", "nan", "NaN", "None"):
+        return None
+    x = float(v)
+    return None if math.isnan(x) else x
+
+
+# ----------------------------------------------------------------- evidence: prospective and actual
+def ledger_paper(ledger: Path, scoring_db: Path) -> tuple[dict, list[dict]]:
+    """Re-settle a native NBA prediction ledger against ESPN finals; paper units per (model, basis, segment).
+
+    Repeated quote observations of one contract count once (first observation by ledger order).
+    """
+    c = sqlite3.connect(f"file:{ledger}?mode=ro", uri=True)
+    preds = [json.loads(p) for (p,) in c.execute("select payload from entries where kind='prediction' order by seq")]
+    their = {json.loads(p)["prediction_id"]: json.loads(p)["result"]
+             for (p,) in c.execute("select payload from entries where kind='settlement'")}
+    g = sqlite3.connect(f"file:{scoring_db}?mode=ro", uri=True)
+    fin = {}
+    norm = lambda t: t.replace("LA Clippers", "Los Angeles Clippers")  # noqa: E731
+    for d, a, h, sa, sh in g.execute("select game_date,away_team,home_team,away_score,home_score "
+                                     "from official_game_results where sport='NBA'"):
+        fin[(d, norm(a), norm(h))] = (int(sa), int(sh))
+    seen, detail, agg = set(), [], defaultdict(lambda: dict(n=0, wins=0, pushes=0, units=0.0, pending=0))
+    for p in preds:
+        model = "R4" if p["model"].startswith("R4") else "R3"
+        basis = "ORIGINAL_TIER" if p["basis"] == "Original tier" else "BROAD_V3"
+        key = (model, basis, p["game_key"], p["market"], p["side"])
+        if key in seen:
+            continue
+        seen.add(key)
+        if basis == "ORIGINAL_TIER":
+            seg = SEG_OF.get((p["market"], p["tier"]), f"{p['market']} {p['tier']}")
+        else:
+            if not (p["ev"] is not None and p["ev"] > 0):
+                continue
+            seg = f"Broad V3 {p['market']} (positive EV)"
+        f = fin.get((p["date"], norm(p["away"]), norm(p["home"])))
+        a = agg[(model, basis, seg)]
+        if f is None:
+            a["pending"] += 1
+            res = None
+        else:
+            sa, sh = f
+            if p["market"] == "Moneyline":
+                res = "WIN" if (sh > sa) == (p["side"] == "home") else "LOSS"
+            else:
+                x = ((sh - sa if p["side"] == "home" else sa - sh) + float(p["line"])) if p["market"] == "Spread" \
+                    else (sa + sh - float(p["line"])) * (1 if p["side"] == "over" else -1)
+                res = "WIN" if x > 0 else "PUSH" if x == 0 else "LOSS"
+            u = _net(float(p["odds"])) if res == "WIN" else 0.0 if res == "PUSH" else -1.0
+            a["n"] += 1; a["wins"] += res == "WIN"; a["pushes"] += res == "PUSH"; a["units"] += u  # noqa: E702
+        detail.append(dict(model=model, basis=basis, segment=seg, date=p["date"], game_key=p["game_key"],
+                           market=p["market"], side=p["side"], line=p.get("line"), odds=p["odds"], ev=p["ev"],
+                           espn_result=res, ledger_result=their.get(p["prediction_id"]),
+                           agrees=(res == their[p["prediction_id"]]) if res and p["prediction_id"] in their else None))
+    return dict(agg), detail
+
+
+def actual_attributable(accounts_db: Path) -> dict:
+    """NBA wagers that are EXACT pre-bet production-qualified matches, by market, from the latest passed run."""
+    c = sqlite3.connect(f"file:{accounts_db}?mode=ro", uri=True)
+    rid = c.execute("select run_id from latest_passed_run").fetchone()[0]
+    out = {}
+    for market, n, stake, pnl in c.execute(
+            "select market, count(*), sum(stake_cents), sum(net_pnl_cents) from wagers where run_id=? and sport='NBA' "
+            "and prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED' group by market", (rid,)):
+        out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100)
+    cov = c.execute("select max(placed_utc) from wagers where run_id=? and sport='NBA'", (rid,)).fetchone()[0]
+    return dict(by_market=out, run_id=rid, coverage_last_placed_utc=cov)
+
+
+# ----------------------------------------------------------------- scoring
+def score_run(run_dir: Path, v3, cfg, check_r4: bool = True) -> dict:
+    run_dir = Path(run_dir)
+    man = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    qjson = next((run_dir / "inputs").glob("*_nba_quotes.json"))
+    hist = next((run_dir / "inputs").glob("nba_history_through_*.csv"))
+    capture = Path(man["inputs"]["capture_quotes_csv"]["path"])
+    if not capture.is_file():
+        capture = run_dir / "inputs" / "quotes.csv"
+    games = json.loads(qjson.read_text(encoding="utf-8"))
+    with open(run_dir / "forecasts.csv", newline="", encoding="utf-8") as f:
+        r4 = list(csv.DictReader(f))
+    check = "NOT_RUN"
+    if check_r4:
+        rerun = fm.run_frozen("R4", qjson, hist)
+        keys = ("Game", "Market", "Selection", "Odds", "Tier", "Sizing_Status")
+        nums = ("Model_P", "EV", "Full_Kelly", "Adjusted_Kelly", "Model_Home_Margin", "Predicted_Total",
+                "Structural_Home_Win_P")
+        same = len(rerun) == len(r4) and all(
+            all(a[k] == b[k] for k in keys) and all(
+                (_f(a[k]) is None and _f(b[k]) is None) or (_f(a[k]) is not None and _f(b[k]) is not None and
+                                                         abs(_f(a[k]) - _f(b[k])) <= 1e-9) for k in nums)
+            for a, b in zip(rerun, r4))
+        check = "R4_RERUN_REPRODUCED" if same else "R4_RERUN_DIFFERS"
+    r3 = fm.run_frozen("R3", qjson, hist)
+    with open(capture, newline="", encoding="utf-8") as f:
+        cap = [r for r in csv.DictReader(f) if r["sport"] == "NBA"]
+    return dict(run_dir=run_dir, manifest=man, games=games, forecasts={"R4": r4, "R3": r3}, capture=cap,
+                capture_path=capture, quotes_json=qjson, history=hist, r4_check=check,
+                shas=dict(quotes=_sha(qjson), history=_sha(hist), capture=_sha(capture)))
+
+
+def _betline(market, side, line, away, home, odds):
+    o = f"{int(odds):+d}" if float(odds).is_integer() else f"{odds:+}"
+    if market == "Moneyline":
+        return f"{away if side == 'Away' else home} ML {o}"
+    if market == "Spread":
+        return f"{away if side == 'Away' else home} {float(line):+g} ({o})"
+    return f"{side} {float(line):g} ({o}) {away.split()[-1]}/{home.split()[-1]}"
+
+
+def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, segs: dict, paper: dict,
+               actual: Optional[dict], scored_utc: str) -> tuple[list[dict], list[dict]]:
+    rows, lines = [], []
+    cap = {(r["description"], r["market"], r["side"]): r for r in snap["capture"]}
+    for g in snap["games"]:
+        date, game, away, home = g[:4]
+        for (m, s), q in sorted(((k[1:], v) for k, v in cap.items() if k[0] == game)):
+            start = datetime.fromisoformat(q["start_utc"].replace("Z", "+00:00"))
+            lines.append(dict(Snapshot=label, Verification=verification, **{"Tip CT": start.astimezone(CENTRAL)
+                         .strftime("%Y-%m-%d %H:%M")}, Game=game, Market=m, Side=s, Selection=q["selection"],
+                              Line=_f(q["line"]), **{"American Odds": float(q["odds_american"])},
+                              **{"Quote As-Of UTC": q["snapshot_as_of_utc"], "Event ID": q["event_id"],
+                                 "Price ID": q.get("price_id") or "", "Quote Status": q["quote_status"],
+                                 "Source": q.get("source_variant", ""), "Attempt": q.get("source_attempt_id", "")}))
+        for model in ("R4", "R3"):
+            fc = [r for r in snap["forecasts"][model] if r["Game"] == game]
+            sc = fm.score_game(v3, cfg, fc[0], g)
+            for (m, s), r in sc.items():
+                q = cap[(game, m, s)]
+                odds = float(q["odds_american"]); line = _f(q["line"]); b = _net(odds)  # noqa: E702
+                start = datetime.fromisoformat(q["start_utc"].replace("Z", "+00:00"))
+                sel_name = {("Moneyline", "Away"): away + " ML", ("Moneyline", "Home"): home + " ML"}.get((m, s))
+                native = next((x for x in fc if x["Market"] == m and (
+                    x["Selection"] == sel_name if m == "Moneyline" else
+                    x["Selection"] == f"{away if s == 'Away' else home} {line:+g}" if m == "Spread" else
+                    x["Selection"] == f"{s} {line:g}")), None)
+                native_tier = native["Tier"] if native else "NOT_EVALUATED_SIDE"
+                base = {"Snapshot": label, "Evidence Category": "A. Verified" if verification == "VERIFIED"
+                        else "B. Provisional", "Tip CT": start.astimezone(CENTRAL).strftime("%Y-%m-%d %H:%M"),
+                        "Game": game, "Betline": _betline(m, s, line, away, home, odds)}
+                tier = r["tier"]
+                if model == "R3" and m == "Total" and tier == "B":
+                    tier = "Shadow"  # R3 ACTIVE_RELEASE: totals SHADOW_ONLY
+                v3_tier_for_check = "Pass" if tier in ("Pass",) else tier
+                expect = native_tier if native else "Pass"
+                tier_check = "MATCH" if (expect == v3_tier_for_check or (tier == "Shadow" and expect == "B")) \
+                    else f"MISMATCH (native {expect}, V3 {tier})"
+                bases = [("BROAD_V3", r["broad_p_win"], r["broad_p_push"], r["broad_p_loss"])]
+                if r.get("tier_score"):
+                    t = r["tier_score"]
+                    bases.insert(0, ("ORIGINAL_TIER", t["p_win"], t["p_push"], t["p_loss"]))
+                for basis, pw, pp, pl in bases:
+                    ev = b * pw - pl
+                    fk = max(0.0, (b * pw - pl) / (b * (pw + pl))) if pw + pl > 0 else 0.0
+                    cond = pw / (pw + pl) if pw + pl > 0 else None
+                    be = 1 / (1 + b)
+                    is_tier = basis == "ORIGINAL_TIER"
+                    seg_name = SEG_OF.get((m, tier)) if is_tier else f"Broad V3 {m}" + (f" (tier {tier})" if tier != "Pass" else "")
+                    hist = segs.get(seg_name) if (is_tier and model == "R4") else None
+                    if is_tier and model == "R4" and tier in ("B", "B+") and fk > 0:
+                        prod = "PRODUCTION_QUALIFIED (R4 champion, frozen V27 rule)"
+                    elif is_tier and model == "R4":
+                        prod = "QUALIFIED_TIER_NO_POSITIVE_EV"
+                    elif model == "R3":
+                        prod = "CHALLENGER_NOT_AUTHORIZED" + (" (R3 totals SHADOW_ONLY)" if tier == "Shadow" else "")
+                    else:
+                        prod = "BROAD_RESEARCH_NOT_AUTHORIZED" + (" (Lean: normal_wager false)" if tier == "Lean" else "")
+                    # Adjusted Kelly: only the frozen scorer's own shadow portfolio output, on its own contract.
+                    if is_tier and native and native["Tier"] in ("B", "B+") and _f(native["Full_Kelly"]):
+                        ak = _f(native["Adjusted_Kelly"])
+                        ak_status = ("SHADOW_ONLY: native frozen portfolio optimizer (" + native["Adjusted_Kelly_Status"]
+                                     + "); not certified; existing open exposure NOT SUPPLIED") if ak is not None else \
+                            "UNAVAILABLE: " + native["Adjusted_Kelly_Status"]
+                    else:
+                        ak, ak_status = None, ("UNAVAILABLE: no validated joint optimizer for the broad V3 basis"
+                                               if not is_tier else "UNAVAILABLE: frozen scorer produced no sizing for this side")
+                    pkey = (model, basis, seg_name if is_tier else f"Broad V3 {m} (positive EV)")
+                    pap = paper.get(pkey) if paper is not None else None
+                    if actual is None:
+                        act_n, act_pnl, act_basis = "UNAVAILABLE", "UNAVAILABLE", "accounts database not supplied"
+                    elif is_tier and model == "R4" and tier in ("B", "B+"):
+                        a = actual["by_market"].get(m, dict(n=0, pnl=0.0))
+                        act_n, act_pnl = a["n"], round(a["pnl"], 2)
+                        act_basis = (f"NBA {m} wagers with EXACT_PREBET_PRODUCTION_QUALIFIED evidence (accounts run "
+                                     f"{actual['run_id']}; placements through {actual['coverage_last_placed_utc']}; "
+                                     "later wagers not yet imported)")
+                    else:
+                        act_n, act_pnl, act_basis = 0, 0.0, "NONE ATTRIBUTABLE: no documented pre-bet link to this model/basis"
+                    rows.append({**base,
+                                 "Model Name": f"{model} {fm.ROLE[model].lower()} ({fm.MODELS[model]})",
+                                 "Segment": seg_name,
+                                 "Total Profit/Loss": round(hist["units"], 3) if hist else "UNAVAILABLE",
+                                 "Profit/Loss per Bet": round(hist["per_bet"], 4) if hist else "UNAVAILABLE",
+                                 "Model Role": fm.ROLE[model],
+                                 "Signal Class": "Original production tier" if is_tier else "Broad-market research",
+                                 "Original Tier": tier, "Market": m, "Side": s, "Line": line, "American Odds": odds,
+                                 "Probability Basis": ("ORIGINAL_TIER: V27 segment rate P(win|decisive); push from frozen V3 table"
+                                                       if is_tier else "BROAD_V3: calibrated P; shadow for authorization"),
+                                 "P(Win)": pw, "P(Push)": pp, "P(Loss)": pl, "P(Win|Decisive)": cond,
+                                 "Break-even P(Win|Decisive)": be, "Probability Edge": (cond - be) if cond is not None else None,
+                                 "EV (per 1u risked)": ev,
+                                 "Frozen Scorer EV (cond. non-push)": _f(native["EV"]) if (is_tier and native) else None,
+                                 "Full Kelly": fk, "Adjusted Kelly": ak, "Adjusted Kelly Status": ak_status,
+                                 "Dunks & Threes EV": None, "Dunks & Threes Status": DUNKS_STATUS,
+                                 "Historical Sample Size": hist["n"] if hist else "UNAVAILABLE",
+                                 "Historical Hypothetical P&L (units)": round(hist["units"], 3) if hist else "UNAVAILABLE",
+                                 "Historical Hypothetical P&L per Bet (units)": round(hist["per_bet"], 4) if hist else "UNAVAILABLE",
+                                 "Historical Hypothetical Bet Count": hist["n"] if hist else "UNAVAILABLE",
+                                 "Historical Evidence Basis": hist["basis"] if hist else (
+                                     "NOT ESTABLISHED for R3 (equivalent segment history not demonstrated)" if model == "R3"
+                                     else "NOT COMPUTED for broad V3 basis"),
+                                 "Prospective Paper Bets (settled)": pap["n"] if pap else 0 if paper is not None else "UNAVAILABLE",
+                                 "Prospective Paper P&L (units)": round(pap["units"], 3) if pap else 0.0 if paper is not None else "UNAVAILABLE",
+                                 "Prospective Paper Basis": ("native V4.9 ledger Nov 22-23 slates, unique contracts, re-settled on ESPN finals"
+                                                             if paper is not None else "ledger not supplied"),
+                                 "Actual Attributable P&L ($)": act_pnl, "Actual Wager Count": act_n,
+                                 "Actual Attribution Basis": act_basis,
+                                 "Production Qualification": prod,
+                                 "Verification Status": f"{verification}: {note}",
+                                 "Native Tier Check": tier_check,
+                                 "Edge Metric": r.get("edge_for_side", r.get("structural_residual")),
+                                 "Model Home Margin": float(fc[0]["Model_Home_Margin"]),
+                                 "Model Total": float(fc[0]["Predicted_Total"]),
+                                 "Structural Home Win P": float(fc[0]["Structural_Home_Win_P"]),
+                                 "Event ID": q["event_id"], "Price ID": q.get("price_id") or "",
+                                 "Contract ID": f"{q['event_id']}|{m}|{s}|{'' if line is None else f'{line:g}'}|{odds:g}",
+                                 "Quote As-Of UTC": q["snapshot_as_of_utc"], "Scored UTC": scored_utc,
+                                 "Model Version": fm.MODELS[model], "Probability Framework": fm.V3_LABEL,
+                                 "History SHA-256": snap["shas"]["history"][:16],
+                                 "Quotes SHA-256": snap["shas"]["capture"][:16],
+                                 "Reason": native["Reason"] if native else "side not evaluated by frozen rule"})
+    return rows, lines
+
+
+def mark_groups(rows: list[dict]) -> None:
+    pos = defaultdict(list)
+    for r in rows:
+        if r["EV (per 1u risked)"] > 0:
+            pos[(r["Snapshot"], r["Contract ID"])].append(r["Model Name"].split()[0] + "/" + r["Probability Basis"].split(":")[0])
+    for r in rows:
+        k = pos.get((r["Snapshot"], r["Contract ID"]), [])
+        r["Same-Opportunity Group"] = (f"1 contract, {len(k)} positive model rows: " + ", ".join(k)
+                                       + " (not independent wagers)") if len(k) > 1 else ""
+
+
+def line_changes(lines: list[dict]) -> list[dict]:
+    snaps = list(dict.fromkeys(l["Snapshot"] for l in lines))
+    if len(snaps) < 2:
+        return []
+    a, b = snaps[0], snaps[1]
+    A = {(l["Game"], l["Market"], l["Side"]): l for l in lines if l["Snapshot"] == a}
+    B = {(l["Game"], l["Market"], l["Side"]): l for l in lines if l["Snapshot"] == b}
+    out = []
+    for k in sorted(set(A) | set(B)):
+        x, y = A.get(k), B.get(k)
+        if x and y:
+            st = "UNCHANGED" if (x["Line"], x["American Odds"]) == (y["Line"], y["American Odds"]) else \
+                "CHANGED_LINE" if x["Line"] != y["Line"] else "CHANGED_PRICE"
+        else:
+            st = "REMOVED" if x else "NEW"
+        out.append({"Game": k[0], "Market": k[1], "Side": k[2], f"{a} Line": x and x["Line"], f"{a} Odds": x and x["American Odds"],
+                    f"{b} Line": y and y["Line"], f"{b} Odds": y and y["American Odds"], "Status": st})
+    return out
+
+
+# ----------------------------------------------------------------- workbook
+ORDER = ["Snapshot", "Evidence Category", "Tip CT", "Game", "Betline", "Model Name", "Segment", "Total Profit/Loss",
+         "Profit/Loss per Bet", "Model Role", "Signal Class", "Original Tier", "Market", "Side", "Line", "American Odds",
+         "Probability Basis", "P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)",
+         "Probability Edge", "EV (per 1u risked)", "Frozen Scorer EV (cond. non-push)", "Full Kelly", "Adjusted Kelly",
+         "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Historical Sample Size",
+         "Historical Hypothetical P&L (units)", "Historical Hypothetical P&L per Bet (units)",
+         "Historical Hypothetical Bet Count", "Historical Evidence Basis", "Prospective Paper Bets (settled)",
+         "Prospective Paper P&L (units)", "Prospective Paper Basis", "Actual Attributable P&L ($)", "Actual Wager Count",
+         "Actual Attribution Basis", "Production Qualification", "Verification Status", "Native Tier Check",
+         "Same-Opportunity Group", "Edge Metric", "Model Home Margin", "Model Total", "Structural Home Win P",
+         "Event ID", "Price ID", "Contract ID", "Quote As-Of UTC", "Scored UTC", "Model Version",
+         "Probability Framework", "History SHA-256", "Quotes SHA-256", "Reason"]
+HEADER_NOTE = {"Total Profit/Loss": "Total Profit/Loss (hist. hypothetical, units)",
+               "Profit/Loss per Bet": "Profit/Loss per Bet (hist. hypothetical, units)"}
+PCT = {"P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)", "Probability Edge",
+       "EV (per 1u risked)", "Frozen Scorer EV (cond. non-push)", "Full Kelly", "Adjusted Kelly", "Structural Home Win P"}
+
+
+def _sheet(wb, title, rows, cols=None, headers=None):
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.utils import get_column_letter
+    ws = wb.create_sheet(title)
+    cols = cols or (list(rows[0]) if rows else ["(no rows)"])
+    ws.append([(headers or {}).get(c, c) for c in cols])
+    for c in ws[1]:
+        c.font = Font(bold=True, color="FFFFFF"); c.fill = PatternFill("solid", fgColor="1F3864")  # noqa: E702
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+    for r in rows:
+        ws.append([r.get(c) for c in cols])
+    for j, c in enumerate(cols, 1):
+        letter = get_column_letter(j)
+        width = min(60, max(10, len(str((headers or {}).get(c, c))) // 2 + 4,
+                            *(len(str(r.get(c) or "")) + 1 for r in rows[:200])))
+        ws.column_dimensions[letter].width = width
+        if c in PCT:
+            for cell in ws[letter][1:]:
+                if isinstance(cell.value, float):
+                    cell.number_format = "0.00%"
+    ws.freeze_panes = "F2" if "Betline" in cols else "A2"
+    if rows:
+        ws.auto_filter.ref = ws.dimensions
+    return ws
+
+
+def write_workbook(path: Path, rows, lines, changes, pnl_rows, status_rows) -> None:
+    from openpyxl import Workbook
+    wb = Workbook(); wb.remove(wb.active)  # noqa: E702
+    key = lambda r: (r["Evidence Category"], r["Tip CT"], r["Game"], 0 if r["Signal Class"].startswith("Original") else 1,  # noqa: E731
+                     r["Model Role"] != "CHAMPION", r["Market"], r["Side"])
+    pos = sorted((r for r in rows if r["EV (per 1u risked)"] > 0), key=key)
+    _sheet(wb, "Betsheet", pos, ORDER, HEADER_NOTE)
+    _sheet(wb, "All Scored", sorted(rows, key=key), ORDER, HEADER_NOTE)
+    _sheet(wb, "Current Lines", lines)
+    _sheet(wb, "P&L Summary", pnl_rows)
+    _sheet(wb, "Status", status_rows)
+    _sheet(wb, "Line Changes", changes)
+    wb.save(path)
+
+
+def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Path] = None,
+          scoring_db: Optional[Path] = None, accounts_db: Optional[Path] = None, check_r4: bool = True) -> dict:
+    out = Path(out); out.mkdir(parents=True, exist_ok=False)
+    scored_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    v3, cfg = fm.load_v3()
+    segs = fm.v27_segments()
+    paper, paper_detail = (ledger_paper(ledger, scoring_db) if ledger and scoring_db else (None, []))
+    actual = actual_attributable(accounts_db) if accounts_db else None
+    rows, lines, status = [], [], []
+    for run_dir, label, verification, note in runs:
+        snap = score_run(run_dir, v3, cfg, check_r4)
+        (out / label).mkdir()
+        for model in ("R4", "R3"):
+            with open(out / label / f"{model}_forecasts.csv", "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(snap["forecasts"][model][0]), lineterminator="\n")
+                w.writeheader(); w.writerows(snap["forecasts"][model])  # noqa: E702
+        r, l = build_rows(snap, label, verification, note, v3, cfg, segs, paper, actual, scored_utc)
+        rows += r; lines += l
+        h = snap["manifest"]["inputs"]["history"]
+        status += [dict(Item=f"{label}: verification", Value=f"{verification}: {note}"),
+                   dict(Item=f"{label}: capture", Value=f"{snap['capture_path']} sha256 {snap['shas']['capture']}"),
+                   dict(Item=f"{label}: quote as-of UTC", Value=str(snap['manifest']['inputs']['capture_quotes_csv'].get('quote_as_of_utc_max'))),
+                   dict(Item=f"{label}: history", Value=f"through {h['last_date']} (+{h['espn_rows_added']} ESPN finals on frozen base); sha256 {snap['shas']['history']}"),
+                   dict(Item=f"{label}: games scored", Value=str(len(snap['games']))),
+                   dict(Item=f"{label}: R4 reproducibility", Value=snap["r4_check"]),
+                   dict(Item=f"{label}: source run", Value=f"{run_dir} ({snap['manifest']['run_id']}, {snap['manifest']['validation_status']})")]
+    mark_groups(rows)
+    mism = [r for r in rows if r["Native Tier Check"] != "MATCH"]
+    status += [dict(Item="Pipeline", Value=PIPELINE_ID), dict(Item="Scored UTC", Value=scored_utc),
+               dict(Item="Champion", Value=f"{fm.R4_LABEL} (legacy_models/nba_r4; RELEASE_HASHES verified by scorer)"),
+               dict(Item="Challenger", Value=f"{fm.R3_LABEL} (legacy_models/nba_r3; RELEASE_HASHES verified by scorer; never authorized)"),
+               dict(Item="Probability framework", Value=f"{fm.V3_LABEL} (code {fm.V3_CODE_SHA[:16]}, config {fm.V3_CONFIG_SHA[:16]})"),
+               dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism)} match, {len(mism)} mismatch"),
+               dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); production Adjusted Kelly not promoted"),
+               dict(Item="Dunks & Threes", Value=DUNKS_STATUS),
+               dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
+               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    pnl = []
+    for seg, s in segs.items():
+        pnl.append({"Evidence Type": "1. Historical hypothetical (backtest)", "Model": "R4 champion (frozen V27)",
+                    "Segment": seg, "Bets": s["n"], "P&L": round(s["units"], 3), "Unit": "units",
+                    "P&L per Bet": round(s["per_bet"], 4), "ROI": s["roi"], "Basis": s["basis"]})
+    if paper is not None:
+        for (model, basis, seg), a in sorted(paper.items()):
+            pnl.append({"Evidence Type": "2. Prospective paper", "Model": model, "Segment": f"{basis}: {seg}",
+                        "Bets": a["n"], "P&L": round(a["units"], 3), "Unit": "units",
+                        "P&L per Bet": round(a["units"] / a["n"], 4) if a["n"] else None, "ROI": None,
+                        "Basis": f"native ledger unique contracts; {a['wins']} W / {a['pushes']} P; {a['pending']} pending; re-settled on ESPN finals"})
+    if actual is not None:
+        for m, a in sorted(actual["by_market"].items()):
+            pnl.append({"Evidence Type": "3. Actual realized (sportsbook)", "Model": "R4 champion (exact pre-bet match)",
+                        "Segment": f"NBA {m} EXACT_PREBET_PRODUCTION_QUALIFIED", "Bets": a["n"], "P&L": a["pnl"],
+                        "Unit": "USD", "P&L per Bet": round(a["pnl"] / a["n"], 2), "ROI": a["pnl"] / a["stake"] if a["stake"] else None,
+                        "Basis": f"accounts run {actual['run_id']}; NBA placements through {actual['coverage_last_placed_utc']}"})
+    changes = line_changes(lines)
+    path = out / f"NBA_BETSHEET_{runs[0][0].parent.name}_{out.name}.xlsx"
+    write_workbook(path, rows, lines, changes, pnl, status)
+    with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=ORDER, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)  # noqa: E702
+    if paper_detail:
+        with open(out / "ledger_resettlement.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(paper_detail[0]), lineterminator="\n"); w.writeheader(); w.writerows(paper_detail)  # noqa: E702
+    manifest = dict(pipeline=PIPELINE_ID, scored_utc=scored_utc, workbook=path.name, workbook_sha256=_sha(path),
+                    rows=len(rows), positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
+                    tier_mismatches=len(mism), status=status)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return dict(manifest=manifest, rows=rows, lines=lines, changes=changes, pnl=pnl, workbook=path)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--run", action="append", required=True,
+                    help="NBA daily run folder; optional '=VERIFIED|PROVISIONAL[:note]'; first is the primary snapshot")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--ledger"); ap.add_argument("--scoring-db"); ap.add_argument("--accounts-db")  # noqa: E702
+    a = ap.parse_args(argv)
+    runs = []
+    for i, spec in enumerate(a.run):
+        path, _, rest = spec.partition("=")
+        ver, _, note = (rest or "VERIFIED").partition(":")
+        runs.append((Path(path), chr(ord("A") + i), ver, note or "native Bovada capture"))
+    res = build(runs, Path(a.out), Path(a.ledger) if a.ledger else None, Path(a.scoring_db) if a.scoring_db else None,
+                Path(a.accounts_db) if a.accounts_db else None)
+    print(json.dumps({k: v for k, v in res["manifest"].items() if k != "status"}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
