@@ -41,3 +41,22 @@ The November 4 authority addendum (SHA 0cade6dbcdf56aacb16f2cf8c42c420512365d302
 `python -m gambling.models.nhl.gs_v14_replay --package /private/NHL_UNIFIED_AUTHORITY_V14_PACKAGE.zip`
 
 Private source bytes remain outside public GitHub. Prior capture CI run 73 passed. Independent local numerical check used actual package; new replay module and four synthetic tests are committed, current CI pending. No SQLite migration, model promotion, refitting, or modification of V11 betsheet outputs. Next: reproduce original spread quote checkpoint if available; separately research coherent totals lattice, compare against V15 on same chronological held-out slates with actual quote evidence, and review before integration.
+
+## Settlement-consistent empirical challengers (2026-11-28)
+
+Two new research methods preserve the original mean-market-confidence weighting, slate-size buckets and raw count N/(N+50) shrinkage. Integer split projects each historical residual onto the target sum of constituent lines, divides fractional goals symmetrically between adjacent integers, and clips negative projected counts at zero. Parity matched restricts history to the target summed-line parity, then shrinks with eligible raw counts. Neither alters the frozen V14 source or V11 operational compatibility path.
+
+Test: exact 850-date V14 regular ledger; season-forward folds train only on earlier complete seasons (2021 through year-1), predict 728 dates in seasons ending 2022–25. All models evaluated at the archived *sum of constituent lines*, not a fabricated direct Grand Salami quote. No actual price ROI claimed. Four methods x 728 dates = 2,912 records. Brier is sum of three outcome squared errors; log loss uses probability floor 1e-12. Comparison baseline is Poisson with mean equal to summed market total, NOT V15 fitted conditional count. V15 historical exact per-game as-of predictions are missing from this matched ledger; separate two-slate archived V15 comparison below.
+
+| Method | Brier | Log loss | Impossible half-line pushes |
+|---|---:|---:|---:|
+| Original V14 | .547164 | .861237 | 352 |
+| Integer split | .544422 | .825743 | 0 |
+| Parity matched | .546364 | .829310 | 0 |
+| Market-sum Poisson proxy | .544280 | .824207 | 0 |
+
+Integer split versus original paired slate bootstrap Brier difference -.002742, percentile 95% interval [-.004746,-.000903]; versus parity -.001942 [-.006184,.002279]; versus Poisson proxy +.000142 [-.015694,.015855]. 10,000 resamples fixed seed 20261128; descriptive only, assumes dates independent, previously inspected historical data. Split loses to proxy in seasons 2023, 2024 and 2025. No superiority or promotion. Prior direct price audit remains sparse.
+
+Full original history (no refit of V14) archived slate probability comparison: Nov23 GS 44.5, integer split O/U .569286/.430714, parity .560127/.439873, V15 .459416/.540584. Nov28 GS 82.5, split .525710/.474290, parity .520130/.479870, V15 .438693/.561307. All corrected models have legal zero push at half lines. These are retrospective method comparisons, not pregame signals. No approved betting tier, staking, Kelly or change to betsheet scoring.
+
+Reproduction: `python -m gambling.models.nhl.gs_lattice_walkforward --package /private/NHL_UNIFIED_AUTHORITY_V14_PACKAGE.zip --output /private/walkforward.csv`. Independently executed local evaluation with the same integer-distribution code and archived rows. Repository driver and three synthetic invariant tests committed; full driver/CI acceptance pending. Initial V14 CI run 78 failed documentation gate (missing central model-authority change), golden replay passed; corrected central authority documentation without promoting a release.
