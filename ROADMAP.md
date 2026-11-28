@@ -151,3 +151,12 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] M2: read-only import of capture history, ESPN finals and recovered feature inputs, keyed by `game_key`.
 - [ ] M3: dual-run period: frozen outputs remain authoritative.
 - [ ] M4: independent validation and recorded authority decision.
+
+## NHL V11 source bridge (2026-11-28; draft)
+
+- [x] Verify original V11 archive and 161 member hashes; match existing Day-0 scorer pin.
+- [x] Add explicit private archive verifier, eight-model source import and shared-store readback, saved-board runner and public-safe regression tests on a dependent feature branch.
+- [x] Independently replay Nov 23 with equivalent local staging: 126 individual rows exact, two Grand Salami rows, exit 0.
+- [ ] Establish verified private remote artifact locator and import actual shared modeldata DB.
+- [ ] Execute committed bridge tests and clean-clone parity; reconcile release IDs, shared chronology and accounts schema, all-row output contract and cross-assistant execution.
+- [ ] Review/merge only after prerequisites and checks pass; no model promotion or live certification.
