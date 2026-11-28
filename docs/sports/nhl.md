@@ -43,3 +43,17 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## Pasted Bovada V11 compatibility workflow (2026-11-28; draft)
+
+This branch is independent of the modeldata migration. Use the exact private `NHL_BETSHEET_AUTHORITY_V11.zip` (SHA-256 pinned by run_paste.py), existing explicit NHL research and actual account state inputs, archived or current saved board and matching full-slate schedule evidence. This is offline research, not live certification. The actual account input stays separate and private. No registry release is added or promoted.
+
+```bash
+python -m gambling.betsheets.nhl.run_paste --date 2026-11-28 --archive /private/NHL_BETSHEET_AUTHORITY_V11.zip --paste /private/bovada.txt --schedule /private/schedule.json --nhl-db /private/nhl.sqlite --accounts-db /private/actual.sqlite --external-spec /private/puckcast.json --output /private/nov28-replay
+```
+
+Schedule JSON: date_ct, full_slate_attested=true, source, games array of away/home canonical team abbreviations, timezone-aware start_utc and state PRE at the archived quote snapshot. Attestation is supplied by caller, not independently verified by parser. Pasted game times interpreted as CT, earlier of sportsbook/schedule start used within explicit 0–15 minute tolerance. Missing or malformed paired main markets or incomplete slate block this specific strict adapter; do not silently extrapolate Grand Salami. Quote timestamp unknown; saved inputs never become authenticated live prices. EVEN maps to +100. Both sides of GS ML/spread/total supported when the matching official-time heading is supplied.
+
+The runner checks the archive and all 161 manifest entries, calls the unchanged V11 scorer in private temporary staging, validates 3 individual model rows per offered side and one per supplied GS side with exact line/odds matching, rejects duplicate rows/nonzero authorization, and renders inline P&L and baseline EV with full diagnostics. Workbook validates ZIP integrity, row counts and error cells. V11 private dependencies (including artifact_tool for Excel) are needed; --csv-only skips Excel. Actual ledger snapshots and outputs must stay private.
+
+Local acceptance used the exact Nov 28 pasted board and archived schedule reconstructed from prior scored rows (not fresh official retrieval). The original V11 scorer produced 240/240 model records, 43 positive research rows, six GS records and 26 PuckCast contracts. Against saved Nov 28 CSV, all quoted odds, normalized numeric lines, win/push probabilities, EV, Full Kelly, tiers, actual/paper segment P&L and baseline EV matched exactly. Inline renderer produced 18 worksheets; first three had 43, 240 and 6 data rows respectively, ZIP CRC and error-cell scan passed. Independent parser, frozen runner and renderer were executed locally; the newly committed end-to-end wrapper and public-safe regression tests await GitHub CI/clean-checkout acceptance. No changes to frozen models, tiers, accounting, or live authorization.
