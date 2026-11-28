@@ -12,6 +12,7 @@ import io
 import json
 import sqlite3
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -114,8 +115,11 @@ def main():
     imp.add_argument("--actor", required=True)
     subs.add_parser("verify")
     run = subs.add_parser("run")
-    for name in ("date", "board", "source", "nhl-db", "accounts-db", "output"):
+    for name in ("date", "board", "source", "accounts-db", "output"):
         run.add_argument("--" + name, required=True)
+    state = run.add_mutually_exclusive_group(required=True)
+    state.add_argument("--nhl-db", help="Explicit compatibility DB for isolated replay")
+    state.add_argument("--state-sha256", help="Pinned research checkpoint from modeldata")
     run.add_argument("--kind", choices=("normalized", "native", "legacy"), default="normalized")
     run.add_argument("--gs-spec")
     run.add_argument("--external-spec", action="append", default=[])
@@ -132,16 +136,32 @@ def main():
         finally:
             store.con.close()
         return 0
-    with sqlite3.connect(args.modeldata_db.resolve().as_uri() + "?mode=ro", uri=True) as con:
+    from contextlib import closing
+    with closing(sqlite3.connect(args.modeldata_db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
         assets = resolve(Store(con), p)
-    con.close()
     if args.command == "verify":
         print(json.dumps({"verified_runtime_members": len(assets), "archive_required": False,
                           "model_promotion": False}, indent=2))
         return 0
-    return bridge.run_daily(stage_members(assets, p), date=args.date, board=args.board,
-        source=args.source, nhl_db=args.nhl_db, accounts_db=args.accounts_db, output=args.output,
-        kind=args.kind, gs_spec=args.gs_spec, external_specs=args.external_spec, csv_only=args.csv_only)
+    def run_state(nhl_db):
+        return bridge.run_daily(stage_members(assets, p), date=args.date, board=args.board,
+            source=args.source, nhl_db=nhl_db, accounts_db=args.accounts_db, output=args.output,
+            kind=args.kind, gs_spec=args.gs_spec, external_specs=args.external_spec, csv_only=args.csv_only)
+    if args.nhl_db:
+        return run_state(args.nhl_db)
+    from . import v11_state
+    with tempfile.TemporaryDirectory(prefix="nhl-derived-state-") as d:
+        with closing(sqlite3.connect(args.modeldata_db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
+            state_path = v11_state.materialize(Store(con), args.state_sha256, Path(d) / "nhl.sqlite")
+        status = run_state(state_path)
+        # Receipt lives outside the frozen V11 outputs; never edit their hashes.
+        output = Path(args.output)
+        if output.is_dir():
+            (output / "modeldata_state_pin.json").write_text(json.dumps({
+                "state_sha256": args.state_sha256, "derived_state": True,
+                "archive_required": False, "exit_code": status,
+                "model_promotion": False}, indent=2))
+        return status
 
 
 if __name__ == "__main__":
