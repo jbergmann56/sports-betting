@@ -161,3 +161,12 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Integrated wrapper CSV acceptance: 198 native + 2 recovered + 40 blocked = 240 conserved; 35 positive research records.
 - [ ] Confirm updated CI, validate V15 and Week 8 partial-market dependencies, native live quote capture and Excel end-to-end acceptance.
 - SQLite integration remains deferred.
+
+### NHL standalone Excel delivery isolation
+
+- [x] CI runs 54 and 57 passed for challenger partial-market and public-feed intake changes.
+- [x] Separate scoring receipt, pinned delivery manifest, bounded renderer retry and atomic publication; initial CI run 61 passed.
+- [x] Verify 23 actual archived delivery inputs and all 240 derived rows; forced timeout preserved scoring acceptance.
+- [x] Correct recovered-row audit count and cross-check normalized board digest; add regression.
+- [ ] Verify current CI and real one-command Excel success in target runtime (notebook renderer still failed); live Bovada HTTP verification, automated Grand Salami, original GS/adjusted Kelly remain outstanding.
+- SQLite integration deferred.
