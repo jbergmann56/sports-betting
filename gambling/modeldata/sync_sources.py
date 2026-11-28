@@ -129,6 +129,9 @@ def apply(store, payloads, actor):
                                    (item["dataset"],item["label"]))
             if prior and prior[1] != item["sha256"]:
                 raise ValueError("dataset version conflict")
+            prior_source = store.fetchone("SELECT sensitivity FROM md_source_files WHERE sha256=?", (item["sha256"],))
+            if prior_source and prior_source[0] != item["sensitivity"]:
+                raise ValueError("source sensitivity conflict")
             digest = store.register_source(data,item["member"],item["sensitivity"],
                        f'{item["archive"]} sha256={item["archive_sha256"]}; member={item["member"]}',actor)
             if digest != item["sha256"] or store.read_source(digest) != data:
@@ -179,8 +182,12 @@ def main():
             report["conflicts"].append({"reason":str(e)})
         finally:
             store.con.close()
+    observed = report.get("after", before)
+    report["all_plan_versions_verified"] = all(r["status"].startswith("VERIFIED_") for r in observed)
     print(json.dumps(report,indent=2))
-    return 1 if report["conflicts"] or report["missing_dependencies"] else 0
+    if report["conflicts"] or report["missing_dependencies"]:
+        return 1
+    return 0 if report["all_plan_versions_verified"] else 2
 
 
 if __name__ == "__main__":
