@@ -78,7 +78,7 @@ def verify_workbook(path, counts):
                 if any(c.attrib.get('t')=='e' for c in ET.fromstring(z.read(f)).iter('{'+NS['m']+'}c')): raise ValueError('workbook error cell')
     return len(names)
 
-def main(argv=None):
+def main(argv=None, *, capture_context=None):
     p=argparse.ArgumentParser(description=__doc__)
     for k in ['archive','paste','schedule','nhl-db','accounts-db','output']:p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--date',required=True);p.add_argument('--tolerance',type=int,default=15)
@@ -97,13 +97,30 @@ def main(argv=None):
         board,spec,blocked,coverage=partial_board.parse(raw,a.date,json.loads(sch),a.tolerance)
     else:
         board,spec=pb.parse(raw,a.date,json.loads(sch),a.tolerance)
+    source=pb.SOURCE
+    quote_status='USER_PASTED_UNAUTHENTICATED'
+    if capture_context is not None:
+        if capture_context['raw_sha256']!=pb.sha(raw) or capture_context['schedule_sha256']!=pb.sha(sch):
+            raise ValueError('capture-derived intake checksum mismatch')
+        source=capture_context['source']
+        quote_status='SAVED_PUBLIC_FEED_RESEARCH'
+        events={e['game']:e for e in capture_context['accepted']}
+        for g in board:
+            e=events[g['away']+' @ '+g['home']]
+            g.update(source=source,event_id=e['event_id'],event_last_modified_utc=e['event_last_modified_utc'],
+                     book_time_basis='CAPTURED_FEED_UTC',quote_last_modified_utc=None)
+        for r in blocked:
+            r['quote_source']=source
+            if r['american_odds'] is not None:r['quote_status']=quote_status
     out.mkdir(parents=True); intake=out/'paste_intake';intake.mkdir()
-    receipt={'date':a.date,'raw_sha256':pb.sha(raw),'schedule_sha256':pb.sha(sch),'quote_status':'USER_PASTED_UNAUTHENTICATED','schedule_source':json.loads(sch)['source'],'live_certified':False,'model_promotion':False,'status':'STARTED'}
+    receipt={'date':a.date,'raw_sha256':pb.sha(raw),'schedule_sha256':pb.sha(sch),'quote_status':quote_status,'schedule_source':json.loads(sch)['source'],'live_certified':False,'model_promotion':False,'status':'STARTED'}
     def save(): (out/'paste_run_receipt.json').write_text(json.dumps(receipt,indent=2))
     try:
         (intake/'raw.txt').write_bytes(raw);(intake/'schedule.json').write_bytes(sch)
         (intake/'board.json').write_text(json.dumps(board,indent=2))
         receipt['board_sha256']=pb.sha((intake/'board.json').read_bytes())
+        if capture_context is not None:
+            path=intake/'capture_evidence.json';path.write_text(json.dumps(capture_context,indent=2));receipt['capture_evidence_sha256']=pb.sha(path.read_bytes())
         if a.allow_partial:
             (intake/'coverage.json').write_text(json.dumps(coverage,indent=2))
             receipt['coverage_sha256']=pb.sha((intake/'coverage.json').read_bytes())
@@ -113,7 +130,7 @@ def main(argv=None):
             (intake/'gs.json').write_text(json.dumps(spec,indent=2));receipt['gs_sha256']=pb.sha((intake/'gs.json').read_bytes())
         with tempfile.TemporaryDirectory(prefix='nhl-v11-pasted-') as d:
             receipt['verified_archive_members']=stage(a.archive,d)
-            cmd=[sys.executable,str(Path(d)/'run_daily.py'),'--date',a.date,'--board',str(intake/'board.json'),'--source',pb.SOURCE,'--db',str(a.nhl_db.resolve()),'--actual-db',str(a.accounts_db.resolve()),'--output',str(out/'native'),'--csv-only']
+            cmd=[sys.executable,str(Path(d)/'run_daily.py'),'--date',a.date,'--board',str(intake/'board.json'),'--source',source,'--db',str(a.nhl_db.resolve()),'--actual-db',str(a.accounts_db.resolve()),'--output',str(out/'native'),'--csv-only']
             if spec:cmd+=['--gs-spec',str(intake/'gs.json')]
             for path in a.external_spec:cmd+=['--external-spec',str(path.resolve())]
             env={k:v for k,v in os.environ.items() if not k.startswith('NHL_')}
