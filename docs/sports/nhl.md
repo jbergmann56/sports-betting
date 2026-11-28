@@ -43,3 +43,11 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## V11 integration candidate (2026-11-28)
+
+See [NHL V11 source pin and private-artifact bridge](../model-data/nhl-v11-authority.md). Source hashes and archived acceptance are preserved; a draft bridge registers and resolves eight model members via the existing modeldata store and delegates saved-board execution to the unchanged private package. It does not promote releases or replace the existing Day-0 adapter. Live, shared chronology, accounts-schema and common betsheet integration remain pending.
+
+Store-only runtime: 33 pinned source assets can now be imported once and resolved from modeldata without the original ZIP for subsequent scoring. See [NHL V11 source pin and private-artifact bridge](../model-data/nhl-v11-authority.md). Two archived slates reproduced exactly in isolated local tests; the actual shared DB import, full-migrator CI, shared chronology and account adapters remain unverified.
+
+Research chronology/paper checkpoint support (draft): V11 can materialize a pinned state digest from modeldata, in addition to its 33 frozen runtime assets, and reproduce the saved-board scorer. The test import reconciled 414 games through Nov 27 and 179 archived paper signals through Nov 25; Nov 25 UTC start times were reconstructed from intact archived Central tipoff times. No new model release, live certification or wagering authority is implied.
