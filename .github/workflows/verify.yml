@@ -1,7 +1,7 @@
 name: Verify repository contracts
 on:
   pull_request:
-    branches: [main, feature/core-model-data-sqlite]
+    branches: [main, feature/core-model-data-sqlite, feature/nhl-v11-authority]
   push:
     branches: [main]
 

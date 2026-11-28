@@ -59,3 +59,7 @@ Dependency direction: adapters → `ScoreRow`; `scoring` reads `ScoreRow` + `Quo
 The NHL saved-board adapter can reconstruct a minimal frozen runtime using the existing md_source_files store after one verified private archive import. See [NHL V11 authority](model-data/nhl-v11-authority.md). Working chronology and accounts require explicit compatible V11 state until reviewed shared-schema adapters are completed. No new authority registry or SQLite migration is introduced.
 
 The NHL research state can also be represented by explicit parent-linked immutable checkpoints in md_source_files. Derived V11-compatible state is disposable; no extra model registry or runtime state authority is introduced. Account DB remains separate. This compatibility checkpoint is not a substitute for the eventual normalized cross-sport results and forecast contracts.
+
+### All-sport source synchronization (draft)
+
+The existing modeldata database is the sole research-data store. Explicit source plans add verified staged dataset versions and report coverage; no alternate MySQL database, model promotion or implicit account import. See [sync inventory and gates](model-data/dataset-sync-inventory-2026-11-28.md).
