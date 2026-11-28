@@ -43,3 +43,7 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## V11 integration candidate (2026-11-28)
+
+See [NHL V11 source pin and private-artifact bridge](../model-data/nhl-v11-authority.md). Source hashes and archived acceptance are preserved; a draft bridge registers and resolves eight model members via the existing modeldata store and delegates saved-board execution to the unchanged private package. It does not promote releases or replace the existing Day-0 adapter. Live, shared chronology, accounts-schema and common betsheet integration remain pending.
