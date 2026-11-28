@@ -138,7 +138,8 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 
 - [x] Register external recovery candidate and transfer to shared migration folder; see `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`.
 - [x] Stage provisional Excel/Markdown ledger exporter and synthetic regression tests on draft NFL checkpoint branch.
-- [ ] Run repository tests and second-slate replay from extracted candidate with verified hashes.
+- [x] Run second-slate replay from R2 candidate with verified hashes; numeric event-ID ingestion fixed, Week 12 ledger unchanged.
+- [ ] Run repository-wide tests and independent historical score parity (distinct from execution coverage).
 - [ ] Integrate into shared modeldata and scoring interfaces with real quote provenance and current features.
 - [ ] Resolve calibration coverage, benchmark and sizing inputs; certify release before naming NFL_BETSHEET_AUTHORITY_V1.zip.
 
