@@ -38,3 +38,5 @@ Track missing artifacts, exceptions, and any observed discrepancy under the corr
 ### NHL V11 candidate source pin (2026-11-28)
 
 See [V11 source identity and integration status](model-data/nhl-v11-authority.md). The archive is pinned evidence, not a newly promoted release. Registering source bytes does not add or alter model release/status records.
+
+The V11 runtime source pins identify 33 exact assets for private modeldata registration. The derived runtime reconstructs only needed source archive members; it is not a new model release, and import does not change the registry or authorization.
