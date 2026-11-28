@@ -27,6 +27,7 @@ from typing import Callable, Optional
 
 from gambling.core.quotes import complete_board, from_capture_csv
 from gambling.models.nba import r4_legacy as r4
+from gambling.models.nba import r3_legacy as r3
 from gambling.results.espn import nba_history_rows, write_nba_history
 from gambling.pipeline.common import CENTRAL, VALIDATION_STATUS, PipelineError, finish, git_commit, new_run_dir, sha
 from gambling.pipeline.common import latest_capture as _latest_capture
@@ -52,7 +53,8 @@ def slate_quotes(quotes_csv: Path, slate: str) -> list:
 def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Optional[Path],
                   base_history: Path = BASE_HISTORY, allow_new_names: bool = False,
                   scorer: Optional[Callable[[Path, Path], list[dict]]] = None,
-                  authority: Optional[Authority] = None, now: Optional[datetime] = None) -> dict:
+                  authority: Optional[Authority] = None, now: Optional[datetime] = None,
+                  r3_release_dir: Optional[Path] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest. ``scorer`` is for tests (default: frozen)."""
     started = now or datetime.now(timezone.utc)
     Date.fromisoformat(slate)
@@ -100,6 +102,20 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
             w.writeheader()
             w.writerows(forecasts)
     scores = r4.adapt(forecasts, quotes)
+    r3_evidence = {"status": "BLOCKED", "reason": "R3 release directory not configured"}
+    if r3_release_dir is not None:
+        release = r3.verify_release(r3_release_dir)
+        r3_forecasts = r3.run_frozen_scorer(inputs / f"{slate}_nba_quotes.json", history, release)
+        if not r3_forecasts:
+            raise PipelineError("configured R3 scorer returned no forecasts")
+        r3_output = run_dir / "forecasts_r3.csv"
+        with r3_output.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(r3_forecasts[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(r3_forecasts)
+        scores = r3.combine(forecasts, r3_forecasts, quotes)
+        r3_evidence = {"status": "SCORED_UNCERTIFIED", "release_manifest_sha256": r3.PINNED_MANIFEST,
+                       "forecasts_sha256": _sha(r3_output)}
 
     # 4) sheet
     if authority is None and scoring_db:
@@ -111,6 +127,7 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         "run_id": run_id, "started_utc": started.isoformat(), "code_commit": git_commit(),
         "releases": {"champion": r4.CHAMPION, "challenger": r4.CHALLENGER, "scorer_label": r4.SCORER_LABEL,
                      "scorer_verifies": "legacy_models/nba_r4/RELEASE_HASHES.json"},
+        "r3_evidence": r3_evidence,
         "authority_source": str(scoring_db) if authority is not None and scoring_db else
         ("injected" if authority is not None else "NONE (no registry: sheet statuses cannot be production)"),
         "inputs": {
