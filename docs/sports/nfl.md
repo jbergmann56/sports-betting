@@ -28,3 +28,7 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## November 28 recovery candidate (draft)
+
+See [checkpoint handoff](../handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md). The external recovery candidate contains a parameterized replay and staged inputs; the branch includes a provisional ledger exporter, not a certified live model adapter. Independent tests and live input provenance remain outstanding. Proxy EV is research only, and is not release-authorized EV. No frozen release or registry flags changed.
