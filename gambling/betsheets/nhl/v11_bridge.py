@@ -87,6 +87,18 @@ def register_models(store, members: dict[str, bytes], actor: str) -> dict:
     return result
 
 
+def resolve_models(store, members: dict[str, bytes]) -> dict[str, bytes]:
+    """Read registered model members from the shared store; fail closed on missing bytes."""
+    resolved = dict(members)
+    for name in MODEL_FILES:
+        digest = sha(members[name])
+        data = store.read_source(digest)
+        if sha(data) != digest or data != members[name]:
+            raise ValueError(f"shared modeldata mismatch: {name}")
+        resolved[name] = data
+    return resolved
+
+
 def run_daily(members, *, date, board, source, nhl_db, accounts_db, output,
               kind="normalized", gs_spec=None, external_specs=(), csv_only=False):
     """Local saved-board research runner. Explicit state and account paths required.
@@ -149,6 +161,9 @@ def main():
     run.add_argument("--gs-spec")
     run.add_argument("--external-spec", action="append", default=[])
     run.add_argument("--csv-only", action="store_true")
+    mode = run.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--modeldata-db", type=Path)
+    mode.add_argument("--archive-only", action="store_true", help="Explicit isolated offline replay")
     a = p.parse_args()
     members = verified_members(a.archive)
     if a.command == "verify":
@@ -159,12 +174,21 @@ def main():
         if not a.modeldata_db.is_file():
             raise FileNotFoundError("existing migrated modeldata DB required")
         from gambling.modeldata import open_store
-        store = open_store(a.modeldata_db)
+        store = open_store(a.modeldata_db, migrate=False)
         try:
             print(json.dumps(register_models(store, members, a.actor), indent=2))
         finally:
             store.con.close()
         return 0
+    if a.modeldata_db:
+        if not a.modeldata_db.is_file():
+            raise FileNotFoundError("existing migrated modeldata DB required")
+        from gambling.modeldata import open_store
+        store = open_store(a.modeldata_db, migrate=False)
+        try:
+            members = resolve_models(store, members)
+        finally:
+            store.con.close()
     return run_daily(members, date=a.date, board=a.board, source=a.source, nhl_db=a.nhl_db,
                      accounts_db=a.accounts_db, output=a.output, kind=a.kind, gs_spec=a.gs_spec,
                      external_specs=a.external_spec, csv_only=a.csv_only)
