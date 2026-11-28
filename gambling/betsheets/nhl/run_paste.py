@@ -72,7 +72,8 @@ def verify_workbook(path, counts):
         if names[:3]!=['Inline Betsheet','Inline All Scored','Grand Salami']: raise ValueError('workbook sheet order mismatch')
         for i,n in enumerate([counts['positive_rows'],counts['all_rows'],counts['gs_rows'] or 1],1):
             rows=ET.fromstring(z.read(f'xl/worksheets/sheet{i}.xml')).findall('m:sheetData/m:row',NS)
-            if len(rows)-1!=n: raise ValueError('workbook row count mismatch')
+            populated=[r for r in rows if any(c.find('m:v',NS) is not None or c.find('m:is',NS) is not None for c in r.findall('m:c',NS))]
+            if len(populated)-1!=n: raise ValueError('workbook row count mismatch')
         for f in z.namelist():
             if f.startswith('xl/worksheets/sheet') and f.endswith('.xml'):
                 if any(c.attrib.get('t')=='e' for c in ET.fromstring(z.read(f)).iter('{'+NS['m']+'}c')): raise ValueError('workbook error cell')
@@ -83,9 +84,11 @@ def main(argv=None, *, capture_context=None):
     for k in ['archive','paste','schedule','nhl-db','accounts-db','output']:p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--date',required=True);p.add_argument('--tolerance',type=int,default=15)
     p.add_argument('--external-spec',type=Path,action='append',default=[])
-    p.add_argument('--csv-only',action='store_true')
+    p.add_argument('--csv-only',action='store_true',help='Verify scores and prepare retryable delivery manifest without rendering')
+    p.add_argument('--excel-timeout',type=int,default=180)
     p.add_argument('--allow-partial',action='store_true',help='Score complete games and validated independent market pairs; retain blocked slots; no partial Grand Salami')
     a=p.parse_args(argv)
+    if not 1<=a.excel_timeout<=1800:p.error('Excel timeout must be 1–1800 seconds')
     out=a.output.resolve()
     if out.exists(): raise FileExistsError(out)
     if a.nhl_db.resolve()==a.accounts_db.resolve(): raise ValueError('state and accounts input paths must be distinct')
@@ -182,13 +185,19 @@ def main(argv=None, *, capture_context=None):
             receipt['all_rows_with_blocked_sha256']=pb.sha((out/'all_rows_with_blocked.csv').read_bytes())
             receipt['all_rows']=counts['all_rows']=len(combined)
             receipt['gs_rows']=counts['gs_rows']=sum(r['market'].startswith('GS ') for r in combined)
-        if not a.csv_only:
-            workbook=out/'betsheet.xlsx'
-            ie.build(scored,native/'intake/board.json',receipt,daily,workbook,blocked_rows=blocked)
-            receipt['worksheets']=verify_workbook(workbook,counts);receipt['workbook_sha256']=pb.sha(workbook.read_bytes())
-        receipt['status']='COMPLETE_PARTIAL_OFFLINE_RESEARCH' if blocked else 'COMPLETE_OFFLINE_RESEARCH';save();return 0
+        receipt['status']='COMPLETE_PARTIAL_OFFLINE_RESEARCH' if blocked else 'COMPLETE_OFFLINE_RESEARCH'
+        save()
     except BaseException as exc:
-        # Failed outputs are not advertised as complete.
+        # Only scoring or its verification can invalidate scoring acceptance.
         receipt.update(status='FAILED',error=str(exc));save();raise
+    from . import delivery
+    try:
+        delivery.create_manifest(out,receipt,daily)
+    except Exception as exc:
+        delivery.write_new(out/'delivery_preparation_failure.json',
+                           {'status':'DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
+        return delivery.DELIVERY_FAILED
+    if a.csv_only:return 0
+    return delivery.deliver(out,a.excel_timeout)
 
 if __name__=='__main__':sys.exit(main())
