@@ -153,3 +153,10 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] M2: read-only import of capture history, ESPN finals and recovered feature inputs, keyed by `game_key`.
 - [ ] M3: dual-run period: frozen outputs remain authoritative.
 - [ ] M4: independent validation and recorded authority decision.
+
+## NCAABB November 28 research betsheet replay
+
+- [x] Recover V5 freeze parameters and execute historical research scorer (private transfer archive; production adapter remains pending).
+- [x] Reproduce features, V4/V5 forecasts, T-Rank ML and all-contract workbook from clean directory; 680 EV checks, 24,155 worksheet cells matched, zero authorized rows.
+- [x] Commit replay orchestrator, historical tier enrichment, XML validator and replay report under `scripts/research/ncaabb/` and `docs/research/implementations/`.
+- [ ] Run repository CI and independent replay on developer machine with the verified private handoff archive and pinned dependencies. Research fixture only; not generalized daily scoring. Quote times, exact actual segment P&L and V5 Adjusted Kelly remain unavailable. Database integration is a separate plan. No promotion.
