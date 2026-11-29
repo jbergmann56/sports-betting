@@ -103,6 +103,42 @@ class RuntimeScoring(unittest.TestCase):
             self.assertEqual(res["manifest"]["production_qualified"], 3)
             self.assertEqual(res["manifest"]["tier_mismatches"], 0)
 
+    def test_supplied_dunks_evidence_reaches_csv_and_workbook(self):
+        import hashlib
+        from openpyxl import load_workbook
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            q = root / "quotes.json"
+            q.write_text(json.dumps([dict(zip(rt.FIELDS, GAME), event_id="test-event",
+                                          start_utc="2026-11-28T22:00:00Z")]), encoding="utf-8")
+            p = root / "dunks.json"
+            p.write_text(json.dumps([dict(event_id="test-event", market="Spread", side="Away",
+                line=-4, captured_utc="2026-11-28T17:00:00Z", tip_utc="2026-11-28T22:00:00Z",
+                p_win=.55, p_push=.05, p_loss=.40, source_ref="synthetic-test",
+                probability_method="synthetic-test")]), encoding="utf-8")
+            out = root / "run"
+            res = rt.score(q, out, HISTORY, as_of_utc="2026-11-28T17:17:00Z", dunks_probabilities=p)
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            self.assertEqual(res["manifest"]["dunks_probabilities_sha256"], digest)
+            self.assertEqual((out / "inputs" / "dunks_probabilities.json").read_bytes(), p.read_bytes())
+            rows = read(out / "all_scored.csv")
+            matched = [r for r in rows if r["Dunks & Threes EV"]]
+            self.assertGreater(len(matched), 0)
+            self.assertEqual(res["manifest"]["dunks_matched_rows"], len(matched))
+            for r in matched:
+                self.assertEqual((r["Event ID"], r["Market"], r["Side"], float(r["Line"])),
+                                 ("test-event", "Spread", "Away", -4))
+                self.assertAlmostEqual(float(r["Dunks & Threes EV"]), .55*100/105-.40)
+                self.assertIn("SUPPLIED_UNCERTIFIED", r["Dunks & Threes Status"])
+            wb = load_workbook(res["workbook"], read_only=True)
+            try:
+                sheet = wb["All Scored"]
+                data = list(sheet.values)
+                col = data[0].index("Dunks & Threes EV")
+                self.assertEqual(sum(r[col] is not None for r in data[1:]), len(matched))
+            finally:
+                wb.close()
+
     def test_manual_json_reproduces_the_handoff_figures(self):
         from tests.test_nba_fullmarket import CHATGPT_REPORTED
         with tempfile.TemporaryDirectory() as d:
