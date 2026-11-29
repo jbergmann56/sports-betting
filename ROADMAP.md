@@ -116,3 +116,10 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+## Authoritative project rules (2026-11-29)
+
+- Reaffirmed the existing AGENTS.md rules as mandatory settings in `docs/engineering-policy.md`, with explicit authority links in both assistant entry points.
+- Made provenance, pregame scope, parlay validation, immutable evidence, testing, and research/development workflow requirements explicit in the canonical contract.
+- Added regression coverage for authority links and required workflow documents. No model outputs, tiers, EV/Kelly, frozen evidence, account records, or real P&L changed.
+- Local verification: `python --version` failed because the WindowsApps executable is inaccessible. Local tests, audit, and replay remain unverified; GitHub CI and review are required before merge. See PR for actual whitespace-check and CI results.
