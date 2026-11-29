@@ -236,3 +236,9 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Fresh frozen November 29 native replay (427 historical games, 40 scored records, 8 positives, 12 PuckCast comparisons); all reference native fields match within numeric tolerance.
 - [x] Patch strict and partial intake to accept omitted Grand Salami spread with complete ML/totals; add four regression tests.
 - [ ] Confirm new CI; execute one-command wrapper including display JSON and Excel against replay reference; continue automated feed acceptance.
+
+### NHL Plan B strict one-command acceptance
+
+- [x] CI run 143 passed; eight exact executable Git blobs verified.
+- [x] November 29 strict one-command replay returned 0 in 23.04s; 40 scored rows, 8 positives, 4 GS contracts, display JSON, 18-sheet Excel with 1,925 primary-view cells verified. Reference parity except expected provenance labels. Input DB hashes unchanged.
+- [ ] Certify partial-run display delivery, automated PuckCast/Bovada/GS capture, independent schedule provenance, persistent data integration and cross-assistant acceptance. No calibration in Plan B.
