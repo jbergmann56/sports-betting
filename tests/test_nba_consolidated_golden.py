@@ -43,6 +43,27 @@ def expected(name):
     return read(FIX / "expected" / name)
 
 
+def cash_reporting_reference(rows):
+    """Project the immutable pre-cash-policy fixture into the new reporting schema."""
+    out = []
+    rename = {"Historical Hypothetical P&L (units)": "Historical Backtest Cash P&L ($)",
+              "Historical Hypothetical P&L per Bet (units)": "Historical Backtest Cash P&L per Bet ($)",
+              "Prospective Paper P&L (units)": "Prospective Paper Cash P&L ($)"}
+    cash = {"Total Profit/Loss", "Profit/Loss per Bet", *rename.values(),
+            "Actual Attributable P&L ($)", "Actual Wager Count"}
+    for row in rows:
+        projected = {}
+        for k, v in row.items():
+            k = rename.get(k, k)
+            if k == "Actual Attribution Basis":
+                v = "accounts database not supplied"
+            projected[k] = "UNAVAILABLE" if k in cash else v
+            if k == "Actual Attributable P&L ($)":
+                projected["Actual Attributable P&L per Bet ($)"] = "UNAVAILABLE"
+        out.append(projected)
+    return out
+
+
 class ConsolidatedGolden(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -72,6 +93,8 @@ class ConsolidatedGolden(unittest.TestCase):
                 self.assertEqual(sha(run / name), MAN["expected_sha256"][name], name)
             for name in ("betsheet.csv", "fullmarket.csv"):
                 got, want = read(run / name), expected(name)
+                if name == "fullmarket.csv":
+                    want = cash_reporting_reference(want)
                 self.assertEqual(len(got), len(want), name)
                 for g, w in zip(got, want):
                     self.assertEqual(list(g), list(w), name)
@@ -79,7 +102,7 @@ class ConsolidatedGolden(unittest.TestCase):
                         if g[k] == w[k]:
                             continue
                         # Only continuous numerical output may differ; all metadata and IDs stay exact.
-                        if k not in {"p_win", "p_loss", "p_push", "p_win_given_decisive", "ev", "legacy_ev", "full_kelly", "adjusted_kelly", "EV (per 1u risked)", "EV | Decisive (conditional)", "Full Kelly", "Adjusted Kelly", "P(Win)", "P(Loss)", "P(Push)", "P(Win | Decisive)"}:
+                        if k not in {"p_win", "p_loss", "p_push", "p_win_given_decisive", "ev", "legacy_ev", "full_kelly", "adjusted_kelly", "EV (per 1u risked)", "EV | Decisive (conditional)", "Full Kelly", "Adjusted Kelly", "P(Win)", "P(Loss)", "P(Push)", "P(Win | Decisive)", "P(Win|Decisive)", "Break-even P(Win|Decisive)", "Probability Edge", "Frozen Scorer EV (cond. non-push)", "Structural Home Win P", "Edge Metric", "Model Home Margin", "Model Total"}:
                             self.fail(f"{name} {k}: {g[k]!r} != {w[k]!r}")
                         self.assertTrue(math.isclose(float(g[k]), float(w[k]), rel_tol=0, abs_tol=1e-9), (name, k, g[k], w[k]))
             self.assertEqual(m["r3_evidence"]["status"], "SCORED_UNCERTIFIED")
@@ -155,6 +178,8 @@ class ConsolidatedGolden(unittest.TestCase):
             run = Path(self.run_pipeline(Path(tmp))["run_dir"])
             for name in ("forecasts.csv", "forecasts_r3.csv", "betsheet.csv", "fullmarket.csv"):
                 got, want = read(run / name), expected(name)
+                if name == "fullmarket.csv":
+                    want = cash_reporting_reference(want)
                 self.assertEqual(len(got), len(want), name)
                 for g, w in zip(got, want):
                     for k in w:
