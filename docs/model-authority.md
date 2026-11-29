@@ -25,3 +25,9 @@ python -m unittest discover -s tests -v
 ```
 
 Track missing artifacts, exceptions, and any observed discrepancy under the corresponding sport document. A command in this document is a required verification step, not evidence that it has already passed.
+
+## NBA research record (November 29, 2026)
+
+[The NBA index and Plan B](research/nba/README.md) connect research and implementation
+evidence without changing release status. Existing modeldata remains the shared input
+store. Cataloging does not import data or promote models.

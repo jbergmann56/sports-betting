@@ -10,3 +10,8 @@ This area is the durable interface between ChatGPT model evaluation and Claude C
 Only small human-readable specifications and safe test fixtures should be committed. Do not store actual betting-account exports, credentials, personal finance details, raw unrestricted data or unverified reports in Git.
 
 A discussion is never evidence that a model was promoted. The model registry and historical status history establish past scoring/authorization, and approved implementations record new release IDs.
+
+## Sport research plans
+
+- [NBA authority index and Plan B](nba/README.md): external calibration, internal
+  comparison, features/early-season models and portfolio research.

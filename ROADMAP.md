@@ -116,3 +116,12 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+## NBA Plan B (November 29, 2026)
+
+- Recorded the [39-task research plan](docs/research/nba/PLAN_B.md) independently of Plan A.
+- Connected 526 NBA-named source artifacts and pinned R3/R4/V3, runtime and modeldata
+  work through [the NBA index](docs/research/nba/README.md).
+- Recorded 8,909-game/28-feature replay evidence; full original-V27/live certification is partial.
+- Full source reconciliation/import into existing modeldata remains pending. No promotion
+  or account import is implied by this documentation.
