@@ -12,6 +12,8 @@ from gambling.models.base import (
 from .r13_contract_audit import audit, contract_key, number, aware, FULL_GAME
 from datetime import datetime
 
+CHAMPION_LABEL = "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028"
+
 RELEASES = {
     "FROZEN-CONTINUOUS-v1-20261023": ("NCAAFB_SPREAD_CONTINUOUS_V1_20261023", "CHALLENGER", "Spread"),
     "EXISTING-W8PLUS-ML-UNCHANGED": ("NCAAFB_ML_W8PLUS_RULE", "SHARED_COMPONENT", "Moneyline"),
@@ -20,15 +22,15 @@ RELEASES = {
         "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119", "SHADOW", "Spread"),
 }
 
-def convert(rows, identities, *, champion_label):
+def convert(rows, identities, *, champion_label=CHAMPION_LABEL):
     """Return (quotes, scores, extensions, preflight). Champion label must be
     supplied from verified frozen authority, not inferred from a substring.
     Extensions are keyed by release and actual quote ID.
     """
     rows, identities = list(rows), list(identities)
     report = audit(rows, identities)
-    if not champion_label or champion_label in RELEASES:
-        raise ValueError("Explicit distinct frozen champion label required")
+    if champion_label != CHAMPION_LABEL:
+        raise ValueError("Champion label must match the frozen R13 authority")
     releases = dict(RELEASES)
     releases[champion_label] = ("NCAAFB_SPREAD_PP_V2_20261028", "CHAMPION", "Spread")
     index = {contract_key(i): i for i in identities}
@@ -98,5 +100,7 @@ def convert(rows, identities, *, champion_label):
         scores.append(s)
         extensions[(rid, q.quote_id)] = {k: r.get(k) for k in (
             "segment", "baseline_ev", "cash_bets", "cash_pnl", "cash_pnl_per_bet",
-            "cash_coverage", "feature_source", "quote_source", "period")}
+            "cash_coverage", "cash_attribution_status", "baseline_id", "baseline_forecast_id",
+            "baseline_probability", "baseline_point_edge", "baseline_status", "baseline_source_url",
+            "baseline_observed_utc", "feature_source", "quote_source", "period")}
     return list(quotes.values()), scores, extensions, report
