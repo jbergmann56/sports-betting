@@ -265,23 +265,17 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                                if not is_tier else "UNAVAILABLE: frozen scorer produced no sizing for this side")
                     pkey = (model, basis, seg_name if is_tier else f"Broad V3 {m} (positive EV)")
                     pap = paper.get(pkey) if paper is not None else None
-                    if actual is None:
-                        act_n, act_pnl, act_basis = "UNAVAILABLE", "UNAVAILABLE", "accounts database not supplied"
-                    elif is_tier and model == "R4" and tier in ("B", "B+"):
-                        a = actual["by_market"].get(m, dict(n=0, pnl=0.0))
-                        act_n, act_pnl = a["n"], round(a["pnl"], 2)
-                        act_basis = (f"NBA {m} wagers with EXACT_PREBET_PRODUCTION_QUALIFIED evidence (accounts run "
-                                     f"{actual['run_id']}; placements through {actual['coverage_last_placed_utc']}; "
-                                     "later wagers not yet imported)")
-                    else:
-                        act_n, act_pnl, act_basis = 0, 0.0, "NONE ATTRIBUTABLE: no documented pre-bet link to this model/basis"
+                    # Market aggregates are not proof of release/tier attribution.
+                    act_n, act_pnl = "UNAVAILABLE", "UNAVAILABLE"
+                    act_basis = ("accounts database not supplied" if actual is None else
+                                 "market-level cash evidence only; release/tier attribution not established")
                     rows.append({**base,
                                  "Model Name": f"{model} {fm.ROLE[model].lower()} ({fm.MODELS[model]})",
                                  "Release ID": fm.RELEASE_ID[model],
                                  "Registry Role": auth.role if auth else "REGISTRY_NOT_SUPPLIED",
                                  "Segment": seg_name,
-                                 "Total Profit/Loss": round(hist["units"], 3) if hist else "UNAVAILABLE",
-                                 "Profit/Loss per Bet": round(hist["per_bet"], 4) if hist else "UNAVAILABLE",
+                                 "Total Profit/Loss": "UNAVAILABLE",
+                                 "Profit/Loss per Bet": "UNAVAILABLE",
                                  "Model Role": fm.ROLE[model],
                                  "Signal Class": "Original production tier" if is_tier else "Broad-market research",
                                  "Original Tier": tier, "Market": m, "Side": s, "Line": line, "American Odds": odds,
@@ -296,17 +290,17 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Full Kelly": fk, "Adjusted Kelly": ak, "Adjusted Kelly Status": ak_status,
                                  "Dunks & Threes EV": None, "Dunks & Threes Status": DUNKS_STATUS,
                                  "Historical Sample Size": hist["n"] if hist else "UNAVAILABLE",
-                                 "Historical Hypothetical P&L (units)": round(hist["units"], 3) if hist else "UNAVAILABLE",
-                                 "Historical Hypothetical P&L per Bet (units)": round(hist["per_bet"], 4) if hist else "UNAVAILABLE",
+                                 "Historical Backtest Cash P&L ($)": "UNAVAILABLE",
+                                 "Historical Backtest Cash P&L per Bet ($)": "UNAVAILABLE",
                                  "Historical Hypothetical Bet Count": hist["n"] if hist else "UNAVAILABLE",
                                  "Historical Evidence Basis": hist["basis"] if hist else (
                                      "NOT ESTABLISHED for R3 (equivalent segment history not demonstrated)" if model == "R3"
                                      else "NOT COMPUTED for broad V3 basis"),
                                  "Prospective Paper Bets (settled)": pap["n"] if pap else 0 if paper is not None else "UNAVAILABLE",
-                                 "Prospective Paper P&L (units)": round(pap["units"], 3) if pap else 0.0 if paper is not None else "UNAVAILABLE",
+                                 "Prospective Paper Cash P&L ($)": "UNAVAILABLE",
                                  "Prospective Paper Basis": ("native V4.9 ledger Nov 22-23 slates, unique contracts, re-settled on ESPN finals"
                                                              if paper is not None else "ledger not supplied"),
-                                 "Actual Attributable P&L ($)": act_pnl, "Actual Wager Count": act_n,
+                                 "Actual Attributable P&L ($)": act_pnl, "Actual Attributable P&L per Bet ($)": "UNAVAILABLE", "Actual Wager Count": act_n,
                                  "Actual Attribution Basis": act_basis,
                                  "Production Qualification": prod,
                                  "Verification Status": f"{verification}: {note}",
@@ -365,19 +359,19 @@ ORDER = ["Snapshot", "Evidence Category", "Tip CT", "Game", "Betline", "Model Na
          "Probability Edge", "EV (per 1u risked)", "EV Basis", "EV | Decisive (conditional)",
          "Frozen Scorer EV (cond. non-push)", "Full Kelly", "Adjusted Kelly",
          "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Historical Sample Size",
-         "Historical Hypothetical P&L (units)", "Historical Hypothetical P&L per Bet (units)",
+         "Historical Backtest Cash P&L ($)", "Historical Backtest Cash P&L per Bet ($)",
          "Historical Hypothetical Bet Count", "Historical Evidence Basis", "Prospective Paper Bets (settled)",
-         "Prospective Paper P&L (units)", "Prospective Paper Basis", "Actual Attributable P&L ($)", "Actual Wager Count",
+         "Prospective Paper Cash P&L ($)", "Prospective Paper Basis", "Actual Attributable P&L ($)", "Actual Attributable P&L per Bet ($)", "Actual Wager Count",
          "Actual Attribution Basis", "Production Qualification", "Verification Status", "Native Tier Check",
          "Same-Opportunity Group", "Edge Metric", "Model Home Margin", "Model Total", "Structural Home Win P",
          "Event ID", "Price ID", "Contract ID", "Quote As-Of UTC", "Scored UTC", "Model Version",
          "Probability Framework", "History SHA-256", "Quotes SHA-256", "Reason"]
-HEADER_NOTE = {"Total Profit/Loss": "Total Profit/Loss (R4 hist. hypothetical, units)",
-               "Profit/Loss per Bet": "Profit/Loss per Bet (R4 hist. hypothetical, units)",
+HEADER_NOTE = {"Total Profit/Loss": "Total Profit/Loss (historical cash USD)",
+               "Profit/Loss per Bet": "Profit/Loss per Bet (historical cash USD)",
                "EV (per 1u risked)": "EV (push-aware, per 1u risked)"}
 PCT = {"P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)", "Probability Edge",
        "EV (per 1u risked)", "EV | Decisive (conditional)", "Frozen Scorer EV (cond. non-push)", "Full Kelly",
-       "Adjusted Kelly", "Structural Home Win P"}
+       "Adjusted Kelly", "Structural Home Win P", "Dunks & Threes EV", "ROI"}
 
 
 def _sheet(wb, title, rows, cols=None, headers=None):
@@ -396,6 +390,10 @@ def _sheet(wb, title, rows, cols=None, headers=None):
         width = min(60, max(10, len(str((headers or {}).get(c, c))) // 2 + 4,
                             *(len(str(r.get(c) or "")) + 1 for r in rows[:200])))
         ws.column_dimensions[letter].width = width
+        if c in {"Total Profit/Loss", "Profit/Loss per Bet", "P&L", "P&L per Bet"} or c.endswith("($)"):
+            for cell in ws[letter][1:]:
+                if isinstance(cell.value, (int, float)):
+                    cell.number_format = '$#,##0.00;-$#,##0.00'
         if c in PCT:
             for cell in ws[letter][1:]:
                 if isinstance(cell.value, float):
@@ -485,19 +483,19 @@ def pnl_rows(segs: dict, paper: Optional[dict], actual: Optional[dict]) -> list[
     pnl = []
     for seg, s in segs.items():
         pnl.append({"Evidence Type": "1. Historical hypothetical (backtest)", "Model": "R4 champion (frozen V27)",
-                    "Segment": seg, "Bets": s["n"], "P&L": round(s["units"], 3), "Unit": "units",
-                    "P&L per Bet": round(s["per_bet"], 4), "ROI": s["roi"], "Basis": s["basis"]})
+                    "Segment": seg, "Bets": s["n"], "P&L": "UNAVAILABLE", "Unit": "USD",
+                    "P&L per Bet": "UNAVAILABLE", "ROI": s["roi"], "Basis": s["basis"]})
     if paper is not None:
         for (model, basis, seg), a in sorted(paper.items()):
             pnl.append({"Evidence Type": "2. Prospective paper", "Model": model, "Segment": f"{basis}: {seg}",
-                        "Bets": a["n"], "P&L": round(a["units"], 3), "Unit": "units",
-                        "P&L per Bet": round(a["units"] / a["n"], 4) if a["n"] else None, "ROI": None,
+                        "Bets": a["n"], "P&L": "UNAVAILABLE", "Unit": "USD",
+                        "P&L per Bet": "UNAVAILABLE", "ROI": None,
                         "Basis": f"native ledger unique contracts; {a['wins']} W / {a['pushes']} P; {a['pending']} pending; re-settled on ESPN finals"})
     if actual is not None:
         for m, a in sorted(actual["by_market"].items()):
-            pnl.append({"Evidence Type": "3. Actual realized (sportsbook)", "Model": "R4 champion (exact pre-bet match)",
+            pnl.append({"Evidence Type": "3. Actual realized (sportsbook)", "Model": "Release/tier unverified (market aggregate)",
                         "Segment": f"NBA {m} EXACT_PREBET_PRODUCTION_QUALIFIED", "Bets": a["n"], "P&L": a["pnl"],
-                        "Unit": "USD", "P&L per Bet": round(a["pnl"] / a["n"], 2), "ROI": a["pnl"] / a["stake"] if a["stake"] else None,
+                        "Unit": "USD", "P&L per Bet": round(a["pnl"] / a["n"], 2) if a["n"] else None, "ROI": a["pnl"] / a["stake"] if a["stake"] else None,
                         "Basis": f"accounts run {actual['run_id']}; NBA placements through {actual['coverage_last_placed_utc']}"})
     return pnl
 
