@@ -51,6 +51,7 @@ def project(inputs):
     for r in rows:groups[(r['sport'],r['quote_id'])].append(r)
     common=['start_time_ct','sport','event_id','away','home','market','side','selection','line','american_odds','quote_status','quote_id']
     detail=['recorded_role','model_release_id','original_tier','model_status','status','status_reason','ev','ev_basis','full_kelly','adjusted_kelly','adjusted_kelly_null_reason','nfl_v1_segment','nfl_v1_paper_bets','nfl_v1_paper_pnl','nfl_v1_paper_pnl_per_bet','nfl_v1_cash_bets','nfl_v1_cash_pnl','nfl_v1_cash_pnl_per_bet','nfl_v1_nfelo_ev','nfl_v1_nfelo_binary_diagnostic_ev','nfl_v1_nfelo_status']
+    detail += [c for c in ('new_vs_previous','nfl_comparison_flags','nfl_signal_change','nfl_previous_observed_utc') if c in columns]
     maxroles=max(len(v) for v in groups.values())
     compare_cols=common+[f'model_{i+1}_{c}' for i in range(maxroles) for c in detail]
     comparison=[]
@@ -99,6 +100,7 @@ def export(inputs,output):
     overview += [{'item':'source','value':s['file']+' | SHA256 '+s['sha256']} for s in report['sources']]
     s=table('Read me',['item','value'],overview);s.get_range('B1:B20').format.column_width=80
     compact=['start_time_ct','sport','away','home','market','selection','line','american_odds','recorded_role','original_tier','ev','ev_basis','full_kelly','adjusted_kelly','nfl_v1_nfelo_ev','nfl_v1_nfelo_binary_diagnostic_ev','status','nfl_v1_segment','nfl_v1_paper_pnl','nfl_v1_cash_pnl']
+    compact += [c for c in ('new_vs_previous','nfl_comparison_flags','nfl_signal_change') if c in cols]
     table('Positive EV view',compact,[r for r in rows if positive(r)])
     table('All rows',cols,rows)
     table('Model comparison',cc,cr)
