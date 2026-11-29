@@ -223,3 +223,9 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Document user-approved shared interactive presentation requirements in `docs/betsheets/shared-contract.md`.
 - [ ] Implement and test filters, confirmed-new logic, sorting, null display and distinct-contract counts across sport views; preserve full exports and evidence labels.
 - [ ] Verify independent Grand Salami paired market intake with absent unrelated spread, and integrated November 29 NHL replay/export parity. Native output is a reference, not integrated certification.
+
+### NHL display runner integration (Plan B)
+
+- [x] CI run 123 and actual November 29 reference display/workbook parity recorded.
+- [x] Add manifest-verified display sidecar publication to NHL daily runner; add regression tests for immutable output, counts and checksum failure.
+- [ ] Verify integration CI and complete/partial archived one-command display delivery; then certify live baseline and Bovada retrieval. Statistical research remains separate.
