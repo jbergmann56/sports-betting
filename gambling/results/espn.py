@@ -12,8 +12,8 @@ Rules:
 * **Never overwrite.** The first recorded final stands. A later observation with different scores
   is appended to ``espn_result_conflicts`` for review, and ``official_game_results`` is not changed.
 * **Names are verbatim.** Team names are ESPN's ``displayName``. Nothing is renamed to match another
-  source. Mismatches against a model's history (for example "LA Clippers" vs "Los Angeles Clippers")
-  are reported by ``nba_history_rows``.
+  source in raw observations. The derived NBA history feed resolves the documented Clippers alias
+  against the base history's existing identity, and reports other unknown names.
 * **No duplicate bodies.** A re-fetch that returns the same bytes as the latest capture for that
   sport and date records only the retrieval time (migration 0008).
 * **Dates.** ``game_date`` is the US/Eastern calendar date of the start (the convention of the
@@ -241,16 +241,33 @@ def nba_history_rows(con: sqlite3.Connection, base_history: Path, through: str) 
                          "FROM official_game_results WHERE sport = 'NBA' AND game_date > ? AND game_date <= ? "
                          "AND source_file LIKE 'espn:%' ORDER BY game_date, espn_game_id", (last, through)).fetchall()
     rows, unknown, dupes = [], set(), []
+    aliases = []
+    # Preserve the base history and raw ESPN observations. Resolve only a documented alias.
+    clippers = {"LA Clippers", "Los Angeles Clippers"} & known
+    if len(clippers) == 1:
+        canonical = next(iter(clippers))
+    elif len(clippers) == 2:
+        # Existing split state needs an audited derived-history repair; do not silently rewrite it.
+        canonical = None
+    else:
+        canonical = None
     for gid, day, away, home, a_s, h_s, src in finals:
+        original = (away, home)
+        if canonical:
+            away, home = (canonical if t in {"LA Clippers", "Los Angeles Clippers"} else t for t in original)
+        if original != (away, home):
+            aliases.append({"espn_game_id": gid, "date": day, "original": list(original), "canonical": [away, home]})
         key = f"{day}|{away}|{home}"
         if key in keys:
             dupes.append(key)
             continue
+        keys.add(key)
         unknown |= {t for t in (away, home) if t not in known}
         rows.append({"game_key": key, "date": day, "season": _nba_season(day), "away": away, "home": home,
                      "away_score": str(a_s), "home_score": str(h_s), "source": f"ESPN_SCOREBOARD:{src[5:]}",
                      "original_game_id": f"ESPN-{gid}", "holdout_flag": "False", "market_model_eligible": "False"})
-    return {"base_last_date": last, "rows": rows, "unknown_teams": sorted(unknown), "duplicates": dupes}
+    return {"base_last_date": last, "rows": rows, "unknown_teams": sorted(unknown), "duplicates": dupes,
+            "alias_corrections": aliases, "split_team_identities": sorted(clippers) if len(clippers) == 2 else []}
 
 
 def write_nba_history(base_history: Path, rows: Sequence[dict], dest: Path) -> str:
