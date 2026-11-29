@@ -69,7 +69,11 @@ class DeliveryTests(unittest.TestCase):
                 z.writestr(f'xl/worksheets/sheet{i}.xml',ET.tostring(root))
 
     def test_timeout_then_success_does_not_rescore(self):
-        def timeout(args,**kwargs):raise subprocess.TimeoutExpired(args,kwargs['timeout'])
+        def timeout(args,**kwargs):
+            attempt=Path(args[-1]).parent
+            self.assertEqual(json.loads((attempt/'started.json').read_text())['status'],'STARTED')
+            self.assertFalse((attempt/'receipt.json').exists())
+            raise subprocess.TimeoutExpired(args,kwargs['timeout'])
         self.assertEqual(d.deliver(self.root,1,runner=timeout),2)
         self.assertEqual((self.root/d.SCORING_RECEIPT).read_bytes(),self.original)
         self.assertFalse((self.root/'betsheet.xlsx').exists())
@@ -78,6 +82,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual((self.root/d.SCORING_RECEIPT).read_bytes(),self.original)
         reports=[json.loads(p.read_text()) for p in self.root.glob('delivery_attempts/*/receipt.json')]
         self.assertEqual({r['status'] for r in reports},{'DELIVERY_FAILED','COMPLETE'})
+        self.assertEqual(len(list(self.root.glob('delivery_attempts/*/started.json'))),2)
         self.assertEqual(d.deliver(self.root,1,runner=self.fake_renderer),2)
 
     def test_tampered_scores_fail_before_renderer(self):
