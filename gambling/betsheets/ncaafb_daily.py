@@ -22,7 +22,7 @@ def render_ledger(ledger):
         "positive_records": chat["eligible_records"], "production": "NO"
     }
 
-def build_daily(archive, **options):
+def build_daily(archive, *, standardized_xlsx=False, **options):
     output = Path(options["output"]).resolve()
     receipt = run(archive, **options)
     chat, export, presentation = render_ledger(output / "all.csv")
@@ -30,4 +30,7 @@ def build_daily(archive, **options):
                        ("presentation_receipt.json", presentation)):
         with (output / name).open("x", encoding="utf-8") as f:
             json.dump(data, f, indent=2, allow_nan=False)
+    if standardized_xlsx:
+        from .ncaafb_workbook import write_workbook
+        write_workbook(chat, export, presentation, output / "standardized_betsheet.xlsx")
     return {"scoring": receipt, "presentation": presentation}
