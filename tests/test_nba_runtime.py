@@ -84,8 +84,14 @@ class RuntimeScoring(unittest.TestCase):
                            verification="VERIFIED", note="native Bovada capture",
                            scored_utc=man["now_utc"].replace("+00:00", "+00:00")[:19] + "+00:00")
             got, want = read(Path(d) / "run" / "all_scored.csv"), read(GOLDEN / "expected" / "fullmarket.csv")
+            from tests.test_nba_consolidated_golden import cash_reporting_reference
+            want = cash_reporting_reference(want)
             self.assertEqual(len(got), len(want))
             for g, w in zip(got, want):
+                self.assertEqual(list(g), list(w))
+                self.assertEqual(g["Total Profit/Loss"], "UNAVAILABLE")
+                self.assertEqual(g["Profit/Loss per Bet"], "UNAVAILABLE")
+                self.assertEqual(g["Dunks & Threes EV"], "")
                 for k in w:
                     if g[k] == w[k]:
                         continue
