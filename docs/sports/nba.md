@@ -9,7 +9,7 @@
 | Release | Registry | On the sheet |
 |---|---|---|
 | `NBA_R4_V27_20261030` (scorer label `NBA_PREVIOUS_PRODUCTION_R4_20261030`) | CHAMPION, wager-authorized in all three markets | Scored by the unchanged `legacy_models/nba_r4/nba.py score`, which verifies its own `RELEASE_HASHES.json` |
-| `NBA_R3_20261029` | CHALLENGER, `ARTIFACTS_MISSING` | `BLOCKED` on every quote, so the gap is visible (not reconstructed) |
+| `NBA_R3_20261029` | CHALLENGER, `ARTIFACTS_MISSING` (artifacts recovered 2026-11-28; registry not yet migrated) | `BLOCKED` on every quote by default; scored by the recovered frozen R3 release only with the `--r3-release-dir` opt-in (below) |
 
 - **Sides each rule evaluates:**
   - Spread: the margin-gap side; B if it is the underdog and the gap is ≥ 5.
@@ -35,11 +35,13 @@
 - **Output:** a new folder `data/daily/NBA/<D>/<run_id>/` with `inputs/` (scorer quote JSON, history), `forecasts.csv`, `betsheet.csv`, `betsheet.xlsx` and `manifest.json` (hashes of every input/output, quote times, code commit, releases, status counts). Nothing is written to `gambling.sqlite`.
 - **Validation:** through the pipeline, the Nov 12 capture reproduces the frozen regression sheet byte for byte with the archived forecasts, and identically except the scorer's own `score_as_of_utc` when the frozen scorer is re-executed (`tests/test_pipeline_nba.py`).
 - **Database (migration 0009):** after the files are written, the run is recorded in `gambling.sqlite`: `pipeline_runs` (manifest, hashes) and `pipeline_sheet_rows` (every sheet row: key columns + full row JSON). Append-only; hashes re-checked before writing; recording twice is a no-op. Views `latest_pipeline_runs` / `latest_pipeline_sheets` show the newest run per sport and date. `--no-record` skips it; `python -m gambling daily-record <run folder>` records an earlier run. These rows are not written into the legacy `model_scores` table.
-- **Not yet:** a dual-run period against independent output and validation of features beyond Nov 11. The R3 challenger stays BLOCKED.
+- **Not yet:** a dual-run period against independent output and validation of features beyond Nov 11. The R3 challenger is BLOCKED by default (see opt-in below).
+
+**R3 challenger opt-in (2026-11-28, consolidated `feature/nba-r3-consolidated`):** `python -m gambling daily NBA --date D --r3-release-dir legacy_models/nba_r3`. `gambling/models/nba/r3_legacy.py` (ChatGPT `feature/nba-r3-recovery`) requires the release's `RELEASE_HASHES.json` SHA-256 `0b7a7519…` (the in-repo recovered release matches), runs the unchanged frozen scorer through the shared launcher `fullmarket.run_frozen`, rejects any R3 total that is not Shadow/Pass, and replaces only the R3 BLOCKED rows; R4 champion rows are unchanged. The run writes `forecasts_r3.csv` and manifest `r3_evidence` (`SCORED_UNCERTIFIED`). Registry authority is unchanged: R3 stays CHALLENGER, not wager-authorized; its registry `artifact_status` is still `ARTIFACTS_MISSING` pending an append-only migration. Evidence: `tests/test_nba_r3_integration.py` (real R3 on the Nov 28 fixture and the archived Nov 12 board, and the pipeline opt-in) plus `tests/test_nba_fullmarket.py`.
 
 **Before live use:**
 - An automated completed-results feed. (Done: ESPN collector, above; first live fetch pending on the user PC.) The scorer rejects history more than 7 days stale, and the Nov 6–11 finals were transcribed manually (PR #4 decision 5).
-- A decision to either recover the R3 artifacts or retire R3.
+- R3: artifacts recovered (2026-11-28). Still open: the registry migration for its artifact status, and a decision to keep R3 as a challenger or retire it.
 - The Oct 29 pipeline remains unresolved (research Q1).
 - The user database has R4/R3 batches for Nov 6–11 but not Nov 12; reconciling them is a follow-up.
 

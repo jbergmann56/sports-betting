@@ -10,8 +10,11 @@ Steps (each recorded in ``manifest.json`` with SHA-256 hashes):
    folder. Team names the base never used stop the run unless explicitly allowed. The scorer itself
    rejects history more than 7 days stale.
 3. **Scoring:** the unchanged ``legacy_models/nba_r4/nba.py score`` (it verifies its own release hashes).
-4. **Sheet:** every quoted side of the slate x R4 champion and the BLOCKED R3 challenger, authority from
-   the release registry at quote time, written as CSV and Excel.
+   Opt-in (``r3_release_dir`` / ``--r3-release-dir``): the recovered frozen R3 challenger
+   (``legacy_models/nba_r3``, manifest pinned in ``r3_legacy``) on the SAME quotes JSON and history,
+   written to ``forecasts_r3.csv``; manifest ``r3_evidence`` = ``SCORED_UNCERTIFIED``. Otherwise ``BLOCKED``.
+4. **Sheet:** every quoted side of the slate x R4 champion and the R3 challenger (BLOCKED unless opted in;
+   never wager-authorized), authority from the release registry at quote time, written as CSV and Excel.
 
 Nothing is written to ``gambling.sqlite``; the scoring database is opened read-only. Each run gets its own
 new folder ``<data>/daily/NBA/<date>/<run_id>/``; nothing is overwritten.

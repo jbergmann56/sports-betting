@@ -1,21 +1,19 @@
 """Recovered R3 challenger compatibility adapter (no model changes)."""
 from __future__ import annotations
 
-import csv
 import hashlib
-import shutil
-import subprocess
-import sys
-import tempfile
 from pathlib import Path
 from dataclasses import replace
 
+from gambling.models.nba import fullmarket as fm
 from gambling.models.nba import r4_legacy as r4
-from gambling.models.base import BLOCKED, PASS
 
-SCORER_LABEL = "NBA_AUTHORITATIVE_R3_20261029"
+SCORER_LABEL = fm.R3_LABEL
 RELEASE_ID = r4.CHALLENGER
 PINNED_MANIFEST = "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22"
+# In-repo copy of the recovered release (legacy_models/nba_r3, see its PROVENANCE.md); its
+# RELEASE_HASHES.json hashes to PINNED_MANIFEST. Use is still opt-in (``--r3-release-dir``).
+BUNDLED_RELEASE_DIR = fm.R3_DIR
 
 
 def verify_release(release_dir):
@@ -28,18 +26,8 @@ def verify_release(release_dir):
 
 
 def run_frozen_scorer(quotes_json, history, release_dir):
-    release_dir = verify_release(release_dir)
-    with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp)
-        shutil.copytree(release_dir, work / "r3")
-        out = work / "out"
-        result = subprocess.run(
-            [sys.executable, "-B", str(work / "r3" / "nba.py"), "score",
-             "--quotes", str(Path(quotes_json).resolve()), "--history",
-             str(Path(history).resolve()), "--out", str(out)],
-            cwd=work, capture_output=True, text=True, check=True)
-        with (out / "forecasts.csv").open(newline="", encoding="utf-8") as f:
-            return list(csv.DictReader(f))
+    """Verify the pinned manifest, then run the unchanged frozen scorer (shared launcher in ``fullmarket``)."""
+    return fm.run_frozen("R3", quotes_json, history, release_dir=verify_release(release_dir))
 
 
 def adapt(forecasts, quotes):

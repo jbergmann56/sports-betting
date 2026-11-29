@@ -52,9 +52,12 @@ def _sha(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def run_frozen(model: str, quotes_json: Path, history: Path) -> list[dict]:
-    """Run the unchanged frozen ``nba.py score`` of R4 or R3 in a temp copy; return forecasts rows."""
-    src = {"R4": R4_DIR, "R3": R3_DIR}[model]
+def run_frozen(model: str, quotes_json: Path, history: Path, release_dir: Path | None = None) -> list[dict]:
+    """Run the unchanged frozen ``nba.py score`` of R4 or R3 in a temp copy; return forecasts rows.
+
+    ``release_dir`` overrides the in-repo release (the caller verifies it, e.g. ``r3_legacy.verify_release``).
+    """
+    src = Path(release_dir) if release_dir is not None else {"R4": R4_DIR, "R3": R3_DIR}[model]
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         shutil.copytree(src, work / "pkg")
