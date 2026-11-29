@@ -21,3 +21,7 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## Separate statistical research workstream
+
+[Plan B](../research/ncaafb/PLAN_B.md) contains seasonal/postseason segmentation, spread, moneyline, totals, validation and new portfolio methodology research. Conference championship evaluation is first. These investigations do not block betsheet development or change frozen model authority. Recovery of the original optimizer remains an operational source-recovery task, separate from B6.

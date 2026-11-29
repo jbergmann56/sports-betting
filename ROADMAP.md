@@ -116,3 +116,13 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+## NCAAFB Plan B — standalone statistical research (2026-11-29)
+
+- [x] Record the user-supplied [B1–B7 research plan](docs/research/ncaafb/PLAN_B.md) and preserve its Pending/Partial baseline statuses.
+- [ ] B1 priority 1: inventory conference championship games, neutral-site labels, historical quotes and as-of features; freeze the supported evaluation cohort.
+- [ ] Evaluate whether championship, bowl and CFP populations need separate models, adjustments or shared parameters.
+- [ ] Complete B2–B6 comparisons and calibration/portfolio studies, with evidence and uncertainty recorded per experiment.
+- [ ] B7: independent validation, frozen-Champion comparison, prospective evaluation, documented promotion criteria and explicit approval before operational authority changes.
+
+This research workstream is non-blocking for the daily betsheet. No model, registry, original tier, forecast, sizing method or actual cash P&L is changed by recording it. Shared modeldata and separate accounts boundaries remain in force.

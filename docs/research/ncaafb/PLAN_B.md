@@ -1,0 +1,111 @@
+# Plan B — NCAAFB Statistical Model Research and Calibration
+
+Recorded: November 29, 2026 (America/Chicago). Source: user-supplied standalone Plan B.
+
+This is a separate, non-blocking research workstream. Daily betsheet development remains the operational priority. These statuses record the user's supplied baseline, not a claim that pending experiments have been executed or a model has been approved.
+
+## Scope and authority
+
+GitHub versions the research plan, decisions, code and safe fixtures. Continue using the existing `gambling/modeldata` store for model inputs and research evidence as that workstream is integrated; do not create a separate NCAAFB database or competing release registry. Its development branch is `feature/core-model-data-sqlite`; presence on that branch does not imply a merge to `main`.
+
+The working SQLite database stays on local disk, with consistent backups to OneDrive. Never run it from a synced folder. Every import reports files found, new objects, duplicates skipped, conflicts, missing dependencies and checksum results. Account transactions, wagers and realized cash P&L belong in the separate accounts SQLite. Importing research evidence never promotes a model.
+
+Keep frozen champion releases, original tiers and pre-bet authorizations unchanged. Research results do not automatically modify the daily betsheet's authoritative models.
+
+## B1. Seasonal and postseason segmentation
+
+Determine whether these game populations require independent models, adjustments or shared parameters.
+
+| Priority | Research task | Status |
+|---:|---|---|
+| 1 | Conference championship model evaluation | Pending |
+| 2 | Bowl game segmentation | Pending |
+| 3 | College Football Playoff segmentation | Pending |
+| 4 | Neutral-site performance effects | Pending |
+| 5 | Early-season versus established-season performance | Partial |
+| 6 | FBS versus FCS segmentation review | Partial |
+
+## B2. Spread model research
+
+| Research task | Status |
+|---|---|
+| Champion vs. Challenger vs. Shadow V3 comparison | Partial |
+| Continuous probability calibration | Partial |
+| Partial-pooling optimization | Partial |
+| Key-number probability modeling | Partial |
+| SRS slope feature evaluation | Partial |
+| Spread-dependent performance segmentation | Pending |
+| Model-specific tier optimization | Pending |
+
+## B3. Moneyline model research
+
+| Research task | Status |
+|---|---|
+| Existing Week 8+ model evaluation | Partial |
+| SRS-implied win probability calibration | Pending |
+| Favorite versus underdog segmentation | Pending |
+| Odds-range optimization | Pending |
+| Spread and moneyline probability coherence | Pending |
+| Model-specific tier optimization | Pending |
+
+## B4. Totals model research
+
+| Research task | Status |
+|---|---|
+| Existing PFPA model evaluation | Partial |
+| Offensive and defensive feature evaluation | Pending |
+| Over versus under segmentation | Pending |
+| Projected total calibration | Pending |
+| Totals-line range segmentation | Pending |
+| Model-specific tier optimization | Pending |
+
+## B5. Statistical validation
+
+| Research task | Status |
+|---|---|
+| Historical backtesting | Partial |
+| Walk-forward validation | Partial |
+| Out-of-sample probability calibration | Pending |
+| Brier score and log-loss evaluation | Pending |
+| Calibration slope and intercept | Pending |
+| Sample-size and uncertainty analysis | Pending |
+| Segment stability across seasons | Pending |
+| Prospective paper performance | Partial |
+| SP+ benchmark comparison | Partial |
+| Historical ROI and P&L evaluation | Partial |
+
+## B6. Portfolio and sizing research
+
+This covers new methodology rather than recovery of the original optimizer.
+
+| Research task | Status |
+|---|---|
+| Adjusted Kelly methodology evaluation | Pending |
+| Joint portfolio optimization | Pending |
+| Correlated contract exposure | Pending |
+| Probability uncertainty adjustments | Pending |
+| Sizing sensitivity and drawdown analysis | Pending |
+
+## B7. Model promotion and release
+
+Any new model must undergo independent validation, comparison against the frozen Champion, prospective evaluation, documented promotion criteria and explicit approval before becoming operational authority.
+
+Follow [the research-to-development protocol](../../handoff/RESEARCH_TO_DEVELOPMENT.md). A merged engineering change and a model-authorization decision remain separate acts.
+
+## First research step: conference championships
+
+Start B1 priority 1 with a reproducible population and source-coverage audit. Identify conference championships separately from ordinary regular-season, bowl and CFP games, and retain neutral-site status as a separate feature. Freeze the game IDs, season coverage, available pregame feature cutoffs and exact historical quote coverage before comparing model results.
+
+The first comparison evaluates the frozen Champion, Challenger and Shadow V3 on the same supported contracts, preserving missing-input and unsupported-population rows. The research question is whether an unchanged shared model, a documented adjustment or a separate model is supported. No choice is assumed in advance.
+
+Use chronological development/holdout separation and paired uncertainty analysis. Record sample size, season stability, probability calibration and benchmark comparisons. Existing subset Brier/log-loss calculations do not complete the broader B5 evaluation. Do not count refreshed quotes, opposite sides or alternative models as additional independent games.
+
+Report monetary performance as actual cash winnings/losses when reconciled ticket evidence exists. Do not substitute bet-unit returns for actual P&L. Any hypothetical cash scenario must name its stake assumption and remain separate from actual results. Missing realized-cash evidence is unavailable, not zero.
+
+## Research outputs and operational boundary
+
+For each completed experiment, record the immutable input version and hashes, population/selection rules, frozen model IDs, feature and quote times, train/test boundaries, results, uncertainty and limitations. Preserve all scored rows, including nonpositive EV, Pass, Lean and blocked records. Bovada ties refund: exact integer-line results contribute zero profit/loss, with explicit win/push/loss treatment.
+
+Prior research is reusable evidence only after its artifacts and timing are checked. The prior Week 12 replay does not gain verified prospective status merely by being listed in this plan.
+
+Document conclusions under `docs/research/decisions/` and link reproducible evidence in the shared store. Only an independently reviewed, explicitly approved release can change operational probabilities, tiers, eligibility or sizing. Operational source recovery, contract coverage, export fixes and recovery of the original optimizer continue independently of B6 methodology research.
