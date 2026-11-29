@@ -106,5 +106,47 @@ class Nov28Regression(unittest.TestCase):
                         self.assertAlmostEqual(float(a[k]), float(b[k]), delta=1e-9, msg=(model, k))
 
 
+
+class CashAttribution(unittest.TestCase):
+    def test_exact_prebet_cash_and_ambiguous_links(self):
+        import sqlite3
+        import tempfile
+        from gambling.pipeline.nba_fullmarket import actual_attributable, pnl_rows
+
+        with tempfile.TemporaryDirectory() as tmp:
+            accounts, scoring = Path(tmp)/"accounts.sqlite", Path(tmp)/"scoring.sqlite"
+            with sqlite3.connect(accounts) as c:
+                c.executescript("""
+                    CREATE TABLE latest_passed_run(run_id);
+                    INSERT INTO latest_passed_run VALUES(1);
+                    CREATE TABLE wagers(run_id,wager_key,sport,market,stake_cents,net_pnl_cents,
+                        prebet_evidence_category,original_frozen_tier,odds_american,placed_utc,settled_utc);
+                    CREATE TABLE wager_links(run_id,wager_key,score_id,match_grade,quote_utc,placed_utc);
+                """)
+                for key, pnl in [('win', 10000), ('loss', -11000), ('push', 0), ('ambiguous', 10000), ('late', 10000), ('unlinked', -11000)]:
+                    c.execute("INSERT INTO wagers VALUES(1,?,'NBA','Spread',11000,?,'EXACT_PREBET_PRODUCTION_QUALIFIED','B',-110,'2026-11-28T18:00:00Z','2026-11-29T01:00:00Z')", (key,pnl))
+                for key, score in [('win','s1'),('win','s2'),('loss','s1'),('push','s1'),('ambiguous','s1'),('ambiguous','s3'),('late','s4')]:
+                    c.execute("INSERT INTO wager_links VALUES(1,?,?,'EXACT','2026-11-28T17:00:00Z','2026-11-28T18:00:00Z')", (key,score))
+            with sqlite3.connect(scoring) as c:
+                c.executescript("""
+                    CREATE TABLE model_score_attribution(score_id,sport,release_id,market,tier,attribution,action_status,
+                        production_authorized,quoted_odds,quote_captured_utc);
+                    CREATE TABLE model_scores(score_id,scored_at_utc);
+                """)
+                for score, release, when in [('s1',fm.RELEASE_ID['R4'],'17:01'),('s2',fm.RELEASE_ID['R4'],'17:02'),
+                                              ('s3','OTHER_RELEASE','17:01'),('s4',fm.RELEASE_ID['R4'],'18:01')]:
+                    c.execute("INSERT INTO model_score_attribution VALUES(?,'NBA',?,'Spread','B','DIRECT','PRODUCTION_QUALIFIED',1,-110,'2026-11-28T17:00:00Z')", (score,release))
+                    c.execute("INSERT INTO model_scores VALUES(?,?)", (score,'2026-11-28T'+when+':00Z'))
+            a = actual_attributable(accounts, scoring)
+            self.assertEqual(a['by_segment'], {(fm.RELEASE_ID['R4'],'Spread','B'): dict(n=3,stake=330.0,pnl=-10.0)})
+            self.assertEqual(a['by_market']['Spread']['n'],6)
+            self.assertEqual(actual_attributable(accounts)['by_segment'],{})
+            summary = pnl_rows({},None,a)
+            self.assertTrue(all(r['Unit']=='USD' for r in summary))
+            self.assertEqual(summary[-1]['P&L per Bet'],-3.33)
+            self.assertAlmostEqual(summary[-1]['ROI'],-10/330)
+            self.assertIn('do not sum',summary[-1]['Basis'])
+
+
 if __name__ == "__main__":
     unittest.main()
