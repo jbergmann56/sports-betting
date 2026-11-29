@@ -37,3 +37,31 @@ Each PR must declare verification commands/results and whether historical score/
 ## Branch and release policy
 
 `main` = validated integration/production authority. The branches `sport/nfl`, `sport/ncaafb`, `sport/nba`, `sport/nhl`, `sport/ncaabb`, and `ui/streamlit` isolate ongoing work; shared work uses short-lived `feature/core-*` branches. All promotions require PR review, CI, regression evidence, and explicit model-authorization records. Follow `docs/branch-strategy.md`.
+
+## Authoritative project settings
+
+The user reaffirmed these rules as mandatory project settings on 2026-11-29. They apply to all contributors and assistants throughout this repository. `AGENTS.md` and `CLAUDE.md` are entry points to this canonical contract. Sport specifications and implementation settings must conform to it. Record approved rule changes here and keep both entry points consistent; chat memory and informal summaries cannot silently override this contract or frozen model authorization.
+
+### Required scoring and evidence details
+
+- Only score configured pregame main-market spread, moneyline, and totals. Retain each full bookmaker response, source URL, retrieval timestamp, bookmaker event ID, and market-side quote ID. Never assign a single timestamp to differently timed pulls.
+- Model P/EV/Kelly must come from a verifiable frozen release, never hand-derived approximations. Joint portfolio Kelly requires calibrated probability uncertainty, available prices, open exposures, and dependence.
+- Same-day parlays require historical validation, exact book-quoted combined odds, promotion controls, and push behavior before production authorization. Archived Nov11 combinations remain **research-only/sizing blocked**. Bonus rollover speed is not proven without actual qualifying credit rules.
+- Do not submit actual wagers, place orders, or manage real stakes, whether through an assistant or application code.
+
+### Required development workflow
+
+- Every code change must pass tests. Prefer a failing golden replay fixture before changing a production scorer. Record hashes of model binaries, schema migrations, source snapshots, and release parameters, plus run times.
+- Never modify or overwrite bundled original archived evidence. Use append-only migrations and create new result archives only after tests pass.
+- Explain incomplete migrations honestly. A wrapper around a legacy date-specific scorer is not a validated generalized live pipeline. Do not claim placeholder sport or Streamlit modules are implemented.
+- Read `docs/architecture.md`, `docs/branch-strategy.md`, and relevant `docs/sports/<sport>.md` and `docs/betsheets/shared-contract.md` before workstream changes. Every change PR updates corresponding documentation, tests/fixtures, and `ROADMAP.md`, recording commands and actual results.
+- Never untrack old files before a verified local/offline backup; follow `docs/cleanup-inventory.md`.
+- Read `docs/handoff/README.md` and `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`. ChatGPT owns model evaluation/refinement decisions; Claude Code owns application implementation. User-approved research tickets become scoped code/fixture/docs PRs. Merge and recorded model authorization are separate. Historical data and previous approved scoring states remain immutable.
+
+Starting commands:
+
+```bash
+python -m gambling audit
+python -m gambling replay --date 2026-11-11
+python -m unittest discover -s tests -v
+```
