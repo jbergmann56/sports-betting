@@ -36,6 +36,18 @@ class ParlaySourceInvariants(unittest.TestCase):
         self.assertEqual(1,sum(x['grade']=='WIN' for x in overlay))
         self.assertEqual(35,sum(x['ticket_type']=='parlay' and x['grade']=='LOSS' for x in overlay))
         self.assertTrue(all(x['scope']=='SHADOW_BACKTEST_NOT_ACTUAL_WAGERS' for x in overlay))
+    def test_original_v2_sha256_manifest(self):
+        manifest=(V2/'SHA256SUMS.txt').read_text()
+        rows=[line.split(None,1) for line in manifest.splitlines() if line.strip()]
+        self.assertEqual(7,len(rows))
+        for expected, relative in rows:
+            source=V2/relative.strip()
+            self.assertTrue(source.is_file(), str(source))
+            self.assertEqual(expected,hashlib.sha256(source.read_bytes()).hexdigest(),str(source))
+    def test_original_v1_historical_audit_sha256(self):
+        fixture=json.loads((V3/'NOV10_DEPENDENCE_FIXTURE.json').read_text())
+        original=V1.parent/'validation_and_score_sheets/NOV10_BONUS_PARLAY_QUOTE_AUDIT.json'
+        self.assertEqual(fixture['source_audit_sha256'], hashlib.sha256(original.read_bytes()).hexdigest())
     def test_push_and_dependence_regressions(self):
         v2=load_module(V2/'parlay_settlement_replay_v2.py','parlay_settlement_replay_v2_ci')
         self.assertEqual(('WIN',2.2),v2.grade_parlay(['P','W'],[1.9,2.2]))
