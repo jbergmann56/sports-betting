@@ -1,6 +1,10 @@
 import csv, hashlib, tempfile, unittest
 from pathlib import Path
-from nfelo_guard import admit
+try:
+    from gambling.betsheets.nfl.nfelo_guard import admit
+except ModuleNotFoundError as exc:
+    if exc.name != "gambling":raise
+    from nfelo_guard import admit
 C='a'*40
 class GuardTests(unittest.TestCase):
     def setUp(self):
