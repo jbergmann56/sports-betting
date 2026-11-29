@@ -201,7 +201,7 @@ def verify_package(root: Path) -> dict:
 # ------------------------------------------------------------------ scoring
 def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = None, date: Optional[str] = None,
           verification: str = "PROVISIONAL", note: str = "", scored_utc: Optional[str] = None,
-          authority=None) -> dict:
+          authority=None, dunks_probabilities: Optional[Path] = None) -> dict:
     """Score one manually supplied board with frozen R4 + R3 and the V3 layer; write the full-market workbook."""
     quotes, out, history = Path(quotes), Path(out), Path(history)
     if verification not in ("VERIFIED", "PROVISIONAL"):
@@ -250,6 +250,13 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     snap = dict(games=games, forecasts={"R4": r4f, "R3": r3f}, capture=cap,
                 shas=dict(history=_sha(history), capture=_sha(quotes)))
     rows, lines = fmp.build_rows(snap, "A", verification, note, v3, cfg, segs, None, None, scored_utc, authority)
+    dunks_count, dunks_sha = 0, None
+    if dunks_probabilities is not None:
+        raw = Path(dunks_probabilities).read_bytes()
+        dunks_count = fmp.apply_dunks_probabilities(rows, json.loads(raw))
+        supplied = inputs / "dunks_probabilities.json"
+        supplied.write_bytes(raw)
+        dunks_sha = _sha(supplied)
     fmp.mark_groups(rows)
     mism = [r for r in rows if r["Native Tier Check"] != "MATCH"]
     status = [dict(Item="Runtime", Value=RUNTIME_ID), dict(Item="Scored UTC", Value=scored_utc),
@@ -263,7 +270,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="EV convention", Value="EV (per 1u risked) = unconditional push-aware b*P(Win) - P(Loss); conditional EV and frozen scorer EV kept beside it"),
               dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism)} match, {len(mism)} mismatch"),
               dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); not certified"),
-              dict(Item="Dunks & Threes", Value=fmp.DUNKS_STATUS),
+              dict(Item="Dunks & Threes", Value=f"{dunks_count} rows matched; supplied probabilities uncertified; SHA256 {dunks_sha}" if dunks_sha else fmp.DUNKS_STATUS),
               dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
               dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
@@ -281,6 +288,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
                     workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
+    if dunks_sha is not None:
+        manifest.update(dunks_probabilities_sha256=dunks_sha, dunks_matched_rows=dunks_count)
     (out / "run_manifest.json").write_bytes(json.dumps(manifest, indent=2).encode("utf-8"))
     return dict(manifest=manifest, rows=rows, workbook=book)
 
@@ -303,6 +312,7 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     s.add_argument("--out", help="new output folder (default: runs/<slate>_<time>)")
     s.add_argument("--verification", default="PROVISIONAL", choices=["VERIFIED", "PROVISIONAL"])
     s.add_argument("--note", default="")
+    s.add_argument("--dunks-probabilities", help="JSON array of documented selection-level pregame probabilities")
     s.add_argument("--skip-verify", action="store_true", help="do not run 'verify' first (not recommended)")
     sub.add_parser("test", help="run the bundled NBA regression tests")
     a = ap.parse_args(argv)
@@ -332,7 +342,8 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = Path(a.out) if a.out else (root or Path.cwd()) / "runs" / f"{a.date or 'slate'}_{stamp}"
     try:
-        res = score(Path(a.quotes), out, history, a.as_of, a.date, a.verification, a.note)
+        res = score(Path(a.quotes), out, history, a.as_of, a.date, a.verification, a.note,
+                    dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None)
     except RuntimeInputError as exc:
         print(f"input rejected: {exc}")
         return 2
