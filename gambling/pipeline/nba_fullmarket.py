@@ -52,6 +52,57 @@ SEG_OF = {("Spread", "B"): "Spread B", ("Total", "B"): "Total Under B", ("Moneyl
           ("Moneyline", "Lean"): "Moneyline Lean"}
 
 
+def apply_dunks_probabilities(rows, records):
+    """Compare exact selection/line probabilities captured no later than the quote.
+
+    Caller supplies documented D&T-derived probabilities, not raw score projections.
+    No calibration or source authentication is implied by this import.
+    """
+    def timestamp(value):
+        t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            raise ValueError("D&T timestamps require an explicit timezone")
+        return t.astimezone(timezone.utc)
+
+    def key(event, market, side, line):
+        return (str(event), market, side, None if line in (None, "") else float(line))
+
+    index = defaultdict(dict)
+    for rec in records:
+        k = key(rec["event_id"], rec["market"], rec["side"], rec.get("line"))
+        captured = timestamp(rec["captured_utc"])
+        tip = timestamp(rec["tip_utc"])
+        if captured >= tip:
+            raise ValueError("D&T probability captured at or after tip")
+        if not str(rec.get("source_ref") or "").strip() or not str(rec.get("probability_method") or "").strip():
+            raise ValueError("D&T source reference and probability method required")
+        pw, pp, pl = (float(rec[f]) for f in ("p_win", "p_push", "p_loss"))
+        if not all(math.isfinite(p) and 0 <= p <= 1 for p in (pw, pp, pl)) or not math.isclose(pw+pp+pl, 1, abs_tol=1e-9, rel_tol=0):
+            raise ValueError("Invalid D&T outcome probabilities")
+        if (k[1] == "Moneyline" or (k[3] is not None and k[3] % 1 == 0.5)) and pp != 0:
+            raise ValueError("Push probability must be zero for decisive contracts")
+        value = (tip, pw, pp, pl, str(rec["source_ref"]), str(rec["probability_method"]))
+        if captured in index[k] and index[k][captured] != value:
+            raise ValueError("Conflicting D&T probability records")
+        index[k][captured] = value
+
+    matched = 0
+    for row in rows:
+        k = key(row["Event ID"], row["Market"], row["Side"], row["Line"])
+        quote = timestamp(row["Quote As-Of UTC"])
+        candidates = [(t, v) for t, v in index.get(k, {}).items() if t <= quote < v[0]]
+        if not candidates:
+            continue
+        t, (_, pw, pp, pl, source, method) = max(candidates, key=lambda pair: pair[0])
+        odds = float(row["American Odds"])
+        if not math.isfinite(odds) or abs(odds) < 100:
+            raise ValueError("Invalid quoted American odds")
+        row["Dunks & Threes EV"] = net_multiple(odds)*pw-pl
+        row["Dunks & Threes Status"] = f"SUPPLIED_UNCERTIFIED: {source}; {method}; captured {t.isoformat()}"
+        matched += 1
+    return matched
+
+
 def _sha(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -467,7 +518,7 @@ def write_workbook(path: Path, rows, lines, changes, pnl_rows, status_rows) -> N
 
 def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Path] = None,
           scoring_db: Optional[Path] = None, accounts_db: Optional[Path] = None, check_r4: bool = True,
-          scored_utc: Optional[str] = None) -> dict:
+          scored_utc: Optional[str] = None, dunks_probabilities: Optional[Path] = None) -> dict:
     from gambling.scoring.sheet import Authority
     out = Path(out); out.mkdir(parents=True, exist_ok=False)
     scored_utc = scored_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -495,6 +546,11 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
                    dict(Item=f"{label}: R4 reproducibility", Value=snap["r4_check"]),
                    dict(Item=f"{label}: R3 forecasts", Value=snap["r3_source"]),
                    dict(Item=f"{label}: source run", Value=f"{run_dir} ({snap['manifest']['run_id']}, {snap['manifest']['validation_status']})")]
+    dunks_count = 0
+    if dunks_probabilities is not None:
+        raw = Path(dunks_probabilities).read_bytes()
+        dunks_count = apply_dunks_probabilities(rows, json.loads(raw))
+        status.append(dict(Item='Dunks & Threes input SHA256', Value=hashlib.sha256(raw).hexdigest()))
     mark_groups(rows)
     mism = [r for r in rows if r["Native Tier Check"] != "MATCH"]
     status += [dict(Item="Pipeline", Value=PIPELINE_ID), dict(Item="Scored UTC", Value=scored_utc),
@@ -505,7 +561,7 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
                dict(Item="EV convention", Value="EV (per 1u risked) = unconditional push-aware b*P(Win) - P(Loss); conditional EV and frozen scorer EV kept beside it"),
                dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism)} match, {len(mism)} mismatch"),
                dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); production Adjusted Kelly not promoted"),
-               dict(Item="Dunks & Threes", Value=DUNKS_STATUS),
+               dict(Item="Dunks & Threes", Value=f"{dunks_count} rows matched; supplied probabilities uncertified" if dunks_probabilities is not None else DUNKS_STATUS),
                dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
                dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
     pnl = pnl_rows(segs, paper, actual)
@@ -559,6 +615,7 @@ def main(argv=None) -> int:
                     help="NBA daily run folder; optional '=VERIFIED|PROVISIONAL[:note]'; first is the primary snapshot")
     ap.add_argument("--out", required=True)
     ap.add_argument("--ledger"); ap.add_argument("--scoring-db"); ap.add_argument("--accounts-db")  # noqa: E702
+    ap.add_argument("--dunks-probabilities", help="JSON array of documented selection-level pregame probabilities")
     a = ap.parse_args(argv)
     runs = []
     for i, spec in enumerate(a.run):
@@ -566,7 +623,7 @@ def main(argv=None) -> int:
         ver, _, note = (rest or "VERIFIED").partition(":")
         runs.append((Path(path), chr(ord("A") + i), ver, note or "native Bovada capture"))
     res = build(runs, Path(a.out), Path(a.ledger) if a.ledger else None, Path(a.scoring_db) if a.scoring_db else None,
-                Path(a.accounts_db) if a.accounts_db else None)
+                Path(a.accounts_db) if a.accounts_db else None, dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None)
     print(json.dumps({k: v for k, v in res["manifest"].items() if k != "status"}, indent=1))
     return 0
 
