@@ -198,10 +198,64 @@ def verify_package(root: Path) -> dict:
                 source_commit=man["source"]["git_commit"])
 
 
+def compare_previous_run(previous: Path, slate: str, rows: list[dict]) -> tuple[list[dict], str]:
+    """Compare same-slate snapshots without rewriting either run or treating missing EV as zero."""
+    previous = Path(previous)
+    manifest_path = previous / "run_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    source = previous / "all_scored.csv"
+    if manifest.get("slate") != slate:
+        raise RuntimeInputError("previous run must be for the same slate")
+    if manifest.get("all_scored_sha256") != _sha(source):
+        raise RuntimeInputError("previous all_scored.csv hash mismatch")
+    with source.open(newline="", encoding="utf-8") as f:
+        old = list(csv.DictReader(f))
+
+    def index(data):
+        out = {}
+        for row in data:
+            # Team matchup plus same slate handles manual vs captured event IDs.
+            k = (row["Game"], row["Market"], row["Side"], row["Release ID"], row["Signal Class"])
+            if k in out:
+                raise RuntimeInputError("ambiguous duplicate row in snapshot: " + repr(k))
+            out[k] = row
+        return out
+
+    def num(row, field):
+        if row is None or row.get(field) in (None, "", "UNAVAILABLE"):
+            return None
+        value = float(row[field])
+        if not math.isfinite(value):
+            raise RuntimeInputError("non-finite comparison value")
+        return value
+
+    A, B = index(old), index(rows)
+    result = []
+    for k in sorted(A.keys() | B.keys()):
+        a, b = A.get(k), B.get(k)
+        if a and b and _utc(a["Quote As-Of UTC"], "previous quote") >= _utc(b["Quote As-Of UTC"], "current quote"):
+            raise RuntimeInputError("previous quote must precede current quote")
+        al, bl = num(a, "Line"), num(b, "Line")
+        ao, bo = num(a, "American Odds"), num(b, "American Odds")
+        ae, be = num(a, "EV (per 1u risked)"), num(b, "EV (per 1u risked)")
+        status = ("NEW" if a is None else "REMOVED" if b is None else
+                  "CHANGED_LINE" if al != bl else "CHANGED_PRICE" if ao != bo else "UNCHANGED")
+        signal = ("NEW_POSITIVE" if be is not None and be > 0 and (ae is None or ae <= 0) else
+                  "NO_LONGER_POSITIVE" if ae is not None and ae > 0 and (be is None or be <= 0) else
+                  "STILL_POSITIVE" if be is not None and be > 0 else "NOT_POSITIVE")
+        result.append({"Game": k[0], "Market": k[1], "Side": k[2], "Release ID": k[3],
+                       "Signal Class": k[4], "Previous Line": al, "Current Line": bl,
+                       "Previous Odds": ao, "Current Odds": bo, "Previous EV": ae, "Current EV": be,
+                       "EV Change": be-ae if ae is not None and be is not None else None,
+                       "Status": status, "Signal Change": signal,
+                       "Previous Quote UTC": a and a["Quote As-Of UTC"], "Current Quote UTC": b and b["Quote As-Of UTC"]})
+    return result, _sha(manifest_path)
+
+
 # ------------------------------------------------------------------ scoring
 def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = None, date: Optional[str] = None,
           verification: str = "PROVISIONAL", note: str = "", scored_utc: Optional[str] = None,
-          authority=None, dunks_probabilities: Optional[Path] = None) -> dict:
+          authority=None, dunks_probabilities: Optional[Path] = None, previous_run: Optional[Path] = None) -> dict:
     """Score one manually supplied board with frozen R4 + R3 and the V3 layer; write the full-market workbook."""
     quotes, out, history = Path(quotes), Path(out), Path(history)
     if verification not in ("VERIFIED", "PROVISIONAL"):
@@ -275,7 +329,14 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
     book = out / f"NBA_BETSHEET_{slate}_{scored_utc[:19].replace(':', '').replace('-', '')}.xlsx"
-    fmp.write_workbook(book, rows, lines, [], fmp.pnl_rows(segs, None, None), status)
+    changes, previous_sha = compare_previous_run(previous_run, slate, rows) if previous_run is not None else ([], None)
+    if previous_sha:
+        status.append(dict(Item="Previous run manifest SHA256", Value=previous_sha))
+        with open(out / "line_changes.csv", "w", newline="", encoding="utf-8") as f:
+            if changes:
+                w = csv.DictWriter(f, fieldnames=list(changes[0]), lineterminator="\n")
+                w.writeheader(); w.writerows(changes)
+    fmp.write_workbook(book, rows, lines, changes, fmp.pnl_rows(segs, None, None), status)
     with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fmp.ORDER, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
@@ -288,6 +349,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
                     workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
+    if previous_sha is not None:
+        manifest.update(previous_run_manifest_sha256=previous_sha, line_changes_sha256=_sha(out / "line_changes.csv"), comparison_rows=len(changes))
     if dunks_sha is not None:
         manifest.update(dunks_probabilities_sha256=dunks_sha, dunks_matched_rows=dunks_count)
     (out / "run_manifest.json").write_bytes(json.dumps(manifest, indent=2).encode("utf-8"))
@@ -313,6 +376,7 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     s.add_argument("--verification", default="PROVISIONAL", choices=["VERIFIED", "PROVISIONAL"])
     s.add_argument("--note", default="")
     s.add_argument("--dunks-probabilities", help="JSON array of documented selection-level pregame probabilities")
+    s.add_argument("--previous-run", help="previous same-slate runtime output directory for line/EV comparison")
     s.add_argument("--skip-verify", action="store_true", help="do not run 'verify' first (not recommended)")
     sub.add_parser("test", help="run the bundled NBA regression tests")
     a = ap.parse_args(argv)
@@ -343,7 +407,8 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     out = Path(a.out) if a.out else (root or Path.cwd()) / "runs" / f"{a.date or 'slate'}_{stamp}"
     try:
         res = score(Path(a.quotes), out, history, a.as_of, a.date, a.verification, a.note,
-                    dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None)
+                    dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None,
+                    previous_run=Path(a.previous_run) if a.previous_run else None)
     except RuntimeInputError as exc:
         print(f"input rejected: {exc}")
         return 2
