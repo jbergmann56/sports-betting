@@ -113,6 +113,8 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Inspect six user-supplied NCAAFB file schemas/counts/hashes; **metadata only**, no raw data transfer to Git and no authority promotion; see `docs/handoff/LOCAL_INPUT_INVENTORY_2026-11-24.md`.
 - [x] Publish Claude model-transfer runbook and startup instructions.
 - [ ] Retrieve/verify missing NHL controls, NCAABB V5 parameter freeze, NCAAFB Weeks8-10 posterior/inputs, NBA R3 challenger, and frozen NFL ZIP scorer members.
+- [x] Reconcile the rebuilt NHL master against official 2020–21 through 2024–25 finals. See the [November 28 audit](docs/research/decisions/2026-11-28-nhl-history-and-segment-readiness.md).
+- [ ] Execute [NHL Plan A](docs/research/decisions/2026-11-29-nhl-plan-a.md) independently of the daily betsheet. Recover the frozen v0.1 segment registry and qualify historical market cohorts before replay.
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
