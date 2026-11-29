@@ -66,3 +66,7 @@ A release that is registered for the sport but whose artifacts are missing still
 ### Recorded eligibility flags (2026-11-25, NCAABB)
 
 When a release records its own pre-bet eligibility decision (NCAABB V4 `stake_eligible`), `action_class` follows that flag: eligible means QUALIFIED. The model's tier label stays in `original_tier` and may differ (V4 marks some "Lean" rows eligible). The adapter never re-tiers. A difference between flag and label is documented in the sport file for review.
+
+### Project-wide interactive ChatGPT presentation (2026-11-29)
+
+User preference: use an interactive positive-EV table for NBA, NCAABB, NCAAFB, NFL and NHL. Default to All models, with model/release filters (Champion, Challenger, research or external baseline as applicable), counts derived from displayed rows, and an optional new-signals-only checkbox (off by default). Retain chronological Central Time ordering, odds, original tier, EV, Full Kelly, Adjusted Kelly when supplied, supported external baseline EV and new/existing labels. Distinguish conditional EV, unverified quote timing and research-only authorization; distinguish unavailable Adjusted Kelly from zero authorized stake. Keep all rows in Excel/CSV. UI filtering never changes model eligibility, data, settlement or authorization. This is a ChatGPT presentation preference, not an application implementation claim.
