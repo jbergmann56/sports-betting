@@ -9,11 +9,13 @@ try:
     from .operational_preflight import preflight
     from .chat_view import export as export_chat
     from .board_compare import export as export_comparison
+    from .scoring_archive import register as archive_register, now as archive_now
 except ImportError:
     from manual_v1 import normalize,read,FIELDS
     from operational_preflight import preflight
     from chat_view import export as export_chat
     from board_compare import export as export_comparison
+    from scoring_archive import register as archive_register, now as archive_now
 
 INVENTORY_SHA256='2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156'
 
@@ -124,7 +126,7 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     for name,headers,data in [('positive_signals.csv',m.HEADERS,positive),('all_contracts.csv',m.ALL_HEADERS,allrows)]:
         with (out/name).open('x',newline='',encoding='utf-8') as f:w=csv.writer(f);w.writerow(headers);w.writerows(data)
 
-def run(a):
+def _run(a):
     validate_mode(a)
     if a.season!=2026:raise ValueError('Only 2026 authority scope')
     cutoff=datetime.fromisoformat(a.cutoff.replace('Z','+00:00')) if a.cutoff else None
@@ -214,10 +216,23 @@ def run(a):
         raise
     finally:(out/'run_report.json').write_text(json.dumps(report,indent=2)+'\n')
 
+def run(a):
+    started=archive_now()
+    code=_run(a)
+    completed=archive_now()
+    out=a.output.resolve()
+    store=getattr(a,'ledger_store',None) or out/'scoring_archive'
+    source=Path(__file__).resolve().parent
+    workflow_hashes={name:sha((source/name).read_bytes()) for name in ('manual_run.py','manual_v1.py','operational_preflight.py','chat_view.py','board_compare.py','scoring_archive.py')}
+    receipt=archive_register(out,store,execution_started=started,execution_completed=completed,authority_sha256=PIN,workflow_hashes=workflow_hashes)
+    with (out/'archive_receipt.json').open('x') as f:json.dump(receipt,f,indent=2);f.write('\n')
+    return code
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('archive','paste','output'):p.add_argument('--'+name,type=Path,required=True)
     for name in ('history','reference','final-observations','nfelo','previous','cash-reference'):p.add_argument('--'+name,type=Path)
+    p.add_argument('--ledger-store',type=Path,help='Optional shared append-only file archive; defaults to run-local scoring_archive');
     p.add_argument('--previous-run',type=Path,help='Completed earlier manual run directory; descriptive comparison only');
     p.add_argument('--inventory',type=Path);p.add_argument('--paste-received');p.add_argument('--archived-replay',action='store_true',help='Explicit archived regression mode; never routine operation');
     p.add_argument('--season',type=int,default=2026);p.add_argument('--slate-date',required=True);p.add_argument('--cutoff');p.add_argument('--research-replay',action='store_true');p.add_argument('--timeout',type=int,default=180)
