@@ -118,17 +118,56 @@ def ledger_paper(ledger: Path, scoring_db: Path) -> tuple[dict, list[dict]]:
     return dict(agg), detail
 
 
-def actual_attributable(accounts_db: Path) -> dict:
-    """NBA wagers that are EXACT pre-bet production-qualified matches, by market, from the latest passed run."""
-    c = sqlite3.connect(f"file:{accounts_db}?mode=ro", uri=True)
-    rid = c.execute("select run_id from latest_passed_run").fetchone()[0]
-    out = {}
-    for market, n, stake, pnl in c.execute(
-            "select market, count(*), sum(stake_cents), sum(net_pnl_cents) from wagers where run_id=? and sport='NBA' "
-            "and prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED' group by market", (rid,)):
-        out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100)
-    cov = c.execute("select max(placed_utc) from wagers where run_id=? and sport='NBA'", (rid,)).fetchone()[0]
-    return dict(by_market=out, run_id=rid, coverage_last_placed_utc=cov)
+def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None) -> dict:
+    """Read settled USD ledger amounts; attribute only unambiguous documented pre-bet scores."""
+    from contextlib import closing
+    with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as c:
+        rid = c.execute("select run_id from latest_passed_run").fetchone()[0]
+        if rid is None:
+            return dict(by_market={}, by_segment={}, run_id=None, coverage_last_placed_utc=None,
+                        attribution_status="NO_PASSED_ACCOUNTS_RUN")
+        out = {}
+        for market, n, stake, pnl in c.execute(
+                "select market, count(*), sum(stake_cents), sum(net_pnl_cents) from wagers where run_id=? and sport='NBA' "
+                "and prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED' group by market", (rid,)):
+            out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100)
+        cov = c.execute("select max(placed_utc) from wagers where run_id=? and sport='NBA'", (rid,)).fetchone()[0]
+        segment = {}
+        if scoring_db:
+            c.execute("ATTACH DATABASE ? AS scoring", (Path(scoring_db).resolve().as_uri() + "?mode=ro",))
+            matches = c.execute("""
+                SELECT w.wager_key, w.stake_cents, w.net_pnl_cents, a.release_id, a.market, a.tier
+                FROM wagers w JOIN wager_links l ON l.run_id=w.run_id AND l.wager_key=w.wager_key
+                JOIN scoring.model_score_attribution a ON CAST(a.score_id AS TEXT)=l.score_id
+                JOIN scoring.model_scores s ON s.score_id=a.score_id
+                WHERE w.run_id=? AND w.sport='NBA' AND a.sport='NBA'
+                AND w.prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED'
+                AND upper(l.match_grade) LIKE 'EXACT%'
+                AND a.attribution IN ('DIRECT','DOCUMENTED','USER_CONFIRMED')
+                AND a.release_id IS NOT NULL AND a.market=w.market AND a.tier=w.original_frozen_tier
+                AND a.action_status='PRODUCTION_QUALIFIED' AND a.production_authorized=1
+                AND w.odds_american=a.quoted_odds AND w.stake_cents>0
+                AND julianday(l.quote_utc)=julianday(a.quote_captured_utc)
+                AND julianday(l.placed_utc)=julianday(w.placed_utc)
+                AND julianday(a.quote_captured_utc)<=julianday(s.scored_at_utc)
+                AND julianday(s.scored_at_utc)<=julianday(w.placed_utc)
+                AND julianday(w.placed_utc)<=julianday(w.settled_utc)
+                """, (rid,)).fetchall()
+            candidates = defaultdict(set)
+            for key, stake, pnl, release, market, tier in matches:
+                candidates[key].add((stake, pnl, release, market, tier))
+            sums = defaultdict(lambda: [0, 0, 0])
+            for choices in candidates.values():
+                if len(choices) != 1:
+                    continue
+                stake, pnl, release, market, tier = next(iter(choices))
+                agg = sums[(release, market, tier)]
+                agg[0] += 1
+                agg[1] += stake
+                agg[2] += pnl
+            segment = {k: dict(n=v[0], stake=v[1]/100, pnl=v[2]/100) for k,v in sums.items()}
+    return dict(by_market=out, by_segment=segment, run_id=rid, coverage_last_placed_utc=cov,
+                attribution_status="STRICT_PREBET_LINKS" if scoring_db else "SCORING_DB_NOT_SUPPLIED")
 
 
 # ----------------------------------------------------------------- scoring
@@ -269,6 +308,13 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                     act_n, act_pnl = "UNAVAILABLE", "UNAVAILABLE"
                     act_basis = ("accounts database not supplied" if actual is None else
                                  "market-level cash evidence only; release/tier attribution not established")
+                    act_per = "UNAVAILABLE"
+                    if actual is not None and is_tier:
+                        evidence = actual.get("by_segment", {}).get((fm.RELEASE_ID[model], m, tier))
+                        if evidence:
+                            act_n, act_pnl = evidence["n"], evidence["pnl"]
+                            act_per = round(act_pnl / act_n, 2)
+                            act_basis = f"strict pre-bet release/market/tier links; accounts run {actual['run_id']}"
                     rows.append({**base,
                                  "Model Name": f"{model} {fm.ROLE[model].lower()} ({fm.MODELS[model]})",
                                  "Release ID": fm.RELEASE_ID[model],
@@ -300,7 +346,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Prospective Paper Cash P&L ($)": "UNAVAILABLE",
                                  "Prospective Paper Basis": ("native V4.9 ledger Nov 22-23 slates, unique contracts, re-settled on ESPN finals"
                                                              if paper is not None else "ledger not supplied"),
-                                 "Actual Attributable P&L ($)": act_pnl, "Actual Attributable P&L per Bet ($)": "UNAVAILABLE", "Actual Wager Count": act_n,
+                                 "Actual Attributable P&L ($)": act_pnl, "Actual Attributable P&L per Bet ($)": act_per, "Actual Wager Count": act_n,
                                  "Actual Attribution Basis": act_basis,
                                  "Production Qualification": prod,
                                  "Verification Status": f"{verification}: {note}",
@@ -429,7 +475,7 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
     v3, cfg = fm.load_v3()
     segs = fm.v27_segments()
     paper, paper_detail = (ledger_paper(ledger, scoring_db) if ledger and scoring_db else (None, []))
-    actual = actual_attributable(accounts_db) if accounts_db else None
+    actual = actual_attributable(accounts_db, scoring_db) if accounts_db else None
     rows, lines, status = [], [], []
     for run_dir, label, verification, note in runs:
         snap = score_run(run_dir, v3, cfg, check_r4)
@@ -497,6 +543,13 @@ def pnl_rows(segs: dict, paper: Optional[dict], actual: Optional[dict]) -> list[
                         "Segment": f"NBA {m} EXACT_PREBET_PRODUCTION_QUALIFIED", "Bets": a["n"], "P&L": a["pnl"],
                         "Unit": "USD", "P&L per Bet": round(a["pnl"] / a["n"], 2) if a["n"] else None, "ROI": a["pnl"] / a["stake"] if a["stake"] else None,
                         "Basis": f"accounts run {actual['run_id']}; NBA placements through {actual['coverage_last_placed_utc']}"})
+    if actual is not None:
+        for (release, market, tier), a in sorted(actual.get("by_segment", {}).items()):
+            pnl.append({"Evidence Type": "4. Actual realized (verified segment; subset of market aggregate)",
+                        "Model": release, "Segment": SEG_OF.get((market, tier), f"{market} {tier}"),
+                        "Bets": a["n"], "P&L": a["pnl"], "Unit": "USD",
+                        "P&L per Bet": round(a["pnl"]/a["n"], 2), "ROI": a["pnl"]/a["stake"],
+                        "Basis": f"strict pre-bet links; accounts run {actual['run_id']}; do not sum with market totals"})
     return pnl
 
 
