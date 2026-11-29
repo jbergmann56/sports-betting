@@ -201,6 +201,16 @@ def main(argv=None, *, capture_context=None):
         delivery.write_new(out/'delivery_preparation_failure.json',
                            {'status':'DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
         return delivery.DELIVERY_FAILED
+    from . import display_delivery
+    # Display is a separate delivery product. Do not invalidate accepted scores.
+    try:
+        display_delivery.publish(out)
+    except Exception as exc:
+        delivery.write_new(out/'display_delivery_failure.json',
+                           {'status':'DISPLAY_DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
+        if not a.csv_only:
+            delivery.deliver(out,a.excel_timeout)
+        return delivery.DELIVERY_FAILED
     if a.csv_only:return 0
     return delivery.deliver(out,a.excel_timeout)
 
