@@ -65,7 +65,8 @@ def display_view(rows, *, model=None, only_new=False, sort="time"):
     visible = [r for r in positives if (model is None or r["model_release_id"] == model)
                and (not only_new or r.get("confirmed_new") is True)]
     visible.sort(key=lambda r: (_start(r), str(contract(r)), r["model_release_id"]))
-    fields = {"ev": "ev", "pnl": "actual_segment_pnl", "paper": "paper_segment_pnl_units"}
+    fields = {"ev": "ev", "pnl": "actual_segment_pnl", "paper": "paper_segment_pnl_units",
+              "baseline": "baseline_ev", "kelly": "full_kelly"}
     if sort in fields:
         field = fields[sort]
         def rank(r):
