@@ -11,6 +11,26 @@ MODELS = {
     'EXISTING-OU-RESEARCH-UNCHANGED': 'Shared PFPA',
 }
 
+
+def paper_reference(row):
+    """Week 12 settled research reference, never exact postseason cash evidence."""
+    ev = numeric(row.get('ev'))
+    date = row.get('date') or ''
+    if row.get('market') != 'Spread' or ev is None or ev <= 0 or date <= '2026-11-21':
+        return {}
+    version = row.get('model_version')
+    if version == 'FROZEN-CONTINUOUS-v1-20261023' and row.get('tier') == 'B provisional':
+        bets, pnl, cohort = 2, -0.1304347826086957, 'B provisional'
+    elif version == 'NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119':
+        bets, pnl, cohort = 10, 3.3577807056067925, 'Positive EV'
+    else:
+        return {}
+    return {'Paper P&L': pnl, 'paper_reference_bets': bets,
+            'paper_reference_cohort': cohort, 'paper_reference_units': 'flat stake units',
+            'paper_reference_first': '2026-11-20', 'paper_reference_last': '2026-11-21',
+            'paper_reference_source': 'R13 evidence/paper_forward_segments.csv',
+            'paper_reference_coverage': 'Regular-season historical reference; not exact postseason segment; repeated cohort not additive'}
+
 def translate(row):
     tip = row.get('tip')
     timestamp = None
@@ -36,4 +56,4 @@ def translate(row):
         'Hist. P&L': numeric(row.get('cash_pnl')) if cash_verified else None,
         '$/Bet': numeric(row.get('cash_pnl_per_bet')) if cash_verified else None,
         'Paper P&L': None,
-    }
+    } | paper_reference(row)
