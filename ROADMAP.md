@@ -229,3 +229,10 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] CI run 123 and actual November 29 reference display/workbook parity recorded.
 - [x] Add manifest-verified display sidecar publication to NHL daily runner; add regression tests for immutable output, counts and checksum failure.
 - [ ] Verify integration CI and complete/partial archived one-command display delivery; then certify live baseline and Bovada retrieval. Statistical research remains separate.
+
+### NHL Plan B native replay and omitted spread intake
+
+- [x] CI run 137 passed both integration regression jobs.
+- [x] Fresh frozen November 29 native replay (427 historical games, 40 scored records, 8 positives, 12 PuckCast comparisons); all reference native fields match within numeric tolerance.
+- [x] Patch strict and partial intake to accept omitted Grand Salami spread with complete ML/totals; add four regression tests.
+- [ ] Confirm new CI; execute one-command wrapper including display JSON and Excel against replay reference; continue automated feed acceptance.
