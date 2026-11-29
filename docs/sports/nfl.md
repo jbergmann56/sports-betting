@@ -21,3 +21,9 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## Plan A and Plan B — November 29, 2026
+
+[Plan B — NFL Model Research and Calibration](../research/nfl/PLAN_B.md) is the separate research workstream. Its [source index](../research/nfl/SOURCE_INDEX.json) pins the existing NFL adapter, operational-checkpoint and shared-modeldata branches and records which external research objects remain unimported. These are pointers to open workstreams, not assertions that their code is merged into this branch.
+
+Plan A continues operational scoring and bet-sheet delivery under its recorded release authority. A validated Plan B improvement receives a new versioned release before separately approved integration. This registration changes no model probability, tier, Kelly allocation, frozen prediction or actual cash P&L.

@@ -1,0 +1,62 @@
+# Plan B — NFL Model Research and Calibration
+
+Recorded November 29, 2026 (America/Chicago). User-supplied scope, priority order and statuses.
+
+**Objective:** Improve predictive accuracy, probability calibration, out-of-sample profitability and portfolio allocation through independently validated research.
+
+Plan B is the separate NFL research workstream. Plan A remains the operational scoring, intake, bet-sheet and delivery workstream. Research does not delay or silently modify Plan A.
+
+| Priority | Research workstream | Status |
+|---|---|---|
+| 1 | Champion and Challenger prospective performance evaluation | Pending |
+| 2 | Probability calibration by market and segment | Partial |
+| 3 | Integer-spread push calibration | Promising candidate |
+| 4 | Integer-total push calibration | Unresolved |
+| 5 | Moneyline tie probability calibration | Unresolved |
+| 6 | Joint score and outcome distribution modeling | Pending |
+| 7 | Adjusted Kelly optimizer defect correction | Identified |
+| 8 | Probability uncertainty and Kelly adjustment | Pending |
+| 9 | Same-game and cross-game exposure modeling | Pending |
+| 10 | Comparative nfelo predictive performance | Pending |
+| 11 | Feature engineering and alternative model research | Ongoing |
+| 12 | Tier and segment profitability reassessment | Pending |
+| 13 | Walk-forward and prospective validation | Pending |
+| 14 | Champion–Challenger promotion evaluation | Pending |
+
+## Research rules
+
+- Preserve original model results and releases.
+- Prevent look-ahead bias and data leakage.
+- Evaluate models using chronological out-of-sample testing.
+- Separate actual realized performance from backtesting.
+- Require evidence before modifying tier thresholds or model probabilities.
+- Never automatically promote a research model into operational scoring.
+- Register research code, model artifacts and validation evidence in GitHub.
+
+A successfully validated research improvement becomes a new versioned model release that can subsequently be integrated into Plan A. Validation, release registration, code merge and operational/wagering authorization remain distinct recorded decisions under the [existing handoff protocol](../../handoff/RESEARCH_TO_DEVELOPMENT.md).
+
+## How to read the statuses
+
+The table preserves the user's planning statuses. “Promising candidate” is not validation or operational authorization. “Identified” for the Adjusted Kelly optimizer records a reported defect; a specific failing fixture and root cause have not been linked by this registration. Existing capture, nfelo input validation, feature-cutoff or delivery code does not establish prospective predictive performance.
+
+The November 28 segment study already provides retrospective evidence for workstreams 2, 6, 11–13. It does not turn priority 1 or priority 13 into completed prospective validation. No completed prospective cohort or current performance result is asserted by adopting this plan.
+
+## GitHub and data connection
+
+Use [SOURCE_INDEX.json](SOURCE_INDEX.json) for pinned branch/commit pointers, archive identities and explicit import/verification states. GitHub is the shared record for code, specifications, research decisions, model/artifact manifests and validation evidence. A branch or archived report is not merged production authority.
+
+The existing `gambling/modeldata` store remains the shared data authority. Working SQLite stays on local disk and consistent backups go to OneDrive; do not run it from a synced folder or create a parallel research database. Account transactions, wagers and actual realized cash P&L stay in the separate accounts store. New imports produce reconciliation reports covering files, new objects, duplicates, conflicts, dependencies and checksums. Imports never promote models.
+
+Keep private source bytes and large datasets outside this public Git repository. Register reproducible identities, paths and hashes where verified. The archive entries in this registration are pointers; this change does not claim that their full contents were imported into the repository or shared store.
+
+## Immediate research sequence
+
+Priority 1 begins with identifying a genuine pregame paired Champion/Challenger cohort under approved frozen releases and the shared store. No postgame retrieval or retrospective reconstruction becomes prospective evidence.
+
+The prior finding of 196 incompatible independent-calibration target vectors belongs under priority 6. A constrained target-reconciliation candidate must preserve original forecasts and carry a new research identity. Reproducing the reported optimizer defect belongs under priority 7 and requires a failing example before any correction is described as complete. These are separate investigations.
+
+Record outcomes through the existing decision/implementation handoff. Do not revise tiers, model probabilities or allocations merely by changing this plan.
+
+## Registration validation
+
+This is a documentation and source-index change. The 14 priorities and seven rules were checked against the user's plan, source pointers were checked against the repository tree or artifact metadata, and operational-change flags remain false. No local model tests, archive import, refit, promotion or actual cash-result refresh was performed for this registration.

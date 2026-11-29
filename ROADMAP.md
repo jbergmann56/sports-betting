@@ -116,3 +116,12 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+## NFL Plan B research registration (2026-11-29)
+
+- [x] Record the user's 14 ordered workstreams and exact statuses in [Plan B](docs/research/nfl/PLAN_B.md).
+- [x] Link existing NFL adapter, checkpoint and shared-modeldata branches and archived research through [SOURCE_INDEX.json](docs/research/nfl/SOURCE_INDEX.json), with import and verification gaps explicit.
+- [ ] Complete prospective Champion/Challenger paired-cohort evaluation and subsequent research workstreams using the existing shared store.
+- [ ] Register any newly validated research improvement as a distinct release before integration into Plan A.
+
+This is planning/source registration only. No source-data migration, scorer change, model promotion, new allocation or actual cash-P&L refresh is marked complete.

@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "sport": "NFL",
+  "recorded_date_ct": "2026-11-29",
+  "repository": "jbergmann56/sports-betting",
+  "scope": "NFL Plan B research and calibration; source connection and planning only",
+  "authority": {
+    "merged_integration_branch": "main",
+    "reviewed_main_commit": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
+    "plan_path": "docs/research/nfl/PLAN_B.md",
+    "data_authority": "The existing gambling/modeldata store; working SQLite and large source bytes remain local/off Git.",
+    "account_authority": "Separate reconciled accounts store; personal wagers, transactions and realized cash P&L are not modeldata or public Git fixtures.",
+    "import_promotes_models": false
+  },
+  "workstreams": [
+    {
+      "id": "NFL-B01",
+      "priority": 1,
+      "workstream": "Champion and Challenger prospective performance evaluation",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B02",
+      "priority": 2,
+      "workstream": "Probability calibration by market and segment",
+      "status": "Partial",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B03",
+      "priority": 3,
+      "workstream": "Integer-spread push calibration",
+      "status": "Promising candidate",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B04",
+      "priority": 4,
+      "workstream": "Integer-total push calibration",
+      "status": "Unresolved",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B05",
+      "priority": 5,
+      "workstream": "Moneyline tie probability calibration",
+      "status": "Unresolved",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B06",
+      "priority": 6,
+      "workstream": "Joint score and outcome distribution modeling",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B07",
+      "priority": 7,
+      "workstream": "Adjusted Kelly optimizer defect correction",
+      "status": "Identified",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B08",
+      "priority": 8,
+      "workstream": "Probability uncertainty and Kelly adjustment",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B09",
+      "priority": 9,
+      "workstream": "Same-game and cross-game exposure modeling",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B10",
+      "priority": 10,
+      "workstream": "Comparative nfelo predictive performance",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B11",
+      "priority": 11,
+      "workstream": "Feature engineering and alternative model research",
+      "status": "Ongoing",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B12",
+      "priority": 12,
+      "workstream": "Tier and segment profitability reassessment",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B13",
+      "priority": 13,
+      "workstream": "Walk-forward and prospective validation",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    },
+    {
+      "id": "NFL-B14",
+      "priority": 14,
+      "workstream": "Champion–Challenger promotion evaluation",
+      "status": "Pending",
+      "status_basis": "User-supplied Plan B, 2026-11-29",
+      "operational_authorization": false
+    }
+  ],
+  "research_rules": [
+    "Preserve original model results and releases.",
+    "Prevent look-ahead bias and data leakage.",
+    "Evaluate models using chronological out-of-sample testing.",
+    "Separate actual realized performance from backtesting.",
+    "Require evidence before modifying tier thresholds or model probabilities.",
+    "Never automatically promote a research model into operational scoring.",
+    "Register research code, model artifacts and validation evidence in GitHub."
+  ],
+  "existing_work": [
+    {
+      "id": "frozen_nfl_adapter",
+      "branch": "sport/nfl",
+      "commit": "f293ceab3688a335104f11dea59763e3c1327269",
+      "pull_request": 8,
+      "paths": [
+        "gambling/models/nfl/rev2_legacy.py",
+        "tests/test_nfl_adapter.py",
+        "docs/sports/nfl.md"
+      ],
+      "evidence_state": "REPOSITORY_SOURCE_INSPECTED_OPEN_PR",
+      "live_certification": "Not established by this registration"
+    },
+    {
+      "id": "nfl_plan_a_checkpoint",
+      "branch": "sport/nfl-checkpoint-20261128",
+      "commit": "0953c6d2a65cdacb48984ad125452c60e559a512",
+      "pull_request": 19,
+      "paths": [
+        "gambling/betsheets/nfl/manual_run.py",
+        "gambling/betsheets/nfl/nfelo_guard.py",
+        "gambling/betsheets/nfl/operational_preflight.py",
+        "gambling/models/nfl/nfl_feature_cutoff.py"
+      ],
+      "evidence_state": "REPOSITORY_TREE_INSPECTED_OPEN_PR",
+      "purpose": "Existing operational/manual-scoring work; capture acceptance is separate from predictive calibration"
+    },
+    {
+      "id": "shared_modeldata",
+      "branch": "feature/core-model-data-sqlite",
+      "commit": "e72911d6d102b9062394819bd0ac107a74eb1c67",
+      "pull_request": 9,
+      "paths": [
+        "gambling/modeldata/"
+      ],
+      "evidence_state": "OPEN_PR_DEPENDENCY",
+      "database_bytes_committed": false
+    },
+    {
+      "id": "nfl_modeldata_recovery",
+      "branch": "feature/core-nfl-recovery-import",
+      "commit": "d84d4cded52a61076e2a96ca0b955a80afbdef04",
+      "pull_request": 20,
+      "paths": [
+        "gambling/modeldata/nfl_recovery.py",
+        "gambling/modeldata/archived_research.py",
+        "gambling/models/nfl/recovery_bridge.py"
+      ],
+      "evidence_state": "REPOSITORY_SOURCE_AND_TREE_INSPECTED_OPEN_PR",
+      "frozen_archive": "NFL_BETSHEET_RECOVERY_CANDIDATE_R2_20261128.zip",
+      "archive_sha256": "170f1b5da2e7b17438a34967c71a07c0acb1282ae40e3b8a64b71a877c32c40d",
+      "archive_hash_basis": "Constant read from the existing importer; archive not rehashed in this registration",
+      "import_executed_by_this_change": false
+    }
+  ],
+  "archived_research": [
+    {
+      "id": "segment_study_20261128",
+      "archive": "NFL_SEGMENT_RESEARCH_20261128_REPRODUCIBLE.zip",
+      "report": "NFL_RESEARCH_REPORT_20261128.md",
+      "data_member": "results/ALL_ORIGINAL_SCORED.csv",
+      "data_sha256": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+      "evidence_basis": "Prior completed research checkpoint in this conversation; not re-executed in this registration",
+      "historical_games": 974,
+      "score_rows": 70718,
+      "overlapping_segment_tests": 376,
+      "independent_calibration_incompatible_target_games": 196,
+      "prior_reported_tests_passed": 13,
+      "prospective_games_added_by_this_change": 0,
+      "repository_import_status": "NOT_IMPORTED_BY_THIS_DOCUMENTATION_CHANGE",
+      "workstreams": [
+        "NFL-B02",
+        "NFL-B06",
+        "NFL-B11",
+        "NFL-B12",
+        "NFL-B13"
+      ]
+    },
+    {
+      "id": "checkpoint51",
+      "archive": "NFL_MANUAL_RESEARCH_ACCEPTANCE_CHECKPOINT51.zip",
+      "evidence_state": "ARTIFACT_FILENAME_AND_METADATA_VERIFIED_CONTENTS_NOT_INSPECTED",
+      "repository_import_status": "NOT_IMPORTED_BY_THIS_DOCUMENTATION_CHANGE"
+    },
+    {
+      "id": "checkpoint52",
+      "archive": "NFL_OPERATIONAL_PREFLIGHT_CHECKPOINT52.zip",
+      "evidence_state": "ARTIFACT_FILENAME_AND_METADATA_VERIFIED_CONTENTS_NOT_INSPECTED",
+      "repository_import_status": "NOT_IMPORTED_BY_THIS_DOCUMENTATION_CHANGE"
+    }
+  ],
+  "validation": {
+    "documentation_only": true,
+    "local_clone_executed": false,
+    "local_tests_executed": false,
+    "reason": "Earlier git clone was not executed because automatic approval review hit a usage limit; that failure does not establish a test result.",
+    "historical_forecasts_modified": false,
+    "model_probabilities_modified": false,
+    "tiers_modified": false,
+    "kelly_allocations_modified": false,
+    "actual_cash_pnl_modified": false,
+    "model_promotions": 0,
+    "raw_source_objects_imported": 0
+  },
+  "next_action": "Start NFL-B01 by identifying and freezing a genuine pregame Champion/Challenger paired cohort from approved releases and the existing shared store. Continue B06 target-reconciliation and B07 optimizer reproduction as separate research tracks; neither changes Plan A without release integration."
+}
