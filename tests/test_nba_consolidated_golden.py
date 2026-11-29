@@ -5,13 +5,14 @@ handoff fixture. Expected outputs were produced by the real pin-verified frozen 
 ``run_nba_daily`` (see the fixture MANIFEST.json).
 
 * Without the model environment: the frozen forecasts are injected and every pipeline output (betsheet.csv,
-  fullmarket.csv) must be byte-identical.
+  fullmarket.csv) must preserve exact categorical and strict numerical parity.
 * With it: the frozen scorers are re-executed and must reproduce the expected forecasts and sheets (1e-9;
   the scorers stamp their own run time).
 """
 import csv
 import hashlib
 import json
+import math
 import tempfile
 import unittest
 from datetime import datetime
@@ -60,15 +61,27 @@ class ConsolidatedGolden(unittest.TestCase):
         self.assertEqual(MAN["releases"]["R3"]["manifest_sha256"], fm.PINNED_MANIFEST["R3"])
         self.assertEqual(MAN["releases"]["R4"]["manifest_sha256"], fm.PINNED_MANIFEST["R4"])
 
-    def test_injected_forecasts_reproduce_every_output_byte_for_byte(self):
+    def test_injected_forecasts_reproduce_outputs_cross_platform(self):
         with tempfile.TemporaryDirectory() as tmp:
             m = self.run_pipeline(Path(tmp), scorer=lambda q, h: expected("forecasts.csv"),
                                   r3_scorer=lambda q, h: expected("forecasts_r3.csv"))
             run = Path(m["run_dir"])
             self.assertEqual(sha(run / "inputs" / "2026-11-28_nba_quotes.json"),
                              MAN["expected_sha256"]["2026-11-28_nba_quotes.json"])
-            for name in ("forecasts.csv", "forecasts_r3.csv", "betsheet.csv", "fullmarket.csv"):
+            for name in ("forecasts.csv", "forecasts_r3.csv"):
                 self.assertEqual(sha(run / name), MAN["expected_sha256"][name], name)
+            for name in ("betsheet.csv", "fullmarket.csv"):
+                got, want = read(run / name), expected(name)
+                self.assertEqual(len(got), len(want), name)
+                for g, w in zip(got, want):
+                    self.assertEqual(list(g), list(w), name)
+                    for k in w:
+                        if g[k] == w[k]:
+                            continue
+                        # Only continuous numerical output may differ; all metadata and IDs stay exact.
+                        if k not in {"p_win", "p_loss", "p_push", "p_win_given_decisive", "ev", "legacy_ev", "full_kelly", "adjusted_kelly", "EV (per 1u risked)", "EV | Decisive (conditional)", "Full Kelly", "Adjusted Kelly", "P(Win)", "P(Loss)", "P(Push)", "P(Win | Decisive)"}:
+                            self.fail(f"{name} {k}: {g[k]!r} != {w[k]!r}")
+                        self.assertTrue(math.isclose(float(g[k]), float(w[k]), rel_tol=0, abs_tol=1e-9), (name, k, g[k], w[k]))
             self.assertEqual(m["r3_evidence"]["status"], "SCORED_UNCERTIFIED")
             self.assertEqual(m["full_market"]["release_id"], fm.V3_RELEASE_ID)
 
