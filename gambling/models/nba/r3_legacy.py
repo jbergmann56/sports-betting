@@ -1,33 +1,34 @@
-"""Recovered R3 challenger compatibility adapter (no model changes)."""
+"""Recovered R3 challenger adapter (no model changes).
+
+R3 (``NBA_AUTHORITATIVE_R3_20261029``, registry ``NBA_R3_20261029``) is a CHALLENGER: scored when its
+pinned release verifies, never wager-authorized. Its rows use R4's identical native mapping; R3 totals
+must stay SHADOW (the frozen scorer demotes them itself; this adapter rejects anything else).
+"""
 from __future__ import annotations
 
-import hashlib
-from pathlib import Path
 from dataclasses import replace
+from typing import Iterable
 
+from gambling.models.base import BLOCKED, ScoreRow
 from gambling.models.nba import fullmarket as fm
 from gambling.models.nba import r4_legacy as r4
 
 SCORER_LABEL = fm.R3_LABEL
 RELEASE_ID = r4.CHALLENGER
-PINNED_MANIFEST = "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22"
-# In-repo copy of the recovered release (legacy_models/nba_r3, see its PROVENANCE.md); its
-# RELEASE_HASHES.json hashes to PINNED_MANIFEST. Use is still opt-in (``--r3-release-dir``).
+PINNED_MANIFEST = fm.PINNED_MANIFEST["R3"]
+# In-repo copy of the recovered release (legacy_models/nba_r3, see its PROVENANCE.md); registered with its
+# file hashes in migration 0010. Scored by default in the daily NBA pipeline when it verifies.
 BUNDLED_RELEASE_DIR = fm.R3_DIR
 
 
 def verify_release(release_dir):
-    """Require the exact recovered release manifest; the scorer checks its dependencies."""
-    release_dir = Path(release_dir)
-    manifest = release_dir / "RELEASE_HASHES.json"
-    if hashlib.sha256(manifest.read_bytes()).hexdigest() != PINNED_MANIFEST:
-        raise ValueError("R3 release manifest hash mismatch")
-    return release_dir
+    """Pinned manifest hash plus every listed file (``fullmarket.verify_release``)."""
+    return fm.verify_release("R3", release_dir)
 
 
-def run_frozen_scorer(quotes_json, history, release_dir):
-    """Verify the pinned manifest, then run the unchanged frozen scorer (shared launcher in ``fullmarket``)."""
-    return fm.run_frozen("R3", quotes_json, history, release_dir=verify_release(release_dir))
+def run_frozen_scorer(quotes_json, history, release_dir=BUNDLED_RELEASE_DIR):
+    """Run the unchanged frozen R3 scorer through the shared launcher (verifies the release first)."""
+    return fm.run_frozen("R3", quotes_json, history, release_dir=release_dir)
 
 
 def adapt(forecasts, quotes):
@@ -49,6 +50,12 @@ def adapt(forecasts, quotes):
     rows = r4.adapt(translated, quotes)
     return [replace(s, release_id=RELEASE_ID, recorded_role="CHALLENGER")
             for s in rows if s.release_id == r4.CHAMPION]
+
+
+def blocked(quotes: Iterable, reason: str) -> list[ScoreRow]:
+    """One explicit BLOCKED R3 row per quote (scorer unavailable, release failed verification, or disabled)."""
+    return [ScoreRow(RELEASE_ID, q.quote_id, BLOCKED, reason=reason, recorded_role="CHALLENGER")
+            for q in quotes if q.sport == "NBA"]
 
 
 def combine(r4_forecasts, r3_forecasts, quotes):

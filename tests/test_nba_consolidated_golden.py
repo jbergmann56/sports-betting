@@ -1,0 +1,157 @@
+"""Golden fixture NBA_CONSOLIDATED_20261128: the consolidated daily NBA betsheet (R4 + R3 + V3).
+
+Inputs: the verified native Bovada capture 20261128T154022Z_b11a20 and the Nov 27 history used by the ChatGPT
+handoff fixture. Expected outputs were produced by the real pin-verified frozen R4 and R3 scorers through
+``run_nba_daily`` (see the fixture MANIFEST.json).
+
+* Without the model environment: the frozen forecasts are injected and every pipeline output (betsheet.csv,
+  fullmarket.csv) must be byte-identical.
+* With it: the frozen scorers are re-executed and must reproduce the expected forecasts and sheets (1e-9;
+  the scorers stamp their own run time).
+"""
+import csv
+import hashlib
+import json
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+
+from gambling.models.nba import fullmarket as fm
+from gambling.pipeline.nba import run_nba_daily
+from tests.test_nba_adapter import MODEL_ENV, registry_authority
+
+# A pipeline regression fixture (not an archived-scorer replay, so not under tests/golden/fixtures).
+FIX = Path(__file__).parent / "fixtures" / "nba_consolidated_20261128"
+MAN = json.loads((FIX / "MANIFEST.json").read_text(encoding="utf-8"))
+HISTORY = (FIX / MAN["history"]["path"]).resolve()
+NOW = datetime.fromisoformat(MAN["now_utc"])
+STAMPS = {"Frozen_UTC", "score_as_of_utc"}
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def read(p):
+    with open(p, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def expected(name):
+    return read(FIX / "expected" / name)
+
+
+class ConsolidatedGolden(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.auth = registry_authority()
+
+    def run_pipeline(self, root, **kw):
+        return run_nba_daily("2026-11-28", FIX / "inputs" / "quotes.csv", root, None, base_history=HISTORY,
+                             authority=self.auth, now=NOW, **kw)
+
+    def test_fixture_integrity(self):
+        self.assertEqual(sha(FIX / "inputs" / "quotes.csv"), MAN["capture"]["sha256"])
+        self.assertTrue(MAN["capture"]["sha256"].startswith("2d4d8bb951f7a395"))
+        self.assertEqual(sha(HISTORY), MAN["history"]["sha256"])
+        for name, h in MAN["expected_sha256"].items():
+            self.assertEqual(sha(FIX / "expected" / name), h, name)
+        self.assertEqual(MAN["releases"]["R3"]["manifest_sha256"], fm.PINNED_MANIFEST["R3"])
+        self.assertEqual(MAN["releases"]["R4"]["manifest_sha256"], fm.PINNED_MANIFEST["R4"])
+
+    def test_injected_forecasts_reproduce_every_output_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            m = self.run_pipeline(Path(tmp), scorer=lambda q, h: expected("forecasts.csv"),
+                                  r3_scorer=lambda q, h: expected("forecasts_r3.csv"))
+            run = Path(m["run_dir"])
+            self.assertEqual(sha(run / "inputs" / "2026-11-28_nba_quotes.json"),
+                             MAN["expected_sha256"]["2026-11-28_nba_quotes.json"])
+            for name in ("forecasts.csv", "forecasts_r3.csv", "betsheet.csv", "fullmarket.csv"):
+                self.assertEqual(sha(run / name), MAN["expected_sha256"][name], name)
+            self.assertEqual(m["r3_evidence"]["status"], "SCORED_UNCERTIFIED")
+            self.assertEqual(m["full_market"]["release_id"], fm.V3_RELEASE_ID)
+
+    def test_sheet_content(self):
+        sheet = expected("betsheet.csv")
+        self.assertEqual(len(sheet), 60)                           # 5 games x 6 sides x (R4, R3)
+        prod = sorted(r["selection"] + " " + r["line"] for r in sheet if r["status"] == "PRODUCTION_QUALIFIED")
+        self.assertEqual(prod, ["Brooklyn Nets 6.5", "Milwaukee Bucks 12.0", "Philadelphia 76ers 13.0"])
+        self.assertTrue(all(r["model_release_id"] == fm.RELEASE_ID["R4"] for r in sheet
+                            if r["status"] == "PRODUCTION_QUALIFIED"))
+        r3 = [r for r in sheet if r["model_release_id"] == fm.RELEASE_ID["R3"]]
+        self.assertEqual(len(r3), 30)
+        self.assertEqual({r["status"] for r in r3 if r["original_tier"] in ("B", "B+")}, {"QUALIFIED_NOT_WAGER_AUTHORIZED"})
+        for r in sheet:
+            if r["model_status"] in ("SCORED", "CONDITIONAL_SCORED"):
+                # every scored row has a known push probability: primary EV is unconditional
+                self.assertEqual((r["model_status"], r["ev_basis"]), ("SCORED", "UNCONDITIONAL"))
+            if r["push_probability_status"] == "MODEL":     # integer line: V3 push, conditional kept beside it
+                pp, pw, pwd = float(r["p_push"]), float(r["p_win"]), float(r["p_win_given_decisive"])
+                self.assertAlmostEqual(pw, (1 - pp) * pwd, places=12)
+                b = 100 / abs(float(r["american_odds"]))
+                self.assertAlmostEqual(float(r["ev"]), b * pw - (1 - pp - pw), places=12)
+                if r["legacy_ev"]:   # frozen scorer's own EV, where it reported one, is conditional on decisive
+                    self.assertAlmostEqual(float(r["legacy_ev"]), b * pwd - (1 - pwd), places=9)
+        mil = next(r for r in sheet if r["selection"] == "Milwaukee Bucks" and r["market"] == "Spread"
+                   and r["model_release_id"] == fm.RELEASE_ID["R4"])
+        self.assertAlmostEqual(float(mil["ev"]), 0.0406, delta=0.00005)          # ChatGPT handoff, push-aware
+        self.assertAlmostEqual(float(mil["legacy_ev"]), 0.042146, delta=0.000001)  # frozen scorer, conditional
+
+    def test_fullmarket_content(self):
+        rows = expected("fullmarket.csv")
+        self.assertEqual(len(rows), 64)                            # (30 broad + tier rows) per model
+        self.assertEqual({r["Release ID"] for r in rows}, set(fm.RELEASE_ID.values()))
+        self.assertEqual({r["Probability Framework"] for r in rows}, {f"{fm.V3_LABEL} ({fm.V3_RELEASE_ID})"})
+        self.assertEqual({r["Native Tier Check"] for r in rows}, {"MATCH"})
+        for r in rows:
+            if r["Release ID"] == fm.RELEASE_ID["R3"]:   # R4 segment performance is never assigned to R3
+                self.assertEqual((r["Total Profit/Loss"], r["Historical Sample Size"]), ("UNAVAILABLE", "UNAVAILABLE"))
+                self.assertFalse(r["Production Qualification"].startswith("PRODUCTION"))
+        sheet = {(r["model_release_id"], r["event_id"], r["market"], r["side"]): r for r in expected("betsheet.csv")}
+        for r in rows:   # the two outputs agree on the original-tier contracts
+            if r["Signal Class"].startswith("Original"):
+                eid = r["Contract ID"].split("|")[0]
+                s = sheet[(r["Release ID"], eid, r["Market"], r["Side"])]
+                self.assertAlmostEqual(float(r["EV (per 1u risked)"]), float(s["ev"]), places=12)
+                self.assertAlmostEqual(float(r["Full Kelly"]), float(s["full_kelly"]), places=12)
+
+    def test_workbook_path_uses_the_same_run_outputs(self):
+        """nba_fullmarket.build on the daily run: same R3 forecasts (hash-checked), identical full-market rows."""
+        from gambling.pipeline import nba_fullmarket as fmp
+        with tempfile.TemporaryDirectory() as tmp:
+            m = run_nba_daily("2026-11-28", FIX / "inputs" / "quotes.csv", Path(tmp), None, base_history=HISTORY,
+                              now=NOW, scorer=lambda q, h: expected("forecasts.csv"),
+                              r3_scorer=lambda q, h: expected("forecasts_r3.csv"))
+            run = Path(m["run_dir"])
+            res = fmp.build([(run, "A", "VERIFIED", "native Bovada capture")], Path(tmp) / "wb", check_r4=False,
+                            scored_utc=NOW.isoformat(timespec="seconds"))
+            status = {s["Item"]: s["Value"] for s in res["manifest"]["status"]}
+            self.assertTrue(status["A: R3 forecasts"].startswith("RUN_FOLDER"))
+            self.assertEqual(sha(Path(tmp) / "wb" / "all_scored.csv"), sha(run / "fullmarket.csv"))
+            self.assertTrue(all(r["Production Qualification"].startswith(("QUALIFIED_REGISTRY_NOT_SUPPLIED",
+                                                                          "BROAD", "QUALIFIED_TIER_NO", "SHADOW"))
+                                for r in res["rows"]))   # no registry, no production status
+            (run / "forecasts_r3.csv").write_text("tampered", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "hash differs from the run manifest"):
+                fmp.build([(run, "A", "VERIFIED", "x")], Path(tmp) / "wb2", check_r4=False)
+
+    @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
+    def test_frozen_scorers_reproduce_the_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(self.run_pipeline(Path(tmp))["run_dir"])
+            for name in ("forecasts.csv", "forecasts_r3.csv", "betsheet.csv", "fullmarket.csv"):
+                got, want = read(run / name), expected(name)
+                self.assertEqual(len(got), len(want), name)
+                for g, w in zip(got, want):
+                    for k in w:
+                        if k in STAMPS or g[k] == w[k]:
+                            continue
+                        try:
+                            self.assertLessEqual(abs(float(g[k]) - float(w[k])), 1e-9, (name, k, g[k], w[k]))
+                        except ValueError:
+                            self.fail(f"{name} {k}: {g[k]!r} != {w[k]!r}")
+
+
+if __name__ == "__main__":
+    unittest.main()

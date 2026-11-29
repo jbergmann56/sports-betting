@@ -10,11 +10,16 @@ Steps (each recorded in ``manifest.json`` with SHA-256 hashes):
    folder. Team names the base never used stop the run unless explicitly allowed. The scorer itself
    rejects history more than 7 days stale.
 3. **Scoring:** the unchanged ``legacy_models/nba_r4/nba.py score`` (it verifies its own release hashes).
-   Opt-in (``r3_release_dir`` / ``--r3-release-dir``): the recovered frozen R3 challenger
-   (``legacy_models/nba_r3``, manifest pinned in ``r3_legacy``) on the SAME quotes JSON and history,
-   written to ``forecasts_r3.csv``; manifest ``r3_evidence`` = ``SCORED_UNCERTIFIED``. Otherwise ``BLOCKED``.
-4. **Sheet:** every quoted side of the slate x R4 champion and the R3 challenger (BLOCKED unless opted in;
-   never wager-authorized), authority from the release registry at quote time, written as CSV and Excel.
+   By default also the recovered frozen R3 challenger (``legacy_models/nba_r3``, pinned manifest) on the
+   SAME quotes JSON and history, through the same launcher, written to ``forecasts_r3.csv``; if the release
+   does not verify or the scorer fails, R3 is BLOCKED with the reason (``--no-r3`` disables it).
+   Scoring availability only: R3 is never wager-authorized.
+3b. **Full market (default):** the frozen V3 layer gives the line-specific push probability, so integer-line
+   rows become unconditional (P(win) = (1 - P(push)) x P(win | decisive)), and writes ``fullmarket.csv``
+   (R4 and R3 x original-tier and broad V3 bases; shared with ``nba_fullmarket``). ``--no-full-market``
+   gives the original R4-only sheet.
+4. **Sheet:** every quoted side of the slate x R4 champion and the R3 challenger, authority from the
+   release registry at quote time, written as CSV and Excel.
 
 Nothing is written to ``gambling.sqlite``; the scoring database is opened read-only. Each run gets its own
 new folder ``<data>/daily/NBA/<date>/<run_id>/``; nothing is overwritten.
@@ -31,6 +36,7 @@ from typing import Callable, Optional
 from gambling.core.quotes import complete_board, from_capture_csv
 from gambling.models.nba import r4_legacy as r4
 from gambling.models.nba import r3_legacy as r3
+from gambling.models.nba import fullmarket as fm
 from gambling.results.espn import nba_history_rows, write_nba_history
 from gambling.pipeline.common import CENTRAL, VALIDATION_STATUS, PipelineError, finish, git_commit, new_run_dir, sha
 from gambling.pipeline.common import latest_capture as _latest_capture
@@ -53,12 +59,49 @@ def slate_quotes(quotes_csv: Path, slate: str) -> list:
     return complete_board(qs)
 
 
+def _write_rows(path: Path, rows: list[dict], fieldnames: Optional[list] = None) -> None:
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames or list(rows[0]), lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def _score_r3(r3_release_dir, r3_scorer, quotes_json: Path, history: Path, quotes: list, run_dir: Path):
+    """R3 challenger ScoreRows + evidence. Default release: scored when it verifies, else BLOCKED with the
+    reason. An explicitly given release directory that fails is an error (the user asked for it)."""
+    explicit = Path(r3_release_dir).resolve() != r3.BUNDLED_RELEASE_DIR.resolve()
+    try:
+        fc = (r3_scorer(quotes_json, history) if r3_scorer
+              else r3.run_frozen_scorer(quotes_json, history, r3_release_dir))
+        if not fc:
+            raise PipelineError("R3 scorer returned no forecasts")
+        rows = r3.adapt(fc, quotes)
+    except (ValueError, RuntimeError, OSError, PipelineError) as exc:
+        if explicit:
+            raise
+        reason = f"R3_UNAVAILABLE: {type(exc).__name__}: {str(exc)[:300]}"
+        return None, r3.blocked(quotes, reason), {"status": "BLOCKED", "reason": reason}
+    out = run_dir / "forecasts_r3.csv"
+    _write_rows(out, fc)
+    return fc, rows, {"status": "SCORED_UNCERTIFIED", "release_id": r3.RELEASE_ID,
+                      "release_dir": str(r3_release_dir), "release_manifest_sha256": r3.PINNED_MANIFEST,
+                      "forecasts_sha256": _sha(out), "wagering_authorized": False}
+
+
 def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Optional[Path],
                   base_history: Path = BASE_HISTORY, allow_new_names: bool = False,
                   scorer: Optional[Callable[[Path, Path], list[dict]]] = None,
                   authority: Optional[Authority] = None, now: Optional[datetime] = None,
-                  r3_release_dir: Optional[Path] = None) -> dict:
-    """Run the pipeline for one slate date; return the manifest. ``scorer`` is for tests (default: frozen)."""
+                  r3_release_dir: Optional[Path] = r3.BUNDLED_RELEASE_DIR,
+                  r3_scorer: Optional[Callable[[Path, Path], list[dict]]] = None,
+                  full_market: bool = True) -> dict:
+    """Run the pipeline for one slate date; return the manifest.
+
+    Defaults: R4 champion + R3 challenger (when its pinned release verifies) + the V3 full-market layer
+    (push-aware probabilities on the sheet, ``fullmarket.csv``). ``r3_release_dir=None`` and
+    ``full_market=False`` give the original R4-only sheet (archived Nov 12 replay). ``scorer`` / ``r3_scorer``
+    are for tests (default: the frozen scorers).
+    """
     started = now or datetime.now(timezone.utc)
     Date.fromisoformat(slate)
     quotes_csv, base_history = Path(quotes_csv), Path(base_history)
@@ -105,24 +148,38 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
             w.writeheader()
             w.writerows(forecasts)
     scores = r4.adapt(forecasts, quotes)
-    r3_evidence = {"status": "BLOCKED", "reason": "R3 release directory not configured"}
-    if r3_release_dir is not None:
-        release = r3.verify_release(r3_release_dir)
-        r3_forecasts = r3.run_frozen_scorer(inputs / f"{slate}_nba_quotes.json", history, release)
-        if not r3_forecasts:
-            raise PipelineError("configured R3 scorer returned no forecasts")
-        r3_output = run_dir / "forecasts_r3.csv"
-        with r3_output.open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(r3_forecasts[0]), lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(r3_forecasts)
-        scores = r3.combine(forecasts, r3_forecasts, quotes)
-        r3_evidence = {"status": "SCORED_UNCERTIFIED", "release_manifest_sha256": r3.PINNED_MANIFEST,
-                       "forecasts_sha256": _sha(r3_output)}
+    r3_forecasts = None
+    if r3_release_dir is None:
+        # original R4-only sheet: R4.adapt's own R3 placeholders (archived Nov 12 replay text) are kept
+        r3_evidence = {"status": "DISABLED", "reason": "R3 scoring disabled for this run"}
+    else:
+        r3_forecasts, r3_rows, r3_evidence = _score_r3(r3_release_dir, r3_scorer, inputs / f"{slate}_nba_quotes.json",
+                                                       history, quotes, run_dir)
+        scores = [s for s in scores if s.release_id == r4.CHAMPION] + r3_rows
 
-    # 4) sheet
+    # 3b) V3 full-market layer: push-aware probabilities + full-market rows (same quotes, history, releases)
     if authority is None and scoring_db:
         authority = Authority.from_sqlite(str(scoring_db))
+    full_market_evidence = {"status": "DISABLED"}
+    if full_market:
+        from gambling.pipeline import nba_fullmarket as fmp
+        v3, cfg = fm.load_v3()
+        by_id = {q.quote_id: q for q in quotes}
+        scores = [fm.push_aware(s, by_id[s.quote_id].market, by_id[s.quote_id].line, v3, cfg) for s in scores]
+        with open(quotes_csv, newline="", encoding="utf-8") as f:
+            capture_rows = [r for r in csv.DictReader(f) if r["sport"] == "NBA"]
+        snap = dict(games=json.loads(quotes_json), forecasts={"R4": forecasts, "R3": r3_forecasts},
+                    capture=capture_rows, shas=dict(history=history_sha, capture=_sha(quotes_csv)))
+        fm_rows, _ = fmp.build_rows(snap, "A", "VERIFIED", "native Bovada capture", v3, cfg, fm.v27_segments(),
+                                    None, None, started.isoformat(timespec="seconds"), authority)
+        fmp.mark_groups(fm_rows)
+        _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.ORDER)
+        full_market_evidence = {"status": "SCORED", "release_id": fm.V3_RELEASE_ID, "label": fm.V3_LABEL,
+                                "code_sha256": fm.V3_CODE_SHA, "config_sha256": fm.V3_CONFIG_SHA,
+                                "push_source": fm.PUSH_SOURCE, "rows": len(fm_rows),
+                                "fullmarket_csv_sha256": _sha(run_dir / "fullmarket.csv")}
+
+    # 4) sheet
     rows = mark_new_vs_previous(assemble(quotes, scores, authority, releases=list(r4.RELEASES)), None)
     as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc})
     manifest = {
@@ -131,6 +188,11 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         "releases": {"champion": r4.CHAMPION, "challenger": r4.CHALLENGER, "scorer_label": r4.SCORER_LABEL,
                      "scorer_verifies": "legacy_models/nba_r4/RELEASE_HASHES.json"},
         "r3_evidence": r3_evidence,
+        "full_market": full_market_evidence,
+        "ev_convention": ("ev = unconditional push-aware where a push probability is known (half-point lines; integer "
+                          "lines via the frozen V3 push table); p_win_given_decisive and legacy_ev (frozen scorer, "
+                          "conditional on a decisive result) kept beside it") if full_market else
+                         "ev per scorer probability basis; integer lines CONDITIONAL_DECISIVE",
         "authority_source": str(scoring_db) if authority is not None and scoring_db else
         ("injected" if authority is not None else "NONE (no registry: sheet statuses cannot be production)"),
         "inputs": {

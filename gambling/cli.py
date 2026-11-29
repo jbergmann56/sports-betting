@@ -268,8 +268,10 @@ def cmd_daily(args, paths: Paths) -> int:
         db = paths.database if paths.database.exists() else None
         if args.sport == "NBA":
             from .pipeline.nba import run_nba_daily
+            from .models.nba.r3_legacy import BUNDLED_RELEASE_DIR
+            r3_dir = None if args.no_r3 else Path(args.r3_release_dir) if args.r3_release_dir else BUNDLED_RELEASE_DIR
             m = run_nba_daily(args.date, capture, paths.data_dir, db, allow_new_names=args.allow_new_names,
-                              r3_release_dir=Path(args.r3_release_dir) if args.r3_release_dir else None)
+                              r3_release_dir=r3_dir, full_market=not args.no_full_market)
         elif args.sport == "NHL":
             from .pipeline.nhl import run_nhl_daily
             m = run_nhl_daily(args.date, capture, paths.data_dir, db)
@@ -449,7 +451,11 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--date", required=True, help="slate date (Central), YYYY-MM-DD")
     daily.add_argument("--capture", help="capture quotes.csv or run folder (default: newest capture with NBA)")
     daily.add_argument("--allow-new-names", action="store_true", help="NBA: accept ESPN team names the history never used")
-    daily.add_argument("--r3-release-dir", help="NBA: path to the verified frozen R3 challenger release")
+    daily.add_argument("--r3-release-dir", help="NBA: frozen R3 challenger release to use instead of the in-repo "
+                       "legacy_models/nba_r3 (must match the pinned manifest; failure stops the run)")
+    daily.add_argument("--no-r3", action="store_true", help="NBA: do not score the R3 challenger")
+    daily.add_argument("--no-full-market", action="store_true",
+                       help="NBA: skip the V3 full-market layer (original R4-only probability basis)")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")

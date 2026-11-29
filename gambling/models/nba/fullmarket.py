@@ -46,21 +46,39 @@ R3_LABEL = "NBA_AUTHORITATIVE_R3_20261029"
 V3_LABEL = "NBA_MODEL_AUTHORITY_V3_FULL_MARKET"
 MODELS = {"R4": R4_LABEL, "R3": R3_LABEL}
 ROLE = {"R4": "CHAMPION", "R3": "CHALLENGER"}
+# Registry identities (model_releases.release_id; migrations 0005 and 0010).
+RELEASE_ID = {"R4": "NBA_R4_V27_20261030", "R3": "NBA_R3_20261029"}
+V3_RELEASE_ID = "NBA_V3_FULL_MARKET_20261122"  # V3 manifest: "Effective: 2026-11-22"
+RELEASE_DIR = {"R4": R4_DIR, "R3": R3_DIR}
+# SHA-256 of each release's RELEASE_HASHES.json (R4: registry migration 0005; R3: ChatGPT pin, migration 0010).
+PINNED_MANIFEST = {"R4": "72aba7903aebc4d8595bcb4fb782f44505cf8b05d5cb2439f93d6b88fa8e558a",
+                   "R3": "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22"}
 
 
 def _sha(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def run_frozen(model: str, quotes_json: Path, history: Path, release_dir: Path | None = None) -> list[dict]:
-    """Run the unchanged frozen ``nba.py score`` of R4 or R3 in a temp copy; return forecasts rows.
+def verify_release(model: str, release_dir: Path | None = None) -> Path:
+    """Pinned manifest hash, then every file the manifest lists. Returns the verified directory."""
+    d = Path(release_dir) if release_dir is not None else RELEASE_DIR[model]
+    manifest = d / "RELEASE_HASHES.json"
+    if _sha(manifest) != PINNED_MANIFEST[model]:
+        raise ValueError(f"{model} release manifest hash mismatch")
+    for rel, h in json.loads(manifest.read_text(encoding="utf-8")).items():
+        if _sha(d / rel) != h:
+            raise ValueError(f"{model} release file hash mismatch: {rel}")
+    return d
 
-    ``release_dir`` overrides the in-repo release (the caller verifies it, e.g. ``r3_legacy.verify_release``).
-    """
-    src = Path(release_dir) if release_dir is not None else {"R4": R4_DIR, "R3": R3_DIR}[model]
+
+def run_frozen(model: str, quotes_json: Path, history: Path, release_dir: Path | None = None,
+               workdir: Path | None = None) -> list[dict]:
+    """The one launcher for the frozen NBA scorers: verify the pinned release, then run its unchanged
+    ``nba.py score`` in a temp copy and return the forecasts rows (release label checked)."""
+    src = verify_release(model, release_dir)
     with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp)
-        shutil.copytree(src, work / "pkg")
+        work = Path(workdir or tmp)
+        shutil.copytree(src, work / "pkg", dirs_exist_ok=True)
         out = work / "out"
         done = subprocess.run([sys.executable, "-B", str(work / "pkg" / "nba.py"), "score", "--quotes",
                                str(Path(quotes_json).resolve()), "--history", str(Path(history).resolve()),
@@ -116,5 +134,34 @@ def score_game(v3, cfg, structural: dict, quote_row: list) -> dict:
             ("Total", "Under"): tt["under"], ("Moneyline", "Away"): ml["away"], ("Moneyline", "Home"): ml["home"]}
 
 
-__all__ = ["MODELS", "R3_LABEL", "R4_LABEL", "ROLE", "V3_LABEL", "load_v3", "run_frozen", "score_game",
-           "v27_segments"]
+PUSH_SOURCE = f"{V3_LABEL} frozen line push table (config {V3_CONFIG_SHA[:16]})"
+
+
+def v3_push_probability(v3, cfg, market: str, line: float | None) -> float | None:
+    """Frozen V3 push probability for a quoted line (depends on the line only, not on the model)."""
+    if line is None or market == "Moneyline":
+        return None
+    return v3["_spread_push_prob"](float(line), cfg) if market == "Spread" else v3["_total_push_prob"](float(line), cfg)
+
+
+def push_aware(row, market: str, line: float | None, v3, cfg):
+    """Turn a CONDITIONAL_SCORED row (P(win | decisive), push unknown) into SCORED using the frozen V3 push
+    probability: P(win) = (1 - P(push)) * P(win | decisive). The model's conditional number stays in
+    ``p_win_given_decisive`` and the frozen scorer's own conditional EV in ``legacy_ev``. Other rows unchanged."""
+    from dataclasses import replace
+    from gambling.models.base import CONDITIONAL_SCORED, PUSH_MODEL, SCORED, UNCONDITIONAL
+    if row.status != CONDITIONAL_SCORED:
+        return row
+    pp = v3_push_probability(v3, cfg, market, line)
+    if pp is None:
+        return row
+    p = row.p_win_given_decisive
+    diag = dict(row.diagnostics, push_probability_source=PUSH_SOURCE,
+                conditional_probability_basis="P(win | decisive) from the frozen release")
+    return replace(row, status=SCORED, p_win=(1 - pp) * p, p_loss=(1 - pp) * (1 - p), p_push=pp,
+                   probability_basis=UNCONDITIONAL, push_probability_status=PUSH_MODEL, diagnostics=diag)
+
+
+__all__ = ["MODELS", "PINNED_MANIFEST", "PUSH_SOURCE", "R3_LABEL", "R4_LABEL", "RELEASE_ID", "ROLE", "V3_LABEL",
+           "V3_RELEASE_ID", "load_v3", "push_aware", "run_frozen", "score_game", "v27_segments", "v3_push_probability",
+           "verify_release"]

@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from gambling.models.nba import r3_legacy as r3, r4_legacy as r4
+from gambling.models.nba import fullmarket as fm, r3_legacy as r3, r4_legacy as r4
 from gambling.cli import build_parser
 from tests.test_nba_adapter import MODEL_ENV
 
@@ -30,12 +30,16 @@ class R3IntegrationTests(unittest.TestCase):
             directory = Path(tmp)
             with self.assertRaises(FileNotFoundError):
                 r3.verify_release(directory)
-            payload = b"synthetic manifest"
+            (directory / "nba.py").write_bytes(b"synthetic scorer")
+            payload = ('{"nba.py": "%s"}' % hashlib.sha256(b"synthetic scorer").hexdigest()).encode()
             (directory / "RELEASE_HASHES.json").write_bytes(payload)
             with self.assertRaisesRegex(ValueError, "manifest hash mismatch"):
                 r3.verify_release(directory)
-            with patch.object(r3, "PINNED_MANIFEST", hashlib.sha256(payload).hexdigest()):
+            with patch.dict(fm.PINNED_MANIFEST, {"R3": hashlib.sha256(payload).hexdigest()}):
                 self.assertEqual(r3.verify_release(directory), directory)
+                (directory / "nba.py").write_bytes(b"tampered")   # listed files are checked too
+                with self.assertRaisesRegex(ValueError, "file hash mismatch: nba.py"):
+                    r3.verify_release(directory)
 
     def test_wrong_release_rejected(self):
         with self.assertRaisesRegex(ValueError, "unexpected R3 release"):
@@ -122,24 +126,49 @@ class R3FrozenEvidenceTests(unittest.TestCase):
                     self.assertIsNone(s.p_win)
 
     @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
-    def test_pipeline_opt_in_records_r3_evidence(self):
+    def test_pipeline_scores_r3_by_default_and_records_evidence(self):
         from gambling.pipeline.nba import run_nba_daily
         from tests.test_pipeline_nba import NOW, archived_forecasts
         from tests.test_nba_adapter import registry_authority
         with tempfile.TemporaryDirectory() as tmp:
             off = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, Path(tmp) / "a", None,
-                                scorer=lambda q, h: archived_forecasts(), authority=registry_authority(), now=NOW)
-            self.assertEqual(off["r3_evidence"]["status"], "BLOCKED")
+                                scorer=lambda q, h: archived_forecasts(), authority=registry_authority(), now=NOW,
+                                r3_release_dir=None)
+            self.assertEqual(off["r3_evidence"]["status"], "DISABLED")
             on = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, Path(tmp) / "b", None,
-                               scorer=lambda q, h: archived_forecasts(), authority=registry_authority(), now=NOW,
-                               r3_release_dir=r3.BUNDLED_RELEASE_DIR)
+                               scorer=lambda q, h: archived_forecasts(), authority=registry_authority(), now=NOW)
             ev = on["r3_evidence"]
             self.assertEqual((ev["status"], ev["release_manifest_sha256"]), ("SCORED_UNCERTIFIED", r3.PINNED_MANIFEST))
             out = Path(on["run_dir"]) / "forecasts_r3.csv"
             self.assertEqual(hashlib.sha256(out.read_bytes()).hexdigest(), ev["forecasts_sha256"])
-            # R4 champion forecasts are untouched by the opt-in
+            # R4 champion forecasts are untouched by R3 scoring
             self.assertEqual((Path(off["run_dir"]) / "forecasts.csv").read_bytes(),
                              (Path(on["run_dir"]) / "forecasts.csv").read_bytes())
+            # an explicitly named release that fails verification stops the run
+            with tempfile.TemporaryDirectory() as bad:
+                (Path(bad) / "RELEASE_HASHES.json").write_text("{}", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "manifest hash mismatch"):
+                    run_nba_daily("2026-11-12", r4.CAPTURE_20261112, Path(tmp) / "c", None,
+                                  scorer=lambda q, h: archived_forecasts(), authority=registry_authority(),
+                                  now=NOW, r3_release_dir=Path(bad))
+
+    def test_default_r3_failure_is_blocked_not_fatal(self):
+        from gambling.pipeline.nba import run_nba_daily
+        from tests.test_pipeline_nba import NOW, archived_forecasts
+        from tests.test_nba_adapter import registry_authority
+
+        def broken(q, h):
+            raise RuntimeError("scorer environment missing")
+        with tempfile.TemporaryDirectory() as tmp:
+            m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, Path(tmp), None, scorer=lambda q, h: archived_forecasts(),
+                              r3_scorer=broken, authority=registry_authority(), now=NOW)
+            self.assertEqual(m["r3_evidence"]["status"], "BLOCKED")
+            sheet = _read(Path(m["run_dir"]) / "betsheet.csv")
+            r3_rows = [r for r in sheet if r["model_release_id"] == r3.RELEASE_ID]
+            self.assertEqual(len(r3_rows), 24)
+            self.assertTrue(all(r["status"] == "BLOCKED" and r["status_reason"].startswith("R3_UNAVAILABLE: RuntimeError")
+                                for r in r3_rows))
+            self.assertEqual(m["outputs"]["sheet_status"]["PRODUCTION_QUALIFIED"], 2)
 
 
 if __name__ == "__main__":

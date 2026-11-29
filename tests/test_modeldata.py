@@ -61,7 +61,7 @@ class StoreTests(unittest.TestCase):
             self.s.register_run("r2", "REPLAY", ["NFL_INVENTED_RELEASE"], {}, [])
         self.assertIsNone(self.s.fetchone("SELECT run_id FROM md_model_runs WHERE run_id = 'r2'"))
         before = self.s.fetchone("SELECT COUNT(*) FROM model_releases")[0]
-        self.assertEqual(before, 18)  # registering runs never adds releases
+        self.assertEqual(before, 19)  # registering runs never adds releases (19 = 18 + NBA V3, migration 0010)
 
     def test_run_links_are_foreign_keys(self):
         with self.assertRaises(sqlite3.IntegrityError):
