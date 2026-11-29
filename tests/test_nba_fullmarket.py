@@ -148,5 +148,59 @@ class CashAttribution(unittest.TestCase):
             self.assertIn('do not sum',summary[-1]['Basis'])
 
 
+
+class DunksComparison(unittest.TestCase):
+    def setUp(self):
+        from gambling.pipeline.nba_fullmarket import apply_dunks_probabilities
+        self.apply = apply_dunks_probabilities
+        self.rec = dict(event_id="event1", market="Spread", side="Away", line=4,
+                        captured_utc="2026-11-29T17:00:00Z", tip_utc="2026-11-29T21:00:00Z",
+                        p_win=.55, p_push=.05, p_loss=.40, source_ref="synthetic-test",
+                        probability_method="synthetic-test")
+        self.row = {"Event ID":"event1", "Market":"Spread", "Side":"Away", "Line":4,
+                    "Quote As-Of UTC":"2026-11-29T18:00:00Z", "American Odds":-110,
+                    "Dunks & Threes EV":None, "Dunks & Threes Status":"UNAVAILABLE"}
+
+    def test_integer_push_and_duplicate_model_rows(self):
+        rows = [dict(self.row), dict(self.row)]
+        self.assertEqual(self.apply(rows,[self.rec]),2)
+        for row in rows:
+            self.assertAlmostEqual(row["Dunks & Threes EV"],.10)
+            self.assertIn("SUPPLIED_UNCERTIFIED",row["Dunks & Threes Status"])
+
+    def test_half_point_negative_ev(self):
+        row = dict(self.row, Line=4.5)
+        rec = dict(self.rec,line=4.5,p_win=.48,p_push=0,p_loss=.52)
+        self.assertEqual(self.apply([row],[rec]),1)
+        self.assertAlmostEqual(row["Dunks & Threes EV"],.48*100/110-.52)
+
+    def test_missing_wrong_contract_and_future_capture(self):
+        for rec in (dict(self.rec,event_id="other"),dict(self.rec,line=5),
+                    dict(self.rec,side="Home"),dict(self.rec,market="Total"),
+                    dict(self.rec,captured_utc="2026-11-29T18:01:00Z")):
+            row = dict(self.row)
+            self.assertEqual(self.apply([row],[rec]),0)
+            self.assertIsNone(row["Dunks & Threes EV"])
+        row = dict(self.row, **{"Quote As-Of UTC":"2026-11-29T21:00:00Z"})
+        self.assertEqual(self.apply([row],[self.rec]),0)
+
+    def test_latest_eligible_capture(self):
+        row = dict(self.row)
+        later = dict(self.rec,captured_utc="2026-11-29T17:59:00Z",p_win=.50,p_loss=.45)
+        self.assertEqual(self.apply([row],[later,self.rec]),1)
+        self.assertAlmostEqual(row["Dunks & Threes EV"],.50*100/110-.45)
+
+    def test_reject_invalid_evidence(self):
+        for rec in (dict(self.rec,p_win=.7),dict(self.rec,p_win=float("nan")),
+                    dict(self.rec,line=4.5),dict(self.rec,market="Moneyline",line=None),
+                    dict(self.rec,captured_utc="2026-11-29T21:00:00Z"),
+                    dict(self.rec,captured_utc="2026-11-29T17:00:00"),
+                    dict(self.rec,source_ref=""),dict(self.rec,probability_method="")):
+            with self.subTest(rec=rec), self.assertRaises(ValueError):
+                self.apply([dict(self.row)],[rec])
+        with self.assertRaises(ValueError):
+            self.apply([dict(self.row)],[self.rec,dict(self.rec,p_win=.50,p_loss=.45)])
+
+
 if __name__ == "__main__":
     unittest.main()
