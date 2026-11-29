@@ -61,3 +61,40 @@ jobs:
         run: python -m pip install -r requirements-models.txt pyarrow
       - name: Model-data tests and golden-from-database proof
         run: python -m unittest tests.test_modeldata -v
+
+  nba-portable-runtime:
+    # Build and test the actual portable distribution from a clean checkout.
+    # Historical fixture is deliberate; live scoring supplies refreshed local history.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned model environment
+        run: python -m pip install -r requirements-models.txt
+      - name: Build NBA runtime from committed fixture history
+        run: |
+          python -m gambling.pipeline.nba_export --out "$RUNNER_TEMP/nba-dist" --history tests/fixtures/nba_20261128_handoff/inputs/nba_history_through_2026-11-27.csv
+      - name: Extract and verify distribution
+        run: |
+          cd "$RUNNER_TEMP/nba-dist"
+          sha256sum -c NBA_SCORING_RUNTIME.zip.sha256
+          python -m zipfile -e NBA_SCORING_RUNTIME.zip "$RUNNER_TEMP/nba-extracted"
+          cd "$RUNNER_TEMP/nba-extracted/NBA_SCORING_RUNTIME"
+          python nba_runtime.py verify
+      - name: Run full packaged NBA acceptance suite
+        run: |
+          cd "$RUNNER_TEMP/nba-extracted/NBA_SCORING_RUNTIME"
+          python nba_runtime.py test
+      - name: Publish verified portable runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: NBA_SCORING_RUNTIME
+          path: |
+            ${{ runner.temp }}/nba-dist/NBA_SCORING_RUNTIME.zip
+            ${{ runner.temp }}/nba-dist/NBA_SCORING_RUNTIME.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
