@@ -7,9 +7,11 @@ from zoneinfo import ZoneInfo
 try:
     from .manual_v1 import normalize,read,FIELDS
     from .operational_preflight import preflight
+    from .chat_view import export as export_chat
 except ImportError:
     from manual_v1 import normalize,read,FIELDS
     from operational_preflight import preflight
+    from chat_view import export as export_chat
 
 INVENTORY_SHA256='2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156'
 
@@ -89,6 +91,7 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     from artifact_tool import Workbook,SpreadsheetFile
     gs,allrows,positive=m.compact(ledger,context='OBSERVATION_TIME_UNAVAILABLE' if report['previous_supplied'] else 'NO_PREVIOUS_BOARD')
     report['positive_records']=len(positive);report['contracts']=len(gs)
+    export_chat(out/'chat_view.json',ledger,m,report)
     wb=Workbook.create()
     def table(name,headers,data,pct=m.PCT):
         s=wb.worksheets.add(name);n=len(data)+1;s.get_range_by_indexes(0,0,n,len(headers)).values=[headers]+data
@@ -195,11 +198,11 @@ def run(a):
             report.update(status='RESEARCH_REPLAY_NOT_CERTIFIED' if scored else 'AUDIT_ONLY_BLOCKED',scorer_rows=len(scored),blocked_rows=len(ledger)-len(scored),model_rows=len(ledger),blocked_games=blocks)
             write(out/'pasted_odds.csv',quotes);write(out/'ledger.csv',ledger,list(dict.fromkeys(BASE+[k for r in ledger for k in r])))
             present(root,out,ledger,quotes,report,refs,optional.get('cash_reference'))
-            report['output_hashes']={name:sha((out/name).read_bytes()) for name in ('ledger.csv','betsheet.xlsx','pasted_odds.csv','positive_signals.csv','all_contracts.csv')}
+            report['output_hashes']={name:sha((out/name).read_bytes()) for name in ('ledger.csv','betsheet.xlsx','pasted_odds.csv','positive_signals.csv','all_contracts.csv','chat_view.json')}
             return 0 if scored else 2
     except Exception as exc:
         report.update(status='FAILED',error=str(exc))
-        for name in ('ledger.csv','betsheet.xlsx','positive_signals.csv','all_contracts.csv','preview.png'):(out/name).unlink(missing_ok=True)
+        for name in ('ledger.csv','betsheet.xlsx','positive_signals.csv','all_contracts.csv','preview.png','chat_view.json'):(out/name).unlink(missing_ok=True)
         for child in out.glob('week[0-9][0-9]'):
             if child.is_dir():shutil.rmtree(child)
         raise
