@@ -124,16 +124,21 @@ def run(a):
                 args=[sys.executable,'-B','nfl_run_betsheet.py','--quotes',str(path),'--history',str(sources['history']),'--reference',str(sources['reference']),'--final-observations',str(sources['final_observations']),'--runner','frozen/nfl_score_week11.py','--models','inputs/models.json','--segment-archive','inputs/segment_archive.zip','--season',str(a.season),'--week',str(w),'--output',name]
                 if a.cutoff:args+=['--cutoff',a.cutoff]
                 if a.research_replay:args+=['--research-replay']
-                if 'nfelo' in optional:args+=['--nfelo',str(optional['nfelo'])]
+                # Pasted quotes have no independently evidenced receipt; never pass external forecasts.
+                if 'nfelo' in optional:wr['nfelo_admission']='BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE'
                 done=subprocess.run(args,cwd=root,capture_output=True,text=True,timeout=a.timeout);(out/f'{name}.log').write_text(done.stdout+'\n'+done.stderr)
                 audit=json.loads((dest/'chronology_report.json').read_text());wr.update(status=audit['execution_decision'],blockers=audit['blockers'],exit_code=done.returncode)
                 if done.returncode==2 and audit['execution_decision']=='BLOCKED_NO_SCORING':
                     if {p.name for p in dest.iterdir()}!={'chronology_report.json'}:raise ValueError('Unexpected blocked artifacts')
                     for q in ready:blocks[q['game_key']]=';'.join(audit['blockers'])
                 elif done.returncode==0 and audit['execution_decision'] in ('INPUT_GATES_PASSED_NOT_CERTIFIED','RESEARCH_REPLAY_WITH_PROVENANCE_GAPS'):
-                    if audit['source_hashes']['quotes']!=sha(path.read_bytes()) or any(audit['source_hashes'].get(k)!=sha(p.read_bytes()) for k,p in sources.items()) or ('nfelo' in optional and audit['source_hashes'].get('nfelo')!=sha(optional['nfelo'].read_bytes())):raise ValueError('Scorer input hash mismatch')
+                    if audit['source_hashes']['quotes']!=sha(path.read_bytes()) or any(audit['source_hashes'].get(k)!=sha(p.read_bytes()) for k,p in sources.items()):raise ValueError('Scorer input hash mismatch')
                     rr=read(dest/'ledger.csv')
                     if {(*key(r),r['role']) for r in rr}!={(*key(q),role) for q in ready for role in ROLES} or len(rr)!=2*len(ready):raise ValueError('Scorer contract mismatch')
+                    if 'nfelo' in optional:
+                        for r in rr:
+                            if r['market']!='Total':r['nfelo_status']='BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE'
+                            if r.get('nfelo_ev') not in ('',None) or r.get('nfelo_binary_diagnostic_ev') not in ('',None):raise ValueError('Unexpected benchmark on manual input')
                     scored+=rr
                     for title,f in [('Segment reference','segment_reference.csv'),('Market policy reference','market_policy_reference.csv')]:
                         if (dest/f).exists():
@@ -143,6 +148,7 @@ def run(a):
                 else:raise RuntimeError('Unexpected V1 exit: '+str(done.returncode))
                 shutil.copytree(dest,out/name)
             ledger=assemble(quotes,scored,blocks,read(optional['previous']) if 'previous' in optional else [])
+            report['nfelo_admission']='BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE' if 'nfelo' in optional else 'NOT_SUPPLIED'
             report.update(status='RESEARCH_REPLAY_NOT_CERTIFIED' if scored else 'AUDIT_ONLY_BLOCKED',scorer_rows=len(scored),blocked_rows=len(ledger)-len(scored),model_rows=len(ledger),blocked_games=blocks)
             write(out/'pasted_odds.csv',quotes);write(out/'ledger.csv',ledger,list(dict.fromkeys(BASE+[k for r in ledger for k in r])))
             present(root,out,ledger,quotes,report,refs,optional.get('cash_reference'))
