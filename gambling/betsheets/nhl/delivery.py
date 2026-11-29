@@ -139,6 +139,9 @@ def deliver(root,timeout=180, *, runner=subprocess.run):
     staged=attempt/'staged.xlsx';final=root/'betsheet.xlsx'
     report={'status':'STARTED','started_utc':utcnow(),'score_receipt_unchanged':True,
             'live_certified':False}
+    # An external process kill cannot execute finally. Persist the start first;
+    # a start without a final receipt is incomplete, not evidence of failure or success.
+    write_new(attempt/'started.json',report)
     try:
         plan,receipt,_=load_verified(root)
         plan_hash=digest(root/PLAN)
