@@ -209,3 +209,10 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Independently verify all 10,010 primary-view cells; commit schema and cell parity gate and regression tests.
 - [ ] Confirm integrated gate CI/real delivery; full one-command score + workbook acceptance; certify native timestamped Bovada and Grand Salami live feed; recover existing validated adjusted Kelly only; cross-assistant parity and final review.
 - Model research (including recency/seasonal calibration/new challengers) and SQLite/account migration are separate workstreams and not blockers for the existing frozen compatibility output.
+
+### NHL archived one-command acceptance
+
+- [x] CI run 93 passed; verify eight exact Git source blobs and integrated output gate.
+- [x] Full archived one-command run returned 0 in 33.79s, 240 rows/43 positives, 18 sheets, 10,220 cells; exact reference CSV.
+- [x] Partial 240-row CSV exact; independent Excel retry returned 0 in 19.78s, 10,010 cells. Outer execution timeout interrupted initial render; durable attempt-start evidence added.
+- [ ] Current CI, uninterrupted partial execution on target runtime, actual timestamped Bovada and aggregate capture acceptance; existing validated Adjusted Kelly recovery; cross-assistant parity and merge review. Model research and SQLite remain separate.
