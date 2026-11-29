@@ -1,0 +1,161 @@
+"""Offline NBA scoring runtime and package exporter (gambling.pipeline.nba_runtime / nba_export).
+
+Runs in the repository and inside the exported NBA_SCORING_RUNTIME package. The runtime adds no model code, so
+its rows must equal the daily pipeline's golden full-market rows on the same board.
+"""
+import csv
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from gambling.config import PACKAGE_ROOT
+from gambling.models.nba import fullmarket as fm
+from gambling.pipeline import nba_runtime as rt
+from tests.test_nba_adapter import MODEL_ENV
+
+FIX = Path(__file__).parent / "fixtures"
+GOLDEN = FIX / "nba_consolidated_20261128"
+HANDOFF = FIX / "nba_20261128_handoff"
+HISTORY = HANDOFF / "inputs" / "nba_history_through_2026-11-27.csv"
+IN_PACKAGE = (PACKAGE_ROOT / rt.MANIFEST_NAME).is_file()
+IN_GIT = (PACKAGE_ROOT / ".git").exists()
+
+
+def read(p):
+    with open(p, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+GAME = ["2026-11-28", "Orlando Magic @ Washington Wizards", "Orlando Magic", "Washington Wizards",
+        -4.0, -105, -115, -165, 140, 218.5, -110, -110]
+
+
+class QuoteValidation(unittest.TestCase):
+    def load(self, games, as_of="2026-11-28T17:17:00Z"):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "q.json"
+            p.write_text(json.dumps(games), encoding="utf-8")
+            return rt.quotes_from_json(p, as_of)
+
+    def test_native_and_object_forms(self):
+        games, cap, slate = self.load([GAME])
+        self.assertEqual((slate, len(games), len(cap)), ("2026-11-28", 1, 6))
+        obj = dict(zip(rt.FIELDS, GAME), start_utc="2026-11-28T22:00:00Z", event_id="33964625")
+        games2, cap2, _ = self.load([obj])
+        self.assertEqual(games2, games)
+        self.assertEqual({c["event_id"] for c in cap2}, {"33964625"})
+        spread = {c["side"]: c["line"] for c in cap if c["market"] == "Spread"}
+        self.assertEqual(spread, {"Away": -4.0, "Home": 4.0})
+        self.assertEqual({c["quote_status"] for c in cap}, {"USER_SUPPLIED_UNVERIFIED"})
+
+    def test_rejections(self):
+        bad = {
+            "invalid American odds": [GAME[:5] + [-50] + GAME[6:]],
+            "not a number": [GAME[:7] + ["abc"] + GAME[8:]],
+            "missing or non-numeric line": [GAME[:4] + [None] + GAME[5:]],
+            "not a whole or half point": [GAME[:9] + [218.3] + GAME[10:]],
+            "12 fields": [GAME[:11]],
+            "duplicate game": [GAME, GAME],
+            "one slate date": [GAME, ["2026-11-29", "A @ B", "A", "B"] + GAME[4:]],
+            "identical": [GAME[:2] + ["X", "X"] + GAME[4:]],
+            "does not match": [GAME[:1] + ["Wrong @ Game"] + GAME[2:]],
+        }
+        for msg, games in bad.items():
+            with self.subTest(msg=msg), self.assertRaisesRegex(rt.RuntimeInputError, msg):
+                self.load(games)
+        with self.assertRaisesRegex(rt.RuntimeInputError, "UTC offset"):
+            self.load([GAME], as_of="2026-11-28T17:17:00")
+        late = dict(zip(rt.FIELDS, GAME), start_utc="2026-11-28T17:00:00Z")
+        with self.assertRaisesRegex(rt.RuntimeInputError, "pregame only"):
+            self.load([late])
+
+
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
+class RuntimeScoring(unittest.TestCase):
+    def test_capture_board_reproduces_the_daily_golden_fullmarket_rows(self):
+        man = json.loads((GOLDEN / "MANIFEST.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            res = rt.score(GOLDEN / "inputs" / "quotes.csv", Path(d) / "run", HISTORY, date="2026-11-28",
+                           verification="VERIFIED", note="native Bovada capture",
+                           scored_utc=man["now_utc"].replace("+00:00", "+00:00")[:19] + "+00:00")
+            got, want = read(Path(d) / "run" / "all_scored.csv"), read(GOLDEN / "expected" / "fullmarket.csv")
+            self.assertEqual(len(got), len(want))
+            for g, w in zip(got, want):
+                for k in w:
+                    if g[k] == w[k]:
+                        continue
+                    try:
+                        self.assertLessEqual(abs(float(g[k]) - float(w[k])), 1e-9, (k, g[k], w[k]))
+                    except ValueError:
+                        self.fail(f"{k}: {g[k]!r} != {w[k]!r}")
+            self.assertTrue(res["workbook"].is_file())
+            self.assertEqual(res["manifest"]["production_qualified"], 3)
+            self.assertEqual(res["manifest"]["tier_mismatches"], 0)
+
+    def test_manual_json_reproduces_the_handoff_figures(self):
+        from tests.test_nba_fullmarket import CHATGPT_REPORTED
+        with tempfile.TemporaryDirectory() as d:
+            res = rt.score(HANDOFF / "inputs" / "2026-11-28_nba_quotes.json", Path(d) / "run", HISTORY,
+                           as_of_utc="2026-11-28T17:17:00Z")
+            rows = [r for r in res["rows"] if r["Signal Class"].startswith("Original")]
+            got = {(r["Model Name"][:2], r["Betline"].rsplit(" (", 1)[0]): r for r in rows}
+            self.assertEqual(set(got), set(CHATGPT_REPORTED))
+            for key, (ev, fk) in CHATGPT_REPORTED.items():
+                self.assertAlmostEqual(got[key]["EV (per 1u risked)"], ev, delta=0.00005)
+                self.assertAlmostEqual(got[key]["Full Kelly"], fk, delta=0.00005)
+            self.assertEqual({r["Evidence Category"] for r in res["rows"]}, {"B. Provisional"})
+            self.assertEqual({r["Tip CT"] for r in res["rows"]}, {"UNKNOWN (not supplied)"})
+            prod = {r["Release ID"] for r in res["rows"] if r["Production Qualification"].startswith("PRODUCTION")}
+            self.assertEqual(prod, {fm.RELEASE_ID["R4"]})       # R3 never production
+
+
+@unittest.skipUnless(IN_PACKAGE, "only inside an exported NBA_SCORING_RUNTIME package")
+class InsidePackage(unittest.TestCase):
+    def test_package_verifies(self):
+        res = rt.verify_package(PACKAGE_ROOT)
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["unlisted_files"], [])
+
+
+@unittest.skipUnless(IN_GIT and not IN_PACKAGE, "exporter runs from the repository")
+class Exporter(unittest.TestCase):
+    def test_export_extract_verify_and_tamper(self):
+        from gambling.pipeline import nba_export as ex
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            res = ex.export(d / "out", history=HISTORY, allow_dirty=True)
+            zpath = Path(res["zip"])
+            self.assertEqual((d / "out" / "NBA_SCORING_RUNTIME.zip.sha256").read_text().split()[0], res["sha256"])
+            with zipfile.ZipFile(zpath) as z:
+                names = z.namelist()
+                man = json.loads(z.read("NBA_SCORING_RUNTIME/PACKAGE_MANIFEST.json"))
+                z.extractall(d / "x")
+            self.assertFalse([n for n in names if ex.FORBIDDEN.search(n.split("/", 1)[1])
+                              and "/data_nba/history/" not in n])
+            self.assertEqual(man["history"]["sha256"], "f078a724a407f4bc9af67b77cf9d705dc60233e88918ce3e0af63cf707f3c775")
+            self.assertEqual(man["history"]["last_date"], "2026-11-27")
+            self.assertEqual(man["releases"]["R3"]["manifest_sha256"], fm.PINNED_MANIFEST["R3"])
+            frozen = [f for f in man["files"] if f["frozen"]]
+            self.assertTrue(frozen)
+            for f in frozen:     # original bytes preserved
+                self.assertEqual(f["sha256"], fm._sha(PACKAGE_ROOT / f["path"]), f["path"])
+            root = d / "x" / "NBA_SCORING_RUNTIME"
+            ok = subprocess.run([sys.executable, str(root / "nba_runtime.py"), "verify"], cwd=root,
+                                capture_output=True, text=True)
+            self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+            target = root / "legacy_models" / "nba_r3" / "data" / "v27_coefficients.json"
+            target.write_bytes(target.read_bytes() + b" ")
+            bad = subprocess.run([sys.executable, str(root / "nba_runtime.py"), "verify"], cwd=root,
+                                 capture_output=True, text=True)
+            self.assertEqual(bad.returncode, 1)
+            self.assertIn("legacy_models/nba_r3/data/v27_coefficients.json", bad.stdout)
+            shutil.rmtree(root, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

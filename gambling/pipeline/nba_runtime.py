@@ -1,0 +1,345 @@
+"""Offline NBA scoring runtime: frozen R4 champion + R3 challenger + V3 full market -> full-market workbook.
+
+Runs inside the exported ``NBA_SCORING_RUNTIME`` package (``gambling.pipeline.nba_export``) and in the repo. It
+adds no model code: scoring is ``fullmarket.run_frozen`` (pinned, hash-verified frozen ``nba.py score``), the
+probability layer is the frozen V3 module, rows and workbook are ``nba_fullmarket.build_rows`` /
+``write_workbook``, and authority comes from the release registry built from the bundled migrations.
+
+Quotes are supplied by hand (automated line retrieval is out of scope):
+
+* ``.json``: the frozen scorer's quote JSON, one entry per game, either the native 12-field list
+  ``[date, "Away @ Home", away, home, away_spread, away_spread_odds, home_spread_odds, away_ml, home_ml, total,
+  over_odds, under_odds]`` or an object with those names (``date, away, home, away_spread, ...``) plus optional
+  ``start_utc`` and ``event_id``. ``--as-of`` (when the lines were read) is required: it fixes which registry
+  status applies and is recorded as user-asserted.
+* ``.csv``: a capture ``quotes.csv`` (``python -m gambling capture`` format, with price ids and timestamps),
+  with ``--date``.
+
+Nothing is written to any database, nothing is wagered, nothing is promoted.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+
+from gambling.models.nba import fullmarket as fm
+from gambling.pipeline import nba_fullmarket as fmp
+
+MANIFEST_NAME = "PACKAGE_MANIFEST.json"
+RUNTIME_ID = "gambling.pipeline.nba_runtime/1"
+FIELDS = ["date", "game", "away", "home", "away_spread", "away_spread_odds", "home_spread_odds", "away_ml",
+          "home_ml", "total", "over_odds", "under_odds"]
+CAPTURE_FIELDS = ["sport", "event_id", "description", "start_utc", "market", "side", "selection", "line",
+                  "odds_american", "quote_status", "price_id", "snapshot_as_of_utc", "source_attempt_id",
+                  "source_variant"]
+
+
+class RuntimeInputError(ValueError):
+    pass
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _odds(x, what: str) -> float:
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        raise RuntimeInputError(f"{what}: not a number ({x!r})") from None
+    if not math.isfinite(v) or abs(v) < 100:
+        raise RuntimeInputError(f"{what}: invalid American odds {x!r} (|odds| must be >= 100)")
+    return v
+
+
+def _line(x, what: str) -> float:
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        raise RuntimeInputError(f"{what}: missing or non-numeric line ({x!r})") from None
+    if not math.isfinite(v) or abs(v * 2 - round(v * 2)) > 1e-9:
+        raise RuntimeInputError(f"{what}: line {x!r} is not a whole or half point")
+    return v
+
+
+def _utc(value: str, what: str) -> str:
+    try:
+        t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        raise RuntimeInputError(f"{what}: not an ISO timestamp ({value!r})") from None
+    if t.utcoffset() is None:
+        raise RuntimeInputError(f"{what}: timestamp needs a UTC offset ({value!r})")
+    return t.astimezone(timezone.utc).isoformat()
+
+
+# ------------------------------------------------------------------ quotes
+def quotes_from_json(path: Path, as_of_utc: str) -> tuple[list[list], list[dict], str]:
+    """(scorer 12-field rows, capture-like rows for the sheet, slate date) from a manual quotes JSON."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, list) or not data:
+        raise RuntimeInputError("quotes JSON must be a non-empty list of games")
+    as_of = _utc(as_of_utc, "--as-of")
+    games, cap, dates, seen = [], [], set(), set()
+    for i, g in enumerate(data, 1):
+        if isinstance(g, list):
+            if len(g) != 12:
+                raise RuntimeInputError(f"game {i}: native rows need 12 fields, got {len(g)}")
+            g = dict(zip(FIELDS, g))
+        elif not isinstance(g, dict):
+            raise RuntimeInputError(f"game {i}: expected a list or an object")
+        away, home = str(g.get("away") or "").strip(), str(g.get("home") or "").strip()
+        if not away or not home or away == home:
+            raise RuntimeInputError(f"game {i}: away/home teams missing or identical")
+        game = g.get("game") or f"{away} @ {home}"
+        if game != f"{away} @ {home}":
+            raise RuntimeInputError(f"game {i}: game {game!r} does not match '{away} @ {home}'")
+        if game in seen:
+            raise RuntimeInputError(f"game {i}: duplicate game {game!r}")
+        seen.add(game)
+        date = str(g.get("date") or "")
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+        except ValueError:
+            raise RuntimeInputError(f"game {i}: date missing or not YYYY-MM-DD ({date!r})") from None
+        dates.add(date)
+        sp = _line(g.get("away_spread"), f"{game} spread")
+        tot = _line(g.get("total"), f"{game} total")
+        if tot <= 0:
+            raise RuntimeInputError(f"{game} total: must be positive")
+        o = {k: _odds(g.get(k), f"{game} {k}") for k in
+             ("away_spread_odds", "home_spread_odds", "away_ml", "home_ml", "over_odds", "under_odds")}
+        start = _utc(g["start_utc"], f"{game} start_utc") if g.get("start_utc") else ""
+        if start and start <= as_of:
+            raise RuntimeInputError(f"{game}: lines read at/after tip ({as_of} >= {start}); pregame only")
+        games.append([date, game, away, home, sp, o["away_spread_odds"], o["home_spread_odds"], o["away_ml"],
+                      o["home_ml"], tot, o["over_odds"], o["under_odds"]])
+        eid = str(g.get("event_id") or f"MANUAL:{date}:{game}")
+        for market, side, sel, line, odds in (
+                ("Moneyline", "Away", away, "", o["away_ml"]), ("Moneyline", "Home", home, "", o["home_ml"]),
+                ("Spread", "Away", away, sp, o["away_spread_odds"]), ("Spread", "Home", home, -sp, o["home_spread_odds"]),
+                ("Total", "Over", "Over", tot, o["over_odds"]), ("Total", "Under", "Under", tot, o["under_odds"])):
+            cap.append(dict(sport="NBA", event_id=eid, description=game, start_utc=start, market=market, side=side,
+                            selection=sel, line=line, odds_american=odds, quote_status="USER_SUPPLIED_UNVERIFIED",
+                            price_id="", snapshot_as_of_utc=as_of, source_attempt_id="MANUAL",
+                            source_variant="manual_quotes_json"))
+    if len(dates) != 1:
+        raise RuntimeInputError(f"one slate date per file, got {sorted(dates)}")
+    return games, cap, dates.pop()
+
+
+def quotes_from_capture(path: Path, date: str) -> tuple[list[list], list[dict], str]:
+    from gambling.models.nba import r4_legacy as r4
+    games = json.loads(r4.quotes_json_from_capture(path, date))
+    if not games:
+        raise RuntimeInputError(f"capture has no complete pregame NBA board for {date}")
+    with open(path, newline="", encoding="utf-8") as f:
+        cap = [r for r in csv.DictReader(f) if r["sport"] == "NBA"]
+    for r in cap:
+        if r["description"] in {g[1] for g in games}:
+            _odds(r["odds_american"], f"{r['description']} {r['market']} {r['side']}")
+    return games, cap, date
+
+
+# ------------------------------------------------------------------ authority, verification
+def registry_authority():
+    """Release registry (roles, wagering authorization) from the bundled migrations, in a temporary database."""
+    from gambling.db.migrate import apply_migrations, connect
+    from gambling.scoring.sheet import Authority
+    with tempfile.TemporaryDirectory() as d:
+        con = connect(Path(d) / "registry.sqlite")
+        try:
+            apply_migrations(con)
+            return Authority.from_connection(con)
+        finally:
+            con.close()
+
+
+def verify_package(root: Path) -> dict:
+    """Every packaged file against PACKAGE_MANIFEST.json, then the frozen releases' own pins and V3 hashes."""
+    root = Path(root)
+    man = json.loads((root / MANIFEST_NAME).read_text(encoding="utf-8"))
+    failures = []
+    for f in man["files"]:
+        p = root / f["path"]
+        if not p.is_file():
+            failures.append({"path": f["path"], "problem": "MISSING"})
+        elif _sha(p) != f["sha256"] or p.stat().st_size != f["bytes"]:
+            failures.append({"path": f["path"], "problem": "MODIFIED"})
+    listed = {f["path"] for f in man["files"]} | {MANIFEST_NAME}
+    extra = sorted(str(p.relative_to(root)).replace("\\", "/") for p in root.rglob("*")
+                   if p.is_file() and "__pycache__" not in p.parts
+                   and str(p.relative_to(root)).replace("\\", "/") not in listed)
+    releases = {}
+    for m in ("R4", "R3"):
+        try:
+            fm.verify_release(m)
+            releases[m] = "VERIFIED"
+        except (ValueError, OSError) as exc:
+            releases[m] = f"FAILED: {exc}"
+    try:
+        fm.load_v3()
+        releases["V3"] = "VERIFIED"
+    except (ValueError, OSError) as exc:
+        releases["V3"] = f"FAILED: {exc}"
+    hist = root / man["history"]["path"]
+    hist_ok = hist.is_file() and _sha(hist) == man["history"]["sha256"]
+    ok = not failures and all(v == "VERIFIED" for v in releases.values()) and hist_ok
+    return dict(ok=ok, files_checked=len(man["files"]), failures=failures, unlisted_files=extra,
+                releases=releases, history=dict(path=man["history"]["path"], verified=hist_ok,
+                                                last_date=man["history"]["last_date"]),
+                source_commit=man["source"]["git_commit"])
+
+
+# ------------------------------------------------------------------ scoring
+def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = None, date: Optional[str] = None,
+          verification: str = "PROVISIONAL", note: str = "", scored_utc: Optional[str] = None,
+          authority=None) -> dict:
+    """Score one manually supplied board with frozen R4 + R3 and the V3 layer; write the full-market workbook."""
+    quotes, out, history = Path(quotes), Path(out), Path(history)
+    if verification not in ("VERIFIED", "PROVISIONAL"):
+        raise RuntimeInputError("verification must be VERIFIED or PROVISIONAL")
+    if quotes.suffix.lower() == ".csv":
+        if not date:
+            raise RuntimeInputError("--date is required with a capture quotes.csv")
+        games, cap, slate = quotes_from_capture(quotes, date)
+        note = note or "capture quotes.csv"
+    elif quotes.suffix.lower() == ".json":
+        if not as_of_utc:
+            raise RuntimeInputError("--as-of (UTC time the lines were read) is required with a quotes JSON")
+        games, cap, slate = quotes_from_json(quotes, as_of_utc)
+        if date and date != slate:
+            raise RuntimeInputError(f"--date {date} but the quotes are for {slate}")
+        note = note or "manually supplied quotes JSON (lines and time user-asserted)"
+    else:
+        raise RuntimeInputError("quotes must be a .json or a capture .csv")
+    with open(history, newline="", encoding="utf-8") as f:
+        last = max(r["date"] for r in csv.DictReader(f))
+    if last >= slate:
+        raise RuntimeInputError(f"history ends {last}, not before the slate {slate}")
+    out.mkdir(parents=True, exist_ok=False)
+    inputs = out / "inputs"
+    inputs.mkdir()
+    qjson = inputs / f"{slate}_nba_quotes.json"
+    qjson.write_bytes(json.dumps(games, indent=2).encode("utf-8"))
+    (inputs / ("supplied_" + quotes.name)).write_bytes(quotes.read_bytes())
+    scored_utc = scored_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    authority = authority if authority is not None else registry_authority()
+
+    r4f = fm.run_frozen("R4", qjson, history)          # frozen scorer refuses history > 7 days stale
+    try:
+        r3f, r3_status = fm.run_frozen("R3", qjson, history), "SCORED (pinned release verified; not wager-authorized)"
+    except (ValueError, RuntimeError, OSError) as exc:
+        r3f, r3_status = None, f"BLOCKED: R3_UNAVAILABLE: {type(exc).__name__}: {str(exc)[:300]}"
+    for name, rows in (("forecasts_r4.csv", r4f), ("forecasts_r3.csv", r3f)):
+        if rows:
+            with open(out / name, "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+                w.writeheader()
+                w.writerows(rows)
+
+    v3, cfg = fm.load_v3()
+    segs = fm.v27_segments()
+    snap = dict(games=games, forecasts={"R4": r4f, "R3": r3f}, capture=cap,
+                shas=dict(history=_sha(history), capture=_sha(quotes)))
+    rows, lines = fmp.build_rows(snap, "A", verification, note, v3, cfg, segs, None, None, scored_utc, authority)
+    fmp.mark_groups(rows)
+    mism = [r for r in rows if r["Native Tier Check"] != "MATCH"]
+    status = [dict(Item="Runtime", Value=RUNTIME_ID), dict(Item="Scored UTC", Value=scored_utc),
+              dict(Item="Slate", Value=slate), dict(Item="Quotes", Value=f"{quotes.name} sha256 {_sha(quotes)}"),
+              dict(Item="Quote basis", Value=f"{verification}: {note}"),
+              dict(Item="History", Value=f"{history.name} through {last}; sha256 {_sha(history)}"),
+              dict(Item="Champion", Value=f"{fm.RELEASE_ID['R4']} / {fm.R4_LABEL} (pinned manifest {fm.PINNED_MANIFEST['R4'][:16]} verified)"),
+              dict(Item="Challenger", Value=f"{fm.RELEASE_ID['R3']} / {fm.R3_LABEL}: {r3_status}"),
+              dict(Item="Probability framework", Value=f"{fm.V3_RELEASE_ID} / {fm.V3_LABEL} (code {fm.V3_CODE_SHA[:16]}, config {fm.V3_CONFIG_SHA[:16]})"),
+              dict(Item="Authority", Value="release registry built from the bundled migrations, at quote time"),
+              dict(Item="EV convention", Value="EV (per 1u risked) = unconditional push-aware b*P(Win) - P(Loss); conditional EV and frozen scorer EV kept beside it"),
+              dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism)} match, {len(mism)} mismatch"),
+              dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); not certified"),
+              dict(Item="Dunks & Threes", Value=fmp.DUNKS_STATUS),
+              dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
+              dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
+              dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    book = out / f"NBA_BETSHEET_{slate}_{scored_utc[:19].replace(':', '').replace('-', '')}.xlsx"
+    fmp.write_workbook(book, rows, lines, [], fmp.pnl_rows(segs, None, None), status)
+    with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fmp.ORDER, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    manifest = dict(runtime=RUNTIME_ID, slate=slate, scored_utc=scored_utc, quotes=str(quotes),
+                    quotes_sha256=_sha(quotes), scorer_quotes_sha256=_sha(qjson), history=str(history),
+                    history_sha256=_sha(history), history_last_date=last, verification=verification,
+                    releases=dict(R4=fm.RELEASE_ID["R4"], R3=fm.RELEASE_ID["R3"], V3=fm.V3_RELEASE_ID),
+                    r3_status=r3_status, rows=len(rows), tier_mismatches=len(mism),
+                    positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
+                    production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
+                    workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
+    (out / "run_manifest.json").write_bytes(json.dumps(manifest, indent=2).encode("utf-8"))
+    return dict(manifest=manifest, rows=rows, workbook=book)
+
+
+# ------------------------------------------------------------------ command line
+TEST_MODULES = ["tests.test_nba_adapter", "tests.test_pipeline_nba", "tests.test_nba_fullmarket",
+                "tests.test_nba_r3_integration", "tests.test_nba_consolidated_golden", "tests.test_migration_0010_nba_r3",
+                "tests.test_nba_runtime"]
+
+
+def main(root: Optional[Path] = None, argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="nba_runtime.py", description="Offline NBA R4/R3/V3 scoring runtime")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("verify", help="check every packaged file and the frozen release pins")
+    s = sub.add_parser("score", help="score a manually supplied board and write the full-market workbook")
+    s.add_argument("--quotes", required=True, help="quotes .json (scorer format) or capture quotes.csv")
+    s.add_argument("--as-of", help="UTC time the lines were read (required for .json), e.g. 2026-11-28T17:17:00Z")
+    s.add_argument("--date", help="slate date (required for capture .csv)")
+    s.add_argument("--history", help="history CSV (default: the packaged history)")
+    s.add_argument("--out", help="new output folder (default: runs/<slate>_<time>)")
+    s.add_argument("--verification", default="PROVISIONAL", choices=["VERIFIED", "PROVISIONAL"])
+    s.add_argument("--note", default="")
+    s.add_argument("--skip-verify", action="store_true", help="do not run 'verify' first (not recommended)")
+    sub.add_parser("test", help="run the bundled NBA regression tests")
+    a = ap.parse_args(argv)
+    root = Path(root) if root else None
+    if a.cmd == "verify":
+        if root is None or not (root / MANIFEST_NAME).is_file():
+            print("verify runs inside an exported package (PACKAGE_MANIFEST.json not found)")
+            return 2
+        res = verify_package(root)
+        print(json.dumps(res, indent=2))
+        return 0 if res["ok"] else 1
+    if a.cmd == "test":
+        import unittest
+        suite = unittest.defaultTestLoader.loadTestsFromNames(TEST_MODULES)
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        return 0 if result.wasSuccessful() else 1
+    man = json.loads((root / MANIFEST_NAME).read_text(encoding="utf-8")) if root and (root / MANIFEST_NAME).is_file() else None
+    if man and not a.skip_verify:
+        res = verify_package(root)
+        if not res["ok"]:
+            print(json.dumps(res, indent=2))
+            print("package verification failed; not scoring")
+            return 1
+    history = Path(a.history) if a.history else (root / man["history"]["path"] if man else None)
+    if history is None:
+        ap.error("--history is required outside a package")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = Path(a.out) if a.out else (root or Path.cwd()) / "runs" / f"{a.date or 'slate'}_{stamp}"
+    try:
+        res = score(Path(a.quotes), out, history, a.as_of, a.date, a.verification, a.note)
+    except RuntimeInputError as exc:
+        print(f"input rejected: {exc}")
+        return 2
+    print(json.dumps({k: v for k, v in res["manifest"].items()}, indent=2))
+    print(f"workbook: {res['workbook']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(Path(__file__).resolve().parents[2]))

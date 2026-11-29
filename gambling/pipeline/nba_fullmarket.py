@@ -172,6 +172,13 @@ def score_run(run_dir: Path, v3, cfg, check_r4: bool = True) -> dict:
                 shas=dict(quotes=_sha(qjson), history=_sha(hist), capture=_sha(capture)))
 
 
+def _tip_ct(start_utc: str) -> str:
+    """Tip time in Central; manually supplied quotes may carry no start time."""
+    if not start_utc:
+        return "UNKNOWN (not supplied)"
+    return datetime.fromisoformat(start_utc.replace("Z", "+00:00")).astimezone(CENTRAL).strftime("%Y-%m-%d %H:%M")
+
+
 def _betline(market, side, line, away, home, odds):
     o = f"{int(odds):+d}" if float(odds).is_integer() else f"{odds:+}"
     if market == "Moneyline":
@@ -203,9 +210,8 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
     for g in snap["games"]:
         date, game, away, home = g[:4]
         for (m, s), q in sorted(((k[1:], v) for k, v in cap.items() if k[0] == game)):
-            start = datetime.fromisoformat(q["start_utc"].replace("Z", "+00:00"))
-            lines.append(dict(Snapshot=label, Verification=verification, **{"Tip CT": start.astimezone(CENTRAL)
-                         .strftime("%Y-%m-%d %H:%M")}, Game=game, Market=m, Side=s, Selection=q["selection"],
+            lines.append(dict(Snapshot=label, Verification=verification, **{"Tip CT": _tip_ct(q["start_utc"])},
+                              Game=game, Market=m, Side=s, Selection=q["selection"],
                               Line=_f(q["line"]), **{"American Odds": float(q["odds_american"])},
                               **{"Quote As-Of UTC": q["snapshot_as_of_utc"], "Event ID": q["event_id"],
                                  "Price ID": q.get("price_id") or "", "Quote Status": q["quote_status"],
@@ -216,7 +222,6 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
             for (m, s), r in sc.items():
                 q = cap[(game, m, s)]
                 odds = float(q["odds_american"]); line = _f(q["line"]); b = _net(odds)  # noqa: E702
-                start = datetime.fromisoformat(q["start_utc"].replace("Z", "+00:00"))
                 sel_name = {("Moneyline", "Away"): away + " ML", ("Moneyline", "Home"): home + " ML"}.get((m, s))
                 native = next((x for x in fc if x["Market"] == m and (
                     x["Selection"] == sel_name if m == "Moneyline" else
@@ -224,7 +229,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                     x["Selection"] == f"{s} {line:g}")), None)
                 native_tier = native["Tier"] if native else "NOT_EVALUATED_SIDE"
                 base = {"Snapshot": label, "Evidence Category": "A. Verified" if verification == "VERIFIED"
-                        else "B. Provisional", "Tip CT": start.astimezone(CENTRAL).strftime("%Y-%m-%d %H:%M"),
+                        else "B. Provisional", "Tip CT": _tip_ct(q["start_utc"]),
                         "Game": game, "Betline": _betline(m, s, line, away, home, odds)}
                 tier = r["tier"]
                 if model == "R3" and m == "Total" and tier == "B":
@@ -459,6 +464,24 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
                dict(Item="Dunks & Threes", Value=DUNKS_STATUS),
                dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
                dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    pnl = pnl_rows(segs, paper, actual)
+    changes = line_changes(lines)
+    path = out / f"NBA_BETSHEET_{runs[0][0].parent.name}_{out.name}.xlsx"
+    write_workbook(path, rows, lines, changes, pnl, status)
+    with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=ORDER, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)  # noqa: E702
+    if paper_detail:
+        with open(out / "ledger_resettlement.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(paper_detail[0]), lineterminator="\n"); w.writeheader(); w.writerows(paper_detail)  # noqa: E702
+    manifest = dict(pipeline=PIPELINE_ID, scored_utc=scored_utc, workbook=path.name, workbook_sha256=_sha(path),
+                    rows=len(rows), positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
+                    tier_mismatches=len(mism), status=status)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return dict(manifest=manifest, rows=rows, lines=lines, changes=changes, pnl=pnl, workbook=path)
+
+
+def pnl_rows(segs: dict, paper: Optional[dict], actual: Optional[dict]) -> list[dict]:
+    """P&L Summary sheet: evidence types kept separate (R4 historical hypothetical, prospective paper, actual)."""
     pnl = []
     for seg, s in segs.items():
         pnl.append({"Evidence Type": "1. Historical hypothetical (backtest)", "Model": "R4 champion (frozen V27)",
@@ -476,19 +499,7 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
                         "Segment": f"NBA {m} EXACT_PREBET_PRODUCTION_QUALIFIED", "Bets": a["n"], "P&L": a["pnl"],
                         "Unit": "USD", "P&L per Bet": round(a["pnl"] / a["n"], 2), "ROI": a["pnl"] / a["stake"] if a["stake"] else None,
                         "Basis": f"accounts run {actual['run_id']}; NBA placements through {actual['coverage_last_placed_utc']}"})
-    changes = line_changes(lines)
-    path = out / f"NBA_BETSHEET_{runs[0][0].parent.name}_{out.name}.xlsx"
-    write_workbook(path, rows, lines, changes, pnl, status)
-    with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=ORDER, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)  # noqa: E702
-    if paper_detail:
-        with open(out / "ledger_resettlement.csv", "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=list(paper_detail[0]), lineterminator="\n"); w.writeheader(); w.writerows(paper_detail)  # noqa: E702
-    manifest = dict(pipeline=PIPELINE_ID, scored_utc=scored_utc, workbook=path.name, workbook_sha256=_sha(path),
-                    rows=len(rows), positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
-                    tier_mismatches=len(mism), status=status)
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    return dict(manifest=manifest, rows=rows, lines=lines, changes=changes, pnl=pnl, workbook=path)
+    return pnl
 
 
 def main(argv=None) -> int:

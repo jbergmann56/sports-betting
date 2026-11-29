@@ -52,6 +52,21 @@
 - **Historical P&L:** V27 segment hypothetical P&L is shown for R4 only; R3 shows `UNAVAILABLE` (not assigned R4 performance).
 - **Flags:** `--no-r3` (R3 placeholders as in the archived Nov 12 replay), `--no-full-market` (original R4-only probability basis), `--r3-release-dir <dir>` (other copy; must match the pin, failure stops the run). The archived Nov 12 regression sheet is reproduced with both `--no-*` flags.
 - **Golden fixture** `tests/fixtures/nba_consolidated_20261128` uses the verified native capture `20261128T154022Z_b11a20` and the Nov 27 history. It has 60 sheet rows, and 3 of them are PRODUCTION_QUALIFIED (all R4): Brooklyn +6.5 −115 (EV 2.06%), Milwaukee +12 −110 (push-aware EV 4.06%, conditional 4.21%) and Philadelphia +13 −115 (2.02% / 2.06%). R3 Philadelphia +13 is QUALIFIED_NOT_WAGER_AUTHORIZED. `fullmarket.csv` has 64 rows. Tests: `tests/test_nba_consolidated_golden.py`, `tests/test_nba_r3_integration.py`, `tests/test_migration_0010_nba_r3.py`.
+- **Portable offline package (2026-11-29):** `python -m gambling.pipeline.nba_export --out <dir> --scoring-db data/gambling.sqlite --through <D-1> --wheels <dir>` writes `NBA_SCORING_RUNTIME.zip` and its `.sha256`. Contents:
+  - the frozen R4/R3/V3 release folders, byte-identical, including the historical masters and correction files;
+  - the `gambling` source, with no data;
+  - the current history, built by the pipeline's own functions;
+  - the NBA regression tests and their fixtures;
+  - pinned wheels: Python 3.11, Windows x64;
+  - `PACKAGE_MANIFEST.json`, with every file's SHA-256 and size, the source commit, release IDs and pins, and the history coverage.
+  - **Never included:** databases, captures, account files and credentials. The exporter refuses to write a package containing them.
+
+  Inside the package:
+  - `python nba_runtime.py verify` checks every file and the release pins.
+  - `python nba_runtime.py score --quotes lines.json --as-of <UTC>` scores a hand-entered board and writes the standard full-market workbook. It also accepts a capture `quotes.csv` with `--date`.
+  - `python nba_runtime.py test` runs the bundled NBA tests.
+
+  The runtime (`gambling/pipeline/nba_runtime.py`) adds no model code: it uses `fullmarket.run_frozen`, the frozen V3 layer, and `nba_fullmarket.build_rows`/`write_workbook`, with authority from the bundled registry migrations. On the Nov 28 capture its rows equal the daily golden `fullmarket.csv` within 1e-9, and on the handoff JSON it reproduces ChatGPT's EV/Full Kelly figures (`tests/test_nba_runtime.py`). Bad input is rejected: odds with |odds| < 100, missing or non-half-point lines, timestamps without an offset, quotes read at or after tip, mixed dates and duplicate games.
 - **Registry (migration 0010, append-only):** R3's 10 artifact hashes are registered, and its effective artifact status is `COMPLETE` (in `model_release_artifact_status`). The original `model_releases` row keeps `ARTIFACTS_MISSING`. No status row changed for R4 or R3. V3 is registered as SHADOW.
 
 **Before live use:**
