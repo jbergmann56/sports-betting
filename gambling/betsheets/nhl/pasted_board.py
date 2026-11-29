@@ -20,6 +20,31 @@ def total(s, side):
     if not m or line(m[1]) <= 0: raise ValueError('invalid total: '+s)
     return line(m[1])
 def iso(t): return t.astimezone(dt.timezone.utc).isoformat().replace('+00:00','Z')
+def split_gs_header(x, day):
+    title='NHL Grand Salami - '+day.strftime('%m/%d/%y')+' - All games must go official time'
+    # Exact supported layouts: full six sides or omitted spread pair.
+    for n in (17,13):
+        if len(x)>=n and x[n-1]==title:
+            return x[:n],x[n:]
+    raise ValueError('Grand Salami date, rule or layout mismatch')
+
+def parse_gs_header(x, day):
+    title='NHL Grand Salami - '+day.strftime('%m/%d/%y')+' - All games must go official time'
+    if len(x) not in (13,17) or x[0] not in ('Spread','iSpread') or x[-1]!=title:
+        raise ValueError('unknown Grand Salami layout')
+    offset=4 if len(x)==17 else 0
+    if x[1+offset]!='Win' or x[4+offset]!='Total' or x[9+offset:11+offset]!=['Away Goals','Home Goals'] or not re.fullmatch(r'\+\s*\d+',x[11+offset]):
+        raise ValueError('unknown Grand Salami layout')
+    contracts=[]
+    if offset:
+        a,h=line(x[1],True),line(x[3],True)
+        if a!=-h: raise ValueError('unpaired GS spread')
+        contracts.extend([dict(market='GS Spread',selection=s,line=l,american_odds=price(p)) for s,l,p in [('Away Goals',a,x[2]),('Home Goals',h,x[4])]])
+    o,u=total(x[5+offset],'o'),total(x[7+offset],'u')
+    if o!=u: raise ValueError('unpaired GS totals')
+    contracts.extend(dict(market=m,selection=s,line=l,american_odds=price(p)) for m,s,l,p in [('GS ML','Away Goals',None,x[2+offset]),('GS ML','Home Goals',None,x[3+offset]),('GS Total','Over',o,x[6+offset]),('GS Total','Under',u,x[8+offset])])
+    return contracts
+
 def parse(raw, date, schedule, tolerance=15):
     if not 0<=tolerance<=15: raise ValueError('tolerance must be 0–15 minutes')
     day=dt.date.fromisoformat(date)
@@ -33,13 +58,8 @@ def parse(raw, date, schedule, tolerance=15):
     if x and x[-1]=='American Odds': x.pop()
     gs=None
     if x and x[0] in ('Spread','iSpread'):
-        if len(x)<17 or x[5]!='Win' or x[8]!='Total' or x[13:15]!=['Away Goals','Home Goals'] or not re.fullmatch(r'\+\s*\d+',x[15]): raise ValueError('unknown Grand Salami layout')
-        title='NHL Grand Salami - '+day.strftime('%m/%d/%y')+' - All games must go official time'
-        if x[16]!=title: raise ValueError('Grand Salami date or rule mismatch')
-        a,h=line(x[1],True),line(x[3],True); o,u=total(x[9],'o'),total(x[11],'u')
-        if a!=-h or o!=u: raise ValueError('unpaired GS lines')
-        gs=[dict(market=m,selection=s,line=l,american_odds=price(p)) for m,s,l,p in [('GS Spread','Away Goals',a,x[2]),('GS Spread','Home Goals',h,x[4]),('GS ML','Away Goals',None,x[6]),('GS ML','Home Goals',None,x[7]),('GS Total','Over',o,x[10]),('GS Total','Under',u,x[12])]]
-        x=x[17:]
+        header,x=split_gs_header(x,day)
+        gs=parse_gs_header(header,day)
     if not x or len(x)%15: raise ValueError('partial or unsupported game block')
     board=[]; seen=set()
     for i in range(0,len(x),15):
