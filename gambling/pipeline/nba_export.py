@@ -184,8 +184,15 @@ All Scored, Current Lines, P&L Summary, Status, Line Changes), `all_scored.csv`,
 the inputs and `run_manifest.json` with hashes.
 
 EV convention: `EV (per 1u risked)` is unconditional and push-aware; `EV | Decisive (conditional)` and the frozen
-scorer's own EV are beside it. Historical hypothetical P&L is R4's frozen V27 segment evidence only (never R3).
-Actual P&L, open exposure and Dunks & Threes are not in this package and are shown as unavailable.
+scorer's own EV are beside it. Historical backtest sample counts and ROI retain their frozen V27 evidence. Cash P&L is unavailable without documented cash stakes and payouts; no unit amounts are presented as cash.
+Actual sportsbook P&L and open exposure are unavailable because private accounts data is excluded.
+
+Optional Dunks & Threes comparison: add `--dunks-probabilities my_dunks.json` to the score command.
+Supply a JSON array of selection-level records with `event_id`, `market`, `side`, `line` (null for moneyline),
+`captured_utc`, `tip_utc`, `p_win`, `p_push`, `p_loss`, `source_ref` and `probability_method`.
+The exact contract must match, the capture must precede tip and be no later than the quote, and probabilities
+must sum to one. Supplied inputs are archived and hashed; results are marked SUPPLIED_UNCERTIFIED.
+Missing D&T probabilities leave EV unavailable. This interface does not retrieve or calibrate forecasts.
 
 ## 4. Regression tests
 
