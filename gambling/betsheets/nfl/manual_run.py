@@ -8,10 +8,12 @@ try:
     from .manual_v1 import normalize,read,FIELDS
     from .operational_preflight import preflight
     from .chat_view import export as export_chat
+    from .board_compare import export as export_comparison
 except ImportError:
     from manual_v1 import normalize,read,FIELDS
     from operational_preflight import preflight
     from chat_view import export as export_chat
+    from board_compare import export as export_comparison
 
 INVENTORY_SHA256='2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156'
 
@@ -199,10 +201,14 @@ def run(a):
             write(out/'pasted_odds.csv',quotes);write(out/'ledger.csv',ledger,list(dict.fromkeys(BASE+[k for r in ledger for k in r])))
             present(root,out,ledger,quotes,report,refs,optional.get('cash_reference'))
             report['output_hashes']={name:sha((out/name).read_bytes()) for name in ('ledger.csv','betsheet.xlsx','pasted_odds.csv','positive_signals.csv','all_contracts.csv','chat_view.json')}
+            if getattr(a,'previous_run',None):
+                spec=importlib.util.spec_from_file_location('comparison_frozen',root/'nfl_checkpoint_export.py'); frozen=importlib.util.module_from_spec(spec);spec.loader.exec_module(frozen)
+                report['board_comparison']=export_comparison(a.previous_run,read(out/'ledger.csv'),report,frozen,out)
+                for name in ('board_comparison.csv','board_comparison.json'):report['output_hashes'][name]=sha((out/name).read_bytes())
             return 0 if scored else 2
     except Exception as exc:
         report.update(status='FAILED',error=str(exc))
-        for name in ('ledger.csv','betsheet.xlsx','positive_signals.csv','all_contracts.csv','preview.png','chat_view.json'):(out/name).unlink(missing_ok=True)
+        for name in ('ledger.csv','betsheet.xlsx','positive_signals.csv','all_contracts.csv','preview.png','chat_view.json','board_comparison.csv','board_comparison.json'):(out/name).unlink(missing_ok=True)
         for child in out.glob('week[0-9][0-9]'):
             if child.is_dir():shutil.rmtree(child)
         raise
@@ -212,6 +218,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('archive','paste','output'):p.add_argument('--'+name,type=Path,required=True)
     for name in ('history','reference','final-observations','nfelo','previous','cash-reference'):p.add_argument('--'+name,type=Path)
+    p.add_argument('--previous-run',type=Path,help='Completed earlier manual run directory; descriptive comparison only');
     p.add_argument('--inventory',type=Path);p.add_argument('--paste-received');p.add_argument('--archived-replay',action='store_true',help='Explicit archived regression mode; never routine operation');
     p.add_argument('--season',type=int,default=2026);p.add_argument('--slate-date',required=True);p.add_argument('--cutoff');p.add_argument('--research-replay',action='store_true');p.add_argument('--timeout',type=int,default=180)
     return run(p.parse_args())
