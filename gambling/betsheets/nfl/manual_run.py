@@ -4,7 +4,38 @@ from datetime import datetime
 from pathlib import Path,PurePosixPath
 from collections import Counter
 from zoneinfo import ZoneInfo
-from manual_v1 import normalize,read,FIELDS
+try:
+    from .manual_v1 import normalize,read,FIELDS
+    from .operational_preflight import preflight
+except ImportError:
+    from manual_v1 import normalize,read,FIELDS
+    from operational_preflight import preflight
+
+INVENTORY_SHA256='2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156'
+
+def validate_mode(a):
+    if a.archived_replay:
+        if a.inventory or a.paste_received:raise ValueError('Archived mode cannot accept operational-only inputs')
+        return
+    missing=[k for k in ('history','reference','final_observations','inventory','cutoff','paste_received') if not getattr(a,k,None)]
+    if missing:raise ValueError('Mandatory operational inputs missing: '+', '.join(missing))
+
+def apply_preflight(text,history,reference,inventory,a):
+    if sha(inventory.read_bytes())!=INVENTORY_SHA256:raise ValueError('Unapproved season inventory hash')
+    audit=preflight(text,history,reference,read(inventory),slate_date=a.slate_date,cutoff=a.cutoff,paste_received=a.paste_received)
+    lines=text.splitlines()
+    while lines and not lines[-1].strip():lines.pop()
+    if audit['known_footer_removed']:lines.pop()
+    clean='\n'.join(lines)
+    quotes,norm=normalize(clean,history,reference,a.season,a.slate_date)
+    if norm['paste_sha256']!=audit['normalized_paste_sha256'] or len(quotes)!=audit['contracts']:raise ValueError('Preflight normalization mismatch')
+    by_game={r['game_key']:r for r in audit['games']}
+    if Counter(q['game_key'] for q in quotes)!=Counter({k:r['contracts'] for k,r in by_game.items()}):raise ValueError('Preflight coverage mismatch')
+    blocks={k:';'.join(r['blockers']) for k,r in by_game.items() if r['status']=='BLOCKED'}
+    for q in quotes:
+        if q['game_key'] in blocks:q.update(input_status='BLOCKED',input_blockers=blocks[q['game_key']])
+    return clean,quotes,norm,blocks,audit
+
 
 PIN='6431b1f6e4861e308f203ef4cf9f8f869d921a7779307c43e16c0a8265d297d3'
 ROLES={'CHAMPION':'NFL_REV2_CAL','CHALLENGER':'NFL_W8_FULL_SLOPE'}
@@ -89,11 +120,12 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
         with (out/name).open('x',newline='',encoding='utf-8') as f:w=csv.writer(f);w.writerow(headers);w.writerows(data)
 
 def run(a):
+    validate_mode(a)
     if a.season!=2026:raise ValueError('Only 2026 authority scope')
     cutoff=datetime.fromisoformat(a.cutoff.replace('Z','+00:00')) if a.cutoff else None
     if cutoff and cutoff.tzinfo is None:raise ValueError('Cutoff must have offset')
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
-    report=dict(status='FAILED',production_authority=False,wagering_authorized=False,slate_date=a.slate_date,research_replay_requested=a.research_replay,previous_supplied=bool(a.previous),weeks={})
+    report=dict(status='FAILED',production_authority=False,wagering_authorized=False,slate_date=a.slate_date,research_replay_requested=a.research_replay,previous_supplied=bool(a.previous),weeks={},execution_mode='ARCHIVED_REPLAY' if a.archived_replay else 'OPERATIONAL_PREFLIGHT_REQUIRED')
     try:
         with tempfile.TemporaryDirectory(prefix='nfl-manual-') as t:
             root=Path(t);report['verified_payloads']=extract(a.archive,root)
@@ -106,9 +138,20 @@ def run(a):
                 p=getattr(a,k,None)
                 if p:
                     dest=root/'external'/f'{k}.csv';shutil.copyfile(p,dest);optional[k]=dest
-            text=a.paste.read_text(encoding='utf-8');history=read(sources['history']);ref=read(sources['reference']);quotes,norm=normalize(text,history,ref,a.season,a.slate_date)
+            text=a.paste.read_text(encoding='utf-8');history=read(sources['history']);ref=read(sources['reference'])
+            if a.archived_replay:
+                quotes,norm=normalize(text,history,ref,a.season,a.slate_date)
+                blocks={k:';'.join(v) for k,v in norm['blocked_games'].items()}
+            else:
+                inv=root/'external'/'inventory.csv';shutil.copyfile(a.inventory,inv)
+                raw=a.paste.read_bytes();text=raw.decode('utf-8')
+                (out/'raw_paste.txt').write_bytes(raw)
+                text,quotes,norm,blocks,audit=apply_preflight(text,history,ref,inv,a)
+                audit['input_hashes']={k:sha(p.read_bytes()) for k,p in {**sources,'inventory':inv}.items()}
+                (out/'preflight.json').write_text(json.dumps(audit,indent=2)+'\n')
+                report.update(preflight=audit,preflight_sha256=sha((out/'preflight.json').read_bytes()),inventory_sha256=sha(inv.read_bytes()))
             report.update(paste_sha256=norm['paste_sha256'],input_hashes={k:sha(p.read_bytes()) for k,p in {**sources,**optional}.items()},cutoff=a.cutoff,normalization=norm,input_basis={k:'EXPLICIT_FILE' if getattr(a,k,None) else 'PINNED_ARCHIVE_HISTORICAL_INPUT' for k in sources})
-            blocks={k:';'.join(v) for k,v in norm['blocked_games'].items()};scored=[];refs={};(out/'paste.txt').write_text(text,encoding='utf-8')
+            scored=[];refs={};(out/'paste.txt').write_text(text,encoding='utf-8')
             for w in sorted({week(q) for q in quotes}):
                 group=[q for q in quotes if week(q)==w]
                 missing=[r['game_id'] for r in history if int(r['season'])==a.season and r['game_type']=='REG' and int(r['week'])<w and (not r['away_score'] or not r['home_score'])]
@@ -166,6 +209,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('archive','paste','output'):p.add_argument('--'+name,type=Path,required=True)
     for name in ('history','reference','final-observations','nfelo','previous','cash-reference'):p.add_argument('--'+name,type=Path)
+    p.add_argument('--inventory',type=Path);p.add_argument('--paste-received');p.add_argument('--archived-replay',action='store_true',help='Explicit archived regression mode; never routine operation');
     p.add_argument('--season',type=int,default=2026);p.add_argument('--slate-date',required=True);p.add_argument('--cutoff');p.add_argument('--research-replay',action='store_true');p.add_argument('--timeout',type=int,default=180)
     return run(p.parse_args())
 if __name__=='__main__':raise SystemExit(main())
