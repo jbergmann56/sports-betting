@@ -75,6 +75,69 @@ class QuoteValidation(unittest.TestCase):
             self.load([late])
 
 
+
+class PreviousRunComparison(unittest.TestCase):
+    def setUp(self):
+        import hashlib
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.previous = Path(self.temp.name)
+        self.slate = "2026-11-28"
+        self.old_time = "2026-11-28T17:00:00Z"
+        self.new_time = "2026-11-28T18:00:00Z"
+        self.row = {"Game": GAME[1], "Market": "Spread", "Side": "Away",
+                    "Release ID": fm.RELEASE_ID["R4"], "Signal Class": "Broad-market research",
+                    "Line": -4, "American Odds": -105, "EV (per 1u risked)": -.02,
+                    "Quote As-Of UTC": self.old_time}
+        self.hash = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+
+    def save(self, rows):
+        path = self.previous / "all_scored.csv"
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(self.row))
+            w.writeheader()
+            w.writerows(rows)
+        manifest = self.previous / "run_manifest.json"
+        manifest.write_text(json.dumps(dict(slate=self.slate, all_scored_sha256=self.hash(path))), encoding="utf-8")
+        return path, manifest
+
+    def current(self, **changes):
+        return {**self.row, "Quote As-Of UTC": self.new_time, **changes}
+
+    def test_line_price_ev_and_new_removed_signals(self):
+        old = [self.row, {**self.row, "Side": "Home", "Line": 4, "EV (per 1u risked)": .03},
+               {**self.row, "Release ID": fm.RELEASE_ID["R3"]}]
+        path, manifest = self.save(old)
+        before = self.hash(path), self.hash(manifest)
+        new = [self.current(Line=-3.5, **{"EV (per 1u risked)": .04}),
+               self.current(**{"Release ID": fm.RELEASE_ID["R3"], "American Odds": -110}),
+               self.current(Market="Moneyline", Line=None, **{"EV (per 1u risked)": .01})]
+        rows, digest = rt.compare_previous_run(self.previous, self.slate, new)
+        by = {(r["Market"], r["Side"], r["Release ID"]): r for r in rows}
+        a = by[("Spread","Away",fm.RELEASE_ID["R4"])]
+        self.assertEqual((a["Status"],a["Signal Change"]), ("CHANGED_LINE","NEW_POSITIVE"))
+        self.assertAlmostEqual(a["EV Change"], .06)
+        self.assertEqual(by[("Spread","Away",fm.RELEASE_ID["R3"])]["Status"], "CHANGED_PRICE")
+        b = by[("Spread","Home",fm.RELEASE_ID["R4"])]
+        self.assertEqual((b["Status"],b["Signal Change"]), ("REMOVED","NO_LONGER_POSITIVE"))
+        self.assertIsNone(b["Current EV"])
+        self.assertIsNone(b["EV Change"])
+        self.assertEqual(by[("Moneyline","Away",fm.RELEASE_ID["R4"])]["Status"], "NEW")
+        self.assertEqual(digest, before[1])
+        self.assertEqual((self.hash(path), self.hash(manifest)), before)
+
+    def test_reject_wrong_slate_tampering_reversed_time_and_duplicates(self):
+        path, _ = self.save([self.row])
+        with self.assertRaisesRegex(rt.RuntimeInputError,"same slate"):
+            rt.compare_previous_run(self.previous, "2026-11-29", [self.current()])
+        with self.assertRaisesRegex(rt.RuntimeInputError,"precede"):
+            rt.compare_previous_run(self.previous, self.slate, [self.row])
+        with self.assertRaisesRegex(rt.RuntimeInputError,"ambiguous duplicate"):
+            rt.compare_previous_run(self.previous, self.slate, [self.current(), self.current()])
+        path.write_bytes(path.read_bytes()+b" ")
+        with self.assertRaisesRegex(rt.RuntimeInputError,"hash mismatch"):
+            rt.compare_previous_run(self.previous, self.slate, [self.current()])
+
 @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class RuntimeScoring(unittest.TestCase):
     def test_capture_board_reproduces_the_daily_golden_fullmarket_rows(self):
