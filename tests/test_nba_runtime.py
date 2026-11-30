@@ -240,6 +240,35 @@ class PreviousRunComparison(unittest.TestCase):
 
 @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class RuntimeScoring(unittest.TestCase):
+    def test_real_mixed_board_runtime_matches_available_full_board_rows(self):
+        quotes = HANDOFF / "inputs" / "2026-11-28_nba_quotes.json"
+        games = json.loads(quotes.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(games), 2)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            full = rt.score(quotes, root / "full", HISTORY, as_of_utc="2026-11-28T17:17:00Z")
+            partial = [g.copy() for g in games]
+            target = partial[0][1]
+            partial[0][10] = None
+            q = root / "partial.json"
+            q.write_text(json.dumps(partial), encoding="utf-8")
+            mixed = rt.score(q, root / "mixed", HISTORY, as_of_utc="2026-11-28T17:17:00Z")
+            key = lambda r: (r["Game"], r["Release ID"], r["Market"], r["Side"], r["Signal Class"])
+            expected = {key(r): r for r in full["rows"] if not (r["Game"] == target and r["Market"] == "Total")}
+            actual = {key(r): r for r in mixed["rows"]}
+            self.assertEqual(set(expected), set(actual))
+            for k, row in actual.items():
+                old = expected[k]
+                for field in ("P(Win)", "P(Push)", "P(Loss)", "EV (per 1u risked)", "Full Kelly"):
+                    self.assertAlmostEqual(row[field], old[field], delta=1e-9)
+                self.assertEqual(row["Original Tier"], old["Original Tier"])
+                if row["Game"] == target:
+                    self.assertEqual(row["Production Qualification"], "RESEARCH_ONLY_PARTIAL_BOARD")
+                    self.assertIsNone(row["Adjusted Kelly"])
+                    self.assertEqual(row["Native Tier Check"], "NOT_REPLAYED")
+            self.assertEqual(mixed["manifest"]["partial_research_games"], 1)
+            self.assertEqual(mixed["manifest"]["tier_mismatches"], 0)
+
     def test_available_market_tier_policy_and_native_parity(self):
         quotes = HANDOFF / "inputs" / "2026-11-28_nba_quotes.json"
         games = json.loads(quotes.read_text(encoding="utf-8"))
