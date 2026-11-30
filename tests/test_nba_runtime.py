@@ -77,6 +77,49 @@ class QuoteValidation(unittest.TestCase):
 
 
 
+class TeamIdentity(unittest.TestCase):
+    def board(self, away="LA Clippers", home="Washington Wizards", event_id=None):
+        g = dict(zip(rt.FIELDS, GAME), away=away, home=home, game=f"{away} @ {home}")
+        if event_id is not None:
+            g["event_id"] = event_id
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "q.json"
+            p.write_text(json.dumps([g]), encoding="utf-8")
+            games, cap, _ = rt.quotes_from_json(p, "2026-11-28T17:17:00Z")
+            return games, cap
+
+    def test_alias_and_manual_identity_normalized(self):
+        games, cap = self.board()
+        audit = rt.normalize_team_identity(games, cap, {"Los Angeles Clippers", "Washington Wizards"})
+        self.assertEqual(games[0][2], "Los Angeles Clippers")
+        self.assertEqual(len(audit), 1)
+        self.assertEqual({q["description"] for q in cap}, {"Los Angeles Clippers @ Washington Wizards"})
+        self.assertEqual({q["event_id"] for q in cap}, {"MANUAL:2026-11-28:Los Angeles Clippers @ Washington Wizards"})
+        self.assertEqual({q["selection"] for q in cap if q["side"] == "Away"}, {"Los Angeles Clippers"})
+
+    def test_provider_identity_preserved(self):
+        games, cap = self.board(event_id="provider-123")
+        rt.normalize_team_identity(games, cap, {"Los Angeles Clippers", "Washington Wizards"})
+        self.assertEqual({q["event_id"] for q in cap}, {"provider-123"})
+
+    def test_split_history_only_blocks_ambiguous_matchup(self):
+        known = {"LA Clippers", "Los Angeles Clippers", "Orlando Magic", "Washington Wizards"}
+        games, cap = self.board(away="Orlando Magic")
+        self.assertEqual(rt.normalize_team_identity(games, cap, known), [])
+        games, cap = self.board()
+        with self.assertRaisesRegex(rt.RuntimeInputError, "split Clippers identity"):
+            rt.normalize_team_identity(games, cap, known)
+
+    def test_unknown_and_duplicate_alias_rejected(self):
+        games, cap = self.board(away="Unknown Team")
+        with self.assertRaisesRegex(rt.RuntimeInputError, "unknown team"):
+            rt.normalize_team_identity(games, cap, {"Los Angeles Clippers", "Washington Wizards"})
+        a, b = self.board()
+        c, d = self.board(away="Los Angeles Clippers")
+        with self.assertRaisesRegex(rt.RuntimeInputError, "duplicate or identical"):
+            rt.normalize_team_identity(a+c, b+d, {"Los Angeles Clippers", "Washington Wizards"})
+
+
 class IncompleteBoard(unittest.TestCase):
     def test_mixed_board_preserves_every_selection(self):
         missing = ["2026-11-28", "Boston Celtics @ Chicago Bulls", "Boston Celtics", "Chicago Bulls",
