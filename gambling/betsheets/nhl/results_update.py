@@ -4,6 +4,9 @@ The input database is never modified. Only a successful complete update
 publishes nhl.sqlite for use by the existing daily runner.
 """
 import argparse
+import csv
+import hashlib
+import io
 import datetime as dt
 import json
 import os
@@ -25,13 +28,21 @@ def dates(start, cutoff):
             for i in range((end-first).days)]
 
 
-def update(archive, source_db, output, *, start, cutoff, saved_dir=None):
+def update(archive, source_db, output, *, start, cutoff, saved_dir=None, archived_csv=None):
     days = dates(start, cutoff)
     source_db = Path(source_db).resolve()
     archive = Path(archive).resolve()
     output = Path(output).resolve()
     if not source_db.is_file() or not archive.is_file():
         raise FileNotFoundError("explicit archive and source DB required")
+    if archived_csv is not None and saved_dir is not None:
+        raise ValueError('choose one saved input mode')
+    csv_bytes=None
+    if archived_csv is not None:
+        csv_bytes=Path(archived_csv).read_bytes()
+        rows=list(csv.DictReader(io.StringIO(csv_bytes.decode('utf-8-sig'))))
+        if not rows or any(dt.date.fromisoformat(r['date'])>=dt.date.fromisoformat(cutoff) for r in rows):
+            raise ValueError('empty CSV or result at/after cutoff')
     if saved_dir is not None:
         saved_dir = Path(saved_dir).resolve()
         for day in days:
@@ -40,7 +51,7 @@ def update(archive, source_db, output, *, start, cutoff, saved_dir=None):
     output.mkdir(parents=True, exist_ok=False)
     receipt = dict(status="STARTED", start=start, cutoff_exclusive=cutoff,
                    dates=[], source_db_unchanged_by_design=True,
-                   evidence="SAVED_UNVERIFIED" if saved_dir else "NATIVE_HTTP",
+                   evidence="ARCHIVED_CSV_UNVERIFIED" if csv_bytes is not None else ("SAVED_UNVERIFIED" if saved_dir else "NATIVE_HTTP"),
                    coverage_certified=False)
     def save():
         (output/"update_receipt.json").write_text(json.dumps(receipt,indent=2))
@@ -58,7 +69,19 @@ def update(archive, source_db, output, *, start, cutoff, saved_dir=None):
                 with closing(sqlite3.connect(db)) as dst:
                     src.backup(dst)
             env={k:v for k,v in os.environ.items() if not k.startswith("NHL_")}
-            for day in days:
+            if csv_bytes is not None:
+                snapshot=output/"archived_results.csv"
+                snapshot.write_bytes(csv_bytes)
+                receipt["archived_csv_sha256"]=hashlib.sha256(csv_bytes).hexdigest()
+                cmd=[sys.executable,str(frozen/"sync_state.py"),"--db",str(db),
+                     "import-csv","--cutoff",cutoff,"--results",str(snapshot)]
+                result=subprocess.run(cmd,cwd=frozen,env=env,capture_output=True,text=True,timeout=90)
+                (output/"csv_import.log").write_text(result.stdout+"\n"+result.stderr)
+                if result.returncode:
+                    raise RuntimeError("frozen CSV import failed")
+                receipt["csv_import"]=json.loads(result.stdout)
+                save()
+            for day in ([] if csv_bytes is not None else days):
                 evidence=output/"receipts"/day
                 cmd=[sys.executable,str(frozen/"sync_state.py"),"--db",str(db)]
                 if saved_dir is None:
@@ -99,10 +122,12 @@ def main(argv=None):
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--start",required=True)
     p.add_argument("--cutoff",required=True)
-    p.add_argument("--saved-dir",type=Path)
+    inputs=p.add_mutually_exclusive_group()
+    inputs.add_argument("--saved-dir",type=Path)
+    inputs.add_argument("--archived-csv",type=Path)
     a=p.parse_args(argv)
     update(a.archive,a.source_db,a.output,start=a.start,cutoff=a.cutoff,
-           saved_dir=a.saved_dir)
+           saved_dir=a.saved_dir,archived_csv=a.archived_csv)
     return 0
 
 
