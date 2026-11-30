@@ -99,7 +99,14 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     from artifact_tool import Workbook,SpreadsheetFile
     gs,allrows,positive=m.compact(ledger,context='OBSERVATION_TIME_UNAVAILABLE' if report['previous_supplied'] else 'NO_PREVIOUS_BOARD')
     report['positive_records']=len(positive);report['contracts']=len(gs)
-    export_chat(out/'chat_view.json',ledger,m,report)
+    chat_payload=export_chat(out/'chat_view.json',ledger,m,report)
+    positive_headers=list(m.HEADERS);all_headers=list(m.ALL_HEADERS)
+    if report.get('nfelo_provisional'):
+        extra=['nfelo_provisional_ev','nfelo_provisional_binary_ml_ev','nfelo_provisional_status']
+        # Keep the frozen compact order and append only after its identity checks pass.
+        positive=[list(values)+[row.get(k) for k in extra] for values,row in zip(positive,chat_payload['rows'])]
+        positive_headers+=extra
+
     wb=Workbook.create()
     def table(name,headers,data,pct=m.PCT):
         s=wb.worksheets.add(name);n=len(data)+1;s.get_range_by_indexes(0,0,n,len(headers)).values=[headers]+data
@@ -111,7 +118,7 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
         s.freeze_panes.freeze_rows(1);return s
     intro=[['Scope','Research replay / audit only; no production or wagering authorization.'],['Slate date',report['slate_date']],['Contracts',len(gs)],['Model rows',len(ledger)],['Scorer records',report['scorer_rows']],['Blocked model records',report['blocked_rows']],['Positive EV records',len(positive)],['EV basis','Conditional EV per decisive outcome; refunds excluded. No borrowed push proxies.'],['Sizing','Full Kelly is theoretical. Adjusted Kelly unavailable.'],['Paper vs cash','Historical rule returns in units; no inferred cash attribution.'],['Comparison','Descriptive price/line changes only, not time-certified new signals.'],['Archive SHA256',PIN],['Paste SHA256',report['paste_sha256']]]+[[f'Week {w}',json.dumps(v)] for w,v in report['weeks'].items()]
     s=table('Read me',['Field','Value'],intro);s.get_range_by_indexes(0,1,len(intro)+1,1).format.column_width=90;s.get_range_by_indexes(1,1,len(intro),1).format.wrap_text=True;s.get_range_by_indexes(1,0,len(intro),2).format.row_height=44
-    table('Positive signals',m.HEADERS,positive);table('All contracts',m.ALL_HEADERS,allrows)
+    table('Positive signals',positive_headers,positive);table('All contracts',all_headers,allrows)
     fields=list(dict.fromkeys(BASE+[k for r in ledger for k in r]));numeric=m.NUM|{'week','prior_paste_line','prior_paste_odds','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev'}
     def typed(rows,cols,nums):return [[m.number(r.get(k)) if k in nums else r.get(k) or None for k in cols] for r in rows]
     table('All model records',fields,typed(ledger,fields,numeric));table('Blocked records',fields,typed([r for r in ledger if r['status']=='BLOCKED_NO_SCORING'],fields,numeric))
@@ -127,7 +134,7 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     SpreadsheetFile.export_xlsx(wb).save(str(out/'betsheet.xlsx'))
     with zipfile.ZipFile(out/'betsheet.xlsx') as z:
         if z.testzip() is not None:raise ValueError('Workbook integrity failure')
-    for name,headers,data in [('positive_signals.csv',m.HEADERS,positive),('all_contracts.csv',m.ALL_HEADERS,allrows)]:
+    for name,headers,data in [('positive_signals.csv',positive_headers,positive),('all_contracts.csv',all_headers,allrows)]:
         with (out/name).open('x',newline='',encoding='utf-8') as f:w=csv.writer(f);w.writerow(headers);w.writerows(data)
 
 def _run(a):
