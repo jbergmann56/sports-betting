@@ -154,6 +154,54 @@ def quotes_from_capture(path: Path, date: str) -> tuple[list[list], list[dict], 
     return games, cap, date
 
 
+def normalize_team_identity(games: list[list], cap: list[dict], known: set[str]) -> list[dict]:
+    """Normalize only the documented Clippers alias against a single history identity.
+
+    Original supplied inputs are archived separately; provider event IDs are never changed.
+    Reject split history rather than silently change frozen correction keys.
+    """
+    aliases = {"LA Clippers", "Los Angeles Clippers"}
+    present = aliases & known
+    if len(present) > 1:
+        raise RuntimeInputError("split Clippers identity in history; reconcile derived history before scoring")
+    canonical = next(iter(present), None)
+    def team(t):
+        if canonical and t in aliases:
+            return canonical
+        if t not in known:
+            raise RuntimeInputError(f"unknown team in supplied board: {t}")
+        return t
+    mapping, audit, seen = {}, [], set()
+    for q in cap:
+        original = q["description"]
+        if original in mapping:
+            continue
+        parts = original.split(" @ ")
+        if len(parts) != 2:
+            raise RuntimeInputError(f"invalid matchup: {original}")
+        a, h = map(team, parts)
+        normalized = f"{a} @ {h}"
+        if a == h or normalized in seen:
+            raise RuntimeInputError(f"duplicate or identical matchup after normalization: {normalized}")
+        seen.add(normalized)
+        mapping[original] = (normalized, a, h)
+        if normalized != original:
+            audit.append({"original": original, "canonical": normalized})
+    for g in games:
+        normalized, a, h = mapping[g[1]]
+        g[1:4] = [normalized, a, h]
+    for q in cap:
+        normalized, a, h = mapping[q["description"]]
+        original = q["description"]
+        q["description"] = normalized
+        if q["market"] in ("Spread", "Moneyline"):
+            q["selection"] = a if q["side"] == "Away" else h
+        eid = q["event_id"]
+        if eid.startswith("MANUAL:") and eid.endswith(":" + original):
+            q["event_id"] = eid[:-len(original)] + normalized
+    return audit
+
+
 # ------------------------------------------------------------------ authority, verification
 def registry_authority():
     """Release registry (roles, wagering authorization) from the bundled migrations, in a temporary database."""
@@ -281,7 +329,10 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     else:
         raise RuntimeInputError("quotes must be a .json or a capture .csv")
     with open(history, newline="", encoding="utf-8") as f:
-        last = max(r["date"] for r in csv.DictReader(f))
+        historical = list(csv.DictReader(f))
+        last = max(r["date"] for r in historical)
+    known = {r[k] for r in historical for k in ("away", "home")}
+    identity_audit = normalize_team_identity(games, cap, known) if quotes.suffix.lower() == ".json" else []
     if last >= slate:
         raise RuntimeInputError(f"history ends {last}, not before the slate {slate}")
     out.mkdir(parents=True, exist_ok=False)
@@ -290,6 +341,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     qjson = inputs / f"{slate}_nba_quotes.json"
     qjson.write_bytes(json.dumps(games, indent=2).encode("utf-8"))
     (inputs / ("supplied_" + quotes.name)).write_bytes(quotes.read_bytes())
+    if identity_audit:
+        (inputs / "team_identity_audit.json").write_text(json.dumps(identity_audit, indent=2), encoding="utf-8")
     scored_utc = scored_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
     authority = authority if authority is not None else registry_authority()
 
@@ -361,7 +414,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     history_sha256=_sha(history), history_last_date=last, verification=verification,
                     releases=dict(R4=fm.RELEASE_ID["R4"], R3=fm.RELEASE_ID["R3"], V3=fm.V3_RELEASE_ID),
                     r3_status=r3_status, rows=len(rows), tier_mismatches=len(mism),
-                    complete_games=len(games), incomplete_games=len({q["description"] for q in incomplete}),
+                    team_identity_corrections=identity_audit, complete_games=len(games), incomplete_games=len({q["description"] for q in incomplete}),
                     missing_quote_sides=sum(q["quote_status"] == "MISSING_QUOTE" for q in incomplete),
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
