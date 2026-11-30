@@ -65,5 +65,62 @@ class DisplayTests(unittest.TestCase):
         for k,v in source.items():
             self.assertEqual(rows[0][k],v)
 
+
+    def test_metadata_provenance(self):
+        source = translate(fixture())
+        row = project([source], "NCAAFB")["rows"][0]
+        for key in ("model_version", "production", "paper_reference_cohort",
+                    "paper_reference_bets", "paper_reference_units",
+                    "paper_reference_source", "paper_reference_coverage"):
+            self.assertEqual(row["_metadata"][key], source[key])
+        self.assertEqual(row["_metadata"]["production"], "NO")
+
+    def test_consumer_contract(self):
+        data = project([translate(fixture())], "NCAAFB")
+        self.assertEqual(data["presentation_version"], 1)
+        self.assertEqual(data["default_sort"], "Time CT")
+        self.assertEqual(data["numeric_sort_direction"], "descending")
+        self.assertEqual(data["missing_sort_position"], "last")
+        self.assertEqual(data["field_units"]["EV"], "fraction")
+        self.assertEqual(data["field_units"]["Hist. P&L"], "USD")
+        self.assertEqual(data["field_units"]["Paper P&L"], "stake_units")
+
+    def test_all_numeric_sort_options(self):
+        fields = ("EV", "Full Kelly", "Adj. Kelly", "Hist. P&L", "$/Bet", "Paper P&L")
+        for field in fields:
+            with self.subTest(field=field):
+                values = (.01, .02, .03) if field == "EV" else (-.1, 0, None)
+                rows = [dict(translate(fixture()), **{field: v}) for v in values]
+                expected = [.03, .02, .01] if field == "EV" else [0, -.1, None]
+                actual = project(rows, "NCAAFB", sort=field)["rows"]
+                self.assertEqual([r[field] for r in actual], expected)
+
+    def test_combined_filters_and_reset(self):
+        rows = [translate(fixture()), translate(fixture(model_version=CHALLENGER,
+                    tier="B provisional")), translate(fixture(ev="0"))]
+        data = project(rows, "NCAAFB", filters={"Model":"Challenger",
+                       "Tier":"B provisional", "Market":"Spread"})
+        self.assertEqual(data["visible_records"], 1)
+        self.assertEqual(data["eligible_records"], 2)
+        self.assertEqual(data["filters"]["Model"], ["Challenger", "Shadow V3"])
+        self.assertEqual(project(rows, "NCAAFB")["visible_records"], 2)
+
+    def test_chat_export_parity(self):
+        rows = [translate(fixture()), translate(fixture(ev="-.1"))]
+        chat = project(rows, "NCAAFB")
+        columns, export = excel_rows(rows, "NCAAFB")
+        self.assertEqual(columns[:10], chat["columns"])
+        self.assertEqual(len(export), 2)
+        self.assertEqual(len(chat["rows"]), 1)
+        for field in chat["columns"]:
+            self.assertEqual(chat["rows"][0][field], export[0][field])
+
+    def test_empty_positive_view(self):
+        data = project([translate(fixture(ev="0"))], "NCAAFB")
+        self.assertEqual(data["rows"], [])
+        self.assertEqual(data["total_records"], 1)
+        self.assertEqual(data["eligible_records"], 0)
+        self.assertEqual(data["filters"], {"Model": [], "Market": [], "Tier": []})
+
 if __name__ == "__main__":
     unittest.main()
