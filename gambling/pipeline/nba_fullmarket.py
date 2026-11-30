@@ -48,20 +48,23 @@ CENTRAL = ZoneInfo("America/Chicago")
 PIPELINE_ID = "gambling.pipeline.nba_fullmarket/2"
 DUNKS_STATUS = ("UNAVAILABLE: no contemporaneous Dunks & Threes forecast captured (authenticated integration "
                 "not built; margin/total projections are not probabilities)")
+HOOPS_STATUS = "UNAVAILABLE: no contemporaneous documented Hoops probabilities supplied"
 SEG_OF = {("Spread", "B"): "Spread B", ("Total", "B"): "Total Under B", ("Moneyline", "B+"): "Moneyline B+",
           ("Moneyline", "Lean"): "Moneyline Lean"}
 
 
-def apply_dunks_probabilities(rows, records):
+def apply_baseline_probabilities(rows, records, baseline):
     """Compare exact selection/line probabilities captured no later than the quote.
 
-    Caller supplies documented D&T-derived probabilities, not raw score projections.
+    Caller supplies documented baseline-derived probabilities, not raw score projections.
     No calibration or source authentication is implied by this import.
     """
+    if baseline not in ("Dunks & Threes", "Hoops"):
+        raise ValueError("Unsupported baseline")
     def timestamp(value):
         t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
         if t.tzinfo is None:
-            raise ValueError("D&T timestamps require an explicit timezone")
+            raise ValueError(f"{baseline} timestamps require an explicit timezone")
         return t.astimezone(timezone.utc)
 
     def key(event, market, side, line):
@@ -73,17 +76,17 @@ def apply_dunks_probabilities(rows, records):
         captured = timestamp(rec["captured_utc"])
         tip = timestamp(rec["tip_utc"])
         if captured >= tip:
-            raise ValueError("D&T probability captured at or after tip")
+            raise ValueError(f"{baseline} probability captured at or after tip")
         if not str(rec.get("source_ref") or "").strip() or not str(rec.get("probability_method") or "").strip():
-            raise ValueError("D&T source reference and probability method required")
+            raise ValueError(f"{baseline} source reference and probability method required")
         pw, pp, pl = (float(rec[f]) for f in ("p_win", "p_push", "p_loss"))
         if not all(math.isfinite(p) and 0 <= p <= 1 for p in (pw, pp, pl)) or not math.isclose(pw+pp+pl, 1, abs_tol=1e-9, rel_tol=0):
-            raise ValueError("Invalid D&T outcome probabilities")
+            raise ValueError(f"Invalid {baseline} outcome probabilities")
         if (k[1] == "Moneyline" or (k[3] is not None and k[3] % 1 == 0.5)) and pp != 0:
             raise ValueError("Push probability must be zero for decisive contracts")
         value = (tip, pw, pp, pl, str(rec["source_ref"]), str(rec["probability_method"]))
         if captured in index[k] and index[k][captured] != value:
-            raise ValueError("Conflicting D&T probability records")
+            raise ValueError(f"Conflicting {baseline} probability records")
         index[k][captured] = value
 
     matched = 0
@@ -97,10 +100,18 @@ def apply_dunks_probabilities(rows, records):
         odds = float(row["American Odds"])
         if not math.isfinite(odds) or abs(odds) < 100:
             raise ValueError("Invalid quoted American odds")
-        row["Dunks & Threes EV"] = net_multiple(odds)*pw-pl
-        row["Dunks & Threes Status"] = f"SUPPLIED_UNCERTIFIED: {source}; {method}; captured {t.isoformat()}"
+        row[f"{baseline} EV"] = net_multiple(odds)*pw-pl
+        row[f"{baseline} Status"] = f"SUPPLIED_UNCERTIFIED: {source}; {method}; captured {t.isoformat()}"
         matched += 1
     return matched
+
+
+def apply_dunks_probabilities(rows, records):
+    return apply_baseline_probabilities(rows, records, "Dunks & Threes")
+
+
+def apply_hoops_probabilities(rows, records):
+    return apply_baseline_probabilities(rows, records, "Hoops")
 
 
 def _sha(p: Path) -> str:
@@ -386,6 +397,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Frozen Scorer EV (cond. non-push)": _f(native["EV"]) if (is_tier and native) else None,
                                  "Full Kelly": fk, "Adjusted Kelly": ak, "Adjusted Kelly Status": ak_status,
                                  "Dunks & Threes EV": None, "Dunks & Threes Status": DUNKS_STATUS,
+                                 "Hoops EV": None, "Hoops Status": HOOPS_STATUS,
                                  "Historical Sample Size": hist["n"] if hist else "UNAVAILABLE",
                                  "Historical Backtest Cash P&L ($)": "UNAVAILABLE",
                                  "Historical Backtest Cash P&L per Bet ($)": "UNAVAILABLE",
@@ -455,7 +467,7 @@ ORDER = ["Snapshot", "Evidence Category", "Tip CT", "Game", "Betline", "Model Na
          "Probability Basis", "P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)",
          "Probability Edge", "EV (per 1u risked)", "EV Basis", "EV | Decisive (conditional)",
          "Frozen Scorer EV (cond. non-push)", "Full Kelly", "Adjusted Kelly",
-         "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Historical Sample Size",
+         "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Hoops EV", "Hoops Status", "Historical Sample Size",
          "Historical Backtest Cash P&L ($)", "Historical Backtest Cash P&L per Bet ($)",
          "Historical Hypothetical Bet Count", "Historical Evidence Basis", "Prospective Paper Bets (settled)",
          "Prospective Paper Cash P&L ($)", "Prospective Paper Basis", "Actual Attributable P&L ($)", "Actual Attributable P&L per Bet ($)", "Actual Wager Count",
@@ -468,7 +480,7 @@ HEADER_NOTE = {"Total Profit/Loss": "Total Profit/Loss (historical cash USD)",
                "EV (per 1u risked)": "EV (push-aware, per 1u risked)"}
 PCT = {"P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)", "Probability Edge",
        "EV (per 1u risked)", "EV | Decisive (conditional)", "Frozen Scorer EV (cond. non-push)", "Full Kelly",
-       "Adjusted Kelly", "Structural Home Win P", "Dunks & Threes EV", "ROI"}
+       "Adjusted Kelly", "Structural Home Win P", "Dunks & Threes EV", "Hoops EV", "ROI"}
 
 
 def _sheet(wb, title, rows, cols=None, headers=None):
@@ -518,7 +530,7 @@ def write_workbook(path: Path, rows, lines, changes, pnl_rows, status_rows) -> N
 
 def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Path] = None,
           scoring_db: Optional[Path] = None, accounts_db: Optional[Path] = None, check_r4: bool = True,
-          scored_utc: Optional[str] = None, dunks_probabilities: Optional[Path] = None) -> dict:
+          scored_utc: Optional[str] = None, dunks_probabilities: Optional[Path] = None, hoops_probabilities: Optional[Path] = None) -> dict:
     from gambling.scoring.sheet import Authority
     out = Path(out); out.mkdir(parents=True, exist_ok=False)
     scored_utc = scored_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -551,6 +563,12 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
         raw = Path(dunks_probabilities).read_bytes()
         dunks_count = apply_dunks_probabilities(rows, json.loads(raw))
         status.append(dict(Item='Dunks & Threes input SHA256', Value=hashlib.sha256(raw).hexdigest()))
+    hoops_count = 0
+    if hoops_probabilities is not None:
+        raw = Path(hoops_probabilities).read_bytes()
+        hoops_count = apply_hoops_probabilities(rows, json.loads(raw))
+        (out / "hoops_probabilities.json").write_bytes(raw)
+        status.append(dict(Item="Hoops input SHA256", Value=hashlib.sha256(raw).hexdigest()))
     mark_groups(rows)
     mism = [r for r in rows if r["Native Tier Check"] != "MATCH"]
     status += [dict(Item="Pipeline", Value=PIPELINE_ID), dict(Item="Scored UTC", Value=scored_utc),
@@ -562,6 +580,7 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
                dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism)} match, {len(mism)} mismatch"),
                dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); production Adjusted Kelly not promoted"),
                dict(Item="Dunks & Threes", Value=f"{dunks_count} rows matched; supplied probabilities uncertified" if dunks_probabilities is not None else DUNKS_STATUS),
+               dict(Item="Hoops", Value=f"{hoops_count} rows matched; supplied probabilities uncertified" if hoops_probabilities is not None else HOOPS_STATUS),
                dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
                dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
     pnl = pnl_rows(segs, paper, actual)
@@ -616,6 +635,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--ledger"); ap.add_argument("--scoring-db"); ap.add_argument("--accounts-db")  # noqa: E702
     ap.add_argument("--dunks-probabilities", help="JSON array of documented selection-level pregame probabilities")
+    ap.add_argument("--hoops-probabilities", help="JSON array of documented Hoops selection-level pregame probabilities")
     a = ap.parse_args(argv)
     runs = []
     for i, spec in enumerate(a.run):
@@ -623,7 +643,8 @@ def main(argv=None) -> int:
         ver, _, note = (rest or "VERIFIED").partition(":")
         runs.append((Path(path), chr(ord("A") + i), ver, note or "native Bovada capture"))
     res = build(runs, Path(a.out), Path(a.ledger) if a.ledger else None, Path(a.scoring_db) if a.scoring_db else None,
-                Path(a.accounts_db) if a.accounts_db else None, dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None)
+                Path(a.accounts_db) if a.accounts_db else None, dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None,
+                hoops_probabilities=Path(a.hoops_probabilities) if a.hoops_probabilities else None)
     print(json.dumps({k: v for k, v in res["manifest"].items() if k != "status"}, indent=1))
     return 0
 
