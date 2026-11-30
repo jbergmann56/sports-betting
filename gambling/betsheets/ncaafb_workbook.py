@@ -1,5 +1,16 @@
 """Workbook output from standardized daily presentation data."""
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+def excel_value(column, value):
+    if column != 'Time CT' or value in (None, ''):
+        return value
+    dt = datetime.fromisoformat(value)
+    if dt.utcoffset() is None:
+        raise ValueError('Time CT requires an aware timestamp')
+    return dt.astimezone(ZoneInfo('America/Chicago')).strftime('%Y-%m-%d %H:%M CT')
+
 
 def write_workbook(chat, export, receipt, path):
     from artifact_tool import Workbook, SpreadsheetFile
@@ -9,7 +20,7 @@ def write_workbook(chat, export, receipt, path):
     wb = Workbook.create()
     def sheet(name, columns, rows, table):
         s = wb.worksheets.add(name)
-        matrix = [columns] + [[r.get(c) for c in columns] for r in rows]
+        matrix = [columns] + [[excel_value(c, r.get(c)) for c in columns] for r in rows]
         region = s.get_range_by_indexes(0, 0, len(matrix), len(columns))
         region.values = matrix
         if rows:
