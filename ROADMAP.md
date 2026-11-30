@@ -252,3 +252,9 @@ User decision: sportsbook lines are always pasted by the user when operating thr
 - [x] Add official NHL date-score capture and strict pregame normalization, preserved official IDs and raw digest; offline regression fixtures including UTC rollover and tampering.
 - [x] Integrate exact raw/normalized evidence verification before daily scoring, pin raw schedule in delivery manifests, retain compatibility game IDs.
 - [ ] Verify current CI and genuine official raw response acceptance; support later-day partial slates safely, then implement completed-results ingestion. Container direct NHL API attempt failed DNS; no live certification. Manual schedule fallback remains explicitly caller-attested.
+
+### Plan B historical results orchestration
+
+- [x] Official schedule CI 165 passed.
+- [x] Reuse frozen V11 sync_state.py through a staged, read-only-source SQLite backup, explicit date range, exclusive cutoff and per-day evidence; reject pending dates and failed imports before publication. Add five orchestration tests.
+- [ ] Confirm CI and actual archive integration; verify live official response coverage, daily-run integration and persistent modeldata handoff. No automated sportsbook retrieval or calibration.
