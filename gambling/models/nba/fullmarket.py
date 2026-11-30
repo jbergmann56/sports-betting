@@ -92,6 +92,60 @@ def run_frozen(model: str, quotes_json: Path, history: Path, release_dir: Path |
     return rows
 
 
+def structural_forecasts(model: str, history: Path, matchups: list[tuple]) -> list[dict]:
+    """Replay the verified core's state with no quote rows, then call its structural functions.
+
+    This is an adapter, not a new model. Never supplies invented prices or authorizes
+    wagers. Apply the same release-specific correction keys and history guards as nba.py.
+    """
+    import datetime
+    import math
+    import pandas as pd
+
+    src = verify_release(model)
+    if not matchups:
+        return []
+    dates = {datetime.date.fromisoformat(q[0]) for q in matchups}
+    if len(dates) != 1 or len(set(matchups)) != len(matchups):
+        raise ValueError("Expected unique matchups on one slate")
+    cutoff = next(iter(dates))
+    with Path(history).open(newline="", encoding="utf-8") as f:
+        hist = list(csv.DictReader(f))
+    days = [datetime.date.fromisoformat(g["date"]) for g in hist]
+    if not days or max(days) >= cutoff:
+        raise ValueError("History includes forecast date or future results")
+    if (cutoff - max(days)).days > 7:
+        raise ValueError("Stale history: append completed results")
+    if len({g["game_key"] for g in hist}) != len(hist):
+        raise ValueError("Duplicate history")
+    known = {g["home"] for g in hist} | {g["away"] for g in hist}
+    if any(a == h or a not in known or h not in known for _, a, h in matchups):
+        raise ValueError("Unknown or identical team")
+    correction = "previous_historical_master.csv" if model == "R4" else "corrected_historical_master.csv"
+    corrections = pd.read_csv(src / "data" / correction).set_index("Game_Key")
+    for g in hist:
+        if g["game_key"] in corrections.index:
+            c = corrections.loc[g["game_key"]]
+            g["home_score"] = str(c.Resolved_Home_Score)
+            g["away_score"] = str(c.Resolved_Away_Score)
+        if not all(math.isfinite(float(g[k])) and float(g[k]) >= 0 for k in ("home_score", "away_score")):
+            raise ValueError("Invalid final scores")
+    hist.sort(key=lambda g: (g["date"], g["game_key"]))
+    coeff = json.loads((src / "data/v27_coefficients.json").read_text())
+    policy = json.loads((src / "ACTIVE_RELEASE.json").read_text())
+    result = []
+    with tempfile.TemporaryDirectory() as tmp:
+        ns = runpy.run_path(str(src / "scoring_core.py"), init_globals=dict(
+            BASE=Path(tmp), hist=hist, C=coeff, QUOTES=[], POLICY=policy))
+        for day, away, home in matchups:
+            f = ns["makefeature"](home, away, cutoff)
+            result.append(dict(Date=day, Game=f"{away} @ {home}", Away=away, Home=home,
+                               Model_Home_Margin=ns["predict"]("spread_structural", f),
+                               Predicted_Total=ns["predict"]("total_structural", f),
+                               Structural_Home_Win_P=ns["predict"]("moneyline_structural", f)))
+    return result
+
+
 def load_v3():
     """(module namespace, config) of the frozen V3 layer, hash-checked."""
     code, cfg = V3_DIR / "nba_v3_full_market_scoring.py", V3_DIR / "NBA_MODEL_AUTHORITY_V3_FULL_MARKET_CONFIG.json"
