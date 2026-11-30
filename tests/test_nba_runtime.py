@@ -150,21 +150,31 @@ class IncompleteBoard(unittest.TestCase):
             missing = GAME.copy()
             missing[10] = None
             q.write_text(json.dumps([missing]), encoding="utf-8")
-            with patch.object(fm, "run_frozen", side_effect=AssertionError("must not score")):
+            structural = dict(Game=GAME[1], Model_Home_Margin=5.2, Predicted_Total=210.3,
+                              Structural_Home_Win_P=.61)
+            with patch.object(fm, "run_frozen", side_effect=AssertionError("must not score")), \
+                 patch.object(fm, "structural_forecasts", return_value=[structural]):
                 result = rt.score(q, root / "run", HISTORY, as_of_utc="2026-11-28T17:17:00Z")
             m = result["manifest"]
             self.assertEqual((m["complete_games"], m["incomplete_games"], m["missing_quote_sides"]), (0, 1, 1))
-            self.assertEqual(m["positive_ev_rows"], 0)
-            self.assertEqual(result["rows"], [])
+            self.assertEqual(m["partial_research_games"], 1)
+            self.assertEqual(m["production_qualified"], 0)
+            self.assertGreater(len(result["rows"]), 0)
+            self.assertEqual(m["native_tiers_not_replayed"], len(result["rows"]))
+            self.assertEqual(m["tier_mismatches"], 0)
+            self.assertEqual({r["Market"] for r in result["rows"]}, {"Spread", "Moneyline"})
+            self.assertTrue(all(r["Adjusted Kelly"] is None and r["Production Qualification"] == "RESEARCH_ONLY_PARTIAL_BOARD" for r in result["rows"]))
             wb = load_workbook(result["workbook"], read_only=True)
             try:
                 lines = list(wb["Current Lines"].values)
                 self.assertEqual(len(lines), 7)
                 col = lines[0].index("Quote Status")
                 self.assertEqual(sum(row[col] == "MISSING_QUOTE" for row in lines[1:]), 1)
-                self.assertEqual(sum(row[col] == "BLOCKED_INCOMPLETE_GAME" for row in lines[1:]), 5)
+                self.assertEqual(sum(row[col] == "BLOCKED_INCOMPLETE_GAME" for row in lines[1:]), 1)
+                self.assertEqual(sum(row[col] == "AVAILABLE_PARTIAL_RESEARCH" for row in lines[1:]), 4)
             finally:
                 wb.close()
+
 
 class PreviousRunComparison(unittest.TestCase):
     def setUp(self):
