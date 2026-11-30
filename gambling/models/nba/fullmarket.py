@@ -188,6 +188,36 @@ def score_game(v3, cfg, structural: dict, quote_row: list) -> dict:
             ("Total", "Under"): tt["under"], ("Moneyline", "Away"): ml["away"], ("Moneyline", "Home"): ml["home"]}
 
 
+
+def score_available_markets(v3, cfg, structural: dict, quote_row: list) -> dict:
+    """Evaluate fully quoted individual markets with frozen V3, without imputing odds.
+
+    Original-tier decisions and portfolio sizing are deliberately not inferred.
+    A market requires both prices and its line when applicable.
+    """
+    import math
+    if len(quote_row) != 12:
+        raise ValueError("Expected twelve quote fields")
+    _, _, _, _, aline, asp, hsp, aml, hml, total, op, up = quote_row
+    out = {}
+    for market, fn, forecast, line, prices, sides in (
+        ("Spread", "score_spread", "Model_Home_Margin", (aline,), (asp, hsp), ("Away", "Home")),
+        ("Total", "score_total", "Predicted_Total", (total,), (op, up), ("Over", "Under")),
+        ("Moneyline", "score_moneyline", "Structural_Home_Win_P", (), (aml, hml), ("Away", "Home")),
+    ):
+        if any(v is None or v == "" for v in (*line, *prices)):
+            continue
+        nums = tuple(float(v) for v in (*line, *prices))
+        if not all(math.isfinite(v) for v in nums) or any(abs(float(v)) < 100 for v in prices):
+            raise ValueError("Invalid supplied market quote")
+        if line and float(line[0]) * 2 != round(float(line[0]) * 2):
+            raise ValueError("Invalid supplied market line")
+        scores = v3[fn](float(structural[forecast]), *nums, cfg)
+        for side in sides:
+            out[(market, side)] = scores[side.lower()]
+    return out
+
+
 PUSH_SOURCE = f"{V3_LABEL} frozen line push table (config {V3_CONFIG_SHA[:16]})"
 
 
