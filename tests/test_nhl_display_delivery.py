@@ -47,3 +47,29 @@ class DisplayDeliveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "coverage"):
             dd.payload([row()], slate_date="2026-11-29", source_path="test.csv",
                        source_sha256="test", counts=dict(all_rows=1, positive_rows=0, gs_rows=0))
+
+    def test_partial_ledger_display_preserves_blocked_grand_salami(self):
+        rows = [row(), row(market="OU", selection="Over", line="6",
+                           internal_ev="0.037", puckcast_ev="")]
+        for market, selection, line in [
+            ("GS ML", "Away Goals", ""), ("GS ML", "Home Goals", ""),
+            ("GS Total", "Over", "12.5"), ("GS Total", "Under", "12.5")
+        ]:
+            rows.append(row(game="Away Goals @ Home Goals", market=market,
+                            selection=selection, line=line, internal_ev="",
+                            puckcast_ev="", full_kelly_diagnostic="",
+                            scoring_status="BLOCKED_GRAND_SALAMI_INCOMPLETE_SLATE"))
+        rows.append(row(game="VAN @ BOS", selection="VAN", internal_ev="",
+                        puckcast_ev="", full_kelly_diagnostic="",
+                        scoring_status="BLOCKED_GAME_NOT_IN_PASTE"))
+        result = dd.payload(rows, slate_date="2026-11-29",
+                            source_path="all_rows_with_blocked.csv",
+                            source_sha256="fixture",
+                            counts=dict(all_rows=7, positive_rows=2, gs_rows=4))
+        self.assertEqual(result["view"]["total_signals"], 2)
+        self.assertEqual(result["view"]["unique_contracts"], 2)
+        self.assertEqual(len(result["grand_salami"]), 4)
+        self.assertTrue(all(r["model_status"] == "BLOCKED" and r["ev"] is None
+                            and r["baseline_ev"] is None
+                            for r in result["grand_salami"]))
+        self.assertTrue(all(r["game"] == "MIN @ CHI" for r in result["view"]["rows"]))
