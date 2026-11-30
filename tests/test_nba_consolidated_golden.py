@@ -58,6 +58,9 @@ def cash_reporting_reference(rows):
             if k == "Actual Attribution Basis":
                 v = "accounts database not supplied"
             projected[k] = "UNAVAILABLE" if k in cash else v
+            if k == "Dunks & Threes Status":
+                projected["Hoops EV"] = ""
+                projected["Hoops Status"] = "UNAVAILABLE: no contemporaneous documented Hoops probabilities supplied"
             if k == "Actual Attributable P&L ($)":
                 projected["Actual Attributable P&L per Bet ($)"] = "UNAVAILABLE"
         out.append(projected)
