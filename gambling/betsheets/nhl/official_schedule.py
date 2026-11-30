@@ -33,6 +33,15 @@ def normalize(raw, date, captured_utc):
                 captured_utc=captured_utc,raw_sha256=hashlib.sha256(raw).hexdigest(),
                 games=sorted(games,key=lambda g:(g["start_utc"],g["official_game_id"])))
 
+def verify_saved(raw, schedule):
+    """Check that normalized schedule is exactly derived from the saved response."""
+    if schedule.get("source")!="NHL official score API":
+        raise ValueError("not an official schedule capture")
+    expected=normalize(raw,schedule["date_ct"],schedule["captured_utc"])
+    if expected!=schedule:
+        raise ValueError("official schedule evidence mismatch")
+    return expected
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--date",required=True)
