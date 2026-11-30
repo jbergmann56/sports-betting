@@ -5,12 +5,14 @@ from pathlib import Path,PurePosixPath
 from collections import Counter
 from zoneinfo import ZoneInfo
 try:
+    from .nfelo_provisional import compare as provisional_compare
     from .manual_v1 import normalize,read,FIELDS
     from .operational_preflight import preflight
     from .chat_view import export as export_chat
     from .board_compare import export as export_comparison
     from .scoring_archive import register as archive_register, now as archive_now
 except ImportError:
+    from nfelo_provisional import compare as provisional_compare
     from manual_v1 import normalize,read,FIELDS
     from operational_preflight import preflight
     from chat_view import export as export_chat
@@ -20,6 +22,8 @@ except ImportError:
 INVENTORY_SHA256='2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156'
 
 def validate_mode(a):
+    options=[getattr(a,k,None) for k in ('nfelo_forecast_sha256','nfelo_approved_commit','nfelo_max_age_seconds')]
+    if any(x is not None for x in options) and (not all(x is not None for x in options) or not getattr(a,'nfelo',None) or a.archived_replay):raise ValueError('Provisional benchmark requires all approval inputs and operational mode')
     if a.archived_replay:
         if a.inventory or a.paste_received:raise ValueError('Archived mode cannot accept operational-only inputs')
         return
@@ -103,12 +107,12 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
         for i,k in enumerate(headers):
             wide=any(t in k.lower() for t in ('status','basis','coverage','scope','reason','source','segment','change','matchup','tip','blocker'))
             s.get_range_by_indexes(0,i,n,1).format.column_width=32 if wide else min(24,max(14,len(k)+2))
-            if data and (k in pct or k=='nfelo ML diagnostic EV'):s.get_range_by_indexes(1,i,len(data),1).set_number_format('0.00%')
+            if data and (k in pct or k in ('nfelo ML diagnostic EV','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev')):s.get_range_by_indexes(1,i,len(data),1).set_number_format('0.00%')
         s.freeze_panes.freeze_rows(1);return s
     intro=[['Scope','Research replay / audit only; no production or wagering authorization.'],['Slate date',report['slate_date']],['Contracts',len(gs)],['Model rows',len(ledger)],['Scorer records',report['scorer_rows']],['Blocked model records',report['blocked_rows']],['Positive EV records',len(positive)],['EV basis','Conditional EV per decisive outcome; refunds excluded. No borrowed push proxies.'],['Sizing','Full Kelly is theoretical. Adjusted Kelly unavailable.'],['Paper vs cash','Historical rule returns in units; no inferred cash attribution.'],['Comparison','Descriptive price/line changes only, not time-certified new signals.'],['Archive SHA256',PIN],['Paste SHA256',report['paste_sha256']]]+[[f'Week {w}',json.dumps(v)] for w,v in report['weeks'].items()]
     s=table('Read me',['Field','Value'],intro);s.get_range_by_indexes(0,1,len(intro)+1,1).format.column_width=90;s.get_range_by_indexes(1,1,len(intro),1).format.wrap_text=True;s.get_range_by_indexes(1,0,len(intro),2).format.row_height=44
     table('Positive signals',m.HEADERS,positive);table('All contracts',m.ALL_HEADERS,allrows)
-    fields=list(dict.fromkeys(BASE+[k for r in ledger for k in r]));numeric=m.NUM|{'week','prior_paste_line','prior_paste_odds'}
+    fields=list(dict.fromkeys(BASE+[k for r in ledger for k in r]));numeric=m.NUM|{'week','prior_paste_line','prior_paste_odds','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev'}
     def typed(rows,cols,nums):return [[m.number(r.get(k)) if k in nums else r.get(k) or None for k in cols] for r in rows]
     table('All model records',fields,typed(ledger,fields,numeric));table('Blocked records',fields,typed([r for r in ledger if r['status']=='BLOCKED_NO_SCORING'],fields,numeric))
     table('Pasted odds',list(quotes[0]),typed(quotes,list(quotes[0]),{'line','odds'}))
@@ -199,6 +203,13 @@ def _run(a):
                 shutil.copytree(dest,out/name)
             ledger=assemble(quotes,scored,blocks,read(optional['previous']) if 'previous' in optional else [])
             report['nfelo_admission']='BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE' if 'nfelo' in optional else 'NOT_SUPPLIED'
+            if getattr(a,'nfelo_forecast_sha256',None) is not None:
+                comparisons=provisional_compare([q for q in quotes if q['game_key'] not in blocks],optional['nfelo'],forecast_sha256=a.nfelo_forecast_sha256,approved_commit=a.nfelo_approved_commit,cutoff=a.cutoff,max_age_seconds=a.nfelo_max_age_seconds)
+                by_contract={key(q):{k:v for k,v in q.items() if k.startswith('nfelo_provisional_')} for q in comparisons}
+                if len(by_contract)!=len(comparisons):raise ValueError('Duplicate provisional benchmark contract')
+                for row in ledger:
+                    row.update(by_contract.get(key(row),dict(nfelo_provisional_ev=None,nfelo_provisional_binary_ml_ev=None,nfelo_provisional_status='NO_MODEL_SCORE',nfelo_provisional_source_commit=None,nfelo_provisional_observed_utc=None)))
+                report['nfelo_provisional']={'scope':'MANUAL_QUOTE_RECEIPT_UNVERIFIED','approved_commit':a.nfelo_approved_commit,'forecast_sha256':a.nfelo_forecast_sha256,'max_age_seconds':a.nfelo_max_age_seconds,'contract_counts':dict(Counter(q['nfelo_provisional_status'] for q in comparisons))}
             report.update(status='RESEARCH_REPLAY_NOT_CERTIFIED' if scored else 'AUDIT_ONLY_BLOCKED',scorer_rows=len(scored),blocked_rows=len(ledger)-len(scored),model_rows=len(ledger),blocked_games=blocks)
             write(out/'pasted_odds.csv',quotes);write(out/'ledger.csv',ledger,list(dict.fromkeys(BASE+[k for r in ledger for k in r])))
             present(root,out,ledger,quotes,report,refs,optional.get('cash_reference'))
@@ -223,7 +234,7 @@ def run(a):
     out=a.output.resolve()
     store=getattr(a,'ledger_store',None) or out/'scoring_archive'
     source=Path(__file__).resolve().parent
-    workflow_hashes={name:sha((source/name).read_bytes()) for name in ('manual_run.py','manual_v1.py','operational_preflight.py','chat_view.py','board_compare.py','scoring_archive.py')}
+    workflow_hashes={name:sha((source/name).read_bytes()) for name in ('manual_run.py','manual_v1.py','operational_preflight.py','chat_view.py','board_compare.py','scoring_archive.py','nfelo_guard.py','nfelo_provisional.py')}
     receipt=archive_register(out,store,execution_started=started,execution_completed=completed,authority_sha256=PIN,workflow_hashes=workflow_hashes)
     with (out/'archive_receipt.json').open('x') as f:json.dump(receipt,f,indent=2);f.write('\n')
     return code
@@ -232,6 +243,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('archive','paste','output'):p.add_argument('--'+name,type=Path,required=True)
     for name in ('history','reference','final-observations','nfelo','previous','cash-reference'):p.add_argument('--'+name,type=Path)
+    p.add_argument('--nfelo-forecast-sha256');p.add_argument('--nfelo-approved-commit');p.add_argument('--nfelo-max-age-seconds',type=int)
     p.add_argument('--ledger-store',type=Path,help='Optional shared append-only file archive; defaults to run-local scoring_archive');
     p.add_argument('--previous-run',type=Path,help='Completed earlier manual run directory; descriptive comparison only');
     p.add_argument('--inventory',type=Path);p.add_argument('--paste-received');p.add_argument('--archived-replay',action='store_true',help='Explicit archived regression mode; never routine operation');
