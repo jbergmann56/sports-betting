@@ -42,6 +42,7 @@ def project(rows, sport, *, positive_only=True, filters=None, sort="Time CT"):
         r["Market"] = source["Market"]
         r["_metadata"] = {k: source[k] for k in (
             "model_version", "segment", "production", "status", "cash_coverage",
+            "feature_source", "quote_source",
             "cash_attribution_status", "baseline_status", "baseline_id",
             "baseline_forecast_id", "baseline_source_url", "baseline_observed_utc",
             "paper_reference_bets", "paper_reference_cohort", "paper_reference_units",
