@@ -119,6 +119,18 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     intro=[['Scope','Research replay / audit only; no production or wagering authorization.'],['Slate date',report['slate_date']],['Contracts',len(gs)],['Model rows',len(ledger)],['Scorer records',report['scorer_rows']],['Blocked model records',report['blocked_rows']],['Positive EV records',len(positive)],['EV basis','Conditional EV per decisive outcome; refunds excluded. No borrowed push proxies.'],['Sizing','Full Kelly is theoretical. Adjusted Kelly unavailable.'],['Paper vs cash','Historical rule returns in units; no inferred cash attribution.'],['Comparison','Descriptive price/line changes only, not time-certified new signals.'],['Archive SHA256',PIN],['Paste SHA256',report['paste_sha256']]]+[[f'Week {w}',json.dumps(v)] for w,v in report['weeks'].items()]
     s=table('Read me',['Field','Value'],intro);s.get_range_by_indexes(0,1,len(intro)+1,1).format.column_width=90;s.get_range_by_indexes(1,1,len(intro),1).format.wrap_text=True;s.get_range_by_indexes(1,0,len(intro),2).format.row_height=44
     table('Positive signals',positive_headers,positive);table('All contracts',all_headers,allrows)
+    if report.get('nfelo_provisional'):
+        # Dedicated contract-level audit avoids assuming the frozen compact row layout.
+        benchmark_fields=['game_key','event_id','tip_ct','market','side','bet','line','odds','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev','nfelo_provisional_status','nfelo_provisional_source_commit','nfelo_provisional_observed_utc']
+        benchmark_rows=[]
+        for g in gs:
+            c,h=g['CHAMPION'],g['CHALLENGER']
+            if any(c.get(k)!=h.get(k) for k in benchmark_fields):
+                raise ValueError('Provisional benchmark disagreement between model roles')
+            benchmark_rows.append([m.number(c.get(k)) if k in ('line','odds','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev') else c.get(k) or None for k in benchmark_fields])
+        if len(benchmark_rows)!=len(quotes):raise ValueError('Provisional benchmark contract coverage mismatch')
+        table('Provisional nfelo audit',benchmark_fields,benchmark_rows)
+
     fields=list(dict.fromkeys(BASE+[k for r in ledger for k in r]));numeric=m.NUM|{'week','prior_paste_line','prior_paste_odds','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev'}
     def typed(rows,cols,nums):return [[m.number(r.get(k)) if k in nums else r.get(k) or None for k in cols] for r in rows]
     table('All model records',fields,typed(ledger,fields,numeric));table('Blocked records',fields,typed([r for r in ledger if r['status']=='BLOCKED_NO_SCORING'],fields,numeric))
