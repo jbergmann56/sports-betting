@@ -310,7 +310,7 @@ def compare_previous_run(previous: Path, slate: str, rows: list[dict]) -> tuple[
 # ------------------------------------------------------------------ scoring
 def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = None, date: Optional[str] = None,
           verification: str = "PROVISIONAL", note: str = "", scored_utc: Optional[str] = None,
-          authority=None, dunks_probabilities: Optional[Path] = None, previous_run: Optional[Path] = None) -> dict:
+          authority=None, dunks_probabilities: Optional[Path] = None, previous_run: Optional[Path] = None, hoops_probabilities: Optional[Path] = None) -> dict:
     """Score one manually supplied board with frozen R4 + R3 and the V3 layer; write the full-market workbook."""
     quotes, out, history = Path(quotes), Path(out), Path(history)
     if verification not in ("VERIFIED", "PROVISIONAL"):
@@ -381,6 +381,13 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
         supplied = inputs / "dunks_probabilities.json"
         supplied.write_bytes(raw)
         dunks_sha = _sha(supplied)
+    hoops_count, hoops_sha = 0, None
+    if hoops_probabilities is not None:
+        raw = Path(hoops_probabilities).read_bytes()
+        hoops_count = fmp.apply_hoops_probabilities(rows, json.loads(raw))
+        supplied = inputs / "hoops_probabilities.json"
+        supplied.write_bytes(raw)
+        hoops_sha = _sha(supplied)
     fmp.mark_groups(rows)
     mism = [r for r in rows if r["Native Tier Check"] != "MATCH"]
     status = [dict(Item="Runtime", Value=RUNTIME_ID), dict(Item="Scored UTC", Value=scored_utc),
@@ -395,6 +402,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism)} match, {len(mism)} mismatch"),
               dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); not certified"),
               dict(Item="Dunks & Threes", Value=f"{dunks_count} rows matched; supplied probabilities uncertified; SHA256 {dunks_sha}" if dunks_sha else fmp.DUNKS_STATUS),
+              dict(Item="Hoops", Value=f"{hoops_count} rows matched; supplied probabilities uncertified; SHA256 {hoops_sha}" if hoops_sha else fmp.HOOPS_STATUS),
               dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
               dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
@@ -426,6 +434,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
     if previous_sha is not None:
         manifest.update(previous_run_manifest_sha256=previous_sha, line_changes_sha256=_sha(out / "line_changes.csv"), comparison_rows=len(changes))
+    if hoops_sha is not None:
+        manifest.update(hoops_probabilities_sha256=hoops_sha, hoops_matched_rows=hoops_count)
     if dunks_sha is not None:
         manifest.update(dunks_probabilities_sha256=dunks_sha, dunks_matched_rows=dunks_count)
     (out / "run_manifest.json").write_bytes(json.dumps(manifest, indent=2).encode("utf-8"))
@@ -451,6 +461,7 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     s.add_argument("--verification", default="PROVISIONAL", choices=["VERIFIED", "PROVISIONAL"])
     s.add_argument("--note", default="")
     s.add_argument("--dunks-probabilities", help="JSON array of documented selection-level pregame probabilities")
+    s.add_argument("--hoops-probabilities", help="JSON array of documented Hoops selection-level pregame probabilities")
     s.add_argument("--previous-run", help="previous same-slate runtime output directory for line/EV comparison")
     s.add_argument("--skip-verify", action="store_true", help="do not run 'verify' first (not recommended)")
     sub.add_parser("test", help="run the bundled NBA regression tests")
@@ -483,7 +494,8 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     try:
         res = score(Path(a.quotes), out, history, a.as_of, a.date, a.verification, a.note,
                     dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None,
-                    previous_run=Path(a.previous_run) if a.previous_run else None)
+                    previous_run=Path(a.previous_run) if a.previous_run else None,
+                    hoops_probabilities=Path(a.hoops_probabilities) if a.hoops_probabilities else None)
     except RuntimeInputError as exc:
         print(f"input rejected: {exc}")
         return 2
