@@ -99,6 +99,10 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     from artifact_tool import Workbook,SpreadsheetFile
     gs,allrows,positive=m.compact(ledger,context='OBSERVATION_TIME_UNAVAILABLE' if report['previous_supplied'] else 'NO_PREVIOUS_BOARD')
     report['positive_records']=len(positive);report['contracts']=len(gs)
+    ev_count=sum(m.ev(r)[0] is not None for r in ledger)
+    report['model_ev_coverage']={'numerical_records':ev_count,'total_records':len(ledger),'unavailable_records':len(ledger)-ev_count,'by_role':{role:{'numerical':sum(m.ev(r)[0] is not None for r in ledger if r['role']==role),'total':sum(r['role']==role for r in ledger)} for role in ROLES}}
+    report['board_status']='POSITIVE_SIGNALS_AVAILABLE' if positive else 'BLOCKED' if not report['scorer_rows'] else 'MODEL_EV_UNAVAILABLE' if not ev_count else 'INSUFFICIENT_MODEL_COVERAGE' if ev_count<len(ledger) else 'PASS'
+
     chat_payload=export_chat(out/'chat_view.json',ledger,m,report)
     positive_headers=list(m.HEADERS);all_headers=list(m.ALL_HEADERS)
     if report.get('nfelo_provisional'):
@@ -117,6 +121,7 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
             if data and (k in pct or k in ('nfelo ML diagnostic EV','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev')):s.get_range_by_indexes(1,i,len(data),1).set_number_format('0.00%')
         s.freeze_panes.freeze_rows(1);return s
     intro=[['Scope','Research replay / audit only; no production or wagering authorization.'],['Slate date',report['slate_date']],['Contracts',len(gs)],['Model rows',len(ledger)],['Scorer records',report['scorer_rows']],['Blocked model records',report['blocked_rows']],['Positive EV records',len(positive)],['EV basis','Conditional EV per decisive outcome; refunds excluded. No borrowed push proxies.'],['Sizing','Full Kelly is theoretical. Adjusted Kelly unavailable.'],['Paper vs cash','Historical rule returns in units; no inferred cash attribution.'],['Comparison','Descriptive price/line changes only, not time-certified new signals.'],['Archive SHA256',PIN],['Paste SHA256',report['paste_sha256']]]+[[f'Week {w}',json.dumps(v)] for w,v in report['weeks'].items()]
+    intro.extend([['Board status',report['board_status']],['Numerical model EV coverage',f'{ev_count}/{len(ledger)}']])
     s=table('Read me',['Field','Value'],intro);s.get_range_by_indexes(0,1,len(intro)+1,1).format.column_width=90;s.get_range_by_indexes(1,1,len(intro),1).format.wrap_text=True;s.get_range_by_indexes(1,0,len(intro),2).format.row_height=44
     table('Positive signals',positive_headers,positive);table('All contracts',all_headers,allrows)
     if report.get('nfelo_provisional'):
