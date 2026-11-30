@@ -22,3 +22,15 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_ncaafb_daily.py' -v
       - name: Run workbook serialization tests
         run: python -m unittest discover -s tests -p 'test_ncaafb_workbook.py' -v
+
+  ncaafb-golden-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - name: Install pinned replay environment
+        run: python -m pip install -r requirements-models.txt
+      - name: Replay archived NCAAFB Week 10 scoring
+        run: python -m tests.golden.replay --fixture NCAAFB_20261102
