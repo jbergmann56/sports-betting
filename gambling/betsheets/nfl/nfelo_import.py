@@ -3,7 +3,7 @@ from collections import Counter
 from .nfelo_guard import checked_csv, forecast_check, utc
 import re
 
-ALIASES={'OAK':'LV','SD':'LAC','STL':'LAR','WSH':'WAS'}
+ALIASES={'LA':'LAR','OAK':'LV','SD':'LAC','STL':'LAR','WSH':'WAS'}
 
 def canonical(team):
     return ALIASES.get(team,team)
