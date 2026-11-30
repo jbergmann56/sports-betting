@@ -202,5 +202,34 @@ class DunksComparison(unittest.TestCase):
             self.apply([dict(self.row)],[self.rec,dict(self.rec,p_win=.50,p_loss=.45)])
 
 
+
+class HoopsComparison(unittest.TestCase):
+    def test_shared_probability_contract_and_ev(self):
+        from gambling.pipeline.nba_fullmarket import apply_hoops_probabilities
+        row = {"Event ID":"event1", "Market":"Spread", "Side":"Away", "Line":4,
+               "Quote As-Of UTC":"2026-11-29T18:00:00Z", "American Odds":-110,
+               "Hoops EV":None, "Hoops Status":"UNAVAILABLE"}
+        rec = dict(event_id="event1", market="Spread", side="Away", line=4,
+                   captured_utc="2026-11-29T17:00:00Z", tip_utc="2026-11-29T21:00:00Z",
+                   p_win=.55, p_push=.05, p_loss=.40, source_ref="synthetic-hoops-test",
+                   probability_method="synthetic-hoops-test")
+        self.assertEqual(apply_hoops_probabilities([row],[rec]),1)
+        self.assertAlmostEqual(row["Hoops EV"],.10)
+        self.assertIn("SUPPLIED_UNCERTIFIED",row["Hoops Status"])
+
+    def test_reject_invalid_or_future_hoops_evidence(self):
+        from gambling.pipeline.nba_fullmarket import apply_hoops_probabilities
+        row = {"Event ID":"event1", "Market":"Spread", "Side":"Away", "Line":4,
+               "Quote As-Of UTC":"2026-11-29T18:00:00Z", "American Odds":-110,
+               "Hoops EV":None, "Hoops Status":"UNAVAILABLE"}
+        rec = dict(event_id="event1", market="Spread", side="Away", line=4,
+                   captured_utc="2026-11-29T18:01:00Z", tip_utc="2026-11-29T21:00:00Z",
+                   p_win=.55, p_push=.05, p_loss=.40, source_ref="synthetic",
+                   probability_method="synthetic")
+        self.assertEqual(apply_hoops_probabilities([row],[rec]),0)
+        with self.assertRaises(ValueError):
+            apply_hoops_probabilities([row],[dict(rec,p_win=.8)])
+
+
 if __name__ == "__main__":
     unittest.main()
