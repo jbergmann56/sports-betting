@@ -43,9 +43,14 @@ def project(rows, sport, *, positive_only=True, filters=None, sort="Time CT"):
         r["_metadata"] = {k: source[k] for k in (
             "model_version", "segment", "production", "status", "cash_coverage",
             "cash_attribution_status", "baseline_status", "baseline_id",
+            "baseline_forecast_id", "baseline_source_url", "baseline_observed_utc",
             "paper_reference_bets", "paper_reference_cohort", "paper_reference_units",
             "paper_reference_first", "paper_reference_last", "paper_reference_source",
             "paper_reference_coverage") if k in source}
+        if sport.upper() == "NCAAFB":
+            r["_metadata"]["baseline_ev"] = numeric(source.get("baseline_ev"))
+            r["_metadata"]["baseline_point_edge"] = numeric(source.get("baseline_point_edge"))
+            r["_metadata"]["baseline_probability"] = numeric(source.get("baseline_probability"))
         all_rows.append(r)
     eligible = [r for r in all_rows if not positive_only or
                 (r["EV"] is not None and r["EV"] > 0)]
