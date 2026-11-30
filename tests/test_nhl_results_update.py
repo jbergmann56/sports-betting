@@ -74,3 +74,40 @@ class ResultsUpdateTests(unittest.TestCase):
                 ru.update(root/"zip",root/"db",root/"out",start="2026-11-29",
                           cutoff="2026-11-30",saved_dir=root)
             self.assertFalse((root/"out").exists())
+
+    def test_archived_csv_staging(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            source=root/"source.sqlite"
+            with sqlite3.connect(source) as c:
+                c.execute("CREATE TABLE games(date TEXT)")
+                c.execute("INSERT INTO games VALUES('2026-11-28')")
+            before=hashlib.sha256(source.read_bytes()).hexdigest()
+            archive=root/"authority.zip";archive.touch()
+            csv=root/"results.csv";csv.write_text("date,away,home\n2026-11-29,MIN,CHI\n")
+            def simulate(cmd, **kwargs):
+                self.assertIn("import-csv",cmd)
+                self.assertEqual(cmd[cmd.index("--cutoff")+1],"2026-11-30")
+                snapshot=Path(cmd[cmd.index("--results")+1])
+                self.assertEqual(snapshot.read_bytes(),csv.read_bytes())
+                with sqlite3.connect(cmd[cmd.index("--db")+1]) as c:
+                    c.execute("INSERT INTO games VALUES('2026-11-29')")
+                return subprocess.CompletedProcess(cmd,0,json.dumps(dict(inserted=1,matched=0,official_id_added=0)),"")
+            with patch.object(ru,"stage",return_value=161), patch.object(ru.subprocess,"run",side_effect=simulate):
+                receipt=ru.update(archive,source,root/"out",start="2026-11-29",
+                                  cutoff="2026-11-30",archived_csv=csv)
+            self.assertEqual(receipt["evidence"],"ARCHIVED_CSV_UNVERIFIED")
+            self.assertFalse(receipt["coverage_certified"])
+            self.assertEqual(receipt["games_before_cutoff"],2)
+            self.assertEqual(receipt["archived_csv_sha256"],hashlib.sha256(csv.read_bytes()).hexdigest())
+            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),before)
+
+    def test_archived_csv_cutoff_rejection(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            (root/"db").touch();(root/"zip").touch()
+            csv=root/"results.csv";csv.write_text("date\n2026-11-30\n")
+            with self.assertRaises(ValueError):
+                ru.update(root/"zip",root/"db",root/"out",start="2026-11-29",
+                          cutoff="2026-11-30",archived_csv=csv)
+            self.assertFalse((root/"out").exists())
