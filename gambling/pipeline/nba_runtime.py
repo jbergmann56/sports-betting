@@ -81,7 +81,7 @@ def _utc(value: str, what: str) -> str:
 
 
 # ------------------------------------------------------------------ quotes
-def quotes_from_json(path: Path, as_of_utc: str) -> tuple[list[list], list[dict], str]:
+def quotes_from_json(path: Path, as_of_utc: str, allow_incomplete: bool = False) -> tuple[list[list], list[dict], str]:
     """(scorer 12-field rows, capture-like rows for the sheet, slate date) from a manual quotes JSON."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, list) or not data:
@@ -110,24 +110,30 @@ def quotes_from_json(path: Path, as_of_utc: str) -> tuple[list[list], list[dict]
         except ValueError:
             raise RuntimeInputError(f"game {i}: date missing or not YYYY-MM-DD ({date!r})") from None
         dates.add(date)
-        sp = _line(g.get("away_spread"), f"{game} spread")
-        tot = _line(g.get("total"), f"{game} total")
-        if tot <= 0:
+        def missing(v):
+            return allow_incomplete and (v is None or v == "")
+        sp = None if missing(g.get("away_spread")) else _line(g.get("away_spread"), f"{game} spread")
+        tot = None if missing(g.get("total")) else _line(g.get("total"), f"{game} total")
+        if tot is not None and tot <= 0:
             raise RuntimeInputError(f"{game} total: must be positive")
-        o = {k: _odds(g.get(k), f"{game} {k}") for k in
+        o = {k: None if missing(g.get(k)) else _odds(g.get(k), f"{game} {k}") for k in
              ("away_spread_odds", "home_spread_odds", "away_ml", "home_ml", "over_odds", "under_odds")}
         start = _utc(g["start_utc"], f"{game} start_utc") if g.get("start_utc") else ""
         if start and start <= as_of:
             raise RuntimeInputError(f"{game}: lines read at/after tip ({as_of} >= {start}); pregame only")
-        games.append([date, game, away, home, sp, o["away_spread_odds"], o["home_spread_odds"], o["away_ml"],
-                      o["home_ml"], tot, o["over_odds"], o["under_odds"]])
+        complete = sp is not None and tot is not None and all(v is not None for v in o.values())
+        if complete:
+            games.append([date, game, away, home, sp, o["away_spread_odds"], o["home_spread_odds"], o["away_ml"],
+                          o["home_ml"], tot, o["over_odds"], o["under_odds"]])
         eid = str(g.get("event_id") or f"MANUAL:{date}:{game}")
         for market, side, sel, line, odds in (
                 ("Moneyline", "Away", away, "", o["away_ml"]), ("Moneyline", "Home", home, "", o["home_ml"]),
-                ("Spread", "Away", away, sp, o["away_spread_odds"]), ("Spread", "Home", home, -sp, o["home_spread_odds"]),
+                ("Spread", "Away", away, sp, o["away_spread_odds"]), ("Spread", "Home", home, -sp if sp is not None else None, o["home_spread_odds"]),
                 ("Total", "Over", "Over", tot, o["over_odds"]), ("Total", "Under", "Under", tot, o["under_odds"])):
             cap.append(dict(sport="NBA", event_id=eid, description=game, start_utc=start, market=market, side=side,
-                            selection=sel, line=line, odds_american=odds, quote_status="USER_SUPPLIED_UNVERIFIED",
+                            selection=sel, line=line, odds_american=odds,
+                            quote_status=("MISSING_QUOTE" if odds is None or line is None else
+                                          "BLOCKED_INCOMPLETE_GAME" if not complete else "USER_SUPPLIED_UNVERIFIED"),
                             price_id="", snapshot_as_of_utc=as_of, source_attempt_id="MANUAL",
                             source_variant="manual_quotes_json"))
     if len(dates) != 1:
@@ -268,7 +274,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     elif quotes.suffix.lower() == ".json":
         if not as_of_utc:
             raise RuntimeInputError("--as-of (UTC time the lines were read) is required with a quotes JSON")
-        games, cap, slate = quotes_from_json(quotes, as_of_utc)
+        games, cap, slate = quotes_from_json(quotes, as_of_utc, allow_incomplete=True)
         if date and date != slate:
             raise RuntimeInputError(f"--date {date} but the quotes are for {slate}")
         note = note or "manually supplied quotes JSON (lines and time user-asserted)"
@@ -287,9 +293,9 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     scored_utc = scored_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
     authority = authority if authority is not None else registry_authority()
 
-    r4f = fm.run_frozen("R4", qjson, history)          # frozen scorer refuses history > 7 days stale
+    r4f = fm.run_frozen("R4", qjson, history) if games else []          # frozen scorer refuses history > 7 days stale
     try:
-        r3f, r3_status = fm.run_frozen("R3", qjson, history), "SCORED (pinned release verified; not wager-authorized)"
+        r3f, r3_status = (fm.run_frozen("R3", qjson, history), "SCORED (pinned release verified; not wager-authorized)") if games else ([], "NOT SCORED: no complete games")
     except (ValueError, RuntimeError, OSError) as exc:
         r3f, r3_status = None, f"BLOCKED: R3_UNAVAILABLE: {type(exc).__name__}: {str(exc)[:300]}"
     for name, rows in (("forecasts_r4.csv", r4f), ("forecasts_r3.csv", r3f)):
@@ -304,6 +310,14 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     snap = dict(games=games, forecasts={"R4": r4f, "R3": r3f}, capture=cap,
                 shas=dict(history=_sha(history), capture=_sha(quotes)))
     rows, lines = fmp.build_rows(snap, "A", verification, note, v3, cfg, segs, None, None, scored_utc, authority)
+    incomplete = [q for q in cap if q["quote_status"] in ("MISSING_QUOTE", "BLOCKED_INCOMPLETE_GAME")]
+    for q in incomplete:
+        lines.append({"Snapshot": "A", "Verification": verification, "Tip CT": fmp._tip_ct(q["start_utc"]),
+                      "Game": q["description"], "Market": q["market"], "Side": q["side"],
+                      "Selection": q["selection"], "Line": q["line"], "American Odds": q["odds_american"],
+                      "Quote As-Of UTC": q["snapshot_as_of_utc"], "Event ID": q["event_id"],
+                      "Price ID": q.get("price_id", ""), "Quote Status": q["quote_status"],
+                      "Source": q["source_variant"], "Attempt": q["source_attempt_id"]})
     dunks_count, dunks_sha = 0, None
     if dunks_probabilities is not None:
         raw = Path(dunks_probabilities).read_bytes()
@@ -317,7 +331,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Slate", Value=slate), dict(Item="Quotes", Value=f"{quotes.name} sha256 {_sha(quotes)}"),
               dict(Item="Quote basis", Value=f"{verification}: {note}"),
               dict(Item="History", Value=f"{history.name} through {last}; sha256 {_sha(history)}"),
-              dict(Item="Champion", Value=f"{fm.RELEASE_ID['R4']} / {fm.R4_LABEL} (pinned manifest {fm.PINNED_MANIFEST['R4'][:16]} verified)"),
+              dict(Item="Champion", Value=f"{fm.RELEASE_ID['R4']} / {fm.R4_LABEL} (pinned manifest {fm.PINNED_MANIFEST['R4'][:16]} verified)" if games else "NOT SCORED: no complete games"),
               dict(Item="Challenger", Value=f"{fm.RELEASE_ID['R3']} / {fm.R3_LABEL}: {r3_status}"),
               dict(Item="Probability framework", Value=f"{fm.V3_RELEASE_ID} / {fm.V3_LABEL} (code {fm.V3_CODE_SHA[:16]}, config {fm.V3_CONFIG_SHA[:16]})"),
               dict(Item="Authority", Value="release registry built from the bundled migrations, at quote time"),
@@ -328,6 +342,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
               dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    status.append(dict(Item="Incomplete games", Value=f"{len({q['description'] for q in incomplete})} excluded from frozen scoring; see Current Lines; EV unavailable"))
     book = out / f"NBA_BETSHEET_{slate}_{scored_utc[:19].replace(':', '').replace('-', '')}.xlsx"
     changes, previous_sha = compare_previous_run(previous_run, slate, rows) if previous_run is not None else ([], None)
     if previous_sha:
@@ -346,6 +361,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     history_sha256=_sha(history), history_last_date=last, verification=verification,
                     releases=dict(R4=fm.RELEASE_ID["R4"], R3=fm.RELEASE_ID["R3"], V3=fm.V3_RELEASE_ID),
                     r3_status=r3_status, rows=len(rows), tier_mismatches=len(mism),
+                    complete_games=len(games), incomplete_games=len({q["description"] for q in incomplete}),
+                    missing_quote_sides=sum(q["quote_status"] == "MISSING_QUOTE" for q in incomplete),
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
                     workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
