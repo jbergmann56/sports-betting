@@ -230,6 +230,23 @@ class PreviousRunComparison(unittest.TestCase):
 
 @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class RuntimeScoring(unittest.TestCase):
+    def test_quote_free_structural_parity(self):
+        quotes = HANDOFF / "inputs" / "2026-11-28_nba_quotes.json"
+        games = json.loads(quotes.read_text(encoding="utf-8"))
+        matchups = [(g[0], g[2], g[3]) for g in games]
+        for model in ("R4", "R3"):
+            with self.subTest(model=model):
+                expected = {r["Game"]: r for r in fm.run_frozen(model, quotes, HISTORY)}
+                actual = fm.structural_forecasts(model, HISTORY, matchups)
+                self.assertEqual({r["Game"] for r in actual}, set(expected))
+                for row in actual:
+                    for field in ("Model_Home_Margin", "Predicted_Total", "Structural_Home_Win_P"):
+                        self.assertAlmostEqual(row[field], float(expected[row["Game"]][field]), delta=1e-9)
+                with self.assertRaisesRegex(ValueError, "Unknown or identical team"):
+                    fm.structural_forecasts(model, HISTORY, [(games[0][0], "Unknown", games[0][3])])
+                with self.assertRaisesRegex(ValueError, "unique matchups"):
+                    fm.structural_forecasts(model, HISTORY, matchups + matchups)
+
     def test_capture_board_reproduces_the_daily_golden_fullmarket_rows(self):
         man = json.loads((GOLDEN / "MANIFEST.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as d:
