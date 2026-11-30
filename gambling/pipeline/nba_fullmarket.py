@@ -328,7 +328,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                 q = cap[(game, m, s)]
                 odds = float(q["odds_american"]); line = _f(q["line"]); b = _net(odds)  # noqa: E702
                 sel_name = {("Moneyline", "Away"): away + " ML", ("Moneyline", "Home"): home + " ML"}.get((m, s))
-                native = next((x for x in fc if x["Market"] == m and (
+                native = None if partial else next((x for x in fc if x["Market"] == m and (
                     x["Selection"] == sel_name if m == "Moneyline" else
                     x["Selection"] == f"{away if s == 'Away' else home} {line:+g}" if m == "Spread" else
                     x["Selection"] == f"{s} {line:g}")), None)
