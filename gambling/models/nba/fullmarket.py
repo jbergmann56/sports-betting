@@ -218,6 +218,26 @@ def score_available_markets(v3, cfg, structural: dict, quote_row: list) -> dict:
     return out
 
 
+
+def available_market_tiers(model: str, scores: dict) -> dict:
+    """Project frozen V3 tier decisions with release-specific policy.
+
+    These are candidate decisions, not native scorer parity or wager authority.
+    No adjusted Kelly is available from this path.
+    """
+    src = verify_release(model)
+    policy = json.loads((src / "ACTIVE_RELEASE.json").read_text(encoding="utf-8"))
+    result = {}
+    for (market, side), score in scores.items():
+        tier = score["tier"]
+        if model == "R3" and tier in ("B", "B+") and not policy["markets"][market]["normal_wager"]:
+            tier = "Shadow"
+        result[(market, side)] = dict(tier=tier, tier_score=score.get("tier_score"),
+                                      native_tier_check="NOT_REPLAYED",
+                                      production_authorized=False, adjusted_kelly=None)
+    return result
+
+
 PUSH_SOURCE = f"{V3_LABEL} frozen line push table (config {V3_CONFIG_SHA[:16]})"
 
 
