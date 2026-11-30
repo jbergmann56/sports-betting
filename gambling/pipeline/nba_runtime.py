@@ -158,14 +158,15 @@ def normalize_team_identity(games: list[list], cap: list[dict], known: set[str])
     """Normalize only the documented Clippers alias against a single history identity.
 
     Original supplied inputs are archived separately; provider event IDs are never changed.
-    Reject split history rather than silently change frozen correction keys.
+    Reject ambiguous Clippers matchups in split history; other games retain the frozen history.
     """
     aliases = {"LA Clippers", "Los Angeles Clippers"}
     present = aliases & known
-    if len(present) > 1:
-        raise RuntimeInputError("split Clippers identity in history; reconcile derived history before scoring")
-    canonical = next(iter(present), None)
+    split_identity = len(present) > 1
+    canonical = next(iter(present)) if len(present) == 1 else None
     def team(t):
+        if split_identity and t in aliases:
+            raise RuntimeInputError("split Clippers identity in history; reconcile derived history before scoring Clippers games")
         if canonical and t in aliases:
             return canonical
         if t not in known:
@@ -333,6 +334,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
         last = max(r["date"] for r in historical)
     known = {r[k] for r in historical for k in ("away", "home")}
     identity_audit = normalize_team_identity(games, cap, known) if quotes.suffix.lower() == ".json" else []
+    identity_warning = ("Split Clippers history: frozen history preserved for reproducibility; "
+                        "derived team history reconciliation pending; forecasts may be affected indirectly") if {"LA Clippers", "Los Angeles Clippers"} <= known else None
     if last >= slate:
         raise RuntimeInputError(f"history ends {last}, not before the slate {slate}")
     out.mkdir(parents=True, exist_ok=False)
@@ -395,6 +398,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
               dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    if identity_warning:
+        status.append(dict(Item="Historical identity warning", Value=identity_warning))
     status.append(dict(Item="Incomplete games", Value=f"{len({q['description'] for q in incomplete})} excluded from frozen scoring; see Current Lines; EV unavailable"))
     book = out / f"NBA_BETSHEET_{slate}_{scored_utc[:19].replace(':', '').replace('-', '')}.xlsx"
     changes, previous_sha = compare_previous_run(previous_run, slate, rows) if previous_run is not None else ([], None)
@@ -414,7 +419,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     history_sha256=_sha(history), history_last_date=last, verification=verification,
                     releases=dict(R4=fm.RELEASE_ID["R4"], R3=fm.RELEASE_ID["R3"], V3=fm.V3_RELEASE_ID),
                     r3_status=r3_status, rows=len(rows), tier_mismatches=len(mism),
-                    team_identity_corrections=identity_audit, complete_games=len(games), incomplete_games=len({q["description"] for q in incomplete}),
+                    team_identity_corrections=identity_audit, historical_identity_warning=identity_warning, complete_games=len(games), incomplete_games=len({q["description"] for q in incomplete}),
                     missing_quote_sides=sum(q["quote_status"] == "MISSING_QUOTE" for q in incomplete),
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
