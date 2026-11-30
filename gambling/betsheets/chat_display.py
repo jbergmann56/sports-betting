@@ -40,6 +40,12 @@ def project(rows, sport, *, positive_only=True, filters=None, sort="Time CT"):
         r = {k: numeric(source.get(k)) if k in numeric_fields else source.get(k)
              for k in columns}
         r["Market"] = source["Market"]
+        r["_metadata"] = {k: source[k] for k in (
+            "model_version", "segment", "production", "status", "cash_coverage",
+            "cash_attribution_status", "baseline_status", "baseline_id",
+            "paper_reference_bets", "paper_reference_cohort", "paper_reference_units",
+            "paper_reference_first", "paper_reference_last", "paper_reference_source",
+            "paper_reference_coverage") if k in source}
         all_rows.append(r)
     eligible = [r for r in all_rows if not positive_only or
                 (r["EV"] is not None and r["EV"] > 0)]
@@ -63,7 +69,14 @@ def project(rows, sport, *, positive_only=True, filters=None, sort="Time CT"):
             "sort_options": cfg["sort_options"] + cfg["sport_extensions"].get(sport.upper(), []),
             "reset_filters": cfg["reset_filters"], "total_records": len(all_rows),
             "eligible_records": len(eligible), "visible_records": len(visible),
-            "missing_value": None}
+            "missing_value": None,
+            "presentation_version": 1,
+            "default_sort": "Time CT",
+            "numeric_sort_direction": "descending",
+            "missing_sort_position": "last",
+            "field_units": {k: ("fraction" if k in ("EV", "Full Kelly", "Adj. Kelly")
+                               else "stake_units" if k == "Paper P&L" else "USD")
+                            for k in columns if k in numeric_fields}}
 
 def excel_rows(rows, sport):
     """Retain every input row and every diagnostic field, not just chat fields."""
