@@ -230,6 +230,30 @@ class PreviousRunComparison(unittest.TestCase):
 
 @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class RuntimeScoring(unittest.TestCase):
+    def test_available_market_tier_policy_and_native_parity(self):
+        quotes = HANDOFF / "inputs" / "2026-11-28_nba_quotes.json"
+        games = json.loads(quotes.read_text(encoding="utf-8"))
+        v3, cfg = fm.load_v3()
+        for model in ("R4", "R3"):
+            native = fm.run_frozen(model, quotes, HISTORY)
+            for g in games:
+                fc = [row for row in native if row["Game"] == g[1]]
+                for indices in ((4,5,6), (7,8), (9,10,11)):
+                    partial = g.copy()
+                    for i in indices:
+                        partial[i] = None
+                    scores = fm.score_available_markets(v3, cfg, fc[0], partial)
+                    tiers = fm.available_market_tiers(model, scores)
+                    for (market, side), candidate in tiers.items():
+                        line = (g[4] if side == "Away" else -g[4]) if market == "Spread" else g[9]
+                        selection = (g[2] if side == "Away" else g[3]) + " ML" if market == "Moneyline" else (
+                            f"{g[2] if side == 'Away' else g[3]} {line:+g}" if market == "Spread" else f"{side} {line:g}")
+                        match = next((row for row in fc if row["Market"] == market and row["Selection"] == selection), None)
+                        self.assertEqual(candidate["tier"], match["Tier"] if match else "Pass")
+                        self.assertFalse(candidate["production_authorized"])
+                        self.assertIsNone(candidate["adjusted_kelly"])
+                        self.assertEqual(candidate["native_tier_check"], "NOT_REPLAYED")
+
     def test_available_markets_match_complete_v3(self):
         v3, cfg = fm.load_v3()
         structural = dict(Model_Home_Margin=5.2, Predicted_Total=210.3,
