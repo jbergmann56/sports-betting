@@ -118,3 +118,5 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+- [x] NHL Plan A checkpoint (2026-11-29): independently reproduce regular-season Grand Salami market-sum proxy forecasts (2022–25); documented historical recency drift and no-promotion decision in `docs/research/decisions/2026-11-29-nhl-grand-salami-market-sum-proxy.md`. Actual GS quotes and frozen V13/V14 parity remain open; daily betsheet unblocked.
