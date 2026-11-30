@@ -305,12 +305,14 @@ def _production(model: str, is_tier: bool, tier: str, fk: float, auth) -> str:
 
 
 def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, segs: dict, paper: dict,
-               actual: Optional[dict], scored_utc: str, authority=None) -> tuple[list[dict], list[dict]]:
+               actual: Optional[dict], scored_utc: str, authority=None, partial=False) -> tuple[list[dict], list[dict]]:
     rows, lines = [], []
     cap = {(r["description"], r["market"], r["side"]): r for r in snap["capture"]}
     for g in snap["games"]:
         date, game, away, home = g[:4]
         for (m, s), q in sorted(((k[1:], v) for k, v in cap.items() if k[0] == game)):
+            if partial and q["quote_status"] != "AVAILABLE_PARTIAL_RESEARCH":
+                continue
             lines.append(dict(Snapshot=label, Verification=verification, **{"Tip CT": _tip_ct(q["start_utc"])},
                               Game=game, Market=m, Side=s, Selection=q["selection"],
                               Line=_f(q["line"]), **{"American Odds": float(q["odds_american"])},
@@ -319,7 +321,9 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Source": q.get("source_variant", ""), "Attempt": q.get("source_attempt_id", "")}))
         for model in [m for m in ("R4", "R3") if snap["forecasts"].get(m)]:
             fc = [r for r in snap["forecasts"][model] if r["Game"] == game]
-            sc = fm.score_game(v3, cfg, fc[0], g)
+            if not fc:
+                continue
+            sc = fm.score_available_markets(v3, cfg, fc[0], g) if partial else fm.score_game(v3, cfg, fc[0], g)
             for (m, s), r in sc.items():
                 q = cap[(game, m, s)]
                 odds = float(q["odds_american"]); line = _f(q["line"]); b = _net(odds)  # noqa: E702
@@ -339,6 +343,8 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                 expect = native_tier if native else "Pass"
                 tier_check = "MATCH" if (expect == v3_tier_for_check or (tier == "Shadow" and expect == "B")) \
                     else f"MISMATCH (native {expect}, V3 {tier})"
+                if partial:
+                    tier_check = "NOT_REPLAYED"
                 bases = [("BROAD_V3", r["broad_p_win"], r["broad_p_push"], r["broad_p_loss"])]
                 if r.get("tier_score"):
                     t = r["tier_score"]
@@ -353,7 +359,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                     # V27 segment history belongs to R4 only; never assigned to R3.
                     hist = segs.get(seg_name) if (is_tier and model == "R4") else None
                     auth = authority.at(fm.RELEASE_ID[model], q["snapshot_as_of_utc"]) if authority else None
-                    prod = _production(model, is_tier, tier, fk, auth)
+                    prod = "RESEARCH_ONLY_PARTIAL_BOARD" if partial else _production(model, is_tier, tier, fk, auth)
                     ev_cond = (b * cond - (1 - cond)) if cond is not None else None
                     # Adjusted Kelly: only the frozen scorer's own shadow portfolio output, on its own contract.
                     if is_tier and native and native["Tier"] in ("B", "B+") and _f(native["Full_Kelly"]):
@@ -364,6 +370,8 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                     else:
                         ak, ak_status = None, ("UNAVAILABLE: no validated joint optimizer for the broad V3 basis"
                                                if not is_tier else "UNAVAILABLE: frozen scorer produced no sizing for this side")
+                    if partial:
+                        ak, ak_status = None, "UNAVAILABLE: incomplete board; native portfolio not replayed"
                     pkey = (model, basis, seg_name if is_tier else f"Broad V3 {m} (positive EV)")
                     pap = paper.get(pkey) if paper is not None else None
                     # Market aggregates are not proof of release/tier attribution.
@@ -425,7 +433,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Probability Framework": f"{fm.V3_LABEL} ({fm.V3_RELEASE_ID})",
                                  "History SHA-256": snap["shas"]["history"][:16],
                                  "Quotes SHA-256": snap["shas"]["capture"][:16],
-                                 "Reason": native["Reason"] if native else "side not evaluated by frozen rule"})
+                                 "Reason": "Partial board: candidate tier from frozen V3; native rule not replayed" if partial else native["Reason"] if native else "side not evaluated by frozen rule"})
     return rows, lines
 
 
