@@ -76,6 +76,53 @@ class QuoteValidation(unittest.TestCase):
 
 
 
+
+class IncompleteBoard(unittest.TestCase):
+    def test_mixed_board_preserves_every_selection(self):
+        missing = ["2026-11-28", "Boston Celtics @ Chicago Bulls", "Boston Celtics", "Chicago Bulls",
+                   None, None, None, -150, 130, 220.5, -110, None]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "q.json"
+            p.write_text(json.dumps([GAME, missing]), encoding="utf-8")
+            games, cap, slate = rt.quotes_from_json(p, "2026-11-28T17:17:00Z", allow_incomplete=True)
+            self.assertEqual(games, [GAME])
+            self.assertEqual(len(cap), 12)
+            self.assertEqual(slate, GAME[0])
+            blocked = [r for r in cap if r["description"] == missing[1]]
+            self.assertEqual(sum(r["quote_status"] == "MISSING_QUOTE" for r in blocked), 3)
+            self.assertEqual(sum(r["quote_status"] == "BLOCKED_INCOMPLETE_GAME" for r in blocked), 3)
+            self.assertIsNone(next(r for r in blocked if r["side"] == "Under")["odds_american"])
+            self.assertEqual(next(r for r in blocked if r["market"] == "Moneyline" and r["side"] == "Away")["odds_american"], -150)
+            missing[7] = -50
+            p.write_text(json.dumps([GAME, missing]), encoding="utf-8")
+            with self.assertRaisesRegex(rt.RuntimeInputError, "invalid American odds"):
+                rt.quotes_from_json(p, "2026-11-28T17:17:00Z", allow_incomplete=True)
+
+    def test_all_incomplete_workbook_never_calls_frozen_scorer(self):
+        from unittest.mock import patch
+        from openpyxl import load_workbook
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            q = root / "q.json"
+            missing = GAME.copy()
+            missing[10] = None
+            q.write_text(json.dumps([missing]), encoding="utf-8")
+            with patch.object(fm, "run_frozen", side_effect=AssertionError("must not score")):
+                result = rt.score(q, root / "run", HISTORY, as_of_utc="2026-11-28T17:17:00Z")
+            m = result["manifest"]
+            self.assertEqual((m["complete_games"], m["incomplete_games"], m["missing_quote_sides"]), (0, 1, 1))
+            self.assertEqual(m["positive_ev_rows"], 0)
+            self.assertEqual(result["rows"], [])
+            wb = load_workbook(result["workbook"], read_only=True)
+            try:
+                lines = list(wb["Current Lines"].values)
+                self.assertEqual(len(lines), 7)
+                col = lines[0].index("Quote Status")
+                self.assertEqual(sum(row[col] == "MISSING_QUOTE" for row in lines[1:]), 1)
+                self.assertEqual(sum(row[col] == "BLOCKED_INCOMPLETE_GAME" for row in lines[1:]), 5)
+            finally:
+                wb.close()
+
 class PreviousRunComparison(unittest.TestCase):
     def setUp(self):
         import hashlib
