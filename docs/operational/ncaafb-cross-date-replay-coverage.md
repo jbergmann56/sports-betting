@@ -28,6 +28,26 @@ The Week 8 and Week 9 final-result files and historical inputs support reconstru
 
 Do not describe the current evidence as cross-date parity for Weeks 10–14. Week 10 is a single-date golden replay; Weeks 8–9 are feature-history inputs only. Weeks 11–14 require additional independently captured, pregame inputs and expected outputs before they can be certified.
 
+## Week 10 replay result — 2026-11-30
+
+The pinned GitHub Actions replay completed with status `PASSED` under Python 3.13.18 and the committed `requirements-models.txt` environment. All nine generated CSV outputs were `IDENTICAL` to their archived expected outputs:
+
+| Output | Rows | Max absolute numeric difference | Result |
+|---|---:|---:|---|
+| `ALL_62_GAMES_BOTH_MODEL_TIERS.csv` | 186 | 2.55e-14 | IDENTICAL |
+| `CURRENT_PRICED_FEATURES.csv` | 62 | 7.87e-14 | IDENTICAL |
+| `POSITIVE_EV_BOTH_MODEL_TIERS.csv` | 13 | 1.87e-14 | IDENTICAL |
+| `feature_parity.csv` | 56 | 6.13e-14 | IDENTICAL |
+| `features_weeks8_10.csv` | 174 | 7.90e-14 | IDENTICAL |
+| `published_srs_gates.csv` | 6 | 0 | IDENTICAL |
+| `result_update_provenance.csv` | 112 | 0 | IDENTICAL |
+| `updated_schedule2026.csv` | 761 | 0 | IDENTICAL |
+| `weekly_ratings.csv` | 828 | 1.51e-13 | IDENTICAL |
+
+The maximum observed numeric difference across all compared outputs was approximately `1.51e-13`, below the fixture's `1e-9` tolerance. This confirms exact practical parity for the archived Week 10 scorer and the associated Weeks 8–10 rolling feature reconstruction.
+
+This result does not create independent Week 8, Week 9, Week 11, Week 12, Week 13 or Week 14 scoring captures.
+
 ## CI enforcement
 
 - `tests/test_ncaafb_cross_date_coverage.py` asserts the current NCAAFB golden-fixture inventory and its declared scope.
