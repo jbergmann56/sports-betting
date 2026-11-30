@@ -163,6 +163,10 @@ file they list, the V3 code/config hashes and the history file. `score` runs thi
 
 ## 3. Score a board
 
+The NBA application accepts only lines pasted into ChatGPT by the user. ChatGPT converts the supplied
+board into the following JSON format; the runtime never retrieves sportsbook prices. No Bovada login,
+API access, scheduled price retrieval or network calls are required.
+
 Manually supplied quotes JSON (the scorer's own format, one entry per game):
 
     [["2026-11-28", "Orlando Magic @ Washington Wizards", "Orlando Magic", "Washington Wizards",
@@ -176,8 +180,16 @@ home_spread_odds, away_ml, home_ml, total, over_odds, under_odds`, optional `sta
 
 `--as-of` is when you read the lines (UTC); it selects the registry status in force and is recorded as
 user-asserted. Rows are labelled `B. Provisional` unless `--verification VERIFIED`. A capture `quotes.csv` with
-Bovada price ids also works: `--quotes quotes.csv --date 2026-11-28`. Invalid odds (|odds| < 100), missing or
-non-half-point lines, timestamps without a UTC offset, quotes read at/after tip and mixed dates are rejected.
+Bovada price ids also works for archived evidence replay: `--quotes quotes.csv --date 2026-11-28`.
+Invalid supplied odds (|odds| < 100), non-half-point supplied lines, timestamps without a UTC offset,
+quotes read at/after tip and mixed dates are rejected. Missing JSON prices or lines are retained in
+Current Lines; only complete games are sent to the frozen scorers. Incomplete games have unavailable EV.
+If the history has both Clippers aliases, ambiguous Clippers matchups are rejected and unrelated games
+carry an identity warning; historical inputs are never silently rewritten.
+
+For a later manually pasted board on the same slate, add `--previous-run /path/to/previous/run`.
+The runtime verifies the prior CSV checksum and quote chronology, writes line and EV comparisons to
+`line_changes.csv` and the workbook, and preserves the previous run unchanged.
 
 Output (a new folder under `runs/`): `NBA_BETSHEET_<date>_<time>.xlsx` (Betsheet = positive push-aware EV rows,
 All Scored, Current Lines, P&L Summary, Status, Line Changes), `all_scored.csv`, both frozen forecast files,
