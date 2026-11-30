@@ -56,7 +56,7 @@ def create_manifest(root,receipt,daily):
     for _,name in ie.DIAGNOSTICS:
         p='native/run/scored/'+name
         if (root/p).exists():files.add(p)
-    for name in ('gs.json','coverage.json','capture_evidence.json'):
+    for name in ('gs.json','coverage.json','capture_evidence.json','official_raw.json'):
         p='paste_intake/'+name
         if (root/p).exists():files.add(p)
     hashes={name:digest(safe(root,name)) for name in sorted(files)}
@@ -68,6 +68,7 @@ def create_manifest(root,receipt,daily):
     for key,name in [('raw_sha256','paste_intake/raw.txt'),('schedule_sha256','paste_intake/schedule.json'),
                      ('board_sha256','paste_intake/board.json'),('gs_sha256','paste_intake/gs.json'),
                      ('coverage_sha256','paste_intake/coverage.json'),('capture_evidence_sha256','paste_intake/capture_evidence.json'),
+                     ('official_schedule_raw_sha256','paste_intake/official_raw.json'),
                      ('all_rows_with_blocked_sha256','all_rows_with_blocked.csv')]:
         if key in receipt and hashes.get(name)!=receipt[key]:raise ValueError('scoring input digest changed: '+name)
     plan={'format':'nhl-excel-delivery/1','inputs':hashes,'all_rows_path':combined,
@@ -98,7 +99,7 @@ def load_verified(root):
     for _,name in ie.DIAGNOSTICS:
         key='native/run/scored/'+name
         if (root/key).exists():expected_paths.add(key)
-    for name in ('gs.json','coverage.json','capture_evidence.json'):
+    for name in ('gs.json','coverage.json','capture_evidence.json','official_raw.json'):
         key='paste_intake/'+name
         if (root/key).exists():expected_paths.add(key)
     if set(hashes)!=expected_paths:raise ValueError('delivery input coverage mismatch')
@@ -110,6 +111,7 @@ def load_verified(root):
     for key,name in [('raw_sha256','paste_intake/raw.txt'),('schedule_sha256','paste_intake/schedule.json'),
                      ('board_sha256','paste_intake/board.json'),('gs_sha256','paste_intake/gs.json'),
                      ('coverage_sha256','paste_intake/coverage.json'),('capture_evidence_sha256','paste_intake/capture_evidence.json'),
+                     ('official_schedule_raw_sha256','paste_intake/official_raw.json'),
                      ('all_rows_with_blocked_sha256','all_rows_with_blocked.csv')]:
         if key in receipt and hashes.get(name)!=receipt[key]:raise ValueError('scoring receipt digest mismatch')
     headers,rows=ie.read(safe(root,expected))
