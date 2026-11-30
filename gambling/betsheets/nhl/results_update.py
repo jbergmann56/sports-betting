@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from contextlib import closing
 
 from .run_paste import stage
 
@@ -51,8 +52,10 @@ def update(archive, source_db, output, *, start, cutoff, saved_dir=None):
             receipt["verified_archive_members"]=stage(archive,frozen)
             db=tmp/"nhl.sqlite"
             # SQLite's backup API includes committed WAL pages in a consistent copy.
-            with sqlite3.connect(source_db.as_uri()+"?mode=ro",uri=True) as src:
-                with sqlite3.connect(db) as dst:
+            with closing(sqlite3.connect(source_db.as_uri()+"?mode=ro",uri=True)) as src:
+                if not src.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='games'").fetchone():
+                    raise ValueError("source is not a frozen NHL state database")
+                with closing(sqlite3.connect(db)) as dst:
                     src.backup(dst)
             env={k:v for k,v in os.environ.items() if not k.startswith("NHL_")}
             for day in days:
@@ -63,7 +66,7 @@ def update(archive, source_db, output, *, start, cutoff, saved_dir=None):
                 else:
                     cmd+=["import-native","--json",str(saved_dir/(day+".json"))]
                 cmd+=["--date",day,"--cutoff",cutoff,"--receipts",str(evidence)]
-                result=subprocess.run(cmd,cwd=frozen,env=env,capture_output=True,text=True)
+                result=subprocess.run(cmd,cwd=frozen,env=env,capture_output=True,text=True,timeout=90)
                 evidence.mkdir(parents=True,exist_ok=True)
                 (evidence/"process.log").write_text(result.stdout+"\n"+result.stderr)
                 if result.returncode:
@@ -73,12 +76,13 @@ def update(archive, source_db, output, *, start, cutoff, saved_dir=None):
                 if item.get("date")!=day or item.get("nonfinal_ids"):
                     raise ValueError("nonfinal or unmatched result date: "+day)
                 save()
-            with sqlite3.connect(db) as c:
+            with closing(sqlite3.connect(db)) as c:
                 if c.execute("PRAGMA integrity_check").fetchone()[0]!="ok":
                     raise ValueError("staged database integrity failure")
                 receipt["games_before_cutoff"]=c.execute(
                     "SELECT COUNT(*) FROM games WHERE date<?",(cutoff,)).fetchone()[0]
-                c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                if c.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]!=0:
+                    raise ValueError("staged database WAL checkpoint failed")
             os.link(db,output/"nhl.sqlite")
         receipt["status"]="COMPLETE_STAGED"
         save()
