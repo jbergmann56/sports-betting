@@ -122,5 +122,29 @@ class DisplayTests(unittest.TestCase):
         self.assertEqual(data["eligible_records"], 0)
         self.assertEqual(data["filters"], {"Model": [], "Market": [], "Tier": []})
 
+
+    def test_baseline_metadata(self):
+        source = translate(fixture(baseline_ev=".025", baseline_point_edge="0",
+            baseline_probability=".55", baseline_status="TEST_FIXTURE",
+            baseline_id="SP+", baseline_forecast_id="fixture",
+            baseline_source_url="https://example.com/fixture",
+            baseline_observed_utc="2026-12-04T12:00:00Z"))
+        row = project([source], "NCAAFB")["rows"][0]
+        meta = row["_metadata"]
+        for key in ("baseline_id", "baseline_forecast_id", "baseline_status",
+                    "baseline_source_url", "baseline_observed_utc"):
+            self.assertEqual(meta[key], source[key])
+        self.assertEqual(meta["baseline_ev"], .025)
+        self.assertEqual(meta["baseline_point_edge"], 0)
+        self.assertEqual(meta["baseline_probability"], .55)
+
+    def test_baseline_missing_not_zero(self):
+        row = project([translate(fixture(baseline_status="NO_FORECAST_MATCH",
+                    baseline_ev="", baseline_point_edge="", baseline_probability=""))],
+                    "NCAAFB")["rows"][0]
+        self.assertEqual(row["_metadata"]["baseline_status"], "NO_FORECAST_MATCH")
+        for key in ("baseline_ev", "baseline_point_edge", "baseline_probability"):
+            self.assertIsNone(row["_metadata"][key])
+
 if __name__ == "__main__":
     unittest.main()
