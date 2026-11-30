@@ -1,0 +1,106 @@
+"""Stage a date range of completed NHL results using the frozen V11 importer.
+
+The input database is never modified. Only a successful complete update
+publishes nhl.sqlite for use by the existing daily runner.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from .run_paste import stage
+
+
+def dates(start, cutoff):
+    first, end = map(dt.date.fromisoformat, (start, cutoff))
+    if first >= end:
+        raise ValueError("start must precede exclusive cutoff")
+    return [(first + dt.timedelta(days=i)).isoformat()
+            for i in range((end-first).days)]
+
+
+def update(archive, source_db, output, *, start, cutoff, saved_dir=None):
+    days = dates(start, cutoff)
+    source_db = Path(source_db).resolve()
+    archive = Path(archive).resolve()
+    output = Path(output).resolve()
+    if not source_db.is_file() or not archive.is_file():
+        raise FileNotFoundError("explicit archive and source DB required")
+    if saved_dir is not None:
+        saved_dir = Path(saved_dir).resolve()
+        for day in days:
+            if not (saved_dir / (day+".json")).is_file():
+                raise FileNotFoundError("missing saved result date: "+day)
+    output.mkdir(parents=True, exist_ok=False)
+    receipt = dict(status="STARTED", start=start, cutoff_exclusive=cutoff,
+                   dates=[], source_db_unchanged_by_design=True,
+                   evidence="SAVED_UNVERIFIED" if saved_dir else "NATIVE_HTTP",
+                   coverage_certified=False)
+    def save():
+        (output/"update_receipt.json").write_text(json.dumps(receipt,indent=2))
+    save()
+    try:
+        with tempfile.TemporaryDirectory(prefix="results-stage-",dir=output) as tmp:
+            tmp=Path(tmp)
+            frozen=tmp/"authority"
+            receipt["verified_archive_members"]=stage(archive,frozen)
+            db=tmp/"nhl.sqlite"
+            # SQLite's backup API includes committed WAL pages in a consistent copy.
+            with sqlite3.connect(source_db.as_uri()+"?mode=ro",uri=True) as src:
+                with sqlite3.connect(db) as dst:
+                    src.backup(dst)
+            env={k:v for k,v in os.environ.items() if not k.startswith("NHL_")}
+            for day in days:
+                evidence=output/"receipts"/day
+                cmd=[sys.executable,str(frozen/"sync_state.py"),"--db",str(db)]
+                if saved_dir is None:
+                    cmd+=["fetch-native"]
+                else:
+                    cmd+=["import-native","--json",str(saved_dir/(day+".json"))]
+                cmd+=["--date",day,"--cutoff",cutoff,"--receipts",str(evidence)]
+                result=subprocess.run(cmd,cwd=frozen,env=env,capture_output=True,text=True)
+                evidence.mkdir(parents=True,exist_ok=True)
+                (evidence/"process.log").write_text(result.stdout+"\n"+result.stderr)
+                if result.returncode:
+                    raise RuntimeError("frozen result import failed: "+day)
+                item=json.loads(result.stdout)
+                receipt["dates"].append(item)
+                if item.get("date")!=day or item.get("nonfinal_ids"):
+                    raise ValueError("nonfinal or unmatched result date: "+day)
+                save()
+            with sqlite3.connect(db) as c:
+                if c.execute("PRAGMA integrity_check").fetchone()[0]!="ok":
+                    raise ValueError("staged database integrity failure")
+                receipt["games_before_cutoff"]=c.execute(
+                    "SELECT COUNT(*) FROM games WHERE date<?",(cutoff,)).fetchone()[0]
+                c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            os.link(db,output/"nhl.sqlite")
+        receipt["status"]="COMPLETE_STAGED"
+        save()
+        return receipt
+    except Exception as exc:
+        receipt.update(status="FAILED",error=str(exc))
+        save()
+        raise
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    for key in ("archive","source-db","output"):
+        p.add_argument("--"+key,type=Path,required=True)
+    p.add_argument("--start",required=True)
+    p.add_argument("--cutoff",required=True)
+    p.add_argument("--saved-dir",type=Path)
+    a=p.parse_args(argv)
+    update(a.archive,a.source_db,a.output,start=a.start,cutoff=a.cutoff,
+           saved_dir=a.saved_dir)
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
