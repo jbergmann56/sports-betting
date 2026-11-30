@@ -5,11 +5,13 @@ def require(condition, message):
  if not condition: raise ValueError(message)
 
 def load(data_root):
- root=Path(data_root)
+ root=Path(data_root).resolve()
  manifest=json.loads((root/'cash_manifest.json').read_text())
  require(manifest['schema_version']==1 and manifest['sport']=='NCAABB','Unsupported cash manifest')
  def read(key):
-  entry=manifest['sources'][key]; path=root/entry['path']; data=path.read_bytes()
+  entry=manifest['sources'][key]; path=(root/entry['path']).resolve()
+  require(path.is_relative_to(root),f'{key}: source outside data root')
+  data=path.read_bytes()
   require(hashlib.sha256(data).hexdigest()==entry['sha256'],f'{key}: checksum mismatch')
   return list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'))))
  ledger=[r for r in read('ledger') if r['sport']=='NCAABB' and r['status']=='Settled']
@@ -31,9 +33,15 @@ def load(data_root):
  exact_map={(r['model_version'],r['market'].lower(),r['segment']):r for r in exact}
  original={(r['model_or_role'],r['market'],r['direction'],r['tier']):r for r in report if r['match_basis']=='original_exact'}
  role={(r['model_or_role'],r['market'],r['direction'],r['tier']):r for r in report if r['match_basis']=='current_role_tier'}
+ require(len(exact_map)==len(exact),'Duplicate exact segment keys')
+ require(len(original)==sum(r['match_basis']=='original_exact' for r in report),'Duplicate original cohort keys')
+ require(len(role)==sum(r['match_basis']=='current_role_tier' for r in report),'Duplicate role cohort keys')
  # Role cohorts are retrospective, not version-certified. Keep explicitly distinct.
  def lookup(row):
   m=str(row['Market']).lower();v=versions.get(row['Model']);d=str(row['Side']).lower();t=row['Original tier'];s=row['Exact structural segment']; k=(v,m,s)
+  if v is None:
+   if m in parent:return 'Market only — no model attribution',parent[m]
+   return 'Unavailable',None
   if k in exact_map:
    a=exact_map[k];return 'Exact structural segment',a
   if (v,m,d,t) in original:return 'Original model-tier cohort',original[v,m,d,t]
