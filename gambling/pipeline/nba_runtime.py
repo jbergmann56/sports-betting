@@ -367,7 +367,43 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                 shas=dict(history=_sha(history), capture=_sha(quotes)))
     rows, lines = fmp.build_rows(snap, "A", verification, note, v3, cfg, segs, None, None, scored_utc, authority)
     incomplete = [q for q in cap if q["quote_status"] in ("MISSING_QUOTE", "BLOCKED_INCOMPLETE_GAME")]
+    partial_games = []
+    partial_cap = []
+    if incomplete:
+        for game in sorted({q["description"] for q in incomplete}):
+            by = {(q["market"], q["side"]): q for q in incomplete if q["description"] == game}
+            away, home = game.split(" @ ")
+            def price(m, side):
+                return by[(m, side)]["odds_american"]
+            sp, total = by[("Spread", "Away")]["line"], by[("Total", "Over")]["line"]
+            g = [slate, game, away, home, sp, price("Spread", "Away"), price("Spread", "Home"),
+                 price("Moneyline", "Away"), price("Moneyline", "Home"), total, price("Total", "Over"), price("Total", "Under")]
+            available = set()
+            for m, sides, required in (("Spread", ("Away", "Home"), g[4:7]),
+                                       ("Moneyline", ("Away", "Home"), g[7:9]),
+                                       ("Total", ("Over", "Under"), g[9:12])):
+                if all(v is not None for v in required):
+                    available.add(m)
+                    for side in sides:
+                        q = by[(m, side)]
+                        q["quote_status"] = "AVAILABLE_PARTIAL_RESEARCH"
+                        partial_cap.append(q)
+            if available:
+                partial_games.append(g)
+    if partial_games:
+        matchups = [(g[0], g[2], g[3]) for g in partial_games]
+        forecasts = {}
+        for model in ("R4", "R3"):
+            forecasts[model] = fm.structural_forecasts(model, history, matchups)
+        psnap = dict(games=partial_games, forecasts=forecasts, capture=partial_cap,
+                     shas=dict(history=_sha(history), capture=_sha(quotes)))
+        partial_rows, partial_lines = fmp.build_rows(psnap, "A", "PROVISIONAL", note, v3, cfg,
+                                                   segs, None, None, scored_utc, None, partial=True)
+        rows.extend(partial_rows)
+        lines.extend(partial_lines)
     for q in incomplete:
+        if q["quote_status"] == "AVAILABLE_PARTIAL_RESEARCH":
+            continue
         lines.append({"Snapshot": "A", "Verification": verification, "Tip CT": fmp._tip_ct(q["start_utc"]),
                       "Game": q["description"], "Market": q["market"], "Side": q["side"],
                       "Selection": q["selection"], "Line": q["line"], "American Odds": q["odds_american"],
@@ -389,7 +425,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
         supplied.write_bytes(raw)
         hoops_sha = _sha(supplied)
     fmp.mark_groups(rows)
-    mism = [r for r in rows if r["Native Tier Check"] != "MATCH"]
+    mism = [r for r in rows if r["Native Tier Check"].startswith("MISMATCH")]
+    not_replayed = sum(r["Native Tier Check"] == "NOT_REPLAYED" for r in rows)
     status = [dict(Item="Runtime", Value=RUNTIME_ID), dict(Item="Scored UTC", Value=scored_utc),
               dict(Item="Slate", Value=slate), dict(Item="Quotes", Value=f"{quotes.name} sha256 {_sha(quotes)}"),
               dict(Item="Quote basis", Value=f"{verification}: {note}"),
@@ -399,7 +436,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Probability framework", Value=f"{fm.V3_RELEASE_ID} / {fm.V3_LABEL} (code {fm.V3_CODE_SHA[:16]}, config {fm.V3_CONFIG_SHA[:16]})"),
               dict(Item="Authority", Value="release registry built from the bundled migrations, at quote time"),
               dict(Item="EV convention", Value="EV (per 1u risked) = unconditional push-aware b*P(Win) - P(Loss); conditional EV and frozen scorer EV kept beside it"),
-              dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism)} match, {len(mism)} mismatch"),
+              dict(Item="V27 tier rule cross-check (V3 vs native scorer)", Value=f"{len(rows) - len(mism) - not_replayed} match, {len(mism)} mismatch, {not_replayed} not replayed"),
               dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); not certified"),
               dict(Item="Dunks & Threes", Value=f"{dunks_count} rows matched; supplied probabilities uncertified; SHA256 {dunks_sha}" if dunks_sha else fmp.DUNKS_STATUS),
               dict(Item="Hoops", Value=f"{hoops_count} rows matched; supplied probabilities uncertified; SHA256 {hoops_sha}" if hoops_sha else fmp.HOOPS_STATUS),
@@ -408,7 +445,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
     if identity_warning:
         status.append(dict(Item="Historical identity warning", Value=identity_warning))
-    status.append(dict(Item="Incomplete games", Value=f"{len({q['description'] for q in incomplete})} excluded from frozen scoring; see Current Lines; EV unavailable"))
+    status.append(dict(Item="Incomplete games", Value=f"{len({q['description'] for q in incomplete})} excluded from native scoring; {len(partial_games)} evaluated as partial research; missing markets unavailable"))
     book = out / f"NBA_BETSHEET_{slate}_{scored_utc[:19].replace(':', '').replace('-', '')}.xlsx"
     changes, previous_sha = compare_previous_run(previous_run, slate, rows) if previous_run is not None else ([], None)
     if previous_sha:
@@ -429,6 +466,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     r3_status=r3_status, rows=len(rows), tier_mismatches=len(mism),
                     team_identity_corrections=identity_audit, historical_identity_warning=identity_warning, complete_games=len(games), incomplete_games=len({q["description"] for q in incomplete}),
                     missing_quote_sides=sum(q["quote_status"] == "MISSING_QUOTE" for q in incomplete),
+                    partial_research_games=len(partial_games), native_tiers_not_replayed=not_replayed,
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
                     workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
