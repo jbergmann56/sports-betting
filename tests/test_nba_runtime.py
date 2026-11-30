@@ -230,6 +230,32 @@ class PreviousRunComparison(unittest.TestCase):
 
 @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class RuntimeScoring(unittest.TestCase):
+    def test_available_markets_match_complete_v3(self):
+        v3, cfg = fm.load_v3()
+        structural = dict(Model_Home_Margin=5.2, Predicted_Total=210.3,
+                          Structural_Home_Win_P=.61)
+        expected = fm.score_game(v3, cfg, structural, GAME)
+        for mask in range(8):
+            partial = GAME.copy()
+            markets = (("Spread", (4, 5, 6)), ("Moneyline", (7, 8)), ("Total", (9, 10, 11)))
+            keep = set()
+            for i, (market, indices) in enumerate(markets):
+                if mask & (1 << i):
+                    keep.add(market)
+                else:
+                    for j in indices:
+                        partial[j] = None
+            actual = fm.score_available_markets(v3, cfg, structural, partial)
+            self.assertEqual(actual, {k: v for k, v in expected.items() if k[0] in keep})
+        partial = GAME.copy()
+        partial[5] = None
+        self.assertEqual(fm.score_available_markets(v3, cfg, structural, partial),
+                         {k: v for k, v in expected.items() if k[0] != "Spread"})
+        invalid = GAME.copy()
+        invalid[10] = -50
+        with self.assertRaisesRegex(ValueError, "Invalid supplied market quote"):
+            fm.score_available_markets(v3, cfg, structural, invalid)
+
     def test_quote_free_structural_parity(self):
         quotes = HANDOFF / "inputs" / "2026-11-28_nba_quotes.json"
         games = json.loads(quotes.read_text(encoding="utf-8"))
