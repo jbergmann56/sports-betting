@@ -2,7 +2,10 @@
 import hashlib
 import json
 import unittest
-from gambling.betsheets.nhl.official_schedule import normalize
+from gambling.betsheets.nhl.official_schedule import normalize, verify_saved
+from gambling.betsheets.nhl import run_paste
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 DATE = "2026-11-30"
 CAPTURE = "2026-11-30T08:00:00Z"
@@ -59,3 +62,24 @@ class OfficialScheduleTests(unittest.TestCase):
             normalize(raw(game()),DATE,"2026-11-30T08:00:00")
         with self.assertRaises(ValueError):
             normalize(raw(),DATE,CAPTURE)
+
+    def test_saved_evidence_and_runner_reject_tampering(self):
+        body=raw(game())
+        schedule=normalize(body,DATE,CAPTURE)
+        self.assertEqual(verify_saved(body,schedule),schedule)
+        schedule["games"][0]["official_game_id"]=123
+        with self.assertRaisesRegex(ValueError,"evidence mismatch"):
+            verify_saved(body,schedule)
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in ("archive.zip","paste.txt","nhl.sqlite","accounts.sqlite"):
+                (root/name).touch()
+            (root/"schedule.json").write_text(json.dumps(schedule))
+            (root/"official_raw.json").write_bytes(body)
+            out=root/"run"
+            with self.assertRaisesRegex(ValueError,"evidence mismatch"):
+                run_paste.main(["--date",DATE,"--archive",str(root/"archive.zip"),
+                    "--paste",str(root/"paste.txt"),"--schedule",str(root/"schedule.json"),
+                    "--nhl-db",str(root/"nhl.sqlite"),"--accounts-db",str(root/"accounts.sqlite"),
+                    "--output",str(out),"--csv-only"])
+            self.assertFalse(out.exists())
