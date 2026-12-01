@@ -1,5 +1,12 @@
 # Migration roadmap — reproducibility before automation
 
+# Current Plan B status — 2026-12-01
+
+The NHL Plan B implementation is operational for frozen V11 scoring from manual pasted sportsbook lines. Full archived replay, partial-slate conservation/recovery, delivery publication, official NHL schedule capture, staged historical-results refresh, and PuckCast provenance validation are implemented and covered by passing CI. The daily historical-refresh wrapper is `gambling.betsheets.nhl.run_with_history`; it stages a read-only historical update before invoking the unchanged scorer and records hashes in `workflow_inputs.json`.
+
+Open gates are certification gates: live PuckCast capture requires runtime `PUCKAPI_KEY`; completed-results coverage and full daily-run acceptance require additional live official evidence; cross-assistant parity and final PR review remain pending. Modeldata migration, calibration, model promotion, sportsbook automation in ChatGPT, and authorization changes remain out of scope.
+
+
 ## Plan B Windows reproduction — 2026-12-01 (local, unmerged)
 
 Publication blocker resolved locally: shared NHL `publish_new` uses Windows no-replace rename, retaining POSIX hard-link publication. Excel, display JSON and staged result DB publication now pass. Added actual-filesystem existing-target and eight-writer concurrency regression tests. NHL suite: 71 tests passed in 2.508 seconds. Earlier failed run below is retained as diagnostic history. Official API certification remains blocked: direct urllib DNS failure and independent retrieval tool could not access the endpoint. Full-suite/audit/replay checks recorded separately in local logs; no live certification or merge claimed.
