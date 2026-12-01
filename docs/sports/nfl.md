@@ -21,6 +21,8 @@ Preserve market-specific champion/challenger/research distinctions, immutable re
 
 Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positive/zero/negative, Pass, Lean, blocked/unscorable), chronological order, original tier, model release, actual quoted price, EV, Kelly variants and reason when a figure is unavailable. Where an outside baseline or sport-specific diagnostic is used, document the real source, refresh time, and comparison calculation.
 
+The manual runner uses the frozen exporter's EV basis to count numerical coverage. The run report and interactive payload expose overall and per-role coverage. This display uses the same status for a given run even when the positive-signal view has zero rows.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.

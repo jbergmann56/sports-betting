@@ -94,14 +94,38 @@ def assemble(quotes,scored,blocks,previous=()):
             result.append(r)
     return sorted(result,key=lambda r:(r['tip_ct'],r['event_id'],r['market'],r['bet'],r['role']!='CHAMPION'))
 
+def board_coverage(ledger, read_ev, scorer_rows, positive_records):
+    totals = Counter(row['role'] for row in ledger)
+    numerical = Counter(row['role'] for row in ledger if read_ev(row)[0] is not None)
+    count = sum(numerical.values())
+    if positive_records:
+        status = 'POSITIVE_SIGNALS_AVAILABLE'
+    elif not scorer_rows:
+        status = 'BLOCKED'
+    elif not count:
+        status = 'MODEL_EV_UNAVAILABLE'
+    elif count < len(ledger):
+        status = 'INSUFFICIENT_MODEL_COVERAGE'
+    else:
+        status = 'PASS'
+    return {
+        'board_status': status,
+        'model_ev_coverage': {
+            'numerical_records': count,
+            'total_records': len(ledger),
+            'unavailable_records': len(ledger) - count,
+            'by_role': {role: {'numerical': numerical[role], 'total': totals[role]} for role in ROLES},
+        },
+    }
+
+
 def present(root,out,ledger,quotes,report,refs,cash=None):
     spec=importlib.util.spec_from_file_location('verified_v1_presentation',root/'nfl_checkpoint_export.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     from artifact_tool import Workbook,SpreadsheetFile
     gs,allrows,positive=m.compact(ledger,context='OBSERVATION_TIME_UNAVAILABLE' if report['previous_supplied'] else 'NO_PREVIOUS_BOARD')
     report['positive_records']=len(positive);report['contracts']=len(gs)
-    ev_count=sum(m.ev(r)[0] is not None for r in ledger)
-    report['model_ev_coverage']={'numerical_records':ev_count,'total_records':len(ledger),'unavailable_records':len(ledger)-ev_count,'by_role':{role:{'numerical':sum(m.ev(r)[0] is not None for r in ledger if r['role']==role),'total':sum(r['role']==role for r in ledger)} for role in ROLES}}
-    report['board_status']='POSITIVE_SIGNALS_AVAILABLE' if positive else 'BLOCKED' if not report['scorer_rows'] else 'MODEL_EV_UNAVAILABLE' if not ev_count else 'INSUFFICIENT_MODEL_COVERAGE' if ev_count<len(ledger) else 'PASS'
+    report.update(board_coverage(ledger, m.ev, report['scorer_rows'], len(positive)))
+    ev_count = report['model_ev_coverage']['numerical_records']
 
     chat_payload=export_chat(out/'chat_view.json',ledger,m,report)
     positive_headers=list(m.HEADERS);all_headers=list(m.ALL_HEADERS)
