@@ -96,3 +96,5 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 The manual runtime blocks Clippers matchups when both historical aliases are present and continues scoring the other games. It preserves the affected quotes on Current Lines and records the blocked games in the run manifest.
 
 For manual runtime scoring, pass `--accounts-db` for reconciled historical USD amounts and `--scoring-db` for strict release and tier attribution. Both databases are read-only and separate. The earliest board quote time caps eligible settlements. Open exposure requires separate current ticket coverage.
+
+Run the repository manual scorer with `--history <modeldata export.csv> --results-db <initialized history.sqlite>` for operational use. ESPN is checked from the last history day through the day before the slate, even when that date appears in history. Reconciled finals go into a new run-local history CSV. The manifest records response URLs, retrieval times and hashes. Use `--offline` for a snapshot replay. The portable package defaults to offline.

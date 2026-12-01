@@ -31,7 +31,7 @@ import json
 import sqlite3
 import urllib.request
 from dataclasses import dataclass
-from datetime import date as Date, datetime, timezone
+from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Iterable, Optional, Sequence
 from zoneinfo import ZoneInfo
@@ -223,7 +223,8 @@ def _nba_season(day: str) -> str:
     return f"{start}/{start + 1}"
 
 
-def nba_history_rows(con: sqlite3.Connection, base_history: Path, through: str) -> dict:
+def nba_history_rows(con: sqlite3.Connection, base_history: Path, through: str,
+                     *, include_base_last_day: bool = False) -> dict:
     """New NBA history rows from recorded ESPN finals after the base file's last date, up to ``through``.
 
     Never alters base rows. Returns ``rows`` (to append), ``unknown_teams`` (names the base
@@ -237,9 +238,10 @@ def nba_history_rows(con: sqlite3.Connection, base_history: Path, through: str) 
     last = max(r["date"] for r in base)
     keys = {r["game_key"] for r in base}
     known = {r["home"] for r in base} | {r["away"] for r in base}
+    since = (Date.fromisoformat(last) - timedelta(days=1)).isoformat() if include_base_last_day else last
     finals = con.execute("SELECT espn_game_id, game_date, away_team, home_team, away_score, home_score, source_file "
                          "FROM official_game_results WHERE sport = 'NBA' AND game_date > ? AND game_date <= ? "
-                         "AND source_file LIKE 'espn:%' ORDER BY game_date, espn_game_id", (last, through)).fetchall()
+                         "AND source_file LIKE 'espn:%' ORDER BY game_date, espn_game_id", (since, through)).fetchall()
     rows, unknown, dupes = [], set(), []
     aliases = []
     # Preserve the base history and raw ESPN observations. Resolve only a documented alias.
@@ -268,6 +270,69 @@ def nba_history_rows(con: sqlite3.Connection, base_history: Path, through: str) 
                      "original_game_id": f"ESPN-{gid}", "holdout_flag": "False", "market_model_eligible": "False"})
     return {"base_last_date": last, "rows": rows, "unknown_teams": sorted(unknown), "duplicates": dupes,
             "alias_corrections": aliases, "split_team_identities": sorted(clippers) if len(clippers) == 2 else []}
+
+
+def refresh_nba_history(con: sqlite3.Connection, base_history: Path, through: str) -> tuple[dict, list[dict]]:
+    """Check the last covered date and every subsequent date before scoring."""
+    with base_history.open(newline="", encoding="utf-8") as handle:
+        base = list(csv.DictReader(handle))
+    if not base or list(base[0]) != NBA_HISTORY_COLUMNS:
+        raise ResultsError("empty NBA history or unexpected columns")
+    last = Date.fromisoformat(max(row["date"] for row in base))
+    end = Date.fromisoformat(through)
+    if last > end:
+        raise ResultsError(f"NBA history ends {last}, after the allowed cutoff {end}")
+
+    known = {row[key] for row in base for key in ("away", "home")}
+    aliases = {"LA Clippers", "Los Angeles Clippers"}
+    canonical = aliases & known
+    def identity(team):
+        if team in aliases and len(canonical) == 1:
+            return next(iter(canonical))
+        return team
+
+    checked = []
+    expected = {}
+    for offset in range((end - last).days + 1):
+        day = (last + timedelta(days=offset)).isoformat()
+        try:
+            capture = fetch("NBA", day)
+            if not isinstance(json.loads(capture.body).get("events"), list):
+                raise ResultsError("scoreboard response has no events list")
+            observations = parse(capture)
+            counts = record(con, capture)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error, ResultsError) as exc:
+            raise ResultsError(f"{day}: ESPN refresh failed: {exc}") from exc
+        if counts["conflicts"]:
+            raise ResultsError(f"{day}: ESPN finals conflict with recorded results")
+        keys = {}
+        for obs in observations:
+            if obs.game_date != day or not obs.is_final or not obs.away_team or not obs.home_team:
+                raise ResultsError(f"{day}: unresolved ESPN event {obs.espn_game_id} ({obs.status_name})")
+            key = (identity(obs.away_team), identity(obs.home_team))
+            if key in keys:
+                raise ResultsError(f"{day}: duplicate ESPN matchup {key}")
+            keys[key] = (obs.away_score, obs.home_score)
+        expected[day] = keys
+        checked.append(dict(date=day, url=capture.url, retrieved_utc=capture.retrieved_utc,
+                            body_sha256=capture.body_sha256, finals=len(keys)))
+
+    feed = nba_history_rows(con, base_history, through, include_base_last_day=True)
+    if feed["unknown_teams"]:
+        raise ResultsError(f"NBA history cannot reconcile teams: {feed['unknown_teams']}")
+    observed = {day: {} for day in expected}
+    for row in base + feed["rows"]:
+        if row["date"] in observed:
+            key = (identity(row["away"]), identity(row["home"]))
+            if key in observed[row["date"]]:
+                raise ResultsError(f"{row['date']}: duplicate history matchup {key}")
+            observed[row["date"]][key] = (float(row["away_score"]), float(row["home_score"]))
+    for day, finals in expected.items():
+        if observed[day] != finals:
+            differences = sorted(key for key in observed[day].keys() | finals.keys()
+                                 if observed[day].get(key) != finals.get(key))
+            raise ResultsError(f"{day}: ESPN and model history disagree on {differences}")
+    return feed, checked
 
 
 def write_nba_history(base_history: Path, rows: Sequence[dict], dest: Path) -> str:

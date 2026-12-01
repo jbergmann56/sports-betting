@@ -26,7 +26,7 @@ import json
 import math
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -311,7 +311,8 @@ def compare_previous_run(previous: Path, slate: str, rows: list[dict]) -> tuple[
 def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = None, date: Optional[str] = None,
           verification: str = "PROVISIONAL", note: str = "", scored_utc: Optional[str] = None,
           authority=None, dunks_probabilities: Optional[Path] = None, previous_run: Optional[Path] = None, hoops_probabilities: Optional[Path] = None,
-          *, accounts_db: Optional[Path] = None, scoring_db: Optional[Path] = None) -> dict:
+          *, accounts_db: Optional[Path] = None, scoring_db: Optional[Path] = None,
+          results_db: Optional[Path] = None) -> dict:
     """Score one manually supplied board with frozen R4 + R3 and the V3 layer; write the full-market workbook."""
     quotes, out, history = Path(quotes), Path(out), Path(history)
     if verification not in ("VERIFIED", "PROVISIONAL"):
@@ -341,6 +342,24 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
             raise RuntimeInputError("accounts and scoring must use separate databases")
         cash_cutoff = min(_utc(q["snapshot_as_of_utc"], "quote timestamp") for q in cap)
         actual = fmp.actual_attributable(accounts_db, scoring_db, settled_through_utc=cash_cutoff)
+    refresh = None
+    if results_db is not None:
+        import sqlite3
+        from contextlib import closing
+        from gambling.db import connect
+        from gambling.results import espn
+
+        results_db = Path(results_db)
+        if not results_db.is_file() or (accounts_db and results_db.resolve() == Path(accounts_db).resolve()):
+            raise RuntimeInputError("results refresh requires an existing initialized history database separate from accounts")
+        through = (Date.fromisoformat(slate) - timedelta(days=1)).isoformat()
+        try:
+            with closing(connect(results_db)) as con:
+                feed, checked = espn.refresh_nba_history(con, history, through)
+        except (espn.ResultsError, OSError, ValueError, sqlite3.Error) as exc:
+            raise RuntimeInputError(f"BLOCKED: history refresh: {exc}") from exc
+        refresh = dict(mode="ESPN_REFRESH", through=through, base_sha256=_sha(history),
+                       rows_added=len(feed["rows"]), checks=checked)
     with open(history, newline="", encoding="utf-8") as f:
         historical = list(csv.DictReader(f))
         last = max(r["date"] for r in historical)
@@ -365,6 +384,11 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     out.mkdir(parents=True, exist_ok=False)
     inputs = out / "inputs"
     inputs.mkdir()
+    if refresh is not None:
+        derived = inputs / f"nba_history_through_{through}.csv"
+        espn.write_nba_history(history, feed["rows"], derived)
+        history = derived
+        last = max([last, *(row["date"] for row in feed["rows"])])
     qjson = inputs / f"{slate}_nba_quotes.json"
     qjson.write_bytes(json.dumps(games, indent=2).encode("utf-8"))
     (inputs / ("supplied_" + quotes.name)).write_bytes(quotes.read_bytes())
@@ -469,6 +493,9 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                    f"{actual['attribution_status']}; accounts run {actual['run_id']}; settlements through {cash_cutoff}; "
                    f"{len(actual['by_segment'])} verified release/market/tier groups"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    status.append(dict(Item="History verification", Value=(
+        f"ESPN checked through {refresh['through']}; {refresh['rows_added']} finals appended" if refresh else
+        "OFFLINE: supplied history snapshot; ESPN refresh was not run")))
     if blocked_identity:
         matchups = sorted({q["description"] for q in blocked_identity})
         status.append(dict(Item="Blocked team identities", Value=", ".join(matchups)))
@@ -501,6 +528,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
                     workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
+    manifest["history_check"] = refresh or {"mode": "OFFLINE_SNAPSHOT"}
     if actual is not None:
         manifest.update(accounts_run_id=actual["run_id"], actual_settled_through_utc=cash_cutoff,
                         actual_attribution_status=actual["attribution_status"],
@@ -529,6 +557,9 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     s.add_argument("--quotes", required=True, help="quotes .json (scorer format) or capture quotes.csv")
     s.add_argument("--as-of", help="UTC time the lines were read (required for .json), e.g. 2026-11-28T17:17:00Z")
     s.add_argument("--date", help="slate date (required for capture .csv)")
+    history_mode = s.add_mutually_exclusive_group()
+    history_mode.add_argument("--results-db", type=Path, help="initialized history SQLite for mandatory ESPN check")
+    history_mode.add_argument("--offline", action="store_true", help="replay a supplied history snapshot without fetching")
     s.add_argument("--history", help="history CSV (default: the packaged history)")
     s.add_argument("--out", help="new output folder (default: runs/<slate>_<time>)")
     s.add_argument("--verification", default="PROVISIONAL", choices=["VERIFIED", "PROVISIONAL"])
@@ -564,6 +595,8 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     history = Path(a.history) if a.history else (root / man["history"]["path"] if man else None)
     if history is None:
         ap.error("--history is required outside a package")
+    if not man and not (a.results_db or a.offline):
+        ap.error("choose --results-db for operational scoring or --offline for a snapshot replay")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = Path(a.out) if a.out else (root or Path.cwd()) / "runs" / f"{a.date or 'slate'}_{stamp}"
     try:
@@ -571,7 +604,7 @@ def main(root: Optional[Path] = None, argv=None) -> int:
                     dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None,
                     previous_run=Path(a.previous_run) if a.previous_run else None,
                     hoops_probabilities=Path(a.hoops_probabilities) if a.hoops_probabilities else None,
-                    accounts_db=a.accounts_db, scoring_db=a.scoring_db)
+                    accounts_db=a.accounts_db, scoring_db=a.scoring_db, results_db=a.results_db)
     except RuntimeInputError as exc:
         print(f"input rejected: {exc}")
         return 2

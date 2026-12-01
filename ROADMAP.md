@@ -194,3 +194,7 @@ Verification: `python -m gambling audit` passed SQLite integrity and foreign-key
 The manual runtime can now attach reconciled historical USD P&L from a separate accounts database. It filters by settlement time at the earliest supplied quote, and reuses strict scoring links for release and tier attribution. The available local ledger supplied two historical market aggregates and no verified release/market/tier links. December 1 cash and open exposure remain unknown.
 
 The NBA cash-attribution cutoff and manual workbook regressions passed with `python -m unittest discover -s tests -p 'test_nba*.py' -k exact_prebet_cash -k split_clippers_blocks_only_affected_quotes -v` (2 passed). GitHub Actions run 46695261235 passed all four checks on the prior mixed-board fix.
+
+The repository manual NBA command requires a history mode. Operational scoring checks ESPN from the last model history date through the day before the slate and blocks on discrepancies or unresolved results. Offline replay is explicit and the portable package remains offline by default.
+
+The ESPN collector suite passed 11 tests and the two focused manual runtime regressions passed. An ESPN-backed December 1 replay retrieved seven November 30 finals and confirmed the modeldata export matched all of them. The replay had 85 scored rows and zero production qualifiers. The check used an isolated results database and stopped at November 30.

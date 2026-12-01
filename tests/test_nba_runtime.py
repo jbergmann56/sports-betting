@@ -121,6 +121,24 @@ class TeamIdentity(unittest.TestCase):
 
 
 class IncompleteBoard(unittest.TestCase):
+    def test_failed_results_refresh_blocks_before_scoring(self):
+        from unittest.mock import patch
+        from gambling.results import espn
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            quotes = root / "quotes.json"
+            quotes.write_text(json.dumps([GAME]), encoding="utf-8")
+            results_db = root / "results.sqlite"
+            results_db.touch()
+            with patch.object(espn, "refresh_nba_history", side_effect=espn.ResultsError("unresolved test event")) as refresh, \
+                 patch.object(fm, "run_frozen") as scorer:
+                with self.assertRaisesRegex(rt.RuntimeInputError, "BLOCKED: history refresh: unresolved test event"):
+                    rt.score(quotes, root / "run", HISTORY, "2026-11-28T17:17:00Z", results_db=results_db)
+            self.assertEqual(refresh.call_args.args[1:], (HISTORY, "2026-11-27"))
+            scorer.assert_not_called()
+            self.assertFalse((root / "run").exists())
+
     def test_split_clippers_blocks_only_affected_quotes(self):
         from openpyxl import load_workbook
         from unittest.mock import patch
