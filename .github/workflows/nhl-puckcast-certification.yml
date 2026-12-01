@@ -36,7 +36,7 @@ jobs:
           fi
       - name: Capture and validate PuckCast forecast
         env:
-          PUCKAPI_KEY: ${{ secrets.PUckAPI_KEY }}
+          PUCKAPI_KEY: ${{ secrets.PUCKAPI_KEY }}
         run: |
           # Keep the secret in the process environment only; the adapter writes a redacted receipt.
           mkdir -p "artifacts/puckcast"
