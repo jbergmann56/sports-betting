@@ -19,3 +19,9 @@ This is a genuine upstream current forecast record and the source commit is pinn
 The upstream row indicates projected home line -1.5, home win probability 0.5652, and spread probabilities at that model line: away cover 0.6197 / push 0 / loss 0.3803; home cover 0.3803 / push 0 / loss 0.6197. These are upstream model values, not bets against current Bovada lines.
 
 Current forecast source coverage is confirmed for at least CAR-TB, 2026 Week 12. No all-slate completeness claim. Current user-pasted Bovada odds not supplied in this turn. The provisional importer mapping, kickoff join and fresh-quote comparison remain pending. No model calibration or promotion.
+
+## December 1 native ingestion recheck
+
+Ran `python -m gambling.betsheets.nfl.nfelo_ingest` with the complete pinned upstream CSV (SHA-256 `2c34724b535ca2346203567bc7ad8582f53cff549204abd05b97b703677438ed`), actual retrieval at 2026-12-01T16:03:17.6159487Z, and a CAR-TB-only reference verified against the [official Week 12 schedule change](https://www.nfl.com/news/week-12-schedule-change). The command completed and returned `NO_ADMISSIBLE_FORECASTS`. CAR-TB was rejected as `NOT_OBSERVED_PREGAME`. The other 178 rows were outside the supplied one-game schedule reference. No quote-level comparison was admitted. The upstream publication time remains distinct from actual retrieval.
+
+Reopened the Dec 6–7 audit workbook and verified the source paste hash, 84 manual contracts, 168 blocked model records, refund treatment, missing numeric fields and XLSX integrity. No model release, tier, P&L or previously recorded score changed.

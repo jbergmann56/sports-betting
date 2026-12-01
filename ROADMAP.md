@@ -137,6 +137,7 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 ## NFL recovery candidate transfer (2026-11-28)
 
 - [x] Verify numerical EV coverage classification and expose it in the positive-only interactive payload. Detected and tested the empty partial-coverage case.
+- [x] Run native nfelo ingestion against the genuine pinned CAR-TB source. The actual capture was after kickoff and was rejected. A time-eligible quote-level benchmark remains pending.
 - [ ] Complete Nov 30 replay and Plan A operational acceptance/package refresh. The Windows runtime check is mismatched, including absent artifact_tool_v2, SciPy, scikit-learn and joblib. The Dec 6-7 source has no verified manual quote receipt, updated chronology inputs were unavailable, and frozen history puts Chiefs-Rams on Dec 3. Keep frozen authorization and unavailable sizing and cash values intact.
 - Verification: Python 3.12.14, `python -m unittest discover -s tests -v` with the hash-verified V1 exporter as NFL_FROZEN_EXPORT, NFL test module path on PYTHONPATH and an SQLite-safe temporary directory. Ran 265 tests, 232 passed, 33 skipped for unavailable model dependencies/fixtures. Frozen V1 archive and all 83 members passed hash checks. The strict Week 13 command stopped on missing operational inputs before scoring. Historical score, EV, tier, model authority and actual cash P&L were unchanged.
 
