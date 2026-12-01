@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import Iterable, Mapping, Optional, Sequence
 from zoneinfo import ZoneInfo
 
@@ -78,7 +79,7 @@ class Authority:
     @classmethod
     def from_sqlite(cls, path: str) -> "Authority":
         import sqlite3
-        con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        con = sqlite3.connect(Path(path).absolute().as_uri() + "?mode=ro", uri=True)
         try:
             return cls.from_connection(con)
         finally:

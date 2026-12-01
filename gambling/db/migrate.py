@@ -51,7 +51,7 @@ def available_migrations(directory: Path = MIGRATIONS_DIR) -> list[Migration]:
 def connect(path: Path) -> sqlite3.Connection:
     """Read-write connection with foreign keys enforced and manual transactions."""
     # uri=True lets the baseline import ATTACH the frozen file read-only (file:...?mode=ro).
-    con = sqlite3.connect(Path(path).resolve().as_uri(), isolation_level=None, uri=True)
+    con = sqlite3.connect(Path(path).absolute().as_uri(), isolation_level=None, uri=True)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     return con

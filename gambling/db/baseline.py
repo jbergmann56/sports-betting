@@ -44,7 +44,10 @@ def import_frozen(con: sqlite3.Connection, frozen_db: Path, archive: Path) -> di
     if occupied:
         raise BaselineError(f"Baseline must be imported into empty tables; found rows in {occupied}")
 
-    con.execute("ATTACH DATABASE ? AS frozen", (f"file:{Path(frozen_db).as_posix()}?mode=ro",))
+    # Use a standards-compliant file URI so Windows paths containing spaces or
+    # URL-significant characters (notably the sandbox's ``#``) are escaped.
+    frozen_uri = Path(frozen_db).absolute().as_uri() + "?mode=ro"
+    con.execute("ATTACH DATABASE ? AS frozen", (frozen_uri,))
     try:
         counts: dict[str, int] = {}
         con.execute("BEGIN")

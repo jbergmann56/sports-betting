@@ -23,7 +23,7 @@ def parse(raw, date, schedule, tolerance=15):
     x = [v.strip() for v in raw.decode('utf-8-sig').splitlines() if v.strip()]
     if x and x[-1] == 'American Odds': x.pop()
     header = []
-    if x and x[0] in ('Spread','iSpread'): header,x = x[:17],x[17:]
+    if x and x[0] in ('Spread','iSpread'): header,x = pb.split_gs_header(x,day)
     if not x or len(x)%15: raise ValueError('partial mode requires fixed-width game blocks with explicit missing tokens')
     board, blocked, coverage, seen = [], [], [], set()
     first = None

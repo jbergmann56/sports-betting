@@ -94,12 +94,23 @@ def main(argv=None, *, capture_context=None):
     if a.nhl_db.resolve()==a.accounts_db.resolve(): raise ValueError('state and accounts input paths must be distinct')
     if not all(x.is_file() for x in [a.archive,a.paste,a.schedule,a.nhl_db,a.accounts_db,*a.external_spec]): raise FileNotFoundError('explicit input missing')
     raw=a.paste.read_bytes(); sch=a.schedule.read_bytes()
+    schedule=json.loads(sch)
+    official_raw=None
+    if schedule.get('source')=='NHL official score API':
+        from .official_schedule import verify_saved
+        official_raw=a.schedule.with_name('official_raw.json').read_bytes()
+        verify_saved(official_raw,schedule)
     blocked,coverage,recovered=[],[],[]
     if a.allow_partial:
         from . import partial_board
         board,spec,blocked,coverage=partial_board.parse(raw,a.date,json.loads(sch),a.tolerance)
     else:
         board,spec=pb.parse(raw,a.date,json.loads(sch),a.tolerance)
+    if official_raw is not None:
+        # Preserve official IDs as metadata; frozen compatibility IDs stay stable.
+        ids={(g['away'],g['home']):g['official_game_id'] for g in schedule['games']}
+        for g in board:
+            g['official_game_id']=ids[g['away'],g['home']]
     source=pb.SOURCE
     quote_status='USER_PASTED_UNAUTHENTICATED'
     if capture_context is not None:
@@ -124,6 +135,10 @@ def main(argv=None, *, capture_context=None):
     def save(): (out/'paste_run_receipt.json').write_text(json.dumps(receipt,indent=2))
     try:
         (intake/'raw.txt').write_bytes(raw);(intake/'schedule.json').write_bytes(sch)
+        if official_raw is not None:
+            (intake/'official_raw.json').write_bytes(official_raw)
+            receipt['official_schedule_raw_sha256']=pb.sha(official_raw)
+
         (intake/'board.json').write_text(json.dumps(board,indent=2))
         receipt['board_sha256']=pb.sha((intake/'board.json').read_bytes())
         if capture_context is not None:
@@ -200,6 +215,16 @@ def main(argv=None, *, capture_context=None):
     except Exception as exc:
         delivery.write_new(out/'delivery_preparation_failure.json',
                            {'status':'DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
+        return delivery.DELIVERY_FAILED
+    from . import display_delivery
+    # Display is a separate delivery product. Do not invalidate accepted scores.
+    try:
+        display_delivery.publish(out)
+    except Exception as exc:
+        delivery.write_new(out/'display_delivery_failure.json',
+                           {'status':'DISPLAY_DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
+        if not a.csv_only:
+            delivery.deliver(out,a.excel_timeout)
         return delivery.DELIVERY_FAILED
     if a.csv_only:return 0
     return delivery.deliver(out,a.excel_timeout)
