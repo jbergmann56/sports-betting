@@ -180,9 +180,12 @@ def ledger_paper(ledger: Path, scoring_db: Path) -> tuple[dict, list[dict]]:
     return dict(agg), detail
 
 
-def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None) -> dict:
+def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
+                        *, settled_through_utc: Optional[str] = None) -> dict:
     """Read settled USD ledger amounts; attribute only unambiguous documented pre-bet scores."""
     from contextlib import closing
+    cutoff_clause = "(? IS NULL OR julianday(w.settled_utc) <= julianday(?))"
+    cutoff = (settled_through_utc, settled_through_utc)
     with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as c:
         rid = c.execute("select run_id from latest_passed_run").fetchone()[0]
         if rid is None:
@@ -190,14 +193,18 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None) ->
                         attribution_status="NO_PASSED_ACCOUNTS_RUN")
         out = {}
         for market, n, stake, pnl in c.execute(
-                "select market, count(*), sum(stake_cents), sum(net_pnl_cents) from wagers where run_id=? and sport='NBA' "
-                "and prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED' group by market", (rid,)):
+                "select market, count(*), sum(stake_cents), sum(net_pnl_cents) from wagers w where run_id=? and sport='NBA' "
+                "and prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED' "
+                f"and {cutoff_clause} group by market", (rid, *cutoff)):
             out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100)
-        cov = c.execute("select max(placed_utc) from wagers where run_id=? and sport='NBA'", (rid,)).fetchone()[0]
+        cov = c.execute(
+            f"select max(placed_utc) from wagers w where run_id=? and sport='NBA' and {cutoff_clause}",
+            (rid, *cutoff),
+        ).fetchone()[0]
         segment = {}
         if scoring_db:
             c.execute("ATTACH DATABASE ? AS scoring", (Path(scoring_db).resolve().as_uri() + "?mode=ro",))
-            matches = c.execute("""
+            matches = c.execute(f"""
                 SELECT w.wager_key, w.stake_cents, w.net_pnl_cents, a.release_id, a.market, a.tier
                 FROM wagers w JOIN wager_links l ON l.run_id=w.run_id AND l.wager_key=w.wager_key
                 JOIN scoring.model_score_attribution a ON CAST(a.score_id AS TEXT)=l.score_id
@@ -214,7 +221,8 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None) ->
                 AND julianday(a.quote_captured_utc)<=julianday(s.scored_at_utc)
                 AND julianday(s.scored_at_utc)<=julianday(w.placed_utc)
                 AND julianday(w.placed_utc)<=julianday(w.settled_utc)
-                """, (rid,)).fetchall()
+                AND {cutoff_clause}
+                """, (rid, *cutoff)).fetchall()
             candidates = defaultdict(set)
             for key, stake, pnl, release, market, tier in matches:
                 candidates[key].add((stake, pnl, release, market, tier))

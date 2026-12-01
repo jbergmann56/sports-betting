@@ -310,7 +310,8 @@ def compare_previous_run(previous: Path, slate: str, rows: list[dict]) -> tuple[
 # ------------------------------------------------------------------ scoring
 def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = None, date: Optional[str] = None,
           verification: str = "PROVISIONAL", note: str = "", scored_utc: Optional[str] = None,
-          authority=None, dunks_probabilities: Optional[Path] = None, previous_run: Optional[Path] = None, hoops_probabilities: Optional[Path] = None) -> dict:
+          authority=None, dunks_probabilities: Optional[Path] = None, previous_run: Optional[Path] = None, hoops_probabilities: Optional[Path] = None,
+          *, accounts_db: Optional[Path] = None, scoring_db: Optional[Path] = None) -> dict:
     """Score one manually supplied board with frozen R4 + R3 and the V3 layer; write the full-market workbook."""
     quotes, out, history = Path(quotes), Path(out), Path(history)
     if verification not in ("VERIFIED", "PROVISIONAL"):
@@ -329,6 +330,17 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
         note = note or "manually supplied quotes JSON (lines and time user-asserted)"
     else:
         raise RuntimeInputError("quotes must be a .json or a capture .csv")
+    if scoring_db is not None and accounts_db is None:
+        raise RuntimeInputError("scoring database requires a separate accounts database")
+    actual = None
+    cash_cutoff = None
+    if accounts_db is not None:
+        if not cap:
+            raise RuntimeInputError("cannot attach cash history without quote timestamps")
+        if scoring_db is not None and Path(scoring_db).resolve() == Path(accounts_db).resolve():
+            raise RuntimeInputError("accounts and scoring must use separate databases")
+        cash_cutoff = min(_utc(q["snapshot_as_of_utc"], "quote timestamp") for q in cap)
+        actual = fmp.actual_attributable(accounts_db, scoring_db, settled_through_utc=cash_cutoff)
     with open(history, newline="", encoding="utf-8") as f:
         historical = list(csv.DictReader(f))
         last = max(r["date"] for r in historical)
@@ -377,7 +389,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     segs = fm.v27_segments()
     snap = dict(games=games, forecasts={"R4": r4f, "R3": r3f}, capture=cap,
                 shas=dict(history=_sha(history), capture=_sha(quotes)))
-    rows, lines = fmp.build_rows(snap, "A", verification, note, v3, cfg, segs, None, None, scored_utc, authority)
+    rows, lines = fmp.build_rows(snap, "A", verification, note, v3, cfg, segs, None, actual, scored_utc, authority)
     incomplete = [q for q in cap if q["quote_status"] in ("MISSING_QUOTE", "BLOCKED_INCOMPLETE_GAME")]
     partial_games = []
     partial_cap = []
@@ -453,7 +465,9 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Dunks & Threes", Value=f"{dunks_count} rows matched; supplied probabilities uncertified; SHA256 {dunks_sha}" if dunks_sha else fmp.DUNKS_STATUS),
               dict(Item="Hoops", Value=f"{hoops_count} rows matched; supplied probabilities uncertified; SHA256 {hoops_sha}" if hoops_sha else fmp.HOOPS_STATUS),
               dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
-              dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
+              dict(Item="Actual P&L", Value="UNAVAILABLE: separate accounts database not supplied" if actual is None else
+                   f"{actual['attribution_status']}; accounts run {actual['run_id']}; settlements through {cash_cutoff}; "
+                   f"{len(actual['by_segment'])} verified release/market/tier groups"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
     if blocked_identity:
         matchups = sorted({q["description"] for q in blocked_identity})
@@ -469,7 +483,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
             if changes:
                 w = csv.DictWriter(f, fieldnames=list(changes[0]), lineterminator="\n")
                 w.writeheader(); w.writerows(changes)
-    fmp.write_workbook(book, rows, lines, changes, fmp.pnl_rows(segs, None, None), status)
+    lines.sort(key=lambda row: (row["Tip CT"], row["Game"]))
+    fmp.write_workbook(book, rows, lines, changes, fmp.pnl_rows(segs, None, actual), status)
     with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fmp.ORDER, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
@@ -486,6 +501,10 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
                     workbook=book.name, workbook_sha256=_sha(book), all_scored_sha256=_sha(out / "all_scored.csv"))
+    if actual is not None:
+        manifest.update(accounts_run_id=actual["run_id"], actual_settled_through_utc=cash_cutoff,
+                        actual_attribution_status=actual["attribution_status"],
+                        actual_market_groups=len(actual["by_market"]), actual_segment_groups=len(actual["by_segment"]))
     if previous_sha is not None:
         manifest.update(previous_run_manifest_sha256=previous_sha, line_changes_sha256=_sha(out / "line_changes.csv"), comparison_rows=len(changes))
     if hoops_sha is not None:
@@ -516,6 +535,8 @@ def main(root: Optional[Path] = None, argv=None) -> int:
     s.add_argument("--note", default="")
     s.add_argument("--dunks-probabilities", help="JSON array of documented selection-level pregame probabilities")
     s.add_argument("--hoops-probabilities", help="JSON array of documented Hoops selection-level pregame probabilities")
+    s.add_argument("--accounts-db", type=Path, help="separate reconciled accounts SQLite file (read-only)")
+    s.add_argument("--scoring-db", type=Path, help="observed scoring SQLite file for strict release/tier links (read-only)")
     s.add_argument("--previous-run", help="previous same-slate runtime output directory for line/EV comparison")
     s.add_argument("--skip-verify", action="store_true", help="do not run 'verify' first (not recommended)")
     sub.add_parser("test", help="run the bundled NBA regression tests")
@@ -549,7 +570,8 @@ def main(root: Optional[Path] = None, argv=None) -> int:
         res = score(Path(a.quotes), out, history, a.as_of, a.date, a.verification, a.note,
                     dunks_probabilities=Path(a.dunks_probabilities) if a.dunks_probabilities else None,
                     previous_run=Path(a.previous_run) if a.previous_run else None,
-                    hoops_probabilities=Path(a.hoops_probabilities) if a.hoops_probabilities else None)
+                    hoops_probabilities=Path(a.hoops_probabilities) if a.hoops_probabilities else None,
+                    accounts_db=a.accounts_db, scoring_db=a.scoring_db)
     except RuntimeInputError as exc:
         print(f"input rejected: {exc}")
         return 2

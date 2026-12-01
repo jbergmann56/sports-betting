@@ -136,14 +136,23 @@ class IncompleteBoard(unittest.TestCase):
             affected[1:3] = [f"LA Clippers @ {GAME[3]}", "LA Clippers"]
             quotes = root / "quotes.json"
             quotes.write_text(json.dumps([GAME, affected]), encoding="utf-8")
-            with patch.object(fm, "run_frozen", return_value=[]) as scorer:
-                result = rt.score(quotes, root / "run", history, "2026-11-28T17:17:00Z")
+            accounts, scoring = root / "accounts.sqlite", root / "scoring.sqlite"
+            cash = dict(run_id=1, by_market={"Spread": dict(n=1, stake=10, pnl=-10)}, by_segment={},
+                        attribution_status="STRICT_PREBET_LINKS", coverage_last_placed_utc=None)
+            with patch.object(fm, "run_frozen", return_value=[]) as scorer, \
+                 patch.object(rt.fmp, "actual_attributable", return_value=cash) as reconcile:
+                result = rt.score(quotes, root / "run", history, "2026-11-28T17:17:00Z",
+                                  accounts_db=accounts, scoring_db=scoring)
+            reconcile.assert_called_once_with(accounts, scoring, settled_through_utc="2026-11-28T17:17:00+00:00")
+            self.assertEqual(result["manifest"]["actual_market_groups"], 1)
+            self.assertEqual(result["manifest"]["actual_segment_groups"], 0)
             self.assertEqual(scorer.call_count, 2)
             self.assertEqual(result["manifest"]["complete_games"], 1)
             self.assertEqual(result["manifest"]["blocked_identity_games"], [affected[1]])
             workbook = load_workbook(result["workbook"], read_only=True)
             try:
                 lines = list(workbook["Current Lines"].values)
+                self.assertTrue(any(-10 in row and "USD" in row for row in workbook["P&L Summary"].values))
                 status = lines[0].index("Quote Status")
                 self.assertEqual(sum(r[status] == "BLOCKED_SPLIT_TEAM_IDENTITY" for r in lines[1:]), 6)
             finally:

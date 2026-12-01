@@ -94,3 +94,5 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
 
 The manual runtime blocks Clippers matchups when both historical aliases are present and continues scoring the other games. It preserves the affected quotes on Current Lines and records the blocked games in the run manifest.
+
+For manual runtime scoring, pass `--accounts-db` for reconciled historical USD amounts and `--scoring-db` for strict release and tier attribution. Both databases are read-only and separate. The earliest board quote time caps eligible settlements. Open exposure requires separate current ticket coverage.
