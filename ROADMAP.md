@@ -276,3 +276,6 @@ Verification follow-up: full `python -m unittest discover -s tests -v` completed
 ### Official API certification runner (2026-12-01)
 
 CI run 197 passed the Windows-publication fix on the GitHub Linux runner. Added a separate official-schedule certification workflow for PRs changing its workflow file and manual dispatch. It fetches tomorrow's Central-date official schedule, saves raw bytes, retrieval time, URL, hash and a terminal receipt even on normalization failure; successful capture must pass the existing strict normalizer and raw-evidence verifier. Artifacts are retained for 30 days. No sportsbook retrieval, private state, model change or claim of completed-results coverage. Actual network acceptance remains pending execution.
+
+
+Certification execution: standard CI run 198 passed. Official capture run 2 (46694816995) reached api-web.nhle.com from GitHub Actions but received HTTP 403 Forbidden for /v1/score/2026-12-02. Terminal BLOCKED receipt retained in artifact nhl-official-schedule-evidence (ID 15513181768; artifact digest sha256:926154dfbdfee6286422f11564400a77b95ac78e1ac11dc7e55c80fa2c4eae12). No successful raw game response or schedule certification. Local DNS and remote HTTP rejection are separate observed failures. No authentication or access-control workaround attempted. Existing manual schedule fallback remains caller-attested.
