@@ -253,7 +253,9 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 
 - [x] CI run 143 passed; eight exact executable Git blobs verified.
 - [x] November 29 strict one-command replay returned 0 in 23.04s; 40 scored rows, 8 positives, 4 GS contracts, display JSON, 18-sheet Excel with 1,925 primary-view cells verified. Reference parity except expected provenance labels. Input DB hashes unchanged.
-- [ ] Certify partial-run display delivery, automated PuckCast/Bovada/GS capture, independent schedule provenance, persistent data integration and cross-assistant acceptance. No calibration in Plan B.
+- [x] Certify offline partial-run display/delivery behavior, blocked Grand Salami conservation, historical-results staging, and pre-scoring refresh through the targeted regression suites; no model or quote-authority changes.
+- [x] Independent official schedule provenance is live-certified against `/v1/schedule/{date}` and pinned into the delivery path.
+- [ ] Automated PuckCast capture (requires `PUCKAPI_KEY`), persistent data integration, and cross-assistant acceptance remain open. Bovada/Grand Salami automation remains deferred for ChatGPT manual intake. No calibration in Plan B.
 
 ### ChatGPT manual sportsbook intake scope (2026-11-29)
 
