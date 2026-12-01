@@ -279,4 +279,5 @@ User decision: sportsbook lines are always pasted by the user when operating thr
 
 - [x] Port the validated SQLite model-input migration `0006_model_data`, append-only store, CLI package, documentation, and golden replay context into the NHL continuation branch.
 - [x] Modeldata contract and frozen-history linkage tests pass locally: 24 tests passed; existing release registry, quote cohorts, score links, source-byte hashes, and account-data separation remain enforced.
+- [x] Disposable M1 migration proof completed from the bundled frozen archive: a fresh rolling copy initialized all six migrations, passed SQLite integrity, and created 39 `md_*` tables; the source archive and repository database were untouched.
 - [ ] Complete the five-sport golden replay from materialized modeldata inputs; the current environment blocks that test when it attempts external Visual Studio telemetry. Applying the migration to the user's real database still requires the documented verified backup gate.
