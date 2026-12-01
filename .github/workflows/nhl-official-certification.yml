@@ -35,7 +35,12 @@ jobs:
           url = f"https://api-web.nhle.com/v1/score/{day}"
           receipt = dict(date=day, source_url=url, status="STARTED", scope="official_schedule_only")
           try:
-              request = Request(url, headers={\n                "User-Agent": "Mozilla/5.0 (compatible; Sports-Betting/1.0)",\n                "Accept": "application/json",\n                "Referer": "https://www.nhl.com/",\n            })\n            with urlopen(request, timeout=25) as response:
+              request = Request(url, headers={
+                "User-Agent": "Mozilla/5.0 (compatible; Sports-Betting/1.0)",
+                "Accept": "application/json",
+                "Referer": "https://www.nhl.com/",
+            })
+            with urlopen(request, timeout=25) as response:
                   raw = response.read(4_000_001)
                   receipt["http_status"] = response.status
                   receipt["response_url"] = response.url
