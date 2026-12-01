@@ -26,7 +26,7 @@ jobs:
           from pathlib import Path
           import sys
           sys.path.insert(0, str(Path.cwd()))
-          from urllib.request import urlopen
+          from urllib.request import Request, urlopen
           from zoneinfo import ZoneInfo
           from gambling.betsheets.nhl.official_schedule import normalize, verify_saved
           day = (dt.datetime.now(ZoneInfo("America/Chicago")).date() + dt.timedelta(days=1)).isoformat()
@@ -35,7 +35,7 @@ jobs:
           url = f"https://api-web.nhle.com/v1/score/{day}"
           receipt = dict(date=day, source_url=url, status="STARTED", scope="official_schedule_only")
           try:
-              with urlopen(url, timeout=25) as response:
+              request = Request(url, headers={\n                "User-Agent": "Mozilla/5.0 (compatible; Sports-Betting/1.0)",\n                "Accept": "application/json",\n                "Referer": "https://www.nhl.com/",\n            })\n            with urlopen(request, timeout=25) as response:
                   raw = response.read(4_000_001)
                   receipt["http_status"] = response.status
                   receipt["response_url"] = response.url
