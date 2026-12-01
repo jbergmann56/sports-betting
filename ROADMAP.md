@@ -184,3 +184,9 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] M2: read-only import of capture history, ESPN finals and recovered feature inputs, keyed by `game_key`.
 - [ ] M3: dual-run period: frozen outputs remain authoritative.
 - [ ] M4: independent validation and recorded authority decision.
+
+NBA Plan A retains 33 milestones. The manual runtime now preserves ambiguous Clippers quotes as blocked while continuing to score the other games. Reconciliation of the split historical identity remains open.
+
+The December 1 comparison validated the manual-runtime change with the recovered 9:32 a.m. Central board. The existing ESPN collector recorded 22 finals for November 28–30 with no conflicts, and the local modeldata store verified both history versions losslessly. The direct CSV and modeldata export produced the same 85 scoring rows. Seven games scored, and all 48 prices remained visible, including the six blocked Clippers prices. This replay has no December 1 finals and no later baseline forecasts.
+
+Verification: `python -m gambling audit` passed SQLite integrity and foreign-key checks. `python -m gambling replay --date 2026-11-11` reproduced 41 games with 269 Pass, 11 production-qualified and nine research-positive rows. The account attribution fixture now closes both SQLite handles before Windows removes the temporary files. The historical cash ledger, forecast feeds, and open exposure still need source coverage for operational certification.

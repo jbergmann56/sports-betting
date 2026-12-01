@@ -66,3 +66,5 @@ A release that is registered for the sport but whose artifacts are missing still
 ### Recorded eligibility flags (2026-11-25, NCAABB)
 
 When a release records its own pre-bet eligibility decision (NCAABB V4 `stake_eligible`), `action_class` follows that flag: eligible means QUALIFIED. The model's tier label stays in `original_tier` and may differ (V4 marks some "Lean" rows eligible). The adapter never re-tiers. A difference between flag and label is documented in the sport file for review.
+
+For an NBA manual board with a split Clippers history identity, Current Lines retains every affected quote with the status `BLOCKED_SPLIT_TEAM_IDENTITY`. Other matchups can still be scored.

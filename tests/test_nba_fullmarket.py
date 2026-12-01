@@ -111,11 +111,12 @@ class CashAttribution(unittest.TestCase):
     def test_exact_prebet_cash_and_ambiguous_links(self):
         import sqlite3
         import tempfile
+        from contextlib import closing
         from gambling.pipeline.nba_fullmarket import actual_attributable, pnl_rows
 
         with tempfile.TemporaryDirectory() as tmp:
             accounts, scoring = Path(tmp)/"accounts.sqlite", Path(tmp)/"scoring.sqlite"
-            with sqlite3.connect(accounts) as c:
+            with closing(sqlite3.connect(accounts)) as c, c:
                 c.executescript("""
                     CREATE TABLE latest_passed_run(run_id);
                     INSERT INTO latest_passed_run VALUES(1);
@@ -127,7 +128,7 @@ class CashAttribution(unittest.TestCase):
                     c.execute("INSERT INTO wagers VALUES(1,?,'NBA','Spread',11000,?,'EXACT_PREBET_PRODUCTION_QUALIFIED','B',-110,'2026-11-28T18:00:00Z','2026-11-29T01:00:00Z')", (key,pnl))
                 for key, score in [('win','s1'),('win','s2'),('loss','s1'),('push','s1'),('ambiguous','s1'),('ambiguous','s3'),('late','s4')]:
                     c.execute("INSERT INTO wager_links VALUES(1,?,?,'EXACT','2026-11-28T17:00:00Z','2026-11-28T18:00:00Z')", (key,score))
-            with sqlite3.connect(scoring) as c:
+            with closing(sqlite3.connect(scoring)) as c, c:
                 c.executescript("""
                     CREATE TABLE model_score_attribution(score_id,sport,release_id,market,tier,attribution,action_status,
                         production_authorized,quoted_odds,quote_captured_utc);

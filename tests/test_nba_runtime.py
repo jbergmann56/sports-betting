@@ -121,6 +121,34 @@ class TeamIdentity(unittest.TestCase):
 
 
 class IncompleteBoard(unittest.TestCase):
+    def test_split_clippers_blocks_only_affected_quotes(self):
+        from openpyxl import load_workbook
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            history = root / "history.csv"
+            with history.open("w", encoding="utf-8", newline="") as handle:
+                handle.write("date,away,home\n")
+                for away in ("LA Clippers", "Los Angeles Clippers", GAME[2]):
+                    handle.write(f"2026-11-27,{away},{GAME[3]}\n")
+            affected = GAME.copy()
+            affected[1:3] = [f"LA Clippers @ {GAME[3]}", "LA Clippers"]
+            quotes = root / "quotes.json"
+            quotes.write_text(json.dumps([GAME, affected]), encoding="utf-8")
+            with patch.object(fm, "run_frozen", return_value=[]) as scorer:
+                result = rt.score(quotes, root / "run", history, "2026-11-28T17:17:00Z")
+            self.assertEqual(scorer.call_count, 2)
+            self.assertEqual(result["manifest"]["complete_games"], 1)
+            self.assertEqual(result["manifest"]["blocked_identity_games"], [affected[1]])
+            workbook = load_workbook(result["workbook"], read_only=True)
+            try:
+                lines = list(workbook["Current Lines"].values)
+                status = lines[0].index("Quote Status")
+                self.assertEqual(sum(r[status] == "BLOCKED_SPLIT_TEAM_IDENTITY" for r in lines[1:]), 6)
+            finally:
+                workbook.close()
+
     def test_mixed_board_preserves_every_selection(self):
         missing = ["2026-11-28", "Boston Celtics @ Chicago Bulls", "Boston Celtics", "Chicago Bulls",
                    None, None, None, -150, 130, 220.5, -110, None]

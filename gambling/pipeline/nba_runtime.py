@@ -333,9 +333,21 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
         historical = list(csv.DictReader(f))
         last = max(r["date"] for r in historical)
     known = {r[k] for r in historical for k in ("away", "home")}
+    clippers_aliases = {"LA Clippers", "Los Angeles Clippers"}
+    split_identity = clippers_aliases <= known
+    blocked_identity = []
+    if quotes.suffix.lower() == ".json" and split_identity:
+        blocked_identity = [
+            q for q in cap if clippers_aliases.intersection(q["description"].split(" @ "))
+        ]
+        blocked_matchups = {q["description"] for q in blocked_identity}
+        for q in blocked_identity:
+            q["quote_status"] = "BLOCKED_SPLIT_TEAM_IDENTITY"
+        cap = [q for q in cap if q["description"] not in blocked_matchups]
+        games = [g for g in games if g[1] not in blocked_matchups]
     identity_audit = normalize_team_identity(games, cap, known) if quotes.suffix.lower() == ".json" else []
     identity_warning = ("Split Clippers history: frozen history preserved for reproducibility; "
-                        "derived team history reconciliation pending; forecasts may be affected indirectly") if {"LA Clippers", "Los Angeles Clippers"} <= known else None
+                        "derived team history reconciliation pending; forecasts may be affected indirectly") if split_identity else None
     if last >= slate:
         raise RuntimeInputError(f"history ends {last}, not before the slate {slate}")
     out.mkdir(parents=True, exist_ok=False)
@@ -401,7 +413,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                                                    segs, None, None, scored_utc, None, partial=True)
         rows.extend(partial_rows)
         lines.extend(partial_lines)
-    for q in incomplete:
+    for q in incomplete + blocked_identity:
         if q["quote_status"] == "AVAILABLE_PARTIAL_RESEARCH":
             continue
         lines.append({"Snapshot": "A", "Verification": verification, "Tip CT": fmp._tip_ct(q["start_utc"]),
@@ -443,6 +455,9 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
               dict(Item="Actual P&L", Value="UNAVAILABLE: account records are not part of this package"),
               dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    if blocked_identity:
+        matchups = sorted({q["description"] for q in blocked_identity})
+        status.append(dict(Item="Blocked team identities", Value=", ".join(matchups)))
     if identity_warning:
         status.append(dict(Item="Historical identity warning", Value=identity_warning))
     status.append(dict(Item="Incomplete games", Value=f"{len({q['description'] for q in incomplete})} excluded from native scoring; {len(partial_games)} evaluated as partial research; missing markets unavailable"))
@@ -466,6 +481,7 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                     r3_status=r3_status, rows=len(rows), tier_mismatches=len(mism),
                     team_identity_corrections=identity_audit, historical_identity_warning=identity_warning, complete_games=len(games), incomplete_games=len({q["description"] for q in incomplete}),
                     missing_quote_sides=sum(q["quote_status"] == "MISSING_QUOTE" for q in incomplete),
+                    blocked_identity_games=sorted({q["description"] for q in blocked_identity}),
                     partial_research_games=len(partial_games), native_tiers_not_replayed=not_replayed,
                     positive_ev_rows=sum(r["EV (per 1u risked)"] > 0 for r in rows),
                     production_qualified=sum(r["Production Qualification"].startswith("PRODUCTION") for r in rows),
