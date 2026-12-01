@@ -40,5 +40,22 @@
   "timezone": "America/Chicago",
   "odds_ingestion": "user_pasted",
   "push_policy": "refund_when_market_rules_apply",
-  "production_authority_changed": false
+  "production_authority_changed": false,
+  "chat_rendering": {
+    "mode": "interactive_required",
+    "scope": "all_sports",
+    "default_sort": "EV",
+    "numeric_sort": "descending",
+    "missing_sort": "last",
+    "filters": [
+      "Model",
+      "Market",
+      "Tier"
+    ],
+    "reset_filters": true,
+    "layout": "mobile_friendly",
+    "include_bet_status": true,
+    "include_sport_specific_benchmark_ev": true,
+    "static_fallback": "only_when_interactive_rendering_unavailable_disclose_limitation"
+  }
 }
