@@ -1,0 +1,60 @@
+name: NHL official API certification
+on:
+  pull_request:
+    branches: [sport/nhl]
+    paths:
+      - '.github/workflows/nhl-official-certification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  official-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Capture and verify official pregame schedule
+        shell: python
+        run: |
+          import datetime as dt
+          import hashlib, json
+          from pathlib import Path
+          from urllib.request import urlopen
+          from zoneinfo import ZoneInfo
+          from gambling.betsheets.nhl.official_schedule import normalize, verify_saved
+          day = (dt.datetime.now(ZoneInfo("America/Chicago")).date() + dt.timedelta(days=1)).isoformat()
+          out = Path("official-certification")
+          out.mkdir()
+          url = f"https://api-web.nhle.com/v1/score/{day}"
+          receipt = dict(date=day, source_url=url, status="STARTED", scope="official_schedule_only")
+          try:
+              with urlopen(url, timeout=25) as response:
+                  raw = response.read(4_000_001)
+                  receipt["http_status"] = response.status
+                  receipt["response_url"] = response.url
+              receipt["captured_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+              (out / "official_raw.json").write_bytes(raw)
+              receipt["raw_sha256"] = hashlib.sha256(raw).hexdigest()
+              if len(raw) > 4_000_000:
+                  raise ValueError("response too large")
+              schedule = normalize(raw, day, receipt["captured_utc"])
+              verify_saved(raw, schedule)
+              (out / "schedule.json").write_text(json.dumps(schedule, indent=2), encoding="utf-8")
+              receipt.update(status="VERIFIED_OFFICIAL_SCHEDULE", games=len(schedule["games"]))
+          except Exception as exc:
+              receipt.update(status="BLOCKED", error_type=type(exc).__name__, error=str(exc))
+              raise
+          finally:
+              (out / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+              print(json.dumps(receipt))
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-official-schedule-evidence
+          path: official-certification/
+          retention-days: 30
