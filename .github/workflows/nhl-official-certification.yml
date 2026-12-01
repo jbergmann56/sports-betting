@@ -24,6 +24,8 @@ jobs:
           import datetime as dt
           import hashlib, json
           from pathlib import Path
+          import sys
+          sys.path.insert(0, str(Path.cwd()))
           from urllib.request import urlopen
           from zoneinfo import ZoneInfo
           from gambling.betsheets.nhl.official_schedule import normalize, verify_saved
