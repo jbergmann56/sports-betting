@@ -274,3 +274,9 @@ User decision: sportsbook lines are always pasted by the user when operating thr
 - [x] Reuse frozen V11 sync_state.py through a staged, read-only-source SQLite backup, explicit date range, exclusive cutoff and per-day evidence; reject pending dates and failed imports before publication. Add five orchestration tests.
 - [x] Windows portability acceptance: preserve caller path spelling and use escaped SQLite file URIs for sandbox paths containing URL-significant characters; full local suite passes (174 tests, 1 skipped).
 - [ ] Confirm CI and actual archive integration; verify live official response coverage, daily-run integration and persistent modeldata handoff. No automated sportsbook retrieval or calibration.
+
+### Persistent modeldata integration
+
+- [x] Port the validated SQLite model-input migration `0006_model_data`, append-only store, CLI package, documentation, and golden replay context into the NHL continuation branch.
+- [x] Modeldata contract and frozen-history linkage tests pass locally: 24 tests passed; existing release registry, quote cohorts, score links, source-byte hashes, and account-data separation remain enforced.
+- [ ] Complete the five-sport golden replay from materialized modeldata inputs; the current environment blocks that test when it attempts external Visual Studio telemetry. Applying the migration to the user's real database still requires the documented verified backup gate.
