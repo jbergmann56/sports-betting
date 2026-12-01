@@ -107,3 +107,19 @@ class DailyTests(unittest.TestCase):
         self.assertEqual([r[ev] for r in complete[1:]], [.0175, -.01, None])
         self.assertEqual(positive, complete[:2])
         self.assertEqual(complete[1][0], "2026-12-04 19:00 CT")
+
+    def test_interactive_json_preserves_script_like_source_text(self):
+        self.rows[0]["selection"] = "Test </script> <Team>"
+        out = self.root / "escaped"
+        def fake_run(archive, **options):
+            out.mkdir()
+            self.write(out / "all.csv")
+            return {"production": "NO", "status": "COMPLETE_RESEARCH_ONLY"}
+        with patch.object(daily, "run", side_effect=fake_run):
+            daily.build_daily("pinned.zip", output=out)
+        html = (out / "chat_display.html").read_text(encoding="utf-8")
+        embedded = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
+        data = json.loads(embedded)
+        self.assertEqual(data, json.loads((out / "chat_display.json").read_text()))
+        self.assertIn("Test </script> <Team>", data["rows"][0]["Bet"])
+        self.assertNotIn("<", embedded)
