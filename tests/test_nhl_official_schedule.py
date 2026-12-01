@@ -20,6 +20,14 @@ def raw(*games, date=DATE):
     return json.dumps(dict(currentDate=date, games=list(games))).encode()
 
 class OfficialScheduleTests(unittest.TestCase):
+    def test_current_schedule_api_schema(self):
+        body=json.dumps({"gameWeek":[{"date":DATE,"games":[game()]}]}).encode()
+        result=normalize(body,DATE,CAPTURE,
+                         source_url=f"https://api-web.nhle.com/v1/schedule/{DATE}")
+        self.assertEqual(result["source"],"NHL official schedule API")
+        self.assertEqual(result["source_url"],f"https://api-web.nhle.com/v1/schedule/{DATE}")
+        self.assertEqual(len(result["games"]),1)
+
     def test_midnight_utc_and_provenance(self):
         body=raw(game(),game(2026020002,"OTT","NSH","2026-11-30T18:00:00Z"))
         result=normalize(body,DATE,CAPTURE)
