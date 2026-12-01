@@ -1,0 +1,53 @@
+name: NHL PuckCast certification
+
+on:
+  workflow_dispatch:
+    inputs:
+      output_date:
+        description: "Capture label (UTC date or run identifier)"
+        required: false
+        default: "manual"
+  push:
+    branches: ["feature/nhl-pasted-betsheet"]
+    paths:
+      - "gambling/betsheets/nhl/puckcast.py"
+      - "tests/test_nhl_puckcast.py"
+      - ".github/workflows/nhl-puckcast-certification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require runtime credential
+        env:
+          PUCKAPI_KEY: ${{ secrets.PUCKAPI_KEY }}
+        run: |
+          if [ -z "${PUCKAPI_KEY}" ]; then
+            echo "::error::PUCKAPI_KEY repository secret is not configured; live certification is blocked."
+            exit 1
+          fi
+      - name: Capture and validate PuckCast forecast
+        env:
+          PUCKAPI_KEY: ${{ secrets.PUckAPI_KEY }}
+        run: |
+          # Keep the secret in the process environment only; the adapter writes a redacted receipt.
+          mkdir -p "artifacts/puckcast"
+          python -m gambling.betsheets.nhl.puckcast --output "artifacts/puckcast"
+      - name: Run adapter tests
+        run: python -m unittest tests.test_nhl_puckcast -v
+      - name: Upload provenance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-puckcast-certification-${{ github.run_id }}
+          path: artifacts/puckcast
+          if-no-files-found: error
+          retention-days: 30
