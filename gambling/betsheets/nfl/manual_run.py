@@ -252,12 +252,17 @@ def _run(a):
             ledger=assemble(quotes,scored,blocks,read(optional['previous']) if 'previous' in optional else [])
             report['nfelo_admission']='BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE' if 'nfelo' in optional else 'NOT_SUPPLIED'
             if getattr(a,'nfelo_forecast_sha256',None) is not None:
-                comparisons=provisional_compare([q for q in quotes if q['game_key'] not in blocks],optional['nfelo'],forecast_sha256=a.nfelo_forecast_sha256,approved_commit=a.nfelo_approved_commit,cutoff=a.cutoff,max_age_seconds=a.nfelo_max_age_seconds)
-                by_contract={key(q):{k:v for k,v in q.items() if k.startswith('nfelo_provisional_')} for q in comparisons}
-                if len(by_contract)!=len(comparisons):raise ValueError('Duplicate provisional benchmark contract')
-                for row in ledger:
-                    row.update(by_contract.get(key(row),dict(nfelo_provisional_ev=None,nfelo_provisional_binary_ml_ev=None,nfelo_provisional_status='NO_MODEL_SCORE',nfelo_provisional_source_commit=None,nfelo_provisional_observed_utc=None)))
-                report['nfelo_provisional']={'scope':'MANUAL_QUOTE_RECEIPT_UNVERIFIED','approved_commit':a.nfelo_approved_commit,'forecast_sha256':a.nfelo_forecast_sha256,'max_age_seconds':a.nfelo_max_age_seconds,'contract_counts':dict(Counter(q['nfelo_provisional_status'] for q in comparisons))}
+                try:
+                    comparisons=provisional_compare([q for q in quotes if q['game_key'] not in blocks],optional['nfelo'],forecast_sha256=a.nfelo_forecast_sha256,approved_commit=a.nfelo_approved_commit,cutoff=a.cutoff,max_age_seconds=a.nfelo_max_age_seconds)
+                    by_contract={key(q):{k:v for k,v in q.items() if k.startswith('nfelo_provisional_')} for q in comparisons}
+                    if len(by_contract)!=len(comparisons):raise ValueError('Duplicate provisional benchmark contract')
+                    for row in ledger:
+                        row.update(by_contract.get(key(row),dict(nfelo_provisional_ev=None,nfelo_provisional_binary_ml_ev=None,nfelo_provisional_status='NO_MODEL_SCORE',nfelo_provisional_source_commit=None,nfelo_provisional_observed_utc=None)))
+                    report['nfelo_provisional']={'scope':'MANUAL_QUOTE_RECEIPT_UNVERIFIED','approved_commit':a.nfelo_approved_commit,'forecast_sha256':a.nfelo_forecast_sha256,'max_age_seconds':a.nfelo_max_age_seconds,'contract_counts':dict(Counter(q['nfelo_provisional_status'] for q in comparisons))}
+                except Exception as exc:
+                    for row in ledger:
+                        row.update(nfelo_provisional_ev=None,nfelo_provisional_binary_ml_ev=None,nfelo_provisional_status='BLOCKED_OPTIONAL_BENCHMARK',nfelo_provisional_source_commit=None,nfelo_provisional_observed_utc=None)
+                    report['nfelo_provisional']={'scope':'MANUAL_QUOTE_RECEIPT_UNVERIFIED','error_type':type(exc).__name__,'contract_counts':{'BLOCKED_OPTIONAL_BENCHMARK':len(quotes)}}
             report.update(status='RESEARCH_REPLAY_NOT_CERTIFIED' if scored else 'AUDIT_ONLY_BLOCKED',scorer_rows=len(scored),blocked_rows=len(ledger)-len(scored),model_rows=len(ledger),blocked_games=blocks)
             write(out/'pasted_odds.csv',quotes);write(out/'ledger.csv',ledger,list(dict.fromkeys(BASE+[k for r in ledger for k in r])))
             present(root,out,ledger,quotes,report,refs,optional.get('cash_reference'))
