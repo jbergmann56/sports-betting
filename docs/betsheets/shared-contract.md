@@ -72,3 +72,5 @@ For an NBA manual board with a split Clippers history identity, Current Lines re
 Manual NBA boards may show historical reconciled cash totals and cash per bet. Market aggregates appear in P&L Summary. Scored rows receive cash attribution only with strict pre-bet release, market, and tier evidence. The earliest board quote time bounds the eligible settlements.
 
 The manual NBA workbook status and run manifest identify ESPN-checked history or an offline snapshot. An unresolved or conflicting required result blocks the operational scoring run.
+
+Open exposure is displayed only when the separate account export covers the board quote time. Otherwise the workbook records `UNKNOWN_COVERAGE` and does not substitute zero.

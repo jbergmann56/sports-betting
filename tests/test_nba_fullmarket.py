@@ -112,7 +112,7 @@ class CashAttribution(unittest.TestCase):
         import sqlite3
         import tempfile
         from contextlib import closing
-        from gambling.pipeline.nba_fullmarket import actual_attributable, pnl_rows
+        from gambling.pipeline.nba_fullmarket import actual_attributable, exposure_summary, pnl_rows
 
         with tempfile.TemporaryDirectory() as tmp:
             accounts, scoring = Path(tmp)/"accounts.sqlite", Path(tmp)/"scoring.sqlite"
@@ -146,12 +146,34 @@ class CashAttribution(unittest.TestCase):
             at_settlement = actual_attributable(accounts, scoring, settled_through_utc="2026-11-29T01:00:00Z")
             self.assertEqual(at_settlement["by_segment"], a["by_segment"])
             self.assertEqual(at_settlement["by_market"], a["by_market"])
+            self.assertEqual(a["exposure"]["status"], "EXPOSURE_SCHEMA_UNAVAILABLE")
             self.assertEqual(actual_attributable(accounts)['by_segment'],{})
             summary = pnl_rows({},None,a)
             self.assertTrue(all(r['Unit']=='USD' for r in summary))
             self.assertEqual(summary[-1]['P&L per Bet'],-3.33)
             self.assertAlmostEqual(summary[-1]['ROI'],-10/330)
             self.assertIn('do not sum',summary[-1]['Basis'])
+
+    def test_exposure_requires_current_coverage(self):
+        import sqlite3
+        import tempfile
+        from contextlib import closing
+        from gambling.pipeline.nba_fullmarket import exposure_summary
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "accounts.sqlite"
+            with closing(sqlite3.connect(db)) as c, c:
+                c.executescript("""
+                    CREATE TABLE latest_passed_run(run_id);
+                    INSERT INTO latest_passed_run VALUES(1);
+                    CREATE TABLE coverage_windows(stem,from_utc,to_utc,covers,status);
+                    INSERT INTO coverage_windows VALUES('x','2026-11-01T00:00:00Z','2026-11-24T00:00:00Z',1,'COMPLETE');
+                    CREATE TABLE c_raw_tickets(run_id,sport,ticket_status,risk_cents);
+                    INSERT INTO c_raw_tickets VALUES(1,'NBA','OPEN',2500);
+                """)
+            unknown = exposure_summary(db, as_of_utc="2026-12-01T15:32:00Z")
+            self.assertEqual(unknown["status"], "UNKNOWN_COVERAGE")
+            covered = exposure_summary(db, as_of_utc="2026-11-23T15:32:00Z")
+            self.assertEqual((covered["status"], covered["open_count"], covered["risk"]), ("COVERED", 1, 25.0))
 
 
 

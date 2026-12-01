@@ -237,7 +237,33 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 agg[2] += pnl
             segment = {k: dict(n=v[0], stake=v[1]/100, pnl=v[2]/100) for k,v in sums.items()}
     return dict(by_market=out, by_segment=segment, run_id=rid, coverage_last_placed_utc=cov,
+                exposure=exposure_summary(accounts_db, as_of_utc=settled_through_utc),
                 attribution_status="STRICT_PREBET_LINKS" if scoring_db else "SCORING_DB_NOT_SUPPLIED")
+
+
+def exposure_summary(accounts_db: Path, *, as_of_utc: Optional[str] = None) -> dict:
+    """Return open NBA ticket exposure only when the account export covers ``as_of_utc``."""
+    from contextlib import closing
+    with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as c:
+        rid = c.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]
+        if rid is None:
+            return dict(status="NO_PASSED_ACCOUNTS_RUN", open_count=None, risk=None, coverage_to=None)
+        try:
+            coverage_to = c.execute(
+                "SELECT max(to_utc) FROM coverage_windows WHERE covers=1"
+            ).fetchone()[0]
+        except sqlite3.OperationalError:
+            return dict(status="EXPOSURE_SCHEMA_UNAVAILABLE", open_count=None, risk=None,
+                        coverage_to=None, run_id=rid)
+        if as_of_utc and (coverage_to is None or coverage_to < as_of_utc):
+            return dict(status="UNKNOWN_COVERAGE", open_count=None, risk=None,
+                        coverage_to=coverage_to, run_id=rid)
+        row = c.execute(
+            "SELECT count(*), coalesce(sum(risk_cents), 0) FROM c_raw_tickets "
+            "WHERE run_id=? AND sport='NBA' AND ticket_status='OPEN'", (rid,)
+        ).fetchone()
+        return dict(status="COVERED", open_count=row[0], risk=row[1] / 100,
+                    coverage_to=coverage_to, run_id=rid)
 
 
 # ----------------------------------------------------------------- scoring

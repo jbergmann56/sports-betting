@@ -488,7 +488,11 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
               dict(Item="Adjusted Kelly", Value="Shadow only (native frozen optimizer on its own contracts); not certified"),
               dict(Item="Dunks & Threes", Value=f"{dunks_count} rows matched; supplied probabilities uncertified; SHA256 {dunks_sha}" if dunks_sha else fmp.DUNKS_STATUS),
               dict(Item="Hoops", Value=f"{hoops_count} rows matched; supplied probabilities uncertified; SHA256 {hoops_sha}" if hoops_sha else fmp.HOOPS_STATUS),
-              dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
+              dict(Item="Open exposure", Value=(
+                  "UNKNOWN: current account coverage does not reach the quote time (not zero)" if actual is None else
+                  (f"{actual['exposure']['status']}; {actual['exposure']['open_count']} open NBA tickets; ${actual['exposure']['risk']:.2f} risk"
+                   if actual.get("exposure", {}).get("status") == "COVERED" else
+                   f"{actual.get('exposure', {}).get('status', 'UNKNOWN')}: current open exposure unavailable"))),
               dict(Item="Actual P&L", Value="UNAVAILABLE: separate accounts database not supplied" if actual is None else
                    f"{actual['attribution_status']}; accounts run {actual['run_id']}; settlements through {cash_cutoff}; "
                    f"{len(actual['by_segment'])} verified release/market/tier groups"),
@@ -532,7 +536,8 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     if actual is not None:
         manifest.update(accounts_run_id=actual["run_id"], actual_settled_through_utc=cash_cutoff,
                         actual_attribution_status=actual["attribution_status"],
-                        actual_market_groups=len(actual["by_market"]), actual_segment_groups=len(actual["by_segment"]))
+                        actual_market_groups=len(actual["by_market"]), actual_segment_groups=len(actual["by_segment"]),
+                        exposure=actual.get("exposure"))
     if previous_sha is not None:
         manifest.update(previous_run_manifest_sha256=previous_sha, line_changes_sha256=_sha(out / "line_changes.csv"), comparison_rows=len(changes))
     if hoops_sha is not None:
