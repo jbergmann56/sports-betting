@@ -324,11 +324,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("--fixture", choices=sorted(RUNNERS), action="append")
     ap.add_argument("--external", default=os.environ.get(EXTERNAL_ENV))
+    ap.add_argument("--require-execution", action="store_true", help="Fail if any replay is skipped")
     args = ap.parse_args(argv)
     external = Path(args.external) if args.external else None
     reports = [replay(f, external) for f in (args.fixture or list(RUNNERS))]
     print(json.dumps(reports, indent=2))
-    return 0 if all(r["status"] in ("PASSED", "SKIPPED") for r in reports) else 1
+    accepted = {"PASSED"} if args.require_execution else {"PASSED", "SKIPPED"}
+    return 0 if all(r["status"] in accepted for r in reports) else 1
 
 
 if __name__ == "__main__":

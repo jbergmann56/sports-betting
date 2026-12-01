@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCAAFB research betsheet</title>
+<style>
+body { font: 1rem system-ui, sans-serif; color: #17263b; background: #f4f7fb; margin: 1rem auto; padding: 0 1rem; max-width: 64rem; }
+form, section, dl { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+label { display: grid; gap: .25rem; }
+select, button { font: inherit; min-height: 2.75rem; }
+article { background: white; border: 1px solid #c9d5e3; border-radius: .5rem; padding: 1rem; grid-column: 1 / -1; }
+h2 { margin: 0; font-size: 1.2rem; }
+dt { font-size: .9rem; color: #354961; }
+dd { margin: .25rem 0 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>NCAAFB research betsheet</h1>
+<p>Conditional EV excludes pushes. Champion and Challenger labels refer to the frozen regular-season releases.</p>
+<form id="filters">
+  <button type="reset">Reset</button>
+</form>
+<p id="count" aria-live="polite"></p>
+<section id="records" aria-label="Positive EV records"></section>
+<script id="betsheet" type="application/json">__BETSHEET__</script>
+<script>
+const sheet = JSON.parse(document.querySelector('#betsheet').textContent);
+const form = document.querySelector('#filters');
+const records = document.querySelector('#records');
+const count = document.querySelector('#count');
+function select(label, options, defaultValue) {
+  const element = document.createElement('label');
+  const input = document.createElement('select');
+  element.append(label, input);
+  for (const value of options) input.add(new Option(value, value, value === defaultValue));
+  input.value = defaultValue;
+  form.prepend(element);
+  return input;
+}
+const sort = select('Sort by', sheet.sort_options, sheet.default_sort);
+const filters = Object.entries(sheet.filters).reverse().map(([key, values]) =>
+  [key, select(key, ['All', ...values], 'All')]);
+const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 2});
+const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+const central = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'short'
+});
+function compare(a, b) {
+  const first = a[sort.value];
+  const second = b[sort.value];
+  if (first == null || second == null) return Number(first == null) - Number(second == null);
+  if (sort.value === 'Time CT') return new Date(first) - new Date(second);
+  return second - first;
+}
+function card(row) {
+  const meta = row._metadata;
+  const article = document.createElement('article');
+  const title = document.createElement('h2');
+  title.textContent = row.Bet;
+  const fields = document.createElement('dl');
+  function field(label, value, format, reason) {
+    const pair = document.createElement('div');
+    const term = document.createElement('dt');
+    const detail = document.createElement('dd');
+    term.textContent = label;
+    detail.textContent = value == null || value === '' ? reason || 'Unavailable' :
+      format ? format.format(value) : value;
+    pair.append(term, detail);
+    fields.append(pair);
+  }
+  field('Time CT', row['Time CT'] ? central.format(new Date(row['Time CT'])) : null);
+  for (const key of ['Model', 'Market', 'Tier']) field(key, row[key]);
+  field('Segment', meta.segment);
+  field('Status', meta.status, null, 'Research only');
+  field('EV', row.EV, percent);
+  for (const [label, value] of Object.entries(meta.comparison_ev)) field(label, value, percent);
+  field('SP+ baseline EV', meta.baseline_ev, percent, meta.baseline_status);
+  field('Full Kelly', row['Full Kelly'], percent);
+  field('Adjusted Kelly', row['Adj. Kelly'], percent, meta.adjusted_kelly_null_reason);
+  field('Historical cash P&L', row['Hist. P&L'], dollars, meta.cash_coverage);
+  field('$/Bet', row['$/Bet'], dollars, meta.cash_coverage);
+  field('Paper P&L (stake units)', row['Paper P&L']);
+  article.append(title, fields);
+  return article;
+}
+function render() {
+  const rows = sheet.rows.filter(row =>
+    filters.every(([key, input]) => input.value === 'All' || row[key] === input.value));
+  rows.sort(compare);
+  count.textContent = rows.length + ' of ' + sheet.eligible_records + ' positive-EV records';
+  records.replaceChildren(...rows.map(card));
+}
+form.addEventListener('change', render);
+form.addEventListener('reset', () => setTimeout(render, 0));
+render();
+</script>
+</body>
+</html>

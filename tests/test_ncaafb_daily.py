@@ -45,6 +45,29 @@ class DailyTests(unittest.TestCase):
         self.assertIsNone(export["rows"][2]["EV"])
         self.assertIsNone(chat["rows"][0]["Hist. P&L"])
 
+    def test_comparisons_keep_negative_and_conditional_ev_at_exact_price(self):
+        shared = dict(self.rows[0], matchup="Opponent @ Test Team", side="Home",
+                      odds="-110", quote_source="manual snapshot A", conditional_ev="")
+        self.rows = [
+            shared,
+            dict(shared, model_version="FROZEN-CONTINUOUS-v1-20261023",
+                 ev="", conditional_ev="-.02"),
+            dict(shared, model_version="NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+                 ev="-.04"),
+            dict(shared, model_version="FROZEN-CONTINUOUS-v1-20261023",
+                 ev="-.09", quote_source="manual snapshot B"),
+        ]
+        ledger = self.root / "all.csv"
+        self.write(ledger)
+        chat, export, _ = daily.render_ledger(ledger)
+        comparison = chat["rows"][0]["_metadata"]["comparison_ev"]
+        self.assertEqual(comparison["Champion EV"], -.04)
+        self.assertEqual(comparison["Challenger Conditional EV"], -.02)
+        self.assertNotIn("Challenger EV", comparison)
+        self.assertIsNone(export["rows"][0]["Challenger EV"])
+        self.assertEqual(export["rows"][1]["conditional_ev"], "-.02")
+        self.assertEqual(export["rows"][-1]["Challenger EV"], -.09)
+
     def test_reject_production(self):
         self.rows[0]["production"] = "YES"
         p = self.root / "all.csv"
@@ -61,7 +84,7 @@ class DailyTests(unittest.TestCase):
             self.write(out / "all.csv")
             return {"production": "NO", "status": "COMPLETE_RESEARCH_ONLY"}
         with patch.object(daily, "run", side_effect=fake_run):
-            result = daily.build_daily("pinned.zip", output=out)
+            result = daily.build_daily("pinned.zip", output=out, standardized_xlsx=True)
         self.assertEqual(result["scoring"]["production"], "NO")
         for name in ("chat_display.json", "complete_export.json", "presentation_receipt.json"):
             self.assertTrue((out / name).is_file())
@@ -69,3 +92,18 @@ class DailyTests(unittest.TestCase):
                          result["presentation"])
         self.assertEqual(len(json.loads((out / "complete_export.json").read_text())["rows"]), 3)
         self.assertEqual(len(json.loads((out / "chat_display.json").read_text())["rows"]), 1)
+
+        html = (out / "chat_display.html").read_text(encoding="utf-8")
+        embedded = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
+        self.assertEqual(json.loads(embedded), json.loads((out / "chat_display.json").read_text()))
+
+        from openpyxl import load_workbook
+
+        wb = load_workbook(out / "standardized_betsheet.xlsx")
+        self.addCleanup(wb.close)
+        complete = list(wb["All records"].values)
+        positive = list(wb["Positive EV"].values)
+        ev = complete[0].index("EV")
+        self.assertEqual([r[ev] for r in complete[1:]], [.0175, -.01, None])
+        self.assertEqual(positive, complete[:2])
+        self.assertEqual(complete[1][0], "2026-12-04 19:00 CT")

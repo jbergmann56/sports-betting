@@ -137,3 +137,10 @@ See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and t
 - [ ] Still missing: NCAABB V5 freeze parameters, NBA R3, NHL ML V3/PL V1/V15, Grand Salami release evidence.
 
 No model was refit, re-tiered or promoted; no wager authorization changed.
+
+## NCAAFB Plan A operational continuation (2026-12-01)
+
+- [x] Connect configured EV-first sorting and same-quote negative and conditional EV comparisons to the daily interactive HTML and JSON projections.
+- [x] Round-trip the standardized Excel export in the daily integration test. Require the NCAAFB golden replay to execute in CI.
+- [ ] Recover the pinned R13 archive, December 1 board and schedule evidence, and original postseason executable/certification. Run exact committed end-to-end scoring and reconcile the interactive view and workbook against the original inputs.
+- [ ] Verify any applicable SP+ forecast and actual-cash cohort evidence before showing sourced benchmark EV or settled cash performance.

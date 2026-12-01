@@ -25,7 +25,7 @@ def verified_members(archive):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         for entry in z.infolist():
             name = PurePosixPath(entry.filename)
-            if (name.is_absolute() or ".." in name.parts or "\\" in entry.filename
+            if (name.is_absolute() or ".." in name.parts or '\\' in entry.orig_filename
                     or entry.is_dir() or str(name) != entry.filename
                     or (entry.external_attr >> 16) & 0o170000 == 0o120000
                     or entry.filename in files):

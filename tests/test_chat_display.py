@@ -55,6 +55,7 @@ class DisplayTests(unittest.TestCase):
     def test_sort(self):
         rows = [translate(fixture(ev=".01")),translate(fixture(ev=".02"))]
         self.assertEqual(project(rows,"NCAAFB",sort="EV")["rows"][0]["EV"],.02)
+        self.assertEqual(project(rows, "NCAAFB")["rows"][0]["EV"], .02)
         self.assertEqual(rows[0]["Time CT"],"2026-12-04T19:00:00-06:00")
 
     def test_complete_export(self):
@@ -78,7 +79,7 @@ class DisplayTests(unittest.TestCase):
     def test_consumer_contract(self):
         data = project([translate(fixture())], "NCAAFB")
         self.assertEqual(data["presentation_version"], 1)
-        self.assertEqual(data["default_sort"], "Time CT")
+        self.assertEqual(data["default_sort"], "EV")
         self.assertEqual(data["numeric_sort_direction"], "descending")
         self.assertEqual(data["missing_sort_position"], "last")
         self.assertEqual(data["field_units"]["EV"], "fraction")

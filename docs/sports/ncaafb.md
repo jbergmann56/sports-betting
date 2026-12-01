@@ -52,3 +52,7 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## Plan A daily research presentation
+
+The R13 daily projection uses the frozen ledger contract plus available quote provenance to show model EV side by side. Negative comparisons are retained and conditional EV has a separate label. The complete Excel view includes all ledger records and a numeric baseline EV when supplied. Model scores, segments, tiers, Kelly eligibility, and cash attribution still come from the ledger. Week 90 postseason Champion scoring requires the original executable and calibration documented in the postseason recovery record.

@@ -23,7 +23,9 @@ class BridgeTests(unittest.TestCase):
             manifest = "".join(f"{b.sha(data)}  {name}\n" for name, data in members.items())
         with zipfile.ZipFile(self.archive, "w") as z:
             for name, data in members.items():
-                z.writestr(name, data)
+                entry = zipfile.ZipInfo("test-member")
+                entry.filename = name  # Preserve literal ZIP names on Windows.
+                z.writestr(entry, data)
             z.writestr(b.MANIFEST, manifest)
         return patch.multiple(b, ARCHIVE_SHA=b.sha(self.archive.read_bytes()),
                               MEMBER_COUNT=len(members) + 1)

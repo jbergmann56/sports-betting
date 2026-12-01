@@ -24,9 +24,11 @@ def numeric(value):
         raise ValueError("Nonfinite display value")
     return x
 
-def project(rows, sport, *, positive_only=True, filters=None, sort="Time CT"):
+def project(rows, sport, *, positive_only=True, filters=None, sort=None):
     cfg = load_contract()
     columns = cfg["required_columns"] + cfg["sport_extensions"].get(sport.upper(), [])
+    default_sort = cfg["chat_rendering"]["default_sort"]
+    sort = default_sort if sort is None else sort
     filters = filters or {}
     if set(filters) - set(cfg["filters"]):
         raise ValueError("Unknown filter")
@@ -43,12 +45,16 @@ def project(rows, sport, *, positive_only=True, filters=None, sort="Time CT"):
         r["_metadata"] = {k: source[k] for k in (
             "model_version", "segment", "production", "status", "cash_coverage",
             "feature_source", "quote_source",
-            "cash_attribution_status", "baseline_status", "baseline_id",
+            "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
             "baseline_forecast_id", "baseline_source_url", "baseline_observed_utc",
             "paper_reference_bets", "paper_reference_cohort", "paper_reference_units",
             "paper_reference_first", "paper_reference_last", "paper_reference_source",
             "paper_reference_coverage") if k in source}
         if sport.upper() == "NCAAFB":
+            r["_metadata"]["conditional_ev"] = numeric(source.get("conditional_ev"))
+            r["_metadata"]["comparison_ev"] = {
+                k: v for k, v in source.items() if k.endswith(" EV") and k != "Baseline EV" and v is not None
+            }
             r["_metadata"]["baseline_ev"] = numeric(source.get("baseline_ev"))
             r["_metadata"]["baseline_point_edge"] = numeric(source.get("baseline_point_edge"))
             r["_metadata"]["baseline_probability"] = numeric(source.get("baseline_probability"))
@@ -77,7 +83,7 @@ def project(rows, sport, *, positive_only=True, filters=None, sort="Time CT"):
             "eligible_records": len(eligible), "visible_records": len(visible),
             "missing_value": None,
             "presentation_version": 1,
-            "default_sort": "Time CT",
+            "default_sort": default_sort,
             "numeric_sort_direction": "descending",
             "missing_sort_position": "last",
             "field_units": {k: ("fraction" if k in ("EV", "Full Kelly", "Adj. Kelly")
