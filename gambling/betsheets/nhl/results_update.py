@@ -18,6 +18,7 @@ from pathlib import Path
 from contextlib import closing
 
 from .run_paste import stage
+from .publication import publish_new
 
 
 def dates(start, cutoff):
@@ -106,7 +107,7 @@ def update(archive, source_db, output, *, start, cutoff, saved_dir=None, archive
                     "SELECT COUNT(*) FROM games WHERE date<?",(cutoff,)).fetchone()[0]
                 if c.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]!=0:
                     raise ValueError("staged database WAL checkpoint failed")
-            os.link(db,output/"nhl.sqlite")
+            publish_new(db,output/"nhl.sqlite")
         receipt["status"]="COMPLETE_STAGED"
         save()
         return receipt

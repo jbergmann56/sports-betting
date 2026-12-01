@@ -1,5 +1,11 @@
 # NHL — model and bet-sheet authority
 
+## Local Windows reproduction (2026-12-01)
+
+Follow-up: all 71 NHL tests pass after introducing `publication.publish_new` for workbook, JSON and staged results DB publication. Windows uses atomic no-replace rename on the same filesystem; POSIX retains hard-link publication. The Windows staging pathname is consumed on success; no caller reads it afterward. No copy/replace fallback weakens no-overwrite behavior. Actual-filesystem tests cover existing destinations and concurrent publishers. Live API access is still unavailable. Earlier failure evidence below predates this fix.
+
+PR #23 source head 07a6cc679efbd5a42e4caab17743972f11b6f48c was staged locally; all 22 files differing from the cached branch matched Git blob hashes after explicit UTF-8 decoding. The results-update test fixtures now close SQLite connections explicitly after transactions. This fixes Windows locked-file cleanup without changing the importer or frozen scorer. Workspace-temp NHL regression run: 69 tests, 65 passed, one failure and three errors remaining in hard-link publication paths denied by the runtime. Do not interpret this as integrated delivery or live API certification. Changes remain local and unmerged.
+
 **Archived source:** `legacy_models/nhl_day0/`  
 **Working scope:** NHL Day-0 source; later versions require explicit authority reconciliation  
 **Current certification:** frozen-replay adapter `gambling/models/nhl/day0_legacy.py` reproduces the archived Nov 12 output exactly (golden `NHL_DAY0_20261112`). It is research only: no NHL release is wager-authorized, and nothing here changes that.

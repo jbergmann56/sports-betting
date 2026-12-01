@@ -1,5 +1,15 @@
 # Migration roadmap — reproducibility before automation
 
+## Plan B Windows reproduction — 2026-12-01 (local, unmerged)
+
+Publication blocker resolved locally: shared NHL `publish_new` uses Windows no-replace rename, retaining POSIX hard-link publication. Excel, display JSON and staged result DB publication now pass. Added actual-filesystem existing-target and eight-writer concurrency regression tests. NHL suite: 71 tests passed in 2.508 seconds. Earlier failed run below is retained as diagnostic history. Official API certification remains blocked: direct urllib DNS failure and independent retrieval tool could not access the endpoint. Full-suite/audit/replay checks recorded separately in local logs; no live certification or merge claimed.
+
+- Reconstructed PR #23 head 07a6cc679efbd5a42e4caab17743972f11b6f48c from the cached Git archive and 22 hash-verified GitHub files.
+- Located Python 3.12.7 at C:/ProgramData/anaconda3/python.exe. Git synchronization is deferred; local work is permitted.
+- Corrected results-updater test connection lifetime: SQLite transaction contexts do not close connections. Tests now explicitly close connections after commit/rollback, allowing Windows cleanup.
+- Ran `python -m unittest discover -s tests -p 'test_nhl*.py' -v` with TEMP/TMP in the workspace: 69 tests, 65 passed, one failure and three errors. Remaining publication paths encounter Windows hard-link permission denial. No acceptance gate is waived, and this is not full delivery certification.
+- Production scorers, parameters, model authorization, accounts and historical evidence unchanged. Full-suite verification and Git synchronization remain pending.
+
 ## Phase 0 — complete in this export
 
 - Carry forward the November 11 authoritative rolling-history snapshot.

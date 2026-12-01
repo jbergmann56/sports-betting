@@ -160,7 +160,8 @@ def deliver(root,timeout=180, *, runner=subprocess.run):
         headers,rows=ie.read(safe(root,plan['all_rows_path']))
         report['standard_view_cells_verified']=verify(staged,headers,rows)
         report['workbook_sha256']=digest(staged)
-        os.link(staged,final)  # same-filesystem, atomic, never overwrites another delivery
+        from .publication import publish_new
+        publish_new(staged,final)
         report['status']='COMPLETE'
         return 0
     except (Exception,KeyboardInterrupt) as ex:

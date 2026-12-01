@@ -4,6 +4,7 @@ import json
 import sqlite3
 import subprocess
 import unittest
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -18,7 +19,7 @@ class ResultsUpdateTests(unittest.TestCase):
 
     def exercise(self, root, *, pending=False, fail=False):
         source=root/"source.sqlite"
-        with sqlite3.connect(source) as c:
+        with closing(sqlite3.connect(source)) as c, c:
             c.execute("CREATE TABLE games(date TEXT)")
             c.execute("INSERT INTO games VALUES('2026-11-28')")
         before=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -35,7 +36,7 @@ class ResultsUpdateTests(unittest.TestCase):
             self.assertEqual(cmd[cmd.index("--json")+1],str(saved/(day+".json")))
             if fail and day=="2026-11-30":
                 return subprocess.CompletedProcess(cmd,2,"","conflict")
-            with sqlite3.connect(db) as c:
+            with closing(sqlite3.connect(db)) as c, c:
                 c.execute("INSERT INTO games VALUES(?)",(day,))
             return subprocess.CompletedProcess(cmd,0,json.dumps(dict(
                 date=day,nonfinal_ids=[123] if pending and day=="2026-11-30" else [],
@@ -53,7 +54,7 @@ class ResultsUpdateTests(unittest.TestCase):
                 self.assertEqual(receipt["status"],"COMPLETE_STAGED")
                 self.assertEqual(receipt["games_before_cutoff"],3)
                 self.assertEqual(len(receipt["dates"]),2)
-                with sqlite3.connect(out/"nhl.sqlite") as c:
+                with closing(sqlite3.connect(out/"nhl.sqlite")) as c, c:
                     self.assertEqual(c.execute("SELECT COUNT(*) FROM games").fetchone()[0],3)
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),before)
 
@@ -79,7 +80,7 @@ class ResultsUpdateTests(unittest.TestCase):
         with TemporaryDirectory() as d:
             root=Path(d)
             source=root/"source.sqlite"
-            with sqlite3.connect(source) as c:
+            with closing(sqlite3.connect(source)) as c, c:
                 c.execute("CREATE TABLE games(date TEXT)")
                 c.execute("INSERT INTO games VALUES('2026-11-28')")
             before=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -90,7 +91,7 @@ class ResultsUpdateTests(unittest.TestCase):
                 self.assertEqual(cmd[cmd.index("--cutoff")+1],"2026-11-30")
                 snapshot=Path(cmd[cmd.index("--results")+1])
                 self.assertEqual(snapshot.read_bytes(),csv.read_bytes())
-                with sqlite3.connect(cmd[cmd.index("--db")+1]) as c:
+                with closing(sqlite3.connect(cmd[cmd.index("--db")+1])) as c, c:
                     c.execute("INSERT INTO games VALUES('2026-11-29')")
                 return subprocess.CompletedProcess(cmd,0,json.dumps(dict(inserted=1,matched=0,official_id_added=0)),"")
             with patch.object(ru,"stage",return_value=161), patch.object(ru.subprocess,"run",side_effect=simulate):

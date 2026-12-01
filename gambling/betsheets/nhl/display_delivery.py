@@ -10,6 +10,7 @@ from pathlib import Path
 from gambling.betsheets.display import display_view
 from . import delivery, pasted_board as pb
 from .display_adapter import normalize
+from .publication import publish_new
 
 FILENAME = "display_view.json"
 
@@ -42,7 +43,7 @@ def publish(root):
     with tempfile.TemporaryDirectory(prefix="display-", dir=root) as stage:
         path = Path(stage) / FILENAME
         path.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
-        os.link(path, root / FILENAME)
+        publish_new(path, root / FILENAME)
     return result
 
 
