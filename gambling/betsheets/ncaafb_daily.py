@@ -64,7 +64,7 @@ def build_daily(archive, *, standardized_xlsx=False, **options):
         with (output / name).open("x", encoding="utf-8") as f:
             json.dump(data, f, indent=2, allow_nan=False)
     template = Path(__file__).with_name("ncaafb_interactive.html").read_text(encoding="utf-8")
-    payload = json.dumps(chat, allow_nan=False).replace("<", r"<")
+    payload = json.dumps(chat, allow_nan=False).replace("<", "\\u003c")
     with (output / "chat_display.html").open("x", encoding="utf-8") as f:
         f.write(template.replace("__BETSHEET__", payload))
     if standardized_xlsx:
