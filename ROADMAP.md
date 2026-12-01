@@ -266,6 +266,7 @@ User decision: sportsbook lines are always pasted by the user when operating thr
 - [x] Add official NHL date-score capture and strict pregame normalization, preserved official IDs and raw digest; offline regression fixtures including UTC rollover and tampering.
 - [x] Integrate exact raw/normalized evidence verification before daily scoring, pin raw schedule in delivery manifests, retain compatibility game IDs.
 - [x] Verify current CI and genuine official raw response acceptance: `/v1/schedule/{date}` captured and normalized a 3-game future slate on 2026-12-01 with raw SHA-256 provenance; current `gameWeek[].games` schema is covered by regression tests.
+- [x] Update repository CI to run on the Plan B base branch and use the live `/v1/schedule/{date}` endpoint with the required request headers; YAML validation passes locally.
 - [ ] Support later-day partial slates safely, then implement completed-results ingestion. Manual schedule fallback remains explicitly caller-attested.
 
 ### Plan B historical results orchestration
