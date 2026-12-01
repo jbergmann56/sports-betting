@@ -200,3 +200,6 @@ The manual NBA workbook now reads open-ticket exposure from the separate account
 The repository manual NBA command requires a history mode. Operational scoring checks ESPN from the last model history date through the day before the slate and blocks on discrepancies or unresolved results. Offline replay is explicit and the portable package remains offline by default.
 
 The ESPN collector suite passed 11 tests and the two focused manual runtime regressions passed. An ESPN-backed December 1 replay retrieved seven November 30 finals and confirmed the modeldata export matched all of them. The replay had 85 scored rows and zero production qualifiers. The check used an isolated results database and stopped at November 30.
+
+Branch validation after the exposure change: `python -m gambling audit` passed integrity and foreign-key checks; `python -m gambling replay --date 2026-11-11` reproduced the frozen 41-game result; NBA runtime/full-market regressions passed (6 tests); and modeldata store coverage passed (24 tests). The complete suite remains subject to the existing Windows temporary SQLite-handle behavior; no assertion failure was observed in the changed areas.
+
