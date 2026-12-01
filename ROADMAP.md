@@ -268,3 +268,6 @@ User decision: sportsbook lines are always pasted by the user when operating thr
 - [x] Official schedule CI 165 passed.
 - [x] Reuse frozen V11 sync_state.py through a staged, read-only-source SQLite backup, explicit date range, exclusive cutoff and per-day evidence; reject pending dates and failed imports before publication. Add five orchestration tests.
 - [ ] Confirm CI and actual archive integration; verify live official response coverage, daily-run integration and persistent modeldata handoff. No automated sportsbook retrieval or calibration.
+
+
+Verification follow-up: full `python -m unittest discover -s tests -v` completed 174 tests in 92.784 seconds, OK (skipped=1). NHL targeted suite: 71 passed. `python -m gambling audit` reported integrity ok and zero foreign-key errors; `python -m gambling replay --date 2026-11-11` completed. Publication fix synchronized to PR #23 at d7c3839a39e8c7afee334ba5c30ef3be980287b6. New remote CI remains unverified; no merge or live API certification claimed.
