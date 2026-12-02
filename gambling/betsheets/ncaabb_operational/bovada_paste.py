@@ -18,7 +18,7 @@ def odds(s):
 def parse(text):
     tokens=[]
     for raw in text.splitlines():
-        s=LINK.sub(r'\1',raw).strip().lstrip('#').strip().replace('−','-')
+        s=LINK.sub(r'\1',raw).strip().lstrip('#').strip().replace('-','-')
         if not s or s.lower() in {'spread','win','total','american odds'} or re.fullmatch(r'\+\s+\d+',s): continue
         tokens.append(s)
     out=[]; i=0; tip=None

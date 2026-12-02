@@ -26,16 +26,16 @@ for g in board:
    for model in ['V4','V5']:
     tier=seg=p=push=ev=full=adj=None;basis=None
     if o is None:status='NOT OFFERED'
-    elif g['block_reason']:status='BLOCKED — '+g['block_reason']
-    elif model=='V4' and s is None:status='UNSCORED — missing adapter row'
-    elif model=='V5' and (g['game_id'],m,side) not in v5:status='UNSCORED — missing adapter row'
+    elif g['block_reason']:status='BLOCKED - '+g['block_reason']
+    elif model=='V4' and s is None:status='UNSCORED - missing adapter row'
+    elif model=='V5' and (g['game_id'],m,side) not in v5:status='UNSCORED - missing adapter row'
     elif model=='V4':
      if side!=s['selected_side']:status='NOT EVALUATED BY MODEL'
      else:
-      tier=s['tier'];seg=s['full_segment'];p=num(s['selected_probability']);push=num(s['estimated_push_probability']);ev=num(s['expected_unit_net_at_quote']);full=num(s['full_kelly']);adj=num(s['final_recommended_kelly']);basis='Refund-adjusted';status='RESEARCH ONLY — quote timing unverified'
+      tier=s['tier'];seg=s['full_segment'];p=num(s['selected_probability']);push=num(s['estimated_push_probability']);ev=num(s['expected_unit_net_at_quote']);full=num(s['full_kelly']);adj=num(s['final_recommended_kelly']);basis='Refund-adjusted';status='RESEARCH ONLY - quote timing unverified'
       assert abs(ev-(1-push)*(p*profit(o)-(1-p)))<1e-9
     else:
-     a=v5[g['game_id'],m,side];tier=a['shadow_research_tier'];seg=a['matched_side_segment_ids'];p=num(a['shadow_p']);ev=num(a['shadow_ev']);full=num(a['shadow_full_kelly']);push=0 if line is None or line%1 else None;basis='Conditional decisive' if push is None else 'Refund-adjusted';status='RESEARCH ONLY — shadow' if ev is not None else 'UNSCORED'
+     a=v5[g['game_id'],m,side];tier=a['shadow_research_tier'];seg=a['matched_side_segment_ids'];p=num(a['shadow_p']);ev=num(a['shadow_ev']);full=num(a['shadow_full_kelly']);push=0 if line is None or line%1 else None;basis='Conditional decisive' if push is None else 'Refund-adjusted';status='RESEARCH ONLY - shadow' if ev is not None else 'UNSCORED'
      if ev is not None:assert abs(ev-(p*profit(o)-(1-p)))<1e-9
     new=('Existing positive' if (g['game_id'],m,side,model) in prev else ('New positive' if args.previous else 'No previous sheet')) if ev is not None and ev>0 else None
     l,r=lookup({'Market':m,'Model':model,'Side':side,'Original tier':tier,'Exact structural segment':seg}) if ev is not None else ('Unavailable',None)

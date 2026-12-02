@@ -40,13 +40,13 @@ def load(data_root):
  def lookup(row):
   m=str(row['Market']).lower();v=versions.get(row['Model']);d=str(row['Side']).lower();t=row['Original tier'];s=row['Exact structural segment']; k=(v,m,s)
   if v is None:
-   if m in parent:return 'Market only — no model attribution',parent[m]
+   if m in parent:return 'Market only - no model attribution',parent[m]
    return 'Unavailable',None
   if k in exact_map:
    a=exact_map[k];return 'Exact structural segment',a
   if (v,m,d,t) in original:return 'Original model-tier cohort',original[v,m,d,t]
   k=({'V4':'Champion','V5':'Challenger'}.get(row['Model']),m,d,t)
   if k in role:return 'Retrospective role-tier cohort',role[k]
-  if m in parent:return 'Market only — no model attribution',parent[m]
+  if m in parent:return 'Market only - no model attribution',parent[m]
   return 'Unavailable',None
  return lookup

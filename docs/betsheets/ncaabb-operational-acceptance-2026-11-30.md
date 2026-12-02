@@ -1,4 +1,4 @@
-# NCAABB operational betsheet acceptance — 2026-11-30
+# NCAABB operational betsheet acceptance - 2026-11-30
 
 Scope: manually pasted Bovada quotes, existing frozen scorers, same-date replay. No database integration, automated odds retrieval, model research, promotion or wagering authorization.
 
