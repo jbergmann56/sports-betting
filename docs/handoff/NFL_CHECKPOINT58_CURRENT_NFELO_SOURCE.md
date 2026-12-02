@@ -28,6 +28,6 @@ The Dec 6–7 audit workbook was reopened and verified for its source hash, 84 m
 
 ## Recovered Phase Y research execution
 
-The attached Phase Y package was recovered from the NFL Betsheet chat and executed as a separate research observation. Adapter tests passed 18/18. Phase Y repricing tests passed 9/9. The repricer produced 16 games, 96 contracts and 192 model rows, with 52 positive research rows, 25 Champion and 27 Slope challenger. The source compilation was `2026-11-24T23:29:14.389Z`; market quote timestamps were `NOT_PUBLISHED`. The result remains research-only with zero production authorization and no cash attribution.
+The attached Phase Y package was recovered from the NFL Betsheet chat and executed as a separate research observation. Adapter tests passed 18/18. Phase Y repricing tests passed 9/9. The repricer produced 16 games, 96 contracts and 192 model rows, with 52 positive research rows, 25 Champion and 27 Slope challenger. Registry observation timestamps are `2026-11-24T23:29:14.389Z`; the repricer execution generated a new manifest at `2026-12-02T00:32:35.673Z`. Market quote timestamps were `NOT_PUBLISHED`. The result remains research-only with zero production authorization and no cash attribution.
 
 The package-generated workbook had an invalid worksheet title containing `/`. It was rebuilt from the verified CSV and manifest as `NFL_WEEK12_PHASE_Y_RECOVERED_RESEARCH_20261124.xlsx`. ZIP integrity, 192 model rows and zero spreadsheet error cells passed.
