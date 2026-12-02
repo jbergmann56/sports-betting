@@ -150,6 +150,7 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - Acceptance recheck: `python -m gambling audit` and `python -m gambling replay --date 2026-11-11` both exited 0. The Dec. 6-7 blocked workbook reopened with 4 sheets, 84 contracts, 168 model records and zero spreadsheet error cells. Its missing-quote, missing-kickoff and unavailable sizing/cash states remain explicit; no authority or P&L was changed.
 - Frozen-package replay attempt: a disposable extraction verified the 83 payload files, then stopped at the first replay because the bundled Windows interpreter lacks SciPy (`ModuleNotFoundError: scipy`). The 64 recorded replay-output hashes therefore remain unverified in this runtime; no bundled evidence was modified.
 - Evidence boundary recheck: the repository and attached transfer area contain no reconciled Bovada account export or wager-settlement file. NFL forecast material is limited to archived Nov. 18 inputs plus a CAR-TB schedule review with blank forecast values; no time-eligible current benchmark was admitted.
+- Current-state nfelo recheck (retrieved 2026-12-01): ingestion report records `accepted: 0`; the Dec. 1 CAR-TB candidate is explicitly rejected as `NOT_OBSERVED_PREGAME`. No benchmark or production score was populated.
 
 
 - [x] Register external recovery candidate and transfer to shared migration folder; see `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`.

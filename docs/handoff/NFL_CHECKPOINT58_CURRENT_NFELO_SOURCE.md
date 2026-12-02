@@ -63,3 +63,7 @@ wager-settlement file. Available NFL forecast material is limited to archived
 Nov. 18 inputs and a CAR-TB schedule review whose forecast fields are blank;
 no current time-eligible benchmark was admitted and no cash P&L was inferred.
 
+The latest ingestion report (retrieved 2026-12-01) still records `accepted: 0`;
+the CAR-TB candidate is rejected as `NOT_OBSERVED_PREGAME`. This keeps the
+current benchmark gate blocked and leaves production scoring unchanged.
+
