@@ -46,3 +46,9 @@ database fixture and top-level test discovery lacked the historical package
 import context; the last configured complete run remains 265 tests, 232 passed,
 33 skipped.
 
+The subsequent acceptance recheck also completed: `python -m gambling audit` and
+`python -m gambling replay --date 2026-11-11` exited 0. The Dec. 6-7 blocked
+workbook reopened with 4 sheets, 84 contracts, 168 model records and zero
+spreadsheet error cells. Its unavailable quote, kickoff, sizing and cash-P&L
+fields remain blocked rather than inferred.
+
