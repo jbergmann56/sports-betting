@@ -42,4 +42,6 @@ def parse(text):
         except (IndexError,ValueError,ArithmeticError) as e: raise ValueError(f'Invalid block {len(out)+1} near token {i}: {e}') from e
     keys=[(r['away_team'],r['home_team'],r['tip_local']) for r in out]
     if len(keys)!=len(set(keys)): raise ValueError('Duplicate matchup block')
+    if not out:
+        raise ValueError('No complete matchup blocks found')
     return out
