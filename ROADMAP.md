@@ -297,3 +297,8 @@ PuckCast automated capture adapter (2026-12-01): `gambling.betsheets.nhl.puckcas
 ### PuckCast live capture diagnostic — 2026-12-02
 
 The repository secret is available to GitHub Actions: the credential-check step passed in runs 4–6. The documented REST request reached PuckAPI, but the returned JSON did not contain the required `games` array, so validation correctly blocked publication. The adapter now preserves the raw response and writes a redacted `BLOCKED_VALIDATION` receipt even on schema failure. Run 6 artifact `nhl-puckcast-certification-46795149617` was uploaded (digest `sha256:bcadaaa54000a873c4053d5c1f06298090ba224eb0f3c4a5370d1ab340ea46d1`). Live forecast certification remains blocked pending interpretation/resolution of the provider response; no forecast values were ingested or promoted.
+
+
+### PuckCast live capture certified (2026-12-02)
+
+GitHub Actions run 9 (46796168397) successfully captured the live forecast after the adapter accepted the provider's `data` envelope. HTTP 200 response, model version `v2.0`, generated timestamp `2026-12-01T19:17:25.631683Z`, and 9 normalized games were recorded. Raw response SHA-256: `25cff07228b5de44b6f5bcfdf6b0ec3db7cebef09e71778314cdfc622315a6e8`. The redacted receipt and raw/normalized evidence were uploaded. Run 10 (46796183620) independently passed the same capture and adapter test suite. Standard Verify run 224 and official API certification run 21 also passed. PuckCast forecast ingestion is now certified at the capture/provenance boundary; downstream modeldata integration remains a separate approved task. No frozen model, tier, wager authorization, or account data changed.
