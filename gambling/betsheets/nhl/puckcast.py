@@ -16,10 +16,15 @@ def validate(raw, *, captured_utc):
     if captured.tzinfo is None:
         raise ValueError("capture timezone required")
     obj = json.loads(raw)
-    if not isinstance(obj, dict) or not isinstance(obj.get("games"), list):
+    if not isinstance(obj, dict):
         raise ValueError("missing games array")
-    model = obj.get("modelVersion")
-    generated = obj.get("generatedAt")
+    # The live MCP endpoint wraps the documented payload in a data envelope.
+    # Keep the raw response unchanged, but validate the actual payload object.
+    payload = obj.get("data", obj)
+    if not isinstance(payload, dict) or not isinstance(payload.get("games"), list):
+        raise ValueError("missing games array")
+    model = payload.get("modelVersion")
+    generated = payload.get("generatedAt")
     if not isinstance(model, str) or not model:
         raise ValueError("missing model version")
     if not isinstance(generated, str):
@@ -29,7 +34,7 @@ def validate(raw, *, captured_utc):
         raise ValueError("future or timezone-less generation time")
     rows = []
     seen = set()
-    for game in obj["games"]:
+    for game in payload["games"]:
         required = ("gameId", "gameDate", "startTimeUtc", "homeTeam", "awayTeam",
                     "homeWinProb", "awayWinProb", "grade")
         if any(k not in game for k in required):
@@ -49,7 +54,7 @@ def validate(raw, *, captured_utc):
                          home_team=str(game["homeTeam"]), away_team=str(game["awayTeam"]),
                          home_win_prob=hp, away_win_prob=ap, grade=game["grade"],
                          model_version=model, generated_at_utc=generated_at.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")))
-    if obj.get("count") is not None and int(obj["count"]) != len(rows):
+    if payload.get("count") is not None and int(payload["count"]) != len(rows):
         raise ValueError("forecast count mismatch")
     return rows
 
