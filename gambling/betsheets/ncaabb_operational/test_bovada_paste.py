@@ -46,4 +46,8 @@ American Odds'''
     def test_duplicate(self):
         raw='+1\n-105\n-1\n-115\no 141\n-110\nu 141\n-110\nA\nB'
         with self.assertRaisesRegex(ValueError,'Duplicate'):parse(raw+'\n'+raw)
+    def test_reject_missing_total_price(self):
+        with self.assertRaises(ValueError):parse('+1\n-105\n-1\n-115\no 141\n-110\nu 141\nA\nB')
+    def test_reject_invalid_tip(self):
+        with self.assertRaises(ValueError):parse('13/29/2026\n5:30 PM\n+1\n-105\n-1\n-115\no 141\n-110\nu 141\n-110\nA\nB')
 if __name__=='__main__':unittest.main()
