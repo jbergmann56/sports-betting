@@ -536,7 +536,9 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
     if actual is not None:
         manifest.update(accounts_run_id=actual["run_id"], actual_settled_through_utc=cash_cutoff,
                         actual_attribution_status=actual["attribution_status"],
-                        actual_market_groups=len(actual["by_market"]), actual_segment_groups=len(actual["by_segment"]),
+                        actual_market_groups=len(actual["by_market"]),
+                        actual_raw_market_groups=len(actual.get("raw_by_market", {})),
+                        actual_segment_groups=len(actual["by_segment"]),
                         exposure=actual.get("exposure"))
     if previous_sha is not None:
         manifest.update(previous_run_manifest_sha256=previous_sha, line_changes_sha256=_sha(out / "line_changes.csv"), comparison_rows=len(changes))
