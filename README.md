@@ -21,8 +21,9 @@ offered EV. Nothing here logs in to a sportsbook or places wagers.
 The core package needs Python 3.11+ and uses the standard library. The full
 research environment needs Python 3.12 or 3.13 because its pinned NumPy 2.5.5
 does not support 3.11. Model scoring, Excel exports and Parquet input use the
-complete research environment in [`environments.txt`](environments.txt). From
-the repository root, on Windows:
+complete research environment in [`environments.txt`](environments.txt). Run
+the commands from the checkout containing this file and `uv.lock`. Check that
+`Test-Path .\uv.lock` returns `True` before using `--locked`. On Windows:
 
 ```powershell
 # uv creates the environment; choose an installed Python 3.12/3.13 interpreter.
@@ -43,6 +44,7 @@ dependencies; `uv.lock` records the resolved versions for Python 3.12–3.13.
 For project-managed uv use, run:
 
 ```powershell
+Test-Path .\uv.lock  # must return True in this checkout
 uv sync --locked --all-extras --python "C:\ProgramData\anaconda3\python.exe"
 ```
 
