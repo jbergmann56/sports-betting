@@ -185,11 +185,12 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
     """Read settled USD ledger amounts; attribute only unambiguous documented pre-bet scores."""
     from contextlib import closing
     cutoff_clause = "(? IS NULL OR julianday(w.settled_utc) <= julianday(?))"
+    raw_cutoff_clause = "(? IS NULL OR julianday(t.settled_utc) <= julianday(?))"
     cutoff = (settled_through_utc, settled_through_utc)
     with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as c:
         rid = c.execute("select run_id from latest_passed_run").fetchone()[0]
         if rid is None:
-            return dict(by_market={}, by_segment={}, run_id=None, coverage_last_placed_utc=None,
+            return dict(by_market={}, raw_by_market={}, by_segment={}, run_id=None, coverage_last_placed_utc=None,
                         attribution_status="NO_PASSED_ACCOUNTS_RUN")
         out = {}
         for market, n, stake, pnl in c.execute(
@@ -197,6 +198,19 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 "and prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED' "
                 f"and {cutoff_clause} group by market", (rid, *cutoff)):
             out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100)
+        # Raw-ticket cash evidence includes post-baseline tickets, but is never
+        # treated as model attribution. Keep it separate from ``by_market`` so
+        # callers cannot accidentally combine the two overlapping views.
+        raw_out = {}
+        try:
+            for market, n, stake, pnl in c.execute(
+                    "select market, count(*), sum(risk_cents), sum(net_pnl_cents) "
+                    "from c_raw_tickets t where run_id=? and sport='NBA' and ticket_status='SETTLED' "
+                    f"and {raw_cutoff_clause} group by market", (rid, *cutoff)):
+                raw_out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100,
+                                       basis="RAW_TICKET_LEDGER; unattributed")
+        except sqlite3.OperationalError:
+            raw_out = {}
         cov = c.execute(
             f"select max(placed_utc) from wagers w where run_id=? and sport='NBA' and {cutoff_clause}",
             (rid, *cutoff),
@@ -236,7 +250,7 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 agg[1] += stake
                 agg[2] += pnl
             segment = {k: dict(n=v[0], stake=v[1]/100, pnl=v[2]/100) for k,v in sums.items()}
-    return dict(by_market=out, by_segment=segment, run_id=rid, coverage_last_placed_utc=cov,
+    return dict(by_market=out, raw_by_market=raw_out, by_segment=segment, run_id=rid, coverage_last_placed_utc=cov,
                 exposure=exposure_summary(accounts_db, as_of_utc=settled_through_utc),
                 attribution_status="STRICT_PREBET_LINKS" if scoring_db else "SCORING_DB_NOT_SUPPLIED")
 
@@ -660,6 +674,13 @@ def pnl_rows(segs: dict, paper: Optional[dict], actual: Optional[dict]) -> list[
                         "Segment": f"NBA {m} EXACT_PREBET_PRODUCTION_QUALIFIED", "Bets": a["n"], "P&L": a["pnl"],
                         "Unit": "USD", "P&L per Bet": round(a["pnl"] / a["n"], 2) if a["n"] else None, "ROI": a["pnl"] / a["stake"] if a["stake"] else None,
                         "Basis": f"accounts run {actual['run_id']}; NBA placements through {actual['coverage_last_placed_utc']}"})
+        for m, a in sorted(actual.get("raw_by_market", {}).items()):
+            pnl.append({"Evidence Type": "3a. Actual realized (raw account ledger; unattributed)",
+                        "Model": "No model attribution", "Segment": f"NBA {m} raw-ticket ledger",
+                        "Bets": a["n"], "P&L": a["pnl"], "Unit": "USD",
+                        "P&L per Bet": round(a["pnl"] / a["n"], 2) if a["n"] else None,
+                        "ROI": a["pnl"] / a["stake"] if a["stake"] else None,
+                        "Basis": f"accounts run {actual['run_id']}; {a.get('basis', 'raw ticket ledger')}; do not sum with strict market totals"})
     if actual is not None:
         for (release, market, tier), a in sorted(actual.get("by_segment", {}).items()):
             pnl.append({"Evidence Type": "4. Actual realized (verified segment; subset of market aggregate)",
