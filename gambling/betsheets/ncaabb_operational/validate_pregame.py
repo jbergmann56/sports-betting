@@ -8,11 +8,19 @@ def audit(rows):
         failures=[]
         for field in ('espn_game_id','start_time_utc','season_week','away_games_before','home_games_before','neutral_site'):
             if not str(r.get(field,'')).strip(): failures.append('MISSING_'+field.upper())
+        if r.get('start_time_utc'):
+            try:
+                datetime.fromisoformat(str(r['start_time_utc']).replace('Z','+00:00'))
+            except ValueError: failures.append('INVALID_START_TIME_UTC')
         eid=r.get('espn_game_id','')
         if eid and eid in seen: failures.append('DUPLICATE_EVENT_ID')
         if eid: seen.add(eid)
         for field in ('schedule_verified','counts_verified','week_verified','quote_verified'):
             if str(r.get(field,'')).lower()!='true': failures.append('UNVERIFIED_'+field.removesuffix('_verified').upper())
+        if 'scoring_timestamp_utc' in r and r.get('scoring_timestamp_utc'):
+            try:
+                datetime.fromisoformat(str(r['scoring_timestamp_utc']).replace('Z','+00:00'))
+            except ValueError: failures.append('INVALID_SCORING_TIMESTAMP_UTC')
         for field in ('away_games_before','home_games_before'):
             try:
                 if int(r[field])<0: raise ValueError()

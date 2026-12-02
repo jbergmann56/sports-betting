@@ -8,3 +8,5 @@ class Tests(unittest.TestCase):
  def test_unverified(self): self.r['counts_verified']='false';self.assertIn('UNVERIFIED_COUNTS',audit([self.r])[0]['reasons'])
  def test_duplicate(self): self.assertIn('DUPLICATE_EVENT_ID',audit([self.r,self.r])[1]['reasons'])
  def test_negative(self): self.r['away_games_before']='-1';self.assertIn('INVALID_AWAY_GAMES_BEFORE',audit([self.r])[0]['reasons'])
+ def test_invalid_start_time(self): self.r['start_time_utc']='not-a-time';self.assertIn('INVALID_START_TIME_UTC',audit([self.r])[0]['reasons'])
+ def test_invalid_scoring_timestamp(self): self.r['scoring_timestamp_utc']='not-a-time';self.assertIn('INVALID_SCORING_TIMESTAMP_UTC',audit([self.r])[0]['reasons'])
