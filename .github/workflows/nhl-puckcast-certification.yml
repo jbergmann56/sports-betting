@@ -14,6 +14,7 @@ on:
       - "tests/test_nhl_puckcast.py"
       - ".github/workflows/nhl-puckcast-certification.yml"
 
+# Manual/live certification workflow; credentials remain repository-secret scoped.
 permissions:
   contents: read
 
