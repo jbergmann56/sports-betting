@@ -164,7 +164,7 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 ## NCAABB daily shadow adapter — 2026-11-28
 
 - [x] Output mapping and 16 synthetic unit tests committed; user-supplied Claude Code log reports 16/16 PASS in 0.002 s at `9c4a42c` in detached `origin/sport/ncaabb` worktree (PR #13).
-- [ ] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests.
+- [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
 ## NCAABB operational betsheet workflow — 2026-12-02
@@ -174,3 +174,10 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Verify the existing December 1 research workbook: 51 games, 612 contract rows, V4/V5 research outputs, T-Rank baseline, cash attribution, and provenance limitations retained.
 - [ ] Refresh newer ledger/provenance evidence, fresh-date feature acquisition, and T-Rank capture freshness before any live-use claim.
 - [ ] Do not promote V5, authorize wagers, or treat quote timing as verified.
+
+## NCAABB input-gate hardening — 2026-12-02
+
+- [x] Reject empty parsed boards and invalid tip dates.
+- [x] Validate required start timestamps and optional scoring timestamps as ISO-8601 values.
+- [x] Add missing-total-price and timestamp regression cases; focused operational suite now passes 25/25.
+- [ ] Fresh-date feature acquisition and quote-time verification remain open; this hardening does not authorize production wagering.
