@@ -52,3 +52,9 @@ workbook reopened with 4 sheets, 84 contracts, 168 model records and zero
 spreadsheet error cells. Its unavailable quote, kickoff, sizing and cash-P&L
 fields remain blocked rather than inferred.
 
+A disposable frozen-package replay was attempted after that recheck. Payload
+verification passed, but the first scorer import stopped with
+`ModuleNotFoundError: scipy` in the bundled Windows interpreter. Consequently,
+the package's 64 output hashes were not asserted as verified in this runtime;
+the original evidence remains untouched.
+
