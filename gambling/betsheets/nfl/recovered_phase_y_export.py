@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import argparse
 import zipfile
 from pathlib import Path
 from typing import Iterable, Mapping
@@ -16,6 +17,26 @@ from typing import Iterable, Mapping
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Export recovered NFL Phase Y research evidence")
+    parser.add_argument("--models", type=Path, required=True, help="Model-row CSV")
+    parser.add_argument("--quotes", type=Path, required=True, help="Market-observation CSV")
+    parser.add_argument("--manifest", type=Path, required=True, help="Repricing manifest JSON")
+    parser.add_argument("--output", type=Path, required=True, help="New XLSX output path")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    export_recovered_research(
+        args.output,
+        read_csv(args.models),
+        read_csv(args.quotes),
+        read_manifest(args.manifest),
+    )
+    return 0
 
 
 def _rows(source: Iterable[Mapping[str, object]]) -> list[dict[str, object]]:
@@ -108,3 +129,7 @@ def export_recovered_research(
     if sum(cell.data_type == "e" for sheet in checked for row in sheet for cell in row):
         raise ValueError("Workbook contains spreadsheet error cells")
     return output
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

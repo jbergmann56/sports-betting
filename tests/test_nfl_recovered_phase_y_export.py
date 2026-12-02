@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,6 +26,25 @@ class RecoveredPhaseYExportTests(unittest.TestCase):
             self.assertEqual(workbook.sheetnames, ["Readme", "All model rows", "Positive EV", "Market observations", "Manifest"])
             self.assertEqual(workbook["All model rows"].max_row, 3)
             self.assertEqual(workbook["Positive EV"].max_row, 2)
+
+    def test_cli_replays_csv_and_manifest_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            models = root / "models.csv"
+            quotes = root / "quotes.csv"
+            manifest = root / "manifest.json"
+            output = root / "cli.xlsx"
+            models.write_text("game_key,ev\n2026_12_CAR_TB,0.01\n", encoding="utf-8")
+            quotes.write_text("game_key,odds_american\n2026_12_CAR_TB,-110\n", encoding="utf-8")
+            manifest.write_text(json.dumps({"matchups": 1, "model_rows": 1}), encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-m", "gambling.betsheets.nfl.recovered_phase_y_export",
+                 "--models", str(models), "--quotes", str(quotes),
+                 "--manifest", str(manifest), "--output", str(output)],
+                check=False, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(output.exists())
 
 
 if __name__ == "__main__":

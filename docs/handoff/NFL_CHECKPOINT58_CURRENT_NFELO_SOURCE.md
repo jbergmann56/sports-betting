@@ -33,3 +33,16 @@ The attached Phase Y package was recovered from the NFL Betsheet chat and execut
 The package-generated workbook had an invalid worksheet title containing `/`. It was rebuilt from the verified CSV and manifest as `NFL_WEEK12_PHASE_Y_RECOVERED_RESEARCH_20261124.xlsx`. ZIP integrity, 192 model rows and zero spreadsheet error cells passed.
 
 The repository now includes a portable recovered-Phase-Y exporter and regression test. It regenerates the workbook with safe worksheet names without requiring the unavailable historical artifact_tool version. The portable export passed ZIP and spreadsheet-error checks.
+## Recovered Phase Y exporter CLI recheck (2026-12-02)
+
+Added a command-line wrapper to `gambling/betsheets/nfl/recovered_phase_y_export.py`.
+It requires explicit model-row CSV, market-observation CSV, manifest JSON and a
+new XLSX output path, then performs the same ZIP and spreadsheet-error checks as
+the library API. Focused tests passed 2/2 with the bundled interpreter. This is
+portable research presentation only: it does not score, authorize wagers, infer
+cash P&L, or change the frozen model. A repository-wide rerun was attempted but
+the current Windows sandbox could not open its temporary SQLite URI during the
+database fixture and top-level test discovery lacked the historical package
+import context; the last configured complete run remains 265 tests, 232 passed,
+33 skipped.
+
