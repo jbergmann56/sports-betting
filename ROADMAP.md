@@ -142,5 +142,6 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 
 - [x] Connect configured EV-first sorting and same-quote negative and conditional EV comparisons to the daily interactive HTML and JSON projections.
 - [x] Round-trip the standardized Excel export in the daily integration test. Require the NCAAFB golden replay to execute in CI.
+- [x] Preserve a provenance-only Week 90 SP+ source capture with provider/model week separation and source timestamps.
 - [ ] Recover the pinned R13 archive, December 1 board and schedule evidence, and original postseason executable/certification. Run exact committed end-to-end scoring and reconcile the interactive view and workbook against the original inputs.
 - [ ] Verify any applicable SP+ forecast and actual-cash cohort evidence before showing sourced benchmark EV or settled cash performance.
