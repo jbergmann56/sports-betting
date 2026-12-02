@@ -40,7 +40,6 @@ jobs:
           PUCKAPI_KEY: ${{ secrets.PUCKAPI_KEY }}
         run: |
           # Keep the secret in the process environment only; the adapter writes a redacted receipt.
-          mkdir -p "artifacts/puckcast"
           python -m gambling.betsheets.nhl.puckcast --output "artifacts/puckcast"
       - name: Run adapter tests
         run: python -m unittest tests.test_nhl_puckcast -v
