@@ -166,3 +166,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Output mapping and 16 synthetic unit tests committed; user-supplied Claude Code log reports 16/16 PASS in 0.002 s at `9c4a42c` in detached `origin/sport/ncaabb` worktree (PR #13).
 - [ ] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests.
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
+
+## NCAABB operational betsheet workflow — 2026-12-02
+
+- [x] Synchronize the manual Bovada parser, cash-manifest validator, pregame gate, same-date replay/export interfaces, workflow documentation, acceptance record, and focused regression tests into `sport/ncaabb` (merged PR #33).
+- [x] Verify the synchronized operational suite: 21/21 focused tests passed; NCAABB repository checks 5/5 passed; Python compilation passed.
+- [x] Verify the existing December 1 research workbook: 51 games, 612 contract rows, V4/V5 research outputs, T-Rank baseline, cash attribution, and provenance limitations retained.
+- [ ] Refresh newer ledger/provenance evidence, fresh-date feature acquisition, and T-Rank capture freshness before any live-use claim.
+- [ ] Do not promote V5, authorize wagers, or treat quote timing as verified.
