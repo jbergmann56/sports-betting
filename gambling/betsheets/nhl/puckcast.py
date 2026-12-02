@@ -78,10 +78,17 @@ def capture(output, *, api_key=None, opener=urlopen):
     try:
         rows = validate(raw, captured_utc=captured)
     except Exception as exc:
+        try:
+            parsed = json.loads(raw)
+            top_level_keys = sorted(parsed) if isinstance(parsed, dict) else None
+        except Exception:
+            top_level_keys = None
         receipt = dict(status="BLOCKED_VALIDATION", endpoint=ENDPOINT,
                        response_url=final_url, http_status=status,
                        request_started_utc=started.isoformat(),
                        captured_utc=captured, raw_sha256=raw_sha,
+                       response_size_bytes=len(raw),
+                       response_top_level_keys=top_level_keys,
                        error=str(exc), api_key_recorded=False)
         (output / "puckcast_receipt.json").write_text(
             json.dumps(receipt, indent=2), encoding="utf-8")
