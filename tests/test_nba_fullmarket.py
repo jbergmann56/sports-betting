@@ -123,11 +123,14 @@ class CashAttribution(unittest.TestCase):
                     CREATE TABLE wagers(run_id,wager_key,sport,market,stake_cents,net_pnl_cents,
                         prebet_evidence_category,original_frozen_tier,odds_american,placed_utc,settled_utc);
                     CREATE TABLE wager_links(run_id,wager_key,score_id,match_grade,quote_utc,placed_utc);
+                    CREATE TABLE c_raw_tickets(run_id,sport,ticket_status,market,risk_cents,net_pnl_cents,settled_utc);
                 """)
                 for key, pnl in [('win', 10000), ('loss', -11000), ('push', 0), ('ambiguous', 10000), ('late', 10000), ('unlinked', -11000)]:
                     c.execute("INSERT INTO wagers VALUES(1,?,'NBA','Spread',11000,?,'EXACT_PREBET_PRODUCTION_QUALIFIED','B',-110,'2026-11-28T18:00:00Z','2026-11-29T01:00:00Z')", (key,pnl))
                 for key, score in [('win','s1'),('win','s2'),('loss','s1'),('push','s1'),('ambiguous','s1'),('ambiguous','s3'),('late','s4')]:
                     c.execute("INSERT INTO wager_links VALUES(1,?,?,'EXACT','2026-11-28T17:00:00Z','2026-11-28T18:00:00Z')", (key,score))
+                c.executemany("INSERT INTO c_raw_tickets VALUES(1,'NBA','SETTLED',?,?,?,'2026-11-29T01:00:00Z')",
+                              [('Spread',11000,-11000),('Total',5000,4500)])
             with closing(sqlite3.connect(scoring)) as c, c:
                 c.executescript("""
                     CREATE TABLE model_score_attribution(score_id,sport,release_id,market,tier,attribution,action_status,
@@ -141,6 +144,8 @@ class CashAttribution(unittest.TestCase):
             a = actual_attributable(accounts, scoring)
             self.assertEqual(a['by_segment'], {(fm.RELEASE_ID['R4'],'Spread','B'): dict(n=3,stake=330.0,pnl=-10.0)})
             self.assertEqual(a['by_market']['Spread']['n'],6)
+            self.assertEqual(a['raw_by_market']['Spread']['n'], 1)
+            self.assertEqual(a['raw_by_market']['Total']['pnl'], 45.0)
             before = actual_attributable(accounts, scoring, settled_through_utc="2026-11-28T23:59:00Z")
             self.assertEqual((before["by_market"], before["by_segment"]), ({}, {}))
             at_settlement = actual_attributable(accounts, scoring, settled_through_utc="2026-11-29T01:00:00Z")
