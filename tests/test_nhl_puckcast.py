@@ -22,6 +22,12 @@ class PuckCastTests(unittest.TestCase):
         self.assertEqual(rows[0]["game_id"],"2026020436")
         self.assertEqual(rows[0]["model_version"],"v2.0")
 
+    def test_validate_accepts_live_data_envelope(self):
+        wrapped = {"data": BODY}
+        rows = puckcast.validate(json.dumps(wrapped).encode(),
+                                 captured_utc="2026-12-01T16:00:00Z")
+        self.assertEqual(rows[0]["game_id"], "2026020436")
+
     def test_rejects_bad_probability_duplicate_and_future(self):
         for change in ({"homeWinProb":0.7},{"grade":"D"}):
             game=dict(BODY["games"][0]);game.update(change)
