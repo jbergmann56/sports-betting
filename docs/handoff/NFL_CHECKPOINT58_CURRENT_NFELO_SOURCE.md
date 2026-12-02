@@ -14,14 +14,20 @@ Exact current 2026 Week 12 row:
 Columns:
 game_id,nfelo_version,season,week,away_team,home_team,home_line_open,home_closing_line_rounded_nfelo,home_probability_nfelo,home_line_pre_regression,away_loss_prob,away_push_prob,away_cover_prob,away_ev,home_loss_prob,home_push_prob,home_cover_prob,home_ev,sort
 
-This is a genuine upstream current forecast record and the source commit is pinned. The commit timestamp is the observable repository publication time, not independently authenticated internal model-generation time. The CSV does not provide game kickoff timestamp or explicit quote-receipt timestamp. Do not claim the quote was observed or authenticated. The existing provisional comparison pathway requires kickoff and quote fields; therefore this forecast is verified as an upstream row, but not yet admitted to a quote-level EV comparison. Do not infer the start_utc from the page's displayed time placeholder.
+This is a genuine upstream current forecast record and the source commit is pinned. The commit timestamp is the observable repository publication time, not independently authenticated internal model-generation time. The CSV does not provide game kickoff timestamp or explicit quote-receipt timestamp. Do not infer the start time from a displayed page placeholder. The existing provisional comparison pathway requires kickoff and quote fields, so this forecast is verified as an upstream row but not admitted to a quote-level EV comparison.
 
 The upstream row indicates projected home line -1.5, home win probability 0.5652, and spread probabilities at that model line: away cover 0.6197 / push 0 / loss 0.3803; home cover 0.3803 / push 0 / loss 0.6197. These are upstream model values, not bets against current Bovada lines.
 
-Current forecast source coverage is confirmed for at least CAR-TB, 2026 Week 12. No all-slate completeness claim. Current user-pasted Bovada odds not supplied in this turn. The provisional importer mapping, kickoff join and fresh-quote comparison remain pending. No model calibration or promotion.
+Current forecast source coverage is confirmed for at least CAR-TB, 2026 Week 12. No all-slate completeness claim. Current user-pasted Bovada odds are separate evidence. The provisional importer mapping, kickoff join and fresh-quote comparison remain pending. No model calibration or promotion.
 
 ## December 1 native ingestion recheck
 
-Ran `python -m gambling.betsheets.nfl.nfelo_ingest` with the complete pinned upstream CSV (SHA-256 `2c34724b535ca2346203567bc7ad8582f53cff549204abd05b97b703677438ed`), actual retrieval at 2026-12-01T16:03:17.6159487Z, and a CAR-TB-only reference verified against the [official Week 12 schedule change](https://www.nfl.com/news/week-12-schedule-change). The command completed and returned `NO_ADMISSIBLE_FORECASTS`. CAR-TB was rejected as `NOT_OBSERVED_PREGAME`. The other 178 rows were outside the supplied one-game schedule reference. No quote-level comparison was admitted. The upstream publication time remains distinct from actual retrieval.
+Ran `python -m gambling.betsheets.nfl.nfelo_ingest` against the complete pinned upstream CSV, with actual retrieval at `2026-12-01T16:03:17.6159487Z`, and a CAR-TB schedule reference verified against the official Week 12 schedule change. It returned `NO_ADMISSIBLE_FORECASTS`. CAR-TB was rejected as `NOT_OBSERVED_PREGAME`. The other source rows were outside the one-game reference. No quote-level comparison was admitted.
 
-Reopened the Dec 6–7 audit workbook and verified the source paste hash, 84 manual contracts, 168 blocked model records, refund treatment, missing numeric fields and XLSX integrity. No model release, tier, P&L or previously recorded score changed.
+The Dec 6–7 audit workbook was reopened and verified for its source hash, 84 manual contracts, 168 blocked model records, refund treatment, missing numeric fields and XLSX integrity. No model release, tier, P&L or previously recorded score changed.
+
+## Recovered Phase Y research execution
+
+The attached Phase Y package was recovered from the NFL Betsheet chat and executed as a separate research observation. Adapter tests passed 18/18. Phase Y repricing tests passed 9/9. The repricer produced 16 games, 96 contracts and 192 model rows, with 52 positive research rows, 25 Champion and 27 Slope challenger. The source compilation was `2026-11-24T23:29:14.389Z`; market quote timestamps were `NOT_PUBLISHED`. The result remains research-only with zero production authorization and no cash attribution.
+
+The package-generated workbook had an invalid worksheet title containing `/`. It was rebuilt from the verified CSV and manifest as `NFL_WEEK12_PHASE_Y_RECOVERED_RESEARCH_20261124.xlsx`. ZIP integrity, 192 model rows and zero spreadsheet error cells passed.
