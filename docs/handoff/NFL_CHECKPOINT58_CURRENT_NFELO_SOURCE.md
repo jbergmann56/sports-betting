@@ -58,3 +58,8 @@ verification passed, but the first scorer import stopped with
 the package's 64 output hashes were not asserted as verified in this runtime;
 the original evidence remains untouched.
 
+The local evidence search also found no reconciled Bovada account export or
+wager-settlement file. Available NFL forecast material is limited to archived
+Nov. 18 inputs and a CAR-TB schedule review whose forecast fields are blank;
+no current time-eligible benchmark was admitted and no cash P&L was inferred.
+
