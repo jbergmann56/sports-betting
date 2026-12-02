@@ -9,7 +9,7 @@ The configurable cash-manifest exporter was executed against the archived Novemb
 Private JSON manifest supplies ISO cutoff, settled_count, net_pnl_cents and ledger/report/exact source descriptors (path, SHA-256 of CSV bytes, optional ZIP member). Validate unique settled wager IDs, totals and market-level cohort count/stake/net reconciliation. Keep exact structural, original model-tier, retrospective role-tier and market-only cohorts distinct. Unknown is not zero; no paper substitution. Do not commit private manifests, ledgers or wager-level exports. Final column actual cash P&L; show attribution basis and settled count. Cohorts are overlapping and nonadditive.
 
 ## Remaining gates
-- Synchronize actual operational source files and tests; this document alone is not code synchronization.
-- Test newer ledger manifest and provenance, exact-segment attribution coverage, Excel/chat parity and fresh-date input acquisition.
-- T-Rank freshness remains unresolved; retain archive capture timestamp.
+- Operational source and tests are synchronized on `sport/ncaabb` (PRs #33 and #34).
+- December 1 authoritative accounts database reconciled by `refresh_cash.py`: 281 settled NCAABB tickets, $3,685.14 stake and -$1,152.03 cash P&L; three voids excluded. Market-only manifest accepted by `cash_cohorts.load`; 3/3 new exporter tests passed. The previously issued December 1 workbook retains November 24 cash, so a newly exported workbook with this manifest has not yet been delivered. Independent chat-to-Excel value parity is not certified by sheet row counts alone. Fresh-date feature input acquisition is pending.
+- All 80 T-Rank ML rows in the December 1 research workbook carry one archived capture: November 26 at 13:48:22 UTC. December 1 pregame forecast freshness is unverified; retain the archive timestamp and research-only label.
 - No model or registry changes.
