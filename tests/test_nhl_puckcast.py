@@ -39,3 +39,16 @@ class PuckCastTests(unittest.TestCase):
     def test_capture_requires_key(self):
         with TemporaryDirectory() as d, patch.dict("os.environ",{},clear=True):
             with self.assertRaises(ValueError):puckcast.capture(Path(d)/"capture")
+
+    def test_capture_preserves_blocked_response_and_receipt(self):
+        bad = Response()
+        bad.read = lambda n: b'{"error":"forecast feed unavailable"}'
+        with TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError,"missing games array"):
+                puckcast.capture(Path(d)/"capture",api_key="secret",
+                                 opener=lambda *a,**k: bad)
+            root=Path(d)/"capture"
+            self.assertTrue((root/"puckcast_raw.json").exists())
+            receipt=json.loads((root/"puckcast_receipt.json").read_text())
+            self.assertEqual(receipt["status"],"BLOCKED_VALIDATION")
+            self.assertNotIn("secret",(root/"puckcast_receipt.json").read_text())
