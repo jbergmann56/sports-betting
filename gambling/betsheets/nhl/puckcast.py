@@ -61,7 +61,7 @@ def capture(output, *, api_key=None, opener=urlopen):
         raise ValueError("PUCKAPI_KEY is required")
     output.mkdir(parents=True, exist_ok=False)
     started = dt.datetime.now(dt.timezone.utc)
-    request = Request(ENDPOINT, data=b"{}", method="POST", headers={
+    request = Request(ENDPOINT, method="POST", headers={
         "Content-Type": "application/json", "Accept": "application/json",
         "User-Agent": "Sports-Betting/1.0", "x-api-key": key})
     with opener(request, timeout=25) as response:
@@ -71,16 +71,31 @@ def capture(output, *, api_key=None, opener=urlopen):
     if len(raw) > 4_000_000:
         raise ValueError("forecast response too large")
     captured = dt.datetime.now(dt.timezone.utc).isoformat()
-    rows = validate(raw, captured_utc=captured)
+    raw_sha = hashlib.sha256(raw).hexdigest()
+    # Preserve the response even when validation blocks publication. This makes
+    # API/schema failures diagnosable without ever persisting the API key.
     (output / "puckcast_raw.json").write_bytes(raw)
-    (output / "puckcast_predictions.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    try:
+        rows = validate(raw, captured_utc=captured)
+    except Exception as exc:
+        receipt = dict(status="BLOCKED_VALIDATION", endpoint=ENDPOINT,
+                       response_url=final_url, http_status=status,
+                       request_started_utc=started.isoformat(),
+                       captured_utc=captured, raw_sha256=raw_sha,
+                       error=str(exc), api_key_recorded=False)
+        (output / "puckcast_receipt.json").write_text(
+            json.dumps(receipt, indent=2), encoding="utf-8")
+        raise
+    (output / "puckcast_predictions.json").write_text(
+        json.dumps(rows, indent=2), encoding="utf-8")
     receipt = dict(status="CAPTURED", endpoint=ENDPOINT, response_url=final_url,
                    http_status=status, request_started_utc=started.isoformat(),
-                   captured_utc=captured, raw_sha256=hashlib.sha256(raw).hexdigest(),
+                   captured_utc=captured, raw_sha256=raw_sha,
                    generated_at_utc=rows[0]["generated_at_utc"] if rows else None,
                    model_version=rows[0]["model_version"] if rows else None,
                    games=len(rows), api_key_recorded=False)
-    (output / "puckcast_receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    (output / "puckcast_receipt.json").write_text(
+        json.dumps(receipt, indent=2), encoding="utf-8")
     return receipt
 
 
