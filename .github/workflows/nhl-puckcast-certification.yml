@@ -41,6 +41,12 @@ jobs:
         run: |
           # Keep the secret in the process environment only; the adapter writes a redacted receipt.
           python -m gambling.betsheets.nhl.puckcast --output "artifacts/puckcast"
+      - name: Print redacted capture receipt
+        if: always()
+        run: |
+          if [ -f artifacts/puckcast/puckcast_receipt.json ]; then
+            cat artifacts/puckcast/puckcast_receipt.json
+          fi
       - name: Run adapter tests
         run: python -m unittest tests.test_nhl_puckcast -v
       - name: Upload provenance evidence
