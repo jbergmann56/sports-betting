@@ -1,0 +1,48 @@
+name: NHL reproducibility certification
+
+on:
+  pull_request:
+    branches: ["sport/nhl"]
+    paths:
+      - ".github/workflows/nhl-reproducibility-certification.yml"
+      - "docs/research/implementations/2026-12-03-nhl-plan-b-cross-assistant-replay.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout merged release under test
+        run: git checkout --detach 597bce6c382e48b1d112d1c5ddc31bab57bf1a47
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run independent replay contract
+        run: |
+          set +e
+          mkdir -p artifacts/repro
+          python --version > artifacts/repro/python_version.txt 2>&1
+          python -m unittest discover -s tests -v > artifacts/repro/tests.log 2>&1
+          tests_code=$?
+          python -m gambling audit > artifacts/repro/audit.log 2>&1
+          audit_code=$?
+          python -m gambling replay --date 2026-11-11 > artifacts/repro/replay.log 2>&1
+          replay_code=$?
+          python -c "import json, pathlib; json.dump({\"target_commit\":\"597bce6c382e48b1d112d1c5ddc31bab57bf1a47\",\"tests_exit\":$tests_code,\"audit_exit\":$audit_code,\"replay_exit\":$replay_code}, open(\"artifacts/repro/receipt.json\",\"w\"), indent=2)"
+          cat artifacts/repro/receipt.json
+          if [ "$tests_code" -ne 0 ] || [ "$audit_code" -ne 0 ] || [ "$replay_code" -ne 0 ]; then exit 1; fi
+      - name: Upload reproducibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-reproducibility-${{ github.run_id }}
+          path: artifacts/repro
+          if-no-files-found: error
+          retention-days: 30
