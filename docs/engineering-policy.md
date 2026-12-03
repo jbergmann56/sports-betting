@@ -30,8 +30,12 @@ conversation history before declaring evidence missing:
 - Never infer model attribution from a settlement export by team, date, market,
   or price alone. Require an explicit verified prediction/ticket link; otherwise
   preserve cash P&L and model results as separate unlinked records.
-- If either source is absent or provenance is incomplete, report the exact gap
-  and keep the affected fields `BLOCKED`/`UNSCORED`.
+- If a pregame receipt is absent from both the betsheet chats and settlement
+  evidence, do not hold the board open waiting for one: exclude that quote or
+  wager from eligible scoring/attribution, retain an audit-only excluded row
+  with the reason `MISSING_PREGAME_RECEIPT`, and keep its numerical fields
+  blank. A settlement export may satisfy the cash-accounting source boundary,
+  but it does not create a model link by itself.
 
 ## Code separation
 

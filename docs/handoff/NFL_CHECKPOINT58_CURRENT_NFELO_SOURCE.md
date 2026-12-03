@@ -80,3 +80,8 @@ with authenticated retrieval time, bookmaker event ID and market-side quote ID.
 Those pastes remain manual odds evidence only; the quote-receipt gate stays
 blocked.
 
+Per the updated project policy, missing pregame receipts will now be handled as
+`MISSING_PREGAME_RECEIPT`: the affected quote/wager is excluded from eligible
+scoring or attribution but retained as an audit-only excluded row. The board
+will not remain open waiting for a receipt that is not present.
+
