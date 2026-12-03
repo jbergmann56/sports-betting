@@ -120,3 +120,11 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
 
 - [x] NHL Plan A checkpoint (2026-11-29): independently reproduce regular-season Grand Salami market-sum proxy forecasts (2022–25); documented historical recency drift and no-promotion decision in `docs/research/decisions/2026-11-29-nhl-grand-salami-market-sum-proxy.md`. Actual GS quotes and frozen V13/V14 parity remain open; daily betsheet unblocked.
+
+## NHL Plan A GS research checkpoint (2026-12-03)
+
+- [x] Recover frozen V14 GS statistical package and reproduce all five regular-season daily-residual bucket statistics from 850 slates; archived bundle remains outside Git.
+- [x] Test a separately versioned, coherent integer-lattice proxy against the sumline Poisson benchmark on the chronological 2022–25 slates, including legal half-point push behavior. No promotion supported.
+- [ ] Recover executable exact V14 score calculation (archived half-line example reports impossible push mass), frozen v0.1 segment registry and matched contemporaneous GS bookmaker lines/prices; never rewrite original observations.
+- [ ] Test market-specific aggregate home/away ML and goal-spread distributions using full game-level joins and verified quote coverage.
+- [ ] Certify probability uncertainty and joint Adjusted Kelly with actual exposure and drawdown evidence. **None of these research tasks block the daily NHL betsheet application.**
