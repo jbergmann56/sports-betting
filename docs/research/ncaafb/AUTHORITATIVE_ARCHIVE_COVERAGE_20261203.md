@@ -38,6 +38,21 @@ The same date-window event check was repeated against both older local SQLite sn
 | `current_sheet/refreshed/GAMBLING_ROLLING_SCORING_HISTORY.sqlite` | `9504f25ece80f7229c1d88ac6650c85ba662ecefa1b18243f6b2e30486e9d5b9` | 0 | 651 |
 | `nov17/history/GAMBLING_ROLLING_SCORING_HISTORY.sqlite` | `9433590465dd06ed8a90774054d241861ede617b38e4f502dd82bd38d2676af7` | 0 | 651 |
 
+To check whether the standalone files omitted an older packaged copy, all nine local rolling-archive ZIPs with embedded SQLite files were scanned. The embedded files reduce to seven distinct database hashes; each was queried read-only for NCAAFB events and quotes joined to games starting Dec. 1–10, 2023. All seven versions returned zero events and zero linked quotes. The raw ZIP/SQLite sources remain local and were not copied to Git.
+
+| Embedded SQLite SHA-256 prefix | ZIP copies | NCAAFB event rows, all dates | Dec. 1–10, 2023 events | Linked quotes for those events |
+|---|---:|---:|---:|---:|
+| `9504f25ece80` | 1 | 651 | 0 | 0 |
+| `0019a11f4383` | 3 | 651 | 0 | 0 |
+| `81e559819e43` | 1 | 712 | 0 | 0 |
+| `f98aa4822094` | 1 | 585 | 0 | 0 |
+| `9433590465dd` | 1 | 651 | 0 | 0 |
+| `41db2b7f6f32` | 1 | 585 | 0 | 0 |
+| `55e8774b2c28` | 1 | 295 | 0 | 0 |
+| **Unique versions / ZIPs scanned** | **7 / 9** | — | **0** | **0** |
+
+The earliest date in these NCAAFB datasets remains Nov. 7, 2026, so the result is consistent across the standalone archives and packaged snapshots checked locally.
+
 Reproduce with Python's SQLite module in read-only mode. For each query below, use `sport='NCAAFB'`:
 
 ```sql
@@ -69,4 +84,3 @@ No source data were modified or imported. No score, probability, ROI, or cash P&
 ## Effect on Plan B
 
 B1 conference championship population classification is Partial; the archived historical Champion/Challenger/Shadow comparison cannot be frozen from currently available authoritative quotes. To resume it, recover a timestamped 2023 Bovada quote snapshot and the matching point-in-time feature bundle for the 10 exact games. Bowl/CFP segmentation and current-season Week 12 checks remain separate cohorts.
-
