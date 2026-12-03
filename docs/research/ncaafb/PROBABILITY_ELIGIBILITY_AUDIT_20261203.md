@@ -61,7 +61,7 @@ The Champion V2 authority is expressly selective: regular-season FBS-v-FBS, Week
 | 1. Separate probability estimation from betting eligibility | Probability fields are missing outside signal gates. Define the model estimate stage and the eligibility stage as separate outputs; keep unsupported probabilities explicitly `UNSCORED/UNSUPPORTED`. | Partial |
 | 2. Challenger 1 across the full spread population | A read-only arithmetic probe emits candidate numbers for 66/66 from the frozen equation; 64 are outside the saved signal gate and are unsupported extrapolations. Only 2 outcomes are verified, so full-population calibration cannot be measured. | Partial |
 | 3. Challenger 2 across the full spread population | Champion V2 partial-pooling probabilities are group constants for the same selective population. Extending them requires an explicitly defined model and holdout evidence; “Challenger 2” artifact mapping also needs recovery. | Partial |
-| 4. Shadow V3 as a comprehensive spread model | No Shadow V3 probability or release artifact appears in the Week 12 prediction cohort. A same-game comparison cannot be run until its frozen release/source is recovered. | Partial |
+| 4. Shadow V3 as a comprehensive spread model | Separate Nov. 26–30 workbook replay has two-sided probabilities for 63/67 games; the recovery branch contains model source and a freeze manifest, but the manifest's frozen inputs/output are missing from Git and the pasted quote timestamps are unknown. Independent replay and prospective validation remain open. | Partial |
 | 5. Comprehensive moneyline probabilities | Existing output supplies 7/66 probabilities under a long-underdog strategy. The two model roles share the same ML component; this is not a separate general-purpose ML challenger. | Partial |
 | 6. Comprehensive totals probabilities | Existing output supplies 2/66 fixed research probabilities (`54/99`) under a PFPA Under gate. No independently scored comprehensive totals model is present. | Partial |
 | 7. Retain selective strategies as eligibility rules | Preserve these rules as named research/eligibility policies, separate from the probability model outputs. Do not erase historic selected or Pass records. | Partial |
@@ -80,7 +80,36 @@ flowchart LR
 
 For each game and market side, the probability stage should record model/release ID, input cutoff, exact quote line, `P(win)`, `P(push)`, `P(loss)` where support exists, probability provenance, and an explicit supported/unscored reason. The eligibility stage should independently record the strategy rule, price gate, EV result, tier/action, and authorization. For integer spreads/totals, push probability must be modeled or left explicitly unavailable; do not turn conditional decisive probability into unconditional probability by assumption.
 
-Do not widen the old selective model by merely removing its gate. The Challenger 1 formula was applied to all 66 feature rows only as a numeric extrapolation probe; its 64 added values were not treated as forecasts and could not be validated because the matching result records are missing. First recover the Challenger 1/2 definitions and Shadow V3 artifact, then define full-population estimands, train/validation boundaries, and an identical game-and-price cohort. Include unsupported records and use chronological out-of-sample scoring with paired uncertainty. The limited Week 12 cohort is only a coverage audit; no full-population metric is claimed.
+Do not widen the old selective models by merely removing their gates. The Challenger 1 formula was applied to all 66 Week 12 feature rows only as a numeric extrapolation probe; its 64 added values remain unsupported. The Shadow V3 source adapter and a freeze manifest are present on `ncaafb-r6-recovery`, but the manifest's frozen input and prediction CSVs are absent from Git. A separate Drive replay supplies broad Shadow probabilities but has unknown quote timestamps. Recover the missing artifacts, define full-population estimands and train/validation boundaries, and score every model on the same game-and-price cohort with paired uncertainty. The coverage and metrics in this audit are descriptive only.
+
+## Additional Shadow V3 replay — Nov. 26–30, 2026
+
+A second, separate source was located: the Drive workbook [ALL_SPORTS_BETSHEET_20261126_USER_BOARD_FEATURE_REPLAY.xlsx](https://docs.google.com/spreadsheets/d/16jTU6QcoKPTCSxVqFasIypoVTxWcBuOt/edit), created Nov. 26, 2026. It contains a 67-game NCAAFB Week 13 replay with reconstructed Nov. 25 slope features and a Shadow V3 output. The pasted Bovada quote rows explicitly lack native source timestamps. This is not a certified prospective forecast archive.
+
+The score rows were deduplicated to one row per game, side, and line. NCAA.com final scores were joined to the 67-game board; 63 games had supported Shadow probabilities and four were unscored for missing slope features. The model gave both sides P(win)/P(push)/P(loss) for the 63 scored games. The available Champion V2 and Continuous V1 estimates were confined to one game (LSU–Arkansas) in this replay.
+
+| Spread model in replay | Games with probabilities | Two-sided coverage | Observation |
+|---|---:|---:|---|
+| Champion V2 | 1 / 67 | 1 / 67 | Probability saved only for LSU–Arkansas |
+| Continuous V1 | 1 / 67 | 1 / 67 | Probability saved only for LSU–Arkansas |
+| Shadow V3 | 63 / 67 | 63 / 67 | Four games unscored for missing features |
+
+```mermaid
+xychart-beta
+    title "Week 13 probability coverage in the 67-game replay"
+    x-axis ["Champion V2", "Continuous V1", "Shadow V3"]
+    y-axis "Games with probabilities" 0 --> 67
+    bar [1, 1, 63]
+    line [67, 67, 67]
+```
+
+The 63 supported Shadow forecasts were joined to official final scores at the quoted spread and scored as three settlement outcomes. Across 126 side forecasts (two sides for each of 63 games), there were 62 covers, 2 pushes, and 62 losses. The descriptive three-category Brier score is 0.5158, log loss is 0.7452, and top-probability-category accuracy is 55.6%. The effective independent game sample is 63, not 126: paired sides are complementary outcomes. These are exploratory replay metrics, with no uncertainty interval, quote-time certification, contemporaneous feature-source audit, or same-population model baseline; they do not establish calibration, profitability, or promotion readiness.
+
+The model design is consistent with the requested separation: Shadow V3 emits P(win/push/loss) for both sides even when the research action is Pass. Its scorer marks the output research-only and production unauthorized. The replay workbook classifies five unique Shadow contracts as positive research candidates; none are production-authorized. Keep that eligibility/action record separate from probability coverage.
+
+A related recovery branch, `ncaafb-r6-recovery`, contains `ncaafb_shadow.py`, `score_shadow.py`, and a Nov. 19 freeze manifest for model `NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119` (beta 0.3930207; training rows 762; frozen rows 61). The manifest lists frozen source and output CSVs, but those files are not committed on the branch or present in the current workspace, so the freeze cannot yet be independently rebuilt. The Drive workbook is therefore useful coverage/probability evidence but not an artifact-complete reproduction. No Shadow model or operational authority was changed.
+
+Source records: [NCAA Week 13 scoreboard](https://www.ncaa.com/scoreboard/football/fbs/2026/13); replay workbook Drive ID `16jTU6QcoKPTCSxVqFasIypoVTxWcBuOt`; recovery branch `ncaafb-r6-recovery`.
 
 ## Operational boundary
 
