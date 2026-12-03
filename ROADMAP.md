@@ -1,5 +1,22 @@
 # Migration roadmap — reproducibility before automation
 
+# Current Plan B status — 2026-12-01
+
+The NHL Plan B implementation is operational for frozen V11 scoring from manual pasted sportsbook lines. Full archived replay, partial-slate conservation/recovery, delivery publication, official NHL schedule capture, staged historical-results refresh, and PuckCast provenance validation are implemented and covered by passing CI. The daily historical-refresh wrapper is `gambling.betsheets.nhl.run_with_history`; it stages a read-only historical update before invoking the unchanged scorer and records hashes in `workflow_inputs.json`.
+
+Open gates are certification gates: live PuckCast capture is certified with runtime `PUCKAPI_KEY`; completed-results coverage and full daily-run acceptance require additional live official evidence; cross-assistant parity and final PR review remain pending. Modeldata migration, calibration, model promotion, sportsbook automation in ChatGPT, and authorization changes remain out of scope.
+
+
+## Plan B Windows reproduction — 2026-12-01 (local, unmerged)
+
+Publication blocker resolved locally: shared NHL `publish_new` uses Windows no-replace rename, retaining POSIX hard-link publication. Excel, display JSON and staged result DB publication now pass. Added actual-filesystem existing-target and eight-writer concurrency regression tests. NHL suite: 71 tests passed in 2.508 seconds. Earlier failed run below is retained as diagnostic history. Official API certification remains blocked: direct urllib DNS failure and independent retrieval tool could not access the endpoint. Full-suite/audit/replay checks recorded separately in local logs; no live certification or merge claimed.
+
+- Reconstructed PR #23 head 07a6cc679efbd5a42e4caab17743972f11b6f48c from the cached Git archive and 22 hash-verified GitHub files.
+- Located Python 3.12.7 at C:/ProgramData/anaconda3/python.exe. Git synchronization is deferred; local work is permitted.
+- Corrected results-updater test connection lifetime: SQLite transaction contexts do not close connections. Tests now explicitly close connections after commit/rollback, allowing Windows cleanup.
+- Ran `python -m unittest discover -s tests -p 'test_nhl*.py' -v` with TEMP/TMP in the workspace: 69 tests, 65 passed, one failure and three errors. Remaining publication paths encounter Windows hard-link permission denial. No acceptance gate is waived, and this is not full delivery certification.
+- Production scorers, parameters, model authorization, accounts and historical evidence unchanged. Full-suite verification and Git synchronization remain pending.
+
 ## Phase 0 — complete in this export
 
 - Carry forward the November 11 authoritative rolling-history snapshot.
@@ -135,3 +152,158 @@ See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and t
 - [ ] Still missing: NCAABB V5 freeze parameters, NBA R3, NHL ML V3/PL V1/V15, Grand Salami release evidence.
 
 No model was refit, re-tiered or promoted; no wager authorization changed.
+
+## NHL standalone betsheet continuation (2026-11-28)
+
+- [x] Parse complete pasted Bovada main lines and optional six Grand Salami sides with exact market mapping, schedule match and source hashes.
+- [x] Replay Nov 28 with frozen V11 and existing state inputs: 13 games, 84 contracts, 240 rows, 43 positive research rows; parity to archived outputs.
+- [x] Render 18-sheet workbook with inline positive/all rows, baseline EV, actual/paper P&L and GS scope; ZIP/row/error-cell checks passed.
+- [x] Commit one-command wrapper and regression tests independent of database migration.
+- [ ] Confirm clean-checkout wrapper and CI tests; authenticated native capture, safe partial-market handling, original GS totals/spread validation, adjusted Kelly recovery and prospective monitoring remain pending.
+- Database synchronization/migration is explicitly deferred to its separate workstream.
+
+### NHL standalone acceptance and partial-slate intake
+
+- [x] Initial PR 23 GitHub CI passed; execute exact committed wrapper in local CSV mode, byte-identical Nov 28 score ledger.
+- [x] Optional partial-board mode: isolate complete games, retain blocked model slots and disable Grand Salami on missing coverage.
+- [x] Replay fault-injected board: 198 native rows exactly matched, 42 blocked, 240 conserved; partial Excel renderer verification passed.
+- [ ] Confirm updated CI and complete one-command Excel acceptance in target environment. Within-game partial markets, native live retrieval, model-specific calibration/GS and adjusted Kelly remain separate gates.
+- SQLite integration remains deferred.
+
+### NHL market-level independence
+
+- [x] Prior partial-slate CI run 47 passed.
+- [x] Audit Day-0 market dependencies; support independently complete ML/OU pairs and PL with required ML pair.
+- [x] Fault-test 39 archived scenarios: 130 recovered model records with exact frozen probability, EV, Kelly, tier, baseline and historical P&L parity.
+- [x] Integrated wrapper CSV acceptance: 198 native + 2 recovered + 40 blocked = 240 conserved; 35 positive research records.
+- [ ] Confirm updated CI, validate V15 and Week 8 partial-market dependencies, native live quote capture and Excel end-to-end acceptance.
+- SQLite integration remains deferred.
+
+### NHL standalone Excel delivery isolation
+
+- [x] CI runs 54 and 57 passed for challenger partial-market and public-feed intake changes.
+- [x] Separate scoring receipt, pinned delivery manifest, bounded renderer retry and atomic publication; initial CI run 61 passed.
+- [x] Verify 23 actual archived delivery inputs and all 240 derived rows; forced timeout preserved scoring acceptance.
+- [x] Correct recovered-row audit count and cross-check normalized board digest; add regression.
+- [ ] Verify current CI and real one-command Excel success in target runtime (notebook renderer still failed); live Bovada HTTP verification, automated Grand Salami, original GS/adjusted Kelly remain outstanding.
+- SQLite integration deferred.
+
+### Grand Salami capture automation
+
+- [x] Prior NHL delivery CI run 66 passed.
+- [x] Commit strict raw aggregate capture adapter using selected shared capture attempt, explicit official-time rule, six paired main sides, source checksum and freshness.
+- [x] Add six synthetic regression tests, including actual shared parser placeholder round trip and full-slate gate.
+- [ ] Confirm current CI; obtain real pre-tipoff raw aggregate response and certify actual source rule/schema (not available in current archive); retain pasted fallback.
+- [ ] Recover original aggregate spread/total authority and test parity separately; no model promotion, SQLite integration deferred.
+
+### Original Grand Salami authority recovery
+
+- [x] Capture CI run 73 passed.
+- [x] Recover original V14 ZIP and authority workbook; verify nested and standalone copies identical.
+- [x] Reproduce all five original bucket statistics and October 10 probabilities; exact numerical parity on the documented method, not certified settlement.
+- [x] Recompute V11 margin PMFs from 2,621 rows, reproduce November 4 aggregate-winner checkpoint within 6e-17; compare two archived totals slates with V15.
+- [x] Commit original-method replay and four synthetic tests; explicitly flag impossible half-line pushes.
+- [ ] Confirm current CI, locate original V13 paired training source and independent spread checkpoint, evaluate coherent-lattice totals challenger with chronological holdout and actual paired quote coverage. No promotion or database migration.
+
+### Grand Salami coherent totals lattice research
+
+- [x] Correct V14 central authority documentation gate; golden replay already passed.
+- [x] Develop integer-split and parity-matched distributions separately; test on 728 season-forward slates and compare original V14 plus market-sum Poisson proxy. Zero impossible pushes in both corrected challengers, no proven advantage over proxy.
+- [x] Commit distribution, reproduction driver and three synthetic invariants; archive comparison probabilities against V15 on two saved slates.
+- [ ] Confirm current CI and committed driver acceptance. Recover matched historical V15 pregame prediction evidence and direct GS paired price history; review calibration before any integration/promotion. SQLite remains deferred.
+
+### Grand Salami matched V15 clone research and original V13 source
+
+- [x] CI run 85 passed.
+- [x] Recover exact original October 27 rollout/V13 training source; verify all 2621 game IDs, bin PMF and November 4 checkpoint.
+- [x] Recover historical V15 clone and reconcile 536 full slates/3911 games; 49 fully observed-input slates, no advantage over market-sum Poisson established.
+- [x] Commit pinned matched-evaluation driver and evidence; no model change.
+- [ ] Execute committed driver and current CI, recover exact historical V15 and original spread checkpoints; investigate strictly chronological recency weighting and genuine direct aggregate quote evidence. SQLite deferred.
+
+### Betsheet implementation focus reset
+
+- [x] CI run 88 passed; recover real archived Excel retry (18 worksheets; 240 rows; 37 positive; 34 blocked; 35 fields).
+- [x] Independently verify all 10,010 primary-view cells; commit schema and cell parity gate and regression tests.
+- [ ] Confirm integrated gate CI/real delivery; full one-command score + workbook acceptance; certify native timestamped Bovada and Grand Salami live feed; recover existing validated adjusted Kelly only; cross-assistant parity and final review.
+- Model research (including recency/seasonal calibration/new challengers) and SQLite/account migration are separate workstreams and not blockers for the existing frozen compatibility output.
+
+### NHL archived one-command acceptance
+
+- [x] CI run 93 passed; verify eight exact Git source blobs and integrated output gate.
+- [x] Full archived one-command run returned 0 in 33.79s, 240 rows/43 positives, 18 sheets, 10,220 cells; exact reference CSV.
+- [x] Partial 240-row CSV exact; independent Excel retry returned 0 in 19.78s, 10,010 cells. Outer execution timeout interrupted initial render; durable attempt-start evidence added.
+- [ ] Current CI, uninterrupted partial execution on target runtime, actual timestamped Bovada and aggregate capture acceptance; existing validated Adjusted Kelly recovery; cross-assistant parity and merge review. Model research and SQLite remain separate.
+
+
+### Approved cross-sport interactive betsheet delivery (2026-11-29)
+
+- [x] Document user-approved shared interactive presentation requirements in `docs/betsheets/shared-contract.md`.
+- [ ] Implement and test filters, confirmed-new logic, sorting, null display and distinct-contract counts across sport views; preserve full exports and evidence labels.
+- [ ] Verify independent Grand Salami paired market intake with absent unrelated spread, and integrated November 29 NHL replay/export parity. Native output is a reference, not integrated certification.
+
+### NHL display runner integration (Plan B)
+
+- [x] CI run 123 and actual November 29 reference display/workbook parity recorded.
+- [x] Add manifest-verified display sidecar publication to NHL daily runner; add regression tests for immutable output, counts and checksum failure.
+- [ ] Verify integration CI and complete/partial archived one-command display delivery; then certify live baseline and Bovada retrieval. Statistical research remains separate.
+
+### NHL Plan B native replay and omitted spread intake
+
+- [x] CI run 137 passed both integration regression jobs.
+- [x] Fresh frozen November 29 native replay (427 historical games, 40 scored records, 8 positives, 12 PuckCast comparisons); all reference native fields match within numeric tolerance.
+- [x] Patch strict and partial intake to accept omitted Grand Salami spread with complete ML/totals; add four regression tests.
+- [ ] Confirm new CI; execute one-command wrapper including display JSON and Excel against replay reference; continue automated feed acceptance.
+
+### NHL Plan B strict one-command acceptance
+
+- [x] CI run 143 passed; eight exact executable Git blobs verified.
+- [x] November 29 strict one-command replay returned 0 in 23.04s; 40 scored rows, 8 positives, 4 GS contracts, display JSON, 18-sheet Excel with 1,925 primary-view cells verified. Reference parity except expected provenance labels. Input DB hashes unchanged.
+- [ ] Certify partial-run display delivery, automated PuckCast/Bovada/GS capture, independent schedule provenance, persistent data integration and cross-assistant acceptance. No calibration in Plan B.
+
+### ChatGPT manual sportsbook intake scope (2026-11-29)
+
+User decision: sportsbook lines are always pasted by the user when operating through ChatGPT, including NHL Grand Salami. Automated Bovada and Grand Salami retrieval are excluded from ChatGPT acceptance requirements and deferred to the standalone scoring application. Earlier live sportsbook capture milestones are superseded for this interface only; retain existing capture code and manual intake validation. Automated official schedules, completed results and external forecast baselines remain in scope. Continue partial-slate delivery acceptance, baseline ingestion, modeldata integration and reproducibility; no statistical calibration or model promotion.
+
+### Plan B official schedule evidence integration
+
+- [x] Add official NHL date-score capture and strict pregame normalization, preserved official IDs and raw digest; offline regression fixtures including UTC rollover and tampering.
+- [x] Integrate exact raw/normalized evidence verification before daily scoring, pin raw schedule in delivery manifests, retain compatibility game IDs.
+- [ ] Verify current CI and genuine official raw response acceptance; support later-day partial slates safely, then implement completed-results ingestion. Container direct NHL API attempt failed DNS; no live certification. Manual schedule fallback remains explicitly caller-attested.
+
+### Plan B historical results orchestration
+
+- [x] Official schedule CI 165 passed.
+- [x] Reuse frozen V11 sync_state.py through a staged, read-only-source SQLite backup, explicit date range, exclusive cutoff and per-day evidence; reject pending dates and failed imports before publication. Add five orchestration tests.
+- [ ] Confirm CI and actual archive integration; verify live official response coverage, daily-run integration and persistent modeldata handoff. No automated sportsbook retrieval or calibration.
+
+
+Verification follow-up: full `python -m unittest discover -s tests -v` completed 174 tests in 92.784 seconds, OK (skipped=1). NHL targeted suite: 71 passed. `python -m gambling audit` reported integrity ok and zero foreign-key errors; `python -m gambling replay --date 2026-11-11` completed. Publication fix synchronized to PR #23 at d7c3839a39e8c7afee334ba5c30ef3be980287b6. New remote CI remains unverified; no merge or live API certification claimed.
+
+
+### Official API certification runner (2026-12-01)
+
+CI run 197 passed the Windows-publication fix on the GitHub Linux runner. Added a separate official-schedule certification workflow for PRs changing its workflow file and manual dispatch. It fetches tomorrow's Central-date official schedule, saves raw bytes, retrieval time, URL, hash and a terminal receipt even on normalization failure; successful capture must pass the existing strict normalizer and raw-evidence verifier. Artifacts are retained for 30 days. No sportsbook retrieval, private state, model change or claim of completed-results coverage. Actual network acceptance remains pending execution.
+
+
+Certification execution: standard CI run 198 passed. Official capture run 2 (46694816995) reached api-web.nhle.com from GitHub Actions but received HTTP 403 Forbidden for /v1/score/2026-12-02. Terminal BLOCKED receipt retained in artifact nhl-official-schedule-evidence (ID 15513181768; artifact digest sha256:926154dfbdfee6286422f11564400a77b95ac78e1ac11dc7e55c80fa2c4eae12). No successful raw game response or schedule certification. Local DNS and remote HTTP rejection are separate observed failures. No authentication or access-control workaround attempted. Existing manual schedule fallback remains caller-attested.
+
+
+Official API certification resolved (2026-12-01): browser-compatible request headers (User-Agent, Accept application/json, NHL referer) allow GitHub Actions to fetch the official NHL score endpoint. Certification run 6 (workflow 46752448614) successfully fetched and normalized the next Central-date slate, verified raw response against normalized schedule, and uploaded raw JSON, normalized schedule and receipt as artifact 15543491006 (3578 bytes; digest sha256:fa5e65bcefe649f332bb7346e05b10f763106706d8780114ce835aec819e3e22; retained through 2026-12-31). Standard CI run 205 also passed. The endpoint is now certified for schedule capture under this request contract; completed-results coverage and integration into daily scoring remain separate gates. No sportsbook, model, account, or authorization changes.
+
+
+PuckCast automated capture adapter (2026-12-01): `gambling.betsheets.nhl.puckcast` calls the documented PuckAPI `POST https://mcp.puckapi.com/v1/get_predictions` endpoint using `PUCKAPI_KEY` supplied at runtime. It retains raw response, normalized predictions and a redacted provenance receipt (endpoint, response URL, HTTP status, request/capture times, raw SHA-256, generated time, model version and row count). Validation rejects missing metadata, future or timezone-less timestamps, duplicates, invalid probabilities/grades and count mismatches. It does not alter frozen V11 scoring or automatically promote PuckCast values. Four synthetic tests pass; live capture requires a user-provided API key and remains unexecuted.
+
+
+### PuckCast live capture diagnostic — 2026-12-02
+
+The repository secret is available to GitHub Actions: the credential-check step passed in runs 4–6. The documented REST request reached PuckAPI, but the returned JSON did not contain the required `games` array, so validation correctly blocked publication. The adapter now preserves the raw response and writes a redacted `BLOCKED_VALIDATION` receipt even on schema failure. Run 6 artifact `nhl-puckcast-certification-46795149617` was uploaded (digest `sha256:bcadaaa54000a873c4053d5c1f06298090ba224eb0f3c4a5370d1ab340ea46d1`). Live forecast certification remains blocked pending interpretation/resolution of the provider response; no forecast values were ingested or promoted.
+
+
+### PuckCast live capture certified (2026-12-02)
+
+GitHub Actions run 9 (46796168397) successfully captured the live forecast after the adapter accepted the provider's `data` envelope. HTTP 200 response, model version `v2.0`, generated timestamp `2026-12-01T19:17:25.631683Z`, and 9 normalized games were recorded. Raw response SHA-256: `25cff07228b5de44b6f5bcfdf6b0ec3db7cebef09e71778314cdfc622315a6e8`. The redacted receipt and raw/normalized evidence were uploaded. Run 10 (46796183620) independently passed the same capture and adapter test suite. Standard Verify run 224 and official API certification run 21 also passed. PuckCast forecast ingestion is now certified at the capture/provenance boundary; downstream modeldata integration remains a separate approved task. No frozen model, tier, wager authorization, or account data changed.
+
+
+### Plan B operational release boundary (2026-12-03)
+
+The user approved treating Plan B as the operational NHL betsheet release. PuckCast capture/provenance and official NHL schedule capture are certified; the verification workflow now runs on pushes to `feature/nhl-pasted-betsheet` so partial-slate scoring, delivery, and frozen-regression tests are re-executed on the operational branch. Authoritative modeldata migration, automated completed-results ingestion, and cross-assistant replay are explicitly deferred follow-up work and do not block the manual daily betsheet. No model, tier, authorization, or account-boundary changes are permitted in this release.

@@ -1,0 +1,66 @@
+"""Public-safe synthetic tests for the shared-feed intake boundary."""
+import datetime as dt
+import unittest
+from copy import deepcopy
+
+from gambling.betsheets.nhl import capture_intake as c, pasted_board as p, partial_board as partial
+
+DATE='2026-11-28'
+ASOF=dt.datetime.fromisoformat('2026-11-28T20:30:00+00:00')
+SCHEDULE={'date_ct':DATE,'full_slate_attested':True,'source':'synthetic fixture',
+          'games':[{'away':'MTL','home':'VGK','start_utc':'2026-11-28T21:00:00Z','state':'PRE'},
+                   {'away':'BOS','home':'NYR','start_utc':'2026-11-28T22:00:00Z','state':'PRE'}]}
+
+def event(a='Montreal Canadiens',h='Vegas Golden Knights',eid='one',start='2026-11-28T21:08:00Z'):
+    return {'sport':'NHL','event_id':eid,'physical_game':True,'away':a,'home':h,'start_utc':start,
+            'live':False,'event_status':'O','warnings':[],'last_modified_utc':'2026-11-28T20:28:00Z',
+            'provenance':{'snapshot_as_of_utc':'2026-11-28T20:28:00Z','received_utc':'2026-11-28T20:29:00Z',
+                          'attempt_id':'test:1','url':'https://example.invalid/feed'},
+            'quotes':[{'market':m,'side':s,'line':l,'odds_american':o,'quote_status':'OFFERED_PREGAME','period':'Game'}
+                       for m,s,l,o in [('Moneyline','Away',None,-112),('Moneyline','Home',None,-108),
+                                      ('Spread','Away',-1.5,235),('Spread','Home',1.5,-285),
+                                      ('Total','Over',6.5,-103),('Total','Under',6.5,-117)]]}
+
+def other():return event('Boston Bruins','New York Rangers','two','2026-11-28T22:08:00Z')
+
+class CaptureTests(unittest.TestCase):
+    def prepare(self,events,sch=SCHEDULE,asof=ASOF):
+        return c.prepare(events,sch,DATE,asof)
+
+    def test_exact_mapping_and_provenance(self):
+        raw,r=self.prepare([event(),other(),{'sport':'NHL','physical_game':False,'event_id':'gs'}])
+        b,gs=p.parse(raw,DATE,SCHEDULE)
+        self.assertEqual(len(b),2);self.assertIsNone(gs)
+        self.assertEqual(b[0]['quote_away']['ml_price'],-112)
+        self.assertEqual(b[0]['quote_home']['pl_price'],-285)
+        self.assertEqual(b[0]['quote_away']['total_line'],6.5)
+        self.assertEqual(b[0]['start_utc'],'2026-11-28T21:00:00Z')
+        self.assertEqual(r['accepted'][0]['snapshot_as_of_utc'],'2026-11-28T20:28:00Z')
+        self.assertEqual(r['special_event_ids'],['gs'])
+        self.assertFalse(r['live_certified'])
+
+    def test_suspended_price_preserves_slot_without_fabrication(self):
+        e=event();e['quotes'][0]['quote_status']='SUSPENDED'
+        raw,r=self.prepare([e,other()])
+        b,gs,blocked,_=partial.parse(raw,DATE,SCHEDULE)
+        self.assertEqual(len(b),1);self.assertEqual(len(blocked),18)
+        self.assertTrue(all(x['american_odds'] is None for x in blocked if x['market']=='ML' and x['selection']=='MTL'))
+        self.assertEqual(r['accepted'][0]['quotes'][0]['odds_american'],-112)
+        self.assertIsNone(gs)
+
+    def test_stale_or_ambiguous_event_excluded(self):
+        for mutate in (lambda e:e['provenance'].update(snapshot_as_of_utc='2026-11-28T20:00:00Z'),
+                       lambda e:e.update(warnings=['duplicate market']),
+                       lambda e:e['quotes'][0].update(period='1st Period')):
+            e=event();mutate(e)
+            raw,r=self.prepare([e,other()])
+            self.assertEqual(len(r['rejected']),1)
+            self.assertEqual(len(partial.parse(raw,DATE,SCHEDULE)[0]),1)
+
+    def test_duplicate_or_started_full_slate_refused(self):
+        with self.assertRaisesRegex(ValueError,'duplicate'):self.prepare([event(),event()])
+        with self.assertRaisesRegex(ValueError,'first tipoff'):self.prepare([event(),other()],asof=dt.datetime.fromisoformat('2026-11-28T21:00:00+00:00'))
+        stale=event();stale['provenance']['snapshot_as_of_utc']='2026-11-28T20:00:00Z'
+        with self.assertRaisesRegex(ValueError,'no fresh'):self.prepare([stale])
+
+if __name__=='__main__':unittest.main()
