@@ -39,6 +39,27 @@ Primary conference or team pages independently confirm the ACC game at Charlotte
 
 This is a one-snapshot inventory, not a season-wide multi-year census or a performance study. The event classifier uses explicit notes and FBS divisions; it does not infer events from week number. The numeric-line source may support a lead for recovering proper quote data, but it cannot be used here to calculate historical probability scores, ROI, or P&L. No source import into shared modeldata or accounts storage was performed.
 
+
+## Connected Drive workbook inventory supplement — 2026-12-03
+
+To check for recoverable championship-game histories outside the local SQLite archives, I reviewed the game tables in user Drive's NCAAFB workbook versions. The sampled historical `NCAAFB_DB_Gamble` files contain seasons 2018, 2020, 2021, 2022 and 2024 in their main game table; the newer `NCAAFB_DB_Excel.xlsx` version adds 2025. None of these sampled game tables contains 2023 rows. The workbook fields include lines, scores and model features, but do not establish bookmaker quote capture times or a complete feature cutoff for the historical prices.
+
+| Workbook game table | Seasons present | 2023 game rows |
+|---|---|---:|
+| Sampled `NCAAFB_DB_Gamble` versions | 2018, 2020, 2021, 2022, 2024 | 0 |
+| Newer `NCAAFB_DB_Excel.xlsx` version (updated 2026-09-11) | 2018, 2020, 2021, 2022, 2024, 2025 | 0 |
+
+```mermaid
+xychart-beta
+    title "Season coverage in sampled NCAAFB workbook game tables"
+    x-axis ["2018", "2020", "2021", "2022", "2023", "2024", "2025"]
+    y-axis "Game table present" 0 --> 1
+    bar [1, 1, 1, 1, 0, 1, 0]
+    line [1, 1, 1, 1, 0, 1, 1]
+```
+
+The second series corresponds to the newer Excel workbook. These workbook rows are not timestamped quote snapshots, so even games in other seasons cannot be treated as exact pregame price evidence without additional provenance. The Drive review therefore does not unblock the 2023 conference-championship comparison; no rows were imported, and no model scoring or monetary performance calculation was performed.
+
 ## Next evidence needed
 
 Recover timestamped, bookmaker-specific pregame spread/total prices and a complete point-in-time feature snapshot keyed to the exact physical game. Then extend the same classification and exact-ID join across multiple seasons, reconcile event coverage, freeze identical supported contracts for Champion, Challenger and Shadow V3, and validate out of sample before assessing segmentation. Until then, conference-championship performance evaluation remains blocked.
