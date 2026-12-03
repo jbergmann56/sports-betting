@@ -23,6 +23,9 @@ conversation history before declaring evidence missing:
 - Search the **Gambling P&L** chat for account transaction or settlement-export
   attachments. Record the filename, coverage window, transaction count and
   SHA-256, but keep the private account file outside Git.
+- Reuse the latest reconciled settlement export as the standing weekly cash
+  authority until a newer export supersedes its coverage window; do not require
+  a duplicate upload for every weekly betsheet.
 - Search the sport's betsheet chats for pregame Bovada line pastes, receipt
   attachments, source URLs, retrieval timestamps, bookmaker event IDs and
   market-side quote IDs. A user-pasted line is useful manual-odds evidence but
