@@ -28,7 +28,7 @@ A plausible cause is pooling residuals from summed game-total benchmarks with mi
 Run:
 
 ```bash
-python docs/research/reproduction/nhl-gs-2026-12-03/compare_integer_lattice.py --input /path/to/NHL_GRAND_SALAMI_DAILY_HISTORY_V1.csv
+python docs/research/reproduction/nhl-gs-2026-12-03/compare_integer_lattice.py --input /path/to/NHL_GRAND_SALAMI_DAILY_HISTORY_V1.csv --bucket-stats /path/to/NHL_GRAND_SALAMI_BUCKET_STATS_V1.csv
 python -m unittest discover -s tests -p 'test_nhl_gs_lattice_research.py' -v
 ```
 
