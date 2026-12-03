@@ -36,9 +36,19 @@ xychart-beta
     line [66, 66, 66]
 ```
 
-For spread, only 2 of 66 games met both current feature gates. In this cohort, the higher-slope side was an underdog in 34 games, but only 5 games had `|Z| >= 1.243`; just 2 satisfied both conditions. The cohort's maximum `|Z|` was 1.4296, so both model estimates fell in the moderate group and no strong-group case was observed. The remaining 64 games did not receive probabilities.
+For spread, only 2 of 66 games met both current feature gates. In this cohort, the higher-slope side was an underdog in 34 games, but only 5 games had `|Z| >= 1.243`; just 2 satisfied both conditions. The cohort's maximum `|Z|` was 1.4296, so both model estimates fell in the moderate group and no strong-group case was observed. The 64 excluded games divide evenly: 32 higher-slope underdogs below the `|Z|` cutoff and 32 games where the higher-slope team was favorite or pick'em. The remaining 64 games did not receive saved probabilities.
 
 For those two scored spread selections, Champion probabilities were both 0.498788; both had negative EV at the quoted prices and were Pass. Challenger probabilities were 0.540457 and 0.546419; both had positive EV under the replay's research tier logic and were marked B provisional. Their final outcomes were one loss and one win, as recorded in the [paired Week 12 check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md). This illustrates that an estimate can be retained when eligibility is denied. It does not establish broad calibration: n=2, same feature-gated segment, no Shadow V3.
+
+A read-only Challenger 1 extension probe applied the frozen quadrature equation to all 66 Week 12 absolute-Z values. It reproduced the two saved probabilities to within 1.2e-16 and would emit a number for each of the 64 other games. Those 64 *candidate extrapolations* range from 0.3784 to 0.5502 (median 0.4249); the equation does not establish that those are supported probabilities. The archived `finals_67.json` covers Nov. 10–15 (SHA-256 `985e6d7bd7436b3e927b391c0f8d80fb57ec27136fd2882261f5f79eee435e0d`) and has zero matching game IDs for these 66 Nov. 17–22 quotes. The active scoring-history database (SHA-256 `81e559819e43f5f58eda94fd5643e5321375616ccfdb1fca1b4dbc672b4663be`) contains zero NCAAFB rows in `official_game_results`. Only the two official results in the paired check are verified for the cohort, so no full-population Brier/log-loss can be calculated and no outcome was imputed.
+
+```mermaid
+xychart-beta
+    title "Challenger 1 equation values outside support (not validated forecasts)"
+    x-axis ["<0.40", "0.40–0.45", "0.45–0.50", "0.50–0.55", ">=0.55"]
+    y-axis "Candidate values" 0 --> 35
+    bar [16, 31, 12, 6, 1]
+```
 
 The archived `score_both.py` computes spread probabilities only inside the eligibility condition (`selected higher-slope side is an underdog` and `abs(Z) >= 1.243`). It then calculates price EV and applies the tier rule. The feature gate therefore controls whether an estimate exists at all; only the later price check acts as a distinct wagering-eligibility layer. Moneyline and totals similarly emit probabilities only for their narrow strategy conditions. The current pipeline does not yet represent the probability for every supported game/side independently of whether any strategy would bet it.
 
@@ -49,7 +59,7 @@ The Champion V2 authority is expressly selective: regular-season FBS-v-FBS, Week
 | Priority | Finding from this audit | Status |
 |---:|---|---|
 | 1. Separate probability estimation from betting eligibility | Probability fields are missing outside signal gates. Define the model estimate stage and the eligibility stage as separate outputs; keep unsupported probabilities explicitly `UNSCORED/UNSUPPORTED`. | Partial |
-| 2. Challenger 1 across the full spread population | The available continuous posterior outputs only for 2/66 current games; 64 are outside the saved signal gate. Full-population performance cannot be inferred by applying its equation outside its selected training population. | Partial |
+| 2. Challenger 1 across the full spread population | A read-only arithmetic probe emits candidate numbers for 66/66 from the frozen equation; 64 are outside the saved signal gate and are unsupported extrapolations. Only 2 outcomes are verified, so full-population calibration cannot be measured. | Partial |
 | 3. Challenger 2 across the full spread population | Champion V2 partial-pooling probabilities are group constants for the same selective population. Extending them requires an explicitly defined model and holdout evidence; “Challenger 2” artifact mapping also needs recovery. | Partial |
 | 4. Shadow V3 as a comprehensive spread model | No Shadow V3 probability or release artifact appears in the Week 12 prediction cohort. A same-game comparison cannot be run until its frozen release/source is recovered. | Partial |
 | 5. Comprehensive moneyline probabilities | Existing output supplies 7/66 probabilities under a long-underdog strategy. The two model roles share the same ML component; this is not a separate general-purpose ML challenger. | Partial |
@@ -70,7 +80,7 @@ flowchart LR
 
 For each game and market side, the probability stage should record model/release ID, input cutoff, exact quote line, `P(win)`, `P(push)`, `P(loss)` where support exists, probability provenance, and an explicit supported/unscored reason. The eligibility stage should independently record the strategy rule, price gate, EV result, tier/action, and authorization. For integer spreads/totals, push probability must be modeled or left explicitly unavailable; do not turn conditional decisive probability into unconditional probability by assumption.
 
-Do not widen the old selective model by merely removing its gate. First recover the Challenger 1/2 definitions and Shadow V3 artifact, then define full-population estimands, train/validation boundaries, and an identical game-and-price cohort. Include unsupported records and use chronological out-of-sample scoring with paired uncertainty. The limited Week 12 cohort is only a coverage audit; no full-population metric is claimed.
+Do not widen the old selective model by merely removing its gate. The Challenger 1 formula was applied to all 66 feature rows only as a numeric extrapolation probe; its 64 added values were not treated as forecasts and could not be validated because the matching result records are missing. First recover the Challenger 1/2 definitions and Shadow V3 artifact, then define full-population estimands, train/validation boundaries, and an identical game-and-price cohort. Include unsupported records and use chronological out-of-sample scoring with paired uncertainty. The limited Week 12 cohort is only a coverage audit; no full-population metric is claimed.
 
 ## Operational boundary
 

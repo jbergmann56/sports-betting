@@ -106,7 +106,7 @@ The user-added research workstream prioritizes broad probability estimates separ
 | Priority | Research task | Status |
 |---:|---|---|
 | 1 | Separate probability estimation from betting eligibility | Partial — audit complete; scoring contract and implementation remain open |
-| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — current continuous posterior is only scored on 2/66 feature-gated games; extension is unsupported without validation |
+| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — only 2/66 saved estimates; a frozen-equation extension gives 64 unvalidated candidate values, with matching outcomes missing |
 | 3 | Evaluate extending Challenger 2 across the full spread population | Partial — current partial-pooling Champion is selective; numbered Challenger 2 artifact mapping needs recovery |
 | 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — no Shadow V3 artifact or prediction appears in the audited Week 12 cohort |
 | 5 | Recover or develop comprehensive moneyline probability models | Partial — current shared underdog rule estimates 7/66; no distinct ML challenger |

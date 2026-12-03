@@ -140,4 +140,4 @@ This research workstream is non-blocking for the daily betsheet. No model, regis
 - [ ] Recover or develop broad ML and totals probability models; retain current selective strategies as eligibility policies.
 - [ ] Compare all available model families on identical events, exact quotes and settlement conventions with uncertainty.
 
-The Week 12 audit found 2/66 spread, 7/66 moneyline and 2/66 total game rows with probabilities. These estimates were emitted only when strategy gates were met. The audit changes no model, production score, release, betsheet or eligibility authority. The historical archive remains immutable; no model accuracy is inferred for unsupported rows.
+The Week 12 audit found 2/66 spread, 7/66 moneyline and 2/66 total game rows with saved probabilities. A frozen Challenger equation yields 64 extra numbers when mechanically applied outside its scorer gate, but corresponding game results are absent and none are counted as forecasts. The audit changes no model, production score, release, betsheet or eligibility authority. The historical archive remains immutable; no model accuracy is inferred for unsupported rows.
