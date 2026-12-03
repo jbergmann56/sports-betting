@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main, sport/nhl]
   push:
-    branches: [main]
+    branches: [main, feature/nhl-pasted-betsheet]
 
 jobs:
   contracts-and-offline-tests:
