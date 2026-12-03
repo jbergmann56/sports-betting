@@ -120,7 +120,7 @@ Historical provenance, immutable original score/authorization and unknown accoun
 ## NCAAFB Plan B — standalone statistical research (2026-11-29)
 
 - [x] Record the user-supplied [B1–B7 research plan](docs/research/ncaafb/PLAN_B.md) and preserve its Pending/Partial baseline statuses.
-- [ ] B1 priority 1: inventory conference championship games, neutral-site labels, historical quotes and as-of features; freeze the supported evaluation cohort.
+- [x] B1 priority 1: inventory conference championship candidates and neutral-site labels in the supplied 2023 snapshot; [documented audit](docs/research/ncaafb/CHAMPIONSHIP_COVERAGE_20261129.md). Historical quote and as-of feature coverage is missing, so evaluation cohort remains blocked.
 - [ ] Evaluate whether championship, bowl and CFP populations need separate models, adjustments or shared parameters.
 - [ ] Complete B2–B6 comparisons and calibration/portfolio studies, with evidence and uncertainty recorded per experiment.
 - [ ] B7: independent validation, frozen-Champion comparison, prospective evaluation, documented promotion criteria and explicit approval before operational authority changes.

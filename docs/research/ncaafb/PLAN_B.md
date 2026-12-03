@@ -18,7 +18,7 @@ Determine whether these game populations require independent models, adjustments
 
 | Priority | Research task | Status |
 |---:|---|---|
-| 1 | Conference championship model evaluation | Pending |
+| 1 | Conference championship model evaluation | Partial |
 | 2 | Bowl game segmentation | Pending |
 | 3 | College Football Playoff segmentation | Pending |
 | 4 | Neutral-site performance effects | Pending |
@@ -95,6 +95,8 @@ Follow [the research-to-development protocol](../../handoff/RESEARCH_TO_DEVELOPM
 ## First research step: conference championships
 
 Start B1 priority 1 with a reproducible population and source-coverage audit. Identify conference championships separately from ordinary regular-season, bowl and CFP games, and retain neutral-site status as a separate feature. Freeze the game IDs, season coverage, available pregame feature cutoffs and exact historical quote coverage before comparing model results.
+
+The initial 2023 snapshot inventory is recorded in [the B1 coverage audit](CHAMPIONSHIP_COVERAGE_20261129.md). The supplied schedule contains 10 FBS conference championship candidates (6 neutral, 4 nonneutral), each tagged regular season/week 14. Numeric spread and total values are present for all 10 in the supplied line table, but exact bookmaker-side prices and quote timestamps are absent, and complete as-of feature bundles are not verified. Thus the population inventory is partial and the Champion/Challenger/Shadow comparison remains blocked; no model result or performance conclusion is claimed.
 
 The first comparison evaluates the frozen Champion, Challenger and Shadow V3 on the same supported contracts, preserving missing-input and unsupported-population rows. The research question is whether an unchanged shared model, a documented adjustment or a separate model is supported. No choice is assumed in advance.
 

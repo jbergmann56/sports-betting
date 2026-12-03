@@ -25,3 +25,5 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 ## Separate statistical research workstream
 
 [Plan B](../research/ncaafb/PLAN_B.md) contains seasonal/postseason segmentation, spread, moneyline, totals, validation and new portfolio methodology research. Conference championship evaluation is first. These investigations do not block betsheet development or change frozen model authority. Recovery of the original optimizer remains an operational source-recovery task, separate from B6.
+
+The first read-only conference championship coverage inventory is [documented here](../research/ncaafb/CHAMPIONSHIP_COVERAGE_20261129.md). It identifies 10 candidates in a supplied 2023 snapshot but no quote- and feature-complete games eligible for model comparison. No production or frozen model behavior changed.
