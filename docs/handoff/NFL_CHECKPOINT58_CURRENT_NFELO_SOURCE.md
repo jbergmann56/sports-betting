@@ -74,3 +74,9 @@ subset has 19 settled wagers and corresponding placement records. This is now
 usable as a separate actual-cash source, but it has no verified model
 prediction IDs; no unsupported wager-to-model links were created.
 
+The NFL, NHL, NCAABB and NBA betsheet chats were searched for pregame quote
+evidence. They contain manually pasted Bovada lines, but no attached receipt
+with authenticated retrieval time, bookmaker event ID and market-side quote ID.
+Those pastes remain manual odds evidence only; the quote-receipt gate stays
+blocked.
+
