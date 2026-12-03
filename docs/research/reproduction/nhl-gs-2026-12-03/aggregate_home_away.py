@@ -8,6 +8,8 @@ import csv
 import math
 import json
 import hashlib
+import datetime
+import random
 from pathlib import Path
 from collections import defaultdict
 
@@ -26,11 +28,11 @@ def lattice_margin(mu, sd):
 
 
 def load(games, daily):
-    valid = set()
+    valid = {}
     with open(daily, encoding="utf-8-sig", newline="") as stream:
         for r in csv.DictReader(stream):
             if r["phase"] == "regular":
-                valid.add((int(r["season_end"]), r["date"]))
+                valid[(int(r["season_end"]), r["date"])] = (int(r["games"]), float(r["actual_goals"]), float(r["sum_individual_totals"]), float(r["mean_market_weight"]))
     rows = []
     ledger = defaultdict(list)
     with open(games, encoding="utf-8-sig", newline="") as stream:
@@ -42,11 +44,20 @@ def load(games, daily):
                 raise ValueError("Unexpected postseason game")
             row = dict(year=key[0], date=key[1],
                        margin=int(r["home_goals"])-int(r["away_goals"]),
-                       srs=float(r["model_srs_home_minus_away"]))
+                       srs=float(r["model_srs_home_minus_away"]),
+                       total=int(r["home_goals"])+int(r["away_goals"]),
+                       line=float(r["day0_total_line"]),
+                       weight=float(r["day0_market_weight"]))
             rows.append(row)
             ledger[key].append(row)
-    if set(ledger) != valid:
+    if set(ledger) != set(valid):
         raise ValueError("Missing slate dates")
+    for key, slate in ledger.items():
+        count, goals, line, weight = valid[key]
+        if (len(slate) != count or sum(r["total"] for r in slate) != goals or
+            abs(sum(r["line"] for r in slate)-line) > 1e-8 or
+            abs(sum(r["weight"] for r in slate)/count-weight) > 1e-8):
+            raise ValueError(f"Slate reconciliation mismatch: {key}")
     return rows, ledger
 
 
@@ -105,6 +116,41 @@ def score(games, ledger):
     return results
 
 
+
+def week_block_bootstrap(games, ledger, iterations=2500, seed=20261203):
+    """Paired weekly-block bootstrap of pooled minus SRS three-way Brier."""
+    blocks = defaultdict(list)
+    for year in YEARS:
+        train = [r for r in games if r["year"] < year]
+        pooled = fit(train, False)
+        structural = fit(train, True)
+        for (yr, date), slate in ledger.items():
+            if yr != year:
+                continue
+            margin = sum(r["margin"] for r in slate)
+            y = 0 if margin < 0 else 1 if margin == 0 else 2
+            a, b = probs(pooled, slate), probs(structural, slate)
+            diff = sum((p-(i==y))**2 for i,p in enumerate(a)) - sum((p-(i==y))**2 for i,p in enumerate(b))
+            iso = datetime.date.fromisoformat(date).isocalendar()
+            blocks[(year,iso.year,iso.week)].append(diff)
+    seasons = defaultdict(list)
+    for (year,_,_), diffs in blocks.items():
+        seasons[year].append(diffs)
+    rng = random.Random(seed)
+    samples = []
+    for _ in range(iterations):
+        selected = []
+        for groups in seasons.values():
+            for _ in groups:
+                selected.extend(rng.choice(groups))
+        samples.append(sum(selected)/len(selected))
+    samples.sort()
+    return dict(mean=round(sum(sum(b) for b in blocks.values())/sum(map(len,blocks.values())),6),
+                lower_95=round(samples[int(0.025*iterations)],6),
+                upper_95=round(samples[int(0.975*iterations)],6),
+                bootstrap_fraction_positive=round(sum(s>0 for s in samples)/iterations,6),
+                calendar_week_blocks=len(blocks),draws=iterations,seed=seed)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--games",type=Path,required=True)
@@ -115,7 +161,8 @@ def main():
         "games_sha256":hashlib.sha256(args.games.read_bytes()).hexdigest(),
         "slates":len(ledger), "games":len(games),
         "note":"Outcome-only GS aggregate home vs away; no actual bookmaker moneyline or spreads",
-        "seasons":score(games,ledger)},indent=2))
+        "seasons":score(games,ledger),
+        "paired_week_block_bootstrap":week_block_bootstrap(games,ledger)},indent=2))
 
 
 if __name__ == "__main__":
