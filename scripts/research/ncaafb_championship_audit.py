@@ -6,7 +6,6 @@ import argparse
 import csv
 import hashlib
 import json
-import math
 import re
 from pathlib import Path
 
@@ -84,8 +83,9 @@ def audit(schedule_path: Path, lines_path: Path, legacy_path: Path | None = None
             reasons.append("SEASON_MISMATCH")
         if not quote_required.issubset(line_fields):
             reasons.append("BOOK_PRICE_AND_QUOTE_TIMES_ABSENT")
-        if not row.get("home_pregame_elo") or not row.get("away_pregame_elo"):
-            reasons.append("FEATURE_TIMING_NOT_ESTABLISHED")
+        # A value in a pregame-named schedule column is not proof that it was
+        # captured before the target quote or was the model's full feature set.
+        reasons.append("FEATURE_TIMING_NOT_ESTABLISHED")
         # Numeric lines are inventory only, never verified book quotes.
         candidates.append({"game_id": game_id, "date": row.get("start_date", ""), "week": row.get("week", ""),
                            "category": category, "away_team": row.get("away_team", ""), "home_team": row.get("home_team", ""),
