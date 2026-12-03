@@ -47,6 +47,29 @@ class TestNHLGSIntegerLatticeResearch(unittest.TestCase):
         with self.assertRaises(ValueError):
             gs.poisson(6.2)
 
+    def test_archive_bucket_parity(self):
+        import csv
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "stats.csv"
+            rows = []
+            for bucket in ("1-3", "4-6"):
+                rows += [
+                    dict(year=2021, date="2021-01-01", games=2, bucket=bucket,
+                         goals=31, line=30, residual=1, weight=1.),
+                    dict(year=2021, date="2021-01-02", games=2, bucket=bucket,
+                         goals=29, line=30, residual=-1, weight=1.)
+                ]
+            fields = ("slate_bucket", "days", "effective_days",
+                      "weighted_mean_residual", "weighted_sd_residual",
+                      "p_over_sumline", "p_under_sumline", "p_push_sumline")
+            with path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                for bucket in ("1-3", "4-6"):
+                    writer.writerow(dict(zip(fields, (bucket, 2, 2., 0., 1., 0.5, 0.5, 0.))))
+            self.assertTrue(gs.audit_v14_bucket_stats(rows, path)["match"])
+
     def test_outcome_classification(self):
         self.assertEqual(gs.outcome(87, 87.5), "under")
         self.assertEqual(gs.outcome(88, 87.5), "over")
