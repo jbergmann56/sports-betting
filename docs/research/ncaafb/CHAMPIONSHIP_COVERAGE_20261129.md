@@ -14,6 +14,8 @@ The supplied legacy archive has 4,572 rows and no 2023 season. Its 2023 reconstr
 
 The 2023 schedule file also contains 39 rows classified as non-CFP bowls and three CFP rows, demonstrating why these populations need explicit event labeling. The candidate list and machine-readable aggregate report are in [`evidence/20261129_B1/`](evidence/20261129_B1/).
 
+The authoritative scoring-history archive was subsequently checked for the exact Dec. 2023 window. It has no NCAAFB event, quote, or official-result rows for those games; see the [archive coverage check](AUTHORITATIVE_ARCHIVE_COVERAGE_20261203.md).
+
 ## Reproduction
 
 Run from the repository root when the four source snapshots are available at the indicated paths:
