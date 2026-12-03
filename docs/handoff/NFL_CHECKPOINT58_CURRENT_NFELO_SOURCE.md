@@ -67,3 +67,10 @@ The latest ingestion report (retrieved 2026-12-01) still records `accepted: 0`;
 the CAR-TB candidate is rejected as `NOT_OBSERVED_PREGAME`. This keeps the
 current benchmark gate blocked and leaves production scoring unchanged.
 
+The Gambling P&L chat also contains a settlement export attachment covering
+2026-11-24 through 2026-12-01: 485 transaction records, SHA-256
+`f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab`. Its NFL
+subset has 19 settled wagers and corresponding placement records. This is now
+usable as a separate actual-cash source, but it has no verified model
+prediction IDs; no unsupported wager-to-model links were created.
+
