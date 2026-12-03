@@ -37,7 +37,7 @@ Determine whether these game populations require independent models, adjustments
 | Spread-dependent performance segmentation | Pending |
 | Model-specific tier optimization | Pending |
 
-The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) exactly reproduces its saved Champion/Challenger snapshot and scores two pregame-stamped qualifying spreads. A separate Nov. 26–30 replay supplies Shadow V3 probabilities for 63 of 67 games, but its pasted quote timestamps are unknown and it is not a verified prospective evaluation. The model comparison remains Partial.
+The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) exactly reproduces its saved Champion/Challenger snapshot and scores two pregame-stamped qualifying spreads. A separate Nov. 26–30 replay supplies Shadow V3 probabilities for 63/67 spreads and permits an exploratory Challenger 1 equation extension; quote timestamps are unknown, and neither analysis is a verified prospective evaluation. The model comparisons remain Partial.
 
 ## B3. Moneyline model research
 
@@ -106,7 +106,7 @@ The user-added research workstream prioritizes broad probability estimates separ
 | Priority | Research task | Status |
 |---:|---|---|
 | 1 | Separate probability estimation from betting eligibility | Partial — Week 12 gate audit and a broad Shadow V3 probability replay support the separation; a common output contract remains open |
-| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — only 2/66 saved estimates in the verified Week 12 archive; the 64 equation extensions remain unsupported, and the separate Shadow replay does not validate Challenger 1 |
+| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — in the 67-game replay, only 1 game meets the frozen higher-slope-underdog/|Z| gate; the 61 decisive out-of-gate formula extensions score worse than a 50% baseline, exploratory only |
 | 3 | Evaluate extending Challenger 2 across the full spread population | Partial — current partial-pooling Champion is selective; numbered Challenger 2 artifact mapping needs recovery |
 | 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — separate replay scores 63/67 games and supports broad probability coverage; underlying freeze inputs are absent from Git and quote timing is unknown, so independent replay/validation remains open |
 | 5 | Recover or develop comprehensive moneyline probability models | Partial — current shared underdog rule estimates 7/66; no distinct ML challenger |
