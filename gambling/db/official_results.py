@@ -88,3 +88,19 @@ def import_capture(capture_dir: Path, database: Path) -> dict:
     finally:
         con.close()
     return {"status": "IMPORTED", "capture_id": capture_id, "games": len(normalized["games"])}
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capture", type=Path, required=True)
+    parser.add_argument("--database", type=Path, required=True)
+    args = parser.parse_args(argv)
+    import sqlite3
+    sqlite3.connect(args.database).close()
+    print(json.dumps(import_capture(args.capture, args.database), sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
