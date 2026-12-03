@@ -98,6 +98,24 @@ Any new model must undergo independent validation, comparison against the frozen
 
 Follow [the research-to-development protocol](../../handoff/RESEARCH_TO_DEVELOPMENT.md). A merged engineering change and a model-authorization decision remain separate acts.
 
+
+## B8. Comprehensive probability models and separate betting eligibility
+
+The user-added research workstream prioritizes broad probability estimates separately from selective bet eligibility. This outranks betsheet-column additions and routine software regression work. Its initial read-only assessment is in the [probability/eligibility audit](PROBABILITY_ELIGIBILITY_AUDIT_20261203.md). The Week 12 cohort had 66 games and 198 market summary rows, but probability estimates appeared for only 2 spreads, 7 moneylines, and 2 totals. Existing model estimates are gated by selective strategy rules, so missing probabilities are unsupported/unscored, not losing bets or 0.5 estimates. No model was modified.
+
+| Priority | Research task | Status |
+|---:|---|---|
+| 1 | Separate probability estimation from betting eligibility | Partial — audit complete; scoring contract and implementation remain open |
+| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — current continuous posterior is only scored on 2/66 feature-gated games; extension is unsupported without validation |
+| 3 | Evaluate extending Challenger 2 across the full spread population | Partial — current partial-pooling Champion is selective; numbered Challenger 2 artifact mapping needs recovery |
+| 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — no Shadow V3 artifact or prediction appears in the audited Week 12 cohort |
+| 5 | Recover or develop comprehensive moneyline probability models | Partial — current shared underdog rule estimates 7/66; no distinct ML challenger |
+| 6 | Recover or develop comprehensive totals probability models | Partial — current shared PFPA Under strategy estimates 2/66; no comprehensive model |
+| 7 | Retain existing selective strategies as distinct eligibility rules | Partial — preserve them as separate policy outputs while general estimates are researched |
+| 8 | Compare all models on identical out-of-sample game populations | Pending — requires recovered model definitions and common all-game predictions |
+
+Probability outputs must be recorded for every supported market side, independently from eligibility; if a model lacks support, record a precise unsupported status. Keep `P(win)`, `P(push)`, and `P(loss)` separate where estimable. Keep model identity, data cutoff, quote line, source provenance, EV/price gate, tier, and authorization distinct. Never expand a selective rule by removing its gate and calling the resulting extrapolation a general probability model.
+
 ## First research step: conference championships
 
 Start B1 priority 1 with a reproducible population and source-coverage audit. Identify conference championships separately from ordinary regular-season, bowl and CFP games, and retain neutral-site status as a separate feature. Freeze the game IDs, season coverage, available pregame feature cutoffs and exact historical quote coverage before comparing model results.

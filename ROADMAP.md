@@ -128,3 +128,16 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] B7: independent validation, frozen-Champion comparison, prospective evaluation, documented promotion criteria and explicit approval before operational authority changes.
 
 This research workstream is non-blocking for the daily betsheet. No model, registry, original tier, forecast, sizing method or actual cash P&L is changed by recording it. Shared modeldata and separate accounts boundaries remain in force.
+
+
+## NCAAFB comprehensive probability and eligibility research (2026-12-03)
+
+- [x] Add the eight-priority model-coverage workstream to [NCAAFB Plan B](docs/research/ncaafb/PLAN_B.md).
+- [x] Audit archived Week 12 probability coverage, strategy gates, frozen model identities and score-source provenance; [documented findings](docs/research/ncaafb/PROBABILITY_ELIGIBILITY_AUDIT_20261203.md).
+- [ ] Define and implement a research-only probability output contract separated from wager eligibility, without altering any frozen release.
+- [ ] Recover authoritative source/artifact mapping for Challenger 1, Challenger 2 and Shadow V3.
+- [ ] Evaluate spread challengers on the same supported and full-population chronological out-of-sample cohorts.
+- [ ] Recover or develop broad ML and totals probability models; retain current selective strategies as eligibility policies.
+- [ ] Compare all available model families on identical events, exact quotes and settlement conventions with uncertainty.
+
+The Week 12 audit found 2/66 spread, 7/66 moneyline and 2/66 total game rows with probabilities. These estimates were emitted only when strategy gates were met. The audit changes no model, production score, release, betsheet or eligibility authority. The historical archive remains immutable; no model accuracy is inferred for unsupported rows.

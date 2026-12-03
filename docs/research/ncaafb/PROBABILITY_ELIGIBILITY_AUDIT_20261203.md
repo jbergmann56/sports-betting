@@ -1,0 +1,77 @@
+# Probability estimation and betting eligibility audit — 2026-12-03
+
+**Decision:** Keep model probabilities and betting eligibility as separate research outputs. The current scoring records provide estimates only inside each strategy's eligibility gate. That leaves most of the scored game population without a probability estimate; those rows are unsupported/unscored, not evaluated probabilities that merely failed a bet rule. A frozen continuous posterior equation exists, but the current scorer also gates it; the research question is whether it is validated over the full spread population, not whether it can return a numerical value there. No model or betting authority was changed.
+
+## Scope and provenance
+
+Read-only audit of the local archived Nov. 17, 2026 Week 12 scoring replay. The matched cohort contains 66 NCAAFB games, 66 game-feature matches, and 198 game-market summary rows (66 spreads, 66 moneylines, 66 totals). Bovada quotes were captured 2026-11-17 13:44:23.846721 UTC; the feature cutoff is completed Week 11 games through Nov. 15. The separate authoritative-history archive records 396 quote-side rows and 792 Champion/Challenger score rows. This is one 2026 FBS regular-season cohort, not a multi-season holdout.
+
+The repo's archived model identity is in `legacy_models/ncaafb/authority.json`; the scored artifact IDs are Champion `NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028` and Challenger `FROZEN-CONTINUOUS-v1-20261023`. The Week 12 replay source names those same models, but it has no Shadow V3 predictions. The repo artifacts inspected do not identify a numbered “Challenger 1” vs. “Challenger 2” mapping; that mapping remains to be recovered before a version-to-version comparison.
+
+| Immutable local input/output | SHA-256 |
+|---|---|
+| Week 12 Bovada quotes, `quoted_lines.csv` | `277dc4d695ee0f7cb176cc732caadb13f65a081c2c970b7e8761e3984073097c` |
+| Week 12 model authority, `authority.json` | `9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb` |
+| Continuous posterior quadrature, `posterior_quadrature.csv` | `2779e0f259236df43ecd446ba139236006997bfa0cc8d0c24cf2c6faf79828c4` |
+| Week 8–12 features, `features_weeks8_12.csv` | `5b8e148037bed2953dd8837cd91b2cf91f8926fd93610e1bfcb090bd5943db04` |
+| Week 12 scorer source, `score_both.py` | `073cb93e2dc39b35a3fc9ad452cf5e26222943a409ce0e9510ab8ca4c5eb1e64` |
+| Replayed 66-game summary, `ALL_62_GAMES_BOTH_MODEL_TIERS.csv` (filename is stale) | `db352f048ff2768fc6f0c3ab49fc1cd29491d737458f3d39140860dad2979ebc` |
+
+Raw scoring inputs remain in the local authoritative archive. The GitHub report preserves their hashes and the reproducible counts; the raw archive was not copied into this report.
+
+## Probability coverage in the 66-game cohort
+
+| Market | Games with probability | Games without probability | Existing probability rule represented in the output |
+|---|---:|---:|---|
+| Spread | 2 / 66 | 64 / 66 | Champion partial-pooling group probability and continuous Challenger probability, only for the higher-slope underdog with `|Z| >= 1.243` |
+| Moneyline | 7 / 66 | 59 / 66 | Same shared existing strategy; long-underdog odds/total gate and favorite-SRS rule, with fixed +0.10 log-odds uplift only when its SRS gate passes |
+| Total | 2 / 66 | 64 / 66 | Same shared PFPA research rule; fixed `54/99` probability for qualifying unders only |
+
+```mermaid
+xychart-beta
+    title "Week 12 games receiving a probability estimate (66 games per market)"
+    x-axis ["Spread", "Moneyline", "Totals"]
+    y-axis "Games" 0 --> 66
+    bar [2, 7, 2]
+    line [66, 66, 66]
+```
+
+For spread, only 2 of 66 games met both current feature gates. In this cohort, the higher-slope side was an underdog in 34 games, but only 5 games had `|Z| >= 1.243`; just 2 satisfied both conditions. The cohort's maximum `|Z|` was 1.4296, so both model estimates fell in the moderate group and no strong-group case was observed. The remaining 64 games did not receive probabilities.
+
+For those two scored spread selections, Champion probabilities were both 0.498788; both had negative EV at the quoted prices and were Pass. Challenger probabilities were 0.540457 and 0.546419; both had positive EV under the replay's research tier logic and were marked B provisional. Their final outcomes were one loss and one win, as recorded in the [paired Week 12 check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md). This illustrates that an estimate can be retained when eligibility is denied. It does not establish broad calibration: n=2, same feature-gated segment, no Shadow V3.
+
+The archived `score_both.py` computes spread probabilities only inside the eligibility condition (`selected higher-slope side is an underdog` and `abs(Z) >= 1.243`). It then calculates price EV and applies the tier rule. The feature gate therefore controls whether an estimate exists at all; only the later price check acts as a distinct wagering-eligibility layer. Moneyline and totals similarly emit probabilities only for their narrow strategy conditions. The current pipeline does not yet represent the probability for every supported game/side independently of whether any strategy would bet it.
+
+The Champion V2 authority is expressly selective: regular-season FBS-v-FBS, Weeks 8+, higher-slope underdog, `|Z| >= 1.243`, with moderate and strong groups. Its listed calibration uses 45 decisive contracts (25 wins, 20 losses): moderate 31 (14–17), probability 0.498788; strong 14 (11–3), probability 0.584404. These rates are not all-game spread probabilities. The current scoring program also emits the frozen continuous Challenger only on the gated slope-signal population. Its quadrature equation can return a number for other Z values, but the original Challenger training coverage is not fully described in the checked-in authority record. Numerical extrapolation is not evidence that the estimate is calibrated or supported there.
+
+## Research findings for the added priorities
+
+| Priority | Finding from this audit | Status |
+|---:|---|---|
+| 1. Separate probability estimation from betting eligibility | Probability fields are missing outside signal gates. Define the model estimate stage and the eligibility stage as separate outputs; keep unsupported probabilities explicitly `UNSCORED/UNSUPPORTED`. | Partial |
+| 2. Challenger 1 across the full spread population | The available continuous posterior outputs only for 2/66 current games; 64 are outside the saved signal gate. Full-population performance cannot be inferred by applying its equation outside its selected training population. | Partial |
+| 3. Challenger 2 across the full spread population | Champion V2 partial-pooling probabilities are group constants for the same selective population. Extending them requires an explicitly defined model and holdout evidence; “Challenger 2” artifact mapping also needs recovery. | Partial |
+| 4. Shadow V3 as a comprehensive spread model | No Shadow V3 probability or release artifact appears in the Week 12 prediction cohort. A same-game comparison cannot be run until its frozen release/source is recovered. | Partial |
+| 5. Comprehensive moneyline probabilities | Existing output supplies 7/66 probabilities under a long-underdog strategy. The two model roles share the same ML component; this is not a separate general-purpose ML challenger. | Partial |
+| 6. Comprehensive totals probabilities | Existing output supplies 2/66 fixed research probabilities (`54/99`) under a PFPA Under gate. No independently scored comprehensive totals model is present. | Partial |
+| 7. Retain selective strategies as eligibility rules | Preserve these rules as named research/eligibility policies, separate from the probability model outputs. Do not erase historic selected or Pass records. | Partial |
+| 8. Identical out-of-sample comparison | Current cohort has only two spread estimates and no Shadow V3, so identical full-population model comparison is not yet possible. | Pending |
+
+## Proposed scoring contract
+
+```mermaid
+flowchart LR
+  A["Frozen features + exact quote"] --> B["Probability estimate"]
+  B --> C["Eligibility policy"]
+  C --> D["EV, tier, action"]
+  B --> E["Unsupported reason"]
+  E --> D
+```
+
+For each game and market side, the probability stage should record model/release ID, input cutoff, exact quote line, `P(win)`, `P(push)`, `P(loss)` where support exists, probability provenance, and an explicit supported/unscored reason. The eligibility stage should independently record the strategy rule, price gate, EV result, tier/action, and authorization. For integer spreads/totals, push probability must be modeled or left explicitly unavailable; do not turn conditional decisive probability into unconditional probability by assumption.
+
+Do not widen the old selective model by merely removing its gate. First recover the Challenger 1/2 definitions and Shadow V3 artifact, then define full-population estimands, train/validation boundaries, and an identical game-and-price cohort. Include unsupported records and use chronological out-of-sample scoring with paired uncertainty. The limited Week 12 cohort is only a coverage audit; no full-population metric is claimed.
+
+## Operational boundary
+
+No model, model probability, tier, bet eligibility, release authority, betsheet, or sizing rule was modified. No regression tests were run because this was a read-only data/source audit and documentation update. The current result is a research assessment only; any scoring implementation or promotion requires a separately scoped, versioned change and explicit authorization.
