@@ -240,6 +240,25 @@ class StoreTests(unittest.TestCase):
             self.s.append_records("ncaabb/master", [self.rec("7", "2026-11-07T18:00:00Z", "")], "t", "x",
                                   run_id="never-registered")
 
+    def test_append_without_available_from_is_time_selectable(self):
+        self._master()
+        version = self.s.append_records("ncaabb/master", [self.rec("7", "2026-11-07T18:00:00Z", "")],
+                                        "t", "new observed record")
+        available, created = self.s.fetchone(
+            "SELECT available_from_utc, created_utc FROM md_dataset_versions WHERE version_id = ?", (version,))
+        self.assertIsNotNone(available)
+        self.assertEqual(self.s.version_as_of("ncaabb/master", created), version)
+
+    def test_master_as_of_waits_for_explicit_availability(self):
+        self._master()
+        self.s.append_records("ncaabb/master", [self.rec("7", "2026-11-07T18:00:00Z", "")],
+                              "t", "future source", available_from_utc="2099-01-01T00:00:00Z")
+        self.assertEqual([r["game_id"] for r in self.s.master_rows("ncaabb/master")], ["1", "2", "7"])
+        self.assertEqual([r["game_id"] for r in self.s.master_rows("ncaabb/master", "2098-12-31T00:00:00Z")],
+                         ["1", "2"])
+        self.assertEqual([r["game_id"] for r in self.s.master_rows("ncaabb/master", "2099-01-01T00:00:00Z")],
+                         ["1", "2", "7"])
+
     def test_append_rejects_schema_drift(self):
         self._master()
         with self.assertRaisesRegex(ModelDataError, "schema change"):
