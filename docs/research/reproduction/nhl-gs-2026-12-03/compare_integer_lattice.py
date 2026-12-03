@@ -161,15 +161,43 @@ def score(rows):
     return result
 
 
+
+def audit_v14_bucket_stats(rows, path):
+    """Recalculate archived V14 regular-season histogram parameters."""
+    with Path(path).open(encoding="utf-8-sig", newline="") as stream:
+        expected = list(csv.DictReader(stream))
+    if not expected or len(expected) != len({r["bucket"] for r in rows}):
+        raise ValueError("Archived V14 bucket coverage differs from daily data")
+    fields = ("effective_days", "weighted_mean_residual", "weighted_sd_residual",
+              "p_over_sumline", "p_under_sumline", "p_push_sumline")
+    errors = []
+    for reference in expected:
+        group = [r for r in rows if r["bucket"] == reference["slate_bucket"]]
+        if len(group) != int(reference["days"]):
+            raise ValueError("Archived V14 bucket day count mismatch")
+        mean, variance, n = fit(group)
+        over = sum(r["weight"] for r in group if r["residual"] > 0)/n
+        under = sum(r["weight"] for r in group if r["residual"] < 0)/n
+        push = sum(r["weight"] for r in group if r["residual"] == 0)/n
+        actual = (n, mean, math.sqrt(variance), over, under, push)
+        errors.extend(abs(x-float(reference[key])) for x, key in zip(actual, fields))
+    max_error=max(errors)
+    return {"buckets":len(expected),"max_abs_error":max_error,
+            "match":max_error < 1e-10}
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--input",required=True,type=Path)
+    ap.add_argument("--bucket-stats",type=Path)
     args=ap.parse_args()
-    print(json.dumps({"study":"NHL_GS_COHERENT_INTEGER_LATTICE_RESEARCH_V1",
-          "input_sha256":hashlib.sha256(args.input.read_bytes()).hexdigest(),
-          "caveat":"Market-sum proxy only, no actual GS quotes/EV/ROI/Kelly",
-          "seasons":score(load(args.input))}, indent=2))
-
+    rows=load(args.input)
+    report={"study":"NHL_GS_COHERENT_INTEGER_LATTICE_RESEARCH_V1",
+            "input_sha256":hashlib.sha256(args.input.read_bytes()).hexdigest(),
+            "caveat":"Market-sum proxy only, no actual GS quotes/EV/ROI/Kelly",
+            "seasons":score(rows)}
+    if args.bucket_stats:
+        report["v14_bucket_stats_audit"]=audit_v14_bucket_stats(rows,args.bucket_stats)
+    print(json.dumps(report, indent=2))
 
 if __name__=="__main__":
     main()
