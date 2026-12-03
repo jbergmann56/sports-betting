@@ -106,13 +106,13 @@ The user-added research workstream prioritizes broad probability estimates separ
 | Priority | Research task | Status |
 |---:|---|---|
 | 1 | Separate probability estimation from betting eligibility | Partial — Week 12 gate audit and a broad Shadow V3 probability replay support the separation; a common output contract remains open |
-| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — in the 67-game replay, only 1 game meets the frozen higher-slope-underdog/|Z| gate; the 61 decisive out-of-gate formula extensions score worse than a 50% baseline, exploratory only |
-| 3 | Evaluate extending Challenger 2 across the full spread population | Partial — current partial-pooling Champion is selective; numbered Challenger 2 artifact mapping needs recovery |
+| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — in the 67-game replay, only 1 game meets the frozen higher-slope-underdog/|Z| gate; 62 games are outside the gate; 61 are decisive and the extension scores worse than a 50% baseline, exploratory only |
+| 3 | Evaluate extending Challenger 2 across the full spread population | Partial — no distinct Challenger 2 release ID is identified in the checked-in authority/scorer; Champion V2 remains the Champion and is not relabeled |
 | 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — separate replay scores 63/67 games and supports broad probability coverage; underlying freeze inputs are absent from Git and quote timing is unknown, so independent replay/validation remains open |
-| 5 | Recover or develop comprehensive moneyline probability models | Partial — current shared underdog rule estimates 7/66; no distinct ML challenger |
-| 6 | Recover or develop comprehensive totals probability models | Partial — current shared PFPA Under strategy estimates 2/66; no comprehensive model |
+| 5 | Recover or develop comprehensive moneyline probability models | Partial — the Week 13 replay has one shared W8+ ML probability across 67 games; no distinct ML challenger or full-population probability model |
+| 6 | Recover or develop comprehensive totals probability models | Partial — the replay has no unconditional P(win/push/loss); one Under row shows the old 54/99 decisive research value without push calibration |
 | 7 | Retain existing selective strategies as distinct eligibility rules | Partial — preserve them as separate policy outputs while general estimates are researched |
-| 8 | Compare all models on identical out-of-sample game populations | Pending — requires recovered model definitions and common all-game predictions |
+| 8 | Compare all models on identical out-of-sample game populations | Pending — the three spread models overlap on only one side/game in the replay; identical multi-game chronological comparison remains unavailable |
 
 Probability outputs must be recorded for every supported market side, independently from eligibility; if a model lacks support, record a precise unsupported status. Keep `P(win)`, `P(push)`, and `P(loss)` separate where estimable. Keep model identity, data cutoff, quote line, source provenance, EV/price gate, tier, and authorization distinct. Never expand a selective rule by removing its gate and calling the resulting extrapolation a general probability model.
 
