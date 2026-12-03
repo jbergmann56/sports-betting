@@ -44,7 +44,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Research task | Status |
 |---|---|
 | Existing Week 8+ model evaluation | Partial |
-| SRS-implied win probability calibration | Pending |
+| SRS-implied win probability calibration | Partial |
 | Favorite versus underdog segmentation | Pending |
 | Odds-range optimization | Pending |
 | Spread and moneyline probability coherence | Pending |
@@ -77,6 +77,8 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Historical ROI and P&L evaluation | Partial |
 
 The [Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) adds two prospectively timestamped spread outcomes, with no actual cash P&L inferred. It is a small incremental sample, not completion of B5.
+
+The [Week 12 moneyline uplift check](WEEK12_ML_UPLIFT_CHECK_20261203.md) scores seven selected underdog probabilities against the no-vig anchor. The uplift is slightly worse on both scores in this one-week selected cohort; the finding is descriptive, and B3/B5 calibration work remains partial.
 
 ## B6. Portfolio and sizing research
 
