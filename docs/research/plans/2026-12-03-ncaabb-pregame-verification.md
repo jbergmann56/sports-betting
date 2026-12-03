@@ -27,7 +27,7 @@ A board is feature-verified only when the schedule, venue, current-season result
 | V6 | Retrieve and timestamp Dec. 3 T-Rank moneyline forecasts | Blocked | Raw capture, capture timestamp, exact event/team join, coverage report; unsupported rows blank |
 | V7 | Replay V4/V5 using refreshed inputs and preserve supplied Bovada prices | Pending | 24-game input inventory, 72 V4 market predictions, V5 side inventory, priced/missing line reconciliation |
 | V8 | Rebuild and audit the workbook and CSV/JSON outputs | Pending | Row-level provenance, verified/unverified status, refund-on-push calculation checks, visual review |
-| V9 | Run focused regression checks and synchronize the reusable update path to `sport/ncaabb` | Blocked on accessible test environment | Passing tests and GitHub commit |
+| V9 | Run focused regression checks and synchronize the reusable update path to `sport/ncaabb` | In progress | Existing NCAABB regression suite passes; add refreshed-input checks and record GitHub commit |
 
 ## Current findings and limits
 
@@ -40,7 +40,7 @@ A board is feature-verified only when the schedule, venue, current-season result
 - The frozen V4 code confirms that weeks below 8 use prior-season ratings. The repository's NCAABB research decision records the historical calendar-week value as inferred from the Nov. 2 season opening; the original source WEEK was unavailable. Therefore the V4 early-season rating choice is supported, but the exact numeric week remains inferred pending source/convention reconciliation.
 - The NCAA official scoreboard page requires JavaScript/anti-bot verification in the available browser fetch, and dated JSON endpoints are not reachable through the current research tool. The built-in NCAAMB schedule tool returned a partial sample, not a complete date feed. Individual official team schedules are accessible and can support row-by-row reconstruction, but a complete, reconciled season-to-date D-I results extract has not yet been assembled.
 - No fresh Dec. 3 T-Rank capture was found; baseline EV stays blank. This is separate from V4/V5 core feature verification and cannot be silently imputed.
-- Focused local pytest was attempted but not run: the WindowsApps Python alias could not start, the repository `.venv` lacks pytest, and this checkout is `main`, which does not contain the target NCAABB tests. A unittest discovery command ran three unrelated tests only; it is not NCAABB test evidence. No scorer code changed in this checkpoint.
+- Focused tests ran from an isolated snapshot of the `sport/ncaabb` branch at `bafe69b`: 25 tests passed and 2 external-fixture tests skipped because `GOLDEN_EXTERNAL_DIR` and the pinned model environment are not present. The first run exposed missing IANA timezone data; rerunning with the installed `tzdata` zoneinfo path passed. This validates the existing adapter/V5 regression suite, not the Dec. 3 refreshed input rows; no scorer code changed in this checkpoint.
 
 ## Execution rule
 
