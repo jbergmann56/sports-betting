@@ -1,5 +1,7 @@
 # Repository architecture — V1 target
 
+NHL completed-output publication uses `gambling/betsheets/nhl/publication.py`: Windows no-replace rename, POSIX hard link, always from staging on the destination filesystem. Existing outputs are never overwritten. This applies to workbook, display JSON and staged NHL state snapshots, with no schema, scoring or account-data changes.
+
 ## Source-of-truth hierarchy
 
 1. Immutable original snapshots: `data/GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip`, archived model artifacts and fixtures.
@@ -45,6 +47,17 @@ Register release and artifact hashes → fix feature cutoff/snapshot → compare
 - `gambling/scoring/pricing.py` — push-aware EV / Full Kelly with basis and null reasons; Adjusted Kelly pass-through only.
 - `gambling/scoring/sheet.py` — assembly (quote side × release), labelled complements, registry authority at quote time, chronological sort, new-vs-previous.
 - `gambling/betsheets/export.py` — all-rows CSV and Excel workbook.
+- `gambling/scoring/sheet.assemble(..., market_releases=)` — optional per-market release list, for sports whose champion/challenger differ by market (NHL). Without it every release is paired with every quote (unchanged behaviour).
 - `gambling/scoring/sheet.Authority.from_connection(con)` — registry authority from an open connection (sport sheet builders, tests on a temporary migrated database).
 
 Dependency direction: adapters → `ScoreRow`; `scoring` reads `ScoreRow` + `QuoteSide` + registry; `betsheets` reads assembled rows. No layer below `scoring` assigns tier, EV or authorization. See `docs/betsheets/shared-contract.md` for column semantics.
+
+
+## External forecast evidence boundary (2026-12-03)
+
+Validated PuckCast captures are persisted as external evidence in append-only `external_forecast_captures` and `external_forecast_rows` tables through a numbered migration. These rows are a provider baseline/provenance ledger, not model releases or production scores. The importer verifies raw and normalized hashes, supports idempotent replay, and cannot write `model_scores`, model-release status, wager records, or the actual-account database.
+
+
+## Completed-result evidence boundary (2026-12-03)
+
+Official NHL completed-score captures are normalized and stored as append-only evidence with raw-response hashes, capture timestamps, and per-game scores. This evidence is separate from frozen model scores and staged historical-state publication; importing a result cannot rewrite prior observations or promote a model.
