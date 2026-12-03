@@ -56,3 +56,8 @@ Dependency direction: adapters → `ScoreRow`; `scoring` reads `ScoreRow` + `Quo
 ## External forecast evidence boundary (2026-12-03)
 
 Validated PuckCast captures are persisted as external evidence in append-only `external_forecast_captures` and `external_forecast_rows` tables through a numbered migration. These rows are a provider baseline/provenance ledger, not model releases or production scores. The importer verifies raw and normalized hashes, supports idempotent replay, and cannot write `model_scores`, model-release status, wager records, or the actual-account database.
+
+
+## Completed-result evidence boundary (2026-12-03)
+
+Official NHL completed-score captures are normalized and stored as append-only evidence with raw-response hashes, capture timestamps, and per-game scores. This evidence is separate from frozen model scores and staged historical-state publication; importing a result cannot rewrite prior observations or promote a model.
