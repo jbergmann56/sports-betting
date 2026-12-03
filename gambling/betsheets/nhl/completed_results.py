@@ -92,8 +92,19 @@ def main(argv=None):
     captured = dt.datetime.now(dt.timezone.utc).isoformat()
     normalized = normalize(raw, date, captured)
     args.output.mkdir(parents=True, exist_ok=False)
-    (args.output / "official_results_raw.json").write_bytes(raw)
-    (args.output / "official_results.json").write_text(json.dumps(normalized, indent=2), encoding="utf-8")
+    raw_path = args.output / "official_results_raw.json"
+    normalized_path = args.output / "official_results.json"
+    raw_path.write_bytes(raw)
+    normalized_path.write_text(json.dumps(normalized, indent=2), encoding="utf-8")
+    receipt = {
+        "status": "CAPTURED", "endpoint": f"https://api-web.nhle.com/v1/score/{date}",
+        "response_url": f"https://api-web.nhle.com/v1/score/{date}",
+        "http_status": 200, "date_ct": date, "captured_utc": captured,
+        "raw_sha256": normalized["raw_sha256"], "games": len(normalized["games"]),
+        "normalized_sha256": hashlib.sha256(normalized_path.read_bytes()).hexdigest(),
+    }
+    (args.output / "official_results_receipt.json").write_text(
+        json.dumps(receipt, indent=2), encoding="utf-8")
     return 0
 
 
