@@ -67,8 +67,8 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 |---|---|
 | Historical backtesting | Partial |
 | Walk-forward validation | Partial |
-| Out-of-sample probability calibration | Pending |
-| Brier score and log-loss evaluation | Pending |
+| Out-of-sample probability calibration | Partial |
+| Brier score and log-loss evaluation | Partial |
 | Calibration slope and intercept | Pending |
 | Sample-size and uncertainty analysis | Pending |
 | Segment stability across seasons | Pending |
@@ -117,3 +117,4 @@ For each completed experiment, record the immutable input version and hashes, po
 Prior research is reusable evidence only after its artifacts and timing are checked. The prior Week 12 replay does not gain verified prospective status merely by being listed in this plan.
 
 Document conclusions under `docs/research/decisions/` and link reproducible evidence in the shared store. Only an independently reviewed, explicitly approved release can change operational probabilities, tiers, eligibility or sizing. Operational source recovery, contract coverage, export fixes and recovery of the original optimizer continue independently of B6 methodology research.
+
