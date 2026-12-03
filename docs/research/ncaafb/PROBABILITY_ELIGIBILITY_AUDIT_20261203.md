@@ -59,7 +59,7 @@ The Champion V2 authority is expressly selective: regular-season FBS-v-FBS, Week
 | Priority | Finding from this audit | Status |
 |---:|---|---|
 | 1. Separate probability estimation from betting eligibility | Probability fields are missing outside signal gates. Define the model estimate stage and the eligibility stage as separate outputs; keep unsupported probabilities explicitly `UNSCORED/UNSUPPORTED`. | Partial |
-| 2. Challenger 1 across the full spread population | A read-only arithmetic probe emits candidate numbers for 66/66 from the frozen equation; 64 are outside the saved signal gate and are unsupported extrapolations. Only 2 outcomes are verified, so full-population calibration cannot be measured. | Partial |
+| 2. Challenger 1 across the full spread population | In the 67-game replay, 1 game meets the frozen higher-slope-underdog/|Z| gate; only that game is a supported estimate. Applying the same equation to 62 out-of-gate games (61 decisive, one push) yields exploratory Brier 0.2804/log loss 0.7550 on decisive outcomes versus a 0.50 baseline's 0.2500/0.6931. Quotes lack source timestamps and the equation is not supported on those segments. | Partial |
 | 3. Challenger 2 across the full spread population | Champion V2 partial-pooling probabilities are group constants for the same selective population. Extending them requires an explicitly defined model and holdout evidence; “Challenger 2” artifact mapping also needs recovery. | Partial |
 | 4. Shadow V3 as a comprehensive spread model | Separate Nov. 26–30 workbook replay has two-sided probabilities for 63/67 games; the recovery branch contains model source and a freeze manifest, but the manifest's frozen inputs/output are missing from Git and the pasted quote timestamps are unknown. Independent replay and prospective validation remain open. | Partial |
 | 5. Comprehensive moneyline probabilities | Existing output supplies 7/66 probabilities under a long-underdog strategy. The two model roles share the same ML component; this is not a separate general-purpose ML challenger. | Partial |
@@ -81,6 +81,29 @@ flowchart LR
 For each game and market side, the probability stage should record model/release ID, input cutoff, exact quote line, `P(win)`, `P(push)`, `P(loss)` where support exists, probability provenance, and an explicit supported/unscored reason. The eligibility stage should independently record the strategy rule, price gate, EV result, tier/action, and authorization. For integer spreads/totals, push probability must be modeled or left explicitly unavailable; do not turn conditional decisive probability into unconditional probability by assumption.
 
 Do not widen the old selective models by merely removing their gates. The Challenger 1 formula was applied to all 66 Week 12 feature rows only as a numeric extrapolation probe; its 64 added values remain unsupported. The Shadow V3 source adapter and a freeze manifest are present on `ncaafb-r6-recovery`, but the manifest's frozen input and prediction CSVs are absent from Git. A separate Drive replay supplies broad Shadow probabilities but has unknown quote timestamps. Recover the missing artifacts, define full-population estimands and train/validation boundaries, and score every model on the same game-and-price cohort with paired uncertainty. The coverage and metrics in this audit are descriptive only.
+
+## Challenger 1 full-population extension diagnostic — Nov. 26–30, 2026
+
+The archived scorer identifies the Continuous V1 challenger as `FROZEN-CONTINUOUS-v1-20261023`. It computes `Σ wᵢ × logistic(aᵢ + bᵢ × (|Z| − 1.243))`, interpreted as the higher-slope side's cover probability conditional on a decisive settlement. The scorer emits it only when the higher-slope side is an underdog and `|Z| >= 1.243`; it does not estimate push probability. The ordinal mapping from the Plan's “Challenger 1” label to this explicit release ID is still not recorded in `authority.json`, so this mapping is provisional. See [the scorer](https://github.com/jbergmann56/sports-betting/blob/main/legacy_models/ncaafb/score_both.py) and [model authority](https://github.com/jbergmann56/sports-betting/blob/main/legacy_models/ncaafb/authority.json).
+
+From the same Nov. 26–30 replay and its Nov. 25 reconstructed `Z` features, 63 of 67 games have a complete feature/quote/result join. Only one game satisfies the archived scoring gate: LSU–Arkansas, with Arkansas +14.5 and `|Z| = 1.768`. The other 25 games have a higher-slope underdog below the threshold; 37 have the higher-slope side favored or at pick'em; four lack the feature. The workbook's saved Continuous V1 probabilities likewise appear only on LSU–Arkansas.
+
+| Population | Games | Use in this diagnostic |
+|---|---:|---|
+| Frozen gate satisfied | 1 | Supported equation output; one loss, too small to assess |
+| Higher-slope underdog, `|Z| < 1.243` | 25 | Outside support due to feature threshold |
+| Higher-slope favorite/pick'em | 37 | Outside the model's trained/operational segment |
+| Missing reconstructed slope feature | 4 | No probability can be computed |
+
+```mermaid
+xychart-beta
+    title "Continuous V1 coverage versus out-of-gate replay population"
+    x-axis ["Gate met", "Dog below cutoff", "Favorite/pick'em", "Feature missing"]
+    y-axis "Games" 0 --> 67
+    bar [1, 25, 37, 4]
+```
+
+For a diagnostic only, I applied the frozen quadrature equation to all 63 feature-complete games, preserving the higher-slope side and the recorded spread. It produces candidate conditional cover probabilities from 0.3729 to 0.5937. Outside the gate, 62 games receive candidate values; 61 were decisive and one pushed. On the 61 decisive out-of-gate games, Brier is 0.2804 and log loss is 0.7550; a constant 0.50 conditional probability on those same outcomes scores 0.2500 and 0.6931. The one gate-supported game lost at `p=0.5937` (Brier 0.3525/log loss 0.9008). These outcome-conditioned calculations show that removing the current gate is not justified by this replay. They are not validation results: 62 estimates are outside the supported segment, the quotes have unknown capture times, and reconstructed features have not been independently source-audited. All model probabilities remain conditional on decisive settlement.
 
 ## Additional Shadow V3 replay — Nov. 26–30, 2026
 
