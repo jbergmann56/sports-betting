@@ -128,3 +128,6 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Recover executable exact V14 score calculation (archived half-line example reports impossible push mass), frozen v0.1 segment registry and matched contemporaneous GS bookmaker lines/prices; never rewrite original observations.
 - [ ] Test market-specific aggregate home/away ML and goal-spread distributions using full game-level joins and verified quote coverage.
 - [ ] Certify probability uncertainty and joint Adjusted Kelly with actual exposure and drawdown evidence. **None of these research tasks block the daily NHL betsheet application.**
+
+- [x] Execute first aggregate GS home/away-goal proxy with game-level join, season-forward SRS margin calibration and 113-block paired bootstrap; four positive annual Brier improvements, but no direct GS bookmaker EV/ROI.
+- [ ] Obtain historical aggregate GS home/away book odds and handicap lines at a contemporaneous cutoff; compare new structural candidate to frozen V13/V14 spread/moneyline authority and independently certify wagering tiers.
