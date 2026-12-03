@@ -51,3 +51,8 @@ Register release and artifact hashes → fix feature cutoff/snapshot → compare
 - `gambling/scoring/sheet.Authority.from_connection(con)` — registry authority from an open connection (sport sheet builders, tests on a temporary migrated database).
 
 Dependency direction: adapters → `ScoreRow`; `scoring` reads `ScoreRow` + `QuoteSide` + registry; `betsheets` reads assembled rows. No layer below `scoring` assigns tier, EV or authorization. See `docs/betsheets/shared-contract.md` for column semantics.
+
+
+## External forecast evidence boundary (2026-12-03)
+
+Validated PuckCast captures are persisted as external evidence in append-only `external_forecast_captures` and `external_forecast_rows` tables through a numbered migration. These rows are a provider baseline/provenance ledger, not model releases or production scores. The importer verifies raw and normalized hashes, supports idempotent replay, and cannot write `model_scores`, model-release status, wager records, or the actual-account database.
