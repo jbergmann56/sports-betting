@@ -37,6 +37,8 @@ Determine whether these game populations require independent models, adjustments
 | Spread-dependent performance segmentation | Pending |
 | Model-specific tier optimization | Pending |
 
+The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) exactly reproduces its saved Champion/Challenger snapshot and scores two pregame-stamped qualifying spreads. The sample is too small for a model conclusion, and this batch contains no Shadow V3 predictions; the comparison remains Partial.
+
 ## B3. Moneyline model research
 
 | Research task | Status |
@@ -73,6 +75,8 @@ Determine whether these game populations require independent models, adjustments
 | Prospective paper performance | Partial |
 | SP+ benchmark comparison | Partial |
 | Historical ROI and P&L evaluation | Partial |
+
+The [Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) adds two prospectively timestamped spread outcomes, with no actual cash P&L inferred. It is a small incremental sample, not completion of B5.
 
 ## B6. Portfolio and sizing research
 
