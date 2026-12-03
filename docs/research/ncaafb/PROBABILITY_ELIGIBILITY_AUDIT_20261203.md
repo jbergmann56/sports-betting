@@ -60,12 +60,12 @@ The Champion V2 authority is expressly selective: regular-season FBS-v-FBS, Week
 |---:|---|---|
 | 1. Separate probability estimation from betting eligibility | Probability fields are missing outside signal gates. Define the model estimate stage and the eligibility stage as separate outputs; keep unsupported probabilities explicitly `UNSCORED/UNSUPPORTED`. | Partial |
 | 2. Challenger 1 across the full spread population | In the 67-game replay, 1 game meets the frozen higher-slope-underdog/|Z| gate; only that game is a supported estimate. Applying the same equation to 62 out-of-gate games (61 decisive, one push) yields exploratory Brier 0.2804/log loss 0.7550 on decisive outcomes versus a 0.50 baseline's 0.2500/0.6931. Quotes lack source timestamps and the equation is not supported on those segments. | Partial |
-| 3. Challenger 2 across the full spread population | Champion V2 partial-pooling probabilities are group constants for the same selective population. Extending them requires an explicitly defined model and holdout evidence; “Challenger 2” artifact mapping also needs recovery. | Partial |
+| 3. Challenger 2 across the full spread population | No distinct Challenger 2 release ID appears in the checked-in authority/scorer or Nov. 26–30 workbook. Champion V2 is the partial-pooling Champion and must not be relabeled; no Challenger 2 extension was run. | Partial |
 | 4. Shadow V3 as a comprehensive spread model | Separate Nov. 26–30 workbook replay has two-sided probabilities for 63/67 games; the recovery branch contains model source and a freeze manifest, but the manifest's frozen inputs/output are missing from Git and the pasted quote timestamps are unknown. Independent replay and prospective validation remain open. | Partial |
-| 5. Comprehensive moneyline probabilities | Existing output supplies 7/66 probabilities under a long-underdog strategy. The two model roles share the same ML component; this is not a separate general-purpose ML challenger. | Partial |
-| 6. Comprehensive totals probabilities | Existing output supplies 2/66 fixed research probabilities (`54/99`) under a PFPA Under gate. No independently scored comprehensive totals model is present. | Partial |
+| 5. Comprehensive moneyline probabilities | Week 12 archive has 7/66 under the shared underdog strategy; the Week 13 replay has one saved W8+ ML probability (Akron +255). No distinct ML challenger or full-population model is present. | Partial |
+| 6. Comprehensive totals probabilities | The Week 12 replay has 2/66 fixed research estimates (`54/99`) under a PFPA Under gate. The Week 13 replay has one conditional Under row that cites `54/99` as a decisive-only value; it has no unconditional push calibration. No comprehensive totals model is present. | Partial |
 | 7. Retain selective strategies as eligibility rules | Preserve these rules as named research/eligibility policies, separate from the probability model outputs. Do not erase historic selected or Pass records. | Partial |
-| 8. Identical out-of-sample comparison | Current cohort has only two spread estimates and no Shadow V3, so identical full-population model comparison is not yet possible. | Pending |
+| 8. Identical out-of-sample comparison | Champion V2, Continuous V1 and Shadow V3 overlap on only Arkansas +14.5 in the Week 13 replay; all three forecasts lost. This is a matched one-game description, not a useful out-of-sample comparison. | Pending |
 
 ## Proposed scoring contract
 
@@ -133,6 +133,29 @@ The model design is consistent with the requested separation: Shadow V3 emits P(
 A related recovery branch, `ncaafb-r6-recovery`, contains `ncaafb_shadow.py`, `score_shadow.py`, and a Nov. 19 freeze manifest for model `NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119` (beta 0.3930207; training rows 762; frozen rows 61). The manifest lists frozen source and output CSVs, but those files are not committed on the branch or present in the current workspace, so the freeze cannot yet be independently rebuilt. The Drive workbook is therefore useful coverage/probability evidence but not an artifact-complete reproduction. No Shadow model or operational authority was changed.
 
 Source records: [NCAA Week 13 scoreboard](https://www.ncaa.com/scoreboard/football/fbs/2026/13); replay workbook Drive ID `16jTU6QcoKPTCSxVqFasIypoVTxWcBuOt`; recovery branch `ncaafb-r6-recovery`.
+
+## Moneyline, totals and identical-population comparison
+
+The same 67-game replay confirms that broad coverage is specific to Shadow V3's spread output. The shared W8+ ML strategy emits one probability, for Akron ML +255 (`p=0.2917`); the [official final](https://www.ncaa.com/scoreboard/football/fbs/2026/13) was Buffalo 17, Akron 9. The OU research rule emits no unconditional `P(win/push/loss)` fields. One record for Temple–Memphis Under 66 says its old `54/99` probability is decisive-only and push calibration is unverified; the final total was exactly 66, a push. The ML quote timestamp is unknown, and the totals row is research-only. Neither is broad model validation.
+
+The one shared spread side among all three model outputs is Arkansas +14.5 at -115 in LSU–Arkansas. All models put cover probability above 0.55, and Arkansas lost by 15 (the spread result was a loss).
+
+| Model | P(cover) | P(push) | P(no cover) | Brier | Log loss |
+|---|---:|---:|---:|---:|---:|
+| Champion V2 | 0.5844 | 0 | 0.4156 | 0.3415 | 0.8780 |
+| Continuous V1 | 0.5937 | 0 | 0.4063 | 0.3525 | 0.9008 |
+| Shadow V3 | 0.5534 | 0 | 0.4466 | 0.3063 | 0.8061 |
+
+```mermaid
+xychart-beta
+    title "Same-game cover probabilities versus the lost spread result"
+    x-axis ["Champion V2", "Continuous V1", "Shadow V3"]
+    y-axis "P(cover)" 0 --> 1
+    bar [0.5844, 0.5937, 0.5534]
+    line [0, 0, 0]
+```
+
+This overlap is one observation and the three probabilities are not independent evidence. It cannot establish a model ranking or satisfy priority 8. The workbook contains no same-population spread forecasts for 62 other games from Champion/Continuous, no distinct Challenger 2 artifact, one ML output, and no unconditional totals output. Prioritize recovering a separate Challenger 2 identity and developing broad ML/totals probabilities before claiming an ensemble.
 
 ## Operational boundary
 
