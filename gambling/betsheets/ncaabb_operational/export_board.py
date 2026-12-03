@@ -1,12 +1,12 @@
-import csv,math,zipfile,io,os,json,argparse
+import csv,math,zipfile,io,os,json,argparse,sys
 from pathlib import Path
 from cash_cohorts import load
-from artifact_tool import Workbook,SpreadsheetFile
 read=lambda p:list(csv.DictReader(open(p)))
-parser=argparse.ArgumentParser();parser.add_argument('run_dir',type=Path);parser.add_argument('--data-root',type=Path,required=True);parser.add_argument('--previous',type=Path);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('run_dir',type=Path);parser.add_argument('--data-root',type=Path,required=True);parser.add_argument('--previous',type=Path);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--provenance',type=Path);parser.add_argument('--payload-only',action='store_true');args=parser.parse_args()
 board=read(args.run_dir/'board.csv');v4={(r['game_id'],r['market']):r for r in read(args.run_dir/'v4.csv')} if (args.run_dir/'v4.csv').exists() else {};v5={(r['game_id'],r['market'],r['side']):r for r in read(args.run_dir/'v5opp.csv')} if (args.run_dir/'v5opp.csv').exists() else {};prev={(r['Game ID'],r['Market'],r['Side'],r['Model']) for r in read(args.previous)} if args.previous else set()
 lookup=load(args.data_root)
 manifest=json.loads((args.data_root/'cash_manifest.json').read_text())
+context=json.loads(args.provenance.read_text()) if args.provenance else {}
 forecast_dates=sorted({g['provider_date'] for g in board if g.get('provider_date')})
 def num(x):
  try:
@@ -35,8 +35,12 @@ for g in board:
       tier=s['tier'];seg=s['full_segment'];p=num(s['selected_probability']);push=num(s['estimated_push_probability']);ev=num(s['expected_unit_net_at_quote']);full=num(s['full_kelly']);adj=num(s['final_recommended_kelly']);basis='Refund-adjusted';status='RESEARCH ONLY - quote timing unverified'
       assert abs(ev-(1-push)*(p*profit(o)-(1-p)))<1e-9
     else:
-     a=v5[g['game_id'],m,side];tier=a['shadow_research_tier'];seg=a['matched_side_segment_ids'];p=num(a['shadow_p']);ev=num(a['shadow_ev']);full=num(a['shadow_full_kelly']);push=0 if line is None or line%1 else None;basis='Conditional decisive' if push is None else 'Refund-adjusted';status='RESEARCH ONLY - shadow' if ev is not None else 'UNSCORED'
-     if ev is not None:assert abs(ev-(p*profit(o)-(1-p)))<1e-9
+     a=v5[g['game_id'],m,side];tier=a['shadow_research_tier'];seg=a['matched_side_segment_ids'];p=num(a['shadow_p']);decisive_ev=num(a['shadow_ev']);full=num(a['shadow_full_kelly'])
+     push=num(s['estimated_push_probability']) if m!='Moneyline' and line is not None and line%1==0 and s else 0
+     ev=decisive_ev*(1-push) if decisive_ev is not None and push is not None else None
+     basis='Refund-adjusted' if push is not None else 'Push estimate unavailable'
+     status='RESEARCH ONLY - shadow' if ev is not None else 'UNSCORED - push estimate missing'
+     if ev is not None:assert abs(ev-(1-push)*(p*profit(o)-(1-p)))<1e-9
     new=('Existing positive' if (g['game_id'],m,side,model) in prev else ('New positive' if args.previous else 'No previous sheet')) if ev is not None and ev>0 else None
     l,r=lookup({'Market':m,'Model':model,'Side':side,'Original tier':tier,'Exact structural segment':seg}) if ev is not None else ('Unavailable',None)
     if r:
@@ -50,6 +54,19 @@ assert all(r[11]>0 for r in positives)
 with open(args.output.with_suffix(".positive.csv"),"w") as f:
  writer=csv.writer(f);writer.writerow(headers);writer.writerows(positives)
 for r in positives:print('POS',r)
+provenance=[['Quote','User pasted board; quote timing unverified; no live availability asserted'],['Model','Recovered frozen V4 production candidate and V5 prospective research shadow; prior feature snapshot retained'],['Cash','Bovada settled ledger through '+manifest['as_of_date']+'; exact or labeled fallback cohort, not additive'],['Baseline','T-Rank archived forecast captures: '+(', '.join(forecast_dates) or 'unavailable')+'; moneyline only repriced'],['Kelly','V4 recorded zero authorization; V5 adjusted Kelly unavailable'],['Scope','Twelve rows per matchup; missing prices and blocked inputs explicit'],['Timing','Tip CT from supplied board or reference; current game status not verified'],['Research','No retraining, promotion or authorized wagers']]
+for key,label in [('rating_source','Ratings'),('count_source','Game counts'),('venue','Venue'),('season_week','Week'),('first_tip','First tip')]:
+ if context.get(key):provenance.append([label,str(context[key])])
+payload={'boardDate':board[0]['game_date'],'status':'RESEARCH ONLY','cashAsOf':manifest['as_of_date'],
+         'cashAttribution':'Labeled cohorts; market-only when exact attribution unavailable',
+         'modelSources':context,'headers':headers,'positiveSignals':positives,'allContracts':rows,
+         'baseline':baseline,'matchBoard':[[g['tip'],g['away_team'],g['home_team']]+[num(g[k]) for k in ['away_spread','spread_away_odds','spread_home_odds','away_moneyline','home_moneyline','total_line','over_odds','under_odds']] for g in board],
+         'provenance':provenance}
+args.output.with_suffix('.json').write_text(json.dumps(payload,indent=2,allow_nan=False)+'\n')
+if args.payload_only:
+ print(f'Exported {len(rows)} contracts and {len(positives)} positive signals to {args.output.with_suffix(".json")}')
+ sys.exit(0)
+from artifact_tool import Workbook,SpreadsheetFile
 w=Workbook.create()
 def sheet(name,head,data):
  sh=w.worksheets.add(name);sh.get_range_by_indexes(0,0,len(data)+1,len(head)).values=[head]+data;sh.get_range_by_indexes(0,0,1,len(head)).format={'fill':'#164E63','font':{'bold':True,'color':'#FFFFFF'},'wrap_text':True,'row_height':32};sh.freeze_panes.freeze_rows(1)
@@ -58,4 +75,4 @@ def sheet(name,head,data):
   if data and h in ['Conditional P(win)','Push P','EV','Full Kelly','Adjusted Kelly','T-Rank EV','Historical ROI','Probability']:sh.get_range_by_indexes(1,i,len(data),1).set_number_format('0.00%')
   if data and '($)' in h:sh.get_range_by_indexes(1,i,len(data),1).set_number_format('$#,##0.00;[Red]-$#,##0.00')
  return sh
-sheet('Positive EV',headers,positives);sheet('All contracts',headers,rows);sheet('T-Rank ML',['Tip CT','Team','Odds','Probability','EV','Forecast captured UTC','Forecast'],baseline);sheet('Match board',['Tip CT','Away','Home','Away spread','Away spread odds','Home spread odds','Away ML','Home ML','Total','Over odds','Under odds'],[[g['tip'],g['away_team'],g['home_team']]+[num(g[k]) for k in ['away_spread','spread_away_odds','spread_home_odds','away_moneyline','home_moneyline','total_line','over_odds','under_odds']] for g in board]);sheet('Provenance',['Item','Definition'],[['Quote','User pasted board; quote timing unverified; no live availability asserted'],['Model','Recovered frozen V4 production candidate and V5 prospective research shadow; prior feature snapshot retained'],['Cash','Bovada settled ledger through '+manifest['as_of_date']+'; exact or labeled fallback cohort, not additive'],['Baseline','T-Rank archived forecast captures: '+(', '.join(forecast_dates) or 'unavailable')+'; moneyline only repriced'],['Kelly','V4 recorded zero authorization; V5 adjusted Kelly unavailable'],['Scope','Twelve rows per matchup; missing prices and blocked inputs explicit'],['Timing','Tip CT from previous board; no current game status verification'],['Research','No retraining, promotion or authorized wagers']]);out=str(args.output);print(w.inspect({'kind':'table','range':'Positive EV!A1:M5','table_max_rows':5,'table_max_cols':13}).ndjson[:2000]);SpreadsheetFile.export_xlsx(w).save(out);assert zipfile.ZipFile(out).testzip() is None;print(out,os.path.getsize(out));print('BASELINE POS', [x for x in baseline if x[4] is not None and x[4]>0])
+sheet('Positive EV',headers,positives);sheet('All contracts',headers,rows);sheet('T-Rank ML',['Tip CT','Team','Odds','Probability','EV','Forecast captured UTC','Forecast'],baseline);sheet('Match board',['Tip CT','Away','Home','Away spread','Away spread odds','Home spread odds','Away ML','Home ML','Total','Over odds','Under odds'],payload['matchBoard']);sheet('Provenance',['Item','Definition'],provenance);out=str(args.output);print(w.inspect({'kind':'table','range':'Positive EV!A1:M5','table_max_rows':5,'table_max_cols':13}).ndjson[:2000]);SpreadsheetFile.export_xlsx(w).save(out);assert zipfile.ZipFile(out).testzip() is None;print(out,os.path.getsize(out));print('BASELINE POS', [x for x in baseline if x[4] is not None and x[4]>0])
