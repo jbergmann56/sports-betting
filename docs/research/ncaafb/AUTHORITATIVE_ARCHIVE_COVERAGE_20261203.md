@@ -30,6 +30,14 @@ The 2023 schedule and ESPN-era line table still identify all 10 candidate games 
 
 Read-only source: local `GAMBLING_ROLLING_SCORING_HISTORY.sqlite`, SHA-256 `81e559819e43f5f58eda94fd5643e5321375616ccfdb1fca1b4dbc672b4663be`. The source file remains local and was not copied to Git. Whole-database counts at audit time: 60 capture batches, 2,123 events, 12,738 market quotes, 20,478 model scores, and 347 official game results across all sports.
 
+The same date-window event check was repeated against both older local SQLite snapshots; neither contains a 2023 NCAAFB event:
+
+| Snapshot | SHA-256 | NCAAFB event rows in Dec. 1–10, 2023 | All NCAAFB event rows |
+|---|---|---:|---:|
+| `current_sheet/work/GAMBLING_ROLLING_SCORING_HISTORY.sqlite` | `81e559819e43f5f58eda94fd5643e5321375616ccfdb1fca1b4dbc672b4663be` | 0 | 712 |
+| `current_sheet/refreshed/GAMBLING_ROLLING_SCORING_HISTORY.sqlite` | `9504f25ece80f7229c1d88ac6650c85ba662ecefa1b18243f6b2e30486e9d5b9` | 0 | 651 |
+| `nov17/history/GAMBLING_ROLLING_SCORING_HISTORY.sqlite` | `9433590465dd06ed8a90774054d241861ede617b38e4f502dd82bd38d2676af7` | 0 | 651 |
+
 Reproduce with Python's SQLite module in read-only mode. For each query below, use `sport='NCAAFB'`:
 
 ```sql
@@ -61,3 +69,4 @@ No source data were modified or imported. No score, probability, ROI, or cash P&
 ## Effect on Plan B
 
 B1 conference championship population classification is Partial; the archived historical Champion/Challenger/Shadow comparison cannot be frozen from currently available authoritative quotes. To resume it, recover a timestamped 2023 Bovada quote snapshot and the matching point-in-time feature bundle for the 10 exact games. Bowl/CFP segmentation and current-season Week 12 checks remain separate cohorts.
+
