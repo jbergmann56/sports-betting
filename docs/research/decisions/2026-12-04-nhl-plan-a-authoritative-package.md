@@ -32,7 +32,7 @@ tier, Kelly output, P&L, wager record or daily-betsheet behavior.
 The package’s deterministic, offline verifiers are in
 `docs/research/reproduction/nhl-2026-12-04/`:
 
-- `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
+- `registry_recovery_audit.py`, `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
 - `ml_champion_independent_discovery.py`, `ml_calibration_audit.py`, `pl_ou_calibration_audit.py`
 - `v15_prospective_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
 
@@ -59,6 +59,12 @@ as a data-dictionary reference; none contains the registry payload or its
 quote-linked rows. Connected Drive exact-name searches returned no matching
 file. The blocker therefore remains an evidence-recovery gap, not a parser
 failure or permission to substitute a later registry.
+
+The committed `registry_recovery_audit.py` makes this local check repeatable:
+exact payload filenames are searched across all supplied roots, while only
+reference text below 25 MiB is content-scanned so large archival overlays
+cannot stall an overnight run. A skipped-large-file count is emitted
+explicitly; it never turns a filename absence into a recovered registry.
 
 The read-only operational checks also remained stable: `python -m gambling
 audit` returned integrity `ok`, zero foreign-key errors, 28 capture batches,
