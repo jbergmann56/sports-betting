@@ -123,7 +123,8 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] B1 priority 1: inventory conference championship candidates and neutral-site labels in the supplied 2023 snapshot; [documented audit](docs/research/ncaafb/CHAMPIONSHIP_COVERAGE_20261129.md). The [authoritative archive coverage check](docs/research/ncaafb/AUTHORITATIVE_ARCHIVE_COVERAGE_20261203.md) confirms no 2023 NCAAFB event/quote records, so evaluation cohort remains blocked.
 - [x] Reproduce the Nov. 17 Week 12 Champion/Challenger snapshot and score its two qualified spread outcomes; [paired check](docs/research/ncaafb/WEEK12_PAIRED_SPREAD_CHECK_20261203.md). The result remains descriptive and has no Shadow V3 cohort.
 - [x] Compare the same seven Week 12 SRS-gated underdog ML probabilities to the no-vig anchor; [documented score check](docs/research/ncaafb/WEEK12_ML_UPLIFT_CHECK_20261203.md). One-week selected sample only; no uplift change authorized.
-- [ ] Evaluate whether championship, bowl and CFP populations need separate models, adjustments or shared parameters.
+- [ ] Evaluate whether championship, bowl and CFP populations need separate models, adjustments or shared parameters. Source audits now cover conference championships, bowls and CFPs; all remain blocked for timestamped probability comparison.
+- [x] Audit neutral-site field coverage and classify known official cohorts; [documented audit](docs/research/ncaafb/NEUTRAL_SITE_SOURCE_AUDIT_20261204.md). The archive has no broad venue/neutral field, so no adjustment was estimated.
 - [ ] Complete B2–B6 comparisons and calibration/portfolio studies, with evidence and uncertainty recorded per experiment.
 - [ ] B7: independent validation, frozen-Champion comparison, prospective evaluation, documented promotion criteria and explicit approval before operational authority changes.
 
