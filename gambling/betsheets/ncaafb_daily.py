@@ -100,3 +100,38 @@ def build_from_paste(archive, text, *, day, output, standardized_xlsx=False, **o
     result = build_daily(archive, day=day, board=board, output=output,
                          standardized_xlsx=standardized_xlsx, **options)
     return {"intake": receipt, **result}
+
+
+def build_slate(archive, dated_pastes, *, output, date_options, standardized_xlsx=False):
+    """Orchestrate explicit date partitions without guessing dates or cutoffs.
+
+    dated_pastes maps ISO dates to original single-date text blocks.
+    date_options supplies each date's schedule, week, cutoff and observation.
+    Preserve completed date outputs if a subsequent date fails.
+    """
+    from datetime import date
+    from .ncaafb.paste_board import parse
+    if not dated_pastes or set(dated_pastes) != set(date_options):
+        raise ValueError("Every slate date requires exactly one options entry")
+    for day, text in dated_pastes.items():
+        if date.fromisoformat(day).isoformat() != day:
+            raise ValueError("Require canonical ISO date")
+        opts = date_options[day]
+        if set(opts) & {"day", "output", "board", "standardized_xlsx", "archive", "text"}:
+            raise ValueError("Reserved date option")
+        if not {"week", "schedule", "cutoff", "observed"} <= set(opts):
+            raise ValueError("Missing date-specific scoring inputs")
+        parse(text, day)
+    output = Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    results = {}
+    for day in sorted(dated_pastes):
+        results[day] = build_from_paste(
+            archive, dated_pastes[day], day=day, output=output / day,
+            standardized_xlsx=standardized_xlsx, **date_options[day])
+    receipt = {"production": "NO", "dates": results,
+               "input_records": sum(r["presentation"]["input_records"] for r in results.values()),
+               "positive_records": sum(r["presentation"]["positive_records"] for r in results.values())}
+    with (output / "slate_receipt.json").open("x", encoding="utf-8") as f:
+        json.dump(receipt, f, indent=2, allow_nan=False)
+    return receipt
