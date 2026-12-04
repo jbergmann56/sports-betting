@@ -28,7 +28,12 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def audit(puckcast_files: list[Path], comparison: Path, receipt: Path | None = None) -> dict[str, object]:
+def audit(
+    puckcast_files: list[Path],
+    comparison: Path,
+    receipt: Path | None = None,
+    official_score: Path | None = None,
+) -> dict[str, object]:
     puckcast = []
     for path in puckcast_files:
         data = load_json(path)
@@ -52,6 +57,19 @@ def audit(puckcast_files: list[Path], comparison: Path, receipt: Path | None = N
     puckcast_status = Counter(row.get("puckcast_status", "") for row in rows)
     momentum_status = Counter(row.get("momentum_status", "") for row in rows)
     quote_status = Counter(row.get("quote_status", "") for row in rows)
+    outcome_snapshot = None
+    if official_score is not None:
+        score_data = load_json(official_score)
+        states = Counter(game.get("gameState", "") for game in score_data.get("games", []))
+        final_games = sum(states.get(state, 0) for state in ("OFF", "FINAL", "OVER"))
+        outcome_snapshot = {
+            "path": str(official_score),
+            "sha256": sha256(official_score),
+            "games": len(score_data.get("games", [])),
+            "game_states": dict(states),
+            "final_games": final_games,
+            "eligible_for_outcome_evaluation": bool(score_data.get("games")) and final_games == len(score_data.get("games", [])),
+        }
     return {
         "audit": "NHL-EXTERNAL-BASELINE-AUDIT-2026-12-04",
         "puckcast": puckcast,
@@ -69,6 +87,7 @@ def audit(puckcast_files: list[Path], comparison: Path, receipt: Path | None = N
         },
         "receipt": ({"path": str(receipt), "sha256": sha256(receipt), "data": load_json(receipt)}
                     if receipt else None),
+        "official_score_snapshot": outcome_snapshot,
         "disposition": "EXTERNAL_RESEARCH_BASELINE_UNAUTHENTICATED; NO_PROMOTION",
         "production_authority_changed": False,
         "missing_data_policy": "UNVERIFIED_OR_UNAVAILABLE_EXTERNAL_FIELDS_REMAIN_UNSCORED",
@@ -80,8 +99,9 @@ def main() -> None:
     parser.add_argument("--puckcast", type=Path, action="append", required=True)
     parser.add_argument("--comparison", type=Path, required=True)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--official-score", type=Path)
     args = parser.parse_args()
-    print(json.dumps(audit(args.puckcast, args.comparison, args.receipt), indent=2, sort_keys=True))
+    print(json.dumps(audit(args.puckcast, args.comparison, args.receipt, args.official_score), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

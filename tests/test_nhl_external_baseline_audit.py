@@ -60,6 +60,21 @@ class TestNHLExternalBaselineAudit(unittest.TestCase):
             self.assertEqual(result["comparison"]["puckcast_ev_rows"], 0)
             self.assertEqual(result["comparison"]["markets"]["PL"], 1)
 
+    def test_in_progress_official_snapshot_blocks_outcome_evaluation(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            puckcast = root / "puckcast.json"
+            puckcast.write_text(json.dumps({"forecasts": []}), encoding="utf-8")
+            comparison = root / "comparison.csv"
+            with comparison.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=["market", "puckcast_status", "puckcast_ev", "momentum_status", "momentum_ev", "quote_status", "production_authorized"])
+                writer.writeheader()
+            score = root / "score.json"
+            score.write_text(json.dumps({"games": [{"gameState": "LIVE"}, {"gameState": "PRE"}]}), encoding="utf-8")
+            result = audit.audit([puckcast], comparison, official_score=score)
+            self.assertEqual(result["official_score_snapshot"]["final_games"], 0)
+            self.assertFalse(result["official_score_snapshot"]["eligible_for_outcome_evaluation"])
+
 
 if __name__ == "__main__":
     unittest.main()
