@@ -27,6 +27,7 @@ jobs:
               "test_ncaafb_r13*.py",
               "test_chat_display.py",
               "test_ncaafb_daily.py",
+              "test_ncaafb_paste_board.py",
               "test_ncaafb_workbook.py",
               "test_ncaafb_cross_date_coverage.py",
           )
