@@ -144,3 +144,4 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Rerun the current frozen NHL operational role boundary read-only: 558 score rows, 494 quote-linked, 96 `UNSCORED`, and zero production-authorized rows; historical v0.1 replay remains separately gated.
 - [x] Verify the frozen Day-0 authority hash and current release counts: ML/OU/PL Day-0 remain the 92-row-per-market champions; ML V3/PL V1/V15 remain challengers; no authority or probability change.
 - [x] Close the pre-2023 results audit: all 2,937 games match official NHL API results with provenance; retain the unresolved 293 ML and 292 total quote gaps as `BLOCKED` rather than substitute prices.
+- [x] Audit the Dec 3–4 external NHL provisional exports read-only: 72-row Dec 4 CSVs retain explicit champion/challenger roles, all quotes are unverified, stakes are zero, and Adjusted Kelly is blank; no production boundary change.
