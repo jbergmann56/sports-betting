@@ -64,6 +64,15 @@ No exact `NHL_PROSPECTIVE_CHALLENGER_REGISTRY`, `PROSPECTIVE_CHALLENGER_REGISTRY
 
 The package audit is reproducible with `docs/research/reproduction/nhl-2026-12-04/authority_package_audit.py`, which accepts the external ML walk-forward CSV, official target slate, PL export, and OU export and emits hashes, per-season coverage, explicit missing IDs, and timing-unverified counts. Its offline tests are in `tests/test_nhl_authority_package_audit.py`. Against the current external artifacts it reports 1,399/1,400 ML rows for 2022–23, 1,398/1,400 for 2023–24, and 1,398/1,398 for 2024–25; the missing IDs are `2022020485`, `2023020691`, and `2023021164`. PL has 59 recorded-source-week rows, while OU has 59 price rows and all 59 are timing-unverified. The runner treats these as coverage evidence only and never promotes or synthesizes a quote.
 
+## Later registry exports: explicit boundary, not frozen v0.1 (December 4, 2026)
+
+The package scan found two later, explicit registry CSVs. They are useful governance evidence but are not the missing historical v0.1 segment registry and cannot satisfy the unchanged replay gate.
+
+- `NHL_ML_CHAMPION_CHALLENGER_REGISTRY.csv` (SHA-256 `e211430481619cb04ba0337d9ea48731fafcab678314b93a8de757d841f8d03e`) has eight later V3 model rows. `MarketAnchor` is the sole `production_probability_authority=1` row; five models are `Shadow only`, one is `Monitor only`, one is `Benchmark only`, and the registry has no production promotion. Its manifest chronology is discovery 2022, schema selection 2023, forward validation 2024, and frozen test 2025.
+- `NHL_TOTAL_VALUE_CHALLENGER_REGISTRY_V2.csv` (SHA-256 `cc0248266a69c65b8691b59eb568211621f6e580c418ecc13ceb9faf12019189`) has four OU value rows: two `Lean` and two `Pass`, all with `production_promotion=False` and `price_validation_2024=UNAVAILABLE`. GradientResidual remains a monitored shadow; OffsetLinear is a comparator whose 2025 results reverse its 2023 signal.
+
+The deterministic checker `docs/research/reproduction/nhl-2026-12-04/later_registry_audit.py` verifies the authority flags, promotion fields, research tiers, and missing 2024 price validation without importing the external files. These later registries corroborate the no-promotion boundary; they do not provide the v0.1 physical-game/calendar-block keys, contemporaneous quote IDs, or raw page snapshots required for historical replay and Champion-independent discovery.
+
 ## Champion-independent diagnostics in the later ML package
 
 The later ML package contains a separately versioned discovery pass, but its results remain research-only because the exact v0.1 registry and raw page snapshots are absent. The metrics export `NHL_ML_CHAMPION_CHALLENGER_METRICS.csv` (SHA-256 `31abefae9a57d6ca9960badaa028e7e1ab373abbc34bb8f8e1315ea46c6f4d1d`) has four chronological roles: 2022 OOS discovery, 2023 schema selection, 2024 forward validation, and 2025 frozen final test. The selected schema is `phase + market_role + odds_band`, with minimum leaf size 75 and shrinkage 125 games.
