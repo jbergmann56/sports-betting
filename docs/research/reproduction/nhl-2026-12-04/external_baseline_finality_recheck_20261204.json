@@ -1,0 +1,25 @@
+{
+  "audit": "NHL-EXTERNAL-BASELINE-FINALITY-RECHECK-2026-12-04",
+  "rechecked_at_utc": "2026-12-04T09:14:41.5451269Z",
+  "source_url": "https://api-web.nhle.com/v1/score/2026-12-03",
+  "fresh_request": {
+    "status": "NETWORK_UNAVAILABLE_DNS",
+    "error": "No such host is known. (api-web.nhle.com:443)",
+    "response_sha256": null
+  },
+  "saved_snapshot": {
+    "path": "C:/Users/jberg/Documents/ChatGPT/Gambling/outputs/NHL-Dec03-04/Refresh-20261203-190026/official-score-dec03.json",
+    "sha256": "b1fa48f3e6126a4be19a32ef1213de16062c05ab8fe7b6b51a90427ca4b8c8aa",
+    "games": 12,
+    "game_states": {
+      "FUT": 1,
+      "LIVE": 1,
+      "PRE": 10
+    },
+    "final_games": 0,
+    "eligible_for_outcome_evaluation": false
+  },
+  "disposition": "EXTERNAL_RESEARCH_BASELINE_FINALITY_BLOCKED; NO_OUTCOME_SCORING_OR_PROMOTION",
+  "production_authority_changed": false,
+  "missing_data_policy": "UNVERIFIED_OR_UNAVAILABLE_EXTERNAL_FIELDS_REMAIN_UNSCORED"
+}

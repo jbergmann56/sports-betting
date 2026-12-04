@@ -1,0 +1,32 @@
+{
+  "audit": "NHL-EXTERNAL-BASELINE-OUTCOME-AUDIT-2026-12-04",
+  "provider": "PuckCast",
+  "slate_date": "2026-12-03",
+  "forecast_source_url": "https://puckcast.ai/predictions",
+  "forecast_source_kind": "RENDERED_TEXT_UNAUTHENTICATED",
+  "forecast_published_utc": "2026-12-03T19:17:00Z",
+  "forecast_input_sha256": "b708e7eaa432a9de9e69fb47e2f16dfc03de918a5415a7eba1625cc7a267f03a",
+  "official_score_artifact": "official_score_dec03_final_20261204.json",
+  "official_games": 12,
+  "final_games": 12,
+  "forecast_rows": 6,
+  "matched_rows": 6,
+  "missing_matches": [],
+  "metrics": {
+    "accuracy_at_0_5": 0.6666666666666666,
+    "brier": 0.23656016666666665,
+    "log_loss": 0.6665920177075518
+  },
+  "rows": [
+    {"game_id": 2026020454, "away": "CHI", "home": "NSH", "home_p": 0.632, "actual_home_win": 1, "brier": 0.135424, "log_loss": 0.4588658848352796, "correct_at_0_5": true},
+    {"game_id": 2026020457, "away": "DAL", "home": "SEA", "home_p": 0.368, "actual_home_win": 1, "brier": 0.399424, "log_loss": 0.9996723408132061, "correct_at_0_5": false},
+    {"game_id": 2026020455, "away": "BUF", "home": "CGY", "home_p": 0.45, "actual_home_win": 0, "brier": 0.2025, "log_loss": 0.5978370007556204, "correct_at_0_5": true},
+    {"game_id": 2026020459, "away": "MIN", "home": "LAK", "home_p": 0.459, "actual_home_win": 0, "brier": 0.210681, "log_loss": 0.6143360001356557, "correct_at_0_5": true},
+    {"game_id": 2026020456, "away": "WSH", "home": "EDM", "home_p": 0.536, "actual_home_win": 1, "brier": 0.21529599999999996, "log_loss": 0.623621117911335, "correct_at_0_5": true},
+    {"game_id": 2026020458, "away": "UTA", "home": "VGK", "home_p": 0.494, "actual_home_win": 1, "brier": 0.256036, "log_loss": 0.7052197617942145, "correct_at_0_5": false}
+  ],
+  "eligible_for_outcome_evaluation": true,
+  "disposition": "RESEARCH_ONLY_UNAUTHENTICATED_EXTERNAL_BASELINE; NO_PROMOTION",
+  "production_authority_changed": false,
+  "missing_data_policy": "UNVERIFIED_EXTERNAL_SOURCE_REMAINS_RESEARCH_ONLY"
+}

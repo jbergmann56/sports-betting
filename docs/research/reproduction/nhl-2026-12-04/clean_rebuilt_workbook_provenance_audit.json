@@ -1,0 +1,61 @@
+{
+  "audit": "NHL-CLEAN-REBUILT-WORKBOOK-PROVENANCE-2026-12-04",
+  "audit_run_at_utc": "2026-12-04T09:01:29.8714967Z",
+  "artifact": "NHL_DB_CLEAN_REBUILT_2025.xlsx",
+  "artifact_path_scope": "Connected local research archive; inspected read-only and not copied into project data",
+  "sha256": "bfbff62d7cd8ba4c2ca8082c39d1f826f64fa1eb9942a612480cdae6a44aa4fb",
+  "sheets": ["Summary", "Scoring_2025", "NHL_Games", "NHL_Results", "Source_Records", "Audit", "Readme"],
+  "sheet_audited": "NHL_Games",
+  "rows": 6551,
+  "source_records": {
+    "rows": 2654,
+    "headers": [
+      "source row",
+      "source year",
+      "source date",
+      "game id",
+      "source type",
+      "source away",
+      "source home",
+      "identity status",
+      "price mapping ambiguous",
+      "source stake",
+      "source net",
+      "source ou stake",
+      "source ou net",
+      "selection mode"
+    ],
+    "provenance_headers": []
+  },
+  "target_slate_crosswalk": {
+    "target_slate_sha256": "6641f642fc1efacd5aae1fe0420d4ebcf6a6fd04979c69f5e939ef76235f30f4",
+    "2022-23": {"target_games": 1400, "workbook_market_rows": 301, "target_ids_with_workbook_market": 301, "target_ids_missing_market": 1099},
+    "2023-24": {"target_games": 1400, "workbook_market_rows": 0, "target_ids_with_workbook_market": 0, "target_ids_missing_market": 1400},
+    "2024-25": {"target_games": 1398, "workbook_market_rows": 59, "target_ids_with_workbook_market": 59, "target_ids_missing_market": 1339},
+    "market_rows_with_target_id": 360,
+    "status": "RESEARCH_ONLY_NO_PROVENANCE"
+  },
+  "required_provenance_fields_absent": [
+    "quote_source_url",
+    "bookmaker",
+    "quote_timestamp_utc",
+    "bookmaker_event_id",
+    "market_side_quote_id"
+  ],
+  "by_season_end": {
+    "2021": {"rows": 952, "rows_with_any_ml": 948, "rows_with_total_line": 948, "complete_status": 0, "partial_status": 948, "results_only": 4, "archive_labelled_rows": 942},
+    "2022": {"rows": 1401, "rows_with_any_ml": 1395, "rows_with_total_line": 1396, "complete_status": 1344, "partial_status": 52, "results_only": 5, "archive_labelled_rows": 50},
+    "2023": {"rows": 1400, "rows_with_any_ml": 301, "rows_with_total_line": 301, "complete_status": 300, "partial_status": 1, "results_only": 1099, "archive_labelled_rows": 0},
+    "2024": {"rows": 1400, "rows_with_any_ml": 0, "rows_with_total_line": 0, "complete_status": 0, "partial_status": 0, "results_only": 1400, "archive_labelled_rows": 0},
+    "2025": {"rows": 1398, "rows_with_any_ml": 37, "rows_with_total_line": 59, "complete_status": 12, "partial_status": 47, "results_only": 1339, "archive_labelled_rows": 0}
+  },
+  "archive_notes": [
+    "The workbook Readme identifies a SportsbookReview archive lead but states the book is unspecified.",
+    "The workbook's closing snapshot labels are not retrieval timestamps and cannot establish a strict pregame cutoff.",
+    "Market rows are derived/reconstructed records; source_record_count is not a bookmaker quote ID or raw-response capture key."
+  ],
+  "quote_eligible_rows": 0,
+  "rows_ingested": 0,
+  "status": "RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED",
+  "production_authority_changed": false
+}

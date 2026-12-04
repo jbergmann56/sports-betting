@@ -1,0 +1,335 @@
+# NHL Plan A authoritative research package index
+
+**Package date:** December 4, 2026  
+**Branch/PR:** `codex/nhl-research-plan-a` / PR #30  
+**Latest verified commit:** `fb52c1520df13b0f2acc298062e9570b9fa318fa`
+**Verification:** 117 repository tests passed; GitHub Actions run 345 succeeded.
+
+This index is the handoff for the current research package. It separates
+verified evidence, research-only diagnostics and blocked gates. It does not
+change any frozen model release, original pre-bet authorization, probability,
+tier, Kelly output, P&L, wager record or daily-betsheet behavior.
+
+## Gate disposition
+
+| Plan A requirement | Evidence and current disposition |
+|---|---|
+| Frozen v0.1 registry replay | **BLOCKED.** Exact registry, physical-game/calendar-block keys and quote-linked rows were not recovered from local Git, remote branches, archive, connected research files or bounded prior chats. The later ML/OU registries are separately versioned and cannot substitute. |
+| Historical 2022–23 through 2024–25 ML cohort | **PARTIAL/BLOCKED.** Later ML V3 directly selects 4,195 of 4,198 target games: 1,399/1,400, 1,398/1,400 and 1,398/1,398 by season. Missing IDs are `2022020485`, `2023020691`, and `2023021164`; raw page snapshots are absent. The frozen SQLite contains 354 current NHL pregame quote rows (118 each ML/PL/OU) from Nov. 6–11, 2026, but its schema lacks source URL, explicit bookmaker, full raw response and market-side quote-ID fields; it cannot substitute for the target historical cohort. |
+| Historical PL/OU cohort | **BLOCKED.** PL/OU exports have no rows for the first two target seasons. 2024–25 PL has 1,398 outcome/model rows but no price fields; OU has 1,398 rows with 59 timing-unverified prices and zero quote-eligible rows. |
+| Frozen current segment/role boundary | **VERIFIED READ-ONLY.** `data/history.sqlite` integrity is OK with zero foreign-key errors. The current operational audit remains 558 NHL scores, 494 quote-linked rows, 96 `UNSCORED`, and zero NHL production-authorized rows; the Nov 11 replay completed without changing the database or betsheet. |
+| Champion-independent ML discovery | **COMPLETED RESEARCH PASS.** 175 predeclared hypotheses, calendar-week clustering, Holm/BH correction, 2022–23 discovery and 2024–25 holdout reservation. Minimum raw p=`0.015842`; minimum Holm=`1.0`; minimum BH q=`0.997939`; no holdout selections and no promotion. |
+| Chronological ML calibration | **COMPLETED RESEARCH PASS.** MarketAnchor leads the 2023 selection slice. MarketPlatt’s 2024 edge and OffsetLinear’s 2025 edge have bootstrap intervals crossing zero; GradientResidual is worse in 2024. Current/prior-season SRS splits are descriptive only. |
+| PL/OU calibration | **COMPLETED RESEARCH PASS.** PL Offset difference `-0.000400`, CI `[-0.002860,+0.002019]`; OU AdaptiveShadow `-0.000162`, CI `[-0.001741,+0.001842]`; PoissonShadow `-0.000345`, CI `[-0.002385,+0.001917]`. No valid 2024 price holdout. |
+| V15 individual-game challenger | **RECOVERED PROSPECTIVE EVIDENCE; NO PROMOTION.** October 27 package has 10 official final games, 140 model-only contracts, zero authorized stake, and exploratory intervals crossing zero. V15 remains research-only. |
+| PuckCast/MomentumNHL comparison | **RESEARCH-ONLY OUTCOME AUDIT; NO PROMOTION.** The full root PuckCast capture has 12 exact ML forecasts and joins all 12 final official games: PuckCast accuracy `0.6667`, Brier `0.246616`, log loss `0.692922`; frozen Day-0 is accuracy `0.7500`, Brier `0.238307`, log loss `0.675342`. PuckCast minus Day-0 Brier is `+0.008309`. A six-row refresh subset is separately pinned. The native receipt hash matches the full capture, but row-level source hash `60d3…` differs, so source variants remain explicitly unauthenticated/research-only; the reusable detector is `external_baseline_provenance_audit.py`. MomentumNHL has zero verified probability rows; no quote/production comparison or promotion is authorized. |
+| Grand Salami V13/V14 | **PARTIAL/BLOCKED.** V14 historical distribution inputs and five bucket-stat rows reproduce exactly across 850 regular-season slates. The executable scorer, legal half-line parity and matched book-native GS quote cohort remain unrecovered. Current GS rows are user-pasted, timestamp-unknown research only. |
+| Adjusted Kelly certification | **BLOCKED.** Later packages lack the complete combination of calibrated probability uncertainty, available prices, open exposure, dependence and chronological growth/drawdown evidence. ML/PL/OU sizing remains research-only and blocked. |
+| Research tiers | **No production tier changes.** ML/PL/OU challenger diagnostics are `Pass`; GS SRS aggregate is `Lean` for quote acquisition only; integer-lattice/residual proxies are `Pass for promotion`; quote-ineligible segments are `BLOCKED/Unrated`. |
+
+## Reproduction entry points
+
+The package’s deterministic, offline verifiers are in
+`docs/research/reproduction/nhl-2026-12-04/`:
+
+- `registry_recovery_audit.py`, `historical_html_snapshot_audit.py`, `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
+- `ml_champion_independent_discovery.py`, `ml_calibration_audit.py`, `pl_ou_calibration_audit.py`
+- `v15_prospective_audit.py`, `v15_market_coverage_audit.py`, `segment_pnl_boundary_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
+
+The detailed evidence record, source hashes and remaining gaps are in
+`2026-12-03-nhl-authority-overlay-audit.md`. Inputs from the user research
+Library remain outside Git; only hashes, schemas, statuses and reproducible
+audit logic are committed.
+
+## Next evidence required
+
+1. Recover the immutable v0.1 segment registry and its exact quote-linked rows.
+2. Obtain raw, book-identified, pregame ML/PL/OU snapshots for the missing historical games and timing-complete PL/OU cohorts.
+3. Recover executable V14 source/parameters and matched Grand Salami lines, prices, settlement convention and dependence inputs.
+4. Accumulate a genuinely prospective, final-result external-baseline cohort and a multi-season chronological challenger holdout.
+5. Only after those gates, reassess research tiers and certify any sizing method; no automatic promotion is implied by positive EV or small-sample results.
+
+## Overnight continuation checkpoint
+
+The continuation performed a fresh exact-name recovery pass. No file named
+`NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx` or
+`PROSPECTIVE_CHALLENGER_REGISTRY` exists in the repository or local research
+workspace. Four local text/overlay files mention the historical workbook only
+as a data-dictionary reference; none contains the registry payload or its
+quote-linked rows. Connected Drive exact-name searches returned no matching
+file. The blocker therefore remains an evidence-recovery gap, not a parser
+failure or permission to substitute a later registry.
+
+The committed `registry_recovery_audit.py` makes this local check repeatable:
+exact payload filenames are searched across all supplied roots, while only
+reference text below 25 MiB is content-scanned so large archival overlays
+cannot stall an overnight run. A skipped-large-file count is emitted
+explicitly; it never turns a filename absence into a recovered registry.
+
+The read-only operational checks also remained stable: `python -m gambling
+audit` returned integrity `ok`, zero foreign-key errors, 28 capture batches,
+39 quote cohorts, 1,156 events, 6,936 market quotes, 10,173 model scores and
+148 settlements. The frozen Nov. 11 replay exited 0; NHL retained no
+production-authorized rows and only the previously recorded research-positive
+rows. `data/history.sqlite` remained SHA-256
+`55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577`.
+
+No new quote cohort, registry payload or model release was found. The active
+heartbeat remains the next recovery mechanism; until new evidence arrives,
+the historical registry and provenance-complete ML/PL/OU quote gates stay
+`BLOCKED` and the production boundary stays unchanged.
+
+## Historical rendered HTML evidence
+
+A connected Drive Bovada NHL HTML snapshot (`Bet on NHL Odds, Lines and Props
+_ Bovada 3.11.23.html`, Drive file ID
+`1Ngzj9pik24hOz6NBsiJP9JbQqctDT9j2`) was inspected with the committed
+`historical_html_snapshot_audit.py`. It exposes four unique event IDs, 24
+rendered price spans, and `Spread`, `Win`, and `Total` market sections. The
+HTML contains bookmaker event IDs in event URLs but no market-side quote IDs
+and no machine-readable retrieval timestamp. Drive file metadata timestamps
+are not substituted for quote time. This is therefore partial historical
+market evidence, classified `RESEARCH_ONLY_BLOCKED`; it is not added to the
+ML/PL/OU quote cohort and cannot support EV, tier or P&L claims.
+
+The focused Drive title inventory (`Bovada 2023 NHL` / `NHL Odds` searches)
+returned 91 rendered HTML results representing 46 unique snapshot dates from
+2022-10-10 through 2023-04-08; most dates have two duplicate copies. This is
+useful partial 2022-23 market-slate evidence, but it is not a daily full-slate
+capture and the same focused searches returned no 2023-24 or 2024-25 Bovada
+HTML title matches. The inventory therefore narrows the missing-data statement
+without changing the provenance gate: every recovered HTML file still needs
+its own content hash, source URL, retrieval time, event ID and market-side
+quote ID before any ML/PL/OU row can become quote-eligible.
+
+Two duplicate pairs were fetched and compared directly: the 2023-03-11 pair
+(Drive IDs `1Ngzj9pik24hOz6NBsiJP9JbQqctDT9j2` and
+`1_zUHgqsMWkH3nO710gBqhImPkxBFf1ne`) and the 2023-04-08 pair (IDs
+`1QhZMKBDlCha1J0kGZNJiqHmCjH1aenQf` and
+`1J7bqTTuWW7ZGIhY1m3b28jcemXKeL6wV`) have identical rendered content and
+identical source-modification times. Their different Drive-created times are
+storage-copy metadata, not quote retrieval times. The committed comparison
+helper therefore collapses identical copies to one snapshot and never treats
+different content as independent without separate retrieval provenance.
+
+A later inventory pass also found a three-copy 2023-05-10 snapshot:
+`1zFcNp9sghfOcKtvcXdHLF-bSI4SiPxJj`,
+`116cxivOXzOvG-JZMqiQTC45cx0kjIMH1`, and
+`1tRngnXtsB0wmaRMuSCp-CzStnSMATA_O`. All three have 190,401 characters,
+identical rendered content, and the same source URL
+`https://www.bovada.lv/sports/hockey/nhl`; the Drive source-modification time
+is 2023-05-10T14:42:46Z (the third copy is one second earlier). The snapshot
+contains five event IDs and 32 rendered price spans across Spread/Win/Total,
+but no machine-readable retrieval timestamp or market-side quote ID. It is
+therefore one additional `RESEARCH_ONLY_BLOCKED` snapshot, not three samples
+and not a provenance-complete 2022–25 quote row.
+
+A fresh connected-Drive metadata pass also issued exact, non-content queries for
+`NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx`,
+`NHL_PROSPECTIVE_CHALLENGER_REGISTRY.csv`, `NHL_SEGMENT_REGISTRY.xlsx`, and
+names containing both `NHL` and `registry` (all with `trashed = false`). Each
+query returned zero files. This is an additional recovery check, not evidence
+that a missing registry exists; the frozen v0.1 gate remains `BLOCKED` and no
+later registry or broad text-search false positive is substituted.
+
+The separately archived Day-0 parameter artifact was independently inspected
+without treating it as the missing v0.1 registry: `DAY0_2026_27_FROZEN_SEGMENT_PARAMETERS.json`
+has SHA-256 `32461fb1adf0e3dfa8ede4e2109522f6b00465bd7f2c94b8bc2a181c28e42437`,
+22 ML/PL/OU coefficient keys, model id
+`NHL_DAY0_THREE_MARKET_K200_PRIOR_THROUGH_2025`, and `max_training_season_end`
+2025. Every coefficient has `training_resolved <= training_quotes`; its
+`conditional_pair_projection` is explicitly research-unvalidated. This
+confirms a frozen current-season parameter artifact while preserving the
+separate v0.1 registry recovery gate.
+
+The archived V15 joint manifest provides a separate historical coverage audit:
+2022 has 1,262 observed-archived and 50 retrospective Day-0 proxy rows; 2023
+has 301 and 1,011; 2024 has 13 and 1,299; and 2025 has 59 and 1,253. The
+manifest itself calls the proxy totals synthetic and not genuine market tests.
+The committed `v15_market_coverage_audit.py` therefore reports the observed
+and proxy populations separately and assigns zero proxy rows to the
+quote-eligible cohort. This preserves the market-slate reconstruction while
+keeping retrospective proxies `RESEARCH_ONLY_PROXY_COVERAGE_BLOCKED`.
+
+The external Dec. 3–4 delivery also contains a separate cash ledger and paper
+ledger. The committed `segment_pnl_boundary_audit.py` reconciles the sampled
+cash receipt to 233 ledger rows, $7,626.90 staked and -$61.05 P&L, while
+finding 90 rows with proxy/unverified model evidence and only 58 settlement
+transaction IDs. It therefore blocks model-level P&L attribution even when
+the cash ledger totals reconcile. Paper rows remain
+`HYPOTHETICAL_RESEARCH_ONLY`; neither artifact changes production authority.
+
+The three missing ML target IDs were checked separately. Each appears in the
+official-results and target-slate ledgers, but each row is explicitly
+`BLOCKED` with `NO_VERIFIED_PAIRED_PREGAME_BOOKMAKER_QUOTE`; no ML score or
+quote row was recovered. Exact connected-Drive and GitHub searches for
+`2022020485`, `2023020691`, and `2023021164` each returned zero matches. The
+current external ledger hashes are `official_results.csv`
+`04f7d83be925db5b733153bd8c6ce96f135fa8b03dbe7998662b5e89c08aac91` and
+`target_market_slate.csv`
+`6641f642fc1efacd5aae1fe0420d4ebcf6a6fd04979c69f5e939ef76235f30f4`.
+This narrows the remaining gap to quote/model evidence rather than an unknown
+game outcome; no substitute row is created.
+
+Date-targeted connected-Drive searches for the missing-game dates
+`2022-12-17`, `2024-01-18`, and `2024-03-29` (using NHL/Bovada and date-form
+title variants) also returned zero files. The absence of a dated HTML snapshot
+does not change the ledger result or authorize a historical quote substitution.
+
+Public-source discovery identified [The Odds API historical archive](https://the-odds-api.com/historical-odds-data/)
+and [PuckAPI historical NHL odds documentation](https://puckapi.com/docs/get-odds)
+as acquisition leads for a future reproducible
+backfill. No project credential, raw bookmaker response, retrieval timestamp,
+bookmaker event ID, or market-side quote ID was recovered from either lead, so
+zero rows were ingested and the provenance-complete quote gate remains blocked.
+
+The official Odds API V4 documentation makes this lead technically viable but
+not yet project evidence: historical odds snapshots are available from 2020-06-06
+(10-minute cadence, moving to 5-minute cadence from September 2022) on paid
+plans; the historical events endpoint returns event IDs, teams and commence
+times; and the odds response carries the snapshot timestamp, bookmaker key,
+market key, per-market `last_update`, outcome price and point. The vendor's
+official Apps Script example also emits `timestamp`, event `id`, bookmaker,
+market, `last_update`, label, price and point columns. These fields could meet
+the project provenance contract for a separately authorized provider/bookmaker
+cohort, but they do not prove Bovada coverage and must not be silently
+substituted for the frozen Bovada quote authority. No API key or raw response
+was available, so no NHL rows were requested or ingested.
+
+A third lead, the public [sportsbookreview.com archive scraper](https://github.com/beckettrj/sportsbook-scraper2/tree/cbd18ed9c92e17baa48381cf4f5be2b947304317), advertises NHL archive coverage through 2023 and fields for opening/closing ML, spread and totals. Its pinned scraper source stores only normalized date/team/score/odds fields; it does not retain retrieval timestamps, bookmaker event IDs or market-side quote IDs. It is therefore a reproducible acquisition lead but remains `RESEARCH_ONLY_BLOCKED` until raw, book-identified responses are supplied.
+
+The official [PuckAPI `get_odds` documentation](https://puckapi.com/docs/get-odds) is a more specific future acquisition lead: it advertises season/game retrieval for NHL closing lines from 2019-20 onward, with bookmaker filtering, opening/closing snapshot labels, game IDs, market prices/points, and a per-snapshot `capturedAt` timestamp. The documented response is sufficient to evaluate a separately authorized non-Bovada cohort, but the endpoint is credit-billed and the project has no API key, raw response, retrieval log, bookmaker event/quote identifiers, or evidence that its bookmaker archive is Bovada. The PuckAPI coverage notes also say availability varies by game, book and market. Therefore no request was made, no rows were ingested, and this lead cannot repair the frozen Bovada v0.1 gate or authorize provider substitution.
+
+The official [PuckAPI timing and rights documentation](https://puckapi.com/docs/timing-and-rights) adds two material provenance limits: the provider does not publish a source list per dataset and keeps only the current version of each record, without per-record revision history or revision IDs. It also states that opening is not necessarily a book's first posting and that closing is recorded once the game starts, with no closing snapshot available before puck drop. Those semantics cannot establish the project's strictly pregame, contemporaneous quote cutoff from documentation alone. The machine-readable companion `docs/research/reproduction/nhl-2026-12-04/puckapi_provenance_audit.json` records these gaps and the zero-row/zero-authority boundary; its offline tests prevent a future provider lead from silently becoming a quote cohort.
+
+The same Drive inventory surfaced six native XLSX leads: `NHL_DB_Gamble.xlsx`
+(`1QHsxb9rITlFROzZANA29IDypdJaDAmRi`), `NHL_DB_Gamble2.xlsx`
+(`1JfoiXtPyMZohmlWNbIao98MYNvWnnfZU`), `NHL_DB_Gamble_Excel2.xlsx`
+(`1rD8HBQldT25gMIWIvMUDKJSMor89rDz5`), `NHL_DB_Gamble91.xlsx`
+(`15Z0X1SdK0Ko1UFI67IIVUccqbW92smdi`), `NHL_DB_Gamble_2021.xlsx`
+(`1ZujcyH9D58J-b9cYHVjVceyf4582C5kL`), and `NHL_DB_Gamble_Excel.xlsx`
+(`1lLK4ScVKmqHYRl6qTOGiz1euRs1JxNZG`). Read-only Drive exports of four
+workbooks contain derived odds, puck-line, totals, model-estimate, score and
+ledger columns; the parsable date rows span 2021-03-28 through 2024-12-19,
+with recurring 2021/2022 sections and later mixed calculation sections. None
+contains a source URL, bookmaker name, retrieval timestamp, bookmaker event ID,
+market-side quote ID, or an immutable quote-capture key. `NHL_DB_Gamble2.xlsx`
+is a 9,349,095-byte native workbook whose readable export is empty at the
+connector limit. A temporary read-only inspection resolved it as an NFL
+workbook (`NFL_Results`, `NFL_DB_HISTORY`, `ODDS_API_NFL_Hist`, and related NFL
+model/ledger tabs), not NHL data; its SHA-256 is
+`9cc985b3a93c20be6ac20f8f8ae3fd680b1ce2e7fb356729262db923d0631ed8`. It was
+not downloaded into the project or treated as NHL evidence. The similarly named
+files are therefore deduplicated metadata/derived-ledger leads, not quote
+cohorts. Their `Net $`, `BET $`, `My Bet`, model-estimate and odds columns are
+not reconciled account records and cannot be used for P&L attribution. Status:
+`RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows ingested and no registry,
+probability, tier, or daily-betsheet state changed.
+
+A broader connected-Drive search also found Hockey-Reference league-summary
+HTML snapshots for 2022-23 (including 2023-02-12, 2023-02-19, 2023-02-26,
+2023-03-12, 2023-03-26, and 2023-04-02), 2023-24 (2024-03-19, 2024-03-24,
+2024-04-07, and end-of-year), and 2024-25 (2024-12-23). Representative
+snapshots (`1cv0MqVuEsT5vZIc8rseUprSu49H9x4o9`,
+`158xR_e46Joi6WaUGm8UhNNr1rH0WZpus`, `1jHV0Xois-MajdXGA4JYxSE0hqvLq4PK2`,
+and `10lBIchRvevna_6MjnNISsmukSL4cISzj`) point to Hockey-Reference league
+pages and contain rendered result tables, but no bookmaker, market-side quote,
+retrieval-time, or quote-ID fields. They are result-only cross-check leads and
+cannot fill the missing ML/PL/OU market layer. The same search found
+`NHL_DB_Gamble81.xlsx` (`15Lq6y7Ej4qkDkB24xuTnUt2ufxj18hXg`, native SHA-256
+`A75388D022A58623AEC6BDE686785038B77C157CDD393A789C2CC6A12AF06F11`), whose
+derived odds/model ledger has no provenance columns; it remains blocked and
+un-ingested. Tableau `tabprotosrv` text logs only describe opening that
+workbook and contain no quote payload. No registry, quote cohort, or production
+state changed.
+
+Targeted Drive terms `NHL quote`, `NHL market`, `NHL odds`, and `NHL registry`
+returned only the already-audited betsheets, derived ledgers, rendered Bovada
+or Hockey-Reference pages, and unrelated text/document false positives; no raw
+JSON/CSV quote capture or registry payload was found. This closes the filename
+and keyword inventory pass without weakening the provenance gate.
+
+Native inspection of `NHL_DB_Gamble_Excel.xlsx` (`1lLK4ScVKmqHYRl6qTOGiz1euRs1JxNZG`,
+SHA-256 `45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526`)
+also checked for omitted hidden evidence. The workbook has eight visible sheets,
+including `NHL_DB_Gamble_Excel`, `NHL_Model`, `Schedule & Results`, and
+`Spread Data`; no hidden sheets exist, and no sheet header contains a source URL,
+bookmaker, event ID, quote ID, retrieval timestamp, or capture key. Its primary
+sheet remains a derived odds/model/ledger table and is not quote-eligible.
+
+The two other native NHL workbook variants were checked the same way:
+`NHL_DB_Gamble_Excel2.xlsx` (`1rD8HBQldT25gMIWIvMUDKJSMor89rDz5`, SHA-256
+`ec08985f77faf4e1354c96bc58d87071b0a8f4f961fcc6cc40eb118978a919c2`) has nine
+visible sheets, and `NHL_DB_Gamble.xlsx`
+(`1QHsxb9rITlFROzZANA29IDypdJaDAmRi`, SHA-256
+`abdb68642365c95a67066fc307a4d0b443bae8b560993917617df416fafff484`) has
+eight visible sheets (one empty analysis tab). Neither has hidden sheets or a
+source/bookmaker/event/quote/retrieval header in any sheet. All three native
+variants therefore remain derived-only, quote-ineligible evidence.
+
+The machine-readable companion
+`docs/research/reproduction/nhl-2026-12-04/drive_workbook_provenance_audit.json`
+hash-pins the native artifacts, records the zero-row/zero-eligibility boundary,
+and keeps the wrong-sport workbook separate from NHL evidence. Its offline
+regression test prevents a future workbook refresh from silently becoming a
+quote cohort.
+
+The overnight rerun reproduced the declared research gates from the hash-pinned
+ledgers: ML discovery used input SHA-256
+`6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
+175 hypotheses, selected none, and assigned `Pass` to all 175; ML calibration
+used 500 deterministic week-block bootstrap replicates with production
+promotion false. PL input SHA-256 is
+`4c26563dbaa1c8a802913c16c18e523218ef3c0045766c024d216d627da36748` and
+remains `OUTCOME_ONLY_NO_PRICE_FIELDS` with zero quote-eligible rows. OU input
+SHA-256 is `d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3`,
+remains `PRICE_PRESENT_BUT_TIMING_UNVERIFIED`, and also has zero quote-eligible
+rows. No production authority changed.
+
+The consolidated machine-readable cohort gate at
+`docs/research/reproduction/nhl-2026-12-04/historical_quote_cohort_gate.json`
+now records the same boundary across all three requested markets: 4,195 of
+4,198 ML rows have later-package direct provenance but none has the full
+quote-source/timestamp/bookmaker-event/market-side quote contract; PL has 1,398
+2024-25 outcome rows but zero price rows; and OU has 59 prices, all timing
+unverified. The frozen v0.1 registry replay and discovery-promotion gates are
+explicitly false. This is a package-level evidence index, not a replacement
+registry or a production authorization.
+
+An additional read-only artifact, `NHL_DB_CLEAN_REBUILT_2025.xlsx`, was found
+in the local research archive and hash-pinned at
+`docs/research/reproduction/nhl-2026-12-04/clean_rebuilt_workbook_provenance_audit.json`.
+Its `NHL_Games` sheet contains 6,551 result/model rows, including 1,395 rows
+with ML values and 1,396 with total lines in season-end 2022, and 301 ML/total
+rows in season-end 2023. The workbook labels the archive source as
+SportsbookReview with the book unspecified, uses closing labels rather than
+retrieval timestamps, and has no bookmaker, event-ID, or market-side quote-ID
+fields. It is therefore a useful coverage lead but remains
+`RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows were ingested or made
+quote-eligible. Its separate `Source_Records` tab has 2,654 rows, but only
+source-row/date/team/identity/stake/net/selection fields and zero provenance
+headers, so it does not repair that classification. A target-slate crosswalk
+finds 301 market-like rows for 2022-23, none for 2023-24, and 59 for 2024-25
+(360 target IDs total); all remain research-only because the quote provenance
+contract is absent.
+
+The frozen-first operational rerun is hash-pinned at
+`docs/research/reproduction/nhl-2026-12-04/frozen_operational_boundary_rerun_20261204.json`.
+Against SQLite SHA-256
+`55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577`, it
+reproduced 558 score rows, 494 quote-linked rows, 441 `PASS`, 21
+`RESEARCH_POSITIVE_EV`, 96 `UNSCORED`, and zero production-authorized rows.
+The current boundary is verified unchanged; the historical v0.1 registry remains
+unavailable and no historical discovery was allowed to alter it.
+
+The daily-export boundary was independently rechecked and pinned at
+`docs/research/reproduction/nhl-2026-12-04/daily_export_boundary_recheck_20261204.json`.
+The Dec. 3 export has 222 rows and the Dec. 4 provisional export has 72 rows;
+both have zero authorized-stake rows and zero populated Adjusted Kelly values.
+Their quote statuses remain explicitly unverified/user-pasted, so the research
+workstream has not changed daily-betsheet behavior.
+
+The read-only SQLite audit paths now use normalized Windows file URIs. The
+full NHL-focused offline suite passes 88/88 tests locally; `python -m gambling
+audit` remains integrity-OK with zero foreign-key errors, and the frozen Nov.
+11 replay remains unchanged.

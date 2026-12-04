@@ -1,0 +1,26 @@
+{
+  "audit": "NHL-FROZEN-OPERATIONAL-BOUNDARY-RERUN-2026-12-04",
+  "database_sha256": "55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577",
+  "score_rows": 558,
+  "quote_linked_rows": 494,
+  "action_status_counts": {"PASS": 441, "RESEARCH_POSITIVE_EV": 21, "UNSCORED": 96},
+  "production_authorized_rows": 0,
+  "production_authority_changed": false,
+  "frozen_first_rule": "RERUN_CURRENT_OPERATIONAL_BOUNDARY_BEFORE_ANY_HISTORICAL_DISCOVERY",
+  "replay_status": "CURRENT_OPERATIONAL_BOUNDARY_VERIFIED; HISTORICAL_V0_1_REGISTRY_UNAVAILABLE",
+  "groups": [
+    {"model_role": "CHAMPION", "model_version": "NHL-ML-DAY0-V1-2026-10-25", "action_status": "PASS", "rows": 91},
+    {"model_role": "CHAMPION", "model_version": "NHL-ML-DAY0-V1-2026-10-25", "action_status": "RESEARCH_POSITIVE_EV", "rows": 1},
+    {"model_role": "CHAMPION", "model_version": "NHL-PL-DAY0-V1-2026-10-25", "action_status": "PASS", "rows": 92},
+    {"model_role": "CHAMPION", "model_version": "NHL-OU-DAY0-V1-2026-10-25", "action_status": "PASS", "rows": 76},
+    {"model_role": "CHAMPION", "model_version": "NHL-OU-DAY0-V1-2026-10-25", "action_status": "RESEARCH_POSITIVE_EV", "rows": 16},
+    {"model_role": "CHALLENGER", "model_version": "NHL ML V3", "action_status": "PASS", "rows": 92},
+    {"model_role": "CHALLENGER", "model_version": "NHL PL V1", "action_status": "PASS", "rows": 44},
+    {"model_role": "CHALLENGER", "model_version": "NHL PL V1", "action_status": "UNSCORED", "rows": 48},
+    {"model_role": "CHALLENGER", "model_version": "NHL V15 Conditional Count", "action_status": "PASS", "rows": 44},
+    {"model_role": "CHALLENGER", "model_version": "NHL V15 Conditional Count", "action_status": "UNSCORED", "rows": 48},
+    {"model_role": "CHALLENGER", "model_version": "NHL_V15_FROZEN_MORNING", "action_status": "RESEARCH_POSITIVE_EV", "rows": 3},
+    {"model_role": "RESEARCH_BASELINE", "model_version": "NHL_DAY0_APPROX_FROM_ROUNDED_EV", "action_status": "PASS", "rows": 2},
+    {"model_role": "RESEARCH_BASELINE", "model_version": "NHL_DAY0_APPROX_FROM_ROUNDED_EV", "action_status": "RESEARCH_POSITIVE_EV", "rows": 1}
+  ]
+}
