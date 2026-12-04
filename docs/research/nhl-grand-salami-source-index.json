@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-03",
+  "reviewed_on": "2026-12-04",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -167,7 +167,8 @@
     "private_current_research_checkpoint_import_verified": false,
     "exact_frozen_historical_v15_forecast_ledger_available": false,
     "independent_original_gs_spread_checkpoint_available": false,
-    "prospective_timestamped_paired_gs_quotes_collected": false
+    "prospective_timestamped_paired_gs_quotes_collected": false,
+    "historical_v15_artifact_search_completed": true
   },
   "guardrails": [
     "Original V14 totals is an audit replay only: positive half-line push probability is not a legal settlement distribution",
@@ -177,5 +178,45 @@
     "Adjusted Kelly is unavailable until the original joint posterior-aware contract is recovered and validated",
     "Importing STAGED research data never authorizes a model or a wager",
     "Do not commit private archives, account exports, runtime SQLite or unreconciled results"
-  ]
+  ],
+  "research_artifact_review": {
+    "reviewed_on": "2026-12-04",
+    "objective": "Determine whether persistent research artifacts satisfy the exact frozen V15 ledger or independent original Grand Salami spread checkpoint gate.",
+    "result": "Related artifacts located; both comparison gates remain blocked.",
+    "artifacts": [
+      {
+        "name": "NHL_V15_PROSPECTIVE_CONTROL_2026_10_24.xlsx",
+        "size_bytes": 22253,
+        "coverage": "12 games; 24 totals rows; 24 ML/PL rows",
+        "release": "V15 Conditional Count V6; NHL-MODEL-AUTHORITY-V15-2026-10-22",
+        "frozen_at_utc": "2026-10-24T13:53:48Z",
+        "limitation": "Single frozen slate; Grand Salami quote missing; not the exact historical V15 ledger required for broad comparison",
+        "embedded_provenance_digests": {
+          "original_quotes_sha256": "0dad9a780213cd9baced28ec68ad9c09c4dfd0f3f423681d8edffbaca59b3513",
+          "v15_artifact_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+          "v15_predictions_sha256": "65d567512ce43b800bc6767c24cffa05a615f7e3df8a09208fc6990a4d363a9c"
+        }
+      },
+      {
+        "name": "NHL_NOV2026_RECOVERY_REPORT.md",
+        "size_bytes": 7799,
+        "coverage": "37 physical matchups; 558 model-side records; 360 quote-side records; 60 event-capture records; 3 frozen V15 totals rows; 92 V15 totals rows unscored",
+        "limitation": "No continuous exact V15 ledger; quote timestamps/features not fully certified"
+      },
+      {
+        "name": "NHL_GRAND_SALAMI_DIRECT_LINE_AUDIT_V1.csv",
+        "size_bytes": 1213,
+        "coverage": "10 direct-line rows from 2022-02-16 through 2026-10-10",
+        "limitation": "No model forecast, spread score, quote timestamp or independent original release identifier; descriptive only"
+      },
+      {
+        "name": "NHL_OCT27_REVISED_11_GAME_PREGAME_SCORE_REPORT.md",
+        "size_bytes": 6452,
+        "coverage": "11-game research-only diagnostic; GS 69.5 at -103/-117; nominal Under probability 56.5%",
+        "limitation": "Report states title/date mismatch and no historically verified same-slate GS residual calibration; not an independent original spread checkpoint"
+      }
+    ],
+    "decision": "Do not change the two blocked availability flags, do not claim operational synchronization, and do not promote or authorize any model or wager.",
+    "next_action": "Obtain approved access to the actual shared gambling/modeldata SQLite and private archive; then run staged sync/readback and exact-artifact parity checks."
+  }
 }
