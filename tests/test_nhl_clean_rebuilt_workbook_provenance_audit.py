@@ -23,6 +23,14 @@ class TestNHLCleanRebuiltWorkbookProvenanceAudit(unittest.TestCase):
         self.assertEqual(self.payload["by_season_end"]["2024"]["rows_with_any_ml"], 0)
         self.assertEqual(self.payload["by_season_end"]["2025"]["rows_with_total_line"], 59)
 
+    def test_target_crosswalk_does_not_promote_derived_rows(self):
+        crosswalk = self.payload["target_slate_crosswalk"]
+        self.assertEqual(crosswalk["market_rows_with_target_id"], 360)
+        self.assertEqual(crosswalk["2022-23"]["target_ids_with_workbook_market"], 301)
+        self.assertEqual(crosswalk["2023-24"]["target_ids_with_workbook_market"], 0)
+        self.assertEqual(crosswalk["2024-25"]["target_ids_with_workbook_market"], 59)
+        self.assertEqual(crosswalk["status"], "RESEARCH_ONLY_NO_PROVENANCE")
+
     def test_provenance_gate_blocks_derived_rows(self):
         self.assertEqual(self.payload["source_records"]["rows"], 2654)
         self.assertEqual(self.payload["source_records"]["provenance_headers"], [])

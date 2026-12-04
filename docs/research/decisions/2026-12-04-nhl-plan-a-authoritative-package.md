@@ -308,4 +308,7 @@ fields. It is therefore a useful coverage lead but remains
 `RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows were ingested or made
 quote-eligible. Its separate `Source_Records` tab has 2,654 rows, but only
 source-row/date/team/identity/stake/net/selection fields and zero provenance
-headers, so it does not repair that classification.
+headers, so it does not repair that classification. A target-slate crosswalk
+finds 301 market-like rows for 2022-23, none for 2023-24, and 59 for 2024-25
+(360 target IDs total); all remain research-only because the quote provenance
+contract is absent.

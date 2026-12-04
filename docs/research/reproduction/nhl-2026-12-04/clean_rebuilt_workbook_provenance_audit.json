@@ -27,6 +27,14 @@
     ],
     "provenance_headers": []
   },
+  "target_slate_crosswalk": {
+    "target_slate_sha256": "6641f642fc1efacd5aae1fe0420d4ebcf6a6fd04979c69f5e939ef76235f30f4",
+    "2022-23": {"target_games": 1400, "workbook_market_rows": 301, "target_ids_with_workbook_market": 301, "target_ids_missing_market": 1099},
+    "2023-24": {"target_games": 1400, "workbook_market_rows": 0, "target_ids_with_workbook_market": 0, "target_ids_missing_market": 1400},
+    "2024-25": {"target_games": 1398, "workbook_market_rows": 59, "target_ids_with_workbook_market": 59, "target_ids_missing_market": 1339},
+    "market_rows_with_target_id": 360,
+    "status": "RESEARCH_ONLY_NO_PROVENANCE"
+  },
   "required_provenance_fields_absent": [
     "quote_source_url",
     "bookmaker",
