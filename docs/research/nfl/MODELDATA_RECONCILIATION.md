@@ -1,6 +1,6 @@
 # NFL-B01 modeldata reconciliation contract
 
-Recorded December 4, 2026 (America/Chicago). This is a repository-schema review, not a query of the user's local SQLite file.
+Recorded December 3, 2026 (America/Chicago). This is a repository-schema review, not a query of the user's local SQLite file.
 
 ## Authoritative join path
 

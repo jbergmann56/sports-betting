@@ -69,6 +69,6 @@ The [prospective cohort protocol](PROSPECTIVE_COHORT.md), [source-limited invent
 
 The pinned [Adjusted Kelly defect record](KELLY_DEFECT.md) connects checkpoint 47's reversed exposure and duplicate contract identity failures to a research-only keyed input guard and synthetic tests. The status remains Identified: the recovered optimizer was not patched, no actual allocations were generated and the predictive joint distribution/exposure remain uncertified.
 
-## Priority 1 reconciliation boundary — December 4, 2026
+## Priority 1 reconciliation boundary — December 3, 2026
 
 The [modeldata reconciliation contract](MODELDATA_RECONCILIATION.md) now records the authoritative join path and the fields that are unavailable in the historical score table alone. A real cohort remains blocked until immutable feature, receipt, source-hash, unconditional-probability and outcome manifests are reconciled. No reconstructed or conditional probability is promoted to prospective evidence.
