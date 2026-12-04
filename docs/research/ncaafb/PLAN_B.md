@@ -80,7 +80,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Out-of-sample probability calibration | Partial |
 | Brier score and log-loss evaluation | Partial |
 | Calibration slope and intercept | Pending |
-| Sample-size and uncertainty analysis | Pending |
+| Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; 59 finals remain secondary-sourced, and multiweek dependence/parameter uncertainty remain open |
 | Segment stability across seasons | Pending |
 | Prospective paper performance | Partial |
 | SP+ benchmark comparison | Partial |
@@ -118,13 +118,15 @@ The user-added research workstream prioritizes broad probability estimates separ
 | 1 | Separate probability estimation from betting eligibility | Partial — research-only output contract is now defined; implementation and historical backfill remain open |
 | 2 | Evaluate extending Challenger 1 across the full spread population | Partial — in the 67-game replay, only 1 game meets the frozen higher-slope-underdog/|Z| gate; 62 games are outside the gate; 61 are decisive and the extension scores worse than a 50% baseline, exploratory only |
 | 3 | Evaluate extending Challenger 2 across the full spread population | Partial — no distinct Challenger 2 release ID is identified in the checked-in authority/scorer; Champion V2 remains the Champion and is not relabeled |
-| 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — all four original Week 12 artifacts recovered and hash-verified; exact numerical replay passed for 61/61 games (122 spread sides); chronological feature verification and outcome validation remain open. The separate 63/67 Week 13 replay retains its original limits |
+| 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — all four original Week 12 artifacts recovered and hash-verified; exact numerical replay passed for 61/61 games (122 spread sides); the [outcome comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) adds provisional 61-game metrics and game-bootstrap intervals (both include zero gain); two finals primary-verified, 59 secondary-only. Feature chronology and broader validation remain open |
 | 5 | Recover or develop comprehensive moneyline probability models | Partial — the Week 13 replay has one shared W8+ ML probability across 67 games; no distinct ML challenger or full-population probability model |
 | 6 | Recover or develop comprehensive totals probability models | Partial — the replay has no unconditional P(win/push/loss); one Under row shows the old 54/99 decisive research value without push calibration |
 | 7 | Retain existing selective strategies as distinct eligibility rules | Partial — preserve them as separate policy outputs while general estimates are researched |
-| 8 | Compare all models on identical out-of-sample game populations | Pending — the [Shadow artifact recovery](SHADOW_V3_ARTIFACT_RECOVERY_20261204.md) clears missing dependencies for 61 Week 12 games; verified finals, feature chronology and supported common-model coverage still require audit. The separate Week 13 replay overlaps on only one game |
+| 8 | Compare all models on identical out-of-sample game populations | Partial — [same-side comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) now includes Shadow, market, Challenger and stored Champion probabilities on two primary-verified games; Champion tiers remain Pass. Full supported common-population comparison, remaining 59 primary finals and historical chronology remain open |
 
 See the [NCAAFB research probability output contract](PROBABILITY_OUTPUT_CONTRACT.md). Probability outputs must be recorded for every supported market side, independently from eligibility; if a model lacks support, record a precise unsupported status. Keep `P(win)`, `P(push)`, and `P(loss)` separate where estimable. Keep model identity, data cutoff, quote line, source provenance, EV/price gate, tier, and authorization distinct. Never expand a selective rule by removing its gate and calling the resulting extrapolation a general probability model.
+
+The [Shadow outcome comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) matches all 61 recovered games to two concordant secondary result tables with zero score conflicts. Shadow's exploratory log loss is 0.869344 versus market 0.876835; paired gain 0.007491, bootstrap 95% interval [-0.000786, 0.015329]. Ten positive Shadow sides went 7–3. Only two finals were independently checked against official school box scores; their same-side comparison favors the market baseline. No model change is supported by this small cohort.
 
 ## First research step: conference championships
 
