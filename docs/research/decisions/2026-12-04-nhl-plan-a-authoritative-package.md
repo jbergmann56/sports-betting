@@ -32,7 +32,7 @@ tier, Kelly output, P&L, wager record or daily-betsheet behavior.
 The package’s deterministic, offline verifiers are in
 `docs/research/reproduction/nhl-2026-12-04/`:
 
-- `registry_recovery_audit.py`, `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
+- `registry_recovery_audit.py`, `historical_html_snapshot_audit.py`, `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
 - `ml_champion_independent_discovery.py`, `ml_calibration_audit.py`, `pl_ou_calibration_audit.py`
 - `v15_prospective_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
 
@@ -78,3 +78,16 @@ No new quote cohort, registry payload or model release was found. The active
 heartbeat remains the next recovery mechanism; until new evidence arrives,
 the historical registry and provenance-complete ML/PL/OU quote gates stay
 `BLOCKED` and the production boundary stays unchanged.
+
+## Historical rendered HTML evidence
+
+A connected Drive Bovada NHL HTML snapshot (`Bet on NHL Odds, Lines and Props
+_ Bovada 3.11.23.html`, Drive file ID
+`1Ngzj9pik24hOz6NBsiJP9JbQqctDT9j2`) was inspected with the committed
+`historical_html_snapshot_audit.py`. It exposes four unique event IDs, 24
+rendered price spans, and `Spread`, `Win`, and `Total` market sections. The
+HTML contains bookmaker event IDs in event URLs but no market-side quote IDs
+and no machine-readable retrieval timestamp. Drive file metadata timestamps
+are not substituted for quote time. This is therefore partial historical
+market evidence, classified `RESEARCH_ONLY_BLOCKED`; it is not added to the
+ML/PL/OU quote cohort and cannot support EV, tier or P&L claims.
