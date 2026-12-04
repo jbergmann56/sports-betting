@@ -64,3 +64,11 @@ A research-only calibration boundary now validates release identity,
 probability coherence, source hashes, training/feature cutoffs, outcome
 chronology, and duplicate observations. No calibration result or probability
 change is present; NFL-B02 remains Partial.
+
+
+## Plan B priority 3 follow-up — December 4, 2026
+
+A research-only integer-spread push boundary now rejects half-point lines,
+unverified push evidence, invalid hashes, unregistered releases, duplicate
+observations, and look-ahead chronology. No push calibration result is present;
+NFL-B03 remains a Promising candidate only.

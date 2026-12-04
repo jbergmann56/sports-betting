@@ -176,3 +176,12 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [ ] Obtain and authenticate the immutable calibration export and source rows.
 - [ ] Compute no calibration metric or probability change until the export is
   reconciled and independently replayable.
+
+
+## NFL Plan B priority 3 integer-spread push boundary (2026-12-04)
+
+- [x] Add a research-only exact-integer push boundary and synthetic
+  chronology/evidence tests.
+- [ ] Obtain and authenticate the integer-spread observation archive.
+- [ ] Compute no push calibration or probability change until source evidence is
+  independently replayable.

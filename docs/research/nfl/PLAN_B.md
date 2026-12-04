@@ -119,3 +119,12 @@ source rows were unavailable, so a research-only input boundary and synthetic
 tests were added for release identity, probability coherence, source hashes,
 cutoffs, outcome chronology, and duplicate observations. No calibration metric,
 refit, or probability change was made.
+
+
+## Priority 3 integer-spread push boundary — December 4, 2026
+
+NFL-B03 remains a Promising candidate, research-only. The source archive and
+authenticated integer-spread observations were unavailable, so a boundary and
+synthetic tests were added for exact integer lines, push verification, source
+hashes, registered releases, and chronology. No push rate, probability,
+calibration, or operational result was computed.
