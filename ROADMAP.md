@@ -183,4 +183,4 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] Fresh-date feature acquisition and quote-time verification remain open; this hardening does not authorize production wagering.
 
 - [x] Search the local ZIP inventory for November 15 model inputs; only a later ESPN schedule/result snapshot was found, so no substitute was promoted.
-- [x] Correct the November 10 V4 replay preprocessing by restoring the required moneyline no-vig anchor: 168/168 selected-side keys matched, max probability difference 1.1e-16, and 0 tier differences. The initial incomplete attempt remains as an audit trail; see `docs/research/implementations/2026-12-04-ncaabb-nov10-v4-replay-correction.md`. No production authorization changed.
+- [x] Correct the November 10 V4 replay preprocessing by restoring the required moneyline no-vig anchor: 168/168 selected-side keys matched, max probability difference 1.1e-16, and 0 tier differences. The initial incomplete attempt remains as an audit trail; see `docs/research/implementations/2026-12-04-ncaabb-v4-replay-correction.md`. No production authorization changed.

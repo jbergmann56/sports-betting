@@ -59,7 +59,7 @@ After restoring the complete preprocessing, all 168 event/market/selected-side
 keys matched saved V4 observations, maximum absolute probability difference was
 1.1e-16, mean absolute difference was 1.2e-17, and tier differences were 0.
 The corrected diagnostic is documented in
-`docs/research/implementations/2026-12-04-ncaabb-nov10-v4-replay-correction.md`.
+`docs/research/implementations/2026-12-04-ncaabb-v4-replay-correction.md`.
 This passes exact V4 probability/tier parity for the named cohort only. It does
 not certify November 15, V5, feature timing generally, profitability,
 calibration, Kelly, or production promotion.
