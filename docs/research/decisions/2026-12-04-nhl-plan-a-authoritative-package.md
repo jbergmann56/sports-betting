@@ -112,6 +112,18 @@ storage-copy metadata, not quote retrieval times. The committed comparison
 helper therefore collapses identical copies to one snapshot and never treats
 different content as independent without separate retrieval provenance.
 
+A later inventory pass also found a three-copy 2023-05-10 snapshot:
+`1zFcNp9sghfOcKtvcXdHLF-bSI4SiPxJj`,
+`116cxivOXzOvG-JZMqiQTC45cx0kjIMH1`, and
+`1tRngnXtsB0wmaRMuSCp-CzStnSMATA_O`. All three have 190,401 characters,
+identical rendered content, and the same source URL
+`https://www.bovada.lv/sports/hockey/nhl`; the Drive source-modification time
+is 2023-05-10T14:42:46Z (the third copy is one second earlier). The snapshot
+contains five event IDs and 32 rendered price spans across Spread/Win/Total,
+but no machine-readable retrieval timestamp or market-side quote ID. It is
+therefore one additional `RESEARCH_ONLY_BLOCKED` snapshot, not three samples
+and not a provenance-complete 2022–25 quote row.
+
 A fresh connected-Drive metadata pass also issued exact, non-content queries for
 `NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx`,
 `NHL_PROSPECTIVE_CHALLENGER_REGISTRY.csv`, `NHL_SEGMENT_REGISTRY.xlsx`, and
