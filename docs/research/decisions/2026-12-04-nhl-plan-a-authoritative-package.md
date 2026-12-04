@@ -129,3 +129,12 @@ has SHA-256 `32461fb1adf0e3dfa8ede4e2109522f6b00465bd7f2c94b8bc2a181c28e42437`,
 `conditional_pair_projection` is explicitly research-unvalidated. This
 confirms a frozen current-season parameter artifact while preserving the
 separate v0.1 registry recovery gate.
+
+The archived V15 joint manifest provides a separate historical coverage audit:
+2022 has 1,262 observed-archived and 50 retrospective Day-0 proxy rows; 2023
+has 301 and 1,011; 2024 has 13 and 1,299; and 2025 has 59 and 1,253. The
+manifest itself calls the proxy totals synthetic and not genuine market tests.
+The committed `v15_market_coverage_audit.py` therefore reports the observed
+and proxy populations separately and assigns zero proxy rows to the
+quote-eligible cohort. This preserves the market-slate reconstruction while
+keeping retrospective proxies `RESEARCH_ONLY_PROXY_COVERAGE_BLOCKED`.
