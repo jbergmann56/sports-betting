@@ -127,3 +127,15 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Register any newly validated research improvement as a distinct release before integration into Plan A.
 
 This draft includes research-only admission and Kelly input-guard code with evidence inventories. No source-data migration, operational scorer change, completed prospective evaluation, model promotion, new allocation or actual cash-P&L refresh is marked complete.
+
+
+## NFL Plan B priority 1 manifest preflight (2026-12-04)
+
+- [x] Add a research-only manifest preflight and synthetic tests for the next
+  immutable modeldata export.
+- [ ] Obtain and reconcile the immutable export, independent source evidence,
+  and outcome manifest; no real cohort is admitted yet.
+- [ ] Compute chronological Champion/Challenger performance only after the
+  admitted export passes the existing gate.
+- [ ] Preserve the draft PR and keep all operational scoring, releases,
+  probabilities, tiers, Kelly allocations and actual cash P&L unchanged.

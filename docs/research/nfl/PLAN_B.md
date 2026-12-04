@@ -72,3 +72,14 @@ The pinned [Adjusted Kelly defect record](KELLY_DEFECT.md) connects checkpoint 4
 ## Priority 1 reconciliation boundary — December 3, 2026
 
 The [modeldata reconciliation contract](MODELDATA_RECONCILIATION.md) now records the authoritative join path and the fields that are unavailable in the historical score table alone. A real cohort remains blocked until immutable feature, receipt, source-hash, unconditional-probability and outcome manifests are reconciled. No reconstructed or conditional probability is promoted to prospective evidence.
+
+
+## Priority 1 manifest preflight — December 4, 2026
+
+The required immutable modeldata export and independent source evidence were not
+available in this run. A research-only modeldata_manifest preflight and
+synthetic boundary tests were added to validate the next export's identities,
+release links, unconditional probability basis, hashes, outcome links, and
+pregame chronology. NFL-B01 remains Pending; no real cohort, performance
+metric, release, probability, tier, Kelly allocation, or Plan A change was
+created.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "sport": "NFL",
-  "recorded_date_ct": "2026-11-29",
+  "recorded_date_ct": "2026-12-04",
   "repository": "jbergmann56/sports-betting",
   "scope": "NFL Plan B research and calibration; source index and research-only prospective admission",
   "authority": {
@@ -21,14 +21,17 @@
       "status_basis": "User-supplied Plan B, 2026-11-29",
       "operational_authorization": false,
       "research_progress": {
-        "state": "ADMISSION_PROTOCOL_AND_EVIDENCE_INVENTORY_IN_DRAFT_PR",
+        "state": "MANIFEST_PREFLIGHT_CONTRACT_ADDED_EXPORT_BLOCKED",
         "inventory_path": "docs/research/nfl/2026-12-03-cohort-inventory.json",
         "protocol_path": "docs/research/nfl/PROSPECTIVE_COHORT.md",
         "research_code_path": "research/nfl/prospective_cohort.py",
         "completed_prospective_comparison": false,
         "reconciliation_contract_path": "docs/research/nfl/MODELDATA_RECONCILIATION.md",
         "repository_schema_review": "JOIN_KEYS_IDENTIFIED_REQUIRED_FIELDS_BLOCKED",
-        "real_cohort_admitted": false
+        "real_cohort_admitted": false,
+        "manifest_preflight_path": "research/nfl/modeldata_manifest.py",
+        "manifest_preflight_tests": "tests/test_nfl_modeldata_manifest.py",
+        "immutable_export_available": false
       }
     },
     {
@@ -262,7 +265,8 @@
     "prospective_performance_result_computed": false,
     "research_kelly_input_guard_added": true,
     "modeldata_schema_reviewed": true,
-    "real_prospective_export_imported": false
+    "real_prospective_export_imported": false,
+    "manifest_preflight_added": true
   },
-  "next_action": "Reconcile original immutable Champion and Challenger forecast records and authentic pregame quote/feature receipts in shared modeldata; run the admission audit, then match independently verified finals and report chronological out-of-sample metrics. No automatic promotion."
+  "next_action": "Obtain and pin the immutable modeldata export with feature, receipt, per-quote hash, unconditional-probability and outcome manifests; run preflight and admission audit. No automatic promotion."
 }

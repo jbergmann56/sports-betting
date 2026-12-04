@@ -29,3 +29,11 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 Plan A continues operational scoring and bet-sheet delivery under its recorded release authority. A validated Plan B improvement receives a new versioned release before separately approved integration. This registration changes no model probability, tier, Kelly allocation, frozen prediction or actual cash P&L.
 
 Priority 1 now has a [research admission protocol](../research/nfl/PROSPECTIVE_COHORT.md) and [evidence inventory](../research/nfl/2026-12-03-cohort-inventory.json) on the draft branch. These do not certify a current paired cohort or operational scorer.
+
+
+## Plan B priority 1 follow-up — December 4, 2026
+
+A research-only modeldata manifest preflight now checks the proposed immutable
+export's identity, release, hash, probability, outcome-link and chronology
+contract. It does not admit a real cohort or change Plan A. NFL-B01 remains
+pending until the export and independent source evidence are reconciled.
