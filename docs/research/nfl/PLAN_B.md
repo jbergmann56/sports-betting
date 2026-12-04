@@ -167,3 +167,22 @@ boundary and synthetic tests were added for coherent unconditional
 probabilities, explicit intervals and method, calibration sample size, source
 hashes, registered releases, and chronology. No uncertainty calibration,
 Kelly adjustment, or probability change was computed.
+
+
+## Retrospective archive recovery and arithmetic audit — December 4, 2026
+
+The November 22 workspace outputs are available. Earlier broad claims of
+unavailable historical research evidence were inaccurate. The [performance
+review](2026-12-04-archive-performance-review.md) and [audit receipt](2026-12-04-archive-scorecard-audit.json)
+record independent reproduction of 42 scorecard groups, 39 paired means and
+224 hypothetical policy groups across 70,718 rows and 974 games. The archived
+module's 24 tests were rerun and passed. The source games hash matches the saved
+run summary. Historical publication times and identity with the November 28
+packages remain unverified. Bootstrap confidence intervals were inspected,
+not recomputed. No new fit or prospective game was added.
+
+B02/B06/B08/B11/B12/B13 now have locally recovered retrospective evidence;
+original planning statuses remain. Market-adjusted performance does not
+establish improvement over the market control. Next: reconcile the exact
+November 28 segment/optimizer artifacts and recover the 196 incompatible target
+vectors. Full performance findings and uncertainty belong in each run report.
