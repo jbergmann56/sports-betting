@@ -209,6 +209,23 @@ not reconciled account records and cannot be used for P&L attribution. Status:
 `RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows ingested and no registry,
 probability, tier, or daily-betsheet state changed.
 
+A broader connected-Drive search also found Hockey-Reference league-summary
+HTML snapshots for 2022-23 (including 2023-02-12, 2023-02-19, 2023-02-26,
+2023-03-12, 2023-03-26, and 2023-04-02), 2023-24 (2024-03-19, 2024-03-24,
+2024-04-07, and end-of-year), and 2024-25 (2024-12-23). Representative
+snapshots (`1cv0MqVuEsT5vZIc8rseUprSu49H9x4o9`,
+`158xR_e46Joi6WaUGm8UhNNr1rH0WZpus`, `1jHV0Xois-MajdXGA4JYxSE0hqvLq4PK2`,
+and `10lBIchRvevna_6MjnNISsmukSL4cISzj`) point to Hockey-Reference league
+pages and contain rendered result tables, but no bookmaker, market-side quote,
+retrieval-time, or quote-ID fields. They are result-only cross-check leads and
+cannot fill the missing ML/PL/OU market layer. The same search found
+`NHL_DB_Gamble81.xlsx` (`15Lq6y7Ej4qkDkB24xuTnUt2ufxj18hXg`, native SHA-256
+`A75388D022A58623AEC6BDE686785038B77C157CDD393A789C2CC6A12AF06F11`), whose
+derived odds/model ledger has no provenance columns; it remains blocked and
+un-ingested. Tableau `tabprotosrv` text logs only describe opening that
+workbook and contain no quote payload. No registry, quote cohort, or production
+state changed.
+
 The overnight rerun reproduced the declared research gates from the hash-pinned
 ledgers: ML discovery used input SHA-256
 `6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
