@@ -1,0 +1,57 @@
+name: NFL pinned release source export
+on:
+  push:
+    branches: [sport/nfl-checkpoint-20261128]
+    paths: ['.github/workflows/nfl-release-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and export pinned sources
+        shell: python
+        run: |
+          import hashlib, json, subprocess, zipfile
+          from pathlib import PurePosixPath
+          index_rev = '6624b5a93a1f9792e2e48049d1aabd5f6138acab'
+          index_path = 'docs/handoff/NFL_CHECKPOINT62_RELEASE_INDEX.json'
+          def read(rev, path):
+              return subprocess.check_output(['git', 'show', f'{rev}:{path}'])
+          def blob(data):
+              return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+          raw = read(index_rev, index_path)
+          if blob(raw) != '6b09d17567f2c1beeb66054a92aaa65a219042ce':
+              raise ValueError('Release index mismatch')
+          index = json.loads(raw)
+          payloads = {'release_index.json': raw}
+          for path, expected in index['source_blob_sha1'].items():
+              p = PurePosixPath(path)
+              if p.is_absolute() or '..' in p.parts:
+                  raise ValueError('Unsafe path')
+              data = read(index['source_commit'], path)
+              if blob(data) != expected:
+                  raise ValueError('Source mismatch: ' + path)
+              payloads['source/' + path] = data
+          with zipfile.ZipFile('NFL_CP63_PINNED_SOURCE.zip', 'x', zipfile.ZIP_DEFLATED) as z:
+              for path, data in payloads.items():
+                  z.writestr(path, data)
+              z.writestr('source_manifest.json', json.dumps({'source_commit': index['source_commit'], 'files': {p: hashlib.sha256(d).hexdigest() for p, d in payloads.items()}}, indent=2))
+          with zipfile.ZipFile('NFL_CP63_PINNED_SOURCE.zip') as z:
+              if z.testzip() is not None:
+                  raise ValueError('ZIP CRC failed')
+              for p, data in payloads.items():
+                  if z.read(p) != data:
+                      raise ValueError('ZIP payload mismatch')
+          print(f'Verified {len(payloads)-1} source files')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NFL_CP63_PINNED_SOURCE
+          path: NFL_CP63_PINNED_SOURCE.zip
+          if-no-files-found: error
+          retention-days: 7
