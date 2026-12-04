@@ -131,3 +131,5 @@ Historical provenance, immutable original score/authorization and unknown accoun
 
 - [x] Execute first aggregate GS home/away-goal proxy with game-level join, season-forward SRS margin calibration and 113-block paired bootstrap; four positive annual Brier improvements, but no direct GS bookmaker EV/ROI.
 - [ ] Obtain historical aggregate GS home/away book odds and handicap lines at a contemporaneous cutoff; compare new structural candidate to frozen V13/V14 spread/moneyline authority and independently certify wagering tiers.
+- [x] Audit the recovered November 10 NHL segment-performance workbook. Positive rows remain descriptive because exact segment definitions, score links, quote provenance, and distinct reconciled ticket identities are unresolved.
+- [ ] Recover the immutable v0.1 segment registry and quote-linked rows before replay or any authority qualification.
