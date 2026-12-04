@@ -2,8 +2,8 @@
 
 **Package date:** December 4, 2026  
 **Branch/PR:** `codex/nhl-research-plan-a` / PR #30  
-**Latest verified commit:** `8494396f37346f5e7797d599a8bf403e50eebf9a`
-**Verification:** 111 repository tests passed; GitHub Actions run 331 succeeded.
+**Latest verified commit:** `2aad4ebb72e043a3948709d05f727150bcf140ae`
+**Verification:** 111 repository tests passed; GitHub Actions run 333 succeeded.
 
 This index is the handoff for the current research package. It separates
 verified evidence, research-only diagnostics and blocked gates. It does not
