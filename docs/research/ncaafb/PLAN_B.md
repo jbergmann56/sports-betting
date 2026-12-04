@@ -19,11 +19,13 @@ Determine whether these game populations require independent models, adjustments
 | Priority | Research task | Status |
 |---:|---|---|
 | 1 | Conference championship model evaluation | Partial |
-| 2 | Bowl game segmentation | Pending |
+| 2 | Bowl game segmentation | Partial — archived workbook coverage checked; postseason week-code meaning, quote timing and complete outcomes remain unresolved |
 | 3 | College Football Playoff segmentation | Pending |
 | 4 | Neutral-site performance effects | Pending |
 | 5 | Early-season versus established-season performance | Partial |
 | 6 | FBS versus FCS segmentation review | Partial |
+
+The [bowl source audit](BOWL_SEGMENTATION_SOURCE_AUDIT_20261204.md) found archived season/team/line/outcome fields for 2018, 2020–2022, 2024 and partial 2025. Special week codes 90–92 are not defined in the workbook, quote capture times are not reliable, and 2024–2025 results are incomplete; no postseason calibration or performance claim is supported yet.
 
 ## B2. Spread model research
 
