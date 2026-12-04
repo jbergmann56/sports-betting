@@ -5,6 +5,7 @@ import pandas as pd
 from research.nfl.target_projection import project_targets
 from research.nfl.evaluate_projected_branches import paired_rows, compare
 from research.nfl.loss_decomposition import loss_components
+from research.nfl.push_calibration_audit import line_population, wilson, binary_scores, training_reference
 
 
 class ProjectionTests(unittest.TestCase):
@@ -99,6 +100,46 @@ class LossDecompositionTests(unittest.TestCase):
         self.assertEqual(loss_components([.5,0,.5],1)['push_gate_loss'],0)
         for bad in [[.5,.2,.5],[float('nan'),0,1],[-.1,.1,1]]:
             with self.assertRaises(ValueError):loss_components(bad,1)
+
+
+class PushCalibrationTests(unittest.TestCase):
+    def test_line_eligibility_and_unsupported_lines(self):
+        self.assertEqual(line_population('Spread',-3),'integer')
+        self.assertEqual(line_population('Total',44.5),'half_point')
+        self.assertEqual(line_population('Moneyline',float('nan')),'moneyline')
+        for value in [3.25,float('nan'),float('inf')]:
+            with self.assertRaises(ValueError):line_population('Spread',value)
+
+    def test_wilson_boundary_intervals(self):
+        lo,hi=wilson(0,10);self.assertAlmostEqual(lo,0);self.assertGreater(hi,0)
+        lo,hi=wilson(10,10);self.assertAlmostEqual(hi,1);self.assertLess(lo,1)
+        with self.assertRaises(ValueError):wilson(2,1)
+
+    def test_binary_scores_known_values_and_refund_floor(self):
+        b,l=binary_scores([.25,.75],[0,1])
+        np.testing.assert_allclose(b,[.0625,.0625]);np.testing.assert_allclose(l,[-np.log(.75)]*2)
+        self.assertAlmostEqual(binary_scores([0],[1])[1][0],-np.log(1e-9))
+        with self.assertRaises(ValueError):binary_scores([1.1],[0])
+
+    def training(self):
+        return pd.DataFrame([dict(season=2018,market_margin=3,market_total=40,actual_margin=3,actual_total=40),
+                             dict(season=2019,market_margin=3.5,market_total=40.5,actual_margin=0,actual_total=41),
+                             dict(season=2020,market_margin=7,market_total=45,actual_margin=7,actual_total=45)])
+
+    def test_reference_uses_only_prior_integer_eligible_games(self):
+        r=training_reference(self.training(),2020,'Spread')
+        self.assertEqual(r['training_games'],1);self.assertEqual(r['training_refunds'],1)
+        self.assertAlmostEqual(r['probability'],.75)
+
+    def test_future_outcome_mutation_cannot_change_reference(self):
+        d=self.training();before=training_reference(d,2020,'Total')
+        d.loc[d.season>=2020,'actual_total']=999
+        self.assertEqual(before,training_reference(d,2020,'Total'))
+
+    def test_moneyline_reference_includes_all_prior_lines(self):
+        r=training_reference(self.training(),2020,'Moneyline')
+        self.assertEqual(r['training_games'],2);self.assertEqual(r['training_refunds'],1)
+        with self.assertRaises(ValueError):training_reference(self.training(),2018,'Moneyline')
 
 
 if __name__=='__main__': unittest.main()

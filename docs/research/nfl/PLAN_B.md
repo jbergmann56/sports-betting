@@ -252,3 +252,19 @@ and [receipt](2026-12-04-loss-decomposition-results.json) record formulas, floor
 handling, component uncertainty and outcome-strata diagnostics. Fifteen tests
 pass locally. V1 remains research only. Next: advance B03/B04/B05 with an
 eligible-population push/tie calibration audit before changing any model.
+
+
+## Priorities 3/4/5 eligible refund audit complete — December 4, 2026
+
+The first descriptive historical push/tie audit is complete. Populations are
+457 integer spreads (24 pushes), 410 integer totals (10 pushes) and 974
+moneylines (two ties), with half-point markets separately verified zero.
+[Full results](2026-12-04-push-calibration-review.md) and
+[receipt](2026-12-04-push-calibration-results.json) report mean predictions,
+proper losses, fixed bins and earlier-season reference comparisons. All prior
+metrics reproduce; 21 targeted tests pass locally. The projected spread Brier
+beats the simple reference in an exploratory comparison, but its log-loss
+interval includes zero. No calibrated replacement or promotion is established;
+original planning statuses remain. Freeze this retrospective evidence and
+prioritize B01/B13 prospective export/quote/feature receipt verification before
+another outcome-tuned probability change.

@@ -255,8 +255,20 @@ projected market-only. Operational models and account results are unchanged.
 - [x] Decompose all three branches' losses with explicit probability-floor accounting.
 - [x] Reproduce prior metrics and verify component identities on every row.
 - [x] Run fifteen targeted tests and compute paired component uncertainty.
-- [ ] Audit integer-spread, integer-total and moneyline push/tie calibration on eligible rows.
+- [x] Audit integer-spread, integer-total and moneyline push/tie calibration on eligible rows.
 
 The independent spread gain is predominantly refund prediction. Numerical
 coherence alone does not establish incremental directional prediction or
 profitability. No operational model or account data changes.
+
+
+## NFL eligible push/tie audit (2026-12-04)
+
+- [x] Separate integer/half-point/moneyline populations and verify counts.
+- [x] Compare original/repaired probabilities and earlier-season-only frequency reference.
+- [x] Record proper losses, fixed-bin reliability and paired block uncertainty.
+- [x] Run 21 targeted tests locally and preserve all historical source bytes.
+- [ ] Prioritize real prospective export/quote/feature receipt verification (B01/B13).
+
+No fitted calibrator, new production release, operational sizing or account
+P&L change is authorized by the descriptive audit.

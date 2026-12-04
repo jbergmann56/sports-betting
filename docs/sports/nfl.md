@@ -115,3 +115,16 @@ targeted tests pass locally. See [the diagnostic](../research/nfl/2026-12-04-los
 No original forecast, release, tier, allocation, operational scorer or actual
 cash P&L changed. Next audit eligible integer-line push and moneyline tie
 calibration before proposing any probability adjustment.
+
+
+## NFL eligible push/tie audit — December 4, 2026
+
+The unchanged three-branch probabilities were audited on 457 integer spreads,
+410 integer totals and 974 moneylines. Half-point spread/total markets remain
+separate zero-push controls. Observed rates are 24/457, 10/410 and 2/974.
+Projected market-adjusted mean rates are 4.250%, 2.824% and 0.539%; all lie within
+descriptive observed-rate intervals. Earlier-season frequency comparisons,
+fixed reliability bins and proper-loss uncertainty are recorded in
+[the audit](../research/nfl/2026-12-04-push-calibration-review.md). Twenty-one tests
+pass locally. This is descriptive research; no fitted calibrator, model
+promotion, operational probability, tier, allocation or actual cash P&L change.
