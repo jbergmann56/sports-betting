@@ -80,7 +80,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Out-of-sample probability calibration | Partial |
 | Brier score and log-loss evaluation | Partial |
 | Calibration slope and intercept | Pending |
-| Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; 51 finals remain secondary-sourced, and multiweek dependence/parameter uncertainty remain open |
+| Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; 31 finals remain secondary-sourced, and multiweek dependence/parameter uncertainty remain open |
 | Segment stability across seasons | Pending |
 | Prospective paper performance | Partial |
 | SP+ benchmark comparison | Partial |
@@ -118,11 +118,11 @@ The user-added research workstream prioritizes broad probability estimates separ
 | 1 | Separate probability estimation from betting eligibility | Partial — research-only output contract is now defined; implementation and historical backfill remain open |
 | 2 | Evaluate extending Challenger 1 across the full spread population | Partial — in the 67-game replay, only 1 game meets the frozen higher-slope-underdog/|Z| gate; 62 games are outside the gate; 61 are decisive and the extension scores worse than a 50% baseline, exploratory only |
 | 3 | Evaluate extending Challenger 2 across the full spread population | Partial — no distinct Challenger 2 release ID is identified in the checked-in authority/scorer; Champion V2 remains the Champion and is not relabeled |
-| 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — all four original Week 12 artifacts recovered and hash-verified; exact numerical replay passed for 61/61 games (122 spread sides); the [outcome comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) adds provisional 61-game metrics and game-bootstrap intervals (both include zero gain); 10 finals primary-verified, 51 secondary-only; all 10 positive selections verified. Feature chronology and broader validation remain open |
+| 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — all four original Week 12 artifacts recovered and hash-verified; exact numerical replay passed for 61/61 games (122 spread sides); the [outcome comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) adds provisional 61-game metrics and game-bootstrap intervals (both include zero gain); 30 finals primary-verified, 31 secondary-only; all 10 positive selections verified. Feature chronology and broader validation remain open |
 | 5 | Recover or develop comprehensive moneyline probability models | Partial — the Week 13 replay has one shared W8+ ML probability across 67 games; no distinct ML challenger or full-population probability model |
 | 6 | Recover or develop comprehensive totals probability models | Partial — the replay has no unconditional P(win/push/loss); one Under row shows the old 54/99 decisive research value without push calibration |
 | 7 | Retain existing selective strategies as distinct eligibility rules | Partial — preserve them as separate policy outputs while general estimates are researched |
-| 8 | Compare all models on identical out-of-sample game populations | Partial — [same-side comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) now includes Shadow, market, Challenger and stored Champion probabilities on two primary-verified games; Champion tiers remain Pass. Full supported common-population comparison, remaining 51 primary finals and historical chronology remain open |
+| 8 | Compare all models on identical out-of-sample game populations | Partial — [same-side comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) now includes Shadow, market, Challenger and stored Champion probabilities on two primary-verified games; Champion tiers remain Pass. Full supported common-population comparison, remaining 31 primary finals and historical chronology remain open |
 
 See the [NCAAFB research probability output contract](PROBABILITY_OUTPUT_CONTRACT.md). Probability outputs must be recorded for every supported market side, independently from eligibility; if a model lacks support, record a precise unsupported status. Keep `P(win)`, `P(push)`, and `P(loss)` separate where estimable. Keep model identity, data cutoff, quote line, source provenance, EV/price gate, tier, and authorization distinct. Never expand a selective rule by removing its gate and calling the resulting extrapolation a general probability model.
 
@@ -150,3 +150,5 @@ Document conclusions under `docs/research/decisions/` and link reproducible evid
 
 
 Latest source checkpoint: [primary finals verification](SHADOW_PRIMARY_FINALS_CHECKPOINT_20261204.md) adds eight official-source finals with zero conflicts, bringing primary coverage to 10/61. All 10 positive-EV Shadow selections are now primary-verified at 7–3. This targeted subset is not representative; the full fixed cohort and original statistical limitations remain.
+
+Current source checkpoint: [nonselected finals batch 1](SHADOW_NONSELECTED_FINALS_BATCH1_20261204.md) verifies twenty more chronological nonselected games with zero conflicts. Primary coverage is now 30/61; 31 remain. The ledger records the exact unverified roster, beginning with Missouri State–Jacksonville State. Historical checkpoint counts above describe their original runs; this is current coverage. Full-cohort numerical results and model authority are unchanged.
