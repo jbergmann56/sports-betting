@@ -192,7 +192,7 @@
       "status_basis": "User-supplied Plan B, 2026-11-29",
       "operational_authorization": false,
       "research_progress": {
-        "state": "PINNED_DEFECT_EVIDENCE_SOURCE_BOUNDARY_REVIEWED_GUARD_UNPROMOTED",
+        "state": "EXACT_DEFECTS_REPRODUCED_KEYED_NUMERICAL_CANDIDATE_TESTED",
         "evidence_path": "docs/research/nfl/KELLY_DEFECT.md",
         "research_code_path": "research/nfl/kelly_guard.py",
         "optimizer_corrected": false,
@@ -206,7 +206,22 @@
           "recovered_audit_archive_available_in_repo": false,
           "optimizer_corrected": false,
           "actual_allocation_run": false
-        }
+        },
+        "archive_sha256": "516fa9be722d76a14e2ad7d57702db5a5ea4820d3435d1856cf68e5273d8c6c2",
+        "audit_sha256": "38788a3e960e825f5695f52d82a5f109266e60f94b10421948b775a28c98e48c",
+        "optimizer_source_sha256": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+        "exact_source_recovered": true,
+        "nov22_module_byte_identity_verified": true,
+        "original_tests_passed": 7,
+        "new_candidate_tests_passed": 11,
+        "original_optimizer_modified": false,
+        "research_candidate_id": "NFL_KEYED_JOINT_KELLY_V1_RESEARCH_20261204",
+        "research_candidate_path": "research/nfl/keyed_kelly.py",
+        "reproduction_script": "research/nfl/reproduce_kelly_defects.py",
+        "report_path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+        "receipt_path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+        "real_allocations_computed": 0,
+        "integration_completed": false
       }
     },
     {
@@ -328,8 +343,8 @@
       "evidence_state": "REPOSITORY_TREE_INSPECTED_OPEN_PR",
       "purpose": "Existing operational/manual-scoring work; capture acceptance is separate from predictive calibration",
       "latest_review": {
-        "commit": "800ecae3f22f3451da087fe7efc9576bb8c68dce",
-        "scope": "CP58/59/62 docs and scoring_archive.py; no Plan A modifications or runtime reexecution.",
+        "commit": "945ed359cc02e617b0d8a105cdc387fb190237fd",
+        "scope": "CP64/65 reports and current CP64 verification JSON read; source-reported acceptance not rerun here.",
         "prospective_internal_cohort_established": false
       }
     },
@@ -456,9 +471,15 @@
     "push_calibration_computed": false,
     "integer_total_push_boundary_added": true,
     "integer_total_push_export_imported": false,
-    "integer_total_push_calibration_computed": false
+    "integer_total_push_calibration_computed": false,
+    "latest_kelly_candidate": {
+      "original_optimizer_modified": false,
+      "research_optimizer_implemented": true,
+      "real_allocation_computed": false,
+      "source_bytes_unchanged": true
+    }
   },
-  "next_action": "Obtain an accessible location for the existing private consistent working modeldata snapshot plus SHA256 and original capture/feature evidence. Then reconcile the 19 archived candidate identities with the existing admission gate. B01/B13 stay Pending; do not repeat unchanged metadata checks or tune the same historical outcomes.",
+  "next_action": "Build reproducible research scenario/exposure identity integration fixtures for the separate keyed optimizer, then validate joint predictive uncertainty/dependence before adoption. B01/B13 still need the existing private consistent modeldata snapshot, SHA256 and original capture/feature receipts; do not repeat unchanged searches or outcome-tune the same archive.",
   "reporting": {
     "detail_level": "COMPREHENSIVE",
     "scope": "ALL_MODEL_ANALYSIS_AND_IMPROVEMENTS",
@@ -467,14 +488,14 @@
     "contract_path": "docs/handoff/MODEL_ANALYSIS_REPORTING.md"
   },
   "latest_run": {
-    "run_id": "NFL_SHARED_STORE_ACQUISITION_20261204",
-    "evidence_kind": "METADATA_AND_REPOSITORY_REVIEW",
-    "report_path": "docs/research/nfl/2026-12-04-shared-store-acquisition-review.md",
-    "receipt_path": "docs/research/nfl/2026-12-04-shared-store-acquisition.json",
-    "current_store_snapshots_obtained": 0,
+    "run_id": "NFL_KELLY_DEFECT_REPRODUCTION_20261204",
+    "evidence_kind": "VERIFIED_ARCHIVE_SYNTHETIC_REPRODUCTION_AND_NUMERICAL_CANDIDATE",
+    "report_path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+    "receipt_path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
     "new_prospective_pairs_admitted": 0,
-    "new_performance_estimates": 0,
-    "live_store_queried": false,
-    "global_absence_claim": false
+    "new_predictive_performance_estimates": 0,
+    "original_tests_passed": 7,
+    "candidate_tests_passed": 11,
+    "live_store_queried": false
   }
 }

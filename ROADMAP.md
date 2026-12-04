@@ -299,3 +299,21 @@ unqueried sources. No predictive performance or model promotion is claimed.
 
 See docs/research/nfl/2026-12-04-shared-store-acquisition-review.md. No live DB
 query/import, new performance estimate, release or operational change occurred.
+
+
+## NFL B07 exact defect reproduction and keyed candidate (2026-12-04)
+
+- [x] Recover/checksum CP47 ZIP, audit and exact optimizer; identify byte parity
+  with the already recovered November 22 source.
+- [x] Rerun seven original tests and independently reproduce reversed-exposure
+  and duplicate-contract-ID defects on synthetic cases.
+- [x] Implement a separate keyed research optimizer with eleven mathematical
+  regression cases and same-sample aligned-objective comparison.
+- [x] Extend existing scientific CI discovery to include keyed Kelly tests.
+- [ ] Integrate explicit research scenario/exposure identities and validate
+  physical scenario lineage, joint predictive probabilities and uncertainty.
+- [ ] Complete independent validation before any adoption/release decision.
+
+See docs/research/nfl/2026-12-04-kelly-defect-review.md. The frozen optimizer,
+operational sizing and actual cash P&L remain unchanged. B01/B13 still require
+the current private modeldata snapshot and original receipt/feature evidence.

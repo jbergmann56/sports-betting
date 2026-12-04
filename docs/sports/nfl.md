@@ -140,3 +140,14 @@ Newer Plan A source-admission and archive code were reviewed at pinned commit
 paired cohort. [Full review](../research/nfl/2026-12-04-prospective-evidence-review.md)
 records exact scope and gaps. Three new tests pass locally. No live shared-store
 query, modeldata import, model change, performance result or cash-P&L change.
+
+
+## Plan B B07 recovered optimizer and research candidate — December 4, 2026
+
+The exact CP47 optimizer/audit archive is recovered and verified. Both identity
+defects reproduce despite seven passing original tests. A separate keyed
+research optimizer passes eleven mathematical regressions and preserves the
+correctly aligned objective. See the [full review](../research/nfl/2026-12-04-kelly-defect-review.md).
+This does not patch the frozen optimizer or authorize Adjusted Kelly. Physical
+scenario/exposure integration, predictive calibration and independent validation
+remain required. No release, probability, tier, real allocation or Plan A change.

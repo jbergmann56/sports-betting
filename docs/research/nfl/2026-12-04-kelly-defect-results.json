@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "run_id": "NFL_KELLY_DEFECT_REPRODUCTION_20261204",
+  "scope": "SYNTHETIC_ONLY_NO_ACTUAL_ALLOCATION",
+  "archive_sha256": "516fa9be722d76a14e2ad7d57702db5a5ea4820d3435d1856cf68e5273d8c6c2",
+  "audit_sha256": "38788a3e960e825f5695f52d82a5f109266e60f94b10421948b775a28c98e48c",
+  "optimizer_source_sha256": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+  "original_tests": {
+    "passed": 7,
+    "failures": 0,
+    "log": "test_misaligned_exposure_rejected (test_nfl_sizing_gate.SizingTests.test_misaligned_exposure_rejected) ... ok\ntest_null_preserved_with_full_kelly (test_nfl_sizing_gate.SizingTests.test_null_preserved_with_full_kelly) ... ok\ntest_original_binary_analytical_parity (test_nfl_sizing_gate.SizingTests.test_original_binary_analytical_parity) ... ok\ntest_original_push_refund (test_nfl_sizing_gate.SizingTests.test_original_push_refund) ... ok\ntest_unknown_exposure_blocks (test_nfl_sizing_gate.SizingTests.test_unknown_exposure_blocks) ... ok\ntest_unreviewed_allocation_refused (test_nfl_sizing_gate.SizingTests.test_unreviewed_allocation_refused) ... ok\ntest_unvalidated_blocks (test_nfl_sizing_gate.SizingTests.test_unvalidated_blocks) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.026s\n\nOK\n"
+  },
+  "original_synthetic_draws_per_case": 100000,
+  "original_synthetic_cases": {
+    "base": {
+      "status": "RESEARCH_SHADOW_JOINT_KELLY",
+      "fractions": {
+        "one": 0.11611502058266275
+      },
+      "expected_log_growth": 0.0058508081725370245,
+      "minimum_bankroll_multiple": 0.8838849794173372,
+      "seed": 20261122,
+      "scenarios": 100000,
+      "dependence": "Physical same-game score pairs; independent games; zero extra shrinkage",
+      "production_authorized": false
+    },
+    "same": {
+      "status": "RESEARCH_SHADOW_JOINT_KELLY",
+      "fractions": {
+        "ml": 0.05805835272963195,
+        "spread": 0.05805835272963197
+      },
+      "expected_log_growth": 0.005850808173677702,
+      "minimum_bankroll_multiple": 0.8838832945407361,
+      "seed": 20261122,
+      "scenarios": 100000,
+      "dependence": "Physical same-game score pairs; independent games; zero extra shrinkage",
+      "production_authorized": false
+    },
+    "ind": {
+      "status": "RESEARCH_SHADOW_JOINT_KELLY",
+      "fractions": {
+        "one": 0.11482456753299793,
+        "two": 0.11755294436982662
+      },
+      "expected_log_growth": 0.011920527810736242,
+      "minimum_bankroll_multiple": 0.7676224880971755,
+      "seed": 20261122,
+      "scenarios": 100000,
+      "dependence": "Physical same-game score pairs; independent games; zero extra shrinkage",
+      "production_authorized": false
+    },
+    "aligned": {
+      "status": "RESEARCH_SHADOW_JOINT_KELLY",
+      "fractions": {
+        "one": 0.07611609817534384
+      },
+      "expected_log_growth": 0.005850808173555547,
+      "minimum_bankroll_multiple": 0.8838839018246561,
+      "seed": 20261122,
+      "scenarios": 100000,
+      "dependence": "Physical same-game score pairs; independent games; zero extra shrinkage",
+      "production_authorized": false
+    },
+    "misaligned": {
+      "status": "RESEARCH_SHADOW_JOINT_KELLY",
+      "fractions": {
+        "one": 0.11645408587084927
+      },
+      "expected_log_growth": 0.009187548633203835,
+      "minimum_bankroll_multiple": 0.8435459141291507,
+      "seed": 20261122,
+      "scenarios": 100000,
+      "dependence": "Physical same-game score pairs; independent games; zero extra shrinkage",
+      "production_authorized": false
+    },
+    "duplicate": {
+      "status": "RESEARCH_SHADOW_JOINT_KELLY",
+      "fractions": {
+        "duplicate": 0.05805835272963197
+      },
+      "expected_log_growth": 0.005850808173677702,
+      "minimum_bankroll_multiple": 0.8838832945407361,
+      "seed": 20261122,
+      "scenarios": 100000,
+      "dependence": "Physical same-game score pairs; independent games; zero extra shrinkage",
+      "production_authorized": false
+    }
+  },
+  "reversed_exposure": {
+    "aligned_fraction": 0.07611609817534384,
+    "misaligned_fraction": 0.11645408587084927,
+    "absolute_fraction_error": 0.04033798769550542,
+    "aligned_expected_log_growth": 0.005850808173555547,
+    "misaligned_fraction_evaluated_on_correct_exposure": 0.005125712292171518,
+    "growth_loss_on_correct_exposure": 0.0007250958813840294
+  },
+  "duplicate_ids": {
+    "input_contract_count": 2,
+    "returned_key_count": 1,
+    "returned_fraction_sum": 0.05805835272963197,
+    "internal_total_inferred_from_loss_state": 0.11611670545926389
+  },
+  "candidate_exact": {
+    "analytical_single_fraction": 0.1157894736842105,
+    "single": {
+      "candidate_id": "NFL_KEYED_JOINT_KELLY_V1_RESEARCH_20261204",
+      "fractions": {
+        "one": 0.11578947351891351
+      },
+      "production_authority": false,
+      "wagering_authorized": false,
+      "scenario_identity_authenticated": false,
+      "optimizer_run": true,
+      "status": "RESEARCH_ONLY_KEYED_JOINT_KELLY",
+      "scenario_ids": [
+        "win",
+        "push",
+        "loss"
+      ],
+      "expected_log_growth": 0.005821865103449543,
+      "baseline_expected_log_growth": 0,
+      "minimum_bankroll_multiple": 0.8842105264810864,
+      "scenario_count": 3,
+      "contract_count": 1,
+      "objective": "weighted joint log wealth; no extra shrinkage"
+    },
+    "same_contract_existing_004": {
+      "candidate_id": "NFL_KEYED_JOINT_KELLY_V1_RESEARCH_20261204",
+      "fractions": {
+        "one": 0.07578895540942614
+      },
+      "production_authority": false,
+      "wagering_authorized": false,
+      "scenario_identity_authenticated": false,
+      "optimizer_run": true,
+      "status": "RESEARCH_ONLY_KEYED_JOINT_KELLY",
+      "scenario_ids": [
+        "win",
+        "push",
+        "loss"
+      ],
+      "expected_log_growth": 0.005821865103330819,
+      "baseline_expected_log_growth": 0.0033161476230415196,
+      "minimum_bankroll_multiple": 0.8842110445905739,
+      "scenario_count": 3,
+      "contract_count": 1,
+      "objective": "weighted joint log wealth; no extra shrinkage"
+    },
+    "permuted": {
+      "candidate_id": "NFL_KEYED_JOINT_KELLY_V1_RESEARCH_20261204",
+      "fractions": {
+        "one": 0.07578895540942612
+      },
+      "production_authority": false,
+      "wagering_authorized": false,
+      "scenario_identity_authenticated": false,
+      "optimizer_run": true,
+      "status": "RESEARCH_ONLY_KEYED_JOINT_KELLY",
+      "scenario_ids": [
+        "loss",
+        "push",
+        "win"
+      ],
+      "expected_log_growth": 0.0058218651033308194,
+      "baseline_expected_log_growth": 0.0033161476230415196,
+      "minimum_bankroll_multiple": 0.8842110445905739,
+      "scenario_count": 3,
+      "contract_count": 1,
+      "objective": "weighted joint log wealth; no extra shrinkage"
+    },
+    "duplicate_id_rejection": "DUPLICATE_CONTRACT_IDS",
+    "two_unique_identical_contracts": {
+      "candidate_id": "NFL_KEYED_JOINT_KELLY_V1_RESEARCH_20261204",
+      "fractions": {
+        "ml": 0.05789477415465539,
+        "spread": 0.057894774154655375
+      },
+      "production_authority": false,
+      "wagering_authorized": false,
+      "scenario_identity_authenticated": false,
+      "optimizer_run": true,
+      "status": "RESEARCH_ONLY_KEYED_JOINT_KELLY",
+      "scenario_ids": [
+        "win",
+        "push",
+        "loss"
+      ],
+      "expected_log_growth": 0.005821865103447064,
+      "baseline_expected_log_growth": 0,
+      "minimum_bankroll_multiple": 0.8842104516906892,
+      "scenario_count": 3,
+      "contract_count": 2,
+      "objective": "weighted joint log wealth; no extra shrinkage"
+    }
+  },
+  "candidate_same_sample": {
+    "probabilities": {
+      "win": 0.54976,
+      "push": 0.05067,
+      "loss": 0.39957
+    },
+    "single": {
+      "candidate_id": "NFL_KEYED_JOINT_KELLY_V1_RESEARCH_20261204",
+      "fractions": {
+        "one": 0.11611662945204172
+      },
+      "production_authority": false,
+      "wagering_authorized": false,
+      "scenario_identity_authenticated": false,
+      "optimizer_run": true,
+      "status": "RESEARCH_ONLY_KEYED_JOINT_KELLY",
+      "scenario_ids": [
+        "win",
+        "push",
+        "loss"
+      ],
+      "expected_log_growth": 0.00585080817368029,
+      "baseline_expected_log_growth": 0,
+      "minimum_bankroll_multiple": 0.8838833705479583,
+      "scenario_count": 3,
+      "contract_count": 1,
+      "objective": "weighted joint log wealth; no extra shrinkage"
+    },
+    "existing_004": {
+      "candidate_id": "NFL_KEYED_JOINT_KELLY_V1_RESEARCH_20261204",
+      "fractions": {
+        "one": 0.07611609817534394
+      },
+      "production_authority": false,
+      "wagering_authorized": false,
+      "scenario_identity_authenticated": false,
+      "optimizer_run": true,
+      "status": "RESEARCH_ONLY_KEYED_JOINT_KELLY",
+      "scenario_ids": [
+        "win",
+        "push",
+        "loss"
+      ],
+      "expected_log_growth": 0.005850808173555504,
+      "baseline_expected_log_growth": 0.0033251287408607305,
+      "minimum_bankroll_multiple": 0.883883901824656,
+      "scenario_count": 3,
+      "contract_count": 1,
+      "objective": "weighted joint log wealth; no extra shrinkage"
+    },
+    "base_fraction_difference": 0.0000016088693789717556,
+    "existing_fraction_difference": 9.71445146547012e-17
+  },
+  "original_archive_unchanged": true,
+  "actual_ledger_gate_rerun": false,
+  "frozen_authority_payloads_reverified": false,
+  "real_allocation_computed": false,
+  "prospective_forecasts_added": 0,
+  "production_authority": false,
+  "wagering_authorized": false,
+  "candidate_regression_tests": {
+    "passed": 11,
+    "failures": 0,
+    "scope": "Exact and invariant synthetic cases; no actual account exposure"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  }
+}

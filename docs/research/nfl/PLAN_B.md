@@ -300,3 +300,18 @@ Pending, with acquisition blocked until the existing private working-store
 snapshot and linked original capture/feature evidence can be accessed. No new
 performance estimate or model change resulted. Resume from this checkpoint;
 avoid repeating the same search or tuning the same historical outcomes.
+
+
+## B07 exact recovery and keyed solver candidate — December 4, 2026
+
+The [full analysis](2026-12-04-kelly-defect-review.md) and
+[receipt](2026-12-04-kelly-defect-results.json) resolve the exact-source blocker:
+the CP47 ZIP/audit hashes match and the optimizer module is byte-identical to
+the recovered November 22 source. Seven original tests pass; both identity
+defects independently reproduce. A separate keyed joint-log-growth candidate
+passes 11 mathematical cases, preserves the aligned objective and rejects
+ambiguous inputs. Original planning status remains Identified; integration,
+calibrated joint probabilities/exposure and adoption remain open. No original
+optimizer, release, real allocation or Plan A change. Next: research scenario/
+exposure identity integration fixtures, with B01/B13 prospective receipts
+still outstanding.

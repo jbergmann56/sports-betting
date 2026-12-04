@@ -36,3 +36,23 @@ The recovery importer on feature/core-nfl-recovery-import is separately pinned
 to an R2 archive and is an evidence importer, not the recovered optimizer.
 Therefore B07 remains Identified: no optimizer patch, real allocation, or
 release correction is claimed.
+
+
+## Exact recovery and numerical research correction — December 4, 2026
+
+The earlier exact-source availability blocker is resolved. CP47 ZIP SHA256
+516fa9be722d76a14e2ad7d57702db5a5ea4820d3435d1856cf68e5273d8c6c2 and its audit
+script hash match. Optimizer module SHA256
+9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2 matches the
+already recovered November 22 module byte-for-byte. Both defects reproduce;
+seven original tests pass.
+
+The separate research/nfl/keyed_kelly.py candidate uses kelly_guard alignment
+and an actual weighted joint-log-growth solver. Eleven exact/invariant tests
+pass, including original aligned-objective parity, rejection of unkeyed
+exposure and duplicate IDs, and preservation of unique redundant contracts.
+[Full method and measurements](2026-12-04-kelly-defect-review.md) distinguish
+synthetic numerical correction from calibration and operational integration.
+The original optimizer remains unchanged; original allocations and release
+authority are preserved. B07 remains Identified overall pending scenario/
+exposure integration and validated joint predictive evidence.
