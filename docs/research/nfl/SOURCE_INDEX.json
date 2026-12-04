@@ -296,6 +296,22 @@
       "archive": "NFL_OPERATIONAL_PREFLIGHT_CHECKPOINT52.zip",
       "evidence_state": "ARTIFACT_FILENAME_AND_METADATA_VERIFIED_CONTENTS_NOT_INSPECTED",
       "repository_import_status": "NOT_IMPORTED_BY_THIS_DOCUMENTATION_CHANGE"
+    },
+    {
+      "id": "nov22_local_performance_reaudit_20261204",
+      "archive": "NFL_CALIBRATION_AND_MARKET_RESEARCH_20261122.zip",
+      "archive_sha256": "c54ac0fd586b7b3a3adada28cf14db1165a2199563c885230c9ff5f14e2a2092",
+      "evidence_state": "LOCAL_ROWS_INSPECTED_AGGREGATES_RECOMPUTED_ORIGINAL_TESTS_RERUN",
+      "report": "docs/research/nfl/2026-12-04-archive-performance-review.md",
+      "receipt": "docs/research/nfl/2026-12-04-archive-scorecard-audit.json",
+      "historical_games": 974,
+      "score_rows": 70718,
+      "original_tests_passed": 24,
+      "bootstrap_intervals_recomputed": false,
+      "prospective_games_added": 0,
+      "raw_data_imported_to_github": false,
+      "modeldata_import_executed": false,
+      "identity_with_nov28_segment_package_verified": false
     }
   ],
   "validation": {
@@ -333,5 +349,5 @@
     "integer_total_push_export_imported": false,
     "integer_total_push_calibration_computed": false
   },
-  "next_action": "Obtain authenticated integer-total observations and source hashes; run research-only push calibration after chronology reconciliation. Do not alter frozen probabilities or Plan A."
+  "next_action": "Reconcile the locally recovered November 22 study with the indexed November 28 segment and optimizer archives; recover exact incompatible target vectors. Retrospective arithmetic reproduced; prospective evidence remains required."
 }
