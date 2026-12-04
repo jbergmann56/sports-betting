@@ -118,6 +118,17 @@ the existing 14-game audit workbook but has no pasted kickoff; frozen history
 places it on Dec. 3. It therefore remains explicitly blocked rather than being
 assigned a Dec. 6 date. This is a provenance boundary, not a model failure.
 
+An append-only chronology overlay was then built outside the frozen archive.
+It records the official Week 13 schedule from
+`https://www.nfl.com/schedules/2026/by-week/week-13` and cross-checks the 16
+Week 12 final scores against
+`https://downmarker.hedwire.com/schedule/2026/12` and
+`https://www.southernindianasports.com/story.php?slug=nfl-scores-for-week-12-november-25-30-2026`.
+The overlay is explicitly not raw final-receipt evidence. The replay admitted
+all 13 date-bearing pasted games to the research path, then failed closed with
+`NO_EXACT_RUN_CUTOFF`, `PRIOR_FINAL_AVAILABILITY_UNVERIFIED`, and
+`MISSING_EXACT_QUOTE_TIMESTAMPS`; no scorer rows or EV were produced.
+
 The NFL, NHL, NCAABB and NBA betsheet chats were searched for pregame quote
 evidence. They contain manually pasted Bovada lines, but no attached receipt
 with authenticated retrieval time, bookmaker event ID and market-side quote ID.
