@@ -68,6 +68,11 @@ Measure realized out-of-sample log growth and both bonus objectives after real
 qualification and account rules have been verified. The model stays research
 only until proper promotion criteria are satisfied.
 
+V4 inventoried historical quote and score coverage across ten UTC dates beyond
+the original research slates. Exact combined offers and release-linked
+validation remain open. See [the V4 checkpoint](research/parlays/v4/README.md)
+for forward capture, calibration, portfolio and bonus gates.
+
 ## Phase 5 — optional interface
 
 Only after the core CLI is reliable, add a lightweight local dashboard. A
