@@ -203,3 +203,13 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [ ] Obtain and authenticate the moneyline tie observation archive.
 - [ ] Compute no tie calibration or probability change until source evidence is
   independently replayable.
+
+
+## NFL Plan B priority 6 joint target boundary (2026-12-04)
+
+- [x] Add a research-only target-vector compatibility boundary and
+  synthetic chronology/mass tests.
+- [ ] Obtain and authenticate the incompatible target-vector archive and
+  independent source rows.
+- [ ] Reconcile target definitions and compute no joint distribution until
+  the source evidence is independently replayable.
