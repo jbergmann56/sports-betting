@@ -155,3 +155,14 @@ B1 follow-up: inspected sampled Drive `NCAAFB_DB_Gamble` and newer `NCAAFB_DB_Ex
 - [ ] Verify historical feature chronology: 0/762 training rows have quote or feature timestamps. Numerical replay does not resolve this limitation.
 
 This checkpoint supersedes the earlier artifact-unavailable claim for this specific Shadow release. Sources remain outside public Git; modeldata import has not been performed. Champion, Challenger, Shadow authorization, operational scoring and actual cash P&L are unchanged.
+
+## NCAAFB recovered Shadow outcome check (2026-12-04)
+
+- [x] Match all 61 frozen games to 61-row settlement and 66-row identity-audit archives, preserving alias-controlled home/away identity; zero score conflicts.
+- [x] Verify the two original Challenger finals against official school box scores and compare market, Shadow, Challenger and stored Champion probabilities on identical selected sides. Champion eligibility remains Pass.
+- [x] Calculate provisional full-cohort three-category scores and game-bootstrap uncertainty; [report](docs/research/ncaafb/SHADOW_V3_OUTCOME_COMPARISON_20261204.md). Shadow mean log-loss gain 0.007491 has 95% interval [-0.000786, 0.015329], including zero. No performance superiority is established.
+- [x] Pass five local golden/corrupt-input checks; commit reproducible research evaluator, check harness and aggregate evidence.
+- [ ] Recover primary final-score evidence for remaining 59 games; secondary archive agreement is not independent official verification.
+- [ ] Resolve historical feature chronology and extend multiweek supported common-model validation. B8 priority 8 advances only to Partial.
+
+No promotion, operational scorer change, modeldata import, account settlement or actual cash P&L inference occurred.
