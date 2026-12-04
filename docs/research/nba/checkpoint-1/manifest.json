@@ -1,0 +1,30 @@
+{
+  "checkpoint": "NBA_PLAN_B_MOD01_CHECKPOINT1",
+  "recorded_date": "2026-12-04",
+  "scope": "RETROSPECTIVE_FROZEN_STRUCTURAL_DIAGNOSTIC_NOT_OOS",
+  "production_qualified": false,
+  "promotion_authorized": false,
+  "actual_cash_pnl": null,
+  "authentic_price_cohort": false,
+  "releases": {
+    "r3": "NBA_R3_20261029",
+    "r4": "NBA_R4_V27_20261030"
+  },
+  "runtime_commit": "763b1a301f6dbeadb50a65714e66adc7168c129d",
+  "reference_source_sha256": "31152f8d9694d88c0a2f10bc5cb69db6f22d8db15a9dadc264e9042a8853d301",
+  "reference_rows": 8909,
+  "evaluation_rows": 7597,
+  "evaluation_start": "2019-10-22",
+  "evaluation_end": "2025-06-22",
+  "calendar_week_blocks": 203,
+  "bootstrap_seed": 2911,
+  "bootstrap_draws": 3000,
+  "minimum_block_games": 8,
+  "raw_outputs": "PRIVATE_RESEARCH_WORKSPACE_ONLY",
+  "notes": [
+    "Chronology warm-up uses 2018/2019 reference rows; evaluation begins 2019-10-22.",
+    "Playoff status is unavailable and no playoff-specific conclusion is made.",
+    "No probabilities, tiers, EV, Kelly, registry, release artifact or production database changed.",
+    "This summary is descriptive and does not establish out-of-sample superiority or profitability."
+  ]
+}
