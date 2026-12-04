@@ -111,3 +111,11 @@ identical source-modification times. Their different Drive-created times are
 storage-copy metadata, not quote retrieval times. The committed comparison
 helper therefore collapses identical copies to one snapshot and never treats
 different content as independent without separate retrieval provenance.
+
+A fresh connected-Drive metadata pass also issued exact, non-content queries for
+`NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx`,
+`NHL_PROSPECTIVE_CHALLENGER_REGISTRY.csv`, `NHL_SEGMENT_REGISTRY.xlsx`, and
+names containing both `NHL` and `registry` (all with `trashed = false`). Each
+query returned zero files. This is an additional recovery check, not evidence
+that a missing registry exists; the frozen v0.1 gate remains `BLOCKED` and no
+later registry or broad text-search false positive is substituted.
