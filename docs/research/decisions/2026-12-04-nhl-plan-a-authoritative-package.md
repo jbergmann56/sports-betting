@@ -240,6 +240,16 @@ including `NHL_DB_Gamble_Excel`, `NHL_Model`, `Schedule & Results`, and
 bookmaker, event ID, quote ID, retrieval timestamp, or capture key. Its primary
 sheet remains a derived odds/model/ledger table and is not quote-eligible.
 
+The two other native NHL workbook variants were checked the same way:
+`NHL_DB_Gamble_Excel2.xlsx` (`1rD8HBQldT25gMIWIvMUDKJSMor89rDz5`, SHA-256
+`ec08985f77faf4e1354c96bc58d87071b0a8f4f961fcc6cc40eb118978a919c2`) has nine
+visible sheets, and `NHL_DB_Gamble.xlsx`
+(`1QHsxb9rITlFROzZANA29IDypdJaDAmRi`, SHA-256
+`abdb68642365c95a67066fc307a4d0b443bae8b560993917617df416fafff484`) has
+eight visible sheets (one empty analysis tab). Neither has hidden sheets or a
+source/bookmaker/event/quote/retrieval header in any sheet. All three native
+variants therefore remain derived-only, quote-ineligible evidence.
+
 The overnight rerun reproduced the declared research gates from the hash-pinned
 ledgers: ML discovery used input SHA-256
 `6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
