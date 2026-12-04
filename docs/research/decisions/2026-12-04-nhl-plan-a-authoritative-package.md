@@ -34,7 +34,7 @@ The package’s deterministic, offline verifiers are in
 
 - `registry_recovery_audit.py`, `historical_html_snapshot_audit.py`, `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
 - `ml_champion_independent_discovery.py`, `ml_calibration_audit.py`, `pl_ou_calibration_audit.py`
-- `v15_prospective_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
+- `v15_prospective_audit.py`, `v15_market_coverage_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
 
 The detailed evidence record, source hashes and remaining gaps are in
 `2026-12-03-nhl-authority-overlay-audit.md`. Inputs from the user research
