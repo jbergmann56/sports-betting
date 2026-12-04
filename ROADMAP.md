@@ -123,5 +123,6 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - Connected 526 NBA-named source artifacts and pinned R3/R4/V3, runtime and modeldata
   work through [the NBA index](docs/research/nba/README.md).
 - Recorded 8,909-game/28-feature replay evidence; full original-V27/live certification is partial.
+- Recorded MOD-01 checkpoint 1: a 7,597-game retrospective frozen R3/R4 structural diagnostic. This is not OOS, profitability evidence, or a promotion; the next gate is an untouched chronological holdout with authentic price cohorts.
 - Full source reconciliation/import into existing modeldata remains pending. No promotion
   or account import is implied by this documentation.

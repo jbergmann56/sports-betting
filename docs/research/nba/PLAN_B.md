@@ -23,7 +23,7 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 
 | ID | Research task | Status |
 | --- | --- | --- |
-| MOD-01 | R3 versus R4 comparative backtesting | Pending |
+| MOD-01 | R3 versus R4 comparative backtesting | In progress — retrospective frozen diagnostic complete; chronological OOS and profitability pending |
 | MOD-02 | V3 broad-market profitability analysis | Pending |
 | MOD-03 | Spread segment profitability research | Pending |
 | MOD-04 | Moneyline segment profitability research | Pending |
@@ -66,6 +66,17 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 ## Scope of established feature evidence
 
 FEAT-01 includes a research replay of all 28 features on the 8,909-game corrected prior-day training reference, including missing masks, within 1e-10. Frozen reduced-spread and ten-game totals forecasts reproduce within numerical tolerance. Original V27 executable identity, current live feature parity, chronology provenance and out-of-sample calibration remain uncertified. See [the scoped decision](../decisions/2026-11-29-nba-feature-compatibility.md).
+
+## MOD-01 checkpoint status
+
+The first frozen R3/R4 comparison is now recorded under
+[checkpoint 1](checkpoint-1/README.md). It is a retrospective structural
+diagnostic on identical historical outcomes, not an out-of-sample backtest:
+R3 has lower retrospective margin MAE and moneyline loss in this cohort, while
+total MAE is indistinguishable at the reported precision. The result does not
+authorize a promotion, profitability claim, calibration refit or production
+change. Chronological out-of-sample scoring with authentic price cohorts and
+pre-registered decision rules remains open.
 
 ## Research governance
 
