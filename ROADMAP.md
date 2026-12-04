@@ -133,3 +133,10 @@ These research gates do not block the separately approved manual daily NHL betsh
 - [x] Recheck GitHub source pins and open PR state.
 - [ ] Verify the actual shared `gambling/modeldata` operational SQLite import/readback. PR #21 and PR #22 only document isolated test-store evidence; actual current synchronization remains unverified, and the current Work Mode workspace has no operational SQLite or project clone.
 - [ ] Obtain the approved private archive/local database path, run staged sync/readback, and publish the reconciliation receipt before marking the gate complete.
+
+
+### NHL Grand Salami frozen-comparison search (2026-12-04)
+
+- [ ] Exact historical V15 per-game forecast ledger: related prospective-control evidence found, but exact frozen ledger remains unavailable.
+- [ ] Independent original Grand Salami spread checkpoint: October 27 diagnostic found, but it is explicitly unvalidated and date/quote identity is inconsistent.
+- [x] Preserve both artifacts as private research evidence only; do not substitute them for the missing frozen comparison sources.
