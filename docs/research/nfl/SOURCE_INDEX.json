@@ -25,7 +25,10 @@
         "inventory_path": "docs/research/nfl/2026-12-03-cohort-inventory.json",
         "protocol_path": "docs/research/nfl/PROSPECTIVE_COHORT.md",
         "research_code_path": "research/nfl/prospective_cohort.py",
-        "completed_prospective_comparison": false
+        "completed_prospective_comparison": false,
+        "reconciliation_contract_path": "docs/research/nfl/MODELDATA_RECONCILIATION.md",
+        "repository_schema_review": "JOIN_KEYS_IDENTIFIED_REQUIRED_FIELDS_BLOCKED",
+        "real_cohort_admitted": false
       }
     },
     {
@@ -257,7 +260,9 @@
     "github_actions_validation": "SEE_PR_CHECKS_FOR_HEAD",
     "research_admission_module_added": true,
     "prospective_performance_result_computed": false,
-    "research_kelly_input_guard_added": true
+    "research_kelly_input_guard_added": true,
+    "modeldata_schema_reviewed": true,
+    "real_prospective_export_imported": false
   },
   "next_action": "Reconcile original immutable Champion and Challenger forecast records and authentic pregame quote/feature receipts in shared modeldata; run the admission audit, then match independently verified finals and report chronological out-of-sample metrics. No automatic promotion."
 }
