@@ -110,3 +110,12 @@ were available. A research-only nfelo input boundary and synthetic tests were
 added to reject late evidence, duplicate identities, invalid hashes, and
 unpaired comparisons. NFL-B10 remains Pending; no benchmark performance was
 computed.
+
+
+## Priority 2 calibration boundary — December 4, 2026
+
+NFL-B02 remains Partial. The immutable calibration export and independent
+source rows were unavailable, so a research-only input boundary and synthetic
+tests were added for release identity, probability coherence, source hashes,
+cutoffs, outcome chronology, and duplicate observations. No calibration metric,
+refit, or probability change was made.

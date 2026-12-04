@@ -56,3 +56,11 @@ original results remain unchanged.
 A research-only nfelo boundary now validates source hashes, publication
 chronology, quote fields, duplicate IDs, and paired internal forecast identity.
 No nfelo export or performance result is present; NFL-B10 remains pending.
+
+
+## Plan B priority 2 follow-up — December 4, 2026
+
+A research-only calibration boundary now validates release identity,
+probability coherence, source hashes, training/feature cutoffs, outcome
+chronology, and duplicate observations. No calibration result or probability
+change is present; NFL-B02 remains Partial.

@@ -167,3 +167,12 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [ ] Obtain and authenticate the nfelo export and paired internal forecasts.
 - [ ] Compute no comparative performance until exact quote identities, release
   links, chronology, and outcomes are reconciled.
+
+
+## NFL Plan B priority 2 calibration boundary (2026-12-04)
+
+- [x] Add a research-only calibration-input boundary and synthetic
+  chronology/leakage tests.
+- [ ] Obtain and authenticate the immutable calibration export and source rows.
+- [ ] Compute no calibration metric or probability change until the export is
+  reconciled and independently replayable.

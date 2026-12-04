@@ -45,7 +45,16 @@
       "workstream": "Probability calibration by market and segment",
       "status": "Partial",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "state": "CALIBRATION_INPUT_BOUNDARY_ADDED_SOURCE_EXPORT_BLOCKED",
+        "research_code_path": "research/nfl/calibration_boundary.py",
+        "research_test_path": "tests/test_nfl_calibration_boundary.py",
+        "immutable_calibration_export_available": false,
+        "calibration_result_computed": false,
+        "probabilities_changed": false,
+        "operational_authorization": false
+      }
     },
     {
       "id": "NFL-B03",
@@ -295,7 +304,10 @@
     "optimizer_corrected": false,
     "nfelo_boundary_added": true,
     "nfelo_export_imported": false,
-    "nfelo_performance_computed": false
+    "nfelo_performance_computed": false,
+    "calibration_boundary_added": true,
+    "calibration_export_imported": false,
+    "calibration_result_computed": false
   },
-  "next_action": "Obtain a pinned nfelo export, paired internal forecast records, exact quote identities and independent finals; run the research-only boundary and comparison without changing Plan A."
+  "next_action": "Obtain the immutable calibration export and independent source rows; run chronology-safe calibration research without changing frozen probabilities or releases."
 }
