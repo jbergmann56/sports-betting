@@ -67,7 +67,7 @@
         "state": "ELIGIBLE_HISTORICAL_REFUND_AUDIT_COMPLETE_NO_CALIBRATOR_FITTED",
         "research_code_path": "research/nfl/push_calibration_boundary.py",
         "research_test_path": "tests/test_nfl_push_calibration_boundary.py",
-        "source_archive_available": false,
+        "source_archive_available": true,
         "push_calibration_computed": false,
         "probabilities_changed": false,
         "operational_authorization": false,
@@ -79,7 +79,8 @@
         "calibrator_fitted": false,
         "original_probabilities_changed": false,
         "report_path": "docs/research/nfl/2026-12-04-push-calibration-review.md",
-        "receipt_path": "docs/research/nfl/2026-12-04-push-calibration-results.json"
+        "receipt_path": "docs/research/nfl/2026-12-04-push-calibration-results.json",
+        "source_archive_scope": "Recovered November 22/28 retrospective sources; original pregame publication/receipt timing remains unverified."
       }
     },
     {
@@ -93,7 +94,7 @@
         "state": "ELIGIBLE_HISTORICAL_REFUND_AUDIT_COMPLETE_NO_CALIBRATOR_FITTED",
         "research_code_path": "research/nfl/total_push_boundary.py",
         "research_test_path": "tests/test_nfl_total_push_boundary.py",
-        "source_archive_available": false,
+        "source_archive_available": true,
         "push_calibration_computed": false,
         "probabilities_changed": false,
         "operational_authorization": false,
@@ -105,7 +106,8 @@
         "calibrator_fitted": false,
         "original_probabilities_changed": false,
         "report_path": "docs/research/nfl/2026-12-04-push-calibration-review.md",
-        "receipt_path": "docs/research/nfl/2026-12-04-push-calibration-results.json"
+        "receipt_path": "docs/research/nfl/2026-12-04-push-calibration-results.json",
+        "source_archive_scope": "Recovered November 22/28 retrospective sources; original pregame publication/receipt timing remains unverified."
       }
     },
     {
@@ -126,7 +128,9 @@
         "original_probabilities_changed": false,
         "report_path": "docs/research/nfl/2026-12-04-push-calibration-review.md",
         "receipt_path": "docs/research/nfl/2026-12-04-push-calibration-results.json",
-        "operational_authorization": false
+        "operational_authorization": false,
+        "source_archive_available": true,
+        "source_archive_scope": "Recovered November 22/28 retrospective sources; original pregame publication/receipt timing remains unverified."
       }
     },
     {
