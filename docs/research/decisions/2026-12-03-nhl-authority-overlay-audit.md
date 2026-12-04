@@ -23,3 +23,11 @@ The supporting reports preserve the model boundaries:
 Use these records to seed a source-recovery checklist, not as the frozen registry. The next gate is exact v0.1 segment keys, score-row identifiers, and contemporaneous quote records. Preserve the later authority overlay separately. No model release, probability, tier, authorization, or daily betsheet changes.
 
 Targeted local and connected-Drive searches for NHL_PROSPECTIVE_CHALLENGER_REGISTRY, PROSPECTIVE_CHALLENGER, and a Drive filename containing CHALLENGER returned no NHL registry artifact. The named registry remains a reference to missing evidence, not evidence that its contents are available.
+
+## Additional source inventory (December 4, 2026)
+
+The search was extended to the synchronized repository history and the two prior NHL research chats. A name/path scan of every reachable branch and tag, plus every unreachable commit still present in the local object database, found no registry file or tree entry matching `NHL_PROSPECTIVE_CHALLENGER_REGISTRY`, `PROSPECTIVE_CHALLENGER_REGISTRY`, or an NHL segment-registry artifact. The unreachable commits contained only the already-known Day-0 adapter, model registry migrations, and NHL betsheet fixtures. This scan is an evidence inventory, not a claim that GitHub or local object retention is permanent.
+
+The referenced ChatGPT chats `6ac4f9bb-3918-83ea-8b87-5916eaaf1d5f` (NHL Bet Model Old) and `6adfd6ea-a168-83ea-97ca-49b504cbeaa4` (NHL Model Work) were read with bounded output. They preserve the 2022–25 price-reconstruction plan and small-sample Day-0/V15/MomentumNHL/PuckCast comparisons, but no exact v0.1 registry keys, row IDs, quote IDs, or frozen segment export. The chat records therefore remain prior discussion and research context, not executable authority.
+
+The frozen replay gate is unchanged. Do not infer segment membership, prices, probabilities, tiers, or P&L from the workbook, overlay, chat text, or a reconstructed quote source. Continue with independent official-results and market-coverage audits while the exact registry and provenance-complete quote cohort remain unavailable.

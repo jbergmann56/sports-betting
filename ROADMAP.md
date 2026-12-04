@@ -134,3 +134,4 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Audit the recovered November 10 NHL segment-performance workbook. Positive rows remain descriptive because exact segment definitions, score links, quote provenance, and distinct reconciled ticket identities are unresolved.
 - [ ] Recover the immutable v0.1 segment registry and quote-linked rows before replay or any authority qualification.
 - [x] Audit the later November 23 directional authority overlay. It supplies source cohorts and preserves Day-0, Week 8, and V15 boundaries, but it is not the frozen v0.1 registry.
+- [x] Extend the NHL registry search to all local Git refs/object-retained commits and bounded prior research chats. No exact v0.1 registry keys, quote IDs, or executable segment export were recovered; the replay gate remains open.
