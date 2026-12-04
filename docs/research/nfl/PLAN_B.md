@@ -137,3 +137,13 @@ integer-total observations were unavailable, so a boundary and synthetic tests
 were added for exact integer lines, push verification, source hashes,
 registered releases, and chronology. No push rate, calibration, or probability
 was computed.
+
+
+## Priority 5 moneyline tie boundary — December 4, 2026
+
+NFL-B05 remains Unresolved. The source archive and independently
+authenticated moneyline tie observations were unavailable, so a research-only
+boundary and synthetic tests were added for Moneyline identity, Home/Away side
+identity, verified tie evidence, source hashes, registered releases, and
+chronology. No tie rate, calibration metric, probability, or operational result
+was computed.
