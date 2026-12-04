@@ -83,6 +83,10 @@ wallet-fund components and source provenance for a separate cash reference
 sheet. It emits `SOURCE_SETTLEMENT_FACTS_ONLY` and `NOT_INFERRED` statuses rather
 than calculating model P&L. Focused adapter/export tests passed 4/4.
 
+The adapter was then run against the real recovered export: 485 source
+transactions yielded 213 settled sportsbook rows and 19 settled NFL rows. All
+19 retained the source-only cash and unlinked-model statuses.
+
 The NFL, NHL, NCAABB and NBA betsheet chats were searched for pregame quote
 evidence. They contain manually pasted Bovada lines, but no attached receipt
 with authenticated retrieval time, bookmaker event ID and market-side quote ID.
