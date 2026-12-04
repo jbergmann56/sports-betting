@@ -147,3 +147,13 @@ boundary and synthetic tests were added for Moneyline identity, Home/Away side
 identity, verified tie evidence, source hashes, registered releases, and
 chronology. No tie rate, calibration metric, probability, or operational result
 was computed.
+
+
+## Priority 6 joint target boundary — December 4, 2026
+
+NFL-B06 remains Pending. The incompatible target-vector archive and
+independently authenticated source rows were unavailable, so a research-only
+boundary and synthetic tests were added for target-schema compatibility,
+unique target identities, probability mass, source hashes, registered
+releases, and chronology. No joint distribution or probability change was
+computed.
