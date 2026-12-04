@@ -1,6 +1,6 @@
 # NHL Grand Salami research plan
 
-**Updated:** 2026-12-03 (America/Chicago)  
+**Updated:** 2026-12-04 (America/Chicago)  
 **Status:** research only; no release or wager authorization.  
 **Source index:** [commit-pinned GitHub and private-source register](../nhl-grand-salami-source-index.json).  
 **Existing detailed evidence:** [recovery and matched comparison](https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/docs/sports/nhl-grand-salami-recovery.md).
@@ -46,3 +46,10 @@ The source index pins Git blobs on `sport/nhl` (PR #23, merged there on December
 4. For each new research experiment, commit code/tests/small fixtures and a decision or implementation report in the same GitHub PR; update this plan/index and `ROADMAP.md` as needed. Confirm remote branch SHA and CI result. Daily betsheet development and production release decisions remain separate.
 
 **Next actionable gate:** verify actual shared modeldata import/readback; obtain exact frozen V15 ledger and original spread checkpoint if accessible; then lock a new prospective paired direct-quote cohort before assessing challengers.
+
+
+## Run status — 2026-12-04 synchronization check
+
+**Priority 0 result: BLOCKED, not passed.** GitHub source pins and PR state were rechecked. PR #21 remains an open draft and explicitly lists actual operational SQLite import, private artifact location, full current-store integration and clean-checkout parity as remaining work. PR #22 remains an open draft; its evidence covers isolated temporary source-table tests, while actual current synchronization is explicitly unverified. The current Work Mode workspace contains no project clone or operational SQLite, so no operational-store receipt or independent readback can be produced in this run. No import, account write, model promotion or scoring change was performed.
+
+The next required input for this gate is access to the existing private shared gambling/modeldata SQLite and the exact private source archive through the approved local path. Once available, run the existing staged sync/readback procedure and publish the reconciliation receipt; until then, keep operational_shared_modeldata_import_readback_verified=false.

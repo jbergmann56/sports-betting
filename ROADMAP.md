@@ -126,3 +126,10 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Pre-register and collect prospective timestamped direct Grand Salami and constituent quotes; run legal-settlement, paired chronological evaluations against controls before any research decision.
 
 These research gates do not block the separately approved manual daily NHL betsheet operation.
+
+
+### NHL Grand Salami synchronization run (2026-12-04)
+
+- [x] Recheck GitHub source pins and open PR state.
+- [ ] Verify the actual shared `gambling/modeldata` operational SQLite import/readback. PR #21 and PR #22 only document isolated test-store evidence; actual current synchronization remains unverified, and the current Work Mode workspace has no operational SQLite or project clone.
+- [ ] Obtain the approved private archive/local database path, run staged sync/readback, and publish the reconciliation receipt before marking the gate complete.
