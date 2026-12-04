@@ -185,6 +185,26 @@ zero rows were ingested and the provenance-complete quote gate remains blocked.
 
 A third lead, the public [sportsbookreview.com archive scraper](https://github.com/beckettrj/sportsbook-scraper2/tree/cbd18ed9c92e17baa48381cf4f5be2b947304317), advertises NHL archive coverage through 2023 and fields for opening/closing ML, spread and totals. Its pinned scraper source stores only normalized date/team/score/odds fields; it does not retain retrieval timestamps, bookmaker event IDs or market-side quote IDs. It is therefore a reproducible acquisition lead but remains `RESEARCH_ONLY_BLOCKED` until raw, book-identified responses are supplied.
 
+The same Drive inventory surfaced six native XLSX leads: `NHL_DB_Gamble.xlsx`
+(`1QHsxb9rITlFROzZANA29IDypdJaDAmRi`), `NHL_DB_Gamble2.xlsx`
+(`1JfoiXtPyMZohmlWNbIao98MYNvWnnfZU`), `NHL_DB_Gamble_Excel2.xlsx`
+(`1rD8HBQldT25gMIWIvMUDKJSMor89rDz5`), `NHL_DB_Gamble91.xlsx`
+(`15Z0X1SdK0Ko1UFI67IIVUccqbW92smdi`), `NHL_DB_Gamble_2021.xlsx`
+(`1ZujcyH9D58J-b9cYHVjVceyf4582C5kL`), and `NHL_DB_Gamble_Excel.xlsx`
+(`1lLK4ScVKmqHYRl6qTOGiz1euRs1JxNZG`). Read-only Drive exports of four
+workbooks contain derived odds, puck-line, totals, model-estimate, score and
+ledger columns; the parsable date rows span 2021-03-28 through 2024-12-19,
+with recurring 2021/2022 sections and later mixed calculation sections. None
+contains a source URL, bookmaker name, retrieval timestamp, bookmaker event ID,
+market-side quote ID, or an immutable quote-capture key. `NHL_DB_Gamble2.xlsx`
+is a 9,349,095-byte native workbook whose readable export is empty at the
+connector limit; it was not downloaded into the project or treated as evidence.
+The similarly named files are therefore deduplicated metadata leads, not quote
+cohorts. Their `Net $`, `BET $`, `My Bet`, model-estimate and odds columns are
+not reconciled account records and cannot be used for P&L attribution. Status:
+`RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows ingested and no registry,
+probability, tier, or daily-betsheet state changed.
+
 The overnight rerun reproduced the declared research gates from the hash-pinned
 ledgers: ML discovery used input SHA-256
 `6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
