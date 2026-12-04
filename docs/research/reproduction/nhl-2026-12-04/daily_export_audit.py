@@ -71,7 +71,7 @@ def audit_csv(path: Path) -> dict[str, object]:
 
 
 def audit_snapshot(database: Path) -> dict[str, object]:
-    connection = sqlite3.connect(f"file:{database.resolve()}?mode=ro", uri=True)
+    connection = sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     row = connection.execute(
         "SELECT date, sha, forecast_json FROM snapshots ORDER BY date DESC LIMIT 1"

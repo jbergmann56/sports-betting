@@ -321,3 +321,10 @@ reproduced 558 score rows, 494 quote-linked rows, 441 `PASS`, 21
 `RESEARCH_POSITIVE_EV`, 96 `UNSCORED`, and zero production-authorized rows.
 The current boundary is verified unchanged; the historical v0.1 registry remains
 unavailable and no historical discovery was allowed to alter it.
+
+The daily-export boundary was independently rechecked and pinned at
+`docs/research/reproduction/nhl-2026-12-04/daily_export_boundary_recheck_20261204.json`.
+The Dec. 3 export has 222 rows and the Dec. 4 provisional export has 72 rows;
+both have zero authorized-stake rows and zero populated Adjusted Kelly values.
+Their quote statuses remain explicitly unverified/user-pasted, so the research
+workstream has not changed daily-betsheet behavior.
