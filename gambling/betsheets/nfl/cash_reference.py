@@ -8,10 +8,19 @@ cash P&L or joining a ticket to a model prediction.
 from __future__ import annotations
 
 import csv
+import argparse
 import hashlib
 import json
 from pathlib import Path
 from typing import Iterable, Mapping
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Export a read-only Bovada settlement audit CSV")
+    parser.add_argument("--source", type=Path, required=True, help="Bovada transaction JSON export")
+    parser.add_argument("--output", type=Path, required=True, help="New settled-ticket CSV")
+    parser.add_argument("--sport", default="", help="Optional sport-path filter, e.g. NFL")
+    return parser
 
 
 def load(path: Path) -> dict[str, object]:
@@ -74,3 +83,16 @@ def write_csv(path: Path, rows: Iterable[Mapping[str, object]]) -> Path:
         writer.writeheader()
         writer.writerows(rows)
     return path
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    rows = settled_rows(load(args.source))
+    if args.sport:
+        rows = [row for row in rows if args.sport.lower() in str(row.get("sport_path", "")).lower()]
+    write_csv(args.output, rows)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

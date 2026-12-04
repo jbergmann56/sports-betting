@@ -92,6 +92,10 @@ unavailable optional dependencies/fixtures. The run used the authority
 exporter and repository-root import context; no frozen evidence or model
 authority changed.
 
+The settlement adapter now also has a CLI. Against the standing export,
+`--sport NFL` produced 19 audit rows; the focused cash-reference suite passed
+3/3. The output remains source-only and unlinked to model predictions.
+
 The NFL, NHL, NCAABB and NBA betsheet chats were searched for pregame quote
 evidence. They contain manually pasted Bovada lines, but no attached receipt
 with authenticated retrieval time, bookmaker event ID and market-side quote ID.

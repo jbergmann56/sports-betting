@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -35,6 +37,18 @@ class CashReferenceTests(unittest.TestCase):
             self.assertEqual(manifest["transaction_count"], 1)
             output = write_csv(root / "settled.csv", [{"ticket_id": "T", "outcome": "Win"}])
             self.assertEqual(output.read_text(encoding="utf-8").splitlines()[0], "ticket_id,outcome")
+
+    def test_cli_filters_realistic_sport_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "export.json"
+            source.write_text(json.dumps({
+                "transactions": [{"id": "T", "aggregate": {"sports": {"txType": "Settled", "selections": [{"event": {"path": "Football - NFL"}}]}}}],
+            }), encoding="utf-8")
+            output = root / "nfl.csv"
+            result = subprocess.run([sys.executable, "-m", "gambling.betsheets.nfl.cash_reference", "--source", str(source), "--output", str(output), "--sport", "NFL"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("ticket_id", output.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
