@@ -226,6 +226,12 @@ un-ingested. Tableau `tabprotosrv` text logs only describe opening that
 workbook and contain no quote payload. No registry, quote cohort, or production
 state changed.
 
+Targeted Drive terms `NHL quote`, `NHL market`, `NHL odds`, and `NHL registry`
+returned only the already-audited betsheets, derived ledgers, rendered Bovada
+or Hockey-Reference pages, and unrelated text/document false positives; no raw
+JSON/CSV quote capture or registry payload was found. This closes the filename
+and keyword inventory pass without weakening the provenance gate.
+
 The overnight rerun reproduced the declared research gates from the hash-pinned
 ledgers: ML discovery used input SHA-256
 `6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
