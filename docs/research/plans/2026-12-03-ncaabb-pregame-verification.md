@@ -20,7 +20,7 @@ A board is feature-verified only when the schedule, venue, current-season result
 | ID | Task | Status | Acceptance evidence |
 | --- | --- | --- | --- |
 | V1 | Preserve and inventory the existing Dec. 3 paste, reconstructed reference, V4/V5 outputs, and prior workbook | Complete | Immutable input archive and checksums |
-| V2 | Rebuild complete 2026–27 D1 results through Dec. 2 from a primary/authoritative source | In progress | Date coverage report, unique event IDs, final-status/score checks, cutoff audit |
+| V2 | Rebuild complete 2026–27 D1 results through Dec. 2 from a primary/authoritative source | Blocked: bulk retrieval rejected; approval or supplied archive needed | Date coverage report, unique event IDs, final-status/score checks, cutoff audit |
 | V3 | Verify all 24 games against official schedule records | In progress | Official schedule pages found for all 24 matchups; correct board-time metadata; stable event/source identifiers |
 | V4 | Recompute each team's games played before tip and assign the correct season-week input | Blocked on V2 | Independent schedule-to-count reconciliation and no-lookahead checks |
 | V5 | Confirm early-season model feature mapping against the frozen V4/V5 code and rating registry | In progress | V4 code confirms weeks below 8 use frozen prior-season ratings; certify calendar-week assignment and hashes |
