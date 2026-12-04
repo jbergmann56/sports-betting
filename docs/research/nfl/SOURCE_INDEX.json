@@ -104,7 +104,18 @@
       "workstream": "Joint score and outcome distribution modeling",
       "status": "Pending",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "state": "EXACT_TARGETS_RECOVERED_DIAGNOSIS_REPRODUCED_REPAIR_PENDING",
+        "target_vectors_available": true,
+        "independent_targets_reconstructed": 196,
+        "broad_grid_infeasible_pairs": 345,
+        "constrained_repair_computed": false,
+        "probabilities_changed": false,
+        "report_path": "docs/research/nfl/2026-12-04-target-conflict-diagnosis.md",
+        "receipt_path": "docs/research/nfl/2026-12-04-anchor-feasibility-recheck.json",
+        "research_code_path": "research/nfl/recheck_anchor_feasibility.py"
+      }
     },
     {
       "id": "NFL-B07",
@@ -268,21 +279,30 @@
       "report": "NFL_RESEARCH_REPORT_20261128.md",
       "data_member": "results/ALL_ORIGINAL_SCORED.csv",
       "data_sha256": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
-      "evidence_basis": "Prior completed research checkpoint in this conversation; not re-executed in this registration",
+      "evidence_basis": "Exact archive recovered, 43 manifest members rehashed; ledger reconciled byte-for-byte with November 22 source; 196 targets reconstructed and all 345 flagged broad-grid LP cases independently rerun on December 4.",
       "historical_games": 974,
       "score_rows": 70718,
       "overlapping_segment_tests": 376,
       "independent_calibration_incompatible_target_games": 196,
       "prior_reported_tests_passed": 13,
       "prospective_games_added_by_this_change": 0,
-      "repository_import_status": "NOT_IMPORTED_BY_THIS_DOCUMENTATION_CHANGE",
+      "repository_import_status": "PUBLIC_AGGREGATE_REPORT_AND_REPRODUCTION_SCRIPT_ONLY_PRIVATE_ARCHIVE_OFF_GIT",
       "workstreams": [
         "NFL-B02",
         "NFL-B06",
         "NFL-B11",
         "NFL-B12",
         "NFL-B13"
-      ]
+      ],
+      "archive_sha256": "b105902a493fb578d29d94ecad202d9e6b886dcf58df9c7d4218ba688ef82aa7",
+      "target_vectors_available": true,
+      "manifest_members_verified": 43,
+      "target_reconstruction_max_error": 9.80118763926896e-17,
+      "broad_grid_flagged_infeasible_pairs": 345,
+      "independent_calibration_containment_violations": 71,
+      "tests_rerun_passed": 13,
+      "review_path": "docs/research/nfl/2026-12-04-target-conflict-diagnosis.md",
+      "receipt_path": "docs/research/nfl/2026-12-04-anchor-feasibility-recheck.json"
     },
     {
       "id": "checkpoint51",
@@ -349,5 +369,5 @@
     "integer_total_push_export_imported": false,
     "integer_total_push_calibration_computed": false
   },
-  "next_action": "Reconcile the locally recovered November 22 study with the indexed November 28 segment and optimizer archives; recover exact incompatible target vectors. Retrospective arithmetic reproduced; prospective evidence remains required."
+  "next_action": "Define and test a separate constrained target-reconciliation research candidate using the recovered exact vectors and frozen physical score support; compare identical contracts chronologically. B07 optimizer/audit fixtures and prospective receipts remain outstanding."
 }
