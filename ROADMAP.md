@@ -272,3 +272,15 @@ profitability. No operational model or account data changes.
 
 No fitted calibrator, new production release, operational sizing or account
 P&L change is authorized by the descriptive audit.
+
+
+## NFL prospective evidence inventory (2026-12-04)
+
+- [x] Inspect four archived SQLite copies read-only with before/after hashes.
+- [x] Check original role/quote overlap and embedded probability vectors.
+- [x] Review newer Plan A code/docs at a pinned commit without modifying that branch.
+- [x] Run three provenance-inventory tests; no archive pair admitted.
+- [ ] Locate and reconcile the current shared-store export and original quote/feature receipts.
+
+Archive-scoped findings do not establish absence of prospective records in
+unqueried sources. No predictive performance or model promotion is claimed.

@@ -21,7 +21,7 @@
       "status_basis": "User-supplied Plan B, 2026-11-29",
       "operational_authorization": false,
       "research_progress": {
-        "state": "MANIFEST_PREFLIGHT_AND_LINKAGE_GUARDS_ADDED_EXPORT_BLOCKED",
+        "state": "FOUR_ARCHIVED_DATABASES_INSPECTED_CURRENT_EXPORT_UNAVAILABLE",
         "inventory_path": "docs/research/nfl/2026-12-03-cohort-inventory.json",
         "protocol_path": "docs/research/nfl/PROSPECTIVE_COHORT.md",
         "research_code_path": "research/nfl/prospective_cohort.py",
@@ -36,7 +36,18 @@
           "EXPLICIT_SOURCE_AND_FEATURE_VERIFICATION",
           "CROSS_MANIFEST_IDENTITY_MATCH",
           "OUTCOME_NOT_BEFORE_KICKOFF"
-        ]
+        ],
+        "archived_snapshots_inspected": 4,
+        "paired_quote_candidates_per_snapshot": 19,
+        "paired_physical_game_keys_per_snapshot": 6,
+        "both_original_role_vectors_per_snapshot": 0,
+        "archive_pairs_admitted": 0,
+        "live_shared_store_queried": false,
+        "global_no_cohort_claim": false,
+        "inventory_script": "research/nfl/audit_archived_provenance.py",
+        "report_path": "docs/research/nfl/2026-12-04-prospective-evidence-review.md",
+        "receipt_path": "docs/research/nfl/2026-12-04-archived-provenance-inventory.json",
+        "synthetic_tests_passed": 3
       }
     },
     {
@@ -249,7 +260,21 @@
       "workstream": "Walk-forward and prospective validation",
       "status": "Pending",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "state": "FOUR_ARCHIVED_DATABASES_INSPECTED_CURRENT_EXPORT_UNAVAILABLE",
+        "archived_snapshots_inspected": 4,
+        "paired_quote_candidates_per_snapshot": 19,
+        "paired_physical_game_keys_per_snapshot": 6,
+        "both_original_role_vectors_per_snapshot": 0,
+        "archive_pairs_admitted": 0,
+        "live_shared_store_queried": false,
+        "global_no_cohort_claim": false,
+        "inventory_script": "research/nfl/audit_archived_provenance.py",
+        "report_path": "docs/research/nfl/2026-12-04-prospective-evidence-review.md",
+        "receipt_path": "docs/research/nfl/2026-12-04-archived-provenance-inventory.json",
+        "synthetic_tests_passed": 3
+      }
     },
     {
       "id": "NFL-B14",
@@ -295,7 +320,12 @@
         "gambling/models/nfl/nfl_feature_cutoff.py"
       ],
       "evidence_state": "REPOSITORY_TREE_INSPECTED_OPEN_PR",
-      "purpose": "Existing operational/manual-scoring work; capture acceptance is separate from predictive calibration"
+      "purpose": "Existing operational/manual-scoring work; capture acceptance is separate from predictive calibration",
+      "latest_review": {
+        "commit": "800ecae3f22f3451da087fe7efc9576bb8c68dce",
+        "scope": "CP58/59/62 docs and scoring_archive.py; no Plan A modifications or runtime reexecution.",
+        "prospective_internal_cohort_established": false
+      }
     },
     {
       "id": "shared_modeldata",
@@ -422,5 +452,5 @@
     "integer_total_push_export_imported": false,
     "integer_total_push_calibration_computed": false
   },
-  "next_action": "Freeze descriptive push/tie findings and prioritize B01/B13 real prospective modeldata export and quote/feature receipt verification. No additional tuning to the same retrospective outcomes."
+  "next_action": "Locate the current immutable gambling/modeldata export and original quote/feature receipts; reconcile the 19 archived role-label quote candidates without inventing missing probability mass or chronology. B01/B13 remain Pending."
 }

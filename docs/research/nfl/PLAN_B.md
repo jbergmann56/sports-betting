@@ -268,3 +268,18 @@ interval includes zero. No calibrated replacement or promotion is established;
 original planning statuses remain. Freeze this retrospective evidence and
 prioritize B01/B13 prospective export/quote/feature receipt verification before
 another outcome-tuned probability change.
+
+
+## Priorities 1/13 archive-scoped evidence inventory — December 4, 2026
+
+Four archived databases were inspected and hashed read-only. Each contains 19
+same-quote role-label candidates across six game keys; none retains complete
+win/push/loss vectors for both original roles. Research/external vectors were
+found but are not substitutes for the nominated frozen pair. No shared md_*
+run/input tables are present. Newer Plan A docs/code were reviewed at pinned
+commit 800ecae3f22f3451da087fe7efc9576bb8c68dce. [Detailed findings](2026-12-04-prospective-evidence-review.md)
+and [receipt](2026-12-04-archived-provenance-inventory.json) distinguish source
+admission/replay evidence from original prospective forecasts. Three new tests
+pass. B01/B13 remain Pending: zero pairs admitted from inspected archives,
+not a global zero-cohort claim. Next locate the current immutable shared-store
+export and its original quote/feature receipts, then use the existing gate.

@@ -77,3 +77,15 @@ fixed reliability bins and proper-loss uncertainty are recorded in
 [the audit](research/nfl/2026-12-04-push-calibration-review.md). Twenty-one tests
 pass locally. This is descriptive research; no fitted calibrator, model
 promotion, operational probability, tier, allocation or actual cash P&L change.
+
+
+## NFL-B01/B13 archived provenance inventory — December 4, 2026
+
+Four archived SQLite copies were inspected read-only and rehashed. Each has
+19 quote/game candidates with both Champion/Challenger role labels across six
+game keys; no candidate retains complete vectors for both original roles.
+Newer Plan A source-admission and archive code were reviewed at pinned commit
+800ecae3f22f3451da087fe7efc9576bb8c68dce. They do not supply an admitted internal
+paired cohort. [Full review](research/nfl/2026-12-04-prospective-evidence-review.md)
+records exact scope and gaps. Three new tests pass locally. No live shared-store
+query, modeldata import, model change, performance result or cash-P&L change.
