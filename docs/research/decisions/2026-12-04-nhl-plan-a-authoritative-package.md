@@ -232,6 +232,14 @@ or Hockey-Reference pages, and unrelated text/document false positives; no raw
 JSON/CSV quote capture or registry payload was found. This closes the filename
 and keyword inventory pass without weakening the provenance gate.
 
+Native inspection of `NHL_DB_Gamble_Excel.xlsx` (`1lLK4ScVKmqHYRl6qTOGiz1euRs1JxNZG`,
+SHA-256 `45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526`)
+also checked for omitted hidden evidence. The workbook has eight visible sheets,
+including `NHL_DB_Gamble_Excel`, `NHL_Model`, `Schedule & Results`, and
+`Spread Data`; no hidden sheets exist, and no sheet header contains a source URL,
+bookmaker, event ID, quote ID, retrieval timestamp, or capture key. Its primary
+sheet remains a derived odds/model/ledger table and is not quote-eligible.
+
 The overnight rerun reproduced the declared research gates from the hash-pinned
 ledgers: ML discovery used input SHA-256
 `6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
