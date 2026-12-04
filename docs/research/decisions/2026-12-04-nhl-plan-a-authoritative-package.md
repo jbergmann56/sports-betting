@@ -138,3 +138,15 @@ The committed `v15_market_coverage_audit.py` therefore reports the observed
 and proxy populations separately and assigns zero proxy rows to the
 quote-eligible cohort. This preserves the market-slate reconstruction while
 keeping retrospective proxies `RESEARCH_ONLY_PROXY_COVERAGE_BLOCKED`.
+
+The three missing ML target IDs were checked separately. Each appears in the
+official-results and target-slate ledgers, but each row is explicitly
+`BLOCKED` with `NO_VERIFIED_PAIRED_PREGAME_BOOKMAKER_QUOTE`; no ML score or
+quote row was recovered. Exact connected-Drive and GitHub searches for
+`2022020485`, `2023020691`, and `2023021164` each returned zero matches. The
+current external ledger hashes are `official_results.csv`
+`04f7d83be925db5b733153bd8c6ce96f135fa8b03dbe7998662b5e89c08aac91` and
+`target_market_slate.csv`
+`6641f642fc1efacd5aae1fe0420d4ebcf6a6fd04979c69f5e939ef76235f30f4`.
+This narrows the remaining gap to quote/model evidence rather than an unknown
+game outcome; no substitute row is created.
