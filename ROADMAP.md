@@ -166,3 +166,11 @@ This checkpoint supersedes the earlier artifact-unavailable claim for this speci
 - [ ] Resolve historical feature chronology and extend multiweek supported common-model validation. B8 priority 8 advances only to Partial.
 
 No promotion, operational scorer change, modeldata import, account settlement or actual cash P&L inference occurred.
+
+## NCAAFB primary finals follow-up (2026-12-04)
+
+- [x] Verify eight more selected-game finals against school sources, with zero archived-score conflicts; [checkpoint](docs/research/ncaafb/SHADOW_PRIMARY_FINALS_CHECKPOINT_20261204.md).
+- [x] Check all eight mapped IDs/scores and recompute the complete positive-selection record: 7 wins, 3 losses, no pushes. Primary evidence now covers all 10 selected games and 10/61 total games.
+- [ ] Verify the remaining 51 nonselected games. Prior two-primary-source summary/evaluator is retained as historical evidence; combine its two rows with the incremental eight-row ledger for current coverage.
+
+The selected verification population is not a representative model-evaluation subset. Full-cohort point estimates and uncertainty are unchanged; no model promotion or modeldata import occurred.
