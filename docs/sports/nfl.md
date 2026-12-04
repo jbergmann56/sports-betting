@@ -37,3 +37,7 @@ A research-only modeldata manifest preflight now checks the proposed immutable
 export's identity, release, hash, probability, outcome-link and chronology
 contract. It does not admit a real cohort or change Plan A. NFL-B01 remains
 pending until the export and independent source evidence are reconciled.
+
+    
+The preflight also rejects cross-manifest identity mismatches, missing explicit
+source/feature verification, and outcome evidence observed before kickoff.

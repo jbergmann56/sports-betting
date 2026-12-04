@@ -15,6 +15,12 @@ def candidate(**changes):
         "quote_id": "quote-1",
         "release_id": "NFL_REV2_CAL_20261024",
         "role": "CHAMPION",
+        "market": "Spread",
+        "side": "Home",
+        "line": -3.5,
+        "odds": -110,
+        "source_metadata_verified": True,
+        "features_pregame_verified": True,
         "probability_basis": "UNCONDITIONAL_WIN_PUSH_LOSS",
         "p_win": 0.45,
         "p_push": 0.05,
@@ -34,12 +40,22 @@ def candidate(**changes):
         "model_scores": [row],
         "feature_manifest": [{
             "forecast_id": "forecast-champion",
+            "game_id": "game-1",
+            "market": "Spread",
+            "side": "Home",
+            "line": -3.5,
+            "odds": -110,
             "feature_cutoff_utc": "2026-11-18T16:30:00Z",
             "source_available_utc": "2026-11-18T16:40:00Z",
             "run_input_sha256": SHA,
         }],
         "quote_manifest": [{
             "quote_id": "quote-1",
+            "game_id": "game-1",
+            "market": "Spread",
+            "side": "Home",
+            "line": -3.5,
+            "odds": -110,
             "quote_captured_utc": "2026-11-18T16:59:00Z",
             "received_utc": "2026-11-18T17:00:00Z",
             "quote_payload_sha256": SHA,
@@ -92,6 +108,19 @@ class ModeldataManifestTests(unittest.TestCase):
         self.assertIn("RELEASE_MISMATCH", result["reason_counts"])
         self.assertIn("PROBABILITY_BASIS_UNVERIFIED", result["reason_counts"])
         self.assertIn("INVALID_OUTCOME_TIME", result["reason_counts"])
+
+    def test_manifest_identity_and_outcome_chronology_fail_closed(self):
+        document = candidate()
+        document["quote_manifest"][0]["game_id"] = "other-game"
+        result = preflight_export(document)
+        self.assertFalse(result["preflight_passed"])
+        self.assertIn("QUOTE_GAME_MISMATCH", result["reason_counts"])
+
+        document = candidate()
+        document["outcome_manifest"][0]["observed_utc"] = "2026-11-18T23:00:00Z"
+        result = preflight_export(document)
+        self.assertFalse(result["preflight_passed"])
+        self.assertIn("OUTCOME_BEFORE_KICKOFF", result["reason_counts"])
 
     def test_duplicate_and_missing_links_are_reported_without_mutation(self):
         document = candidate()

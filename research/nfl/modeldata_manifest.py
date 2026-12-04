@@ -82,6 +82,26 @@ def _check_time_order(row, feature, quote, reasons):
         reasons.add("FEATURE_SOURCE_AFTER_SCORE")
 
 
+def _check_link_consistency(row, feature, quote, outcome, reasons):
+    if feature.get("game_id") != row.get("game_id"):
+        reasons.add("FEATURE_GAME_MISMATCH")
+    if quote.get("game_id") != row.get("game_id"):
+        reasons.add("QUOTE_GAME_MISMATCH")
+    if quote.get("quote_id") != row.get("quote_id"):
+        reasons.add("QUOTE_ID_MISMATCH")
+    if outcome.get("game_id") != row.get("game_id"):
+        reasons.add("OUTCOME_GAME_MISMATCH")
+    for key in ("market", "side", "line", "odds"):
+        if key in feature and feature.get(key) != row.get(key):
+            reasons.add("FEATURE_" + key.upper() + "_MISMATCH")
+        if key in quote and quote.get(key) != row.get(key):
+            reasons.add("QUOTE_" + key.upper() + "_MISMATCH")
+    kickoff = _time(row.get("kickoff_utc"))
+    observed = _time(outcome.get("observed_utc"))
+    if kickoff is not None and observed is not None and observed < kickoff:
+        reasons.add("OUTCOME_BEFORE_KICKOFF")
+
+
 def preflight_export(document, *, asof_utc=None):
     """Return a deterministic report for a candidate export.
 
@@ -134,6 +154,10 @@ def preflight_export(document, *, asof_utc=None):
             row_reasons.add("RELEASE_MISMATCH")
         if row.get("probability_basis") != "UNCONDITIONAL_WIN_PUSH_LOSS":
             row_reasons.add("PROBABILITY_BASIS_UNVERIFIED")
+        if row.get("source_metadata_verified") is not True:
+            row_reasons.add("SOURCE_METADATA_UNVERIFIED")
+        if row.get("features_pregame_verified") is not True:
+            row_reasons.add("FEATURES_PREGAME_UNVERIFIED")
         probabilities = [_number(row.get(key)) for key in ("p_win", "p_push", "p_loss")]
         if (any(value is None or value < 0 or value > 1 for value in probabilities)
                 or not math.isclose(sum(probabilities), 1, rel_tol=0, abs_tol=1e-8)):
@@ -167,6 +191,8 @@ def preflight_export(document, *, asof_utc=None):
                 row_reasons.add("INVALID_OUTCOME_TIME")
             if not _hash(outcome.get("source_sha256")):
                 row_reasons.add("INVALID_OUTCOME_HASH")
+        if feature is not None and quote is not None and outcome is not None:
+            _check_link_consistency(row, feature, quote, outcome, row_reasons)
         if feature is not None and quote is not None:
             _check_time_order(row, feature, quote, row_reasons)
         if cutoff is not None:

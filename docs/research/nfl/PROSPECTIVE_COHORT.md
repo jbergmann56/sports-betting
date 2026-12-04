@@ -58,3 +58,12 @@ Pending. The next required input is an independently pinned export from the
 existing gambling/modeldata authority, plus independent outcome evidence.
 Until reconciled, no chronological performance metric, tier/probability change,
 Kelly allocation, model promotion, or Plan A integration is authorized.
+
+    
+## December 4 linkage guard
+
+The preflight also requires explicit source/feature verification attestations,
+consistent game/quote/market identities across manifests, and an outcome
+observation at or after kickoff. These are fail-closed checks against
+cross-row misjoins and outcome leakage; they do not authenticate external
+bytes or admit a real cohort.

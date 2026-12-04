@@ -44,3 +44,11 @@ Obtain and pin the immutable export from gambling/modeldata, independently
 reconcile source and final-result evidence, run the preflight, then pass only
 the admitted rows to the existing research admission audit. Keep the PR draft
 and do not promote anything until the evidence and checks are complete.
+
+    
+## Linkage and temporal guard
+
+The follow-up preflight now rejects cross-manifest game, quote, market, side,
+line, and price mismatches, requires explicit source/feature verification
+flags, and rejects an outcome observed before kickoff. Synthetic tests cover
+these boundaries. NFL-B01 remains Pending because no real export was supplied.

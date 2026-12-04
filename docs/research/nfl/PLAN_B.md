@@ -83,3 +83,11 @@ release links, unconditional probability basis, hashes, outcome links, and
 pregame chronology. NFL-B01 remains Pending; no real cohort, performance
 metric, release, probability, tier, Kelly allocation, or Plan A change was
 created.
+
+    
+## Priority 1 linkage guard — December 4, 2026
+
+The research-only preflight now checks cross-manifest identity consistency,
+explicit source/feature verification flags, and outcome timing relative to
+kickoff. Synthetic tests pass through GitHub Actions. This is additional
+leakage protection; it does not admit a real cohort or change any model output.

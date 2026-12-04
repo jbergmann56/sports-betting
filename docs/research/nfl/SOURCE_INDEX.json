@@ -21,7 +21,7 @@
       "status_basis": "User-supplied Plan B, 2026-11-29",
       "operational_authorization": false,
       "research_progress": {
-        "state": "MANIFEST_PREFLIGHT_CONTRACT_ADDED_EXPORT_BLOCKED",
+        "state": "MANIFEST_PREFLIGHT_AND_LINKAGE_GUARDS_ADDED_EXPORT_BLOCKED",
         "inventory_path": "docs/research/nfl/2026-12-03-cohort-inventory.json",
         "protocol_path": "docs/research/nfl/PROSPECTIVE_COHORT.md",
         "research_code_path": "research/nfl/prospective_cohort.py",
@@ -31,7 +31,12 @@
         "real_cohort_admitted": false,
         "manifest_preflight_path": "research/nfl/modeldata_manifest.py",
         "manifest_preflight_tests": "tests/test_nfl_modeldata_manifest.py",
-        "immutable_export_available": false
+        "immutable_export_available": false,
+        "leakage_guards": [
+          "EXPLICIT_SOURCE_AND_FEATURE_VERIFICATION",
+          "CROSS_MANIFEST_IDENTITY_MATCH",
+          "OUTCOME_NOT_BEFORE_KICKOFF"
+        ]
       }
     },
     {
@@ -266,7 +271,8 @@
     "research_kelly_input_guard_added": true,
     "modeldata_schema_reviewed": true,
     "real_prospective_export_imported": false,
-    "manifest_preflight_added": true
+    "manifest_preflight_added": true,
+    "manifest_linkage_guards_added": true
   },
-  "next_action": "Obtain and pin the immutable modeldata export with feature, receipt, per-quote hash, unconditional-probability and outcome manifests; run preflight and admission audit. No automatic promotion."
+  "next_action": "Obtain and pin the immutable modeldata export with verified feature, receipt, per-quote hash, unconditional-probability and outcome manifests; run preflight and admission audit. No automatic promotion."
 }

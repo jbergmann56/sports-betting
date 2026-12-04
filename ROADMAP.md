@@ -139,3 +139,12 @@ This draft includes research-only admission and Kelly input-guard code with evid
   admitted export passes the existing gate.
 - [ ] Preserve the draft PR and keep all operational scoring, releases,
   probabilities, tiers, Kelly allocations and actual cash P&L unchanged.
+
+    
+## NFL Plan B priority 1 linkage and temporal guards (2026-12-04)
+
+- [x] Add cross-manifest identity, explicit verification, and outcome-after-
+  kickoff checks to the research-only export preflight.
+- [ ] Obtain and reconcile the immutable export and independent source evidence.
+- [ ] Admit no real cohort and compute no performance metric until the export
+  passes the existing gate.
