@@ -146,3 +146,12 @@ This research workstream is non-blocking for the daily betsheet. No model, regis
 The Week 12 archive found saved probabilities for 2/66 spreads, 7/66 moneylines and 2/66 totals. A separate Nov. 26–30 replay found Shadow V3 probabilities for 63/67 spreads, with four unscored for missing features. A Challenger 1 equation extension scored 0.2804 Brier/0.7550 log loss on 61 decisive out-of-gate values (one push excluded) versus a 0.50 baseline's 0.2500/0.6931; the diagnostic argues against dropping the gate, but it is not validation. Both analyses have quote-time limitations and missing source artifacts. They are not promotion evidence. No model, production score, release, betsheet or eligibility authority changed.
 
 B1 follow-up: inspected sampled Drive `NCAAFB_DB_Gamble` and newer `NCAAFB_DB_Excel` game tables. They contain 2018, 2020–2022, 2024, and (in the newer workbook) 2025 rows, but no 2023 rows; their historical lines also lack verified quote timestamps. Findings and a season-coverage chart are in [the conference-championship audit](docs/research/ncaafb/CHAMPIONSHIP_COVERAGE_20261129.md). No rows were imported.
+
+## NCAAFB Shadow V3 recovery checkpoint (2026-12-04)
+
+- [x] Recover the four original manifest-referenced files from persistent project artifacts and verify every SHA-256; [source identities and replay evidence](docs/research/ncaafb/SHADOW_V3_ARTIFACT_RECOVERY_20261204.md).
+- [x] Reproduce the frozen beta and all 61 saved three-outcome spread predictions exactly (122 sides, 35 integer lines); read-only parity verifier and aggregate receipt committed. No source file was rewritten.
+- [ ] Join independently verified Week 12 outcomes to those 61 game IDs, preserve eligibility and missing probability coverage, and compare supported paired cohorts with uncertainty.
+- [ ] Verify historical feature chronology: 0/762 training rows have quote or feature timestamps. Numerical replay does not resolve this limitation.
+
+This checkpoint supersedes the earlier artifact-unavailable claim for this specific Shadow release. Sources remain outside public Git; modeldata import has not been performed. Champion, Challenger, Shadow authorization, operational scoring and actual cash P&L are unchanged.
