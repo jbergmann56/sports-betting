@@ -182,3 +182,12 @@ The selected verification population is not a representative model-evaluation su
 - [ ] Verify remaining 31 games, starting Missouri State–Jacksonville State (401871079). Historical training chronology and broader validation remain open.
 
 Frozen metrics, original model authority and cash-account evidence remain unchanged. No shared modeldata import receipt was created.
+
+## NCAAFB all-61 primary final verification complete (2026-12-04)
+
+- [x] Verify the last 31 finals on official school sources, with zero score conflicts; [full-cohort checkpoint](docs/research/ncaafb/SHADOW_ALL61_FINALS_VERIFIED_20261204.md).
+- [x] Consolidate a unique 61-game primary verification ledger and confirm 26 away covers, 31 home covers and 4 pushes. Full-cohort statistical results remain unchanged.
+- [ ] Make the research evaluator consume the external verification ledger, replacing its historical hard-coded two-game coverage and testing missing/conflicting evidence.
+- [ ] Establish historical feature chronology and broader multiweek supported-model comparisons. The final-source gate is complete; B2/B5/B8 remain Partial and promotion remains pending.
+
+No application code, operational model, quote, probability, tier, sizing or cash-account result changed. No shared modeldata import receipt was produced.
