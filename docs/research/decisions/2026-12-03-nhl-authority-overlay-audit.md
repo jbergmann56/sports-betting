@@ -72,6 +72,12 @@ The PL export (`NHL_PL_2025_FROZEN_SCORES_V1.csv`, SHA-256 `4c26563dbaa1c8a80291
 
 This season-keyed output closes the package-coverage accounting question but not the historical quote-reconstruction requirement. It does not alter the frozen registry gate, current champion probabilities, production roles, tiers, Kelly, P&L, or daily betsheet behavior.
 
+## Independent chronological segment discovery gate (December 4, 2026)
+
+Because the immutable v0.1 segment registry and its quote-linked rows remain unavailable, the later ML walk-forward ledger was tested only as a separately versioned research dataset. `ml_champion_independent_discovery.py` predeclares seven non-anchor candidate models and six single-field segment families (`phase`, `market_role`, `odds_band`, `disagreement_band`, `srs_alignment`, and `rest_regime`). It uses 2022–23 for discovery, calendar-week clusters for the paired Brier test against `MarketAnchor`, Holm step-down and Benjamini–Hochberg correction across all discovered hypotheses, and reserves 2024–25 for holdout evaluation only after a corrected discovery result passes.
+
+On walk-forward input SHA-256 `6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, the pass produced 175 hypotheses. The smallest unadjusted one-sided clustered p-value was 0.015842 (`OffsetLinear`, `rest_regime=Home B2B`), but the minimum Holm-adjusted p-value was 1.0 and the minimum BH q-value was 0.997939. No hypothesis passed the discovery gate; therefore no holdout candidate was selected and every research-only result was assigned `Pass`. This is a multiplicity-controlled no-promotion result, not evidence that every model is equally calibrated. The output preserves model-vs-anchor Brier/log-loss and calibration-gap diagnostics, but no production tier, probability, EV, Kelly, P&L, or authority changed.
+
 ## Later registry exports: explicit boundary, not frozen v0.1 (December 4, 2026)
 
 The package scan found two later, explicit registry CSVs. They are useful governance evidence but are not the missing historical v0.1 segment registry and cannot satisfy the unchanged replay gate.
