@@ -60,3 +60,48 @@ The next required input for this gate is access to the existing private shared g
 **Priority 1 result: BLOCKED, not passed.** The private Library search located related evidence: a frozen V15 prospective-control workbook with 24 totals and 24 ML/PL rows, and an October 27 11-game pregame report containing a Grand Salami 69.5 diagnostic. These artifacts do not provide the exact historical V15 per-game forecast ledger requested by the gate. The prospective-control workbook marks Grand Salami as blocked because the posted quote was missing. The October report explicitly labels its Grand Salami calculation unvalidated, notes that the quoted date/title was inconsistent with the fixtures, and says no historically verified same-slate Grand Salami residual calibration exists. Therefore neither artifact is substituted for the missing original V15 ledger or independent original spread checkpoint. No model, price, P&L, tier or authorization claim changed.
 
 The search is evidence that related private research artifacts exist; it is not evidence that the exact frozen ledger or original spread checkpoint has been recovered. Keep `exact_frozen_historical_v15_forecast_ledger_available=false` and `independent_original_gs_spread_checkpoint_available=false` until byte hashes, as-of inputs, event joins and replay parity are independently verified.
+
+
+## Run status — 2026-12-04 fallback artifact search
+
+**Priority 1 search result: still BLOCKED, not passed.** The persistent research-file search recovered related artifacts, but none satisfies the exact-frozen-comparison acceptance gate.
+
+### Objective and hypothesis
+
+The objective was to determine whether the saved artifacts contain either (a) the exact frozen historical V15 per-game forecast ledger needed for a paired historical comparison or (b) an independent original Grand Salami spread scoring checkpoint. The working hypothesis was that the October 24 frozen V15 snapshot or the direct-line audit might provide one of those artifacts. Both were rejected as insufficient after source and content review.
+
+### Sources, population and inclusion rules
+
+- `NHL_V15_PROSPECTIVE_CONTROL_2026_10_24.xlsx` (22,253 bytes): included because it is labeled `NHL-V15-2026-10-24-FROZEN-01`, frozen at 2026-10-24 13:53:48 UTC, and contains the V15 totals output and provenance tabs. It covers 12 games, 24 totals rows, and 24 ML/PL rows. It records Grand Salami as blocked because no posted GS quote was present.
+- `NHL_NOV2026_RECOVERY_REPORT.md` (7,799 bytes): included because it audits the archived November recovery population. It reports 37 physical matchups, 558 model-side records, 360 quote-side records and 60 event-capture records; only 3 November 6 games have frozen V15 totals probabilities, while 92 other V15 totals rows are explicitly unscored for missing validated features.
+- `NHL_GRAND_SALAMI_DIRECT_LINE_AUDIT_V1.csv` (1,213 bytes): included because it contains direct Grand Salami lines and outcomes. It has 10 rows from 2022-02-16 through 2026-10-10, but no model forecast, spread score, quote timestamp or independent original release identifier.
+- `NHL_OCT27_REVISED_11_GAME_PREGAME_SCORE_REPORT.md` (6,452 bytes): included because it contains an 11-game research-only aggregate diagnostic. It reports a 69.5 GS total at -103/-117, sum of individual book totals 67.5, V15 expected-goal sum 68.35, and nominal independent-game probabilities of Under 56.5% / Over 43.5%. The report itself says the pasted title says October 17 while the fixtures say October 27, and that no historically verified same-slate GS residual calibration exists.
+
+No account data, runtime SQLite, wager, model score, frozen V11 behavior or production record was read or changed.
+
+### Model/version and cutoff
+
+The Oct. 24 workbook identifies `V15 Conditional Count V6` under `NHL-MODEL-AUTHORITY-V15-2026-10-22`, with a first puck drop before the slate and features based on 167 pre-Oct. 24 results. The Oct. 27 report uses the frozen V15 conditional-count model with three official Oct. 26 finals added to a fresh pregame feature-history copy. These are frozen research artifacts, not a new release and not a substitute for the missing historical ledger.
+
+### Method and comparison baseline
+
+The method was artifact-level provenance and coverage validation against the Priority 1 acceptance requirements: byte/hash identity, release ID, as-of cutoff, event joins, model-side forecasts and replay parity. The only available baseline evidence is descriptive: the Oct. 24 workbook reports published 2023–25 walk-forward Brier 0.248447 versus market 0.249160 and log loss 0.690039 versus 0.691477 on 3,898 games; the November recovery report reports Day-0 versus NHL ML V3 on 34 games, with Brier 0.41907 versus 0.42794 and log loss 0.60767 versus 0.61765 across five distinct dates. Neither comparison evaluates an exact historical Grand Salami model, and neither is prospective GS evidence.
+
+### Quantitative result and uncertainty
+
+| Artifact | Coverage | Gate result |
+|---|---:|---|
+| Oct. 24 V15 frozen snapshot | 12 games; 24 totals; 24 ML/PL rows | Single-slate snapshot; no direct GS quote; not the historical V15 ledger |
+| November recovery audit | 37 matchups; 558 model rows; only 3 frozen V15 totals rows; 92 V15 totals rows unscored | Insufficient ledger continuity and feature coverage |
+| Direct GS line audit | 10 direct-line rows; 8 Over / 2 Under outcomes; no model scores | Descriptive market/outcome evidence only; no spread checkpoint |
+| Oct. 27 GS diagnostic | 11-game slate; 69.5 line; Under 56.5% nominal model probability | Unvalidated; date/title mismatch; no verified same-slate calibration |
+
+The 10-row line audit has no model-vs-outcome sampling uncertainty to estimate because it contains no model predictions. The published Brier/log-loss figures above are historical/descriptive or exploratory as labeled by their source artifacts; they are not independent out-of-sample evidence for Grand Salami promotion.
+
+### Decision impact and explicit non-support
+
+Priority 1 remains blocked. The evidence does not support marking `exact_frozen_historical_v15_forecast_ledger_available=true`, `independent_original_gs_spread_checkpoint_available=true`, or any operational modeldata synchronization claim. It does not support a Grand Salami EV, ROI, tier, Kelly, wager or release decision. No frozen V11 operational scoring behavior changes.
+
+### Next step
+
+The next safe action is still to obtain the approved private archive/local database path and the actual shared `gambling/modeldata` SQLite for staged import and independent readback. If those become available, verify the exact historical V15 ledger and original spread checkpoint against hashes, release IDs, cutoffs, joins and golden outputs before freezing the paired cohort.
