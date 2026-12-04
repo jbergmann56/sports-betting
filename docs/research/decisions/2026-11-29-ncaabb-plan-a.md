@@ -64,6 +64,19 @@ This passes exact V4 probability/tier parity for the named cohort only. It does
 not certify November 15, V5, feature timing generally, profitability,
 calibration, Kelly, or production promotion.
 
+## A4/A5 V5 replay checkpoint - 2026-12-04
+
+The first November 10 cohort was replayed through the frozen V5 shadow
+wrapper using the corrected exact V4 output as its authoritative anchor. The
+326 saved `NCAABB_V5_PROSPECTIVE_SHADOW` selected-side rows matched with
+maximum absolute probability difference 1.1e-16, mean absolute difference
+1.5e-17, 326/326 probabilities exact within 1e-12, 326/326 tiers matched and
+326/326 structural segment IDs matched. The checkpoint is documented in
+`docs/research/implementations/2026-12-04-ncaabb-nov10-v5-replay.md`.
+This certifies only the named cohort and frozen shadow parameters. It does not
+certify November 15, other cohorts, profitability, calibration or V5 Adjusted
+Kelly; V5 remains a challenger/research shadow.
+
 ## Avoid stale baseline assumptions
 
 sport/ncaabb is ahead of main and the local checkout.
