@@ -194,3 +194,12 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [ ] Obtain and authenticate the integer-total observation archive.
 - [ ] Compute no push calibration or probability change until source evidence is
   independently replayable.
+
+
+## NFL Plan B priority 5 moneyline tie boundary (2026-12-04)
+
+- [x] Add a research-only moneyline tie boundary and synthetic
+  chronology/evidence tests.
+- [ ] Obtain and authenticate the moneyline tie observation archive.
+- [ ] Compute no tie calibration or probability change until source evidence is
+  independently replayable.
