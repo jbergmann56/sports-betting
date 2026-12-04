@@ -142,3 +142,4 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Fetch and audit all remote NHL branches and the rolling authority archive. Only a reference-only `NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx` mention was found; no registry file or 2022–25 quote cohort was recovered.
 - [x] Rerun the current frozen NHL operational role boundary read-only: 558 score rows, 494 quote-linked, 96 `UNSCORED`, and zero production-authorized rows; historical v0.1 replay remains separately gated.
 - [x] Verify the frozen Day-0 authority hash and current release counts: ML/OU/PL Day-0 remain the 92-row-per-market champions; ML V3/PL V1/V15 remain challengers; no authority or probability change.
+- [x] Close the pre-2023 results audit: all 2,937 games match official NHL API results with provenance; retain the unresolved 293 ML and 292 total quote gaps as `BLOCKED` rather than substitute prices.
