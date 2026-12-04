@@ -285,3 +285,13 @@ remains `OUTCOME_ONLY_NO_PRICE_FIELDS` with zero quote-eligible rows. OU input
 SHA-256 is `d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3`,
 remains `PRICE_PRESENT_BUT_TIMING_UNVERIFIED`, and also has zero quote-eligible
 rows. No production authority changed.
+
+The consolidated machine-readable cohort gate at
+`docs/research/reproduction/nhl-2026-12-04/historical_quote_cohort_gate.json`
+now records the same boundary across all three requested markets: 4,195 of
+4,198 ML rows have later-package direct provenance but none has the full
+quote-source/timestamp/bookmaker-event/market-side quote contract; PL has 1,398
+2024-25 outcome rows but zero price rows; and OU has 59 prices, all timing
+unverified. The frozen v0.1 registry replay and discovery-promotion gates are
+explicitly false. This is a package-level evidence index, not a replacement
+registry or a production authorization.
