@@ -1,0 +1,112 @@
+{
+  "model_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "source_hashes": {
+    "NCAAFB_WEEK12_FORWARD_SETTLED_61_20261124.csv": "68125d68018c4453e6beded3b5321297912e3e491b2c7f3072699e7e84348816",
+    "NCAAFB_WEEK12_20261125_FINALS_ID_MATCH_AUDIT.csv": "e27e40838c94c1721361fbb0d6b02917425b70d75dcfbfdd0b89645c62fade54"
+  },
+  "matched_games": 61,
+  "score_conflicts": 0,
+  "primary_verified_games": 2,
+  "secondary_only_games": 59,
+  "full_cohort_exploratory": {
+    "games": 61,
+    "outcomes": {
+      "AWAY_COVER": 26,
+      "HOME_COVER": 31,
+      "PUSH": 4
+    },
+    "market": {
+      "brier": 0.5575199981620997,
+      "logloss": 0.8768354323816853
+    },
+    "shadow": {
+      "brier": 0.5501385966199028,
+      "logloss": 0.8693440674764848
+    },
+    "paired_gain_market_minus_shadow": {
+      "brier": {
+        "mean": 0.0073814015421968865,
+        "bootstrap_percentile_95ci": [
+          -0.0008110347467317152,
+          0.015151396029757411
+        ]
+      },
+      "logloss": {
+        "mean": 0.007491364905200359,
+        "bootstrap_percentile_95ci": [
+          -0.0007858659591782961,
+          0.015329198487113881
+        ]
+      }
+    },
+    "positive_shadow_side_results": {
+      "LOSS": 3,
+      "WIN": 7
+    }
+  },
+  "primary_verified_cohort": {
+    "games": 2,
+    "outcomes": {
+      "HOME_COVER": 2
+    },
+    "market": {
+      "brier": 0.48984613034306285,
+      "logloss": 0.6931564079446125
+    },
+    "shadow": {
+      "brier": 0.49155061183689575,
+      "logloss": 0.6941085789116226
+    },
+    "paired_gain_market_minus_shadow": {
+      "brier": {
+        "mean": -0.0017044814938329267,
+        "bootstrap_percentile_95ci": [
+          -0.06477663092767505,
+          0.061367667940009196
+        ]
+      },
+      "logloss": {
+        "mean": -0.000952170967010002,
+        "bootstrap_percentile_95ci": [
+          -0.06486330193020162,
+          0.06295895999618162
+        ]
+      }
+    },
+    "positive_shadow_side_results": {
+      "LOSS": 1,
+      "WIN": 1
+    }
+  },
+  "original_challenger_paired_games": 2,
+  "conditional_paired_metrics": {
+    "market": {
+      "brier": 0.24464157224369631,
+      "logloss": 0.6824286564946426
+    },
+    "shadow": {
+      "brier": 0.2451857299971376,
+      "logloss": 0.6834557693396998
+    },
+    "champion_stored_probability": {
+      "brier": 0.2500014690535091,
+      "logloss": 0.6931501186755962
+    },
+    "challenger": {
+      "brier": 0.24891463220782095,
+      "logloss": 0.6909457504248792
+    }
+  },
+  "primary_sources": {
+    "401856869": "https://cyclones.com/sports/football/stats/2026/ucf/boxscore/18602",
+    "401856754": "https://utsports.com/sports/football/stats/2026/lsu/boxscore/29985"
+  },
+  "limitations": [
+    "59 finals supported by concordant secondary archives; not independently primary-verified",
+    "Bootstrap samples one row per game; single-week game correlations not estimated",
+    "Training feature/quote chronology unverified; positive sides are research selections",
+    "Champion stored probabilities do not imply non-Pass eligibility; Champion qualified zero games"
+  ],
+  "actual_cash_pnl": null,
+  "model_authority_changed": false
+}
