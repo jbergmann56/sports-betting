@@ -125,6 +125,7 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Compare the same seven Week 12 SRS-gated underdog ML probabilities to the no-vig anchor; [documented score check](docs/research/ncaafb/WEEK12_ML_UPLIFT_CHECK_20261203.md). One-week selected sample only; no uplift change authorized.
 - [ ] Evaluate whether championship, bowl and CFP populations need separate models, adjustments or shared parameters. Source audits now cover conference championships, bowls and CFPs; all remain blocked for timestamped probability comparison.
 - [x] Audit neutral-site field coverage and classify known official cohorts; [documented audit](docs/research/ncaafb/NEUTRAL_SITE_SOURCE_AUDIT_20261204.md). The archive has no broad venue/neutral field, so no adjustment was estimated.
+- [x] Audit early-season versus established-season feature coverage; [documented audit](docs/research/ncaafb/EARLY_SEASON_ESTABLISHED_SOURCE_AUDIT_20261204.md). Weeks 1–4 have 0/841 complete slope pairs versus 1,103/2,245 in weeks 5–12, so no early-season recalibration was estimated.
 - [ ] Complete B2–B6 comparisons and calibration/portfolio studies, with evidence and uncertainty recorded per experiment.
 - [ ] B7: independent validation, frozen-Champion comparison, prospective evaluation, documented promotion criteria and explicit approval before operational authority changes.
 

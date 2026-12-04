@@ -31,6 +31,8 @@ The [CFP source audit](CFP_SEGMENTATION_SOURCE_AUDIT_20261204.md) cross-matched 
 
 The [neutral-site source audit](NEUTRAL_SITE_SOURCE_AUDIT_20261204.md) shows the broad historical workbook has 52 columns but no venue, stadium, location or neutral indicator. The supplied 2023 championship snapshot labels six of ten candidates neutral, and official CFP pages provide locations for known playoff games, but these are selected cohorts without timestamped quotes or full model-release provenance. No neutral-site adjustment was estimated or promoted.
 
+The [early-season source audit](EARLY_SEASON_ESTABLISHED_SOURCE_AUDIT_20261204.md) finds 841 archived games in weeks 1–4 and 2,245 in weeks 5–12, but no complete slope pair in the early group (0/841). SRS is present for 838/841 early games, while the derived estimate-percent field is present for 600/841. The archive therefore supports a coverage warning and possible separate feature policy, not a calibrated early-season adjustment.
+
 ## B2. Spread model research
 
 | Research task | Status |
