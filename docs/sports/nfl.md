@@ -49,3 +49,10 @@ The legacy REV1 joint-Kelly reference is evidence of a positional input
 boundary, not a corrected or authoritative optimizer. The exact recovered
 checkpoint source remains external and unavailable. The research guard and
 original results remain unchanged.
+
+
+## Plan B priority 10 follow-up — December 4, 2026
+
+A research-only nfelo boundary now validates source hashes, publication
+chronology, quote fields, duplicate IDs, and paired internal forecast identity.
+No nfelo export or performance result is present; NFL-B10 remains pending.

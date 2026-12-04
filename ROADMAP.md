@@ -158,3 +158,12 @@ This draft includes research-only admission and Kelly input-guard code with evid
   unavailable in the repository run.
 - [ ] Recover the exact optimizer, reproduce both reported identity failures,
   and validate a new research-only correction before any release decision.
+
+
+## NFL Plan B priority 10 nfelo boundary (2026-12-04)
+
+- [x] Add a research-only nfelo input boundary and synthetic chronology/
+  identity tests.
+- [ ] Obtain and authenticate the nfelo export and paired internal forecasts.
+- [ ] Compute no comparative performance until exact quote identities, release
+  links, chronology, and outcomes are reconciled.

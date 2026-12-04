@@ -126,7 +126,15 @@
       "workstream": "Comparative nfelo predictive performance",
       "status": "Pending",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "state": "NFELO_INPUT_BOUNDARY_ADDED_SOURCE_EXPORT_BLOCKED",
+        "research_code_path": "research/nfl/nfelo_boundary.py",
+        "research_test_path": "tests/test_nfl_nfelo_boundary.py",
+        "benchmark_export_available": false,
+        "paired_comparison_computed": false,
+        "operational_authorization": false
+      }
     },
     {
       "id": "NFL-B11",
@@ -284,7 +292,10 @@
     "manifest_preflight_added": true,
     "manifest_linkage_guards_added": true,
     "kelly_source_boundary_reviewed": true,
-    "optimizer_corrected": false
+    "optimizer_corrected": false,
+    "nfelo_boundary_added": true,
+    "nfelo_export_imported": false,
+    "nfelo_performance_computed": false
   },
-  "next_action": "Obtain the exact recovered optimizer and audit archive, reproduce checkpoint 47 failures with keyed physical scenarios, and keep any correction as a new research release. B01 still requires the immutable modeldata export."
+  "next_action": "Obtain a pinned nfelo export, paired internal forecast records, exact quote identities and independent finals; run the research-only boundary and comparison without changing Plan A."
 }

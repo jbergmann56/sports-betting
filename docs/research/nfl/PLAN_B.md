@@ -101,3 +101,12 @@ byte-identical to the recovered optimizer. The recovered audit archive remains
 external and unavailable in this run. The research guard remains unpromoted;
 no allocation, optimizer correction, probability, tier, or release change was
 made.
+
+
+## Priority 10 boundary — December 4, 2026
+
+No committed nfelo benchmark export or independently authenticated source rows
+were available. A research-only nfelo input boundary and synthetic tests were
+added to reject late evidence, duplicate identities, invalid hashes, and
+unpaired comparisons. NFL-B10 remains Pending; no benchmark performance was
+computed.
