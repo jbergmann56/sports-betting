@@ -209,8 +209,8 @@ This draft includes research-only admission and Kelly input-guard code with evid
 
 - [x] Add a research-only target-vector compatibility boundary and
   synthetic chronology/mass tests.
-- [ ] Obtain and authenticate the incompatible target-vector archive and
-  independent source rows.
+- [x] Recover the exact target-vector archive, verify its manifest and source
+  ledger identity, and reconstruct all 196 independent-calibration vectors.
 - [ ] Reconcile target definitions and compute no joint distribution until
   the source evidence is independently replayable.
 
@@ -224,3 +224,15 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [ ] Compute no uncertainty calibration or Kelly adjustment until the
   evidence is independently replayable and joint probabilities/exposure are
   validated.
+
+
+## NFL Plan B constrained target projection experiment (2026-12-04)
+
+- [x] Implement a separate fixed-push, frozen-support projection candidate.
+- [x] Run seven algorithm tests and evaluate all 974 archived games.
+- [x] Record paired proper losses, 2,000-draw week-block intervals and target movement.
+- [ ] Evaluate the fixed projection on market-adjusted/control branches.
+- [ ] Establish incremental predictive value and prospective validation before promotion.
+
+The candidate remains research only; the original scorer and release registry
+are unchanged. See docs/research/nfl/2026-12-04-target-projection-review.md.

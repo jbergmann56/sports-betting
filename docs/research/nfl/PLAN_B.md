@@ -206,3 +206,17 @@ complete. Next: define and test a separate constrained target-reconciliation
 candidate, preserving all original forecasts and comparing identical contracts.
 The 196-vector archive is no longer a blocker. Exact recovered optimizer/audit
 fixtures for B07 and prospective receipts remain separate outstanding inputs.
+
+
+## Priority 6 projection candidate evaluated — December 4, 2026
+
+The fixed-push projection candidate was implemented and evaluated across all 974
+archived independent-calibration games (2,922 market comparisons). All games
+solve. Seven targeted tests pass. Spread log loss improves from 0.843504 to
+0.771372, while the market control remains better at 0.768655. Moneyline and
+total losses also remain worse than control. No superiority or promotion is
+established. [Full method, new block-bootstrap intervals and limitations](2026-12-04-target-projection-review.md)
+and [aggregate results](2026-12-04-target-projection-results.json) are recorded.
+NFL-B06 remains Pending overall; candidate V1 numerical implementation and
+initial evaluation are complete. Next: evaluate the same projection on the
+market-adjusted and control branches before further objective changes.

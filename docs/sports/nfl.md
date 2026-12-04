@@ -80,3 +80,14 @@ A research-only integer-total push boundary now rejects half-point totals,
 unverified push evidence, invalid hashes, unregistered releases, duplicate
 observations, and look-ahead chronology. No push calibration result is present;
 NFL-B04 remains Unresolved.
+
+
+## NFL-B06 constrained projection V1 — December 4, 2026
+
+Research candidate NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204
+preserves frozen physical support and prior push/tie masses while jointly
+projecting three decisive targets. All 974 archived games solve; seven targeted
+tests pass locally. Mean losses improve over the old independent-calibration
+output but still trail the market-only control. This is retrospective research,
+with no refit, prospective games, release registration, original forecast
+changes, allocation or promotion. See the [experiment review](../research/nfl/2026-12-04-target-projection-review.md).

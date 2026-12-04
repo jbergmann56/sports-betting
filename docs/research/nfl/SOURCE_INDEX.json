@@ -106,15 +106,22 @@
       "status_basis": "User-supplied Plan B, 2026-11-29",
       "operational_authorization": false,
       "research_progress": {
-        "state": "EXACT_TARGETS_RECOVERED_DIAGNOSIS_REPRODUCED_REPAIR_PENDING",
+        "state": "FIXED_PUSH_PROJECTION_V1_IMPLEMENTED_ALL974_EVALUATED_RESEARCH_ONLY",
         "target_vectors_available": true,
         "independent_targets_reconstructed": 196,
         "broad_grid_infeasible_pairs": 345,
-        "constrained_repair_computed": false,
+        "constrained_repair_computed": true,
         "probabilities_changed": false,
-        "report_path": "docs/research/nfl/2026-12-04-target-conflict-diagnosis.md",
-        "receipt_path": "docs/research/nfl/2026-12-04-anchor-feasibility-recheck.json",
-        "research_code_path": "research/nfl/recheck_anchor_feasibility.py"
+        "report_path": "docs/research/nfl/2026-12-04-target-projection-review.md",
+        "receipt_path": "docs/research/nfl/2026-12-04-target-projection-results.json",
+        "research_code_path": "research/nfl/recheck_anchor_feasibility.py",
+        "candidate_id": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204",
+        "candidate_games": 974,
+        "candidate_contract_comparisons": 2922,
+        "synthetic_tests_passed": 7,
+        "original_probabilities_changed": false,
+        "candidate_probabilities_generated": true,
+        "superiority_over_market_control_established": false
       }
     },
     {
@@ -369,5 +376,5 @@
     "integer_total_push_export_imported": false,
     "integer_total_push_calibration_computed": false
   },
-  "next_action": "Define and test a separate constrained target-reconciliation research candidate using the recovered exact vectors and frozen physical score support; compare identical contracts chronologically. B07 optimizer/audit fixtures and prospective receipts remain outstanding."
+  "next_action": "Apply the fixed-push projection V1 to market-adjusted/control branches and compare identical archived contracts; no promotion or production scoring change."
 }
