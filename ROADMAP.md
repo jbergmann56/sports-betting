@@ -157,6 +157,7 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Add a read-only weekly settlement adapter and regression coverage. It emits transaction-level settlement facts and wallet components with source hash, `SOURCE_SETTLEMENT_FACTS_ONLY`, and `NOT_INFERRED` model-attribution statuses; focused tests passed 4/4 with the recovered workbook exporter.
 - Real-source adapter validation: the recovered 485-record export produced 213 settled sportsbook rows and 19 settled NFL rows. All NFL rows retained `SOURCE_SETTLEMENT_FACTS_ONLY` and `NOT_INFERRED`; no model cash P&L was synthesized.
 - NFL-focused regression recheck: 60 tests passed with 29 skips for unavailable optional dependencies/fixtures, using the authority exporter and repository-root import path. No frozen evidence or model authority changed.
+- Frozen replay dependency progress: installed the pinned model stack (`numpy 2.5.5`, `pandas 3.1.1`, `scipy 1.18.1`, `scikit-learn 1.8.0`, `joblib 1.6.0`). The disposable scorer reached workbook export through a temporary `artifact_tool_v2` alias and UTF-8 mode, but the artifact RPC daemon timed out even with a 60-second startup window; deterministic replay hashes remain unverified.
 - [x] Add a CLI to the weekly settlement adapter. Running it against the standing export with `--sport NFL` produced 19 audit rows; focused cash-reference tests passed 3/3.
 
 

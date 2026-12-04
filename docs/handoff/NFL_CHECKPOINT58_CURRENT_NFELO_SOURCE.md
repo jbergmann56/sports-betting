@@ -92,6 +92,13 @@ unavailable optional dependencies/fixtures. The run used the authority
 exporter and repository-root import context; no frozen evidence or model
 authority changed.
 
+The pinned replay dependencies were subsequently installed successfully:
+numpy 2.5.5, pandas 3.1.1, SciPy 1.18.1, scikit-learn 1.8.0 and joblib 1.6.0.
+The scorer reached workbook export using a temporary `artifact_tool_v2` module
+alias and UTF-8 mode, but the artifact RPC daemon timed out even after a
+60-second startup allowance. The 64 deterministic replay hashes therefore
+remain unverified; no archived evidence was modified.
+
 The settlement adapter now also has a CLI. Against the standing export,
 `--sport NFL` produced 19 audit rows; the focused cash-reference suite passed
 3/3. The output remains source-only and unlinked to model predictions.
