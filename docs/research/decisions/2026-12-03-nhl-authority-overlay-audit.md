@@ -37,3 +37,27 @@ The frozen replay gate is unchanged. Do not infer segment membership, prices, pr
 The synchronized `data/history.sqlite` was audited as the source of truth for observed quote and model records. Its SHA-256 is `55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577`. The NHL rows contain 60 events, 59 pregame physical games, and seven quote cohorts spanning `2026-11-06T21:57:04.862622Z` through `2026-11-11T06:34:56.673313Z`. `market_quotes` contains 118 rows per Moneyline, Spread, and Total market, including two `SPECIAL_NON_GAME` rows per market. The model ledger contains current NHL Day-0, ML V3, PL V1, and V15 records, with 64 spread rows lacking a quote ID because they are unquoted compatibility rows.
 
 This database is therefore provenance-complete for the archived November 6–11, 2026 operational cohort, but it has no historical 2022–23, 2023–24, or 2024–25 quote records. It can validate frozen operational-row linkage and missing-input states, but it cannot fill the historical market slate or prove the v0.1 segment definitions. No historical quote, probability, tier, or P&L field was synthesized from it.
+
+## Later authority-package recovery (December 4, 2026)
+
+The connected Drive search recovered later, separately versioned authority packages. These are preserved as research evidence and are not substitutes for the missing frozen v0.1 registry:
+
+| Package | Drive artifact | SHA-256 | Boundary |
+| --- | --- | --- | --- |
+| Unified authority V9 | `NHL_UNIFIED_MODEL_AUTHORITY_V9_PACKAGE.zip` (`1O2lzvWLUPX0nnsfNqdPYmx33NT6M-btc`) | `d085f66a6b28f809aa5746b9c13c9d6219ccd79e61a8611c236fb30caa4f3d48` | Later ML/PL/OU authority overlay; no production promotion beyond its stated releases |
+| ML authority V3 nested package | `NHL_ML_MODEL_CURRENT_AUTHORITATIVE_V3.zip` | `17573bed423f4f428ce4603d868b370572abb1c9777f80c5bf8defa5f160b8a8` (manifest master hash) | MarketAnchor benchmark/champion research; no residual challenger promotion |
+| PL authority V1 | `NHL_PL_MODEL_AUTHORITY_V1_PACKAGE.zip` (`1g1WSGr31whhyZAWSLREyKQH9OiKqx1PP`) | `004723f17b196fa125aee6b2357b61f69aee453882e8a626800ff4e1afb12366` | 2025 score export; README reports only 12 paired 2025 prices and no independent 2024 price validation |
+| Total authority V2 | `NHL_TOTAL_MODEL_AUTHORITY_V2_PACKAGE.zip` (`1EUS0KdEr5o_xsN3-xaL3O527x-ZEpE7x`) | `2ee416d4e51e6d70ef0bcd49982484b01b7ebe4abb192e1bf1480d310148eecd` | 59 2025 quote rows, all timing-unverified; GradientResidual remains a Lean value shadow |
+| Prospective Day-0 freeze | `NHL_FORWARD_SCORE_AND_FREEZE_2026_10_28.zip` (`1LsAM3HxZ4iyi4n3mgOL-xWphDjg_9EPy`) | `5fcfd939ea528a281ab315c03023e6e3db786bf35c96120021b95b05f09c8ddf` | 2026–27 prospective parameters; not a v0.1 historical segment registry |
+
+The ML V3 walk-forward export is stronger market evidence than the prior workbook-only layer, but it is not yet offline provenance-complete under the project policy. For 2022–23, 2023–24, and 2024–25 it has direct selected observations for 1,399, 1,398, and 1,398 rows respectively (4,195 rows total), each with a source URL, page SHA-256, observation ID, selected book, SBR game ID, and snapshot type. The package does not include the raw page snapshots, so the hashes cannot currently be independently re-fetched and verified from the repository. The corresponding official-results target slate contains 4,198 physical games; the three missing ML rows are:
+
+- `2022020485` (2022–23, Ottawa at Detroit, December 17, 2022);
+- `2023020691` (2023–24, Chicago at Buffalo, January 18, 2024); and
+- `2023021164` (2023–24, New Jersey at Buffalo, March 29, 2024).
+
+All three target-slate rows remain explicitly `BLOCKED` for ML/PL/OU with `NO_VERIFIED_PAIRED_PREGAME_BOOKMAKER_QUOTE`. No price was filled from the later package for these games.
+
+The PL and OU packages remain insufficient for the requested historical slate reconstruction: PL has no price columns in its frozen score CSV and documents sparse paired prices; OU labels all 59 available 2025 quote rows as historical timing unverified and has no independent 2024 validation. The prospective `DAY0_2026_27_FROZEN_SEGMENT_PARAMETERS.json` is a forward parameter freeze with unverified sportsbook timing, not the requested frozen v0.1 registry.
+
+No exact `NHL_PROSPECTIVE_CHALLENGER_REGISTRY`, `PROSPECTIVE_CHALLENGER_REGISTRY`, or equivalent v0.1 segment export was found in these packages. Therefore the frozen registry replay and Champion-independent discovery pass remain gated. The recovered packages are retained as candidate source-recovery leads only; no model, probability, tier, authorization, Kelly, or daily-betsheet behavior changes are authorized.
