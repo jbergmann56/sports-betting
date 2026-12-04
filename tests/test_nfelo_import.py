@@ -10,7 +10,7 @@ class ImportTests(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name)
-        self.f=dict(game_id='2026_12_OAK_CLE',season='2026',week='12',away_team='OAK',home_team='CLE',nfelo_version='4.4.0',home_closing_line_rounded_nfelo='-3',home_probability_nfelo='.65',home_cover_prob='.5',home_push_prob='.1',home_loss_prob='.4',away_cover_prob='.4',away_push_prob='.1',away_loss_prob='.5')
+        self.f=dict(game_id='2026_12_OAK_CLE',season='2026',week='12',away_team='OAK',home_team='CLE',nfelo_version='4.4.0',home_closing_line_rounded_nfelo='-1.5',home_line_close='-3',home_probability_nfelo='.65',home_cover_prob='.5',home_push_prob='.1',home_loss_prob='.4',away_cover_prob='.4',away_push_prob='.1',away_loss_prob='.5')
         self.s=dict(game_key='2026_12_LV_CLE',start_utc='2026-11-30T18:00:00Z',home_score='',away_score='')
     def write(self,name,rows):
         p=self.root/name
@@ -44,7 +44,20 @@ class ImportTests(unittest.TestCase):
     def test_missing_game(self):self.reject('NO_SCHEDULE_MATCH',ss=[dict(self.s,game_key='2026_12_LV_DEN')])
     def test_source_mismatch(self):self.reject('SOURCE_IDENTITY_MISMATCH',fs=[dict(self.f,away_team='DEN')])
     def test_version(self):self.reject('MISSING_VERSION',fs=[dict(self.f,nfelo_version='')])
-    def test_half_point_push(self):self.reject('HALF_POINT_PUSH_NONZERO',fs=[dict(self.f,home_closing_line_rounded_nfelo='-3.5')])
+    def test_half_point_push(self):self.reject('HALF_POINT_PUSH_NONZERO',fs=[dict(self.f,home_line_close='-3.5')])
+    def test_market_not_model_handicap(self):
+        rows,_=self.run_case()
+        self.assertEqual(rows[0]['home_line_close'],'-3')
+    def test_missing_market_handicap(self):self.reject('MARKET_HANDICAP_UNAVAILABLE',fs=[dict(self.f,home_line_close='')])
+    def test_full_source_schema(self):
+        row=dict(game_id=self.f['game_id'],nfelo_home_line_close='-1.5',home_line_close='-3',nfelo_home_probability_close='.65')
+        for side in ('home','away'):
+            for outcome in ('cover','push','loss'):
+                row['nfelo_'+side+'_'+outcome+'_prob_close']=self.f[side+'_'+outcome+'_prob']
+        rows,audit=self.run_case(fs=[row])
+        self.assertEqual(audit['accepted'],1)
+        self.assertEqual(rows[0]['home_line_close'],'-3')
+        self.assertEqual(rows[0]['nfelo_version'],'')
     def test_bad_mass(self):self.reject('INVALID_PROBABILITY_MASS',fs=[dict(self.f,home_cover_prob='.9')])
     def test_bad_hash(self):
         with self.assertRaisesRegex(ValueError,'UNAPPROVED_INPUT_HASH'):self.run_case(source_sha256='b'*64)
