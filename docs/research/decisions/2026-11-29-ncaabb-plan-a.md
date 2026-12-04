@@ -45,7 +45,7 @@ The archive SHA256 and counts are pinned in tests/fixtures/research/ncaabb_plan_
 Both teams' prior SRS are populated on all 56 rows in each cohort. Both 28-day slope fields are empty on all rows.
 All rows carry season_week=2 with source: "Second competition week inferred from Nov2 season opening; original source WEEK unavailable".
 Thus A6 remains partial, and A8 remains pending. The archive's "Ready" input label is historical evidence, not independent certification.
-No November 15 named batch was found in this ZIP; this does not establish absence from other archives or the model-input store.
+No November 15 named batch was found in this ZIP; this does not establish absence from other archives or the model-input store. The wider local ZIP inventory was also checked for names containing `20261115`, `2026-11-15`, `NCAABB_*15`, or `nov15`. The only matching member was `espn_20261115.json` inside four copies of the later November 26 private transfer package. It is an ESPN schedule/result snapshot, not a pregame V4/V5 feature snapshot, and remains an unsuitable substitute.
 Full feature timing, all mandatory fields, game-ID mapping and historical predictions have not yet been certified.
 A2 has begun for November 10; November 15 remains unresolved. A3-A5 parity is NOT_RUN for these recovered cohorts.
 

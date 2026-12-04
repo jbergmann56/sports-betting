@@ -182,13 +182,4 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Add missing-total-price and timestamp regression cases; focused operational suite now passes 25/25.
 - [ ] Fresh-date feature acquisition and quote-time verification remain open; this hardening does not authorize production wagering.
 
-
-## NCAABB Plan A research - 2026-11-29
-
-- [x] Record user-approved A1-A17 workstream separately from operational betsheets: `docs/research/decisions/2026-11-29-ncaabb-plan-a.md`.
-- [x] Locate three November 10 archived cohorts with 56 embedded input rows each; hash and inspect the immutable ZIP using PowerShell/.NET.
-- [x] Record inferred week-2 provenance and absent 28-day slopes; add source-recovery regression fixture and checks.
-- [ ] Reconstruct standalone inputs, certify feature timing and IDs, locate November 15 evidence, and reproduce frozen V4/V5 predictions.
-- [ ] Complete independent feature/calibration research and explicit authorization before operational adoption.
-
-Local Python unavailable; CI results recorded in the research PR. Recovered records do not certify prediction parity. No production code, historical records or model authorization changed.
+- [x] Search the local ZIP inventory for November 15 model inputs; only a later ESPN schedule/result snapshot was found, so no substitute was promoted.
