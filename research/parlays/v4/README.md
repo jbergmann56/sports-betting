@@ -40,7 +40,7 @@ point-in-time combined quote. The database has no combined-offer evidence
 table. No synthetic price was used to fill that gap.
 
 - [Bovada sportsbook](https://www.bovada.lv/sports)
-- [Bovada bet slip help](https://www.bovada.lv/help/sports-faq/how-does-the-sports-bet-slip-work)
+- [Bovada bet slip help](https://www.bovada.lv/help/sports-faq/sports-bet-slip)
 - [Bovada general rules](https://www.bovada.lv/help/sports-faq/general-betting-rules)
 
 ## Remaining checkpoints
