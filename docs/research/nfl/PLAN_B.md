@@ -37,7 +37,7 @@ A successfully validated research improvement becomes a new versioned model rele
 
 ## How to read the statuses
 
-The table preserves the user's planning statuses. “Promising candidate” is not validation or operational authorization. “Identified” for the Adjusted Kelly optimizer records a reported defect; a specific failing fixture and root cause have not been linked by this registration. Existing capture, nfelo input validation, feature-cutoff or delivery code does not establish prospective predictive performance.
+The table preserves the user's planning statuses. “Promising candidate” is not validation or operational authorization. “Identified” for the Adjusted Kelly optimizer records reported defects; the pinned checkpoint 47 evidence and research guard are linked below, without claiming a corrected optimizer. Existing capture, nfelo input validation, feature-cutoff or delivery code does not establish prospective predictive performance.
 
 The November 28 segment study already provides retrospective evidence for workstreams 2, 6, 11–13. It does not turn priority 1 or priority 13 into completed prospective validation. No completed prospective cohort or current performance result is asserted by adopting this plan.
 
@@ -64,3 +64,7 @@ This is a documentation and source-index change. The 14 priorities and seven rul
 ## Priority 1 admission progress — December 3, 2026
 
 The [prospective cohort protocol](PROSPECTIVE_COHORT.md), [source-limited inventory](2026-12-03-cohort-inventory.json), research admission code and synthetic contract tests are in draft PR #28. The original Pending status remains: no eligible real paired cohort, settled comparison, realized performance or release promotion has been established. Checkpoint 51 and benchmark limitations are documented without extrapolating strict blocked records to all history.
+
+## Priority 7 defect evidence — December 3, 2026
+
+The pinned [Adjusted Kelly defect record](KELLY_DEFECT.md) connects checkpoint 47's reversed exposure and duplicate contract identity failures to a research-only keyed input guard and synthetic tests. The status remains Identified: the recovered optimizer was not patched, no actual allocations were generated and the predictive joint distribution/exposure remain uncertified.

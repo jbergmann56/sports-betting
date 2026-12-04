@@ -74,7 +74,14 @@
       "workstream": "Adjusted Kelly optimizer defect correction",
       "status": "Identified",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "state": "PINNED_DEFECT_EVIDENCE_AND_RESEARCH_INPUT_GUARD",
+        "evidence_path": "docs/research/nfl/KELLY_DEFECT.md",
+        "research_code_path": "research/nfl/kelly_guard.py",
+        "optimizer_corrected": false,
+        "actual_allocation_run": false
+      }
     },
     {
       "id": "NFL-B08",
@@ -247,9 +254,10 @@
     "actual_cash_pnl_modified": false,
     "model_promotions": 0,
     "raw_source_objects_imported": 0,
-    "github_actions_validation": "PENDING_NEW_COMMIT",
+    "github_actions_validation": "SEE_PR_CHECKS_FOR_HEAD",
     "research_admission_module_added": true,
-    "prospective_performance_result_computed": false
+    "prospective_performance_result_computed": false,
+    "research_kelly_input_guard_added": true
   },
   "next_action": "Reconcile original immutable Champion and Challenger forecast records and authentic pregame quote/feature receipts in shared modeldata; run the admission audit, then match independently verified finals and report chronological out-of-sample metrics. No automatic promotion."
 }
