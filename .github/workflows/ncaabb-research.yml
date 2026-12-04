@@ -1,0 +1,24 @@
+name: NCAABB research checkpoint
+on:
+  pull_request:
+    branches: [sport/ncaabb]
+    paths:
+      - 'docs/research/decisions/2026-11-29-ncaabb-plan-a.md'
+      - 'tests/test_ncaabb_research_checkpoint.py'
+      - 'tests/fixtures/research/ncaabb_plan_a_checkpoint.json'
+      - '.github/workflows/ncaabb-research.yml'
+permissions:
+  contents: read
+jobs:
+  observations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Unit and offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Frozen history audit
+        run: python -m gambling audit
+

@@ -164,5 +164,31 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 ## NCAABB daily shadow adapter — 2026-11-28
 
 - [x] Output mapping and 16 synthetic unit tests committed; user-supplied Claude Code log reports 16/16 PASS in 0.002 s at `9c4a42c` in detached `origin/sport/ncaabb` worktree (PR #13).
-- [ ] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests.
+- [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
+
+## NCAABB operational betsheet workflow — 2026-12-02
+
+- [x] Synchronize the manual Bovada parser, cash-manifest validator, pregame gate, same-date replay/export interfaces, workflow documentation, acceptance record, and focused regression tests into `sport/ncaabb` (merged PR #33).
+- [x] Verify the synchronized operational suite: 21/21 focused tests passed; NCAABB repository checks 5/5 passed; Python compilation passed.
+- [x] Verify the existing December 1 research workbook: 51 games, 612 contract rows, V4/V5 research outputs, T-Rank baseline, cash attribution, and provenance limitations retained.
+- [ ] Refresh newer ledger/provenance evidence, fresh-date feature acquisition, and T-Rank capture freshness before any live-use claim.
+- [ ] Do not promote V5, authorize wagers, or treat quote timing as verified.
+
+## NCAABB input-gate hardening — 2026-12-02
+
+- [x] Reject empty parsed boards and invalid tip dates.
+- [x] Validate required start timestamps and optional scoring timestamps as ISO-8601 values.
+- [x] Add missing-total-price and timestamp regression cases; focused operational suite now passes 25/25.
+- [ ] Fresh-date feature acquisition and quote-time verification remain open; this hardening does not authorize production wagering.
+
+
+## NCAABB Plan A research - 2026-11-29
+
+- [x] Record user-approved A1-A17 workstream separately from operational betsheets: `docs/research/decisions/2026-11-29-ncaabb-plan-a.md`.
+- [x] Locate three November 10 archived cohorts with 56 embedded input rows each; hash and inspect the immutable ZIP using PowerShell/.NET.
+- [x] Record inferred week-2 provenance and absent 28-day slopes; add source-recovery regression fixture and checks.
+- [ ] Reconstruct standalone inputs, certify feature timing and IDs, locate November 15 evidence, and reproduce frozen V4/V5 predictions.
+- [ ] Complete independent feature/calibration research and explicit authorization before operational adoption.
+
+Local Python unavailable; CI results recorded in the research PR. Recovered records do not certify prediction parity. No production code, historical records or model authorization changed.

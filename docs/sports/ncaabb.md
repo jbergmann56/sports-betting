@@ -41,3 +41,18 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## Operational betsheet workflow (2026-12-02)
+
+The manual-board operational workflow is now synchronized in `gambling/betsheets/ncaabb_operational/` and merged through PR #33. It includes the Bovada paste parser, fail-closed cash-manifest/cohort validator, pregame metadata gate, same-date replay runner, and workbook exporter. Focused operational tests pass 21/21, and the existing NCAABB repository checks pass 5/5.
+
+This workflow remains research-only. The December 1 workbook is preserved as an existing research output; fresh-date feature acquisition, newer ledger/provenance refresh, quote-time verification, T-Rank freshness, and production promotion remain open gates. No V5 authorization or wagering authorization changed.
+
+## Input-gate hardening (2026-12-02)
+
+The operational gate now rejects empty boards and invalid tip dates, validates required ISO-8601 start times, validates optional scoring timestamps, and has explicit regression coverage for missing total prices. The focused operational suite passes 25/25. This remains research-only; quote timing, fresh-date feature acquisition, and V5 production authorization remain unresolved.
+
+
+## Separate Plan A research workstream
+
+See [Plan A](../research/decisions/2026-11-29-ncaabb-plan-a.md) for A1-A17 and the November 10 recovery checkpoint. These tasks never block daily betsheet generation. Three archived cohorts contain embedded inputs; inferred season weeks and absent slopes remain uncertified. No release or eligibility changes.
