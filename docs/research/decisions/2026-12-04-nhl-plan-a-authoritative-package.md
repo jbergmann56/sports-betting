@@ -172,3 +172,15 @@ bookmaker event ID, or market-side quote ID was recovered from either lead, so
 zero rows were ingested and the provenance-complete quote gate remains blocked.
 
 A third lead, the public [sportsbookreview.com archive scraper](https://github.com/beckettrj/sportsbook-scraper2/tree/cbd18ed9c92e17baa48381cf4f5be2b947304317), advertises NHL archive coverage through 2023 and fields for opening/closing ML, spread and totals. Its pinned scraper source stores only normalized date/team/score/odds fields; it does not retain retrieval timestamps, bookmaker event IDs or market-side quote IDs. It is therefore a reproducible acquisition lead but remains `RESEARCH_ONLY_BLOCKED` until raw, book-identified responses are supplied.
+
+The overnight rerun reproduced the declared research gates from the hash-pinned
+ledgers: ML discovery used input SHA-256
+`6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
+175 hypotheses, selected none, and assigned `Pass` to all 175; ML calibration
+used 500 deterministic week-block bootstrap replicates with production
+promotion false. PL input SHA-256 is
+`4c26563dbaa1c8a802913c16c18e523218ef3c0045766c024d216d627da36748` and
+remains `OUTCOME_ONLY_NO_PRICE_FIELDS` with zero quote-eligible rows. OU input
+SHA-256 is `d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3`,
+remains `PRICE_PRESENT_BUT_TIMING_UNVERIFIED`, and also has zero quote-eligible
+rows. No production authority changed.
