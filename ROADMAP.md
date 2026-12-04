@@ -167,6 +167,9 @@ expand model research. Plan B statistical research remains separate.
       supplied board, producing dynamic HTML plus complete Excel, CSV, and JSON
       outputs. The output is explicitly research-only because the standalone
       schedule and quote timestamp are not verified.
+- [x] Exclude the unavailable postseason Champion from the current run at the
+      user's direction. Use the available late-season regular-season models as
+      research challengers only; keep production authorization `NO`.
 - [ ] Populate only independently computable model EV, SP+ EV, and Adjusted
       Kelly; retain explicit missing reasons.
 - [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
@@ -179,10 +182,11 @@ expand model research. Plan B statistical research remains separate.
 - [ ] Synchronize the completed implementation and verification record to the
       NCAAFB draft PR without merging or promoting models.
 
-Current blockers are limited to missing standalone Dec. 1 board/schedule
-provenance, original postseason executable/calibration/tier authority, and a
-verified join between the historical cash cohort and current board rows. The
-reconciled NCAAFB account cohort is now present and must not be mistaken for
-Dec. 1 board settlement evidence. These blockers must not suppress
+Current blockers for the late-season run are limited to missing standalone
+Dec. 1 board/schedule provenance, a verified join between the historical cash
+cohort and current board rows, matched SP+ inputs, and approved Adjusted Kelly
+calibration. Postseason Champion recovery is deferred rather than blocking this
+run. The reconciled NCAAFB account cohort is present but must not be mistaken
+for Dec. 1 board settlement evidence. These blockers must not suppress
 independently scorable rows or be replaced with invented values.
 

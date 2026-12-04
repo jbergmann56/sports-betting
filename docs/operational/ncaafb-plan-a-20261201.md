@@ -40,3 +40,15 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
   Week 90 board row or model tier because the pre-bet forecast join is not
   verified.
 
+## Late-season scoring scope — 2026-12-03
+
+- The unavailable postseason Champion is excluded from the current run by
+  explicit user direction; it remains deferred, not deleted or promoted.
+- The projection uses the available late-season regular-season model rows as
+  research challengers: the frozen continuous spread model, the Shadow V3
+  late-season research model, and the approved Week 8+ partial-pooling spread
+  release where its existing eligibility rules apply.
+- No late-season model is promoted to production, and no missing probability,
+  EV, SP+ value, or Adjusted Kelly is fabricated for rows that do not meet its
+  evidence and eligibility gates.
+
