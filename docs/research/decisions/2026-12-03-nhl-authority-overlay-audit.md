@@ -21,3 +21,5 @@ The supporting reports preserve the model boundaries:
 ## Decision
 
 Use these records to seed a source-recovery checklist, not as the frozen registry. The next gate is exact v0.1 segment keys, score-row identifiers, and contemporaneous quote records. Preserve the later authority overlay separately. No model release, probability, tier, authorization, or daily betsheet changes.
+
+Targeted local and connected-Drive searches for NHL_PROSPECTIVE_CHALLENGER_REGISTRY, PROSPECTIVE_CHALLENGER, and a Drive filename containing CHALLENGER returned no NHL registry artifact. The named registry remains a reference to missing evidence, not evidence that its contents are available.
