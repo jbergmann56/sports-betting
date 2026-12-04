@@ -3,7 +3,7 @@
   "sport": "NFL",
   "recorded_date_ct": "2026-11-29",
   "repository": "jbergmann56/sports-betting",
-  "scope": "NFL Plan B research and calibration; source connection and planning only",
+  "scope": "NFL Plan B research and calibration; source index and research-only prospective admission",
   "authority": {
     "merged_integration_branch": "main",
     "reviewed_main_commit": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
@@ -19,7 +19,14 @@
       "workstream": "Champion and Challenger prospective performance evaluation",
       "status": "Pending",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "state": "ADMISSION_PROTOCOL_AND_EVIDENCE_INVENTORY_IN_DRAFT_PR",
+        "inventory_path": "docs/research/nfl/2026-12-03-cohort-inventory.json",
+        "protocol_path": "docs/research/nfl/PROSPECTIVE_COHORT.md",
+        "research_code_path": "research/nfl/prospective_cohort.py",
+        "completed_prospective_comparison": false
+      }
     },
     {
       "id": "NFL-B02",
@@ -217,8 +224,9 @@
     {
       "id": "checkpoint51",
       "archive": "NFL_MANUAL_RESEARCH_ACCEPTANCE_CHECKPOINT51.zip",
-      "evidence_state": "ARTIFACT_FILENAME_AND_METADATA_VERIFIED_CONTENTS_NOT_INSPECTED",
-      "repository_import_status": "NOT_IMPORTED_BY_THIS_DOCUMENTATION_CHANGE"
+      "evidence_state": "CERTIFICATION_AND_VALIDATION_JSON_REVIEWED_ZIP_NOT_REHASHED_OR_REPLAYED",
+      "repository_import_status": "NOT_IMPORTED_BY_THIS_DOCUMENTATION_CHANGE",
+      "review_scope": "Reviewed reported archived-validation documents only; strict 144-record manual replay blocked, no live certification. Source ZIP bytes were not independently inspected in this update."
     },
     {
       "id": "checkpoint52",
@@ -228,7 +236,7 @@
     }
   ],
   "validation": {
-    "documentation_only": true,
+    "documentation_only": false,
     "local_clone_executed": false,
     "local_tests_executed": false,
     "reason": "Earlier git clone was not executed because automatic approval review hit a usage limit; that failure does not establish a test result.",
@@ -238,7 +246,10 @@
     "kelly_allocations_modified": false,
     "actual_cash_pnl_modified": false,
     "model_promotions": 0,
-    "raw_source_objects_imported": 0
+    "raw_source_objects_imported": 0,
+    "github_actions_validation": "PENDING_NEW_COMMIT",
+    "research_admission_module_added": true,
+    "prospective_performance_result_computed": false
   },
-  "next_action": "Start NFL-B01 by identifying and freezing a genuine pregame Champion/Challenger paired cohort from approved releases and the existing shared store. Continue B06 target-reconciliation and B07 optimizer reproduction as separate research tracks; neither changes Plan A without release integration."
+  "next_action": "Reconcile original immutable Champion and Challenger forecast records and authentic pregame quote/feature receipts in shared modeldata; run the admission audit, then match independently verified finals and report chronological out-of-sample metrics. No automatic promotion."
 }

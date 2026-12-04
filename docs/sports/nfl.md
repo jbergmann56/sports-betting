@@ -27,3 +27,5 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 [Plan B — NFL Model Research and Calibration](../research/nfl/PLAN_B.md) is the separate research workstream. Its [source index](../research/nfl/SOURCE_INDEX.json) pins the existing NFL adapter, operational-checkpoint and shared-modeldata branches and records which external research objects remain unimported. These are pointers to open workstreams, not assertions that their code is merged into this branch.
 
 Plan A continues operational scoring and bet-sheet delivery under its recorded release authority. A validated Plan B improvement receives a new versioned release before separately approved integration. This registration changes no model probability, tier, Kelly allocation, frozen prediction or actual cash P&L.
+
+Priority 1 now has a [research admission protocol](../research/nfl/PROSPECTIVE_COHORT.md) and [evidence inventory](../research/nfl/2026-12-03-cohort-inventory.json) on the draft branch. These do not certify a current paired cohort or operational scorer.

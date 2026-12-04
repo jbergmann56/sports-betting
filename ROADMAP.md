@@ -121,7 +121,8 @@ Historical provenance, immutable original score/authorization and unknown accoun
 
 - [x] Record the user's 14 ordered workstreams and exact statuses in [Plan B](docs/research/nfl/PLAN_B.md).
 - [x] Link existing NFL adapter, checkpoint and shared-modeldata branches and archived research through [SOURCE_INDEX.json](docs/research/nfl/SOURCE_INDEX.json), with import and verification gaps explicit.
+- [x] Register a source-limited cohort inventory and research-only paired-forecast admission protocol with synthetic tests (draft PR; no real cohort admitted).
 - [ ] Complete prospective Champion/Challenger paired-cohort evaluation and subsequent research workstreams using the existing shared store.
 - [ ] Register any newly validated research improvement as a distinct release before integration into Plan A.
 
-This is planning/source registration only. No source-data migration, scorer change, model promotion, new allocation or actual cash-P&L refresh is marked complete.
+This draft includes research-only admission code and evidence inventory. No source-data migration, operational scorer change, completed prospective evaluation, model promotion, new allocation or actual cash-P&L refresh is marked complete.

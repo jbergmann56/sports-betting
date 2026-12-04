@@ -60,3 +60,7 @@ Record outcomes through the existing decision/implementation handoff. Do not rev
 ## Registration validation
 
 This is a documentation and source-index change. The 14 priorities and seven rules were checked against the user's plan, source pointers were checked against the repository tree or artifact metadata, and operational-change flags remain false. No local model tests, archive import, refit, promotion or actual cash-result refresh was performed for this registration.
+
+## Priority 1 admission progress — December 3, 2026
+
+The [prospective cohort protocol](PROSPECTIVE_COHORT.md), [source-limited inventory](2026-12-03-cohort-inventory.json), research admission code and synthetic contract tests are in draft PR #28. The original Pending status remains: no eligible real paired cohort, settled comparison, realized performance or release promotion has been established. Checkpoint 51 and benchmark limitations are documented without extrapolating strict blocked records to all history.

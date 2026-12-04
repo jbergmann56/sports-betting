@@ -25,3 +25,7 @@ python -m unittest discover -s tests -v
 ```
 
 Track missing artifacts, exceptions, and any observed discrepancy under the corresponding sport document. A command in this document is a required verification step, not evidence that it has already passed.
+
+## NFL research admission (draft Plan B)
+
+The [prospective cohort protocol](research/nfl/PROSPECTIVE_COHORT.md) names frozen research comparison releases and a review gate for original pregame forecasts. The standalone admission code has no scoring or release-registration authority. A future validated candidate needs a distinct immutable release and the existing parity, documentation and promotion controls above; the currently recorded release registry is unchanged.
