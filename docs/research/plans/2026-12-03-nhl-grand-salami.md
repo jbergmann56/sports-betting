@@ -105,3 +105,7 @@ Priority 1 remains blocked. The evidence does not support marking `exact_frozen_
 ### Next step
 
 The next safe action is still to obtain the approved private archive/local database path and the actual shared `gambling/modeldata` SQLite for staged import and independent readback. If those become available, verify the exact historical V15 ledger and original spread checkpoint against hashes, release IDs, cutoffs, joins and golden outputs before freezing the paired cohort.
+
+## Run status — 2026-12-04 paired-cohort pre-registration
+
+**Priority 2 protocol subgate: registered; data gate remains pending.** The [paired-cohort protocol](2026-12-04-nhl-grand-salami-paired-cohort.md) was committed before any qualifying 2026-12-05-or-later slate outcomes. It fixes the population, same-book five-minute quote window, pregame cutoff, legal three-outcome settlement, market-sum Poisson baseline, paired scoring and date-clustered uncertainty method. The existing Grand Salami capture adapter was read to align the protocol with its exact dated official-time event and full-slate checks. This registration contains no new quotes, scores or model results: 0 eligible prospective slates and 0 paired direct-price comparisons at registration. The full Priority 2 gate remains open until a complete, timestamped prospective capture and immutable pre-outcome score manifest are recorded. Priority 0 actual-store readback and Priority 1 exact frozen comparison recovery remain blocked. No frozen V11 behavior or authorization changed.
