@@ -174,3 +174,11 @@ No promotion, operational scorer change, modeldata import, account settlement or
 - [ ] Verify the remaining 51 nonselected games. Prior two-primary-source summary/evaluator is retained as historical evidence; combine its two rows with the incremental eight-row ledger for current coverage.
 
 The selected verification population is not a representative model-evaluation subset. Full-cohort point estimates and uncertainty are unchanged; no model promotion or modeldata import occurred.
+
+## NCAAFB nonselected primary finals, batch 1 (2026-12-04)
+
+- [x] Verify twenty additional games in chronological order, with no score conflicts; [checkpoint and exact remaining roster](docs/research/ncaafb/SHADOW_NONSELECTED_FINALS_BATCH1_20261204.md).
+- [x] Check unique IDs, archived scores, nonselected membership and disjoint prior ledgers; primary evidence now covers 30/61 games.
+- [ ] Verify remaining 31 games, starting Missouri State–Jacksonville State (401871079). Historical training chronology and broader validation remain open.
+
+Frozen metrics, original model authority and cash-account evidence remain unchanged. No shared modeldata import receipt was created.
