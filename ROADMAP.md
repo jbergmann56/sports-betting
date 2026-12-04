@@ -183,3 +183,4 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] Fresh-date feature acquisition and quote-time verification remain open; this hardening does not authorize production wagering.
 
 - [x] Search the local ZIP inventory for November 15 model inputs; only a later ESPN schedule/result snapshot was found, so no substitute was promoted.
+- [x] Run the initial November 10 V4 replay diagnostic: 168/168 selected-side keys matched, but exact probability/tier parity failed; see `docs/research/implementations/2026-12-04-ncaabb-nov10-v4-replay-diagnostic.md`. No production authorization changed.

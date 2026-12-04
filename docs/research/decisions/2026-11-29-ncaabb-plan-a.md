@@ -49,6 +49,18 @@ No November 15 named batch was found in this ZIP; this does not establish absenc
 Full feature timing, all mandatory fields, game-ID mapping and historical predictions have not yet been certified.
 A2 has begun for November 10; November 15 remains unresolved. A3-A5 parity is NOT_RUN for these recovered cohorts.
 
+## A3 diagnostic replay - 2026-12-04
+
+The first November 10 cohort was replayed in memory through the unchanged
+legacy V4 scorer using the SHA-pinned production-candidate artifact. All 168
+event/market/selected-side keys matched saved V4 observations, but exact parity
+failed: maximum absolute probability difference 0.1105636279, mean absolute
+difference 0.0057856245, and 16 tier differences. The largest differences were
+in moneyline rows. The diagnostic is documented in
+`docs/research/implementations/2026-12-04-ncaabb-nov10-v4-replay-diagnostic.md`.
+This remains research-only; A3 and A5 stay pending until the original
+`V4_scoring_inputs.csv` or an equivalent field-level input manifest is recovered.
+
 ## Avoid stale baseline assumptions
 
 sport/ncaabb is ahead of main and the local checkout.
