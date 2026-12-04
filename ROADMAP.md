@@ -137,7 +137,7 @@ This research workstream is non-blocking for the daily betsheet. No model, regis
 
 - [x] Add the eight-priority model-coverage workstream to [NCAAFB Plan B](docs/research/ncaafb/PLAN_B.md).
 - [x] Audit archived Week 12 probability coverage, strategy gates, frozen model identities and score-source provenance; [documented findings](docs/research/ncaafb/PROBABILITY_ELIGIBILITY_AUDIT_20261203.md).
-- [ ] Define and implement a research-only probability output contract separated from wager eligibility, without altering any frozen release.
+- [x] Define the research-only probability output contract separated from wager eligibility; [contract](docs/research/ncaafb/PROBABILITY_OUTPUT_CONTRACT.md). Implementation and historical backfill remain open, with frozen releases unchanged.
 - [ ] Recover authoritative source/artifact mapping for Challenger 1, Challenger 2 and Shadow V3.
 - [ ] Evaluate spread challengers on the same supported and full-population chronological out-of-sample cohorts. The Nov. 26–30 exploratory Continuous V1 extension (1/67 games within its frozen gate; 61 decisive out-of-gate equation values scored worse than a 50% baseline) supports retaining the gate until a properly trained and prospectively timestamped broader model is evaluated.
 - [ ] Recover or develop broad ML and totals probability models; retain current selective strategies as eligibility policies. The Nov. 26–30 replay has one shared ML probability (Akron +255) and one totals row with a 54/99 decisive-only value but no push probability.

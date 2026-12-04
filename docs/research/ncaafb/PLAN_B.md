@@ -115,7 +115,7 @@ The user-added research workstream prioritizes broad probability estimates separ
 
 | Priority | Research task | Status |
 |---:|---|---|
-| 1 | Separate probability estimation from betting eligibility | Partial — Week 12 gate audit and a broad Shadow V3 probability replay support the separation; a common output contract remains open |
+| 1 | Separate probability estimation from betting eligibility | Partial — research-only output contract is now defined; implementation and historical backfill remain open |
 | 2 | Evaluate extending Challenger 1 across the full spread population | Partial — in the 67-game replay, only 1 game meets the frozen higher-slope-underdog/|Z| gate; 62 games are outside the gate; 61 are decisive and the extension scores worse than a 50% baseline, exploratory only |
 | 3 | Evaluate extending Challenger 2 across the full spread population | Partial — no distinct Challenger 2 release ID is identified in the checked-in authority/scorer; Champion V2 remains the Champion and is not relabeled |
 | 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — separate replay scores 63/67 games and supports broad probability coverage; underlying freeze inputs are absent from Git and quote timing is unknown, so independent replay/validation remains open |
@@ -124,7 +124,7 @@ The user-added research workstream prioritizes broad probability estimates separ
 | 7 | Retain existing selective strategies as distinct eligibility rules | Partial — preserve them as separate policy outputs while general estimates are researched |
 | 8 | Compare all models on identical out-of-sample game populations | Pending — the three spread models overlap on only one side/game in the replay; identical multi-game chronological comparison remains unavailable |
 
-Probability outputs must be recorded for every supported market side, independently from eligibility; if a model lacks support, record a precise unsupported status. Keep `P(win)`, `P(push)`, and `P(loss)` separate where estimable. Keep model identity, data cutoff, quote line, source provenance, EV/price gate, tier, and authorization distinct. Never expand a selective rule by removing its gate and calling the resulting extrapolation a general probability model.
+See the [NCAAFB research probability output contract](PROBABILITY_OUTPUT_CONTRACT.md). Probability outputs must be recorded for every supported market side, independently from eligibility; if a model lacks support, record a precise unsupported status. Keep `P(win)`, `P(push)`, and `P(loss)` separate where estimable. Keep model identity, data cutoff, quote line, source provenance, EV/price gate, tier, and authorization distinct. Never expand a selective rule by removing its gate and calling the resulting extrapolation a general probability model.
 
 ## First research step: conference championships
 
