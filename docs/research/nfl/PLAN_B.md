@@ -220,3 +220,20 @@ and [aggregate results](2026-12-04-target-projection-results.json) are recorded.
 NFL-B06 remains Pending overall; candidate V1 numerical implementation and
 initial evaluation are complete. Next: evaluate the same projection on the
 market-adjusted and control branches before further objective changes.
+
+
+## Priority 6 controlled branch comparison complete — December 4, 2026
+
+Projection V1 is unchanged. Independent-calibration, market-adjusted and
+market-only branches were evaluated on 974 identical games. All 2,922
+branch/game cases solve; ten targeted algorithm/comparator tests pass locally.
+[The review](2026-12-04-projected-branches-review.md) and
+[results](2026-12-04-projected-branches-results.json) record exact-contract
+comparisons, new 2,000-draw season-week bootstrap intervals and season stability.
+Projected market-adjusted minus projected control log-loss differences are
++0.000347 Spread, +0.000082 Moneyline and +0.000377 Total; all intervals include
+zero. No incremental value or promotion is established. Next: decompose
+three-way loss into push/no-push and conditional decisive terms to explain
+mixed effects before considering another projection method. B06 remains
+Pending overall; V1 implementation and three-branch retrospective comparison
+are complete.

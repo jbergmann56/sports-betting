@@ -231,8 +231,20 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [x] Implement a separate fixed-push, frozen-support projection candidate.
 - [x] Run seven algorithm tests and evaluate all 974 archived games.
 - [x] Record paired proper losses, 2,000-draw week-block intervals and target movement.
-- [ ] Evaluate the fixed projection on market-adjusted/control branches.
+- [x] Evaluate the fixed projection on market-adjusted/control branches.
 - [ ] Establish incremental predictive value and prospective validation before promotion.
 
 The candidate remains research only; the original scorer and release registry
 are unchanged. See docs/research/nfl/2026-12-04-target-projection-review.md.
+
+
+## NFL Plan B projection branch comparison (2026-12-04)
+
+- [x] Evaluate V1 on all three branches and verify exact comparator contracts.
+- [x] Record 974 games, 2,922 successful branch/game solves and season results.
+- [x] Add comparison tests; ten targeted tests pass locally.
+- [ ] Decompose proper-loss changes into push/no-push and decisive terms.
+- [ ] Establish predictive improvement and prospective validity before promotion.
+
+Projected market-adjusted predictions do not establish an advantage over
+projected market-only. Operational models and account results are unchanged.

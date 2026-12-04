@@ -91,3 +91,15 @@ tests pass locally. Mean losses improve over the old independent-calibration
 output but still trail the market-only control. This is retrospective research,
 with no refit, prospective games, release registration, original forecast
 changes, allocation or promotion. See the [experiment review](../research/nfl/2026-12-04-target-projection-review.md).
+
+
+## NFL-B06 fixed projection across three branches — December 4, 2026
+
+The unchanged V1 projection was evaluated on independent-calibration,
+market-adjusted and market-only branches: 974 shared games, 2,922 branch/game
+projections and 8,766 projected game/market outputs. All solve. Projected
+market-adjusted log losses remain worse than projected market-only, and all
+three paired difference intervals include zero. Ten targeted projection/pairing
+tests pass locally. See [the full review](../research/nfl/2026-12-04-projected-branches-review.md).
+No original forecast, registry, tier, Kelly allocation, operational scoring or
+actual cash P&L changed; promotion remains unsupported.

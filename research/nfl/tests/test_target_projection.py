@@ -1,7 +1,9 @@
 import copy
 import unittest
 import numpy as np
+import pandas as pd
 from research.nfl.target_projection import project_targets
+from research.nfl.evaluate_projected_branches import paired_rows, compare
 
 
 class ProjectionTests(unittest.TestCase):
@@ -44,6 +46,28 @@ class ProjectionTests(unittest.TestCase):
     def test_undefined_decisive_target_rejected(self):
         with self.assertRaises(ValueError):
             project_targets([0],[42],[1],home_spread=0,total_line=42,targets=[.5,.5,.5])
+
+
+class ComparisonTests(unittest.TestCase):
+    def rows(self):
+        return pd.DataFrame([dict(game_id='a',market='Moneyline',side='Home',line=float('nan'),odds=-110,
+                                  result=1,season=2020,week=8,logloss=.5),
+                             dict(game_id='b',market='Moneyline',side='Home',line=float('nan'),odds=120,
+                                  result=-1,season=2020,week=9,logloss=.8)])
+
+    def test_exact_pairing_and_known_constant_loss_difference(self):
+        a=self.rows();b=self.rows();a['logloss']-=.1
+        r=compare(a,b,'synthetic',reps=50)
+        self.assertAlmostEqual(r['mean_logloss_delta'],-.1)
+        np.testing.assert_allclose(r['ci95'],[-.1,-.1],atol=1e-12)
+
+    def test_missing_changed_price_and_duplicate_rejected(self):
+        for bad in [self.rows().iloc[:1],pd.concat([self.rows(),self.rows().iloc[:1]]),self.rows().assign(odds=100)]:
+            with self.assertRaises(ValueError):paired_rows(self.rows(),bad)
+
+    def test_outcome_and_chronology_mismatch_rejected(self):
+        for bad in [self.rows().assign(result=0),self.rows().assign(week=10),self.rows().assign(season=2021)]:
+            with self.assertRaises(ValueError):paired_rows(self.rows(),bad)
 
 
 if __name__=='__main__': unittest.main()
