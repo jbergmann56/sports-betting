@@ -157,3 +157,13 @@ boundary and synthetic tests were added for target-schema compatibility,
 unique target identities, probability mass, source hashes, registered
 releases, and chronology. No joint distribution or probability change was
 computed.
+
+
+## Priority 8 probability-uncertainty boundary — December 4, 2026
+
+NFL-B08 remains Pending. Independently calibrated uncertainty estimates and
+an authenticated uncertainty archive were unavailable, so a research-only
+boundary and synthetic tests were added for coherent unconditional
+probabilities, explicit intervals and method, calibration sample size, source
+hashes, registered releases, and chronology. No uncertainty calibration,
+Kelly adjustment, or probability change was computed.
