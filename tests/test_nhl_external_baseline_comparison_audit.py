@@ -16,6 +16,18 @@ spec.loader.exec_module(audit)
 
 
 class TestNHLExternalBaselineComparisonAudit(unittest.TestCase):
+    def test_full_slate_provenance_variant_audit_is_explicit(self):
+        artifact = (Path(__file__).resolve().parents[1] /
+                    "docs/research/reproduction/nhl-2026-12-04/"
+                    "external_baseline_full_slate_audit_20261204.json")
+        record = json.loads(artifact.read_text(encoding="utf-8"))
+        self.assertEqual(record["primary_capture"]["forecast_rows"], 12)
+        self.assertTrue(record["primary_capture"]["receipt_hash_matches_capture"])
+        self.assertFalse(record["row_level_hash_matches_primary_capture"])
+        self.assertEqual(record["matched_rows"], 12)
+        self.assertLess(record["metrics"]["frozen_day0"]["brier"], record["metrics"]["puckcast"]["brier"])
+        self.assertIn("NO_PROMOTION", record["disposition"])
+
     def test_pinned_comparison_preserves_frozen_authority(self):
         artifact = (Path(__file__).resolve().parents[1] /
                     "docs/research/reproduction/nhl-2026-12-04/"
