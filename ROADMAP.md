@@ -133,3 +133,4 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Obtain historical aggregate GS home/away book odds and handicap lines at a contemporaneous cutoff; compare new structural candidate to frozen V13/V14 spread/moneyline authority and independently certify wagering tiers.
 - [x] Audit the recovered November 10 NHL segment-performance workbook. Positive rows remain descriptive because exact segment definitions, score links, quote provenance, and distinct reconciled ticket identities are unresolved.
 - [ ] Recover the immutable v0.1 segment registry and quote-linked rows before replay or any authority qualification.
+- [x] Audit the later November 23 directional authority overlay. It supplies source cohorts and preserves Day-0, Week 8, and V15 boundaries, but it is not the frozen v0.1 registry.
