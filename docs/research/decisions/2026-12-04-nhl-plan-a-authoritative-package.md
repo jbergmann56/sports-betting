@@ -119,3 +119,13 @@ names containing both `NHL` and `registry` (all with `trashed = false`). Each
 query returned zero files. This is an additional recovery check, not evidence
 that a missing registry exists; the frozen v0.1 gate remains `BLOCKED` and no
 later registry or broad text-search false positive is substituted.
+
+The separately archived Day-0 parameter artifact was independently inspected
+without treating it as the missing v0.1 registry: `DAY0_2026_27_FROZEN_SEGMENT_PARAMETERS.json`
+has SHA-256 `32461fb1adf0e3dfa8ede4e2109522f6b00465bd7f2c94b8bc2a181c28e42437`,
+22 ML/PL/OU coefficient keys, model id
+`NHL_DAY0_THREE_MARKET_K200_PRIOR_THROUGH_2025`, and `max_training_season_end`
+2025. Every coefficient has `training_resolved <= training_quotes`; its
+`conditional_pair_projection` is explicitly research-unvalidated. This
+confirms a frozen current-season parameter artifact while preserving the
+separate v0.1 registry recovery gate.
