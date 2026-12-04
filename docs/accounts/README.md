@@ -93,6 +93,8 @@ Input is the raw layer only: `pnl_baseline_*` and `latest_transactions`, which a
 | DQ-11 | Original frozen tier / pre-bet evidence kept apart from retrospective champion tier |
 | DQ-12 | Upstream-excluded duplicate recorded; prior unallocated adjustment kept undated |
 
+The NBA cash reader recognizes the cleanser's `PREBET_EXACT_CONTRACT_AND_PRICE` link grade (and legacy `EXACT`) for strict release/market/tier attribution. A moved-price grade does not qualify. Linked quote timestamps are compared at their shared recorded millisecond precision, with the UTC second checked separately; SQLite's nearest-millisecond rounding can disagree on two records of the same capture. The original frozen tier must also be recorded on the wager and match the documented, production-authorized pre-bet score; an exact link alone does not fill a missing tier.
+
 Hard gates: stake, itemized, prior, sportsbook account, casino, poker, bonus and all-gambling P&L equal the baseline metadata to the cent; 683 settled rows conserved; ticket arithmetic (LOSS = −stake, PUSH/VOID = 0, WIN = payout ±1 cent); unique keys; no key collisions; cash movements recognize 0; open tickets not also settled; every link resolves.
 
 ### DQ-13 raw ticket ledger (`gambling/accounts/ledger.py`, migration `0003_raw_tickets`)

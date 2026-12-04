@@ -218,6 +218,8 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
         segment = {}
         if scoring_db:
             c.execute("ATTACH DATABASE ? AS scoring", (Path(scoring_db).resolve().as_uri() + "?mode=ro",))
+            # Account links retain the quote's millisecond; scored rows can retain
+            # additional microseconds, which julianday rounds to a different ms.
             matches = c.execute(f"""
                 SELECT w.wager_key, w.stake_cents, w.net_pnl_cents, a.release_id, a.market, a.tier
                 FROM wagers w JOIN wager_links l ON l.run_id=w.run_id AND l.wager_key=w.wager_key
@@ -225,12 +227,13 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 JOIN scoring.model_scores s ON s.score_id=a.score_id
                 WHERE w.run_id=? AND w.sport='NBA' AND a.sport='NBA'
                 AND w.prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED'
-                AND upper(l.match_grade) LIKE 'EXACT%'
+                AND upper(l.match_grade) IN ('EXACT', 'PREBET_EXACT_CONTRACT_AND_PRICE')
                 AND a.attribution IN ('DIRECT','DOCUMENTED','USER_CONFIRMED')
                 AND a.release_id IS NOT NULL AND a.market=w.market AND a.tier=w.original_frozen_tier
                 AND a.action_status='PRODUCTION_QUALIFIED' AND a.production_authorized=1
                 AND w.odds_american=a.quoted_odds AND w.stake_cents>0
-                AND julianday(l.quote_utc)=julianday(a.quote_captured_utc)
+                AND substr(l.quote_utc, 1, 23)=substr(a.quote_captured_utc, 1, 23)
+                AND strftime('%Y-%m-%dT%H:%M:%S', l.quote_utc)=strftime('%Y-%m-%dT%H:%M:%S', a.quote_captured_utc)
                 AND julianday(l.placed_utc)=julianday(w.placed_utc)
                 AND julianday(a.quote_captured_utc)<=julianday(s.scored_at_utc)
                 AND julianday(s.scored_at_utc)<=julianday(w.placed_utc)
