@@ -150,3 +150,8 @@ current external ledger hashes are `official_results.csv`
 `6641f642fc1efacd5aae1fe0420d4ebcf6a6fd04979c69f5e939ef76235f30f4`.
 This narrows the remaining gap to quote/model evidence rather than an unknown
 game outcome; no substitute row is created.
+
+Date-targeted connected-Drive searches for the missing-game dates
+`2022-12-17`, `2024-01-18`, and `2024-03-29` (using NHL/Bovada and date-form
+title variants) also returned zero files. The absence of a dated HTML snapshot
+does not change the ledger result or authorize a historical quote substitution.
