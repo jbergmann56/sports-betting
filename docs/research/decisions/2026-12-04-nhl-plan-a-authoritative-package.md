@@ -306,4 +306,6 @@ SportsbookReview with the book unspecified, uses closing labels rather than
 retrieval timestamps, and has no bookmaker, event-ID, or market-side quote-ID
 fields. It is therefore a useful coverage lead but remains
 `RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows were ingested or made
-quote-eligible.
+quote-eligible. Its separate `Source_Records` tab has 2,654 rows, but only
+source-row/date/team/identity/stake/net/selection fields and zero provenance
+headers, so it does not repair that classification.

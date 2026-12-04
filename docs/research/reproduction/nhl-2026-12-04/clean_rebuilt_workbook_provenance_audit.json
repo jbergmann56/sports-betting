@@ -7,6 +7,26 @@
   "sheets": ["Summary", "Scoring_2025", "NHL_Games", "NHL_Results", "Source_Records", "Audit", "Readme"],
   "sheet_audited": "NHL_Games",
   "rows": 6551,
+  "source_records": {
+    "rows": 2654,
+    "headers": [
+      "source row",
+      "source year",
+      "source date",
+      "game id",
+      "source type",
+      "source away",
+      "source home",
+      "identity status",
+      "price mapping ambiguous",
+      "source stake",
+      "source net",
+      "source ou stake",
+      "source ou net",
+      "selection mode"
+    ],
+    "provenance_headers": []
+  },
   "required_provenance_fields_absent": [
     "quote_source_url",
     "bookmaker",

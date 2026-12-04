@@ -24,6 +24,8 @@ class TestNHLCleanRebuiltWorkbookProvenanceAudit(unittest.TestCase):
         self.assertEqual(self.payload["by_season_end"]["2025"]["rows_with_total_line"], 59)
 
     def test_provenance_gate_blocks_derived_rows(self):
+        self.assertEqual(self.payload["source_records"]["rows"], 2654)
+        self.assertEqual(self.payload["source_records"]["provenance_headers"], [])
         self.assertIn("bookmaker", self.payload["required_provenance_fields_absent"])
         self.assertIn("quote_timestamp_utc", self.payload["required_provenance_fields_absent"])
         self.assertIn("market_side_quote_id", self.payload["required_provenance_fields_absent"])
