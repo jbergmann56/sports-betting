@@ -91,3 +91,13 @@ and no machine-readable retrieval timestamp. Drive file metadata timestamps
 are not substituted for quote time. This is therefore partial historical
 market evidence, classified `RESEARCH_ONLY_BLOCKED`; it is not added to the
 ML/PL/OU quote cohort and cannot support EV, tier or P&L claims.
+
+The focused Drive title inventory (`Bovada 2023 NHL` / `NHL Odds` searches)
+returned 91 rendered HTML results representing 46 unique snapshot dates from
+2022-10-10 through 2023-04-08; most dates have two duplicate copies. This is
+useful partial 2022-23 market-slate evidence, but it is not a daily full-slate
+capture and the same focused searches returned no 2023-24 or 2024-25 Bovada
+HTML title matches. The inventory therefore narrows the missing-data statement
+without changing the provenance gate: every recovered HTML file still needs
+its own content hash, source URL, retrieval time, event ID and market-side
+quote ID before any ML/PL/OU row can become quote-eligible.
