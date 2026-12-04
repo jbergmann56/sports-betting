@@ -33,6 +33,8 @@ The [neutral-site source audit](NEUTRAL_SITE_SOURCE_AUDIT_20261204.md) shows the
 
 The [early-season source audit](EARLY_SEASON_ESTABLISHED_SOURCE_AUDIT_20261204.md) finds 841 archived games in weeks 1–4 and 2,245 in weeks 5–12, but no complete slope pair in the early group (0/841). SRS is present for 838/841 early games, while the derived estimate-percent field is present for 600/841. The archive therefore supports a coverage warning and possible separate feature policy, not a calibrated early-season adjustment.
 
+The [FBS/FCS source audit](FBS_FCS_SOURCE_AUDIT_20261204.md) finds 3,229 archived game tuples and 238 raw team labels, including many recognizable FCS opponents, but no division field, stable team ID or canonical name mapping. A defensible FBS/FCS comparison therefore remains blocked until an as-of classification map is attached to exact game IDs.
+
 ## B2. Spread model research
 
 | Research task | Status |
