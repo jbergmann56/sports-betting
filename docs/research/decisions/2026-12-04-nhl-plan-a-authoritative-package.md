@@ -250,6 +250,13 @@ eight visible sheets (one empty analysis tab). Neither has hidden sheets or a
 source/bookmaker/event/quote/retrieval header in any sheet. All three native
 variants therefore remain derived-only, quote-ineligible evidence.
 
+The machine-readable companion
+`docs/research/reproduction/nhl-2026-12-04/drive_workbook_provenance_audit.json`
+hash-pins the native artifacts, records the zero-row/zero-eligibility boundary,
+and keeps the wrong-sport workbook separate from NHL evidence. Its offline
+regression test prevents a future workbook refresh from silently becoming a
+quote cohort.
+
 The overnight rerun reproduced the declared research gates from the hash-pinned
 ledgers: ML discovery used input SHA-256
 `6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`, evaluated
