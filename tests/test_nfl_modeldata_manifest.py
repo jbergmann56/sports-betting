@@ -76,7 +76,7 @@ class ModeldataManifestTests(unittest.TestCase):
     def test_late_score_and_future_feature_are_rejected(self):
         document = candidate()
         document["model_scores"][0]["scored_at_utc"] = "2026-11-19T01:01:00Z"
-        document["feature_manifest"][0]["source_available_utc"] = "2026-11-18T18:01:00Z"
+        document["feature_manifest"][0]["source_available_utc"] = "2026-11-19T01:02:00Z"
         result = preflight_export(document)
         self.assertFalse(result["preflight_passed"])
         self.assertIn("SCORE_NOT_PREGAME", result["reason_counts"])
