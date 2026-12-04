@@ -21,7 +21,7 @@ def row(**changes):
         "source_sha256": SHA,
         "kickoff_utc": "2026-11-19T01:00:00Z",
         "forecast_published_utc": "2026-11-18T16:00:00Z",
-        "source_available_utc": "2026-11-18T16:05:00Z",
+        "source_available_utc": "2026-11-18T15:55:00Z",
         "quoted_line": -3.5,
         "quoted_odds": -110,
     }
