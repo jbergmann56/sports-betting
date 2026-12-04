@@ -41,6 +41,7 @@ def preflight_nfelo(rows, *, asof_utc, source="nfelo"):
 
     reasons = set()
     row_reasons = Counter()
+    pairing_reasons = Counter()
     seen = set()
     valid_rows = 0
     paired_rows = 0
@@ -95,13 +96,17 @@ def preflight_nfelo(rows, *, asof_utc, source="nfelo"):
         if all(isinstance(value, str) and value for value in internal):
             paired_rows += 1
         else:
-            local.add("MISSING_PAIRED_INTERNAL_FORECAST")
+            pairing_reasons.update(["MISSING_PAIRED_INTERNAL_FORECAST"])
 
         row_reasons.update(local)
         audit.append({
             "benchmark_row_id": identity if isinstance(identity, str) else None,
             "game_id": row.get("game_id") if isinstance(row.get("game_id"), str) else None,
             "reasons": sorted(local),
+            "pairing_reasons": (
+                [] if all(isinstance(value, str) and value for value in internal)
+                else ["MISSING_PAIRED_INTERNAL_FORECAST"]
+            ),
         })
         if not local:
             valid_rows += 1
@@ -119,6 +124,7 @@ def preflight_nfelo(rows, *, asof_utc, source="nfelo"):
         "valid_rows": valid_rows,
         "paired_internal_rows": paired_rows,
         "reason_counts": dict(sorted(row_reasons.items())),
+        "pairing_reason_counts": dict(sorted(pairing_reasons.items())),
         "audit": audit,
         "preflight_passed": not reasons and valid_rows == len(rows),
         "paired_comparison_ready": (
