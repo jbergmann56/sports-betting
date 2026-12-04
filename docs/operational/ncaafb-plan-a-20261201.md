@@ -26,3 +26,17 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
   environment errors (temporary SQLite history and NHL registry), and one
   external-input skip.
 
+## Reconciled historical cash cohort — 2026-12-03
+
+- The Gambling P&L chat contains the authoritative Nov. 24–Dec. 1 transaction
+  export, SHA256
+  `F77DAE0D962630AD4E35AEE9EF87D86D6193A47C2AFD57C5C8ADD767DE9460AB`.
+- It contains two uniquely settled NCAAFB singles: Arkansas +14.5 for $38.00
+  risk and Tulsa −1.0 for $1.00 risk. Both settled as losses.
+- Reconciled actual cash result: 2 bets, 0–2, $39.00 risk, −$39.00 P&L,
+  −$19.50 per bet, −100.0% ROI.
+- This cohort is now included as historical cash evidence in the integrated
+  output receipt and companion cash report. It is not assigned to any Dec. 1
+  Week 90 board row or model tier because the pre-bet forecast join is not
+  verified.
+

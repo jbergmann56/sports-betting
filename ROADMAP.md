@@ -167,16 +167,22 @@ expand model research. Plan B statistical research remains separate.
       supplied board, producing dynamic HTML plus complete Excel, CSV, and JSON
       outputs. The output is explicitly research-only because the standalone
       schedule and quote timestamp are not verified.
-- [ ] Populate only independently computable model EV, SP+ EV, historical cash
-      P&L, P&L per bet, and Adjusted Kelly; retain explicit missing reasons.
-- [ ] Reconcile the integrated outputs against standalone board/schedule,
-      postseason authority, and reconciled account evidence when those sources
-      exist.
+- [ ] Populate only independently computable model EV, SP+ EV, and Adjusted
+      Kelly; retain explicit missing reasons.
+- [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
+      2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
+      separate from the Dec. 1 Week 90 board because no verified pre-bet join
+      exists.
+- [ ] Reconcile the integrated outputs against standalone board/schedule and
+      postseason authority; do not assign the historical cash cohort to current
+      board rows without a verified join.
 - [ ] Synchronize the completed implementation and verification record to the
       NCAAFB draft PR without merging or promoting models.
 
 Current blockers are limited to missing standalone Dec. 1 board/schedule
-provenance, original postseason executable/calibration/tier authority, and
-NCAAFB account transactions. These blockers must not suppress independently
-scorable rows or be replaced with invented values.
+provenance, original postseason executable/calibration/tier authority, and a
+verified join between the historical cash cohort and current board rows. The
+reconciled NCAAFB account cohort is now present and must not be mistaken for
+Dec. 1 board settlement evidence. These blockers must not suppress
+independently scorable rows or be replaced with invented values.
 
