@@ -295,3 +295,15 @@ quote-source/timestamp/bookmaker-event/market-side quote contract; PL has 1,398
 unverified. The frozen v0.1 registry replay and discovery-promotion gates are
 explicitly false. This is a package-level evidence index, not a replacement
 registry or a production authorization.
+
+An additional read-only artifact, `NHL_DB_CLEAN_REBUILT_2025.xlsx`, was found
+in the local research archive and hash-pinned at
+`docs/research/reproduction/nhl-2026-12-04/clean_rebuilt_workbook_provenance_audit.json`.
+Its `NHL_Games` sheet contains 6,551 result/model rows, including 1,395 rows
+with ML values and 1,396 with total lines in season-end 2022, and 301 ML/total
+rows in season-end 2023. The workbook labels the archive source as
+SportsbookReview with the book unspecified, uses closing labels rather than
+retrieval timestamps, and has no bookmaker, event-ID, or market-side quote-ID
+fields. It is therefore a useful coverage lead but remains
+`RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows were ingested or made
+quote-eligible.
