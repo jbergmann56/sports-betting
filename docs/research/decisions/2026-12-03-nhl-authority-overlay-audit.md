@@ -31,3 +31,9 @@ The search was extended to the synchronized repository history and the two prior
 The referenced ChatGPT chats `6ac4f9bb-3918-83ea-8b87-5916eaaf1d5f` (NHL Bet Model Old) and `6adfd6ea-a168-83ea-97ca-49b504cbeaa4` (NHL Model Work) were read with bounded output. They preserve the 2022–25 price-reconstruction plan and small-sample Day-0/V15/MomentumNHL/PuckCast comparisons, but no exact v0.1 registry keys, row IDs, quote IDs, or frozen segment export. The chat records therefore remain prior discussion and research context, not executable authority.
 
 The frozen replay gate is unchanged. Do not infer segment membership, prices, probabilities, tiers, or P&L from the workbook, overlay, chat text, or a reconstructed quote source. Continue with independent official-results and market-coverage audits while the exact registry and provenance-complete quote cohort remain unavailable.
+
+## SQLite authority boundary
+
+The synchronized `data/history.sqlite` was audited as the source of truth for observed quote and model records. Its SHA-256 is `55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577`. The NHL rows contain 60 events, 59 pregame physical games, and seven quote cohorts spanning `2026-11-06T21:57:04.862622Z` through `2026-11-11T06:34:56.673313Z`. `market_quotes` contains 118 rows per Moneyline, Spread, and Total market, including two `SPECIAL_NON_GAME` rows per market. The model ledger contains current NHL Day-0, ML V3, PL V1, and V15 records, with 64 spread rows lacking a quote ID because they are unquoted compatibility rows.
+
+This database is therefore provenance-complete for the archived November 6–11, 2026 operational cohort, but it has no historical 2022–23, 2023–24, or 2024–25 quote records. It can validate frozen operational-row linkage and missing-input states, but it cannot fill the historical market slate or prove the v0.1 segment definitions. No historical quote, probability, tier, or P&L field was synthesized from it.
