@@ -183,6 +183,19 @@ backfill. No project credential, raw bookmaker response, retrieval timestamp,
 bookmaker event ID, or market-side quote ID was recovered from either lead, so
 zero rows were ingested and the provenance-complete quote gate remains blocked.
 
+The official Odds API V4 documentation makes this lead technically viable but
+not yet project evidence: historical odds snapshots are available from 2020-06-06
+(10-minute cadence, moving to 5-minute cadence from September 2022) on paid
+plans; the historical events endpoint returns event IDs, teams and commence
+times; and the odds response carries the snapshot timestamp, bookmaker key,
+market key, per-market `last_update`, outcome price and point. The vendor's
+official Apps Script example also emits `timestamp`, event `id`, bookmaker,
+market, `last_update`, label, price and point columns. These fields could meet
+the project provenance contract for a separately authorized provider/bookmaker
+cohort, but they do not prove Bovada coverage and must not be silently
+substituted for the frozen Bovada quote authority. No API key or raw response
+was available, so no NHL rows were requested or ingested.
+
 A third lead, the public [sportsbookreview.com archive scraper](https://github.com/beckettrj/sportsbook-scraper2/tree/cbd18ed9c92e17baa48381cf4f5be2b947304317), advertises NHL archive coverage through 2023 and fields for opening/closing ML, spread and totals. Its pinned scraper source stores only normalized date/team/score/odds fields; it does not retain retrieval timestamps, bookmaker event IDs or market-side quote IDs. It is therefore a reproducible acquisition lead but remains `RESEARCH_ONLY_BLOCKED` until raw, book-identified responses are supplied.
 
 The same Drive inventory surfaced six native XLSX leads: `NHL_DB_Gamble.xlsx`
