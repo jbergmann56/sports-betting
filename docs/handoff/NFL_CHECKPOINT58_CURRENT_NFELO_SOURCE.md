@@ -103,6 +103,21 @@ The settlement adapter now also has a CLI. Against the standing export,
 `--sport NFL` produced 19 audit rows; the focused cash-reference suite passed
 3/3. The output remains source-only and unlinked to model predictions.
 
+The Windows scorer/archive recheck then found and fixed a byte-level defect:
+`Path.write_text` converted the normalized paste hash from LF to CRLF before
+archive registration. `manual_run.py` now writes `paste.txt` as UTF-8 bytes;
+the new regression test passed. A real 13-game Dec. 6–7 replay subsequently
+registered its append-only archive receipt and produced 78 contracts/156 model
+rows. All 156 rows were `AUDIT_ONLY_BLOCKED` because target kickoffs were not
+independently verified and the pinned history lacked prior finals; numerical
+EV coverage and positive records were both zero. The workbook rendered and
+reopened with no Excel error cells.
+
+The remaining fourteenth pasted game, Kansas City–Los Angeles, is retained in
+the existing 14-game audit workbook but has no pasted kickoff; frozen history
+places it on Dec. 3. It therefore remains explicitly blocked rather than being
+assigned a Dec. 6 date. This is a provenance boundary, not a model failure.
+
 The NFL, NHL, NCAABB and NBA betsheet chats were searched for pregame quote
 evidence. They contain manually pasted Bovada lines, but no attached receipt
 with authenticated retrieval time, bookmaker event ID and market-side quote ID.

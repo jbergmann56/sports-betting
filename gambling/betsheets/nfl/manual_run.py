@@ -67,6 +67,10 @@ def write(path,rows,fields=None):
     fields=fields or list(dict.fromkeys(k for r in rows for k in r))
     with Path(path).open('x',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader();w.writerows(rows)
+
+def write_utf8_bytes(path,text):
+    """Write hashed replay text without platform newline translation."""
+    Path(path).write_bytes(text.encode('utf-8'))
 def num(x):return None if x in ('',None) else float(x)
 def key(r):return str(r['event_id']),r['market'],r['bet'],num(r['line']),num(r['odds'])
 def week(q):return int(q['game_key'].split('_')[1])
@@ -210,7 +214,7 @@ def _run(a):
                 (out/'preflight.json').write_text(json.dumps(audit,indent=2)+'\n')
                 report.update(preflight=audit,preflight_sha256=sha((out/'preflight.json').read_bytes()),inventory_sha256=sha(inv.read_bytes()))
             report.update(paste_sha256=norm['paste_sha256'],input_hashes={k:sha(p.read_bytes()) for k,p in {**sources,**optional}.items()},cutoff=a.cutoff,normalization=norm,input_basis={k:'EXPLICIT_FILE' if getattr(a,k,None) else 'PINNED_ARCHIVE_HISTORICAL_INPUT' for k in sources})
-            scored=[];refs={};(out/'paste.txt').write_text(text,encoding='utf-8')
+            scored=[];refs={};write_utf8_bytes(out/'paste.txt',text)
             for w in sorted({week(q) for q in quotes}):
                 group=[q for q in quotes if week(q)==w]
                 missing=[r['game_id'] for r in history if int(r['season'])==a.season and r['game_type']=='REG' and int(r['week'])<w and (not r['away_score'] or not r['home_score'])]
