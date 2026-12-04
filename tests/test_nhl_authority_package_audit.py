@@ -61,6 +61,34 @@ class TestNHLAuthorityPackageAudit(unittest.TestCase):
             self.assertEqual(result["total_rows_timing_unverified"], 1)
             self.assertEqual(result["total_rows_with_price"], 1)
 
+    def test_market_slate_coverage_is_season_keyed_and_explicit(self):
+        with tempfile.TemporaryDirectory() as raw:
+            directory = Path(raw)
+            target = self._write(directory, "target.csv", ["season", "nhl_game_id"], [
+                {"season": "20222023", "nhl_game_id": "2022020001"},
+                {"season": "20232024", "nhl_game_id": "2023020001"},
+                {"season": "20242025", "nhl_game_id": "2024020001"},
+            ])
+            pl = self._write(directory, "pl.csv", ["game_id", "week_origin"], [
+                {"game_id": "2024020001", "week_origin": "recorded_source_week"},
+            ])
+            total = self._write(directory, "total.csv", [
+                "game_id", "price_available", "quote_provenance_health",
+            ], [
+                {
+                    "game_id": "2024020001",
+                    "price_available": "True",
+                    "quote_provenance_health": "Historical quote timing unverified",
+                },
+            ])
+            result = audit.audit_market_exports(pl, total, target)
+            self.assertEqual(result["by_season"]["PL"]["20222023"]["coverage_status"], "NO_EXPORT_ROWS")
+            self.assertEqual(result["by_season"]["PL"]["20242025"]["export_rows_with_price"], 0)
+            self.assertEqual(result["by_season"]["PL"]["20242025"]["export_rows_with_recorded_source_week"], 1)
+            self.assertEqual(result["by_season"]["OU"]["20242025"]["coverage_status"], "PRICE_PRESENT_BUT_TIMING_UNVERIFIED")
+            self.assertEqual(result["by_season"]["OU"]["20242025"]["export_rows_timing_unverified"], 1)
+            self.assertEqual(result["by_season"]["OU"]["20242025"]["quote_eligible_rows"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -64,6 +64,14 @@ No exact `NHL_PROSPECTIVE_CHALLENGER_REGISTRY`, `PROSPECTIVE_CHALLENGER_REGISTRY
 
 The package audit is reproducible with `docs/research/reproduction/nhl-2026-12-04/authority_package_audit.py`, which accepts the external ML walk-forward CSV, official target slate, PL export, and OU export and emits hashes, per-season coverage, explicit missing IDs, and timing-unverified counts. Its offline tests are in `tests/test_nhl_authority_package_audit.py`. Against the current external artifacts it reports 1,399/1,400 ML rows for 2022–23, 1,398/1,400 for 2023–24, and 1,398/1,398 for 2024–25; the missing IDs are `2022020485`, `2023020691`, and `2023021164`. PL has 59 recorded-source-week rows, while OU has 59 price rows and all 59 are timing-unverified. The runner treats these as coverage evidence only and never promotes or synthesizes a quote.
 
+## Season-keyed historical market-slate audit (December 4, 2026)
+
+The same runner now emits a season-keyed slate map against the official target file `target_market_slate.csv` (SHA-256 `6641f642fc1efacd5aae1fe0420d4ebcf6a6fd04979c69f5e939ef76235f30f4`). The target contains 4,198 physical games: 1,400 in 2022–23, 1,400 in 2023–24, and 1,398 in 2024–25. The ML result is unchanged: direct-selected rows with complete package provenance are 1,399, 1,398, and 1,398 respectively; the three absent game IDs remain explicitly `BLOCKED`.
+
+The PL export (`NHL_PL_2025_FROZEN_SCORES_V1.csv`, SHA-256 `4c26563dbaa1c8a802913c16c18e523218ef3c0045766c024d216d627da36748`) has no rows for 2022–23 or 2023–24. It has 1,398 outcome/model rows for 2024–25, including 59 `recorded_source_week` rows, but no price fields; these are outcome-only research records, not paired Bovada quotes. The OU export (`NHL_TOTAL_2025_FROZEN_SCORES_V2.csv`, SHA-256 `d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3`) has the same 1,398-row 2024–25 coverage and no rows for the earlier two seasons. Its 59 `price_available=true` rows all carry `Historical quote timing unverified; research only`. The 2022–23 and 2023–24 PL/OU slate fields therefore remain `BLOCKED`; no price, book, event ID, quote ID, or timing was inferred from these exports.
+
+This season-keyed output closes the package-coverage accounting question but not the historical quote-reconstruction requirement. It does not alter the frozen registry gate, current champion probabilities, production roles, tiers, Kelly, P&L, or daily betsheet behavior.
+
 ## Later registry exports: explicit boundary, not frozen v0.1 (December 4, 2026)
 
 The package scan found two later, explicit registry CSVs. They are useful governance evidence but are not the missing historical v0.1 segment registry and cannot satisfy the unchanged replay gate.
