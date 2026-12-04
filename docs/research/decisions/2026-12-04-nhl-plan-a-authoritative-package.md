@@ -312,3 +312,12 @@ headers, so it does not repair that classification. A target-slate crosswalk
 finds 301 market-like rows for 2022-23, none for 2023-24, and 59 for 2024-25
 (360 target IDs total); all remain research-only because the quote provenance
 contract is absent.
+
+The frozen-first operational rerun is hash-pinned at
+`docs/research/reproduction/nhl-2026-12-04/frozen_operational_boundary_rerun_20261204.json`.
+Against SQLite SHA-256
+`55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577`, it
+reproduced 558 score rows, 494 quote-linked rows, 441 `PASS`, 21
+`RESEARCH_POSITIVE_EV`, 96 `UNSCORED`, and zero production-authorized rows.
+The current boundary is verified unchanged; the historical v0.1 registry remains
+unavailable and no historical discovery was allowed to alter it.
