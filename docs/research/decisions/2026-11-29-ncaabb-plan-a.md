@@ -77,6 +77,20 @@ This certifies only the named cohort and frozen shadow parameters. It does not
 certify November 15, other cohorts, profitability, calibration or V5 Adjusted
 Kelly; V5 remains a challenger/research shadow.
 
+## All three November 10 cohorts - 2026-12-04
+
+The corrected preprocessing and frozen artifacts were applied to all three
+November 10 capture cohorts. Each cohort had 56 events and 168/168 selected-
+side V4 keys matched within 1.1e-16 maximum absolute probability difference
+(mean 1.2e-17). Each cohort had 326/326 saved V5 rows with maximum probability
+difference 1.1e-16, exact tier matches and exact structural segment-ID matches.
+The extension is documented in
+`docs/research/implementations/2026-12-04-ncaabb-nov10-all-cohorts-replay.md`.
+The 163 additional saved V4 rows per cohort are opposite/non-selected keys and
+are not silently treated as certified. November 15, general feature timing,
+profitability, calibration, Adjusted Kelly and production promotion remain
+open.
+
 ## Avoid stale baseline assumptions
 
 sport/ncaabb is ahead of main and the local checkout.
