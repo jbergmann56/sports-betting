@@ -116,3 +116,13 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+## NHL Grand Salami research synchronization (2026-12-03)
+
+- [x] Register a GitHub research plan and blob-pinned source index covering the NHL Grand Salami recovery, operational code and shared modeldata dependencies; see `docs/research/plans/2026-12-03-nhl-grand-salami.md`.
+- [x] Record PR #23's merge into `sport/nhl` and the distinct open PR #21/#22 shared-data state. No claim that these branches have reached `main` or that a model was promoted.
+- [ ] Verify reviewed private Grand Salami source imports and byte-identical readback in the actual shared `gambling/modeldata` SQLite store; keep actual sportsbook accounts in a separate reconciled store.
+- [ ] Recover exact frozen historical V15 forecast ledger and independent original spread scoring checkpoint, or retain explicit blocked comparisons.
+- [ ] Pre-register and collect prospective timestamped direct Grand Salami and constituent quotes; run legal-settlement, paired chronological evaluations against controls before any research decision.
+
+These research gates do not block the separately approved manual daily NHL betsheet operation.
