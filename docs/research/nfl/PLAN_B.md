@@ -91,3 +91,13 @@ The research-only preflight now checks cross-manifest identity consistency,
 explicit source/feature verification flags, and outcome timing relative to
 kickoff. Synthetic tests pass through GitHub Actions. This is additional
 leakage protection; it does not admit a real cohort or change any model output.
+
+
+## Priority 7 source-boundary review — December 4, 2026
+
+The committed REV1 legacy reference exposes a positional existing_returns
+boundary in joint_kelly, consistent with the reported identity risk but not
+byte-identical to the recovered optimizer. The recovered audit archive remains
+external and unavailable in this run. The research guard remains unpromoted;
+no allocation, optimizer correction, probability, tier, or release change was
+made.

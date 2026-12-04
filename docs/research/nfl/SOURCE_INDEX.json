@@ -87,11 +87,21 @@
       "status_basis": "User-supplied Plan B, 2026-11-29",
       "operational_authorization": false,
       "research_progress": {
-        "state": "PINNED_DEFECT_EVIDENCE_AND_RESEARCH_INPUT_GUARD",
+        "state": "PINNED_DEFECT_EVIDENCE_SOURCE_BOUNDARY_REVIEWED_GUARD_UNPROMOTED",
         "evidence_path": "docs/research/nfl/KELLY_DEFECT.md",
         "research_code_path": "research/nfl/kelly_guard.py",
         "optimizer_corrected": false,
-        "actual_allocation_run": false
+        "actual_allocation_run": false,
+        "source_boundary_review": {
+          "legacy_reference_path": "legacy_models/nfl/core.py",
+          "legacy_reference_branch": "research/nfl-plan-b-20261129",
+          "legacy_function": "joint_kelly",
+          "positional_existing_returns_shape_check": true,
+          "byte_identity_to_recovered_checkpoint47": false,
+          "recovered_audit_archive_available_in_repo": false,
+          "optimizer_corrected": false,
+          "actual_allocation_run": false
+        }
       }
     },
     {
@@ -272,7 +282,9 @@
     "modeldata_schema_reviewed": true,
     "real_prospective_export_imported": false,
     "manifest_preflight_added": true,
-    "manifest_linkage_guards_added": true
+    "manifest_linkage_guards_added": true,
+    "kelly_source_boundary_reviewed": true,
+    "optimizer_corrected": false
   },
-  "next_action": "Obtain and pin the immutable modeldata export with verified feature, receipt, per-quote hash, unconditional-probability and outcome manifests; run preflight and admission audit. No automatic promotion."
+  "next_action": "Obtain the exact recovered optimizer and audit archive, reproduce checkpoint 47 failures with keyed physical scenarios, and keep any correction as a new research release. B01 still requires the immutable modeldata export."
 }

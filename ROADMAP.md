@@ -148,3 +148,13 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [ ] Obtain and reconcile the immutable export and independent source evidence.
 - [ ] Admit no real cohort and compute no performance metric until the export
   passes the existing gate.
+
+
+## NFL Plan B priority 7 source-boundary review (2026-12-04)
+
+- [x] Inspect and pin the committed legacy joint-Kelly boundary without
+  treating it as the recovered optimizer.
+- [x] Record that the checkpoint audit archive and exact recovered source remain
+  unavailable in the repository run.
+- [ ] Recover the exact optimizer, reproduce both reported identity failures,
+  and validate a new research-only correction before any release decision.

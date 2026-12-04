@@ -41,3 +41,11 @@ pending until the export and independent source evidence are reconciled.
     
 The preflight also rejects cross-manifest identity mismatches, missing explicit
 source/feature verification, and outcome evidence observed before kickoff.
+
+
+## Plan B priority 7 source boundary — December 4, 2026
+
+The legacy REV1 joint-Kelly reference is evidence of a positional input
+boundary, not a corrected or authoritative optimizer. The exact recovered
+checkpoint source remains external and unavailable. The research guard and
+original results remain unchanged.
