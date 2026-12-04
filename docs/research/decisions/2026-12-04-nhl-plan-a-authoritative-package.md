@@ -198,8 +198,12 @@ with recurring 2021/2022 sections and later mixed calculation sections. None
 contains a source URL, bookmaker name, retrieval timestamp, bookmaker event ID,
 market-side quote ID, or an immutable quote-capture key. `NHL_DB_Gamble2.xlsx`
 is a 9,349,095-byte native workbook whose readable export is empty at the
-connector limit; it was not downloaded into the project or treated as evidence.
-The similarly named files are therefore deduplicated metadata leads, not quote
+connector limit. A temporary read-only inspection resolved it as an NFL
+workbook (`NFL_Results`, `NFL_DB_HISTORY`, `ODDS_API_NFL_Hist`, and related NFL
+model/ledger tabs), not NHL data; its SHA-256 is
+`9cc985b3a93c20be6ac20f8f8ae3fd680b1ce2e7fb356729262db923d0631ed8`. It was
+not downloaded into the project or treated as NHL evidence. The similarly named
+files are therefore deduplicated metadata/derived-ledger leads, not quote
 cohorts. Their `Net $`, `BET $`, `My Bet`, model-estimate and odds columns are
 not reconciled account records and cannot be used for P&L attribution. Status:
 `RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED`; zero rows ingested and no registry,
