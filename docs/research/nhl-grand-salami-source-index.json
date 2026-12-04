@@ -168,7 +168,10 @@
     "exact_frozen_historical_v15_forecast_ledger_available": false,
     "independent_original_gs_spread_checkpoint_available": false,
     "prospective_timestamped_paired_gs_quotes_collected": false,
-    "historical_v15_artifact_search_completed": true
+    "historical_v15_artifact_search_completed": true,
+    "prospective_paired_cohort_protocol_registered": true,
+    "prospective_paired_cohort_protocol_path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+    "prospective_paired_cohort_qualifying_slates_at_registration": 0
   },
   "guardrails": [
     "Original V14 totals is an audit replay only: positive half-line push probability is not a legal settlement distribution",
