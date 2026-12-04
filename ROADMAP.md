@@ -162,4 +162,5 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Add the deterministic `registry_recovery_audit.py` and offline tests so exact frozen-v0.1 payload recovery, reference-only mentions, hashes and missing evidence are reproducible without synthesizing a registry.
 - [x] Verify the recovery-audit update: 109 repository tests passed and GitHub Actions run 328 succeeded; no production authority or daily-betsheet behavior changed.
 - [x] Audit a connected 2023-03-11 Bovada NHL HTML snapshot: four event IDs, 24 rendered prices, and Spread/Win/Total sections are reproducible, but missing retrieval time and market-side quote IDs keep it research-only and out of the provenance-complete cohort.
+- [x] Verify the historical HTML snapshot audit: 111 repository tests passed and GitHub Actions run 331 succeeded; no production authority or daily-betsheet behavior changed.
 - [x] Audit current Grand Salami presentation boundary: 12-game user-pasted, timestamp-unknown GS spec; six research-only reconstructed rows; zero authorized stake/Adjusted Kelly; original CDF remains not certified and V13/V14 quote gate stays open.
