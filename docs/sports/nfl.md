@@ -72,3 +72,11 @@ A research-only integer-spread push boundary now rejects half-point lines,
 unverified push evidence, invalid hashes, unregistered releases, duplicate
 observations, and look-ahead chronology. No push calibration result is present;
 NFL-B03 remains a Promising candidate only.
+
+
+## Plan B priority 4 follow-up — December 4, 2026
+
+A research-only integer-total push boundary now rejects half-point totals,
+unverified push evidence, invalid hashes, unregistered releases, duplicate
+observations, and look-ahead chronology. No push calibration result is present;
+NFL-B04 remains Unresolved.

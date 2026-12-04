@@ -79,7 +79,16 @@
       "workstream": "Integer-total push calibration",
       "status": "Unresolved",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "state": "INTEGER_TOTAL_PUSH_BOUNDARY_ADDED_SOURCE_ARCHIVE_BLOCKED",
+        "research_code_path": "research/nfl/total_push_boundary.py",
+        "research_test_path": "tests/test_nfl_total_push_boundary.py",
+        "source_archive_available": false,
+        "push_calibration_computed": false,
+        "probabilities_changed": false,
+        "operational_authorization": false
+      }
     },
     {
       "id": "NFL-B05",
@@ -319,7 +328,10 @@
     "calibration_result_computed": false,
     "integer_spread_push_boundary_added": true,
     "integer_spread_push_export_imported": false,
-    "push_calibration_computed": false
+    "push_calibration_computed": false,
+    "integer_total_push_boundary_added": true,
+    "integer_total_push_export_imported": false,
+    "integer_total_push_calibration_computed": false
   },
-  "next_action": "Obtain authenticated integer-spread observations and source hashes; run research-only push calibration after chronology reconciliation. Do not alter frozen probabilities or Plan A."
+  "next_action": "Obtain authenticated integer-total observations and source hashes; run research-only push calibration after chronology reconciliation. Do not alter frozen probabilities or Plan A."
 }

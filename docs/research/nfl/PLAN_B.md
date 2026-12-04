@@ -128,3 +128,12 @@ authenticated integer-spread observations were unavailable, so a boundary and
 synthetic tests were added for exact integer lines, push verification, source
 hashes, registered releases, and chronology. No push rate, probability,
 calibration, or operational result was computed.
+
+
+## Priority 4 integer-total push boundary — December 4, 2026
+
+NFL-B04 remains Unresolved. The source archive and authenticated
+integer-total observations were unavailable, so a boundary and synthetic tests
+were added for exact integer lines, push verification, source hashes,
+registered releases, and chronology. No push rate, calibration, or probability
+was computed.

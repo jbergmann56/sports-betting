@@ -185,3 +185,12 @@ This draft includes research-only admission and Kelly input-guard code with evid
 - [ ] Obtain and authenticate the integer-spread observation archive.
 - [ ] Compute no push calibration or probability change until source evidence is
   independently replayable.
+
+
+## NFL Plan B priority 4 integer-total push boundary (2026-12-04)
+
+- [x] Add a research-only exact-integer total boundary and synthetic
+  chronology/evidence tests.
+- [ ] Obtain and authenticate the integer-total observation archive.
+- [ ] Compute no push calibration or probability change until source evidence is
+  independently replayable.
