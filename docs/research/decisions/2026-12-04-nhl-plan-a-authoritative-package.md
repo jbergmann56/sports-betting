@@ -1,0 +1,50 @@
+# NHL Plan A authoritative research package index
+
+**Package date:** December 4, 2026  
+**Branch/PR:** `codex/nhl-research-plan-a` / PR #30  
+**Latest verified commit:** `04e864a6fb512c7a8341909f8a6a90f2b158c437`  
+**Verification:** 107 repository tests passed; GitHub Actions run 324 succeeded.
+
+This index is the handoff for the current research package. It separates
+verified evidence, research-only diagnostics and blocked gates. It does not
+change any frozen model release, original pre-bet authorization, probability,
+tier, Kelly output, P&L, wager record or daily-betsheet behavior.
+
+## Gate disposition
+
+| Plan A requirement | Evidence and current disposition |
+|---|---|
+| Frozen v0.1 registry replay | **BLOCKED.** Exact registry, physical-game/calendar-block keys and quote-linked rows were not recovered from local Git, remote branches, archive, connected research files or bounded prior chats. The later ML/OU registries are separately versioned and cannot substitute. |
+| Historical 2022–23 through 2024–25 ML cohort | **PARTIAL/BLOCKED.** Later ML V3 directly selects 4,195 of 4,198 target games: 1,399/1,400, 1,398/1,400 and 1,398/1,398 by season. Missing IDs are `2022020485`, `2023020691`, and `2023021164`; raw page snapshots are absent. |
+| Historical PL/OU cohort | **BLOCKED.** PL/OU exports have no rows for the first two target seasons. 2024–25 PL has 1,398 outcome/model rows but no price fields; OU has 1,398 rows with 59 timing-unverified prices and zero quote-eligible rows. |
+| Frozen current segment/role boundary | **VERIFIED READ-ONLY.** `data/history.sqlite` integrity is OK with zero foreign-key errors. The current operational audit remains 558 NHL scores, 494 quote-linked rows, 96 `UNSCORED`, and zero NHL production-authorized rows; the Nov 11 replay completed without changing the database or betsheet. |
+| Champion-independent ML discovery | **COMPLETED RESEARCH PASS.** 175 predeclared hypotheses, calendar-week clustering, Holm/BH correction, 2022–23 discovery and 2024–25 holdout reservation. Minimum raw p=`0.015842`; minimum Holm=`1.0`; minimum BH q=`0.997939`; no holdout selections and no promotion. |
+| Chronological ML calibration | **COMPLETED RESEARCH PASS.** MarketAnchor leads the 2023 selection slice. MarketPlatt’s 2024 edge and OffsetLinear’s 2025 edge have bootstrap intervals crossing zero; GradientResidual is worse in 2024. Current/prior-season SRS splits are descriptive only. |
+| PL/OU calibration | **COMPLETED RESEARCH PASS.** PL Offset difference `-0.000400`, CI `[-0.002860,+0.002019]`; OU AdaptiveShadow `-0.000162`, CI `[-0.001741,+0.001842]`; PoissonShadow `-0.000345`, CI `[-0.002385,+0.001917]`. No valid 2024 price holdout. |
+| V15 individual-game challenger | **RECOVERED PROSPECTIVE EVIDENCE; NO PROMOTION.** October 27 package has 10 official final games, 140 model-only contracts, zero authorized stake, and exploratory intervals crossing zero. V15 remains research-only. |
+| PuckCast/MomentumNHL comparison | **BLOCKED FOR PERFORMANCE SCORING.** PuckCast has unauthenticated ML-only saved inputs; MomentumNHL has zero verified probability rows. The Dec 3 NHL score snapshot has 12 games but zero final states, so no outcome comparison is eligible. |
+| Grand Salami V13/V14 | **PARTIAL/BLOCKED.** V14 historical distribution inputs and five bucket-stat rows reproduce exactly across 850 regular-season slates. The executable scorer, legal half-line parity and matched book-native GS quote cohort remain unrecovered. Current GS rows are user-pasted, timestamp-unknown research only. |
+| Adjusted Kelly certification | **BLOCKED.** Later packages lack the complete combination of calibrated probability uncertainty, available prices, open exposure, dependence and chronological growth/drawdown evidence. ML/PL/OU sizing remains research-only and blocked. |
+| Research tiers | **No production tier changes.** ML/PL/OU challenger diagnostics are `Pass`; GS SRS aggregate is `Lean` for quote acquisition only; integer-lattice/residual proxies are `Pass for promotion`; quote-ineligible segments are `BLOCKED/Unrated`. |
+
+## Reproduction entry points
+
+The package’s deterministic, offline verifiers are in
+`docs/research/reproduction/nhl-2026-12-04/`:
+
+- `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
+- `ml_champion_independent_discovery.py`, `ml_calibration_audit.py`, `pl_ou_calibration_audit.py`
+- `v15_prospective_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
+
+The detailed evidence record, source hashes and remaining gaps are in
+`2026-12-03-nhl-authority-overlay-audit.md`. Inputs from the user research
+Library remain outside Git; only hashes, schemas, statuses and reproducible
+audit logic are committed.
+
+## Next evidence required
+
+1. Recover the immutable v0.1 segment registry and its exact quote-linked rows.
+2. Obtain raw, book-identified, pregame ML/PL/OU snapshots for the missing historical games and timing-complete PL/OU cohorts.
+3. Recover executable V14 source/parameters and matched Grand Salami lines, prices, settlement convention and dependence inputs.
+4. Accumulate a genuinely prospective, final-result external-baseline cohort and a multi-season chronological challenger holdout.
+5. Only after those gates, reassess research tiers and certify any sizing method; no automatic promotion is implied by positive EV or small-sample results.
