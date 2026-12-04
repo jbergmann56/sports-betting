@@ -34,7 +34,7 @@ The package’s deterministic, offline verifiers are in
 
 - `registry_recovery_audit.py`, `historical_html_snapshot_audit.py`, `frozen_registry_audit.py`, `authority_package_audit.py`, `ml_population_audit.py`, `ml_manifest_audit.py`
 - `ml_champion_independent_discovery.py`, `ml_calibration_audit.py`, `pl_ou_calibration_audit.py`
-- `v15_prospective_audit.py`, `v15_market_coverage_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
+- `v15_prospective_audit.py`, `v15_market_coverage_audit.py`, `segment_pnl_boundary_audit.py`, `external_baseline_audit.py`, `gs_quote_authority_audit.py`, `sizing_governance_audit.py`
 
 The detailed evidence record, source hashes and remaining gaps are in
 `2026-12-03-nhl-authority-overlay-audit.md`. Inputs from the user research
@@ -138,6 +138,14 @@ The committed `v15_market_coverage_audit.py` therefore reports the observed
 and proxy populations separately and assigns zero proxy rows to the
 quote-eligible cohort. This preserves the market-slate reconstruction while
 keeping retrospective proxies `RESEARCH_ONLY_PROXY_COVERAGE_BLOCKED`.
+
+The external Dec. 3–4 delivery also contains a separate cash ledger and paper
+ledger. The committed `segment_pnl_boundary_audit.py` reconciles the sampled
+cash receipt to 233 ledger rows, $7,626.90 staked and -$61.05 P&L, while
+finding 90 rows with proxy/unverified model evidence and only 58 settlement
+transaction IDs. It therefore blocks model-level P&L attribution even when
+the cash ledger totals reconcile. Paper rows remain
+`HYPOTHETICAL_RESEARCH_ONLY`; neither artifact changes production authority.
 
 The three missing ML target IDs were checked separately. Each appears in the
 official-results and target-slate ledgers, but each row is explicitly
