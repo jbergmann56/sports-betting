@@ -99,6 +99,8 @@ For manual runtime scoring, pass `--accounts-db` for reconciled historical USD a
 
 Strict cash attribution accepts the accounts cleanser's `PREBET_EXACT_CONTRACT_AND_PRICE` link grade and compares linked quote times at their shared millisecond precision. It still requires a recorded original frozen wager tier matching the linked, pre-bet, production-authorized score. In the current reconciled account run, both NBA exact pre-bet wagers have no original tier, so their −$110 combined cash remains market-level evidence and no release/tier or per-bet model cash value is reported.
 
+For an older manual board, open NBA risk is calculated at the quote time from raw ticket placement and settlement timestamps, within a complete account-export coverage window. The December 1 09:32 CT board had zero open NBA tickets and $0 risk by this test. The two tickets totaling $6 risk in the latest export were placed at 15:42 CT that afternoon, after the morning board. Later boards remain `UNKNOWN_COVERAGE` until a newer account export covers their quote times.
+
 When account coverage reaches the board quote time, the status sheet reports open NBA ticket count and risk from the raw ticket ledger. Earlier account coverage leaves exposure `UNKNOWN_COVERAGE`.
 
 Run the repository manual scorer with `--history <modeldata export.csv> --results-db <initialized history.sqlite>` for operational use. ESPN is checked from the last history day through the day before the slate, even when that date appears in history. Reconciled finals go into a new run-local history CSV. The manifest records response URLs, retrieval times and hashes. Use `--offline` for a snapshot replay. The portable package defaults to offline.

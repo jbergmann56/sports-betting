@@ -261,25 +261,39 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
 def exposure_summary(accounts_db: Path, *, as_of_utc: Optional[str] = None) -> dict:
     """Return open NBA ticket exposure only when the account export covers ``as_of_utc``."""
     from contextlib import closing
+    def instant(value):
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
     with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as c:
         rid = c.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]
         if rid is None:
             return dict(status="NO_PASSED_ACCOUNTS_RUN", open_count=None, risk=None, coverage_to=None)
         try:
-            coverage_to = c.execute(
-                "SELECT max(to_utc) FROM coverage_windows WHERE covers=1"
-            ).fetchone()[0]
+            windows = c.execute(
+                "SELECT from_utc, to_utc FROM coverage_windows WHERE covers=1"
+            ).fetchall()
         except sqlite3.OperationalError:
             return dict(status="EXPOSURE_SCHEMA_UNAVAILABLE", open_count=None, risk=None,
                         coverage_to=None, run_id=rid)
-        if as_of_utc and (coverage_to is None or coverage_to < as_of_utc):
+        coverage_to = max((end for _, end in windows if end), key=instant, default=None)
+        target = instant(as_of_utc or coverage_to) if (as_of_utc or coverage_to) else None
+        if target is None or not any(start and end and instant(start) <= target <= instant(end)
+                                         for start, end in windows):
             return dict(status="UNKNOWN_COVERAGE", open_count=None, risk=None,
                         coverage_to=coverage_to, run_id=rid)
-        row = c.execute(
-            "SELECT count(*), coalesce(sum(risk_cents), 0) FROM c_raw_tickets "
-            "WHERE run_id=? AND sport='NBA' AND ticket_status='OPEN'", (rid,)
-        ).fetchone()
-        return dict(status="COVERED", open_count=row[0], risk=row[1] / 100,
+        count = risk_cents = 0
+        for risk, placed, settled in c.execute(
+                "SELECT risk_cents, placed_utc, settled_utc FROM c_raw_tickets "
+                "WHERE run_id=? AND sport='NBA'", (rid,)):
+            if placed is None:
+                if settled is None or instant(settled) > target:
+                    return dict(status="UNKNOWN_TICKET_TIME", open_count=None, risk=None,
+                                coverage_to=coverage_to, run_id=rid)
+                continue
+            if instant(placed) <= target and (settled is None or instant(settled) > target):
+                count += 1
+                risk_cents += risk
+        return dict(status="COVERED", open_count=count, risk=risk_cents / 100,
                     coverage_to=coverage_to, run_id=rid)
 
 

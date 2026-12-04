@@ -180,13 +180,24 @@ class CashAttribution(unittest.TestCase):
                     INSERT INTO latest_passed_run VALUES(1);
                     CREATE TABLE coverage_windows(stem,from_utc,to_utc,covers,status);
                     INSERT INTO coverage_windows VALUES('x','2026-11-01T00:00:00Z','2026-11-24T00:00:00Z',1,'COMPLETE');
-                    CREATE TABLE c_raw_tickets(run_id,sport,ticket_status,risk_cents);
-                    INSERT INTO c_raw_tickets VALUES(1,'NBA','OPEN',2500);
+                    CREATE TABLE c_raw_tickets(run_id,sport,ticket_status,risk_cents,placed_utc,settled_utc);
+                    INSERT INTO c_raw_tickets VALUES(1,'NBA','SETTLED',2500,'2026-11-23T10:00:00Z','2026-11-24T01:00:00Z');
+                    INSERT INTO c_raw_tickets VALUES(1,'NBA','OPEN',600,'2026-11-23T20:00:00Z',NULL);
+                    INSERT INTO c_raw_tickets VALUES(1,'NBA','OPEN',100,'2026-11-24T01:00:00Z',NULL);
+                    INSERT INTO c_raw_tickets VALUES(1,'NBA','SETTLED',500,'2026-11-22T10:00:00Z','2026-11-23T10:00:00Z');
                 """)
             unknown = exposure_summary(db, as_of_utc="2026-12-01T15:32:00Z")
             self.assertEqual(unknown["status"], "UNKNOWN_COVERAGE")
-            covered = exposure_summary(db, as_of_utc="2026-11-23T15:32:00Z")
-            self.assertEqual((covered["status"], covered["open_count"], covered["risk"]), ("COVERED", 1, 25.0))
+            covered = exposure_summary(db, as_of_utc="2026-11-23T22:00:00Z")
+            self.assertEqual((covered["status"], covered["open_count"], covered["risk"]), ("COVERED", 2, 31.0))
+            before_later_ticket = exposure_summary(db, as_of_utc="2026-11-23T15:32:00Z")
+            self.assertEqual((before_later_ticket["open_count"], before_later_ticket["risk"]), (1, 25.0))
+            self.assertEqual(exposure_summary(db, as_of_utc="2026-11-24T03:00:00Z")["status"],
+                             "UNKNOWN_COVERAGE")
+            with closing(sqlite3.connect(db)) as c, c:
+                c.execute("INSERT INTO c_raw_tickets VALUES(1,'NBA','SETTLED',900,NULL,'2026-11-24T01:00:00Z')")
+            self.assertEqual(exposure_summary(db, as_of_utc="2026-11-23T22:00:00Z")["status"],
+                             "UNKNOWN_TICKET_TIME")
 
 
 
