@@ -186,3 +186,23 @@ original planning statuses remain. Market-adjusted performance does not
 establish improvement over the market control. Next: reconcile the exact
 November 28 segment/optimizer artifacts and recover the 196 incompatible target
 vectors. Full performance findings and uncertainty belong in each run report.
+
+
+## Priority 6 exact target recovery and feasibility reproduction — December 4, 2026
+
+The exact November 28 segment archive is recovered; all 43 manifest members
+pass SHA256 checks. Its 70,718-row source ledger is byte-identical to the
+November 22 ledger. The [diagnosis](2026-12-04-target-conflict-diagnosis.md) and
+[receipt](2026-12-04-anchor-feasibility-recheck.json) document independent
+reconstruction of all 196 calibration target vectors (maximum error 9.80e-17)
+and independent broad-grid LP verification of all 345 flagged model/game
+vectors. All are infeasible on the 0–100-point grid. In 71 calibration cases,
+a half-point underdog containment inequality also proves incompatibility
+without score bounds. The archived 13-test suite and two independent LP controls
+pass. No refit, forecast replacement or prospective game was added.
+
+NFL-B06 remains Pending overall; diagnosis recovery and reproduction are
+complete. Next: define and test a separate constrained target-reconciliation
+candidate, preserving all original forecasts and comparing identical contracts.
+The 196-vector archive is no longer a blocker. Exact recovered optimizer/audit
+fixtures for B07 and prospective receipts remain separate outstanding inputs.
