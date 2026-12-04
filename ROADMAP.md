@@ -140,3 +140,4 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Add and test a deterministic external-package coverage runner. It records the three missing ML IDs and separates PL recorded-source-week coverage from timing-unverified OU prices without altering production data.
 - [x] Audit the later ML V3 Champion-independent diagnostics: 132 retrospective nominations, three pre-2025 shadow candidates, and no production tier promotion; exact v0.1 physical-game/calendar-block rows remain unrecovered.
 - [x] Fetch and audit all remote NHL branches and the rolling authority archive. Only a reference-only `NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx` mention was found; no registry file or 2022–25 quote cohort was recovered.
+- [x] Rerun the current frozen NHL operational role boundary read-only: 558 score rows, 494 quote-linked, 96 `UNSCORED`, and zero production-authorized rows; historical v0.1 replay remains separately gated.
