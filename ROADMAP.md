@@ -213,3 +213,14 @@ This draft includes research-only admission and Kelly input-guard code with evid
   independent source rows.
 - [ ] Reconcile target definitions and compute no joint distribution until
   the source evidence is independently replayable.
+
+
+## NFL Plan B priority 8 uncertainty boundary (2026-12-04)
+
+- [x] Add a research-only probability-uncertainty input boundary and
+  synthetic chronology/interval tests.
+- [ ] Obtain and authenticate calibrated uncertainty estimates and their
+  supporting archive.
+- [ ] Compute no uncertainty calibration or Kelly adjustment until the
+  evidence is independently replayable and joint probabilities/exposure are
+  validated.
