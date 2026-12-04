@@ -20,12 +20,14 @@ Determine whether these game populations require independent models, adjustments
 |---:|---|---|
 | 1 | Conference championship model evaluation | Partial |
 | 2 | Bowl game segmentation | Partial — archived workbook coverage checked; postseason week-code meaning, quote timing and complete outcomes remain unresolved |
-| 3 | College Football Playoff segmentation | Pending |
+| 3 | College Football Playoff segmentation | Partial — 10 candidate playoff games located in archived rows across three seasons; only 2 have archived scores, and probability-release/quote timestamps are unverified |
 | 4 | Neutral-site performance effects | Pending |
 | 5 | Early-season versus established-season performance | Partial |
 | 6 | FBS versus FCS segmentation review | Partial |
 
 The [bowl source audit](BOWL_SEGMENTATION_SOURCE_AUDIT_20261204.md) found archived season/team/line/outcome fields for 2018, 2020–2022, 2024 and partial 2025. Special week codes 90–92 are not defined in the workbook, quote capture times are not reliable, and 2024–2025 results are incomplete; no postseason calibration or performance claim is supported yet.
+
+The [CFP source audit](CFP_SEGMENTATION_SOURCE_AUDIT_20261204.md) cross-matched official CFP schedules to the archived workbook: all 3 games in 2021–22, all 3 in 2022–23, and 4 of 11 games (first round only) in 2024–25. Only 2/10 candidate rows have archived scores; the remaining finals can be independently verified, but stored probabilities lack a frozen release identity and the workbook's game date/time does not establish quote capture time. No CFP calibration or season adjustment is claimed.
 
 ## B2. Spread model research
 
