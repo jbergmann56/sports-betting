@@ -84,6 +84,12 @@ The companion `ml_calibration_audit.py` evaluates all eight later ML probability
 
 The descriptive SRS-regime split contains 1,300 `previous_season` rows and 4,296 `current_season_pregame` rows. OffsetLinear's Brier is `0.237212` versus MarketAnchor `0.235958` in the former and `0.229421` versus `0.229934` in the latter. These are conditional diagnostics, not a causal proof that current-season weighting is superior; the regime labels and model parameters are inherited from the later package, and no refit or production change was performed. External PuckCast/MomentumNHL forecasts and verified historical quote timing remain unavailable.
 
+## PL/OU 2025 market-specific calibration audit (December 4, 2026)
+
+The separately versioned `pl_ou_calibration_audit.py` evaluates the later 2025 PL and OU score exports with the same fixed-bin calibration and deterministic 500-replicate week-block bootstrap controls. The PL file (SHA-256 `4c26563dbaa1c8a802913c16c18e523218ef3c0045766c024d216d627da36748`) has 1,398 outcome/model rows, zero price fields, 59 `recorded_source_week` rows, and zero quote-eligible rows. Its anchor Brier is `0.225981`; the Offset challenger is `0.225581` (difference `-0.000400`, interval `[-0.002860,+0.002019]`), while Legacy is `+0.000403` and Gradient is `+0.001599`; all intervals cross zero. These are outcome calibration comparisons, not priced puck-line performance.
+
+The OU file (SHA-256 `d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3`) also has 1,398 rows, with 59 `price_available=true` rows; every one is marked historical quote timing unverified and zero rows meet the complete quote-provenance contract. Against the champion total probability, AdaptiveShadow has Brier difference `-0.000162` (interval `[-0.001741,+0.001842]`) and PoissonShadow `-0.000345` (interval `[-0.002385,+0.001917]`). The 2024 price-validation slice remains unavailable, so all PL/OU candidates remain research `Pass`; no EV, Kelly, P&L, production tier, or authority changed.
+
 ## Later registry exports: explicit boundary, not frozen v0.1 (December 4, 2026)
 
 The package scan found two later, explicit registry CSVs. They are useful governance evidence but are not the missing historical v0.1 segment registry and cannot satisfy the unchanged replay gate.
