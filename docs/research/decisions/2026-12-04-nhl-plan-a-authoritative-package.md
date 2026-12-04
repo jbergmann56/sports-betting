@@ -163,3 +163,10 @@ Date-targeted connected-Drive searches for the missing-game dates
 `2022-12-17`, `2024-01-18`, and `2024-03-29` (using NHL/Bovada and date-form
 title variants) also returned zero files. The absence of a dated HTML snapshot
 does not change the ledger result or authorize a historical quote substitution.
+
+Public-source discovery identified [The Odds API historical archive](https://the-odds-api.com/historical-odds-data/)
+and [PuckAPI historical NHL odds documentation](https://puckapi.com/docs/get-odds)
+as acquisition leads for a future reproducible
+backfill. No project credential, raw bookmaker response, retrieval timestamp,
+bookmaker event ID, or market-side quote ID was recovered from either lead, so
+zero rows were ingested and the provenance-complete quote gate remains blocked.
