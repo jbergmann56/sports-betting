@@ -78,6 +78,11 @@ This export is the standing weekly cash authority until a newer export extends
 or supersedes its coverage. Weekly NFL sheets should reuse it rather than
 requiring a duplicate upload.
 
+The new read-only `cash_reference.py` adapter preserves settled ticket facts,
+wallet-fund components and source provenance for a separate cash reference
+sheet. It emits `SOURCE_SETTLEMENT_FACTS_ONLY` and `NOT_INFERRED` statuses rather
+than calculating model P&L. Focused adapter/export tests passed 4/4.
+
 The NFL, NHL, NCAABB and NBA betsheet chats were searched for pregame quote
 evidence. They contain manually pasted Bovada lines, but no attached receipt
 with authenticated retrieval time, bookmaker event ID and market-side quote ID.

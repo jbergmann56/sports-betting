@@ -154,6 +154,7 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - Settlement evidence recovered from the Gambling P&L chat: attachment `bovada_transactions_2026-11-24_to_2026-12-01.json`, 485 transaction records, SHA-256 `f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab`. The export contains 19 settled NFL wagers plus corresponding placement records. It supports separate actual-cash accounting, but does not contain verified model prediction IDs, so wager-to-model attribution remains unassigned.
 - Receipt handling decision: when neither chat history nor settlement evidence contains a pregame quote receipt, exclude the affected quote/wager from eligible scoring and attribution as `MISSING_PREGAME_RECEIPT`; retain it audit-only rather than waiting indefinitely or inventing provenance.
 - Weekly cash workflow: reuse the recovered Nov. 24–Dec. 1 reconciled settlement export as the standing cash authority for weekly NFL sheets until a newer export supersedes it. No duplicate P&L upload is required; model links remain explicit-only.
+- [x] Add a read-only weekly settlement adapter and regression coverage. It emits transaction-level settlement facts and wallet components with source hash, `SOURCE_SETTLEMENT_FACTS_ONLY`, and `NOT_INFERRED` model-attribution statuses; focused tests passed 4/4 with the recovered workbook exporter.
 
 
 - [x] Register external recovery candidate and transfer to shared migration folder; see `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`.

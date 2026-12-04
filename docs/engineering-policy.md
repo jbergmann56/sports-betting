@@ -39,6 +39,9 @@ conversation history before declaring evidence missing:
   with the reason `MISSING_PREGAME_RECEIPT`, and keep its numerical fields
   blank. A settlement export may satisfy the cash-accounting source boundary,
   but it does not create a model link by itself.
+- Weekly settlement adapters may preserve ticket-level settlement facts and
+  wallet-fund components for a separate cash sheet. They must not calculate
+  model cash P&L or join tickets to predictions without explicit verified links.
 
 ## Code separation
 
