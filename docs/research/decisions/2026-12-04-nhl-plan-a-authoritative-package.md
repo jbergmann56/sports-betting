@@ -328,3 +328,8 @@ The Dec. 3 export has 222 rows and the Dec. 4 provisional export has 72 rows;
 both have zero authorized-stake rows and zero populated Adjusted Kelly values.
 Their quote statuses remain explicitly unverified/user-pasted, so the research
 workstream has not changed daily-betsheet behavior.
+
+The read-only SQLite audit paths now use normalized Windows file URIs. The
+full NHL-focused offline suite passes 88/88 tests locally; `python -m gambling
+audit` remains integrity-OK with zero foreign-key errors, and the frozen Nov.
+11 replay remains unchanged.

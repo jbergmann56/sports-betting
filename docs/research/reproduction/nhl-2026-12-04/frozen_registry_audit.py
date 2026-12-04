@@ -14,7 +14,7 @@ def sha256(path: Path) -> str:
 
 
 def audit(database: Path) -> dict[str, object]:
-    connection = sqlite3.connect(f"file:{database.resolve()}?mode=ro", uri=True)
+    connection = sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     groups = [
         dict(row)
