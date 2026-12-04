@@ -47,7 +47,10 @@
         "inventory_script": "research/nfl/audit_archived_provenance.py",
         "report_path": "docs/research/nfl/2026-12-04-prospective-evidence-review.md",
         "receipt_path": "docs/research/nfl/2026-12-04-archived-provenance-inventory.json",
-        "synthetic_tests_passed": 3
+        "synthetic_tests_passed": 3,
+        "acquisition_state": "BLOCKED_CURRENT_PRIVATE_SNAPSHOT_AND_ORIGINAL_RECEIPTS_NOT_LOCATED",
+        "acquisition_report": "docs/research/nfl/2026-12-04-shared-store-acquisition-review.md",
+        "acquisition_receipt": "docs/research/nfl/2026-12-04-shared-store-acquisition.json"
       }
     },
     {
@@ -273,7 +276,10 @@
         "inventory_script": "research/nfl/audit_archived_provenance.py",
         "report_path": "docs/research/nfl/2026-12-04-prospective-evidence-review.md",
         "receipt_path": "docs/research/nfl/2026-12-04-archived-provenance-inventory.json",
-        "synthetic_tests_passed": 3
+        "synthetic_tests_passed": 3,
+        "acquisition_state": "BLOCKED_CURRENT_PRIVATE_SNAPSHOT_AND_ORIGINAL_RECEIPTS_NOT_LOCATED",
+        "acquisition_report": "docs/research/nfl/2026-12-04-shared-store-acquisition-review.md",
+        "acquisition_receipt": "docs/research/nfl/2026-12-04-shared-store-acquisition.json"
       }
     },
     {
@@ -452,5 +458,23 @@
     "integer_total_push_export_imported": false,
     "integer_total_push_calibration_computed": false
   },
-  "next_action": "Locate the current immutable gambling/modeldata export and original quote/feature receipts; reconcile the 19 archived role-label quote candidates without inventing missing probability mass or chronology. B01/B13 remain Pending."
+  "next_action": "Obtain an accessible location for the existing private consistent working modeldata snapshot plus SHA256 and original capture/feature evidence. Then reconcile the 19 archived candidate identities with the existing admission gate. B01/B13 stay Pending; do not repeat unchanged metadata checks or tune the same historical outcomes.",
+  "reporting": {
+    "detail_level": "COMPREHENSIVE",
+    "scope": "ALL_MODEL_ANALYSIS_AND_IMPROVEMENTS",
+    "full_plan_after_every_run": true,
+    "includes_manual_overnight_blocked_and_no_change_runs": true,
+    "contract_path": "docs/handoff/MODEL_ANALYSIS_REPORTING.md"
+  },
+  "latest_run": {
+    "run_id": "NFL_SHARED_STORE_ACQUISITION_20261204",
+    "evidence_kind": "METADATA_AND_REPOSITORY_REVIEW",
+    "report_path": "docs/research/nfl/2026-12-04-shared-store-acquisition-review.md",
+    "receipt_path": "docs/research/nfl/2026-12-04-shared-store-acquisition.json",
+    "current_store_snapshots_obtained": 0,
+    "new_prospective_pairs_admitted": 0,
+    "new_performance_estimates": 0,
+    "live_store_queried": false,
+    "global_absence_claim": false
+  }
 }

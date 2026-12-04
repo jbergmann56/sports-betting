@@ -283,3 +283,20 @@ admission/replay evidence from original prospective forecasts. Three new tests
 pass. B01/B13 remain Pending: zero pairs admitted from inspected archives,
 not a global zero-cohort claim. Next locate the current immutable shared-store
 export and its original quote/feature receipts, then use the existing gate.
+
+
+## Standing reporting setting and current-store acquisition — December 4, 2026
+
+Comprehensive analysis and the full current plan are required after every run,
+including manual, overnight, blocked and no-change work. See the shared
+[reporting setting](../../handoff/MODEL_ANALYSIS_REPORTING.md).
+
+The [current-store acquisition report](2026-12-04-shared-store-acquisition-review.md)
+and [metadata receipt](2026-12-04-shared-store-acquisition.json) record complete
+immediate listings of five connected folders. No current modeldata snapshot or
+original receipt bundle was obtained. Historical proof-copy migrations/imports
+in PR #9/#20 do not establish the working PC database's state. B01/B13 remain
+Pending, with acquisition blocked until the existing private working-store
+snapshot and linked original capture/feature evidence can be accessed. No new
+performance estimate or model change resulted. Resume from this checkpoint;
+avoid repeating the same search or tuning the same historical outcomes.

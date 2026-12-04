@@ -284,3 +284,18 @@ P&L change is authorized by the descriptive audit.
 
 Archive-scoped findings do not establish absence of prospective records in
 unqueried sources. No predictive performance or model promotion is claimed.
+
+
+## NFL Plan B current-store acquisition checkpoint (2026-12-04)
+
+- [x] Follow pagination for five immediate connected-folder inventories and
+  record source-specific metadata and limitations.
+- [x] Distinguish PR #9/#20 reconstructed validation proofs from the unqueried
+  working PC store; document the exact input/access blocker.
+- [x] Record comprehensive analysis/full-plan reporting as the standing setting
+  for manual and overnight model research in docs/handoff/MODEL_ANALYSIS_REPORTING.md.
+- [ ] Obtain the existing private working modeldata snapshot, checksum and
+  original quote/feature receipts, then apply existing B01/B13 admission gates.
+
+See docs/research/nfl/2026-12-04-shared-store-acquisition-review.md. No live DB
+query/import, new performance estimate, release or operational change occurred.
