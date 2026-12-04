@@ -48,3 +48,27 @@ audit logic are committed.
 3. Recover executable V14 source/parameters and matched Grand Salami lines, prices, settlement convention and dependence inputs.
 4. Accumulate a genuinely prospective, final-result external-baseline cohort and a multi-season chronological challenger holdout.
 5. Only after those gates, reassess research tiers and certify any sizing method; no automatic promotion is implied by positive EV or small-sample results.
+
+## Overnight continuation checkpoint
+
+The continuation performed a fresh exact-name recovery pass. No file named
+`NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx` or
+`PROSPECTIVE_CHALLENGER_REGISTRY` exists in the repository or local research
+workspace. Four local text/overlay files mention the historical workbook only
+as a data-dictionary reference; none contains the registry payload or its
+quote-linked rows. Connected Drive exact-name searches returned no matching
+file. The blocker therefore remains an evidence-recovery gap, not a parser
+failure or permission to substitute a later registry.
+
+The read-only operational checks also remained stable: `python -m gambling
+audit` returned integrity `ok`, zero foreign-key errors, 28 capture batches,
+39 quote cohorts, 1,156 events, 6,936 market quotes, 10,173 model scores and
+148 settlements. The frozen Nov. 11 replay exited 0; NHL retained no
+production-authorized rows and only the previously recorded research-positive
+rows. `data/history.sqlite` remained SHA-256
+`55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577`.
+
+No new quote cohort, registry payload or model release was found. The active
+heartbeat remains the next recovery mechanism; until new evidence arrives,
+the historical registry and provenance-complete ML/PL/OU quote gates stay
+`BLOCKED` and the production boundary stays unchanged.
