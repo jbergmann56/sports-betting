@@ -55,3 +55,24 @@ jobs:
           path: NFL_CP63_PINNED_SOURCE.zip
           if-no-files-found: error
           retention-days: 7
+      - name: Export shared package dependencies
+        shell: python
+        run: |
+          import hashlib, json, subprocess, zipfile
+          pins = {"gambling/__init__.py":"037c57870f18e2f647a87dc7b82cdc006a7ea1db","gambling/betsheets/__init__.py":"b87a0af4157d78d5ef0e5a6cb8112363d2510a32","gambling/models/__init__.py":"78cd465e52912d3fbdf207dbbaf7f8f94cd2616b","gambling/models/nfl/__init__.py":"f913769511915a23800e0b5f774215044f79042b","gambling/models/nfl/rev2_legacy.py":"8f8c0b04f951c493b6eb0616c80569109c4ff325","gambling/scoring/__init__.py":"74cd9fa157ee9955826467d608485c6be8d459ae","gambling/scoring/sheet.py":"325614ede02999414ba4eba5e6569b28e1abb466","gambling/config.py":"2d3b1ec187071c26dc284a3c6d4546703e635117","gambling/core/__init__.py":"6c140e73522477698eefef322ebbea9e98cb3b2d","gambling/core/quotes.py":"9c488853c1cbfd59c867d5363a93b8e907343ccf","gambling/models/base.py":"6e760d1412a3e6e562ceb3a73f04e4eb558387ab","gambling/scoring/pricing.py":"588cbe8f56044e0aad593e9c986b5cd2ca882531"}
+          rev = 'ca5ebc626bd97c179f44162bbdec9789a20cf41b'
+          with zipfile.ZipFile('NFL_CP64_SHARED_DEPENDENCIES.zip', 'x', zipfile.ZIP_DEFLATED) as z:
+              for p, expected in pins.items():
+                  data = subprocess.check_output(['git', 'show', f'{rev}:{p}'])
+                  actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+                  if actual != expected:
+                      raise ValueError('Dependency mismatch: ' + p)
+                  z.writestr('source/' + p, data)
+              z.writestr('dependency_manifest.json', json.dumps({'source_commit': rev, 'blob_sha1': pins}, indent=2))
+          print(f'Verified {len(pins)} shared dependencies')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NFL_CP64_SHARED_DEPENDENCIES
+          path: NFL_CP64_SHARED_DEPENDENCIES.zip
+          if-no-files-found: error
+          retention-days: 7
