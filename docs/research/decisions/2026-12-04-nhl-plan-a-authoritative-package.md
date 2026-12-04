@@ -101,3 +101,13 @@ HTML title matches. The inventory therefore narrows the missing-data statement
 without changing the provenance gate: every recovered HTML file still needs
 its own content hash, source URL, retrieval time, event ID and market-side
 quote ID before any ML/PL/OU row can become quote-eligible.
+
+Two duplicate pairs were fetched and compared directly: the 2023-03-11 pair
+(Drive IDs `1Ngzj9pik24hOz6NBsiJP9JbQqctDT9j2` and
+`1_zUHgqsMWkH3nO710gBqhImPkxBFf1ne`) and the 2023-04-08 pair (IDs
+`1QhZMKBDlCha1J0kGZNJiqHmCjH1aenQf` and
+`1J7bqTTuWW7ZGIhY1m3b28jcemXKeL6wV`) have identical rendered content and
+identical source-modification times. Their different Drive-created times are
+storage-copy metadata, not quote retrieval times. The committed comparison
+helper therefore collapses identical copies to one snapshot and never treats
+different content as independent without separate retrieval provenance.

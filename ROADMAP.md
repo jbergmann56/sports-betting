@@ -165,4 +165,5 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [x] Verify the historical HTML snapshot audit: 111 repository tests passed and GitHub Actions run 331 succeeded; no production authority or daily-betsheet behavior changed.
 - [x] Inventory historical Bovada HTML titles in Drive: 91 results/46 unique 2022-23 snapshot dates (2022-10-10 through 2023-04-08), with no focused 2023-24 or 2024-25 Bovada HTML matches; partial evidence remains provenance-blocked.
 - [x] Verify the historical snapshot inventory update: 111 repository tests passed and GitHub Actions run 333 succeeded.
+- [x] Compare duplicate historical HTML copies: 2023-03-11 and 2023-04-08 pairs are byte-identical with differing Drive-created metadata, so identical copies collapse to one snapshot and cannot inflate sample size.
 - [x] Audit current Grand Salami presentation boundary: 12-game user-pasted, timestamp-unknown GS spec; six research-only reconstructed rows; zero authorized stake/Adjusted Kelly; original CDF remains not certified and V13/V14 quote gate stays open.

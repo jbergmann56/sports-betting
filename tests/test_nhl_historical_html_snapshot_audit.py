@@ -53,6 +53,33 @@ class TestNHLHistoricalHtmlSnapshotAudit(unittest.TestCase):
             self.assertTrue(result["retrieval_timestamp_present"])
             self.assertEqual(result["provenance_status"], "PROVENANCE_COMPLETE_CANDIDATE")
 
+    def test_identical_copies_collapse_to_one_snapshot(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            left = root / "copy-a.html"
+            right = root / "copy-b.html"
+            left.write_bytes(b"same rendered snapshot")
+            right.write_bytes(b"same rendered snapshot")
+            result = audit.compare_snapshots(left, right)
+            self.assertTrue(result["content_identical"])
+            self.assertFalse(result["independent_sample_eligible"])
+            self.assertEqual(
+                result["sample_counting_rule"],
+                "COLLAPSE_IDENTICAL_CONTENT_TO_ONE_SNAPSHOT",
+            )
+
+    def test_different_copies_still_need_provenance(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            left = root / "copy-a.html"
+            right = root / "copy-b.html"
+            left.write_bytes(b"snapshot one")
+            right.write_bytes(b"snapshot two")
+            result = audit.compare_snapshots(left, right)
+            self.assertFalse(result["content_identical"])
+            self.assertFalse(result["independent_sample_eligible"])
+            self.assertIn("SEPARATE_RETRIEVAL", result["sample_counting_rule"])
+
 
 if __name__ == "__main__":
     unittest.main()

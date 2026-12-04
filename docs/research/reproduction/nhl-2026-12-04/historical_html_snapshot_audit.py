@@ -68,6 +68,28 @@ def audit(path: Path) -> dict[str, object]:
     }
 
 
+def compare_snapshots(left: Path, right: Path) -> dict[str, object]:
+    """Compare two saved files without treating either copy as quote time."""
+    left_bytes = left.read_bytes()
+    right_bytes = right.read_bytes()
+    identical = left_bytes == right_bytes
+    return {
+        "left": str(left.resolve()),
+        "right": str(right.resolve()),
+        "left_sha256": _sha256(left_bytes),
+        "right_sha256": _sha256(right_bytes),
+        "left_bytes": len(left_bytes),
+        "right_bytes": len(right_bytes),
+        "content_identical": identical,
+        "independent_sample_eligible": False,
+        "sample_counting_rule": (
+            "COLLAPSE_IDENTICAL_CONTENT_TO_ONE_SNAPSHOT"
+            if identical else
+            "DO_NOT_INFER_INDEPENDENCE; REQUIRE_SEPARATE_RETRIEVAL_PROVENANCE"
+        ),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("html", type=Path)
