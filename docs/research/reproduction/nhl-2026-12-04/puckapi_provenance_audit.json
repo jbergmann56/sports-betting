@@ -1,0 +1,37 @@
+{
+  "audit": "NHL-PUCKAPI-PROVENANCE-2026-12-04",
+  "audit_run_at_utc": "2026-12-04T08:51:41.9625480Z",
+  "source_urls": [
+    "https://puckapi.com/docs/get-odds",
+    "https://puckapi.com/docs/timing-and-rights"
+  ],
+  "source_scope": "Official public PuckAPI documentation only; no API request or project ingestion",
+  "endpoint": "get_odds",
+  "documented_fields": [
+    "game_id",
+    "bookmaker",
+    "snapshotType",
+    "mlHome",
+    "mlAway",
+    "spreadHome",
+    "spreadAway",
+    "total",
+    "capturedAt"
+  ],
+  "documented_timing_boundary": {
+    "opening": "Game-day morning line; not necessarily the sportsbook's first posting",
+    "closing": "Last capture before start, but the documentation says the closing line is recorded once the game starts and is not available before puck drop",
+    "strict_pregame_requirement": "Would require a capturedAt value demonstrably before scheduled start and a separately retained raw response"
+  },
+  "documented_provenance_gaps": [
+    "The provider does not publish a source list per dataset",
+    "The provider keeps current records only and does not retain per-record revision history or revision IDs",
+    "No bookmaker event ID or market-side quote ID is documented in the get_odds response",
+    "Bookmaker, game and market availability varies"
+  ],
+  "rows_ingested": 0,
+  "quote_eligible_rows": 0,
+  "status": "RESEARCH_ONLY_PROVIDER_LEAD_BLOCKED",
+  "production_authority_changed": false,
+  "substitution_authorized": false
+}
