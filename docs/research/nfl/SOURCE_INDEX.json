@@ -106,19 +106,19 @@
       "status_basis": "User-supplied Plan B, 2026-11-29",
       "operational_authorization": false,
       "research_progress": {
-        "state": "FIXED_PUSH_V1_THREE_BRANCH_COMPARISON_COMPLETE_NO_SUPERIORITY",
+        "state": "V1_LOSS_ATTRIBUTION_COMPLETE_RESEARCH_ONLY",
         "target_vectors_available": true,
         "independent_targets_reconstructed": 196,
         "broad_grid_infeasible_pairs": 345,
         "constrained_repair_computed": true,
         "probabilities_changed": false,
-        "report_path": "docs/research/nfl/2026-12-04-projected-branches-review.md",
-        "receipt_path": "docs/research/nfl/2026-12-04-projected-branches-results.json",
+        "report_path": "docs/research/nfl/2026-12-04-loss-decomposition-review.md",
+        "receipt_path": "docs/research/nfl/2026-12-04-loss-decomposition-results.json",
         "research_code_path": "research/nfl/recheck_anchor_feasibility.py",
         "candidate_id": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204",
         "candidate_games": 974,
         "candidate_contract_comparisons": 2922,
-        "synthetic_tests_passed": 10,
+        "synthetic_tests_passed": 15,
         "original_probabilities_changed": false,
         "candidate_probabilities_generated": true,
         "superiority_over_market_control_established": false,
@@ -129,7 +129,10 @@
         ],
         "unique_games": 974,
         "successful_branch_game_projections": 2922,
-        "projected_branch_game_market_cases": 8766
+        "projected_branch_game_market_cases": 8766,
+        "loss_decomposition_completed": true,
+        "prior_metrics_reproduced": true,
+        "independent_spread_gain_push_gate_share": 0.9986334568542706
       }
     },
     {
@@ -384,5 +387,5 @@
     "integer_total_push_export_imported": false,
     "integer_total_push_calibration_computed": false
   },
-  "next_action": "Decompose V1 three-way log-loss changes into push/no-push and conditional decisive terms; preserve fixed experiment definition and original releases. Prospective validation remains separate."
+  "next_action": "Audit original and repaired push/tie calibration on eligible integer spread/total and moneyline populations (B03-B05), keeping half-point markets separate. No probability tuning, promotion or sizing change."
 }

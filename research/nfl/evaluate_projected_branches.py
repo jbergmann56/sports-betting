@@ -48,7 +48,7 @@ def compare(candidate, control, name, reps=2000):
             'negative_favors_candidate': True, 'multiplicity_adjusted': False}
 
 
-def evaluate(root):
+def evaluate(root, probability_observer=None):
     root = Path(root)
     for name, digest in EXPECTED.items():
         if hashlib.sha256((root/name).read_bytes()).hexdigest() != digest:
@@ -101,6 +101,8 @@ def evaluate(root):
                                  'brier3':float(np.square(probs-target).sum()),
                                  'brier_decisive':float((probs[0]/(probs[0]+probs[2])-(y>0))**2) if y else None,
                                  'logloss':float(-np.log(max(probs[outcome],1e-9)))})
+                    if probability_observer is not None:
+                        probability_observer(dict(rows[-1]), probs.copy())
         print('evaluated',family,year,len(test),flush=True)
     d=pd.DataFrame(rows)
     assert all(v==974 for v in solver_counts.values()) and len(d)==17532

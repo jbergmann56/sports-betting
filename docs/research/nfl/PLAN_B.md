@@ -237,3 +237,18 @@ three-way loss into push/no-push and conditional decisive terms to explain
 mixed effects before considering another projection method. B06 remains
 Pending overall; V1 implementation and three-branch retrospective comparison
 are complete.
+
+
+## V1 loss decomposition complete — December 4, 2026
+
+The diagnostic reproduced all prior metrics within 1e-14 and decomposed 17,532
+original/repaired probability rows across the same 974 games. Push/no-push
+prediction explains 99.86% of the independent spread log-loss improvement.
+Market-adjusted spread conditional improvement is offset by worse push loss;
+total improvement is almost entirely push-related. Remaining projected
+market-adjusted/control gaps are mostly conditional decisive loss, and all
+three full-gap intervals include zero. [Full review](2026-12-04-loss-decomposition-review.md)
+and [receipt](2026-12-04-loss-decomposition-results.json) record formulas, floor
+handling, component uncertainty and outcome-strata diagnostics. Fifteen tests
+pass locally. V1 remains research only. Next: advance B03/B04/B05 with an
+eligible-population push/tie calibration audit before changing any model.

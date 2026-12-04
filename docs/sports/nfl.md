@@ -103,3 +103,15 @@ three paired difference intervals include zero. Ten targeted projection/pairing
 tests pass locally. See [the full review](../research/nfl/2026-12-04-projected-branches-review.md).
 No original forecast, registry, tier, Kelly allocation, operational scoring or
 actual cash P&L changed; promotion remains unsupported.
+
+
+## NFL V1 loss attribution — December 4, 2026
+
+The unchanged projection was rerun with a diagnostic callback. All prior
+probability metrics reproduce within 1e-14 across 974 games. Push/no-push
+prediction explains 99.86% of the independent spread log-loss improvement.
+Conditional win/loss gains are small; stronger-model effects are mixed. Fifteen
+targeted tests pass locally. See [the diagnostic](../research/nfl/2026-12-04-loss-decomposition-review.md).
+No original forecast, release, tier, allocation, operational scorer or actual
+cash P&L changed. Next audit eligible integer-line push and moneyline tie
+calibration before proposing any probability adjustment.

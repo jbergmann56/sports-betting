@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from research.nfl.target_projection import project_targets
 from research.nfl.evaluate_projected_branches import paired_rows, compare
+from research.nfl.loss_decomposition import loss_components
 
 
 class ProjectionTests(unittest.TestCase):
@@ -68,6 +69,36 @@ class ComparisonTests(unittest.TestCase):
     def test_outcome_and_chronology_mismatch_rejected(self):
         for bad in [self.rows().assign(result=0),self.rows().assign(week=10),self.rows().assign(season=2021)]:
             with self.assertRaises(ValueError):paired_rows(self.rows(),bad)
+
+
+class LossDecompositionTests(unittest.TestCase):
+    def test_win_and_loss_chain_rule(self):
+        for result,observed in [(1,.55),(-1,.4)]:
+            r=loss_components([.55,.05,.4],result)
+            self.assertAlmostEqual(r['full_loss'],-np.log(observed))
+            self.assertAlmostEqual(r['push_gate_loss'],-np.log(.95))
+            self.assertAlmostEqual(r['floor_correction'],0)
+
+    def test_push_is_only_gate_loss(self):
+        r=loss_components([.55,.05,.4],0)
+        self.assertAlmostEqual(r['push_gate_loss'],-np.log(.05))
+        self.assertEqual(r['decisive_loss_contribution'],0)
+
+    def test_joint_floor_requires_explicit_correction(self):
+        r=loss_components([0,.1,.9],1)
+        self.assertTrue(r['joint_floor_applied'])
+        self.assertAlmostEqual(r['floor_correction'],np.log(.9))
+        self.assertAlmostEqual(r['full_loss'],sum(r[k] for k in ['push_gate_loss','decisive_loss_contribution','floor_correction']))
+
+    def test_undefined_decisive_event_is_finite_and_reconciled(self):
+        r=loss_components([0,1,0],1)
+        self.assertTrue(np.isfinite(list(r.values())).all())
+        self.assertAlmostEqual(r['full_loss'],r['push_gate_loss']+r['decisive_loss_contribution']+r['floor_correction'])
+
+    def test_zero_push_mass_and_invalid_vectors(self):
+        self.assertEqual(loss_components([.5,0,.5],1)['push_gate_loss'],0)
+        for bad in [[.5,.2,.5],[float('nan'),0,1],[-.1,.1,1]]:
+            with self.assertRaises(ValueError):loss_components(bad,1)
 
 
 if __name__=='__main__': unittest.main()

@@ -243,8 +243,20 @@ are unchanged. See docs/research/nfl/2026-12-04-target-projection-review.md.
 - [x] Evaluate V1 on all three branches and verify exact comparator contracts.
 - [x] Record 974 games, 2,922 successful branch/game solves and season results.
 - [x] Add comparison tests; ten targeted tests pass locally.
-- [ ] Decompose proper-loss changes into push/no-push and decisive terms.
+- [x] Decompose proper-loss changes into push/no-push and decisive terms.
 - [ ] Establish predictive improvement and prospective validity before promotion.
 
 Projected market-adjusted predictions do not establish an advantage over
 projected market-only. Operational models and account results are unchanged.
+
+
+## NFL V1 loss decomposition (2026-12-04)
+
+- [x] Decompose all three branches' losses with explicit probability-floor accounting.
+- [x] Reproduce prior metrics and verify component identities on every row.
+- [x] Run fifteen targeted tests and compute paired component uncertainty.
+- [ ] Audit integer-spread, integer-total and moneyline push/tie calibration on eligible rows.
+
+The independent spread gain is predominantly refund prediction. Numerical
+coherence alone does not establish incremental directional prediction or
+profitability. No operational model or account data changes.
