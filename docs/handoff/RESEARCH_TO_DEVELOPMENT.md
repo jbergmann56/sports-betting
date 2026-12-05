@@ -53,3 +53,12 @@ ChatGPT reviews exact code, frozen outputs and report; repeats or independently 
 - Dataset version, release and quote cohorts must not drift between research and implementation without an explicit audit trail.
 - Keep personal account and financial data out of Git; pass only privacy-safe, aggregated synthetic or redacted fixtures for engineering.
 - Claude should not conduct unapproved research-based auto-refits; it may surface engineering or test anomalies for ChatGPT to assess.
+
+
+## Standing comprehensive reporting requirement
+
+Apply [MODEL_ANALYSIS_REPORTING.md](MODEL_ANALYSIS_REPORTING.md) to every model
+analysis/improvement run, manual or overnight. The handback includes detailed
+step evidence, carried-forward versus new results, and the complete current
+plan/status, including blocked and no-change runs. This reporting setting does
+not change the release or operational-authorization gates above.

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "NFL_SHARED_STORE_ACQUISITION_20261204",
+  "observed_date_ct": "2026-12-04",
+  "evidence_kind": "METADATA_AND_REPOSITORY_REVIEW",
+  "starting_research_commit": "30056115917a065e918f70c1cca1109e60752985",
+  "repository_pins": {
+    "shared_modeldata": "e72911d6d102b9062394819bd0ac107a74eb1c67",
+    "nfl_recovery": "d84d4cded52a61076e2a96ca0b955a80afbdef04"
+  },
+  "folders": [
+    {
+      "label": "migration_files",
+      "folder_id": "16WIW6BJi02fxc1i3eSxyr8P-VfgjvpAQ",
+      "pages": 2,
+      "immediate_children": 121,
+      "immediate_listing_complete": true
+    },
+    {
+      "label": "Gambling_primary",
+      "folder_id": "1g1etUusWJHq4AtQcCfNVn3Fxzh2Dg1Ag",
+      "pages": 2,
+      "immediate_children": 109,
+      "immediate_listing_complete": true
+    },
+    {
+      "label": "Gambling_secondary",
+      "folder_id": "1pXVeI_fiTVn4K8qe7wzbcjWh_6Z-nCRD",
+      "pages": 1,
+      "immediate_children": 45,
+      "immediate_listing_complete": true
+    },
+    {
+      "label": "gambling_data",
+      "folder_id": "1EZ_iYglygcnTVkzHNuwhciJ3RdvQHErR",
+      "pages": 1,
+      "immediate_children": 9,
+      "immediate_listing_complete": true
+    },
+    {
+      "label": "Data",
+      "folder_id": "1IXvccPV5W-sAI9OWPyYOBQMfLFy31aNs",
+      "pages": 1,
+      "immediate_children": 21,
+      "immediate_listing_complete": true
+    }
+  ],
+  "selected_file_metadata": [
+    {
+      "id": "1lzWRSrdFH-6hMSzYQeIoixOClzOPsOOp",
+      "title": "NFL_SCORING_ARCHIVE_CHECKPOINT56.zip",
+      "mime_type": "application/zip",
+      "size": "470701",
+      "url": "https://drive.google.com/file/d/1lzWRSrdFH-6hMSzYQeIoixOClzOPsOOp/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1lzWRSrdFH-6hMSzYQeIoixOClzOPsOOp/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-11-29T22:27:01.089Z",
+      "parent_ids": [
+        "16WIW6BJi02fxc1i3eSxyr8P-VfgjvpAQ"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified"
+    },
+    {
+      "id": "1PWKwCyjeRJX314JUxuhbq-5gl-3EdvnR",
+      "name": "gambling_pnl_2026-11-10.sqlite",
+      "bytes": 5890048,
+      "modified_utc": "2026-11-12T21:50:47.605Z",
+      "contents_read": false,
+      "admitted_as_current_modeldata": false
+    }
+  ],
+  "current_store_snapshots_obtained": 0,
+  "new_prospective_pairs_admitted": 0,
+  "new_model_performance_estimates": 0,
+  "live_pc_store_queried": false,
+  "modeldata_migration_applied": false,
+  "accounts_or_wagers_queried": false,
+  "source_file_contents_downloaded": false,
+  "global_absence_claim": false,
+  "recursive_folder_inventory": false,
+  "limitations": [
+    "Counts refer to immediate children and metadata, not recursively inspected package contents.",
+    "Current PC/OneDrive authority was not accessed.",
+    "Repository proof-copy statements are historical source reports and were not rerun.",
+    "No new model performance or source authentication resulted."
+  ]
+}
