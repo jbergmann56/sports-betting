@@ -265,3 +265,34 @@ The implementation uses the protocol's 730-day historical half-life, confidence 
 ### Decision and next step
 
 Mark code/source-invariant verification only. Do not mark the candidate validated or change an authority, tier, Kelly, stake or wager. Next obtain a qualifying pre-outcome paired direct-price slate, pin the candidate and controls to the slate manifest, then evaluate after official settlement under the registered protocol. Actual operational SQLite readback and exact historical V15 issued ledger remain blocked.
+
+## Run status — 2026-12-05 October 27 frozen V15 snapshot recovery
+
+**Priority 1 V15 evidence: ONE ORIGINAL PRE-GAME SNAPSHOT RECOVERED; continuous exact historical ledger still BLOCKED.** This package is an individual-game model-only snapshot, not a complete Grand Salami slate or direct-price cohort.
+
+### Objective and hypothesis
+
+Test whether the separate October 27 prospective freeze referenced by the settlement engine contains original, pregame V15 forecasts and whether it closes the broader historical V15 per-game ledger gate. The first hypothesis is supported for one date; the broader gate remains false.
+
+### Sources, population, inclusion/exclusion and cutoff
+
+- Private `NHL_PROSPECTIVE_FREEZE_2026_10_27_DAY0_V15_JOINT.zip` SHA-256 `1556d79fe14d9b2ab685f20d7265c3cd1ddddea736baaac35dafdc6939b8acda`.
+- `freeze/FREEZE_MANIFEST.json` SHA-256 `d73129a56ba6670dd0437c9e171482b9cf6046bccc8957a8f92b6012b1f99805` records scoring at 2026-10-27 14:53:15 UTC, freezing at 16:18:20 UTC and earliest start at 23:00 UTC. The original V15 model SHA-256 is `88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff`; source quotes SHA-256 `c0a0d7c08d5b03fac1da41091fe0c4e3cd4cb664e8bb042380d4d0be5317d9c6`. The manifest explicitly calls original book and quote time **UNVERIFIED**.
+- `freeze/FROZEN_140_MODEL_ONLY_CONTRACTS.json` SHA-256 `21a5f6e2b8068d6efbb7d845a3ac509ab3a45d7bd7ed532c6152c8f74b20be64` has 140 sides for 10 distinct official game IDs: 60 Day-0, 20 frozen V15 individual-total challenger, 60 V15 joint-score research. All rows have tier Pass and zero authorized stake. The 11th official game, BUF@SJS, was excluded because no contemporaneous quoted line was frozen. This is a deliberate partial quoted slate, not a full-league GS slate.
+- `sources/ORIGINAL_SCORING_MANIFEST.json` SHA-256 `d99eeb94d43000def2f1e97745a5aa429e440dc3cd34e12fa3c147763792c5d2` records 10 games, 20 V15 scored sides, history digest `2ef4a58ab58a039f861ca48e754a8523fef08c04dbddf9385d8eb24510dd4136`, and no verified original book or quote time. The separate October 27 settlement-engine archive SHA-256 `1fac3c2814b6cd5604546bf05666b6d69ee27a04aee24616f9dfbda5e7780035` identifies this exact freeze as its required input and states that there were zero final games at packaging.
+
+### Model, method, baseline and quantitative result
+
+The frozen V15 rows are `NHL V15 Conditional Count`, model SHA above, for individual-game totals. This run verified archive/member hashes, manifest chronology, unique game IDs, model/market counts, and all-row tier/stake status. No scorer was rerun, and the issue-time evidence is the package's saved manifest rather than an independently observed external timestamp. The eventual GS probability baseline remains market-sum Poisson on a complete, verified direct-price slate; no GS price is present here.
+
+| Evidence | Count or status |
+|---|---:|
+| Frozen quoted games / official slate games | 10 / 11 |
+| Original frozen V15 OU sides | 20 |
+| Other Day-0 / joint research sides | 60 / 60 |
+| Authorized stakes / eligible complete GS slates | 0 / 0 |
+| Verified original bookmaker capture times | 0 |
+
+### Uncertainty, calibration, decision and next step
+
+This is a source/chronology diagnostic, not a validated V15 Grand Salami proper-score or calibration test. Ten games on one partial date cannot establish historical distribution, between-date uncertainty, prospective GS performance, direct-price EV or ROI. The manifest's pregame timestamps support a **single saved V15 forecast checkpoint**, but its unverified quote time and missing 11th game bar paired GS cohort admission. Keep `exact_frozen_historical_v15_forecast_ledger_available=false` and `prospective_timestamped_paired_gs_quotes_collected=false`; do not infer actual-store synchronization. Next seek additional original pregame V15 snapshots with complete date/feature/quote evidence, and separately collect a fully paired future GS slate. No frozen V11 scoring, model, tier, Kelly, account data or wager changed.
