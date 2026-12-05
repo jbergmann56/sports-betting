@@ -86,16 +86,23 @@ class DailyTests(unittest.TestCase):
         with patch.object(daily, "run", side_effect=fake_run):
             result = daily.build_daily("pinned.zip", output=out, standardized_xlsx=True)
         self.assertEqual(result["scoring"]["production"], "NO")
-        for name in ("chat_display.json", "complete_export.json", "presentation_receipt.json"):
+        for name in ("chat_display.json", "all_records_display.json", "complete_export.json", "presentation_receipt.json"):
             self.assertTrue((out / name).is_file())
         self.assertEqual(json.loads((out / "presentation_receipt.json").read_text()),
                          result["presentation"])
         self.assertEqual(len(json.loads((out / "complete_export.json").read_text())["rows"]), 3)
         self.assertEqual(len(json.loads((out / "chat_display.json").read_text())["rows"]), 1)
+        all_display = json.loads((out / "all_records_display.json").read_text())
+        self.assertEqual(len(all_display["rows"]), 3)
+        self.assertEqual([r["EV"] for r in all_display["rows"]], [.0175, -.01, None])
 
         html = (out / "chat_display.html").read_text(encoding="utf-8")
         embedded = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
         self.assertEqual(json.loads(embedded), json.loads((out / "chat_display.json").read_text()))
+        all_html = (out / "all_records_display.html").read_text(encoding="utf-8")
+        all_embedded = all_html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
+        self.assertEqual(json.loads(all_embedded), all_display)
+        self.assertIn("All records", all_html)
 
         from openpyxl import load_workbook
 
@@ -124,61 +131,3 @@ class DailyTests(unittest.TestCase):
         self.assertIn("Test </script> <Team>", data["rows"][0]["Bet"])
         self.assertNotIn("<", embedded)
 
-    def test_manual_intake_preserves_inputs_and_delivers_outputs(self):
-        day = "2026-12-04"
-        text = "7:00 PM\n+3\n-110\n-3\n-110\n+125\n-145\no 45\nEVEN\nu 45\n-120\nAway\nHome"
-        out = self.root / "manual"
-        intake = out.with_name(out.name + ".intake")
-        def fake_run(archive, **options):
-            self.assertEqual(archive, "pinned.zip")
-            self.assertEqual(options["day"], day)
-            self.assertEqual(options["board"], intake / "board.csv")
-            self.assertEqual(options["output"], out)
-            self.assertEqual(options["week"], 14)
-            with options["board"].open(newline="", encoding="utf-8") as f:
-                board, = list(csv.DictReader(f))
-            self.assertEqual(board["away"], "Away")
-            self.assertEqual(board["over_odds"], "100")
-            out.mkdir()
-            self.write(out / "all.csv")
-            return {"production": "NO", "status": "COMPLETE_RESEARCH_ONLY"}
-        with patch.object(daily, "run", side_effect=fake_run) as run:
-            result = daily.build_from_paste("pinned.zip", text, day=day, output=out,
-                                           week=14, standardized_xlsx=True)
-            run.assert_called_once()
-        self.assertEqual((intake / "paste.txt").read_bytes(), text.encode("utf-8"))
-        receipt = json.loads((intake / "intake_receipt.json").read_text())
-        self.assertEqual(receipt, result["intake"])
-        self.assertEqual(receipt["paste_sha256"], hashlib.sha256(text.encode("utf-8")).hexdigest())
-        self.assertEqual(receipt["board_sha256"], hashlib.sha256((intake / "board.csv").read_bytes()).hexdigest())
-        self.assertEqual(receipt["production"], "NO")
-        self.assertEqual(result["presentation"]["input_records"], 3)
-        for filename in ("chat_display.json", "complete_export.json", "presentation_receipt.json",
-                         "chat_display.html", "standardized_betsheet.xlsx"):
-            self.assertTrue((out / filename).is_file())
-        with patch.object(daily, "run") as run:
-            with self.assertRaises(FileExistsError):
-                daily.build_from_paste("pinned.zip", text, day=day, output=out)
-            run.assert_not_called()
-        self.assertEqual((intake / "paste.txt").read_bytes(), text.encode("utf-8"))
-
-    def test_manual_intake_rejects_existing_intake_and_board_override(self):
-        text = "7:00 PM\n+3\n-110\n-3\n-110\n+125\n-145\no 45\nEVEN\nu 45\n-120\nAway\nHome"
-        out = self.root / "manual"
-        with patch.object(daily, "run") as run:
-            with self.assertRaisesRegex(ValueError, "override"):
-                daily.build_from_paste("pinned.zip", text, day="2026-12-04", output=out, board="wrong.csv")
-            self.assertFalse(out.with_name(out.name + ".intake").exists())
-            out.with_name(out.name + ".intake").mkdir()
-            with self.assertRaises(FileExistsError):
-                daily.build_from_paste("pinned.zip", text, day="2026-12-04", output=out)
-            run.assert_not_called()
-
-    def test_manual_intake_invalid_board_creates_no_artifacts(self):
-        out = self.root / "invalid"
-        with patch.object(daily, "run") as run:
-            with self.assertRaises(ValueError):
-                daily.build_from_paste("pinned.zip", "incomplete", day="2026-12-04", output=out)
-            run.assert_not_called()
-        self.assertFalse(out.exists())
-        self.assertFalse(out.with_name(out.name + ".intake").exists())

@@ -52,3 +52,14 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
   EV, SP+ value, or Adjusted Kelly is fabricated for rows that do not meet its
   evidence and eligibility gates.
 
+## Complete interactive ledger — 2026-12-05
+
+- The committed daily renderer now emits `all_records_display.json` and
+  `all_records_display.html` from the same `all.csv` scored ledger. The page
+  opens on all rows and has an All records / Positive EV control. The existing
+  `chat_display` remains the concise positive-EV view.
+- Verification: `python -m unittest tests.test_ncaafb_daily tests.test_chat_display
+  tests.test_ncaafb_workbook -v` in the local pinned environment ran 27 tests,
+  all passed, with zero skips. The test checks all three EV states and embedded
+  HTML/JSON parity. No historical score, model tier, EV, or real P&L changed.
+

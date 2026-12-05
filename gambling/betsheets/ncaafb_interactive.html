@@ -22,7 +22,7 @@ dd { margin: .25rem 0 0; overflow-wrap: anywhere; }
   <button type="reset">Reset</button>
 </form>
 <p id="count" aria-live="polite"></p>
-<section id="records" aria-label="Positive EV records"></section>
+<section id="records" aria-label="NCAAFB model records"></section>
 <script id="betsheet" type="application/json">__BETSHEET__</script>
 <script>
 const sheet = JSON.parse(document.querySelector('#betsheet').textContent);
@@ -39,6 +39,7 @@ function select(label, options, defaultValue) {
   return input;
 }
 const sort = select('Sort by', sheet.sort_options, sheet.default_sort);
+const view = select('View', ['All records', 'Positive EV'], 'All records');
 const filters = Object.entries(sheet.filters).reverse().map(([key, values]) =>
   [key, select(key, ['All', ...values], 'All')]);
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 2});
@@ -86,9 +87,10 @@ function card(row) {
 }
 function render() {
   const rows = sheet.rows.filter(row =>
+    (view.value === 'All records' || (row.EV != null && row.EV > 0)) &&
     filters.every(([key, input]) => input.value === 'All' || row[key] === input.value));
   rows.sort(compare);
-  count.textContent = rows.length + ' of ' + sheet.eligible_records + ' positive-EV records';
+  count.textContent = rows.length + ' of ' + sheet.total_records + ' model records';
   records.replaceChildren(...rows.map(card));
 }
 form.addEventListener('change', render);
@@ -97,3 +99,4 @@ render();
 </script>
 </body>
 </html>
+

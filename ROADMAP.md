@@ -167,6 +167,8 @@ expand model research. Plan B statistical research remains separate.
       supplied board, producing dynamic HTML plus complete Excel, CSV, and JSON
       outputs. The output is explicitly research-only because the standalone
       schedule and quote timestamp are not verified.
+- [x] Add the complete scored ledger to the committed daily interactive output,
+      with a positive-EV view control; retain the chat summary as a separate view.
 - [x] Exclude the unavailable postseason Champion from the current run at the
       user's direction. Use the available late-season regular-season models as
       research challengers only; keep production authorization `NO`.
