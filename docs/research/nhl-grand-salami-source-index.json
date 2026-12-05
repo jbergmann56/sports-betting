@@ -248,5 +248,18 @@
     "outcome_only_validation_dates": 178,
     "quote_verified": false,
     "production_or_wager_authorization_changed": false
+  },
+  "v15_ledger_candidate_audit": {
+    "reviewed_on": "2026-12-04",
+    "result": "RETROSPECTIVE_REPLAY_NOT_EXACT_HISTORICAL_ASOF_LEDGER",
+    "under65_csv_sha256": "6e3542e28b2e576520816a6c6a28c84a69109541e12e29d40fe6025cb5ef08dd",
+    "c5_c6_csv_sha256": "3557da3a10136cbe8e55b49eb7b38a620b5ead28326b93be89042de8a1df0bab",
+    "c5_c6_package_sha256": "e08cc5b1a17090a91dfd255f88d0eda6e56e2a7bba64527e629f136655a54e87",
+    "executed_upgrade_package_sha256": "8329a9efeb0eb5eeb705e416f3e688a56d9ac6236d01b877c48b355acede1fb2",
+    "unique_joined_games": 6551,
+    "matching_retro_means": 6551,
+    "matching_retro_under65_probabilities": 6551,
+    "verified_original_per_game_issue_times": 0,
+    "qualified_exact_historical_gs_comparison_slates": 0
   }
 }
