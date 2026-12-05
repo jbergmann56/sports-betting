@@ -181,7 +181,24 @@
         "projected_branch_game_market_cases": 8766,
         "loss_decomposition_completed": true,
         "prior_metrics_reproduced": true,
-        "independent_spread_gain_push_gate_share": 0.9986334568542706
+        "independent_spread_gain_push_gate_share": 0.9986334568542706,
+        "physical_scenario_integration": {
+          "state": "RESEARCH_INTEGRATION_AND_RETROSPECTIVE_DEPENDENCE_AUDIT_COMPLETE",
+          "schema": "NFL_PHYSICAL_SCORE_SCENARIOS_V1_RESEARCH_20261204",
+          "adapter": "research/nfl/physical_scenarios.py",
+          "report_path": "docs/research/nfl/2026-12-04-scenario-dependence-review.md",
+          "receipt_path": "docs/research/nfl/2026-12-04-scenario-dependence-results.json",
+          "tests_passed": 13,
+          "unique_games": 974,
+          "branch_game_cases": 2922,
+          "pair_cases": 8766,
+          "prior_marginal_metrics_reproduced": true,
+          "joint_tail_failure_identified": true,
+          "cross_game_dependence_validated": false,
+          "real_exposure_integrated": false,
+          "application_integration_complete": false,
+          "real_allocations_computed": 0
+        }
       }
     },
     {
@@ -221,7 +238,24 @@
         "report_path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
         "receipt_path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
         "real_allocations_computed": 0,
-        "integration_completed": false
+        "integration_completed": false,
+        "physical_scenario_integration": {
+          "state": "RESEARCH_INTEGRATION_AND_RETROSPECTIVE_DEPENDENCE_AUDIT_COMPLETE",
+          "schema": "NFL_PHYSICAL_SCORE_SCENARIOS_V1_RESEARCH_20261204",
+          "adapter": "research/nfl/physical_scenarios.py",
+          "report_path": "docs/research/nfl/2026-12-04-scenario-dependence-review.md",
+          "receipt_path": "docs/research/nfl/2026-12-04-scenario-dependence-results.json",
+          "tests_passed": 13,
+          "unique_games": 974,
+          "branch_game_cases": 2922,
+          "pair_cases": 8766,
+          "prior_marginal_metrics_reproduced": true,
+          "joint_tail_failure_identified": true,
+          "cross_game_dependence_validated": false,
+          "real_exposure_integrated": false,
+          "application_integration_complete": false,
+          "real_allocations_computed": 0
+        }
       }
     },
     {
@@ -238,7 +272,26 @@
       "workstream": "Same-game and cross-game exposure modeling",
       "status": "Pending",
       "status_basis": "User-supplied Plan B, 2026-11-29",
-      "operational_authorization": false
+      "operational_authorization": false,
+      "research_progress": {
+        "physical_scenario_integration": {
+          "state": "RESEARCH_INTEGRATION_AND_RETROSPECTIVE_DEPENDENCE_AUDIT_COMPLETE",
+          "schema": "NFL_PHYSICAL_SCORE_SCENARIOS_V1_RESEARCH_20261204",
+          "adapter": "research/nfl/physical_scenarios.py",
+          "report_path": "docs/research/nfl/2026-12-04-scenario-dependence-review.md",
+          "receipt_path": "docs/research/nfl/2026-12-04-scenario-dependence-results.json",
+          "tests_passed": 13,
+          "unique_games": 974,
+          "branch_game_cases": 2922,
+          "pair_cases": 8766,
+          "prior_marginal_metrics_reproduced": true,
+          "joint_tail_failure_identified": true,
+          "cross_game_dependence_validated": false,
+          "real_exposure_integrated": false,
+          "application_integration_complete": false,
+          "real_allocations_computed": 0
+        }
+      }
     },
     {
       "id": "NFL-B10",
@@ -479,7 +532,7 @@
       "source_bytes_unchanged": true
     }
   },
-  "next_action": "Build reproducible research scenario/exposure identity integration fixtures for the separate keyed optimizer, then validate joint predictive uncertainty/dependence before adoption. B01/B13 still need the existing private consistent modeldata snapshot, SHA256 and original capture/feature receipts; do not repeat unchanged searches or outcome-tune the same archive.",
+  "next_action": "Trace zero/near-zero observed joint probabilities to immutable prior score support versus V1 projection constraints. Keep all forecasts fixed; define any tail-support candidate and training/validation boundary before tuning. B01/B13 still require the private current modeldata snapshot and original quote/feature receipts; real exposure and cross-game validation remain open.",
   "reporting": {
     "detail_level": "COMPREHENSIVE",
     "scope": "ALL_MODEL_ANALYSIS_AND_IMPROVEMENTS",
@@ -488,14 +541,17 @@
     "contract_path": "docs/handoff/MODEL_ANALYSIS_REPORTING.md"
   },
   "latest_run": {
-    "run_id": "NFL_KELLY_DEFECT_REPRODUCTION_20261204",
-    "evidence_kind": "VERIFIED_ARCHIVE_SYNTHETIC_REPRODUCTION_AND_NUMERICAL_CANDIDATE",
-    "report_path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
-    "receipt_path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
-    "new_prospective_pairs_admitted": 0,
-    "new_predictive_performance_estimates": 0,
-    "original_tests_passed": 7,
-    "candidate_tests_passed": 11,
+    "run_id": "NFL_PHYSICAL_SCENARIO_DEPENDENCE_20261204",
+    "evidence_kind": "PHYSICAL_SCENARIO_INTEGRATION_AND_RETROSPECTIVE_DEPENDENCE_DIAGNOSTIC",
+    "report_path": "docs/research/nfl/2026-12-04-scenario-dependence-review.md",
+    "receipt_path": "docs/research/nfl/2026-12-04-scenario-dependence-results.json",
+    "unique_games": 974,
+    "branch_game_cases": 2922,
+    "pair_cases": 8766,
+    "new_integration_tests_passed": 13,
+    "models_refitted": 0,
+    "prospective_games_added": 0,
+    "actual_allocations_computed": 0,
     "live_store_queried": false
   }
 }

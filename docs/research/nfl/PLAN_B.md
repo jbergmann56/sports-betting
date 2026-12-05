@@ -315,3 +315,16 @@ calibrated joint probabilities/exposure and adoption remain open. No original
 optimizer, release, real allocation or Plan A change. Next: research scenario/
 exposure identity integration fixtures, with B01/B13 prospective receipts
 still outstanding.
+
+
+## B06/B07/B09 physical scenarios and dependence — December 4, 2026
+
+The [full analysis](2026-12-04-scenario-dependence-review.md) and
+[receipt](2026-12-04-scenario-dependence-results.json) record a physical score/
+contract/exposure adapter, thirteen new integration/scoring tests and a
+2,922 branch/game audit over the same 974 games. Prior marginal scores reproduce
+within 1.12e-16. Physical spread/ML dependence helps the market branches, while
+rare zero/tiny joint probabilities cause total-pair log-loss failures. Next
+trace those failures to prior support versus V1 projection before proposing a
+tail repair. Original statuses remain; no model refit, actual allocation or
+Plan A change.

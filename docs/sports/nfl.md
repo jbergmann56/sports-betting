@@ -151,3 +151,15 @@ correctly aligned objective. See the [full review](../research/nfl/2026-12-04-ke
 This does not patch the frozen optimizer or authorize Adjusted Kelly. Physical
 scenario/exposure integration, predictive calibration and independent validation
 remain required. No release, probability, tier, real allocation or Plan A change.
+
+
+## Plan B physical scenarios and dependence — December 4, 2026
+
+The research-only physical score/contract/exposure adapter passes thirteen
+integration/scoring cases. The unchanged projected branches were audited over
+974 games: 2,922 branch/game and 8,766 pair comparisons. Marginal scores are
+preserved. Spread/ML dependence improves market-branch joint scores; tiny joint
+probabilities cause total-pair tail failures. See the
+[full analysis](../research/nfl/2026-12-04-scenario-dependence-review.md).
+No live exposure, sizing, model refit, authority or operational change. B06/B09
+remain pending overall; prior-support versus projection tail attribution is next.

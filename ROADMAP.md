@@ -317,3 +317,20 @@ query/import, new performance estimate, release or operational change occurred.
 See docs/research/nfl/2026-12-04-kelly-defect-review.md. The frozen optimizer,
 operational sizing and actual cash P&L remain unchanged. B01/B13 still require
 the current private modeldata snapshot and original receipt/feature evidence.
+
+
+## NFL physical scenarios and same-game dependence (2026-12-04)
+
+- [x] Build physical-score keyed contract returns and explicit research exposure,
+  including unselected contracts and deliberate cross-game assumptions.
+- [x] Pass thirteen integration/joint-scoring tests and exact one-/two-game references.
+- [x] Audit 974 games / 2,922 branch cases / 8,766 pair cases without refits or stakes.
+- [x] Reproduce marginal probabilities and prior proper-score means; measure
+  paired joint scores, impossible independent mass, season stability and tails.
+- [ ] Attribute zero/near-zero joint probabilities to prior support versus V1
+  projection before defining a separately validated tail-support candidate.
+- [ ] Validate joint uncertainty, real exposure, cross-game dependence and
+  prospective evidence before optimizer adoption or promotion.
+
+See docs/research/nfl/2026-12-04-scenario-dependence-review.md. No original
+forecast, release, tier, actual allocation, operational scoring or cash P&L change.
