@@ -249,3 +249,19 @@ Continue exact-name/member searches for a true historical V15 prediction issuanc
 ## Run status — 2026-12-05 fixed recency sensitivity registration
 
 **Priority 4 protocol subgate: REGISTERED; implementation and evaluation PENDING.** The [fixed prospective recency protocol](2026-12-05-nhl-grand-salami-recency-sensitivity.md) specifies one 730-day half-life integer-split challenger, original V14 850-regular-slate source cutoff 2025-04-17, unchanged integer-split and market-sum controls, same future paired direct-quote cohort, legal push settlement, date bootstrap and multiplicity-aware reporting. This is an assumption fixed before prospective outcomes, not an empirical result or preferred model. At registration: 0 prospective candidate scores, 0 paired Brier differences and 0 calibration rows. Existing historical tests have already been inspected and remain descriptive. The code is not implemented and no model, tier, Kelly, account data, wager or frozen V11 scoring changed. Exact historical V15 ledger and actual operational SQLite readback remain blocked. Next review a separate research-only implementation and obtain a qualifying pre-outcome paired slate.
+
+## Run status — 2026-12-05 isolated recency candidate implementation
+
+**Priority 4 implementation subgate: implemented and locally verified for source loading and probability invariants; prospective evaluation PENDING.** Added research-only `docs/research/reproduction/nhl_gs_recency_r1.py` and four synthetic tests, with remote byte-identical file readback. The module hash-checks the private original V14 daily-history CSV and fails closed on changed bytes, duplicate/future history, invalid lines or probability mass. It has no network, sportsbook, stake, production scorer or database path.
+
+### Objective, sources, population and cutoff
+
+Implement the pre-registered `GS_INTEGER_SPLIT_RECENCY_730D_R1` exactly enough to verify its legal integer-goal probability construction before any future outcome is used. The only real input read was `NHL_GRAND_SALAMI_DAILY_HISTORY_V1.csv`, whose SHA-256 matched `bbb0a6944bae7c4993079d842c3d28732ff9e9e5ccec6ccfc68c1d67f99eae4e`. Loader result: 850 eligible regular-season slates, January 13, 2021–April 17, 2025, and 227 excluded postseason dates. No 2026–27 date, bookmaker quote or account record was ingested. The frozen V14 source and V11 scoring were untouched.
+
+### Method, baseline, quantitative verification and limits
+
+The implementation uses the protocol's 730-day historical half-life, confidence weighting, integer split and N/(N+50)-style local mixture with recency-adjusted local date mass. Its comparison baselines remain unchanged integer split and market-sum Poisson on the future same-date paired cohort. Four synthetic unit tests passed: integer PMF/half-line zero push, recent-row weighting, whole-line push with temporal/duplicate rejection, and invalid-line rejection. The actual 850-row source produced normalized PMFs and normalized three-outcome probabilities on three **synthetic** target slate sizes (1, 7 and 14 games). These are construction checks, **not** forecast accuracy, calibration, price EV, uncertainty or prospective evidence. Prospective scored slates: 0; paired Brier comparisons: 0. No performance interval is available.
+
+### Decision and next step
+
+Mark code/source-invariant verification only. Do not mark the candidate validated or change an authority, tier, Kelly, stake or wager. Next obtain a qualifying pre-outcome paired direct-price slate, pin the candidate and controls to the slate manifest, then evaluate after official settlement under the registered protocol. Actual operational SQLite readback and exact historical V15 issued ledger remain blocked.
