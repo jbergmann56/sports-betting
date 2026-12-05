@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "experiment_id": "NFL_JOINT_TAIL_ATTRIBUTION_RUNNER_20261205",
+  "candidate_id": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204",
+  "runner_schema": "NFL_JOINT_TAIL_ATTRIBUTION_RUNNER_V1_RESEARCH_20261205",
+  "source_sha256": {
+    "nfl_calibration_v2.py": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+    "results/WALK_FORWARD_ALL_CONTRACTS.csv": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+    "results/OUTER_FITS.json": "f3b2a2585e030ddba519c4bb405e21d7a0eb4c5cfdc8f4cf5f5c276f519ae1fc",
+    "results/PREGAME_FEATURES.csv": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8"
+  },
+  "population": {
+    "games": 974,
+    "branch_game_cases": 2922,
+    "pair_cases": 8766,
+    "seasons": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "carried_forward_floor_rows": {
+    "calibration_spread_moneyline": 34,
+    "market_spread_total": 9,
+    "market_moneyline_total": 3,
+    "market_only_spread_total": 9
+  },
+  "private_export_available": false,
+  "row_level_attribution_computed": false,
+  "blocker": "No committed per-game prior/projected vectors, settlement-cell IDs, original quote receipts or feature cutoffs.",
+  "smoothing_constant_selected": false,
+  "candidate_fit_performed": false,
+  "outputs_changed": false,
+  "models_refitted": 0,
+  "prospective_games_added": 0,
+  "production_authority": false,
+  "actual_cash_pnl_computed": false,
+  "code_path": "research/nfl/evaluate_tail_support_attribution.py",
+  "test_path": "research/nfl/tests/test_tail_support_attribution.py",
+  "report_path": "docs/research/nfl/2026-12-05-tail-attribution-runner.md",
+  "next_task": "Run the runner on the authenticated private export; otherwise remain blocked without synthetic smoothing.",
+  "limitations": [
+    "No new retrospective rows.",
+    "Previously inspected cohort.",
+    "No prospective validation.",
+    "No actual cash performance."
+  ]
+}
