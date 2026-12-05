@@ -1,1 +1,80 @@
-import unittest\n\nfrom research.nfl.support_attribution import classify_joint_tail, validate_prior_only_boundary\n\n\ndef row(game, forecast, outcome, feature=None):\n    return {\n        "game_id": game,\n        "forecast_time_utc": forecast,\n        "feature_cutoff_utc": feature or "2024-09-01T10:00:00Z",\n        "outcome_observed_utc": outcome,\n    }\n\n\nclass TailAttributionTests(unittest.TestCase):\n    def test_prior_zero_is_inherited_support(self):\n        result = classify_joint_tail(\n            [0.6, 0.4, 0.0], [0.5, 0.5, 0.0],\n            [(1, 1), (1, -1), (-1, 1)], (-1, 1))\n        self.assertEqual(result["origin"], "IMMUTABLE_PRIOR_SUPPORT")\n        self.assertEqual(result["prior_cell_mass"], 0.0)\n        self.assertEqual(result["projected_cell_mass"], 0.0)\n\n    def test_projection_can_create_zero_from_positive_prior(self):\n        result = classify_joint_tail(\n            [0.5, 0.5], [1.0, 0.0], [(1, 1), (-1, -1)], (-1, -1))\n        self.assertEqual(result["origin"], "V1_PROJECTION_CONSTRAINT")\n        self.assertEqual(result["prior_cell_mass"], 0.5)\n\n    def test_near_zero_origin_is_not_called_exact_zero(self):\n        result = classify_joint_tail(\n            [1.0 - 1e-14, 1e-14], [1.0, 0.0],\n            [(1, 1), (-1, -1)], (-1, -1), near_zero_tolerance=1e-12)\n        self.assertEqual(result["origin"], "V1_PROJECTION_CONSTRAINT")\n        self.assertTrue(result["prior_near_zero"])\n        self.assertTrue(result["projected_exact_zero"])\n\n    def test_classifier_rejects_nonprobability_inputs(self):\n        with self.assertRaises(ValueError):\n            classify_joint_tail([0.4, 0.4], [0.5, 0.5], [(1, 1), (-1, -1)], (1, 1))\n\n\nclass BoundaryTests(unittest.TestCase):\n    def training(self):\n        return [row("train", "2024-09-01T10:00:00Z", "2024-09-01T14:00:00Z")]\n\n    def validation(self):\n        return [row("valid", "2024-09-08T10:00:00Z", "2024-09-08T14:00:00Z")]\n\n    def test_prior_only_boundary_passes(self):\n        result = validate_prior_only_boundary(\n            self.training(), self.validation(),\n            audit_cutoff_utc="2024-09-30T00:00:00Z")\n        self.assertEqual(result["support_fit_source"], "training_rows_only")\n        self.assertFalse(result["validation_outcomes_used_for_fit"])\n\n    def test_overlap_is_rejected(self):\n        with self.assertRaisesRegex(ValueError, "GAME_OVERLAP"):\n            validate_prior_only_boundary(\n                self.training(), [self.training()[0]],\n                audit_cutoff_utc="2024-09-30T00:00:00Z")\n\n    def test_validation_before_training_outcome_is_rejected(self):\n        validation = [row("valid", "2024-09-01T12:00:00Z", "2024-09-02T12:00:00Z")]\n        with self.assertRaisesRegex(ValueError, "OUTCOME_AFTER_VALIDATION_FORECAST"):\n            validate_prior_only_boundary(\n                self.training(), validation,\n                audit_cutoff_utc="2024-09-30T00:00:00Z")\n\n    def test_feature_after_forecast_is_rejected(self):\n        training = [row("train", "2024-09-01T10:00:00Z", "2024-09-01T14:00:00Z",\n                        feature="2024-09-01T11:00:00Z")]\n        with self.assertRaisesRegex(ValueError, "FEATURE_AFTER_FORECAST"):\n            validate_prior_only_boundary(\n                training, self.validation(),\n                audit_cutoff_utc="2024-09-30T00:00:00Z")\n\n\nif __name__ == "__main__":\n    unittest.main()
+import unittest
+
+from research.nfl.support_attribution import classify_joint_tail, validate_prior_only_boundary
+
+
+def row(game, forecast, outcome, feature=None):
+    return {
+        "game_id": game,
+        "forecast_time_utc": forecast,
+        "feature_cutoff_utc": feature or "2024-09-01T10:00:00Z",
+        "outcome_observed_utc": outcome,
+    }
+
+
+class TailAttributionTests(unittest.TestCase):
+    def test_prior_zero_is_inherited_support(self):
+        result = classify_joint_tail(
+            [0.6, 0.4, 0.0], [0.5, 0.5, 0.0],
+            [(1, 1), (1, -1), (-1, 1)], (-1, 1))
+        self.assertEqual(result["origin"], "IMMUTABLE_PRIOR_SUPPORT")
+        self.assertEqual(result["prior_cell_mass"], 0.0)
+        self.assertEqual(result["projected_cell_mass"], 0.0)
+
+    def test_projection_can_create_zero_from_positive_prior(self):
+        result = classify_joint_tail(
+            [0.5, 0.5], [1.0, 0.0], [(1, 1), (-1, -1)], (-1, -1))
+        self.assertEqual(result["origin"], "V1_PROJECTION_CONSTRAINT")
+        self.assertEqual(result["prior_cell_mass"], 0.5)
+
+    def test_near_zero_origin_is_not_called_exact_zero(self):
+        result = classify_joint_tail(
+            [1.0 - 1e-14, 1e-14], [1.0, 0.0],
+            [(1, 1), (-1, -1)], (-1, -1), near_zero_tolerance=1e-12)
+        self.assertEqual(result["origin"], "V1_PROJECTION_CONSTRAINT")
+        self.assertTrue(result["prior_near_zero"])
+        self.assertTrue(result["projected_exact_zero"])
+
+    def test_classifier_rejects_nonprobability_inputs(self):
+        with self.assertRaises(ValueError):
+            classify_joint_tail([0.4, 0.4], [0.5, 0.5], [(1, 1), (-1, -1)], (1, 1))
+
+
+class BoundaryTests(unittest.TestCase):
+    def training(self):
+        return [row("train", "2024-09-01T10:00:00Z", "2024-09-01T14:00:00Z")]
+
+    def validation(self):
+        return [row("valid", "2024-09-08T10:00:00Z", "2024-09-08T14:00:00Z")]
+
+    def test_prior_only_boundary_passes(self):
+        result = validate_prior_only_boundary(
+            self.training(), self.validation(),
+            audit_cutoff_utc="2024-09-30T00:00:00Z")
+        self.assertEqual(result["support_fit_source"], "training_rows_only")
+        self.assertFalse(result["validation_outcomes_used_for_fit"])
+
+    def test_overlap_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "GAME_OVERLAP"):
+            validate_prior_only_boundary(
+                self.training(), [self.training()[0]],
+                audit_cutoff_utc="2024-09-30T00:00:00Z")
+
+    def test_validation_before_training_outcome_is_rejected(self):
+        validation = [row("valid", "2024-09-01T12:00:00Z", "2024-09-02T12:00:00Z")]
+        with self.assertRaisesRegex(ValueError, "OUTCOME_AFTER_VALIDATION_FORECAST"):
+            validate_prior_only_boundary(
+                self.training(), validation,
+                audit_cutoff_utc="2024-09-30T00:00:00Z")
+
+    def test_feature_after_forecast_is_rejected(self):
+        training = [row("train", "2024-09-01T10:00:00Z", "2024-09-01T14:00:00Z",
+                        feature="2024-09-01T11:00:00Z")]
+        with self.assertRaisesRegex(ValueError, "FEATURE_AFTER_FORECAST"):
+            validate_prior_only_boundary(
+                training, self.validation(),
+                audit_cutoff_utc="2024-09-30T00:00:00Z")
+
+
+if __name__ == "__main__":
+    unittest.main()
