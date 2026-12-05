@@ -181,3 +181,9 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Validate required start timestamps and optional scoring timestamps as ISO-8601 values.
 - [x] Add missing-total-price and timestamp regression cases; focused operational suite now passes 25/25.
 - [ ] Fresh-date feature acquisition and quote-time verification remain open; this hardening does not authorize production wagering.
+
+## NCAABB Plan B cash-source checkpoint (2026-12-05 CT)
+
+- [x] Compare the Dec. 4-5 research betsheet's Nov. 24 cash label with the prior Dec. 1 cash refresh and inspect the local accounts schema read-only. Evidence and schema mismatch: `docs/research/decisions/2026-12-05-ncaabb-plan-b-cash-freshness.md`.
+- [ ] Locate and verify the newer reconciled Dec. 1 cash source or its complete manifest before describing refreshed cash as current. The inspected local accounts DB ends with Nov. 9 Chicago NCAABB settlements and does not match the current refresh exporter schema.
+- [ ] Implement a schema-aware read-only refresh with real-source reconciliation and stale-cohort tests. Preserve market-only cash attribution and frozen V4/V5 model outputs; unmatched rows remain blocked/research only.
