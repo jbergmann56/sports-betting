@@ -47,5 +47,15 @@
     "Previously inspected cohort.",
     "No prospective validation.",
     "No actual cash performance."
-  ]
+  ],
+  "repository_head": "f0c705e4570bb12f2b45f94d1c3ea0eea2e4def6",
+  "verification": {
+    "workflow_run_id": 47481457118,
+    "conclusion": "success",
+    "documentation_gate": "passed",
+    "repository_tests": 128,
+    "frozen_history_audit": "passed",
+    "nfl_research_tests": 58,
+    "new_runner_tests": 5
+  }
 }
