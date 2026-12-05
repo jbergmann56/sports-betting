@@ -198,6 +198,20 @@
           "real_exposure_integrated": false,
           "application_integration_complete": false,
           "real_allocations_computed": 0
+        },
+        "tail_support_attribution": {
+          "state": "STRUCTURAL_RULE_DEFINED_ROW_LEVEL_RUN_BLOCKED",
+          "schema": "NFL_JOINT_TAIL_SUPPORT_ATTRIBUTION_V1_RESEARCH_20261205",
+          "code_path": "research/nfl/support_attribution.py",
+          "test_path": "research/nfl/tests/test_support_attribution.py",
+          "report_path": "docs/research/nfl/2026-12-05-tail-support-boundary.md",
+          "receipt_path": "docs/research/nfl/2026-12-05-tail-support-boundary.json",
+          "structural_rule_verified": true,
+          "row_level_attribution_computed": false,
+          "row_level_blocker": "Committed aggregate receipt has no per-game prior/projected vectors or settlement-cell IDs.",
+          "smoothing_constant_selected": false,
+          "candidate_fit_performed": false,
+          "production_authority": false
         }
       }
     },
@@ -255,7 +269,8 @@
           "real_exposure_integrated": false,
           "application_integration_complete": false,
           "real_allocations_computed": 0
-        }
+        },
+        "tail_support_attribution": "SHARED_B06_BOUNDARY_DEFINED_ROW_LEVEL_PRIVATE_SOURCE_REQUIRED"
       }
     },
     {
@@ -290,7 +305,8 @@
           "real_exposure_integrated": false,
           "application_integration_complete": false,
           "real_allocations_computed": 0
-        }
+        },
+        "tail_support_attribution": "SHARED_B06_BOUNDARY_DEFINED_ROW_LEVEL_PRIVATE_SOURCE_REQUIRED"
       }
     },
     {
@@ -553,5 +569,16 @@
     "prospective_games_added": 0,
     "actual_allocations_computed": 0,
     "live_store_queried": false
+  },
+  "latest_research_checkpoint": {
+    "date_ct": "2026-12-05",
+    "commit_after_checkpoint": "4c8d3b0e453c79860f5ba509be0ed9ae6ae9edb0",
+    "report_path": "docs/research/nfl/2026-12-05-tail-support-boundary.md",
+    "receipt_path": "docs/research/nfl/2026-12-05-tail-support-boundary.json",
+    "outputs_changed": false,
+    "models_refitted": 0,
+    "prospective_games_added": 0,
+    "actual_cash_pnl_computed": false,
+    "next_task": "Run row-level attribution on the private source/export; otherwise remain blocked."
   }
 }
