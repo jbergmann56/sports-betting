@@ -1,4 +1,4 @@
-import json
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -66,10 +66,11 @@ class ReadinessTests(unittest.TestCase):
             root=Path(tmp)
             path=root/"native/state_snapshot/nhl.sqlite"
             path.parent.mkdir(parents=True)
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db:
                 db.execute("CREATE TABLE games(date TEXT)")
                 db.executemany("INSERT INTO games VALUES (?)",[(d,) for d in
                                ("2026-12-02","2026-12-03","2026-12-04")])
+                db.commit()
             before=path.read_bytes()
             daily=dict(date="2026-12-04",state_snapshot_sha256={"nhl.sqlite":r.delivery.digest(path)})
             out=r.history_snapshot(root,daily)
