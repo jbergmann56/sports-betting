@@ -156,3 +156,9 @@ Current source checkpoint: [nonselected finals batch 1](SHADOW_NONSELECTED_FINAL
 ## Latest checkpoint: all 61 finals verified
 
 The [completed primary-source audit](SHADOW_ALL61_FINALS_VERIFIED_20261204.md) closes the remaining 31-game final-source gap. All 61 original games now have official school evidence; zero score conflicts and 26 away covers, 31 home covers, 4 pushes. Full-cohort scores and bootstrap intervals remain unchanged and include zero improvement. Earlier coverage counts describe historical checkpoints only; current source coverage is 61/61. Next is a validated external verification-ledger input for the evaluator (currently hard-coded to the original two games), followed by historical chronology and multiweek supported-cohort research. No model promotion or operational change occurred.
+
+## Completed evaluator ledger integration
+
+The [research evaluator now consumes the external verification ledger](VERIFICATION_LEDGER_EVALUATOR.md) and validates per-game identity, date, final scores, review status and source URL. Full replay reports 61/61 primary-verified games; no implicit two-game defaults remain. Twelve unit tests and five external-data checks passed, with exact equality of all prior full-cohort and conditional comparison metrics. The new summary_primary61.json preserves the result without replacing the original summary. Missing rows remain explicit; optional strict mode requires complete verification.
+
+Next uncompleted research gate: recovered historical training/feature source chronology and independent timing evidence, followed by multiweek supported-population comparison. B2/B5/B8 remain Partial; B6/B7 remain Pending.
