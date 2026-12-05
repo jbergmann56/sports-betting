@@ -11,11 +11,14 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq
 from scipy.stats import norm
+from ncaafb_verification_ledger import load_verification_ledger, normalize
 
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--source-dir',type=Path,required=True)
 ap.add_argument('--settlements',type=Path,required=True)
 ap.add_argument('--audit',type=Path,required=True)
+ap.add_argument('--verification-ledger',type=Path)
+ap.add_argument('--require-primary-complete',action='store_true')
 args=ap.parse_args()
 root=args.source_dir
 def read(p):
@@ -41,18 +44,8 @@ params=json.loads((root/manifest['source_params']).read_text())['frozen_key_para
 ns=dict(np=np,norm=norm,math=math,brentq=brentq,centers={},sd=params['sigma'],k3=params['key_3_multiplier'],k7=params['key_7_multiplier'])
 definitions=[n for n in ast.parse(original.read_text()).body if isinstance(n,ast.FunctionDef) and n.name in {'mass','cover','center','implied','profit'}]
 exec(compile(ast.Module(body=definitions,type_ignores=[]),str(original),'exec'),ns)
-# Exact scores independently read from official school box scores in this run.
-primary={'401856869':(17,48,'https://cyclones.com/sports/football/stats/2026/ucf/boxscore/18602'),
-         '401856754':(13,27,'https://utsports.com/sports/football/stats/2026/lsu/boxscore/29985')}
-aliases={'Central Florida':'UCF','Middle Tennessee State':'Middle Tennessee',
- 'Sam Houston State':'Sam Houston','Appalachian State':'App State','UL Lafayette':'Louisiana',
- 'Connecticut':'UConn','Southern Mississippi':'Southern Miss','San Jose State':'San José State',
- 'Miami Florida':'Miami','Miami (FL)':'Miami','Hawaii':"Hawai'i",'ULM':'UL Monroe','FIU':'Florida International'}
-def normalize(name):
-    name=re.sub(r'\s*\(#\d+\)','',name).strip()
-    return aliases.get(name,name)
-if tuple(normalize(frozen['401856754'][k]) for k in ['Away','Home'])!=('LSU','Tennessee'):
-    raise ValueError('Primary game identity mismatch')
+primary,verification_states=load_verification_ledger(
+    args.verification_ledger,frozen,settled,args.require_primary_complete)
 
 def losses(p,outcome):
     if not np.all(np.isfinite(p)) or np.min(p)<0 or abs(sum(p)-1)>1e-10:
@@ -69,7 +62,6 @@ for gid,s in shadow.items():
     if tuple(normalize(a[side+'_team_source']) for side in ['away','home'])!=tuple(normalize(s[side]) for side in ['away','home']): raise ValueError('Audit source identity conflict')
     af,hf=int(z['AwayFinal']),int(z['HomeFinal'])
     if (af,hf)!=(int(a['away_final']),int(a['home_final'])): raise ValueError('Score conflict')
-    if gid in primary and (af,hf)!=primary[gid][:2]: raise ValueError('Primary score conflict')
     line=float(s['away_spread'])
     contract=af-hf+line
     outcome=0 if contract>0 else 2 if contract<0 else 1
@@ -109,13 +101,16 @@ def summarize(rows):
     return out
 paired=[r for r in records if 'paired' in r]
 summary=dict(model_id=manifest['model_id'],source_hashes={p.name:sha(p) for p in [args.settlements,args.audit]},
+    verification_ledger_sha256=sha(args.verification_ledger) if args.verification_ledger else None,
+    verification_states=verification_states,
+    verification_state_counts=dict(Counter(verification_states.values())),
     matched_games=len(records),score_conflicts=0,primary_verified_games=sum(r['primary_verified'] for r in records),
     secondary_only_games=sum(not r['primary_verified'] for r in records),
     full_cohort_exploratory=summarize(records),primary_verified_cohort=summarize([r for r in records if r['primary_verified']]),
     original_challenger_paired_games=len(paired),
     conditional_paired_metrics={model:{m:float(np.mean([r['paired'][model][m] for r in paired])) for m in ['brier','logloss']} for model in ['market','shadow','champion_stored_probability','challenger']},
-    primary_sources={k:v[2] for k,v in primary.items()},
-    limitations=['59 finals supported by concordant secondary archives; not independently primary-verified',
+    primary_sources={k:v['source_url'] for k,v in primary.items()},
+    limitations=[f'{len(records)-len(primary)} finals lack primary verification in the supplied ledger',
       'Bootstrap samples one row per game; single-week game correlations not estimated',
       'Training feature/quote chronology unverified; positive sides are research selections',
       'Champion stored probabilities do not imply non-Pass eligibility; Champion qualified zero games'],
