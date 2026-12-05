@@ -172,7 +172,11 @@
     "prospective_paired_cohort_protocol_registered": true,
     "prospective_paired_cohort_protocol_path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
     "prospective_paired_cohort_qualifying_slates_at_registration": 0,
-    "independent_original_gs_spread_checkpoint_scope": "October 25 Day-0 spread package and archived outputs byte-identically replayed from original V13 input; quote timestamp/IDs and price validation absent"
+    "independent_original_gs_spread_checkpoint_scope": "October 25 Day-0 spread package and archived outputs byte-identically replayed from original V13 input; quote timestamp/IDs and price validation absent",
+    "recency_sensitivity_protocol_registered": true,
+    "recency_sensitivity_implementation_verified": false,
+    "recency_sensitivity_prospective_scored_slates": 0,
+    "recency_sensitivity_protocol_path": "docs/research/plans/2026-12-05-nhl-grand-salami-recency-sensitivity.md"
   },
   "guardrails": [
     "Original V14 totals is an audit replay only: positive half-line push probability is not a legal settlement distribution",
