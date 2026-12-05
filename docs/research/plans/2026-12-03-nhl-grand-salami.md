@@ -354,3 +354,32 @@ Read archive member names, counts and headers plus the validation manifest and d
 ### Uncertainty, decision and next step
 
 This is an evidence-classification audit, not a fresh proper-score, calibration, EV, ROI or portfolio comparison. The package's date-bootstrap and historical tier figures belong to an earlier individual-total study with inspected outcomes and mixed observed/inferred prices; they do not provide new prospective GS uncertainty. Keep the exact historical V15 issuance and actual operational SQLite readback gates false. Next seek immutable original V15 score manifests outside these postfit validation packages; collect a complete, timestamped prospective direct-GS/constituent slate under the registered protocol. No frozen V11 scoring, source model, tier, account data, stake or wager changed.
+
+
+## Run status — 2026-12-05 rolling archive V15 issuance audit
+
+**Priority 1 exact issued historical V15 ledger: still BLOCKED.** A private rolling-scoring archive contains three indexed November 6 frozen-morning V15 Under 6.5 probabilities, but not the referenced original source file, scorer execution timestamps, or the original feature-vector record needed for an exact historical issuance ledger.
+
+### Objective and hypothesis
+
+Test whether the archived rolling quote/score export supplies original V15 per-game issuances with independently verifiable provenance. The limited hypothesis that three saved probabilities exist is supported; the full ledger and original issuance/parity hypothesis is not.
+
+### Sources, population, model and cutoff
+
+Private `GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip` SHA-256 `d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf` contains 2,111 members, including `exports/model_scores.csv` and quote/batch exports. Only NHL model-score rows were inspected; account/wager and other-sport rows were not imported or analyzed. Of 558 NHL model-score rows, three `NHL_V15_FROZEN_MORNING` Under 6.5 rows have probabilities and 92 rows labeled `NHL V15 Conditional Count` have blank probabilities. The three saved probabilities are 0.5820, 0.5934 and 0.5545, with `model_probability_asof_utc=2026-11-06T13:38:00Z` and quote capture `2026-11-06T21:57:04.862622Z`. Their `scored_at_utc` is empty and provenance says `NOT_RECORDED`. The indexed source file is `outputs/five_sport_20261106/NHL_V15_DAY0_RESEARCH_20261106.csv` with a declared SHA-256 `c19d520f18c6db5cd3950a4130c69871c92ed493c1e6353408714edfb068b05f`, but that member is absent, so its digest was not independently read back. The source label does not supply a precise frozen release ID or original feature vector. These are individual totals, not complete Grand Salami slates.
+
+A separate November 19 V15 research package SHA-256 `2ef0676a730092d2841752040a63581fce8cab1f49139b6b54b8ec5cc7f85e2b` explicitly labels its 12-game/24-side November 19 scores as **replay** of the October 22 Conditional Count V6 artifact. Its three-game November 6 parity comparison differs from the saved V15 Under probabilities by 0.20–0.94 percentage points. It reports a reconstructed 346-game current-season history, of which 144 later results were manually transcribed and not independently game-by-game certified. No replay row is substituted for a historical issuance.
+
+### Method, baseline and result
+
+Hash and inventory the archives; filter the rolling export by NHL and model label; inspect probability, as-of, score-time and source fields; compare provenance with the November 19 package manifest and parity table. This is source classification, not a fresh model score or market comparison. The future GS model baseline remains market-sum Poisson on eligible paired slates.
+
+| Evidence class | Rows | Nonblank V15 probability | Exact issuance status |
+|---|---:|---:|---|
+| Nov 6 frozen-morning indexed rows | 3 | 3 | Original source bytes and score time absent |
+| Other rolling rows labeled V15 | 92 | 0 | Unscored placeholders |
+| Nov 19 frozen-artifact replay | 24 sides / 12 games | 24 | Reconstructed research replay; Nov 6 parity failed |
+
+### Uncertainty, decision impact and next step
+
+The three rows do not estimate calibration, season transfer or GS performance. The November 19 comparison is descriptive and uses a pasted, unverified price snapshot; its parity failure prevents certifying reconstructed score-time features. Keep `exact_frozen_historical_v15_forecast_ledger_available=false`, prospective paired GS coverage at zero and operational modeldata readback false. Seek the byte-verifiable original November 6 source CSV and feature/cutoff manifest, then reconcile the three archived probabilities before expanding the historical ledger. No frozen V11 scoring, model authority, account data, tier, stake or wager changed.
