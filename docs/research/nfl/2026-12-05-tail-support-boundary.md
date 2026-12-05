@@ -101,3 +101,9 @@ Decision: the next independent task is a row-level attribution run after the pri
 ## Reproducibility and handoff
 
 New code: [support_attribution.py](../../research/nfl/support_attribution.py) and [test_support_attribution.py](../../research/nfl/tests/test_support_attribution.py). The next CI run must execute the new tests and the existing scientific suite at the new branch head. The source report and JSON receipt will record that no model outputs, source bytes, operational probabilities, allocations or cash P&L changed.
+
+## Verification update
+
+Final branch head after newline correction: `09a0b5913d3b5fae3f34d1c47bb3becfc92a6f5d`.
+
+GitHub Actions run [47477238725](https://github.com/jbergmann56/sports-betting/actions/runs/47477238725) completed successfully. The documentation gate passed; 128 repository unit/offline tests passed; the frozen-history audit passed; and 53 NFL research tests passed, including all eight new support-attribution/boundary tests. The preceding failed run was caused solely by a literal-newline packaging error and is superseded by this successful run.
