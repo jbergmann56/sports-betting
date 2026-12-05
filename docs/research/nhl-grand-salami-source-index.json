@@ -335,5 +335,17 @@
     "original_issued_v15_prediction_rows_verified": 0,
     "exact_historical_v15_issued_ledger_recovered": false,
     "reason": "Manifest explicitly classifies frozen historical V15 as retrospective; package has no per-game original issuance and cutoff record."
+  },
+  "rolling_v15_issuance_audit": {
+    "reviewed_on": "2026-12-05",
+    "archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf",
+    "nov19_replay_archive_sha256": "2ef0676a730092d2841752040a63581fce8cab1f49139b6b54b8ec5cc7f85e2b",
+    "nhl_model_score_rows": 558,
+    "frozen_morning_nonblank_rows": 3,
+    "other_v15_labeled_blank_probability_rows": 92,
+    "original_source_csv_byte_verified": false,
+    "original_scored_at_recorded": false,
+    "nov6_replay_parity_verified": false,
+    "exact_historical_v15_issued_ledger_recovered": false
   }
 }
