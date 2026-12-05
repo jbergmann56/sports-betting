@@ -191,3 +191,11 @@ Frozen metrics, original model authority and cash-account evidence remain unchan
 - [ ] Establish historical feature chronology and broader multiweek supported-model comparisons. The final-source gate is complete; B2/B5/B8 remain Partial and promotion remains pending.
 
 No application code, operational model, quote, probability, tier, sizing or cash-account result changed. No shared modeldata import receipt was produced.
+
+## NCAAFB evaluator verification ledger integration completed
+
+- [x] Replace the research evaluator's hard-coded primary-source pair with validated external ledger input and optional complete-coverage mode; [implementation and evidence](docs/research/ncaafb/VERIFICATION_LEDGER_EVALUATOR.md).
+- [x] Pass 12 unit tests and five external-data checks. Replay all 61 games with zero secondary-only rows and exact prior metric/interval parity; preserve original summary and frozen sources.
+- [ ] Audit historical training/feature chronology and independent timing evidence, then extend multiweek supported-model comparison.
+
+Research CLI and test changes only. No operational probability, tier, sizing, modeldata import or actual cash P&L change.
