@@ -5,24 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NCAAFB research betsheet</title>
 <style>
-body { font: 1rem system-ui, sans-serif; color: #17263b; background: #f4f7fb; margin: 1rem auto; padding: 0 1rem; max-width: 64rem; }
-form, section, dl { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-label { display: grid; gap: .25rem; }
-select, button { font: inherit; min-height: 2.75rem; }
-article { background: white; border: 1px solid #c9d5e3; border-radius: .5rem; padding: 1rem; grid-column: 1 / -1; }
-h2 { margin: 0; font-size: 1.2rem; }
-dt { font-size: .9rem; color: #354961; }
-dd { margin: .25rem 0 0; overflow-wrap: anywhere; }
+body { font: .9rem system-ui, sans-serif; color: #17263b; background: #f4f7fb; margin: 1rem auto; padding: 0 1rem; max-width: 96rem; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; margin-bottom: .6rem; }
+label { display: grid; gap: .15rem; font-size: .78rem; }
+select, button { font: inherit; min-height: 2.2rem; }
+.scroll { overflow-x: auto; border: 1px solid #c9d5e3; border-radius: .35rem; background: white; }
+table { border-collapse: collapse; width: 100%; min-width: 88rem; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid #e5eaf0; padding: .45rem .55rem; text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: #16324f; color: white; font-size: .78rem; }
+tr:hover td { background: #f2f6fb; }
+td.number { text-align: right; }
+td.missing { color: #67778b; }
+td.status { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 42rem) { body { padding: 0 .4rem; } th, td { padding: .38rem .42rem; } }
 </style>
 </head>
 <body>
 <h1>NCAAFB research betsheet</h1>
-<p>Conditional EV excludes pushes. Champion and Challenger labels refer to the frozen regular-season releases.</p>
+<p>Research only. Conditional EV excludes pushes; conditional Full Kelly is a single-bet diagnostic.</p>
 <form id="filters">
   <button type="reset">Reset</button>
 </form>
 <p id="count" aria-live="polite"></p>
-<section id="records" aria-label="NCAAFB model records"></section>
+<div class="scroll"><table aria-label="NCAAFB model records"><thead><tr>
+<th>Time CT</th><th>Bet</th><th>Model</th><th>Tier</th><th>EV</th><th>SP+ EV</th>
+<th>Full Kelly</th><th>Adj. Kelly</th><th>Cash P&amp;L</th><th>$/Bet</th><th>Paper P&amp;L</th><th>Status</th>
+</tr></thead><tbody id="records"></tbody></table></div>
 <script id="betsheet" type="application/json">__BETSHEET__</script>
 <script>
 const sheet = JSON.parse(document.querySelector('#betsheet').textContent);
@@ -39,7 +47,7 @@ function select(label, options, defaultValue) {
   return input;
 }
 const sort = select('Sort by', sheet.sort_options, sheet.default_sort);
-const view = select('View', ['All records', 'Positive EV'], 'All records');
+const view = select('View', ['Positive EV', 'All records'], '__DEFAULT_VIEW__');
 const filters = Object.entries(sheet.filters).reverse().map(([key, values]) =>
   [key, select(key, ['All', ...values], 'All')]);
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 2});
@@ -54,47 +62,49 @@ function compare(a, b) {
   if (sort.value === 'Time CT') return new Date(first) - new Date(second);
   return second - first;
 }
-function card(row) {
-  const meta = row._metadata;
-  const article = document.createElement('article');
-  const title = document.createElement('h2');
-  title.textContent = row.Bet;
-  const fields = document.createElement('dl');
-  function field(label, value, format, reason) {
-    const pair = document.createElement('div');
-    const term = document.createElement('dt');
-    const detail = document.createElement('dd');
-    term.textContent = label;
-    detail.textContent = value == null || value === '' ? reason || 'Unavailable' :
-      format ? format.format(value) : value;
-    pair.append(term, detail);
-    fields.append(pair);
+function tableRow(row) {
+  const meta = row._metadata || {};
+  const tr = document.createElement('tr');
+  function cell(value, format, reason, isNumber) {
+    const td = document.createElement('td');
+    if (isNumber) td.className = 'number';
+    if (value == null || value === '') {
+      td.textContent = '—';
+      td.classList.add('missing');
+    } else td.textContent = format ? format.format(value) : String(value);
+    if (reason) td.title = reason;
+    tr.append(td);
+    return td;
   }
-  field('Time CT', row['Time CT'] ? central.format(new Date(row['Time CT'])) : null);
-  for (const key of ['Model', 'Market', 'Tier']) field(key, row[key]);
-  field('Segment', meta.segment);
-  field('Status', meta.status, null, 'Research only');
-  field('EV', row.EV, percent);
-  for (const [label, value] of Object.entries(meta.comparison_ev)) field(label, value, percent);
-  field('SP+ baseline EV', meta.baseline_ev, percent, meta.baseline_status);
-  field('Full Kelly', row['Full Kelly'], percent);
-  field('Adjusted Kelly', row['Adj. Kelly'], percent, meta.adjusted_kelly_null_reason);
-  field('Historical cash P&L', row['Hist. P&L'], dollars, meta.cash_coverage);
-  field('$/Bet', row['$/Bet'], dollars, meta.cash_coverage);
-  field('Paper P&L (stake units)', row['Paper P&L']);
-  article.append(title, fields);
-  return article;
+  cell(row['Time CT'] ? new Date(row['Time CT']) : null, central);
+  cell(row.Bet);
+  cell(row.Model);
+  cell(row.Tier);
+  cell(row.EV, percent, meta.status, true);
+  cell(meta.baseline_ev, percent, meta.baseline_status, true);
+  cell(row['Full Kelly'], percent, meta.full_kelly_basis || meta.full_kelly_null_reason, true);
+  cell(row['Adj. Kelly'], percent, meta.adjusted_kelly_null_reason, true);
+  cell(row['Hist. P&L'], dollars, meta.cash_coverage || meta.cash_attribution_status, true);
+  cell(row['$/Bet'], dollars, meta.cash_coverage || meta.cash_attribution_status, true);
+  cell(row['Paper P&L'], null, meta.paper_reference_coverage, true);
+  cell(meta.status || 'Research only').classList.add('status');
+  return tr;
 }
 function render() {
   const rows = sheet.rows.filter(row =>
     (view.value === 'All records' || (row.EV != null && row.EV > 0)) &&
     filters.every(([key, input]) => input.value === 'All' || row[key] === input.value));
   rows.sort(compare);
-  count.textContent = rows.length + ' of ' + sheet.total_records + ' model records';
-  records.replaceChildren(...rows.map(card));
+  count.textContent = rows.length + ' of ' + sheet.total_records + ' model records · — = unavailable';
+  records.replaceChildren(...rows.map(tableRow));
 }
 form.addEventListener('change', render);
-form.addEventListener('reset', () => setTimeout(render, 0));
+form.addEventListener('reset', () => setTimeout(() => {
+  view.value = '__DEFAULT_VIEW__';
+  sort.value = sheet.default_sort;
+  for (const [, input] of filters) input.value = 'All';
+  render();
+}, 0));
 render();
 </script>
 </body>

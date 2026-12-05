@@ -61,3 +61,5 @@ The R13 daily projection uses the frozen ledger contract plus available quote pr
 
 The frozen R13 runtime can emit Full Kelly on an integer-line conditional EV row while its push probability is unknown. This is a conditional single-bet diagnostic under refunded pushes; the operational projection labels that basis without altering the archived number. Adjusted Kelly remains subject to the frozen release's own allocation authority.
 
+The daily HTML uses the shared compact table presentation: default positive-EV chat view, separate all-record view, EV-first sorting, compact model/market/tier filters, and a null dash with provenance reasons. This only changes presentation of the frozen ledger.
+

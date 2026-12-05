@@ -71,12 +71,12 @@ def build_daily(archive, *, standardized_xlsx=False, published_spplus=None,
         with (output / name).open("x", encoding="utf-8") as f:
             json.dump(data, f, indent=2, allow_nan=False)
     template = Path(__file__).with_name("ncaafb_interactive.html").read_text(encoding="utf-8")
-    payload = json.dumps(chat, allow_nan=False).replace("<", "\\u003c")
+    payload = json.dumps(interactive, allow_nan=False).replace("<", "\\u003c")
     with (output / "chat_display.html").open("x", encoding="utf-8") as f:
-        f.write(template.replace("__BETSHEET__", payload))
+        f.write(template.replace("__BETSHEET__", payload).replace("__DEFAULT_VIEW__", "Positive EV"))
     all_payload = json.dumps(interactive, allow_nan=False).replace("<", "\\u003c")
     with (output / "all_records_display.html").open("x", encoding="utf-8") as f:
-        f.write(template.replace("__BETSHEET__", all_payload))
+        f.write(template.replace("__BETSHEET__", all_payload).replace("__DEFAULT_VIEW__", "All records"))
     if standardized_xlsx:
         from .ncaafb_workbook import write_workbook
         write_workbook(chat, export, presentation, output / "standardized_betsheet.xlsx")

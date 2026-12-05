@@ -116,11 +116,15 @@ class DailyTests(unittest.TestCase):
 
         html = (out / "chat_display.html").read_text(encoding="utf-8")
         embedded = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
-        self.assertEqual(json.loads(embedded), json.loads((out / "chat_display.json").read_text()))
+        self.assertEqual(json.loads(embedded), all_display)
+        self.assertIn('<table aria-label="NCAAFB model records">', html)
+        self.assertIn("['Positive EV', 'All records'], 'Positive EV'", html)
+        self.assertNotIn("document.createElement('article')", html)
         all_html = (out / "all_records_display.html").read_text(encoding="utf-8")
         all_embedded = all_html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
         self.assertEqual(json.loads(all_embedded), all_display)
         self.assertIn("All records", all_html)
+        self.assertIn("['Positive EV', 'All records'], 'All records'", all_html)
 
         from openpyxl import load_workbook
 
@@ -145,7 +149,7 @@ class DailyTests(unittest.TestCase):
         html = (out / "chat_display.html").read_text(encoding="utf-8")
         embedded = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
         data = json.loads(embedded)
-        self.assertEqual(data, json.loads((out / "chat_display.json").read_text()))
+        self.assertEqual(data, json.loads((out / "all_records_display.json").read_text()))
         self.assertIn("Test </script> <Team>", data["rows"][0]["Bet"])
         self.assertNotIn("<", embedded)
 
