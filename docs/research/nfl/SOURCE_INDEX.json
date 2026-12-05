@@ -572,13 +572,19 @@
   },
   "latest_research_checkpoint": {
     "date_ct": "2026-12-05",
-    "commit_after_checkpoint": "4c8d3b0e453c79860f5ba509be0ed9ae6ae9edb0",
+    "commit_after_checkpoint": "09a0b5913d3b5fae3f34d1c47bb3becfc92a6f5d",
     "report_path": "docs/research/nfl/2026-12-05-tail-support-boundary.md",
     "receipt_path": "docs/research/nfl/2026-12-05-tail-support-boundary.json",
     "outputs_changed": false,
     "models_refitted": 0,
     "prospective_games_added": 0,
     "actual_cash_pnl_computed": false,
-    "next_task": "Run row-level attribution on the private source/export; otherwise remain blocked."
+    "next_task": "Run row-level attribution on the private source/export; otherwise remain blocked.",
+    "verification": {
+      "workflow_run_id": 47477238725,
+      "conclusion": "success",
+      "repository_tests": 128,
+      "nfl_research_tests": 53
+    }
   }
 }
