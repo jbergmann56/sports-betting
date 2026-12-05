@@ -175,3 +175,41 @@ The source's 350-resample training-date bootstrap gives Away −2.5 probability 
 ### Decision impact and next action
 
 Mark only `independent_original_gs_spread_checkpoint_available=true`, with this precise scope: original package recovered and byte-identical score replayed. Keep the exact frozen historical V15 ledger, price-verified paired cohort and operational SQLite readback flags false. Next seek V15 original historical per-game predictions or capture a qualifying prospective full slate under the registered protocol. No V11 scoring, frozen source, account data, tier, stake or wager changed.
+
+## Run status — 2026-12-04 V15 historical-ledger candidate classification
+
+**Priority 1 exact historical V15 ledger: still BLOCKED.** Two saved all-game CSVs and the October 24 executed-upgrade package were recovered and audited. They strengthen provenance for retrospective V15 research, but do not supply the original per-game as-of forecast ledger.
+
+### Objective and hypothesis
+
+Test whether the November 2 V15 all-game validation exports or October 24 executed-upgrade package contain the exact frozen historical V15 predictions needed for a matched Grand Salami comparison. The candidate hypothesis failed: the all-game probabilities are explicitly retrospective final-model replays, while the October 24 package contains a single current-season scoring snapshot and a short October 13–23 retrospective replay. Neither establishes historical point-in-time model releases and pregame feature/quote cutoffs for each 2022–25 game.
+
+### Sources, population, version and cutoff
+
+- Private `NHL_V15_UNDER65_ALL_6551_HISTORICAL_SCORES_20261102.csv`, SHA-256 `6e3542e28b2e576520816a6c6a28c84a69109541e12e29d40fe6025cb5ef08dd`.
+- Private `NHL_V15_C5_C6_ALL_6551_GAME_VALIDATION_20261102.csv`, SHA-256 `3557da3a10136cbe8e55b49eb7b38a620b5ead28326b93be89042de8a1df0bab`, in `NHL_V15_C5_C6_CHRONOLOGICAL_VALIDATION_PACKAGE_20261102.zip`, SHA-256 `e08cc5b1a17090a91dfd255f88d0eda6e56e2a7bba64527e629f136655a54e87`. Its source report states that final frozen V15 historical predictions are **retrospective**, while C0/C4/C5/C6 use earlier-year training.
+- Private `NHL_V15_EXECUTED_UPGRADE_2026_10_24.zip`, SHA-256 `8329a9efeb0eb5eeb705e416f3e688a56d9ac6236d01b877c48b355acede1fb2`. It embeds the V15 authority `NHL-MODEL-AUTHORITY-V15-2026-10-22`, Conditional Count V6 PoissonRegressor(alpha=10), trained through 2025; its README says the 2023–25 model-selection walk-forward was **not** rerun by that package. Its October 24 score uses results through October 23 (167 current-season finals) and a 12-game user-pasted board; it lacks a direct GS quote. Its 58-game October 13–23 replay is marked `RETROSPECTIVE_NEW_MODEL_NOT_ORIGINAL_PREBET_AUTHORITY` for pre-authority dates.
+- Both November 2 CSVs have exactly 6,551 unique game IDs: 952 season-end 2021, 1,401 2022, 1,400 2023, 1,400 2024 and 1,398 2025. They preserve observed/hybrid/inferred market classifications, but their `V15_frozen_retro_mu` and `V15_frozen_retro_p_under65` fields do not contain per-game original forecast issue times, frozen historical release IDs, or original feature/quote capture cutoffs. The `chronological_mu` field is populated on 5,599 rows and represents a separate refit family. No retrospective row is admitted as an exact historical pregame V15 forecast solely from these exports.
+
+### Method, comparison and quantitative result
+
+Joined the two all-game CSVs one-to-one by game ID and compared the three common numeric prediction fields as saved strings. This is a provenance/identity audit, not a probability-performance comparison. The planned Grand Salami comparison baseline remains the market-sum Poisson control on future complete direct-price slates.
+
+| Audit item | Result |
+|---|---:|
+| Unique IDs in each file and intersection | 6,551 / 6,551 / 6,551 |
+| Exact matching retrospective V15 means | 6,551 / 6,551 |
+| Exact matching retrospective V15 Under-6.5 probabilities | 6,551 / 6,551 |
+| Exact matching chronological means | 6,551 / 6,551 (including blank pairs) |
+| Rows with original per-game V15 issue time and feature/quote cutoff in these CSVs | 0 verified |
+| Newly qualified exact historical V15 GS comparison slates | 0 |
+
+The October 24 package's V15 authority reports a historical 3,898-game 2023–25 validation summary and an October 24 12-game score. Those aggregates and single-slate scores are **not** an original continuous historical forecast ledger. The archived November 2 C5 report's 1,576 comparable Under-6.5 quote rows have mixed observed/hybrid/inferred provenance and concern individual totals, not direct Grand Salami prices.
+
+### Uncertainty, calibration, limitation and decision
+
+Exact identity across duplicated columns supports file consistency, not historical as-of validity. No new calibration estimate or paired uncertainty interval was computed, because the purpose was artifact classification and no eligible GS forecast/quote cohort was recovered. Historical V15 performance figures in the source packages are retrospective or chronologically refitted individual-total analyses with different populations; they cannot be interpreted as prospective Grand Salami evidence. Keep `exact_frozen_historical_v15_forecast_ledger_available=false`, `prospective_timestamped_paired_gs_quotes_collected=false`, and operational-store readback false. No model, tier, stake, wager, account import or frozen V11 behavior changed.
+
+### Next step
+
+Search the original V15 scoring snapshots or release manifest for immutable per-game prediction records with model version, issuance time, feature cutoff, quote identity and golden replay. If unavailable, leave exact V15 out of the primary matched comparison and collect the first qualifying prospective full-slate capture under the registered protocol.
