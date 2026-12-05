@@ -264,6 +264,15 @@ Documentation and aggregate source evidence only. No frozen scorer, operational 
 - [x] Emit 244 ML/totals component records from 488 mirrored source role-side rows; preserve seven selected probability values and 237 unsupported sides exactly.
 - [x] Keep original per-side Pass/Lean labels, source component identity, SRS observation claim, null feature cutoff and zero wager authorization. [Implementation and acceptance](docs/research/ncaafb/SHARED_COMPONENT_CONTRACT_20261205.md).
 - [x] Pass 14 new tests (28 combined), three real-source corruption checks, exact probability-copy and deterministic chronological acceptance; confirm 732 unique combined records over61 games.
-- [ ] Evaluate the five ML/two half-point totals estimates against market baselines using the already verified61 finals ledger, with selected-population and small-sample limits.
+- [x] Evaluate the five ML/two half-point totals estimates against market baselines using the already verified61 finals ledger, with selected-population and small-sample limits.
 
 Research-only projection. No frozen model/scorer, operational policy, sizing, source artifact, actual cash P&L or modeldata import changes.
+
+## NCAAFB selected component score comparison (2026-12-05)
+
+- [x] Score five ML and two half-point totals estimates against paired no-vig market baselines using the existing verified ledger; [results and limitations](docs/research/ncaafb/SHARED_COMPONENT_OUTCOME_COMPARISON_20261205.md).
+- [x] Preserve237 unsupported records as exclusions, avoid mirrored-role/opposite-side duplication, and report exact empirical paired resampling plus broad hit-rate reference limits.
+- [x] Pass12 new tests (40 combined), independent point-metric checks, deterministic replay and altered-ledger checksum rejection. No source verification or ledger integration repeated.
+- [ ] Run descriptive spread-dependent diagnostics on the61 Shadow/market games using bins fixed here: absolute line <=3, (3,7], (7,14], >14; integer/half-point coverage separate. Preserve pushes and one canonical side per game.
+
+ML scores slightly worse; two totals wins score better but do not validate an edge. No model, operational tier/eligibility/sizing, actual cash P&L or modeldata-import change follows.

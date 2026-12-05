@@ -47,3 +47,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Research shared ML/totals contract
 
 [The shared-component adapter](../research/ncaafb/SHARED_COMPONENT_CONTRACT_20261205.md) copies fixed Week12 ML/totals estimates into 244 research records, with mirrored-role deduplication and explicit missing components. scripts/research/ncaafb_week12_shared_component_contract.py reuses the spread adapter's validation helpers, does not invoke a scorer, and cannot authorize a wager. Shared component labels are source provenance, not new independent challengers or operational releases. Original tiers, sizing and quote/feature timing limitations remain unchanged.
+
+## Selected shared-component outcome research
+
+[The Week12 selected comparison](../research/ncaafb/SHARED_COMPONENT_OUTCOME_COMPARISON_20261205.md) joins five ML and two totals estimates to the existing verified finals ledger. scripts/research/ncaafb_week12_shared_component_outcomes.py is a descriptive evaluator with paired same-quote market baselines; it does not modify the ledger, source probabilities or operational scorer. ML point scores are slightly worse; totals has only two wins, insufficient for validation. Original rules and authorization remain unchanged.
