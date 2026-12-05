@@ -33,6 +33,44 @@ def comparison_columns(rows):
     return comparisons
 
 
+COVERAGE_FIELDS = {
+    "internal_ev": "EV",
+    "conditional_ev": "conditional_ev",
+    "full_kelly": "Full Kelly",
+    "adjusted_kelly": "Adj. Kelly",
+    "baseline_ev": "Baseline EV",
+    "historical_cash_pnl": "Hist. P&L",
+    "cash_pnl_per_bet": "$/Bet",
+    "published_spplus_probability": "published_spplus_board_second_probability",
+    "published_spplus_margin": "published_spplus_board_second_margin",
+}
+
+
+def numerical_coverage(rows):
+    """Report populated numeric values, including zero, without changing records."""
+    rows = list(rows)
+    def summarize(group):
+        result = {}
+        for label, field in COVERAGE_FIELDS.items():
+            populated = invalid = 0
+            for row in group:
+                try:
+                    value = numeric(row.get(field))
+                except (TypeError, ValueError, OverflowError):
+                    invalid += 1
+                    continue
+                populated += value is not None
+            result[label] = {"populated": populated, "total": len(group),
+                             "missing": len(group) - populated - invalid,
+                             "invalid": invalid}
+        return result
+    models = {}
+    for row in rows:
+        models.setdefault(row["Model"], []).append(row)
+    return {"overall": summarize(rows),
+            "by_model": {model: summarize(group) for model, group in sorted(models.items())}}
+
+
 def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
     ledger = Path(ledger)
     with ledger.open(encoding="utf-8-sig", newline="") as f:
@@ -55,7 +93,8 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
     return chat, {"columns": columns, "rows": records}, {
         "ledger_sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),
         "input_records": len(rows), "export_records": len(records),
-        "positive_records": chat["eligible_records"], "production": "NO"
+        "positive_records": chat["eligible_records"], "production": "NO",
+        "numerical_coverage": numerical_coverage(records)
     }
 
 def build_daily(archive, *, standardized_xlsx=False, published_spplus=None,
