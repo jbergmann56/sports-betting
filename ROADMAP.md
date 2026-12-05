@@ -199,3 +199,13 @@ No application code, operational model, quote, probability, tier, sizing or cash
 - [ ] Audit historical training/feature chronology and independent timing evidence, then extend multiweek supported-model comparison.
 
 Research CLI and test changes only. No operational probability, tier, sizing, modeldata import or actual cash P&L change.
+
+## NCAAFB historical chronology audit (2026-12-04)
+
+- [x] Recover original clean historical source and rolling archive; reproduce 904 retained training/holdout rows, preserving 11 conflict exclusions.
+- [x] Recover Week 12 source manifest, match all 61 frozen features, verify 8/8 raw source hashes and distinguish feature-build time from quote time; [audit](docs/research/ncaafb/CHRONOLOGY_AUDIT_20261204.md).
+- [x] Establish that all 67 Week 11 kickoffs precede Shadow V3 freeze; do not count them as prospective V3 evidence.
+- [ ] Recover historical rating/slope generation and as-of source snapshots; verify per-game result exclusion and model-selection chronology.
+- [ ] Audit full Week 12 daily_features dependencies and identify supported later-week comparison cohorts with separate quote/feature/release timing.
+
+Documentation and aggregate evidence only. No operational code, model, tier, eligibility, sizing, P&L or modeldata-import change. Earlier final-verification and evaluator-integration checkboxes are historical; both gates are complete.
