@@ -296,3 +296,34 @@ The frozen V15 rows are `NHL V15 Conditional Count`, model SHA above, for indivi
 ### Uncertainty, calibration, decision and next step
 
 This is a source/chronology diagnostic, not a validated V15 Grand Salami proper-score or calibration test. Ten games on one partial date cannot establish historical distribution, between-date uncertainty, prospective GS performance, direct-price EV or ROI. The manifest's pregame timestamps support a **single saved V15 forecast checkpoint**, but its unverified quote time and missing 11th game bar paired GS cohort admission. Keep `exact_frozen_historical_v15_forecast_ledger_available=false` and `prospective_timestamped_paired_gs_quotes_collected=false`; do not infer actual-store synchronization. Next seek additional original pregame V15 snapshots with complete date/feature/quote evidence, and separately collect a fully paired future GS slate. No frozen V11 scoring, model, tier, Kelly, account data or wager changed.
+
+## Run status — 2026-12-05 October 25 V15 candidate and private-store title check
+
+**Priority 1 exact historical V15 ledger: BLOCKED. Priority 0 operational-store readback: BLOCKED.** This run classified a separately saved October 25 market export and checked saved-file titles for an NHL modeldata store; neither gate was marked complete.
+
+### Objective and hypothesis
+
+Test whether `NHL_V15_2026_10_25_ALL_30_MARKETS.csv` provides the missing issued V15 forecast rows for a second current-season date, and whether an accessible saved-file title identifies the actual shared NHL `gambling/modeldata` SQLite. The CSV does not contain V15 probabilities, and the title search did not identify that operational store. This is a scoped discovery result, not proof that the store or estimator does not exist elsewhere.
+
+### Sources, population, version and cutoff
+
+The October 25 CSV SHA-256 is `a073657de7633f750a621d4cc6fc3fe19f7b914ce903f071f9686a8dc369750a`. It has 30 market-side rows for five games: 10 moneyline, 10 puck-line and 10 individual-total sides. The totals model label is `NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22`; all ten totals rows have blank Model P, Model EV, Full Kelly and Adjusted Kelly and status `V15_FITTED_POISSON_ESTIMATOR_NOT_RECOVERED`. All 30 rows have zero authorized stake. Source provenance says `USER_SUPPLIED_QUOTES_OCT25_UNTIMESTAMPED`; no original bookmaker capture time, feature cutoff or GS direct price is present.
+
+A current title-only saved-file search for `modeldata` returned one NCAABB transfer ZIP, not the actual shared NHL SQLite. This search does not inspect the user's local private path or prove operational absence. No import or independent readback was attempted. The October 27 single-date V15 freeze remains the separately verified, incomplete quoted-slate checkpoint.
+
+### Method, comparison, quantitative result and limits
+
+Parsed all CSV rows and counted markets, model/status fields and populated probability fields. A source-title search tested accessible saved-file metadata. No probability model was executed; the eventual direct GS comparison baseline remains market-sum Poisson on a complete paired cohort.
+
+| Candidate evidence | Count | Gate result |
+|---|---:|---|
+| October 25 total sides labeled V15 authority | 10 | 0 populated Model P; no issued forecast recovered |
+| October 25 complete market-side rows | 30 | Quote time unverified; no GS direct quote |
+| NHL operational modeldata SQLite title hits | 0 | No receipt or independent readback |
+| Newly eligible GS paired slates | 0 | No change |
+
+No calibration, Brier difference, uncertainty interval, EV, ROI or sizing inference is available from blank model fields. The title-only store search is limited to accessible saved-file names. Keep exact historical V15 ledger, prospective paired quotes and operational-store synchronization flags false.
+
+### Next step and boundaries
+
+Find an actual issued V15 score archive with model and input digests, issue time, feature cutoff, event joins and replay parity; locate the approved private operational SQLite path and produce an actual staged-import receipt plus independent readback before changing that gate. Continue the separate prospective full-slate capture protocol. No frozen V11 scoring, model authority, tier, account data, stake or wager changed.
