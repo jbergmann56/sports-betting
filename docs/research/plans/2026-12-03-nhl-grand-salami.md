@@ -245,3 +245,7 @@ No confidence interval, calibration statistic, market ROI or EV edge is estimabl
 ### Next step
 
 Continue exact-name/member searches for a true historical V15 prediction issuance manifest or score archive with per-game issue time, release ID, feature cutoff, quote identity and replay parity. Independently capture the first qualifying prospective paired GS slate under the registered protocol.
+
+## Run status — 2026-12-05 fixed recency sensitivity registration
+
+**Priority 4 protocol subgate: REGISTERED; implementation and evaluation PENDING.** The [fixed prospective recency protocol](2026-12-05-nhl-grand-salami-recency-sensitivity.md) specifies one 730-day half-life integer-split challenger, original V14 850-regular-slate source cutoff 2025-04-17, unchanged integer-split and market-sum controls, same future paired direct-quote cohort, legal push settlement, date bootstrap and multiplicity-aware reporting. This is an assumption fixed before prospective outcomes, not an empirical result or preferred model. At registration: 0 prospective candidate scores, 0 paired Brier differences and 0 calibration rows. Existing historical tests have already been inspected and remain descriptive. The code is not implemented and no model, tier, Kelly, account data, wager or frozen V11 scoring changed. Exact historical V15 ledger and actual operational SQLite readback remain blocked. Next review a separate research-only implementation and obtain a qualifying pre-outcome paired slate.
