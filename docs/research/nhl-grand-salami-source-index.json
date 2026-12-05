@@ -347,5 +347,17 @@
     "original_scored_at_recorded": false,
     "nov6_replay_parity_verified": false,
     "exact_historical_v15_issued_ledger_recovered": false
+  },
+  "rolling_v15_source_followup": {
+    "reviewed_on": "2026-12-05",
+    "rolling_archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf",
+    "nhl_market_quote_rows": 360,
+    "nhl_moneyline_rows": 120,
+    "nhl_spread_rows": 120,
+    "nhl_game_total_rows": 120,
+    "direct_grand_salami_quote_rows": 0,
+    "declared_nov6_v15_source_csv_archive_members": 0,
+    "exact_historical_v15_issued_ledger_recovered": false,
+    "prospective_paired_gs_cohort_recovered_from_export": false
   }
 }
