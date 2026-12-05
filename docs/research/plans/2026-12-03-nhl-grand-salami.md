@@ -109,3 +109,36 @@ The next safe action is still to obtain the approved private archive/local datab
 ## Run status — 2026-12-04 paired-cohort pre-registration
 
 **Priority 2 protocol subgate: registered; data gate remains pending.** The [paired-cohort protocol](2026-12-04-nhl-grand-salami-paired-cohort.md) was committed before any qualifying 2026-12-05-or-later slate outcomes. It fixes the population, same-book five-minute quote window, pregame cutoff, legal three-outcome settlement, market-sum Poisson baseline, paired scoring and date-clustered uncertainty method. The existing Grand Salami capture adapter was read to align the protocol with its exact dated official-time event and full-slate checks. This registration contains no new quotes, scores or model results: 0 eligible prospective slates and 0 paired direct-price comparisons at registration. The full Priority 2 gate remains open until a complete, timestamped prospective capture and immutable pre-outcome score manifest are recorded. Priority 0 actual-store readback and Priority 1 exact frozen comparison recovery remain blocked. No frozen V11 behavior or authorization changed.
+
+## Run status — 2026-12-04 prospective capture readiness audit
+
+**Priority 2 capture acceptance: PENDING.** This is a code-and-protocol audit, not a captured slate or model validation.
+
+### Objective and hypothesis
+
+Determine whether the pinned NHL capture adapter by itself can establish every field required for the pre-registered same-book, five-minute Grand Salami cohort. The hypothesis was that a successful saved-input capture receipt might suffice. Source review shows that it supplies several necessary fields but does not, by itself, certify all paired-cohort requirements.
+
+### Exact sources, population, inclusion and coverage
+
+Read the commit-pinned `capture_grand_salami.py` (blob `ad707e156bc43aa0f91c9d68419603e4d22a0f69`), `capture_intake.py` (blob `3dabe92b6c900a6a4ce0a69ccae56918afe320af`) and `pasted_board.py` (blob `d72af64739ecd458b0f79d6910bd811ad7122bda`) at `sport/nhl` commit `9816cdf27a35eca1cf698670b591b5062580d738`, alongside the [registered paired-cohort protocol](2026-12-04-nhl-grand-salami-paired-cohort.md). This audit covers code paths and evidence fields, not observed quotes: 0 captured prospective slates, 0 eligible paired slates and 0 outcome observations. Include future dates in the coverage ledger even when a quote is missing or blocked. Only complete regular-season Central Time slates with pregame, same-book, timestamped direct and constituent totals within five minutes may enter paired scoring.
+
+### Model/version, method and baseline
+
+No model was run. The code is a saved-input research adapter over the shared Bovada capture; it does not certify a V11/V14/V15 forecast. The comparison baseline remains the pre-registered market-sum Poisson control, pinned with each future slate's inputs before results. The audit compared emitted receipt/evidence fields to each protocol acceptance item, without using finals or selecting dates.
+
+| Required evidence | Pinned adapter behavior | Cohort disposition |
+|---|---|---|
+| Direct GS identity, open pairs and official-time rule | Exact dated aggregate title, open pregame event, three paired markets; records aggregate event, market/outcome/price IDs, body hash, URL and capture times | Necessary direct-quote evidence if raw attempt is retained |
+| Constituent totals and original times | `prepare` records accepted game quotes, event IDs, attempt IDs, source URLs, snapshot and received times | Verify every official slate game and its paired total sides in the external cohort check |
+| Full slate | Caller supplies `full_slate_attested`; `prepare` records missing games and can return accepted games with missing games; `parse_event` trusts the caller's attestation | Compare official game-ID set, accepted physical games and aggregate rule independently; missing games block paired metrics |
+| Same book and five-minute window | Direct and physical rows originate from the shared Bovada run, but the functions do not compute a cross-row five-minute spread or issue a cohort eligibility decision | Check original per-attempt times and bookmaker identity across every direct and constituent quote |
+| Rule, score cutoff and immutable result | Exact aggregate official-time title is checked; no independent market-rule receipt, pre-outcome model manifest or final-score settlement is produced here | Preserve raw bytes and rule evidence, freeze model/input hashes before puck drop, then settle from official finals |
+| User-pasted fallback | `pasted_board.py` labels quotes `USER_PASTED_UNAUTHENTICATED` and leaves quote-modification time unknown | Retain as presentation/coverage evidence; no primary cohort admission without independent time/book/rule verification |
+
+### Quantitative result, uncertainty and decision
+
+The inspected adapter has three Grand Salami market pairs and expects six physical-game quote slots per accepted game, but there are **zero new capture records** in this audit. No Brier, log loss, calibration, paired interval, EV, ROI or sizing result is estimable. This is a deterministic implementation-coverage diagnostic, not out-of-sample or prospective model evidence. A successful `COMPLETE_SAVED_INPUT_RESEARCH` receipt alone does not establish primary-cohort eligibility, operational SQLite synchronization, frozen-model parity or wagering authorization. Keep all related source-index availability flags unchanged.
+
+### Next step
+
+At the next eligible pregame slate, retain the original shared capture manifest/attempt bytes and official schedule; independently verify the official versus accepted game-ID sets, all direct and constituent quote IDs, same book, maximum five-minute capture-time spread, individual freshness, and explicit market rule. Freeze a per-slate model/input/quote manifest before first puck drop, including blocked reasons and both quote sides. Only after official finals should legal settlement and the pre-specified paired metrics be computed.
