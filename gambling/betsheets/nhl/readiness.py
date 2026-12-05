@@ -7,6 +7,7 @@ import argparse
 import datetime as dt
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 from . import delivery, inline_export as ie
@@ -67,7 +68,7 @@ def history_snapshot(root, daily):
         raise ValueError("history snapshot checksum mismatch")
     cutoff = dt.date.fromisoformat(daily["date"]).isoformat()
     # immutable ignores unpinned WAL files; native snapshot is a SQLite backup.
-    with sqlite3.connect(path.resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
+    with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
         count, latest = db.execute("SELECT count(*),max(date) FROM games WHERE date < ?",(cutoff,)).fetchone()
     if delivery.digest(path) != expected:
         raise ValueError("history snapshot changed during report")
