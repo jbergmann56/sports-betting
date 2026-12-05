@@ -374,3 +374,11 @@ The runner is diagnostic infrastructure only. It does not fit, smooth, score
 performance, change probabilities or create allocations. See
 [2026-12-05-tail-attribution-runner.md](2026-12-05-tail-attribution-runner.md)
 and its JSON receipt.
+
+
+### Verification update — December 5, 2026
+
+GitHub Actions run 47481457118 passed: documentation gate, 128 repository
+tests, frozen-history audit and 58 NFL research tests, including five runner
+tests. The private row-level export was not present, so no attribution result
+was computed.
