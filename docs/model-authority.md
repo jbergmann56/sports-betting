@@ -25,3 +25,7 @@ python -m unittest discover -s tests -v
 ```
 
 Track missing artifacts, exceptions, and any observed discrepancy under the corresponding sport document. A command in this document is a required verification step, not evidence that it has already passed.
+
+## NHL Grand Salami research authority (2026-12-03)
+
+The [research plan](research/plans/2026-12-03-nhl-grand-salami.md) and [pinned source index](research/nhl-grand-salami-source-index.json) register recovered original V14/V13 and V15-clone evidence with explicit gaps. Original V14 replay is a historical numerical audit; its nonzero push at a half-goal line is not a settlement-consistent probability. Integer-split and parity-matched methods are separate research challengers. The V15 prior-season clone is not the frozen historical V15 release. PR #23 merged to `sport/nhl`, not `main`; PRs #21/#22 remain open. Neither this index nor an import into STAGED modeldata constitutes production promotion, live parity certification or wagering authorization. Preserve frozen V11 operational scoring and mark missing adjusted Kelly unavailable.
