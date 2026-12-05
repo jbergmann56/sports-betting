@@ -383,3 +383,24 @@ Hash and inventory the archives; filter the rolling export by NHL and model labe
 ### Uncertainty, decision impact and next step
 
 The three rows do not estimate calibration, season transfer or GS performance. The November 19 comparison is descriptive and uses a pasted, unverified price snapshot; its parity failure prevents certifying reconstructed score-time features. Keep `exact_frozen_historical_v15_forecast_ledger_available=false`, prospective paired GS coverage at zero and operational modeldata readback false. Seek the byte-verifiable original November 6 source CSV and feature/cutoff manifest, then reconcile the three archived probabilities before expanding the historical ledger. No frozen V11 scoring, model authority, account data, tier, stake or wager changed.
+
+
+## Run status — 2026-12-05 original V15 source and direct-quote follow-up
+
+**Priorities 1–2: still BLOCKED.** A targeted follow-up tested whether the rolling archive's declared November 6 V15 source CSV or a direct Grand Salami quote could close either gate. Neither was found in the inspected sources.
+
+### Objective, sources, population and cutoff
+
+Search for `NHL_V15_DAY0_RESEARCH_20261106.csv` and a direct GS quote. The SHA-256-verified rolling archive is `d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf`. Inspect its 2,111 member names, the NHL-only rows of `exports/market_quotes.csv`, Library title/content search for the source name and batch ID, and GitHub default-branch code search for the exact source filename. The Library content search returned unrelated broad matches; it is not proof that no private copy exists. No account rows or wager records were imported or analyzed. The V15 source is the November 6 frozen-morning individual-total scorer with a claimed 13:38 UTC probability as-of; the original scoring execution time, exact feature vector and immutable source bytes remain unavailable. The quote export spans saved archival NHL batches, not a newly certified prospective GS collection window.
+
+### Method, baseline and quantitative result
+
+Filter `exports/market_quotes.csv` to `sport=NHL`, then count market labels and search their market/side text for Grand Salami terms. The same-book direct-GS/constituent comparison remains the registered baseline and requires a complete, independently timestamped eligible slate. This follow-up did not score models or settle bets.
+
+| Archive check | Count | Gate impact |
+|---|---:|---|
+| NHL market-quote rows | 360 | 120 moneyline, 120 spread, 120 individual game total |
+| Direct Grand Salami market rows | 0 | No paired direct-GS cohort from this export |
+| Exact declared Nov 6 source CSV members | 0 | Three indexed V15 values still lack source-byte readback |
+
+Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME` statuses. Those labels are archive metadata, not independent quote-timestamp certification. No new calibration, Brier/log loss, EV, ROI or uncertainty estimate follows from this inventory. Keep exact issued historical V15 ledger, qualifying paired GS slate and operational SQLite readback gates false. Next obtain the original November 6 score CSV and feature manifest from an approved private source, or a complete same-book prospective direct-GS/constituent slate. The Oct 25 original spread scoring checkpoint remains recovered within its prior quote-time limits. No model, V11 scoring, account data, tier, stake or wager changed.
