@@ -313,5 +313,16 @@
     "original_book_and_quote_time_verified": false,
     "complete_gs_slate": false,
     "continuous_exact_historical_v15_ledger_recovered": false
+  },
+  "v15_oct25_export_audit": {
+    "reviewed_on": "2026-12-05",
+    "csv_sha256": "a073657de7633f750a621d4cc6fc3fe19f7b914ce903f071f9686a8dc369750a",
+    "market_side_rows": 30,
+    "v15_labeled_total_sides": 10,
+    "populated_v15_model_probability_rows": 0,
+    "quote_time_verified": false,
+    "grand_salami_direct_quote_present": false,
+    "operational_nhl_modeldata_sqlite_title_hits": 0,
+    "exact_historical_v15_issued_ledger_recovered": false
   }
 }
