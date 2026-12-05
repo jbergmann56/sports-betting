@@ -1,0 +1,83 @@
+{
+  "actual_cash_pnl": null,
+  "actual_cash_pnl_status": "UNAVAILABLE_NO_RECONCILED_WAGER_AND_SETTLEMENT_EVIDENCE",
+  "audit_version": "NCAAFB-B1-COVERAGE-V1",
+  "conference_championship_candidates": 10,
+  "legacy_archive": {
+    "filename": "02-NCAAFB_DB_CLEAN-3-.csv",
+    "game_id_fields": [],
+    "nonempty_game_id_values": 0,
+    "rows": 4572,
+    "rows_by_year": {
+      "2018": 236,
+      "2020": 202,
+      "2021": 802,
+      "2022": 1525,
+      "2024": 1617,
+      "2025": 190
+    },
+    "sensitive_fields_present": true,
+    "sha256": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23"
+  },
+  "limitations": [
+    "Event classification uses explicit championship/bowl/CFP notes and FBS divisions; week alone is not a classifier.",
+    "Numeric spread/total columns do not establish bookmaker, side prices, or point-in-time quote provenance.",
+    "Schedule pregame Elo is not a complete, verified as-of feature bundle.",
+    "Candidate inventory is not a certified season-wide census or an eligible model comparison cohort."
+  ],
+  "line_source": {
+    "columns": [
+      "game_id",
+      "season",
+      "week",
+      "game_spread",
+      "over_under",
+      "home_favorite",
+      "home_team_spread",
+      "game_spread_available",
+      "odds_source"
+    ],
+    "filename": "05-betting_2023-1-.csv",
+    "rows": 911,
+    "sha256": "cfed792e461bc619c466cef8033beb2f37e9b6af7e64f8f26efecfb1d7f93a54"
+  },
+  "model_authority_changed": false,
+  "model_comparison_eligible_games": 0,
+  "neutral_candidates": 6,
+  "nonneutral_candidates": 4,
+  "numeric_spread_candidates": 10,
+  "numeric_total_candidates": 10,
+  "population_counts": {
+    "BOWL_NON_CFP": 39,
+    "CFP": 3,
+    "CONFERENCE_CHAMPIONSHIP": 10,
+    "OUTSIDE_FBS_V_FBS": 2942,
+    "REGULAR_NON_CHAMPIONSHIP": 740
+  },
+  "raw_source_files_copied": false,
+  "reconstruction_staging": {
+    "filename": "04-NCAAFB_MASTER_RECONSTRUCTION_STAGING-2-.csv",
+    "game_id_fields": [],
+    "nonempty_game_id_values": 0,
+    "rows": 6079,
+    "rows_by_year": {
+      "2018": 236,
+      "2020": 202,
+      "2021": 802,
+      "2022": 1525,
+      "2023": 101,
+      "2024": 1617,
+      "2025": 1596
+    },
+    "sensitive_fields_present": true,
+    "sha256": "28f8e165afd35560ac9e32ad4e0919bea35f6f2c061e98c65f49d32e6d627784"
+  },
+  "schedule": {
+    "filename": "06-cfb_schedules_2023.txt",
+    "rows": 3734,
+    "sha256": "7ffc245da1242fc44c021dae724029074aece78544ba498937cc7703417f0dff"
+  },
+  "unknown_neutral_candidates": 0,
+  "verified_asof_feature_bundles": 0,
+  "verified_historical_quotes": 0
+}

@@ -1,0 +1,218 @@
+# Plan B — NCAAFB Statistical Model Research and Calibration
+
+Recorded: November 29, 2026 (America/Chicago). Source: user-supplied standalone Plan B.
+
+This is a separate, non-blocking research workstream. Daily betsheet development remains the operational priority. These statuses record the user's supplied baseline, not a claim that pending experiments have been executed or a model has been approved.
+
+## Scope and authority
+
+GitHub versions the research plan, decisions, code and safe fixtures. Continue using the existing `gambling/modeldata` store for model inputs and research evidence as that workstream is integrated; do not create a separate NCAAFB database or competing release registry. Its development branch is `feature/core-model-data-sqlite`; presence on that branch does not imply a merge to `main`.
+
+The working SQLite database stays on local disk, with consistent backups to OneDrive. Never run it from a synced folder. Every import reports files found, new objects, duplicates skipped, conflicts, missing dependencies and checksum results. Account transactions, wagers and realized cash P&L belong in the separate accounts SQLite. Importing research evidence never promotes a model.
+
+Keep frozen champion releases, original tiers and pre-bet authorizations unchanged. Research results do not automatically modify the daily betsheet's authoritative models.
+
+## B1. Seasonal and postseason segmentation
+
+Determine whether these game populations require independent models, adjustments or shared parameters.
+
+| Priority | Research task | Status |
+|---:|---|---|
+| 1 | Conference championship model evaluation | Partial |
+| 2 | Bowl game segmentation | Partial — archived workbook coverage checked; postseason week-code meaning, quote timing and complete outcomes remain unresolved |
+| 3 | College Football Playoff segmentation | Partial — 10 candidate playoff games located in archived rows across three seasons; only 2 have archived scores, and probability-release/quote timestamps are unverified |
+| 4 | Neutral-site performance effects | Partial — archive schema has no venue/neutral field; official locations classify only small known cohorts, so population-level estimation remains blocked |
+| 5 | Early-season versus established-season performance | Partial |
+| 6 | FBS versus FCS segmentation review | Partial |
+
+The [bowl source audit](BOWL_SEGMENTATION_SOURCE_AUDIT_20261204.md) found archived season/team/line/outcome fields for 2018, 2020–2022, 2024 and partial 2025. Special week codes 90–92 are not defined in the workbook, quote capture times are not reliable, and 2024–2025 results are incomplete; no postseason calibration or performance claim is supported yet.
+
+The [CFP source audit](CFP_SEGMENTATION_SOURCE_AUDIT_20261204.md) cross-matched official CFP schedules to the archived workbook: all 3 games in 2021–22, all 3 in 2022–23, and 4 of 11 games (first round only) in 2024–25. Only 2/10 candidate rows have archived scores; the remaining finals can be independently verified, but stored probabilities lack a frozen release identity and the workbook's game date/time does not establish quote capture time. No CFP calibration or season adjustment is claimed.
+
+The [neutral-site source audit](NEUTRAL_SITE_SOURCE_AUDIT_20261204.md) shows the broad historical workbook has 52 columns but no venue, stadium, location or neutral indicator. The supplied 2023 championship snapshot labels six of ten candidates neutral, and official CFP pages provide locations for known playoff games, but these are selected cohorts without timestamped quotes or full model-release provenance. No neutral-site adjustment was estimated or promoted.
+
+The [early-season source audit](EARLY_SEASON_ESTABLISHED_SOURCE_AUDIT_20261204.md) finds 841 archived games in weeks 1–4 and 2,245 in weeks 5–12, but no complete slope pair in the early group (0/841). SRS is present for 838/841 early games, while the derived estimate-percent field is present for 600/841. The archive therefore supports a coverage warning and possible separate feature policy, not a calibrated early-season adjustment.
+
+The [FBS/FCS source audit](FBS_FCS_SOURCE_AUDIT_20261204.md) finds 3,229 archived game tuples and 238 raw team labels, including many recognizable FCS opponents, but no division field, stable team ID or canonical name mapping. A defensible FBS/FCS comparison therefore remains blocked until an as-of classification map is attached to exact game IDs.
+
+## B2. Spread model research
+
+| Research task | Status |
+|---|---|
+| Champion vs. Challenger vs. Shadow V3 comparison | Partial |
+| Continuous probability calibration | Partial |
+| Partial-pooling optimization | Partial |
+| Key-number probability modeling | Partial |
+| SRS slope feature evaluation | Partial |
+| Spread-dependent performance segmentation | Partial — fixed61 Shadow/market size and line-type diagnostics completed; independent multiweek validation remains open |
+| Model-specific tier optimization | Pending |
+
+The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) exactly reproduces its saved Champion/Challenger snapshot and scores two pregame-stamped qualifying spreads. A separate Nov. 26–30 replay supplies Shadow V3 probabilities for 63/67 spreads and permits an exploratory Challenger 1 equation extension; quote timestamps are unknown, and neither analysis is a verified prospective evaluation. The model comparisons remain Partial.
+
+## B3. Moneyline model research
+
+| Research task | Status |
+|---|---|
+| Existing Week 8+ model evaluation | Partial |
+| SRS-implied win probability calibration | Partial |
+| Favorite versus underdog segmentation | Pending |
+| Odds-range optimization | Pending |
+| Spread and moneyline probability coherence | Pending |
+| Model-specific tier optimization | Pending |
+
+## B4. Totals model research
+
+| Research task | Status |
+|---|---|
+| Existing PFPA model evaluation | Partial |
+| Offensive and defensive feature evaluation | Pending |
+| Over versus under segmentation | Pending |
+| Projected total calibration | Pending |
+| Totals-line range segmentation | Pending |
+| Model-specific tier optimization | Pending |
+
+## B5. Statistical validation
+
+| Research task | Status |
+|---|---|
+| Historical backtesting | Partial |
+| Walk-forward validation | Partial |
+| Out-of-sample probability calibration | Partial |
+| Brier score and log-loss evaluation | Partial |
+| Calibration slope and intercept | Pending |
+| Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; all 61 finals now primary-source verified; historical chronology and multiweek uncertainty remain open, and multiweek dependence/parameter uncertainty remain open |
+| Segment stability across seasons | Pending |
+| Prospective paper performance | Partial |
+| SP+ benchmark comparison | Partial |
+| Historical ROI and P&L evaluation | Partial |
+
+The [Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) adds two prospectively timestamped spread outcomes, with no actual cash P&L inferred. It is a small incremental sample, not completion of B5.
+
+The [Week 12 moneyline uplift check](WEEK12_ML_UPLIFT_CHECK_20261203.md) scores seven selected underdog probabilities against the no-vig anchor. The uplift is slightly worse on both scores in this one-week selected cohort; the finding is descriptive, and B3/B5 calibration work remains partial.
+
+## B6. Portfolio and sizing research
+
+This covers new methodology rather than recovery of the original optimizer.
+
+| Research task | Status |
+|---|---|
+| Adjusted Kelly methodology evaluation | Pending |
+| Joint portfolio optimization | Pending |
+| Correlated contract exposure | Pending |
+| Probability uncertainty adjustments | Pending |
+| Sizing sensitivity and drawdown analysis | Pending |
+
+## B7. Model promotion and release
+
+Any new model must undergo independent validation, comparison against the frozen Champion, prospective evaluation, documented promotion criteria and explicit approval before becoming operational authority.
+
+Follow [the research-to-development protocol](../../handoff/RESEARCH_TO_DEVELOPMENT.md). A merged engineering change and a model-authorization decision remain separate acts.
+
+
+## B8. Comprehensive probability models and separate betting eligibility
+
+The user-added research workstream prioritizes broad probability estimates separately from selective bet eligibility. This outranks betsheet-column additions and routine software regression work. Its initial read-only assessment is in the [probability/eligibility audit](PROBABILITY_ELIGIBILITY_AUDIT_20261203.md). The [model release/source mapping audit](MODEL_RELEASE_SOURCE_MAPPING_20261204.md) now identifies Champion V2, provisionally maps Challenger 1 to `FROZEN-CONTINUOUS-v1-20261023`, confirms no distinct Challenger 2 release ID, and identifies Shadow V3's recovery manifest. The [artifact recovery and replay](SHADOW_V3_ARTIFACT_RECOVERY_20261204.md) subsequently recovered all four referenced files with matching hashes and reproduced all 61 frozen game probabilities exactly; historical chronology and outcome validation remain open. The Week 12 cohort had 66 games and 198 market summary rows, but probability estimates appeared for only 2 spreads, 7 moneylines, and 2 totals. Existing model estimates are gated by selective strategy rules, so missing probabilities are unsupported/unscored, not losing bets or 0.5 estimates. No model was modified.
+
+| Priority | Research task | Status |
+|---:|---|---|
+| 1 | Separate probability estimation from betting eligibility | Partial — fixed Week12 spread and shared ML/totals projections implemented and tested; broader historical backfill and unconditional model coverage remain open |
+| 2 | Evaluate extending Challenger 1 across the full spread population | Partial — in the 67-game replay, only 1 game meets the frozen higher-slope-underdog/|Z| gate; 62 games are outside the gate; 61 are decisive and the extension scores worse than a 50% baseline, exploratory only |
+| 3 | Evaluate extending Challenger 2 across the full spread population | Partial — no distinct Challenger 2 release ID is identified in the checked-in authority/scorer; Champion V2 remains the Champion and is not relabeled |
+| 4 | Evaluate Shadow V3 as a comprehensive spread model | Partial — all four original Week 12 artifacts recovered and hash-verified; exact numerical replay passed for 61/61 games (122 spread sides); the [outcome comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) adds provisional 61-game metrics and game-bootstrap intervals (both include zero gain); all 61 finals primary-verified; zero source-score conflicts; all 10 positive selections verified. Feature chronology and broader validation remain open |
+| 5 | Recover or develop comprehensive moneyline probability models | Partial — the Week 13 replay has one shared W8+ ML probability across 67 games; no distinct ML challenger or full-population probability model |
+| 6 | Recover or develop comprehensive totals probability models | Partial — the replay has no unconditional P(win/push/loss); one Under row shows the old 54/99 decisive research value without push calibration |
+| 7 | Retain existing selective strategies as distinct eligibility rules | Partial — preserve them as separate policy outputs while general estimates are researched |
+| 8 | Compare all models on identical out-of-sample game populations | Partial — [same-side comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) now includes Shadow, market, Challenger and stored Champion probabilities on two primary-verified games; Champion tiers remain Pass. Full supported common-population comparison, historical chronology and broader supported common-population coverage remain open; all 61 finals primary-verified |
+
+See the [NCAAFB research probability output contract](PROBABILITY_OUTPUT_CONTRACT.md). Probability outputs must be recorded for every supported market side, independently from eligibility; if a model lacks support, record a precise unsupported status. Keep `P(win)`, `P(push)`, and `P(loss)` separate where estimable. Keep model identity, data cutoff, quote line, source provenance, EV/price gate, tier, and authorization distinct. Never expand a selective rule by removing its gate and calling the resulting extrapolation a general probability model.
+
+The [Shadow outcome comparison](SHADOW_V3_OUTCOME_COMPARISON_20261204.md) matches all 61 recovered games to two concordant secondary result tables with zero score conflicts. Shadow's exploratory log loss is 0.869344 versus market 0.876835; paired gain 0.007491, bootstrap 95% interval [-0.000786, 0.015329]. Ten positive Shadow sides went 7–3. Only two finals were independently checked against official school box scores; their same-side comparison favors the market baseline. No model change is supported by this small cohort.
+
+## First research step: conference championships
+
+Start B1 priority 1 with a reproducible population and source-coverage audit. Identify conference championships separately from ordinary regular-season, bowl and CFP games, and retain neutral-site status as a separate feature. Freeze the game IDs, season coverage, available pregame feature cutoffs and exact historical quote coverage before comparing model results.
+
+The initial 2023 snapshot inventory is recorded in [the B1 coverage audit](CHAMPIONSHIP_COVERAGE_20261129.md). The supplied schedule contains 10 FBS conference championship candidates (6 neutral, 4 nonneutral), each tagged regular season/week 14. Numeric spread and total values are present for all 10 in the supplied line table, but exact bookmaker-side prices and quote timestamps are absent, and complete as-of feature bundles are not verified. The local archive and sampled Drive NCAAFB game tables both lack 2023 rows; see the [archive coverage check](AUTHORITATIVE_ARCHIVE_COVERAGE_20261203.md) and the Drive inventory supplement in the [B1 coverage audit](CHAMPIONSHIP_COVERAGE_20261129.md). Thus the population inventory is partial and the Champion/Challenger/Shadow comparison remains blocked; no model result or performance conclusion is claimed.
+
+The first comparison evaluates the frozen Champion, Challenger and Shadow V3 on the same supported contracts, preserving missing-input and unsupported-population rows. The research question is whether an unchanged shared model, a documented adjustment or a separate model is supported. No choice is assumed in advance.
+
+Use chronological development/holdout separation and paired uncertainty analysis. Record sample size, season stability, probability calibration and benchmark comparisons. Existing subset Brier/log-loss calculations do not complete the broader B5 evaluation. Do not count refreshed quotes, opposite sides or alternative models as additional independent games.
+
+Report monetary performance as actual cash winnings/losses when reconciled ticket evidence exists. Do not substitute bet-unit returns for actual P&L. Any hypothetical cash scenario must name its stake assumption and remain separate from actual results. Missing realized-cash evidence is unavailable, not zero.
+
+## Research outputs and operational boundary
+
+For each completed experiment, record the immutable input version and hashes, population/selection rules, frozen model IDs, feature and quote times, train/test boundaries, results, uncertainty and limitations. Preserve all scored rows, including nonpositive EV, Pass, Lean and blocked records. Bovada ties refund: exact integer-line results contribute zero profit/loss, with explicit win/push/loss treatment.
+
+Prior research is reusable evidence only after its artifacts and timing are checked. The prior Week 12 replay does not gain verified prospective status merely by being listed in this plan.
+
+Document conclusions under `docs/research/decisions/` and link reproducible evidence in the shared store. Only an independently reviewed, explicitly approved release can change operational probabilities, tiers, eligibility or sizing. Operational source recovery, contract coverage, export fixes and recovery of the original optimizer continue independently of B6 methodology research.
+
+
+Latest source checkpoint: [primary finals verification](SHADOW_PRIMARY_FINALS_CHECKPOINT_20261204.md) adds eight official-source finals with zero conflicts, bringing primary coverage to 10/61. All 10 positive-EV Shadow selections are now primary-verified at 7–3. This targeted subset is not representative; the full fixed cohort and original statistical limitations remain.
+
+Current source checkpoint: [nonselected finals batch 1](SHADOW_NONSELECTED_FINALS_BATCH1_20261204.md) verifies twenty more chronological nonselected games with zero conflicts. Primary coverage is now 30/61; 31 remain. The ledger records the exact unverified roster, beginning with Missouri State–Jacksonville State. Historical checkpoint counts above describe their original runs; this is current coverage. Full-cohort numerical results and model authority are unchanged.
+
+## Latest checkpoint: all 61 finals verified
+
+The [completed primary-source audit](SHADOW_ALL61_FINALS_VERIFIED_20261204.md) closes the remaining 31-game final-source gap. All 61 original games now have official school evidence; zero score conflicts and 26 away covers, 31 home covers, 4 pushes. Full-cohort scores and bootstrap intervals remain unchanged and include zero improvement. Earlier coverage counts describe historical checkpoints only; current source coverage is 61/61. Next is a validated external verification-ledger input for the evaluator (currently hard-coded to the original two games), followed by historical chronology and multiweek supported-cohort research. No model promotion or operational change occurred.
+
+## Completed evaluator ledger integration
+
+The [research evaluator now consumes the external verification ledger](VERIFICATION_LEDGER_EVALUATOR.md) and validates per-game identity, date, final scores, review status and source URL. Full replay reports 61/61 primary-verified games; no implicit two-game defaults remain. Twelve unit tests and five external-data checks passed, with exact equality of all prior full-cohort and conditional comparison metrics. The new summary_primary61.json preserves the result without replacing the original summary. Missing rows remain explicit; optional strict mode requires complete verification.
+
+Next uncompleted research gate: recovered historical training/feature source chronology and independent timing evidence, followed by multiweek supported-population comparison. B2/B5/B8 remain Partial; B6/B7 remain Pending.
+
+## Latest chronology checkpoint — 2026-12-04
+
+The [historical chronology audit](CHRONOLOGY_AUDIT_20261204.md) recovered the original clean historical CSV, audit script and authoritative rolling ZIP. It reproduces all 904 retained historical rows (762 training, 142 holdout), with 11 conflicting keys excluded. There are still no historical feature/quote timestamps. Week 12's recovered feature-build manifest and eight hash-matching raw ESPN responses strengthen pregame provenance; all 61 frozen rows match its features within floating-point precision. The build as-of is 136.965 seconds after the saved quote, so contemporaneous price availability is not certified. Week 11 has 67 original pregame quote/score records and matching archived features, but every kickoff precedes the V3 freeze: zero prospective V3 Week 11 games. No new outcome/calibration result or model authority change follows.
+
+Next: recover and audit historical rating/slope generation and timestamped upstream inputs; inspect the archived daily_features implementation and full dependency cutoffs. Then inventory later-week frozen-release/quote/feature coverage before multiweek validation. B2/B5/B8 remain Partial; B6 and B7 remain unstarted. Final verification and ledger integration are complete; earlier next-task and coverage paragraphs are historical checkpoints.
+
+## Recovered feature implementation checkpoint — 2026-12-04
+
+The [2026 feature implementation audit](FEATURE_IMPLEMENTATION_AUDIT_20261204.md) recovers daily_features/other_sports.py and source.py from original saved source bundles. Read-only replay reproduces 241 Week 8–11 golden rows and all 307 Week 8–12 feature rows (66 in Week 12), with maximum errors below 1e-8. Five current/future score perturbations leave earlier features unchanged; a prior-week positive control changes later features. The 761-row frozen base matches the original Week 11 schedule bytes. The new research acceptance verifier checks source hashes and preserves every original artifact.
+
+This completes recovery and result-exclusion replay for the exact 2026 implementation, not historical training chronology. The recovered historical replay constructs 2023/2025/2026 features and does not establish the generator or as-of timing for the 762 older training/142 holdout rows. Week 11 remains retrospective for V3. Next safe task: inventory saved Week 13 replay/certification artifacts for exact release, feature and quote timing, while pursuing the actual older training generator/snapshots. B2/B5/B8 stay Partial; B6/B7 stay Pending. No model, operational authority, actual P&L or modeldata import changed.
+
+## Week 13 source and numerical replay checkpoint — 2026-12-04
+
+The [Week 13 source audit](WEEK13_SOURCE_AUDIT_20261204.md) recovers the 69-game/690-row replay workbook, 65-game feature table and saved 50-game quote board. Original frozen V3 mathematics exactly reproduces all 100 saved Shadow side probabilities, EVs, lines/odds and raw slopes on 50 games, including 95 nonpositive sides and explicit pushes on 27 integer-line games. Six exact matchup aliases are documented. Four roster matchups lack event IDs; 19 roster games lack quotes in that board. Common emitted Champion/Continuous/Shadow spread coverage is one game/side; totals retains one conditional-only value.
+
+Saved pregame artifact metadata corroborates an export checkpoint, but the 50-game board lacks exact capture time/native provenance and the feature CSV lacks build/cutoff timestamps. No new games are admitted to verified prospective validation. Next: inspect complete saved platform/source exports for the exact board capture manifest and Nov25 feature execution/normalization provenance; continue older historical generator recovery. Do not substitute the separate 40-game secondary-source quote CSV. B2/B5/B8 remain Partial; B6/B7 remain Pending. Two deterministic numerical replays and three corrupted-input checks passed. Frozen model/eligibility/sizing authority, cash P&L and modeldata remain unchanged.
+
+## Saved export provenance pass — 2026-12-05
+
+The [bounded export recovery audit](EXPORT_PROVENANCE_RECOVERY_20261205.md) searched the complete platform, core-intake and settings exports plus the platform's nested original rolling archive. No exact Week13 quote/feature/script target was found by filename or text reference; no exact quote/feature-copy hash matched the scanned text members. All 36 indexed NCAAFB Python rows match catalog hashes. The recovered-authorities archive initially hit HTTP503, then downloaded successfully; its original 44-member NCAAFB package matches the catalog checksum and six key files equal previously examined Week11 source bytes. The old export's unavailable label is not a current access conclusion.
+
+The older-year staging rows supply only generic master/repaired source labels, not feature timestamps or a historical generator. No chronology or prospective-validation gate is newly cleared. This bounded export subtask is complete; repeat only for new source versions. Next unblocked B8 task is a research-only probability-contract adapter for the already recovered fixed Week12 cohort: retain both Shadow sides, original selective-model support/eligibility, exact quote time, declared versus verified cutoff, null unknown timing and explicit unsupported states. No frozen scoring or operational authority changes. B2/B5/B8 remain Partial; B6/B7 remain Pending.
+
+## Fixed Week12 probability-contract adapter — 2026-12-05
+
+The [research-only adapter](PROBABILITY_CONTRACT_ADAPTER_20261205.md) emits 488 game/side/label records over 61 frozen games. All 122 Shadow vectors are copied exactly. Champion and Challenger1 each supply one supported half-point three-way record and retain one integer-line conditional-only value without borrowing push probability. Missing Challenger2 identity stays explicit with null release/probabilities. Original selected-side Pass labels and original strategy tiers remain separate from probability coverage; all records remain unauthorized and exploratory.
+
+Fourteen unit tests, three source-corruption checks, chronological ordering and deterministic complete-output replay passed. Feature cutoff remains null with its raw declared text retained for all488 records. No outcomes were rejoined, no source/model was recalculated and no operational authority changed. B8 priority1's fixed spread-adapter substep is complete; B8 overall and B2/B5 stay Partial. Next: inventory exact archived Week12 ML/totals outputs for the same contract, preserving missing components, selective coverage and original authorization. B6/B7 remain Pending.
+
+## Week12 ML/totals source inventory — 2026-12-05
+
+The [component inventory](ML_TOTAL_COMPONENT_INVENTORY_20261205.md) joins all 488 frozen61 ML/totals side-role records to exact strategy rows and quotes, with zero identity/checksum/price conflicts. The wider 66-game source has seven ML estimates; five belong to the fixed61 cohort. Both totals estimates are in that cohort and occur at half-point lines 70.5/64.5. Champion/Challenger values and tiers mirror shared components, not independent models. Five unchanged ML-rule probabilities reproduce exactly; no outcomes or new accuracy metrics are calculated.
+
+The SRS file's batch observation claim follows the saved quote by 221.793835 seconds; per-page timing and quote persistence remain unverified. Exact feature cutoffs remain null. The source identifiers are EXISTING-W8PLUS-ML-UNCHANGED and EXISTING-OU-RESEARCH-UNCHANGED, with explicit no-distinct-challenger labels. Next unblocked step is a research-only shared-component contract projection: 244 additional side records, seven representable selected-side estimates and 237 unsupported sides, preserving original labels/timing/authorization and not duplicating mirrored roles. The inventory substep is complete; B3/B4/B8 statistical validation stays Partial and B6/B7 Pending.
+
+## Fixed Week12 shared-component contract — 2026-12-05
+
+The [shared ML/totals adapter](SHARED_COMPONENT_CONTRACT_20261205.md) emits 244 records, deduplicating mirrored Champion/Challenger role rows into one component per side. Five ML and two half-point totals estimates are preserved exactly; 237 sides remain explicitly unsupported. Source identifiers/roles, original Pass/Lean labels and zero authorization remain distinct from probability support. Exact feature cutoffs stay null and the SRS batch observation remains an unverified per-page timing claim.
+
+Fourteen new tests (28 combined), three source-corruption checks, exact seven-value copy and deterministic chronological full-output acceptance passed. With the unchanged spread projection, coverage is 732 unique records over the same61 games, not new independent forecasts. The fixed-cohort representation subtask is complete; B3/B4/B5/B8 remain Partial. Next: evaluate the selected five ML and two totals estimates against paired market baselines using the existing verified61 finals ledger, without re-verifying finals or claiming prospective validation. B6/B7 remain Pending; frozen scoring/operational authority and actual cash P&L are unchanged.
+
+## Selected Week12 ML/totals probability comparison — 2026-12-05
+
+The [selected-component comparison](SHARED_COMPONENT_OUTCOME_COMPARISON_20261205.md) consumes the already verified61 finals ledger without new source verification. ML n=5 went1–4: model binary Brier/log loss0.163423/0.509383 versus market0.161625/0.504587; paired gains -0.001798/-0.004796 have empirical intervals spanning zero. Totals n=2 went2–0: model0.206612/0.606136 versus market0.250019/0.693185. The totals bootstrap is conditioned only on two wins and cannot establish a general edge; the identical-independent-trial hit-rate reference is15.8%–100%.
+
+Twelve new tests (40 combined), independent point-metric checks, deterministic replay and corrupt-ledger rejection passed. The existing ledger is unchanged and no new prospective games, model changes or actual cash P&L are claimed. B3/B4/B5/B8 remain Partial. Next B2 diagnostic uses fixed absolute-spread bins <=3, >3 to<=7, >7 to<=14, >14, plus integer/half-point coverage, on the existing61 Shadow/market games. Use one canonical side and retained pushes; no tier optimization or selective-gate expansion. B6/B7 remain Pending.
+
+## Fixed61 spread-segment diagnostic — 2026-12-05
+
+The [spread-size/line-type analysis](SPREAD_SEGMENT_DIAGNOSTICS_20261205.md) applies the previously recorded bins with one canonical away side and all four pushes retained. Counts are12/18/16/15 for absolute lines <=3, (3,7], (7,14], >14;35 integer and26 half-point games. The (7,14] group has the largest log-loss point gain0.018943, n=16; other size-bin intervals span zero. Pointwise overlapping slices are not simultaneous evidence or tier optimization. Full original scores and prior overall interval remain unchanged.
+
+Integer lines have4 observed pushes versus approximately1.15 expected from either shared kernel. Twelve new tests (52 combined), weighted partition/full-score reconciliation, deterministic replay and two altered-reference rejections passed. B2 spread-dependent segmentation advances Pending to Partial, with broader validation open. Next: exploratory push-count calibration diagnostics on the35 integer lines using frozen per-game probabilities and the existing ledger, including a Poisson-binomial calculation and independence limitations. No fitting, model/policy changes, cash P&L or modeldata import. B6/B7 remain Pending.

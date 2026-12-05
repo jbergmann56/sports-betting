@@ -1,0 +1,240 @@
+{
+  "model_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "source_hashes": {
+    "NCAAFB_WEEK12_FORWARD_SETTLED_61_20261124.csv": "68125d68018c4453e6beded3b5321297912e3e491b2c7f3072699e7e84348816",
+    "NCAAFB_WEEK12_20261125_FINALS_ID_MATCH_AUDIT.csv": "e27e40838c94c1721361fbb0d6b02917425b70d75dcfbfdd0b89645c62fade54"
+  },
+  "verification_ledger_sha256": "73a17b125ab5847d07eba7c8f0c993cb2d9b93164fcd2ce3ebcc871e06e19078",
+  "verification_states": {
+    "401856748": "PRIMARY_VERIFIED",
+    "401856751": "PRIMARY_VERIFIED",
+    "401856752": "PRIMARY_VERIFIED",
+    "401856753": "PRIMARY_VERIFIED",
+    "401856754": "PRIMARY_VERIFIED",
+    "401856755": "PRIMARY_VERIFIED",
+    "401856865": "PRIMARY_VERIFIED",
+    "401856866": "PRIMARY_VERIFIED",
+    "401856867": "PRIMARY_VERIFIED",
+    "401856868": "PRIMARY_VERIFIED",
+    "401856869": "PRIMARY_VERIFIED",
+    "401856870": "PRIMARY_VERIFIED",
+    "401856871": "PRIMARY_VERIFIED",
+    "401856872": "PRIMARY_VERIFIED",
+    "401858302": "PRIMARY_VERIFIED",
+    "401858303": "PRIMARY_VERIFIED",
+    "401858304": "PRIMARY_VERIFIED",
+    "401858305": "PRIMARY_VERIFIED",
+    "401858306": "PRIMARY_VERIFIED",
+    "401858307": "PRIMARY_VERIFIED",
+    "401858308": "PRIMARY_VERIFIED",
+    "401858309": "PRIMARY_VERIFIED",
+    "401858310": "PRIMARY_VERIFIED",
+    "401858527": "PRIMARY_VERIFIED",
+    "401858528": "PRIMARY_VERIFIED",
+    "401858529": "PRIMARY_VERIFIED",
+    "401858530": "PRIMARY_VERIFIED",
+    "401858531": "PRIMARY_VERIFIED",
+    "401858532": "PRIMARY_VERIFIED",
+    "401858533": "PRIMARY_VERIFIED",
+    "401858534": "PRIMARY_VERIFIED",
+    "401858535": "PRIMARY_VERIFIED",
+    "401860918": "PRIMARY_VERIFIED",
+    "401860919": "PRIMARY_VERIFIED",
+    "401860920": "PRIMARY_VERIFIED",
+    "401860925": "PRIMARY_VERIFIED",
+    "401861968": "PRIMARY_VERIFIED",
+    "401862830": "PRIMARY_VERIFIED",
+    "401862831": "PRIMARY_VERIFIED",
+    "401862832": "PRIMARY_VERIFIED",
+    "401862833": "PRIMARY_VERIFIED",
+    "401862834": "PRIMARY_VERIFIED",
+    "401862835": "PRIMARY_VERIFIED",
+    "401862836": "PRIMARY_VERIFIED",
+    "401864541": "PRIMARY_VERIFIED",
+    "401864542": "PRIMARY_VERIFIED",
+    "401864543": "PRIMARY_VERIFIED",
+    "401864544": "PRIMARY_VERIFIED",
+    "401864545": "PRIMARY_VERIFIED",
+    "401866468": "PRIMARY_VERIFIED",
+    "401869929": "PRIMARY_VERIFIED",
+    "401869938": "PRIMARY_VERIFIED",
+    "401869946": "PRIMARY_VERIFIED",
+    "401869953": "PRIMARY_VERIFIED",
+    "401869958": "PRIMARY_VERIFIED",
+    "401871077": "PRIMARY_VERIFIED",
+    "401871078": "PRIMARY_VERIFIED",
+    "401871079": "PRIMARY_VERIFIED",
+    "401871080": "PRIMARY_VERIFIED",
+    "401871081": "PRIMARY_VERIFIED",
+    "401871101": "PRIMARY_VERIFIED"
+  },
+  "verification_state_counts": {
+    "PRIMARY_VERIFIED": 61
+  },
+  "matched_games": 61,
+  "score_conflicts": 0,
+  "primary_verified_games": 61,
+  "secondary_only_games": 0,
+  "full_cohort_exploratory": {
+    "games": 61,
+    "outcomes": {
+      "AWAY_COVER": 26,
+      "HOME_COVER": 31,
+      "PUSH": 4
+    },
+    "market": {
+      "brier": 0.5575199981620997,
+      "logloss": 0.8768354323816853
+    },
+    "shadow": {
+      "brier": 0.5501385966199028,
+      "logloss": 0.8693440674764848
+    },
+    "paired_gain_market_minus_shadow": {
+      "brier": {
+        "mean": 0.0073814015421968865,
+        "bootstrap_percentile_95ci": [
+          -0.0008110347467317152,
+          0.015151396029757411
+        ]
+      },
+      "logloss": {
+        "mean": 0.007491364905200359,
+        "bootstrap_percentile_95ci": [
+          -0.0007858659591782961,
+          0.015329198487113881
+        ]
+      }
+    },
+    "positive_shadow_side_results": {
+      "LOSS": 3,
+      "WIN": 7
+    }
+  },
+  "primary_verified_cohort": {
+    "games": 61,
+    "outcomes": {
+      "AWAY_COVER": 26,
+      "HOME_COVER": 31,
+      "PUSH": 4
+    },
+    "market": {
+      "brier": 0.5575199981620997,
+      "logloss": 0.8768354323816853
+    },
+    "shadow": {
+      "brier": 0.5501385966199028,
+      "logloss": 0.8693440674764848
+    },
+    "paired_gain_market_minus_shadow": {
+      "brier": {
+        "mean": 0.0073814015421968865,
+        "bootstrap_percentile_95ci": [
+          -0.0008110347467317152,
+          0.015151396029757411
+        ]
+      },
+      "logloss": {
+        "mean": 0.007491364905200359,
+        "bootstrap_percentile_95ci": [
+          -0.0007858659591782961,
+          0.015329198487113881
+        ]
+      }
+    },
+    "positive_shadow_side_results": {
+      "LOSS": 3,
+      "WIN": 7
+    }
+  },
+  "original_challenger_paired_games": 2,
+  "conditional_paired_metrics": {
+    "market": {
+      "brier": 0.24464157224369631,
+      "logloss": 0.6824286564946426
+    },
+    "shadow": {
+      "brier": 0.2451857299971376,
+      "logloss": 0.6834557693396998
+    },
+    "champion_stored_probability": {
+      "brier": 0.2500014690535091,
+      "logloss": 0.6931501186755962
+    },
+    "challenger": {
+      "brier": 0.24891463220782095,
+      "logloss": 0.6909457504248792
+    }
+  },
+  "primary_sources": {
+    "401856748": "https://floridagators.com/game-center/27913",
+    "401856751": "https://mutigers.com/news/2026/11/21/football-downs-no-16-kentucky-28-14",
+    "401856752": "https://soonersports.com/game-center/15632",
+    "401856753": "https://georgiadogs.com/game-center/26397",
+    "401856754": "https://utsports.com/sports/football/stats/2026/lsu/boxscore/29985",
+    "401856755": "https://texaslonghorns.com/game-center/22504",
+    "401856865": "https://www.kstatesports.com/game-center/19197",
+    "401856866": "https://kuathletics.com/game-center/20538",
+    "401856867": "https://gobearcats.com/news/2026/11/21/tabbs-four-touchdown-performance-powers-cincinnati-past-colorado-35-28",
+    "401856868": "https://wvusports.com/news/2026/11/21/football-houston-kicks-late-field-goal-to-down-west-virginia",
+    "401856869": "https://cyclones.com/sports/football/stats/2026/ucf/boxscore/18602",
+    "401856870": "https://thesundevils.com/news/2026/11/22/reed-harris-gets-another-huge-game-but-sun-devils-fall-in-overtime-to-oklahoma-state-30-27",
+    "401856871": "https://baylorbears.com/game-center/29754",
+    "401856872": "https://gofrogs.com/game-center/20100",
+    "401858302": "https://miamihurricanes.com/news/2026/11/21/no-7-miami-rallies-for-28-20-win-over-virginia-tech",
+    "401858303": "https://goduke.com/sports/football/stats/2026/clemson/boxscore/24832",
+    "401858304": "https://seminoles.com/game-center/16683",
+    "401858305": "https://virginiasports.com/news/2026/11/21/bowl-bound-cavaliers-ride-past-tar-heels-in-home-finale",
+    "401858306": "https://gocards.com/game-center/26208",
+    "401858307": "https://fightingirish.com/news/2026/11/21/irish-defense-stifles-mustangs-in-24-3-victory",
+    "401858308": "https://gostanford.com/news/2026/11/21/stanford-secures-bowl-berth-with-big-game-win",
+    "401858309": "https://bceagles.com/game-center/26788",
+    "401858310": "https://ramblinwreck.com/news/2026/11/21/fb-recap-wf-26",
+    "401858527": "https://fightingillini.com/game-center/29216",
+    "401858528": "https://mgoblue.com/news/2026/11/21/football-michigan-stuns-no-4-ucla-in-triple-overtime-to-hand-bruins-first-loss",
+    "401858529": "https://goducks.com/game-center/24387",
+    "401858530": "https://gophersports.com/game-center/22843",
+    "401858531": "https://huskers.com/news/2026/11/21/huskers-upset-no-16-buckeyes",
+    "401858532": "https://gopsusports.com/news/2026/11/21/penn-state-falls-to-rutgers-in-final-home-game-of-2026-campaign",
+    "401858533": "https://purduesports.com/news/2026/11/21/boilers-fall-in-home-finale-to-wisconsin",
+    "401858534": "https://usctrojans.com/game-center/35256",
+    "401858535": "https://gohuskies.com/game-center/25208",
+    "401860918": "https://gobulldogs.com/game-center/19139",
+    "401860919": "https://osubeavers.com/game-center/22719",
+    "401860920": "https://txst.com/news/2026/11/21/football-game-recap-bobcats-earn-42-14-senior-night-victory-over-washington-state.aspx",
+    "401860925": "https://broncosports.com/sports/football/stats/2026/san-diego-state/boxscore/22967",
+    "401861968": "https://uconnhuskies.com/game-center/25428",
+    "401862830": "https://owlsports.com/game-center/14981",
+    "401862831": "https://goarmywestpoint.com/game-center/20142",
+    "401862832": "https://tulsahurricane.com/news/2026/11/21/football-tulsa-earns-seventh-victory-of-the-season-with-win-over-charlotte",
+    "401862833": "https://fausports.com/sports/football/stats/2026/south-fla-/boxscore/24586",
+    "401862834": "https://navysports.com/sports/football/stats/2026/memphis/boxscore/27701",
+    "401862835": "https://tulanegreenwave.com/game-center/23458",
+    "401862836": "https://uabsports.com/news/2026/11/21/football-uab-falls-to-utsa-19-17-in-senior-night-finale",
+    "401864541": "https://nevadawolfpack.com/news/2026/11/22/football-nevada-grinds-out-16-8-win-over-hawai-i.aspx",
+    "401864542": "https://gowyo.com/sports/football/stats/2026/new-mexico/boxscore/6931",
+    "401864543": "https://gobison.com/news/2026/11/21/football-ndsu-finishes-6-2-in-mountain-west-with-harvest-bowl-win-over-niu",
+    "401864544": "https://sjsuspartans.com/news/2026/11/21/spartans-drop-game-to-unlv-after-late-rally-falls-short",
+    "401864545": "https://goairforcefalcons.com/game-center/24318",
+    "401866468": "https://utrockets.com/sports/football/stats/2026/bowling-green/boxscore/24560",
+    "401869929": "https://appstatesports.com/sports/football/stats/2026/ulm/boxscore/9923",
+    "401869938": "https://latechsports.com/sports/football/stats/2026/arkansas-state/boxscore/14604",
+    "401869946": "https://ragincajuns.com/game-center/15366",
+    "401869953": "https://troytrojans.com/news/2026/11/21/football-troy-drops-senior-day-to-georgia-southern",
+    "401869958": "https://herdzone.com/game-center/11550?path=stunt",
+    "401871077": "https://nmstatesports.com/story.aspx?file_date=11%2F21%2F2026&filename=football-aggie-drop-home-finale-versus-delaware",
+    "401871078": "https://ksuowls.com/news/2026/11/21/football-owls-soar-to-fourth-straight-win-taming-fiu-35-24.aspx",
+    "401871079": "https://jaxstatesports.com/sports/football/stats/2026/missouri-state/boxscore/8715",
+    "401871080": "https://libertyflames.com/game-center/15419",
+    "401871081": "https://gobearkats.com/game-center/15549",
+    "401871101": "https://southernmiss.com/game-center/12380"
+  },
+  "limitations": [
+    "0 finals lack primary verification in the supplied ledger",
+    "Bootstrap samples one row per game; single-week game correlations not estimated",
+    "Training feature/quote chronology unverified; positive sides are research selections",
+    "Champion stored probabilities do not imply non-Pass eligibility; Champion qualified zero games"
+  ],
+  "actual_cash_pnl": null,
+  "model_authority_changed": false
+}

@@ -21,3 +21,37 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## Separate statistical research workstream
+
+[Plan B](../research/ncaafb/PLAN_B.md) contains seasonal/postseason segmentation, spread, moneyline, totals, validation and new portfolio methodology research, including B8 comprehensive probability coverage with betting eligibility represented separately. Conference championship evaluation is first. These investigations do not block betsheet development or change frozen model authority. Recovery of the original optimizer remains an operational source-recovery task, separate from B6.
+
+The first read-only probability/eligibility audit shows that the verified Week 12 archive restricts saved estimates to strategy-gated subsets. A separate Week 13 replay has broad Shadow V3 coverage, while a read-only Continuous V1 formula extension scores worse than a simple 50% baseline outside its gate. Quote timestamps remain unknown, features are reconstructed, and Shadow freeze CSVs are missing from Git; the [audit](../research/ncaafb/PROBABILITY_ELIGIBILITY_AUDIT_20261203.md) records both cohorts and limits. The same replay provides only one overlapping spread side across Champion V2, Continuous V1 and Shadow V3; all three estimates lost. It has one ML probability and no unconditional totals probability. These research-only findings do not change model authority. The first read-only conference championship coverage inventory is [documented here](../research/ncaafb/CHAMPIONSHIP_COVERAGE_20261129.md). It identifies 10 candidates in a supplied 2023 snapshot but no quote- and feature-complete games eligible for model comparison. No production or frozen model behavior changed.
+
+
+## Research-only probability contract
+
+The B8 workstream uses [PROBABILITY_OUTPUT_CONTRACT.md](../research/ncaafb/PROBABILITY_OUTPUT_CONTRACT.md) to record model probabilities independently from betting eligibility. This contract is research-only and does not certify a production scorer or change the frozen authority.
+## Research feature implementation acceptance
+
+The [recovered 2026 feature audit](../research/ncaafb/FEATURE_IMPLEMENTATION_AUDIT_20261204.md) reproduces 307 archived feature rows and validates current/future-result invariance in five scenarios. scripts/research/ncaafb_feature_implementation_audit.py is an external-data, read-only acceptance verifier; it executes only the checksum-pinned source function definition, not the source package entry point. It does not produce operational model probabilities or alter betsheet support. Historical training timestamps and broader multiweek validation remain open.
+
+## Week 13 research source audit
+
+The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) reproduces 100 Shadow sides on 50 games exactly from saved quotes/slopes and frozen V3 mathematics. scripts/research/ncaafb_week13_shadow_source_audit.py is an external-data acceptance verifier only. It does not refresh quotes, fit a model, settle games or change operational authority. Quote and feature timing remain uncertified; the 19 roster games outside the saved quote board retain explicit missing states. No verified prospective sample expansion follows.
+
+## Research probability-contract projection
+
+[The fixed Week12 spread adapter](../research/ncaafb/PROBABILITY_CONTRACT_ADAPTER_20261205.md) projects immutable saved estimates only. scripts/research/ncaafb_week12_probability_contract.py emits explicit probability-support and eligibility states, preserves both Shadow sides, and leaves unknown exact feature cutoffs null. Conditional integer-line probabilities remain separate from unconditional win/push/loss fields. The source graph, models, operational scorer, tiers and authorization are unchanged. This is not a live scoring adapter or model promotion.
+
+## Research shared ML/totals contract
+
+[The shared-component adapter](../research/ncaafb/SHARED_COMPONENT_CONTRACT_20261205.md) copies fixed Week12 ML/totals estimates into 244 research records, with mirrored-role deduplication and explicit missing components. scripts/research/ncaafb_week12_shared_component_contract.py reuses the spread adapter's validation helpers, does not invoke a scorer, and cannot authorize a wager. Shared component labels are source provenance, not new independent challengers or operational releases. Original tiers, sizing and quote/feature timing limitations remain unchanged.
+
+## Selected shared-component outcome research
+
+[The Week12 selected comparison](../research/ncaafb/SHARED_COMPONENT_OUTCOME_COMPARISON_20261205.md) joins five ML and two totals estimates to the existing verified finals ledger. scripts/research/ncaafb_week12_shared_component_outcomes.py is a descriptive evaluator with paired same-quote market baselines; it does not modify the ledger, source probabilities or operational scorer. ML point scores are slightly worse; totals has only two wins, insufficient for validation. Original rules and authorization remain unchanged.
+
+## Spread-size research diagnostics
+
+[The fixed61 size/line-type diagnostic](../research/ncaafb/SPREAD_SEGMENT_DIAGNOSTICS_20261205.md) retains one canonical away outcome per game and all pushes. scripts/research/ncaafb_week12_spread_segments.py copies saved Shadow estimates and executes only checksum-pinned original market distribution definitions; it does not fit parameters or run a source scorer. Bin gains are descriptive, pointwise and overlapping. Original selected-strategy tiers are metadata, not canonical-away authorization. No frozen model or operational policy changes.
