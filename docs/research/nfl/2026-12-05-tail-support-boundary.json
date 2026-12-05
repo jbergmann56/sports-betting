@@ -72,12 +72,13 @@
   ],
   "final_commit": "09a0b5913d3b5fae3f34d1c47bb3becfc92a6f5d",
   "verification": {
-    "workflow_run_id": 47477238725,
+    "workflow_run_id": 47477342016,
     "conclusion": "success",
     "documentation_gate": "passed",
     "repository_tests": 128,
     "frozen_history_audit": "passed",
     "nfl_research_tests": 53,
     "new_support_attribution_tests": 8
-  }
+  },
+  "repository_head": "e0ca34388a5b6dbf4b8197318691366ef6159795"
 }
