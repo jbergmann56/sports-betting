@@ -113,3 +113,9 @@ This research contract maps to the existing shared output fields:
 - `quote_as_of_utc` and `feature_cutoff_utc` remain distinct provenance fields.
 
 This specification does not add columns to the daily betsheet, rewrite historical outputs, implement a scorer, or authorize a new release. The next implementation step is a research-only adapter/fixture that emits this schema for a frozen historical cohort and verifies coverage, probability sums and eligibility separation.
+
+## Fixed-cohort spread implementation checkpoint — 2026-12-05
+
+The [Week12 research adapter](PROBABILITY_CONTRACT_ADAPTER_20261205.md) now emits this contract for 61 archived games. It adds p_win_given_decisive as an explicitly separate optional field: when a selected integer-line model has no push calibration, the conditional value is retained while p_win/p_push/p_loss remain null with PUSH_PROBABILITY_UNAVAILABLE. Half-point lines legitimately have zero push probability. Do not borrow another model's push estimate or expand a selective gate to populate opposite-side values.
+
+A declared feature cutoff is preserved as text alongside feature_cutoff_utc=null and a precise timing status. Derived local quote keys are labeled as derived rather than native market IDs. SUPPORTED refers to a representable archived probability vector; research state/authorization and timing limitations remain separate. The output is a pregame-snapshot projection with no outcome join. ML/totals projection and broader backfill remain open.

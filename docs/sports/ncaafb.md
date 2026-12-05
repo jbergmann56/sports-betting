@@ -39,3 +39,7 @@ The [recovered 2026 feature audit](../research/ncaafb/FEATURE_IMPLEMENTATION_AUD
 ## Week 13 research source audit
 
 The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) reproduces 100 Shadow sides on 50 games exactly from saved quotes/slopes and frozen V3 mathematics. scripts/research/ncaafb_week13_shadow_source_audit.py is an external-data acceptance verifier only. It does not refresh quotes, fit a model, settle games or change operational authority. Quote and feature timing remain uncertified; the 19 roster games outside the saved quote board retain explicit missing states. No verified prospective sample expansion follows.
+
+## Research probability-contract projection
+
+[The fixed Week12 spread adapter](../research/ncaafb/PROBABILITY_CONTRACT_ADAPTER_20261205.md) projects immutable saved estimates only. scripts/research/ncaafb_week12_probability_contract.py emits explicit probability-support and eligibility states, preserves both Shadow sides, and leaves unknown exact feature cutoffs null. Conditional integer-line probabilities remain separate from unconditional win/push/loss fields. The source graph, models, operational scorer, tiers and authorization are unchanged. This is not a live scoring adapter or model promotion.
