@@ -17,6 +17,12 @@ Store **every** scored market-side row, including positive/zero/negative EV, `Pa
 
 Default chronological order is scheduled start (Central Time) then sport/event/market/side. The positive-EV in-chat summary is a **view**; Excel/CSV exports must include all records, full/adjusted Kelly when computable, original tier, model, statuses and source identities. A challenger or outside-model comparison is shown only if it has a real sourced/reproducible value; never fabricate an outside forecast.
 
+The NCAAFB daily renderer also emits an interactive all-record view. It opens on every row and offers a positive-EV filter; the separate chat summary remains positive-EV only. Both views use the same scored ledger and retain missing-value reasons.
+
+The NCAAFB interactive views use a compact, horizontally scrollable table with one row per model record, Model/Market/Tier filters, EV-first sorting, and a reset control. Both HTML views embed the complete ledger so the view switch is truthful; the chat view opens on positive EV and the complete view opens on all records. The separate `chat_display.json` remains a positive-only summary. Null fields display as a dash with available reasons in cell tooltips.
+
+For R13 integer-line rows with conditional EV and unknown push probability, Full Kelly is a conditional single-bet diagnostic when supplied by the frozen scorer. The operational display and complete export label its basis explicitly; it is not a portfolio allocation. Adjusted Kelly remains exactly as supplied or withheld by the frozen release.
+
 ## Golden fixture requirements
 
 For each sport pin at least one complete historical board before changing code. Test event count, all markets, unknown/unsuitable odds handling, model version/tier, quote timestamp, EV/Kelly arithmetic, ordering, all non-positive rows and null reasons. Use the November 11 frozen bet sheet as historical evidence, not as proof of newer feature implementation.
@@ -58,3 +64,6 @@ When a release supplies its own push probability (NHL Day-0 totals on integer li
 ### Single-release markets and one-sided rules (2026-11-25, NCAAFB)
 
 A market may have one shared release instead of a champion/challenger pair. NCAAFB moneyline and totals are such components, used by both spread configurations; the adapter asserts that both configurations' columns are identical before emitting one row per side. Rules that evaluate only one side emit `NOT_EVALUATED_BY_MODEL` for the other side, with the rule as reason (`RULE_EVALUATES_UNDERDOG_ONLY`, `RULE_EVALUATES_UNDER_ONLY`, `RULE_EVALUATES_HIGHER_SLOPE_SIDE_ONLY`). A rule that evaluated its side and passed is `EVALUATED` with the recorded reason.
+
+The daily run writes a standalone interactive HTML view alongside the JSON and optional Excel. It provides Model, Market and Tier filters, a sort selector and a reset. The interactive positive-EV view defaults to descending EV with missing values last for numeric sorts. The NCAAFB daily projection can display other models' EV for the same priced contract, including negative EV and separately labelled conditional EV (given a decisive result). The complete Excel export retains the original ledger fields, the numeric comparison columns, and any source-provided missing reasons.
+

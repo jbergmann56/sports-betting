@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCAAFB research betsheet</title>
+<style>
+body { font: .9rem system-ui, sans-serif; color: #17263b; background: #f4f7fb; margin: 1rem auto; padding: 0 1rem; max-width: 96rem; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; margin-bottom: .6rem; }
+label { display: grid; gap: .15rem; font-size: .78rem; }
+select, button { font: inherit; min-height: 2.2rem; }
+.scroll { overflow-x: auto; border: 1px solid #c9d5e3; border-radius: .35rem; background: white; }
+table { border-collapse: collapse; width: 100%; min-width: 88rem; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid #e5eaf0; padding: .45rem .55rem; text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: #16324f; color: white; font-size: .78rem; }
+tr:hover td { background: #f2f6fb; }
+td.number { text-align: right; }
+td.missing { color: #67778b; }
+td.status { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 42rem) { body { padding: 0 .4rem; } th, td { padding: .38rem .42rem; } }
+</style>
+</head>
+<body>
+<h1>NCAAFB research betsheet</h1>
+<p>Research only. Conditional EV excludes pushes; conditional Full Kelly is a single-bet diagnostic.</p>
+<form id="filters">
+  <button type="reset">Reset</button>
+</form>
+<p id="count" aria-live="polite"></p>
+<div class="scroll"><table aria-label="NCAAFB model records"><thead><tr>
+<th>Time CT</th><th>Bet</th><th>Model</th><th>Tier</th><th>EV</th><th>SP+ EV</th>
+<th>Full Kelly</th><th>Adj. Kelly</th><th>Cash P&amp;L</th><th>$/Bet</th><th>Paper P&amp;L</th><th>Status</th>
+</tr></thead><tbody id="records"></tbody></table></div>
+<script id="betsheet" type="application/json">__BETSHEET__</script>
+<script>
+const sheet = JSON.parse(document.querySelector('#betsheet').textContent);
+const form = document.querySelector('#filters');
+const records = document.querySelector('#records');
+const count = document.querySelector('#count');
+function select(label, options, defaultValue) {
+  const element = document.createElement('label');
+  const input = document.createElement('select');
+  element.append(label, input);
+  for (const value of options) input.add(new Option(value, value, value === defaultValue));
+  input.value = defaultValue;
+  form.prepend(element);
+  return input;
+}
+const sort = select('Sort by', sheet.sort_options, sheet.default_sort);
+const view = select('View', ['Positive EV', 'All records'], '__DEFAULT_VIEW__');
+const filters = Object.entries(sheet.filters).reverse().map(([key, values]) =>
+  [key, select(key, ['All', ...values], 'All')]);
+const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 2});
+const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+const central = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'short'
+});
+function compare(a, b) {
+  const first = a[sort.value];
+  const second = b[sort.value];
+  if (first == null || second == null) return Number(first == null) - Number(second == null);
+  if (sort.value === 'Time CT') return new Date(first) - new Date(second);
+  return second - first;
+}
+function tableRow(row) {
+  const meta = row._metadata || {};
+  const tr = document.createElement('tr');
+  function cell(value, format, reason, isNumber) {
+    const td = document.createElement('td');
+    if (isNumber) td.className = 'number';
+    if (value == null || value === '') {
+      td.textContent = '—';
+      td.classList.add('missing');
+    } else td.textContent = format ? format.format(value) : String(value);
+    if (reason) td.title = reason;
+    tr.append(td);
+    return td;
+  }
+  cell(row['Time CT'] ? new Date(row['Time CT']) : null, central);
+  cell(row.Bet);
+  cell(row.Model);
+  cell(row.Tier);
+  cell(row.EV, percent, meta.status, true);
+  cell(meta.baseline_ev, percent, meta.baseline_status, true);
+  cell(row['Full Kelly'], percent, meta.full_kelly_basis || meta.full_kelly_null_reason, true);
+  cell(row['Adj. Kelly'], percent, meta.adjusted_kelly_null_reason, true);
+  cell(row['Hist. P&L'], dollars, meta.cash_coverage || meta.cash_attribution_status, true);
+  cell(row['$/Bet'], dollars, meta.cash_coverage || meta.cash_attribution_status, true);
+  cell(row['Paper P&L'], null, meta.paper_reference_coverage, true);
+  cell(meta.status || 'Research only').classList.add('status');
+  return tr;
+}
+function render() {
+  const rows = sheet.rows.filter(row =>
+    (view.value === 'All records' || (row.EV != null && row.EV > 0)) &&
+    filters.every(([key, input]) => input.value === 'All' || row[key] === input.value));
+  rows.sort(compare);
+  count.textContent = rows.length + ' of ' + sheet.total_records + ' model records · — = unavailable';
+  records.replaceChildren(...rows.map(tableRow));
+}
+form.addEventListener('change', render);
+form.addEventListener('reset', () => setTimeout(() => {
+  view.value = '__DEFAULT_VIEW__';
+  sort.value = sheet.default_sort;
+  for (const [, input] of filters) input.value = 'All';
+  render();
+}, 0));
+render();
+</script>
+</body>
+</html>
+
