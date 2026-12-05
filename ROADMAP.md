@@ -181,3 +181,9 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Validate required start timestamps and optional scoring timestamps as ISO-8601 values.
 - [x] Add missing-total-price and timestamp regression cases; focused operational suite now passes 25/25.
 - [ ] Fresh-date feature acquisition and quote-time verification remain open; this hardening does not authorize production wagering.
+
+## NCAABB Plan B cash-source checkpoint (2026-12-05 CT)
+
+- [x] Compare the Dec. 4-5 research betsheet's Nov. 24 cash label with the prior Dec. 1 cash refresh and inspect the local accounts schema read-only. Evidence and schema mismatch: `docs/research/decisions/2026-12-05-ncaabb-plan-b-cash-freshness.md`.
+- [x] Locate the Dec. 1 export in the local schema-4 accounts DB. The `wagers` view is the old 84-row baseline; `tickets_after_baseline` holds 194 later settled NCAABB rows. Pinned candidate aggregate: 278 rows, $3,673.14 risk and -$1,140.02 net cash P&L. Three baseline rows lack Bovada references; cross-source identity and exporter replay remain pending.
+- [ ] Implement and test a schema-aware, read-only baseline-plus-later cash manifest; exclude void/open tickets, reconcile IDs and cents, then refresh the Dec. 5 research board without changing frozen V4/V5 scoring. See the six-step plan in `docs/research/decisions/2026-12-05-ncaabb-plan-b-cash-freshness.md`.
