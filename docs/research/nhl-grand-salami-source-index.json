@@ -221,5 +221,14 @@
     ],
     "decision": "Do not change the two blocked availability flags, do not claim operational synchronization, and do not promote or authorize any model or wager.",
     "next_action": "Obtain approved access to the actual shared gambling/modeldata SQLite and private archive; then run staged sync/readback and exact-artifact parity checks."
+  },
+  "capture_readiness_audit": {
+    "reviewed_on": "2026-12-04",
+    "pinned_commit": "9816cdf27a35eca1cf698670b591b5062580d738",
+    "direct_capture_has_raw_provenance_fields": true,
+    "independent_full_slate_and_same_book_time_window_check_completed": false,
+    "prospective_capture_rows_reviewed": 0,
+    "prospective_paired_cohort_eligible_slates": 0,
+    "decision": "Adapter receipt alone is insufficient for paired-cohort eligibility; retain blocked status until independent per-slate verification and pre-outcome manifest."
   }
 }
