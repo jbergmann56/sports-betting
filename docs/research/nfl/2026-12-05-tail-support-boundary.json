@@ -69,5 +69,15 @@
     "Previously inspected retrospective population.",
     "No prospective validation or actual cash performance.",
     "Candidate protocol is not a fitted model."
-  ]
+  ],
+  "final_commit": "09a0b5913d3b5fae3f34d1c47bb3becfc92a6f5d",
+  "verification": {
+    "workflow_run_id": 47477238725,
+    "conclusion": "success",
+    "documentation_gate": "passed",
+    "repository_tests": 128,
+    "frozen_history_audit": "passed",
+    "nfl_research_tests": 53,
+    "new_support_attribution_tests": 8
+  }
 }
