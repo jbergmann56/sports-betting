@@ -229,3 +229,13 @@ Research verifier only; operational models, tiers, eligibility, sizing and daily
 - [ ] Inspect complete saved platform/source bundles for the missing provenance and historical training generator; retain this week as retrospective until supported timing is established.
 
 No prospective sample expansion, model promotion, operational scorer/tier/eligibility/sizing change, actual cash P&L inference or modeldata import.
+
+## NCAAFB bounded export recovery (2026-12-05)
+
+- [x] Search complete platform, core intake and settings exports and nested rolling snapshot for exact Week13 quote, feature and build-script targets; [scope and results](docs/research/ncaafb/EXPORT_PROVENANCE_RECOVERY_20261205.md).
+- [x] Verify all 36 indexed NCAAFB Python source hashes; inspect generic older-year staging provenance without changing prior exclusions.
+- [x] Recover previously omitted original-authorities ZIP after transient HTTP503; verify original NCAAFB archive hash and six byte-identical prior-source members.
+- [ ] Implement research-only Week12 probability-contract adapter, preserving both Shadow sides, selective-model support/eligibility and unknown feature timestamp states.
+- [ ] Resolve older historical feature timing/generation and exact Week13 quote/build provenance before verified multiweek conclusions.
+
+Source inventory only; no executable repository code or model/operational authority change. The bounded source search is complete, not a claim that every possible connected source was exhausted.
