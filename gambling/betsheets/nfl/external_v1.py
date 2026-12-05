@@ -1,6 +1,6 @@
 """Explicit external capture replay using pinned V1, without live authorization."""
 from __future__ import annotations
-import argparse,csv,json,shutil,subprocess,sys,tempfile,zipfile
+import argparse,csv,json,os,shutil,subprocess,sys,tempfile,zipfile
 from datetime import datetime,timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -57,7 +57,8 @@ def run_external_v1(archive,capture,history,reference,season,week,cutoff,output,
             else:
                 cmd=[sys.executable,'-B','nfl_run_betsheet.py','--runner','frozen/nfl_score_week11.py','--models','inputs/models.json','--segment-archive','inputs/segment_archive.zip','--quotes','external/normalized/v1_quotes.csv','--season',str(season),'--week',str(week),'--cutoff',cutoff,'--output','external_score',*args]
                 if research_replay:cmd.append('--research-replay')
-                done=subprocess.run(cmd,cwd=root,capture_output=True,text=True,timeout=timeout);report['returncode']=done.returncode;(output/'runner.log').write_text(done.stdout+'\n'+done.stderr,encoding='utf-8')
+                child_env=os.environ.copy();child_env.update(PYTHONUTF8='1',PYTHONIOENCODING='utf-8',ARTIFACT_TOOL_RPC_DAEMON_STARTUP_TIMEOUT_S='120')
+                done=subprocess.run(cmd,cwd=root,capture_output=True,text=True,timeout=timeout,env=child_env);report['returncode']=done.returncode;(output/'runner.log').write_text(done.stdout+'\n'+done.stderr,encoding='utf-8')
                 audit=json.loads((source/'chronology_report.json').read_text()) if (source/'chronology_report.json').is_file() else None
                 if done.returncode==2:
                     if not audit or audit.get('execution_decision')!='BLOCKED_NO_SCORING' or {p.name for p in source.iterdir()}!={'chronology_report.json'}:raise ValueError('Unexpected gate output')

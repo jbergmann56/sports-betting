@@ -140,3 +140,22 @@ Per the updated project policy, missing pregame receipts will now be handled as
 scoring or attribution but retained as an audit-only excluded row. The board
 will not remain open waiting for a receipt that is not present.
 
+The next Windows replay recheck identified and addressed three disposable-run
+runtime defects without modifying the frozen archive: the installed
+`artifact_tool_v2` package is exposed to the frozen exporter as `artifact_tool`,
+the child scorer is forced into UTF-8 mode, and artifact-daemon startup is
+allowed 120 seconds. The focused NFL recheck passed 11/11. The replay reached
+workbook creation but the restricted session still timed out waiting for the
+artifact daemon, so no scorer rows or EV were admitted and the overlay remains
+blocked on provenance plus runtime availability.
+
+The same replay was then rerun in the full execution context after adding the
+parent presentation import fallback. It completed successfully and registered
+run `2aa57dc809e1cbfbe8d9fb727d4a89ec8c25ca47de2929944324e1f97817dc42` with
+156 model records. The output contains 78 contracts, 156 model rows, 11
+numerical EV rows and one positive research record; the XLSX ZIP reopened
+cleanly with no spreadsheet error markers. The report is
+`RESEARCH_REPLAY_NOT_CERTIFIED`, not production-authorized: exact cutoff,
+independent prior-final availability and authenticated quote timestamps remain
+missing, and no nfelo or model-linked cash attribution was added.
+

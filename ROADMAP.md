@@ -163,6 +163,9 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Re-run the frozen scorer with the recovered artifact runtime outside the restricted process context. The 13 valid-kickoff games produced 78 contracts and 156 model rows, all explicitly `AUDIT_ONLY_BLOCKED` (`TARGET_KICKOFF_NOT_INDEPENDENTLY_VERIFIED;MISSING_PRIOR_FINALS`), with 0 numerical EV and 0 positive records; workbook inspection found no Excel error cells.
 - The full 14-game workbook remains the existing audit-only deliverable: the KC–LAR row has no pasted kickoff and frozen history places it on Dec. 3, so it remains retained but blocked rather than assigned a date. No model score, adjusted Kelly, nfelo value, cash P&L, or wagering authority was invented.
 - Chronology overlay recheck: an append-only external overlay recorded the official Week 13 schedule (NFL.com) and cross-checked all 16 Week 12 final scores against two secondary score pages. Frozen evidence stayed unchanged. With the overlay, the 13 date-bearing games were admitted to the research path, but the scorer failed closed with `NO_EXACT_RUN_CUTOFF`, `PRIOR_FINAL_AVAILABILITY_UNVERIFIED`, and `MISSING_EXACT_QUOTE_TIMESTAMPS`; no model rows or EV were emitted. The overlay explicitly contains no raw final receipts and no quote receipts.
+- Windows runtime recheck: the disposable replay now aliases the installed `artifact_tool_v2` API as `artifact_tool`, forces UTF-8 for the frozen child process, and requests a 120-second artifact-daemon startup window. Focused regression coverage passed 11/11. The replay reached workbook creation but the restricted session still timed out waiting for the artifact daemon; no scoring or provenance gates were bypassed and the run remains blocked.
+- Full-context replay acceptance: after the parent presentation import fallback, the 13-game chronology-overlay replay completed and registered an append-only receipt (`2aa57dc809e1cbfbe8d9fb727d4a89ec8c25ca47de2929944324e1f97817dc42`). It produced 78 contracts/156 model rows, 11 numerical EV rows and one positive research record, with a valid XLSX ZIP and zero spreadsheet error markers. Status remains `RESEARCH_REPLAY_NOT_CERTIFIED`; production authority, wagering authorization, nfelo and cash attribution remain unavailable because the chronology/receipt blockers are still explicit.
+- NFL-focused acceptance rerun: 63 tests passed and 28 optional dependency/fixture tests skipped with the repository-root import context and pinned exporter environment. No frozen evidence or model authority changed.
 
 
 - [x] Register external recovery candidate and transfer to shared migration folder; see `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`.
@@ -173,3 +176,9 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [ ] Resolve calibration coverage, benchmark and sizing inputs; certify release before naming NFL_BETSHEET_AUTHORITY_V1.zip.
 
 No promotion or cash-account data publication.
+
+## NFL Week 13 display authority review (2026-12-04 CT)
+
+- [x] Audit the saved 312-row Week 13 display against its display script and source-row status; document the positive proxy-EV MIA +17 authorization conflict in `docs/research/decisions/2026-12-04-nfl-week13-display-authorization-gate.md`.
+- [ ] Implement and test a separate effective display-eligibility gate without rewriting archived `source_action`; preserve the full board and keep research proxy EV separate from exact model EV.
+- [ ] Verify the saved research inputs, exact quote receipts, frozen release parity and runtime before any production scoring or wagering-authority claim. Default `python.exe` could not start in this session; this review made no code change or model promotion.

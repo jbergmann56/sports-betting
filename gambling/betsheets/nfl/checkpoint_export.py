@@ -28,7 +28,10 @@ def compact(rows):
     return groups, output
 
 def export(ledger, output):
-    from artifact_tool import Workbook, SpreadsheetFile
+    try:
+        from artifact_tool import Workbook, SpreadsheetFile
+    except ModuleNotFoundError:
+        from artifact_tool_v2 import Workbook, SpreadsheetFile
     output = Path(output)
     with open(ledger, newline='') as f:
         rows = list(csv.DictReader(f))

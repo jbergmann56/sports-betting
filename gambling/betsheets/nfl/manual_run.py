@@ -1,5 +1,5 @@
 """Manual-paste NFL V1 orchestration; strictly research/audit only."""
-import argparse,csv,hashlib,importlib.util,json,shutil,subprocess,sys,tempfile,zipfile
+import argparse,csv,hashlib,importlib.util,json,os,shutil,subprocess,sys,tempfile,zipfile
 from datetime import datetime
 from pathlib import Path,PurePosixPath
 from collections import Counter
@@ -20,6 +20,22 @@ except ImportError:
     from scoring_archive import register as archive_register, now as archive_now
 
 INVENTORY_SHA256='2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156'
+
+def ensure_artifact_tool_alias(root):
+    """Expose the pinned v2 runtime under the frozen exporter's import name.
+
+    The archived exporter is immutable and imports ``artifact_tool``.  The
+    bundled Windows runtime publishes the same API as ``artifact_tool_v2``.
+    Keep the compatibility file inside the disposable replay root so the
+    frozen archive and its hashes are never changed.
+    """
+    if importlib.util.find_spec('artifact_tool') is not None:
+        return None
+    if importlib.util.find_spec('artifact_tool_v2') is None:
+        return None
+    alias=Path(root)/'artifact_tool.py'
+    alias.write_text('from artifact_tool_v2 import SpreadsheetFile, Workbook\n',encoding='utf-8',newline='\n')
+    return 'artifact_tool_v2'
 
 def validate_mode(a):
     options=[getattr(a,k,None) for k in ('nfelo_forecast_sha256','nfelo_approved_commit','nfelo_max_age_seconds')]
@@ -125,7 +141,10 @@ def board_coverage(ledger, read_ev, scorer_rows, positive_records):
 
 def present(root,out,ledger,quotes,report,refs,cash=None):
     spec=importlib.util.spec_from_file_location('verified_v1_presentation',root/'nfl_checkpoint_export.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-    from artifact_tool import Workbook,SpreadsheetFile
+    try:
+        from artifact_tool import Workbook,SpreadsheetFile
+    except ModuleNotFoundError:
+        from artifact_tool_v2 import Workbook,SpreadsheetFile
     gs,allrows,positive=m.compact(ledger,context='OBSERVATION_TIME_UNAVAILABLE' if report['previous_supplied'] else 'NO_PREVIOUS_BOARD')
     report['positive_records']=len(positive);report['contracts']=len(gs)
     report.update(board_coverage(ledger, m.ev, report['scorer_rows'], len(positive)))
@@ -192,6 +211,9 @@ def _run(a):
     try:
         with tempfile.TemporaryDirectory(prefix='nfl-manual-') as t:
             root=Path(t);report['verified_payloads']=extract(a.archive,root)
+            runtime_alias=ensure_artifact_tool_alias(root)
+            if runtime_alias:
+                report['artifact_tool_runtime_alias']=runtime_alias
             sources={k:Path(getattr(a,k)) if getattr(a,k,None) else root/'inputs'/default for k,default in [('history','history.csv'),('reference','reconciled_reference.csv'),('final_observations','archived_final_observations.csv')]}
             # Copy explicit inputs into isolated run to pin the bytes actually used.
             for k,p in sources.items():
@@ -232,7 +254,8 @@ def _run(a):
                 if a.research_replay:args+=['--research-replay']
                 # Pasted quotes have no independently evidenced receipt; never pass external forecasts.
                 if 'nfelo' in optional:wr['nfelo_admission']='BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE'
-                done=subprocess.run(args,cwd=root,capture_output=True,text=True,timeout=a.timeout);(out/f'{name}.log').write_text(done.stdout+'\n'+done.stderr)
+                child_env=os.environ.copy();child_env.update(PYTHONUTF8='1',PYTHONIOENCODING='utf-8',ARTIFACT_TOOL_RPC_DAEMON_STARTUP_TIMEOUT_S='120')
+                done=subprocess.run(args,cwd=root,capture_output=True,text=True,timeout=a.timeout,env=child_env);(out/f'{name}.log').write_text(done.stdout+'\n'+done.stderr)
                 audit=json.loads((dest/'chronology_report.json').read_text());wr.update(status=audit['execution_decision'],blockers=audit['blockers'],exit_code=done.returncode)
                 if done.returncode==2 and audit['execution_decision']=='BLOCKED_NO_SCORING':
                     if {p.name for p in dest.iterdir()}!={'chronology_report.json'}:raise ValueError('Unexpected blocked artifacts')
