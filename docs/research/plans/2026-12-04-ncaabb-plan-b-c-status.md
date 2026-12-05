@@ -40,6 +40,12 @@ Provisional working estimate: 57.5%; percentages below come from the user's Dec.
 - Sports-Reference's Dec. 2 index gave 71 men's game blocks and 63 parsed final rows, leaving eight unclassified. The 31-day extraction was rejected by automatic approval review because an unrelated Visual Studio telemetry request might disclose environment or command metadata. Do not route around that rejection. No historical archive was imported.
 - The retrievable Dec. 3 evening JSON contains only 18 of the user's 24 games, and 80 of the 108 available market-side quotes disagree with the later pasted board. It cannot certify a complete latest-price workbook.
 
+
+## Dec. 4–5 saved-output parity check
+
+- The saved Dec. 4–5 research JSON has 276 all-contract rows and 28 positive rows. Its positive CSV has 28 rows and 27 columns. Comparing every corresponding field (756 field comparisons; numerical tolerance 1e-9, null represented by empty CSV cell) found zero differences. This is evidence for the JSON/CSV portion of B37 and C8 only; it does not establish Excel or interactive chat parity.
+- The saved workbook could not be read by Library's file-content reader, so workbook cells and formulas were not compared. The JSON explicitly says `research_only: true`, results archive latest UTC date Nov. 28, T-Rank capture Nov. 26 13:48:22 UTC, and cash snapshot Nov. 24. The positive CSV's consistency does not make those inputs current or verified. Keep B37 and C8 partial.
+
 ## Execution order and acceptance gates
 
 1. C1–C2: Reconcile completed games with source URLs, game identity, final scores and complete day coverage; then establish an authorized daily update.
