@@ -246,6 +246,15 @@ Source inventory only; no executable repository code or model/operational author
 - [x] Preserve 122 Shadow side vectors exactly; keep half-point selective estimates and integer conditional-only estimates distinct, without expanding the original model gate.
 - [x] Retain unknown exact feature cutoff, source quote/score times, original selected-side tiers and research-only authorization. [Implementation and acceptance](docs/research/ncaafb/PROBABILITY_CONTRACT_ADAPTER_20261205.md).
 - [x] Pass 14 unit tests, three real-source corruption checks and deterministic chronological full-output acceptance replay.
-- [ ] Inventory exact Week12 ML/totals outputs for the same probability contract; broader backfill and prospective validation remain open.
+- [x] Inventory exact Week12 ML/totals outputs for the same probability contract; broader backfill and prospective validation remain open.
 
 No frozen/operational score, tier, eligibility, sizing, release registry, source archive or actual cash P&L changed. No modeldata import.
+
+## NCAAFB shared ML/totals input inventory (2026-12-05)
+
+- [x] Match all 488 source side-role records in frozen61 to strategy-row checksums, identities and exact quoted prices/lines; [inventory](docs/research/ncaafb/ML_TOTAL_COMPONENT_INVENTORY_20261205.md).
+- [x] Identify five selected ML and two half-point totals estimates; verify mirrored roles are the same shared components and preserve the seven-versus-five ML population distinction.
+- [x] Reproduce the five unchanged ML-rule probabilities exactly and record the SRS batch-observation/quote timing gap, without outcome scoring or new calibration claims.
+- [ ] Implement a 244-record shared-component probability projection with mirrored-role deduplication, selective-domain boundaries and preserved timing/authorization.
+
+Documentation and aggregate source evidence only. No frozen scorer, operational authority, actual cash P&L or modeldata import changed.
