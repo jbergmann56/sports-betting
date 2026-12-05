@@ -59,3 +59,5 @@ The daily output provides `all_records_display.html` for the complete interactiv
 
 The R13 daily projection uses the frozen ledger contract plus available quote provenance to show model EV side by side. Negative comparisons are retained and conditional EV has a separate label. The complete Excel view includes all ledger records and a numeric baseline EV when supplied. Model scores, segments, tiers, Kelly eligibility, and cash attribution still come from the ledger. Week 90 postseason Champion scoring requires the original executable and calibration documented in the postseason recovery record.
 
+The frozen R13 runtime can emit Full Kelly on an integer-line conditional EV row while its push probability is unknown. The operational projection suppresses Full and Adjusted Kelly for that row, records the missing reason, and retains the original values only as archive diagnostics. This changes presentation and sizing eligibility, not the archived score or model release.
+

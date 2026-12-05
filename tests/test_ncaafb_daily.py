@@ -68,6 +68,25 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(export["rows"][1]["conditional_ev"], "-.02")
         self.assertEqual(export["rows"][-1]["Challenger EV"], -.09)
 
+    def test_conditional_ev_does_not_publish_unverified_kelly(self):
+        conditional = dict(self.rows[0], line="17", ev="", conditional_ev=".012",
+                           conditional_probability=".55", full_kelly=".013",
+                           adjusted_kelly="0")
+        self.rows = [conditional]
+        ledger = self.root / "all.csv"
+        self.write(ledger)
+        chat, export, _ = daily.render_ledger(ledger)
+        row = export["rows"][0]
+        self.assertIsNone(row["Full Kelly"])
+        self.assertIsNone(row["Adj. Kelly"])
+        self.assertIsNone(row["full_kelly"])
+        self.assertIsNone(row["adjusted_kelly"])
+        self.assertEqual(row["archive_full_kelly"], ".013")
+        self.assertEqual(row["archive_adjusted_kelly"], "0")
+        self.assertIn("push", row["full_kelly_null_reason"].lower())
+        all_view = daily.project(export["rows"], "NCAAFB", positive_only=False)
+        self.assertIn("push", all_view["rows"][0]["_metadata"]["full_kelly_null_reason"].lower())
+
     def test_reject_production(self):
         self.rows[0]["production"] = "YES"
         p = self.root / "all.csv"

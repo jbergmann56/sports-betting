@@ -19,6 +19,8 @@ Default chronological order is scheduled start (Central Time) then sport/event/m
 
 The NCAAFB daily renderer also emits an interactive all-record view. It opens on every row and offers a positive-EV filter; the separate chat summary remains positive-EV only. Both views use the same scored ledger and retain missing-value reasons.
 
+For R13 integer-line rows with conditional EV and unknown push probability, the operational display and complete export leave Full and Adjusted Kelly empty and state the push-related reason. The archived scorer's original sizing fields remain in the immutable source ledger and appear only as `archive_full_kelly` / `archive_adjusted_kelly` diagnostics in the complete export.
+
 ## Golden fixture requirements
 
 For each sport pin at least one complete historical board before changing code. Test event count, all markets, unknown/unsuitable odds handling, model version/tier, quote timestamp, EV/Kelly arithmetic, ordering, all non-positive rows and null reasons. Use the November 11 frozen bet sheet as historical evidence, not as proof of newer feature implementation.
