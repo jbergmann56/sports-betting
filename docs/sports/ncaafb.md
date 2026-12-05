@@ -32,3 +32,6 @@ The first read-only probability/eligibility audit shows that the verified Week 1
 ## Research-only probability contract
 
 The B8 workstream uses [PROBABILITY_OUTPUT_CONTRACT.md](../research/ncaafb/PROBABILITY_OUTPUT_CONTRACT.md) to record model probabilities independently from betting eligibility. This contract is research-only and does not certify a production scorer or change the frozen authority.
+## Research feature implementation acceptance
+
+The [recovered 2026 feature audit](../research/ncaafb/FEATURE_IMPLEMENTATION_AUDIT_20261204.md) reproduces 307 archived feature rows and validates current/future-result invariance in five scenarios. scripts/research/ncaafb_feature_implementation_audit.py is an external-data, read-only acceptance verifier; it executes only the checksum-pinned source function definition, not the source package entry point. It does not produce operational model probabilities or alter betsheet support. Historical training timestamps and broader multiweek validation remain open.

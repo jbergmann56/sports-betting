@@ -209,3 +209,13 @@ Research CLI and test changes only. No operational probability, tier, sizing, mo
 - [ ] Audit full Week 12 daily_features dependencies and identify supported later-week comparison cohorts with separate quote/feature/release timing.
 
 Documentation and aggregate evidence only. No operational code, model, tier, eligibility, sizing, P&L or modeldata-import change. Earlier final-verification and evaluator-integration checkboxes are historical; both gates are complete.
+
+## NCAAFB recovered 2026 feature implementation (2026-12-04)
+
+- [x] Recover original daily_features implementation and source loader from saved bundles; match the 761-row frozen base to the original Week 11 source schedule.
+- [x] Replay 241 golden and 307 full feature rows; test five current/future-result invariance scenarios with a prior-result positive control. [Evidence and reproducible verifier](docs/research/ncaafb/FEATURE_IMPLEMENTATION_AUDIT_20261204.md).
+- [x] Repeat complete external-data acceptance replay deterministically and reject three independently corrupted source bundles.
+- [ ] Inventory exact Week 13 release/quote/feature timestamps before admitting another week to supported comparisons.
+- [ ] Recover actual pre-2026 historical training/holdout feature generator and as-of snapshots. The recovered 2023/2025/2026 implementation does not certify those older values.
+
+Research verifier only; operational models, tiers, eligibility, sizing and daily betsheet authority unchanged. No modeldata import or actual cash P&L inference.
