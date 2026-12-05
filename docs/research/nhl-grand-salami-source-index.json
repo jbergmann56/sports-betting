@@ -166,12 +166,13 @@
     "operational_shared_modeldata_import_readback_verified": false,
     "private_current_research_checkpoint_import_verified": false,
     "exact_frozen_historical_v15_forecast_ledger_available": false,
-    "independent_original_gs_spread_checkpoint_available": false,
+    "independent_original_gs_spread_checkpoint_available": true,
     "prospective_timestamped_paired_gs_quotes_collected": false,
     "historical_v15_artifact_search_completed": true,
     "prospective_paired_cohort_protocol_registered": true,
     "prospective_paired_cohort_protocol_path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
-    "prospective_paired_cohort_qualifying_slates_at_registration": 0
+    "prospective_paired_cohort_qualifying_slates_at_registration": 0,
+    "independent_original_gs_spread_checkpoint_scope": "October 25 Day-0 spread package and archived outputs byte-identically replayed from original V13 input; quote timestamp/IDs and price validation absent"
   },
   "guardrails": [
     "Original V14 totals is an audit replay only: positive half-line push probability is not a legal settlement distribution",
@@ -230,5 +231,22 @@
     "prospective_capture_rows_reviewed": 0,
     "prospective_paired_cohort_eligible_slates": 0,
     "decision": "Adapter receipt alone is insufficient for paired-cohort eligibility; retain blocked status until independent per-slate verification and pre-outcome manifest."
+  },
+  "original_spread_checkpoint_recovery": {
+    "reviewed_on": "2026-12-04",
+    "archive_sha256": "7aa985c4b3fdf9387978665529b6cc46469ac0452ad15c22e3aa680768898541",
+    "source_run_sha256": "e11b8a1e686f2e319197048cf2c587e491c4dbfbde9e03c1825bdff9401fd9ab",
+    "v13_input_package_sha256": "956ba6277040d78b9b88247c41db17dc80fed8cd80ce852efb7698c90d521f91",
+    "v13_csv_sha256": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+    "archived_result_sha256": "608972dfc29b41611038dc070d116d0b6bb236b2fe9b4e4a338e6570314344b8",
+    "replay_result_byte_identical": true,
+    "replay_inputs_byte_identical": true,
+    "replay_validation_rows_byte_identical": true,
+    "training_games": 2621,
+    "training_dates": 360,
+    "outcome_only_validation_games": 1312,
+    "outcome_only_validation_dates": 178,
+    "quote_verified": false,
+    "production_or_wager_authorization_changed": false
   }
 }
