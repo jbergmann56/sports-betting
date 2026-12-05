@@ -12,17 +12,20 @@ parser.add_argument('--evaluator',type=Path,default=Path(__file__).with_name('nc
 parser.add_argument('--source-dir',type=Path,required=True)
 parser.add_argument('--settlements',type=Path,required=True)
 parser.add_argument('--audit',type=Path,required=True)
+parser.add_argument('--verification-ledger',type=Path,required=True)
 args=parser.parse_args()
 script=args.evaluator
 settlements=args.settlements
 audit=args.audit
 def run(path):
     return subprocess.run([sys.executable,str(script),'--source-dir',str(args.source_dir),
-        '--settlements',str(path),'--audit',str(audit)],capture_output=True,text=True)
+        '--settlements',str(path),'--audit',str(audit),'--verification-ledger',str(args.verification_ledger),'--require-primary-complete'],capture_output=True,text=True)
 r=run(settlements)
 assert r.returncode==0,r.stderr
 d=json.loads(r.stdout)
-assert d['matched_games']==61 and d['primary_verified_games']==2
+assert d['matched_games']==61 and d['primary_verified_games']==61
+assert d['secondary_only_games']==0
+assert d['primary_verified_cohort']==d['full_cohort_exploratory']
 assert d['full_cohort_exploratory']['outcomes']['PUSH']==4
 assert abs(d['full_cohort_exploratory']['shadow']['logloss']-0.8693440674764848)<1e-12
 assert abs(d['conditional_paired_metrics']['challenger']['brier']-0.24891463220782095)<1e-12
