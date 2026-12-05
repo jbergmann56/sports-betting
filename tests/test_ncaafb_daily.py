@@ -28,6 +28,29 @@ class DailyTests(unittest.TestCase):
             w.writeheader()
             w.writerows(self.rows)
 
+    def test_numerical_coverage_distinguishes_zero_missing_and_invalid(self):
+        rows = [
+            {"Model": "Champion", "EV": 0, "Full Kelly": 0,
+             "conditional_ev": "", "published_spplus_board_second_probability": .5},
+            {"Model": "Champion", "EV": None, "Full Kelly": None,
+             "conditional_ev": ".02"},
+            {"Model": "Shadow V3", "EV": "-.01", "Baseline EV": "nan",
+             "Adj. Kelly": False},
+        ]
+        before = [dict(row) for row in rows]
+        coverage = daily.numerical_coverage(rows)
+        self.assertEqual(coverage["overall"]["internal_ev"],
+                         {"populated": 2, "total": 3, "missing": 1, "invalid": 0})
+        self.assertEqual(coverage["overall"]["baseline_ev"],
+                         {"populated": 0, "total": 3, "missing": 2, "invalid": 1})
+        self.assertEqual(coverage["overall"]["adjusted_kelly"]["invalid"], 1)
+        self.assertEqual(coverage["overall"]["conditional_ev"]["populated"], 1)
+        self.assertEqual(coverage["overall"]["published_spplus_probability"]["populated"], 1)
+        self.assertEqual(coverage["by_model"]["Champion"]["full_kelly"]["populated"], 1)
+        self.assertEqual(coverage["overall"]["historical_cash_pnl"]["missing"], 3)
+        self.assertEqual(rows, before)
+        self.assertEqual(daily.numerical_coverage([])["overall"]["internal_ev"]["total"], 0)
+
     def test_render_preserves_ledger(self):
         p = self.root / "all.csv"
         self.write(p)
@@ -36,6 +59,8 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(receipt["input_records"], 3)
         self.assertEqual(receipt["export_records"], 3)
         self.assertEqual(receipt["positive_records"], 1)
+        self.assertEqual(receipt["numerical_coverage"]["overall"]["internal_ev"]["populated"], 2)
+        self.assertEqual(receipt["numerical_coverage"]["overall"]["baseline_ev"]["missing"], 3)
         self.assertEqual(len(chat["rows"]), 1)
         self.assertEqual(receipt["ledger_sha256"], hashlib.sha256(before).hexdigest())
         self.assertEqual(p.read_bytes(), before)
