@@ -324,5 +324,16 @@
     "grand_salami_direct_quote_present": false,
     "operational_nhl_modeldata_sqlite_title_hits": 0,
     "exact_historical_v15_issued_ledger_recovered": false
+  },
+  "v15_under65_package_audit": {
+    "reviewed_on": "2026-12-05",
+    "archive_sha256": "bc4babb246a29715424307e430f56b2d672748582cd507aa289e8b667b013f08",
+    "historical_score_rows": 6551,
+    "historical_tier_replay_rows": 1981,
+    "chronological_challenger_summary_rows": 28,
+    "actual_wager_rows_inventoried_not_imported": 45,
+    "original_issued_v15_prediction_rows_verified": 0,
+    "exact_historical_v15_issued_ledger_recovered": false,
+    "reason": "Manifest explicitly classifies frozen historical V15 as retrospective; package has no per-game original issuance and cutoff record."
   }
 }
