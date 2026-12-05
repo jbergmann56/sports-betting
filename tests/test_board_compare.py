@@ -28,6 +28,11 @@ class CompareTests(unittest.TestCase):
         for r in self.c:r['odds']='-105'
         rows,_=self.run_compare();self.assertTrue(all(r['quote_change']=='PRICE_CHANGED' for r in rows))
     def test_basis(self):self.c[0].update(ev='.03',p_push='0');self.assertEqual(self.state(),'EV_BASIS_CHANGED')
+    def test_missing_feature_hashes(self):
+        self.pr['input_hashes']={}
+        rows,report=self.run_compare()
+        self.assertTrue(all(r['signal_comparison']=='FEATURE_INPUTS_UNVERIFIED' and r['ev_delta'] is None for r in rows))
+        self.assertFalse(report['same_feature_input_hashes'])
     def test_feature_change(self):self.cr['input_hashes']['history']='b'*64;self.assertEqual(self.state(),'FEATURE_INPUTS_CHANGED')
     def test_model_change(self):self.c[0]['model']='new';self.assertEqual(self.state(),'MODEL_RELEASE_CHANGED')
     def test_reversed(self):self.cr['cutoff']=self.pr['cutoff'];self.assertRaisesRegex(ValueError,'strictly earlier',self.run_compare)

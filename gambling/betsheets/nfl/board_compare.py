@@ -49,7 +49,8 @@ def read_run(directory,frozen):
 def compare(previous,current,pr,cr,frozen):
     if timestamp(pr.get('cutoff'))>=timestamp(cr.get('cutoff')): raise ValueError('Previous run cutoff is not strictly earlier')
     pi,ci=index(previous,frozen),index(current,frozen)
-    same_inputs=all(pr.get('input_hashes',{}).get(k) and pr['input_hashes'][k]==cr.get('input_hashes',{}).get(k) for k in CONTEXT)
+    inputs_known=all(pr.get('input_hashes',{}).get(k) and cr.get('input_hashes',{}).get(k) for k in CONTEXT)
+    same_inputs=inputs_known and all(pr['input_hashes'][k]==cr['input_hashes'][k] for k in CONTEXT)
     result=[]
     for k in sorted(pi.keys()|ci.keys()):
         p,c=pi.get(k),ci.get(k); x=c or p
@@ -68,6 +69,7 @@ def compare(previous,current,pr,cr,frozen):
             elif p['model']!=c['model']: state='MODEL_RELEASE_CHANGED'
             elif p['status']=='BLOCKED_NO_SCORING' or c['status']=='BLOCKED_NO_SCORING': state='BLOCKED_IN_ONE_OR_BOTH'
             elif pl!=cl or p['bet']!=c['bet']: state='DIFFERENT_HANDICAP_OR_SELECTION'
+            elif not inputs_known: state='FEATURE_INPUTS_UNVERIFIED'
             elif not same_inputs: state='FEATURE_INPUTS_CHANGED'
             elif pv is None or cv is None: state='EV_UNAVAILABLE_IN_ONE_OR_BOTH'
             elif pb!=cb: state='EV_BASIS_CHANGED'

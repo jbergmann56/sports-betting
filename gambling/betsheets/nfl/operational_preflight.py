@@ -30,8 +30,8 @@ def preflight(text, history, reference, inventory, *, slate_date, cutoff, paste_
     now, receipt = timestamp(cutoff), timestamp(paste_received)
     if receipt > now:
         raise ValueError('Paste receipt after audit cutoff')
-    if receipt.astimezone(CT).date().isoformat() != slate_date:
-        raise ValueError('Paste receipt date differs from slate date')
+    # Slate date identifies the first game when omitted, not the observation date.
+    # Earlier receipts are valid; cutoff and each game's kickoff enforce chronology.
     # Only a known trailing UI footer may be stripped; never discard quote positions.
     lines = text.splitlines()
     while lines and not lines[-1].strip():

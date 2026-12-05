@@ -201,6 +201,15 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     for name,headers,data in [('positive_signals.csv',positive_headers,positive),('all_contracts.csv',all_headers,allrows)]:
         with (out/name).open('x',newline='',encoding='utf-8') as f:w=csv.writer(f);w.writerow(headers);w.writerows(data)
 
+def stage_nfelo(source,destination,report):
+    """An optional forecast file must not block primary scoring."""
+    try:
+        shutil.copyfile(source,destination)
+    except OSError as exc:
+        report['nfelo_source_error']=type(exc).__name__
+        return False
+    return True
+
 def _run(a):
     validate_mode(a)
     if a.season!=2026:raise ValueError('Only 2026 authority scope')
@@ -222,7 +231,11 @@ def _run(a):
             for k in ('nfelo','previous','cash_reference'):
                 p=getattr(a,k,None)
                 if p:
-                    dest=root/'external'/f'{k}.csv';shutil.copyfile(p,dest);optional[k]=dest
+                    dest=root/'external'/f'{k}.csv'
+                    if k=='nfelo':
+                        if stage_nfelo(p,dest,report):optional[k]=dest
+                    else:
+                        shutil.copyfile(p,dest);optional[k]=dest
             text=a.paste.read_text(encoding='utf-8');history=read(sources['history']);ref=read(sources['reference'])
             if a.archived_replay:
                 quotes,norm=normalize(text,history,ref,a.season,a.slate_date)
@@ -277,7 +290,7 @@ def _run(a):
                 else:raise RuntimeError('Unexpected V1 exit: '+str(done.returncode))
                 shutil.copytree(dest,out/name)
             ledger=assemble(quotes,scored,blocks,read(optional['previous']) if 'previous' in optional else [])
-            report['nfelo_admission']='BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE' if 'nfelo' in optional else 'NOT_SUPPLIED'
+            report['nfelo_admission']='BLOCKED_OPTIONAL_SOURCE_UNAVAILABLE' if 'nfelo_source_error' in report else 'BLOCKED_MANUAL_QUOTE_RECEIPT_UNAVAILABLE' if 'nfelo' in optional else 'NOT_SUPPLIED'
             if getattr(a,'nfelo_forecast_sha256',None) is not None:
                 try:
                     comparisons=provisional_compare([q for q in quotes if q['game_key'] not in blocks],optional['nfelo'],forecast_sha256=a.nfelo_forecast_sha256,approved_commit=a.nfelo_approved_commit,cutoff=a.cutoff,max_age_seconds=a.nfelo_max_age_seconds)
