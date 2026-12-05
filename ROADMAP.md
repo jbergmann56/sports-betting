@@ -169,8 +169,8 @@ expand model research. Plan B statistical research remains separate.
       schedule and quote timestamp are not verified.
 - [x] Add the complete scored ledger to the committed daily interactive output,
       with a positive-EV view control; retain the chat summary as a separate view.
-- [x] Suppress unsupported Kelly display on conditional integer-line EV while
-      preserving the frozen ledger and its original values as diagnostics.
+- [x] Label integer-line conditional Full Kelly as a single-bet diagnostic while
+      preserving the frozen ledger and distinct adjusted-sizing authority.
 - [x] Exclude the unavailable postseason Champion from the current run at the
       user's direction. Use the available late-season regular-season models as
       research challengers only; keep production authorization `NO`.
