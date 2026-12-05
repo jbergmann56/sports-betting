@@ -78,3 +78,7 @@ Decision: keep C0/C1 as a protocol only. Do not create a synthetic smoothing gua
 ## Reproducibility and handoff
 
 New runner: [evaluate_tail_support_attribution.py](../../research/nfl/evaluate_tail_support_attribution.py). New tests: [test_tail_support_attribution.py](../../research/nfl/tests/test_tail_support_attribution.py). The prior classifier and report remain unchanged. GitHub Actions verification is required after this commit. No models were refit, no prospective games were added, and no actual cash performance was computed.
+
+## Verification update
+
+GitHub Actions run [47481457118](https://github.com/jbergmann56/sports-betting/actions/runs/47481457118) completed successfully on the runner checkpoint. The documentation gate passed; 128 repository unit/offline tests passed; the frozen-history audit passed; and 58 NFL research tests passed, including the five new runner tests. No private export was present during CI, so no row-level retrospective attribution was executed.
