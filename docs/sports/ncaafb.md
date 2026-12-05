@@ -35,3 +35,7 @@ The B8 workstream uses [PROBABILITY_OUTPUT_CONTRACT.md](../research/ncaafb/PROBA
 ## Research feature implementation acceptance
 
 The [recovered 2026 feature audit](../research/ncaafb/FEATURE_IMPLEMENTATION_AUDIT_20261204.md) reproduces 307 archived feature rows and validates current/future-result invariance in five scenarios. scripts/research/ncaafb_feature_implementation_audit.py is an external-data, read-only acceptance verifier; it executes only the checksum-pinned source function definition, not the source package entry point. It does not produce operational model probabilities or alter betsheet support. Historical training timestamps and broader multiweek validation remain open.
+
+## Week 13 research source audit
+
+The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) reproduces 100 Shadow sides on 50 games exactly from saved quotes/slopes and frozen V3 mathematics. scripts/research/ncaafb_week13_shadow_source_audit.py is an external-data acceptance verifier only. It does not refresh quotes, fit a model, settle games or change operational authority. Quote and feature timing remain uncertified; the 19 roster games outside the saved quote board retain explicit missing states. No verified prospective sample expansion follows.

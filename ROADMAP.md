@@ -219,3 +219,13 @@ Documentation and aggregate evidence only. No operational code, model, tier, eli
 - [ ] Recover actual pre-2026 historical training/holdout feature generator and as-of snapshots. The recovered 2023/2025/2026 implementation does not certify those older values.
 
 Research verifier only; operational models, tiers, eligibility, sizing and daily betsheet authority unchanged. No modeldata import or actual cash P&L inference.
+
+## NCAAFB Week 13 source inventory and replay (2026-12-04)
+
+- [x] Recover exact saved 50-game board, 65-game slope table and 69-game model roster; reconcile numerical coverage and six explicit aliases.
+- [x] Reproduce all 100 saved Shadow side probabilities, EVs, lines/odds and slopes exactly using frozen V3, without fitting or rechecking Week12 finals; [audit and receipt](docs/research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md).
+- [x] Repeat numerical replay deterministically and reject three independently corrupted dependencies.
+- [ ] Recover exact native capture/source manifests for the 50-game board and feature-build/cutoff evidence. Existing metadata supports a saved pregame checkpoint but not per-price/feature certification.
+- [ ] Inspect complete saved platform/source bundles for the missing provenance and historical training generator; retain this week as retrospective until supported timing is established.
+
+No prospective sample expansion, model promotion, operational scorer/tier/eligibility/sizing change, actual cash P&L inference or modeldata import.
