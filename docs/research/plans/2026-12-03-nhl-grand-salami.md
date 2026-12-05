@@ -1,6 +1,6 @@
 # NHL Grand Salami research plan
 
-**Updated:** 2026-12-04 (America/Chicago)  
+**Updated:** 2026-12-05 (America/Chicago)  
 **Status:** research only; no release or wager authorization.  
 **Source index:** [commit-pinned GitHub and private-source register](../nhl-grand-salami-source-index.json).  
 **Existing detailed evidence:** [recovery and matched comparison](https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/docs/sports/nhl-grand-salami-recovery.md).
@@ -15,7 +15,7 @@ The source index pins Git blobs on `sport/nhl` (PR #23, merged there on December
 
 - Original V14 daily residual formula has been reproduced numerically from a hash-verified package: 1,077 dates in source, including 850 regular-season slates and 6,112 games. The original October 10 S=85.5/G=87.5 checkpoint replays as Over .4648287726477631, Under .5137226355339212, equality .02144859181831569. That equality at a half-goal Grand Salami line cannot be a legal push; retain V14 as an audit reference.
 - Integer-split and parity-matched integer-goal challengers eliminate impossible half-line pushes. The season-forward test has 728 slates (2022–25) and 2,912 model-date rows. It evaluates at the **sum of constituent game lines**, not a captured direct Grand Salami quote. The simple market-sum Poisson control has Brier .544280 and log loss .824207; integer split .544422/.825743, parity .546364/.829310, original V14 .547164/.861237. Integer split does not beat the control in the 2023, 2024 and 2025 season folds. The prior bootstrap is descriptive because history had already been inspected.
-- The original V13 rollout CSV was recovered and hash-verified. Its 2,621 regular-season training games reproduce the frozen V11 moneyline PMF and aggregate winner checkpoint to machine precision. An independent original spread quote/score checkpoint is still missing.
+- The original V13 rollout CSV was recovered and hash-verified. Its 2,621 regular-season training games reproduce the frozen V11 moneyline PMF and aggregate winner checkpoint to machine precision. The independent original October 25 GS spread score checkpoint was recovered and byte-replayed. Its quote capture time is missing, so it remains outside the price-verified paired cohort.
 - A recovered V15 **prior-season clone** is a retrospective PoissonRegressor refit with proxy inputs, not the exact historical V15 forecast ledger. On 536 complete matched slates (3,911 games; 373 observed-input game rows, 3,538 proxy rows), the market-sum Poisson control scores Brier .546512/log loss .834851 and the clone .548725/.837305. Only 49 slates have all observed constituent inputs, and those are not independently verified direct Grand Salami price snapshots. This does not establish a V15 edge, direct-price ROI or an actionable betting signal.
 - The standalone November 28 reproduction package and report are hash-indexed in the source index. They are historical checkpoints and remain private because the package includes mixed research/account material. The newer repository scripts are the active reproducible code references.
 
@@ -45,7 +45,7 @@ The source index pins Git blobs on `sport/nhl` (PR #23, merged there on December
 3. Re-run the V14 checkpoint, 728-slate walk-forward, and 536-slate matched comparison with the exact private inputs and repository commit when available. Compare outputs to the published hashes and numeric summaries; capture command, Python/dependency version, seed and result hashes. A missing private archive leaves that gate unverified, not passed.
 4. For each new research experiment, commit code/tests/small fixtures and a decision or implementation report in the same GitHub PR; update this plan/index and `ROADMAP.md` as needed. Confirm remote branch SHA and CI result. Daily betsheet development and production release decisions remain separate.
 
-**Next actionable gate:** verify actual shared modeldata import/readback; obtain exact frozen V15 ledger and original spread checkpoint if accessible; then lock a new prospective paired direct-quote cohort before assessing challengers.
+**Next actionable gate:** obtain an actual shared `modeldata` SQLite receipt and independent readback when private access is available; continue seeking the exact original issued historical V15 ledger; capture a complete, timestamped prospective paired direct-GS/constituent slate under the registered protocol. The original spread scoring checkpoint is recovered within its stated limits.
 
 
 ## Run status — 2026-12-04 synchronization check
