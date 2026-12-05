@@ -327,3 +327,30 @@ No calibration, Brier difference, uncertainty interval, EV, ROI or sizing infere
 ### Next step and boundaries
 
 Find an actual issued V15 score archive with model and input digests, issue time, feature cutoff, event joins and replay parity; locate the approved private operational SQLite path and produce an actual staged-import receipt plus independent readback before changing that gate. Continue the separate prospective full-slate capture protocol. No frozen V11 scoring, model authority, tier, account data, stake or wager changed.
+
+## Run status — 2026-12-05 V15 Under-6.5 package ledger audit
+
+**Priority 1 exact historical issued V15 ledger: still BLOCKED.** The November 2 validation package contains extensive model-health and wager-attribution diagnostics, but its historical V15 rows are explicitly postfit retrospective replay.
+
+### Objective and hypothesis
+
+Determine whether `NHL_V15_UNDER65_VALIDATION_PACKAGE_20261102.zip` includes an original row-level V15 issuance ledger rather than only the known retrospective all-game scores. The package manifest rejects that hypothesis: it identifies frozen historical replay as **not out of sample** and chronological Poisson challengers as separately refitted on prior seasons.
+
+### Exact sources, population, inclusion/exclusion and cutoff
+
+The private package SHA-256 is `bc4babb246a29715424307e430f56b2d672748582cd507aa289e8b667b013f08`. Its all-game CSV has 6,551 rows and the same `V15_frozen_retro_mu` and `V15_frozen_retro_p_under65` fields already classified in the prior audit; no per-game original issue timestamp, release ID and quote/feature cutoff is supplied. The package has a 1,981-row historical tier replay of Under 6.5 candidates, but those rows retain the same retro fields and mixed market provenance. It also has 45 actual wager rows; those are account evidence and were inventoried by schema/count only, not imported, analyzed for cash P&L or treated as original forecasts. The candidate validation population is individual-game Under 6.5, not complete Grand Salami slates. The frozen V15 family is Conditional Count V6; separate C0/C4 chronological Poisson fits have prior-season cutoffs, while retrospective final-model V15 scores do not acquire original issuance time from the refit design.
+
+### Method, comparison and quantitative result
+
+Read archive member names, counts and headers plus the validation manifest and decision description. No scorer or wagering analysis was run. The planned GS comparison baseline remains market-sum Poisson on identical complete direct-price slates.
+
+| Package member class | Rows | Exact issued historical V15 ledger? |
+|---|---:|---|
+| All-game historical score export | 6,551 | No; frozen-model retrospective replay |
+| Under-6.5 historical tier replay | 1,981 | No; uses retrospective V15 fields |
+| Chronological challenger summary | 28 aggregate rows | No per-game original V15 issuance |
+| Actual-wager candidate file | 45 | Account rows, excluded from modeldata/GS cohort |
+
+### Uncertainty, decision and next step
+
+This is an evidence-classification audit, not a fresh proper-score, calibration, EV, ROI or portfolio comparison. The package's date-bootstrap and historical tier figures belong to an earlier individual-total study with inspected outcomes and mixed observed/inferred prices; they do not provide new prospective GS uncertainty. Keep the exact historical V15 issuance and actual operational SQLite readback gates false. Next seek immutable original V15 score manifests outside these postfit validation packages; collect a complete, timestamped prospective direct-GS/constituent slate under the registered protocol. No frozen V11 scoring, source model, tier, account data, stake or wager changed.
