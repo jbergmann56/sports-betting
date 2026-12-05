@@ -357,3 +357,20 @@ and its JSON receipt.
 The final corrected head passed GitHub Actions run 47477238725: documentation
 gate passed, 128 repository tests passed, frozen-history audit passed, and 53
 NFL research tests passed, including all eight new tail-attribution tests.
+
+
+## NFL B06/B07/B09 row-level tail attribution runner — December 5, 2026
+
+- [x] Add a provenance-checked runner requiring candidate identity, source
+  manifest, forecast/feature/quote/outcome cutoffs, keyed prior/projected
+  vectors and settlement cells.
+- [x] Add synthetic correctness tests for inherited support, projection
+  boundary, duplicate IDs and point-in-time failures.
+- [ ] Run it on the private game-level export; that export remains unavailable.
+- [ ] Fit or tune no tail-support candidate until prior-only chronological
+  validation evidence is admitted.
+
+The runner is diagnostic infrastructure only. It does not fit, smooth, score
+performance, change probabilities or create allocations. See
+[2026-12-05-tail-attribution-runner.md](2026-12-05-tail-attribution-runner.md)
+and its JSON receipt.
