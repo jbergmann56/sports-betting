@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "experiment_id": "NFL_JOINT_TAIL_SUPPORT_ATTRIBUTION_20261205",
+  "starting_commit": "df94d84d42d2f76ee80ba0d2f048a55cdacf0402",
+  "candidate_id": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204",
+  "source_sha256": {
+    "nfl_calibration_v2.py": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+    "results/WALK_FORWARD_ALL_CONTRACTS.csv": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+    "results/OUTER_FITS.json": "f3b2a2585e030ddba519c4bb405e21d7a0eb4c5cfdc8f4cf5f5c276f519ae1fc",
+    "results/PREGAME_FEATURES.csv": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8"
+  },
+  "population": {
+    "games": 974,
+    "branch_game_cases": 2922,
+    "pair_cases": 8766,
+    "seasons": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "aggregate_floor_rows": {
+    "calibration_spread_moneyline": 34,
+    "market_spread_total": 9,
+    "market_moneyline_total": 3,
+    "market_only_spread_total": 9
+  },
+  "aggregate_joint_zero_rows": {
+    "calibration_spread_moneyline": 1,
+    "market_spread_total": 4,
+    "market_moneyline_total": 2,
+    "market_only_spread_total": 5
+  },
+  "row_level_attribution": {
+    "computed": false,
+    "blocker": "Committed receipt has no game-level prior/projected vectors or settlement-cell IDs."
+  },
+  "structural_rule": {
+    "prior_zero_and_projected_zero": "IMMUTABLE_PRIOR_SUPPORT",
+    "prior_positive_and_projected_zero": "V1_PROJECTION_CONSTRAINT",
+    "prior_near_zero_and_projected_near_zero": "IMMUTABLE_PRIOR_NEAR_ZERO",
+    "prior_positive_and_projected_near_zero": "V1_PROJECTION_NEAR_ZERO"
+  },
+  "candidate_boundary": {
+    "c0": "Immutable support diagnostic baseline; no repair.",
+    "c1": "Prior-only generated support; fit and hyperparameter selection on earlier training subsplit only.",
+    "validation": [
+      "disjoint games",
+      "all training outcomes before validation forecasts",
+      "no validation outcomes/prices/post-kickoff features in fit",
+      "untouched later prospective period required"
+    ],
+    "smoothing_constant_selected": false
+  },
+  "outputs_changed": false,
+  "models_refitted": 0,
+  "prospective_games_added": 0,
+  "production_authority": false,
+  "actual_cash_pnl_computed": false,
+  "report_path": "docs/research/nfl/2026-12-05-tail-support-boundary.md",
+  "code_path": "research/nfl/support_attribution.py",
+  "test_path": "research/nfl/tests/test_support_attribution.py",
+  "next_task": "Run row-level attribution on the private source/export; if unavailable, remain blocked and do not synthesize a smoothing guard.",
+  "limitations": [
+    "Aggregate receipt only; no row-level attribution.",
+    "Previously inspected retrospective population.",
+    "No prospective validation or actual cash performance.",
+    "Candidate protocol is not a fitted model."
+  ]
+}\n
