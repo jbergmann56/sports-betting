@@ -581,10 +581,11 @@
     "actual_cash_pnl_computed": false,
     "next_task": "Run row-level attribution on the private source/export; otherwise remain blocked.",
     "verification": {
-      "workflow_run_id": 47477238725,
+      "workflow_run_id": 47477342016,
       "conclusion": "success",
       "repository_tests": 128,
       "nfl_research_tests": 53
-    }
+    },
+    "repository_head": "e0ca34388a5b6dbf4b8197318691366ef6159795"
   }
 }
