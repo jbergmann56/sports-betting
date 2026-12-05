@@ -35,3 +35,7 @@ Return actual test and replay logs, runtime versions, each gate's PASS/FAIL/BLOC
 Actual new workspace preparation: 63 source files and 8 handoff payloads verified. Python 3.13.5, artifact_tool_v2 2.8.66, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, scikit-learn 1.8.0, openpyxl 3.1.5. 140 selected tests passed, replay exit 0; 83 authority payloads, 72 contracts, 144 records, 132 scored, 12 blocked, 1 historical positive. All 6 output hashes, 8 workbook sheets, zero error cells, new scoring archive verified. Ledger comparison with both matching CP56 snapshots differed only in quote_source.
 
 Limitations: this is a new ChatGPT run, not an independent Claude run. No current board or production certification. Verified cash attribution, authenticated quote receipts and calibrated adjusted Kelly remain gated. No model changes, calibration, SQLite or deployment. Plan A remains 8/8 within internal research-operational scope.
+
+## Windows builder follow-up
+
+The release-builder's seven tests were rerun on the local Windows worktree after CP65 was merged. Three initially failed because the local filesystem denied hard-link publication of the verified candidate ZIP (`WinError 5`). The builder now publishes by exclusive rename on Windows and retains hard-link publication elsewhere. All seven tests then passed. This validates the packaging mechanism in this environment; it does not independently accept the private CP64 handoff or certify the current board.

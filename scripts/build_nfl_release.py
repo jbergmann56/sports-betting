@@ -105,7 +105,12 @@ def build(repo, recovery, output):
             z.writestr('manifest.json', json.dumps(manifest, indent=2) + '\n')
         result = verify(candidate)
         # Exclusive publication: never overwrite an existing release.
-        os.link(candidate, output)
+        if os.name == 'nt':
+            # Windows rename refuses an existing destination and works where
+            # creating a hard link is disallowed by the local filesystem.
+            candidate.rename(output)
+        else:
+            os.link(candidate, output)
     return result
 
 
