@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from .ncaafb.r13_bridge import run
+from .ncaafb.spplus_descriptive import attach_published
 from .ncaafb.r13_contract_audit import KEY, contract_key
 from .ncaafb_display_adapter import MODELS, translate
 from .chat_display import project, excel_rows, numeric
@@ -32,12 +33,14 @@ def comparison_columns(rows):
     return comparisons
 
 
-def render_ledger(ledger):
+def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
     ledger = Path(ledger)
     with ledger.open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     if any(r.get("production") != "NO" for r in rows):
         raise ValueError("Unexpected scoring authority")
+    if published_spplus is not None:
+        rows = attach_published(rows, published_spplus, spplus_aliases)
     translated = []
     for row, versions in zip(rows, comparison_columns(rows), strict=True):
         record = translate(row)
@@ -55,10 +58,12 @@ def render_ledger(ledger):
         "positive_records": chat["eligible_records"], "production": "NO"
     }
 
-def build_daily(archive, *, standardized_xlsx=False, **options):
+def build_daily(archive, *, standardized_xlsx=False, published_spplus=None,
+                spplus_aliases=None, **options):
     output = Path(options["output"]).resolve()
     receipt = run(archive, **options)
-    chat, export, presentation = render_ledger(output / "all.csv")
+    chat, export, presentation = render_ledger(output / "all.csv", published_spplus=published_spplus,
+                                              spplus_aliases=spplus_aliases)
     interactive = project(export["rows"], "NCAAFB", positive_only=False)
     for name, data in (("chat_display.json", chat), ("all_records_display.json", interactive),
                        ("complete_export.json", export),
