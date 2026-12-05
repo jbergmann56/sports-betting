@@ -261,5 +261,17 @@
     "matching_retro_under65_probabilities": 6551,
     "verified_original_per_game_issue_times": 0,
     "qualified_exact_historical_gs_comparison_slates": 0
+  },
+  "v15_upgrade_member_audit": {
+    "reviewed_on": "2026-12-04",
+    "archive_sha256": "8329a9efeb0eb5eeb705e416f3e688a56d9ac6236d01b877c48b355acede1fb2",
+    "reconstructed_2025_games": 1398,
+    "reconstructed_2025_member_sha256": "33600abf5ee1ad387eb34e5d2fdb766f2057491c38eaf78d833fd822cfc12181",
+    "oct24_v15_games": 12,
+    "oct24_v15_side_rows": 24,
+    "oct13_23_retrospective_games": 58,
+    "oct13_23_retrospective_side_rows": 116,
+    "exact_historical_v15_issued_ledger_recovered": false,
+    "decision": "Members are reconstructed holdout, one current slate, or retrospective replay; no original historical issued V15 ledger."
   }
 }
