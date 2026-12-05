@@ -44,7 +44,7 @@ The [FBS/FCS source audit](FBS_FCS_SOURCE_AUDIT_20261204.md) finds 3,229 archive
 | Partial-pooling optimization | Partial |
 | Key-number probability modeling | Partial |
 | SRS slope feature evaluation | Partial |
-| Spread-dependent performance segmentation | Pending |
+| Spread-dependent performance segmentation | Partial — fixed61 Shadow/market size and line-type diagnostics completed; independent multiweek validation remains open |
 | Model-specific tier optimization | Pending |
 
 The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) exactly reproduces its saved Champion/Challenger snapshot and scores two pregame-stamped qualifying spreads. A separate Nov. 26–30 replay supplies Shadow V3 probabilities for 63/67 spreads and permits an exploratory Challenger 1 equation extension; quote timestamps are unknown, and neither analysis is a verified prospective evaluation. The model comparisons remain Partial.
@@ -210,3 +210,9 @@ Fourteen new tests (28 combined), three source-corruption checks, exact seven-va
 The [selected-component comparison](SHARED_COMPONENT_OUTCOME_COMPARISON_20261205.md) consumes the already verified61 finals ledger without new source verification. ML n=5 went1–4: model binary Brier/log loss0.163423/0.509383 versus market0.161625/0.504587; paired gains -0.001798/-0.004796 have empirical intervals spanning zero. Totals n=2 went2–0: model0.206612/0.606136 versus market0.250019/0.693185. The totals bootstrap is conditioned only on two wins and cannot establish a general edge; the identical-independent-trial hit-rate reference is15.8%–100%.
 
 Twelve new tests (40 combined), independent point-metric checks, deterministic replay and corrupt-ledger rejection passed. The existing ledger is unchanged and no new prospective games, model changes or actual cash P&L are claimed. B3/B4/B5/B8 remain Partial. Next B2 diagnostic uses fixed absolute-spread bins <=3, >3 to<=7, >7 to<=14, >14, plus integer/half-point coverage, on the existing61 Shadow/market games. Use one canonical side and retained pushes; no tier optimization or selective-gate expansion. B6/B7 remain Pending.
+
+## Fixed61 spread-segment diagnostic — 2026-12-05
+
+The [spread-size/line-type analysis](SPREAD_SEGMENT_DIAGNOSTICS_20261205.md) applies the previously recorded bins with one canonical away side and all four pushes retained. Counts are12/18/16/15 for absolute lines <=3, (3,7], (7,14], >14;35 integer and26 half-point games. The (7,14] group has the largest log-loss point gain0.018943, n=16; other size-bin intervals span zero. Pointwise overlapping slices are not simultaneous evidence or tier optimization. Full original scores and prior overall interval remain unchanged.
+
+Integer lines have4 observed pushes versus approximately1.15 expected from either shared kernel. Twelve new tests (52 combined), weighted partition/full-score reconciliation, deterministic replay and two altered-reference rejections passed. B2 spread-dependent segmentation advances Pending to Partial, with broader validation open. Next: exploratory push-count calibration diagnostics on the35 integer lines using frozen per-game probabilities and the existing ledger, including a Poisson-binomial calculation and independence limitations. No fitting, model/policy changes, cash P&L or modeldata import. B6/B7 remain Pending.

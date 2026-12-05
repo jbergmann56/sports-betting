@@ -51,3 +51,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Selected shared-component outcome research
 
 [The Week12 selected comparison](../research/ncaafb/SHARED_COMPONENT_OUTCOME_COMPARISON_20261205.md) joins five ML and two totals estimates to the existing verified finals ledger. scripts/research/ncaafb_week12_shared_component_outcomes.py is a descriptive evaluator with paired same-quote market baselines; it does not modify the ledger, source probabilities or operational scorer. ML point scores are slightly worse; totals has only two wins, insufficient for validation. Original rules and authorization remain unchanged.
+
+## Spread-size research diagnostics
+
+[The fixed61 size/line-type diagnostic](../research/ncaafb/SPREAD_SEGMENT_DIAGNOSTICS_20261205.md) retains one canonical away outcome per game and all pushes. scripts/research/ncaafb_week12_spread_segments.py copies saved Shadow estimates and executes only checksum-pinned original market distribution definitions; it does not fit parameters or run a source scorer. Bin gains are descriptive, pointwise and overlapping. Original selected-strategy tiers are metadata, not canonical-away authorization. No frozen model or operational policy changes.

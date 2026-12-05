@@ -273,6 +273,15 @@ Research-only projection. No frozen model/scorer, operational policy, sizing, so
 - [x] Score five ML and two half-point totals estimates against paired no-vig market baselines using the existing verified ledger; [results and limitations](docs/research/ncaafb/SHARED_COMPONENT_OUTCOME_COMPARISON_20261205.md).
 - [x] Preserve237 unsupported records as exclusions, avoid mirrored-role/opposite-side duplication, and report exact empirical paired resampling plus broad hit-rate reference limits.
 - [x] Pass12 new tests (40 combined), independent point-metric checks, deterministic replay and altered-ledger checksum rejection. No source verification or ledger integration repeated.
-- [ ] Run descriptive spread-dependent diagnostics on the61 Shadow/market games using bins fixed here: absolute line <=3, (3,7], (7,14], >14; integer/half-point coverage separate. Preserve pushes and one canonical side per game.
+- [x] Run descriptive spread-dependent diagnostics on the61 Shadow/market games using bins fixed here: absolute line <=3, (3,7], (7,14], >14; integer/half-point coverage separate. Preserve pushes and one canonical side per game.
 
 ML scores slightly worse; two totals wins score better but do not validate an edge. No model, operational tier/eligibility/sizing, actual cash P&L or modeldata-import change follows.
+
+## NCAAFB fixed61 spread segmentation (2026-12-05)
+
+- [x] Apply four previously defined size bins and integer/half-point partitions, with61 canonical away observations and all four pushes; [report and per-game CSV](docs/research/ncaafb/SPREAD_SEGMENT_DIAGNOSTICS_20261205.md).
+- [x] Preserve full-cohort point-score parity and prior overall intervals; report pointwise slice uncertainty and small cross-cell coverage without selecting a new tier.
+- [x] Pass12 new tests (52 combined), deterministic replay, weighted partition reconciliation and two changed-reference checksum rejection cases.
+- [ ] Investigate the four integer-line pushes versus approximately1.15 predicted: exploratory Poisson-binomial push-count diagnostic, no fitting or model adjustment, with dependence/multiplicity limits.
+
+Spread-dependent segmentation is Partial overall. No operational model, source archive, tier, eligibility, sizing, actual cash P&L or modeldata import changed.
