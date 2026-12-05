@@ -583,6 +583,13 @@
     "outputs_changed": false,
     "models_refitted": 0,
     "prospective_games_added": 0,
-    "actual_cash_pnl_computed": false
+    "actual_cash_pnl_computed": false,
+    "repository_head": "f0c705e4570bb12f2b45f94d1c3ea0eea2e4def6",
+    "verification": {
+      "workflow_run_id": 47481457118,
+      "conclusion": "success",
+      "repository_tests": 128,
+      "nfl_research_tests": 58
+    }
   }
 }
