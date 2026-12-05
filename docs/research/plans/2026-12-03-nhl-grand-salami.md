@@ -142,3 +142,36 @@ The inspected adapter has three Grand Salami market pairs and expects six physic
 ### Next step
 
 At the next eligible pregame slate, retain the original shared capture manifest/attempt bytes and official schedule; independently verify the official versus accepted game-ID sets, all direct and constituent quote IDs, same book, maximum five-minute capture-time spread, individual freshness, and explicit market rule. Freeze a per-slate model/input/quote manifest before first puck drop, including blocked reasons and both quote sides. Only after official finals should legal settlement and the pre-specified paired metrics be computed.
+
+## Run status — 2026-12-04 original spread checkpoint recovery
+
+**Priority 1 original spread checkpoint subgate: RECOVERED AND BYTE-REPLAYED.** The exact historical V15 forecast-ledger subgate remains blocked. This does not certify a live quote, a betting tier or a model promotion.
+
+### Objective and hypothesis
+
+Test whether the separately saved October 25 Grand Salami Spread Day-0 research package is the independent original spread scoring checkpoint described in the plan, and whether its frozen result can be reproduced from the original V13 training input. The candidate passed package/member hash and byte-identical replay checks. It is a **spread** checkpoint, separate from the V14 Grand Salami **totals** residual replay.
+
+### Sources, population, inclusion/exclusion and cutoff
+
+- Private `NHL_GS_SPREAD_DAY0_2026_10_25.zip` SHA-256 `7aa985c4b3fdf9387978665529b6cc46469ac0452ad15c22e3aa680768898541`. Members: original `run.py` SHA-256 `e11b8a1e686f2e319197048cf2c587e491c4dbfbde9e03c1825bdff9401fd9ab`, `RESULTS.json` `608972dfc29b41611038dc070d116d0b6bb236b2fe9b4e4a338e6570314344b8`, five-game input CSV `f93a2e05a54e604257766cbd636d4ee8ce24c9d8bd3240926c6f1557df95a97e`, 2025 outcome-only validation CSV `c6c955d29b531076e9b5fcec23f6e8ae7e19b932fabe764b45204dfc0379d13c`.
+- The accompanying October 25 authority note identifies `NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25` and explicitly preserves the source tag `GS_SPREAD_DAY0_V1_RESEARCH`; designation does not authorize wagers or validate the historical market.
+- Original `NHL_DAY0_CHAMPION_AUTHORITY_V13_PACKAGE.zip` SHA-256 `956ba6277040d78b9b88247c41db17dc80fed8cd80ce852efb7698c90d521f91`; contained `NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv` SHA-256 `ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12`.
+- The original script includes 2,621 valid paired-ML regular-season training games on 360 dates from seasons ending 2023–24; it excludes rows without paired ML inputs. Its 2024–25 outcome-only audit has 1,312 games on 178 dates. The October 25 checkpoint covers five manually supplied matchup moneyline pairs and a GS spread of Away −2.5 / Home +2.5 at −110. Original quote-capture timestamp and market-side quote IDs are not present, so the five-game quote is **not** admitted to a price-verified cohort. The source documentation says the 2025 outcome set had been examined previously.
+
+### Model, method, baseline and quantitative result
+
+The source model bins no-vig away moneyline probability at [0,.35,.45,.55,.65,1], estimates empirical away-minus-home integer margin PMFs, shrinks each bin toward the pooled PMF by N/(N+100), and convolves matchup distributions. The source's 2025 comparison baseline is an empirical slate-size cover rate under a hypothetical uniform Away −2.5 threshold, **not actual historical GS spread quotes**. The original code was executed from a safe temporary copy with only its hard-coded input/output paths redirected to the byte-verified package; neither model logic nor frozen source was changed. `RESULTS.json`, the five-game input CSV and all 178 validation-date rows were byte-identical to archived outputs.
+
+| Measure | Replayed original result | Coverage |
+|---|---:|---:|
+| Oct 25 Home +2.5 probability | 0.5817543778571932 | 5 games, one checkpoint |
+| Oct 25 Away −2.5 probability | 0.4182456221428068 | 5 games, one checkpoint |
+| Expected away-minus-home margin | +1.2359535675515616 goals | 5 games |
+| 2024–25 outcome-only model Brier | 0.1776285265358136 | 178 dates, 1,312 games |
+| 2024–25 slate-size baseline Brier | 0.18796965565826185 | Same 178 dates |
+
+The source's 350-resample training-date bootstrap gives Away −2.5 probability bounds [0.3787314827128108, 0.45563190658297936] for the checkpoint. This interval omits quote uncertainty, model misspecification and season transfer. The 2025 Brier comparison is exploratory outcome-only evidence with a previously examined season, not a validated out-of-sample price test. The historical threshold was hypothetical; no spread EV, ROI, calibration or sizing inference follows from it. The archived October 25 EV/Full Kelly fields are mathematical diagnostics only and are not newly certified by this replay.
+
+### Decision impact and next action
+
+Mark only `independent_original_gs_spread_checkpoint_available=true`, with this precise scope: original package recovered and byte-identical score replayed. Keep the exact frozen historical V15 ledger, price-verified paired cohort and operational SQLite readback flags false. Next seek V15 original historical per-game predictions or capture a qualifying prospective full slate under the registered protocol. No V11 scoring, frozen source, account data, tier, stake or wager changed.
