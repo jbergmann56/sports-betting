@@ -213,3 +213,35 @@ Exact identity across duplicated columns supports file consistency, not historic
 ### Next step
 
 Search the original V15 scoring snapshots or release manifest for immutable per-game prediction records with model version, issuance time, feature cutoff, quote identity and golden replay. If unavailable, leave exact V15 out of the primary matched comparison and collect the first qualifying prospective full-slate capture under the registered protocol.
+
+## Run status — 2026-12-04 V15 executed-upgrade member audit
+
+**Priority 1 exact historical V15 ledger: BLOCKED.** The October 24 upgrade's embedded 2025 score file is a reconstructed holdout under an earlier fit, not original V15 predictions; its current-slate V15 files and October 13–23 replay have narrower scope.
+
+### Objective, hypothesis and exact sources
+
+Determine whether a member of the hash-pinned `NHL_V15_EXECUTED_UPGRADE_2026_10_24.zip` (SHA-256 `8329a9efeb0eb5eeb705e416f3e688a56d9ac6236d01b877c48b355acede1fb2`) closes the missing original historical V15 per-game ledger gate. Inspected its `CHECKSUMS_SHA256.txt`, README, acceptance JSON, and four candidate CSVs. The hypothesis that `Reproduction_Sources/NHL_2025_MODEL_SCORED.csv` held original V15 as-of predictions is rejected by its own status and fitting fields. This is a source classification audit; no model was executed.
+
+### Population, inclusion/exclusion, version and cutoff
+
+The embedded 2025 CSV SHA-256 is `33600abf5ee1ad387eb34e5d2fdb766f2057491c38eaf78d833fd822cfc12181`: 1,398 distinct season-end-2025 games. All 1,398 rows say `RECONSTRUCTED_HOLDOUT_2025`, `NONE: reconstructed research predictions`, fitted through 2023 and calibrated in 2024. Its result/feature columns do not turn it into V15 Conditional Count V6 issued-game predictions. Market status is 1,339 results-only, 47 partial and 12 complete; do not use this file for direct-quote GS evaluation.
+
+The October 24 V15 Conditional Count V6 score file SHA-256 `8b216b8ac3528900c6d4d30b7d951bddf7935e7035ad6b1f9f57721933f6b967` has 24 side rows for 12 games, authority `NHL-MODEL-AUTHORITY-V15-2026-10-22`, and uses 167 current-season finals through October 23. Its paired feature audit SHA-256 `b34642569f7942c6dba37d74adb924e15d0db5d3499f8702242c8b05a00f49b0` has 12 game rows. The source explicitly says no October 24 direct GS line was supplied; user-pasted quote timestamps are not independently native captured. Thus this is a single-slate individual-total checkpoint only.
+
+The October 13–23 replay SHA-256 `41968a3e421851dcf0453a262a3aeb5b245b3ed5fd27e4857e1d22efe1ec3600` has 116 side rows/58 games. Its pre-effective-date records are classified `RETROSPECTIVE_NEW_MODEL_NOT_ORIGINAL_PREBET_AUTHORITY`; none is substituted for the original issued historical ledger. The upgrade acceptance JSON itself marks 2023–25 walk-forward full rerun false and fully prospective 2026 calibration false.
+
+### Method, quantitative result, uncertainty and decision
+
+Compared member hashes to the archive manifest, inspected schemas and every status/fit field, and counted rows by status. This did not compare probabilities to outcomes; the eventual paired GS baseline remains market-sum Poisson with contemporaneous direct GS and constituent quotes.
+
+| Candidate | Population | Original historical V15 gate |
+|---|---:|---|
+| Embedded 2025 reconstructed score file | 1,398 games; 1,398 reconstructed holdout statuses | **No**: prior fit/calibration and no V15 issued ledger |
+| October 24 V15 side scores | 24 sides / 12 games | **No**: one current slate, no direct GS quote |
+| October 13–23 V15 replay | 116 sides / 58 games | **No**: marked retrospective new-authority replay |
+
+No confidence interval, calibration statistic, market ROI or EV edge is estimable from this identity audit. The 2025 file's as-of feature columns are useful reconstruction evidence but not proof of a frozen historical V15 score issued before each game. Keep the exact-V15 ledger and operational SQLite readback flags false. No frozen V11 scoring, model promotion, account data, stake or wager changed.
+
+### Next step
+
+Continue exact-name/member searches for a true historical V15 prediction issuance manifest or score archive with per-game issue time, release ID, feature cutoff, quote identity and replay parity. Independently capture the first qualifying prospective paired GS slate under the registered protocol.
