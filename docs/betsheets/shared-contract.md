@@ -66,3 +66,13 @@ A release that is registered for the sport but whose artifacts are missing still
 ### Recorded eligibility flags (2026-11-25, NCAABB)
 
 When a release records its own pre-bet eligibility decision (NCAABB V4 `stake_eligible`), `action_class` follows that flag: eligible means QUALIFIED. The model's tier label stays in `original_tier` and may differ (V4 marks some "Lean" rows eligible). The adapter never re-tiers. A difference between flag and label is documented in the sport file for review.
+
+For an NBA manual board with a split Clippers history identity, Current Lines retains every affected quote with the status `BLOCKED_SPLIT_TEAM_IDENTITY`. Other matchups can still be scored.
+
+Manual NBA boards may show historical reconciled cash totals and cash per bet. Market aggregates appear in P&L Summary. Scored rows receive cash attribution only with strict pre-bet release, market, and tier evidence. The earliest board quote time bounds the eligible settlements.
+
+For an NBA cash segment, the account link must have the cleanser's exact-contract-and-price grade, its quote time must match the linked score at recorded millisecond precision, and its recorded original frozen tier must agree with the linked production-authorized score. Missing tier or a moved-price link leaves model cash P&L unavailable; market-level ledger amounts remain separate.
+
+The manual NBA workbook status and run manifest identify ESPN-checked history or an offline snapshot. An unresolved or conflicting required result blocks the operational scoring run.
+
+Open exposure is displayed only when a complete separate-account export window covers the board quote time. Reconstruct the open set from each NBA ticket's recorded placement and settlement times at that cutoff, including tickets now settled and excluding tickets placed later. A missing placement time that could affect the open set is `UNKNOWN_TICKET_TIME`; an uncovered cutoff is `UNKNOWN_COVERAGE`. Neither status substitutes zero.

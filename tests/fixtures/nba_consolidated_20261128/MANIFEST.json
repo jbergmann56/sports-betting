@@ -1,0 +1,149 @@
+{
+  "fixture": "NBA_CONSOLIDATED_20261128",
+  "purpose": "Golden regression for the consolidated daily NBA betsheet: R4 champion + R3 challenger + V3 full market",
+  "slate_date": "2026-11-28",
+  "now_utc": "2026-11-28T15:44:14+00:00",
+  "capture": {
+    "batch": "20261128T154022Z_b11a20",
+    "path": "inputs/quotes.csv",
+    "sha256": "2d4d8bb951f7a39588572c03f5ec700e7dce36e08cf0033e9a611f634c7bea50",
+    "source": "native Bovada capture on the user PC (verified snapshot A in docs/reconciliation/2026-11-28-chatgpt-v414-nba.md section 4)",
+    "capture_manifest": {
+      "run_id": "20261128T154022Z_b11a20",
+      "source": "BOVADA_PUBLIC_EVENT_FEED",
+      "started_utc": "2026-11-28T15:40:22.283110+00:00",
+      "finished_utc": "2026-11-28T15:40:26.975754+00:00",
+      "all_sports_ok": true,
+      "snapshot_skew_seconds": 355.0,
+      "config": {
+        "max_age_seconds": 900,
+        "all_variants": true,
+        "recover_events": true,
+        "max_recoveries_per_sport": 40,
+        "max_attempts": 3
+      },
+      "note": "Prices are observations of Bovada's public feed at snapshot_as_of_utc (response Date minus CDN Age); not guaranteed executable.",
+      "sports": {
+        "NBA": {
+          "sport": "NBA",
+          "status": "OK",
+          "detail": "3/4 variants usable",
+          "events": 5,
+          "pregame_events": 5,
+          "pregame_with_any_line": 5,
+          "pregame_complete": 5,
+          "special_non_games": 0,
+          "recovered_from_event_page": 0,
+          "still_incomplete": [],
+          "attempt_outcomes": {
+            "OK": 3,
+            "STALE": 1
+          },
+          "variant_event_counts": {
+            "coupon_prematch": 5,
+            "coupon_prematch_nolimit": 5,
+            "v2_league_prematch": 5
+          },
+          "snapshot_as_of_min_utc": "2026-11-28T15:33:34+00:00",
+          "snapshot_as_of_max_utc": "2026-11-28T15:33:34+00:00"
+        },
+        "NHL": {
+          "sport": "NHL",
+          "status": "OK",
+          "detail": "3/4 variants usable",
+          "events": 13,
+          "pregame_events": 13,
+          "pregame_with_any_line": 13,
+          "pregame_complete": 13,
+          "special_non_games": 0,
+          "recovered_from_event_page": 0,
+          "still_incomplete": [],
+          "attempt_outcomes": {
+            "OK": 3,
+            "STALE": 1
+          },
+          "variant_event_counts": {
+            "coupon_prematch": 13,
+            "v2_league": 13,
+            "v2_league_prematch": 13
+          },
+          "snapshot_as_of_min_utc": "2026-11-28T15:39:29+00:00",
+          "snapshot_as_of_max_utc": "2026-11-28T15:39:29+00:00"
+        }
+      }
+    }
+  },
+  "history": {
+    "path": "../nba_20261128_handoff/inputs/nba_history_through_2026-11-27.csv",
+    "sha256": "f078a724a407f4bc9af67b77cf9d705dc60233e88918ce3e0af63cf707f3c775",
+    "basis": "frozen R4 base through 2026-11-11 + 111 ESPN finals Nov 12-27 (same file as the handoff fixture)"
+  },
+  "releases": {
+    "R4": {
+      "release_id": "NBA_R4_V27_20261030",
+      "manifest_sha256": "72aba7903aebc4d8595bcb4fb782f44505cf8b05d5cb2439f93d6b88fa8e558a"
+    },
+    "R3": {
+      "release_id": "NBA_R3_20261029",
+      "manifest_sha256": "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22"
+    },
+    "V3": {
+      "release_id": "NBA_V3_FULL_MARKET_20261122",
+      "code_sha256": "5816e61209845c11229833eefba5491a2c5336164eb1b21b8f7832507bf517ff",
+      "config_sha256": "02d89a32ae590558549e876af0d2366fd0eea7fdb8c01386217fa62568356887"
+    }
+  },
+  "authority": "registry from all migrations (tests.test_nba_adapter.registry_authority)",
+  "expected_sha256": {
+    "2026-11-28_nba_quotes.json": "0f78226a0b447a12a0cd2bcc573815681ab5b0145b36b1ab1408ce1a3adbc0d5",
+    "betsheet.csv": "46efaf7e674bb6181fa9db782469ce41d13a9b03a95944339c5003d555b6cd32",
+    "forecasts.csv": "d3b83a6b4d96179d63c822c7278a3ebbd3a02168cd8366569dbb802898627728",
+    "forecasts_r3.csv": "a5efe33545d349d52a40860b49a095793dd1900f756a8c8b309c9df585c869f5",
+    "fullmarket.csv": "9078fb3220d3355fe60971b22e878b27f94bc122f34c6ac7c6d9929ead1d6a79"
+  },
+  "generated_by": "real frozen R4 and R3 scorers (pin-verified) through gambling.pipeline.nba.run_nba_daily",
+  "pipeline_manifest_excerpt": {
+    "pipeline": "gambling.pipeline.nba/1",
+    "validation_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+    "slate_date": "2026-11-28",
+    "releases": {
+      "champion": "NBA_R4_V27_20261030",
+      "challenger": "NBA_R3_20261029",
+      "scorer_label": "NBA_PREVIOUS_PRODUCTION_R4_20261030",
+      "scorer_verifies": "legacy_models/nba_r4/RELEASE_HASHES.json"
+    },
+    "r3_evidence": {
+      "status": "SCORED_UNCERTIFIED",
+      "release_id": "NBA_R3_20261029",
+      "release_dir": "C:\\Github\\sb-wt-consolidated\\legacy_models\\nba_r3",
+      "release_manifest_sha256": "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22",
+      "forecasts_sha256": "a5efe33545d349d52a40860b49a095793dd1900f756a8c8b309c9df585c869f5",
+      "wagering_authorized": false
+    },
+    "full_market": {
+      "status": "SCORED",
+      "release_id": "NBA_V3_FULL_MARKET_20261122",
+      "label": "NBA_MODEL_AUTHORITY_V3_FULL_MARKET",
+      "code_sha256": "5816e61209845c11229833eefba5491a2c5336164eb1b21b8f7832507bf517ff",
+      "config_sha256": "02d89a32ae590558549e876af0d2366fd0eea7fdb8c01386217fa62568356887",
+      "push_source": "NBA_MODEL_AUTHORITY_V3_FULL_MARKET frozen line push table (config 02d89a32ae590558)",
+      "rows": 64,
+      "fullmarket_csv_sha256": "9078fb3220d3355fe60971b22e878b27f94bc122f34c6ac7c6d9929ead1d6a79"
+    },
+    "ev_convention": "ev = unconditional push-aware where a push probability is known (half-point lines; integer lines via the frozen V3 push table); p_win_given_decisive and legacy_ev (frozen scorer, conditional on a decisive result) kept beside it",
+    "outputs": {
+      "forecasts_sha256": "d3b83a6b4d96179d63c822c7278a3ebbd3a02168cd8366569dbb802898627728",
+      "games_quoted": 5,
+      "games_scored": 5,
+      "betsheet_csv_sha256": "46efaf7e674bb6181fa9db782469ce41d13a9b03a95944339c5003d555b6cd32",
+      "rows": 60,
+      "sheet_status": {
+        "NOT_EVALUATED_BY_MODEL": 30,
+        "PASS": 26,
+        "PRODUCTION_QUALIFIED": 3,
+        "QUALIFIED_NOT_WAGER_AUTHORIZED": 1
+      },
+      "betsheet_xlsx_sha256": "90cef43ee5e5d14cd6197a813ac62ce1fb53ca7c946d8a8b09cf263cea47724d"
+    }
+  }
+}
