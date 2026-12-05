@@ -328,3 +328,25 @@ rare zero/tiny joint probabilities cause total-pair log-loss failures. Next
 trace those failures to prior support versus V1 projection before proposing a
 tail repair. Original statuses remain; no model refit, actual allocation or
 Plan A change.
+
+
+## NFL B06/B07/B09 joint-tail support attribution — December 5, 2026
+
+- [x] Inspect the frozen V1 support construction and establish the structural
+  distinction between inherited prior-zero cells and projection-created zero
+  cells without changing outputs.
+- [x] Add a research-only keyed classifier for exact and near-zero joint cells.
+- [x] Add an ex-ante prior-only fit/validation boundary with chronological
+  leakage guards and synthetic tests.
+- [ ] Apply the classifier to the private game-level prior/projected vectors;
+  the committed aggregate receipt has no row-level vectors or cell IDs.
+- [ ] Fit or tune no tail-support candidate until a disjoint prior-only
+  training/validation export is authenticated.
+
+The candidate boundary is C0 (immutable-support diagnostic baseline) followed,
+only if justified, by C1 (support generated and tuned from earlier training
+data only). No smoothing constant was selected, no candidate was fitted, and
+no probability, tier, Kelly, release, operational scorer, allocation or actual
+cash P&L changed. See
+[2026-12-05-tail-support-boundary.md](2026-12-05-tail-support-boundary.md)
+and its JSON receipt.
