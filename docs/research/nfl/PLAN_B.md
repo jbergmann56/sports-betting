@@ -350,3 +350,10 @@ no probability, tier, Kelly, release, operational scorer, allocation or actual
 cash P&L changed. See
 [2026-12-05-tail-support-boundary.md](2026-12-05-tail-support-boundary.md)
 and its JSON receipt.
+
+
+### Verification update — December 5, 2026
+
+The final corrected head passed GitHub Actions run 47477238725: documentation
+gate passed, 128 repository tests passed, frozen-history audit passed, and 53
+NFL research tests passed, including all eight new tail-attribution tests.
