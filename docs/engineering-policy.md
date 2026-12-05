@@ -15,6 +15,34 @@ This file is the canonical source for rules shared by Claude Code, ChatGPT/Codex
 9. Parlays require one leg per physical game, actual book-quoted combined odds, push/void behavior, and verified promotion-credit rules before production eligibility; theoretical combinations remain research-only.
 10. No code automatically places wagers or manages real stakes. The project is a deterministic research and accounting system.
 
+## Cross-chat evidence discovery
+
+For every new betsheet or historical P&L request, search the connected Gambling
+conversation history before declaring evidence missing:
+
+- Search the **Gambling P&L** chat for account transaction or settlement-export
+  attachments. Record the filename, coverage window, transaction count and
+  SHA-256, but keep the private account file outside Git.
+- Reuse the latest reconciled settlement export as the standing weekly cash
+  authority until a newer export supersedes its coverage window; do not require
+  a duplicate upload for every weekly betsheet.
+- Search the sport's betsheet chats for pregame Bovada line pastes, receipt
+  attachments, source URLs, retrieval timestamps, bookmaker event IDs and
+  market-side quote IDs. A user-pasted line is useful manual-odds evidence but
+  is not an authenticated quote receipt unless those provenance fields exist.
+- Never infer model attribution from a settlement export by team, date, market,
+  or price alone. Require an explicit verified prediction/ticket link; otherwise
+  preserve cash P&L and model results as separate unlinked records.
+- If a pregame receipt is absent from both the betsheet chats and settlement
+  evidence, do not hold the board open waiting for one: exclude that quote or
+  wager from eligible scoring/attribution, retain an audit-only excluded row
+  with the reason `MISSING_PREGAME_RECEIPT`, and keep its numerical fields
+  blank. A settlement export may satisfy the cash-accounting source boundary,
+  but it does not create a model link by itself.
+- Weekly settlement adapters may preserve ticket-level settlement facts and
+  wallet-fund components for a separate cash sheet. They must not calculate
+  model cash P&L or join tickets to predictions without explicit verified links.
+
 ## Code separation
 
 - Each sport has its own `gambling/models/<sport>/` and `gambling/betsheets/<sport>/` modules and its own `docs/sports/<sport>.md` specification.

@@ -21,6 +21,8 @@ Preserve market-specific champion/challenger/research distinctions, immutable re
 
 Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positive/zero/negative, Pass, Lean, blocked/unscorable), chronological order, original tier, model release, actual quoted price, EV, Kelly variants and reason when a figure is unavailable. Where an outside baseline or sport-specific diagnostic is used, document the real source, refresh time, and comparison calculation.
 
+The manual runner uses the frozen exporter's EV basis to count numerical coverage. The run report and interactive payload expose overall and per-role coverage. This display uses the same status for a given run even when the positive-signal view has zero rows.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.
@@ -28,3 +30,7 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## November 28 recovery candidate (draft)
+
+See [checkpoint handoff](../handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md). The external recovery candidate contains a parameterized replay and staged inputs; the branch includes a provisional ledger exporter, not a certified live model adapter. Independent tests and live input provenance remain outstanding. Proxy EV is research only, and is not release-authorized EV. No frozen release or registry flags changed.

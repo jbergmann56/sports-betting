@@ -17,6 +17,8 @@ Store **every** scored market-side row, including positive/zero/negative EV, `Pa
 
 Default chronological order is scheduled start (Central Time) then sport/event/market/side. The positive-EV in-chat summary is a **view**; Excel/CSV exports must include all records, full/adjusted Kelly when computable, original tier, model, statuses and source identities. A challenger or outside-model comparison is shown only if it has a real sourced/reproducible value; never fabricate an outside forecast.
 
+For the NFL manual workflow, the interactive positive-EV view also carries the board status and numerical EV coverage by model role. An empty positive view can represent a blocked or partly scored board.
+
 ## Golden fixture requirements
 
 For each sport pin at least one complete historical board before changing code. Test event count, all markets, unknown/unsuitable odds handling, model version/tier, quote timestamp, EV/Kelly arithmetic, ordering, all non-positive rows and null reasons. Use the November 11 frozen bet sheet as historical evidence, not as proof of newer feature implementation.
@@ -48,3 +50,7 @@ A release that models a binary win probability is `SCORED` with `p_push=0` on ha
 **Exports.** CSV = every row. Excel: `All rows` (every row), `Champion vs Challenger` (same quote side, releases side by side), `Positive EV view` (labelled view; never includes derived complements), `Provenance & Legend`. `new_vs_previous` ∈ NEW / UNCHANGED / PRICE_CHANGED / LINE_CHANGED / STATUS_CHANGED / NO_PREVIOUS_SHEET.
 
 **Sport implementations.** NFL: `gambling/betsheets/nfl.build_frozen_sheet` (archived boards); regression sheet `tests/fixtures/betsheets/NFL_20261110_072712CST_betsheet.csv`.
+
+## NFL recovery checkpoint (draft only)
+
+The provisional exporter stages all model-contract records plus a positive research-proxy view. Proxy values must not be relabeled as release-authorized EV. Missing nfelo, Adjusted Kelly and account attribution remain null; a signal row identifies the model used for Kelly. See `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`. The production contract above is unchanged.
