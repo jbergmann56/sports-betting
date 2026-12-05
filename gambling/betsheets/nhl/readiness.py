@@ -37,7 +37,7 @@ def summarize(rows, receipt, history=None):
         "manual_quotes": {"status": receipt["quote_status"], "authenticated": False},
         "schedule": {"source": receipt["schedule_source"],
                      "raw_verified_in_intake": bool(receipt.get("official_schedule_raw_sha256")),
-                     "full_slate_confirmed": not receipt.get("partial_slate",False)},
+                     "partial_slate": bool(receipt.get("partial_slate",False))},
         "history": history or {"status":"SNAPSHOT_UNAVAILABLE","coverage_certified":False},
         "puckcast": {"quoted_ml_contracts":len(quoted), "matched_ml_contracts":len(observed),
                      "status": ("NOT_APPLICABLE" if not quoted else "MISSING" if not observed
