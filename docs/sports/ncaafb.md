@@ -43,3 +43,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Research probability-contract projection
 
 [The fixed Week12 spread adapter](../research/ncaafb/PROBABILITY_CONTRACT_ADAPTER_20261205.md) projects immutable saved estimates only. scripts/research/ncaafb_week12_probability_contract.py emits explicit probability-support and eligibility states, preserves both Shadow sides, and leaves unknown exact feature cutoffs null. Conditional integer-line probabilities remain separate from unconditional win/push/loss fields. The source graph, models, operational scorer, tiers and authorization are unchanged. This is not a live scoring adapter or model promotion.
+
+## Research shared ML/totals contract
+
+[The shared-component adapter](../research/ncaafb/SHARED_COMPONENT_CONTRACT_20261205.md) copies fixed Week12 ML/totals estimates into 244 research records, with mirrored-role deduplication and explicit missing components. scripts/research/ncaafb_week12_shared_component_contract.py reuses the spread adapter's validation helpers, does not invoke a scorer, and cannot authorize a wager. Shared component labels are source provenance, not new independent challengers or operational releases. Original tiers, sizing and quote/feature timing limitations remain unchanged.

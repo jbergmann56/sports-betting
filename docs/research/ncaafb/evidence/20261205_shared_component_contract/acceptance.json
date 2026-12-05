@@ -1,0 +1,64 @@
+{
+  "adapter_version": "NCAAFB-W12-SHARED-COMPONENT-ADAPTER-v1",
+  "authorized_rows": 0,
+  "chronological_order_verified": true,
+  "combined_projection_coverage": {
+    "games": 61,
+    "new_independent_games": 0,
+    "records": 732,
+    "shared_component_records": 244,
+    "spread_records": 488,
+    "supported_three_way_records": 131,
+    "unique_ids": 732,
+    "unsupported_records": 601
+  },
+  "combined_unit_tests_passed": 28,
+  "components": {
+    "Existing OU research": {
+      "records": 122,
+      "statuses": {
+        "SUPPORTED": 2,
+        "UNSUPPORTED": 120
+      }
+    },
+    "Shared W8+ ML": {
+      "records": 122,
+      "statuses": {
+        "SUPPORTED": 5,
+        "UNSUPPORTED": 117
+      }
+    }
+  },
+  "deterministic_replay_equal": true,
+  "eligibility": {
+    "BLOCKED": 5,
+    "LEAN": 2,
+    "PASS": 237
+  },
+  "games": 61,
+  "independent_challengers_created": 0,
+  "max_archived_probability_error": 0.0,
+  "new_unit_tests_passed": 14,
+  "outcomes_joined": 0,
+  "output_sha256": "8d825941dc4bdeba678fc181f618566a2db7e3f29beca4caa2f2acb3aa4df8b6",
+  "records": 244,
+  "source_corruption_checks_passed": 3,
+  "source_hashes": {
+    "ALL_QUOTES_TODAY_AND_FUTURE.csv": "277dc4d695ee0f7cb176cc732caadb13f65a081c2c970b7e8761e3984073097c",
+    "ALL_SIDES_BOTH_MODELS.csv": "59b9a272b533457d335f881ba83bca8594259cc4b80da3a94f0a0faf01b2a818",
+    "DUAL_MODEL_SCORES.csv": "db352f048ff2768fc6f0c3ab49fc1cd29491d737458f3d39140860dad2979ebc",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_AUDIT_V0.json": "aee4ca9e0623199ce0f823e179a31e3f27e2d4cce12dfc8e724c243b5bc784f3",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_VALIDATION_ROWS.csv": "3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_FREEZE_MANIFEST.json": "85a745eb7fc6a7e4975a747b5f0965ac3a24ecaac835e36130327655e99645b8",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_PREGAME.csv": "d6313cff7d1fa3663ebaa07e32864f9165b7fbe09c2a9c5bb33bf11d17dd607c",
+    "NCAAFB_WEEK12_FROZEN_FORWARD_FUTURE61_V2.csv": "fca61cfa25ede6ca6374ddc1bf7f1de17d09f1d6adba3c3312855a516bb7a70a",
+    "PUBLISHED_SRS_GATES.json": "d52468b3426cc490f72d204e5b6c0a8a62e9271acab2df359a0669790cd1c726",
+    "QUOTE_METADATA.json": "ed2a0ae051e88e7f45538a68fd0475cb7f15242eb0e850ce7a151135de27131a",
+    "archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf"
+  },
+  "source_roles_per_component": [
+    "CHAMPION",
+    "CHALLENGER"
+  ],
+  "unknown_feature_cutoffs": 244
+}

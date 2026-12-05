@@ -255,6 +255,15 @@ No frozen/operational score, tier, eligibility, sizing, release registry, source
 - [x] Match all 488 source side-role records in frozen61 to strategy-row checksums, identities and exact quoted prices/lines; [inventory](docs/research/ncaafb/ML_TOTAL_COMPONENT_INVENTORY_20261205.md).
 - [x] Identify five selected ML and two half-point totals estimates; verify mirrored roles are the same shared components and preserve the seven-versus-five ML population distinction.
 - [x] Reproduce the five unchanged ML-rule probabilities exactly and record the SRS batch-observation/quote timing gap, without outcome scoring or new calibration claims.
-- [ ] Implement a 244-record shared-component probability projection with mirrored-role deduplication, selective-domain boundaries and preserved timing/authorization.
+- [x] Implement a 244-record shared-component probability projection with mirrored-role deduplication, selective-domain boundaries and preserved timing/authorization; see the checkpoint below.
 
 Documentation and aggregate source evidence only. No frozen scorer, operational authority, actual cash P&L or modeldata import changed.
+
+## NCAAFB fixed61 shared-component projection (2026-12-05)
+
+- [x] Emit 244 ML/totals component records from 488 mirrored source role-side rows; preserve seven selected probability values and 237 unsupported sides exactly.
+- [x] Keep original per-side Pass/Lean labels, source component identity, SRS observation claim, null feature cutoff and zero wager authorization. [Implementation and acceptance](docs/research/ncaafb/SHARED_COMPONENT_CONTRACT_20261205.md).
+- [x] Pass 14 new tests (28 combined), three real-source corruption checks, exact probability-copy and deterministic chronological acceptance; confirm 732 unique combined records over61 games.
+- [ ] Evaluate the five ML/two half-point totals estimates against market baselines using the already verified61 finals ledger, with selected-population and small-sample limits.
+
+Research-only projection. No frozen model/scorer, operational policy, sizing, source artifact, actual cash P&L or modeldata import changes.
