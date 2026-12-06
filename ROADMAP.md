@@ -180,8 +180,10 @@ expand model research. Plan B statistical research remains separate.
 - [x] Exclude the unavailable postseason Champion from the current run at the
       user's direction. Use the available late-season regular-season models as
       research challengers only; keep production authorization `NO`.
-- [ ] Populate only independently computable model EV, SP+ EV, and Adjusted
-      Kelly; retain explicit missing reasons.
+- [ ] Finish numerical coverage where authenticated sources and quotes support it.
+      Latest Dec. 5 research run: internal EV and Full Kelly 10/50; SP+ forecasts
+      50/50 and retrospective SP+ ML EV 10/50; certified baseline EV and
+      Adjusted Kelly 0/50. Keep every timing/release gap explicit.
 - [x] Capture the exact published SP+ Week 14 forecasts for all five games on
       the Dec. 5 manual board from the identified `FBS Week 14` source sheet;
       retain the source URL, row identity, kickoff, source modification time,
@@ -199,9 +201,10 @@ expand model research. Plan B statistical research remains separate.
       2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
       separate from the Dec. 1 Week 90 board because no verified pre-bet join
       exists.
-- [ ] Reconcile the integrated outputs against standalone board/schedule and
-      postseason authority; do not assign the historical cash cohort to current
-      board rows without a verified join.
+- [ ] Reconcile the integrated outputs against a standalone, timestamped
+      board/schedule; do not assign the historical cash cohort to current-board
+      rows without a verified join. Postseason Champion scoring is deferred at
+      the user's direction; late-season regular-season models remain research-only.
 - [ ] Synchronize the completed implementation and verification record to the
       NCAAFB draft PR without merging or promoting models.
 
@@ -227,3 +230,9 @@ independently scorable rows or be replaced with invented values.
 - [ ] Populate cash performance by score row only after verified pre-bet wager attribution; keep the reconciled historical cash cohort separate meanwhile.
 
 Formal scorecard plan count is now 22/52 (42.3%) after reconciliation to the original task list: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 6/9. Newly counted complete: C6 supported retrospective SP+ ML EV comparisons; D9 reconciliation of the current NCAAFB cash cohort to the authoritative accounts export; F5 NHL-style interactive table; F7 cross-format export parity. The complete coverage boundaries and exact commands are in `docs/research/ncaafb-scoring-completeness-s20.md`. Frozen R13 and Plan B separation are unchanged; PR #29 remains draft and unmerged.
+
+
+Latest Dec. 5 board scoring, exact R13 archive rehash, and historical-source
+coverage audit are recorded in `docs/operational/ncaafb-plan-a-20261201.md`.
+The formal 52-task count remains 22/52 until evidence is mapped to its task
+ledger. The Dec. 5 R13 run remains retrospective and research-only.
