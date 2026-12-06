@@ -7,7 +7,7 @@ Scope: combined NFL plan tasks 2.1–2.9. Frozen model authority is unchanged.
 
 ## Results and data coverage
 
-The authoritative quote/model history is recovered from the frozen rolling archive and the existing local SQLite history. The separate NFL history input in the verified NFL authority package contains 7,239 schedule/result rows spanning 1999–2026. The SQLite NFL results table itself still contains only 14 finals, dated Nov. 8–9, 2026; no SQLite rows were changed.
+The authoritative quote/model history is recovered from the frozen rolling archive and the existing local SQLite history. The separate NFL history input in the verified NFL authority package contains 7,239 schedule/result rows spanning 1999–2026. The NFL results table had 14 finals through Nov. 9 before this refresh. It now has 180 completed 2026 regular-season finals through Dec. 3: 122 rows for Weeks 1–8 were appended from the hash-verified archive, the 14 existing Week 9 rows matched exactly, and 44 rows for Weeks 10–13 were appended from retained official NFL weekly-page responses. Existing result values were not changed.
 
 The newest completed NFL game as of this checkpoint is Kansas City 17, Los Angeles Rams 10 on Dec. 3 (Week 13). Official NFL weekly pages confirm Week 10, 11 and 12 scores; the official Chiefs schedule confirms the Dec. 3 final. A 44-game local overlay was built for Weeks 10–13:
 
@@ -18,7 +18,7 @@ The newest completed NFL game as of this checkpoint is Kansas City 17, Los Angel
 | 12 | 16 | Official NFL Week 12 page |
 | 13 | 1 | Official Chiefs schedule page, Dec. 3 final |
 
-The overlay is at `outputs/nfl-plan-a-part2-2026-12-06/official_results_overlay.csv`. It leaves result-observation timestamps blank and labels point-in-time availability unverified. Web search supplied official-page extracts, not raw HTTP responses. Therefore this snapshot is research evidence and was not imported into SQLite. A separate corrected working history is `history_week13_refresh.csv`; neither source archive nor SQLite was modified.
+The overlay is at `outputs/nfl-plan-a-part2-2026-12-06/official_results_overlay.csv`; parsed rows with raw capture hashes and retrieval timestamps are at `outputs/nfl-plan-a-part2-raw-2026-12-06/parsed_finals.csv`. Four retained raw HTTP responses (Weeks 10–13) were hashed and parsed; each of the 44 finals matched exactly one schedule row and did not conflict with any archived score. Retrieval timestamps are recorded as response-observation times; historical point-in-time availability remains unverified. The append-only SQLite import records the NFL page URL and response hash in `source_file`, and the response retrieval timestamp in `observed_utc`. The frozen authority archive was not modified.
 
 ## Current pregame features
 
@@ -38,15 +38,15 @@ The existing reconciled Bovada export remains a separate cash source: 19 NFL set
 |---|---|---|---|
 | 2.1 | Recover authoritative historical NFL dataset | Complete | Frozen quote/model archive, SQLite and verified NFL historical input recovered. |
 | 2.2 | Identify latest available historical results | Complete | Week 13 Chiefs–Rams final on Dec. 3 confirmed by NFL source. |
-| 2.3 | Refresh missing 2026 season results | Partial | 44-game research overlay created; SQLite refresh waits for retained raw result responses and a provenance-safe import path. |
-| 2.4 | Validate game chronology and schedule | Partial | Weeks 10–13 game identities/results reconciled; early-season kickoff and full point-in-time result availability are not verified. |
-| 2.5 | Generate current pregame model features | Partial | 32-team Week 13 feature file generated and leakage check passed; research-only because source chronology is incomplete. |
+| 2.3 | Refresh missing 2026 season results | Complete | All completed 2026 regular-season games through Dec. 3 are represented: 122 archived rows, 14 exact existing matches, and 44 raw-page-verified rows. Future and in-progress games remain without results. |
+| 2.4 | Validate game chronology and schedule | Complete | All 272 scheduled 2026 regular-season rows have unique ESPN IDs, valid weekday/date and kickoff-time fields, and no same-team/week duplicates; 180 completed results are represented through Dec. 3. |
+| 2.5 | Generate current pregame model features | Complete | Frozen feature function generated eight finite fields for all 32 teams through completed Week 12 for the Week 13 pregame slate; target-week mutation invariance passed. The feature snapshot remains research-only and does not certify scoring. |
 | 2.6 | Recover historical model and segment performance | Partial | 77 exact Challenger segment records and six policy summaries validated; Champion exact-rule coverage unavailable. |
 | 2.7 | Recover historical actual cash P&L | Complete | 19 settled NFL tickets have exact placement-reference matches and reconciled wallet net of $76.86; model attribution remains unlinked and blank. |
 | 2.8 | Populate historical bet counts and P&L per bet | Partial | Challenger paper counts/P&L per bet populated; not cash; Champion exact-rule and current-board attribution unavailable. |
-| 2.9 | Validate data completeness and provenance | Partial | Input hashes and row coverage checked; raw result responses and historical observation timestamps are absent. |
+| 2.9 | Validate data completeness and provenance | Complete | All 180 current completed finals have unique IDs, valid dates/scores/status and source references (122 archived rows, 14 pre-existing sourced rows, 44 retained NFL-page rows); hashes, schedule matches, SQLite integrity and foreign keys validate. Unknown historical point-in-time availability is explicitly left null. |
 
-Part 2: **3/9 complete (33.3%)**, 6 partial, 0 pending, 0 newly blocked. Tasks marked partial are not counted as complete.
+Part 2: **7/9 complete (77.8%)**, 2 partial, 0 pending, 0 newly blocked. Tasks marked partial are not counted as complete.
 
 ## Verification executed
 
@@ -54,7 +54,10 @@ Part 2: **3/9 complete (33.3%)**, 6 partial, 0 pending, 0 newly blocked. Tasks m
 - Recovered package regression suite: **44 tests passed**.
 - Recovered output verifier: **failed** because the package does not include a referenced replay output (`replay11/all_contracts.csv`). This missing output is not replaced by a recorded hash claim.
 - Configured repository-wide suite: **296 passed, 29 skipped**, 0 failures. The skips require external archived inputs/replay directories. The run used the hash-verified recovered NFL exporter and a workspace-local temporary directory.
-- `python -m gambling audit`: integrity `ok`, zero foreign-key errors; 1,156 events, 6,936 quotes and 10,173 model scores across the database.
+- Before the result refresh, `python -m gambling audit`: integrity `ok`, zero foreign-key errors; 1,156 events, 6,936 quotes and 10,173 model scores across the database. After result refresh, `python -m gambling audit` again reports integrity `ok` and zero foreign-key errors. Direct checks confirm 180 NFL finals.
+- Full schedule validation: 272 rows, 272 unique ESPN IDs, all date/weekday and kickoff-time fields parse, no team-week duplicates, and 180 result rows in the refreshed DB. All 44 retained official-page finals map one-to-one to schedule records and response hashes.
+- Result provenance validation: all 180 rows have unique IDs, valid final scores/status/date and source references; 122 archive-derived, 14 pre-existing, and 44 raw-page-derived records; source hashes, SQLite integrity and foreign keys pass. Point-in-time availability is explicitly unverified for archive-derived results.
+- Post-refresh configured repository suite: **296 passed, 34 skipped, 0 failures**. Skips require optional dependencies or external archived inputs.
 - `python -m gambling replay --date 2026-11-11`: exited 0; this is the frozen Nov. 11 five-sport replay, not current NFL scoring.
 - Refreshed feature output: 32 teams, eight finite fields each; target-week mutation invariance **passed**.
 - Segment aggregator: 77/77 rule counts, outcomes and P/L reconcile; six market-policy summaries reconcile.
@@ -66,4 +69,4 @@ All generated data and account-level materials are under `outputs/nfl-plan-a-par
 
 ## Full combined plan progress
 
-Verified complete tasks: **20/48 (41.7%)**. Phase totals: initialization 8/10; historical/current data 3/9; scoring/population 0/12; display/delivery 9/9; operational acceptance 0/8. Current data blockers do not change model authority.
+Verified complete tasks: **24/48 (50.0%)**. Phase totals: initialization 8/10; historical/current data 7/9; scoring/population 0/12; display/delivery 9/9; operational acceptance 0/8. Remaining historical gaps do not change model authority.
