@@ -216,3 +216,5 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Recover the original approval and solver evidence, calibrated joint posterior draw generator, probability uncertainty, and within-/across-game dependence assumptions. The V15 acceptance record still marks posterior Kelly calibration and production stake authorization false. No sizing or production authority changed.
 
 - [x] Record December 6 independent historical feature/base-fold parity and exploratory SRS blend/recency evidence in docs/research/decisions/2026-12-06-nhl-feature-parity-and-weighting.md. All annual blend intervals cross zero; no promotion, quote substitution or production change. External runner integration/tests and independent validation remain open.
+
+- [x] Integrate the optional hash-pinned later-NHL base-fold replay command and two evidence-guard tests. Verified five-fold numerical parity; 165 local repository tests passed, frozen audit integrity OK with zero foreign-key errors, and whitespace checks passed. Optional numerical dependencies remain external; no production changes.

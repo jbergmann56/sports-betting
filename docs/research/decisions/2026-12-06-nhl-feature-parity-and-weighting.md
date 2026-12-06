@@ -33,8 +33,25 @@ Local root: `Gambling/outputs/NHL_RESEARCH_20261206/`.
 
 The hardened v2 runner pins archive bytes, checks finite outputs, and rejects
 numerical mismatches. Valid-archive replay and changed-archive rejection were
-checked locally. Repository runner and synthetic regression integration remain
-pending; these external scripts are not automatically available from a clone.
+checked locally. The repository command is
+`docs/research/reproduction/nhl-2026-12-04/base_fold_replay.py`.
+It imports numerical dependencies only after verifying the archive SHA-256.
+Two portable tests cover altered evidence rejection and rejection before
+dependency loading or archive execution. External data remain unavailable
+from a clone; supply the exact recovered authority archive locally.
+
+```powershell
+python docs/research/reproduction/nhl-2026-12-04/base_fold_replay.py PATH_TO_NHL_MODEL_CURRENT_AUTHORITATIVE.zip
+python -m unittest tests.test_nhl_base_fold_replay -v
+```
+
+The numerical run used NumPy 2.3.5, SciPy 1.17.0 and scikit-learn 1.8.0 from
+the existing local research environment, with pandas available there. These
+are optional research dependencies; the production package does not acquire
+them. The command executes selected reviewed functions from the hash-pinned
+archive and reports differences; it does not create or register a release.
+All five folds passed again after repository integration. The two guard tests
+passed. A full suite result is recorded with the integration checkpoint.
 
 ## Exploratory experiments
 
@@ -68,7 +85,8 @@ These are outcome diagnostics, not verified book contracts or profitability.
 
 Retain existing probability authority. The blend remains an exploratory lead,
 with no A/B+/B/Lean wagering qualification. Verify challenger adjustments,
-package the reproducible runner with meaningful tests, document all examined
+retain the reproducible runner and meaningful tests, document all examined
 hypotheses, and lock an independent prospective validation cohort before
 promotion evaluation. Market-relative calibration, EV and Kelly require verified
 quotes. Historical v0.1 replay remains blocked on its exact registry and cohort.
+
