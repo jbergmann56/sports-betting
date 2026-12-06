@@ -312,4 +312,10 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Raw OOXML and retained schedule evidence](docs/research/ncaafb/WEEK13_CLOCK_LINEAGE_20261206.md) shows50 quoted serials match board UTC numeric values under a CT header;65 feature clocks match the old schedule exactly. The31 quoted feature conflicts split29 TBD and2 non-TBD, not31 placeholders. Ten new/99 combined tests, deterministic audit and4 changed-input checks passed. No old projection or source is edited; independent timing readiness stays zero.
 
-- [ ] Verify official pregame timing sources for Air Force–New Mexico (24-hour date conflict) and Massachusetts–Bowling Green (3½-hour clock conflict), without importing outcomes or treating kickoff as capture time.
+- [x] Verify official pregame timing sources for Air Force–New Mexico (24-hour date conflict) and Massachusetts–Bowling Green (3½-hour clock conflict), without importing outcomes or treating kickoff as capture time.
+
+## NCAAFB official scheduled-time corroboration (2026-12-06)
+
+[Both non-TBD conflicts](docs/research/ncaafb/WEEK13_OFFICIAL_SCHEDULE_20261206.md) now have official pregame sources supporting the saved board, with explicit versus geographically inferred timezone bases separated. Original clocks/projections remain unchanged; no quote/feature capture or prospective gate is cleared.
+
+- [ ] Compare65 Nov25 feature values and stored normalization to original Nov24 recovery-package outputs, retaining exact ID/hash lineage and execution-cutoff limits; do not fit or replay a scorer.

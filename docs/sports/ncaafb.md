@@ -75,3 +75,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Week13 raw clock lineage
 
 [The source audit](../research/ncaafb/WEEK13_CLOCK_LINEAGE_20261206.md) reads only raw workbook identity/clock cells and retained schedule timing fields. scripts/research/ncaafb_week13_clock_lineage.py identifies UTC-compatible numeric serials beneath the CT header and29 TBD plus2 non-TBD feature-clock discrepancies. This adds source explanations, not prospective evidence or repaired authoritative kickoff/feature cutoffs. Frozen models and original outputs stay unchanged.
+
+## Week13 official scheduled-time supplement
+
+[The two-game source review](../research/ncaafb/WEEK13_OFFICIAL_SCHEDULE_20261206.md) corroborates the board's November27 Air Force–New Mexico and November28 UMass–Bowling Green schedules against school pregame publications. It preserves timezone/publication caveats, old source clocks and unknown quote/feature observation times. No model probabilities or operational authority change.

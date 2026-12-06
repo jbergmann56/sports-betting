@@ -248,3 +248,9 @@ The [OOXML/schedule audit](WEEK13_CLOCK_LINEAGE_20261206.md) explains50 six-hour
 All65 feature KickoffUTC strings equal the retained schedule start_date. Of31 quoted feature/board discrepancies,29 are schedule-TBD values (all05:00 UTC) and2 are explicitly non-TBD conflicts: Air Force–New Mexico differs by24 hours and Massachusetts–Bowling Green by3½ hours. Ten new tests (99 combined), deterministic replay and4 changed-input rejections pass. Zero capture/feature-observation/prospective gates clear; all model/operational authority and prior outputs remain unchanged.
 
 Next safe source task: independently check official pregame schedule/game-note date/time evidence for those2 non-TBD conflicts, retaining exact timezone and publication limits. Scheduled kickoff remains separate from missing quote/feature observation chronology. B2/B5/B8 Partial; B6/B7 Pending. No actual cash P&L or modeldata import.
+
+## Week13 official scheduled-time supplement — 2026-12-06
+
+The [official pregame source review](WEEK13_OFFICIAL_SCHEDULE_20261206.md) corroborates the saved board in both non-TBD conflicts. Air Force–New Mexico is Friday November27,2:30PM MT (21:30 UTC); UMass–Bowling Green is November28,3:30PM local (20:30 UTC using explicitly inferred Eastern venue timezone). School previews are dated November23; BGSU's November16 announcement documents the kickoff adjustment. Older feature/schedule clocks remain preserved,24 hours later and3½ hours earlier respectively. No original projection is repaired and zero capture/feature-observation/prospective gates clear.
+
+Next safe task: all65-game Nov24-to-Nov25 feature-value/normalization lineage comparison using the original saved recovery package and Nov25 CSV, with exact IDs/hashes and no fitting, outcome adoption or scorer replay. Historical training chronology and exact execution/native capture receipts remain unresolved. All Plan B statuses/frozen authority stay unchanged; no cash P&L or modeldata import.
