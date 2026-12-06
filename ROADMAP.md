@@ -180,6 +180,14 @@ expand model research. Plan B statistical research remains separate.
       research challengers only; keep production authorization `NO`.
 - [ ] Populate only independently computable model EV, SP+ EV, and Adjusted
       Kelly; retain explicit missing reasons.
+- [x] Capture the exact published SP+ Week 14 forecasts for all five games on
+      the Dec. 5 manual board from the identified `FBS Week 14` source sheet;
+      retain the source URL, row identity, kickoff, source modification time,
+      retrieval time, and unverified observation status. The existing 50-row
+      ledger was then projected through the presentation renderer, populating
+      separate retrospective SP+ ML EV for 10/50 records in the complete
+      exports. This did not rerun R13 scoring; certified baseline EV remains
+      empty and quote-timing reconciliation remains open.
 - [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
       2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
       separate from the Dec. 1 Week 90 board because no verified pre-bet join
@@ -197,4 +205,5 @@ calibration. Postseason Champion recovery is deferred rather than blocking this
 run. The reconciled NCAAFB account cohort is present but must not be mistaken
 for Dec. 1 board settlement evidence. These blockers must not suppress
 independently scorable rows or be replaced with invented values.
+
 
