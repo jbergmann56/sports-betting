@@ -74,8 +74,13 @@ class DisplayTests(unittest.TestCase):
         cols, rows = excel_rows([translate(source)],"NCAAFB")
         self.assertEqual(cols[:11], COLUMNS + ["Segment", "Paper P&L"])
         self.assertEqual(len(rows),1)
-        for k,v in source.items():
-            self.assertEqual(rows[0][k],v)
+        self.assertEqual(len(cols), len({column.casefold() for column in cols}))
+        aliases = {"tier": "model_tier", "ev": "model_ev",
+                   "segment": "model_segment", "market": "model_market"}
+        translated = translate(source)
+        for key, value in source.items():
+            self.assertEqual(rows[0][aliases.get(key, key)], translated.get(key))
+        self.assertEqual(project(rows, "NCAAFB", positive_only=False)["total_records"], 1)
 
 
     def test_metadata_provenance(self):
