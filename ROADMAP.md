@@ -247,3 +247,12 @@ ledger. The Dec. 5 R13 run remains retrospective and research-only.
 ## NCAAFB export compatibility — 2026-12-06
 
 - [x] Give complete-export source columns distinct names when they collide with display headers under case-insensitive CSV readers; preserve every value and validate the schema with regression tests.
+
+
+## NCAAFB scorecard delivery — S22 (2026-12-06)
+
+- [x] Regenerate and read back the complete Dec. 5 scorecard package with portable case-insensitive CSV headers and a separate reconciled historical cash cohort export. Preserve zero score-row cash joins and all missing-value reasons.
+- [x] Verify 50-row key and numeric parity against the latest integrated retrospective run, validate all export formats, and run the 46-test focused local suite with zero skips.
+- [ ] Continue only with newly authoritative board/schedule/quote timing, benchmark chronology, pre-bet wager joins, or release-provided Adjusted Kelly evidence; no missing values are estimated or promoted.
+
+Formal 52-task progress remains 22/52: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 6/9. See `docs/research/ncaafb-scoring-completeness-s22.md` for coverage, hashes, and remaining evidence limits.
