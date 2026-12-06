@@ -48,17 +48,34 @@ def translate(row):
     # Retain identity and provenance; do not infer missing historical values.
     cash_verified = row.get('cash_attribution_status') == 'REVIEWED_EXACT_SEGMENT_SOURCE_DECLARED'
     conditional = numeric(row.get('conditional_ev')) is not None
+    ev = numeric(row.get('ev'))
+    full_kelly = numeric(row.get('full_kelly'))
+    adjusted_kelly = numeric(row.get('adjusted_kelly'))
+    ev_null_reason = row.get('ev_null_reason')
+    full_kelly_null_reason = row.get('full_kelly_null_reason')
+    adjusted_kelly_null_reason = row.get('adjusted_kelly_null_reason')
+    row_reason = row.get('status_reason') or row.get('status') or 'NOT_SUPPLIED_BY_RELEASE'
+    if ev is None and not ev_null_reason:
+        ev_null_reason = row_reason
+    if full_kelly is None and not full_kelly_null_reason:
+        full_kelly_null_reason = row_reason
+    if adjusted_kelly is None and not adjusted_kelly_null_reason:
+        adjusted_kelly_null_reason = 'NOT_SUPPLIED_BY_RELEASE'
     full_kelly_basis = ('CONDITIONAL_SINGLE_BET_DIAGNOSTIC' if conditional
                         else 'SINGLE_BET_UNCONDITIONAL' if numeric(row.get('full_kelly')) is not None
                         else None)
     return dict(row) | {
         'Time CT': timestamp, 'Bet': selection, 'Market': market,
         'Model': MODELS.get(row['model_version'], row['model_version']),
-        'Tier': row['tier'], 'EV': numeric(row.get('ev')),
-        'Full Kelly': numeric(row.get('full_kelly')),
-        'Adj. Kelly': numeric(row.get('adjusted_kelly')),
+        'Tier': row['tier'], 'EV': ev,
+        'Full Kelly': full_kelly,
+        'Adj. Kelly': adjusted_kelly,
+        'ev_null_reason': ev_null_reason,
+        'full_kelly_null_reason': full_kelly_null_reason,
+        'adjusted_kelly_null_reason': adjusted_kelly_null_reason,
         'full_kelly_basis': full_kelly_basis,
         'Hist. P&L': numeric(row.get('cash_pnl')) if cash_verified else None,
         '$/Bet': numeric(row.get('cash_pnl_per_bet')) if cash_verified else None,
         'Paper P&L': None,
     } | paper_reference(row)
+
