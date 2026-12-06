@@ -522,3 +522,39 @@ Four synthetic offline tests cover source-manifest mismatch, the separation
 between file integrity and quote eligibility, and the distinction between a
 pooled model manifest and a historical segment registry. No odds were
 ingested, no model was rescored, and no production authority changed.
+
+### Pre-2023 result coverage cross-check
+
+The recovered `NHL_PRE2023_MARKET_GAP_AUDIT.csv` is a **market-field gap**
+export, not a list of missing final scores. Its 1,009 rows (952 season-end
+2021; 57 season-end 2022) have no score columns. A new read-only audit joins
+these rows to `data/raw/modern_nhl_schedule.json` in the preserved
+`NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip` by exact NHL game ID, then requires exact
+away/home abbreviations, final `OFF` state, and nonnegative integer scores.
+All 1,009 rows pass; 961 schedule dates match the gap-export date and 48 are
+one day later. Date is diagnostic only; it is not used as a join key. The
+per-game source URL field is retained in the schedule archive.
+
+The archive contains 952 records for season-start 2020 and 1,400 for
+season-start 2021, with final scores present in every row. These cover the
+2020-21 and 2021-22 seasons. Their odds fields remain ineligible for a
+verified historical quote cohort: the SBR-named JSON has no bookmaker,
+retrieval timestamp, source URL, event/market/side quote IDs, or raw
+bookmaker response, and its totals data contains only one generic price field.
+The pre-2023 gap CSV also labels its SBR attribution as book-unspecified. No
+market price was filled or ingested. This result audit verifies outcome
+coverage only and does not change quote eligibility, model evaluation, or
+production authority.
+
+Reproduce the cross-check by passing the preserved Gambling-folder gap CSV
+and archive to
+`docs/research/reproduction/nhl-2026-12-04/pre2023_result_coverage_audit.py`.
+The audited inputs were gap CSV SHA-256
+`e6599ac39b42d1ee48f526929fcc63e9f25acbb34a5dd97fc227feed4a40cb03`, archive
+SHA-256 `dfb94dd852ab411f81c2bc52288a0dff1205e51d4a2e9d112f8533a6cc6c0d04`,
+and schedule member SHA-256
+`79ddbe13affd746bb33044494258bcd51a80018c38f933072cca6338daa260e8`. The
+four regression tests cover exact-ID matching, team mismatches, unfinished or
+missing scores, and missing IDs. The source archive and derived 1,009-row
+result set remain outside Git.
+
