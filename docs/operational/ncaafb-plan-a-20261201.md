@@ -132,11 +132,12 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
   have no supported Adjusted Kelly. It supplies no Dec. 5 score/quote joins, so
   it does not fill current-board values. No private database or account rows
   were copied into Git.
-- The current PR head before this documentation update,
-  `7c71850a5f2c4ebdb6672f358b3a0de498800af6`, had successful GitHub Actions
-  jobs for the pinned NCAAFB golden replay and offline operational regression.
-  A local rerun in this shell was unavailable because the environment lacks
-  `tzdata` and `openpyxl`; the successful pinned CI run remains the test result.
+- A focused local suite covering the interactive display, workbook time
+  handling, frozen adapter, and R13 adapter/bridge ran 52 tests: all passed,
+  zero skipped. The separate daily workbook integration test still requires
+  `openpyxl`, which is absent from this shell. The remote PR code at
+  `7c71850a5f2c4ebdb6672f358b3a0de498800af6` also passed both pinned GitHub
+  Actions jobs: golden replay and offline operational regression.
 - This evidence does not change the formal S20 count of 22/52 (42.3%). The new
   execution evidence has not yet been mapped line-by-line to the 52-task ledger.
   Plan B research stays separate; no model authority or wagering status changed.
