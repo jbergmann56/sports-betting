@@ -139,6 +139,50 @@ class IncompleteBoard(unittest.TestCase):
             scorer.assert_not_called()
             self.assertFalse((root / "run").exists())
 
+    def test_failed_basketball_reference_refresh_blocks_before_scoring(self):
+        from unittest.mock import patch
+        from gambling.results import basketball_reference as bref
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            quotes = root / "quotes.json"
+            quotes.write_text(json.dumps([GAME]), encoding="utf-8")
+            with patch.object(bref, "refresh_nba_history", side_effect=bref.ResultsError("score overlap mismatch")) as refresh, \
+                 patch.object(fm, "run_frozen") as scorer:
+                with self.assertRaisesRegex(rt.RuntimeInputError, "BLOCKED: Basketball-Reference history refresh: score overlap mismatch"):
+                    rt.score(quotes, root / "run", HISTORY, "2026-11-28T17:17:00Z", basketball_reference=True)
+            self.assertEqual(refresh.call_args.args, (HISTORY, "2026-11-27"))
+            scorer.assert_not_called()
+            self.assertFalse((root / "run").exists())
+
+    def test_basketball_reference_refresh_archives_raw_page_and_manifest_provenance(self):
+        from unittest.mock import patch
+        from gambling.results import basketball_reference as bref
+
+        body = b"<html>captured BRef monthly schedule</html>"
+        capture = bref.Capture("2026-11", bref.month_url(2026, 11), "2026-11-28T17:18:00+00:00", body)
+        feed = dict(base_last_date="2026-11-27", rows=[], duplicates=[], unknown_teams=[],
+                    alias_corrections=[], split_team_identities=[], through="2026-11-27")
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            quotes = root / "quotes.json"
+            quotes.write_text(json.dumps([GAME]), encoding="utf-8")
+            def write_book(path, *args):
+                Path(path).write_bytes(b"test workbook")
+            with patch.object(bref, "refresh_nba_history", return_value=(feed, [capture])) as refresh, \
+                 patch.object(fm, "run_frozen", return_value=[]), \
+                 patch.object(rt.fmp, "build_rows", return_value=([], [])), \
+                 patch.object(rt.fmp, "write_workbook", side_effect=write_book):
+                result = rt.score(quotes, root / "run", HISTORY, "2026-11-28T17:17:00Z",
+                                  basketball_reference=True)
+            refresh.assert_called_once_with(HISTORY, "2026-11-27")
+            raw = root / "run" / "inputs" / "basketball_reference_2026-11.html"
+            self.assertEqual(raw.read_bytes(), body)
+            self.assertEqual(result["manifest"]["runtime"], rt.RUNTIME_ID)
+            self.assertEqual(result["manifest"]["history_check"]["mode"], "BASKETBALL_REFERENCE_MONTHLY")
+            self.assertEqual(result["manifest"]["history_check"]["checks"][0]["url"], capture.url)
+            self.assertEqual(result["manifest"]["history_check"]["checks"][0]["body_sha256"], capture.body_sha256)
+
     def test_split_clippers_blocks_only_affected_quotes(self):
         from openpyxl import load_workbook
         from unittest.mock import patch

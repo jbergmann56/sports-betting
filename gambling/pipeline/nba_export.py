@@ -50,7 +50,8 @@ INCLUDE_FILES = ["tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes
                  "tests/fixtures/betsheets/NBA_R4_20261112_betsheet.sha256",
                  "tests/test_nba_adapter.py", "tests/test_pipeline_nba.py", "tests/test_nba_fullmarket.py",
                  "tests/test_nba_r3_integration.py", "tests/test_nba_consolidated_golden.py",
-                 "tests/test_migration_0010_nba_r3.py", "tests/test_nba_runtime.py", "requirements-models.txt"]
+                 "tests/test_migration_0010_nba_r3.py", "tests/test_nba_runtime.py",
+                 "tests/test_basketball_reference.py", "requirements-models.txt"]
 FROZEN_DIRS = ("legacy_models/nba_r4", "legacy_models/nba_r3", "legacy_models/nba_v3_full_market")
 # Anything that could be private records or credentials. Checked on every packaged path.
 FORBIDDEN = re.compile(r"(^data/|\.sqlite3?$|\.db$|(^|/)\.env|credential|secret|password|token|cookie|"
@@ -179,7 +180,11 @@ home_spread_odds, away_ml, home_ml, total, over_odds, under_odds`, optional `sta
     python nba_runtime.py score --quotes my_lines.json --as-of 2026-11-28T17:17:00Z
 
 `--as-of` is when you read the lines (UTC); it selects the registry status in force and is recorded as
-user-asserted. Rows are labelled `B. Provisional` unless `--verification VERIFIED`. A capture `quotes.csv` with
+user-asserted. To refresh results from the default ESPN database, pass `--results-db <history.sqlite>`. The
+separate `--basketball-reference` option fetches month-specific NBA schedules, validates the history's last-day
+overlap, and stores raw HTML plus URL/time/hash provenance beside the run's derived history. It does not write
+to the ESPN-keyed database. These refresh modes are mutually exclusive; `--offline` skips result fetching.
+Rows are labelled `B. Provisional` unless `--verification VERIFIED`. A capture `quotes.csv` with
 Bovada price ids also works for archived evidence replay: `--quotes quotes.csv --date 2026-11-28`.
 Invalid supplied odds (|odds| < 100), non-half-point supplied lines, timestamps without a UTC offset,
 quotes read at/after tip and mixed dates are rejected. Missing JSON prices or lines are retained in
