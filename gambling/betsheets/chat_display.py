@@ -62,6 +62,8 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
             r["_metadata"]["baseline_ev"] = numeric(source.get("baseline_ev"))
             r["_metadata"]["baseline_point_edge"] = numeric(source.get("baseline_point_edge"))
             r["_metadata"]["baseline_probability"] = numeric(source.get("baseline_probability"))
+            r["_metadata"]["published_spplus_ml_ev_research"] = numeric(
+                source.get("published_spplus_ml_ev_research"))
         all_rows.append(r)
     eligible = [r for r in all_rows if not positive_only or
                 (r["EV"] is not None and r["EV"] > 0)]

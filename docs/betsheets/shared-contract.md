@@ -21,6 +21,8 @@ The NCAAFB daily renderer also emits an interactive all-record view. It opens on
 
 The NCAAFB interactive views use a compact, horizontally scrollable table with one row per model record, Model/Market/Tier filters, EV-first sorting, and a reset control. Both HTML views embed the complete ledger so the view switch is truthful; the chat view opens on positive EV and the complete view opens on all records. The separate `chat_display.json` remains a positive-only summary. Null fields display as a dash with available reasons in cell tooltips.
 
+Where an exact SP+ published probability, matchup, kickoff, and quote price are available but their point-in-time relationship is unverified, the UI may show separately named `published_spplus_ml_ev_research` with status `RETROSPECTIVE_UNVERIFIED`. It never fills certified `Baseline EV`; internal EV is kept distinct.
+
 For R13 integer-line rows with conditional EV and unknown push probability, Full Kelly is a conditional single-bet diagnostic when supplied by the frozen scorer. The operational display and complete export label its basis explicitly; it is not a portfolio allocation. Adjusted Kelly remains exactly as supplied or withheld by the frozen release.
 
 ## Golden fixture requirements

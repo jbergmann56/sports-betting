@@ -1,4 +1,4 @@
-"""Attach descriptive SP+ forecasts to a ledger copy; never calculate EV."""
+"""Attach descriptive SP+ forecasts and isolated retrospective ML EV estimates."""
 from datetime import datetime
 from math import isfinite
 from zoneinfo import ZoneInfo

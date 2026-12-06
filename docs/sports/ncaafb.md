@@ -63,3 +63,5 @@ The frozen R13 runtime can emit Full Kelly on an integer-line conditional EV row
 
 The daily HTML uses the shared compact table presentation: default positive-EV chat view, separate all-record view, EV-first sorting, compact model/market/tier filters, and a null dash with provenance reasons. This only changes presentation of the frozen ledger.
 
+The separate SP+ moneyline research EV field uses the normalized published side probability and that row's American price. It is displayed as retrospective and unverified, includes negative estimates, and does not populate certified baseline EV or alter any R13 value.
+

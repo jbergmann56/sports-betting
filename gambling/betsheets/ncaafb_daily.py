@@ -43,6 +43,7 @@ COVERAGE_FIELDS = {
     "cash_pnl_per_bet": "$/Bet",
     "published_spplus_probability": "published_spplus_board_second_probability",
     "published_spplus_margin": "published_spplus_board_second_margin",
+    "published_spplus_ml_ev_research": "published_spplus_ml_ev_research",
 }
 
 
@@ -83,6 +84,7 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
     for row, versions in zip(rows, comparison_columns(rows), strict=True):
         record = translate(row)
         record["Baseline EV"] = numeric(row.get("baseline_ev"))
+        record["published_spplus_ml_ev_research"] = numeric(row.get("published_spplus_ml_ev_research"))
         for version, label in MODELS.items():
             comparable = versions.get(version, {})
             for field, suffix in (("ev", "EV"), ("conditional_ev", "Conditional EV")):

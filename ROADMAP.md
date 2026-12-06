@@ -173,6 +173,8 @@ expand model research. Plan B statistical research remains separate.
       preserving the frozen ledger and distinct adjusted-sizing authority.
 - [x] Render the NCAAFB daily interactive chat and complete ledger as compact
       sortable tables with separate default views and mobile horizontal scrolling.
+- [x] Carry a separately labeled retrospective SP+ moneyline EV estimate through
+      the full export, interactive ledger, and numerical coverage receipt.
 - [x] Exclude the unavailable postseason Champion from the current run at the
       user's direction. Use the available late-season regular-season models as
       research challengers only; keep production authorization `NO`.

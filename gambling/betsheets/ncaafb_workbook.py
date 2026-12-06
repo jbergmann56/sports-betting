@@ -43,7 +43,8 @@ def write_workbook(chat, export, receipt, path):
                 cell = ws.cell(i, j, value)
                 if isinstance(value, str):
                     cell.data_type = "s"
-                if column in ("EV", "Full Kelly", "Adj. Kelly", "baseline_ev") or column.endswith(" EV"):
+                if column in ("EV", "Full Kelly", "Adj. Kelly", "baseline_ev",
+                              "published_spplus_ml_ev_research") or column.endswith(" EV"):
                     cell.number_format = "0.00%"
                 if column in ("Hist. P&L", "$/Bet"):
                     cell.number_format = '"$"#,##0.00;-"$"#,##0.00'
