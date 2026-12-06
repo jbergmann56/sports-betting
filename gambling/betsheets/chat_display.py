@@ -10,6 +10,13 @@ from math import isfinite
 from datetime import datetime
 
 CONFIG = Path(__file__).with_name("chat_display_contract.json")
+MODEL_EV_COLUMNS = (
+    "Champion EV", "Champion Conditional EV",
+    "Challenger EV", "Challenger Conditional EV",
+    "Shadow V3 EV", "Shadow V3 Conditional EV",
+    "Shared ML EV", "Shared ML Conditional EV",
+    "Shared PFPA EV", "Shared PFPA Conditional EV",
+)
 
 def load_contract():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -45,7 +52,7 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
         r["_metadata"] = {k: source[k] for k in (
             "model_version", "segment", "production", "status", "cash_coverage",
             "feature_source", "quote_source",
-            "ev_null_reason", "segment_null_reason", "full_kelly_basis", "full_kelly_null_reason", "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
+            "ev_null_reason", "segment_null_reason", "status_reason", "full_kelly_basis", "full_kelly_null_reason", "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
             "baseline_forecast_id", "baseline_source_url", "baseline_observed_utc",
             "published_spplus_status", "published_spplus_board_second_probability",
             "published_spplus_board_second_margin", "published_spplus_winner",
@@ -58,7 +65,12 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
             r["Segment"] = source.get("segment") or None
             r["_metadata"]["conditional_ev"] = numeric(source.get("conditional_ev"))
             r["_metadata"]["comparison_ev"] = {
-                k: v for k, v in source.items() if k.endswith(" EV") and k != "Baseline EV" and v is not None
+                key: numeric(source.get(key)) for key in MODEL_EV_COLUMNS
+            }
+            comparison_reason = source.get("status_reason") or source.get("status") or "NOT_SUPPLIED_BY_RELEASE"
+            r["_metadata"]["comparison_ev_null_reason"] = {
+                key: (None if r["_metadata"]["comparison_ev"][key] is not None else comparison_reason)
+                for key in MODEL_EV_COLUMNS
             }
             r["_metadata"]["baseline_ev"] = numeric(source.get("baseline_ev"))
             r["_metadata"]["baseline_point_edge"] = numeric(source.get("baseline_point_edge"))

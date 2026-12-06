@@ -158,5 +158,17 @@ class DisplayTests(unittest.TestCase):
         for key in ("baseline_ev", "baseline_point_edge", "baseline_probability"):
             self.assertIsNone(row["_metadata"][key])
 
+    def test_side_by_side_model_ev_keeps_negative_zero_and_missing(self):
+        row = translate(fixture(
+            **{"Champion EV": "-.025", "Champion Conditional EV": "0",
+               "Challenger EV": "", "status_reason": "NOT_ELIGIBLE"}))
+        meta = project([row], "NCAAFB")["rows"][0]["_metadata"]
+        self.assertEqual(meta["comparison_ev"]["Champion EV"], -.025)
+        self.assertEqual(meta["comparison_ev"]["Champion Conditional EV"], 0)
+        self.assertIsNone(meta["comparison_ev"]["Challenger EV"])
+        self.assertEqual(meta["comparison_ev_null_reason"]["Challenger EV"],
+                         "NOT_ELIGIBLE")
+        self.assertIsNone(meta["comparison_ev_null_reason"]["Champion EV"])
+
 if __name__ == "__main__":
     unittest.main()

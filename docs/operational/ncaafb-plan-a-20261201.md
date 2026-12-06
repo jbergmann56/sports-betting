@@ -141,3 +141,17 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
 - This evidence does not change the formal S20 count of 22/52 (42.3%). The new
   execution evidence has not yet been mapped line-by-line to the 52-task ledger.
   Plan B research stays separate; no model authority or wagering status changed.
+
+## Side-by-side model EV display — 2026-12-06
+
+- Added the available Champion, Challenger, Shadow V3, Shared ML, and Shared
+  PFPA EV comparisons as separate columns in the interactive all-record view.
+  Conditional EV remains separately labeled; certified SP+ EV remains distinct
+  from retrospective SP+ moneyline EV.
+- Negative and zero values remain numeric; unsupported comparisons remain blank
+  and carry their source row status reason. No model, EV, tier, Kelly, cash-P&L,
+  or wagering authorization values were changed.
+- Verification on the current implementation: focused NCAAFB daily, display,
+  workbook, and SP+ suite ran 46 tests with zero skips; the NCAAFB golden replay
+  matched all eight artifacts. Full repository discovery ran 219 tests with no
+  errors or failures and one unrelated NCAABB external-input skip.

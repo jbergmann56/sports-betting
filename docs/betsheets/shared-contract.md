@@ -2,6 +2,13 @@
 
 Each sport owns its implementation under `gambling/betsheets/<sport>/` and its spec under `docs/sports/<sport>.md`. The consolidated display uses the same fixed row schema across sports but may add genuinely sport-specific diagnostic fields.
 
+For NCAAFB, the interactive all-record view shows side-by-side Champion,
+Challenger, Shadow V3, Shared ML, and Shared PFPA EV comparisons, with separate
+explicitly labeled conditional EV columns. Certified SP+ EV and retrospective
+SP+ ML EV remain separate fields. Missing comparison values stay blank and
+carry their existing eligibility/status reason; negative and zero values remain
+visible.
+
 ## Required record-level fields
 
 - `event_id`, `sport`, `start_time_utc`, `start_time_ct`, home/away, `market`, `selection`, `line`, book price (American and implied break-even)

@@ -10,7 +10,7 @@ form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; margin-bott
 label { display: grid; gap: .15rem; font-size: .78rem; }
 select, button { font: inherit; min-height: 2.2rem; }
 .scroll { overflow-x: auto; border: 1px solid #c9d5e3; border-radius: .35rem; background: white; }
-table { border-collapse: collapse; width: 100%; min-width: 88rem; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; min-width: 145rem; font-variant-numeric: tabular-nums; }
 th, td { border-bottom: 1px solid #e5eaf0; padding: .45rem .55rem; text-align: left; white-space: nowrap; }
 th { position: sticky; top: 0; background: #16324f; color: white; font-size: .78rem; }
 tr:hover td { background: #f2f6fb; }
@@ -28,7 +28,9 @@ td.status { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
 </form>
 <p id="count" aria-live="polite"></p>
 <div class="scroll"><table aria-label="NCAAFB model records"><thead><tr>
-<th>Time CT</th><th>Bet</th><th>Model</th><th>Segment</th><th>Tier</th><th>EV</th><th>SP+ EV</th><th>SP+ ML EV (retrospective, unverified)</th>
+<th>Time CT</th><th>Bet</th><th>Model</th><th>Segment</th><th>Tier</th><th>EV</th><th>Certified SP+ EV</th><th>SP+ ML EV (retrospective, unverified)</th>
+<th>Champion EV</th><th>Champion Conditional EV</th><th>Challenger EV</th><th>Challenger Conditional EV</th>
+<th>Shadow V3 EV</th><th>Shadow V3 Conditional EV</th><th>Shared ML EV</th><th>Shared ML Conditional EV</th><th>Shared PFPA EV</th><th>Shared PFPA Conditional EV</th>
 <th>Full Kelly</th><th>Adj. Kelly</th><th>Cash P&amp;L</th><th>$/Bet</th><th>Paper P&amp;L</th><th>Status</th>
 </tr></thead><tbody id="records"></tbody></table></div>
 <script id="betsheet" type="application/json">__BETSHEET__</script>
@@ -84,6 +86,14 @@ function tableRow(row) {
   cell(row.EV, percent, meta.ev_null_reason || meta.status, true);
   cell(meta.baseline_ev, percent, meta.baseline_status, true);
   cell(meta.published_spplus_ml_ev_research, percent, meta.published_spplus_ml_ev_status, true);
+  for (const key of [
+    'Champion EV', 'Champion Conditional EV',
+    'Challenger EV', 'Challenger Conditional EV',
+    'Shadow V3 EV', 'Shadow V3 Conditional EV',
+    'Shared ML EV', 'Shared ML Conditional EV',
+    'Shared PFPA EV', 'Shared PFPA Conditional EV'
+  ]) cell(meta.comparison_ev?.[key], percent,
+          meta.comparison_ev_null_reason?.[key] || meta.status_reason || meta.status, true);
   cell(row['Full Kelly'], percent, meta.full_kelly_basis || meta.full_kelly_null_reason, true);
   cell(row['Adj. Kelly'], percent, meta.adjusted_kelly_null_reason, true);
   cell(row['Hist. P&L'], dollars, meta.cash_coverage || meta.cash_attribution_status, true);

@@ -47,6 +47,11 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 
 The daily output provides `all_records_display.html` for the complete interactive ledger, with an All records / Positive EV control. `chat_display.html` continues to present the positive-EV summary. Both are derived from `all.csv`; the view does not change scoring authority.
 
+The NCAAFB interactive ledger also surfaces available Champion, Challenger,
+Shadow V3, Shared ML, and Shared PFPA EV side by side, with conditional EV
+clearly separated from unconditional EV. Empty values remain unavailable with
+their source status reason; no comparison value is inferred.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.

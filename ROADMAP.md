@@ -178,6 +178,10 @@ expand model research. Plan B statistical research remains separate.
       sortable tables with separate default views and mobile horizontal scrolling.
 - [x] Carry a separately labeled retrospective SP+ moneyline EV estimate through
       the full export, interactive ledger, and numerical coverage receipt.
+- [x] Surface all available model-specific EV comparisons side by side in the
+      NCAAFB interactive all-record view, including negative/zero values and
+      separately labeled conditional EV; keep unavailable comparisons blank
+      with the source row status reason.
 - [x] Exclude the unavailable postseason Champion from the current run at the
       user's direction. Use the available late-season regular-season models as
       research challengers only; keep production authorization `NO`.

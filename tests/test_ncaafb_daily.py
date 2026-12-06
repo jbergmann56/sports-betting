@@ -115,6 +115,18 @@ class DailyTests(unittest.TestCase):
         self.assertIn("<th>Segment</th>", template)
         self.assertIn("cell(row.Segment", template)
 
+    def test_interactive_has_side_by_side_model_and_conditional_ev_columns(self):
+        template = (Path(daily.__file__).with_name("ncaafb_interactive.html")
+                    .read_text(encoding="utf-8"))
+        for column in ("Champion EV", "Champion Conditional EV", "Challenger EV",
+                       "Challenger Conditional EV", "Shadow V3 EV",
+                       "Shadow V3 Conditional EV", "Shared ML EV",
+                       "Shared ML Conditional EV", "Shared PFPA EV",
+                       "Shared PFPA Conditional EV", "Certified SP+ EV"):
+            with self.subTest(column=column):
+                self.assertIn(f"<th>{column}</th>", template)
+        self.assertIn("meta.comparison_ev?.[key]", template)
+
     def test_comparisons_keep_negative_and_conditional_ev_at_exact_price(self):
         shared = dict(self.rows[0], matchup="Opponent @ Test Team", side="Home",
                       odds="-110", quote_source="manual snapshot A", conditional_ev="")
