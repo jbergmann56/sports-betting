@@ -482,3 +482,43 @@ Verification used read-only SQLite queries plus `zipfile.testzip` and
 SHA-256 checks on archive members and local Bovada response files.
 This evidence adds 2026 capture and model lineage. The 2022–25 quote
 cohort and historical v0.1 replay remain blocked.
+
+### Follow-up: October 2026 NHL cleanup archive
+
+Recovered `NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip` from the October 5–7, 2026
+“Cleanup NHL Dataset Modeling” conversation and preserved a copy outside Git
+at `Gambling/outputs/NHL_RESEARCH_20261205_RECOVERED/`. The archive SHA-256 is
+`dfb94dd852ab411f81c2bc52288a0dff1205e51d4a2e9d112f8533a6cc6c0d04`; its ZIP
+CRC check passed, and all 35 declared member size/hash entries match. The
+reproduction manifest is dated 2026-10-06.
+
+The embedded `data/raw/sbr_historical_odds.json` SHA-256 is
+`878c961c544c1b291c1f0dae1649e876b42452a4bacfc6ed1d16f40d6edb8a1d`. It has
+2,809 game-level records for season-start years 2019–2021. All rows have
+nonblank closing ML pairs, closing PL lines/prices on both sides, and one
+closing totals line plus one generic totals price field. The JSON has no
+retrieval timestamp, sportsbook field, source URL, event ID, quote ID, raw
+bookmaker response, normalized market/side/price/line quote rows, or segment
+registry member. Its game date is not a quote timestamp, and the single
+totals-price field is not evidence of both quoted total sides. It therefore
+cannot establish source identity or a qualifying target-season price cohort.
+
+The ZIP supplies an older source dataset and cleanup artifacts; it does not
+contain the historical v0.1 registry payload. The exact frozen registry,
+bookmaker-linked 2022–25 market-side quotes, and independent source capture
+metadata remain missing. Reproduce the file checks and field inventory with
+`legacy_sbr_archive_provenance_audit.py`; its hash-pinned report is
+`legacy_sbr_archive_provenance_audit_20261205.json`. The same audit verifies
+the companion `NHL_MODEL_VALIDATION_AND_REPRODUCTION.zip` (SHA-256
+`d826c86bbf0bff66a0d89c03f13a6686c7c2b56d30ce73b3c1b3e02ba51d67e8`): its
+CRC passes, its 35 declared member hashes match, and the embedded pooled-model
+script hash matches the model manifest. That manifest fits on 2021–22, selects
+on 2023, fits final parameters through 2023, calibrates on 2024, and reserves
+2025 as holdout. The archive has no registry/router/segment member. It is an
+identifiable pooled 2025 research release, not the missing frozen segment v0.1
+router. Its model code was not executed during recovery.
+
+Four synthetic offline tests cover source-manifest mismatch, the separation
+between file integrity and quote eligibility, and the distinction between a
+pooled model manifest and a historical segment registry. No odds were
+ingested, no model was rescored, and no production authority changed.
