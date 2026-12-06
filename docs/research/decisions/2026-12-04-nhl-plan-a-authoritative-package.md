@@ -333,3 +333,11 @@ The read-only SQLite audit paths now use normalized Windows file URIs. The
 full NHL-focused offline suite passes 88/88 tests locally; `python -m gambling
 audit` remains integrity-OK with zero foreign-key errors, and the frozen Nov.
 11 replay remains unchanged.
+
+On Dec. 5, 2026, the deterministic registry recovery scan was rerun across
+both the current repository and the external Gambling workspace. The new
+artifact `docs/research/reproduction/nhl-2026-12-04/registry_recovery_both_roots_recheck_20261205.json`
+records zero exact frozen-v0.1 payload files and nine reference-only text
+mentions. The required physical-game/calendar-block keys and provenance-
+complete quote-linked rows remain missing; no later registry, derived workbook,
+or text-only mention was substituted, and production authority remains false.
