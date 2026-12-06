@@ -163,10 +163,11 @@ expand model research. Plan B statistical research remains separate.
 - [x] Re-run the NCAAFB adapter, bridge, workbook, and daily integration tests.
 - [x] Recover the surviving Dec. 1 Week 90 workbook and preserve its source,
       quote-timing, and research-only limitations.
-- [x] Execute the evidence-preserving integrated projection against the latest
-      supplied board, producing dynamic HTML plus complete Excel, CSV, and JSON
-      outputs. The output is explicitly research-only because the standalone
-      schedule and quote timestamp are not verified.
+- [x] Execute the integrated R13 research scorer against the latest supplied
+      Dec. 5 board and project the 50-row ledger into dynamic HTML plus complete
+      Excel, CSV, and JSON outputs. It is explicitly retrospective/research-only
+      because the standalone schedule, results chronology, and quote timing are
+      not verified; keep every missing field and reason intact.
 - [x] Add the complete scored ledger to the committed daily interactive output,
       with a positive-EV view control; retain the chat summary as a separate view.
       Display Segment beside Model/Tier/Status; missing structural segments
@@ -205,16 +206,17 @@ expand model research. Plan B statistical research remains separate.
       board/schedule; do not assign the historical cash cohort to current-board
       rows without a verified join. Postseason Champion scoring is deferred at
       the user's direction; late-season regular-season models remain research-only.
-- [ ] Synchronize the completed implementation and verification record to the
-      NCAAFB draft PR without merging or promoting models.
+- [x] Synchronize the implementation and public-safe verification record to
+      NCAAFB draft PR #29 without merging or promoting models.
 
-Current blockers for the late-season run are limited to missing standalone
-Dec. 1 board/schedule provenance, a verified join between the historical cash
-cohort and current board rows, matched SP+ inputs, and approved Adjusted Kelly
-calibration. Postseason Champion recovery is deferred rather than blocking this
-run. The reconciled NCAAFB account cohort is present but must not be mistaken
-for Dec. 1 board settlement evidence. These blockers must not suppress
-independently scorable rows or be replaced with invented values.
+Current blockers for an authenticated Dec. 5 run are the missing raw
+Bovada response, quote IDs and capture timestamp; retrospective Week 13 results
+retrieved after the board cutoff; unverified SP+ observation/quote chronology
+(so certified baseline EV stays empty); no verified current-board wager join;
+and no release-supported Adjusted Kelly for the current slate. The local shared
+historical score store ends on Nov. 22 and does not fill these gaps. Postseason
+Champion scoring is deferred at the user's direction. These limits do not block
+the research-only late-season scorer or justify invented values.
 
 
 
