@@ -50,6 +50,7 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
             "published_spplus_status", "published_spplus_board_second_probability",
             "published_spplus_board_second_margin", "published_spplus_winner",
             "published_spplus_source", "published_spplus_kickoff",
+            "published_spplus_ml_ev_research", "published_spplus_ml_ev_status",
             "paper_reference_bets", "paper_reference_cohort", "paper_reference_units",
             "paper_reference_first", "paper_reference_last", "paper_reference_source",
             "paper_reference_coverage") if k in source}

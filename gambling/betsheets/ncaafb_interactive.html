@@ -28,7 +28,7 @@ td.status { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
 </form>
 <p id="count" aria-live="polite"></p>
 <div class="scroll"><table aria-label="NCAAFB model records"><thead><tr>
-<th>Time CT</th><th>Bet</th><th>Model</th><th>Tier</th><th>EV</th><th>SP+ EV</th>
+<th>Time CT</th><th>Bet</th><th>Model</th><th>Tier</th><th>EV</th><th>SP+ EV</th><th>SP+ ML est. (unverified)</th>
 <th>Full Kelly</th><th>Adj. Kelly</th><th>Cash P&amp;L</th><th>$/Bet</th><th>Paper P&amp;L</th><th>Status</th>
 </tr></thead><tbody id="records"></tbody></table></div>
 <script id="betsheet" type="application/json">__BETSHEET__</script>
@@ -82,6 +82,7 @@ function tableRow(row) {
   cell(row.Tier);
   cell(row.EV, percent, meta.status, true);
   cell(meta.baseline_ev, percent, meta.baseline_status, true);
+  cell(meta.published_spplus_ml_ev_research, percent, meta.published_spplus_ml_ev_status, true);
   cell(row['Full Kelly'], percent, meta.full_kelly_basis || meta.full_kelly_null_reason, true);
   cell(row['Adj. Kelly'], percent, meta.adjusted_kelly_null_reason, true);
   cell(row['Hist. P&L'], dollars, meta.cash_coverage || meta.cash_attribution_status, true);

@@ -31,3 +31,21 @@ class PublishedTests(unittest.TestCase):
         out, = attach_published([dict(self.row, tip="unknown")], [self.source])
         self.assertEqual(out["published_spplus_status"], "INVALID_LEDGER_IDENTITY")
         self.assertEqual(out["ev"], "-.02")
+
+    def test_moneyline_research_estimate_keeps_certified_ev_empty(self):
+        home = dict(self.row, market="Moneyline", side="Home", odds="-110")
+        away = dict(home, side="Away", odds="+200")
+        result = attach_published([home, away], [self.source])
+        self.assertAlmostEqual(result[0]["published_spplus_ml_ev_research"], .62 * 100 / 110 - .38)
+        self.assertAlmostEqual(result[1]["published_spplus_ml_ev_research"], .38 * 2 - .62)
+        for row in result:
+            self.assertEqual(row["published_spplus_ml_ev_status"], "RETROSPECTIVE_UNVERIFIED")
+            self.assertEqual(row["baseline_ev"], "")
+            self.assertEqual(row["ev"], "-.02")
+
+    def test_moneyline_estimate_requires_valid_price_and_side(self):
+        rows = [dict(self.row, market="Moneyline", side="Home", odds="-99"),
+                dict(self.row, market="Moneyline", side="Over", odds="-110"),
+                dict(self.row, market="Spread", side="Home", odds="-110")]
+        result = attach_published(rows, [self.source])
+        self.assertTrue(all(r["published_spplus_ml_ev_research"] is None for r in result))
