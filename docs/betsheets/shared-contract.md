@@ -13,6 +13,8 @@ Each sport owns its implementation under `gambling/betsheets/<sport>/` and its s
 
 Account settlement facts stay on a separate cash worksheet. Placement-to-settlement accounting may use only a unique exact shared sportsbook wallet reference with matching risk; retain wallet deltas by fund type and the resulting wallet net separately from model rows. Without an explicit verified ticket-to-prediction link, model attribution and current-board cash P&L remain blank or blocked.
 
+The positive-only interactive payload must expose the selected signal's own EV and EV basis beside Champion/Challenger comparison values, original source action, current score status/reason, model authorization, and coverage reasons for unavailable historical cash/paper fields. Its CSV projection, JSON payload, and Excel inline-display sheet must agree on the displayed signal rows; the all-record ledger remains separately available.
+
 ## Preservation and display requirements
 
 Store **every** scored market-side row, including positive/zero/negative EV, `Pass`, `Lean`, blocked and unscorable rows. A `Pass` is an evaluated eligibility decision; missing inputs are `UNSCORED` or `BLOCKED`, never silently omitted. Render sportsbook lines and model values exactly at each original quote/score time. Ties/pushes refund when the applicable Bovada market rule says so; distinguish settle outcomes from probabilities.

@@ -21,7 +21,7 @@ Preserve market-specific champion/challenger/research distinctions, immutable re
 
 Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positive/zero/negative, Pass, Lean, blocked/unscorable), chronological order, original tier, model release, actual quoted price, EV, Kelly variants and reason when a figure is unavailable. Where an outside baseline or sport-specific diagnostic is used, document the real source, refresh time, and comparison calculation.
 
-The manual runner uses the frozen exporter's EV basis to count numerical coverage. The run report and interactive payload expose overall and per-role coverage. This display uses the same status for a given run even when the positive-signal view has zero rows.
+The manual runner uses the frozen exporter's EV basis to count numerical coverage. The run report and interactive payload expose overall and per-role coverage. The positive-only payload and export include the selected signal's EV/basis, original source action, current score status/reason, authorization, cash/paper coverage reasons, and unavailable-field statuses beside Champion/Challenger comparison values. A positive-EV view may have zero rows while retaining board status and coverage. The current Dec. 6–7 scorecard's filterable view is derived from the archived research replay and remains explicitly `NOT_CERTIFIED`.
 
 ## Settlement reference adapter and Dec. 6–7 scorecard (2026-12-05)
 

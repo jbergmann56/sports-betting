@@ -8,10 +8,10 @@ from pathlib import Path
 SCHEMA = 'NFL_CHAT_VIEW_V1'
 FILTERS = {'model':['All','CHAMPION','CHALLENGER'], 'market':['All','Spread','Moneyline','Total'], 'display':['EV','Kelly','Historical P&L','All columns']}
 COLUMNS = {
-    'identity':['tip_ct','bet','signal_model','tier'],
-    'EV':['champ_ev','chall_ev','nfelo_ev'],
-    'Kelly':['full_kelly','adjusted_kelly'],
-    'Historical P&L':['segment','cash_bets','cash_pnl','cash_pnl_per_bet','paper_bets','paper_pnl','paper_pnl_per_bet'],
+    'identity':['tip_ct','bet','signal_model','tier','authorization','signal_status','signal_status_reason','source_action'],
+    'EV':['signal_ev','ev_basis','champ_ev','champ_ev_basis','chall_ev','chall_ev_basis','nfelo_ev','nfelo_status'],
+    'Kelly':['full_kelly','adjusted_kelly','adjusted_kelly_status'],
+    'Historical P&L':['segment','cash_bets','cash_pnl','cash_pnl_per_bet','actual_coverage','paper_bets','paper_pnl','paper_pnl_per_bet','paper_coverage'],
 }
 
 def build(ledger, frozen, report):
@@ -29,7 +29,7 @@ def build(ledger, frozen, report):
                 raise ValueError('Blocked record contains EV')
             if v is None or v<=0:continue
             n=frozen.number
-            row=dict(tip_ct=r['tip_ct'],game_key=r['game_key'],event_id=r['event_id'],market=r['market'],side=r['side'],bet=r['bet'],odds=n(r['odds']),line=n(r['line']),signal_model=r['role'],model_release=r['model'],tier=r['tier'] or None,segment=r['segment'] or None,signal_ev=v,ev_basis=b,champ_ev=ce,champ_ev_basis=cb,chall_ev=he,chall_ev_basis=hb,nfelo_ev=n(r.get('nfelo_ev')),nfelo_status=r.get('nfelo_status'),full_kelly=n(r.get('full_kelly')),adjusted_kelly=n(r.get('adjusted_kelly')),adjusted_kelly_status=r.get('adjusted_kelly_status'),cash_bets=n(r.get('cash_bets')),cash_pnl=n(r.get('cash_pnl')),cash_pnl_per_bet=n(r.get('cash_pnl_per_bet')),actual_coverage=r.get('actual_coverage'),paper_bets=n(r.get('paper_bets')),paper_pnl=n(r.get('paper_pnl')),paper_pnl_per_bet=n(r.get('paper_pnl_per_bet')),paper_coverage=r.get('paper_coverage'),quote_change=r.get('quote_change_vs_prior_paste'),signal_change_status=r.get('signal_change_status'),authorization=r['authorization'])
+            row=dict(tip_ct=r['tip_ct'],game_key=r['game_key'],event_id=r['event_id'],market=r['market'],side=r['side'],bet=r['bet'],odds=n(r['odds']),line=n(r['line']),signal_model=r['role'],model_release=r['model'],tier=r['tier'] or None,segment=r['segment'] or None,signal_ev=v,ev_basis=b,champ_ev=ce,champ_ev_basis=cb,chall_ev=he,chall_ev_basis=hb,nfelo_ev=n(r.get('nfelo_ev')),nfelo_status=r.get('nfelo_status'),full_kelly=n(r.get('full_kelly')),adjusted_kelly=n(r.get('adjusted_kelly')),adjusted_kelly_status=r.get('adjusted_kelly_status'),cash_bets=n(r.get('cash_bets')),cash_pnl=n(r.get('cash_pnl')),cash_pnl_per_bet=n(r.get('cash_pnl_per_bet')),actual_coverage=r.get('actual_coverage'),paper_bets=n(r.get('paper_bets')),paper_pnl=n(r.get('paper_pnl')),paper_pnl_per_bet=n(r.get('paper_pnl_per_bet')),paper_coverage=r.get('paper_coverage'),quote_change=r.get('quote_change_vs_prior_paste'),signal_change_status=r.get('signal_change_status'),authorization=r['authorization'],signal_status=r.get('status'),signal_status_reason=r.get('status_reason') or r.get('feature_scope') or r.get('input_blockers') or r.get('proxy_status'),source_action=r.get('source_action'))
             if report.get('nfelo_provisional'):
                 row.update(nfelo_provisional_ev=n(r.get('nfelo_provisional_ev')),nfelo_provisional_binary_ml_ev=n(r.get('nfelo_provisional_binary_ml_ev')),nfelo_provisional_status=r.get('nfelo_provisional_status'),nfelo_provisional_source_commit=r.get('nfelo_provisional_source_commit'),nfelo_provisional_observed_utc=r.get('nfelo_provisional_observed_utc'))
             if row['signal_model'] not in FILTERS['model'][1:] or row['market'] not in FILTERS['market'][1:]:raise ValueError('Unsupported filter category')

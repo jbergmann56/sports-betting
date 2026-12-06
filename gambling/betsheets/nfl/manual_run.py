@@ -84,6 +84,16 @@ def write(path,rows,fields=None):
     with Path(path).open('x',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader();w.writerows(rows)
 
+def display_projection(positive,headers,chat_payload,report):
+    fields=['signal_ev','ev_basis','authorization','signal_status','signal_status_reason','source_action','actual_coverage','paper_coverage']
+    labels=['Signal EV','Signal EV basis','Authorization','Signal status','Signal status reason','Original source action','Cash P&L coverage','Paper P&L coverage']
+    if report.get('nfelo_provisional'):
+        fields+=['nfelo_provisional_ev','nfelo_provisional_binary_ml_ev','nfelo_provisional_status']
+        labels+=fields[-3:]
+    if len(positive)!=len(chat_payload['rows']):raise ValueError('Positive display and compact records differ')
+    rows=[list(values)+[row.get(k) for k in fields] for values,row in zip(positive,chat_payload['rows'])]
+    return list(headers)+labels,rows
+
 def write_utf8_bytes(path,text):
     """Write hashed replay text without platform newline translation."""
     Path(path).write_bytes(text.encode('utf-8'))
@@ -152,11 +162,7 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
 
     chat_payload=export_chat(out/'chat_view.json',ledger,m,report)
     positive_headers=list(m.HEADERS);all_headers=list(m.ALL_HEADERS)
-    if report.get('nfelo_provisional'):
-        extra=['nfelo_provisional_ev','nfelo_provisional_binary_ml_ev','nfelo_provisional_status']
-        # Keep the frozen compact order and append only after its identity checks pass.
-        positive=[list(values)+[row.get(k) for k in extra] for values,row in zip(positive,chat_payload['rows'])]
-        positive_headers+=extra
+    positive_headers,positive=display_projection(positive,positive_headers,chat_payload,report)
 
     wb=Workbook.create()
     def table(name,headers,data,pct=m.PCT):
@@ -170,7 +176,7 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     intro=[['Scope','Research replay / audit only; no production or wagering authorization.'],['Slate date',report['slate_date']],['Contracts',len(gs)],['Model rows',len(ledger)],['Scorer records',report['scorer_rows']],['Blocked model records',report['blocked_rows']],['Positive EV records',len(positive)],['EV basis','Conditional EV per decisive outcome; refunds excluded. No borrowed push proxies.'],['Sizing','Full Kelly is theoretical. Adjusted Kelly unavailable.'],['Paper vs cash','Historical rule returns in units; no inferred cash attribution.'],['Comparison','Descriptive price/line changes only, not time-certified new signals.'],['Archive SHA256',PIN],['Paste SHA256',report['paste_sha256']]]+[[f'Week {w}',json.dumps(v)] for w,v in report['weeks'].items()]
     intro.extend([['Board status',report['board_status']],['Numerical model EV coverage',f'{ev_count}/{len(ledger)}']])
     s=table('Read me',['Field','Value'],intro);s.get_range_by_indexes(0,1,len(intro)+1,1).format.column_width=90;s.get_range_by_indexes(1,1,len(intro),1).format.wrap_text=True;s.get_range_by_indexes(1,0,len(intro),2).format.row_height=44
-    table('Positive signals',positive_headers,positive);table('All contracts',all_headers,allrows)
+    table('Positive signals',positive_headers,positive,m.PCT|{'Signal EV'});table('All contracts',all_headers,allrows)
     if report.get('nfelo_provisional'):
         # Dedicated contract-level audit avoids assuming the frozen compact row layout.
         benchmark_fields=['game_key','event_id','tip_ct','market','side','bet','line','odds','nfelo_provisional_ev','nfelo_provisional_binary_ml_ev','nfelo_provisional_status','nfelo_provisional_source_commit','nfelo_provisional_observed_utc']
@@ -192,9 +198,9 @@ def present(root,out,ledger,quotes,report,refs,cash=None):
     if cash:
         rows=read(cash)
         if rows:table('Cash market reference',list(rows[0]),typed(rows,list(rows[0]),m.NUM))
-    print(wb.inspect({'kind':'table','range':'Positive signals!A1:H3','table_max_rows':3,'table_max_cols':8}).ndjson)
+    print(wb.inspect({'kind':'table','range':'Positive signals!A1:K3','table_max_rows':3,'table_max_cols':11}).ndjson)
     print(wb.inspect({'kind':'match','search_term':'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A','options':{'use_regex':True,'max_results':20}}).ndjson)
-    wb.render({'sheet_name':'Positive signals','range':'A1:H3','scale':1}).save(str(out/'preview.png'))
+    wb.render({'sheet_name':'Positive signals','range':'A1:K3','scale':1}).save(str(out/'preview.png'))
     SpreadsheetFile.export_xlsx(wb).save(str(out/'betsheet.xlsx'))
     with zipfile.ZipFile(out/'betsheet.xlsx') as z:
         if z.testzip() is not None:raise ValueError('Workbook integrity failure')
