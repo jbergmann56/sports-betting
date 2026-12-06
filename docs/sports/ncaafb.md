@@ -65,3 +65,6 @@ The daily HTML uses the shared compact table presentation: default positive-EV c
 
 The separate SP+ moneyline research EV field uses the normalized published side probability and that row's American price. It is displayed as retrospective and unverified, includes negative estimates, and does not populate certified baseline EV or alter any R13 value.
 
+When EV or Full Kelly is null without a supplied reason, the display adapter preserves the null and uses the row's existing `status_reason` or `status`; when neither exists it records `NOT_SUPPLIED_BY_RELEASE`. When Adjusted Kelly is null without a supplied reason, it records `NOT_SUPPLIED_BY_RELEASE`. Release-provided values and reasons pass through unchanged.
+
+
