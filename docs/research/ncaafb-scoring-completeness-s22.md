@@ -36,6 +36,6 @@ The separate archive-to-account timing audit still contains 36 links totaling -$
 
 ## Plan position and limits
 
-Formal progress remains 22/52 (42.3%): A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 6/9. This checkpoint improves reproducible packaging and records verification; it does not change model scoring authority or the formal task count.
+Formal progress is 24/52 (46.2%): A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 8/9. S22 maps two more original tasks to completed: F6 (cross-model comparisons carried into the all-record view and exports, including negative values and explicit missing states) and F8 (fully regenerated and reconciled 50-row scorecard package). No model scoring authority changed. F9 daily repeatability remains open.
 
 The latest manually supplied board is still Dec. 5. The replay used retrospectively captured features, and the pasted odds have no authenticated raw response, market-side quote IDs, or capture timestamp. Therefore the run remains research-only and `production: NO`. Point-in-time SP+ EV, Adjusted Kelly, and score-row historical cash attribution remain unavailable. Plan B statistical research remains separate. PR #29 remains draft/open/unmerged; no model promotion or merge was performed.
