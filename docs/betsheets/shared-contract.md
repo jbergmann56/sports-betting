@@ -76,3 +76,10 @@ A market may have one shared release instead of a champion/challenger pair. NCAA
 
 The daily run writes a standalone interactive HTML view alongside the JSON and optional Excel. It provides Model, Market and Tier filters, a sort selector and a reset. The interactive positive-EV view defaults to descending EV with missing values last for numeric sorts. The NCAAFB daily projection can display other models' EV for the same priced contract, including negative EV and separately labelled conditional EV (given a decisive result). The complete Excel export retains the original ledger fields, the numeric comparison columns, and any source-provided missing reasons.
 
+
+
+Complete NCAAFB exports use case-insensitively unique headers so common
+CSV readers can import them without rejecting the file. Compact display fields
+remain Tier, EV, Segment, and Market; parallel source fields use model_tier,
+model_ev, model_segment, and model_market. Values are preserved separately
+even when they happen to match.
