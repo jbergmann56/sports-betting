@@ -98,8 +98,8 @@ def write_utf8_bytes(path,text):
     """Write hashed replay text without platform newline translation."""
     Path(path).write_bytes(text.encode('utf-8'))
 def num(x):return None if x in ('',None) else float(x)
-def key(r):return str(r['event_id']),r['market'],r['bet'],num(r['line']),num(r['odds'])
-def week(q):return int(q['game_key'].split('_')[1])
+def key(r):return str(r.get('event_id') or r.get('game_key') or ''),r['market'],r['bet'],num(r['line']),num(r['odds'])
+def week(q):return q.get('week') if q.get('week') is not None else (int(q['game_key'].split('_')[1]) if q['game_key'].split('_')[0].isdigit() else None)
 def blank(q,role,reason):
     r=dict.fromkeys(BASE,'');r.update({k:q[k] for k in ('tip_ct','event_id','matchup','market','bet','line','odds')})
     r.update(model=ROLES[role],role=role,status='BLOCKED_NO_SCORING',authorization='NOT_CERTIFIED',sizing_authorization='NOT_CERTIFIED',quote_source='User paste',feature_scope=reason,actual_coverage='NO_MODEL_SCORE',paper_coverage='NO_MODEL_SCORE',proxy_status='NO_MODEL_SCORE',adjusted_kelly_status='BLOCKED_NO_CALIBRATED_MODEL_PROBABILITY',nfelo_status='UNSUPPORTED_TOTAL' if q['market']=='Total' else 'NO_MODEL_SCORE')
@@ -256,7 +256,7 @@ def _run(a):
                 report.update(preflight=audit,preflight_sha256=sha((out/'preflight.json').read_bytes()),inventory_sha256=sha(inv.read_bytes()))
             report.update(paste_sha256=norm['paste_sha256'],input_hashes={k:sha(p.read_bytes()) for k,p in {**sources,**optional}.items()},cutoff=a.cutoff,normalization=norm,input_basis={k:'EXPLICIT_FILE' if getattr(a,k,None) else 'PINNED_ARCHIVE_HISTORICAL_INPUT' for k in sources})
             scored=[];refs={};write_utf8_bytes(out/'paste.txt',text)
-            for w in sorted({week(q) for q in quotes}):
+            for w in sorted({week(q) for q in quotes if week(q) is not None}):
                 group=[q for q in quotes if week(q)==w]
                 missing=[r['game_id'] for r in history if int(r['season'])==a.season and r['game_type']=='REG' and int(r['week'])<w and (not r['away_score'] or not r['home_score'])]
                 for q in group:
@@ -349,3 +349,4 @@ def main():
     p.add_argument('--season',type=int,default=2026);p.add_argument('--slate-date',required=True);p.add_argument('--cutoff');p.add_argument('--research-replay',action='store_true');p.add_argument('--timeout',type=int,default=180)
     return run(p.parse_args())
 if __name__=='__main__':raise SystemExit(main())
+
