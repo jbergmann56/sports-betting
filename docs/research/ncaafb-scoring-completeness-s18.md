@@ -48,7 +48,9 @@ The separate historical cash cohort remains two settled losses, $39.00 risk,
   `e404eb6a8bdbd1f38832632c5fe3d4b77ba1e9f0e937b0816d42e17bd71ca9c0`.
 - Targeted NCAAFB renderer, display, workbook, and SP+ tests: 41 passed, zero
   skipped.
-- GitHub Actions NCAAFB operational regression: passed on the updated PR head.
+- GitHub Actions NCAAFB operational regression: passed on code commit
+  `f0cf089e323b0a28a88c6f376c88f88db7a7b0b2`. The later S18-only documentation
+  commit did not trigger a new workflow run.
 
 ## Plan position
 
