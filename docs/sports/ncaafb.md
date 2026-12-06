@@ -71,3 +71,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Multiweek support and timing readiness
 
 [The Week12/13 inventory](../research/ncaafb/MULTIWEEK_READINESS_20261206.md) checks exact contract overlap and physical-game denominators using pinned projection outputs. Shadow has111 supported game entries, but only2 selected contracts support all3 identified spread models; independent timing readiness stays zero. scripts/research/ncaafb_multiweek_readiness.py does not load outcomes or score a model. Original eligibility and authorization remain separate.
+
+## Week13 raw clock lineage
+
+[The source audit](../research/ncaafb/WEEK13_CLOCK_LINEAGE_20261206.md) reads only raw workbook identity/clock cells and retained schedule timing fields. scripts/research/ncaafb_week13_clock_lineage.py identifies UTC-compatible numeric serials beneath the CT header and29 TBD plus2 non-TBD feature-clock discrepancies. This adds source explanations, not prospective evidence or repaired authoritative kickoff/feature cutoffs. Frozen models and original outputs stay unchanged.

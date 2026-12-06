@@ -304,6 +304,12 @@ Spread-dependent segmentation is Partial overall. No operational model, source a
 
 - [x] [Inventory exact Week12/13 support and timing gates](docs/research/ncaafb/MULTIWEEK_READINESS_20261206.md):130 roster entries,1560 records,234 supported sides;111 Shadow game entries,2 selected three-model common contracts, zero independently timed games.
 - [x] Pass12 new/89 combined tests, deterministic output and8 input-corruption checks; retain all unsupported/conditional/null-ID states.
-- [ ] Inspect Week13 raw XLSX serialization/styles and retained source schedule clocks; explain50 six-hour workbook discrepancies and31 feature-clock conflicts without modifying frozen sources or treating kickoff as capture timing.
+- [x] Inspect Week13 raw XLSX serialization/styles and retained source schedule clocks; explain50 six-hour workbook discrepancies and31 feature-clock conflicts without modifying frozen sources or treating kickoff as capture timing.
 
 Multiweek statistical validation remains blocked by exact quote/feature/training chronology. No operational or model authority changes.
+
+## NCAAFB raw clock lineage (2026-12-06)
+
+[Raw OOXML and retained schedule evidence](docs/research/ncaafb/WEEK13_CLOCK_LINEAGE_20261206.md) shows50 quoted serials match board UTC numeric values under a CT header;65 feature clocks match the old schedule exactly. The31 quoted feature conflicts split29 TBD and2 non-TBD, not31 placeholders. Ten new/99 combined tests, deterministic audit and4 changed-input checks passed. No old projection or source is edited; independent timing readiness stays zero.
+
+- [ ] Verify official pregame timing sources for Air Force–New Mexico (24-hour date conflict) and Massachusetts–Bowling Green (3½-hour clock conflict), without importing outcomes or treating kickoff as capture time.
