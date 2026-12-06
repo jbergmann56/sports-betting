@@ -318,4 +318,10 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Both non-TBD conflicts](docs/research/ncaafb/WEEK13_OFFICIAL_SCHEDULE_20261206.md) now have official pregame sources supporting the saved board, with explicit versus geographically inferred timezone bases separated. Original clocks/projections remain unchanged; no quote/feature capture or prospective gate is cleared.
 
-- [ ] Compare65 Nov25 feature values and stored normalization to original Nov24 recovery-package outputs, retaining exact ID/hash lineage and execution-cutoff limits; do not fit or replay a scorer.
+- [x] Compare65 Nov25 feature values and stored normalization to original Nov24 recovery-package outputs, retaining exact ID/hash lineage and execution-cutoff limits; do not fit or replay a scorer.
+
+## NCAAFB feature-value lineage (2026-12-06)
+
+[The65-game audit](docs/research/ncaafb/WEEK13_FEATURE_LINEAGE_20261206.md) finds raw slope agreement within2.90e-14 and PFPA consistency within printed rounding. The normalization population differs:307+65 matches Nov25's2.426039318496 divisor;307+69 matches the older writer/rounded2.416120205 reference. No reference is selected as a replacement. Twelve new/111 combined tests, deterministic output and4 corruption checks passed; no timing gate cleared.
+
+- [ ] Read frozen Champion/Continuous release/scorer normalization declarations and compare required reference populations/cutoffs with the two observed paths; no model, gate, probability or sizing recalculation.

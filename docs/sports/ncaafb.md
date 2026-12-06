@@ -79,3 +79,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Week13 official scheduled-time supplement
 
 [The two-game source review](../research/ncaafb/WEEK13_OFFICIAL_SCHEDULE_20261206.md) corroborates the board's November27 Air Force–New Mexico and November28 UMass–Bowling Green schedules against school pregame publications. It preserves timezone/publication caveats, old source clocks and unknown quote/feature observation times. No model probabilities or operational authority change.
+
+## Week13 feature-value/normalization lineage
+
+[The Nov24-to-Nov25 comparison](../research/ncaafb/WEEK13_FEATURE_LINEAGE_20261206.md) uses retained original feature outputs and reads the old writer as text. scripts/research/ncaafb_week13_feature_lineage.py does not fit ratings, execute source scripts or score a model. Raw slopes agree across65 IDs; the307+69 versus307+65 normalization population explains a small Z difference. Exact execution/cutoff timing and release normalization authority remain unverified; original outputs/eligibility stay unchanged.
