@@ -11,6 +11,8 @@ Each sport owns its implementation under `gambling/betsheets/<sport>/` and its s
 - `status`, `status_reason`, `new_vs_previous`; recommended stake only when actually authorized
 - current-model retrospective tier as a separate optional field; actual wager/ticket/settlement fields only from reconciled receipts
 
+Account settlement facts stay on a separate cash worksheet. Placement-to-settlement accounting may use only a unique exact shared sportsbook wallet reference with matching risk; retain wallet deltas by fund type and the resulting wallet net separately from model rows. Without an explicit verified ticket-to-prediction link, model attribution and current-board cash P&L remain blank or blocked.
+
 ## Preservation and display requirements
 
 Store **every** scored market-side row, including positive/zero/negative EV, `Pass`, `Lean`, blocked and unscorable rows. A `Pass` is an evaluated eligibility decision; missing inputs are `UNSCORED` or `BLOCKED`, never silently omitted. Render sportsbook lines and model values exactly at each original quote/score time. Ties/pushes refund when the applicable Bovada market rule says so; distinguish settle outcomes from probabilities.

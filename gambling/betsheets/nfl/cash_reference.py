@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import csv
 import argparse
+from collections import defaultdict
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -41,8 +43,18 @@ def source_manifest(path: Path, payload: Mapping[str, object] | None = None) -> 
 
 
 def settled_rows(payload: Mapping[str, object]) -> list[dict[str, object]]:
+    transactions = list(payload.get("transactions", []))
+    placements_by_reference: dict[str, dict[str, Mapping[str, object]]] = defaultdict(dict)
+    for transaction in transactions:
+        sports = transaction.get("aggregate", {}).get("sports", {})
+        if sports.get("txType") != "Placed":
+            continue
+        wallet = transaction.get("aggregate", {}).get("wallet", {})
+        for reference in wallet.get("references", []) or []:
+            placements_by_reference[str(reference)][str(transaction.get("id"))] = transaction
+
     rows: list[dict[str, object]] = []
-    for transaction in payload.get("transactions", []):
+    for transaction in transactions:
         aggregate = transaction.get("aggregate", {})
         sports = aggregate.get("sports") or {}
         if sports.get("txType") != "Settled":
@@ -50,6 +62,39 @@ def settled_rows(payload: Mapping[str, object]) -> list[dict[str, object]]:
         selection = (sports.get("selections") or [{}])[0]
         event = selection.get("event") or {}
         wallet_delta = aggregate.get("wallet", {}).get("delta", {})
+        wallet = aggregate.get("wallet", {})
+        references = sorted({str(value) for value in wallet.get("references", []) or []})
+        matches = {
+            transaction_id: placement
+            for reference in references
+            for transaction_id, placement in placements_by_reference.get(reference, {}).items()
+        }
+        placement = next(iter(matches.values())) if len(matches) == 1 else None
+        placement_sports = (placement or {}).get("aggregate", {}).get("sports", {})
+        placement_wallet_delta = (placement or {}).get("aggregate", {}).get("wallet", {}).get("delta", {})
+        placement_by_type = placement_wallet_delta.get("byType", {})
+        settlement_by_type = wallet_delta.get("byType", {})
+        net_by_type: dict[str, Decimal] = defaultdict(Decimal)
+        for source_types in (placement_by_type, settlement_by_type):
+            for fund_type, values in source_types.items():
+                net_by_type[fund_type] += Decimal(str(values.get("total") or 0))
+        risk_matches = (
+            placement is not None
+            and Decimal(str(placement_sports.get("risk") or 0)) == Decimal(str(sports.get("risk") or 0))
+        )
+        if len(matches) > 1:
+            placement_status = "AMBIGUOUS_WALLET_REFERENCE"
+        elif placement is None:
+            placement_status = "NO_PLACEMENT_WALLET_REFERENCE_MATCH"
+        elif not risk_matches:
+            placement_status = "PLACEMENT_RISK_MISMATCH"
+        else:
+            placement_status = "MATCHED_BY_WALLET_REFERENCE"
+        settled_wallet_net = (
+            sum(net_by_type.values(), Decimal("0")).quantize(Decimal("0.01"))
+            if placement_status == "MATCHED_BY_WALLET_REFERENCE"
+            else None
+        )
         rows.append({
             "ticket_id": transaction.get("id"),
             "product_group_id": transaction.get("productGroupId"),
@@ -59,6 +104,21 @@ def settled_rows(payload: Mapping[str, object]) -> list[dict[str, object]]:
             "win_field_usd": sports.get("win"),
             "wallet_delta_total_usd": wallet_delta.get("total"),
             "wallet_delta_by_type_json": json.dumps(wallet_delta.get("byType", {}), sort_keys=True),
+            "wallet_reference_ids_json": json.dumps(references),
+            "placement_transaction_ids_json": json.dumps(sorted(matches)),
+            "placement_match_status": placement_status,
+            "placement_risk_usd": placement_sports.get("risk") if placement else None,
+            "placement_wallet_delta_by_type_json": json.dumps(placement_by_type, sort_keys=True),
+            "settled_wallet_net_by_type_json": json.dumps(
+                {key: str(value.quantize(Decimal("0.01"))) for key, value in sorted(net_by_type.items())}
+                if placement_status == "MATCHED_BY_WALLET_REFERENCE" else {},
+                sort_keys=True,
+            ),
+            "settled_wallet_net_usd": float(settled_wallet_net) if settled_wallet_net is not None else None,
+            "settled_wallet_net_status": (
+                "SOURCE_WALLET_DELTA_BY_EXACT_REFERENCE"
+                if settled_wallet_net is not None else "UNAVAILABLE_PLACEMENT_MATCH"
+            ),
             "market": (selection.get("market") or {}).get("description"),
             "selection": selection.get("description"),
             "event_id": event.get("id"),

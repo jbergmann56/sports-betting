@@ -23,6 +23,12 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 
 The manual runner uses the frozen exporter's EV basis to count numerical coverage. The run report and interactive payload expose overall and per-role coverage. This display uses the same status for a given run even when the positive-signal view has zero rows.
 
+## Settlement reference adapter and Dec. 6–7 scorecard (2026-12-05)
+
+`gambling/betsheets/nfl/cash_reference.py` retains reconciled NFL settlement facts separately from model rows. A placed ticket may be paired to a settlement only through a unique exact shared `wallet.references` value and matching source risk; ambiguous, absent, or risk-mismatched pairs keep realized wallet net blank. For a verified pair, the adapter records placement and settlement wallet deltas by fund type and their net change. This is account-wallet accounting, not model cash P&L or prediction attribution. Model attribution remains `NOT_INFERRED` unless a separately verified ticket-to-prediction link exists.
+
+The Dec. 6–7, 2026 private scorecard uses the reconciled Nov. 24–Dec. 1 export (SHA-256 `f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab`). It contains 19 NFL settlements and 19 exact placement-reference matches, with wallet net $76.86 across fund types ($49.02 BonusFunds; $27.84 LockedFunds). These historical account records remain on a separate cash worksheet; none are joined to the current board. Current-board cash attribution is blocked, as are authenticated quote-time receipts and calibrated Adjusted Kelly. The workbook is local-only and remains research-only; this does not change frozen model authority or wagering authorization.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.

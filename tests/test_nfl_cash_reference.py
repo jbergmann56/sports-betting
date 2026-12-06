@@ -28,6 +28,38 @@ class CashReferenceTests(unittest.TestCase):
         self.assertEqual(rows[0]["model_attribution_status"], "NOT_INFERRED")
         self.assertEqual(rows[0]["cash_pnl_status"], "SOURCE_SETTLEMENT_FACTS_ONLY")
 
+    def test_reconciles_wallet_net_only_by_exact_source_reference(self):
+        event = {"id": 123, "date": "2026-11-30T01:20:00Z", "path": "Football - NFL", "description": "A @ B"}
+        selection = {"description": "Team", "market": {"description": "Head To Head"}, "event": event}
+        payload = {"transactions": [
+            {"id": "PLACED", "aggregate": {
+                "sports": {"txType": "Placed", "risk": 20.0, "selections": [selection]},
+                "wallet": {"references": ["ACCOUNT-REF"], "delta": {"total": -20.0,
+                    "byType": {"LockedFunds": {"total": -20.0}}}},
+            }},
+            {"id": "SETTLED", "timestamp": "2026-11-30T04:22:52Z", "aggregate": {
+                "sports": {"txType": "Settled", "outcome": "Win", "risk": 20.0,
+                    "win": 39.0, "price": "195", "selections": [selection]},
+                "wallet": {"references": ["ACCOUNT-REF"], "delta": {"total": 59.0,
+                    "byType": {"LockedFunds": {"total": 59.0}}}},
+            }},
+        ]}
+        row = settled_rows(payload)[0]
+        self.assertEqual(row["placement_match_status"], "MATCHED_BY_WALLET_REFERENCE")
+        self.assertEqual(row["placement_transaction_ids_json"], '["PLACED"]')
+        self.assertEqual(row["settled_wallet_net_usd"], 39.0)
+        self.assertEqual(row["settled_wallet_net_by_type_json"], '{"LockedFunds": "39.00"}')
+        self.assertEqual(row["model_attribution_status"], "NOT_INFERRED")
+
+    def test_unlinked_placement_keeps_wallet_net_blank(self):
+        row = settled_rows({"transactions": [{"id": "SETTLED", "aggregate": {
+            "sports": {"txType": "Settled", "outcome": "Win", "risk": 2.0,
+                "selections": [{"event": {"path": "Football - NFL"}}]},
+            "wallet": {"references": ["NO-MATCH"], "delta": {"total": 5.0}},
+        }}]})[0]
+        self.assertIsNone(row["settled_wallet_net_usd"])
+        self.assertEqual(row["settled_wallet_net_status"], "UNAVAILABLE_PLACEMENT_MATCH")
+
     def test_manifest_and_csv_are_deterministic(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
