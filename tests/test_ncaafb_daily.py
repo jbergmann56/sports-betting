@@ -64,9 +64,13 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(len(chat["rows"]), 1)
         self.assertEqual(receipt["ledger_sha256"], hashlib.sha256(before).hexdigest())
         self.assertEqual(p.read_bytes(), before)
+        aliases = {"tier": "model_tier", "ev": "model_ev",
+                   "segment": "model_segment", "market": "model_market"}
+        self.assertEqual(len(export["columns"]),
+                         len({column.casefold() for column in export["columns"]}))
         for source, rendered in zip(self.rows, export["rows"]):
             for k, v in source.items():
-                self.assertEqual(rendered[k], v)
+                self.assertEqual(rendered[aliases.get(k, k)], v)
         self.assertIsNone(export["rows"][2]["EV"])
         self.assertIsNone(chat["rows"][0]["Hist. P&L"])
 
