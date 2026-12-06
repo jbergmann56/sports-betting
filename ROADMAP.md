@@ -258,3 +258,13 @@ ledger. The Dec. 5 R13 run remains retrospective and research-only.
 - [ ] Certify repeatable daily scoring from authenticated point-in-time board, schedule, benchmark and model inputs (F9); no missing values are estimated or promoted.
 
 Formal 52-task progress is 24/52: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 8/9. See `docs/research/ncaafb-scoring-completeness-s22.md` for coverage, hashes, and remaining evidence limits.
+
+
+## NCAAFB scorecard delivery — S23 control wager separation (2026-12-06)
+
+- [x] Separate the reconciled $1 Tulsa control ticket from the $38 primary historical wager in append-only cash CSV/JSON outputs and the updated Dec. 5 Excel workbook. Keep both outside current score rows and original-model attribution.
+- [x] Read back the cash labels and amounts, confirm the 50 score rows are unchanged, and scan the workbook for formula errors (zero matched).
+- [x] Run full test discovery: 219 passed, 1 skipped, 0 failures, 0 errors. Strict zero-skip gate remains open for the unavailable external NCAABB historical input.
+- [ ] Certify repeatable daily scoring from authenticated point-in-time board, schedule, benchmark and model inputs (F9). Two repeated saved-bundle runs match, but their board and features are not authenticated point-in-time evidence.
+
+Formal progress is 25/52: A 3/11, B 3/7, C 6/10, D 4/9, E 1/6, F 8/9. Newly complete: D5, isolate the $1 control. See `docs/research/ncaafb-scoring-completeness-s23.md` for verification, hashes, and limits. The Dec. 5 run remains retrospective/research-only, production is NO, and PR #29 remains draft/open/unmerged.
