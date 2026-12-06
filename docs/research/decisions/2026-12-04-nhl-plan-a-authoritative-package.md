@@ -341,3 +341,13 @@ records zero exact frozen-v0.1 payload files and nine reference-only text
 mentions. The required physical-game/calendar-block keys and provenance-
 complete quote-linked rows remain missing; no later registry, derived workbook,
 or text-only mention was substituted, and production authority remains false.
+
+The remote-branch recheck is pinned at
+`docs/research/reproduction/nhl-2026-12-04/github_nhl_branch_evidence_recheck_20261205.json`.
+Nine known NHL-related branch heads were scanned with complete recursive GitHub
+trees. The only quote-like match repeated across branches is the known
+`NHL_DAY0_20261112` fixture; Grand Salami matches are code/documentation and the
+research branch contains plans/source indexes only. No exact frozen-v0.1 registry
+or provenance-complete historical ML/PL/OU quote cohort was found. This is a
+read-only negative finding; no evidence was ingested and production authority
+remains unchanged.
