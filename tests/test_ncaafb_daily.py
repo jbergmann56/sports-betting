@@ -99,6 +99,22 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(provided["rows"][0]["Adj. Kelly"], .02)
         self.assertEqual(provided["rows"][0]["adjusted_kelly_null_reason"], "")
 
+    def test_interactive_complete_view_shows_structural_segment(self):
+        self.rows = [dict(self.rows[0], segment="", status="Original spread eligibility not met",
+                          segment_null_reason="Original spread eligibility not met")]
+        ledger = self.root / "segment-reason.csv"
+        self.write(ledger)
+        _, complete, _ = daily.render_ledger(ledger)
+        self.assertIn("Segment", complete["columns"])
+        self.assertIsNone(complete["rows"][0]["Segment"])
+        interactive = daily.project(complete["rows"], "NCAAFB", positive_only=False)
+        self.assertEqual(interactive["rows"][0]["_metadata"]["segment_null_reason"],
+                         "Original spread eligibility not met")
+        template = (Path(daily.__file__).with_name("ncaafb_interactive.html")
+                    .read_text(encoding="utf-8"))
+        self.assertIn("<th>Segment</th>", template)
+        self.assertIn("cell(row.Segment", template)
+
     def test_comparisons_keep_negative_and_conditional_ev_at_exact_price(self):
         shared = dict(self.rows[0], matchup="Opponent @ Test Team", side="Home",
                       odds="-110", quote_source="manual snapshot A", conditional_ev="")

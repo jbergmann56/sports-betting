@@ -169,6 +169,8 @@ expand model research. Plan B statistical research remains separate.
       schedule and quote timestamp are not verified.
 - [x] Add the complete scored ledger to the committed daily interactive output,
       with a positive-EV view control; retain the chat summary as a separate view.
+      Display Segment beside Model/Tier/Status; missing structural segments
+      remain blank with their row reason available.
 - [x] Label integer-line conditional Full Kelly as a single-bet diagnostic while
       preserving the frozen ledger and distinct adjusted-sizing authority.
 - [x] Render the NCAAFB daily interactive chat and complete ledger as compact

@@ -20,7 +20,18 @@ class DisplayTests(unittest.TestCase):
     def test_columns(self):
         row = translate(fixture())
         self.assertEqual(project([row], "NBA")["columns"], COLUMNS)
-        self.assertEqual(project([row], "NCAAFB")["columns"], COLUMNS + ["Paper P&L"])
+        self.assertEqual(project([row], "NCAAFB")["columns"], COLUMNS + ["Segment", "Paper P&L"])
+
+    def test_segment_is_visible_and_missing_reason_is_preserved(self):
+        missing = translate(fixture(segment="", status="Original spread eligibility not met"))
+        view = project([missing], "NCAAFB", positive_only=False)
+        self.assertIsNone(view["rows"][0]["Segment"])
+        self.assertEqual(view["rows"][0]["_metadata"]["segment_null_reason"],
+                         "Original spread eligibility not met")
+
+        present = translate(fixture(segment="Moderate"))
+        projected = project([present], "NCAAFB", positive_only=False)["rows"][0]
+        self.assertEqual(projected["Segment"], "Moderate")
 
     def test_paper_values(self):
         self.assertAlmostEqual(translate(fixture())["Paper P&L"], 3.3577807056067925)
@@ -61,7 +72,7 @@ class DisplayTests(unittest.TestCase):
     def test_complete_export(self):
         source = fixture(ev="-.1")
         cols, rows = excel_rows([translate(source)],"NCAAFB")
-        self.assertEqual(cols[:10], COLUMNS + ["Paper P&L"])
+        self.assertEqual(cols[:11], COLUMNS + ["Segment", "Paper P&L"])
         self.assertEqual(len(rows),1)
         for k,v in source.items():
             self.assertEqual(rows[0][k],v)
@@ -110,7 +121,7 @@ class DisplayTests(unittest.TestCase):
         rows = [translate(fixture()), translate(fixture(ev="-.1"))]
         chat = project(rows, "NCAAFB")
         columns, export = excel_rows(rows, "NCAAFB")
-        self.assertEqual(columns[:10], chat["columns"])
+        self.assertEqual(columns[:11], chat["columns"])
         self.assertEqual(len(export), 2)
         self.assertEqual(len(chat["rows"]), 1)
         for field in chat["columns"]:

@@ -91,4 +91,15 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
   The workbook readback has three sheets, all 50 model records, one row in the
   positive internal-EV view, and a separately labeled SP+ research EV/status.
 
+## Segment visibility in the complete ledger — 2026-12-06
 
+- Added a visible structural Segment column to the interactive complete ledger
+  and NCAAFB presentation schema. A missing segment remains blank and exposes
+  the row's existing status/reason on hover; no tier-to-segment substitution is
+  performed. Model, Segment, Tier, and Status now appear together in the table.
+- This improves delivery clarity but does not populate structural segments or
+  change the historical cash join. Numerical scorecard coverage and the formal
+  S20 plan count therefore remain unchanged at 22/52 (42.3%).
+- Focused NCAAFB display, daily, workbook, and SP+ regression suite: 44 passed,
+  zero skipped. The frozen NCAAFB golden replay reproduced all eight expected
+  artifacts with `IDENTICAL` status under the pinned model environment.

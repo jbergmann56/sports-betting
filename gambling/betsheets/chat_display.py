@@ -45,7 +45,7 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
         r["_metadata"] = {k: source[k] for k in (
             "model_version", "segment", "production", "status", "cash_coverage",
             "feature_source", "quote_source",
-            "ev_null_reason", "full_kelly_basis", "full_kelly_null_reason", "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
+            "ev_null_reason", "segment_null_reason", "full_kelly_basis", "full_kelly_null_reason", "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
             "baseline_forecast_id", "baseline_source_url", "baseline_observed_utc",
             "published_spplus_status", "published_spplus_board_second_probability",
             "published_spplus_board_second_margin", "published_spplus_winner",
@@ -55,6 +55,7 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
             "paper_reference_first", "paper_reference_last", "paper_reference_source",
             "paper_reference_coverage") if k in source}
         if sport.upper() == "NCAAFB":
+            r["Segment"] = source.get("segment") or None
             r["_metadata"]["conditional_ev"] = numeric(source.get("conditional_ev"))
             r["_metadata"]["comparison_ev"] = {
                 k: v for k, v in source.items() if k.endswith(" EV") and k != "Baseline EV" and v is not None

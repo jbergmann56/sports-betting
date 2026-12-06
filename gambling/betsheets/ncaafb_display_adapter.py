@@ -54,6 +54,8 @@ def translate(row):
     ev_null_reason = row.get('ev_null_reason')
     full_kelly_null_reason = row.get('full_kelly_null_reason')
     adjusted_kelly_null_reason = row.get('adjusted_kelly_null_reason')
+    segment = row.get('segment') or None
+    segment_null_reason = row.get('segment_null_reason')
     row_reason = row.get('status_reason') or row.get('status') or 'NOT_SUPPLIED_BY_RELEASE'
     if ev is None and not ev_null_reason:
         ev_null_reason = row_reason
@@ -61,6 +63,8 @@ def translate(row):
         full_kelly_null_reason = row_reason
     if adjusted_kelly is None and not adjusted_kelly_null_reason:
         adjusted_kelly_null_reason = 'NOT_SUPPLIED_BY_RELEASE'
+    if segment is None and not segment_null_reason:
+        segment_null_reason = row_reason
     full_kelly_basis = ('CONDITIONAL_SINGLE_BET_DIAGNOSTIC' if conditional
                         else 'SINGLE_BET_UNCONDITIONAL' if numeric(row.get('full_kelly')) is not None
                         else None)
@@ -73,6 +77,7 @@ def translate(row):
         'ev_null_reason': ev_null_reason,
         'full_kelly_null_reason': full_kelly_null_reason,
         'adjusted_kelly_null_reason': adjusted_kelly_null_reason,
+        'segment_null_reason': segment_null_reason,
         'full_kelly_basis': full_kelly_basis,
         'Hist. P&L': numeric(row.get('cash_pnl')) if cash_verified else None,
         '$/Bet': numeric(row.get('cash_pnl_per_bet')) if cash_verified else None,
