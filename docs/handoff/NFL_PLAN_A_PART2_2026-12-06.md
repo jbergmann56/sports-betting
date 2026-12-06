@@ -42,11 +42,11 @@ The existing reconciled Bovada export remains a separate cash source: 19 NFL set
 | 2.4 | Validate game chronology and schedule | Partial | Weeks 10–13 game identities/results reconciled; early-season kickoff and full point-in-time result availability are not verified. |
 | 2.5 | Generate current pregame model features | Partial | 32-team Week 13 feature file generated and leakage check passed; research-only because source chronology is incomplete. |
 | 2.6 | Recover historical model and segment performance | Partial | 77 exact Challenger segment records and six policy summaries validated; Champion exact-rule coverage unavailable. |
-| 2.7 | Recover historical actual cash P&L | Partial | Separate reconciled cash facts recovered; model attribution is unlinked and must remain blank. |
+| 2.7 | Recover historical actual cash P&L | Complete | 19 settled NFL tickets have exact placement-reference matches and reconciled wallet net of $76.86; model attribution remains unlinked and blank. |
 | 2.8 | Populate historical bet counts and P&L per bet | Partial | Challenger paper counts/P&L per bet populated; not cash; Champion exact-rule and current-board attribution unavailable. |
 | 2.9 | Validate data completeness and provenance | Partial | Input hashes and row coverage checked; raw result responses and historical observation timestamps are absent. |
 
-Part 2: **2/9 complete (22.2%)**, 7 partial, 0 pending, 0 newly blocked. Tasks marked partial are not counted as complete.
+Part 2: **3/9 complete (33.3%)**, 6 partial, 0 pending, 0 newly blocked. Tasks marked partial are not counted as complete.
 
 ## Verification executed
 
@@ -66,4 +66,4 @@ All generated data and account-level materials are under `outputs/nfl-plan-a-par
 
 ## Full combined plan progress
 
-Verified complete tasks: **19/48 (39.6%)**. Phase totals: initialization 8/10; historical/current data 2/9; scoring/population 0/12; display/delivery 9/9; operational acceptance 0/8. Current data blockers do not change model authority.
+Verified complete tasks: **20/48 (41.7%)**. Phase totals: initialization 8/10; historical/current data 3/9; scoring/population 0/12; display/delivery 9/9; operational acceptance 0/8. Current data blockers do not change model authority.
