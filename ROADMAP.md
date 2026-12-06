@@ -282,6 +282,10 @@ ML scores slightly worse; two totals wins score better but do not validate an ed
 - [x] Apply four previously defined size bins and integer/half-point partitions, with61 canonical away observations and all four pushes; [report and per-game CSV](docs/research/ncaafb/SPREAD_SEGMENT_DIAGNOSTICS_20261205.md).
 - [x] Preserve full-cohort point-score parity and prior overall intervals; report pointwise slice uncertainty and small cross-cell coverage without selecting a new tier.
 - [x] Pass12 new tests (52 combined), deterministic replay, weighted partition reconciliation and two changed-reference checksum rejection cases.
-- [ ] Investigate the four integer-line pushes versus approximately1.15 predicted: exploratory Poisson-binomial push-count diagnostic, no fitting or model adjustment, with dependence/multiplicity limits.
+- [x] Investigate the four integer-line pushes versus approximately1.15 predicted: exploratory Poisson-binomial push-count diagnostic, no fitting or model adjustment, with dependence/multiplicity limits.
 
 Spread-dependent segmentation is Partial overall. No operational model, source archive, tier, eligibility, sizing, actual cash P&L or modeldata import changed.
+
+## NCAAFB push-count research checkpoint (2026-12-05)
+
+[Exact post-hoc push-count calculation](docs/research/ncaafb/PUSH_COUNT_DIAGNOSTIC_20261205.md) completed: independent tail2.6624%, predictive range0–4, dependence/multiplicity sensitivity retained. Eight new/60 combined tests and deterministic replay passed. No model adjustment. Next: independently resolve four missing Week13 roster event IDs; exact quote/feature chronology remains a separate blocker. B2/B5/B8 Partial; B6/B7 Pending.

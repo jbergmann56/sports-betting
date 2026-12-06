@@ -55,3 +55,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Spread-size research diagnostics
 
 [The fixed61 size/line-type diagnostic](../research/ncaafb/SPREAD_SEGMENT_DIAGNOSTICS_20261205.md) retains one canonical away outcome per game and all pushes. scripts/research/ncaafb_week12_spread_segments.py copies saved Shadow estimates and executes only checksum-pinned original market distribution definitions; it does not fit parameters or run a source scorer. Bin gains are descriptive, pointwise and overlapping. Original selected-strategy tiers are metadata, not canonical-away authorization. No frozen model or operational policy changes.
+
+## Integer-line push-count research
+
+[The post-hoc fixed35 diagnostic](../research/ncaafb/PUSH_COUNT_DIAGNOSTIC_20261205.md) calculates an exact Poisson-binomial count distribution from pinned prior evidence. Independent P(at least4 pushes)=2.6624%, with central95% count range0–4; dependence and adaptive-selection limits prevent a recalibration conclusion. The research CLI does not call a scorer, fit a model or authorize a wager.
