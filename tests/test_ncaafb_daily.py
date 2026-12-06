@@ -145,7 +145,7 @@ class DailyTests(unittest.TestCase):
         comparison = chat["rows"][0]["_metadata"]["comparison_ev"]
         self.assertEqual(comparison["Champion EV"], -.04)
         self.assertEqual(comparison["Challenger Conditional EV"], -.02)
-        self.assertNotIn("Challenger EV", comparison)
+        self.assertIsNone(comparison["Challenger EV"])
         self.assertIsNone(export["rows"][0]["Challenger EV"])
         self.assertEqual(export["rows"][1]["conditional_ev"], "-.02")
         self.assertEqual(export["rows"][-1]["Challenger EV"], -.09)
