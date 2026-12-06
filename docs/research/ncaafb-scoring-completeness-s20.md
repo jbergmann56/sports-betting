@@ -28,8 +28,7 @@ environment.
 
 This verification reruns the archived fixture; it does not score the Dec. 5
 manual board. No model values, tiers, authorization, or historical results
-were changed. Formal remediation progress remains 18/52 (34.6%) pending
-task-by-task mapping against the existing ledger.
+were changed. Formal progress is now reconciled to the original 52-task A–F list: 22/52 (42.3%). The additional completed tasks are C6 (supported retrospective SP+ moneyline EV comparisons), D9 (reconcile the current NCAAFB cash cohort to the accounts export), F5 (NHL-style interactive table), and F7 (Excel/CSV/JSON parity). Counts: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 6/9. These are previously implemented and verified tasks; no model or score values changed in this roll-up.
 
 The current Dec. 5 projection retains its previously documented boundaries:
 10/50 existing internal EV and Full Kelly values; 10/50 retrospective SP+ ML
