@@ -289,3 +289,9 @@ Spread-dependent segmentation is Partial overall. No operational model, source a
 ## NCAAFB push-count research checkpoint (2026-12-05)
 
 [Exact post-hoc push-count calculation](docs/research/ncaafb/PUSH_COUNT_DIAGNOSTIC_20261205.md) completed: independent tail2.6624%, predictive range0–4, dependence/multiplicity sensitivity retained. Eight new/60 combined tests and deterministic replay passed. No model adjustment. Next: independently resolve four missing Week13 roster event IDs; exact quote/feature chronology remains a separate blocker. B2/B5/B8 Partial; B6/B7 Pending.
+
+## NCAAFB Week13 identity supplement (2026-12-06)
+
+- [x] Corroborate4 missing-ID physical matchups/date/orientation against official school sources; preserve40 unsupported rows and primary-provider crosswalk limits in [the identity audit](docs/research/ncaafb/WEEK13_IDENTITY_AUDIT_20261206.md).
+- [ ] Confirm4 candidate numeric ESPN crosswalks when readable provider-owned evidence is available; current challenge/API-reader failures do not authorize secondary-ID promotion.
+- [ ] Project Week13's69 roster games into the research probability contract, copying100 saved Shadow vectors on50 games and retaining19 missing-quote games separately, null timing and zero authorization. No new scoring or model changes.
