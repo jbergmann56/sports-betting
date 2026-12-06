@@ -70,6 +70,35 @@ class DailyTests(unittest.TestCase):
         self.assertIsNone(export["rows"][2]["EV"])
         self.assertIsNone(chat["rows"][0]["Hist. P&L"])
 
+    def test_missing_adjusted_kelly_has_release_reason_in_complete_and_chat_exports(self):
+        self.rows = [dict(self.rows[0], ev="", full_kelly="", adjusted_kelly="",
+                          ev_null_reason="", full_kelly_null_reason="",
+                          adjusted_kelly_null_reason="", status="MODEL_NOT_ELIGIBLE")]
+        ledger = self.root / "adjusted-kelly-reason.csv"
+        self.write(ledger)
+        _, export, _ = daily.render_ledger(ledger)
+        self.assertIsNone(export["rows"][0]["EV"])
+        self.assertIsNone(export["rows"][0]["Full Kelly"])
+        self.assertEqual(export["rows"][0]["ev_null_reason"], "MODEL_NOT_ELIGIBLE")
+        self.assertEqual(export["rows"][0]["full_kelly_null_reason"], "MODEL_NOT_ELIGIBLE")
+        self.assertIsNone(export["rows"][0]["Adj. Kelly"])
+        self.assertEqual(export["rows"][0]["adjusted_kelly_null_reason"],
+                         "NOT_SUPPLIED_BY_RELEASE")
+        all_view = daily.project(export["rows"], "NCAAFB", positive_only=False)
+        self.assertEqual(all_view["rows"][0]["_metadata"]["ev_null_reason"],
+                         "MODEL_NOT_ELIGIBLE")
+        self.assertEqual(all_view["rows"][0]["_metadata"]["full_kelly_null_reason"],
+                         "MODEL_NOT_ELIGIBLE")
+        self.assertEqual(all_view["rows"][0]["_metadata"]["adjusted_kelly_null_reason"],
+                         "NOT_SUPPLIED_BY_RELEASE")
+
+        self.rows = [dict(self.rows[0], adjusted_kelly=".02",
+                          adjusted_kelly_null_reason="")]
+        self.write(ledger)
+        _, provided, _ = daily.render_ledger(ledger)
+        self.assertEqual(provided["rows"][0]["Adj. Kelly"], .02)
+        self.assertEqual(provided["rows"][0]["adjusted_kelly_null_reason"], "")
+
     def test_comparisons_keep_negative_and_conditional_ev_at_exact_price(self):
         shared = dict(self.rows[0], matchup="Opponent @ Test Team", side="Home",
                       odds="-110", quote_source="manual snapshot A", conditional_ev="")
@@ -236,3 +265,4 @@ class DailyTests(unittest.TestCase):
             run.assert_not_called()
         self.assertFalse(out.exists())
         self.assertFalse(out.with_name(out.name + ".intake").exists())
+
