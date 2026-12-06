@@ -242,3 +242,8 @@ Latest Dec. 5 board scoring, exact R13 archive rehash, and historical-source
 coverage audit are recorded in `docs/operational/ncaafb-plan-a-20261201.md`.
 The formal 52-task count remains 22/52 until evidence is mapped to its task
 ledger. The Dec. 5 R13 run remains retrospective and research-only.
+
+
+## NCAAFB export compatibility — 2026-12-06
+
+- [x] Give complete-export source columns distinct names when they collide with display headers under case-insensitive CSV readers; preserve every value and validate the schema with regression tests.
