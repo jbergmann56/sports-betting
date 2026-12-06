@@ -38,3 +38,17 @@ At `2026-12-06T17:19Z`, the official [Dunks & Threes Dec. 6 games page](https://
 An external search identified [HoopModel](https://www.hoopmodel.com/) as a possible name match, not as the project's confirmed `Hoops` provider. Its [About](https://www.hoopmodel.com/about/) and [Track record](https://www.hoopmodel.com/accuracy/) pages say it runs three game models and logs forecasts before tip, then grades and publishes them. However, a direct page capture at `2026-12-06T17:22:04Z` (HTTP `Last-Modified: 2026-12-06T04:15:15Z`, 21,275 bytes, SHA-256 `e5a8f1450842ac2ddd026285ac1f9d88596823c51a13b142e4922cb78604bd9b`) contained forecasts through Dec. 5 only, with no Dec. 6 rows and no exact per-forecast timestamp. The page capture is retained locally under ignored `outputs/`, not committed as a model or forecast artifact. It cannot supply today's point-in-time `Hoops` probabilities or an exact `forecast_as_of_utc`, and it is not relabeled as `Hoops` without confirmation.
 
 For a future live comparison, HoopModel would need an explicit source designation plus a pre-tip capture that preserves the actual visible probabilities and retrieval time. Until then it is only a candidate to investigate, not a closed Plan A source milestone.
+
+
+## Public alternative captured before the December 6 board
+
+To find a usable route without pretending another publisher is Dunks & Threes or “Hoops,” the public [Forecast Card NBA page for December 6](https://theforecastcard.com/nba/2026-12-06) was fetched directly. The raw HTML and response headers are retained locally under ignored `outputs/nba-source-audit-20261206/`:
+
+- Request/response time: `2026-12-06T17:39:14Z` (the HTTP `Date` header also reports `17:39:14 GMT`).
+- HTTP status: `200`; page size: 472.4 KiB; SHA-256: `237e58e19159ee5b66528cf71fe5077f8d10513ac0c7d905b7758cfb299080f2`.
+- The page contains per-game update time `2026-12-06T15:07:38.862380Z`, before the manual board's `2026-12-06T16:56:52Z` quote cutoff.
+- It publishes a win probability for each team, plus projected scores and totals, for all seven games. Its [NBA methodology](https://theforecastcard.com/about) describes team-rating forecasts adjusted for player availability and back-to-backs and says the NBA model runs three times daily. The site labels these as statistical predictions, not betting advice.
+
+This creates a genuine, time-stamped **separate-source research path** for moneyline probability comparisons on the December 6 board. It does not certify the source's calibration for Bovada prices, and projected point totals are not distributions: spread-cover and total-over probabilities remain unavailable. The Forecast Card stays under its own name; it does not fill the Dunks & Threes or Hoops fields and does not close either source-specific milestone. No forecast probabilities or EV were added to the certified workbook from this capture.
+
+The Forecast Card's December 6 page and exact model update time provide an example artifact for a future documented input to the existing probability comparison interface. The user can choose to use this named public alternative for research comparisons while D&T/Hoops source acquisition remains open. No code, model authority, or Plan A scope was changed in this source audit.
