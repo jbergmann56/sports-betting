@@ -29,6 +29,12 @@ The manual runner uses the frozen exporter's EV basis to count numerical coverag
 
 The Dec. 6–7, 2026 private scorecard uses the reconciled Nov. 24–Dec. 1 export (SHA-256 `f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab`). It contains 19 NFL settlements and 19 exact placement-reference matches, with wallet net $76.86 across fund types ($49.02 BonusFunds; $27.84 LockedFunds). These historical account records remain on a separate cash worksheet; none are joined to the current board. Current-board cash attribution is blocked, as are authenticated quote-time receipts and calibrated Adjusted Kelly. The workbook is local-only and remains research-only; this does not change frozen model authority or wagering authorization.
 
+## NFL Plan A Part 2 data refresh (2026-12-06)
+
+The local results table remains at Nov. 9. A separate local-only research overlay contains 44 official-page result facts for Weeks 10–13, including the latest completed game on Dec. 3. Raw HTTP page responses and historical observation timestamps were unavailable, so these results were not imported into the authoritative SQLite database. A fresh copy of the recovered schedule/results history generated Week 13 pregame team features through Week 12 with the frozen reconstruction function. It covers 32 teams and passes a target-week outcome mutation check; it remains research-only pending full point-in-time chronology verification. The local overlay, refreshed history and feature JSON are under `outputs/nfl-plan-a-part2-2026-12-06/`.
+
+The historical Challenger archive re-aggregates 77 exact segment rules over 24,248 candidate records (823 games, 2021–2025, Weeks 8+, flat-unit paper results); six market-policy summaries cover 4,938 policy rows. Champion exact rule-level performance and historical wager-to-model cash P&L are unavailable. Task statuses and executed verification are recorded in [the Part 2 checkpoint](../handoff/NFL_PLAN_A_PART2_2026-12-06.md). No model probabilities, authority, cash attribution or frozen source bytes changed.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.
