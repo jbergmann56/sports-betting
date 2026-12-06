@@ -61,9 +61,14 @@ def preflight(text, history, reference, inventory, *, slate_date, cutoff, paste_
         games[q['game_key']].append(q)
     out=[]
     for k, qs in games.items():
+        flags=list(norm['blocked_games'].get(k, []))
+        if k not in actual:
+            if not flags:
+                flags.append('UNRESOLVED_SCHEDULE_MATCH')
+            out.append(dict(game_key=k,week=None,tip_ct=None,contracts=len(qs),status='BLOCKED',blockers=flags,missing_prior_finals=[],unreconciled_prior_finals=[],unverified_or_future_prior_kickoffs=[]))
+            continue
         week = int(actual[k]['week'])
         tip = datetime.strptime(qs[0]['tip_ct'],'%Y-%m-%d %H:%M CT').replace(tzinfo=CT)
-        flags=list(norm['blocked_games'].get(k, []))
         if not 8 <= week <= 18:
             flags.append('UNSUPPORTED_WEEK')
         if now >= tip:
@@ -105,3 +110,4 @@ def main():
 
 if __name__=='__main__':
     main()
+
