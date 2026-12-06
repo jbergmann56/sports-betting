@@ -63,3 +63,32 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
   all passed, with zero skips. The test checks all three EV states and embedded
   HTML/JSON parity. No historical score, model tier, EV, or real P&L changed.
 
+## Week 90 published SP+ input recovery — 2026-12-05
+
+- Read the five Dec. 5 matchup rows directly from the cited `2026 SP+` Google
+  Sheet, tab `FBS Week 14` (sheet ID 2052151302). Captured the published
+  projected winner, probability, margin, matchup and kickoff in
+  `data/benchmarks/ncaafb/spplus_20261205_week90_source_capture.csv`.
+- The spreadsheet metadata reports last modification
+  `2026-11-30T16:52:21.852Z`; the source row observation time is not proven by
+  that metadata. Keep the comparison status `RETROSPECTIVE_UNVERIFIED` and the
+  certified `baseline_ev` empty. The manual Bovada quote capture time also
+  remains unverified.
+- A regression test runs the existing SP+ normalization and pricing path for
+  both moneyline sides on all five games. This enables numerical research EV
+  values without changing R13 EV, tier, Kelly, or wagering authority.
+- Reconstructed the 50-row display ledger from the existing Dec. 5 workbook
+  (SHA-256 `c19b446d878156344be889389e8444e9fcccf6bca3eec37286b62bfae17e973a`)
+  and ran it through the existing presentation renderer with the captured
+  forecasts. This populated 10/50 `published_spplus_ml_ev_research` values,
+  retained both positive and negative comparisons, and left certified baseline
+  EV, Adjusted Kelly, and cash P&L empty. This was not a fresh R13 scoring run.
+- Generated and read back the complete research-only Excel workbook, CSV,
+  JSON, and interactive HTML from that projection. Workbook SHA-256
+  `7f9176f29453b64594c7c6cf9055e9db5884bb5aa170607506947ed3e2fe248a`;
+  complete CSV SHA-256
+  `e404eb6a8bdbd1f38832632c5fe3d4b77ba1e9f0e937b0816d42e17bd71ca9c0`.
+  The workbook readback has three sheets, all 50 model records, one row in the
+  positive internal-EV view, and a separately labeled SP+ research EV/status.
+
+
