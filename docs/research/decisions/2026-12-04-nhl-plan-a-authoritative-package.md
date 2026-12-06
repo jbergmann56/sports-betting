@@ -421,3 +421,64 @@ to the writable worktree, `python -m unittest discover -s tests -q` passed
 key errors. `python -m gambling replay --date 2026-11-11` returned 269 Pass,
 11 production-qualified and nine research-positive rows across sports.
 Application scoring, quote ingestion and authorization were outside this audit.
+
+### Follow-up on SQLite and NHL betsheet attachments
+
+The live `Sports-Betting/data/gambling.sqlite` and the Dec. 2 backup and
+legacy Bovada lines copy each hold 528 offered NHL pregame side rows for
+48 event IDs. The quote dates are Nov. 6–12, 2026. The older frozen copy and
+the Gambling cross-sport copy each hold 354 rows from Nov. 6–11. Do not add
+counts across copies. Read-only SQL against `market_quotes` and `events`
+found zero linked NHL games or offered pregame quotes in the July 2022 to
+June 2025 target window. The separate Gambling Bovada database has six
+Nov. 16–24, 2026 snapshots. The Dec. 3–5 NHL-specific databases contain 2026
+results and a Nov. 23 forecast fixture.
+
+In the live database, joining `market_quotes.attempt_id` to
+`fetch_attempts` and `fetch_runs` found 174 linked quote rows on 17 event
+IDs across Nov. 11–12, with 58 rows for each of ML, PL and OU. All four
+referenced local response files matched the stored SHA-256. All 174 rows
+had their event, market, outcome and price IDs present in the associated
+response JSON and both the quote timestamp and response receipt precede
+the joined scheduled start. This subset is a source-backed 2026 cohort.
+
+The four downloaded chat archives passed ZIP CRC checks and are preserved
+with the other recovered originals in Gambling. Key findings:
+
+- `NHL_MODEL_CURRENT_AUTHORITATIVE.zip` (SHA-256
+  `4e0861ff5003608f8373d7b1ae8f3c26dbea2ef587dfb3f0814733dca4735255`):
+  74/74 manifest entries match their byte lengths and SHA-256. It contains
+  the 156-row `NHL_SEGMENT_CHAMPION_REGISTRY.csv` (SHA-256
+  `828b7fb6b7cbf8af5f93e0e1fdb222cbe569ba3275dcbcb698ab6767f9d47ae3`).
+  The embedded builder writes those final registry rows for the 2025
+  evaluation with training through 2024. The archive also holds the
+  14-field post-2025 prospective registry and the separately tagged
+  2023–25 walk-forward predictions, including 1,400 2023–24 rows per
+  outcome track with fit through season-end 2023 and zero price-track
+  rows for that season. The historical v0.1 router identity remains open.
+- The same archive resolves the ML V3 `raw_sha256` input
+  `79ddbe13affd746bb33044494258bcd51a80018c38f933072cca6338daa260e8`
+  to `nhl_validation/data/raw/modern_nhl_schedule.json`, containing 22,002
+  schedule/result records. The missing original SportsbookReview page
+  bodies and ML V3 scorer hash are separate inputs.
+- [NHL Betsheet OLD2](https://chatgpt.com/g/g-p-69f09a5b720c8191bd605c0001167452-gambling/c/6ac7cf6c-09fc-83e9-a8eb-aa21009499ae)
+  yielded two October ZIPs. The joint challenger package (SHA-256
+  `8fb161aa46e1892af522a6d63d7fe44571c58f866176b1b861e3b8db30c0b249`)
+  lists zero independently timestamp-verified ML or PL quotes in all
+  three historical seasons. The validation evidence package (SHA-256
+  `0a49e4452b0b32922446cb5e18d808f25b2f09f4280017d8399936b8d2927443`)
+  verifies a hash-sealed Oct. 24, 2026 user-provided board registered at
+  13:53:48 UTC before the earliest recorded start at 17:00 UTC. Its
+  24 matching quote rows have an archive seal. Original sportsbook
+  retrieval times and the separate research probabilities are outside
+  that seal.
+- The Nov. 22 replay package (SHA-256
+  `b68f1f86125e806106d4c195403f3f299921cd77364293cc49f62f6e51dfbb31`)
+  preserves a Nov. 22, 2026 price board. It documents chat-sourced Bovada
+  ML and OU prices with no sportsbook timestamp, alongside
+  2026–27 result staging.
+
+Verification used read-only SQLite queries plus `zipfile.testzip` and
+SHA-256 checks on archive members and local Bovada response files.
+This evidence adds 2026 capture and model lineage. The 2022–25 quote
+cohort and historical v0.1 replay remain blocked.
