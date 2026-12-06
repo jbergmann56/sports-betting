@@ -212,3 +212,16 @@ for Dec. 1 board settlement evidence. These blockers must not suppress
 independently scorable rows or be replaced with invented values.
 
 
+
+
+## NCAAFB Scorecard Population Remediation — S20 verification (2026-12-05)
+
+- [x] Re-run the targeted NCAAFB renderer, display, workbook, and SP+ tests: 42 passed, zero skipped.
+- [x] Execute the archived `NCAAFB_20261102` golden replay with `--require-execution`: all eight output artifacts matched; no differing columns; maximum absolute numeric difference 2.08e-14.
+- [x] Run full test discovery: 215 passed, zero failures, zero errors; one unrelated NCAABB golden fixture skipped because its external historical inputs are unavailable. Strict zero-skip validation remains red for that skip.
+- [ ] Re-run the latest Dec. 5 manual board through the exact integrated scorer. It remains blocked by the missing authoritative Week 14 schedule.
+- [ ] Populate certified SP+ EV only after quote/forecast timing is verified; current 10/50 retrospective SP+ ML values remain explicitly unverified.
+- [ ] Recover Adjusted Kelly from an approved model-specific calibration; no calibration was inferred.
+- [ ] Populate cash performance by score row only after verified pre-bet wager attribution; keep the reconciled historical cash cohort separate meanwhile.
+
+Formal scorecard plan count remains 18/52 (34.6%); no task count was changed by replay or verification alone. The full evidence and exact commands are in `docs/research/ncaafb-scoring-completeness-s20.md`. Frozen R13 and Plan B separation are unchanged; PR #29 remains draft and unmerged.
