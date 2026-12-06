@@ -12,7 +12,12 @@ This report compares the recovered December 1 morning board with the existing fr
 - Strict cash: two market aggregates (Spread −$20, Total −$90), no release/market/tier groups because both exact-linked wagers lack their recorded original frozen tier. Per-bet model cash remains unavailable under the user's confirmed wager-tier rule.
 - Point-in-time exposure: the account export covers the cutoff; zero open NBA tickets and $0 risk. The two latest $6 of open risk were placed at 15:42 CT, after this board.
 
-The original workbook file named `NBA_BETSHEET_2026-12-01.xlsx` was not found in the searched project and Gambling directories, so its full row-level baseline cannot be independently hashed. The prior conversation supplied the original positive signals as MEM +4.5 R4 at +2.056962% and GSW −4.5 R3 at +0.296891%. In the reproducible frozen replay those corresponding rows are MEM +4.5 R4 at −3.414212% and GSW −4.5 R3 at −0.373332%, both Pass/research-only under the current full-market display. These original values remain labeled as user-supplied baseline claims, not reconstructed data.
+The original `NBA_BETSHEET_2026-12-01.xlsx` was not recovered. The prior conversation supplied the two positive EVs but did not establish the original tiers. The delta compares the supplied EV with the reproducible frozen replay at the same board cutoff.
+
+| Contract | Supplied original EV | Replay EV | Change (percentage points) | Original tier | Replay tier |
+|---|---:|---:|---:|---|---|
+| MEM +4.5, R4 | +2.056962% | -3.414212% | -5.471174 | Unavailable | Pass |
+| GSW -4.5, R3 | +0.296891% | -0.373332% | -0.670223 | Unavailable | Pass |
 
 ## Separate identity-repaired research replay
 
