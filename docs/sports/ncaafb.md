@@ -63,3 +63,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Week13 identity-source supplement
 
 [The four-matchup review](../research/ncaafb/WEEK13_IDENTITY_AUDIT_20261206.md) independently corroborates original November28 flex-game identities against school sources. Candidate numeric ESPN IDs remain unverified and separate from canonical null IDs; missing quotes/features and all original support/authorization states persist. No original source or operational scorer is changed.
+
+## Week13 research probability contract
+
+[The69-game projection](../research/ncaafb/WEEK13_PROBABILITY_CONTRACT_20261206.md) copies archived probabilities into explicit research records while retaining unsupported sides, original policy metadata and zero authorization. scripts/research/ncaafb_week13_probability_contract.py does not score, fit, settle or modify sources. Event-clock serialization conflicts and unknown exact quote/feature cutoffs remain explicit; no prospective validation is added.

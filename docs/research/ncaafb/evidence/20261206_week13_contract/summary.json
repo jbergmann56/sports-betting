@@ -1,0 +1,145 @@
+{
+  "acceptance": {
+    "changed_input_rejections": 4,
+    "combined_week12_week13_tests_passed": 77,
+    "deterministic_output_equal": true,
+    "exact_100_shadow_vector_copy": true,
+    "new_unit_tests_passed": 17,
+    "original_sources_unchanged": true,
+    "source_690_tier_status_probability_copy": true
+  },
+  "adapter_version": "NCAAFB-W13-PROBABILITY-ADAPTER-v1",
+  "by_model": {
+    "Challenger 2": {
+      "conditional_only": 0,
+      "records": 138,
+      "supported": 0,
+      "unsupported_reasons": {
+        "MISSING_RELEASE_ID": 138
+      }
+    },
+    "Existing OU Research": {
+      "conditional_only": 1,
+      "records": 138,
+      "supported": 0,
+      "unsupported_reasons": {
+        "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 99,
+        "NO_SNAPSHOT_QUOTE": 38,
+        "PUSH_PROBABILITY_UNAVAILABLE": 1
+      }
+    },
+    "Frozen Continuous v1": {
+      "conditional_only": 0,
+      "records": 138,
+      "supported": 1,
+      "unsupported_reasons": {
+        "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 99,
+        "NO_SNAPSHOT_QUOTE": 38
+      }
+    },
+    "Key-aware Shadow v3": {
+      "conditional_only": 0,
+      "records": 138,
+      "supported": 100,
+      "unsupported_reasons": {
+        "NO_SNAPSHOT_QUOTE": 38
+      }
+    },
+    "Shared W8+ ML": {
+      "conditional_only": 0,
+      "records": 138,
+      "supported": 1,
+      "unsupported_reasons": {
+        "MISSING_MARKET_SIDE_PRICE": 2,
+        "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 97,
+        "NO_SNAPSHOT_QUOTE": 38
+      }
+    },
+    "W8+ Spread Champion v2": {
+      "conditional_only": 0,
+      "records": 138,
+      "supported": 1,
+      "unsupported_reasons": {
+        "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 99,
+        "NO_SNAPSHOT_QUOTE": 38
+      }
+    }
+  },
+  "constant_record_fields": {
+    "actual_outcome": null,
+    "adapter_version": "NCAAFB-W13-PROBABILITY-ADAPTER-v1",
+    "approval_state": "UNREVIEWED",
+    "bookmaker": "BOVADA_SOURCE_DECLARED_NOT_NATIVE_RECEIPT",
+    "input_bundle_id": "866fd8e7405465b1ce1820f2ee88c5acd01de0fe33219fc5abb08327c92035eb",
+    "research_state": "EXPLORATORY",
+    "scorer_version": null,
+    "settlement_status": "NOT_JOINED",
+    "source_sheet": "All Model Sides except synthetic Challenger2 placeholders"
+  },
+  "counts": {
+    "conditional_only": 1,
+    "feature_board_start_conflict_games": 31,
+    "games": 69,
+    "missing_provider_id_games": 4,
+    "missing_quote_games": 19,
+    "probability_status": {
+      "SUPPORTED": 103,
+      "UNSUPPORTED": 725
+    },
+    "prospective_games_added": 0,
+    "quoted_games": 50,
+    "records": 828,
+    "wager_authorized": 0,
+    "workbook_board_start_conflict_games": 50
+  },
+  "explicit_quote_aliases": {
+    "Boston College @ Miami (FL)": "Boston College @ Miami Florida",
+    "Louisiana @ Georgia State": "UL Lafayette @ Georgia State",
+    "Marshall @ Louisiana-Monroe": "Marshall @ UL Monroe",
+    "New Mexico State @ Middle Tennessee": "New Mexico State @ Middle Tennessee State",
+    "Sam Houston @ Florida International": "Sam Houston State @ Florida International",
+    "UCF @ Colorado": "Central Florida @ Colorado"
+  },
+  "input_hashes": {
+    "NCAAFB_20261125_EVENING_BOVADA_CURRENT_QUOTES_50G.csv": "54820950c4680281e0ff34db20d3125b5b81503839b0a4e50a2cf3c1ea553d6c",
+    "NCAAFB_20261125_WEEK13_REBUILT_SLOPE_Z_PARITY.csv": "8a414740a10765fc44a6862bf9d7d2eb864d575b434ca7684569e993e74fefba",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_FREEZE_MANIFEST.json": "85a745eb7fc6a7e4975a747b5f0965ac3a24ecaac835e36130327655e99645b8",
+    "NCAAFB_WEEK13_SHADOW_V3_REPLAY_COMPLETE_20261125.xlsx": "0e873d78adaa29db99759b6bb7419aaf9234fd69bb740df47c7b341ae085ddd4"
+  },
+  "manifest_freeze_utc": "2026-11-19T14:49:08.979391+00:00",
+  "manifest_release_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "record_files": {
+    "challenger1.csv": {
+      "model_label": "Frozen Continuous v1",
+      "records": 138,
+      "sha256": "43d3876bb7363402a8d8c1a673a8c24c4cbfaae7a75c8b341cf524911234b4b3"
+    },
+    "challenger2.csv": {
+      "model_label": "Challenger 2",
+      "records": 138,
+      "sha256": "8f7454ecca4d785fc9ec1ffe12416c5dd56c02623aa79a81afa4d8b31d806df6"
+    },
+    "champion.csv": {
+      "model_label": "W8+ Spread Champion v2",
+      "records": 138,
+      "sha256": "49d0da7c0c77e3f5f541f4f50d0d748b24948bc173a4db7ba9af154272899d51"
+    },
+    "moneyline.csv": {
+      "model_label": "Shared W8+ ML",
+      "records": 138,
+      "sha256": "f05cb361d17040d280e2cf9a37c1cf23ce068de8edca942b31850a5abe823dc4"
+    },
+    "shadow.csv": {
+      "model_label": "Key-aware Shadow v3",
+      "records": 138,
+      "sha256": "55de94234d7b20e73a42e873d334426e8d8596d320d4c6d4132e5275bff796b5"
+    },
+    "totals.csv": {
+      "model_label": "Existing OU Research",
+      "records": 138,
+      "sha256": "0f31b725ad115e3693d6264d543a6ad7f9c5a06c071b236ac7abbbafd433c556"
+    }
+  },
+  "research_state": "EXPLORATORY_TIMING_UNVERIFIED",
+  "timing_note": "All exact quote, feature-cutoff and score timestamps remain null. CSV blank cells mean null, never zero. Source event-time fields are not feature-observation cutoffs."
+}

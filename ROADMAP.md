@@ -294,4 +294,8 @@ Spread-dependent segmentation is Partial overall. No operational model, source a
 
 - [x] Corroborate4 missing-ID physical matchups/date/orientation against official school sources; preserve40 unsupported rows and primary-provider crosswalk limits in [the identity audit](docs/research/ncaafb/WEEK13_IDENTITY_AUDIT_20261206.md).
 - [ ] Confirm4 candidate numeric ESPN crosswalks when readable provider-owned evidence is available; current challenge/API-reader failures do not authorize secondary-ID promotion.
-- [ ] Project Week13's69 roster games into the research probability contract, copying100 saved Shadow vectors on50 games and retaining19 missing-quote games separately, null timing and zero authorization. No new scoring or model changes.
+- [x] Project Week13's69 roster games into the research probability contract, copying100 saved Shadow vectors on50 games and retaining19 missing-quote games separately, null timing and zero authorization. No new scoring or model changes.
+
+## NCAAFB Week13 probability contract (2026-12-06)
+
+[The research projection](docs/research/ncaafb/WEEK13_PROBABILITY_CONTRACT_20261206.md) retains828 records over69 games,103 supported vectors and1 conditional-only total; all100 Shadow vectors copy exactly. All rows remain unauthorized. Workbook/board event clocks conflict on50 quoted games; feature/board event clocks differ on31. Exact quote/cutoff/score timestamps remain null. Seventeen new/77 combined tests, deterministic replay and4 source-corruption checks passed. Next: Week12/13 shared supported-population and timing-readiness comparison, without pooled outcomes or prospective claims. B2/B5/B8 Partial; B6/B7 Pending.
