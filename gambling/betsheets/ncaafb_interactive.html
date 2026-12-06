@@ -80,7 +80,7 @@ function tableRow(row) {
   cell(row.Bet);
   cell(row.Model);
   cell(row.Tier);
-  cell(row.EV, percent, meta.status, true);
+  cell(row.EV, percent, meta.ev_null_reason || meta.status, true);
   cell(meta.baseline_ev, percent, meta.baseline_status, true);
   cell(meta.published_spplus_ml_ev_research, percent, meta.published_spplus_ml_ev_status, true);
   cell(row['Full Kelly'], percent, meta.full_kelly_basis || meta.full_kelly_null_reason, true);
@@ -110,4 +110,5 @@ render();
 </script>
 </body>
 </html>
+
 
