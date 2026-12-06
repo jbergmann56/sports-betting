@@ -268,3 +268,11 @@ Formal 52-task progress is 24/52: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 8/9. Se
 - [ ] Certify repeatable daily scoring from authenticated point-in-time board, schedule, benchmark and model inputs (F9). Two repeated saved-bundle runs match, but their board and features are not authenticated point-in-time evidence.
 
 Formal progress is 25/52: A 3/11, B 3/7, C 6/10, D 4/9, E 1/6, F 8/9. Newly complete: D5, isolate the $1 control. See `docs/research/ncaafb-scoring-completeness-s23.md` for verification, hashes, and limits. The Dec. 5 run remains retrospective/research-only, production is NO, and PR #29 remains draft/open/unmerged.
+
+## NCAAFB Scorecard Population Remediation — S24 (2026-12-06)
+
+- [x] Reconstruct the missing pre-wager linkage for the primary historical ticket from the recovered workbook, its pre-placement NCAAFB Betsheet report, and the reconciled settlement source. The local audit records a shared match to two research-only signals; private ticket detail stays out of Git, both signals remain unauthorized, and their shared cash result is not added twice.
+- [x] Preserve the Dec. 5 score ledger unchanged while adding a local historical signal-match view; no current score row receives cash P&L.
+- [x] Verify the eight-output frozen NCAAFB golden replay; all outputs are IDENTICAL. Focused suite: 59 passed, zero skipped. Full suite: 219 passed, one unrelated NCAABB external-input skip.
+
+Formal NCAAFB scorecard progress: **26/52 (50.0%)** — A 3/11, B 3/7, C 6/10, D 5/9, E 1/6, F 8/9. Remaining: A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E2–E6; F9. F9 remains open pending authenticated point-in-time inputs. The Dec. 5 run is research-only; PR #29 remains draft/open/unmerged. No model promotion or merge.
