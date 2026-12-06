@@ -324,4 +324,10 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [The65-game audit](docs/research/ncaafb/WEEK13_FEATURE_LINEAGE_20261206.md) finds raw slope agreement within2.90e-14 and PFPA consistency within printed rounding. The normalization population differs:307+65 matches Nov25's2.426039318496 divisor;307+69 matches the older writer/rounded2.416120205 reference. No reference is selected as a replacement. Twelve new/111 combined tests, deterministic output and4 corruption checks passed; no timing gate cleared.
 
-- [ ] Read frozen Champion/Continuous release/scorer normalization declarations and compare required reference populations/cutoffs with the two observed paths; no model, gate, probability or sizing recalculation.
+- [x] Read frozen Champion/Continuous release/scorer normalization declarations and compare required reference populations/cutoffs with the two observed paths; no model, gate, probability or sizing recalculation.
+
+## NCAAFB normalization source contract (2026-12-06)
+
+[The source audit](docs/research/ncaafb/NORMALIZATION_CONTRACT_AUDIT_20261206.md) identifies4 cumulative within-season Week8+ sample-SD implementations and3 stored-Z scorer contexts. No fixed divisor is declared. Exact65/69 membership/cutoff authority remains open; no scaler/model/gate change or prospective admission.
+
+- [ ] Inspect existing calibration receipts, then recover/inventory the original45-contract Champion calibration ledger and reference-feature/cutoff metadata from retained/connected sources. Keep Champion2023–25+Week8 and Shadow2018–2024 cohorts distinct; no refitting or reconstructed-ledger substitution.

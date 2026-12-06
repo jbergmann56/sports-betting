@@ -83,3 +83,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Week13 feature-value/normalization lineage
 
 [The Nov24-to-Nov25 comparison](../research/ncaafb/WEEK13_FEATURE_LINEAGE_20261206.md) uses retained original feature outputs and reads the old writer as text. scripts/research/ncaafb_week13_feature_lineage.py does not fit ratings, execute source scripts or score a model. Raw slopes agree across65 IDs; the307+69 versus307+65 normalization population explains a small Z difference. Exact execution/cutoff timing and release normalization authority remain unverified; original outputs/eligibility stay unchanged.
+
+## Frozen normalization source contract
+
+[The source-contract audit](../research/ncaafb/NORMALIZATION_CONTRACT_AUDIT_20261206.md) identifies an expanding within-season Week8-through-target sample-SD denominator and stored-Z scorer inputs. It does not authorize either observed Week13 reference population or a fixed replacement scalar. No source/model execution, gate changes or operational promotion occurs.
