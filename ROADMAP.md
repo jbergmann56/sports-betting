@@ -188,6 +188,11 @@ expand model research. Plan B statistical research remains separate.
       separate retrospective SP+ ML EV for 10/50 records in the complete
       exports. This did not rerun R13 scoring; certified baseline EV remains
       empty and quote-timing reconciliation remains open.
+- [x] Preserve record-level EV, Full Kelly, and Adjusted Kelly missing reasons
+      in the complete NCAAFB export and interactive metadata. Existing reasons
+      pass through; missing EV/Full Kelly reasons use the row's existing status
+      reason; absent Adjusted Kelly defaults to `NOT_SUPPLIED_BY_RELEASE`. No
+      missing value is converted to zero.
 - [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
       2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
       separate from the Dec. 1 Week 90 board because no verified pre-bet join
