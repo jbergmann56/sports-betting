@@ -75,3 +75,9 @@ The interactive complete ledger displays the structural Segment field beside Mod
 When EV or Full Kelly is null without a supplied reason, the display adapter preserves the null and uses the row's existing `status_reason` or `status`; when neither exists it records `NOT_SUPPLIED_BY_RELEASE`. When Adjusted Kelly is null without a supplied reason, it records `NOT_SUPPLIED_BY_RELEASE`. Release-provided values and reasons pass through unchanged.
 
 
+
+
+The complete Excel/CSV/JSON export preserves display and source fields. To
+remain importable by case-insensitive CSV readers, source tier, ev, segment,
+and market fields use model_tier, model_ev, model_segment, and model_market;
+none are dropped or substituted for their display counterparts.
