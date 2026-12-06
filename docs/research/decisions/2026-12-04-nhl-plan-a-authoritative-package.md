@@ -14,7 +14,7 @@ tier, Kelly output, P&L, wager record or daily-betsheet behavior.
 
 | Plan A requirement | Evidence and current disposition |
 |---|---|
-| Frozen v0.1 registry replay | **BLOCKED.** Exact registry, physical-game/calendar-block keys and quote-linked rows were not recovered from local Git, remote branches, archive, connected research files or bounded prior chats. The later ML/OU registries are separately versioned and cannot substitute. |
+| Frozen v0.1 registry replay | **BLOCKED.** The recovered prospective registry activates after 2024–25. The historical v0.1 definitions, linked evidence and qualifying historical quotes remain open. See the Dec. 5 recovery below. |
 | Historical 2022–23 through 2024–25 ML cohort | **PARTIAL/BLOCKED.** Later ML V3 directly selects 4,195 of 4,198 target games: 1,399/1,400, 1,398/1,400 and 1,398/1,398 by season. Missing IDs are `2022020485`, `2023020691`, and `2023021164`; raw page snapshots are absent. The frozen SQLite contains 354 current NHL pregame quote rows (118 each ML/PL/OU) from Nov. 6–11, 2026, but its schema lacks source URL, explicit bookmaker, full raw response and market-side quote-ID fields; it cannot substitute for the target historical cohort. |
 | Historical PL/OU cohort | **BLOCKED.** PL/OU exports have no rows for the first two target seasons. 2024–25 PL has 1,398 outcome/model rows but no price fields; OU has 1,398 rows with 59 timing-unverified prices and zero quote-eligible rows. |
 | Frozen current segment/role boundary | **VERIFIED READ-ONLY.** `data/history.sqlite` integrity is OK with zero foreign-key errors. The current operational audit remains 558 NHL scores, 494 quote-linked rows, 96 `UNSCORED`, and zero NHL production-authorized rows; the Nov 11 replay completed without changing the database or betsheet. |
@@ -43,7 +43,7 @@ audit logic are committed.
 
 ## Next evidence required
 
-1. Recover the immutable v0.1 segment registry and its exact quote-linked rows.
+1. Identify the original historical v0.1 router and recover its exact quote-linked rows. The October 6 prospective workbook has a post-2025 activation cutoff.
 2. Obtain raw, book-identified, pregame ML/PL/OU snapshots for the missing historical games and timing-complete PL/OU cohorts.
 3. Recover executable V14 source/parameters and matched Grand Salami lines, prices, settlement convention and dependence inputs.
 4. Accumulate a genuinely prospective, final-result external-baseline cohort and a multi-season chronological challenger holdout.
@@ -351,3 +351,73 @@ research branch contains plans/source indexes only. No exact frozen-v0.1 registr
 or provenance-complete historical ML/PL/OU quote cohort was found. This is a
 read-only negative finding; no evidence was ingested and production authority
 remains unchanged.
+
+## December 5 recovery from the Gambling and Sports-Betting projects
+
+The Gambling project's [Cleanup NHL Dataset Modeling](https://chatgpt.com/g/g-p-69f09a5b720c8191bd605c0001167452-gambling/c/6ac3c3ed-89fc-83ea-9ed1-6499f435de94)
+chat provided the original SportsbookReview reconstruction ZIP. ChatGPT file
+search returned the registry workbook and CSV, promotion protocol and ledger
+template. The [Continue NHL Model Progress](https://chatgpt.com/g/g-p-69f09a5b720c8191bd605c0001167452-gambling/c/6ac676b4-1c2c-83e9-a231-0e371361862f)
+chat provided the original pre-2023 gap audit. Hash-verified copies are in the
+Gambling project under `outputs/NHL_RESEARCH_20261205_RECOVERED/`.
+
+| Recovered file | SHA-256 |
+|---|---|
+| `NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx` | `552ea4a524f867356219be692defac19c929c901317db7e76da98f50c686f8ce` |
+| `NHL_PROSPECTIVE_CHALLENGER_REGISTRY.csv` | `51a7152c44982ed2119e8e457994821b9c2b9c3c5950382f68cefe316c65d9c1` |
+| `NHL_PROSPECTIVE_PROMOTION_PROTOCOL.md` | `9410b43782a6c692c2a6dda768849b0f5731a9517bdafcdccb6ab3d1dd9d2a79` |
+| `NHL_PROSPECTIVE_EVALUATION_LEDGER_TEMPLATE.csv` | `de78431f2542fc6721a64f94e927689a32c1f696efd5aa4d4ae91d99228c7545` |
+| `NHL_PRE2023_MARKET_GAP_AUDIT.csv` | `e6599ac39b42d1ee48f526929fcc63e9f25acbb34a5dd97fc227feed4a40cb03` |
+| `NHL_ML_DIRECT_RECONSTRUCTION_PACKAGE_V3.zip` | `508bde322897706e25da16e6ccc4f13c4c863caa06382a3cee9e6be10ac65bd2` |
+
+**Registry chronology.** All 12 data rows in the workbook's Registry tab
+match the CSV. The protocol identifies `NHL-FROZEN-POST-2025-20261006`, active
+on first unseen games after season-end 2025. It registers six outcome/price
+tracks, one qualified ML shadow and zero production promotions. The ledger
+template has 55 columns and no observations. The historical plan in
+[NHL Bet Model Old](https://chatgpt.com/c/6ac4f9bb-3918-83ea-8b87-5916eaaf1d5f)
+calls for an unchanged v0.1 replay on 2023–24. Applying the recovered registry
+on that season would cross its declared cutoff. The revised filename audit
+classifies both recovered files by checksum as the post-2025 release and
+requires an independently verified v0.1 checksum for the historical gate.
+
+**Historical market coverage.** The ZIP passes CRC checks and all 12 declared
+member hashes match. Its 6,551-game master matches the ML V3 model manifest's
+`master_sha256` (`17573bed423f4f428ce4603d868b370572abb1c9777f80c5bf8defa5f160b8a8`).
+The 28,604 SportsbookReview book-level ML observations have unique model
+observation IDs and carry SBR event IDs, selected books, page URLs and page
+hashes. The available snapshots are historical opening/latest fields across
+six books. The package manifest explicitly reports Bovada unavailable. It
+provides reconstruction scripts and normalized observations. The underlying
+raw page bodies, acquisition manifest, recorded pregame timestamps and
+bookmaker market-side IDs are still missing. Search surfaced the upstream
+audited master as a chat attachment whose preview and download failed. The
+archived Odds API cohort described in the old chat remains unverified.
+
+| Season | Games | ML pairs | PL pairs | OU pairs |
+|---|---:|---:|---:|---:|
+| 2022–23 | 1,400 | 1,399 | 300 | 301 |
+| 2023–24 | 1,400 | 1,398 | 0 | 0 |
+| 2024–25 | 1,398 | 1,398 | 12 | 59 |
+
+These are nonblank market fields from the recovered master. The PL/OU fields
+carry the master's legacy/archive provenance. The counts do not establish
+book-native, contemporaneous quote eligibility.
+
+**Pre-2023 audit.** The original gap file has 1,009 unique physical games
+(952 season-end 2021 and 57 season-end 2022). All join a final result in the
+V3 master. The 942 systematic 2021 Over-only flags are confirmed. All 1,005
+originally missing Over prices (952 and 53) are still blank in the V3 master.
+Earlier partial fields should remain explicit in any reconstruction.
+
+**Verification.** The external Gambling walk-forward CSV matches SHA-256
+`6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015`.
+`ml_champion_independent_discovery.py --walk-forward <csv>` reproduced
+175 hypotheses and zero selections from that separately versioned research
+input. `registry_recovery_audit.py <recovery-directory>` found two verified
+post-2025 files and zero historical payloads. With temporary files directed
+to the writable worktree, `python -m unittest discover -s tests -q` passed
+152 tests. `python -m gambling audit` returned integrity OK and zero foreign
+key errors. `python -m gambling replay --date 2026-11-11` returned 269 Pass,
+11 production-qualified and nine research-positive rows across sports.
+Application scoring, quote ingestion and authorization were outside this audit.
