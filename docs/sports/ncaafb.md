@@ -67,3 +67,7 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Week13 research probability contract
 
 [The69-game projection](../research/ncaafb/WEEK13_PROBABILITY_CONTRACT_20261206.md) copies archived probabilities into explicit research records while retaining unsupported sides, original policy metadata and zero authorization. scripts/research/ncaafb_week13_probability_contract.py does not score, fit, settle or modify sources. Event-clock serialization conflicts and unknown exact quote/feature cutoffs remain explicit; no prospective validation is added.
+
+## Multiweek support and timing readiness
+
+[The Week12/13 inventory](../research/ncaafb/MULTIWEEK_READINESS_20261206.md) checks exact contract overlap and physical-game denominators using pinned projection outputs. Shadow has111 supported game entries, but only2 selected contracts support all3 identified spread models; independent timing readiness stays zero. scripts/research/ncaafb_multiweek_readiness.py does not load outcomes or score a model. Original eligibility and authorization remain separate.

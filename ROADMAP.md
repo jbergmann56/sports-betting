@@ -299,3 +299,11 @@ Spread-dependent segmentation is Partial overall. No operational model, source a
 ## NCAAFB Week13 probability contract (2026-12-06)
 
 [The research projection](docs/research/ncaafb/WEEK13_PROBABILITY_CONTRACT_20261206.md) retains828 records over69 games,103 supported vectors and1 conditional-only total; all100 Shadow vectors copy exactly. All rows remain unauthorized. Workbook/board event clocks conflict on50 quoted games; feature/board event clocks differ on31. Exact quote/cutoff/score timestamps remain null. Seventeen new/77 combined tests, deterministic replay and4 source-corruption checks passed. Next: Week12/13 shared supported-population and timing-readiness comparison, without pooled outcomes or prospective claims. B2/B5/B8 Partial; B6/B7 Pending.
+
+## NCAAFB multiweek readiness (2026-12-06)
+
+- [x] [Inventory exact Week12/13 support and timing gates](docs/research/ncaafb/MULTIWEEK_READINESS_20261206.md):130 roster entries,1560 records,234 supported sides;111 Shadow game entries,2 selected three-model common contracts, zero independently timed games.
+- [x] Pass12 new/89 combined tests, deterministic output and8 input-corruption checks; retain all unsupported/conditional/null-ID states.
+- [ ] Inspect Week13 raw XLSX serialization/styles and retained source schedule clocks; explain50 six-hour workbook discrepancies and31 feature-clock conflicts without modifying frozen sources or treating kickoff as capture timing.
+
+Multiweek statistical validation remains blocked by exact quote/feature/training chronology. No operational or model authority changes.

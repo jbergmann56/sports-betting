@@ -1,0 +1,2301 @@
+{
+  "acceptance": {
+    "altered_input_rejections": 8,
+    "combined_tests_passed": 89,
+    "deterministic_replay_equal": true,
+    "new_tests_passed": 12,
+    "original_inputs_unchanged": true
+  },
+  "actual_cash_pnl": null,
+  "input_sha256": {
+    "challenger1.csv": "43d3876bb7363402a8d8c1a673a8c24c4cbfaae7a75c8b341cf524911234b4b3",
+    "challenger2.csv": "8f7454ecca4d785fc9ec1ffe12416c5dd56c02623aa79a81afa4d8b31d806df6",
+    "champion.csv": "49d0da7c0c77e3f5f541f4f50d0d748b24948bc173a4db7ba9af154272899d51",
+    "moneyline.csv": "f05cb361d17040d280e2cf9a37c1cf23ce068de8edca942b31850a5abe823dc4",
+    "shadow.csv": "55de94234d7b20e73a42e873d334426e8d8596d320d4c6d4132e5275bff796b5",
+    "totals.csv": "0f31b725ad115e3693d6264d543a6ad7f9c5a06c071b236ac7abbbafd433c556",
+    "week12_shared": "8d825941dc4bdeba678fc181f618566a2db7e3f29beca4caa2f2acb3aa4df8b6",
+    "week12_spread": "8ff508b57ed7c117c93e91e7bc21fb369ebd0ee64be5400ece22f8e1ebc5c678"
+  },
+  "known_provider_ids_cross_week_overlap": [],
+  "modeldata_import_receipt": null,
+  "research_state": "DESCRIPTIVE_COVERAGE_AND_READINESS_ONLY",
+  "source_review_commit": "a116f0256739a886fc604a8966e4c91cf373d6ce",
+  "totals": {
+    "independent_timing_ready_games": 0,
+    "outcomes_joined": 0,
+    "records": 1560,
+    "roster_game_entries": 130,
+    "shadow_supported_games": 111,
+    "supported_side_records": 234,
+    "wager_authorized": 0
+  },
+  "weeks": [
+    {
+      "archive_quote_available_games": 61,
+      "by_model": {
+        "Challenger1": {
+          "conditional_only": 1,
+          "records": 122,
+          "supported_games": 1,
+          "supported_games_list": [
+            "401856869"
+          ],
+          "supported_sides": 1,
+          "unsupported_reasons": {
+            "OUTSIDE_ORIGINAL_SELECTED_DOMAIN": 120,
+            "PUSH_PROBABILITY_UNAVAILABLE": 1
+          }
+        },
+        "Challenger2": {
+          "conditional_only": 0,
+          "records": 122,
+          "supported_games": 0,
+          "supported_games_list": [],
+          "supported_sides": 0,
+          "unsupported_reasons": {
+            "MISSING_RELEASE_ARTIFACT": 122
+          }
+        },
+        "Champion": {
+          "conditional_only": 1,
+          "records": 122,
+          "supported_games": 1,
+          "supported_games_list": [
+            "401856869"
+          ],
+          "supported_sides": 1,
+          "unsupported_reasons": {
+            "OUTSIDE_ORIGINAL_SELECTED_DOMAIN": 120,
+            "PUSH_PROBABILITY_UNAVAILABLE": 1
+          }
+        },
+        "Shadow": {
+          "conditional_only": 0,
+          "records": 122,
+          "supported_games": 61,
+          "supported_games_list": [
+            "401856748",
+            "401856751",
+            "401856752",
+            "401856753",
+            "401856754",
+            "401856755",
+            "401856865",
+            "401856866",
+            "401856867",
+            "401856868",
+            "401856869",
+            "401856870",
+            "401856871",
+            "401856872",
+            "401858302",
+            "401858303",
+            "401858304",
+            "401858305",
+            "401858306",
+            "401858307",
+            "401858308",
+            "401858309",
+            "401858310",
+            "401858527",
+            "401858528",
+            "401858529",
+            "401858530",
+            "401858531",
+            "401858532",
+            "401858533",
+            "401858534",
+            "401858535",
+            "401860918",
+            "401860919",
+            "401860920",
+            "401860925",
+            "401861968",
+            "401862830",
+            "401862831",
+            "401862832",
+            "401862833",
+            "401862834",
+            "401862835",
+            "401862836",
+            "401864541",
+            "401864542",
+            "401864543",
+            "401864544",
+            "401864545",
+            "401866468",
+            "401869929",
+            "401869938",
+            "401869946",
+            "401869953",
+            "401869958",
+            "401871077",
+            "401871078",
+            "401871079",
+            "401871080",
+            "401871081",
+            "401871101"
+          ],
+          "supported_sides": 122,
+          "unsupported_reasons": {}
+        },
+        "SharedML": {
+          "conditional_only": 0,
+          "records": 122,
+          "supported_games": 5,
+          "supported_games_list": [
+            "401858304",
+            "401860919",
+            "401869946",
+            "401869953",
+            "401871079"
+          ],
+          "supported_sides": 5,
+          "unsupported_reasons": {
+            "OUTSIDE_ORIGINAL_SELECTED_DOMAIN": 117
+          }
+        },
+        "SharedTotals": {
+          "conditional_only": 0,
+          "records": 122,
+          "supported_games": 2,
+          "supported_games_list": [
+            "401856868",
+            "401862833"
+          ],
+          "supported_sides": 2,
+          "unsupported_reasons": {
+            "OUTSIDE_ORIGINAL_SELECTED_DOMAIN": 120
+          }
+        }
+      },
+      "candidate_coverage_roster": [
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856748",
+          "game_key": "401856748",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856751",
+          "game_key": "401856751",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856752",
+          "game_key": "401856752",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856753",
+          "game_key": "401856753",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856754",
+          "game_key": "401856754",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856755",
+          "game_key": "401856755",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856865",
+          "game_key": "401856865",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856866",
+          "game_key": "401856866",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856867",
+          "game_key": "401856867",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 1
+          },
+          "event_id": "401856868",
+          "game_key": "401856868",
+          "supported_models": [
+            "Shadow",
+            "SharedTotals"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 1,
+            "Challenger2": 0,
+            "Champion": 1,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856869",
+          "game_key": "401856869",
+          "supported_models": [
+            "Challenger1",
+            "Champion",
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856870",
+          "game_key": "401856870",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856871",
+          "game_key": "401856871",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856872",
+          "game_key": "401856872",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858302",
+          "game_key": "401858302",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858303",
+          "game_key": "401858303",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 1,
+            "SharedTotals": 0
+          },
+          "event_id": "401858304",
+          "game_key": "401858304",
+          "supported_models": [
+            "Shadow",
+            "SharedML"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858305",
+          "game_key": "401858305",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858306",
+          "game_key": "401858306",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858307",
+          "game_key": "401858307",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858308",
+          "game_key": "401858308",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858309",
+          "game_key": "401858309",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858310",
+          "game_key": "401858310",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858527",
+          "game_key": "401858527",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858528",
+          "game_key": "401858528",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858529",
+          "game_key": "401858529",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858530",
+          "game_key": "401858530",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858531",
+          "game_key": "401858531",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858532",
+          "game_key": "401858532",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858533",
+          "game_key": "401858533",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858534",
+          "game_key": "401858534",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858535",
+          "game_key": "401858535",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401860918",
+          "game_key": "401860918",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 1,
+            "SharedTotals": 0
+          },
+          "event_id": "401860919",
+          "game_key": "401860919",
+          "supported_models": [
+            "Shadow",
+            "SharedML"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401860920",
+          "game_key": "401860920",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401860925",
+          "game_key": "401860925",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401861968",
+          "game_key": "401861968",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862830",
+          "game_key": "401862830",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862831",
+          "game_key": "401862831",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862832",
+          "game_key": "401862832",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 1
+          },
+          "event_id": "401862833",
+          "game_key": "401862833",
+          "supported_models": [
+            "Shadow",
+            "SharedTotals"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862834",
+          "game_key": "401862834",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862835",
+          "game_key": "401862835",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862836",
+          "game_key": "401862836",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864541",
+          "game_key": "401864541",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864542",
+          "game_key": "401864542",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864543",
+          "game_key": "401864543",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864544",
+          "game_key": "401864544",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864545",
+          "game_key": "401864545",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401866468",
+          "game_key": "401866468",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869929",
+          "game_key": "401869929",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869938",
+          "game_key": "401869938",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 1,
+            "SharedTotals": 0
+          },
+          "event_id": "401869946",
+          "game_key": "401869946",
+          "supported_models": [
+            "Shadow",
+            "SharedML"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 1,
+            "SharedTotals": 0
+          },
+          "event_id": "401869953",
+          "game_key": "401869953",
+          "supported_models": [
+            "Shadow",
+            "SharedML"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869958",
+          "game_key": "401869958",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871077",
+          "game_key": "401871077",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871078",
+          "game_key": "401871078",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 1,
+            "SharedTotals": 0
+          },
+          "event_id": "401871079",
+          "game_key": "401871079",
+          "supported_models": [
+            "Shadow",
+            "SharedML"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871080",
+          "game_key": "401871080",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871081",
+          "game_key": "401871081",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871101",
+          "game_key": "401871101",
+          "supported_models": [
+            "Shadow"
+          ]
+        }
+      ],
+      "common_support": {
+        "identified_spread_models": {
+          "contracts": [
+            {
+              "american_price": -110.0,
+              "game_key": "401856869",
+              "line": 2.5,
+              "market": "SPREAD",
+              "selection": "AWAY"
+            }
+          ],
+          "physical_games": 1,
+          "supported_same_side_contracts": 1
+        },
+        "including_unidentified_challenger2": {
+          "contracts": [],
+          "physical_games": 0,
+          "supported_same_side_contracts": 0
+        }
+      },
+      "conditional_only": 2,
+      "independent_timing_ready_games": 0,
+      "missing_provider_id_games": 0,
+      "physical_games": 61,
+      "readiness_reason": "NO_INDEPENDENT_FEATURE_CUTOFF_EVIDENCE;NOT_A_PERFORMANCE_SAMPLE",
+      "records": 732,
+      "supported_complete_timestamp_metadata": 0,
+      "supported_sides": 131,
+      "supported_timestamp_presence": {
+        "feature_cutoff_utc": 0,
+        "quote_as_of_utc": 131,
+        "score_as_of_utc": 131,
+        "start_time_utc": 131
+      },
+      "week": "Week12"
+    },
+    {
+      "archive_quote_available_games": 50,
+      "by_model": {
+        "Challenger1": {
+          "conditional_only": 0,
+          "records": 138,
+          "supported_games": 1,
+          "supported_games_list": [
+            "derived:roster:16828085e2d82bea42b30b4f"
+          ],
+          "supported_sides": 1,
+          "unsupported_reasons": {
+            "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 99,
+            "NO_SNAPSHOT_QUOTE": 38
+          }
+        },
+        "Challenger2": {
+          "conditional_only": 0,
+          "records": 138,
+          "supported_games": 0,
+          "supported_games_list": [],
+          "supported_sides": 0,
+          "unsupported_reasons": {
+            "MISSING_RELEASE_ID": 138
+          }
+        },
+        "Champion": {
+          "conditional_only": 0,
+          "records": 138,
+          "supported_games": 1,
+          "supported_games_list": [
+            "derived:roster:16828085e2d82bea42b30b4f"
+          ],
+          "supported_sides": 1,
+          "unsupported_reasons": {
+            "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 99,
+            "NO_SNAPSHOT_QUOTE": 38
+          }
+        },
+        "Shadow": {
+          "conditional_only": 0,
+          "records": 138,
+          "supported_games": 50,
+          "supported_games_list": [
+            "derived:roster:0da1271d12638b8300c4cf2c",
+            "derived:roster:0e06a1022a41895e481ac863",
+            "derived:roster:0fe4d76280616e496c78557a",
+            "derived:roster:16828085e2d82bea42b30b4f",
+            "derived:roster:178640cf2a951f358e494822",
+            "derived:roster:17c2167431fe78508ccdabfc",
+            "derived:roster:18a40f4f28c4c45fd85292db",
+            "derived:roster:2aedc1f4e047b4818820494f",
+            "derived:roster:307e5296dcc581161295b3c8",
+            "derived:roster:37dfb5a619dfa10c8b6d383a",
+            "derived:roster:3b2e734a39a5e6fe938f06d5",
+            "derived:roster:48853309f5201d023a689955",
+            "derived:roster:4b394b821b410ae5ddb2695a",
+            "derived:roster:4b97cb15f7bfdf15cad2ecfd",
+            "derived:roster:4e6ac9c50acf2dfce37dea9a",
+            "derived:roster:60448dbda694b7f31630bc6f",
+            "derived:roster:63e80d66d4c7b190b578c31f",
+            "derived:roster:6618fb0702142faba10688ea",
+            "derived:roster:6909ca4b61d782b3ed3b0c3f",
+            "derived:roster:6a42b9b60b640feaa0e29fd1",
+            "derived:roster:6d5bba6abb1ed11ff6bc28f5",
+            "derived:roster:7b1a510c3b1baaf1b9445459",
+            "derived:roster:822b5ff48138dbc9ee8dc430",
+            "derived:roster:852c7a0830ce527d44195e07",
+            "derived:roster:875603f6284255581375eb1c",
+            "derived:roster:88967d7dc0d2231f784ccd8c",
+            "derived:roster:911a43d8c8f030b1694810f5",
+            "derived:roster:93cadd708383a09670c0d38a",
+            "derived:roster:a383fb0ef3fb06c1c1ab3568",
+            "derived:roster:a57addb3c5920bf39e1ef65d",
+            "derived:roster:ac76d487c8fc41086a1b416f",
+            "derived:roster:b642a8d20b0f139af2ae687c",
+            "derived:roster:b79eff7665840465ecf57a77",
+            "derived:roster:bc5d284a4a079bffa675845c",
+            "derived:roster:bd08ca48ee5300f64f4ad3be",
+            "derived:roster:bd3ef5e608222d86765e27b5",
+            "derived:roster:bfea7649071f6b0ccc509acd",
+            "derived:roster:c4e541f5068904fca4620e2d",
+            "derived:roster:d716f986670c30528bdd9205",
+            "derived:roster:d7be87a72ab89ec36c5dd3b0",
+            "derived:roster:d90571b369b0fa186d050672",
+            "derived:roster:da7fdd2c1f5413432c5d98ce",
+            "derived:roster:e035c601e8dff4940e86df02",
+            "derived:roster:e34191223536d3af9a4ba550",
+            "derived:roster:e4d4f2087dc4b1a998779af7",
+            "derived:roster:e6de50dc235c8c4a9c6deae2",
+            "derived:roster:f0f7a44e1bb87c5104bb6a8c",
+            "derived:roster:f322cf40ea4b35cfeb8ef11a",
+            "derived:roster:f73eae904b3bdbff614018ca",
+            "derived:roster:fd8ed827adaf2c4db88c31df"
+          ],
+          "supported_sides": 100,
+          "unsupported_reasons": {
+            "NO_SNAPSHOT_QUOTE": 38
+          }
+        },
+        "SharedML": {
+          "conditional_only": 0,
+          "records": 138,
+          "supported_games": 1,
+          "supported_games_list": [
+            "derived:roster:a57addb3c5920bf39e1ef65d"
+          ],
+          "supported_sides": 1,
+          "unsupported_reasons": {
+            "MISSING_MARKET_SIDE_PRICE": 2,
+            "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 97,
+            "NO_SNAPSHOT_QUOTE": 38
+          }
+        },
+        "SharedTotals": {
+          "conditional_only": 1,
+          "records": 138,
+          "supported_games": 0,
+          "supported_games_list": [],
+          "supported_sides": 0,
+          "unsupported_reasons": {
+            "NO_EMITTED_ESTIMATE_SELECTIVE_SOURCE": 99,
+            "NO_SNAPSHOT_QUOTE": 38,
+            "PUSH_PROBABILITY_UNAVAILABLE": 1
+          }
+        }
+      },
+      "candidate_coverage_roster": [
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864548",
+          "game_key": "derived:roster:0734f5a5d0ac2f93cd2015ba",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": null,
+          "game_key": "derived:roster:09eec30be7b3aac6995735f0",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401866474",
+          "game_key": "derived:roster:0da1271d12638b8300c4cf2c",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869930",
+          "game_key": "derived:roster:0e06a1022a41895e481ac863",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858544",
+          "game_key": "derived:roster:0fe4d76280616e496c78557a",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 1,
+            "Challenger2": 0,
+            "Champion": 1,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856758",
+          "game_key": "derived:roster:16828085e2d82bea42b30b4f",
+          "supported_models": [
+            "Challenger1",
+            "Champion",
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858543",
+          "game_key": "derived:roster:178640cf2a951f358e494822",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856879",
+          "game_key": "derived:roster:17c2167431fe78508ccdabfc",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858542",
+          "game_key": "derived:roster:1829c38eaf28cb9ed7157b3e",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862840",
+          "game_key": "derived:roster:18a40f4f28c4c45fd85292db",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856763",
+          "game_key": "derived:roster:1f97074de75744564fa7c438",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856877",
+          "game_key": "derived:roster:272b180b838b97e37a111264",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858539",
+          "game_key": "derived:roster:2aedc1f4e047b4818820494f",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864549",
+          "game_key": "derived:roster:307e5296dcc581161295b3c8",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856759",
+          "game_key": "derived:roster:37dfb5a619dfa10c8b6d383a",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871063",
+          "game_key": "derived:roster:3b2e734a39a5e6fe938f06d5",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401861969",
+          "game_key": "derived:roster:48853309f5201d023a689955",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856760",
+          "game_key": "derived:roster:4b394b821b410ae5ddb2695a",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871082",
+          "game_key": "derived:roster:4b97cb15f7bfdf15cad2ecfd",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858538",
+          "game_key": "derived:roster:4e21796cbb817557061d4be1",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871083",
+          "game_key": "derived:roster:4e6ac9c50acf2dfce37dea9a",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": null,
+          "game_key": "derived:roster:4f5418edeb99c9aca9df307c",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856756",
+          "game_key": "derived:roster:60448dbda694b7f31630bc6f",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862837",
+          "game_key": "derived:roster:63e80d66d4c7b190b578c31f",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869939",
+          "game_key": "derived:roster:6618fb0702142faba10688ea",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864546",
+          "game_key": "derived:roster:6909ca4b61d782b3ed3b0c3f",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871102",
+          "game_key": "derived:roster:6a42b9b60b640feaa0e29fd1",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401866475",
+          "game_key": "derived:roster:6d5bba6abb1ed11ff6bc28f5",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864547",
+          "game_key": "derived:roster:7aafd6a87ae8fb6652f84d0f",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858316",
+          "game_key": "derived:roster:7b1a510c3b1baaf1b9445459",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856873",
+          "game_key": "derived:roster:7dbb09752356344706e42fdd",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871062",
+          "game_key": "derived:roster:822b5ff48138dbc9ee8dc430",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401866470",
+          "game_key": "derived:roster:839bc272f420a7f9774fceeb",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858314",
+          "game_key": "derived:roster:852c7a0830ce527d44195e07",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856762",
+          "game_key": "derived:roster:875603f6284255581375eb1c",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856880",
+          "game_key": "derived:roster:88967d7dc0d2231f784ccd8c",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856761",
+          "game_key": "derived:roster:911a43d8c8f030b1694810f5",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869947",
+          "game_key": "derived:roster:93cadd708383a09670c0d38a",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401866471",
+          "game_key": "derived:roster:9ea0aa277ed2e129ddcb77ff",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856876",
+          "game_key": "derived:roster:a383fb0ef3fb06c1c1ab3568",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 1,
+            "SharedTotals": 0
+          },
+          "event_id": "401866472",
+          "game_key": "derived:roster:a57addb3c5920bf39e1ef65d",
+          "supported_models": [
+            "Shadow",
+            "SharedML"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862839",
+          "game_key": "derived:roster:ac76d487c8fc41086a1b416f",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858541",
+          "game_key": "derived:roster:afd970868bebd3f855bd8682",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862838",
+          "game_key": "derived:roster:b642a8d20b0f139af2ae687c",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856875",
+          "game_key": "derived:roster:b79eff7665840465ecf57a77",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869959",
+          "game_key": "derived:roster:bc5d284a4a079bffa675845c",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858536",
+          "game_key": "derived:roster:bd08ca48ee5300f64f4ad3be",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401866473",
+          "game_key": "derived:roster:bd3ef5e608222d86765e27b5",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856764",
+          "game_key": "derived:roster:bfea7649071f6b0ccc509acd",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856765",
+          "game_key": "derived:roster:c45a36b5a01d6ea0a0103b64",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858313",
+          "game_key": "derived:roster:c4e541f5068904fca4620e2d",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858315",
+          "game_key": "derived:roster:c6f4e562880d6d59ca860137",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856757",
+          "game_key": "derived:roster:caace99529f5238b70b8ed98",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862843",
+          "game_key": "derived:roster:cc7a48bb4d5211f957c11898",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": null,
+          "game_key": "derived:roster:d03e0a4a3ad544cf6f54bd68",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858537",
+          "game_key": "derived:roster:d716f986670c30528bdd9205",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858311",
+          "game_key": "derived:roster:d7be87a72ab89ec36c5dd3b0",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401869954",
+          "game_key": "derived:roster:d90571b369b0fa186d050672",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401870804",
+          "game_key": "derived:roster:da7fdd2c1f5413432c5d98ce",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": null,
+          "game_key": "derived:roster:db82a01c113faa6d6c4cc72c",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862841",
+          "game_key": "derived:roster:e035c601e8dff4940e86df02",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858317",
+          "game_key": "derived:roster:e34191223536d3af9a4ba550",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858540",
+          "game_key": "derived:roster:e4d4f2087dc4b1a998779af7",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 0,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856874",
+          "game_key": "derived:roster:e5547007969c59e30f58ef16",
+          "supported_models": []
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401858312",
+          "game_key": "derived:roster:e6de50dc235c8c4a9c6deae2",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401862842",
+          "game_key": "derived:roster:f0f7a44e1bb87c5104bb6a8c",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401864550",
+          "game_key": "derived:roster:f322cf40ea4b35cfeb8ef11a",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401871103",
+          "game_key": "derived:roster:f73eae904b3bdbff614018ca",
+          "supported_models": [
+            "Shadow"
+          ]
+        },
+        {
+          "available_sides": {
+            "Challenger1": 0,
+            "Challenger2": 0,
+            "Champion": 0,
+            "Shadow": 2,
+            "SharedML": 0,
+            "SharedTotals": 0
+          },
+          "event_id": "401856878",
+          "game_key": "derived:roster:fd8ed827adaf2c4db88c31df",
+          "supported_models": [
+            "Shadow"
+          ]
+        }
+      ],
+      "common_support": {
+        "identified_spread_models": {
+          "contracts": [
+            {
+              "american_price": -115.0,
+              "game_key": "derived:roster:16828085e2d82bea42b30b4f",
+              "line": 14.5,
+              "market": "SPREAD",
+              "selection": "HOME"
+            }
+          ],
+          "physical_games": 1,
+          "supported_same_side_contracts": 1
+        },
+        "including_unidentified_challenger2": {
+          "contracts": [],
+          "physical_games": 0,
+          "supported_same_side_contracts": 0
+        }
+      },
+      "conditional_only": 1,
+      "independent_timing_ready_games": 0,
+      "missing_provider_id_games": 4,
+      "physical_games": 69,
+      "readiness_reason": "NO_INDEPENDENT_FEATURE_CUTOFF_EVIDENCE;NOT_A_PERFORMANCE_SAMPLE",
+      "records": 828,
+      "supported_complete_timestamp_metadata": 0,
+      "supported_sides": 103,
+      "supported_timestamp_presence": {
+        "feature_cutoff_utc": 0,
+        "quote_as_of_utc": 0,
+        "score_as_of_utc": 0,
+        "start_time_utc": 0
+      },
+      "week": "Week13"
+    }
+  ]
+}
