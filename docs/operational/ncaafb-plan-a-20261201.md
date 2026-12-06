@@ -103,3 +103,40 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
 - Focused NCAAFB display, daily, workbook, and SP+ regression suite: 44 passed,
   zero skipped. The frozen NCAAFB golden replay reproduced all eight expected
   artifacts with `IDENTICAL` status under the pinned model environment.
+
+
+## Fresh Dec. 5 board execution and source audit — 2026-12-06
+
+- Executed the integrated R13 research scorer against the manually supplied
+  Dec. 5 Bovada board: five matched games and 50 model/market rows. The run is
+  `COMPLETE_RESEARCH_ONLY`, retrospective, and production `NO`; the board's
+  raw response, market quote IDs, and capture timestamp remain unavailable.
+- The complete ledger contains 10 unique Shadow V3 spread comparisons (one
+  positive, nine negative) with Full Kelly on those ten rows. Published SP+
+  forecasts and margins appear across all 50 rows; 10 retrospective SP+ ML EV
+  comparisons are shown (four positive, six negative). Certified baseline EV,
+  Adjusted Kelly, and current-board cash joins remain empty, with missing
+  reasons preserved.
+- Rehashed the original R13 import container at
+  `C:/Github/Sports-Betting/.local_archive/NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip`:
+  463,703 bytes and SHA-256
+  `01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247`, matching
+  the approved archive. The prior run's extracted 55-member manifest check also
+  remains recorded in its local execution receipt.
+- Located the read-only historical cross-sport store in the Gambling project
+  (`CROSS_SPORT_WITH_PNL_REV5_20261118.sqlite`, SHA-256
+  `45AB1AE0091FAEE771F73F3ECFAB60AEB32868FD6B6BE72F8E2A16910EFF87FD`). It
+  contains 6,846 NCAAFB model-score rows across 188 games, with its latest game
+  on Nov. 22. Its 36 non-null NCAAFB Adjusted Kelly fields are attached to
+  zero-allocation research totals; the current-date spread and moneyline rows
+  have no supported Adjusted Kelly. It supplies no Dec. 5 score/quote joins, so
+  it does not fill current-board values. No private database or account rows
+  were copied into Git.
+- The current PR head before this documentation update,
+  `7c71850a5f2c4ebdb6672f358b3a0de498800af6`, had successful GitHub Actions
+  jobs for the pinned NCAAFB golden replay and offline operational regression.
+  A local rerun in this shell was unavailable because the environment lacks
+  `tzdata` and `openpyxl`; the successful pinned CI run remains the test result.
+- This evidence does not change the formal S20 count of 22/52 (42.3%). The new
+  execution evidence has not yet been mapped line-by-line to the 52-task ledger.
+  Plan B research stays separate; no model authority or wagering status changed.
