@@ -90,3 +90,6 @@ User decision: sportsbook lines are always pasted by the user when operating thr
 ## Completed-result evidence (2026-12-03)
 
 Official completed-result captures are supporting provenance for historical reconciliation only. They do not add or alter bet-sheet columns, EV/Kelly calculations, model tiers, bet status, authorization, or wager/account records. A result import must retain the raw-response hash, capture timestamp, source URL, and per-game evidence while preserving all previously recorded quote and score rows.
+### Single-release markets and one-sided rules (2026-11-25, NCAAFB)
+
+A market may have one shared release instead of a champion/challenger pair. NCAAFB moneyline and totals are such components, used by both spread configurations; the adapter asserts that both configurations' columns are identical before emitting one row per side. Rules that evaluate only one side emit `NOT_EVALUATED_BY_MODEL` for the other side, with the rule as reason (`RULE_EVALUATES_UNDERDOG_ONLY`, `RULE_EVALUATES_UNDER_ONLY`, `RULE_EVALUATES_HIGHER_SLOPE_SIDE_ONLY`). A rule that evaluated its side and passed is `EVALUATED` with the recorded reason.
