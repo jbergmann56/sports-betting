@@ -58,3 +58,7 @@ Read every document above; run the repository unit tests and frozen audit; inspe
 - `CLAUDE_MODEL_TRANSFER_RUNBOOK.md`: explicit commands, artifact-recovery gates, one-adapter-at-a-time implementation and ChatGPT research handback.
 
 These supplement, rather than override, the existing architecture, recorded authorities and research decisions. The NCAAFB raw files are **not committed or available to Claude merely because hashes are documented**.
+
+## Current integration plan (December 7, 2026)
+
+See `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md`. It supersedes *the integration sequencing and workstream status descriptions* in this older November 24 handoff; original factual frozen records and scientific authority remain unchanged. In particular, later work recovers NBA R3 as a challenger and NCAABB V5 shadow replay on named historical cohorts, while NHL V11 manual betsheet work is now on the NHL sport branch. Check current PR bases and code rather than trusting older `MISSING_AND_UNCERTAIN.md` statuses.

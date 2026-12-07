@@ -116,3 +116,16 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+## Claude Code model and bet-sheet integration — proposed revision 2026-12-07
+
+**Full cross-workstream plan:** `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md`. This documentation-only update reflects newer work on separate development branches and **does not** assert that it is merged to `main` or approved for production.
+
+- [x] Reconcile GitHub branch/PR status across core integration and NBA/NHL/NFL/NCAAFB/NCAABB research; identify recent recovered NBA R3 challenger, NHL V11 manual runner and NCAABB V5 frozen replay evidence.
+- [x] Specify a common versioned input, model-run and all-row export contract for manual pasted Bovada lines, automated captures, CLI, Excel and future UI.
+- [ ] Merge/verify the golden fixtures, Adapter v2, SQLite `md_*` store, frozen sport adapters, results and account branches in dependency order; do not merge research authority by implication.
+- [ ] Integrate newer sport branch work and data provenance with frozen golden parity and per-market production/research authority intact.
+- [ ] Complete validated manual-board ingestion, cash P&L linkage and per-sport dual-run acceptance; record independent cutover decision for each sport.
+- [ ] Build a new Streamlit frontend over the shared APIs; optional cloud deployment remains a separate future decision.
+
+No frozen scorer, price, tier, Kelly method, betting authorization, actual wager record or data migration was changed by this documentation update.
