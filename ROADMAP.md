@@ -497,3 +497,9 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
+
+## NBA runtime migration — N1 parity (2026-12-07)
+
+- [x] Plan: `docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md` (one runtime: `daily NBA` + runtime features).
+- [x] N1 `tests/test_nba_n1_parity.py`: pasted vs captured board identical on model fields; daily sheet vs runtime identical on all evaluated rows and coverage (60 contract × release pairs). Divergences D1–D4 recorded.
+- [ ] N2 `betsheet_run_v1` contract resolving D1–D3 · N3 single intake (D4) · N4 single writer · N5 joins · N6 retire duplicates · N7 dual-run (3 slates) · N8 cutover.

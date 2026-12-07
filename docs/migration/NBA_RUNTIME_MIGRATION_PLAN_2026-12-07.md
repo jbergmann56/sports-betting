@@ -71,3 +71,27 @@ N1–N6 is development; N7 depends on three NBA game days with your boards.
 - **Probability-basis mismatch is already known.** The frozen scorer's EV is conditional on a decisive result, while the V3 layer is unconditional (Nov 28 reconciliation). The dual-run must compare like with like; both stay on the sheet with labels.
 - **History freshness.** The scorer rejects history more than 7 days stale. ESPN finals must be current before each run; the pipeline stops rather than scoring on stale history.
 - **Team names.** The Clippers split stays as recorded; new ESPN names stop the run unless explicitly allowed.
+
+## 7. N1 results (2026-12-07)
+
+Test: `tests/test_nba_n1_parity.py` (5 tests, pinned model environment). Board: verified Nov 28 native capture (`nba_consolidated_20261128`) and the same board in the pasted 12-field JSON form. The Nov 12 frozen-sheet path (D) was already proven byte-identical to the daily pipeline (A) by `tests/test_pipeline_nba.py`.
+
+| Comparison | Result |
+|---|---|
+| Runtime (B), pasted JSON vs captured CSV | 64 = 64 rows, same keys. **Every model field identical.** Only provenance differs: evidence category, verification, event/price/contract IDs, quotes hash, and tip time |
+| Daily sheet (A, 54 cols) vs runtime (B, 66 cols): coverage | Same 60 contract × release pairs (30 quoted sides × R4, R3) |
+| A vs B on the 4 rows the frozen scorer evaluated (3 R4 PRODUCTION_QUALIFIED, 1 R3 QUALIFIED_NOT_WAGER_AUTHORIZED) | P(win), P(push), P(loss), EV, Full Kelly identical; Adjusted Kelly within 7e-17; original tier identical |
+| Quote identity | All 60 A `quote_id` values equal `BOVADA:` + B `Price ID` |
+
+**Conclusion:** there is one model computation and it agrees exactly everywhere. Consolidation is a presentation and intake problem, not a scoring problem.
+
+**Divergences to resolve in N2** (asserted in `test_known_divergences` so they are changed deliberately):
+
+| # | Divergence | Rule / recommendation |
+|---|---|---|
+| D1 | The runtime gives the 30 sides the frozen scorer never evaluated an original tier of **Pass**; the daily sheet labels them `NOT_EVALUATED_BY_MODEL` / tier `NONE` | Project rule 3: not evaluated ≠ Pass. Contract keeps the daily sheet's labels |
+| D2 | Same Adjusted Kelly value, two labels: `LEGACY_NOT_PORTFOLIO_CERTIFIED` vs `SHADOW_ONLY: … not certified; open exposure NOT SUPPLIED` | One vocabulary in the contract (`adjusted_kelly_certification` + reason, including exposure coverage) |
+| D3 | The daily sheet carries no probability on 56 of 60 rows; the runtime gives a broad V3 calibrated probability on every row (research only, not authorized) | Keep the authorized P where the frozen scorer evaluated; carry V3 broad P/EV in the `derived_*` research columns with source `V3_BROAD_SHADOW`, never as a tier |
+| D4 | A pasted 12-field board has no start time (`Tip CT` = UNKNOWN), so chronological order is lost | N3 intake: accept `start_utc` per game, or join the ESPN schedule and label the source; never invent a time |
+
+Not yet done in N1: a recent user-pasted board compared against your current reference sheet. That needs the board and sheet from you (§5).

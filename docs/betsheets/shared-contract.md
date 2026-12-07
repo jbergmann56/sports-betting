@@ -114,3 +114,7 @@ For an NBA cash segment, the account link must have the cleanser's exact-contrac
 The manual NBA workbook status and run manifest identify ESPN-checked history or an offline snapshot. An unresolved or conflicting required result blocks the operational scoring run.
 
 Open exposure is displayed only when a complete separate-account export window covers the board quote time. Reconstruct the open set from each NBA ticket's recorded placement and settlement times at that cutoff, including tickets now settled and excluding tickets placed later. A missing placement time that could affect the open set is `UNKNOWN_TICKET_TIME`; an uncovered cutoff is `UNKNOWN_COVERAGE`. Neither status substitutes zero.
+
+## NBA N1 findings feeding betsheet_run_v1 (2026-12-07)
+
+A side the frozen scorer did not evaluate is `NOT_EVALUATED_BY_MODEL` with tier `NONE`, never `Pass`; a calibrated research probability for such a side goes in the `derived_*` columns with its source, not in `p_win` or the tier. Adjusted Kelly carries one certification vocabulary plus the exposure-coverage reason. A pasted board's unknown start time stays unknown. Details: `docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md` §7.
