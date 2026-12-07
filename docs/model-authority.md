@@ -31,3 +31,12 @@ Track missing artifacts, exceptions, and any observed discrepancy under the corr
 | Date | Release(s) | Adapter | Evidence | Authority change |
 |---|---|---|---|---|
 | 2026-11-25 | `NFL_REV2_CAL_20261024`, `NFL_W8_FULL_SLOPE_20261026` | `gambling/models/nfl/rev2_legacy.py` (frozen replay) | Golden `NFL_20261110_072712CST`; 72/72 archived score rows match | **None** — roles, tiers, probabilities and wagering flags unchanged |
+| 2026-11-25 | `NHL_ML_DAY0_V1_20261025`, `NHL_PL_DAY0_V1_20261025`, `NHL_OU_DAY0_V1_20261025`, `NHL_ML_V3`, `NHL_PL_V1`, `NHL_V15_CONDITIONAL_COUNT` | `gambling/models/nhl/day0_legacy.py` (frozen replay) | Golden `NHL_DAY0_20261112`; 132/132 archived rows; EV/Full Kelly recomputed by shared pricing equal archived values | **None**: Day-0 remains scoreboard champion with `wagering_authorized=false`; challengers unchanged; PL V1/V15 stay UNSCORED |
+
+### NHL Grand Salami V14 historical replay (2026-11-28)
+
+The original October 12 V14 source package and daily-residual method are recovered for audit. Exact archived checkpoint parity is not settlement certification: the historical method has nonzero residual equality on half-goal lines. It remains historical reference only, not a new release or promoted scorer. See [recovery evidence](sports/nhl-grand-salami-recovery.md). Any integer-goal distribution challenger is a separate research track; existing V11 authority is unchanged.
+
+Two integer-goal GS totals research challengers (symmetric split and parity-matched residuals) eliminate impossible half-goal pushes; neither is promoted. Season-forward 728-slate proxy-line comparison shows near-identical aggregate performance to market-sum Poisson baseline, not V15. No actual price ROI or staking/Kelly authorization. See [research evidence](sports/nhl-grand-salami-recovery.md).
+
+Original V13 paired-moneyline source archive recovered with exact November 4 source checksum; 2621 game IDs and reconstructed bin PMFs match original inputs within floating rounding. Original spread-contract checkpoint still unavailable. Matched V15 *clone* historical research (536 slates; 49 all-observed constituent inputs) does not establish improvement over market-sum Poisson or certify original V15. No new production release, authority switch or staking. See [GS recovery](sports/nhl-grand-salami-recovery.md).
