@@ -147,7 +147,7 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] M0: migration `0006_model_data` in `gambling/db/migrations`, applied by the existing migrator into `data/gambling.sqlite`. `md_*` tables reuse `model_releases` (no second registry), link runs to `capture_batches` / `quote_cohorts` / `model_scores`, carry `game_key` on rows. Importer for CSV/CSV.gz/Parquet/JSON/blob, time-safe retrieval, run pins, account/wager column guard, snapshot with SHA-256, CLI. All five golden fixtures replay identically from inputs materialized from a copy of the history database; the 19 pre-existing tables are byte-for-byte unchanged (`docs/model-data/README.md`).
 - [x] Growing masters: `ncaabb/master` (base FULL + APPEND chain keyed by `game_id`, `produced_by_run`, supersede-by-key, as-of reads); the master stays in the live database per user decision. Wiring into the NCAABB daily run comes with the NCAABB adapter.
 - [x] M1a: 0006 + master + golden import verified on a copy of the real `data/gambling.sqlite` (SHA-256 `ef84f3a0…`; 32 / 10,158 / 10,173); 18 existing tables unchanged; 5/5 PASSED (`docs/model-data/M1-verification-2026-11-25.md`).
-- [ ] M1b: migrate the live file on the PC after a verified offline backup.
+- [ ] M1b: verify the current PC migration ledger and complete the operational source import and readback. The migration freeze record documents PC application of 0006 and 0007 on November 25.
 - [ ] M2: read-only import of capture history, ESPN finals and recovered feature inputs, keyed by `game_key`.
 - [ ] M3: dual-run period: frozen outputs remain authoritative.
 - [ ] M4: independent validation and recorded authority decision.
@@ -192,4 +192,4 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] Wire daily incremental updates for all five sports, verify parity, review and merge. No automatic promotion.
 
 - [x] (2026-12-07) Recheck the live modeldata database locator across the accessible workspace, Library and Google Drive. No current gambling.sqlite/accounts.sqlite snapshot or matching checksum/backup receipt was available. The separate rolling source archive in the workspace passed CRC and embedded SQLite integrity/readback checks; it was not imported or substituted for the current DB, and no account write occurred. See docs/model-data/dataset-sync-inventory-2026-11-28.md.
-- [ ] M1b actual-PC import and readback remain blocked until a consistent current data/gambling.sqlite snapshot and SHA-256/backup receipt or an accessible private locator is provided.
+- [ ] Reconcile reviewed sources against a current consistent `data/gambling.sqlite` snapshot. The December 6 NCAABB import receipt identifies the PC database and pre-import backup. Access to either SQLite file is still pending.
