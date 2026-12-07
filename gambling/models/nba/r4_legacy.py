@@ -7,8 +7,10 @@ Releases (registry migration 0005):
 
 * ``NBA_R4_V27_20261030``: CHAMPION, wager-authorized in all three markets
   (``ACTIVE_RELEASE.json``: ``normal_wager: true``). Scorer label ``NBA_PREVIOUS_PRODUCTION_R4_20261030``.
-* ``NBA_R3_20261029``: CHALLENGER, ``ARTIFACTS_MISSING``. Every quote gets an explicit ``BLOCKED``
-  row, so the champion/challenger view shows the gap instead of hiding it.
+* ``NBA_R3_20261029``: CHALLENGER. In this adapter (archived Nov 12 replay, written when R3 was
+  ``ARTIFACTS_MISSING``) every quote gets an explicit ``BLOCKED``; the daily pipeline replaces those rows
+  with ``r3_legacy`` scores since R3 was recovered (2026-11-28). The replay's BLOCKED rows keep the
+  champion/challenger gap visible instead of hiding it.
 
 Mapping (verified against golden fixture ``NBA_R4_20261112``, 12/12 rows):
 
@@ -51,10 +53,6 @@ import csv
 import hashlib
 import json
 import math
-import shutil
-import subprocess
-import sys
-import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable, Mapping, Optional
@@ -131,19 +129,11 @@ def quotes_json_from_capture(quotes_csv: Path, date: str) -> str:
 def run_frozen_scorer(quotes_json: Path, history: Path, workdir: Optional[Path] = None) -> list[dict]:
     """Execute ``nba.py score`` unchanged (it verifies its own release hashes); return forecasts rows.
 
-    Needs the model environment (pandas/numpy/scipy; ``requirements-models.txt``).
+    Needs the model environment (pandas/numpy/scipy; ``requirements-models.txt``). Uses the shared,
+    pin-verifying launcher ``fullmarket.run_frozen`` (same as R3).
     """
-    with tempfile.TemporaryDirectory() as tmp:
-        work = Path(workdir or tmp)
-        shutil.copytree(LEGACY, work / "nba_r4", dirs_exist_ok=True)
-        out = work / "out"
-        done = subprocess.run([sys.executable, "-B", str(work / "nba_r4" / "nba.py"), "score", "--quotes",
-                               str(Path(quotes_json).resolve()), "--history", str(Path(history).resolve()),
-                               "--out", str(out)], cwd=work, capture_output=True, text=True)
-        if done.returncode != 0:
-            raise RuntimeError(done.stderr[-2000:])
-        with open(out / "forecasts.csv", newline="", encoding="utf-8") as f:
-            return list(csv.DictReader(f))
+    from gambling.models.nba import fullmarket as fm
+    return fm.run_frozen("R4", quotes_json, history, workdir=workdir)
 
 
 def load_frozen_board(capture: Path = CAPTURE_20261112, fixture: Path = FIXTURE, date: str = "2026-11-12") -> dict:

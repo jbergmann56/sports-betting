@@ -105,3 +105,12 @@ When a release records its own pre-bet eligibility decision (NCAABB V4 `stake_el
 ### Project-wide interactive ChatGPT presentation (2026-11-29)
 
 User preference: use an interactive positive-EV table for NBA, NCAABB, NCAAFB, NFL and NHL. Default to All models, with model/release filters (Champion, Challenger, research or external baseline as applicable), counts derived from displayed rows, and an optional new-signals-only checkbox (off by default). Retain chronological Central Time ordering, odds, original tier, EV, Full Kelly, Adjusted Kelly when supplied, supported external baseline EV and new/existing labels. Distinguish conditional EV, unverified quote timing and research-only authorization; distinguish unavailable Adjusted Kelly from zero authorized stake. Keep all rows in Excel/CSV. UI filtering never changes model eligibility, data, settlement or authorization. This is a ChatGPT presentation preference, not an application implementation claim.
+For an NBA manual board with a split Clippers history identity, Current Lines retains every affected quote with the status `BLOCKED_SPLIT_TEAM_IDENTITY`. Other matchups can still be scored.
+
+Manual NBA boards may show historical reconciled cash totals and cash per bet. Market aggregates appear in P&L Summary. Scored rows receive cash attribution only with strict pre-bet release, market, and tier evidence. The earliest board quote time bounds the eligible settlements.
+
+For an NBA cash segment, the account link must have the cleanser's exact-contract-and-price grade, its quote time must match the linked score at recorded millisecond precision, and its recorded original frozen tier must agree with the linked production-authorized score. Missing tier or a moved-price link leaves model cash P&L unavailable; market-level ledger amounts remain separate.
+
+The manual NBA workbook status and run manifest identify ESPN-checked history or an offline snapshot. An unresolved or conflicting required result blocks the operational scoring run.
+
+Open exposure is displayed only when a complete separate-account export window covers the board quote time. Reconstruct the open set from each NBA ticket's recorded placement and settlement times at that cutoff, including tickets now settled and excluding tickets placed later. A missing placement time that could affect the open set is `UNKNOWN_TICKET_TIME`; an uncovered cutoff is `UNKNOWN_COVERAGE`. Neither status substitutes zero.

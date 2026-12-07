@@ -53,6 +53,31 @@ class EspnCollectorTests(unittest.TestCase):
         body = path_or_bytes if isinstance(path_or_bytes, bytes) else Path(path_or_bytes).read_bytes()
         return espn.fetch(sport, day, getter=lambda url: body, now=clock(at))
 
+    def test_refresh_checks_overlap_and_appends_missing_finals(self):
+        from unittest.mock import patch
+
+        base = Path(self.tmp.name) / "base.csv"
+        base.write_text(",".join(espn.NBA_HISTORY_COLUMNS) + "\n"
+                        "2026-11-11|A|B,2026-11-11,2026/2027,A,B,101,100,test,1,False,False\n",
+                        encoding="utf-8")
+        boards = {
+            "2026-11-11": synthetic_nba([("A", "B", 101, 100, True), ("B", "A", 90, 80, True)], "2026-11-11"),
+            "2026-11-12": synthetic_nba([], "2026-11-12"),
+        }
+        def scoreboard(url):
+            return boards[next(day for day in boards if espn.scoreboard_url("NBA", day) == url)]
+
+        with patch.object(espn, "_http_get", side_effect=scoreboard):
+            feed, checks = espn.refresh_nba_history(self.con, base, "2026-11-12")
+        self.assertEqual([c["finals"] for c in checks], [2, 0])
+        self.assertEqual([row["game_key"] for row in feed["rows"]], ["2026-11-11|B|A"])
+        self.assertEqual(self.con.execute("select count(*) from espn_result_captures").fetchone()[0], 2)
+
+        boards["2026-11-12"] = synthetic_nba([("A", "B", 0, 0, False)])
+        with patch.object(espn, "_http_get", side_effect=scoreboard):
+            with self.assertRaisesRegex(espn.ResultsError, "2026-11-12: unresolved ESPN event"):
+                espn.refresh_nba_history(self.con, base, "2026-11-12")
+
     def test_urls(self):
         self.assertEqual(espn.scoreboard_url("NBA", "2026-11-12"),
                          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261112")

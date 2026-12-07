@@ -16,6 +16,8 @@ from tests.test_nba_adapter import MODEL_ENV, registry_authority
 
 GOLDEN_SHEET = Path(__file__).parent / "fixtures" / "betsheets" / "NBA_R4_20261112_betsheet.csv"
 NOW = datetime(2026, 11, 12, 18, 0, tzinfo=timezone.utc)
+# The archived Nov 12 regression sheet is the original R4-only sheet: no R3 scoring, no V3 layer.
+LEGACY = dict(r3_release_dir=None, full_market=False)
 
 
 def archived_forecasts():
@@ -49,7 +51,7 @@ class NbaPipelineTests(unittest.TestCase):
 
     def run_it(self, slate="2026-11-12", db=None, **kw):
         return run_nba_daily(slate, r4.CAPTURE_20261112, self.root, db, scorer=self.scorer, authority=self.auth,
-                             now=NOW, **kw)
+                             now=NOW, **{**LEGACY, **kw})
 
     def test_reproduces_the_frozen_sheet_byte_for_byte(self):
         m = self.run_it()
@@ -88,7 +90,7 @@ class NbaPipelineTests(unittest.TestCase):
         con.close()
         # a final on/before the base history's last date is not added again; the base ends Nov 11
         m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, self.root, db, scorer=self.scorer,
-                          authority=self.auth, now=datetime(2026, 11, 12, 18, 1, tzinfo=timezone.utc))
+                          authority=self.auth, now=datetime(2026, 11, 12, 18, 1, tzinfo=timezone.utc), **LEGACY)
         self.assertEqual(m["inputs"]["history"]["espn_rows_added"], 0)
 
     def test_unknown_team_names_stop_the_run(self):
@@ -110,7 +112,7 @@ class NbaPipelineTests(unittest.TestCase):
             self.run_it(db=db, base_history=base)
         m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, self.root, db, base_history=base,
                           allow_new_names=True, scorer=self.scorer, authority=self.auth,
-                          now=datetime(2026, 11, 12, 18, 2, tzinfo=timezone.utc))
+                          now=datetime(2026, 11, 12, 18, 2, tzinfo=timezone.utc), **LEGACY)
         self.assertEqual((m["inputs"]["history"]["espn_rows_added"], m["inputs"]["history"]["new_team_names"]),
                          (1, ["Nowhere Comets"]))
 
@@ -135,7 +137,7 @@ class NbaPipelineTests(unittest.TestCase):
 
     @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
     def test_frozen_scorer_through_the_pipeline(self):
-        m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, self.root, None, authority=self.auth)
+        m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, self.root, None, authority=self.auth, **LEGACY)
         got = read_csv(Path(m["run_dir"]) / "betsheet.csv")
         want = read_csv(GOLDEN_SHEET)
         self.assertEqual(len(got), len(want))

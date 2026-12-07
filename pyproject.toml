@@ -16,6 +16,12 @@ parquet = ["pyarrow>=15"]
 [project.scripts]
 gambling-research = "gambling.cli:main"
 
+[tool.uv]
+# The core package remains usable on Python 3.11, while the pinned model extra
+# requires NumPy 2.5.5 (Python >=3.12). Lock the research environment for the
+# local 3.12 interpreter and the 3.13 golden-replay CI environment.
+environments = ["python_version >= '3.12' and python_version < '3.14'"]
+
 [tool.setuptools.packages.find]
 include = ["gambling*"]
 
