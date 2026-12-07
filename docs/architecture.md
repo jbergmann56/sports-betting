@@ -61,3 +61,6 @@ Validated PuckCast captures are persisted as external evidence in append-only `e
 ## Completed-result evidence boundary (2026-12-03)
 
 Official NHL completed-score captures are normalized and stored as append-only evidence with raw-response hashes, capture timestamps, and per-game scores. This evidence is separate from frozen model scores and staged historical-state publication; importing a result cannot rewrite prior observations or promote a model.
+## Model-input database (2026-11-25)
+
+`gambling/modeldata/` — versioned, append-only store for model inputs, in the same SQLite file as the rolling history (`data/gambling.sqlite`, migration `0006_model_data`, `md_*` tables): immutable source files by SHA-256, dataset versions with lossless rows and status events, time-safe retrieval, run input pins, column guard that rejects account/wager exports. It builds on the existing model: runs reference `model_releases`, link to `capture_batches`, `quote_cohorts` and `model_scores`, and rows carry `game_key`. Existing tables are not altered. Sportsbook account data stays out (separate accounts database). See `docs/model-data/README.md`.
