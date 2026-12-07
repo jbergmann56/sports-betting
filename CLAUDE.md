@@ -64,3 +64,7 @@ Before any model migration read `docs/handoff/MODEL_TRANSFER_AUDIT_2026-11-24.md
 ## December 7, 2026 — operational betsheet and model migration
 
 Read `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md` before connecting the ChatGPT research/betsheet workstreams to the app, integrating more recent sport branches, or building Streamlit. This plan distinguishes code already on `main` from later merged-to-sport, open-PR and private-local artifacts, and adds a single scored-market contract for CLI, export, dashboard and chat. It is a development proposal, not release authorization. Keep immutable original model/quote records and separate account P&L.
+ 
+## Proposed single operational bet-sheet owner and synchronization
+
+Read the ownership amendment in `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md` and `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`. Claude Code owns the operational bet-sheet/application work; ChatGPT/Codex owns model research, executable candidate handoffs and independent model evaluation. Once adopted, this replaces routine dual bet-sheet development, not research or frozen-replay verification. Fetch and record the actual base SHA, registered release and data snapshot before work; return linked, reproducible implementation evidence after handoff. Preserve all original authorization and per-sport cutover gates. This proposed documentation does not certify deployment.

@@ -129,3 +129,13 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Build a new Streamlit frontend over the shared APIs; optional cloud deployment remains a separate future decision.
 
 No frozen scorer, price, tier, Kelly method, betting authorization, actual wager record or data migration was changed by this documentation update.
+ 
+## Proposed operational ownership and synchronization — 2026-12-07
+
+- [x] Document single operational owner, model research handoff, release/data checks and acknowledgement protocol in the existing migration plan.
+- [ ] User adopts ownership change; Claude acknowledges transfer of unfinished operational work across five sports.
+- [ ] Reconcile actual operational PR dependencies and complete C0–C7, with research PRs kept separate.
+- [ ] Verify implementation receipts, installed release and source snapshot manifests, per-sport cutover evidence and rollback.
+- [ ] Establish recurring reconciliation report using existing decision records; verify any configured automation separately.
+
+No runtime, schedule, source database, model authority or account data is changed by this amendment.

@@ -53,3 +53,8 @@ ChatGPT reviews exact code, frozen outputs and report; repeats or independently 
 - Dataset version, release and quote cohorts must not drift between research and implementation without an explicit audit trail.
 - Keep personal account and financial data out of Git; pass only privacy-safe, aggregated synthetic or redacted fixtures for engineering.
 - Claude should not conduct unapproved research-based auto-refits; it may surface engineering or test anomalies for ChatGPT to assess.
+
+## Proposed operational ownership consolidation (2026-12-07)
+
+See the [ownership and synchronization amendment](../migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md). Claude owns daily bet sheets and application implementation; ChatGPT/Codex owns model research, candidate artifacts and independent evaluation. On adoption, routine operational bet-sheet production is no longer a ChatGPT responsibility. Preserve historical evidence and transfer unfinished operational work with acknowledgement. Before each work session verify Git base, release identity and data snapshot; close each meaningful handoff with a linked implementation/test receipt and record actual deployed release separately from approval. Keep scientific research and all original authority gates unchanged. Private databases are not synchronized merely by GitHub.
+
