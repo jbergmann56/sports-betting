@@ -276,3 +276,12 @@ Formal progress is 25/52: A 3/11, B 3/7, C 6/10, D 4/9, E 1/6, F 8/9. Newly comp
 - [x] Verify the eight-output frozen NCAAFB golden replay; all outputs are IDENTICAL. Focused suite: 59 passed, zero skipped. Full suite: 219 passed, one unrelated NCAABB external-input skip.
 
 Formal NCAAFB scorecard progress: **26/52 (50.0%)** — A 3/11, B 3/7, C 6/10, D 5/9, E 1/6, F 8/9. Remaining: A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E2–E6; F9. F9 remains open pending authenticated point-in-time inputs. The Dec. 5 run is research-only; PR #29 remains draft/open/unmerged. No model promotion or merge.
+
+
+## NCAAFB Scorecard Population Remediation — S25 (2026-12-06)
+
+- Progress: **30/52 tasks complete (57.7%)**. Detailed task-by-task status is in [S25 checkpoint](docs/research/ncaafb-scoring-completeness-s25.md).
+- Newly completed: D6–D8 (local historical cash registry and original model/tier P&L cohorts) and E2 (search of all project/Gambling ZIP archives for the NCAAFB Adjusted Kelly optimizer; no executable NCAAFB optimizer or Champion posterior-node archive found).
+- Remaining: A4–A11; B3, B5–B7; C7–C10; D3; E3–E6; F9.
+- Dec. 5 output remains research-only. Historical cash stays separate from current-board rows; Adjusted Kelly, structural segments and certified SP+ spread/total EV remain missing.
+- PR #29 remains draft/open/unmerged. No model promotion or wager authorization changed.
