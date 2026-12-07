@@ -20,6 +20,16 @@ def number(value):
     except (TypeError, ValueError):
         return None
 
+def american_odds(value):
+    """Valid American odds (finite, |odds| >= 100) or None."""
+    x = number(value)
+    return x if x is not None and abs(x) >= 100 else None
+
+def market_line(value):
+    """A spread/total line on a whole or half point, or None."""
+    x = number(value)
+    return x if x is not None and abs(x * 2 - round(x * 2)) < 1e-9 else None
+
 def unique(rows, fields):
     result = {}
     for r in rows:
@@ -63,12 +73,24 @@ def adapt(predictions, opportunities, quotes, event_to_game, snapshot_id):
                 or timestamp(p.get("start_time_utc")) != start):
             out.append(missing(BLOCKED, "V5_POINT_IN_TIME_PROVENANCE_UNVERIFIED"))
             continue
-        price = number(o.get("offered_odds"))
-        line = number(p.get("market_line"))
-        if q.market == "Spread" and q.side == "Home" and line is not None:
-            line = -line
+        # scored by the frozen run after its data cutoff and the quote, before tip
+        scored = timestamp(p.get("scored_timestamp_utc"))
+        if scored is None or scored < cutoff or scored < quote or scored >= start:
+            out.append(missing(BLOCKED, "V5_SCORING_TIMESTAMP_INVALID"))
+            continue
+        price = american_odds(o.get("offered_odds"))
+        if price is None or american_odds(q.american_odds) is None:
+            out.append(missing(BLOCKED, "V5_INVALID_AMERICAN_ODDS"))
+            continue
         if q.market == "Moneyline":
             line = None
+        else:
+            line = market_line(p.get("market_line"))
+            if line is None or market_line(q.line) is None:
+                out.append(missing(BLOCKED, "V5_SPREAD_OR_TOTAL_LINE_MISSING"))
+                continue
+            if q.market == "Spread" and q.side == "Home":
+                line = -line
         if price != q.american_odds or line != q.line:
             out.append(missing(BLOCKED, "V5_QUOTE_LINE_OR_PRICE_MISMATCH"))
             continue
@@ -85,7 +107,7 @@ def adapt(predictions, opportunities, quotes, event_to_game, snapshot_id):
             model_action="SHADOW_ONLY", legacy_ev=number(o.get("shadow_ev")),
             legacy_full_kelly=number(o.get("shadow_full_kelly")),
             adjusted_kelly_null_reason="V5 joint portfolio Kelly unavailable",
-            score_as_of_utc=p.get("scored_timestamp_utc"),
+            score_as_of_utc=scored.isoformat(),
             diagnostics={"snapshot_id":snapshot_id,"matched_side_segment_ids":o.get("matched_side_segment_ids"),
                          "data_cutoff_timestamp_utc":p.get("data_cutoff_timestamp_utc")}))
     return out
