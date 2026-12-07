@@ -28,7 +28,7 @@ The Dec. 5 rows remain research-only: 10 numeric EV/Full Kelly values are from S
 
 Verified local deliverable hashes:
 - Excel: `389007e897ce5701196da887f2e0ba101df0b15aef2c734993d8e8c994eb9838`
-- CSV: `30c8aa938fd30b2ce69884d04bee3a95a04695eb21a0c4b844e82172a454c9d1`
+- CSV: `30c8aa938fd30b2ce69884d04bee3a95a04695eb21a0c4b844d82172a454c9d1`
 - JSON: `f7c68755901bf0787a29a13e7eaa24a0a4bf53907cca255bafd9d5bbf4eace97`
 - Interactive HTML: `b06d4266cd659080dba8da739afa444436d08dfc360d019672500d1dcc9ac02a`
 
