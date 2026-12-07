@@ -1,0 +1,24 @@
+{
+  "run_id": "NCAABB_20261128_RESEARCH",
+  "artifact": "NCAABB_20261128_MODELDATA_TRANSFER.zip",
+  "bytes": 22552709,
+  "sha256": "1368ae6941688290a511c0162ee13d51e980f4dbf94a637a477a0bbce1ac5a19",
+  "evidence_files": 82,
+  "prior_manifest_checks_passed": 16,
+  "packaged_file_checks_passed": 82,
+  "zip_integrity": "PASS",
+  "embedded_manifest": "TRANSFER_MANIFEST.json",
+  "embedded_reconciliation": "RECONCILIATION.json",
+  "database_import": "NOT_RUN",
+  "target_duplicates": "UNKNOWN",
+  "target_conflicts": "UNKNOWN",
+  "quote_timing": "UNVERIFIED",
+  "publish": false,
+  "promotion": false,
+  "storage": "Transfer archive must be copied separately to protected local storage; source bytes not committed to public GitHub.",
+  "reproduction_limitations": [
+    "Unchanged workbook builder expects original platform ZIP or adaptation to extracted ledger.",
+    "Original bookmaker quote timestamps and event IDs unavailable.",
+    "Target SQLite unavailable for import verification."
+  ]
+}
