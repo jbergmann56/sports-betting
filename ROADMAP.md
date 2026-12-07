@@ -280,8 +280,9 @@ Formal NCAAFB scorecard progress: **26/52 (50.0%)** — A 3/11, B 3/7, C 6/10, D
 
 ## NCAAFB Scorecard Population Remediation — S25 (2026-12-06)
 
-- Progress: **30/52 tasks complete (57.7%)**. Detailed task-by-task status is in [S25 checkpoint](docs/research/ncaafb-scoring-completeness-s25.md).
-- Newly completed: D6–D8 (local historical cash registry and original model/tier P&L cohorts) and E2 (search of all project/Gambling ZIP archives for the NCAAFB Adjusted Kelly optimizer; no executable NCAAFB optimizer or Champion posterior-node archive found).
-- Remaining: A4–A11; B3, B5–B7; C7–C10; D3; E3–E6; F9.
-- Dec. 5 output remains research-only. Historical cash stays separate from current-board rows; Adjusted Kelly, structural segments and certified SP+ spread/total EV remain missing.
+- Progress: **27/52 tasks complete (51.9%)**. See the [S25 checkpoint](docs/research/ncaafb-scoring-completeness-s25.md) for the full task status and evidence.
+- Newly completed: E2 (archive search for an NCAAFB Adjusted Kelly optimizer; no NCAAFB-specific executable optimizer or Champion posterior-node archive was found).
+- Cash timing correction: later v10/v14 account-time review supersedes the early v7 interpretation. Of 36 exact-contract archive matches, 34 are post-bet; the remaining two account rows are not independently verified. D6–D8 remain open. The reconciled two-ticket cash cohort stays separate from model attribution.
+- Remaining: A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E3–E6; F9.
+- Dec. 5 output remains research-only; zero current score rows receive historical cash. Adjusted Kelly, verified structural segments and certified SP+ spread/total EV remain unavailable.
 - PR #29 remains draft/open/unmerged. No model promotion or wager authorization changed.
