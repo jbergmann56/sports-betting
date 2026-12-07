@@ -330,4 +330,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [The source audit](docs/research/ncaafb/NORMALIZATION_CONTRACT_AUDIT_20261206.md) identifies4 cumulative within-season Week8+ sample-SD implementations and3 stored-Z scorer contexts. No fixed divisor is declared. Exact65/69 membership/cutoff authority remains open; no scaler/model/gate change or prospective admission.
 
-- [ ] Inspect existing calibration receipts, then recover/inventory the original45-contract Champion calibration ledger and reference-feature/cutoff metadata from retained/connected sources. Keep Champion2023–25+Week8 and Shadow2018–2024 cohorts distinct; no refitting or reconstructed-ledger substitution.
+- [x] Inspect existing calibration receipts, then recover/inventory the original45-contract Champion calibration ledger and reference-feature/cutoff metadata from retained/connected sources. Keep Champion2023–25+Week8 and Shadow2018–2024 cohorts distinct; no refitting or reconstructed-ledger substitution.
+
+
+## NCAAFB Champion calibration membership (2026-12-06)
+
+[Recovered41+4 membership](docs/research/ncaafb/CHAMPION_CALIBRATION_MEMBERSHIP_20261206.md) matches original source hashes and V2 group counts exactly:45 decisive,25W20L. Native capture/historical feature chronology remains open; no new prospective games or model changes. Standing [analysis reporting](docs/handoff/MODEL_ANALYSIS_REPORTING.md) now persists the user requirement for every run.
+
+- [ ] Crosswalk exact41 original identities/slope/Z to retained closure/support feature and reference-population frames; separately audit observation cutoffs without replacing frozen membership or prices.
