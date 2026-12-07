@@ -33,7 +33,8 @@ def _cash(row: dict, actual: Optional[dict]) -> dict:
         return dict(cash_coverage="ACCOUNTS_DB_NOT_SUPPLIED")
     if actual.get("run_id") is None:
         return dict(cash_coverage="NO_PASSED_ACCOUNTS_RUN")
-    through = actual.get("coverage_last_placed_utc")
+    through = actual.get("coverage_last_placed_utc")   # last placement with pre-bet attribution evidence
+    ledger_to = (actual.get("exposure") or {}).get("coverage_to")   # end of the raw Bovada export coverage
     tier = row.get("original_tier")
     if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
         return dict(cash_coverage="NOT_APPLICABLE: no original tier on this side")
@@ -41,10 +42,12 @@ def _cash(row: dict, actual: Optional[dict]) -> dict:
         return dict(cash_coverage=f"UNAVAILABLE: {actual.get('attribution_status')} (scoring database needed for links)")
     ev = actual.get("by_segment", {}).get((row["model_release_id"], row["market"], tier))
     if not ev:
-        return dict(cash_coverage=f"NO_STRICT_PREBET_LINKS: accounts run {actual['run_id']}; NBA placements through {through}")
+        return dict(cash_coverage=f"NO_STRICT_PREBET_LINKS: accounts run {actual['run_id']}; ledger through {ledger_to}; "
+                                  f"pre-bet attribution evidence through {through}")
     return dict(cash_pnl=ev["pnl"], cash_stake=ev["stake"], cash_n_bets=ev["n"],
                 cash_pnl_per_bet=round(ev["pnl"] / ev["n"], 2) if ev["n"] else None,
-                cash_coverage=f"STRICT_PREBET_LINKS: accounts run {actual['run_id']}; NBA placements through {through}")
+                cash_coverage=f"STRICT_PREBET_LINKS: accounts run {actual['run_id']}; ledger through {ledger_to}; "
+                              f"pre-bet attribution evidence through {through}")
 
 
 def _exposure(actual: Optional[dict]) -> dict:
