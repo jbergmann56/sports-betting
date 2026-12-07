@@ -7,8 +7,9 @@ Board: the verified Nov 28 native capture (fixture nba_consolidated_20261128) an
 2. daily pipeline sheet (``gambling daily NBA`` betsheet.csv, 54 shared columns) vs runtime rows (66 NBA columns):
    same contract x release coverage, identical P/EV/Kelly/tier on every row the frozen scorer evaluated.
 
-Known divergences found by N1 are asserted explicitly so the N2 contract work must resolve them deliberately:
-``test_known_divergences`` changes when they are fixed.
+Known divergences found by N1 are asserted explicitly. N2 resolved D1-D3 in the v1 row contract
+(tests/test_betsheet_contract_v1.py); this test still pins the *runtime's own output*, which keeps the legacy labels
+until the single writer (N4) replaces it, so it changes only then.
 """
 import csv
 import json

@@ -91,7 +91,34 @@ Test: `tests/test_nba_n1_parity.py` (5 tests, pinned model environment). Board: 
 |---|---|---|
 | D1 | The runtime gives the 30 sides the frozen scorer never evaluated an original tier of **Pass**; the daily sheet labels them `NOT_EVALUATED_BY_MODEL` / tier `NONE` | Project rule 3: not evaluated ≠ Pass. Contract keeps the daily sheet's labels |
 | D2 | Same Adjusted Kelly value, two labels: `LEGACY_NOT_PORTFOLIO_CERTIFIED` vs `SHADOW_ONLY: … not certified; open exposure NOT SUPPLIED` | One vocabulary in the contract (`adjusted_kelly_certification` + reason, including exposure coverage) |
-| D3 | The daily sheet carries no probability on 56 of 60 rows; the runtime gives a broad V3 calibrated probability on every row (research only, not authorized) | Keep the authorized P where the frozen scorer evaluated; carry V3 broad P/EV in the `derived_*` research columns with source `V3_BROAD_SHADOW`, never as a tier |
+| D3 | The daily sheet carries no probability on 56 of 60 rows; the runtime gives a broad V3 calibrated probability on every row (research only, not authorized) | Keep the authorized P where the frozen scorer evaluated; carry V3 broad P/EV as research columns with the source named, never as a tier. *(N2 implemented this as `research_*` with source `BROAD_V3_CALIBRATED`, not `derived_*`; see §8.)* |
 | D4 | A pasted 12-field board has no start time (`Tip CT` = UNKNOWN), so chronological order is lost | N3 intake: accept `start_utc` per game, or join the ESPN schedule and label the source; never invent a time |
 
 Not yet done in N1: a recent user-pasted board compared against your current reference sheet. That needs the board and sheet from you (§5).
+
+
+## 8. N2 results (2026-12-07)
+
+Module `gambling/betsheets/contract.py`; tests `tests/test_betsheet_contract_v1.py` (23 tests: 14 run without the model environment, 9 more need it and cover the Nov 28 golden merge). Contract text: `docs/betsheets/shared-contract.md` § betsheet_run_v1.
+
+| Step gate (plan) | Result |
+|---|---|
+| 54→v1 map | v1 begins with the 54 shared columns in order; the merge leaves all 54 byte-equal to the daily sheet on all 60 rows |
+| 66→v1 map | Every runtime column has one documented destination; a test fails if a column is added without a decision. Three columns are dropped only because the test recomputes them from kept fields (break-even, edge, conditional EV) |
+| Row conservation | 64 runtime rows + 60 daily rows → 60 v1 rows, unique `(quote_id, model_release_id)`, `validate_v1` clean |
+| No double counting | The runtime positive-EV view lists a contract twice when both its original-tier and broad rows are positive; the v1 view lists it once. The test asserts the exact difference and that the fixture exercises it |
+
+| Divergence | Resolution in v1 |
+|---|---|
+| D1 | 30 not-evaluated sides keep tier `NONE` and no pricing; the runtime's `Pass` becomes `research_tier` |
+| D2 | One vocabulary: certification `LEGACY_NOT_PORTFOLIO_CERTIFIED` plus exposure status `OPEN_EXPOSURE_NOT_SUPPLIED` on the 4 sized rows; null elsewhere |
+| D3 | Broad V3 probability on all 60 rows as `research_*`, `RESEARCH_ONLY_NOT_AUTHORIZED`; frozen `p_win` still empty on the same 56 rows |
+| D4 | Contract carries `start_time_status` and the validator rejects an invented time. Accepting or joining a real start time is N3 |
+
+Other results: a pasted board and the captured board give identical research columns; a tampered runtime row (EV changed) or an unmatched runtime row raises `ContractError`.
+
+**What N2 did not do.** The runtime's own outputs are unchanged and the golden fixtures still pin them, so the runtime still prints `Pass` and `SHADOW_ONLY` until N4 replaces its writer; `test_known_divergences` in the N1 test keeps asserting that legacy output on purpose. No sport writes v1 files yet. One production-code line moved: the runtime's "not evaluated" reason string became the constant `NOT_EVALUATED_REASON` (same text; fixture hashes unchanged).
+
+**Deviation from §7.** D3 was planned in `derived_*` with source `V3_BROAD_SHADOW`. `derived_*` carries no EV or Kelly by decision 3, but the approved presentation standard shows research EV, so v1 uses a separate `research_*` set.
+
+**Next: N3**, one intake path for captured and pasted boards (start time from the board, or the ESPN schedule with its source labelled; never invented).

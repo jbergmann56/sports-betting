@@ -338,6 +338,11 @@ def score_run(run_dir: Path, v3, cfg, check_r4: bool = True) -> dict:
                 shas=dict(quotes=_sha(qjson), history=_sha(hist), capture=_sha(capture)))
 
 
+# The frozen NBA rules evaluate a subset of the quoted sides. For any other side the runtime row carries this exact
+# reason (gambling.betsheets.contract keys the "not evaluated" status off it; a test pins the literal).
+NOT_EVALUATED_REASON = "side not evaluated by frozen rule"
+
+
 def _tip_ct(start_utc: str) -> str:
     """Tip time in Central; manually supplied quotes may carry no start time."""
     if not start_utc:
@@ -498,7 +503,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Probability Framework": f"{fm.V3_LABEL} ({fm.V3_RELEASE_ID})",
                                  "History SHA-256": snap["shas"]["history"][:16],
                                  "Quotes SHA-256": snap["shas"]["capture"][:16],
-                                 "Reason": "Partial board: candidate tier from frozen V3; native rule not replayed" if partial else native["Reason"] if native else "side not evaluated by frozen rule"})
+                                 "Reason": "Partial board: candidate tier from frozen V3; native rule not replayed" if partial else native["Reason"] if native else NOT_EVALUATED_REASON})
     return rows, lines
 
 

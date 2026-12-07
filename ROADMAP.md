@@ -502,4 +502,5 @@ No frozen scorer, probability, tier, Kelly method, authorization, wager record o
 
 - [x] Plan: `docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md` (one runtime: `daily NBA` + runtime features).
 - [x] N1 `tests/test_nba_n1_parity.py`: pasted vs captured board identical on model fields; daily sheet vs runtime identical on all evaluated rows and coverage (60 contract × release pairs). Divergences D1–D4 recorded.
+- [x] N2 `gambling/betsheets/contract.py` + `tests/test_betsheet_contract_v1.py` (23 tests): `betsheet_run_v1` row contract (54 shared + 18 additive columns + `nba_*` extension), 66-column runtime map, `validate_v1`, `positive_ev_view`, `merge_nba_runtime`. D1–D3 resolved in the contract (not-evaluated stays `NONE`; one Adjusted Kelly vocabulary + exposure status; broad V3 probability as `research_*`, never authorized); D4 start-time status carried, intake is N3. Runtime outputs and scorers unchanged; no sport writes v1 files yet (N4).
 - [ ] N2 `betsheet_run_v1` contract resolving D1–D3 · N3 single intake (D4) · N4 single writer · N5 joins · N6 retire duplicates · N7 dual-run (3 slates) · N8 cutover.
