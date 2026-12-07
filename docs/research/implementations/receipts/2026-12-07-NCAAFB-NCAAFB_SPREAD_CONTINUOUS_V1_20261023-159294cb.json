@@ -1,0 +1,30 @@
+{
+  "base_sha": "fcc015fd443b99e1c35de3276170ea1cc46099c0",
+  "blockers": [],
+  "decision_ref": "docs/research/implementations/2026-11-24-model-transfer-readiness.md ; docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md",
+  "implementation_sha": "5d528150856aedffed5ffc65b8e02fe256bd7d6e",
+  "inputs": [
+    {
+      "name": "tests/golden/fixtures/NCAAFB_20261102/MANIFEST.json",
+      "sha256": "f32be2f7f9832c03a179f64fa7ea91acf13a1e190dc2d90b99a7eb555a63b7b5"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "Initial receipt from existing golden-parity evidence on the C1 integration tree; no role change.",
+  "parity": {
+    "fixture": "tests/golden/fixtures/NCAAFB_20261102/MANIFEST.json",
+    "status": "EXACT"
+  },
+  "receipt_id": "2026-12-07-NCAAFB-NCAAFB_SPREAD_CONTINUOUS_V1_20261023-159294cb",
+  "recorded_utc": "2026-12-07T15:00:00+00:00",
+  "registry_at_receipt": {
+    "role": "CHALLENGER",
+    "scoring_authority": 0,
+    "sport": "NCAAFB",
+    "wagering_authorized": 0
+  },
+  "release_id": "NCAAFB_SPREAD_CONTINUOUS_V1_20261023",
+  "role": "CHALLENGER",
+  "sport": "NCAAFB",
+  "workflow_state": "VALIDATED"
+}
