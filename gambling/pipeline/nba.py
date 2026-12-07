@@ -231,9 +231,11 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     manifest["inputs"]["board"] = _board_evidence(board, quotes_csv, blocked_identity, identity_audit)
     manifest["previous_run"] = str(previous["run_dir"]) if previous else None
     if full_market:
-        from gambling.pipeline.nba_v1 import write_v1
+        from gambling.pipeline.nba_v1 import latest_retro_report, write_v1
+        retro = latest_retro_report(out_root) if accounts_db else None
         manifest["outputs"]["v1"] = write_v1(run_dir, rows, fm_rows, board=manifest["inputs"]["board"],
-                                             run_id=run_id, actual=actual)
+                                             run_id=run_id, actual=actual, retro=retro)
+        manifest["retro_attribution_report"] = retro.get("report") if retro else None
         if actual is not None:
             manifest["accounts"] = {"run_id": actual["run_id"], "attribution_status": actual["attribution_status"],
                                     "nba_placements_through": actual["coverage_last_placed_utc"],

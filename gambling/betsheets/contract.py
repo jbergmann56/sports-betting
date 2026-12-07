@@ -42,6 +42,8 @@ ADDITIONS = [
     "run_id", "source_kind", "quote_freshness", "start_time_source", "board_sha256",
     "cash_pnl", "cash_stake", "cash_n_bets", "cash_pnl_per_bet", "cash_coverage",
     "open_exposure_status", "open_exposure_count", "open_exposure_risk",
+    # retrospective attribution under the current releases (never pre-bet evidence; never summed with cash_*)
+    "cash_retro_pnl", "cash_retro_stake", "cash_retro_n_bets", "cash_retro_pnl_per_bet", "cash_retro_basis",
 ]
 SOURCE_KINDS = ("USER_PASTED", "PUBLIC_FEED_CAPTURE", "ARCHIVED_CAPTURE")
 QUOTE_FRESHNESS = ("CAPTURE_TIMESTAMPED", "USER_ASSERTED_PREGAME", "HISTORICAL_OR_UNVERIFIED")
@@ -234,6 +236,8 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
         cash = [x for x in ("cash_pnl", "cash_stake", "cash_n_bets") if not _blank(r.get(x))]
         if cash and _blank(r.get("cash_coverage")):
             problems.append(f"CASH_WITHOUT_COVERAGE {k}")
+        if not _blank(r.get("cash_retro_pnl")) and not str(r.get("cash_retro_basis") or "").startswith("RETROSPECTIVE_CURRENT_AUTHORITY"):
+            problems.append(f"RETRO_CASH_UNLABELLED {k}")
         if not _blank(r.get("open_exposure_count")) and r.get("open_exposure_status") != "COVERED":
             problems.append(f"EXPOSURE_WITHOUT_COVERAGE {k}")
     return problems

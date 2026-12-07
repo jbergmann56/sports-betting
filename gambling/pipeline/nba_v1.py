@@ -50,6 +50,46 @@ def _cash(row: dict, actual: Optional[dict]) -> dict:
                               f"pre-bet attribution evidence through {through}")
 
 
+def _retro(row: dict, retro: Optional[dict]) -> dict:
+    """Cash of tickets the CURRENT release retrospectively qualifies (gambling.performance.retro_nba report)."""
+    if retro is None:
+        return dict(cash_retro_basis="RETRO_REPORT_NOT_SUPPLIED")
+    tier = row.get("original_tier")
+    if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
+        return {}
+    basis = (f"RETROSPECTIVE_CURRENT_AUTHORITY (not pre-bet): settled tickets the release qualifies today at the "
+             f"price taken; accounts run {retro.get('accounts_run_id')}; report {retro.get('report')}")
+    cutoff = row.get("quote_as_of_utc") or ""
+    tickets = [t for t in retro.get("tickets", []) if t["release_id"] == row["model_release_id"]
+               and t["market"] == row["market"] and t["retro_tier"] == tier
+               and t["retro_status"].endswith("RETRO_QUALIFIED_POSITIVE_EV")
+               and t["settled_utc"] and _instant(t["settled_utc"]) <= _instant(cutoff)] if cutoff else []
+    seg = dict(n=len(tickets), stake=sum(float(t["stake"]) for t in tickets),
+               pnl=sum(float(t["pnl"]) for t in tickets)) if tickets else None
+    basis += f"; tickets settled by {cutoff}"
+    if not seg:
+        return dict(cash_retro_basis=basis + "; no qualifying tickets")
+    return dict(cash_retro_pnl=round(seg["pnl"], 2), cash_retro_stake=round(seg["stake"], 2),
+                cash_retro_n_bets=seg["n"], cash_retro_pnl_per_bet=round(seg["pnl"] / seg["n"], 2),
+                cash_retro_basis=basis)
+
+
+def _instant(v: str):
+    from datetime import datetime, timezone
+    return datetime.fromisoformat(str(v).replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def latest_retro_report(data_dir: Path) -> Optional[dict]:
+    reports = sorted(Path(data_dir).glob("accounts/reports/retro-nba-*/segments.json"))
+    if not reports:
+        return None
+    out = json.loads(reports[-1].read_text(encoding="utf-8"))
+    out["report"] = reports[-1].parent.name
+    with open(reports[-1].parent / "tickets.csv", newline="", encoding="utf-8") as f:
+        out["tickets"] = list(csv.DictReader(f))
+    return out
+
+
 def _exposure(actual: Optional[dict]) -> dict:
     if actual is None:
         return dict(open_exposure_status="ACCOUNTS_DB_NOT_SUPPLIED")
@@ -69,13 +109,14 @@ def _start_source(row: dict, board: dict) -> str:
 
 
 def build_v1(daily_rows: list[dict], fm_rows: list[dict], *, board: dict, run_id: str,
-             actual: Optional[dict]) -> list[dict]:
+             actual: Optional[dict], retro: Optional[dict] = None) -> list[dict]:
     rows = c.merge_nba_runtime(daily_rows, fm_rows)
     exposure = _exposure(actual)
     for r in rows:
         r.update(run_id=run_id, source_kind=board["source_kind"], quote_freshness=board["quote_freshness"],
                  board_sha256=board["raw_sha256"], start_time_source=_start_source(r, board))
         r.update(_cash(r, actual))
+        r.update(_retro(r, retro))
         r.update(exposure)
     problems = c.validate_v1(rows)
     if problems:
@@ -121,10 +162,10 @@ def _write_xlsx(path: Path, positive: list[dict], rows: list[dict], run: dict) -
 
 
 def write_v1(run_dir: Path, daily_rows: list[dict], fm_rows: list[dict], *, board: dict, run_id: str,
-             actual: Optional[dict]) -> dict:
+             actual: Optional[dict], retro: Optional[dict] = None) -> dict:
     """Write the v1 outputs into ``run_dir``; return the manifest block (hashes and counts)."""
     run_dir = Path(run_dir)
-    rows = sorted(build_v1(daily_rows, fm_rows, board=board, run_id=run_id, actual=actual), key=_chrono)
+    rows = sorted(build_v1(daily_rows, fm_rows, board=board, run_id=run_id, actual=actual, retro=retro), key=_chrono)
     positive = c.positive_ev_view(rows)
     _write_csv(run_dir / "betsheet_v1.csv", rows, c.V1_COLUMNS)
     _write_csv(run_dir / "betsheet_v1_positive_ev.csv", positive, POSITIVE_COLUMNS)

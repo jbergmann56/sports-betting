@@ -195,3 +195,27 @@ class PastedVersusCaptured(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RetrospectiveAttribution(unittest.TestCase):
+    def test_moneyline_bound_rules_out_b_plus_only_when_rigorous(self):
+        from gambling.performance.retro_nba import _imp
+        self.assertGreaterEqual(_imp(-150) / (_imp(-150) + 1), 0.30)   # favourite: B+ impossible on this side
+        self.assertLess(_imp(290) / (_imp(290) + 1), 0.30)             # long dog: needs the opposite price
+
+    def test_retro_cash_is_separate_and_labelled(self):
+        from gambling.pipeline.nba_v1 import _retro
+        row = dict(model_release_id="NBA_R4_V27_20261030", market="Spread", original_tier="B", model_status="SCORED",
+                   quote_as_of_utc="2026-11-28T15:00:00+00:00")
+        t = dict(release_id="NBA_R4_V27_20261030", market="Spread", retro_tier="B",
+                 retro_status="RETRO_QUALIFIED_POSITIVE_EV", stake="20", pnl="5")
+        retro = dict(accounts_run_id=5, report="retro-nba-x", segments={}, tickets=[
+            {**t, "settled_utc": "2026-11-20T04:00:00+00:00"}, {**t, "settled_utc": "2026-11-21T04:00:00+00:00"},
+            {**t, "settled_utc": "2026-11-29T04:00:00+00:00", "pnl": "-20"}])   # settles after the quote: excluded
+        out = _retro(row, retro)
+        self.assertEqual((out["cash_retro_pnl"], out["cash_retro_n_bets"]), (10.0, 2))
+        self.assertTrue(out["cash_retro_basis"].startswith("RETROSPECTIVE_CURRENT_AUTHORITY"))
+        self.assertEqual(_retro(row, None), {"cash_retro_basis": "RETRO_REPORT_NOT_SUPPLIED"})
+        bad = {**dict.fromkeys(c.V1_COLUMNS), "quote_id": "x", "model_release_id": "r", "cash_retro_pnl": 1.0,
+               "cash_retro_basis": "something else"}
+        self.assertTrue(any("RETRO_CASH_UNLABELLED" in p for p in c.validate_v1([bad])))
