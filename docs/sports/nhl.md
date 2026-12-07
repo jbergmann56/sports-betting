@@ -209,7 +209,7 @@ The user approved treating Plan B as the operational NHL betsheet release. PuckC
 
 ### NHL modeldata follow-up — PuckCast evidence ledger (2026-12-03)
 
-Follow-up PR #35 adds migration `0006_external_forecast_evidence.sql` and `gambling.db.puckcast.import_capture`. A successful, checksum-validated PuckCast capture is stored in append-only `external_forecast_captures` and `external_forecast_rows` tables. The importer is idempotent, rejects blocked or tampered captures, and deliberately does not write `model_scores`, release authority, wager records, or the separate actual-account database. This is provenance/modeldata integration only; it does not promote PuckCast or change frozen V11 scoring.
+Follow-up PR #35 adds migration `0011_external_forecast_evidence.sql` and `gambling.db.puckcast.import_capture`. A successful, checksum-validated PuckCast capture is stored in append-only `external_forecast_captures` and `external_forecast_rows` tables. The importer is idempotent, rejects blocked or tampered captures, and deliberately does not write `model_scores`, release authority, wager records, or the separate actual-account database. This is provenance/modeldata integration only; it does not promote PuckCast or change frozen V11 scoring.
 
 
 ### NHL completed-results follow-up — official score evidence (2026-12-03)

@@ -6,7 +6,7 @@ on:
     paths:
       - "gambling/betsheets/nhl/completed_results.py"
       - "gambling/db/official_results.py"
-      - "gambling/db/migrations/0007_official_result_evidence.sql"
+      - "gambling/db/migrations/0012_official_result_evidence.sql"
       - "tests/test_nhl_completed_results.py"
       - ".github/workflows/nhl-results-certification.yml"
   workflow_dispatch:
