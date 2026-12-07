@@ -485,7 +485,52 @@ def build_parser() -> argparse.ArgumentParser:
     cl.add_argument("--db", help="accounts database (default <data>/accounts/accounts.sqlite)")
     cl.add_argument("--scoring-db", help="optional gambling.sqlite to reconcile score ids (DQ-10), opened read-only")
     accounts.set_defaults(handler=cmd_accounts)
+
+    sync = commands.add_parser("sync", help="Research<->application handoff controls (read-only; never changes authority)")
+    s_commands = sync.add_subparsers(dest="sync_command", required=True)
+    pf = s_commands.add_parser("preflight", help="Record Git base, migrations, release roles and data snapshot before work")
+    pf.add_argument("--db", help="database to inspect read-only (default <data>/gambling.sqlite; absent = code registry)")
+    pf.add_argument("--hash-db", action="store_true", help="also SHA-256 the database file")
+    pf.add_argument("--out", help="write the JSON here as well (keep under data/, outside Git)")
+    rc = s_commands.add_parser("receipt", help="Validate an implementation receipt JSON and store it append-only")
+    rc.add_argument("receipt_json")
+    rc.add_argument("--db", help="registry database (default <data>/gambling.sqlite; absent = code registry)")
+    rc.add_argument("--check-only", action="store_true", help="validate without writing")
+    rcn = s_commands.add_parser("reconcile", help="Registry vs receipts vs Git; exit 1 if any issue")
+    rcn.add_argument("--db", help="registry database (default <data>/gambling.sqlite; absent = code registry)")
+    rcn.add_argument("--format", choices=["json", "md"], default="md")
+    sync.set_defaults(handler=cmd_sync)
     return parser
+
+
+def cmd_sync(args, paths: Paths) -> int:
+    from . import sync as s
+
+    repo = Path(__file__).resolve().parent.parent
+    db = Path(args.db) if args.db else paths.database
+    if args.sync_command == "preflight":
+        report = s.preflight(repo, db, hash_db=args.hash_db)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
+        _emit(report)
+        return EXIT_CHECK_FAILED if report["problems"] else EXIT_OK
+    if args.sync_command == "receipt":
+        con, _ = s._registry_connection(db)
+        try:
+            receipt = s.build_receipt(json.loads(Path(args.receipt_json).read_text(encoding="utf-8")), con, repo)
+        except s.SyncError as e:
+            print(f"receipt rejected: {e}", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        finally:
+            con.close()
+        if not args.check_only:
+            receipt["stored_at"] = str(s.write_receipt(receipt, repo))
+        _emit(receipt)
+        return EXIT_OK
+    report = s.reconcile(repo, db)
+    print(s.reconcile_markdown(report) if args.format == "md" else json.dumps(report, indent=2, default=str))
+    return EXIT_CHECK_FAILED if report["issues"] else EXIT_OK
 
 
 def main(argv: list[str] | None = None, paths: Paths | None = None) -> int:

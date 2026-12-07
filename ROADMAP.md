@@ -481,3 +481,19 @@ Branch validation after the exposure change: `python -m gambling audit` passed i
 2026-12-07 NBA source recapture: a second ESPN poll at 01:23Z still observed only the already-recorded PHX–HOU and MIL–UTA finals (zero new results/conflicts); the other five Dec. 6 games were in progress or scheduled. The 01:24Z Basketball-Reference month page was unchanged and still had null scores for all seven Dec. 6 games, so it has not independently confirmed the two finals. The separate accounts database passed a read-only integrity check and confirms the latest complete export remains Nov. 24–Dec. 1 (485 unique transactions). A read-only run of the existing Bovada exporter at 01:21Z failed HTTP 401 before page 1 because the saved browser session expired; no account rows were imported or modified. No partial history/modeldata append or scoring occurred. Existing 33 milestones remain 24 complete, 9 open; details and hashes: docs/reconciliation/2026-12-06-extended-source-audit.md.
 
 2026-12-07 independent source retry: ESPN at 02:01:59Z had four Dec. 6 finals already recorded, zero new finals/conflicts, two games in progress and one scheduled. Basketball-Reference at 02:02Z still had null scores for all seven games; direct box-score requests returned 404, and the public NBA CDN feed returned 403. A late Drop Coverage capture still described the Dec. 6 slate after six games had started and lacked exact forecast-as-of times or spread/total probabilities; Machine Learning Ball’s current NBA page had no forecast. No result/modeldata append, score, provider substitution, or milestone change. Plan A remains 24/33. Evidence: `docs/reconciliation/2026-12-06-extended-source-audit.md`.
+
+## Operational transfer and C1 integration — 2026-12-07 (Claude Code)
+
+Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges the PR #45 ownership amendment).
+
+- [x] Inventory and classify all 36 open PRs: C1 operational base, C2 follow-ons, competing (#32), security (#17), research, docs.
+- [x] Integrate C1 (#5–#16, #18, #24) on `integration/c1-operational-20261207`; resolve the cross-branch migration collision (NHL 0006/0007 → 0011/0012; live 0001–0010 unchanged and now pinned in `tests/test_migration_freeze.py`).
+- [x] Tests on the integrated tree: 411 unit (5 skipped), audit ok, golden + modeldata 36 (1 external skip).
+- [x] Trial C2 (#21, #22, #20, #19, #29): no code conflicts; #19 carries 3 pre-existing test errors.
+- [x] `gambling/sync`: `sync preflight`, `sync receipt`, `sync reconcile`; initial receipts from golden parity. No role changed.
+- [ ] User: rotate Odds API key → merge #17; approve the C1 merge to `main`.
+- [ ] C2 PRs rebased on the new `main`, one at a time; fix #19 tests; decide #32.
+- [ ] One runtime per sport: fold NHL V11, NCAABB operational + Dec 1 package, NCAAFB R13 + Dec 1 package into `python -m gambling`; register V11 and recovered NHL ML V3/PL V1/V15 artifacts without role changes.
+- [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
+
+No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
