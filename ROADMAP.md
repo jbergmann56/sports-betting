@@ -116,3 +116,7 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Execute per-release historical parity and model checksum checks in Claude's development checkout; this ChatGPT audit inspected sources but did not execute five sport runners.
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
+
+## Shared model-analysis reporting (2026-12-06)
+
+- [x] Specify the per-run analysis report in `docs/engineering-policy.md` for every model workstream and overnight iteration, including blocked runs; preserve source and uncertainty distinctions. This changes reporting only, not scoring, model authority or actual cash P&L.
