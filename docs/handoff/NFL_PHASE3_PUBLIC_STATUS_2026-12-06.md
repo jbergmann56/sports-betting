@@ -23,6 +23,8 @@ This checkpoint covers the NFL Combined Plan Phase 3 manual board. It contains s
 
 The official NFL schedule verifies the 13 dated Dec. 6–7 matchups and their kickoffs. Kansas City at the Los Angeles Rams is scheduled for Thursday, Dec. 3; the six corresponding pasted contracts remain unassigned and blocked. Sources: [NFL Week 13 schedule](https://www.nfl.com/schedules/2026/by-week/week-13) and [official NFL 2026 schedule PDF](https://media.nfl.com/content/dam/communications/football-communications/2026/news/05%2014%2026%20-%202026%20NFL%20Schedule%20-%20By%20Week.pdf#page=13).
 
+A read-only review of the authoritative quote database found no Dec. 6 market quotes or Dec. 1-and-later capture batches; its latest NFL quote is from Nov. 12. The database does not provide a current-board receipt.
+
 The board contains 84 market-side contracts and 168 model rows. All 168 remain `BLOCKED_NO_SCORING`; there are zero scorer rows, numerical EV values, or Kelly values. The schedule match does not establish when Bovada displayed the pasted prices. Exact quote receipt and run cutoff remain unavailable, so pregame timing and prior-final availability cannot be verified. A Dec. 6, 10:34:25 a.m. CT message in the separate `Create NFL Betsheet` chat contains a different 13-game board with different prices; it does not establish provenance or a prior-board comparison for this 14-game paste. That research replay was not merged into this board.
 
 ## Verification
