@@ -62,3 +62,7 @@ These supplement, rather than override, the existing architecture, recorded auth
 ## Current integration plan (December 7, 2026)
 
 See `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md`. It supersedes *the integration sequencing and workstream status descriptions* in this older November 24 handoff; original factual frozen records and scientific authority remain unchanged. In particular, later work recovers NBA R3 as a challenger and NCAABB V5 shadow replay on named historical cohorts, while NHL V11 manual betsheet work is now on the NHL sport branch. Check current PR bases and code rather than trusting older `MISSING_AND_UNCERTAIN.md` statuses.
+## Executed parity and readiness (Claude Code, November 24, 2026)
+
+- `docs/research/implementations/2026-11-24-model-transfer-readiness.md`: executed frozen replays for all five sports, readiness per release, contract gaps, prioritized backlog and research questions Q1–Q6.
+- `docs/research/implementations/2026-11-24-release-readiness-inventory.csv`: runbook Step 1 machine-readable inventory.

@@ -21,3 +21,7 @@ The reorganization may identify low-value historical files. A Git-ignored direct
 4. Never move already committed credentials into an ignored folder and assume history is clean. Rotate exposed credentials and explicitly remediate old commits if applicable.
 
 `.gitignore` blocks future additions to `.local_archive/`; it does not untrack already committed files.
+
+## NBA consolidated branch review (2026-11-29)
+
+Retain the recovered R3 and V3 frozen release folders alongside R4, including release manifests, coefficients, historical correction inputs and provenance. They are required by the consolidated scorer and portable runtime verification. Retain the original golden fixtures even when reporting schemas evolve; tests project the older reference into the new cash-only schema. No deletion, untracking or backup claim is made by this review. Generated portable ZIPs and refreshed derived histories are distributions, not replacements for frozen release artifacts; private accounts data remains outside the portable package.

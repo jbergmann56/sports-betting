@@ -1,0 +1,33 @@
+{
+  "base_sha": "fcc015fd443b99e1c35de3276170ea1cc46099c0",
+  "blockers": [
+    "wagering_authorized = 0 by registry",
+    "C5 dual-run on verified boards and C6 user cutover not done"
+  ],
+  "decision_ref": "docs/research/implementations/2026-11-24-model-transfer-readiness.md ; docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md",
+  "implementation_sha": "5d528150856aedffed5ffc65b8e02fe256bd7d6e",
+  "inputs": [
+    {
+      "name": "tests/golden/fixtures/NHL_DAY0_20261112/MANIFEST.json",
+      "sha256": "fae1287d10ec38cf8f2ca4d7cdde4667995c2050ae4dcfc627d95b241b55856a"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "Initial receipt from existing golden-parity evidence on the C1 integration tree; no role change.",
+  "parity": {
+    "fixture": "tests/golden/fixtures/NHL_DAY0_20261112/MANIFEST.json",
+    "status": "EXACT"
+  },
+  "receipt_id": "2026-12-07-NHL-NHL_PL_DAY0_V1_20261025-17b2992b",
+  "recorded_utc": "2026-12-07T15:00:00+00:00",
+  "registry_at_receipt": {
+    "role": "CHAMPION",
+    "scoring_authority": 1,
+    "sport": "NHL",
+    "wagering_authorized": 0
+  },
+  "release_id": "NHL_PL_DAY0_V1_20261025",
+  "role": "CHAMPION",
+  "sport": "NHL",
+  "workflow_state": "VALIDATED"
+}
