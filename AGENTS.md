@@ -54,3 +54,8 @@ Every change PR must update corresponding documentation, tests/fixtures, and `RO
 ## Model research and implementation roles
 
 Read `docs/handoff/README.md` and `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`. ChatGPT owns model evaluation/refinement decisions and Claude Code owns application implementation. A user-approved research ticket becomes a scoped code/fixture/docs PR; merge and recorded model authorization are separate. Historical data and previous approved scoring states are immutable.
+
+
+## Scheduled model-work reports
+
+Follow the required per-run analysis reporting setting in [docs/engineering-policy.md](docs/engineering-policy.md#required-reporting-for-scheduled-model-work). It applies to all sports, includes blocked/unchanged runs, and preserves existing task authorization and pause status.

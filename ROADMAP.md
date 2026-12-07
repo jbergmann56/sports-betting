@@ -219,3 +219,5 @@ Historical provenance, immutable original score/authorization and unknown accoun
 
 - [x] Integrate the optional hash-pinned later-NHL base-fold replay command and two evidence-guard tests. Verified five-fold numerical parity; 165 local repository tests passed, frozen audit integrity OK with zero foreign-key errors, and whitespace checks passed. Optional numerical dependencies remain external; no production changes.
 - [x] Estimate within-slate Grand Salami residual dependence on the hash-pinned V13 authority data (6,116 regular-season games, 435 playoffs excluded). All annual and pooled date-block intervals cross zero; this is descriptive outcome evidence only, with no quote, pricing, or model change. Add the reproducer and focused regression tests; the historical V14 scorer, v0.1 registry, and contemporaneous price gates remain open. See docs/research/decisions/2026-12-07-nhl-grand-salami-slate-dependence.md.
+
+- [x] Adopt the user-requested detailed per-run reporting setting for all sports/model work in docs/engineering-policy.md; update both assistant entry points and existing NBA/NHL schedules. Preserve existing execution states; NHL remains paused.

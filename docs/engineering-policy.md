@@ -37,3 +37,19 @@ Each PR must declare verification commands/results and whether historical score/
 ## Branch and release policy
 
 `main` = validated integration/production authority. The branches `sport/nfl`, `sport/ncaafb`, `sport/nba`, `sport/nhl`, `sport/ncaabb`, and `ui/streamlit` isolate ongoing work; shared work uses short-lived `feature/core-*` branches. All promotions require PR review, CI, regression evidence, and explicit model-authorization records. Follow `docs/branch-strategy.md`.
+
+
+## Required reporting for scheduled model work
+
+User-approved setting, December 6, 2026: Every overnight or scheduled model-work run must display a detailed analysis report in its originating chat, including unchanged and blocked runs. Applies to every sport and to research, calibration, replay, and implementation. Preserve the task's existing authorization and paused/active state.
+
+Each report records:
+
+- Run start/end times (UTC provenance and Central Time presentation), objective/hypothesis, sport/market, frozen baseline and candidate version IDs.
+- Sources, dataset/artifact hashes, feature/quote cutoffs, sample sizes, exclusions and missing evidence.
+- Methods, temporal splits, holdout status, clustering, multiplicity controls and any exploratory/post-selection limitations.
+- Numerical results and uncertainty against the named baseline, with changes since the preceding run. Use N/A with a reason when an item does not apply.
+- What actually ran, saved artifact paths, GitHub branch/commit/PR, commands and actual verification results, and unresolved failures.
+- Decision, research tier where supported, authorization status, blockers and concrete next action. Keep hypothetical results distinct from reconciled cash P&L.
+
+Do not replace this report with a generic completion sentence. When no progress is possible, state what was checked, why it remains blocked and what evidence would unblock it. Save the same report as an append-only dated research artifact when workspace access permits. Future model-work automations must include this requirement; display every run as requested. This reporting rule does not authorize model promotion, production changes, new research scope or resuming paused work.

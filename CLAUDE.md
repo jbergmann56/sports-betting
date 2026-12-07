@@ -60,3 +60,8 @@ For approved changes, implement from the `docs/handoff/RESEARCH_CHANGE_REQUEST_T
 ## Verified November 24 five-sport transfer audit
 
 Before any model migration read `docs/handoff/MODEL_TRANSFER_AUDIT_2026-11-24.md`, `docs/handoff/LOCAL_INPUT_INVENTORY_2026-11-24.md` and `docs/handoff/CLAUDE_MODEL_TRANSFER_RUNBOOK.md`. These distinguish historical release registration from executable live scoring, identify missing model inputs and document checksum-only access to ChatGPT-side NCAAFB attachments. Do not import staged 2023 historical data as authoritative without ID/deduplication/provenance review. Research evaluation remains with ChatGPT.
+
+
+## Scheduled model-work reports
+
+Follow the required per-run analysis reporting setting in [docs/engineering-policy.md](docs/engineering-policy.md#required-reporting-for-scheduled-model-work). It applies to all sports, includes blocked/unchanged runs, and preserves existing task authorization and pause status.
