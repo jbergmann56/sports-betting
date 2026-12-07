@@ -38,7 +38,13 @@ ADDITIONS = [
     "research_p_win", "research_p_push", "research_p_loss", "research_p_win_given_decisive",
     "research_ev", "research_full_kelly", "research_authorization",
     "source_history_sha256_16", "source_quotes_sha256_16",
+    # N3-N5: intake provenance, run identity, cash P&L block and open exposure (accounts database only)
+    "run_id", "source_kind", "quote_freshness", "start_time_source", "board_sha256",
+    "cash_pnl", "cash_stake", "cash_n_bets", "cash_pnl_per_bet", "cash_coverage",
+    "open_exposure_status", "open_exposure_count", "open_exposure_risk",
 ]
+SOURCE_KINDS = ("USER_PASTED", "PUBLIC_FEED_CAPTURE", "ARCHIVED_CAPTURE")
+QUOTE_FRESHNESS = ("CAPTURE_TIMESTAMPED", "USER_ASSERTED_PREGAME", "HISTORICAL_OR_UNVERIFIED")
 
 NBA_EXTENSION_COLUMNS = [
     "nba_snapshot_label", "nba_betline", "nba_model_name", "nba_model_version", "nba_probability_framework",
@@ -221,6 +227,15 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
                 problems.append(f"ADJUSTED_KELLY_VOCABULARY {k}: {r['adjusted_kelly_exposure_status']!r}")
         if r.get("start_time_status") == "UNKNOWN_NOT_SUPPLIED" and not _blank(r.get("start_time_utc")):
             problems.append(f"START_TIME_INVENTED {k}")
+        if not _blank(r.get("source_kind")) and r["source_kind"] not in SOURCE_KINDS:
+            problems.append(f"SOURCE_KIND_VOCABULARY {k}: {r['source_kind']!r}")
+        if not _blank(r.get("quote_freshness")) and r["quote_freshness"] not in QUOTE_FRESHNESS:
+            problems.append(f"QUOTE_FRESHNESS_VOCABULARY {k}: {r['quote_freshness']!r}")
+        cash = [x for x in ("cash_pnl", "cash_stake", "cash_n_bets") if not _blank(r.get(x))]
+        if cash and _blank(r.get("cash_coverage")):
+            problems.append(f"CASH_WITHOUT_COVERAGE {k}")
+        if not _blank(r.get("open_exposure_count")) and r.get("open_exposure_status") != "COVERED":
+            problems.append(f"EXPOSURE_WITHOUT_COVERAGE {k}")
     return problems
 
 

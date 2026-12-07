@@ -41,6 +41,7 @@ from gambling.results.espn import nba_history_rows, write_nba_history
 from gambling.pipeline.common import CENTRAL, VALIDATION_STATUS, PipelineError, finish, git_commit, new_run_dir, sha
 from gambling.pipeline.common import latest_capture as _latest_capture
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
+from gambling.pipeline import nba_board as nb
 
 PIPELINE_ID = "gambling.pipeline.nba/1"
 BASE_HISTORY = r4.FIXTURE / "inputs" / "nba_history_through_2026-11-11.csv"
@@ -94,13 +95,18 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   authority: Optional[Authority] = None, now: Optional[datetime] = None,
                   r3_release_dir: Optional[Path] = r3.BUNDLED_RELEASE_DIR,
                   r3_scorer: Optional[Callable[[Path, Path], list[dict]]] = None,
-                  full_market: bool = True) -> dict:
+                  full_market: bool = True, board: Optional[dict] = None,
+                  accounts_db: Optional[Path] = None, compare_previous: bool = True) -> dict:
     """Run the pipeline for one slate date; return the manifest.
 
     Defaults: R4 champion + R3 challenger (when its pinned release verifies) + the V3 full-market layer
     (push-aware probabilities on the sheet, ``fullmarket.csv``). ``r3_release_dir=None`` and
     ``full_market=False`` give the original R4-only sheet (archived Nov 12 replay). ``scorer`` / ``r3_scorer``
     are for tests (default: the frozen scorers).
+
+    ``board`` (from ``nba_board.load_board``) supplies a pasted board instead of ``quotes_csv`` (N3). With the full
+    market layer on, the run also writes the canonical ``betsheet_run_v1`` rows (N4) and, when ``accounts_db`` is
+    given, the cash P&L and open-exposure columns from the separate accounts database (N5).
     """
     started = now or datetime.now(timezone.utc)
     Date.fromisoformat(slate)
@@ -110,14 +116,17 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     run_id, run_dir = new_run_dir(out_root, "NBA", slate, started)
     inputs = run_dir / "inputs"
 
-    # 1) quotes
-    quotes_json = r4.quotes_json_from_capture(quotes_csv, slate)
-    # bytes, not text mode: Windows would write CRLF and the file would no longer match the frozen hash
-    (inputs / f"{slate}_nba_quotes.json").write_bytes(quotes_json.encode("utf-8"))
-    quotes = slate_quotes(quotes_csv, slate)
-    if not quotes:
-        raise PipelineError(f"capture has no NBA games starting on {slate} (Central)")
-    slate_games = len(json.loads(quotes_json))
+    # 1) quotes (a pasted board is converted after the history step, which supplies the known team names)
+    pasted = board is not None and board["source_kind"] == nb.USER_PASTED
+    blocked_identity, identity_audit = [], []
+    if not pasted:
+        quotes_json = r4.quotes_json_from_capture(quotes_csv, slate)
+        # bytes, not text mode: Windows would write CRLF and the file would no longer match the frozen hash
+        (inputs / f"{slate}_nba_quotes.json").write_bytes(quotes_json.encode("utf-8"))
+        quotes = slate_quotes(quotes_csv, slate)
+        if not quotes:
+            raise PipelineError(f"capture has no NBA games starting on {slate} (Central)")
+        slate_games = len(json.loads(quotes_json))
 
     # 2) history
     through = (Date.fromisoformat(slate) - timedelta(days=1)).isoformat()
@@ -139,6 +148,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     if stale > STALE_DAYS:
         raise PipelineError(f"history ends {last}, {stale} days before the slate (scorer limit {STALE_DAYS}); "
                             "run `results fetch --sport NBA` for the missing dates")
+    if pasted:
+        quotes_csv, quotes_json, quotes, slate_games, blocked_identity, identity_audit = _pasted_board_inputs(
+            board, slate, history, inputs)
 
     # 3) scoring
     forecasts = (scorer or r4.run_frozen_scorer)(inputs / f"{slate}_nba_quotes.json", history)
@@ -170,8 +182,15 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
             capture_rows = [r for r in csv.DictReader(f) if r["sport"] == "NBA"]
         snap = dict(games=json.loads(quotes_json), forecasts={"R4": forecasts, "R3": r3_forecasts},
                     capture=capture_rows, shas=dict(history=history_sha, capture=_sha(quotes_csv)))
-        fm_rows, _ = fmp.build_rows(snap, "A", "VERIFIED", "native Bovada capture", v3, cfg, fm.v27_segments(),
-                                    None, None, started.isoformat(timespec="seconds"), authority)
+        actual = None
+        if accounts_db:
+            as_of_min = min(q.quote_as_of_utc for q in quotes if q.quote_as_of_utc)
+            actual = fmp.actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
+                                             settled_through_utc=as_of_min)
+        verification, note = (("PROVISIONAL", f"user-pasted board ({board['format']}); lines and time user-asserted")
+                              if pasted else ("VERIFIED", "native Bovada capture"))
+        fm_rows, _ = fmp.build_rows(snap, "A", verification, note, v3, cfg, fm.v27_segments(),
+                                    None, actual, started.isoformat(timespec="seconds"), authority)
         fmp.mark_groups(fm_rows)
         _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.ORDER)
         full_market_evidence = {"status": "SCORED", "release_id": fm.V3_RELEASE_ID, "label": fm.V3_LABEL,
@@ -180,7 +199,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                                 "fullmarket_csv_sha256": _sha(run_dir / "fullmarket.csv")}
 
     # 4) sheet
-    rows = mark_new_vs_previous(assemble(quotes, scores, authority, releases=list(r4.RELEASES)), None)
+    rows = assemble(quotes, scores, authority, releases=list(r4.RELEASES))
+    previous = _previous_run(out_root, slate, run_id) if compare_previous else None
+    rows = mark_new_vs_previous(rows, _remap_previous(previous, rows) if previous else None)
     as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc})
     manifest = {
         "pipeline": PIPELINE_ID, "validation_status": VALIDATION_STATUS, "sport": "NBA", "slate_date": slate,
@@ -207,4 +228,80 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         "outputs": {"forecasts_sha256": _sha(run_dir / "forecasts.csv"),
                     "games_quoted": len({q.event_id for q in quotes}), "games_scored": slate_games},
     }
+    manifest["inputs"]["board"] = _board_evidence(board, quotes_csv, blocked_identity, identity_audit)
+    manifest["previous_run"] = str(previous["run_dir"]) if previous else None
+    if full_market:
+        from gambling.pipeline.nba_v1 import write_v1
+        manifest["outputs"]["v1"] = write_v1(run_dir, rows, fm_rows, board=manifest["inputs"]["board"],
+                                             run_id=run_id, actual=actual)
+        if actual is not None:
+            manifest["accounts"] = {"run_id": actual["run_id"], "attribution_status": actual["attribution_status"],
+                                    "nba_placements_through": actual["coverage_last_placed_utc"],
+                                    "exposure": actual.get("exposure")}
+    manifest["run_validation"] = {
+        "frozen_release_hashes": "VERIFIED_BY_SCORER (nba.py checks RELEASE_HASHES.json before scoring)",
+        "history_days_before_slate": stale,
+        "quote_source": manifest["inputs"]["board"]["source_kind"],
+        "quote_freshness": manifest["inputs"]["board"]["quote_freshness"],
+        "v1_contract": ("CLEAN" if full_market else "NOT_WRITTEN (--no-full-market)"),
+        "dual_run": "PENDING_N7 (three slates against the current reference sheet)",
+    }
     return finish(run_dir, rows, manifest, now)
+
+
+# ------------------------------------------------------------------ N3/N4 helpers
+def _pasted_board_inputs(board: dict, slate: str, history: Path, inputs: Path):
+    """Convert a pasted board to the capture layout used by every later step; return the scorer inputs."""
+    from gambling.pipeline import nba_runtime as rt
+    raw = Path(board["raw_path"])
+    (inputs / ("board_supplied" + raw.suffix.lower())).write_bytes(raw.read_bytes())
+    with open(history, newline="", encoding="utf-8") as f:
+        known = {r[k] for r in csv.DictReader(f) for k in ("away", "home")}
+    cap = [dict(r) for r in board["rows"]]
+    clippers = {"LA Clippers", "Los Angeles Clippers"}
+    blocked = []
+    if clippers <= known:   # same rule as nba_runtime: split identity in history -> Clippers games not scored
+        blocked = sorted({r["description"] for r in cap if clippers & set(r["description"].split(" @ "))})
+        cap = [r for r in cap if r["description"] not in blocked]
+    if not cap:
+        raise PipelineError(f"no scorable games on the pasted board (blocked: {blocked})")
+    games = nb.games_from_capture_rows(cap, slate)
+    try:
+        audit = rt.normalize_team_identity(games, cap, known)
+    except rt.RuntimeInputError as exc:
+        raise PipelineError(f"board: {exc}") from None
+    quotes_csv = inputs / "quotes.csv"
+    nb.write_capture(cap, quotes_csv)
+    quotes_json = json.dumps(games, indent=2)
+    (inputs / f"{slate}_nba_quotes.json").write_bytes(quotes_json.encode("utf-8"))
+    quotes = complete_board(from_capture_csv(quotes_csv, sport="NBA"))
+    return quotes_csv, quotes_json, quotes, len(games), blocked, audit
+
+
+def _board_evidence(board: Optional[dict], quotes_csv: Path, blocked: list, audit: list) -> dict:
+    if board is None or board["source_kind"] == nb.PUBLIC_FEED_CAPTURE:
+        return {"source_kind": nb.PUBLIC_FEED_CAPTURE, "format": "capture_csv", "raw_sha256": _sha(quotes_csv),
+                "quote_freshness": nb.FRESH_CAPTURE, "start_sources": "BOVADA_CAPTURE", "unknown_start_games": [],
+                "blocked_identity_games": []}
+    return {"source_kind": board["source_kind"], "format": board["format"], "raw_name": Path(board["raw_path"]).name,
+            "raw_sha256": board["raw_sha256"], "as_of_utc_user_asserted": board["as_of_utc"],
+            "quote_freshness": board["freshness"], "start_sources": board["start_sources"],
+            "unknown_start_games": board["unknown_start_games"], "blocked_identity_games": blocked,
+            "team_identity_corrections": audit}
+
+
+def _previous_run(out_root: Path, slate: str, run_id: str) -> Optional[dict]:
+    """Latest earlier run for the same slate with a sheet (same-day refresh comparison)."""
+    base = Path(out_root) / "daily" / "NBA" / slate
+    earlier = sorted(p for p in base.iterdir() if p.is_dir() and p.name < run_id and (p / "betsheet.csv").is_file()) \
+        if base.is_dir() else []
+    if not earlier:
+        return None
+    with open(earlier[-1] / "betsheet.csv", newline="", encoding="utf-8") as f:
+        return {"run_dir": earlier[-1], "rows": list(csv.DictReader(f))}
+
+
+def _remap_previous(previous: dict, rows: list[dict]) -> list[dict]:
+    """Match the previous sheet by game identity, so a pasted and a captured board of one slate compare."""
+    ev = {(r["away"], r["home"]): str(r["event_id"]) for r in rows}
+    return [{**p, "event_id": ev.get((p["away"], p["home"]), p["event_id"])} for p in previous["rows"]]

@@ -134,3 +134,19 @@ Implemented in `gambling/betsheets/contract.py`; tested in `tests/test_betsheet_
 **NBA merge.** `merge_nba_runtime(daily_rows, runtime_rows)` takes core columns from the daily sheet and the research and extension columns from the runtime rows. It raises `ContractError` when the runtime's original-tier row disagrees with the daily sheet (tier, probabilities, EV, Kelly, Adjusted Kelly), when the two paths disagree on whether the frozen rule evaluated a side, on an event-id mismatch (a synthetic `MANUAL:` id from a pasted board is exempt), or when any runtime row has no daily counterpart. Rows match on game, market, side, release, line and odds, so a pasted board without price IDs matches too. `RUNTIME_COLUMN_MAP` assigns each of the 66 runtime columns one destination (core, research, extension, key, check, split by row class, structural or derived); a test fails when a runtime column has none.
 
 **Limits.** The runtime CSV marks a not-evaluated side only through its `Reason` text (`NOT_EVALUATED_REASON` in `nba_fullmarket.py`, pinned by a test) and does not say which rule skipped it, so the daily sheet remains the source of `status_reason`. `model_signal`, `model_action` and `action_class` exist only on the daily path. N4 builds v1 directly from adapter rows so neither is needed from a runtime CSV.
+
+### v1 additions for N3-N5 (2026-12-07)
+
+| Column | Meaning |
+|---|---|
+| `run_id` | Daily run folder id |
+| `source_kind` | `USER_PASTED` / `PUBLIC_FEED_CAPTURE` / `ARCHIVED_CAPTURE` |
+| `quote_freshness` | `CAPTURE_TIMESTAMPED`; `USER_ASSERTED_PREGAME` (pasted, as-of before a known tip); `HISTORICAL_OR_UNVERIFIED` (pasted, tip unknown) |
+| `start_time_source` | `BOVADA_CAPTURE`, `BOARD`, `ESPN_SCOREBOARD (<capture>)`, or `UNKNOWN_NOT_SUPPLIED` |
+| `board_sha256` | SHA-256 of the raw supplied board (stored in the run folder) |
+| `cash_pnl`, `cash_stake`, `cash_n_bets`, `cash_pnl_per_bet` | Accounts database only, strict pre-bet release/market/tier links; null otherwise |
+| `cash_coverage` | Always filled: evidence basis and coverage, or the reason the cash values are null |
+| `open_exposure_status`, `open_exposure_count`, `open_exposure_risk` | Count/risk only when `COVERED` (accounts export covers the quote time) |
+
+Validator additions: vocabulary of `source_kind` and `quote_freshness`; cash values require `cash_coverage`; exposure counts require `COVERED`.
+

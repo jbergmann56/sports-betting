@@ -122,3 +122,40 @@ Other results: a pasted board and the captured board give identical research col
 **Deviation from §7.** D3 was planned in `derived_*` with source `V3_BROAD_SHADOW`. `derived_*` carries no EV or Kelly by decision 3, but the approved presentation standard shows research EV, so v1 uses a separate `research_*` set.
 
 **Next: N3**, one intake path for captured and pasted boards (start time from the board, or the ESPN schedule with its source labelled; never invented).
+
+
+## 9. N3–N5 results and N6 status (2026-12-07)
+
+Code: `gambling/pipeline/nba_board.py` (intake), `gambling/pipeline/nba_v1.py` (writer and accounts joins), `run_nba_daily(board=…, accounts_db=…)`, CLI flags `--board`, `--as-of`, `--accounts-db`, `--no-accounts`. Tests: `tests/test_nba_n3_n5.py` (12 tests; 4 need the model environment).
+
+### Operational command
+
+```
+python -m gambling daily NBA --date 2026-12-07 --board board.md --as-of 2026-12-07T17:30:00Z
+python -m gambling daily NBA --date 2026-12-07                       # newest Bovada capture
+```
+
+`board.md` is the pipe table you already paste (`| Game | Away spread | Home spread | Away ML | Home ML | Total |`, rows like `| ORL @ WAS | -4 (-105) | +4 (-115) | -165 | +140 | 218.5 O/U -110 |`; optional `Tip` column, ISO UTC). The scorer 12-field `.json` and a capture `quotes.csv` are also accepted. The run folder gets `betsheet_v1.csv/.json/.xlsx` and `betsheet_v1_positive_ev.csv` beside the existing `betsheet.csv` (still the recorded sheet) and `fullmarket.csv`.
+
+| Step | Exit criterion | Result |
+|---|---|---|
+| N3 one intake | Same board pasted and captured gives identical scored rows | Nov 28 board as pipe table vs native capture: 60 = 60 rows, same keys; every model column identical. Differences limited to 17 provenance columns (event/quote/contract IDs, start time and its status/source, run id, source kind, freshness, board hash, score/scored time, verification, evidence category, previous-run label) |
+| N3 start times | Board, else stored ESPN scoreboard (source named), else unknown; never invented | Implemented; validator rejects an invented time; pregame guard refuses lines read at/after a known tip |
+| N3 incomplete boards | — | Refused with the list of missing prices (the runtime's partial-board research mode is not carried over; see N6) |
+| N4 one writer | XLSX and CSV row-equivalent; filtered view ⊂ full sheet; new/changed vs previous run | Proven in tests; previous run matched by game identity, so a pasted refresh compares against a captured run of the same slate (Nov 28: 60 UNCHANGED) |
+| N5 joins | Cash P&L null-with-reason when coverage is short; never $0 | `cash_*` only through strict pre-bet release/market/tier links; otherwise null with `cash_coverage` reason. Open exposure counted only when the accounts export covers the quote time (`open_exposure_status`). Accounts DB is joined by default when `data/accounts/accounts.sqlite` exists |
+
+On the Dec 7 snapshot of your accounts database the join reports `NO_STRICT_PREBET_LINKS` (accounts run 4, NBA placements through 2026-11-09) and exposure `UNKNOWN_COVERAGE`: the accounts export ends before the slate. That is the designed result until the post-Nov-24 export is imported.
+
+### N6 status — partial
+
+| Item | Status |
+|---|---|
+| Per-run validation status | `manifest.run_validation` (hash verification, history staleness, quote source/freshness, v1 contract, dual-run pending). `validation_status` stays `UNVALIDATED_GENERALIZED_WRAPPER` until N7 |
+| D (`build_frozen_sheet`) | Test fixture only; docstring already current |
+| B (`nba_runtime`) → alias | **Not yet.** B still has three capabilities `daily NBA` lacks: Dunks & Threes / Hoops probability files, partial-board research rows, Basketball-Reference history refresh. Making B an alias would drop them. Port or retire each (your call), then alias |
+| C (`NBA_SCORING_RUNTIME.zip`) | Awaiting your keep/retire decision (§5.2) |
+
+**Known divergence D5 (new):** for a pasted board, Clippers games are not scored while the history holds both Clippers spellings (the runtime's rule, kept); a capture is scored as before. Listed in the manifest and printed by the CLI. Resolves with the Clippers history decision (ChatGPT).
+
+**Next:** N7 dual-run needs three NBA slates with your board and your current reference sheet (§5.1).

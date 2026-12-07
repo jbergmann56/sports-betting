@@ -262,16 +262,34 @@ def cmd_accounts(args, paths: Paths) -> int:
 def cmd_daily(args, paths: Paths) -> int:
     from .pipeline.common import PipelineError, latest_capture
     try:
-        capture = Path(args.capture) if args.capture else latest_capture(paths.captures, args.sport)
-        if capture.is_dir():
-            capture = capture / "quotes.csv"
         db = paths.database if paths.database.exists() else None
+        board = None
+        if getattr(args, "board", None):
+            if args.sport != "NBA":
+                raise PipelineError("--board is implemented for NBA only (migration sport 1 of 5)")
+            if args.capture:
+                raise PipelineError("give either --capture or --board, not both")
+            from .pipeline.nba_board import load_board
+            board = load_board(Path(args.board), as_of_utc=args.as_of, slate=args.date, scoring_db=db)
+            capture = Path(args.board)
+        else:
+            capture = Path(args.capture) if args.capture else latest_capture(paths.captures, args.sport)
+            if capture.is_dir():
+                capture = capture / "quotes.csv"
         if args.sport == "NBA":
             from .pipeline.nba import run_nba_daily
             from .models.nba.r3_legacy import BUNDLED_RELEASE_DIR
             r3_dir = None if args.no_r3 else Path(args.r3_release_dir) if args.r3_release_dir else BUNDLED_RELEASE_DIR
+            accounts = None
+            if not args.no_accounts:
+                accounts = Path(args.accounts_db) if args.accounts_db else paths.data_dir / "accounts" / "accounts.sqlite"
+                if not accounts.is_file():
+                    if args.accounts_db:
+                        raise PipelineError(f"accounts database not found: {accounts}")
+                    accounts = None
             m = run_nba_daily(args.date, capture, paths.data_dir, db, allow_new_names=args.allow_new_names,
-                              r3_release_dir=r3_dir, full_market=not args.no_full_market)
+                              r3_release_dir=r3_dir, full_market=not args.no_full_market, board=board,
+                              accounts_db=accounts)
         elif args.sport == "NHL":
             from .pipeline.nhl import run_nhl_daily
             m = run_nhl_daily(args.date, capture, paths.data_dir, db)
@@ -289,6 +307,15 @@ def cmd_daily(args, paths: Paths) -> int:
         print(f"  history through {h['last_date']} (+{h['espn_rows_added']} ESPN finals)")
     print(f"  {m['outputs']['rows']} rows: {m['outputs']['sheet_status']}")
     print(f"  written to {m['run_dir']}")
+    v1 = m.get("outputs", {}).get("v1")
+    if v1:
+        b = (m.get("inputs") or {}).get("board") or {}
+        print(f"  betsheet_v1: {v1['rows']} rows, {v1['positive_ev_rows']} positive-EV {v1['positive_by_basis']}; "
+              f"source {b.get('source_kind')} / {b.get('quote_freshness')}")
+        if b.get("unknown_start_games"):
+            print(f"  start time UNKNOWN (not invented) for: {b['unknown_start_games']}")
+        if b.get("blocked_identity_games"):
+            print(f"  NOT SCORED (split Clippers identity in history): {b['blocked_identity_games']}")
     if args.no_record or db is None:
         print("  not recorded in the database" + (" (--no-record)" if args.no_record else " (no gambling.sqlite)"))
         return 0
@@ -456,6 +483,12 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--no-r3", action="store_true", help="NBA: do not score the R3 challenger")
     daily.add_argument("--no-full-market", action="store_true",
                        help="NBA: skip the V3 full-market layer (original R4-only probability basis)")
+    daily.add_argument("--board", help="NBA: pasted board (.json scorer rows or .txt/.md pipe table) or a capture "
+                       "quotes.csv, instead of --capture")
+    daily.add_argument("--as-of", help="NBA --board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z")
+    daily.add_argument("--accounts-db", help="NBA: accounts SQLite for cash P&L and open exposure "
+                       "(default <data>/accounts/accounts.sqlite when present)")
+    daily.add_argument("--no-accounts", action="store_true", help="NBA: do not join the accounts database")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
