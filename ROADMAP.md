@@ -497,3 +497,15 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
+
+## Repository consolidation — 2026-12-07
+
+Plan: research jobs produce research only; one local checkout, one `main` line, one runtime per sport. ChatGPT is not developed further as a platform.
+
+- [x] Owner pasted the job scope rules into every scheduled ChatGPT job; Odds API key rotated; branch protection on `main` (PR + `contracts-and-offline-tests` required, admins included, no force pushes) verified via the GitHub API.
+- [x] Research path guard: `scripts/check_research_paths.py`, workflow `research-path-guard`, tests `tests/test_research_path_guard.py`, rules `docs/research/JOB_SCOPE_RULES.md`. Replaces the proposed CODEOWNERS file, which cannot separate research-job commits made under the owner's account.
+- [ ] Back up local SQLite files, exports and workbooks with SHA-256 outside `C:\Github` and outside Drive sync.
+- [ ] Check and remove the six local worktrees (`sb-accounts`, `sb-wt-chatgpt`, `sb-wt-claude`, `sb-wt-consolidated`, `sb-wt-ncaabb`, `sb-wt-verify-597bce6`) and the three `.local_archive` worktrees.
+- [ ] Merge C1 (#46) and C2 (#21, #22, #20, #19, #29); fold duplicate runtimes per sport; retire merged branches.
+
+No model, score, tier, Kelly method, authorization or account record changed.
