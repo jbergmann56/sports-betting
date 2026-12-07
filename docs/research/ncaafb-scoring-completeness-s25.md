@@ -1,32 +1,38 @@
-# S25 — Verified historical cash cohorts and sizing archive search (2026-12-06)
+# S25 — Kelly archive search and cash chronology correction (2026-12-06)
 
-## Result
+## Correction to the first S25 draft
 
-The 52-task NCAAFB Scorecard Population Remediation plan is now **30/52 complete (57.7%)**. This advances D6–D8 from the locally recovered historical cash registry and closes E2 after a full archive search. The Dec. 5 current-board score rows remain unchanged and research-only.
+The first S25 commit incorrectly credited D6–D8 using the earlier v7 workbook's 36 exact contract matches. A later timing audit in v10 and the superseding v14 workbook corrected the comparison to account placement timestamps. The original v7 aggregates must not be treated as verified model-attributed cash:
 
-### Historical cash registry — D6–D8 complete
+- 34 of the 36 exact-contract archive matches were created after account placement and are excluded from model attribution.
+- The other two archive timestamps precede placement, but both account rows are marked `NOT_INDEPENDENTLY_VERIFIED`.
+- None of those 36 rows supports closing D6–D8. The structural segment and Adjusted Kelly fields remain unavailable.
 
-The local v7 workbook and companion cohort files link 36 settled account wagers to archived score sheets using exact game, selection, line and price. Each source score workbook predates the recorded placement. The registry groups those records by original workbook, original model version, market and original tier; it does not reclassify them under a later model.
+This correction supersedes the initial S25 cash-registry claim. The S24/v14 workbook is the current local deliverable.
 
-- 36 matched historical wagers across 10 archived cohorts
-- $652.53 risk; −$185.54 realized cash P&L; −$5.15 per wager; −28.43% ROI
-- Source bridge: Rev5 read-only snapshot, SHA-256 `45ab1ae0091faee771f73f3ecfab60aeb32868fd6b6be72f8e2a16910eff87fd`
-- Structural segment and Adjusted Kelly were not supplied by the archived rows and remain null with explicit reasons.
-- These aggregates are in separate historical workbook tabs. No cash is assigned to any Dec. 5 score row; the 36 records are not presented as the full NCAAFB account history.
+## Result and progress
 
-The transaction-level source and workbook remain local; no wager identifiers or account exports were added to this PR.
+Only E2 is newly complete after S24. The 52-task plan is **27/52 complete (51.9%)**. The reconciled two-ticket cash cohort remains available as separate actual account performance: $39 risk, −$39 cash P&L and −$19.50 per bet. The matched Arkansas ticket is shared by two pre-wager research signals and is counted once; it is not production-authorized and is not assigned to any Dec. 5 score row.
 
-### Adjusted Kelly archive search — E2 complete, recovery still open
+### E2 — Search original optimizer archives: complete
 
-Searched all 56 ZIP archives under Sports-Betting and Gambling and inspected NCAAFB-specific source members, including the nested Week 11 package in the exact R13 import. The R13 import checksum is unchanged: `01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247`.
+Enumerated all 56 ZIP archives in Sports-Betting and Gambling (3,032 top-level archive members) and searched local NCAAFB model/source files. Both nested NCAAFB Week 11 packages were inspected, including the package inside the exact R13 import. The original NCAAFB authority describes a shared-μ/group-Beta joint expected-log method, but the archived NCAAFB scorer does not implement that optimizer. The 14,401 data rows in `posterior_quadrature.csv` are Intercept/Slope/Weight nodes used by the continuous challenger, not the Champion's group posterior or a portfolio-sizing implementation. No NCAAFB-specific executable optimizer or Champion posterior-node archive was found. A generic NBA optimizer was not reused.
 
-The recovered NCAAFB authority describes a shared-μ/group-Beta joint expected-log allocation, but its archived scorer does not implement that optimizer. The 14,401-row `posterior_quadrature.csv` supplies Intercept/Slope/Weight nodes for the continuous challenger; it is not the Champion's group-posterior nodes or a portfolio-sizing implementation. No NCAAFB-specific executable optimizer or Champion posterior-node archive was found. A generic NBA optimizer was not reused. E3–E6 remain open; no sizing values were inferred.
+The exact R13 import checksum remains `01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247`. E3–E6 remain open; no Adjusted Kelly value was inferred.
 
-### Repeatability and Dec. 5 package
+## Current scorecard evidence
 
-The two saved Dec. 5 replay receipts have identical hashes for `all.csv`, `positive.csv` and `features.csv`. This verifies deterministic output for the same saved inputs only; it does not authenticate the manual Bovada quote time or the retrospective feature snapshot. F9 therefore remains open.
+The local v14 workbook readback has eight sheets, 50 Dec. 5 score rows, zero score rows with cash assigned, and a separate recovered-signal match tab. The two research signals map to one actual ticket, non-additively. The separate account report has two settled NCAAFB tickets, $39 risk, −$39 cash P&L and −$19.50 per bet.
 
-The local v7 Excel readback contains seven sheets, 50 current-board score rows and 36 separate archived historical score rows. Its companion exports retain the research-only status. The 50 rows have 10 internal EV/Full Kelly values from Shadow V3, 10 SP+ moneyline EV comparisons, published SP+ probabilities/margins on 50 rows, zero Adjusted Kelly, and zero row-level historical cash. SP+ spread/total EV remains uncertified. No model, tier, calibration or production authorization changed.
+The Dec. 5 rows remain research-only: 10 numeric EV/Full Kelly values are from Shadow V3 research; no Adjusted Kelly is available; published SP+ probabilities/margins are normalized but unverified, with no certified SP+ EV. The manual Bovada board time and native quote IDs are unverified, and features are marked retrospective. No model, tier, calibration, production authorization or wager instruction changed.
+
+Verified local deliverable hashes:
+- Excel: `389007e897ce5701196da887f2e0ba101df0b15aef2c734993d8e8c994eb9838`
+- CSV: `30c8aa938fd30b2ce69884d04bee3a95a04695eb21a0c4b844e82172a454c9d1`
+- JSON: `f7c68755901bf0787a29a13e7eaa24a0a4bf53907cca255bafd9d5bbf4eace97`
+- Interactive HTML: `b06d4266cd659080dba8da739afa444436d08dfc360d019672500d1dcc9ac02a`
+
+These remain local; no account export or ticket-level transaction data was added to GitHub.
 
 ## Full plan position
 
@@ -35,24 +41,24 @@ The local v7 Excel readback contains seven sheets, 50 current-board score rows a
 | A — Internal model scoring | 3 | 11 |
 | B — Historical inputs | 3 | 7 |
 | C — SP+ benchmark | 6 | 10 |
-| D — Historical cash performance | 8 | 9 |
+| D — Historical cash performance | 5 | 9 |
 | E — Adjusted Kelly | 2 | 6 |
 | F — Scorecard delivery | 8 | 9 |
-| **Total** | **30** | **52** |
+| **Total** | **27** | **52** |
 
-**Completed:** A1–A3; B1, B2, B4; C1–C6; D1, D2, D4–D9; E1–E2; F1–F8.
+**Completed:** A1–A3; B1, B2, B4; C1–C6; D1, D2, D4, D5, D9; E1–E2; F1–F8.
 
-**Remaining:** A4–A11; B3, B5–B7; C7–C10; D3; E3–E6; F9.
+**Remaining:** A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E3–E6; F9.
 
 - A — Separate numerical scoring from eligibility; restore supported Champion, Challenger, ML and PFPA outputs; validate complementary sides and push probabilities; execute and reconcile supported models.
 - B — Verify remaining historical weeks; resolve provider game identity; automate refresh; certify pregame cutoffs and leakage controls.
 - C — Recover spread/total calibration; resolve forecast/quote provenance; complete supported scorecard comparisons; automate forecast refresh.
-- D — Recover structural segment assignments for historical cash.
-- E — Recover Champion posterior nodes and the original/reconstructable optimizer; reproduce historical sizing; validate scorecard integration.
-- F — Certify repeatability with authenticated daily inputs.
+- D — Recover structural segment assignments; build a verified compatible cash registry; populate model-attributed cash P&L and P&L per bet.
+- E — Recover Champion posterior nodes and an authorized/reproducible optimizer; reproduce historical sizing; validate integration.
+- F — Certify daily repeatability with authenticated inputs. Same-input replay hashes are identical, but do not authenticate the board or pregame features.
 
 ## Verification and GitHub
 
-No code or model files changed in this checkpoint. The previously recorded S24 verification remains: 59 focused tests passed with zero skips; the pinned R13 golden replay produced eight identical outputs; full discovery had 219 passes and one unrelated NCAABB external-input skip. The new local workbook readback and replay hashes were checked for this checkpoint.
+No code or model files changed. S24 recorded 59 focused tests passed with zero skips, eight identical pinned golden outputs, and full discovery with 219 passes and one unrelated NCAABB external-input skip. The earlier incorrect S25 draft was superseded by this chronology correction.
 
-PR #29 remains open and draft into `sport/ncaafb`; this checkpoint does not merge the PR or promote a model.
+PR #29 remains open/draft/unmerged into `sport/ncaafb`. This checkpoint does not merge the PR or promote a model.
