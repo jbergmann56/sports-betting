@@ -190,3 +190,6 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] Confirm staged-import CI; run against backed-up actual shared local database. Complete reviewed imports for missing NBA, NCAABB, NCAAFB and rolling history sources.
 - [ ] Profile/import/cleanse actual account exports in separate accounts DB; reconcile source coverage before integrating the NHL P&L adapter.
 - [ ] Wire daily incremental updates for all five sports, verify parity, review and merge. No automatic promotion.
+
+- [x] (2026-12-07) Recheck the live modeldata database locator across the accessible workspace, Library and Google Drive. No current gambling.sqlite/accounts.sqlite snapshot or matching checksum/backup receipt was available; no substitute database was created and no import or account write occurred. See docs/model-data/dataset-sync-inventory-2026-11-28.md.
+- [ ] M1b actual-PC import and readback remain blocked until a consistent current data/gambling.sqlite snapshot and SHA-256/backup receipt or an accessible private locator is provided.

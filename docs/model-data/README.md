@@ -182,3 +182,9 @@ The import produced 48 sources and 37 versions. The runs reference 13 registered
 ## Cross-sport synchronization (2026-11-28 draft)
 
 See [authoritative dataset synchronization inventory](dataset-sync-inventory-2026-11-28.md). Explicit reviewed manifests support a read-only audit and atomic STAGED import of CSV sources via `python -m gambling.modeldata.sync_sources`. Actual accounts retain the separate importer; missing archives remain explicit blockers. This is not a completed operational database sync.
+
+## M1 live database status (2026-12-07)
+
+A fresh read-only locator check did not find the current data/gambling.sqlite or data/accounts/accounts.sqlite in this workspace, ChatGPT Library title search, or the accessible Google Drive locations. No consistent current snapshot, SHA-256 receipt, or import receipt was available. The real local database was not read or changed. The frozen history archive and disposable test databases are not substitutes for the current database.
+
+PR #22's manifest-based staged importer and tests are in the repository branch; its passing CI validates code only. The live M1b migration, source/destination readback, and backup/restore remain blocked pending an accessible current modeldata snapshot and its checksum/backup receipt. Account records remain separate and were not imported. See the dated locator audit in dataset-sync-inventory-2026-11-28.md.
