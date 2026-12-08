@@ -8,6 +8,7 @@ authenticates to a sportsbook, submits stakes, or approximates a model.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -259,10 +260,42 @@ def cmd_accounts(args, paths: Paths) -> int:
     return EXIT_OK if report["import_ready"] else EXIT_CHECK_FAILED
 
 
+def _fetch_slate_capture(args, paths: Paths) -> tuple[int | None, Path | None]:
+    """``daily --fetch``: capture the sport's Bovada board now and return its quotes.csv.
+
+    Returns ``(exit_code, None)`` when the run must stop: an incomplete fetch is BLOCKED (never replaced by an
+    older capture), and a fresh complete board with no games on the slate is a normal off day (exit 0).
+    """
+    from .bovada import FetchConfig, fetch_board
+    from .pipeline.common import central_date
+    run = fetch_board([args.sport], paths.captures, config=FetchConfig())
+    result = run.sports[args.sport]
+    stamps = [p["snapshot_as_of_utc"] for p in result.provenance.values() if p.get("snapshot_as_of_utc")]
+    print(f"fetched {args.sport} from Bovada: {result.status} ({result.detail}); "
+          f"quotes as of {max(stamps) if stamps else 'n/a'}; capture {run.run_dir}")
+    if not run.ok:
+        print(f"BLOCKED: the {args.sport} fetch was incomplete ({result.status}); nothing scored. "
+              "No older capture is substituted. Retry later, or score a capture explicitly with --capture.")
+        return EXIT_FETCH_INCOMPLETE, None
+    capture = run.run_dir / "quotes.csv"
+    with open(capture, newline="", encoding="utf-8") as f:
+        games = {r["event_id"] for r in csv.DictReader(f)
+                 if r["sport"] == args.sport and central_date(r["start_utc"]) == args.date}
+    if not games:
+        print(f"NO GAMES: Bovada lists no {args.sport} games starting on {args.date} (Central); nothing scored.")
+        return EXIT_OK, None
+    return None, capture
+
+
 def cmd_daily(args, paths: Paths) -> int:
     from .pipeline.common import PipelineError, latest_capture
     try:
-        capture = Path(args.capture) if args.capture else latest_capture(paths.captures, args.sport)
+        if args.fetch:
+            code, capture = _fetch_slate_capture(args, paths)
+            if capture is None:
+                return code
+        else:
+            capture = Path(args.capture) if args.capture else latest_capture(paths.captures, args.sport)
         if capture.is_dir():
             capture = capture / "quotes.csv"
         db = paths.database if paths.database.exists() else None
@@ -449,7 +482,11 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("sport", choices=["NBA", "NHL", "NFL"])
     daily.add_argument("--schedule", help="NFL: nflverse games.csv (default <data>/nfl/nflverse_games.csv)")
     daily.add_argument("--date", required=True, help="slate date (Central), YYYY-MM-DD")
-    daily.add_argument("--capture", help="capture quotes.csv or run folder (default: newest capture with NBA)")
+    source = daily.add_mutually_exclusive_group()
+    source.add_argument("--capture", help="capture quotes.csv or run folder (default: newest capture with the sport)")
+    source.add_argument("--fetch", action="store_true",
+                        help="capture this sport's Bovada board now and score that capture (blocks if incomplete; "
+                             "exit 0 with NO GAMES when nothing starts on --date)")
     daily.add_argument("--allow-new-names", action="store_true", help="NBA: accept ESPN team names the history never used")
     daily.add_argument("--r3-release-dir", help="NBA: frozen R3 challenger release to use instead of the in-repo "
                        "legacy_models/nba_r3 (must match the pinned manifest; failure stops the run)")
