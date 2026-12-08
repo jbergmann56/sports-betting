@@ -1,0 +1,99 @@
+{
+  "fixture_status": "RESEARCH_ONLY_DERIVED_FROM_FROZEN_V1_NOT_BOOK_ACCEPTED",
+  "snapshot_utc": "2026-11-10T18:11:49Z",
+  "source_authority_library_version": 87,
+  "source_ledger_sha256": "3eb4e8262299c0b10aa9df41379ae754d1d9252f1319243d1a63570e2361bda8",
+  "source_audit_sha256": "96677fa766d22909fe0748608382b6f17c9d5f4999a92786069b036f17ae7c72",
+  "legs": [
+    {
+      "id": "Georgia State ML",
+      "p_win": 0.3416,
+      "p_push": 0.0,
+      "decimal_price": 3.2
+    },
+    {
+      "id": "Wisconsin Green Bay ML",
+      "p_win": 0.4323,
+      "p_push": 0.0,
+      "decimal_price": 2.5
+    },
+    {
+      "id": "UT Rio Grande Valley +5",
+      "p_win": 0.52241184,
+      "p_push": 0.0453,
+      "decimal_price": 1.9523809524
+    },
+    {
+      "id": "Fordham -11.5",
+      "p_win": 0.5352,
+      "p_push": 0.0,
+      "decimal_price": 1.9523809524
+    },
+    {
+      "id": "Mississippi -26.5",
+      "p_win": 0.5352,
+      "p_push": 0.0,
+      "decimal_price": 1.9523809524
+    },
+    {
+      "id": "BYU (#25) -29",
+      "p_win": 0.51764544,
+      "p_push": 0.0328,
+      "decimal_price": 1.9523809524
+    }
+  ],
+  "policy_fractions": {
+    "singles": {
+      "Georgia State ML": 0.04171,
+      "Wisconsin Green Bay ML": 0.053055,
+      "UT Rio Grande Valley +5": 0.070725,
+      "Fordham -11.5": 0.046354,
+      "Mississippi -26.5": 0.046354,
+      "BYU (#25) -29": 0.046351
+    },
+    "mixed": {
+      "Georgia State ML": 0.032213,
+      "Wisconsin Green Bay ML": 0.041454,
+      "UT Rio Grande Valley +5": 0.05631,
+      "Fordham -11.5": 0.036068,
+      "Mississippi -26.5": 0.036067,
+      "BYU (#25) -29": 0.036066,
+      "Georgia State ML + Wisconsin Green Bay ML": 0.001796,
+      "Georgia State ML + UT Rio Grande Valley +5": 0.002449,
+      "Georgia State ML + Fordham -11.5": 0.00156,
+      "Georgia State ML + Mississippi -26.5": 0.00156,
+      "Georgia State ML + BYU (#25) -29": 0.00156,
+      "Wisconsin Green Bay ML + UT Rio Grande Valley +5": 0.00316,
+      "Wisconsin Green Bay ML + Fordham -11.5": 0.002014,
+      "Wisconsin Green Bay ML + Mississippi -26.5": 0.002014,
+      "Wisconsin Green Bay ML + BYU (#25) -29": 0.002015,
+      "UT Rio Grande Valley +5 + Fordham -11.5": 0.002746,
+      "UT Rio Grande Valley +5 + Mississippi -26.5": 0.002746,
+      "UT Rio Grande Valley +5 + BYU (#25) -29": 0.002747,
+      "Fordham -11.5 + Mississippi -26.5": 0.001749,
+      "Fordham -11.5 + BYU (#25) -29": 0.00175,
+      "Mississippi -26.5 + BYU (#25) -29": 0.00175,
+      "Georgia State ML + Wisconsin Green Bay ML + UT Rio Grande Valley +5": 0.000162,
+      "Georgia State ML + Wisconsin Green Bay ML + Fordham -11.5": 0.000107,
+      "Georgia State ML + Wisconsin Green Bay ML + Mississippi -26.5": 0.000107,
+      "Georgia State ML + Wisconsin Green Bay ML + BYU (#25) -29": 0.000107,
+      "Georgia State ML + UT Rio Grande Valley +5 + Fordham -11.5": 0.000142,
+      "Georgia State ML + UT Rio Grande Valley +5 + Mississippi -26.5": 0.000142,
+      "Georgia State ML + UT Rio Grande Valley +5 + BYU (#25) -29": 0.000142,
+      "Georgia State ML + Fordham -11.5 + Mississippi -26.5": 9.4e-05,
+      "Georgia State ML + Fordham -11.5 + BYU (#25) -29": 9.4e-05,
+      "Georgia State ML + Mississippi -26.5 + BYU (#25) -29": 9.4e-05,
+      "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + Fordham -11.5": 0.00018,
+      "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + Mississippi -26.5": 0.00018,
+      "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + BYU (#25) -29": 0.00018,
+      "Wisconsin Green Bay ML + Fordham -11.5 + Mississippi -26.5": 0.000119,
+      "Wisconsin Green Bay ML + Fordham -11.5 + BYU (#25) -29": 0.000119,
+      "Wisconsin Green Bay ML + Mississippi -26.5 + BYU (#25) -29": 0.000119,
+      "UT Rio Grande Valley +5 + Fordham -11.5 + Mississippi -26.5": 0.000158,
+      "UT Rio Grande Valley +5 + Fordham -11.5 + BYU (#25) -29": 0.000158,
+      "UT Rio Grande Valley +5 + Mississippi -26.5 + BYU (#25) -29": 0.000158,
+      "Fordham -11.5 + Mississippi -26.5 + BYU (#25) -29": 0.000104
+    }
+  },
+  "source_scope": "6 independent physical games; 35 overlapping hypothetical two/three-leg parlay prices"
+}
