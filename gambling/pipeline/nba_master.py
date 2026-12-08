@@ -3,8 +3,10 @@
 A presentation of ``contract.positive_ev_view`` rows only; nothing is recomputed. For a row whose signal comes
 from the frozen model (``ORIGINAL_MODEL``) EV and Kelly are the model's own; for a research-only signal they are
 the research (broad V3) values and Adjusted Kelly is blank. "Qualified" means ``PRODUCTION_QUALIFIED``; every
-other row is "Research". Cash columns are the strict pre-bet figures only (never the retrospective ones). Bet
-status is always "Unverified": nothing links a sheet row to a placed wager.
+other row is "Research". The two cash columns are the look-back (retrospective) figures of the row's release,
+market and tier, and say so in their headers: settled tickets the release would qualify today, not wagers made
+on its picks. Strict pre-bet cash stays in ``betsheet_v1``. There is no bet-status column: nothing can be
+attributed to a row until a wager is placed.
 """
 from __future__ import annotations
 
@@ -16,12 +18,13 @@ from typing import Optional
 from gambling.pipeline.nba_board import TEAM_ABBR
 
 NAME = "master_betsheet_pos_ev"
-COLUMNS = ["Date", "Time CT", "Selection", "Model", "Segment", "EV", "D&T EV", "Hoops EV", "Cash P&L", "P&L/Bet",
-           "Full Kelly", "Adj. Kelly", "Qualification", "Bet status"]
-NOTE = ("Adjusted Kelly is an uncertified shadow-model calculation, not a recommended stake. Actual wager exposure "
-        "is not matched to these rows.")
+COLUMNS = ["Date", "Time CT", "Selection", "Model", "Segment", "EV", "D&T EV", "Hoops EV", "Cash P&L (look-back)",
+           "P&L/Bet (look-back)", "Full Kelly", "Adj. Kelly", "Qualification"]
+NOTE = ("Adjusted Kelly is an uncertified shadow-model calculation, not a recommended stake. Look-back cash covers "
+        "past settled tickets this release, market and tier would qualify today; it is not the result of following "
+        "these picks. Actual wager exposure is not matched to these rows.")
 MISSING = "—"
-SIGNED_PCT, PCT, MONEY = ("EV", "D&T EV", "Hoops EV"), ("Full Kelly", "Adj. Kelly"), ("Cash P&L", "P&L/Bet")
+SIGNED_PCT, PCT, MONEY = ("EV", "D&T EV", "Hoops EV"), ("Full Kelly", "Adj. Kelly"), ("Cash P&L (look-back)", "P&L/Bet (look-back)")
 
 _ABBR: dict[str, str] = {}
 for _code, _team in TEAM_ABBR.items():
@@ -67,11 +70,11 @@ def master_rows(positive: list[dict]) -> list[dict]:
             "Segment": f"{'ML' if r['market'] == 'Moneyline' else r['market']} {r.get('original_tier') or MISSING}",
             "EV": _num(r.get("ev" if original else "research_ev")),
             "D&T EV": _num(r.get("nba_dunks_threes_ev")), "Hoops EV": _num(r.get("nba_hoops_ev")),
-            "Cash P&L": _num(r.get("cash_pnl")), "P&L/Bet": _num(r.get("cash_pnl_per_bet")),
+            "Cash P&L (look-back)": _num(r.get("cash_retro_pnl")),
+            "P&L/Bet (look-back)": _num(r.get("cash_retro_pnl_per_bet")),
             "Full Kelly": _num(r.get("full_kelly" if original else "research_full_kelly")),
             "Adj. Kelly": _num(r.get("adjusted_kelly")) if original else None,
-            "Qualification": "Qualified" if original and r.get("status") == "PRODUCTION_QUALIFIED" else "Research",
-            "Bet status": "Unverified"})
+            "Qualification": "Qualified" if original and r.get("status") == "PRODUCTION_QUALIFIED" else "Research"})
     return sorted(out, key=lambda x: (x["Date"], -x["EV"]))
 
 

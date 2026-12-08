@@ -12,7 +12,7 @@ def row(**kw):
                 home="Los Angeles Clippers", market="Moneyline", selection="Sacramento Kings", line="",
                 model_release_id="NBA_R4_V27_20261030", original_tier="B+", status="PRODUCTION_QUALIFIED",
                 ev=0.2878, full_kelly=0.0501, adjusted_kelly=0.0501, research_ev=0.01, research_full_kelly=0.002,
-                cash_pnl=None, cash_pnl_per_bet=None, cash_retro_pnl=65.44)
+                cash_pnl=-5.0, cash_pnl_per_bet=-5.0, cash_retro_pnl=65.44, cash_retro_pnl_per_bet=1.68)
     return {**base, **kw}
 
 
@@ -28,9 +28,10 @@ class MasterView(unittest.TestCase):
         self.assertEqual(list(first), COLUMNS)
         self.assertEqual((first["Date"], first["Time CT"], first["Selection"], first["Model"], first["Segment"]),
                          ("12/06", "8:00 PM", "SAC ML", "R4", "ML B+"))
-        self.assertEqual((first["EV"], first["Adj. Kelly"], first["Qualification"], first["Bet status"]),
-                         (0.2878, 0.0501, "Qualified", "Unverified"))
-        self.assertIsNone(first["Cash P&L"])                  # retrospective cash is never shown here
+        self.assertEqual((first["EV"], first["Adj. Kelly"], first["Qualification"]), (0.2878, 0.0501, "Qualified"))
+        # look-back cash only, under headers that say so; the strict figure (-5.0) is not mixed in
+        self.assertEqual((first["Cash P&L (look-back)"], first["P&L/Bet (look-back)"]), (65.44, 1.68))
+        self.assertNotIn("Bet status", first)
         self.assertEqual((second["Selection"], second["Segment"], second["EV"], second["Adj. Kelly"],
                           second["Qualification"]),
                          ("WAS/NYK Over 216.5", "Total Pass", 0.0003, None, "Research"))
@@ -52,8 +53,8 @@ class MasterView(unittest.TestCase):
             with open(paths[0], newline="", encoding="utf-8-sig") as f:
                 got = list(csv.reader(f))
             self.assertEqual(got[0], COLUMNS)
-            self.assertEqual(got[1][5:], ["+28.78%", "—", "—", "—", "—", "5.01%", "5.01%",
-                                          "Qualified", "Unverified"])
+            self.assertEqual(got[1][5:], ["+28.78%", "—", "—", "$65.44", "$1.68", "5.01%", "5.01%",
+                                          "Qualified"])
             if len(paths) > 1:
                 from openpyxl import load_workbook
                 wb = load_workbook(paths[1])

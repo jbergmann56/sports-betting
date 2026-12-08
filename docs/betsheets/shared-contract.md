@@ -159,10 +159,10 @@ Validator additions: vocabulary of `source_kind` and `quote_freshness`; cash val
 
 ## master_betsheet_pos_ev (NBA, user requested 2026-12-08)
 
-Every NBA run also writes `master_betsheet_pos_ev.csv` and `.xlsx` (`gambling/pipeline/nba_master.py`): a presentation of the `betsheet_run_v1` positive-EV view, never a separate computation. Columns: Date, Time CT, Selection, Model, Segment, EV, D&T EV, Hoops EV, Cash P&L, P&L/Bet, Full Kelly, Adj. Kelly, Qualification, Bet status. Highest EV first within a date.
+Every NBA run also writes `master_betsheet_pos_ev.csv` and `.xlsx` (`gambling/pipeline/nba_master.py`): a presentation of the `betsheet_run_v1` positive-EV view, never a separate computation. Columns: Date, Time CT, Selection, Model, Segment, EV, D&T EV, Hoops EV, Cash P&L (look-back), P&L/Bet (look-back), Full Kelly, Adj. Kelly, Qualification. Highest EV first within a date.
 
 - Frozen-model signals show the model's EV, Full and Adjusted Kelly. Research-only signals show the research EV and Full Kelly, and no Adjusted Kelly.
 - `Qualified` only for `PRODUCTION_QUALIFIED`; everything else is `Research`.
-- Cash columns are strict pre-bet figures only, never retrospective ones. Missing values show as a dash, never zero.
-- `Bet status` is always `Unverified`: no sheet row is linked to a placed wager.
+- Cash columns are the look-back (`cash_retro_*`, RETROSPECTIVE_CURRENT_AUTHORITY) figures for the row's release, market and tier, labelled in the header; they are not results of following the picks and are never mixed with strict pre-bet cash, which stays in `betsheet_v1`. They change only when the retro report is regenerated. Missing values show as a dash, never zero.
+- No bet-status column (user, 2026-12-08): nothing can be attributed to a row until a wager is placed.
 - The file covers one run's slate; it does not accumulate across dates.

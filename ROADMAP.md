@@ -584,3 +584,4 @@ No model, score, tier, Kelly method, authorization or account record changed.
 
 - [x] Every NBA run writes `master_betsheet_pos_ev.csv/.xlsx` with the user's requested columns, from the existing positive-EV rows. No score, EV, Kelly, tier, authorization or P&L changed.
 - [x] Verification: `test_nba_master_view.py` 5/5; `test_nba_n6.py`, `test_nba_n7_dualrun.py`, `test_pipeline_nba.py` OK; `test_nba_n3_n5.py` 14 run with the known Windows-only temp-folder cleanup error. Live `gambling morning NBA` run `20261208T223311Z` wrote the sheet.
+- [x] User change (2026-12-08): `master_betsheet_pos_ev` cash columns now show the labelled look-back figures; Bet status column removed. `test_nba_master_view.py` 5/5; `test_nba_n6.py` OK.
