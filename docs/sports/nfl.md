@@ -38,3 +38,7 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## R2 recovery candidate: shared-store staging and research bridge (2026-12-08)
+
+`gambling/modeldata/nfl_recovery.py` stages the checksum-pinned NFL R2 recovery archive (23 manifest members) in the existing modeldata store as STAGED dataset versions plus two RESEARCH run pins (2026 Weeks 11 and 12). `gambling/models/nfl/recovery_bridge.py` maps shared QuoteSide inputs to the archived R2 runner for those two weeks only. Both are research-only: no live feature source, no rows to an authority-enabled assembler, no insertion into `model_scores`, no account or cash data. This does not change the REV2-CAL champion or any challenger role, and it is not a validated generalized live pipeline.
