@@ -11,11 +11,19 @@ Each sport owns its implementation under `gambling/betsheets/<sport>/` and its s
 - `status`, `status_reason`, `new_vs_previous`; recommended stake only when actually authorized
 - current-model retrospective tier as a separate optional field; actual wager/ticket/settlement fields only from reconciled receipts
 
+Account settlement facts stay on a separate cash worksheet. Placement-to-settlement accounting may use only a unique exact shared sportsbook wallet reference with matching risk; retain wallet deltas by fund type and the resulting wallet net separately from model rows. Without an explicit verified ticket-to-prediction link, model attribution and current-board cash P&L remain blank or blocked.
+
+The positive-only interactive payload must expose the selected signal's own EV and EV basis beside Champion/Challenger comparison values, original source action, current score status/reason, model authorization, and coverage reasons for unavailable historical cash/paper fields. Its CSV projection, JSON payload, and Excel inline-display sheet must agree on the displayed signal rows; the all-record ledger remains separately available.
+
 ## Preservation and display requirements
 
 Store **every** scored market-side row, including positive/zero/negative EV, `Pass`, `Lean`, blocked and unscorable rows. A `Pass` is an evaluated eligibility decision; missing inputs are `UNSCORED` or `BLOCKED`, never silently omitted. Render sportsbook lines and model values exactly at each original quote/score time. Ties/pushes refund when the applicable Bovada market rule says so; distinguish settle outcomes from probabilities.
 
 Default chronological order is scheduled start (Central Time) then sport/event/market/side. The positive-EV in-chat summary is a **view**; Excel/CSV exports must include all records, full/adjusted Kelly when computable, original tier, model, statuses and source identities. A challenger or outside-model comparison is shown only if it has a real sourced/reproducible value; never fabricate an outside forecast.
+
+For the NFL manual workflow, the interactive positive-EV view also carries the board status and numerical EV coverage by model role. An empty positive view can represent a blocked or partly scored board.
+
+For manually pasted NFL odds, a matchup/date/time that does not resolve to exactly one scheduled event remains in the all-contract audit with blank official event identity and kickoff, plus `BLOCKED` status and a reason. It must not be dropped or attached to a nearby/different scheduled event. A schedule match without independent kickoff verification is also blocked from scoring.
 
 ## Golden fixture requirements
 
@@ -120,3 +128,8 @@ For an NBA cash segment, the account link must have the cleanser's exact-contrac
 The manual NBA workbook status and run manifest identify ESPN-checked history or an offline snapshot. An unresolved or conflicting required result blocks the operational scoring run.
 
 Open exposure is displayed only when a complete separate-account export window covers the board quote time. Reconstruct the open set from each NBA ticket's recorded placement and settlement times at that cutoff, including tickets now settled and excluding tickets placed later. A missing placement time that could affect the open set is `UNKNOWN_TICKET_TIME`; an uncovered cutoff is `UNKNOWN_COVERAGE`. Neither status substitutes zero.
+
+## NFL recovery checkpoint (draft only)
+
+The provisional exporter stages all model-contract records plus a positive research-proxy view. Proxy values must not be relabeled as release-authorized EV. Missing nfelo, Adjusted Kelly and account attribution remain null; a signal row identifies the model used for Kelly. See `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`. The production contract above is unchanged.
+
