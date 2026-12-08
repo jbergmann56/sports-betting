@@ -22,6 +22,14 @@ A discussion is never evidence that a model was promoted. The model registry and
 
 [Plan B — Statistical Model Research and Calibration](ncaafb/PLAN_B.md) records the user-directed B1–B7 workstream. Conference championships are first priority. It runs independently of operational betsheet development and grants no model promotion.
 
+## NFL research and calibration
+
+[Plan B](nfl/PLAN_B.md) records the user's fourteen ordered research workstreams. [SOURCE_INDEX.json](nfl/SOURCE_INDEX.json) links existing NFL adapter, operational, shared-modeldata and archived-research sources with their verification/import states. See the [adoption decision](decisions/2026-11-29-nfl-plan-b.md). Plan B does not change Plan A scoring or grant model promotion.
+
+For priority 1, see the [paired-cohort admission protocol](nfl/PROSPECTIVE_COHORT.md), [evidence inventory](nfl/2026-12-03-cohort-inventory.json) and [research decision](decisions/2026-12-03-nfl-prospective-cohort-admission.md). Synthetic admission tests do not certify predictive performance.
+
+For priority 7, the [Kelly defect record](nfl/KELLY_DEFECT.md) and [research decision](decisions/2026-12-03-nfl-kelly-defect.md) pin the recovered audit's identity failures. The guard is unpromoted and does not calculate allocations.
+
 ## NHL Grand Salami research
 
 - [Research plan](plans/2026-12-03-nhl-grand-salami.md): evidence, prioritized work, paired comparison protocol and promotion gates.

@@ -1,0 +1,806 @@
+{
+  "experiment_id": "NFL_PHYSICAL_SCENARIO_DEPENDENCE_20261204",
+  "projection_id": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204",
+  "source_sha256": {
+    "nfl_calibration_v2.py": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+    "results/WALK_FORWARD_ALL_CONTRACTS.csv": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+    "results/OUTER_FITS.json": "f3b2a2585e030ddba519c4bb405e21d7a0eb4c5cfdc8f4cf5f5c276f519ae1fc",
+    "results/PREGAME_FEATURES.csv": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8"
+  },
+  "unique_games": 974,
+  "branch_game_cases": 2922,
+  "pair_cases": 8766,
+  "branch_game_counts": {
+    "calibration": 974,
+    "market": 974,
+    "market_only": 974
+  },
+  "min_physical_states": 339,
+  "max_physical_states": 894,
+  "max_marginal_probability_error": 2.220446049250313e-16,
+  "max_prior_marginal_logloss_error": 1.1102230246251565e-16,
+  "max_physically_impossible_mass": 0,
+  "summary": [
+    {
+      "family": "calibration",
+      "pair": "Moneyline / Total",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.4132528939112914,
+      "mean_independent_logloss": 1.3869915892932125,
+      "mean_logloss_delta": 0.02626130461807895,
+      "logloss_delta_ci95": [
+        -0.005046936734987785,
+        0.06938361223381265
+      ],
+      "mean_brier9_delta": 0.000787668470570021,
+      "brier9_delta_ci95": [
+        -0.0010914725511814857,
+        0.002611415531538733
+      ],
+      "mean_total_variation": 0.033616209900250334,
+      "mean_return_correlation": -0.0006072079845957013,
+      "mean_impossible_independent_mass": null,
+      "floor_sensitivity": {
+        "1e-06": 0.012077002197171073,
+        "1e-09": 0.02626130461807895,
+        "1e-12": 0.04044560703898683
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 972,
+          "population_mean_delta_contribution": -0.0025290699468481343,
+          "stratum_mean_delta": -0.002534273794475394
+        },
+        "True": {
+          "rows": 2,
+          "population_mean_delta_contribution": 0.02879037456492709,
+          "stratum_mean_delta": 14.020912413119492
+        }
+      },
+      "joint_observed_zero_rows": 2,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 2
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Moneyline",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.7756999545321812,
+      "mean_independent_logloss": 1.4229168841051338,
+      "mean_logloss_delta": 0.35278307042704754,
+      "logloss_delta_ci95": [
+        0.08293368609594903,
+        0.6778375284742043
+      ],
+      "mean_brier9_delta": -0.08299650643907097,
+      "brier9_delta_ci95": [
+        -0.10247390896040658,
+        -0.06236312050481192
+      ],
+      "mean_total_variation": 0.4114846990602339,
+      "mean_return_correlation": 0.8324872603161856,
+      "mean_impossible_independent_mass": 0.21905504670125356,
+      "floor_sensitivity": {
+        "1e-06": 0.11164992927161359,
+        "1e-09": 0.35278307042704754,
+        "1e-12": 0.5939162115824813
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 940,
+          "population_mean_delta_contribution": -0.3221558627718866,
+          "stratum_mean_delta": -0.33380830887214635
+        },
+        "True": {
+          "rows": 34,
+          "population_mean_delta_contribution": 0.674938933198934,
+          "stratum_mean_delta": 19.33501532164005
+        }
+      },
+      "joint_observed_zero_rows": 1,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 34
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Total",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.642132415588493,
+      "mean_independent_logloss": 1.5068180784784464,
+      "mean_logloss_delta": 0.13531433711004678,
+      "logloss_delta_ci95": [
+        0.052773109888065946,
+        0.22778590580259056
+      ],
+      "mean_brier9_delta": 0.0005882770059198452,
+      "brier9_delta_ci95": [
+        -0.0011663682225616441,
+        0.002413640859203628
+      ],
+      "mean_total_variation": 0.030551460678505143,
+      "mean_return_correlation": -0.0021741155601057572,
+      "mean_impossible_independent_mass": null,
+      "floor_sensitivity": {
+        "1e-06": 0.07857712742641525,
+        "1e-09": 0.13531433711004678,
+        "1e-12": 0.19205154679367828
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 966,
+          "population_mean_delta_contribution": 0.0025104442109405607,
+          "stratum_mean_delta": 0.0025312346391885157
+        },
+        "True": {
+          "rows": 8,
+          "population_mean_delta_contribution": 0.13280389289910619,
+          "stratum_mean_delta": 16.16887396046618
+        }
+      },
+      "joint_observed_zero_rows": 3,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 8
+    },
+    {
+      "family": "market",
+      "pair": "Moneyline / Total",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.3856254582381642,
+      "mean_independent_logloss": 1.3450484217668377,
+      "mean_logloss_delta": 0.04057703647132645,
+      "logloss_delta_ci95": [
+        -0.004009002621494395,
+        0.09603765227304156
+      ],
+      "mean_brier9_delta": -0.00009678947447335297,
+      "brier9_delta_ci95": [
+        -0.002030786995577317,
+        0.0018196933990074612
+      ],
+      "mean_total_variation": 0.03360126492393116,
+      "mean_return_correlation": -0.0032610927542080226,
+      "mean_impossible_independent_mass": null,
+      "floor_sensitivity": {
+        "1e-06": 0.019300582839964633,
+        "1e-09": 0.04057703647132645,
+        "1e-12": 0.061853490102688265
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 971,
+          "population_mean_delta_contribution": -0.004753699607547751,
+          "stratum_mean_delta": -0.004768386630022151
+        },
+        "True": {
+          "rows": 3,
+          "population_mean_delta_contribution": 0.045330736078874195,
+          "stratum_mean_delta": 14.71737898027449
+        }
+      },
+      "joint_observed_zero_rows": 2,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 3
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Moneyline",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.0576534303688296,
+      "mean_independent_logloss": 1.3802414689286617,
+      "mean_logloss_delta": -0.32258803855983226,
+      "logloss_delta_ci95": [
+        -0.354964278523424,
+        -0.2860901646317334
+      ],
+      "mean_brier9_delta": -0.10464698670542416,
+      "brier9_delta_ci95": [
+        -0.11876578459564077,
+        -0.08931112556256457
+      ],
+      "mean_total_variation": 0.3378359198087374,
+      "mean_return_correlation": 0.7116324757747318,
+      "mean_impossible_independent_mass": 0.18224088746942432,
+      "floor_sensitivity": {
+        "1e-06": -0.32258803855983226,
+        "1e-09": -0.32258803855983226,
+        "1e-12": -0.32258803855983226
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 974,
+          "population_mean_delta_contribution": -0.32258803855983226,
+          "stratum_mean_delta": -0.32258803855983226
+        },
+        "True": {
+          "rows": 0,
+          "population_mean_delta_contribution": 0,
+          "stratum_mean_delta": null
+        }
+      },
+      "joint_observed_zero_rows": 0,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 0
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Total",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.6531440127422006,
+      "mean_independent_logloss": 1.5043484086439272,
+      "mean_logloss_delta": 0.1487956040982734,
+      "logloss_delta_ci95": [
+        0.06277197846986685,
+        0.2441956530853163
+      ],
+      "mean_brier9_delta": 0.0009879439139515445,
+      "brier9_delta_ci95": [
+        -0.0006605033870520588,
+        0.002651203598052146
+      ],
+      "mean_total_variation": 0.030921637957503304,
+      "mean_return_correlation": 0.0018902232856567232,
+      "mean_impossible_independent_mass": null,
+      "floor_sensitivity": {
+        "1e-06": 0.08496624320418794,
+        "1e-09": 0.1487956040982734,
+        "1e-12": 0.21262496499235883
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 965,
+          "population_mean_delta_contribution": -0.0009091864469164597,
+          "stratum_mean_delta": -0.0009176659060068723
+        },
+        "True": {
+          "rows": 9,
+          "population_mean_delta_contribution": 0.14970479054518984,
+          "stratum_mean_delta": 16.201385110112767
+        }
+      },
+      "joint_observed_zero_rows": 4,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 9
+    },
+    {
+      "family": "market_only",
+      "pair": "Moneyline / Total",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.385108168465746,
+      "mean_independent_logloss": 1.3445894494662596,
+      "mean_logloss_delta": 0.04051871899948661,
+      "logloss_delta_ci95": [
+        -0.00403054675551609,
+        0.09614670494991187
+      ],
+      "mean_brier9_delta": -0.00015742860907234625,
+      "brier9_delta_ci95": [
+        -0.002060950575638887,
+        0.0016894770175681858
+      ],
+      "mean_total_variation": 0.03336222767074493,
+      "mean_return_correlation": -0.0038072886445560668,
+      "mean_impossible_independent_mass": null,
+      "floor_sensitivity": {
+        "1e-06": 0.019242265368124796,
+        "1e-09": 0.04051871899948661,
+        "1e-12": 0.061795172630848424
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 971,
+          "population_mean_delta_contribution": -0.004725916290514654,
+          "stratum_mean_delta": -0.004740517473698531
+        },
+        "True": {
+          "rows": 3,
+          "population_mean_delta_contribution": 0.04524463529000127,
+          "stratum_mean_delta": 14.689424924153746
+        }
+      },
+      "joint_observed_zero_rows": 2,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 3
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Moneyline",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.0544554239043022,
+      "mean_independent_logloss": 1.3798129283777132,
+      "mean_logloss_delta": -0.32535750447341083,
+      "logloss_delta_ci95": [
+        -0.3573549164951492,
+        -0.2904065774067841
+      ],
+      "mean_brier9_delta": -0.10487901370818126,
+      "brier9_delta_ci95": [
+        -0.11888631030153723,
+        -0.0897483693567206
+      ],
+      "mean_total_variation": 0.3382982334961415,
+      "mean_return_correlation": 0.7127864904639868,
+      "mean_impossible_independent_mass": 0.18247548482174172,
+      "floor_sensitivity": {
+        "1e-06": -0.32535750447341083,
+        "1e-09": -0.32535750447341083,
+        "1e-12": -0.32535750447341083
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 974,
+          "population_mean_delta_contribution": -0.32535750447341083,
+          "stratum_mean_delta": -0.32535750447341083
+        },
+        "True": {
+          "rows": 0,
+          "population_mean_delta_contribution": 0,
+          "stratum_mean_delta": null
+        }
+      },
+      "joint_observed_zero_rows": 0,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 0
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Total",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_joint_logloss": 1.6529984624330791,
+      "mean_independent_logloss": 1.5036241190099848,
+      "mean_logloss_delta": 0.1493743434230943,
+      "logloss_delta_ci95": [
+        0.06401786449698826,
+        0.24587082143610398
+      ],
+      "mean_brier9_delta": 0.0011376440062845345,
+      "brier9_delta_ci95": [
+        -0.00048734410347248483,
+        0.002790858918215236
+      ],
+      "mean_total_variation": 0.03116221788547477,
+      "mean_return_correlation": 0.0010278581820560963,
+      "mean_impossible_independent_mass": null,
+      "floor_sensitivity": {
+        "1e-06": 0.08554498252900886,
+        "1e-09": 0.1493743434230943,
+        "1e-12": 0.21320370431717972
+      },
+      "floor_strata": {
+        "False": {
+          "rows": 965,
+          "population_mean_delta_contribution": -0.0003409450386917851,
+          "stratum_mean_delta": -0.00034412483698010226
+        },
+        "True": {
+          "rows": 9,
+          "population_mean_delta_contribution": 0.14971528846178608,
+          "stratum_mean_delta": 16.202521217975516
+        }
+      },
+      "joint_observed_zero_rows": 5,
+      "independent_observed_zero_rows": 0,
+      "floor_applied_rows": 9
+    }
+  ],
+  "season_summary": [
+    {
+      "family": "calibration",
+      "pair": "Moneyline / Total",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": 0.10757204204238727
+    },
+    {
+      "family": "calibration",
+      "pair": "Moneyline / Total",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": -0.013035673661846282
+    },
+    {
+      "family": "calibration",
+      "pair": "Moneyline / Total",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": 0.08237072673595112
+    },
+    {
+      "family": "calibration",
+      "pair": "Moneyline / Total",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": -0.003254829912166415
+    },
+    {
+      "family": "calibration",
+      "pair": "Moneyline / Total",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": -0.004997772149583505
+    },
+    {
+      "family": "calibration",
+      "pair": "Moneyline / Total",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.0035089986832077483
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Moneyline",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": 1.6447612790921224
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Moneyline",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": 0.29288312102238573
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Moneyline",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": 0.44913787825371243
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Moneyline",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": -0.27882649400083415
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Moneyline",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": 0.20522433093187345
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Moneyline",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.08451370896729096
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Total",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": 0.12121469310024005
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Total",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": 0.2003537901225652
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Total",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": 0.1963684062246514
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Total",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": 0.19844470861427527
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Total",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": 0.09637875995877898
+    },
+    {
+      "family": "calibration",
+      "pair": "Spread / Total",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.0025487617131728945
+    },
+    {
+      "family": "market",
+      "pair": "Moneyline / Total",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": 0.10721925353193638
+    },
+    {
+      "family": "market",
+      "pair": "Moneyline / Total",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": -0.018426393744168264
+    },
+    {
+      "family": "market",
+      "pair": "Moneyline / Total",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": 0.172744551846856
+    },
+    {
+      "family": "market",
+      "pair": "Moneyline / Total",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": -0.002273996417745093
+    },
+    {
+      "family": "market",
+      "pair": "Moneyline / Total",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": -0.006231687456677242
+    },
+    {
+      "family": "market",
+      "pair": "Moneyline / Total",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.0023132250475778313
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Moneyline",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": -0.2566406737343407
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Moneyline",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": -0.37665197567939807
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Moneyline",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": -0.3248247549927522
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Moneyline",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": -0.36726458771650206
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Moneyline",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": -0.28261123721689174
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Moneyline",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.3216903723825937
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Total",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": 0.11428165814655492
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Total",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": 0.19041832984774845
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Total",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": 0.29666472384630993
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Total",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": 0.19271809257915684
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Total",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": 0.09730563988101078
+    },
+    {
+      "family": "market",
+      "pair": "Spread / Total",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.0009245143216179893
+    },
+    {
+      "family": "market_only",
+      "pair": "Moneyline / Total",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": 0.107085765956189
+    },
+    {
+      "family": "market_only",
+      "pair": "Moneyline / Total",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": -0.018641012757090358
+    },
+    {
+      "family": "market_only",
+      "pair": "Moneyline / Total",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": 0.17310933134811876
+    },
+    {
+      "family": "market_only",
+      "pair": "Moneyline / Total",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": -0.0027545235136342255
+    },
+    {
+      "family": "market_only",
+      "pair": "Moneyline / Total",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": -0.005863313224210774
+    },
+    {
+      "family": "market_only",
+      "pair": "Moneyline / Total",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.002567528496646147
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Moneyline",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": -0.2691967047354956
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Moneyline",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": -0.3754091338589164
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Moneyline",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": -0.32729567633898937
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Moneyline",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": -0.36731827194277067
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Moneyline",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": -0.2867829529387202
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Moneyline",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.32112063557729925
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Total",
+      "season": 2020,
+      "games": 151,
+      "mean_logloss_delta": 0.12270028465352276
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Total",
+      "season": 2021,
+      "games": 165,
+      "mean_logloss_delta": 0.19199118095768372
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Total",
+      "season": 2022,
+      "games": 163,
+      "mean_logloss_delta": 0.2977049667815167
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Total",
+      "season": 2023,
+      "games": 166,
+      "mean_logloss_delta": 0.1898096935566823
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Total",
+      "season": 2024,
+      "games": 165,
+      "mean_logloss_delta": 0.09312709865432972
+    },
+    {
+      "family": "market_only",
+      "pair": "Spread / Total",
+      "season": 2025,
+      "games": 164,
+      "mean_logloss_delta": -0.0007071179290657575
+    }
+  ],
+  "bootstrap_replicates": 2000,
+  "probability_floor": 1e-9,
+  "negative_delta_favors": "physical joint distribution",
+  "multiplicity_adjusted": false,
+  "source_bytes_unchanged": true,
+  "models_refitted": 0,
+  "prospective_games_added": 0,
+  "original_forecasts_changed": false,
+  "real_allocations_computed": 0,
+  "actual_cash_pnl_computed": false,
+  "production_authority": false,
+  "limitations": [
+    "Previously inspected retrospective cohort with possibly closing lines and revised features.",
+    "Same-game dependence diagnostic; no prospective or cross-game dependence validation.",
+    "Independence comparator holds all marginals fixed; joint-score gains are not new single-market alpha.",
+    "Exploratory season-week bootstrap excludes model refit/selection uncertainty.",
+    "Zero existing exposure is an explicit diagnostic assumption, not observed account holdings.",
+    "No validated joint posterior uncertainty, account exposure integration or optimizer adoption."
+  ],
+  "integration_tests": {
+    "passed": 13,
+    "failures": 0,
+    "scope": "9 physical scenario/exposure cases and 4 dependence-score references"
+  },
+  "scenario_schema": "NFL_PHYSICAL_SCORE_SCENARIOS_V1_RESEARCH_20261204",
+  "reference_metric_coverage_verified": 9,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  }
+}

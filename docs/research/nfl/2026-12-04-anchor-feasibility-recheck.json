@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "archive_sha256": "b105902a493fb578d29d94ecad202d9e6b886dcf58df9c7d4218ba688ef82aa7",
+  "manifest_members_verified": 43,
+  "preserved_rows": 70718,
+  "unique_games": 974,
+  "flagged_model_game_pairs": 345,
+  "source_ledger_sha256": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+  "nested_nov22_archive_sha256": "c54ac0fd586b7b3a3adada28cf14db1165a2199563c885230c9ff5f14e2a2092",
+  "nov22_ledger_byte_identical": true,
+  "independent_calibration_targets_reconstructed": 196,
+  "max_reconstructed_target_error": 9.80118763926896e-17,
+  "broad_score_grid": "0..100 points for each team",
+  "lp_results": {
+    "NFL_CALIBRATION_V2": {
+      "infeasible": 196,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_MARKET_ADJUSTED_V1": {
+      "infeasible": 18,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_SLOPE_INCREMENT_V2": {
+      "infeasible": 21,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_FEATURE_OLS_SLOPE": {
+      "infeasible": 18,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_FEATURE_REST": {
+      "infeasible": 17,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_FEATURE_RECENT": {
+      "infeasible": 19,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_FEATURE_OPPONENT_ADJUSTED": {
+      "infeasible": 19,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_FEATURE_EPA": {
+      "infeasible": 18,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_FEATURE_DEFENSE_SLOPE": {
+      "infeasible": 18,
+      "feasible": 0,
+      "unresolved": 0
+    },
+    "NFL_MARKET_ONLY_V1": {
+      "infeasible": 1,
+      "feasible": 0,
+      "unresolved": 0
+    }
+  },
+  "half_point_underdog_containment_violations": {
+    "NFL_CALIBRATION_V2": 71,
+    "NFL_SLOPE_INCREMENT_V2": 1,
+    "NFL_FEATURE_RECENT": 1
+  },
+  "examples": [
+    {
+      "game_id": "2020_08_IND_DET",
+      "home_spread": 3.5,
+      "requested_cover_probability": 0.4715396855098559,
+      "required_minimum_cover_probability": 0.555511813269657,
+      "contradiction_gap": 0.08397212775980112
+    },
+    {
+      "game_id": "2020_08_LA_MIA",
+      "home_spread": 3.5,
+      "requested_cover_probability": 0.4696146685638205,
+      "required_minimum_cover_probability": 0.5757327431252479,
+      "contradiction_gap": 0.10611807456142741
+    },
+    {
+      "game_id": "2020_08_NO_CHI",
+      "home_spread": 5.5,
+      "requested_cover_probability": 0.4731581154668112,
+      "required_minimum_cover_probability": 0.5124251386596007,
+      "contradiction_gap": 0.03926702319278952
+    }
+  ],
+  "frozen_support_lp_recomputed": false,
+  "forecasts_changed": false,
+  "models_fitted": 0,
+  "prospective_games_added": 0,
+  "limitations": [
+    "Grid bounds constrain the numerical LP result; simple containment examples are bound-independent.",
+    "Package manifest verifies internal integrity, not historic publication time.",
+    "This run checks flagged cases; no claim that every unflagged vector is feasible.",
+    "Segment bootstrap draws and profitability screens were not rerun."
+  ]
+}

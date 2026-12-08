@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "experiment_id": "NFL_ARCHIVED_PROSPECTIVE_EVIDENCE_INVENTORY_20261204",
+  "snapshots": [
+    {
+      "label": "refresh_early",
+      "database_sha256": "0fc46a64547fb906273b8d0c201af341ddbc7ce98c509aa857c2c13ee4f93d6f",
+      "bytes": 126595072,
+      "database_integrity": "ok",
+      "nfl_score_rows": 1086,
+      "physical_game_keys": 41,
+      "roles": {
+        "CHALLENGER": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 41,
+          "coherent_embedded_vectors": 0
+        },
+        "CHAMPION": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 390,
+          "coherent_embedded_vectors": 0
+        },
+        "EXTERNAL_BASELINE": {
+          "rows": 234,
+          "score_time_present": 234,
+          "quote_id_present": 234,
+          "coherent_embedded_vectors": 120
+        }
+      },
+      "model_labels": [
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26",
+          "rows": 276
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-REV2-CAL__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 192
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "REV2-CAL",
+          "rows": 84
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@0cdda6d309ca",
+          "rows": 78
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@2f3975bbedfd",
+          "rows": 78
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@d0e4e9bbd374",
+          "rows": 78
+        }
+      ],
+      "role_label_paired_quote_candidates": 19,
+      "paired_physical_game_keys": 6,
+      "candidate_quotes_with_vectors_for_both_roles": 0,
+      "core_columns_missing": {
+        "model_scores": [
+          "feature_available_utc",
+          "feature_cutoff_utc",
+          "p_loss",
+          "p_push",
+          "p_win",
+          "release_id"
+        ],
+        "market_quotes": [
+          "quote_payload_sha256",
+          "received_utc"
+        ]
+      },
+      "shared_modeldata_tables_present": [],
+      "release_registry_table_present": false,
+      "capture_timestamp_text_range": [
+        "2026-11-06T21:57:05.466636Z",
+        "2026-11-19T01:15:01.452047+00:00"
+      ],
+      "admitted_pairs_in_this_snapshot": 0,
+      "admission_basis": "No CHAMPION/CHALLENGER paired complete vectors; release/feature/receipt reconciliation also missing.",
+      "scope": "Archived local copy only; not the live shared store or a global zero-cohort claim.",
+      "probability_scope": "Embedded-vector presence is only syntactic coherence, not unconditional basis or release attribution.",
+      "source_bytes_unchanged": true
+    },
+    {
+      "label": "refresh_merged",
+      "database_sha256": "3934902c2947d13c9fa30a61149f15343c94a92906f2c131e671a6f0d30184e4",
+      "bytes": 127430656,
+      "database_integrity": "ok",
+      "nfl_score_rows": 1086,
+      "physical_game_keys": 41,
+      "roles": {
+        "CHALLENGER": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 41,
+          "coherent_embedded_vectors": 0
+        },
+        "CHAMPION": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 390,
+          "coherent_embedded_vectors": 0
+        },
+        "EXTERNAL_BASELINE": {
+          "rows": 234,
+          "score_time_present": 234,
+          "quote_id_present": 234,
+          "coherent_embedded_vectors": 120
+        }
+      },
+      "model_labels": [
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26",
+          "rows": 276
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-REV2-CAL__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 192
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "REV2-CAL",
+          "rows": 84
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@0cdda6d309ca",
+          "rows": 78
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@2f3975bbedfd",
+          "rows": 78
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@d0e4e9bbd374",
+          "rows": 78
+        }
+      ],
+      "role_label_paired_quote_candidates": 19,
+      "paired_physical_game_keys": 6,
+      "candidate_quotes_with_vectors_for_both_roles": 0,
+      "core_columns_missing": {
+        "model_scores": [
+          "feature_available_utc",
+          "feature_cutoff_utc",
+          "p_loss",
+          "p_push",
+          "p_win",
+          "release_id"
+        ],
+        "market_quotes": [
+          "quote_payload_sha256",
+          "received_utc"
+        ]
+      },
+      "shared_modeldata_tables_present": [],
+      "release_registry_table_present": false,
+      "capture_timestamp_text_range": [
+        "2026-11-06T21:57:05.466636Z",
+        "2026-11-19T01:15:01.452047+00:00"
+      ],
+      "admitted_pairs_in_this_snapshot": 0,
+      "admission_basis": "No CHAMPION/CHALLENGER paired complete vectors; release/feature/receipt reconciliation also missing.",
+      "scope": "Archived local copy only; not the live shared store or a global zero-cohort claim.",
+      "probability_scope": "Embedded-vector presence is only syntactic coherence, not unconditional basis or release attribution.",
+      "source_bytes_unchanged": true
+    },
+    {
+      "label": "calibration_archive",
+      "database_sha256": "99a1e9ab8274a0ca4aed009a7999b9e19a2d07a5ce459f33075f995d41ee28a8",
+      "bytes": 134434816,
+      "database_integrity": "ok",
+      "nfl_score_rows": 1734,
+      "physical_game_keys": 53,
+      "roles": {
+        "CHALLENGER": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 41,
+          "coherent_embedded_vectors": 0
+        },
+        "CHAMPION": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 390,
+          "coherent_embedded_vectors": 0
+        },
+        "EXTERNAL_BASELINE": {
+          "rows": 306,
+          "score_time_present": 234,
+          "quote_id_present": 306,
+          "coherent_embedded_vectors": 148
+        },
+        "FROZEN_PRESERVED": {
+          "rows": 72,
+          "score_time_present": 0,
+          "quote_id_present": 72,
+          "coherent_embedded_vectors": 2
+        },
+        "MARKET_CONTROL": {
+          "rows": 72,
+          "score_time_present": 72,
+          "quote_id_present": 72,
+          "coherent_embedded_vectors": 72
+        },
+        "PRESERVED_RESEARCH": {
+          "rows": 216,
+          "score_time_present": 0,
+          "quote_id_present": 216,
+          "coherent_embedded_vectors": 192
+        },
+        "RESEARCH_CHALLENGER": {
+          "rows": 216,
+          "score_time_present": 216,
+          "quote_id_present": 216,
+          "coherent_embedded_vectors": 216
+        }
+      },
+      "model_labels": [
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26",
+          "rows": 276
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-REV2-CAL__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 192
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "REV2-CAL",
+          "rows": 84
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@0cdda6d309ca",
+          "rows": 78
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@2f3975bbedfd",
+          "rows": 150
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@d0e4e9bbd374",
+          "rows": 78
+        },
+        {
+          "role": "FROZEN_PRESERVED",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 72
+        },
+        {
+          "role": "MARKET_CONTROL",
+          "model_version": "NFL_MARKET_ONLY_V1",
+          "rows": 72
+        },
+        {
+          "role": "PRESERVED_RESEARCH",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26",
+          "rows": 72
+        },
+        {
+          "role": "PRESERVED_RESEARCH",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 144
+        },
+        {
+          "role": "RESEARCH_CHALLENGER",
+          "model_version": "NFL_CALIBRATION_V2",
+          "rows": 72
+        },
+        {
+          "role": "RESEARCH_CHALLENGER",
+          "model_version": "NFL_MARKET_ADJUSTED_V1",
+          "rows": 72
+        },
+        {
+          "role": "RESEARCH_CHALLENGER",
+          "model_version": "NFL_SLOPE_INCREMENT_V2",
+          "rows": 72
+        }
+      ],
+      "role_label_paired_quote_candidates": 19,
+      "paired_physical_game_keys": 6,
+      "candidate_quotes_with_vectors_for_both_roles": 0,
+      "core_columns_missing": {
+        "model_scores": [
+          "feature_available_utc",
+          "feature_cutoff_utc",
+          "p_loss",
+          "p_push",
+          "p_win",
+          "release_id"
+        ],
+        "market_quotes": [
+          "quote_payload_sha256",
+          "received_utc"
+        ]
+      },
+      "shared_modeldata_tables_present": [],
+      "release_registry_table_present": false,
+      "capture_timestamp_text_range": [
+        "2026-11-06T21:57:05.466636Z",
+        "NOT_RECORDED_SAVED_2026-11-22_MORNING_CT"
+      ],
+      "admitted_pairs_in_this_snapshot": 0,
+      "admission_basis": "No CHAMPION/CHALLENGER paired complete vectors; release/feature/receipt reconciliation also missing.",
+      "scope": "Archived local copy only; not the live shared store or a global zero-cohort claim.",
+      "probability_scope": "Embedded-vector presence is only syntactic coherence, not unconditional basis or release attribution.",
+      "source_bytes_unchanged": true
+    },
+    {
+      "label": "coverage_archive",
+      "database_sha256": "9a1989e736f310a697c21affd339e5bdd384b0da3d03cf09596a4115144f2e9d",
+      "bytes": 134905856,
+      "database_integrity": "ok",
+      "nfl_score_rows": 1806,
+      "physical_game_keys": 53,
+      "roles": {
+        "CHALLENGER": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 41,
+          "coherent_embedded_vectors": 0
+        },
+        "CHAMPION": {
+          "rows": 426,
+          "score_time_present": 342,
+          "quote_id_present": 390,
+          "coherent_embedded_vectors": 0
+        },
+        "CHAMPION_CURRENT_REPLAY": {
+          "rows": 72,
+          "score_time_present": 72,
+          "quote_id_present": 72,
+          "coherent_embedded_vectors": 0
+        },
+        "EXTERNAL_BASELINE": {
+          "rows": 306,
+          "score_time_present": 234,
+          "quote_id_present": 306,
+          "coherent_embedded_vectors": 148
+        },
+        "FROZEN_PRESERVED": {
+          "rows": 72,
+          "score_time_present": 0,
+          "quote_id_present": 72,
+          "coherent_embedded_vectors": 2
+        },
+        "MARKET_CONTROL": {
+          "rows": 72,
+          "score_time_present": 72,
+          "quote_id_present": 72,
+          "coherent_embedded_vectors": 72
+        },
+        "PRESERVED_RESEARCH": {
+          "rows": 216,
+          "score_time_present": 0,
+          "quote_id_present": 216,
+          "coherent_embedded_vectors": 192
+        },
+        "RESEARCH_CHALLENGER": {
+          "rows": 216,
+          "score_time_present": 216,
+          "quote_id_present": 216,
+          "coherent_embedded_vectors": 216
+        }
+      },
+      "model_labels": [
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26",
+          "rows": 276
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHALLENGER",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-REV2-CAL__WEEK11_PROVISIONAL_ROLLFORWARD",
+          "rows": 33
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 192
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24__WEEK11_PROVISIONAL_UNCHANGED",
+          "rows": 117
+        },
+        {
+          "role": "CHAMPION",
+          "model_version": "REV2-CAL",
+          "rows": 84
+        },
+        {
+          "role": "CHAMPION_CURRENT_REPLAY",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 72
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@0cdda6d309ca",
+          "rows": 78
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@2f3975bbedfd",
+          "rows": 150
+        },
+        {
+          "role": "EXTERNAL_BASELINE",
+          "model_version": "NFELO_EXTERNAL_BASELINE_V1@d0e4e9bbd374",
+          "rows": 78
+        },
+        {
+          "role": "FROZEN_PRESERVED",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 72
+        },
+        {
+          "role": "MARKET_CONTROL",
+          "model_version": "NFL_MARKET_ONLY_V1",
+          "rows": 72
+        },
+        {
+          "role": "PRESERVED_RESEARCH",
+          "model_version": "NFL-W8-FULL-SLOPE-2026-10-26",
+          "rows": 72
+        },
+        {
+          "role": "PRESERVED_RESEARCH",
+          "model_version": "NFL-v1.1-REV2-CAL-2026-10-24",
+          "rows": 144
+        },
+        {
+          "role": "RESEARCH_CHALLENGER",
+          "model_version": "NFL_CALIBRATION_V2",
+          "rows": 72
+        },
+        {
+          "role": "RESEARCH_CHALLENGER",
+          "model_version": "NFL_MARKET_ADJUSTED_V1",
+          "rows": 72
+        },
+        {
+          "role": "RESEARCH_CHALLENGER",
+          "model_version": "NFL_SLOPE_INCREMENT_V2",
+          "rows": 72
+        }
+      ],
+      "role_label_paired_quote_candidates": 19,
+      "paired_physical_game_keys": 6,
+      "candidate_quotes_with_vectors_for_both_roles": 0,
+      "core_columns_missing": {
+        "model_scores": [
+          "feature_available_utc",
+          "feature_cutoff_utc",
+          "p_loss",
+          "p_push",
+          "p_win",
+          "release_id"
+        ],
+        "market_quotes": [
+          "quote_payload_sha256",
+          "received_utc"
+        ]
+      },
+      "shared_modeldata_tables_present": [],
+      "release_registry_table_present": false,
+      "capture_timestamp_text_range": [
+        "2026-11-06T21:57:05.466636Z",
+        "NOT_RECORDED_SAVED_2026-11-22_MORNING_CT"
+      ],
+      "admitted_pairs_in_this_snapshot": 0,
+      "admission_basis": "No CHAMPION/CHALLENGER paired complete vectors; release/feature/receipt reconciliation also missing.",
+      "scope": "Archived local copy only; not the live shared store or a global zero-cohort claim.",
+      "probability_scope": "Embedded-vector presence is only syntactic coherence, not unconditional basis or release attribution.",
+      "source_bytes_unchanged": true
+    }
+  ],
+  "snapshots_must_not_be_pooled": true,
+  "live_modeldata_store_queried": false,
+  "models_refitted": 0,
+  "prospective_pairs_admitted": 0,
+  "production_authority": false,
+  "limitations": [
+    "No independently reconciled current modeldata export or receipt bundle was available to this audit.",
+    "Embedded vector discovery is not certification; explicit unconditional basis is required.",
+    "Earlier snapshots overlap and are not independent cohorts.",
+    "Archive-scoped rejection is not evidence that no valid prospective records exist elsewhere."
+  ]
+}
