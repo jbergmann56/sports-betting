@@ -1,0 +1,32 @@
+{
+  "base_sha": "fcc015fd443b99e1c35de3276170ea1cc46099c0",
+  "blockers": [
+    "model_releases.artifact_status still ARTIFACTS_MISSING; effective status recorded by migration 0010"
+  ],
+  "decision_ref": "docs/research/implementations/2026-11-24-model-transfer-readiness.md ; docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md",
+  "implementation_sha": "5d528150856aedffed5ffc65b8e02fe256bd7d6e",
+  "inputs": [
+    {
+      "name": "tests/fixtures/nba_consolidated_20261128/MANIFEST.json",
+      "sha256": "36d5d7db1eac43dda17ade387a23a11b0e11a7a49a30e825666e5c50e2f17acf"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "Initial receipt from existing golden-parity evidence on the C1 integration tree; no role change.",
+  "parity": {
+    "fixture": "tests/fixtures/nba_consolidated_20261128/MANIFEST.json",
+    "status": "EXACT"
+  },
+  "receipt_id": "2026-12-07-NBA-NBA_R3_20261029-1f77f073",
+  "recorded_utc": "2026-12-07T15:00:00+00:00",
+  "registry_at_receipt": {
+    "role": "CHALLENGER",
+    "scoring_authority": 0,
+    "sport": "NBA",
+    "wagering_authorized": 0
+  },
+  "release_id": "NBA_R3_20261029",
+  "role": "CHALLENGER",
+  "sport": "NBA",
+  "workflow_state": "VALIDATED"
+}

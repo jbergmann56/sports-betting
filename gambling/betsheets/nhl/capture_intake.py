@@ -1,0 +1,150 @@
+"""Adapt the shared Bovada public-feed capture into saved-input NHL research.
+
+No second HTTP client; no fabricated prices, no live/wager certification.
+The general Bovada parser intentionally excludes aggregate specials.
+"""
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+
+from . import pasted_board as pb, run_paste
+
+SOURCE = 'Shared Bovada public-feed capture; timestamped saved-input research'
+FULL_PERIODS = {'game','full game','game (incl. overtime)','game (including overtime)','game (incl overtime)'}
+
+
+def timestamp(v):
+    if not isinstance(v,str): raise ValueError('missing capture timestamp')
+    t=dt.datetime.fromisoformat(v.replace('Z','+00:00'))
+    if t.tzinfo is None: raise ValueError('timestamp missing timezone')
+    return t
+
+
+def prepare(events, schedule, date, asof, max_age=300, tolerance=15):
+    """Use a single captured event for all six slots; reject stale/ambiguous input."""
+    if not 0<max_age<=900 or not 0<=tolerance<=15: raise ValueError('invalid freshness/tolerance')
+    day=dt.date.fromisoformat(date)
+    if schedule['date_ct']!=date or schedule['full_slate_attested'] is not True or not schedule.get('source'):
+        raise ValueError('attested schedule required')
+    expected={}
+    names={code:name for name,code in pb.TEAMS.items()}
+    for g in schedule['games']:
+        k=(g['away'],g['home']); t=timestamp(g['start_utc'])
+        if k in expected or k[0]==k[1] or not set(k)<=set(names) or g['state']!='PRE' or t.astimezone(pb.CT).date()!=day:
+            raise ValueError('invalid/non-pregame schedule')
+        if t<=asof: raise ValueError('this adapter requires the full slate before first tipoff')
+        expected[k]=t
+    if not expected: raise ValueError('empty schedule')
+    seen=set(); ids=set(); accepted=[]; rejected=[]; lines=[]; specials=[]
+    def code(v):
+        if v in names:return v
+        key=' '.join(str(v).replace('Montréal','Montreal').replace('Utah Hockey Club','Utah Mammoth').split())
+        return pb.TEAMS.get(key)
+    for e in events:
+        if e['sport']!='NHL':continue
+        if not e['physical_game']:
+            specials.append(e['event_id']);continue
+        book=timestamp(e['start_utc'])
+        if book.astimezone(pb.CT).date()!=day:continue
+        k=(code(e['away']),code(e['home']))
+        if k not in expected or k in seen or e['event_id'] in ids:
+            raise ValueError('unexpected or duplicate physical game')
+        seen.add(k);ids.add(e['event_id'])
+        try:
+            if e['live'] or e['event_status']!='O' or e.get('warnings'):raise ValueError('non-pregame or ambiguous event')
+            if abs((book-expected[k]).total_seconds())>tolerance*60:raise ValueError('schedule start mismatch')
+            if book.second or book.microsecond:raise ValueError('book start not minute aligned')
+            p=e['provenance']; snap=timestamp(p['snapshot_as_of_utc']); received=timestamp(p['received_utc'])
+            if not p.get('attempt_id') or not p.get('url') or not (snap<=received<=asof<min(book,expected[k])) or not 0<=(asof-snap).total_seconds()<=max_age:
+                raise ValueError('unknown, stale, future or started capture')
+            q={}
+            for r in e['quotes']:
+                key=(r['market'],r['side'])
+                if key in q:raise ValueError('duplicate quote slot')
+                q[key]=r
+            slots=[('Moneyline','Away'),('Moneyline','Home'),('Spread','Away'),('Spread','Home'),('Total','Over'),('Total','Under')]
+            if set(q)!=set(slots):raise ValueError('missing expected quote slots')
+            def offered(key):
+                r=q[key]
+                if r['quote_status']!='OFFERED_PREGAME':return None,None
+                if str(r.get('period','')).strip().lower() not in FULL_PERIODS:raise ValueError('unsupported period')
+                o=pb.price(f"{int(r['odds_american']):+d}")
+                if o!=r['odds_american']:raise ValueError('invalid price')
+                line=None if key[0]=='Moneyline' else float(r['line'])
+                if key[0]=='Spread' and abs(line)!=1.5:raise ValueError('alternate puck line')
+                if key[0]=='Total' and (line<=0 or line*2!=round(line*2)):raise ValueError('unsupported total line')
+                return o,line
+            am,hm,ap,hp,over,under=[offered(key) for key in slots]
+            if ap[1] is not None and hp[1] is not None and ap[1]!=-hp[1]:raise ValueError('nonmirrored spread')
+            if over[1] is not None and under[1] is not None and over[1]!=under[1]:raise ValueError('nonmirrored total')
+            def price(v):return 'N/A' if v[0] is None else f'{v[0]:+d}'
+            def line(v,prefix=''):return 'N/A' if v[1] is None else (prefix+f'{v[1]:g}' if prefix else f'{v[1]:+g}')
+            lines.extend([day.strftime('%m/%d/%Y'),book.astimezone(pb.CT).strftime('%I:%M %p'),
+                          line(ap),price(ap),line(hp),price(hp),price(am),price(hm),
+                          line(over,'o '),price(over),line(under,'u '),price(under),
+                          names[k[0]],names[k[1]],'+ 0'])
+            accepted.append({'game':' @ '.join(k),'event_id':e['event_id'],'book_start_utc':pb.iso(book),
+                             'schedule_start_utc':pb.iso(expected[k]),'snapshot_as_of_utc':pb.iso(snap),
+                             'received_utc':pb.iso(received),'event_last_modified_utc':e.get('last_modified_utc'),
+                             'attempt_id':p['attempt_id'],'source_url':p['url'],'quotes':e['quotes']})
+        except (KeyError,TypeError,ValueError,OverflowError) as ex:
+            rejected.append({'game':' @ '.join(k),'event_id':e['event_id'],'reason':str(ex)})
+    if not accepted:raise ValueError('no fresh eligible captured games')
+    return ('\n'.join(lines)+'\n').encode(),dict(source=SOURCE,accepted=accepted,rejected=rejected,
+        missing_games=[' @ '.join(k) for k in sorted(set(expected)-seen)],special_event_ids=specials,
+        grand_salami_status='NOT_PARSED_BY_SHARED_FEED_ADAPTER',as_of_utc=pb.iso(asof),
+        max_age_seconds=max_age,live_certified=False)
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--live',action='store_true');mode.add_argument('--capture-dir',type=Path)
+    for k in ('archive','schedule','nhl-db','accounts-db','output'):p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--date',required=True);p.add_argument('--max-age',type=int,default=300)
+    p.add_argument('--external-spec',type=Path,action='append',default=[]);p.add_argument('--csv-only',action='store_true')
+    p.add_argument('--excel-timeout',type=int,default=180)
+    a=p.parse_args(argv)
+    from gambling.bovada import fetch_board,replay_run,FetchConfig
+    if a.live and a.date!=dt.datetime.now(pb.CT).date().isoformat():raise ValueError('live capture requires current CT date')
+    if not 0<a.max_age<=900:raise ValueError('invalid max age')
+    out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
+    receipt={'status':'STARTED','mode':'LIVE_HTTP_ATTEMPT' if a.live else 'ARCHIVED_CAPTURE_REPLAY','live_certified':False}
+    def save():(out/'capture_receipt.json').write_text(json.dumps(receipt,indent=2))
+    try:
+        run=fetch_board(['NHL'],out/'captures',config=FetchConfig(max_age_seconds=a.max_age)) if a.live else replay_run(a.capture_dir)
+        receipt['run_id']=run.run_id
+        receipt['capture_manifest']=run.manifest()
+        if run.sports['NHL'].status!='OK':raise ValueError('shared fetcher returned no usable NHL board')
+        asof=dt.datetime.now(dt.timezone.utc) if a.live else run.finished_utc
+        sch=a.schedule.read_bytes()
+        events=run.board(); schedule=json.loads(sch)
+        raw,evidence=prepare(events,schedule,a.date,asof,a.max_age)
+        from gambling.bovada.capture import load_attempts
+        from .capture_grand_salami import extract
+        header,gs=extract(events,load_attempts(run.run_dir),a.date,asof,schedule,a.max_age)
+        evidence['grand_salami']=gs
+        evidence['grand_salami_status']=gs['status']
+        if header is not None:raw=header+raw
+        evidence.update(raw_sha256=pb.sha(raw),schedule_sha256=pb.sha(sch),run_id=run.run_id,mode=receipt['mode'])
+        (out/'capture_derived.txt').write_bytes(raw)
+        (out/'capture_evidence.json').write_text(json.dumps(evidence,indent=2))
+        args=['--date',a.date,'--archive',str(a.archive),'--paste',str(out/'capture_derived.txt'),'--schedule',str(a.schedule),
+              '--nhl-db',str(a.nhl_db),'--accounts-db',str(a.accounts_db),'--output',str(out/'scored'),'--allow-partial','--excel-timeout',str(a.excel_timeout)]
+        for spec in a.external_spec:args+=['--external-spec',str(spec)]
+        if a.csv_only:args+=['--csv-only']
+        status=run_paste.main(args,capture_context=evidence)
+        from .delivery import DELIVERY_FAILED
+        if status not in (0,DELIVERY_FAILED):raise ValueError('saved-input scorer did not complete')
+        receipt['delivery_status']='FAILED_RETRYABLE' if status==DELIVERY_FAILED else ('NOT_REQUESTED' if a.csv_only else 'COMPLETE')
+        # Do not advertise an expired capture as a current board. Preserve research files.
+        if a.live:
+            now=dt.datetime.now(dt.timezone.utc)
+            if any(not 0<=(now-timestamp(e['snapshot_as_of_utc'])).total_seconds()<=a.max_age or now>=min(timestamp(e['book_start_utc']),timestamp(e['schedule_start_utc'])) for e in evidence['accepted']+([gs] if header is not None else [])):
+                receipt['status']='BLOCKED_STALE_OR_STARTED_DURING_SCORE';save();return 3
+        receipt['status']='COMPLETE_SAVED_INPUT_RESEARCH';save();return status
+    except Exception as ex:
+        receipt.update(status='FAILED',error=str(ex));save();raise
+
+if __name__=='__main__':raise SystemExit(main())
