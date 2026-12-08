@@ -98,6 +98,12 @@ A market may have one shared release instead of a champion/challenger pair. NCAA
 
 A release that is registered for the sport but whose artifacts are missing still gets one row per quote. These rows have `model_status=BLOCKED`, a reason that starts with `ARTIFACTS_MISSING`, and no probability. The champion/challenger view therefore shows the missing challenger explicitly. No stand-in probability is ever reconstructed for it.
 
+### NHL V11 offline compatibility output (2026-11-28, draft)
+
+The V11 store-only runtime is a frozen saved-board compatibility path, not yet an implementation of the common v2 sheet schema. Its native all-scored CSV/Excel output must preserve every row, original model/tier, full and adjusted Kelly where available, external baseline EV, separate actual-dollar and paper-unit historical segment P&L, and Grand Salami rows with their research status. The runtime's source pins do not confer model release or wagering authority. A future normalized adapter must map release IDs and quote IDs explicitly, retain native values/provenance, and verify all-row parity before replacing this output. See [NHL V11 source authority](../model-data/nhl-v11-authority.md).
+
+For the draft NHL compatibility path, a run using a modeldata research checkpoint emits a separate modeldata_state_pin.json receipt containing the exact source digest. Existing native V11 output hashes are not rewritten. An explicit research checkpoint is required unless the caller chooses an isolated compatible state file; no implicit latest selection or account fallback is permitted.
+
 ### Recorded eligibility flags (2026-11-25, NCAABB)
 
 When a release records its own pre-bet eligibility decision (NCAABB V4 `stake_eligible`), `action_class` follows that flag: eligible means QUALIFIED. The model's tier label stays in `original_tier` and may differ (V4 marks some "Lean" rows eligible). The adapter never re-tiers. A difference between flag and label is documented in the sport file for review.

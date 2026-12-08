@@ -130,6 +130,7 @@ repairs and without a chat history dependency.
 - [x] Scaffold sport model and bet-sheet packages and CI documentation gates.
 - [x] Run offline tests and frozen-history audit in GitHub Actions (run 45529455524): documentation gate, unit tests, and frozen-history audit passed. Five-sport *live-model parity* remains a separate, outstanding certification.
 - [ ] Merge validated `reorg/v1` to `main` only after checks.
+- [x] 2026-11-26: Odds API key quarantined (`docs/security/odds-api-key-quarantine.md`): literal removed from the tracked legacy script, which now refuses to run; CI secret scan (`tests/test_no_secrets.py`). User to regenerate the key; Git history not rewritten.
 - [x] Create six workstream branches provisionally at reorg/v1 head; synchronize them with validated main after integration.
 - [ ] Verify separate offline/local backup before untracking any cleanup candidate.
 - [ ] Inventory and integrate post-November-11 model and bet-sheet changes from their actual source.
@@ -380,6 +381,64 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] M3: dual-run period: frozen outputs remain authoritative.
 - [ ] M4: independent validation and recorded authority decision.
 
+## NFL R2 shared-store integration (2026-11-28, draft)
+
+- [x] Stage checksum-pinned NFL R2 candidate importer against the existing migration 0006 Store, with two RESEARCH run pins, STAGED dataset versions, transactional reconciliation and no authority changes.
+- [x] Add regression tests for import, duplicate handling, materialization, bad checksum and rollback.
+- [x] Execute four NFL importer tests from 32 hash-verified repository files; import actual R2 in a disposable migrated database, reconcile duplicates, and replay both slates from materialized inputs (276/276 scoring rows match).
+- [ ] Validate on a verified populated history database copy and execute repository-wide tests/CI.
+- [ ] Merge reviewed shared-store and NFL workstreams; integrate normalized live quotes and shared scoring output. Do not certify the candidate as production authority before all remaining gates pass.
+
+## Cross-sport dataset synchronization (2026-11-28)
+
+- [x] Verify existing architecture: SQLite, no configured MySQL target identified; account data separate.
+- [x] Stage all 19 omitted research tables (35,638 typed records) from pinned rolling archive in populated SQLite copy; exact value checks, duplicate import, existing table preservation and integrity passed.
+- [ ] Inventory and reconcile authoritative master/version coverage for every sport, including current external files, against the actual working database; document missing and conflicting inputs.
+- [ ] Run reviewed imports on a backed-up local working database, verify checksums and refresh consistent private backups after each successful import. No release promotion; no public account data.
+- [ ] Continue NFL capture bridge tests and production feature freshness certification; keep research rows outside authorized model_scores.
+
+## NHL V11 source bridge (2026-11-28; draft)
+
+- [x] Verify original V11 archive and 161 member hashes; match existing Day-0 scorer pin.
+- [x] Add explicit private archive verifier, eight-model source import and shared-store readback, saved-board runner and public-safe regression tests on a dependent feature branch.
+- [x] Independently replay Nov 23 with equivalent local staging: 126 individual rows exact, two Grand Salami rows, exit 0.
+- [ ] Establish verified private remote artifact locator and import actual shared modeldata DB.
+- [ ] Execute committed bridge tests and clean-clone parity; reconcile release IDs, shared chronology and accounts schema, all-row output contract and cross-assistant execution.
+- [ ] Review/merge only after prerequisites and checks pass; no model promotion or live certification.
+
+### NHL V11 continuation
+
+- [x] Execute seven original bridge tests and five new runtime tests using Git-blob-verified local files.
+- [x] Exercise content-addressed import/readback on a temporary SQLite source-table excerpt: 33 pinned runtime assets, repeat import no-op.
+- [x] Remove full archive dependency from daily saved-board execution after registration; reconstruct only four needed nested members, exclude ledger rows.
+- [x] Reproduce Nov 23 (126 individual + 2 GS) and Nov 24 (18 individual, PuckCast) from store-only runtime with zero frozen numerical differences.
+- [ ] Full shared migrator regression and GitHub checks; actual operational DB import.
+- [ ] Shared current-game chronology, forecast settlement and accounts-schema adapters; private archive backup accessible to both assistants; clean-checkout and cross-assistant validation.
+
+### NHL research state compatibility checkpoint
+
+- [x] Correct shared contract documentation gate.
+- [x] CI confirmed all 13 V11 bridge/runtime tests including full-migrator registration; modeldata and golden-replay jobs passed.
+- [x] Register and materialize explicit parent-linked NHL research state in the existing source store; repeat and row reconciliation checks.
+- [x] Replay Nov 23 from derived state and store-only runtime (128 rows; identical scores and segment P&L).
+- [x] Reconcile private test chronology to 414 games and paper history to 179 saved signals, preserve prior provenance.
+- [x] Commit six state checkpoint regression tests; align legacy parity CI with pinned Python 3.13 after Python 3.11 last-bit failures (do not change fixtures).
+- [ ] Confirm full CI at updated head; import actual shared operational DB and publish/reconcile release IDs.
+- [ ] Implement normalized shared results and forecast data contracts, account-schema adapter, and cross-assistant parity. Keep draft until verified.
+
+### Cross-sport authoritative dataset synchronization (2026-11-28)
+
+- [x] Verify latest NHL PR #21 CI run 40 passed; no operational DB write.
+- [x] Inventory current candidate source packages across all five sports and separate account sources; record blocked raw-byte access.
+- [x] Verify 43 NFL research archive hashes; register two selected source CSVs in a temporary copy of the NHL source store (70,718 and 1,329 rows), verify byte readback and idempotence.
+- [x] Commit explicit manifest-based atomic staged import/reconciliation command, NFL source pins and synthetic full-migrator tests.
+- [ ] Confirm staged-import CI; run against backed-up actual shared local database. Complete reviewed imports for missing NBA, NCAABB, NCAAFB and rolling history sources.
+- [ ] Profile/import/cleanse actual account exports in separate accounts DB; reconcile source coverage before integrating the NHL P&L adapter.
+- [ ] Wire daily incremental updates for all five sports, verify parity, review and merge. No automatic promotion.
+
+- [x] (2026-12-07) Search the full mounted workspace, Library, Shared with me, Google Drive and Gmail for current modeldata/accounts SQLite bytes and matching receipts. The workspace had no SQLite DB. The December 6 import receipt identifies the current PC database and verified backup, but both files remain outside this environment. A separate rolling archive passed CRC and embedded SQLite integrity checks and was not imported or substituted for the working DB. No account write occurred. See docs/model-data/dataset-sync-inventory-2026-11-28.md.
+- [ ] Reconcile reviewed sources against a current consistent `data/gambling.sqlite` snapshot. The December 6 NCAABB import receipt identifies the PC database and pre-import backup. Access to either SQLite file is still pending.
+
 ## NCAABB November 28 research betsheet replay
 
 - [x] Recover V5 freeze parameters and execute historical research scorer (private transfer archive; local installation and live scorer invocation remain pending).
@@ -491,7 +550,8 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [x] Tests on the integrated tree: 411 unit (5 skipped), audit ok, golden + modeldata 36 (1 external skip).
 - [x] Trial C2 (#21, #22, #20, #19, #29): no code conflicts; #19 carries 3 pre-existing test errors.
 - [x] `gambling/sync`: `sync preflight`, `sync receipt`, `sync reconcile`; initial receipts from golden parity. No role changed.
-- [ ] User: rotate Odds API key → merge #17; approve the C1 merge to `main`.
+- [x] Merge #17 (Odds API key removed from tracked files). User acknowledged the history exposure on 2026-12-08 and directed the removal without waiting for rotation.
+- [ ] User: approve the C1 merge to `main`.
 - [ ] C2 PRs rebased on the new `main`, one at a time; fix #19 tests; decide #32.
 - [ ] One runtime per sport: fold NHL V11, NCAABB operational + Dec 1 package, NCAAFB R13 + Dec 1 package into `python -m gambling`; register V11 and recovered NHL ML V3/PL V1/V15 artifacts without role changes.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
@@ -504,3 +564,18 @@ No frozen scorer, probability, tier, Kelly method, authorization, wager record o
 - [x] N1 `tests/test_nba_n1_parity.py`: pasted vs captured board identical on model fields; daily sheet vs runtime identical on all evaluated rows and coverage (60 contract × release pairs). Divergences D1–D4 recorded.
 - [x] N2 `gambling/betsheets/contract.py` + `tests/test_betsheet_contract_v1.py` (23 tests): `betsheet_run_v1` row contract (54 shared + 18 additive columns + `nba_*` extension), 66-column runtime map, `validate_v1`, `positive_ev_view`, `merge_nba_runtime`. D1–D3 resolved in the contract (not-evaluated stays `NONE`; one Adjusted Kelly vocabulary + exposure status; broad V3 probability as `research_*`, never authorized); D4 start-time status carried, intake is N3. Runtime outputs and scorers unchanged; no sport writes v1 files yet (N4).
 - [ ] N2 `betsheet_run_v1` contract resolving D1–D3 · N3 single intake (D4) · N4 single writer · N5 joins · N6 retire duplicates · N7 dual-run (3 slates) · N8 cutover.
+## Repository consolidation — 2026-12-07
+
+Plan: research jobs produce research only; one local checkout, one `main` line, one runtime per sport. ChatGPT is not developed further as a platform.
+
+- [x] Owner pasted the job scope rules into every scheduled ChatGPT job; Odds API key rotated; branch protection on `main` (PR + `contracts-and-offline-tests` required, admins included, no force pushes) verified via the GitHub API.
+- [x] Research path guard: `scripts/check_research_paths.py`, workflow `research-path-guard`, tests `tests/test_research_path_guard.py`, rules `docs/research/JOB_SCOPE_RULES.md`. Replaces the proposed CODEOWNERS file, which cannot separate research-job commits made under the owner's account.
+- [x] Consistent backups of all five databases with integrity checks and manifest: `data/backups/20261207T174056Z` (gambling `ccf8948a…`, accounts `254d2c66…`, pnl baseline `98ddc573…`, bovada_lines legacy `ef84f3a0…`, history legacy `8f0a498f…`). Legacy reconciliation: 28 tables, 0 rows only in legacy, 0 conflicts.
+- [ ] Copy the backup set to `C:\Backups\sports-betting` (outside the repo and outside Drive sync).
+- [x] Checked and emptied the six local worktrees (`sb-accounts`, `sb-wt-chatgpt`, `sb-wt-claude`, `sb-wt-consolidated`, `sb-wt-ncaabb`, `sb-wt-verify-597bce6`): 0 unpushed commits; changes were CRLF-only except `sb-wt-ncaabb` (V5 `v5_shadow.py` +27/-5, new `v5_frozen.py`), preserved on `archive/sb-wt-ncaabb-20261207`; every `data/history.sqlite` copy identical to the main checkout (`55e8774b…`).
+- [ ] Owner: remove the empty folders and run `git worktree prune` on Windows.
+- [ ] Decide the three `.local_archive` NCAAFB Plan A worktrees (two hold uncommitted research changes).
+- [x] C1 (#46) merged to `main` as `f7292ea` with owner approval; the 14 included PRs (#5–#16, #18, #24) closed after verifying each head is contained in `main`.
+- [ ] Merge C2 (#21, #22, #20, #19, #29); fold duplicate runtimes per sport; retire merged branches.
+
+No model, score, tier, Kelly method, authorization or account record changed.
