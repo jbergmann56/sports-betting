@@ -53,3 +53,7 @@ Original V13 paired-moneyline source archive recovered with exact November 4 sou
 See [V11 source identity and integration status](model-data/nhl-v11-authority.md). The archive is pinned evidence, not a newly promoted release. Registering source bytes does not add or alter model release/status records.
 
 The V11 runtime source pins identify 33 exact assets for private modeldata registration. The derived runtime reconstructs only needed source archive members; it is not a new model release, and import does not change the registry or authorization.
+
+### NFL R2 recovery candidate pin (2026-12-08)
+
+The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksum-pinned research evidence in the shared store (see [model-data/README.md](model-data/README.md)). No release is promoted, no tier or authorization changes, and `NFL_REV2_CAL_20261024` remains the frozen champion; R2 rows stay outside authorized `model_scores`.
