@@ -393,6 +393,9 @@ def build_parser() -> argparse.ArgumentParser:
     grab.add_argument("--replay", metavar="RUN_DIR", help="Rebuild a captured run offline instead of fetching")
     grab.set_defaults(handler=cmd_fetch)
 
+    from .betsheets.nfl.daily_cli import register_nfl_daily
+    register_nfl_daily(commands)
+
     database = commands.add_parser("db", help="Rolling SQLite database")
     db_commands = database.add_subparsers(dest="db_command", required=True)
     db_commands.add_parser("init", help="Create/upgrade the database and import the frozen archive once")

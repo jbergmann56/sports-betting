@@ -96,3 +96,7 @@ Operational manual NBA scoring uses the existing ESPN result captures, observati
 ## Synchronization controls (`gambling/sync`, 2026-12-07)
 
 Read-only handoff controls between research and the application, built on the existing registry, migrations, modeldata and pipeline-run tables (no new store): `sync preflight` records the work base (Git, migrations, release roles, data snapshot); `sync receipt` validates and stores append-only implementation receipts in `docs/research/implementations/receipts/`; `sync reconcile` compares receipts, registry and Git. Workflow states never change `model_release_status`. See `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` §5.
+
+## NFL recovery checkpoint modules (2026-12-08)
+
+`gambling/betsheets/nfl/` gains the manual Bovada paste runner, nfelo guard and provisional import, board comparison, scoring archive and wager attribution modules, plus `gambling/betsheets/extended_export.py` and release-source scripts under `scripts/`. These are NFL-specific operational adapters over the existing quote, scoring and registry contracts; they add no tables and no shared-package behavior beyond two small edits in `gambling/cli.py` and `gambling/bovada/run.py`. Tests that need the private frozen export skip unless `NFL_FROZEN_EXPORT` is set.
