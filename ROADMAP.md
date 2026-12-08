@@ -130,6 +130,7 @@ repairs and without a chat history dependency.
 - [x] Scaffold sport model and bet-sheet packages and CI documentation gates.
 - [x] Run offline tests and frozen-history audit in GitHub Actions (run 45529455524): documentation gate, unit tests, and frozen-history audit passed. Five-sport *live-model parity* remains a separate, outstanding certification.
 - [ ] Merge validated `reorg/v1` to `main` only after checks.
+- [x] 2026-11-26: Odds API key quarantined (`docs/security/odds-api-key-quarantine.md`): literal removed from the tracked legacy script, which now refuses to run; CI secret scan (`tests/test_no_secrets.py`). User to regenerate the key; Git history not rewritten.
 - [x] Create six workstream branches provisionally at reorg/v1 head; synchronize them with validated main after integration.
 - [ ] Verify separate offline/local backup before untracking any cleanup candidate.
 - [ ] Inventory and integrate post-November-11 model and bet-sheet changes from their actual source.
@@ -491,7 +492,8 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [x] Tests on the integrated tree: 411 unit (5 skipped), audit ok, golden + modeldata 36 (1 external skip).
 - [x] Trial C2 (#21, #22, #20, #19, #29): no code conflicts; #19 carries 3 pre-existing test errors.
 - [x] `gambling/sync`: `sync preflight`, `sync receipt`, `sync reconcile`; initial receipts from golden parity. No role changed.
-- [ ] User: rotate Odds API key → merge #17; approve the C1 merge to `main`.
+- [x] Merge #17 (Odds API key removed from tracked files). User acknowledged the history exposure on 2026-12-08 and directed the removal without waiting for rotation.
+- [ ] User: approve the C1 merge to `main`.
 - [ ] C2 PRs rebased on the new `main`, one at a time; fix #19 tests; decide #32.
 - [ ] One runtime per sport: fold NHL V11, NCAABB operational + Dec 1 package, NCAAFB R13 + Dec 1 package into `python -m gambling`; register V11 and recovered NHL ML V3/PL V1/V15 artifacts without role changes.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
