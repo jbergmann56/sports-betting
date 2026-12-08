@@ -492,7 +492,8 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [x] Tests on the integrated tree: 411 unit (5 skipped), audit ok, golden + modeldata 36 (1 external skip).
 - [x] Trial C2 (#21, #22, #20, #19, #29): no code conflicts; #19 carries 3 pre-existing test errors.
 - [x] `gambling/sync`: `sync preflight`, `sync receipt`, `sync reconcile`; initial receipts from golden parity. No role changed.
-- [ ] User: rotate Odds API key → merge #17; approve the C1 merge to `main`.
+- [x] Merge #17 (Odds API key removed from tracked files). User acknowledged the history exposure on 2026-12-08 and directed the removal without waiting for rotation.
+- [ ] User: approve the C1 merge to `main`.
 - [ ] C2 PRs rebased on the new `main`, one at a time; fix #19 tests; decide #32.
 - [ ] One runtime per sport: fold NHL V11, NCAABB operational + Dec 1 package, NCAAFB R13 + Dec 1 package into `python -m gambling`; register V11 and recovered NHL ML V3/PL V1/V15 artifacts without role changes.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.

@@ -12,6 +12,9 @@
 - `tests/test_no_secrets.py` fails CI if a tracked file assigns a credential-looking literal (`API_KEY`, `apiKey`, `token`, `secret`, `password`).
 - The scoring pipeline does not call the Odds API. Bovada remains the only quote source (CLAUDE.md rule 2).
 
+## User decision (2026-12-08)
+The user acknowledged that the key remains readable in the public Git history and directed that it be removed from the repository's files without waiting for a rotation. Rotation remains the only step that invalidates the exposed key; history is still not rewritten.
+
 ## User actions
 1. Regenerate the key on the Odds API account (this invalidates the public one).
 2. Move the key out of the two local scripts into a file outside every repository, and disable the scripts. See the commands in the PR description.
