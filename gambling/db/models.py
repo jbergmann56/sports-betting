@@ -46,8 +46,11 @@ def verify_artifacts(con: sqlite3.Connection, root: Path = PACKAGE_ROOT,
         entry["files"].append({"location": row["location"], "role": row["artifact_role"], "status": status})
     for entry in results.values():
         entry["status"] = "VERIFIED" if all(f["status"] == "OK" for f in entry["files"]) else "FAILED"
+    # effective status (migration 0010 records later artifact-status changes append-only)
+    has_view = con.execute("SELECT 1 FROM sqlite_master WHERE type = 'view' AND name = 'effective_artifact_status'").fetchone()
+    source = "effective_artifact_status" if has_view else "model_releases"
     releases = [dict(r) for r in con.execute(
-        "SELECT release_id, artifact_status FROM model_releases" + (" WHERE release_id = ?" if release_id else ""), args)]
+        f"SELECT release_id, artifact_status FROM {source}" + (" WHERE release_id = ?" if release_id else ""), args)]
     for release in releases:
         if release["release_id"] not in results:
             results[release["release_id"]] = {"release_id": release["release_id"], "files": [],
@@ -72,8 +75,13 @@ def release_detail(con: sqlite3.Connection, release_id: str) -> dict[str, Any]:
     release = con.execute("SELECT * FROM model_releases WHERE release_id = ?", (release_id,)).fetchone()
     if release is None:
         raise KeyError(f"Unknown release {release_id!r}")
+    has_history = con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' "
+                              "AND name = 'model_release_artifact_status'").fetchone()
     return {
         "release": dict(release),
+        "artifact_status_history": _rows(con.execute(
+            "SELECT artifact_status, effective_from_utc, evidence, recorded_utc FROM model_release_artifact_status "
+            "WHERE release_id = ? ORDER BY julianday(effective_from_utc), status_id", (release_id,))) if has_history else [],
         "status_history": _rows(con.execute(
             "SELECT role, scoring_authority, wagering_authorized, effective_from_utc, effective_until_utc, "
             "evidence_level, decision_source, notes FROM release_status_history WHERE release_id = ? "

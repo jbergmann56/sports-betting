@@ -1,0 +1,309 @@
+{
+  "model_version": "NBA_MODEL_AUTHORITY_V3_FULL_MARKET",
+  "effective_date": "2026-11-22",
+  "inherits_structural_model": "NBA_MODEL_AUTHORITY_V2_V27",
+  "data_authority": "NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv",
+  "data_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "scope": {
+    "physical_games": 8909,
+    "development_physical_games": 7588,
+    "oos_structural_games": 7597,
+    "oos_development_games": 6276,
+    "holdout_games": 1321,
+    "historical_priced_spread_dev": 2872,
+    "historical_priced_total_dev": 2812,
+    "historical_priced_ml_oos_valid_total": 2780,
+    "historical_priced_ml_dev_valid": 2433,
+    "historical_priced_ml_holdout_valid": 347
+  },
+  "broad_scoring": {
+    "moneyline": {
+      "method": "NO_VIG_MARKET_ANCHOR",
+      "p_push": 0.0,
+      "status": "CHAMPION_BROAD_PROBABILITY",
+      "structural_blend_challenger_lambda": 0.07578712480166425,
+      "promotion": "NOT_PROMOTED_CONTINUOUS_BLEND",
+      "development_market_metrics": {
+        "n": 2433,
+        "brier": 0.21456923185080062,
+        "logloss": 0.6183496760446615
+      },
+      "development_blend_metrics": {
+        "n": 2433,
+        "brier": 0.21451599802755664,
+        "logloss": 0.6182207356896484
+      },
+      "holdout_market_metrics": {
+        "n": 347,
+        "brier": 0.20777790757632164,
+        "logloss": 0.6026022639506569
+      },
+      "holdout_blend_metrics": {
+        "n": 347,
+        "brier": 0.20762259534345587,
+        "logloss": 0.6021986553099075
+      }
+    },
+    "spread": {
+      "method": "SYMMETRIC_LOGISTIC_EDGE_CALIBRATION",
+      "formula": "P_HOME_COVER_COND_NONPUSH = logistic(beta * ((Pred_Home_Margin - Market_Home_Margin)/10))",
+      "beta": 0.1537337290376558,
+      "fit_population": "All pre-2024/25 OOS priced non-push spread observations",
+      "status": "AUTHORITATIVE_FOR_COMPLETE_SCORING_SHADOW_FOR_WAGER_AUTHORIZATION",
+      "development_fit_metrics": {
+        "n": 2454,
+        "brier": 0.24980779952171578,
+        "logloss": 0.6927598917228482
+      },
+      "holdout_metrics": {
+        "n": 352,
+        "brier": 0.2489035705124568,
+        "logloss": 0.6909533359859875
+      },
+      "holdout_null_metrics": {
+        "n": 352,
+        "brier": 0.25,
+        "logloss": 0.6931471805599453
+      },
+      "nested_development_metrics": {
+        "n": 1523,
+        "brier": 0.2508843536227536,
+        "logloss": 0.6949277927487882
+      },
+      "push_global_integer_rate": 0.03502747252747253,
+      "push_table": [
+        {
+          "abs_integer_spread": 0,
+          "n": 35,
+          "pushes": 0,
+          "raw_rate": 0.0,
+          "smoothed_rate": 0.01459478021978022
+        },
+        {
+          "abs_integer_spread": 1,
+          "n": 128,
+          "pushes": 2,
+          "raw_rate": 0.015625,
+          "smoothed_rate": 0.018795338648279824
+        },
+        {
+          "abs_integer_spread": 2,
+          "n": 155,
+          "pushes": 2,
+          "raw_rate": 0.012903225806451613,
+          "smoothed_rate": 0.01597603785103785
+        },
+        {
+          "abs_integer_spread": 3,
+          "n": 160,
+          "pushes": 3,
+          "raw_rate": 0.01875,
+          "smoothed_rate": 0.02094965844965845
+        },
+        {
+          "abs_integer_spread": 4,
+          "n": 143,
+          "pushes": 6,
+          "raw_rate": 0.04195804195804196,
+          "smoothed_rate": 0.04092670722135008
+        },
+        {
+          "abs_integer_spread": 5,
+          "n": 154,
+          "pushes": 6,
+          "raw_rate": 0.03896103896103896,
+          "smoothed_rate": 0.03841165817422801
+        },
+        {
+          "abs_integer_spread": 6,
+          "n": 120,
+          "pushes": 6,
+          "raw_rate": 0.05,
+          "smoothed_rate": 0.047418529746115955
+        },
+        {
+          "abs_integer_spread": 7,
+          "n": 142,
+          "pushes": 9,
+          "raw_rate": 0.06338028169014084,
+          "smoothed_rate": 0.05913584918075936
+        },
+        {
+          "abs_integer_spread": 8,
+          "n": 100,
+          "pushes": 3,
+          "raw_rate": 0.03,
+          "smoothed_rate": 0.031005494505494505
+        },
+        {
+          "abs_integer_spread": 9,
+          "n": 94,
+          "pushes": 7,
+          "raw_rate": 0.07446808510638298,
+          "smoothed_rate": 0.06618224212762028
+        },
+        {
+          "abs_integer_spread": 10,
+          "n": 66,
+          "pushes": 5,
+          "raw_rate": 0.07575757575757576,
+          "smoothed_rate": 0.06456798695809685
+        },
+        {
+          "abs_integer_spread": 11,
+          "n": 50,
+          "pushes": 0,
+          "raw_rate": 0.0,
+          "smoothed_rate": 0.011675824175824176
+        },
+        {
+          "abs_integer_spread": 12,
+          "n": 27,
+          "pushes": 1,
+          "raw_rate": 0.037037037037037035,
+          "smoothed_rate": 0.03607090025359256
+        },
+        {
+          "abs_integer_spread": 13,
+          "n": 31,
+          "pushes": 0,
+          "raw_rate": 0.0,
+          "smoothed_rate": 0.015637264521193094
+        },
+        {
+          "abs_integer_spread": 14,
+          "n": 29,
+          "pushes": 1,
+          "raw_rate": 0.034482758620689655,
+          "smoothed_rate": 0.03473494098494098
+        },
+        {
+          "abs_integer_spread": 15,
+          "n": 10,
+          "pushes": 0,
+          "raw_rate": 0.0,
+          "smoothed_rate": 0.02501962323390895
+        },
+        {
+          "abs_integer_spread": 16,
+          "n": 8,
+          "pushes": 0,
+          "raw_rate": 0.0,
+          "smoothed_rate": 0.026535964035964036
+        },
+        {
+          "abs_integer_spread": 17,
+          "n": 2,
+          "pushes": 0,
+          "raw_rate": 0.0,
+          "smoothed_rate": 0.032432844932844936
+        },
+        {
+          "abs_integer_spread": 18,
+          "n": 2,
+          "pushes": 0,
+          "raw_rate": 0.0,
+          "smoothed_rate": 0.032432844932844936
+        }
+      ]
+    },
+    "total": {
+      "method": "SYMMETRIC_CUBIC_LOGISTIC_EDGE_CALIBRATION",
+      "formula": "P_UNDER_COND_NONPUSH = logistic(beta1*z + beta3*z^3), z=(Market_Total-Pred_Total)/10",
+      "beta1": 0.017405806427906557,
+      "beta3": 0.09996411693585858,
+      "fit_population": "All pre-2024/25 OOS priced non-push total observations",
+      "status": "AUTHORITATIVE_FOR_COMPLETE_SCORING_SHADOW_FOR_WAGER_AUTHORIZATION",
+      "development_fit_metrics": {
+        "n": 2405,
+        "brier": 0.2495131143438236,
+        "logloss": 0.692109162436674
+      },
+      "holdout_metrics": {
+        "n": 352,
+        "brier": 0.24996390779999567,
+        "logloss": 0.6930369505267833
+      },
+      "holdout_null_metrics": {
+        "n": 352,
+        "brier": 0.25,
+        "logloss": 0.6931471805599453
+      },
+      "nested_development_metrics": {
+        "n": 1502,
+        "brier": 0.24975168374656379,
+        "logloss": 0.6925248230116922
+      },
+      "push_global_integer_rate": 0.022103970528039297,
+      "push_regimes": [
+        {
+          "regime": "<=215",
+          "n": 614,
+          "pushes": 13,
+          "raw_rate": 0.021172638436482084,
+          "smoothed_rate": 0.0212427688650632
+        },
+        {
+          "regime": ">215\u2013225",
+          "n": 1079,
+          "pushes": 24,
+          "raw_rate": 0.022242817423540315,
+          "smoothed_rate": 0.022236668313907852
+        },
+        {
+          "regime": ">225\u2013235",
+          "n": 650,
+          "pushes": 13,
+          "raw_rate": 0.02,
+          "smoothed_rate": 0.020150283609145666
+        },
+        {
+          "regime": ">235",
+          "n": 100,
+          "pushes": 4,
+          "raw_rate": 0.04,
+          "smoothed_rate": 0.03403465684267977
+        }
+      ]
+    }
+  },
+  "production_tiers": {
+    "ML_BPLUS": {
+      "qualifier": "selected side no-vig market P < 0.30 and structural residual >=0.03 and <0.06",
+      "conditional_p": "logistic(logit(market_p)+0.35929029695686326)",
+      "tier": "B+",
+      "health": "Strengthening"
+    },
+    "ML_LEAN": {
+      "qualifier": "selected side no-vig market P <0.30 and structural residual >=0.06 and <0.08",
+      "tier": "Lean",
+      "authorization": false
+    },
+    "SPREAD_B": {
+      "qualifier": "selected side is underdog and abs(Pred_Home_Margin - Market_Home_Margin)>=5",
+      "conditional_p": 0.5458860759493671,
+      "tier": "B",
+      "health": "Strengthening"
+    },
+    "OU_B": {
+      "qualifier": "UNDER and Market_Total-Pred_Total>=10",
+      "conditional_p": 0.5852272727272727,
+      "tier": "B",
+      "health": "Strengthening"
+    }
+  },
+  "kelly": {
+    "push_aware_ev": "EV = P_win * net_payout - P_loss",
+    "push_aware_full_kelly": "max(0,(b*P_win-P_loss)/(b*(P_win+P_loss)))",
+    "adjusted_kelly": "shadow portfolio only; existing V27 joint dependence protocol remains unpromoted"
+  },
+  "governance": {
+    "complete_scoring_rule": "Every valid current ML/spread/total quote receives Broad P/EV/Full Kelly.",
+    "authorization_rule": "Broad positive EV does not change tier or authorize a wager. Existing V27 B/B+ qualifiers remain production authority.",
+    "tier_override": "If a production tier qualifies, display both Broad P/EV and Tier-calibrated P/EV; Tier EV drives authorized wager sizing.",
+    "no_tier_promotion": true,
+    "tier_A": "NONE",
+    "spread_broad_health": "Watch",
+    "total_broad_health": "Watch"
+  }
+}
