@@ -7,10 +7,14 @@ import argparse
 import datetime as dt
 import json
 import sqlite3
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
 from . import delivery, inline_export as ie
+from .publication import publish_new
+
+FILENAME = "data_readiness.json"
 
 
 def summarize(rows, receipt, history=None):
@@ -81,23 +85,55 @@ def history_snapshot(root, daily):
 
 def inspect(root):
     root = Path(root).resolve()
+    manifest_hash = delivery.digest(delivery.safe(root, delivery.PLAN))
     plan, receipt, daily = delivery.load_verified(root)
     if receipt["date"] != daily["date"]:
         raise ValueError("scoring date mismatch")
     _, rows = ie.read(delivery.safe(root,plan["all_rows_path"]))
     report = summarize(rows,receipt,history_snapshot(root,daily))
     # Recheck accepted source before returning the read-only report.
-    if delivery.load_verified(root) != (plan,receipt,daily):
+    if (delivery.load_verified(root) != (plan,receipt,daily)
+            or delivery.digest(delivery.safe(root, delivery.PLAN)) != manifest_hash):
         raise ValueError("delivery inputs changed during report")
-    report["manifest_sha256"] = delivery.digest(root/delivery.PLAN)
+    report["manifest_sha256"] = manifest_hash
     return report
+
+
+def publish(root):
+    """Publish a derived report atomically without replacing an existing report."""
+    root = Path(root).resolve()
+    result = inspect(root)
+    with tempfile.TemporaryDirectory(prefix="readiness-", dir=root) as stage:
+        path = Path(stage) / FILENAME
+        path.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
+        publish_new(path, root / FILENAME)
+    return result
+
+
+def publish_for_delivery(root):
+    """Record a failed diagnostic separately; never rewrite accepted scores.
+
+    Return a delivery status, allowing the caller to attempt other products.
+    """
+    root = Path(root).resolve()
+    try:
+        publish(root)
+    except Exception as exc:
+        delivery.write_new(root / "readiness_delivery_failure.json",
+                           {"status":"READINESS_DELIVERY_FAILED",
+                            "error_type":type(exc).__name__,"error":str(exc),
+                            "score_receipt_unchanged":True})
+        return delivery.DELIVERY_FAILED
+    return 0
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run-dir",type=Path,required=True)
+    p.add_argument("--publish", action="store_true", help="Publish a new report without overwriting")
     args = p.parse_args(argv)
-    print(json.dumps(inspect(args.run_dir),indent=2,allow_nan=False))
+    result = publish(args.run_dir) if args.publish else inspect(args.run_dir)
+    print(json.dumps(result,indent=2,allow_nan=False))
     return 0
 
 
