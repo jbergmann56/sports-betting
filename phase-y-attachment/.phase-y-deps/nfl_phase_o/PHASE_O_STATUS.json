@@ -1,0 +1,26 @@
+{
+  "observed_at_utc": "2026-11-24T18:05:49Z",
+  "source": "https://www.bovada.lv/sports/football/nfl",
+  "source_type": "public Bovada NFL odds page, web cache unverified",
+  "book_last_update": "unavailable",
+  "games": 16,
+  "contracts": 96,
+  "model_scores": 192,
+  "positive_model_rows": 52,
+  "changed_contracts": 8,
+  "changed_handicap_contracts": 4,
+  "changed_price_contracts": 4,
+  "model_crossings": {
+    "STILL_NONPOSITIVE": 138,
+    "STILL_POSITIVE_EV": 52,
+    "LOST_POSITIVE_EV": 2
+  },
+  "original_champion_changed": false,
+  "nfelo_required": false,
+  "research_only": true,
+  "baseline_observation": "2026-11-24T14:04:25Z",
+  "forecast_asof": "2026-11-24T13:23:00Z",
+  "baseline_quotes_sha256": "1f0fdcdff8c35c01a8041c5e3bc30e74f48e0c2467b6d34051f01ea9eb81a655",
+  "second_quotes_sha256": "c48e7487728f8bd4562b6c2638c0046620036eced836907f43dfbac7cb4d3135",
+  "repro_note": "Research odds reprice uses same model historical sample and frozen forecasts. No live market update timestamps verified."
+}

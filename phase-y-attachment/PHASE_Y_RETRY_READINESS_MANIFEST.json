@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-24",
+  "phase": "Y_RETRY_PROVIDER_INTEGRATION",
+  "provider": "The Odds API v4",
+  "bookmaker": "bovada",
+  "sport": "americanfootball_nfl",
+  "provider_docs": "https://the-odds-api.com/liveapi/guides/v4/",
+  "source_market_update_semantics": "The Odds API provider last observed this market, NOT Bovada signed modification",
+  "connection": "NO_API_KEY_ATTACHED",
+  "live_provider_response": "NOT_AVAILABLE",
+  "new_live_quotes": 0,
+  "authorized_wagers": 0,
+  "new_settled_wagers": 0,
+  "prior_week12_contracts": 96,
+  "prior_scored_research_rows": 192,
+  "parser_fault_tests_passed": 18,
+  "parser_fault_tests_total": 18,
+  "offline_synthetic_scorer_input_rows": 96,
+  "offline_synthetic_scorer_output_rows": 192,
+  "offline_synthetic_ev_diff_from_phase_y": 0.0,
+  "tests_are_only_synthetic": true,
+  "real_account_nfl_tickets": 82,
+  "real_account_nfl_staked_usd": 2597.33,
+  "real_account_nfl_net_pnl_usd": -592.06,
+  "code_sha256": {
+    "the_odds_api_bovada_adapter.py": "d9e16afed8db3141c3bfe4ec0f05f7019d7811d39612fb743710786937cd5c20",
+    "test_adapter.py": "3917f86d8ff763f98beec85e3a4c6f6ab316e6a46efde109305988aef5fdb423",
+    "run_api_to_research_scores.py": "e5916a660adfc5bb4ff9c796e4498739a7f2ec9397a2dab15415326327bba14a"
+  },
+  "model_pnl_certified": false,
+  "remaining_blockers": [
+    "API key connection",
+    "actual provider freshness",
+    "server-issued Bovada market timestamps not present",
+    "current feature-engine calibration",
+    "original tiers and adjusted Kelly",
+    "real Bovada settlements"
+  ],
+  "fixture_registry_sha256": "5147efdd01bc4f1aa4a7d87a1c21d1838c13cdc0b91a3bb6688e8b5d654e2c49",
+  "readme_sha256": "3048d88b1a5b0fca8f99380c258ed70eb71333a6d66ccde76310fb9d60243cf7"
+}

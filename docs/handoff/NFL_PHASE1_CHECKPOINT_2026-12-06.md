@@ -34,4 +34,3 @@ The remaining reproducibility limitation is the missing compatible workbook/expo
 ## Full combined plan progress
 
 Verified complete tasks: **28/48 (58.3%)**. Phase totals: initialization 10/10; historical/current data 9/9; scoring/population 0/12; display/delivery 9/9; operational acceptance 0/8. Archived validation demonstrates Phase 1 runtime execution; current-environment export reproducibility remains limited.
-

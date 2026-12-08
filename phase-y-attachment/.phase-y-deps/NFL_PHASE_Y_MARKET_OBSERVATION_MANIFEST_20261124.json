@@ -1,0 +1,55 @@
+{
+  "snapshot_id": "NFL_PHASE_Y_WEB_OBS_20261124_26c937b6113d",
+  "phase": "Y",
+  "quote_source": "https://www.bovada.lv/sports/football/nfl",
+  "official_schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-12",
+  "compilation_utc": "2026-12-02T00:32:35.673Z",
+  "capture_integrity": "ASSISTANT_RETRIEVED_PUBLIC_PAGE__NO_BOOKMAKER_MARKET_UPDATE_ATTESTATION",
+  "model_asof_source": "2026-11-24T13:23:00Z",
+  "model_state": "PHASE_D_RESEARCH_ONLY_UNVALIDATED_FEATURES",
+  "derived_from_frozen_week11_forecasts": true,
+  "updated_features_ingested": false,
+  "new_model_code_execution_sha256": "dcd5105eba95e0bd580a91d3f3bc73f36c1a85d6c56d297561342f05af79170e",
+  "source_phase_o_forecast_sha256": "b8c4687b724dec6a61f0e7a6329ba44690a900bee06b134c6e4db4ea6619489b",
+  "source_phase_o_historical_games_sha256": "2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156",
+  "model_original_code_hash_certified": false,
+  "source_model_signature_consistent": true,
+  "quote_observation_market_tick_verified": false,
+  "source_may_be_cached": true,
+  "original_tiers_assigned": 0,
+  "staking_authorized_rows": 0,
+  "account_history_tickets": 82,
+  "account_history_actual_pnl_usd": -592.06,
+  "new_bovada_actual_tickets_imported": 0,
+  "matchups": 16,
+  "unique_contracts": 96,
+  "model_rows": 192,
+  "positive_research_rows": 52,
+  "positive_research_contracts": 30,
+  "positive_by_model": {
+    "Champion": 25,
+    "Slope challenger": 27
+  },
+  "quote_change_types": {
+    "MOVED_HANDICAP": 26,
+    "PRICE_ONLY": 22,
+    "UNCHANGED": 48
+  },
+  "ev_crossings": {
+    "REMAINED_NONPOSITIVE": 134,
+    "REMAINED_POSITIVE": 46,
+    "BECAME_POSITIVE": 6,
+    "LOST_POSITIVE": 6
+  },
+  "source_web_board_sha256": "26c937b6113d17cce8514c0145cb283bd5a79a5b3cb6d3caf3106fda926c1181",
+  "normalized_scoring_input_sha256": "a1e0b8351e9ad70f5accecdd1897aca6cc8bba34899c438f9caac8a0c0da741a",
+  "scored_research_csv_sha256": "af188d2de23efe65f75f57a42e53c885c9d4ea10cbbb7396c79213f2655fc7f8",
+  "prior_phase_o_score_sha256": "c51aa867ffeb839257fd6526426d50d4e13bc8dffff03fd411fcfd8b652ed834",
+  "limits": [
+    "Public listing not a verified live market tick",
+    "Market-level last update unavailable",
+    "Forecast uses archived frozen Week11 feature estimates",
+    "Research EV not approved for staking",
+    "No new actual wager settlement"
+  ]
+}

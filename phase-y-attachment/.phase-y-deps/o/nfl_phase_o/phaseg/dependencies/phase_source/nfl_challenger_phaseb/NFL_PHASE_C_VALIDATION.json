@@ -1,0 +1,89 @@
+{
+  "phase": "C",
+  "status": "RESEARCH_ONLY",
+  "training_range": "2018-2025",
+  "walk_forward_train_through": "prior season",
+  "test_seasons": [
+    2023,
+    2024,
+    2025
+  ],
+  "walkforward_unique_games": 495,
+  "walkforward_rows": 5940,
+  "saved_quote_contracts": 72,
+  "research_contract_rows": 144,
+  "all_market_per_model": 72,
+  "nfelo_required": false,
+  "original_frozen_champion_modified": false,
+  "rest_pre_game_known": true,
+  "starter_ids_not_used": true,
+  "actual_weather_not_used": true,
+  "epa_data_available": false,
+  "historical_quote_capture_verified": false,
+  "2025_is_pristine_holdout": false,
+  "game_snapshot_sha256": "3ac3669271b555a5d3806c45e01db5bcc97968c7c4bdea31b63b2f6608df00df",
+  "quote_snapshot_sha256": "cbded32efc4e549a80006461a9155138dd68c8a189cb3e35c81db8208c68fba2",
+  "feature_ablation_decisions": [
+    {
+      "target": "margin",
+      "candidate": "champion_plus_rest",
+      "reference": "champion_residual",
+      "mae_gain": -0.00981095345310598,
+      "brier_gain": -0.000539928742455255,
+      "logloss_gain": -0.0006048474708667678,
+      "brier_ci95": [
+        -0.0021461418587342806,
+        0.0010293902387504194
+      ],
+      "recommended_promotion": false
+    },
+    {
+      "target": "margin",
+      "candidate": "slope_plus_rest",
+      "reference": "slope_residual",
+      "mae_gain": -0.008589626535268843,
+      "brier_gain": -0.0005708441563047747,
+      "logloss_gain": -0.0006401241912531101,
+      "brier_ci95": [
+        -0.002337983030509358,
+        0.0009667644789036945
+      ],
+      "recommended_promotion": false
+    },
+    {
+      "target": "total",
+      "candidate": "champion_plus_rest",
+      "reference": "champion_residual",
+      "mae_gain": 0.007966381487399695,
+      "brier_gain": -7.660734018065314e-05,
+      "logloss_gain": -5.900872232310785e-05,
+      "brier_ci95": [
+        -0.004418046329668606,
+        0.003788680990729478
+      ],
+      "recommended_promotion": false
+    },
+    {
+      "target": "total",
+      "candidate": "slope_plus_rest",
+      "reference": "slope_residual",
+      "mae_gain": 0.00835282006081441,
+      "brier_gain": -8.954736973124532e-05,
+      "logloss_gain": -7.197670130188735e-05,
+      "brier_ci95": [
+        -0.004496130573789433,
+        0.004545766151459622
+      ],
+      "recommended_promotion": false
+    }
+  ],
+  "limitations": [
+    "Historical book spreads, totals, moneyline may represent closing lines, not pregame point-in-time captures.",
+    "All historical QB IDs identify who actually started; cannot safely treat as advance availability data.",
+    "EPA and opponent-adjusted per-play efficiency are not present in the saved input.",
+    "Moneyline probabilities in the Week11 V2 repricer are anchored to sportsbook no-vig: no independent ML advantage can be measured.",
+    "Push probability is modeled from integer-score historical outcomes and needs point-in-time validation.",
+    "All EV/Kelly are research diagnostics, not authorized stakes.",
+    "Saved Sunday-morning November 22 quotes are not a live wagering board."
+  ]
+}

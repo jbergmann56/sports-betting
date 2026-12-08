@@ -71,4 +71,3 @@ All generated data and account-level materials are under `outputs/nfl-plan-a-par
 ## Full combined plan progress
 
 Verified complete tasks: **26/48 (54.2%)**. Phase totals: initialization 8/10; historical/current data 9/9; scoring/population 0/12; display/delivery 9/9; operational acceptance 0/8. Remaining authority and provenance limits do not change model authority.
-

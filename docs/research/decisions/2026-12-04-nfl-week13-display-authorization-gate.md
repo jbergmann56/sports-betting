@@ -1,0 +1,21 @@
+# NFL Week 13 display authorization gate — research handoff
+
+**Created:** 2026-12-04 America/Chicago. **Status:** RESEARCH; NOT YET APPROVED for a model or wagering-authority change. **Owner:** ChatGPT research; proposed Claude implementation on an NFL workstream branch. **Inspected checkout:** `sport/nfl-checkpoint-20261128` at `476fe448`, with existing uncommitted work. This note does not alter the scorer, archive, or model registry.
+
+## Source and finding
+
+- The saved `NFL_revised_ev_display.csv` (`libfile_8f5645db60908191b0280666752826e2`, 275,853 bytes) contains 312 model-side rows for 13 games, six market sides per game and four roles. The companion `nfl_ev_display(1).py` (`libfile_16ac9a6570848191bd5481c6c038fc10`) chooses original `ev`, then a saved refund proxy, then conditional EV; it records the basis in `display_ev_method`. This is a review of saved outputs, not an independently reproduced score.
+- The only positive **display EV** in this file is MIA +17 at -110, `NFL_REV2_CAL`, tier A. The row has `conditional_p=0.5253069614137176`, `conditional_ev=0.0028587445170971`, blank original `ev`, and `display_ev=0.0026642892805101063` (0.2664%) using the saved 2025 prior-season spread refund estimate `0.0680212014134275`. The conditional EV and the refund-adjusted display proxy have different evidentiary meanings.
+- That same row says `paper_coverage=CHAMPION_MARKET_POLICY_ONLY`, `status=CONDITIONAL_EV_ONLY_PUSH_UNAVAILABLE`, `authorization=NOT_CERTIFIED`, `quote_timestamp_basis=USER_PASTE_NO_EXACT_BOOK_TIMESTAMP`, and `sizing_authorization=NOT_CERTIFIED`. Its separate `source_action` field reads `PRODUCTION_QUALIFIED`. This label is inconsistent with treating the row as audit/research only. No verified quote ID, exact pregame receipt, or current-game push probability was established by this saved CSV.
+- The saved expanded research script `nfl_score_expanded.py` (`libfile_72cf0995d53c8191b8aac9155086c92b`) pins hashes of archived model and refund inputs and explicitly labels its new rows `RESEARCH_ONLY`/`NOT_AUTHORIZED`; it is a separate research calculation, not a retroactive production release. The Week 13 feature CSV (`libfile_3d7b70c77dc881919891443363afaea4`) has 13 target games with blank actual outcomes. These inputs and archived release hashes require independent verification before implementation parity claims.
+
+## Scoped decision request for implementation
+
+Preserve the original frozen `source_action` as historical evidence, but add an effective display/eligibility field that **cannot** say production eligible when `authorization=NOT_CERTIFIED`, exact quote provenance is missing, push probability is unavailable for an integer spread, or EV is only a historical refund proxy. In the positive EV view, show MIA +17 as `RESEARCH_ONLY / BLOCKED`, with the proxy basis visible and no recommended stake. Keep its original tier and source action in distinct fields. Apply the same gate to every row, including older archived rows, without overwriting those original observations.
+
+## Verification and limits
+
+- Golden fixture: the 312-row saved display and the MIA +17 row above; compare original row bytes and frozen scorer output before and after any display-only change. Add cases for exact EV, refund proxy, conditional-only EV, no quote receipt, and an authorized fully sourced row.
+- Expected unchanged: model probabilities, original conditional EV, archived `source_action`, original tier, all quote data, and actual cash P&L. Expected changed: effective display authorization/positive-signal eligibility only.
+- Acceptance: effective eligible count is zero for the saved Week 13 board; all rows remain in full exports; no proxy is presented as original exact EV; tests, audit, and replay pass in a working pinned Python runtime. The 2026-12-04 CP65 acceptance log reports 140 tests passed for its own fixture, but does not establish this newer board's eligibility. This Windows session could not start its default `python.exe`, so this new gate has **not** been tested or implemented here.
+- User approval of a model change or promotion: **NOT YET APPROVED**. Production wagering authorization: **NO**. Revisit only with verified receipt, release parity, and explicit authority record; a display gate by itself never grants authorization.

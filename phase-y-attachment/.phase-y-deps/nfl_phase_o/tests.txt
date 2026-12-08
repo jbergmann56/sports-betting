@@ -1,0 +1,18 @@
+test_changed_sides (__main__.SecondSnapshotTest.test_changed_sides) ... ok
+test_crossings (__main__.SecondSnapshotTest.test_crossings) ... ok
+test_ev_changes (__main__.SecondSnapshotTest.test_ev_changes) ... ok
+test_exact_mirrors (__main__.SecondSnapshotTest.test_exact_mirrors) ... ok
+test_files (__main__.SecondSnapshotTest.test_files) ... ok
+test_model_separate_from_tier (__main__.SecondSnapshotTest.test_model_separate_from_tier) ... ok
+test_models (__main__.SecondSnapshotTest.test_models) ... ok
+test_no_bet_authorization (__main__.SecondSnapshotTest.test_no_bet_authorization) ... ok
+test_no_missing_valuations (__main__.SecondSnapshotTest.test_no_missing_valuations) ... ok
+test_pnl_completeness (__main__.SecondSnapshotTest.test_pnl_completeness) ... ok
+test_price_coherence (__main__.SecondSnapshotTest.test_price_coherence) ... ok
+test_quote_coverage (__main__.SecondSnapshotTest.test_quote_coverage) ... ok
+test_same_forecast_signatures (__main__.SecondSnapshotTest.test_same_forecast_signatures) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.017s
+
+OK

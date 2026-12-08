@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "TEST-EVENT-2026_12_GB_LA",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Green Bay Packers",
+    "home_team": "Los Angeles Rams",
+    "commence_time": "2026-11-26T01:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Green Bay Packers",
+                "price": 117
+              },
+              {
+                "name": "Los Angeles Rams",
+                "price": -137
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Green Bay Packers",
+                "price": -112,
+                "point": 2.5
+              },
+              {
+                "name": "Los Angeles Rams",
+                "price": -108,
+                "point": -2.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -115,
+                "point": 43.5
+              },
+              {
+                "name": "Under",
+                "price": -105,
+                "point": 43.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_CHI_DET",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Chicago Bears",
+    "home_team": "Detroit Lions",
+    "commence_time": "2026-11-26T18:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Chicago Bears",
+                "price": -137
+              },
+              {
+                "name": "Detroit Lions",
+                "price": 117
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Chicago Bears",
+                "price": -112,
+                "point": -2.5
+              },
+              {
+                "name": "Detroit Lions",
+                "price": -108,
+                "point": 2.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -108,
+                "point": 55.5
+              },
+              {
+                "name": "Under",
+                "price": -112,
+                "point": 55.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_PHI_DAL",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Philadelphia Eagles",
+    "home_team": "Dallas Cowboys",
+    "commence_time": "2026-11-26T21:30:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Philadelphia Eagles",
+                "price": 330
+              },
+              {
+                "name": "Dallas Cowboys",
+                "price": -430
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Philadelphia Eagles",
+                "price": -110,
+                "point": 8.5
+              },
+              {
+                "name": "Dallas Cowboys",
+                "price": -110,
+                "point": -8.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -110,
+                "point": 48.0
+              },
+              {
+                "name": "Under",
+                "price": -110,
+                "point": 48.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_KC_BUF",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Kansas City Chiefs",
+    "home_team": "Buffalo Bills",
+    "commence_time": "2026-11-27T01:20:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Kansas City Chiefs",
+                "price": 127
+              },
+              {
+                "name": "Buffalo Bills",
+                "price": -147
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Kansas City Chiefs",
+                "price": 100,
+                "point": 2.5
+              },
+              {
+                "name": "Buffalo Bills",
+                "price": -120,
+                "point": -2.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -112,
+                "point": 47.0
+              },
+              {
+                "name": "Under",
+                "price": -108,
+                "point": 47.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_DEN_PIT",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Denver Broncos",
+    "home_team": "Pittsburgh Steelers",
+    "commence_time": "2026-11-27T20:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Denver Broncos",
+                "price": -155
+              },
+              {
+                "name": "Pittsburgh Steelers",
+                "price": 132
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Denver Broncos",
+                "price": 100,
+                "point": -3.0
+              },
+              {
+                "name": "Pittsburgh Steelers",
+                "price": -120,
+                "point": 3.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -112,
+                "point": 37.0
+              },
+              {
+                "name": "Under",
+                "price": -108,
+                "point": 37.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_ATL_MIN",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Atlanta Falcons",
+    "home_team": "Minnesota Vikings",
+    "commence_time": "2026-11-29T18:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Atlanta Falcons",
+                "price": 260
+              },
+              {
+                "name": "Minnesota Vikings",
+                "price": -320
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Atlanta Falcons",
+                "price": -115,
+                "point": 7.0
+              },
+              {
+                "name": "Minnesota Vikings",
+                "price": -105,
+                "point": -7.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -112,
+                "point": 41.5
+              },
+              {
+                "name": "Under",
+                "price": -108,
+                "point": 41.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_BAL_HOU",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Baltimore Ravens",
+    "home_team": "Houston Texans",
+    "commence_time": "2026-11-29T18:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Baltimore Ravens",
+                "price": 255
+              },
+              {
+                "name": "Houston Texans",
+                "price": -310
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Baltimore Ravens",
+                "price": -117,
+                "point": 7.0
+              },
+              {
+                "name": "Houston Texans",
+                "price": -103,
+                "point": -7.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -112,
+                "point": 47.0
+              },
+              {
+                "name": "Under",
+                "price": -108,
+                "point": 47.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_NO_CIN",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "New Orleans Saints",
+    "home_team": "Cincinnati Bengals",
+    "commence_time": "2026-11-29T18:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New Orleans Saints",
+                "price": 410
+              },
+              {
+                "name": "Cincinnati Bengals",
+                "price": -550
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New Orleans Saints",
+                "price": -115,
+                "point": 10.0
+              },
+              {
+                "name": "Cincinnati Bengals",
+                "price": -105,
+                "point": -10.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -112,
+                "point": 50.5
+              },
+              {
+                "name": "Under",
+                "price": -108,
+                "point": 50.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_NYG_IND",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "New York Giants",
+    "home_team": "Indianapolis Colts",
+    "commence_time": "2026-11-29T18:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New York Giants",
+                "price": -300
+              },
+              {
+                "name": "Indianapolis Colts",
+                "price": 250
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New York Giants",
+                "price": -112,
+                "point": -6.5
+              },
+              {
+                "name": "Indianapolis Colts",
+                "price": -108,
+                "point": 6.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -110,
+                "point": 41.5
+              },
+              {
+                "name": "Under",
+                "price": -110,
+                "point": 41.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_NYJ_MIA",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "New York Jets",
+    "home_team": "Miami Dolphins",
+    "commence_time": "2026-11-29T18:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New York Jets",
+                "price": -195
+              },
+              {
+                "name": "Miami Dolphins",
+                "price": 167
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New York Jets",
+                "price": -112,
+                "point": -3.5
+              },
+              {
+                "name": "Miami Dolphins",
+                "price": -108,
+                "point": 3.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -108,
+                "point": 41.0
+              },
+              {
+                "name": "Under",
+                "price": -112,
+                "point": 41.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_TEN_JAX",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Tennessee Titans",
+    "home_team": "Jacksonville Jaguars",
+    "commence_time": "2026-11-29T18:00:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Tennessee Titans",
+                "price": 700
+              },
+              {
+                "name": "Jacksonville Jaguars",
+                "price": -1100
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Tennessee Titans",
+                "price": -110,
+                "point": 14.5
+              },
+              {
+                "name": "Jacksonville Jaguars",
+                "price": -110,
+                "point": -14.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -105,
+                "point": 48.0
+              },
+              {
+                "name": "Under",
+                "price": -115,
+                "point": 48.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_NE_LAC",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "New England Patriots",
+    "home_team": "Los Angeles Chargers",
+    "commence_time": "2026-11-29T21:05:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New England Patriots",
+                "price": -108
+              },
+              {
+                "name": "Los Angeles Chargers",
+                "price": -112
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "New England Patriots",
+                "price": -117,
+                "point": 1.0
+              },
+              {
+                "name": "Los Angeles Chargers",
+                "price": -103,
+                "point": -1.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -115,
+                "point": 35.0
+              },
+              {
+                "name": "Under",
+                "price": -105,
+                "point": 35.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_SEA_SF",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Seattle Seahawks",
+    "home_team": "San Francisco 49ers",
+    "commence_time": "2026-11-29T21:25:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Seattle Seahawks",
+                "price": 153
+              },
+              {
+                "name": "San Francisco 49ers",
+                "price": -178
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Seattle Seahawks",
+                "price": 100,
+                "point": 3.0
+              },
+              {
+                "name": "San Francisco 49ers",
+                "price": -120,
+                "point": -3.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -115,
+                "point": 45.0
+              },
+              {
+                "name": "Under",
+                "price": -105,
+                "point": 45.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_WAS_ARI",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Washington Commanders",
+    "home_team": "Arizona Cardinals",
+    "commence_time": "2026-11-29T21:25:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Washington Commanders",
+                "price": -350
+              },
+              {
+                "name": "Arizona Cardinals",
+                "price": 275
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Washington Commanders",
+                "price": -108,
+                "point": -7.0
+              },
+              {
+                "name": "Arizona Cardinals",
+                "price": -112,
+                "point": 7.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -108,
+                "point": 41.5
+              },
+              {
+                "name": "Under",
+                "price": -112,
+                "point": 41.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_LV_CLE",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Las Vegas Raiders",
+    "home_team": "Cleveland Browns",
+    "commence_time": "2026-11-30T01:20:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Las Vegas Raiders",
+                "price": 190
+              },
+              {
+                "name": "Cleveland Browns",
+                "price": -230
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Las Vegas Raiders",
+                "price": -110,
+                "point": 4.5
+              },
+              {
+                "name": "Cleveland Browns",
+                "price": -110,
+                "point": -4.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -110,
+                "point": 41.0
+              },
+              {
+                "name": "Under",
+                "price": -110,
+                "point": 41.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEST-EVENT-2026_12_CAR_TB",
+    "sport_key": "americanfootball_nfl",
+    "away_team": "Carolina Panthers",
+    "home_team": "Tampa Bay Buccaneers",
+    "commence_time": "2026-12-01T01:15:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "markets": []
+      },
+      {
+        "key": "bovada",
+        "title": "Bovada",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Carolina Panthers",
+                "price": 140
+              },
+              {
+                "name": "Tampa Bay Buccaneers",
+                "price": -165
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Carolina Panthers",
+                "price": -112,
+                "point": 3.0
+              },
+              {
+                "name": "Tampa Bay Buccaneers",
+                "price": -108,
+                "point": -3.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-24T23:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": -110,
+                "point": 43.5
+              },
+              {
+                "name": "Under",
+                "price": -110,
+                "point": 43.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

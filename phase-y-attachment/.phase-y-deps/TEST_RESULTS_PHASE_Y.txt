@@ -1,0 +1,14 @@
+test_already_frozen_original_replay_parity (test_phase_y.PhaseYTests.test_already_frozen_original_replay_parity) ... ok
+test_coverage_and_model_versions (test_phase_y.PhaseYTests.test_coverage_and_model_versions) ... ok
+test_empty_cash_remains_unattributed (test_phase_y.PhaseYTests.test_empty_cash_remains_unattributed) ... ok
+test_moved_handicap_push_probability_recomputed (test_phase_y.PhaseYTests.test_moved_handicap_push_probability_recomputed) ... ok
+test_probability_push_coherence (test_phase_y.PhaseYTests.test_probability_push_coherence) ... ok
+test_quote_has_no_executable_market_timestamp (test_phase_y.PhaseYTests.test_quote_has_no_executable_market_timestamp) ... ok
+test_reject_mismatched_spread_direction (test_phase_y.PhaseYTests.test_reject_mismatched_spread_direction) ... ok
+test_reject_missing_market_side (test_phase_y.PhaseYTests.test_reject_missing_market_side) ... ok
+test_same_handicap_does_not_shift_probability (test_phase_y.PhaseYTests.test_same_handicap_does_not_shift_probability) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.456s
+
+OK
