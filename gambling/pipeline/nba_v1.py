@@ -6,7 +6,8 @@ computations), adds intake provenance, the cash P&L block and open exposure, val
 
 * ``betsheet_v1.csv`` / ``betsheet_v1.json``: every row (one per quoted side x release);
 * ``betsheet_v1_positive_ev.csv``: the positive-EV view, a filter over the same rows, chronological;
-* ``betsheet_v1.xlsx``: sheets "Positive EV", "All Rows", "Run".
+* ``betsheet_v1.xlsx``: sheets "Positive EV", "All Rows", "Run";
+* ``master_betsheet_pos_ev.csv`` / ``.xlsx``: the short readable positive-EV sheet (``nba_master``).
 
 Cash columns come only from the accounts database and only through strict pre-bet release/market/tier links. When
 there is no such evidence the values stay null with the reason in ``cash_coverage``; they are never shown as $0.
@@ -20,6 +21,7 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.betsheets import contract as c
+from gambling.pipeline.nba_master import write_master
 
 POSITIVE_COLUMNS = ["ev_signal_basis"] + c.V1_COLUMNS
 
@@ -184,6 +186,7 @@ def write_v1(run_dir: Path, daily_rows: list[dict], fm_rows: list[dict], *, boar
     out["xlsx_sha256"] = None if note else _sha(run_dir / "betsheet_v1.xlsx")
     if note:
         out["xlsx_note"] = note
+    out["master_sha256"] = {p.name: _sha(p) for p in write_master(run_dir, positive)}
     return out
 
 

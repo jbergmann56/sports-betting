@@ -156,3 +156,13 @@ Implemented in `gambling/betsheets/contract.py`; tested in `tests/test_betsheet_
 
 Validator additions: vocabulary of `source_kind` and `quote_freshness`; cash values require `cash_coverage`; exposure counts require `COVERED`.
 
+
+## master_betsheet_pos_ev (NBA, user requested 2026-12-08)
+
+Every NBA run also writes `master_betsheet_pos_ev.csv` and `.xlsx` (`gambling/pipeline/nba_master.py`): a presentation of the `betsheet_run_v1` positive-EV view, never a separate computation. Columns: Date, Time CT, Selection, Model, Segment, EV, D&T EV, Hoops EV, Cash P&L, P&L/Bet, Full Kelly, Adj. Kelly, Qualification, Bet status. Highest EV first within a date.
+
+- Frozen-model signals show the model's EV, Full and Adjusted Kelly. Research-only signals show the research EV and Full Kelly, and no Adjusted Kelly.
+- `Qualified` only for `PRODUCTION_QUALIFIED`; everything else is `Research`.
+- Cash columns are strict pre-bet figures only, never retrospective ones. Missing values show as a dash, never zero.
+- `Bet status` is always `Unverified`: no sheet row is linked to a placed wager.
+- The file covers one run's slate; it does not accumulate across dates.

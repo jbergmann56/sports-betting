@@ -579,3 +579,8 @@ Plan: research jobs produce research only; one local checkout, one `main` line, 
 - [ ] Merge C2 (#21, #22, #20, #19, #29); fold duplicate runtimes per sport; retire merged branches.
 
 No model, score, tier, Kelly method, authorization or account record changed.
+
+## NBA master_betsheet_pos_ev — 2026-12-08 (Claude Code)
+
+- [x] Every NBA run writes `master_betsheet_pos_ev.csv/.xlsx` with the user's requested columns, from the existing positive-EV rows. No score, EV, Kelly, tier, authorization or P&L changed.
+- [x] Verification: `test_nba_master_view.py` 5/5; `test_nba_n6.py`, `test_nba_n7_dualrun.py`, `test_pipeline_nba.py` OK; `test_nba_n3_n5.py` 14 run with the known Windows-only temp-folder cleanup error. Live `gambling morning NBA` run `20261208T223311Z` wrote the sheet.

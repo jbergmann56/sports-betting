@@ -29,3 +29,5 @@ schtasks /Create /TN "Gambling NBA morning" /TR "C:\Github\Sports-Betting\script
 The PC must be on and signed in at 7:00. To catch up after the PC was asleep, open the task in Task Scheduler and tick "Run task as soon as possible after a scheduled start is missed" (Settings tab).
 
 At 7 AM some NBA lines are not posted yet (injury-dependent games). Run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and rows show `NEW` / `PRICE_CHANGED` / `LINE_CHANGED` versus the previous run.
+
+The short positive-EV sheet is `master_betsheet_pos_ev.xlsx` (and `.csv`) in the same folder (`docs/betsheets/shared-contract.md`).
