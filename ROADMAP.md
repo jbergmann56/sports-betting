@@ -166,6 +166,10 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - Full source reconciliation/import into existing modeldata remains pending. No promotion
   or account import is implied by this documentation.
 
+## Shared model-analysis reporting (2026-12-06)
+
+- [x] Specify the per-run analysis report in `docs/engineering-policy.md` for every model workstream and overnight iteration, including blocked runs; preserve source and uncertainty distinctions. This changes reporting only, not scoring, model authority or actual cash P&L.
+
 ## Claude Code model and bet-sheet integration — proposed revision 2026-12-07
 
 **Full cross-workstream plan:** `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md`. This documentation-only update reflects newer work on separate development branches and **does not** assert that it is merged to `main` or approved for production.
@@ -178,6 +182,17 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Build a new Streamlit frontend over the shared APIs; optional cloud deployment remains a separate future decision.
 
 No frozen scorer, price, tier, Kelly method, betting authorization, actual wager record or data migration was changed by this documentation update.
+ 
+## Operational ownership and synchronization — 2026-12-07 (adopted 2026-12-08)
+
+- [x] Document single operational owner, model research handoff, release/data checks and acknowledgement protocol in the existing migration plan.
+- [x] User adopted the ownership change (2026-12-08: ChatGPT is not updated further; overnight jobs limited to research per `docs/research/JOB_SCOPE_RULES.md`). Claude acknowledged the transfer in `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md`.
+- [ ] Reconcile actual operational PR dependencies and complete C0–C7, with research PRs kept separate.
+- [ ] Verify implementation receipts, installed release and source snapshot manifests, per-sport cutover evidence and rollback.
+- [ ] Establish recurring reconciliation report using existing decision records; verify any configured automation separately.
+
+No runtime, schedule, source database, model authority or account data is changed by this amendment.
+
 ## Executed transfer parity (2026-11-24, Claude Code)
 
 See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and the companion `2026-11-24-release-readiness-inventory.csv`.
@@ -582,6 +597,15 @@ Plan: research jobs produce research only; one local checkout, one `main` line, 
 - [ ] Merge C2 (#21, #22, #20, #19, #29); fold duplicate runtimes per sport; retire merged branches.
 
 No model, score, tier, Kelly method, authorization or account record changed.
+
+## Morning command — 2026-12-08 (Claude Code)
+
+- [x] `python -m gambling morning NBA` (results → Bovada capture → sheet) and `scripts\morning_nba.bat`, taken from the `morning-command` handoff commit `c248c10` onto current `main` without the unmerged NBA N6–N8 / NFL slate-cutoff work (no migration). The user chose this over PR #49 (`daily --fetch`), which is closed. See `docs/operations/morning-routine.md`.
+- [x] Docs corrected for `main`: the sheet is `betsheet.xlsx` (the v1 sheet and the Basketball-Reference fallback are on the unmerged NBA migration branches); `.venv` setup via `uv sync --frozen --extra models`.
+- [x] User task `Gambling NBA morning`, daily 07:00 local (Central), registered with the documented `schtasks` command.
+- [x] Verification (`.venv`, Python 3.12.7, `uv.lock` versions): `python -m unittest tests.test_cli_morning -v` 2/2 OK; `python -m unittest discover -s tests` 454 run, OK (5 skipped).
+
+No frozen scorer, probability, tier, EV/Kelly method, authorization, wager record or account P&L was changed.
 
 ## NFL recovery candidate transfer (2026-11-28)
 
