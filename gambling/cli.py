@@ -333,6 +333,37 @@ def cmd_nfl_schedule(args, paths: Paths) -> int:
     return 0
 
 
+def cmd_morning(args, paths: Paths) -> int:
+    """Morning routine in one command: record recent finals -> capture Bovada -> score the slate.
+
+    1. ``results fetch`` for the last ``--lookback`` days (catches gaps; already-recorded finals are skipped).
+       A results error is reported and the run continues: the daily pipeline itself refuses stale history
+       (and falls back to Basketball-Reference for NBA).
+    2. ``fetch --sports <sport>``. If the capture fails the routine stops: no sheet from an old board.
+    3. ``daily <sport> --date <today>`` on that capture.
+    """
+    from datetime import date, datetime, timedelta
+    from zoneinfo import ZoneInfo
+
+    today = date.fromisoformat(args.date) if args.date else datetime.now(ZoneInfo("America/Chicago")).date()
+    first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
+    worst = EXIT_OK
+    for sport in args.sport:
+        steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
+                              "--through", last.isoformat()]),
+                 ("capture", ["fetch", "--sports", sport]),
+                 ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
+        for name, argv in steps:
+            print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
+            rc = main(argv, paths)
+            if rc != EXIT_OK:
+                print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
+                worst = rc
+                if name != "results":
+                    break
+    return worst
+
+
 def cmd_daily_record(args, paths: Paths) -> int:
     return _record_run(paths, Path(args.run_dir))
 
@@ -458,6 +489,12 @@ def build_parser() -> argparse.ArgumentParser:
                        help="NBA: skip the V3 full-market layer (original R4-only probability basis)")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
+    mo = commands.add_parser("morning", help="Record recent finals, capture Bovada and score today's slate (NBA, NHL)")
+    mo.add_argument("sport", nargs="+", choices=["NBA", "NHL"])
+    mo.add_argument("--date", help="slate date (Central), YYYY-MM-DD (default: today in Central time)")
+    mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
+    mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    mo.set_defaults(handler=cmd_morning)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
     ns.set_defaults(handler=cmd_nfl_schedule)
     dr = commands.add_parser("daily-record", help="Record an existing daily run folder in gambling.sqlite")
