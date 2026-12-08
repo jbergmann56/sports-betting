@@ -4,6 +4,61 @@ The starting draft PR head was a86fb01bb05512026fa80b545122ee810626d16e. This ch
 
 - The discovery patterns in the NCAAFB operational workflow ran locally with 47 tests passed, zero skips. The daily integration test round-tripped the Excel workbook and compared the HTML model data to the JSON projection using a synthetic ledger. A Node control check exercised EV and kickoff sorting, combined filters, and reset.
 - Run `python -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution`. The first local invocation reported missing SciPy and exited 1. The workflow runs this command under its pinned environment.
-- The local workspace, referenced chat attachments, and exact-name Drive searches did not yield the December 1 board or pinned R13 ZIP. The 51 frozen runtime tests and exact R13 daily replay require that ZIP. The November 2 golden fixture uses the earlier Week 8+ frozen adapter and cannot certify the R13 daily pipeline.
+- The exact pinned R13 ZIP has since been recovered from the project Library and verified locally at SHA256 `01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247`. Its untouched Week 11 replay passes with 67 games / 201 market records and sub-1e-16 numeric drift. The import is sanitized research-only evidence, not a postseason authority package.
 - A 10-game Week 90 SP+ source capture is now committed under `data/benchmarks/ncaafb/`. It records provider week 14, model week 90, retrieval time and both source URLs. Its probabilities are rounded secondary-publication values, so it remains a benchmark input and is not converted into model EV without the missing board and quote crosswalk.
 - Week 90, 91 and 92 routing to the original postseason Champion remains blocked on the recovered executable, calibration and tier authority. December 1 export reconciliation also requires the original Bovada board and corresponding point-in-time inputs. SP+ and historical cash fields require their own verified sources.
+
+## Consolidated completion execution — 2026-12-03
+
+- The existing Plan A work and the approved operational completion request were
+  consolidated without reopening frozen work or adding Plan B scope.
+- The surviving user-supplied Week 90 workbook was projected into complete
+  research-only HTML, CSV, JSON, and Excel outputs. The projection contains 10
+  board games and 100 all-record rows and preserves every unavailable value and
+  reason. Source workbook SHA256:
+  `74c35c8c3ea21920285d2c34df6acda2131cb9b0741eff4dede43a32b1153aa1`.
+- The output is explicitly `COMPLETE_RESEARCH_ONLY` / production `NO`; the
+  quote timestamp is unverified, and no standalone Dec. 1 schedule/board
+  capture, postseason authority package, or reconciled NCAAFB account cohort
+  was available to promote the projection to an authenticated daily run.
+- Fresh targeted verification under the pinned local environment ran 31 tests
+  with 31 passed. A full discovery run recorded 145 passed, two unrelated
+  environment errors (temporary SQLite history and NHL registry), and one
+  external-input skip.
+
+## Reconciled historical cash cohort — 2026-12-03
+
+- The Gambling P&L chat contains the authoritative Nov. 24–Dec. 1 transaction
+  export, SHA256
+  `F77DAE0D962630AD4E35AEE9EF87D86D6193A47C2AFD57C5C8ADD767DE9460AB`.
+- It contains two uniquely settled NCAAFB singles: Arkansas +14.5 for $38.00
+  risk and Tulsa −1.0 for $1.00 risk. Both settled as losses.
+- Reconciled actual cash result: 2 bets, 0–2, $39.00 risk, −$39.00 P&L,
+  −$19.50 per bet, −100.0% ROI.
+- This cohort is now included as historical cash evidence in the integrated
+  output receipt and companion cash report. It is not assigned to any Dec. 1
+  Week 90 board row or model tier because the pre-bet forecast join is not
+  verified.
+
+## Late-season scoring scope — 2026-12-03
+
+- The unavailable postseason Champion is excluded from the current run by
+  explicit user direction; it remains deferred, not deleted or promoted.
+- The projection uses the available late-season regular-season model rows as
+  research challengers: the frozen continuous spread model, the Shadow V3
+  late-season research model, and the approved Week 8+ partial-pooling spread
+  release where its existing eligibility rules apply.
+- No late-season model is promoted to production, and no missing probability,
+  EV, SP+ value, or Adjusted Kelly is fabricated for rows that do not meet its
+  evidence and eligibility gates.
+
+## Complete interactive ledger — 2026-12-05
+
+- The committed daily renderer now emits `all_records_display.json` and
+  `all_records_display.html` from the same `all.csv` scored ledger. The page
+  opens on all rows and has an All records / Positive EV control. The existing
+  `chat_display` remains the concise positive-EV view.
+- Verification: `python -m unittest tests.test_ncaafb_daily tests.test_chat_display
+  tests.test_ncaafb_workbook -v` in the local pinned environment ran 27 tests,
+  all passed, with zero skips. The test checks all three EV states and embedded
+  HTML/JSON parity. No historical score, model tier, EV, or real P&L changed.

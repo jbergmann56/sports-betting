@@ -143,5 +143,51 @@ No model was refit, re-tiered or promoted; no wager authorization changed.
 - [x] Connect configured EV-first sorting and same-quote negative and conditional EV comparisons to the daily interactive HTML and JSON projections.
 - [x] Round-trip the standardized Excel export in the daily integration test. Require the NCAAFB golden replay to execute in CI.
 - [x] Preserve a provenance-only Week 90 SP+ source capture with provider/model week separation and source timestamps.
-- [ ] Recover the pinned R13 archive, December 1 board and schedule evidence, and original postseason executable/certification. Run exact committed end-to-end scoring and reconcile the interactive view and workbook against the original inputs.
+- [x] Recover and SHA-verify the pinned R13 model-only archive; its untouched Week 11 replay reproduces 67 games / 201 market records and remains offline research-only.
+- [ ] Recover standalone December 1 board and schedule evidence plus the original postseason executable/certification. Run exact committed Week 90 end-to-end scoring and reconcile the interactive view and workbook against those original inputs.
 - [ ] Verify any applicable SP+ forecast and actual-cash cohort evidence before showing sourced benchmark EV or settled cash performance.
+
+## NCAAFB Plan A operational completion — consolidated 2026-12-03
+
+This section consolidates the existing NCAAFB Plan A continuation with the
+approved operational completion request. It does not reopen completed work or
+expand model research. Plan B statistical research remains separate.
+
+- [x] Preserve frozen R13 authority, regular-season Champion, and approved
+      postseason Challenger boundary.
+- [x] Recover and SHA-verify the R13 model-only archive; keep it
+      `OFFLINE_RESEARCH_ONLY` and never promote it automatically.
+- [x] Verify the existing daily presentation, all-row ledger, negative and
+      conditional EV comparisons, Excel/CSV/JSON export contracts, and fail-closed
+      missing-data behavior.
+- [x] Re-run the NCAAFB adapter, bridge, workbook, and daily integration tests.
+- [x] Recover the surviving Dec. 1 Week 90 workbook and preserve its source,
+      quote-timing, and research-only limitations.
+- [x] Execute the evidence-preserving integrated projection against the latest
+      supplied board, producing dynamic HTML plus complete Excel, CSV, and JSON
+      outputs. The output is explicitly research-only because the standalone
+      schedule and quote timestamp are not verified.
+- [x] Add the complete scored ledger to the committed daily interactive output,
+      with a positive-EV view control; retain the chat summary as a separate view.
+- [x] Exclude the unavailable postseason Champion from the current run at the
+      user's direction. Use the available late-season regular-season models as
+      research challengers only; keep production authorization `NO`.
+- [ ] Populate only independently computable model EV, SP+ EV, and Adjusted
+      Kelly; retain explicit missing reasons.
+- [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
+      2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
+      separate from the Dec. 1 Week 90 board because no verified pre-bet join
+      exists.
+- [ ] Reconcile the integrated outputs against standalone board/schedule and
+      postseason authority; do not assign the historical cash cohort to current
+      board rows without a verified join.
+- [ ] Synchronize the completed implementation and verification record to the
+      NCAAFB draft PR without merging or promoting models.
+
+Current blockers for the late-season run are limited to missing standalone
+Dec. 1 board/schedule provenance, a verified join between the historical cash
+cohort and current board rows, matched SP+ inputs, and approved Adjusted Kelly
+calibration. Postseason Champion recovery is deferred rather than blocking this
+run. The reconciled NCAAFB account cohort is present but must not be mistaken
+for Dec. 1 board settlement evidence. These blockers must not suppress
+independently scorable rows or be replaced with invented values.

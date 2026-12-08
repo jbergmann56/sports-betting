@@ -86,16 +86,23 @@ class DailyTests(unittest.TestCase):
         with patch.object(daily, "run", side_effect=fake_run):
             result = daily.build_daily("pinned.zip", output=out, standardized_xlsx=True)
         self.assertEqual(result["scoring"]["production"], "NO")
-        for name in ("chat_display.json", "complete_export.json", "presentation_receipt.json"):
+        for name in ("chat_display.json", "all_records_display.json", "complete_export.json", "presentation_receipt.json"):
             self.assertTrue((out / name).is_file())
         self.assertEqual(json.loads((out / "presentation_receipt.json").read_text()),
                          result["presentation"])
         self.assertEqual(len(json.loads((out / "complete_export.json").read_text())["rows"]), 3)
         self.assertEqual(len(json.loads((out / "chat_display.json").read_text())["rows"]), 1)
+        all_display = json.loads((out / "all_records_display.json").read_text())
+        self.assertEqual(len(all_display["rows"]), 3)
+        self.assertEqual([r["EV"] for r in all_display["rows"]], [.0175, -.01, None])
 
         html = (out / "chat_display.html").read_text(encoding="utf-8")
         embedded = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
         self.assertEqual(json.loads(embedded), json.loads((out / "chat_display.json").read_text()))
+        all_html = (out / "all_records_display.html").read_text(encoding="utf-8")
+        all_embedded = all_html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
+        self.assertEqual(json.loads(all_embedded), all_display)
+        self.assertIn("All records", all_html)
 
         from openpyxl import load_workbook
 

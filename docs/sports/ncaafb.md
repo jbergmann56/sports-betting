@@ -45,6 +45,8 @@ Preserve market-specific champion/challenger/research distinctions, immutable re
 
 Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positive/zero/negative, Pass, Lean, blocked/unscorable), chronological order, original tier, model release, actual quoted price, EV, Kelly variants and reason when a figure is unavailable. Where an outside baseline or sport-specific diagnostic is used, document the real source, refresh time, and comparison calculation.
 
+The daily output provides `all_records_display.html` for the complete interactive ledger, with an All records / Positive EV control. `chat_display.html` continues to present the positive-EV summary. Both are derived from `all.csv`; the view does not change scoring authority.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.

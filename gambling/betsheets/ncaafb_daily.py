@@ -59,7 +59,9 @@ def build_daily(archive, *, standardized_xlsx=False, **options):
     output = Path(options["output"]).resolve()
     receipt = run(archive, **options)
     chat, export, presentation = render_ledger(output / "all.csv")
+    interactive = project(export["rows"], "NCAAFB", positive_only=False)
     for name, data in (("chat_display.json", chat), ("complete_export.json", export),
+                       ("all_records_display.json", interactive),
                        ("presentation_receipt.json", presentation)):
         with (output / name).open("x", encoding="utf-8") as f:
             json.dump(data, f, indent=2, allow_nan=False)
@@ -67,6 +69,9 @@ def build_daily(archive, *, standardized_xlsx=False, **options):
     payload = json.dumps(chat, allow_nan=False).replace("<", "\\u003c")
     with (output / "chat_display.html").open("x", encoding="utf-8") as f:
         f.write(template.replace("__BETSHEET__", payload))
+    all_payload = json.dumps(interactive, allow_nan=False).replace("<", "\\u003c")
+    with (output / "all_records_display.html").open("x", encoding="utf-8") as f:
+        f.write(template.replace("__BETSHEET__", all_payload))
     if standardized_xlsx:
         from .ncaafb_workbook import write_workbook
         write_workbook(chat, export, presentation, output / "standardized_betsheet.xlsx")
