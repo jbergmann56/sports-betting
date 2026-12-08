@@ -36,6 +36,7 @@ def summarize(rows, receipt, history=None):
                      else "LAST_SETTLEMENT_PRIOR_DAY")
     gs = [r for r in rows if r["market"].startswith("GS ")]
     scored = [r for r in rows if r["internal_ev"] != ""]
+    gs_scored = sum(r["internal_ev"] != "" for r in gs)
     return {
         "format": "nhl-data-readiness/1", "date": day.isoformat(),
         "scoring_status": receipt["status"],
@@ -50,8 +51,9 @@ def summarize(rows, receipt, history=None):
                      "publication_freshness_certified":False},
         "actual_cash_pnl": {"last_settlement_dates":cutoffs, "status":actual_status,
                             "ledger_freshness_certified":False},
-        "grand_salami": {"rows":len(gs),"scored_rows":sum(r["internal_ev"] != "" for r in gs),
-                         "status":"NOT_SUPPLIED" if not gs else "RESEARCH_ONLY"},
+        "grand_salami": {"rows":len(gs),"scored_rows":gs_scored,
+                         "status":("NOT_SUPPLIED" if not gs else "UNSCORED" if not gs_scored
+                                   else "PARTIAL_RESEARCH" if gs_scored < len(gs) else "RESEARCH_ONLY")},
         "coverage": {"rows":len(rows),"scored":len(scored),
                      "positive":sum(float(r["internal_ev"]) > 0 for r in scored),
                      "blocked":sum(r["scoring_status"].startswith("BLOCKED_") for r in rows),
@@ -85,10 +87,10 @@ def history_snapshot(root, daily):
 
 def inspect(root):
     root = Path(root).resolve()
-    manifest_hash = delivery.digest(delivery.safe(root, delivery.PLAN))
     plan, receipt, daily = delivery.load_verified(root)
     if receipt["date"] != daily["date"]:
         raise ValueError("scoring date mismatch")
+    manifest_hash = delivery.digest(delivery.safe(root, delivery.PLAN))
     _, rows = ie.read(delivery.safe(root,plan["all_rows_path"]))
     report = summarize(rows,receipt,history_snapshot(root,daily))
     # Recheck accepted source before returning the read-only report.
