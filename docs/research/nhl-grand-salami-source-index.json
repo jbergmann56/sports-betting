@@ -1,0 +1,363 @@
+{
+  "schema": "nhl-grand-salami-research-source-index/1",
+  "reviewed_on": "2026-12-04",
+  "repository": "jbergmann56/sports-betting",
+  "main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
+  "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
+  "authority": {
+    "code_and_specifications": "GitHub commit-pinned sources below; main remains validated integration branch",
+    "historical_predictions": "Immutable frozen release and score records",
+    "research_data": "Existing private shared gambling/modeldata SQLite; registration/import readback in the actual operational store remains unverified",
+    "actual_cash_pnl": "Separate reconciled sportsbook account wager, settlement and transaction records",
+    "automatic_model_promotion": false
+  },
+  "github_sources": [
+    {
+      "name": "Grand Salami research and NHL operation",
+      "branch": "sport/nhl",
+      "commit": "9816cdf27a35eca1cf698670b591b5062580d738",
+      "pull_request": 23,
+      "merged_into_branch": true,
+      "merged_to_main": false,
+      "files": [
+        {
+          "path": "docs/sports/nhl-grand-salami-recovery.md",
+          "git_blob_sha": "3a0a36b637d1e4742f51928b2491ccb778b667f9",
+          "bytes": 13376,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/docs/sports/nhl-grand-salami-recovery.md"
+        },
+        {
+          "path": "docs/sports/nhl.md",
+          "git_blob_sha": "7c99b4ddea06002acce6d623a27f4fe45eb367cf",
+          "bytes": 45988,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/docs/sports/nhl.md"
+        },
+        {
+          "path": "gambling/models/nhl/gs_v14_replay.py",
+          "git_blob_sha": "694087e0605de2930f074758ccdf2b89bfd76645",
+          "bytes": 6102,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/gambling/models/nhl/gs_v14_replay.py"
+        },
+        {
+          "path": "gambling/models/nhl/gs_lattice.py",
+          "git_blob_sha": "4e150c3c4a80a4f406d85d36570a3e4af647898d",
+          "bytes": 1961,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/gambling/models/nhl/gs_lattice.py"
+        },
+        {
+          "path": "gambling/models/nhl/gs_lattice_walkforward.py",
+          "git_blob_sha": "344208ce138604d85783134c8b5222876c4e393d",
+          "bytes": 2944,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/gambling/models/nhl/gs_lattice_walkforward.py"
+        },
+        {
+          "path": "gambling/models/nhl/gs_v15_matched.py",
+          "git_blob_sha": "873910d0add2ac06029c128f1c020b679e4db4a4",
+          "bytes": 4675,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/gambling/models/nhl/gs_v15_matched.py"
+        },
+        {
+          "path": "gambling/betsheets/nhl/capture_grand_salami.py",
+          "git_blob_sha": "ad707e156bc43aa0f91c9d68419603e4d22a0f69",
+          "bytes": 7301,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/gambling/betsheets/nhl/capture_grand_salami.py"
+        },
+        {
+          "path": "tests/test_nhl_gs_v14_replay.py",
+          "git_blob_sha": "4b8ca98044dd3bc64d8a74900388668d157c03d2",
+          "bytes": 2213,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/tests/test_nhl_gs_v14_replay.py"
+        },
+        {
+          "path": "tests/test_nhl_gs_lattice.py",
+          "git_blob_sha": "57a5d2fd3a6789e737de218a8f3e50845ea3823a",
+          "bytes": 1271,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/tests/test_nhl_gs_lattice.py"
+        },
+        {
+          "path": "tests/test_nhl_grand_salami_capture.py",
+          "git_blob_sha": "42c57e36fc18aa6d0c7f92b49119fa2cc10464ac",
+          "bytes": 6217,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/tests/test_nhl_grand_salami_capture.py"
+        }
+      ]
+    },
+    {
+      "name": "Shared V11 runtime and private research state",
+      "branch": "feature/nhl-v11-authority",
+      "commit": "67494c30af71afbd6ee1fd57bec6eb091f44d8f4",
+      "pull_request": 21,
+      "merged_into_branch": false,
+      "merged_to_main": false,
+      "files": [
+        {
+          "path": "docs/model-data/nhl-v11-authority.md",
+          "git_blob_sha": "45d430da57891042f9edc493efec2e9984843c98",
+          "bytes": 12974,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/67494c30af71afbd6ee1fd57bec6eb091f44d8f4/docs/model-data/nhl-v11-authority.md"
+        },
+        {
+          "path": "gambling/betsheets/nhl/v11_bridge.py",
+          "git_blob_sha": "3907f02b236d839e8a828e9c8417aea5bf905b07",
+          "bytes": 9182,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/67494c30af71afbd6ee1fd57bec6eb091f44d8f4/gambling/betsheets/nhl/v11_bridge.py"
+        },
+        {
+          "path": "gambling/betsheets/nhl/v11_runtime.py",
+          "git_blob_sha": "76125febe6be0a6da0f0badbc3ee4b24f0e9ee88",
+          "bytes": 7500,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/67494c30af71afbd6ee1fd57bec6eb091f44d8f4/gambling/betsheets/nhl/v11_runtime.py"
+        },
+        {
+          "path": "gambling/betsheets/nhl/v11_runtime_pins.json",
+          "git_blob_sha": "915291328b54429a2fb3c9a1706c54632e055097",
+          "bytes": 3664,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/67494c30af71afbd6ee1fd57bec6eb091f44d8f4/gambling/betsheets/nhl/v11_runtime_pins.json"
+        },
+        {
+          "path": "gambling/betsheets/nhl/v11_state.py",
+          "git_blob_sha": "773162cdc0dc12857810e9591f0d8d540a4492e2",
+          "bytes": 10010,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/67494c30af71afbd6ee1fd57bec6eb091f44d8f4/gambling/betsheets/nhl/v11_state.py"
+        },
+        {
+          "path": "gambling/modeldata/store.py",
+          "git_blob_sha": "9ce62758a44ad9fa73769baca464e3b2a4fc5bd1",
+          "bytes": 30668,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/67494c30af71afbd6ee1fd57bec6eb091f44d8f4/gambling/modeldata/store.py"
+        }
+      ]
+    },
+    {
+      "name": "Reviewed source synchronization",
+      "branch": "feature/core-authoritative-dataset-sync",
+      "commit": "0a8809199fb5ae359ffdc7c60ea1844411191e9c",
+      "pull_request": 22,
+      "merged_into_branch": false,
+      "merged_to_main": false,
+      "files": [
+        {
+          "path": "gambling/modeldata/sync_sources.py",
+          "git_blob_sha": "a933fbd701d09092d0d7cbd1b9275e050e20e2ab",
+          "bytes": 9228,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/0a8809199fb5ae359ffdc7c60ea1844411191e9c/gambling/modeldata/sync_sources.py"
+        },
+        {
+          "path": "tests/test_modeldata_sync_sources.py",
+          "git_blob_sha": "25ab39041410038e3f68c116ecf0ae5acff9453e",
+          "bytes": 3071,
+          "url": "https://github.com/jbergmann56/sports-betting/blob/0a8809199fb5ae359ffdc7c60ea1844411191e9c/tests/test_modeldata_sync_sources.py"
+        }
+      ]
+    }
+  ],
+  "private_source_digests": {
+    "v14_original_package_sha256": "535487cda369273e0367500c50be8434372782e62b3c01318009b1e2a7d85147",
+    "v13_rollout_archive_sha256": "c6fadc43611f616b348b8e03983606901cca043d66277f045c00da50ba978e91",
+    "v13_nested_package_sha256": "956ba6277040d78b9b88247c41db17dc80fed8cd80ce852efb7698c90d521f91",
+    "v13_original_csv_sha256": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+    "v15_prior_season_clone_archive_sha256": "744d8c91593d95b0f15c5fcbed5a01dd5b4544f09aa9661da2d5be1c10fe4f99",
+    "v15_clone_csv_sha256": "c7cf89895ad3dc02d7a3f3734833ef5b6b3d98b944413b53e8d61b60b32f4b43",
+    "standalone_repro_archive_sha256": "6ac56b573380a0d6cf89c52f93be69e82ef6e283fa6f2650fa1647a4eb074aa0",
+    "standalone_repro_report_sha256": "0fa766d9dc2e6ca6f32154da737b087001c5917d4c2d6f6484098e5812f258e2"
+  },
+  "sync_status": {
+    "github_source_refs_verified": true,
+    "operational_shared_modeldata_import_readback_verified": false,
+    "private_current_research_checkpoint_import_verified": false,
+    "exact_frozen_historical_v15_forecast_ledger_available": false,
+    "independent_original_gs_spread_checkpoint_available": true,
+    "prospective_timestamped_paired_gs_quotes_collected": false,
+    "historical_v15_artifact_search_completed": true,
+    "prospective_paired_cohort_protocol_registered": true,
+    "prospective_paired_cohort_protocol_path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+    "prospective_paired_cohort_qualifying_slates_at_registration": 0,
+    "independent_original_gs_spread_checkpoint_scope": "October 25 Day-0 spread package and archived outputs byte-identically replayed from original V13 input; quote timestamp/IDs and price validation absent",
+    "recency_sensitivity_protocol_registered": true,
+    "recency_sensitivity_implementation_verified": true,
+    "recency_sensitivity_prospective_scored_slates": 0,
+    "recency_sensitivity_protocol_path": "docs/research/plans/2026-12-05-nhl-grand-salami-recency-sensitivity.md"
+  },
+  "guardrails": [
+    "Original V14 totals is an audit replay only: positive half-line push probability is not a legal settlement distribution",
+    "Use a three-outcome over/under/push comparison with ties refunded when the quote permits push",
+    "All quote-side, pass, negative EV, blocked and missing-input rows remain visible",
+    "No P&L or ROI claim from proxy quotes or model-only outcomes",
+    "Adjusted Kelly is unavailable until the original joint posterior-aware contract is recovered and validated",
+    "Importing STAGED research data never authorizes a model or a wager",
+    "Do not commit private archives, account exports, runtime SQLite or unreconciled results"
+  ],
+  "research_artifact_review": {
+    "reviewed_on": "2026-12-04",
+    "objective": "Determine whether persistent research artifacts satisfy the exact frozen V15 ledger or independent original Grand Salami spread checkpoint gate.",
+    "result": "Related artifacts located; both comparison gates remain blocked.",
+    "artifacts": [
+      {
+        "name": "NHL_V15_PROSPECTIVE_CONTROL_2026_10_24.xlsx",
+        "size_bytes": 22253,
+        "coverage": "12 games; 24 totals rows; 24 ML/PL rows",
+        "release": "V15 Conditional Count V6; NHL-MODEL-AUTHORITY-V15-2026-10-22",
+        "frozen_at_utc": "2026-10-24T13:53:48Z",
+        "limitation": "Single frozen slate; Grand Salami quote missing; not the exact historical V15 ledger required for broad comparison",
+        "embedded_provenance_digests": {
+          "original_quotes_sha256": "0dad9a780213cd9baced28ec68ad9c09c4dfd0f3f423681d8edffbaca59b3513",
+          "v15_artifact_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+          "v15_predictions_sha256": "65d567512ce43b800bc6767c24cffa05a615f7e3df8a09208fc6990a4d363a9c"
+        }
+      },
+      {
+        "name": "NHL_NOV2026_RECOVERY_REPORT.md",
+        "size_bytes": 7799,
+        "coverage": "37 physical matchups; 558 model-side records; 360 quote-side records; 60 event-capture records; 3 frozen V15 totals rows; 92 V15 totals rows unscored",
+        "limitation": "No continuous exact V15 ledger; quote timestamps/features not fully certified"
+      },
+      {
+        "name": "NHL_GRAND_SALAMI_DIRECT_LINE_AUDIT_V1.csv",
+        "size_bytes": 1213,
+        "coverage": "10 direct-line rows from 2022-02-16 through 2026-10-10",
+        "limitation": "No model forecast, spread score, quote timestamp or independent original release identifier; descriptive only"
+      },
+      {
+        "name": "NHL_OCT27_REVISED_11_GAME_PREGAME_SCORE_REPORT.md",
+        "size_bytes": 6452,
+        "coverage": "11-game research-only diagnostic; GS 69.5 at -103/-117; nominal Under probability 56.5%",
+        "limitation": "Report states title/date mismatch and no historically verified same-slate GS residual calibration; not an independent original spread checkpoint"
+      }
+    ],
+    "decision": "Do not change the two blocked availability flags, do not claim operational synchronization, and do not promote or authorize any model or wager.",
+    "next_action": "Obtain approved access to the actual shared gambling/modeldata SQLite and private archive; then run staged sync/readback and exact-artifact parity checks."
+  },
+  "capture_readiness_audit": {
+    "reviewed_on": "2026-12-04",
+    "pinned_commit": "9816cdf27a35eca1cf698670b591b5062580d738",
+    "direct_capture_has_raw_provenance_fields": true,
+    "independent_full_slate_and_same_book_time_window_check_completed": false,
+    "prospective_capture_rows_reviewed": 0,
+    "prospective_paired_cohort_eligible_slates": 0,
+    "decision": "Adapter receipt alone is insufficient for paired-cohort eligibility; retain blocked status until independent per-slate verification and pre-outcome manifest."
+  },
+  "original_spread_checkpoint_recovery": {
+    "reviewed_on": "2026-12-04",
+    "archive_sha256": "7aa985c4b3fdf9387978665529b6cc46469ac0452ad15c22e3aa680768898541",
+    "source_run_sha256": "e11b8a1e686f2e319197048cf2c587e491c4dbfbde9e03c1825bdff9401fd9ab",
+    "v13_input_package_sha256": "956ba6277040d78b9b88247c41db17dc80fed8cd80ce852efb7698c90d521f91",
+    "v13_csv_sha256": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+    "archived_result_sha256": "608972dfc29b41611038dc070d116d0b6bb236b2fe9b4e4a338e6570314344b8",
+    "replay_result_byte_identical": true,
+    "replay_inputs_byte_identical": true,
+    "replay_validation_rows_byte_identical": true,
+    "training_games": 2621,
+    "training_dates": 360,
+    "outcome_only_validation_games": 1312,
+    "outcome_only_validation_dates": 178,
+    "quote_verified": false,
+    "production_or_wager_authorization_changed": false
+  },
+  "v15_ledger_candidate_audit": {
+    "reviewed_on": "2026-12-04",
+    "result": "RETROSPECTIVE_REPLAY_NOT_EXACT_HISTORICAL_ASOF_LEDGER",
+    "under65_csv_sha256": "6e3542e28b2e576520816a6c6a28c84a69109541e12e29d40fe6025cb5ef08dd",
+    "c5_c6_csv_sha256": "3557da3a10136cbe8e55b49eb7b38a620b5ead28326b93be89042de8a1df0bab",
+    "c5_c6_package_sha256": "e08cc5b1a17090a91dfd255f88d0eda6e56e2a7bba64527e629f136655a54e87",
+    "executed_upgrade_package_sha256": "8329a9efeb0eb5eeb705e416f3e688a56d9ac6236d01b877c48b355acede1fb2",
+    "unique_joined_games": 6551,
+    "matching_retro_means": 6551,
+    "matching_retro_under65_probabilities": 6551,
+    "verified_original_per_game_issue_times": 0,
+    "qualified_exact_historical_gs_comparison_slates": 0
+  },
+  "v15_upgrade_member_audit": {
+    "reviewed_on": "2026-12-04",
+    "archive_sha256": "8329a9efeb0eb5eeb705e416f3e688a56d9ac6236d01b877c48b355acede1fb2",
+    "reconstructed_2025_games": 1398,
+    "reconstructed_2025_member_sha256": "33600abf5ee1ad387eb34e5d2fdb766f2057491c38eaf78d833fd822cfc12181",
+    "oct24_v15_games": 12,
+    "oct24_v15_side_rows": 24,
+    "oct13_23_retrospective_games": 58,
+    "oct13_23_retrospective_side_rows": 116,
+    "exact_historical_v15_issued_ledger_recovered": false,
+    "decision": "Members are reconstructed holdout, one current slate, or retrospective replay; no original historical issued V15 ledger."
+  },
+  "recency_sensitivity_implementation": {
+    "reviewed_on": "2026-12-05",
+    "research_id": "GS_INTEGER_SPLIT_RECENCY_730D_R1",
+    "code_path": "docs/research/reproduction/nhl_gs_recency_r1.py",
+    "code_git_blob_sha": "fafd0343d918b0baf9477d28abc94e18a5f42a2b",
+    "test_path": "tests/test_nhl_gs_recency_r1.py",
+    "test_git_blob_sha": "b8b3d15e9c754936c3f30b1957602743e090ed55",
+    "private_source_sha256": "bbb0a6944bae7c4993079d842c3d28732ff9e9e5ccec6ccfc68c1d67f99eae4e",
+    "eligible_regular_slates": 850,
+    "excluded_postseason_dates": 227,
+    "synthetic_tests_passed": 4,
+    "synthetic_target_sizes_checked": [
+      1,
+      7,
+      14
+    ],
+    "prospective_scored_slates": 0,
+    "performance_validated": false,
+    "operational_scoring_changed": false
+  },
+  "v15_oct27_frozen_snapshot_audit": {
+    "reviewed_on": "2026-12-05",
+    "archive_sha256": "1556d79fe14d9b2ab685f20d7265c3cd1ddddea736baaac35dafdc6939b8acda",
+    "frozen_manifest_sha256": "d73129a56ba6670dd0437c9e171482b9cf6046bccc8957a8f92b6012b1f99805",
+    "frozen_contracts_sha256": "21a5f6e2b8068d6efbb7d845a3ac509ab3a45d7bd7ed532c6152c8f74b20be64",
+    "freeze_utc": "2026-10-27T16:18:20.989034+00:00",
+    "earliest_start_utc": "2026-10-27T23:00:00+00:00",
+    "quoted_games": 10,
+    "official_slate_games": 11,
+    "frozen_v15_ou_sides": 20,
+    "total_model_only_contracts": 140,
+    "authorized_stakes_usd": 0,
+    "original_book_and_quote_time_verified": false,
+    "complete_gs_slate": false,
+    "continuous_exact_historical_v15_ledger_recovered": false
+  },
+  "v15_oct25_export_audit": {
+    "reviewed_on": "2026-12-05",
+    "csv_sha256": "a073657de7633f750a621d4cc6fc3fe19f7b914ce903f071f9686a8dc369750a",
+    "market_side_rows": 30,
+    "v15_labeled_total_sides": 10,
+    "populated_v15_model_probability_rows": 0,
+    "quote_time_verified": false,
+    "grand_salami_direct_quote_present": false,
+    "operational_nhl_modeldata_sqlite_title_hits": 0,
+    "exact_historical_v15_issued_ledger_recovered": false
+  },
+  "v15_under65_package_audit": {
+    "reviewed_on": "2026-12-05",
+    "archive_sha256": "bc4babb246a29715424307e430f56b2d672748582cd507aa289e8b667b013f08",
+    "historical_score_rows": 6551,
+    "historical_tier_replay_rows": 1981,
+    "chronological_challenger_summary_rows": 28,
+    "actual_wager_rows_inventoried_not_imported": 45,
+    "original_issued_v15_prediction_rows_verified": 0,
+    "exact_historical_v15_issued_ledger_recovered": false,
+    "reason": "Manifest explicitly classifies frozen historical V15 as retrospective; package has no per-game original issuance and cutoff record."
+  },
+  "rolling_v15_issuance_audit": {
+    "reviewed_on": "2026-12-05",
+    "archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf",
+    "nov19_replay_archive_sha256": "2ef0676a730092d2841752040a63581fce8cab1f49139b6b54b8ec5cc7f85e2b",
+    "nhl_model_score_rows": 558,
+    "frozen_morning_nonblank_rows": 3,
+    "other_v15_labeled_blank_probability_rows": 92,
+    "original_source_csv_byte_verified": false,
+    "original_scored_at_recorded": false,
+    "nov6_replay_parity_verified": false,
+    "exact_historical_v15_issued_ledger_recovered": false
+  },
+  "rolling_v15_source_followup": {
+    "reviewed_on": "2026-12-05",
+    "rolling_archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf",
+    "nhl_market_quote_rows": 360,
+    "nhl_moneyline_rows": 120,
+    "nhl_spread_rows": 120,
+    "nhl_game_total_rows": 120,
+    "direct_grand_salami_quote_rows": 0,
+    "declared_nov6_v15_source_csv_archive_members": 0,
+    "exact_historical_v15_issued_ledger_recovered": false,
+    "prospective_paired_gs_cohort_recovered_from_export": false
+  }
+}
