@@ -2,6 +2,13 @@
 
 Each sport owns its implementation under `gambling/betsheets/<sport>/` and its spec under `docs/sports/<sport>.md`. The consolidated display uses the same fixed row schema across sports but may add genuinely sport-specific diagnostic fields.
 
+For NCAAFB, the interactive all-record view shows side-by-side Champion,
+Challenger, Shadow V3, Shared ML, and Shared PFPA EV comparisons, with separate
+explicitly labeled conditional EV columns. Certified SP+ EV and retrospective
+SP+ ML EV remain separate fields. Missing comparison values stay blank and
+carry their existing eligibility/status reason; negative and zero values remain
+visible.
+
 ## Required record-level fields
 
 - `event_id`, `sport`, `start_time_utc`, `start_time_ct`, home/away, `market`, `selection`, `line`, book price (American and implied break-even)
@@ -24,6 +31,14 @@ Default chronological order is scheduled start (Central Time) then sport/event/m
 For the NFL manual workflow, the interactive positive-EV view also carries the board status and numerical EV coverage by model role. An empty positive view can represent a blocked or partly scored board.
 
 For manually pasted NFL odds, a matchup/date/time that does not resolve to exactly one scheduled event remains in the all-contract audit with blank official event identity and kickoff, plus `BLOCKED` status and a reason. It must not be dropped or attached to a nearby/different scheduled event. A schedule match without independent kickoff verification is also blocked from scoring.
+
+The NCAAFB daily renderer also emits an interactive all-record view. It opens on every row and offers a positive-EV filter; the separate chat summary remains positive-EV only. Both views use the same scored ledger and retain missing-value reasons.
+
+The NCAAFB interactive views use a compact, horizontally scrollable table with one row per model record, Model/Market/Tier filters, EV-first sorting, and a reset control. The table displays Model, Segment, Tier, and Status. An absent structural segment remains unavailable and its model status/reason appears on hover; no tier is substituted for a segment. Both HTML views embed the complete ledger so the view switch is truthful; the chat view opens on positive EV and the complete view opens on all records. The separate `chat_display.json` remains a positive-only summary. Null fields display as a dash with available reasons in cell tooltips.
+
+Where an exact SP+ published probability, matchup, kickoff, and quote price are available but their point-in-time relationship is unverified, the UI may show separately named `published_spplus_ml_ev_research` with status `RETROSPECTIVE_UNVERIFIED`. It never fills certified `Baseline EV`; internal EV is kept distinct.
+
+For R13 integer-line rows with conditional EV and unknown push probability, Full Kelly is a conditional single-bet diagnostic when supplied by the frozen scorer. The operational display and complete export label its basis explicitly; it is not a portfolio allocation. Adjusted Kelly remains exactly as supplied or withheld by the frozen release.
 
 ## Golden fixture requirements
 
@@ -133,3 +148,12 @@ Open exposure is displayed only when a complete separate-account export window c
 
 The provisional exporter stages all model-contract records plus a positive research-proxy view. Proxy values must not be relabeled as release-authorized EV. Missing nfelo, Adjusted Kelly and account attribution remain null; a signal row identifies the model used for Kelly. See `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`. The production contract above is unchanged.
 
+The daily run writes a standalone interactive HTML view alongside the JSON and optional Excel. It provides Model, Market and Tier filters, a sort selector and a reset. The interactive positive-EV view defaults to descending EV with missing values last for numeric sorts. The NCAAFB daily projection can display other models' EV for the same priced contract, including negative EV and separately labelled conditional EV (given a decisive result). The complete Excel export retains the original ledger fields, the numeric comparison columns, and any source-provided missing reasons.
+
+
+
+Complete NCAAFB exports use case-insensitively unique headers so common
+CSV readers can import them without rejecting the file. Compact display fields
+remain Tier, EV, Segment, and Market; parallel source fields use model_tier,
+model_ev, model_segment, and model_market. Values are preserved separately
+even when they happen to match.

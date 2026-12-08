@@ -631,3 +631,151 @@ No promotion or cash-account data publication.
 - [ ] Implement and test a separate effective display-eligibility gate without rewriting archived `source_action`; preserve the full board and keep research proxy EV separate from exact model EV.
 - [ ] Verify the saved research inputs, exact quote receipts, frozen release parity and runtime before any production scoring or wagering-authority claim. Default `python.exe` could not start in this session; this review made no code change or model promotion.
 
+## NCAAFB Plan A operational continuation (2026-12-01)
+
+- [x] Connect configured EV-first sorting and same-quote negative and conditional EV comparisons to the daily interactive HTML and JSON projections.
+- [x] Round-trip the standardized Excel export in the daily integration test. Require the NCAAFB golden replay to execute in CI.
+- [x] Preserve a provenance-only Week 90 SP+ source capture with provider/model week separation and source timestamps.
+- [x] Recover and SHA-verify the pinned R13 model-only archive; its untouched Week 11 replay reproduces 67 games / 201 market records and remains offline research-only.
+- [ ] Recover standalone December 1 board and schedule evidence plus the original postseason executable/certification. Run exact committed Week 90 end-to-end scoring and reconcile the interactive view and workbook against those original inputs.
+- [ ] Verify any applicable SP+ forecast and actual-cash cohort evidence before showing sourced benchmark EV or settled cash performance.
+
+## NCAAFB Plan A operational completion — consolidated 2026-12-03
+
+This section consolidates the existing NCAAFB Plan A continuation with the
+approved operational completion request. It does not reopen completed work or
+expand model research. Plan B statistical research remains separate.
+
+- [x] Preserve frozen R13 authority, regular-season Champion, and approved
+      postseason Challenger boundary.
+- [x] Recover and SHA-verify the R13 model-only archive; keep it
+      `OFFLINE_RESEARCH_ONLY` and never promote it automatically.
+- [x] Verify the existing daily presentation, all-row ledger, negative and
+      conditional EV comparisons, Excel/CSV/JSON export contracts, and fail-closed
+      missing-data behavior.
+- [x] Re-run the NCAAFB adapter, bridge, workbook, and daily integration tests.
+- [x] Recover the surviving Dec. 1 Week 90 workbook and preserve its source,
+      quote-timing, and research-only limitations.
+- [x] Execute the integrated R13 research scorer against the latest supplied
+      Dec. 5 board and project the 50-row ledger into dynamic HTML plus complete
+      Excel, CSV, and JSON outputs. It is explicitly retrospective/research-only
+      because the standalone schedule, results chronology, and quote timing are
+      not verified; keep every missing field and reason intact.
+- [x] Add the complete scored ledger to the committed daily interactive output,
+      with a positive-EV view control; retain the chat summary as a separate view.
+      Display Segment beside Model/Tier/Status; missing structural segments
+      remain blank with their row reason available.
+- [x] Label integer-line conditional Full Kelly as a single-bet diagnostic while
+      preserving the frozen ledger and distinct adjusted-sizing authority.
+- [x] Render the NCAAFB daily interactive chat and complete ledger as compact
+      sortable tables with separate default views and mobile horizontal scrolling.
+- [x] Carry a separately labeled retrospective SP+ moneyline EV estimate through
+      the full export, interactive ledger, and numerical coverage receipt.
+- [x] Surface all available model-specific EV comparisons side by side in the
+      NCAAFB interactive all-record view, including negative/zero values and
+      separately labeled conditional EV; keep unavailable comparisons blank
+      with the source row status reason.
+- [x] Exclude the unavailable postseason Champion from the current run at the
+      user's direction. Use the available late-season regular-season models as
+      research challengers only; keep production authorization `NO`.
+- [ ] Finish numerical coverage where authenticated sources and quotes support it.
+      Latest Dec. 5 research run: internal EV and Full Kelly 10/50; SP+ forecasts
+      50/50 and retrospective SP+ ML EV 10/50; certified baseline EV and
+      Adjusted Kelly 0/50. Keep every timing/release gap explicit.
+- [x] Capture the exact published SP+ Week 14 forecasts for all five games on
+      the Dec. 5 manual board from the identified `FBS Week 14` source sheet;
+      retain the source URL, row identity, kickoff, source modification time,
+      retrieval time, and unverified observation status. The existing 50-row
+      ledger was then projected through the presentation renderer, populating
+      separate retrospective SP+ ML EV for 10/50 records in the complete
+      exports. This did not rerun R13 scoring; certified baseline EV remains
+      empty and quote-timing reconciliation remains open.
+- [x] Preserve record-level EV, Full Kelly, and Adjusted Kelly missing reasons
+      in the complete NCAAFB export and interactive metadata. Existing reasons
+      pass through; missing EV/Full Kelly reasons use the row's existing status
+      reason; absent Adjusted Kelly defaults to `NOT_SUPPLIED_BY_RELEASE`. No
+      missing value is converted to zero.
+- [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
+      2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
+      separate from the Dec. 1 Week 90 board because no verified pre-bet join
+      exists.
+- [ ] Reconcile the integrated outputs against a standalone, timestamped
+      board/schedule; do not assign the historical cash cohort to current-board
+      rows without a verified join. Postseason Champion scoring is deferred at
+      the user's direction; late-season regular-season models remain research-only.
+- [x] Synchronize the implementation and public-safe verification record to
+      NCAAFB draft PR #29 without merging or promoting models.
+
+Current blockers for an authenticated Dec. 5 run are the missing raw
+Bovada response, quote IDs and capture timestamp; retrospective Week 13 results
+retrieved after the board cutoff; unverified SP+ observation/quote chronology
+(so certified baseline EV stays empty); no verified current-board wager join;
+and no release-supported Adjusted Kelly for the current slate. The local shared
+historical score store ends on Nov. 22 and does not fill these gaps. Postseason
+Champion scoring is deferred at the user's direction. These limits do not block
+the research-only late-season scorer or justify invented values.
+
+
+
+
+## NCAAFB Scorecard Population Remediation — S20 verification (2026-12-05)
+
+- [x] Re-run the targeted NCAAFB renderer, display, workbook, and SP+ tests: 42 passed, zero skipped.
+- [x] Execute the archived `NCAAFB_20261102` golden replay with `--require-execution`: all eight output artifacts matched; no differing columns; maximum absolute numeric difference 2.08e-14.
+- [x] Run full test discovery: 215 passed, zero failures, zero errors; one unrelated NCAABB golden fixture skipped because its external historical inputs are unavailable. Strict zero-skip validation remains red for that skip.
+- [ ] Re-run the latest Dec. 5 manual board through the exact integrated scorer. It remains blocked by the missing authoritative Week 14 schedule.
+- [ ] Populate certified SP+ EV only after quote/forecast timing is verified; current 10/50 retrospective SP+ ML values remain explicitly unverified.
+- [ ] Recover Adjusted Kelly from an approved model-specific calibration; no calibration was inferred.
+- [ ] Populate cash performance by score row only after verified pre-bet wager attribution; keep the reconciled historical cash cohort separate meanwhile.
+
+Formal scorecard plan count is now 22/52 (42.3%) after reconciliation to the original task list: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 6/9. Newly counted complete: C6 supported retrospective SP+ ML EV comparisons; D9 reconciliation of the current NCAAFB cash cohort to the authoritative accounts export; F5 NHL-style interactive table; F7 cross-format export parity. The complete coverage boundaries and exact commands are in `docs/research/ncaafb-scoring-completeness-s20.md`. Frozen R13 and Plan B separation are unchanged; PR #29 remains draft and unmerged.
+
+
+Latest Dec. 5 board scoring, exact R13 archive rehash, and historical-source
+coverage audit are recorded in `docs/operational/ncaafb-plan-a-20261201.md`.
+The formal 52-task count remains 22/52 until evidence is mapped to its task
+ledger. The Dec. 5 R13 run remains retrospective and research-only.
+
+
+## NCAAFB export compatibility — 2026-12-06
+
+- [x] Give complete-export source columns distinct names when they collide with display headers under case-insensitive CSV readers; preserve every value and validate the schema with regression tests.
+
+
+## NCAAFB scorecard delivery — S22 (2026-12-06)
+
+- [x] Regenerate and read back the complete Dec. 5 scorecard package with portable case-insensitive CSV headers and a separate reconciled historical cash cohort export. Preserve zero score-row cash joins and all missing-value reasons.
+- [x] Verify 50-row key and numeric parity against the latest integrated retrospective run, validate all export formats, and run the 46-test focused local suite with zero skips.
+- [x] Populate the available cross-model comparison columns in the regenerated all-record view and exports, preserving negative values and missing reasons (F6).
+- [x] Execute and reconcile the fully regenerated 50-row scorecard package across the integrated ledger, HTML, Excel, CSV and JSON (F8).
+- [ ] Certify repeatable daily scoring from authenticated point-in-time board, schedule, benchmark and model inputs (F9); no missing values are estimated or promoted.
+
+Formal 52-task progress is 24/52: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 8/9. See `docs/research/ncaafb-scoring-completeness-s22.md` for coverage, hashes, and remaining evidence limits.
+
+
+## NCAAFB scorecard delivery — S23 control wager separation (2026-12-06)
+
+- [x] Separate the reconciled $1 Tulsa control ticket from the $38 primary historical wager in append-only cash CSV/JSON outputs and the updated Dec. 5 Excel workbook. Keep both outside current score rows and original-model attribution.
+- [x] Read back the cash labels and amounts, confirm the 50 score rows are unchanged, and scan the workbook for formula errors (zero matched).
+- [x] Run full test discovery: 219 passed, 1 skipped, 0 failures, 0 errors. Strict zero-skip gate remains open for the unavailable external NCAABB historical input.
+- [ ] Certify repeatable daily scoring from authenticated point-in-time board, schedule, benchmark and model inputs (F9). Two repeated saved-bundle runs match, but their board and features are not authenticated point-in-time evidence.
+
+Formal progress is 25/52: A 3/11, B 3/7, C 6/10, D 4/9, E 1/6, F 8/9. Newly complete: D5, isolate the $1 control. See `docs/research/ncaafb-scoring-completeness-s23.md` for verification, hashes, and limits. The Dec. 5 run remains retrospective/research-only, production is NO, and PR #29 remains draft/open/unmerged.
+
+## NCAAFB Scorecard Population Remediation — S24 (2026-12-06)
+
+- [x] Reconstruct the missing pre-wager linkage for the primary historical ticket from the recovered workbook, its pre-placement NCAAFB Betsheet report, and the reconciled settlement source. The local audit records a shared match to two research-only signals; private ticket detail stays out of Git, both signals remain unauthorized, and their shared cash result is not added twice.
+- [x] Preserve the Dec. 5 score ledger unchanged while adding a local historical signal-match view; no current score row receives cash P&L.
+- [x] Verify the eight-output frozen NCAAFB golden replay; all outputs are IDENTICAL. Focused suite: 59 passed, zero skipped. Full suite: 219 passed, one unrelated NCAABB external-input skip.
+
+Formal NCAAFB scorecard progress: **26/52 (50.0%)** — A 3/11, B 3/7, C 6/10, D 5/9, E 1/6, F 8/9. Remaining: A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E2–E6; F9. F9 remains open pending authenticated point-in-time inputs. The Dec. 5 run is research-only; PR #29 remains draft/open/unmerged. No model promotion or merge.
+
+
+## NCAAFB Scorecard Population Remediation — S25 (2026-12-06)
+
+- Progress: **27/52 tasks complete (51.9%)**. See the [S25 checkpoint](docs/research/ncaafb-scoring-completeness-s25.md) for the full task status and evidence.
+- Newly completed: E2 (archive search for an NCAAFB Adjusted Kelly optimizer; no NCAAFB-specific executable optimizer or Champion posterior-node archive was found).
+- Cash timing correction: later v10/v14 account-time review supersedes the early v7 interpretation. Of 36 exact-contract archive matches, 34 are post-bet; the remaining two account rows are not independently verified. D6–D8 remain open. The reconciled two-ticket cash cohort stays separate from model attribution.
+- Remaining: A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E3–E6; F9.
+- Dec. 5 output remains research-only; zero current score rows receive historical cash. Adjusted Kelly, verified structural segments and certified SP+ spread/total EV remain unavailable.
+- PR #29 remains draft/open/unmerged. No model promotion or wager authorization changed.
