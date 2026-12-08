@@ -1,0 +1,40 @@
+{
+  "sha256": "55aacfcbc70fdbddb9a3652b720fed379acd9e18270876247c21721e9b76f422",
+  "contracts": 708,
+  "positive_snapshot": 44,
+  "ev_checks": 680,
+  "excel_errors": 0,
+  "production_authorized": 0,
+  "status": "PASS",
+  "outer_checksums": 24,
+  "inner_checksums": 82,
+  "byte_parity": [
+    "inputs.csv",
+    "research_v4.csv",
+    "trank_baseline.csv",
+    "all_contracts.csv",
+    "positive_snapshot.csv"
+  ],
+  "v5_predictions": {
+    "rows": 174,
+    "compared_fields": 39,
+    "excluded": [
+      "scored_timestamp_utc"
+    ]
+  },
+  "v5_opportunities": {
+    "rows": 340,
+    "compared_fields": 35,
+    "excluded": []
+  },
+  "coverage": {
+    "All contracts": 514,
+    "Positive snapshot": 44
+  },
+  "workbook_cells_matched": {
+    "All contracts": 22688,
+    "Positive snapshot": 1440,
+    "Attribution limitations": 27
+  },
+  "database": "OUT_OF_SCOPE"
+}

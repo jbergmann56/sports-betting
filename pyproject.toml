@@ -8,8 +8,19 @@ version = "0.2.0"
 description = "Frozen Gambling evidence, reliable Bovada odds capture, rolling SQLite history"
 requires-python = ">=3.11"
 
+[project.optional-dependencies]
+# Legacy scorer / golden replay environment; exact lock in requirements-models.txt.
+models = ["scikit-learn==1.8.0", "numpy==2.5.5", "pandas==3.1.1", "scipy==1.18.1", "joblib==1.6.0", "openpyxl>=3.1"]
+parquet = ["pyarrow>=15"]
+
 [project.scripts]
 gambling-research = "gambling.cli:main"
+
+[tool.uv]
+# The core package remains usable on Python 3.11, while the pinned model extra
+# requires NumPy 2.5.5 (Python >=3.12). Lock the research environment for the
+# local 3.12 interpreter and the 3.13 golden-replay CI environment.
+environments = ["python_version >= '3.12' and python_version < '3.14'"]
 
 [tool.setuptools.packages.find]
 include = ["gambling*"]

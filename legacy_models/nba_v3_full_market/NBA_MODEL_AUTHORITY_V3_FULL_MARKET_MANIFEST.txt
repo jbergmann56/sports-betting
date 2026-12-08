@@ -1,0 +1,68 @@
+NBA MODEL AUTHORITY V3 — FULL MARKET
+====================================
+Effective: 2026-11-22
+
+AUTHORITATIVE SCORING FILE
+NBA_MODEL_AUTHORITY_V3_FULL_MARKET.xlsx
+
+MACHINE CONFIG
+NBA_MODEL_AUTHORITY_V3_FULL_MARKET_CONFIG.json
+
+SCORING ENGINE
+nba_v3_full_market_scoring.py
+
+HISTORICAL CALIBRATION LEDGER
+NBA_V3_FULL_MARKET_CALIBRATION_LEDGER.csv
+
+INHERITED STRUCTURAL AUTHORITY
+NBA_MODEL_AUTHORITY_V2_V27
+Data: NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv
+SHA256: f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485
+
+AUTHORITY BOUNDARY
+V3 supersedes V2 for COMPLETE CONTRACT SCORING OUTPUTS.
+V3 inherits V2 structural forecasts and V2 production tier/wager-authorization rules.
+The new broad spread/total calibrations are authoritative for filling P/EV/Kelly on otherwise unscored contracts, but are SHADOW/WATCH for wager authorization.
+A positive Broad EV alone never promotes a Pass/Lean row or authorizes a wager.
+
+BROAD MONEYLINE
+Broad P = current two-sided no-vig market probability.
+The structural-vs-market continuous blend remains a challenger and is NOT promoted.
+Existing ML B+ conditional correction remains the production tier rule.
+
+BROAD SPREAD
+P(Home cover | non-push) = logistic(beta * edge/10)
+edge = Pred_Home_Margin - Market_Home_Margin
+beta = 0.153733729037656
+Integer spread push probabilities use historical line-specific smoothed rates.
+Half-point spread push probability = 0.
+Health: WATCH / full-market scoring only.
+
+BROAD TOTAL
+P(Under | non-push) = logistic(beta1*z + beta3*z^3)
+z = (Market_Total - Pred_Total)/10
+beta1 = 0.017405806427907
+beta3 = 0.099964116935859
+Integer-total push probabilities use smoothed total-regime rates.
+Half-point total push probability = 0.
+Health: WATCH / full-market scoring only.
+
+PUSH-AWARE EV / KELLY
+EV = P_win * net_payout - P_loss
+Full Kelly = max(0,(b*P_win-P_loss)/(b*(P_win+P_loss)))
+Pushes return stake.
+
+PRODUCTION TIERS — UNCHANGED
+ML B+: no-vig selected-side P <30% and structural residual 3%-<6%.
+Spread B: selected side is underdog and absolute structural margin edge >=5.
+Total B: UNDER only and market total - predicted total >=10.
+Tier A: NONE.
+
+VALIDATION
+Spread broad holdout non-push Brier: 0.248904
+Spread 50/50 holdout Brier: 0.250000
+Total broad holdout non-push Brier: 0.249964
+Total 50/50 holdout Brier: 0.250000
+
+CAUTION
+The broad spread effect was not consistently superior to 50/50 in nested development folds, and the total improvement is small. Therefore neither broad calibration is promoted into a new wagering tier. Their purpose is complete, auditable scoring and EV inference for every valid quote.

@@ -1,0 +1,35 @@
+{
+  "base_sha": "fcc015fd443b99e1c35de3276170ea1cc46099c0",
+  "blockers": [
+    "Golden replay needs the external reproducibility package (exact locally 2026-11-24, skipped in CI)",
+    "Champion evidence INFERRED (Q6)",
+    "Three intake paths (gambling/models/ncaabb, ncaabb_operational, Dec 1 package)",
+    "C5 dual-run on verified boards and C6 user cutover not done"
+  ],
+  "decision_ref": "docs/research/implementations/2026-11-24-model-transfer-readiness.md ; docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md",
+  "implementation_sha": "5d528150856aedffed5ffc65b8e02fe256bd7d6e",
+  "inputs": [
+    {
+      "name": "tests/golden/fixtures/NCAABB_V4_20261101/MANIFEST.json",
+      "sha256": "665adf51e0d92bad648fa5cd9525e54ea6a2a07c4db6eecfcb7ca52ade187642"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "Initial receipt from existing golden-parity evidence on the C1 integration tree; no role change.",
+  "parity": {
+    "fixture": "tests/golden/fixtures/NCAABB_V4_20261101/MANIFEST.json",
+    "status": "SKIPPED_EXTERNAL_INPUT"
+  },
+  "receipt_id": "2026-12-07-NCAABB-NCAABB_V4_PROD_THROUGH2025-f1872f9e",
+  "recorded_utc": "2026-12-07T15:00:00+00:00",
+  "registry_at_receipt": {
+    "role": "CHAMPION",
+    "scoring_authority": 1,
+    "sport": "NCAABB",
+    "wagering_authorized": 1
+  },
+  "release_id": "NCAABB_V4_PROD_THROUGH2025",
+  "role": "CHAMPION",
+  "sport": "NCAABB",
+  "workflow_state": "IMPLEMENTED"
+}

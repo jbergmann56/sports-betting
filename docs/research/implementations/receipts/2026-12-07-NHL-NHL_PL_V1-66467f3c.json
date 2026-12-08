@@ -1,0 +1,32 @@
+{
+  "base_sha": "fcc015fd443b99e1c35de3276170ea1cc46099c0",
+  "blockers": [
+    "Registry artifact_status ARTIFACTS_MISSING; packages recovered in sports-analytics-platform v0.8.10 (asset map 2026-11-28) but not registered or adapted"
+  ],
+  "decision_ref": "docs/research/implementations/2026-11-24-model-transfer-readiness.md ; docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md",
+  "implementation_sha": "5d528150856aedffed5ffc65b8e02fe256bd7d6e",
+  "inputs": [
+    {
+      "name": "tests/golden/fixtures/NHL_DAY0_20261112/MANIFEST.json",
+      "sha256": "fae1287d10ec38cf8f2ca4d7cdde4667995c2050ae4dcfc627d95b241b55856a"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "Initial receipt from existing golden-parity evidence on the C1 integration tree; no role change.",
+  "parity": {
+    "fixture": "tests/golden/fixtures/NHL_DAY0_20261112/MANIFEST.json",
+    "status": "NOT_RUN"
+  },
+  "receipt_id": "2026-12-07-NHL-NHL_PL_V1-66467f3c",
+  "recorded_utc": "2026-12-07T15:00:00+00:00",
+  "registry_at_receipt": {
+    "role": "CHALLENGER",
+    "scoring_authority": 0,
+    "sport": "NHL",
+    "wagering_authorized": 0
+  },
+  "release_id": "NHL_PL_V1",
+  "role": "CHALLENGER",
+  "sport": "NHL",
+  "workflow_state": "BLOCKED"
+}
