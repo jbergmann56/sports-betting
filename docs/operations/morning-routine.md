@@ -2,7 +2,7 @@
 
 `python -m gambling morning NBA` does the three daily steps in order:
 
-1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline refuses stale history itself and falls back to Basketball-Reference.
+1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline itself refuses history more than 7 days before the slate.
 2. `fetch --sports NBA` (Bovada capture). If it fails, the run stops, so no sheet is ever built from an old board.
 3. `daily NBA --date <today, Central>`.
 
@@ -12,7 +12,9 @@ Options:
 - `NBA NHL` runs both sports.
 - `--no-record` writes the run folder only, not `gambling.sqlite`.
 
-The sheet is in `data\daily\NBA\<date>\<run time>\betsheet_v1.xlsx`.
+The sheet is in `data\daily\NBA\<date>\<run time>\betsheet.xlsx` (with `betsheet.csv`, `fullmarket.csv` and `manifest.json`).
+
+`scripts\morning_nba.bat` uses the repo's `.venv`. Create or repair it with `uv sync --frozen --extra models` (exact versions from `uv.lock`, including `tzdata`, which Windows needs for Central time). Without it the routine fails at import.
 
 ## Daily at 7:00 AM (Windows Task Scheduler)
 
