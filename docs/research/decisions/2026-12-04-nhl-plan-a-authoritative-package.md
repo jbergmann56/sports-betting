@@ -522,3 +522,86 @@ Four synthetic offline tests cover source-manifest mismatch, the separation
 between file integrity and quote eligibility, and the distinction between a
 pooled model manifest and a historical segment registry. No odds were
 ingested, no model was rescored, and no production authority changed.
+
+### Pre-2023 result coverage cross-check
+
+The recovered `NHL_PRE2023_MARKET_GAP_AUDIT.csv` is a **market-field gap**
+export, not a list of missing final scores. Its 1,009 rows (952 season-end
+2021; 57 season-end 2022) have no score columns. A new read-only audit joins
+these rows to `data/raw/modern_nhl_schedule.json` in the preserved
+`NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip` by exact NHL game ID, then requires exact
+away/home abbreviations, final `OFF` state, and nonnegative integer scores.
+All 1,009 rows pass; 961 schedule dates match the gap-export date and 48 are
+one day later. Date is diagnostic only; it is not used as a join key. The
+per-game source URL field is retained in the schedule archive.
+
+The archive contains 952 records for season-start 2020 and 1,400 for
+season-start 2021, with final scores present in every row. These cover the
+2020-21 and 2021-22 seasons. Their odds fields remain ineligible for a
+verified historical quote cohort: the SBR-named JSON has no bookmaker,
+retrieval timestamp, source URL, event/market/side quote IDs, or raw
+bookmaker response, and its totals data contains only one generic price field.
+The pre-2023 gap CSV also labels its SBR attribution as book-unspecified. No
+market price was filled or ingested. This result audit verifies outcome
+coverage only and does not change quote eligibility, model evaluation, or
+production authority.
+
+Reproduce the cross-check by passing the preserved Gambling-folder gap CSV
+and archive to
+`docs/research/reproduction/nhl-2026-12-04/pre2023_result_coverage_audit.py`.
+The audited inputs were gap CSV SHA-256
+`e6599ac39b42d1ee48f526929fcc63e9f25acbb34a5dd97fc227feed4a40cb03`, archive
+SHA-256 `dfb94dd852ab411f81c2bc52288a0dff1205e51d4a2e9d112f8533a6cc6c0d04`,
+and schedule member SHA-256
+`79ddbe13affd746bb33044494258bcd51a80018c38f933072cca6338daa260e8`. The
+four regression tests cover exact-ID matching, team mismatches, unfinished or
+missing scores, and missing IDs. The source archive and derived 1,009-row
+result set remain outside Git.
+
+### Repository and Gambling archive/workbook recovery pass (December 5)
+
+To address the possibility that the frozen registry or historical odds were
+stored under another filename or inside an NHL package, the reproducible
+`registry_recovery_audit.py` was extended to inspect exact-name payloads,
+text references, and workbook sheet names both directly and in supported
+archive members. The bounded scan covered the repository and Gambling roots:
+143 archive containers scanned (139 readable), 4,456 archive members, nine workbooks with
+registry/router-like sheet names (seven NHL-related; two unrelated NFL
+workbooks), and one oversized archive member skipped by the 25 MiB member
+limit. It recovered zero exact historical v0.1 registry payloads and zero
+unverified filename matches. Four archive files were unreadable: three
+malformed temporary test fixtures under `nhl-plan-b-local/.test-tmp` and one
+malformed duplicate `NHL_ML_MODEL_CURRENT_AUTHORITATIVE_V3.zip` under the
+Gambling V9 package. These are explicit scan limits; the latter is a later
+V3 package copy, not a known historical registry source.
+
+The NHL workbook leads resolve to the later ML V3 `Registry`, the 2025
+`Champion_Registry`, and the post-2025 prospective `Registry`. The prospective
+CSV/XLSX direct and packaged copies hash to the already identified
+`NHL-FROZEN-POST-2025-20261006` release; no workbook sheet-name lead qualifies
+as the missing frozen v0.1 payload. Archive member names and text references
+are discovery leads only and do not authenticate release identity.
+
+This search expands the earlier filename-only recovery audit. It does not
+recursively unpack a malformed nested ZIP, process members larger than the
+configured limit, or create market quotes from rendered historical pages.
+The quote-cohort gate remains zero eligible rows: the older SBR history has
+no contemporaneous book/source/quote identifiers; the saved 2022–23 Bovada
+HTML pages omit a verified retrieval time and market-side quote IDs; ML V3
+has package-level provenance but lacks raw source snapshots and complete
+quote fields; PL has no prices; and all 59 OU prices are timing-unverified.
+The pre-2023 market-gap outcomes are complete (1,009/1,009) but do not supply
+prices. Exact v0.1 replay and historical segment discovery therefore remain
+blocked. No odds, model probabilities, tiers, EV, Kelly, authorization, P&L,
+or daily betsheet output were created or changed.
+
+Reproduce the bounded search with:
+
+```powershell
+python docs/research/reproduction/nhl-2026-12-04/registry_recovery_audit.py C:\Github\Sports-Betting C:\Users\jberg\Documents\ChatGPT\Gambling
+```
+
+Three new offline tests verify nested filename discovery, registry-like
+workbook sheet leads, and the rule that nested text mentions are not
+payloads. The focused audit suite passed 7/7 tests. This is a recovery audit
+only; no model or application behavior changed.
