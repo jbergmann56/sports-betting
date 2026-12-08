@@ -1,10 +1,11 @@
 # Morning routine
 
-`python -m gambling morning NBA` does the three daily steps in order:
+`python -m gambling morning NBA` does the daily steps in order:
 
 1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline refuses stale history itself and falls back to Basketball-Reference.
-2. `fetch --sports NBA` (Bovada capture). If it fails, the run stops, so no sheet is ever built from an old board.
-3. `daily NBA --date <today, Central>`.
+2. NBA only: rebuild the look-back cash report (`data\accounts\reports\retro-nba-<UTC time>`) from `data\accounts\accounts.sqlite`. It takes a few minutes, so it runs before the capture. If it fails the run continues on the previous report. New wagers appear only after a new Bovada export is imported into the accounts database.
+3. `fetch --sports NBA` (Bovada capture). If it fails, the run stops, so no sheet is ever built from an old board.
+4. `daily NBA --date <today, Central>`.
 
 Options:
 - `--date YYYY-MM-DD` scores another slate.

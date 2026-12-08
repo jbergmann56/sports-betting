@@ -363,14 +363,37 @@ def cmd_nfl_schedule(args, paths: Paths) -> int:
     return 0
 
 
+def _refresh_lookback(paths: Paths) -> int:
+    """Write a new NBA look-back report (``gambling.performance.retro_nba``) from the accounts database.
+
+    Without an accounts or scoring database there is nothing to refresh. Reports are append-only: each run gets
+    its own ``accounts/reports/retro-nba-<UTC time>`` folder and the sheet reads the newest one.
+    """
+    from datetime import datetime, timezone
+
+    accounts = paths.data_dir / "accounts" / "accounts.sqlite"
+    if not accounts.exists() or not paths.database.exists():
+        print("[morning] NBA lookback skipped: no accounts or scoring database", file=sys.stderr, flush=True)
+        return EXIT_OK
+    out = accounts.parent / "reports" / f"retro-nba-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+    try:
+        from .performance import retro_nba
+        return retro_nba.main(["--accounts-db", str(accounts), "--scoring-db", str(paths.database), "--out", str(out)])
+    except Exception as exc:  # the sheet still runs, on the previous report; the failure is visible
+        print(f"[morning] NBA lookback failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        return EXIT_CHECK_FAILED
+
+
 def cmd_morning(args, paths: Paths) -> int:
     """Morning routine in one command: record recent finals -> capture Bovada -> score the slate.
 
     1. ``results fetch`` for the last ``--lookback`` days (catches gaps; already-recorded finals are skipped).
        A results error is reported and the run continues: the daily pipeline itself refuses stale history
        (and falls back to Basketball-Reference for NBA).
-    2. ``fetch --sports <sport>``. If the capture fails the routine stops: no sheet from an old board.
-    3. ``daily <sport> --date <today>`` on that capture.
+    2. NBA only: rebuild the look-back cash report from the accounts database (a failure is reported and the
+       run continues on the previous report). It takes minutes, so it runs before the quotes are captured.
+    3. ``fetch --sports <sport>``. If the capture fails the routine stops: no sheet from an old board.
+    4. ``daily <sport> --date <today>`` on that capture.
     """
     from datetime import date, datetime, timedelta
     from zoneinfo import ZoneInfo
@@ -383,13 +406,19 @@ def cmd_morning(args, paths: Paths) -> int:
                               "--through", last.isoformat()]),
                  ("capture", ["fetch", "--sports", sport]),
                  ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
+        if sport == "NBA":
+            steps.insert(1, ("lookback", None))   # before the capture: quotes stay fresh
         for name, argv in steps:
-            print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
-            rc = main(argv, paths)
+            if argv is None:
+                print(f"[morning] {sport} {name}: refresh the look-back cash report", file=sys.stderr, flush=True)
+                rc = _refresh_lookback(paths)
+            else:
+                print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
+                rc = main(argv, paths)
             if rc != EXIT_OK:
                 print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
                 worst = rc
-                if name != "results":
+                if name not in ("results", "lookback"):
                     break
     return worst
 
