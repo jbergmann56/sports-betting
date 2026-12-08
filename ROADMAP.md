@@ -499,3 +499,19 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
+
+## Repository consolidation — 2026-12-07
+
+Plan: research jobs produce research only; one local checkout, one `main` line, one runtime per sport. ChatGPT is not developed further as a platform.
+
+- [x] Owner pasted the job scope rules into every scheduled ChatGPT job; Odds API key rotated; branch protection on `main` (PR + `contracts-and-offline-tests` required, admins included, no force pushes) verified via the GitHub API.
+- [x] Research path guard: `scripts/check_research_paths.py`, workflow `research-path-guard`, tests `tests/test_research_path_guard.py`, rules `docs/research/JOB_SCOPE_RULES.md`. Replaces the proposed CODEOWNERS file, which cannot separate research-job commits made under the owner's account.
+- [x] Consistent backups of all five databases with integrity checks and manifest: `data/backups/20261207T174056Z` (gambling `ccf8948a…`, accounts `254d2c66…`, pnl baseline `98ddc573…`, bovada_lines legacy `ef84f3a0…`, history legacy `8f0a498f…`). Legacy reconciliation: 28 tables, 0 rows only in legacy, 0 conflicts.
+- [ ] Copy the backup set to `C:\Backups\sports-betting` (outside the repo and outside Drive sync).
+- [x] Checked and emptied the six local worktrees (`sb-accounts`, `sb-wt-chatgpt`, `sb-wt-claude`, `sb-wt-consolidated`, `sb-wt-ncaabb`, `sb-wt-verify-597bce6`): 0 unpushed commits; changes were CRLF-only except `sb-wt-ncaabb` (V5 `v5_shadow.py` +27/-5, new `v5_frozen.py`), preserved on `archive/sb-wt-ncaabb-20261207`; every `data/history.sqlite` copy identical to the main checkout (`55e8774b…`).
+- [ ] Owner: remove the empty folders and run `git worktree prune` on Windows.
+- [ ] Decide the three `.local_archive` NCAAFB Plan A worktrees (two hold uncommitted research changes).
+- [x] C1 (#46) merged to `main` as `f7292ea` with owner approval; the 14 included PRs (#5–#16, #18, #24) closed after verifying each head is contained in `main`.
+- [ ] Merge C2 (#21, #22, #20, #19, #29); fold duplicate runtimes per sport; retire merged branches.
+
+No model, score, tier, Kelly method, authorization or account record changed.
