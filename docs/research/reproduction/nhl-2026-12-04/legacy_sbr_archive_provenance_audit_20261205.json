@@ -1,0 +1,130 @@
+{
+  "archive_hash_matches_recovered_copy": true,
+  "archive_integrity_pass": true,
+  "archive_member_count": 36,
+  "audit": "NHL-LEGACY-SBR-ARCHIVE-PROVENANCE-2026-12-05",
+  "companion_model_package": {
+    "archive_hash_matches_recovered_copy": true,
+    "archive_integrity_pass": true,
+    "archive_member_count": 36,
+    "calibration_season": 2024,
+    "declared_manifest_member_count": 35,
+    "expected_archive_sha256": "d826c86bbf0bff66a0d89c03f13a6686c7c2b56d30ce73b3c1b3e02ba51d67e8",
+    "final_parameter_fit_seasons": [
+      2021,
+      2022,
+      2023
+    ],
+    "fit_seasons": [
+      2021,
+      2022
+    ],
+    "historical_v0_1_registry_recovered": false,
+    "holdout_season": 2025,
+    "manifest_member_match_count": 35,
+    "manifest_member_mismatches": [],
+    "model_code_executed": false,
+    "model_manifest_script_hash_matches_embedded_script": true,
+    "model_manifest_sha256": "abcae9b275c76feb36beed78fd4b7058169541be2b1e1a127e64c00ba1cf529e",
+    "model_script_sha256": "e051d1665616c51e038a73cdc8a38f7c37c976bb4b73f3c8ab5d5aea71f90bfa",
+    "production_authority_changed": false,
+    "registry_or_segment_member_paths": [],
+    "selection_season": 2023,
+    "source_archive_basename": "NHL_MODEL_VALIDATION_AND_REPRODUCTION.zip",
+    "source_archive_sha256": "d826c86bbf0bff66a0d89c03f13a6686c7c2b56d30ce73b3c1b3e02ba51d67e8",
+    "status": "HASH_VERIFIED_POOLED_2025_MODEL; NOT_HISTORICAL_SEGMENT_REGISTRY",
+    "zip_crc_error": null
+  },
+  "declared_manifest_member_count": 35,
+  "expected_archive_sha256": "dfb94dd852ab411f81c2bc52288a0dff1205e51d4a2e9d112f8533a6cc6c0d04",
+  "historical_quote_cohort_eligible": false,
+  "historical_v0_1_registry_recovered": false,
+  "manifest_member_match_count": 35,
+  "manifest_member_mismatches": [],
+  "manifest_updated": "2026-10-06",
+  "market_side_quote_record_rows": 0,
+  "missing_data_policy": "BLOCKED; DO_NOT_TREAT_UNDATED_UNIDENTIFIED_FIELDS_AS_VERIFIED_QUOTES",
+  "odds_fields": [
+    "away_1stPeriod",
+    "away_2ndPeriod",
+    "away_3rdPeriod",
+    "away_close_ml",
+    "away_close_spread",
+    "away_close_spread_odds",
+    "away_final",
+    "away_open_ml",
+    "away_team",
+    "close_over_under",
+    "close_over_under_odds",
+    "date",
+    "home_1stPeriod",
+    "home_2ndPeriod",
+    "home_3rdPeriod",
+    "home_close_ml",
+    "home_close_spread",
+    "home_close_spread_odds",
+    "home_final",
+    "home_open_ml",
+    "home_team",
+    "open_over_under",
+    "open_over_under_odds",
+    "season"
+  ],
+  "odds_member": "data/raw/sbr_historical_odds.json",
+  "odds_member_sha256": "878c961c544c1b291c1f0dae1649e876b42452a4bacfc6ed1d16f40d6edb8a1d",
+  "odds_record_count": 2809,
+  "odds_rows_with_all_required_source_metadata": 0,
+  "production_authority_changed": false,
+  "provenance_complete_market_side_quote_rows": 0,
+  "provenance_field_presence": {
+    "bookmaker": {
+      "matching_keys": [],
+      "rows_with_value": 0
+    },
+    "event_id": {
+      "matching_keys": [],
+      "rows_with_value": 0
+    },
+    "quote_id": {
+      "matching_keys": [],
+      "rows_with_value": 0
+    },
+    "raw_source_response": {
+      "matching_keys": [],
+      "rows_with_value": 0
+    },
+    "retrieval_timestamp": {
+      "matching_keys": [],
+      "rows_with_value": 0
+    },
+    "source_url": {
+      "matching_keys": [],
+      "rows_with_value": 0
+    }
+  },
+  "registry_or_segment_member_paths": [],
+  "season_rows": {
+    "2019": {
+      "moneyline_close_pair": 457,
+      "puck_line_close_pair": 457,
+      "rows": 457,
+      "total_close_line_and_single_price": 457
+    },
+    "2020": {
+      "moneyline_close_pair": 952,
+      "puck_line_close_pair": 952,
+      "rows": 952,
+      "total_close_line_and_single_price": 952
+    },
+    "2021": {
+      "moneyline_close_pair": 1400,
+      "puck_line_close_pair": 1400,
+      "rows": 1400,
+      "total_close_line_and_single_price": 1400
+    }
+  },
+  "source_archive_basename": "NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip",
+  "source_archive_sha256": "dfb94dd852ab411f81c2bc52288a0dff1205e51d4a2e9d112f8533a6cc6c0d04",
+  "status": "HASH_VERIFIED_ARCHIVE; LEGACY_ODDS_PROVENANCE_INCOMPLETE",
+  "zip_crc_error": null
+}

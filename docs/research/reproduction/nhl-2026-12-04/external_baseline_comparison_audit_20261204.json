@@ -1,0 +1,31 @@
+{
+  "audit": "NHL-EXTERNAL-BASELINE-COMPARISON-AUDIT-2026-12-04",
+  "provider": "PuckCast",
+  "puckcast_source_url": "https://puckcast.ai/predictions",
+  "puckcast_source_kind": "RENDERED_TEXT_UNAUTHENTICATED",
+  "puckcast_published_utc": "2026-12-03T19:17:00Z",
+  "frozen_model": "NHL-ML-DAY0-V1-2026-10-25",
+  "frozen_model_source_sha256": "f3c21afb64ad5cc8a2713e339a3dfac6a5a6d353272144fbf3d750ed91e24cda",
+  "official_games": 12,
+  "final_games": 12,
+  "matched_rows": 6,
+  "missing_matches": [],
+  "metrics": {
+    "puckcast": {"accuracy_at_0_5": 0.6666666666666666, "brier": 0.23656016666666665, "log_loss": 0.6665920177075518},
+    "frozen_day0": {"accuracy_at_0_5": 0.8333333333333334, "brier": 0.20670134352715708, "log_loss": 0.6065839071438186},
+    "brier_puckcast_minus_frozen": 0.029858823139509577,
+    "log_loss_puckcast_minus_frozen": 0.06000811056373323
+  },
+  "rows": [
+    {"away": "CHI", "home": "NSH", "actual_home_win": 1, "puckcast_home_p": 0.632, "frozen_day0_home_p": 0.6445730717267094},
+    {"away": "DAL", "home": "SEA", "actual_home_win": 1, "puckcast_home_p": 0.368, "frozen_day0_home_p": 0.33418496360877925},
+    {"away": "BUF", "home": "CGY", "actual_home_win": 0, "puckcast_home_p": 0.45, "frozen_day0_home_p": 0.4049831282752272},
+    {"away": "MIN", "home": "LAK", "actual_home_win": 0, "puckcast_home_p": 0.459, "frozen_day0_home_p": 0.4049831282752272},
+    {"away": "WSH", "home": "EDM", "actual_home_win": 1, "puckcast_home_p": 0.536, "frozen_day0_home_p": 0.5441664965625019},
+    {"away": "UTA", "home": "VGK", "actual_home_win": 1, "puckcast_home_p": 0.494, "frozen_day0_home_p": 0.6328988614765254}
+  ],
+  "eligible_for_probability_comparison": true,
+  "disposition": "RESEARCH_ONLY_EXTERNAL_COMPARISON; NO_PROMOTION",
+  "production_authority_changed": false,
+  "missing_data_policy": "UNVERIFIED_EXTERNAL_SOURCE_REMAINS_RESEARCH_ONLY; NO_QUOTE_OR_PNL_INFERENCE"
+}

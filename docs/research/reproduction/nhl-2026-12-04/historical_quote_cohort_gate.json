@@ -1,0 +1,39 @@
+{
+  "audit": "NHL-HISTORICAL-QUOTE-COHORT-GATE-2026-12-04",
+  "audit_run_at_utc": "2026-12-04T08:57:00Z",
+  "target_slate_sha256": "6641f642fc1efacd5aae1fe0420d4ebcf6a6fd04979c69f5e939ef76235f30f4",
+  "target_games": 4198,
+  "inputs": {
+    "ML": {
+      "walk_forward_sha256": "6989cfc1220a52af9f463739013ff02633313ede1fc9c67a0400cf8465c70015",
+      "target_games": 4198,
+      "direct_provenance_rows": 4195,
+      "missing_game_ids": ["2022020485", "2023020691", "2023021164"],
+      "quote_eligible_rows": 0,
+      "status": "DIRECT_PACKAGE_PROVENANCE_BUT_QUOTE_FIELDS_INCOMPLETE"
+    },
+    "PL": {
+      "export_sha256": "4c26563dbaa1c8a802913c16c18e523218ef3c0045766c024d216d627da36748",
+      "export_rows": 1398,
+      "target_season_rows": {"2022-23": 0, "2023-24": 0, "2024-25": 1398},
+      "recorded_source_week_rows": 59,
+      "price_rows": 0,
+      "quote_eligible_rows": 0,
+      "status": "OUTCOME_ONLY_NO_PRICE_FIELDS"
+    },
+    "OU": {
+      "export_sha256": "d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3",
+      "export_rows": 1398,
+      "target_season_rows": {"2022-23": 0, "2023-24": 0, "2024-25": 1398},
+      "price_rows": 59,
+      "timing_unverified_price_rows": 59,
+      "quote_eligible_rows": 0,
+      "status": "PRICE_PRESENT_BUT_TIMING_UNVERIFIED"
+    }
+  },
+  "frozen_v0_1_registry_recovered": false,
+  "frozen_registry_replay_run": false,
+  "discovery_promotion_allowed": false,
+  "production_authority_changed": false,
+  "missing_data_policy": "BLOCKED_OR_UNSCORED; no quote, probability, tier, EV, Kelly or P&L synthesis"
+}

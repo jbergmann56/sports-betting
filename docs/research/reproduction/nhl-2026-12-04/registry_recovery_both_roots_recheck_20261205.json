@@ -1,0 +1,56 @@
+{
+  "audit": "NHL-FROZEN-V0-1-REGISTRY-RECOVERY-BOTH-ROOTS-RECHECK-2026-12-05",
+  "roots": [
+    "C:\\Github\\Sports-Betting",
+    "C:\\Users\\jberg\\Documents\\ChatGPT\\Gambling"
+  ],
+  "exact_payload_files": [],
+  "payload_recovered": false,
+  "reference_only_files_count": 9,
+  "reference_only_files": [
+    {
+      "path": "C:\\Github\\Sports-Betting\\nhl-plan-b-blob-overlay.json",
+      "sha256": "5a691a1ce24327b9a0a60418c2b326c84fb063d81c9f1977daf11b7787afd24b"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\nhl-plan-b-source-overlay.json",
+      "sha256": "e1f2bdd5b7db382ef92aaf0fb31835df8da440553213ea862b48f6a6dd5500e0"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\.local_archive\\nhl-research-plan-a\\ROADMAP.md",
+      "sha256": "3622abde78c3dabed0132a28d99c85500320ec950df7c3b29030eff3415544d8"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\.local_archive\\nhl-research-plan-a\\docs\\research\\decisions\\2026-12-03-nhl-authority-overlay-audit.md",
+      "sha256": "0282cabc83a95c2abe9edea1fff9686e973eb3bf7a37893163ca9f355a093668"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\.local_archive\\nhl-research-plan-a\\docs\\research\\decisions\\2026-12-04-nhl-plan-a-authoritative-package.md",
+      "sha256": "9195a18e90c77c94e66841aabf0d7c78359d1fd58c5978fde44ce0938053218e"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\.local_archive\\nhl-research-plan-a\\docs\\research\\reproduction\\nhl-2026-12-04\\registry_recovery_audit.py",
+      "sha256": "dbf0e63f64260b881a82d53d11508b707dc809366312fe4397ed2887eec737ec"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\.local_archive\\nhl-research-plan-a\\tests\\test_nhl_registry_recovery_audit.py",
+      "sha256": "b5416615f38e171b1da7c105144bb08ba3a7892e70ad23bd3d1f7eb8e8cb4afc"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\nhl-plan-b-local\\docs\\sports\\nhl.md",
+      "sha256": "0ff604c99474d60dba78922ddc7233782a12a59108ed6a1cf0d50feb7a91a839"
+    },
+    {
+      "path": "C:\\Github\\Sports-Betting\\nhl-plan-b-sync\\docs\\sports\\nhl.md",
+      "sha256": "a11d96377206e3d02233dad73934c5d2550a274e2fc460dc89dc3cfdaaebaf8c"
+    }
+  ],
+  "missing_evidence": [
+    "exact frozen v0.1 registry payload",
+    "physical-game/calendar-block keys",
+    "quote-linked rows with source URL, retrieval time, bookmaker event ID and market-side quote ID"
+  ],
+  "missing_data_policy": "BLOCKED; mentions and later registries cannot substitute payload",
+  "production_authority_changed": false,
+  "recheck_scope": "Fresh exhaustive local filename and reference scan across the current repository and external Gambling workspace; text-only mentions remain reference evidence and are not payloads."
+}
