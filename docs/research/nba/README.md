@@ -6,6 +6,7 @@ As of November 29, 2026. The user designated [jbergmann56/sports-betting](https:
 - [NBA operational specification](../../sports/nba.md): reviewed integration requirements.
 - [Source catalog](source-catalog.json): 526 accessible NBA-named saved artifacts, connected by stable identifiers. Inventory does not mean imported.
 - [Feature compatibility decision](../decisions/2026-11-29-nba-feature-compatibility.md): exact source and scope of the latest 8,909-game research checkpoint.
+- [MOD-01 checkpoint 1](checkpoint-1/README.md): safe summary of the retrospective frozen R3/R4 structural diagnostic; OOS and profitability remain open.
 
 ## Authority boundaries
 
