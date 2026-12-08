@@ -410,6 +410,19 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [ ] Confirm full CI at updated head; import actual shared operational DB and publish/reconcile release IDs.
 - [ ] Implement normalized shared results and forecast data contracts, account-schema adapter, and cross-assistant parity. Keep draft until verified.
 
+### Cross-sport authoritative dataset synchronization (2026-11-28)
+
+- [x] Verify latest NHL PR #21 CI run 40 passed; no operational DB write.
+- [x] Inventory current candidate source packages across all five sports and separate account sources; record blocked raw-byte access.
+- [x] Verify 43 NFL research archive hashes; register two selected source CSVs in a temporary copy of the NHL source store (70,718 and 1,329 rows), verify byte readback and idempotence.
+- [x] Commit explicit manifest-based atomic staged import/reconciliation command, NFL source pins and synthetic full-migrator tests.
+- [ ] Confirm staged-import CI; run against backed-up actual shared local database. Complete reviewed imports for missing NBA, NCAABB, NCAAFB and rolling history sources.
+- [ ] Profile/import/cleanse actual account exports in separate accounts DB; reconcile source coverage before integrating the NHL P&L adapter.
+- [ ] Wire daily incremental updates for all five sports, verify parity, review and merge. No automatic promotion.
+
+- [x] (2026-12-07) Search the full mounted workspace, Library, Shared with me, Google Drive and Gmail for current modeldata/accounts SQLite bytes and matching receipts. The workspace had no SQLite DB. The December 6 import receipt identifies the current PC database and verified backup, but both files remain outside this environment. A separate rolling archive passed CRC and embedded SQLite integrity checks and was not imported or substituted for the working DB. No account write occurred. See docs/model-data/dataset-sync-inventory-2026-11-28.md.
+- [ ] Reconcile reviewed sources against a current consistent `data/gambling.sqlite` snapshot. The December 6 NCAABB import receipt identifies the PC database and pre-import backup. Access to either SQLite file is still pending.
+
 ## NCAABB November 28 research betsheet replay
 
 - [x] Recover V5 freeze parameters and execute historical research scorer (private transfer archive; local installation and live scorer invocation remain pending).

@@ -81,6 +81,10 @@ The NHL saved-board adapter can reconstruct a minimal frozen runtime using the e
 
 The NHL research state can also be represented by explicit parent-linked immutable checkpoints in md_source_files. Derived V11-compatible state is disposable; no extra model registry or runtime state authority is introduced. Account DB remains separate. This compatibility checkpoint is not a substitute for the eventual normalized cross-sport results and forecast contracts.
 
+### All-sport source synchronization (draft)
+
+The existing modeldata database is the sole research-data store. Explicit source plans add verified staged dataset versions and report coverage; no alternate MySQL database, model promotion or implicit account import. See [sync inventory and gates](model-data/dataset-sync-inventory-2026-11-28.md).
+
 Growing-master appends now default `available_from_utc` to the import time when the caller does not supply an observed availability time. An `as_of_utc` materialization requires both creation and availability by the cutoff. This changes retrieval logic only; source bytes, earlier versions and migrations remain unchanged.
 
 ## NBA consolidated runtime and cash reporting (2026-11-29)

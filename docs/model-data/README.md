@@ -195,3 +195,13 @@ and `wager_links` row hashes unchanged. Full capture and score provenance is in
 - **Size:** each source is stored once as chunks and once as parsed rows. Importing the NCAABB externals (the 51.6 MB master plus the 29.6 MB schedule) grows the file by about 260 MB; the proof copy went from 42 MB to 304 MB. The user decided the master stays in the live database. Appends add only their delta.
 - The NCAABB master carries user-observation flags (`CONTAINS_USER_OBSERVATION_FLAGS`). A snapshot that includes it must not be shared publicly.
 - `md_dataset_rows.game_key` is not a foreign key, because `events` is keyed by `(batch_id, sport, event_id)` and a game appears in many batches. Joins go through `md_rows_by_game`.
+
+## Cross-sport synchronization (2026-11-28 draft)
+
+See [authoritative dataset synchronization inventory](dataset-sync-inventory-2026-11-28.md). Explicit reviewed manifests support a read-only audit and atomic STAGED import of CSV sources via `python -m gambling.modeldata.sync_sources`. Actual accounts retain the separate importer; missing archives remain explicit blockers. This is not a completed operational database sync.
+
+## M1 live database status (2026-12-07)
+
+A fresh read-only search did not find SQLite database bytes in this workspace, Library, Shared with me, or the accessible Google Drive locations. The December 6 import receipt identifies the PC database path, its pre- and post-import SHA-256 values and a verified pre-import backup, but those files remain on the user's Windows machine and were not readable from this workspace. A separate historical rolling archive was available in the workspace and passed ZIP CRC plus embedded SQLite integrity/readback checks; its hash, contents, and date coverage are documented in [the inventory](dataset-sync-inventory-2026-11-28.md). It was not imported or treated as the current working database. The frozen history archive and disposable test databases are not substitutes for the current database.
+
+PR #22's manifest-based staged importer and tests are in the repository branch; its passing CI validates code only. The December 6 NCAABB receipt identifies the working PC database and a verified pre-import backup. The migration freeze record documents prior PC application of 0006 and 0007. Current migration verification, Plan F source readback and restore verification require access to the SQLite files. Account records remain separate and were not imported. See the dated locator audit in dataset-sync-inventory-2026-11-28.md.
