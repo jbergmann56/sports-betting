@@ -157,6 +157,15 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
 
+## NBA Plan B (November 29, 2026)
+
+- Recorded the [39-task research plan](docs/research/nba/PLAN_B.md) independently of Plan A.
+- Connected 526 NBA-named source artifacts and pinned R3/R4/V3, runtime and modeldata
+  work through [the NBA index](docs/research/nba/README.md).
+- Recorded 8,909-game/28-feature replay evidence; full original-V27/live certification is partial.
+- Full source reconciliation/import into existing modeldata remains pending. No promotion
+  or account import is implied by this documentation.
+
 ## Shared model-analysis reporting (2026-12-06)
 
 - [x] Specify the per-run analysis report in `docs/engineering-policy.md` for every model workstream and overnight iteration, including blocked runs; preserve source and uncertainty distinctions. This changes reporting only, not scoring, model authority or actual cash P&L.
