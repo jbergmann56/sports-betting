@@ -1,0 +1,214 @@
+{
+  "research_state": "DESCRIPTIVE_PROVENANCE_AUDIT",
+  "model_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "source_hashes": {
+    "NCAAFB_DB_CLEAN(3).csv": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_AUDIT_V0.py": "e9ebb91236e78cb3bec03e8b3cbcd0ba1bb46ea40532d3d35443b53f36f6287b",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_VALIDATION_ROWS.csv": "3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_FREEZE.py": "c791542d878414c6826556208b02b8268e09df106d8f389a34843b463038c189",
+    "GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf"
+  },
+  "historical": {
+    "source_rows": 4572,
+    "candidate_keys": 915,
+    "conflicting_keys_excluded": 11,
+    "retained_rows": 904,
+    "exact_history_matches": 904,
+    "source_columns": [
+      "year",
+      "week",
+      "Date",
+      "Time",
+      "NET $",
+      "Bet $",
+      "My Bet",
+      "Bet Type",
+      "OU Net $",
+      "OU $",
+      "OU Bet",
+      "Away",
+      "Home",
+      "Line Bet",
+      "Away Odds",
+      "Home Odds",
+      "Away Line",
+      "Over Under",
+      "OU Odds",
+      "Odds Away Win %",
+      "Odds Home Win %",
+      "Away SRS",
+      "Home SRS",
+      "Away Slope",
+      "Home Slope",
+      "Total OFF",
+      "Away Est Spread",
+      "Away Est Round",
+      "Spread Diff",
+      "Away Est %",
+      "Away % Diff",
+      "Away Score",
+      "Home Score",
+      "Away Diff",
+      "DIFF VS SPREAD",
+      "Away SWin",
+      "Away Win",
+      "My Win/Loss",
+      "Bet Count",
+      "OU Win/Loss",
+      "OU Count",
+      "OU Over Odds",
+      "OU Under Odds",
+      "Away Line Odds",
+      "Home Line Odds"
+    ],
+    "feature_timestamp_fields": [],
+    "quote_timestamp_fields": []
+  },
+  "cohorts": {
+    "FORWARD_2026_WEEK11": {
+      "n": 67,
+      "years": {
+        "2026": 67
+      },
+      "weeks": {
+        "11": 67
+      },
+      "quote_timestamp_rows": 67,
+      "score_timestamp_rows": 67,
+      "kickoff_timestamp_rows": 67,
+      "feature_timestamp_rows": 0
+    },
+    "HOLDOUT_2024": {
+      "n": 142,
+      "years": {
+        "2024": 142
+      },
+      "weeks": {
+        "10": 45,
+        "11": 48,
+        "12": 49
+      },
+      "quote_timestamp_rows": 0,
+      "score_timestamp_rows": 0,
+      "kickoff_timestamp_rows": 0,
+      "feature_timestamp_rows": 0
+    },
+    "TRAIN_2018_2022": {
+      "n": 762,
+      "years": {
+        "2018": 133,
+        "2020": 48,
+        "2021": 297,
+        "2022": 284
+      },
+      "weeks": {
+        "9": 98,
+        "10": 165,
+        "11": 178,
+        "12": 185,
+        "13": 126,
+        "14": 10
+      },
+      "quote_timestamp_rows": 0,
+      "score_timestamp_rows": 0,
+      "kickoff_timestamp_rows": 0,
+      "feature_timestamp_rows": 0
+    }
+  },
+  "week11": {
+    "n": 67,
+    "quote_and_original_score_before_start": 67,
+    "all_starts_before_v3_freeze": true,
+    "start_min": "2026-11-11T00:00:00+00:00",
+    "start_max": "2026-11-15T04:00:00+00:00",
+    "v3_prospective_games": 0,
+    "archive_slope_matches": 67,
+    "archive_z_matches": 67
+  },
+  "week12": {
+    "manifest_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/research_features/source_manifest.json",
+    "manifest_sha256": "daa7138ad3773bcd53757293e4bd4127ef68a060e586ceb901166789201ec4db",
+    "build_asof_utc": "2026-11-17T13:46:40.811963+00:00",
+    "source_receipts": [
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261110&limit=500",
+        "sha256": "2af87f9ca281bf1c2a274947465956bb39c7a28bffb1a51ac14fbca028047ac8",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-10/20261117T134455_954440_0000_2af87f9ca2.json",
+        "observed_utc": "2026-11-17T13:44:55.954440+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      },
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261111&limit=500",
+        "sha256": "ae8ac5123cda976ce49aed2f5a34b73063aae22ec080d63b4bdcb33b72f38c2d",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-11/20261117T134455_952651_0000_ae8ac5123c.json",
+        "observed_utc": "2026-11-17T13:44:55.952651+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      },
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261112&limit=500",
+        "sha256": "f758362b3e0a869e4e3bc71648634ac6d1fe9a206740009de4be8a7ebd86c4b4",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-12/20261117T134455_955685_0000_f758362b3e.json",
+        "observed_utc": "2026-11-17T13:44:55.955685+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      },
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261113&limit=500",
+        "sha256": "ab090bcd8991cd0bcb6273683a3661ecb2dfaa06ea8e942be64fc64dcefb7950",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-13/20261117T134455_988955_0000_ab090bcd89.json",
+        "observed_utc": "2026-11-17T13:44:55.988955+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      },
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261114&limit=500",
+        "sha256": "9add466a9635fcfb33200e5cba7573907e568335cab232357597a5d7137e1f38",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-14/20261117T134455_935123_0000_9add466a96.json",
+        "observed_utc": "2026-11-17T13:44:55.935123+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      },
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261115&limit=500",
+        "sha256": "272f5038702541d755dbd39f6950d9b08426f2ae66d82d039b55044d0c7926d4",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-15/20261117T134455_870701_0000_272f503870.json",
+        "observed_utc": "2026-11-17T13:44:55.870701+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      },
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261116&limit=500",
+        "sha256": "8b1dfe544aa85240caa6c72c9e66cef74b20d5be3bfb003b989fafcc49833f46",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-16/20261117T134455_931056_0000_8b1dfe544a.json",
+        "observed_utc": "2026-11-17T13:44:55.931056+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      },
+      {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261117&limit=500",
+        "sha256": "1e3d5811b21845a2bb801c4402e20551a6ec50786b675ded8cc4b1046daccc7f",
+        "archive_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/source_archive/NCAAFB/2026-11-17/20261117T134455_890974_0000_1e3d5811b2.json",
+        "observed_utc": "2026-11-17T13:44:55.890974+00:00",
+        "response_date": "Tue, 17 Nov 2026 13:44:55 GMT",
+        "hash_match": true
+      }
+    ],
+    "feature_path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/research_features/features_weeks8_12.csv",
+    "feature_sha256": "5b8e148037bed2953dd8837cd91b2cf91f8926fd93610e1bfcb090bd5943db04",
+    "feature_week12_rows": 66,
+    "frozen_rows_matched": 61,
+    "max_slope_error": 4.440892098500626e-16,
+    "max_z_error": 2.220446049250313e-16,
+    "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+    "original_score_utc": "2026-11-17T13:48:06.485673+00:00",
+    "build_after_quote_seconds": 136.965242,
+    "build_before_original_score_seconds": 85.67371,
+    "freeze_utc": "2026-11-19T14:49:08.979391+00:00",
+    "earliest_kickoff_utc": "2026-11-20T00:30:00+00:00",
+    "all_build_before_kickoff": true,
+    "zip_entry_times_are_not_capture_evidence": true,
+    "new_final_rows": 67
+  }
+}

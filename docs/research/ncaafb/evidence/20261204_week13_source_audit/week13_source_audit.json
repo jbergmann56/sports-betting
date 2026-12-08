@@ -1,0 +1,139 @@
+{
+  "research_state": "DESCRIPTIVE_RETROSPECTIVE_REPLAY_TIMING_UNVERIFIED",
+  "explicit_matchup_aliases": {
+    "Boston College @ Miami (FL)": "Boston College @ Miami Florida",
+    "New Mexico State @ Middle Tennessee": "New Mexico State @ Middle Tennessee State",
+    "Marshall @ Louisiana-Monroe": "Marshall @ UL Monroe",
+    "UCF @ Colorado": "Central Florida @ Colorado",
+    "Louisiana @ Georgia State": "UL Lafayette @ Georgia State",
+    "Sam Houston @ Florida International": "Sam Houston State @ Florida International"
+  },
+  "model_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "frozen_beta": 0.3930206998877582,
+  "input_hashes": {
+    "NCAAFB_WEEK13_SHADOW_V3_REPLAY_COMPLETE_20261125.xlsx": "0e873d78adaa29db99759b6bb7419aaf9234fd69bb740df47c7b341ae085ddd4",
+    "NCAAFB_WEEK13_SCORING_GATE_REPLAY_20261125.xlsx": "b42c70445d199893e6b1970b8e19ba588b673b5ffc6d57c66175e29492c5fb1c",
+    "NCAAFB_WEEK13_CERTIFICATION_ALL_SCORED_20261124.csv": "36582ab4b3e7c9ae9203ee8fe10250c953b445f462d62aa14c5ae5d005014923",
+    "NCAAFB_WEEK13_QUOTES_TO_ARCHIVED_EVENT_IDS_20261125.csv": "09204ec5d67e3f754febdea8fa73a34b670cd74a59bf93075a3d416531589586",
+    "NCAAFB_20261125_EVENING_BOVADA_CURRENT_QUOTES_50G.csv": "54820950c4680281e0ff34db20d3125b5b81503839b0a4e50a2cf3c1ea553d6c",
+    "NCAAFB_20261125_WEEK13_REBUILT_SLOPE_Z_PARITY.csv": "8a414740a10765fc44a6862bf9d7d2eb864d575b434ca7684569e993e74fefba",
+    "NCAAFB_BETSHEET_20261125_WEEK13_SLOPE_Z_PARITY_PASSED.xlsx": "4fbe40239befee3459d60cc5f015810726a3457f5b6d216d33cab6678efd4b6f",
+    "NCAAFB_20261125_WEEK13_RECONSTRUCTED_DESCRIPTIVE_FEATURES.csv": "fcb880c7e2ccf6f7a11e07b26a4163566b4b5a6db1b9f1b692c915525ee7ec01",
+    "NCAAFB_20261125_EVENING_QUOTES.csv": "bb9b5984566f081d6c7ec09fe2af25d1e60b29ebb64714f1ee78e8af73c1e126"
+  },
+  "roster_games": 69,
+  "model_side_rows": 690,
+  "feature_games": 65,
+  "quote_games": 50,
+  "shadow_supported_sides": 100,
+  "shadow_games": 50,
+  "missing_quote_shadow_sides": 38,
+  "roster_games_without_event_id": [
+    "Boise State @ Colorado State",
+    "Oregon State @ Fresno State",
+    "San Diego State @ Washington State",
+    "Texas State @ Utah State"
+  ],
+  "max_probability_error": 0.0,
+  "max_ev_error": 0.0,
+  "max_line_odds_error": 0.0,
+  "max_slope_error": 0.0,
+  "max_probability_sum_error": 3.3306690738754696e-16,
+  "integer_line_games": 27,
+  "positive_shadow_sides": 5,
+  "production_approved_rows": 0,
+  "model_coverage": {
+    "Existing OU Research": {
+      "rows": 138,
+      "probability_sides": 0,
+      "conditional_only_sides": 1,
+      "statuses": {
+        "NO_SNAPSHOT_QUOTE": 38,
+        "INELIGIBLE": 99,
+        "PUSH_UNCALIBRATED": 1
+      }
+    },
+    "Frozen Continuous v1": {
+      "rows": 138,
+      "probability_sides": 1,
+      "conditional_only_sides": 0,
+      "statuses": {
+        "NO_SNAPSHOT_QUOTE": 38,
+        "INELIGIBLE": 99,
+        "RESEARCH_POSITIVE": 1
+      }
+    },
+    "Key-aware Shadow v3": {
+      "rows": 138,
+      "probability_sides": 100,
+      "conditional_only_sides": 0,
+      "statuses": {
+        "NO_SNAPSHOT_QUOTE": 38,
+        "RESEARCH_NONPOSITIVE": 95,
+        "RESEARCH_POSITIVE": 5
+      }
+    },
+    "Shared W8+ ML": {
+      "rows": 138,
+      "probability_sides": 1,
+      "conditional_only_sides": 0,
+      "statuses": {
+        "NO_SNAPSHOT_QUOTE": 38,
+        "INELIGIBLE": 97,
+        "RESEARCH_POSITIVE": 1,
+        "UNSCORED": 2
+      }
+    },
+    "W8+ Spread Champion v2": {
+      "rows": 138,
+      "probability_sides": 1,
+      "conditional_only_sides": 0,
+      "statuses": {
+        "NO_SNAPSHOT_QUOTE": 38,
+        "INELIGIBLE": 99,
+        "RESEARCH_POSITIVE": 1
+      }
+    }
+  },
+  "quote_columns": [
+    "date",
+    "time",
+    "kickoff",
+    "away",
+    "home",
+    "spread",
+    "aspo",
+    "hspo",
+    "aml",
+    "hml",
+    "total",
+    "over",
+    "under"
+  ],
+  "feature_columns": [
+    "EventID",
+    "Week",
+    "KickoffUTC",
+    "Away",
+    "Home",
+    "AwayCanonical",
+    "HomeCanonical",
+    "SlopeDiff_Rebuilt",
+    "Z_Rebuilt",
+    "SlopeReferenceStdThroughW13",
+    "FeatureParityStatus",
+    "ChampionEV",
+    "ChallengerEV",
+    "ShadowEV",
+    "SPPlusEV",
+    "FullKelly",
+    "AdjustedKelly",
+    "ModelName",
+    "Segment",
+    "TotalPnL",
+    "PnLPerBet",
+    "QuoteMatched",
+    "ScoringStatus"
+  ],
+  "eligible_for_new_prospective_validation_games": 0
+}

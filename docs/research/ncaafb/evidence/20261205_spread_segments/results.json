@@ -1,0 +1,1016 @@
+{
+  "acceptance": {
+    "altered_reference_rejections": 2,
+    "combined_week12_tests_passed": 52,
+    "deterministic_replay_equal": true,
+    "new_tests_passed": 12,
+    "original_sources_unchanged": true,
+    "partition_weighted_metrics_reconcile": true,
+    "prior_full_score_parity": true
+  },
+  "actual_cash_pnl": null,
+  "by_absolute_spread": {
+    "ABS_GT14": {
+      "bootstrap": {
+        "resamples": 20000,
+        "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+        "seed": 4926976107490277224,
+        "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+      },
+      "game_ids": [
+        "401866468",
+        "401858529",
+        "401864545",
+        "401858310",
+        "401871080",
+        "401862832",
+        "401856755",
+        "401858532",
+        "401864543",
+        "401858534",
+        "401858302",
+        "401856753",
+        "401858307",
+        "401860918",
+        "401860925"
+      ],
+      "games": 15,
+      "market": {
+        "brier": 0.6256002548386352,
+        "logloss": 1.1182816959387194
+      },
+      "mean_market_push": 0.01856728421095264,
+      "mean_shadow_push": 0.018559360692456565,
+      "observed_push_rate": 0.13333333333333333,
+      "outcomes": {
+        "AWAY_COVER": 8,
+        "HOME_COVER": 5,
+        "PUSH": 2
+      },
+      "paired_gain": {
+        "brier": {
+          "empirical_percentile_95_interval": [
+            -0.014656120466604347,
+            0.020076349662850934
+          ],
+          "mean": 0.002567138722723413
+        },
+        "logloss": {
+          "empirical_percentile_95_interval": [
+            -0.014721943038931134,
+            0.020373581677690877
+          ],
+          "mean": 0.00267290452407057
+        }
+      },
+      "selective_model_coverage": {
+        "challenger_nonpass": 0,
+        "challenger_stored_probability": 0,
+        "champion_nonpass": 0,
+        "champion_stored_probability": 0
+      },
+      "shadow": {
+        "brier": 0.6230331161159117,
+        "logloss": 1.1156087914146489
+      }
+    },
+    "ABS_GT3_LE7": {
+      "bootstrap": {
+        "resamples": 20000,
+        "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+        "seed": 8513045372342817328,
+        "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+      },
+      "game_ids": [
+        "401856866",
+        "401858533",
+        "401862831",
+        "401862834",
+        "401862835",
+        "401871081",
+        "401871077",
+        "401871078",
+        "401856871",
+        "401858528",
+        "401856752",
+        "401871101",
+        "401856865",
+        "401864544",
+        "401856751",
+        "401862836",
+        "401856872",
+        "401864541"
+      ],
+      "games": 18,
+      "market": {
+        "brier": 0.5430647180464343,
+        "logloss": 0.8246454217230723
+      },
+      "mean_market_push": 0.021954397015015503,
+      "mean_shadow_push": 0.021939911175138747,
+      "observed_push_rate": 0.05555555555555555,
+      "outcomes": {
+        "AWAY_COVER": 6,
+        "HOME_COVER": 11,
+        "PUSH": 1
+      },
+      "paired_gain": {
+        "brier": {
+          "empirical_percentile_95_interval": [
+            -0.007325344263263397,
+            0.01494818886199494
+          ],
+          "mean": 0.003925109747941484
+        },
+        "logloss": {
+          "empirical_percentile_95_interval": [
+            -0.007461599147485296,
+            0.015032477809899409
+          ],
+          "mean": 0.003903200745861467
+        }
+      },
+      "selective_model_coverage": {
+        "challenger_nonpass": 0,
+        "challenger_stored_probability": 0,
+        "champion_nonpass": 0,
+        "champion_stored_probability": 0
+      },
+      "shadow": {
+        "brier": 0.5391396082984928,
+        "logloss": 0.8207422209772108
+      }
+    },
+    "ABS_GT7_LE14": {
+      "bootstrap": {
+        "resamples": 20000,
+        "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+        "seed": 16927922567614311603,
+        "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+      },
+      "game_ids": [
+        "401858303",
+        "401864542",
+        "401856748",
+        "401856868",
+        "401871079",
+        "401858527",
+        "401869929",
+        "401869946",
+        "401858304",
+        "401858535",
+        "401861968",
+        "401869953",
+        "401860920",
+        "401869938",
+        "401858306",
+        "401860919"
+      ],
+      "games": 16,
+      "market": {
+        "brier": 0.5011162531660099,
+        "logloss": 0.7009263234990469
+      },
+      "mean_market_push": 0.006797897349133054,
+      "mean_shadow_push": 0.006801722234962927,
+      "observed_push_rate": 0.0,
+      "outcomes": {
+        "AWAY_COVER": 9,
+        "HOME_COVER": 7
+      },
+      "paired_gain": {
+        "brier": {
+          "empirical_percentile_95_interval": [
+            0.003002976741247604,
+            0.0314689220833049
+          ],
+          "mean": 0.018809534656144794
+        },
+        "logloss": {
+          "empirical_percentile_95_interval": [
+            0.0030961580513904816,
+            0.03161768592472588
+          ],
+          "mean": 0.018942976281399772
+        }
+      },
+      "selective_model_coverage": {
+        "challenger_nonpass": 0,
+        "challenger_stored_probability": 0,
+        "champion_nonpass": 0,
+        "champion_stored_probability": 0
+      },
+      "shadow": {
+        "brier": 0.4823067185098652,
+        "logloss": 0.6819833472176472
+      }
+    },
+    "ABS_LE3": {
+      "bootstrap": {
+        "resamples": 20000,
+        "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+        "seed": 14147483740368162506,
+        "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+      },
+      "game_ids": [
+        "401862830",
+        "401856869",
+        "401856867",
+        "401858309",
+        "401858530",
+        "401858531",
+        "401858305",
+        "401862833",
+        "401856754",
+        "401869958",
+        "401858308",
+        "401856870"
+      ],
+      "games": 12,
+      "market": {
+        "brier": 0.5693075908180487,
+        "logloss": 0.8878580974334959
+      },
+      "mean_market_push": 0.030944782523949943,
+      "mean_shadow_push": 0.03094244162580835,
+      "observed_push_rate": 0.08333333333333333,
+      "outcomes": {
+        "AWAY_COVER": 3,
+        "HOME_COVER": 8,
+        "PUSH": 1
+      },
+      "paired_gain": {
+        "brier": {
+          "empirical_percentile_95_interval": [
+            -0.017181955414660825,
+            0.02415959470150443
+          ],
+          "mean": 0.0033461569393246162
+        },
+        "logloss": {
+          "empirical_percentile_95_interval": [
+            -0.017239815629408257,
+            0.024770790918569558
+          ],
+          "mean": 0.003627871452355047
+        }
+      },
+      "selective_model_coverage": {
+        "challenger_nonpass": 2,
+        "challenger_stored_probability": 2,
+        "champion_nonpass": 0,
+        "champion_stored_probability": 2
+      },
+      "shadow": {
+        "brier": 0.5659614338787241,
+        "logloss": 0.8842302259811406
+      }
+    }
+  },
+  "by_line_type": {
+    "HALF_POINT": {
+      "bootstrap": {
+        "resamples": 20000,
+        "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+        "seed": 6104015438665872324,
+        "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+      },
+      "game_ids": [
+        "401856869",
+        "401858303",
+        "401864542",
+        "401856748",
+        "401858309",
+        "401862834",
+        "401862835",
+        "401858305",
+        "401858527",
+        "401869929",
+        "401869946",
+        "401871077",
+        "401871078",
+        "401856871",
+        "401858528",
+        "401858535",
+        "401861968",
+        "401869958",
+        "401858302",
+        "401869938",
+        "401856751",
+        "401856753",
+        "401858306",
+        "401858308",
+        "401860918",
+        "401860919"
+      ],
+      "games": 26,
+      "market": {
+        "brier": 0.5026213612005711,
+        "logloss": 0.6957689799826026
+      },
+      "mean_market_push": 0.0,
+      "mean_shadow_push": 0.0,
+      "observed_push_rate": 0.0,
+      "outcomes": {
+        "AWAY_COVER": 13,
+        "HOME_COVER": 13
+      },
+      "paired_gain": {
+        "brier": {
+          "empirical_percentile_95_interval": [
+            -0.00947041857944628,
+            0.021413446705011618
+          ],
+          "mean": 0.006349527079743827
+        },
+        "logloss": {
+          "empirical_percentile_95_interval": [
+            -0.009485344053739322,
+            0.021428240350204204
+          ],
+          "mean": 0.006352817886435756
+        }
+      },
+      "selective_model_coverage": {
+        "challenger_nonpass": 1,
+        "challenger_stored_probability": 1,
+        "champion_nonpass": 0,
+        "champion_stored_probability": 1
+      },
+      "shadow": {
+        "brier": 0.49627183412082726,
+        "logloss": 0.6894161620961667
+      }
+    },
+    "INTEGER": {
+      "bootstrap": {
+        "resamples": 20000,
+        "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+        "seed": 13987732174685539555,
+        "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+      },
+      "game_ids": [
+        "401862830",
+        "401866468",
+        "401858529",
+        "401864545",
+        "401856866",
+        "401856867",
+        "401858310",
+        "401858530",
+        "401858531",
+        "401858533",
+        "401862831",
+        "401856868",
+        "401871080",
+        "401862832",
+        "401871079",
+        "401871081",
+        "401862833",
+        "401856754",
+        "401856755",
+        "401858304",
+        "401858532",
+        "401856752",
+        "401864543",
+        "401869953",
+        "401871101",
+        "401860920",
+        "401858534",
+        "401856865",
+        "401864544",
+        "401858307",
+        "401862836",
+        "401856872",
+        "401860925",
+        "401856870",
+        "401864541"
+      ],
+      "games": 35,
+      "market": {
+        "brier": 0.5983018427620925,
+        "logloss": 1.0113419398781467
+      },
+      "mean_market_push": 0.03296549020880276,
+      "mean_shadow_push": 0.03295559048024151,
+      "observed_push_rate": 0.11428571428571428,
+      "outcomes": {
+        "AWAY_COVER": 13,
+        "HOME_COVER": 18,
+        "PUSH": 4
+      },
+      "paired_gain": {
+        "brier": {
+          "empirical_percentile_95_interval": [
+            0.00028455859091438423,
+            0.01580919221278013
+          ],
+          "mean": 0.008147936857162015
+        },
+        "logloss": {
+          "empirical_percentile_95_interval": [
+            0.0002565882996925398,
+            0.016189367792840977
+          ],
+          "mean": 0.00833714269056835
+        }
+      },
+      "selective_model_coverage": {
+        "challenger_nonpass": 1,
+        "challenger_stored_probability": 1,
+        "champion_nonpass": 0,
+        "champion_stored_probability": 1
+      },
+      "shadow": {
+        "brier": 0.5901539059049306,
+        "logloss": 1.0030047971875782
+      }
+    }
+  },
+  "canonical_selection": "AWAY",
+  "cross_cells": {
+    "ABS_GT14": {
+      "HALF_POINT": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 8822763490910564189,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401858302",
+          "401856753",
+          "401860918"
+        ],
+        "games": 3,
+        "market": {
+          "brier": 0.5044270730402854,
+          "logloss": 0.6975753310373539
+        },
+        "mean_market_push": 0.0,
+        "mean_shadow_push": 0.0,
+        "observed_push_rate": 0.0,
+        "outcomes": {
+          "AWAY_COVER": 3
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              -0.06892822139395549,
+              0.07247436295602872
+            ],
+            "mean": -0.008879244402676845
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              -0.0689985693476034,
+              0.07260915402580992
+            ],
+            "mean": -0.008871756279349108
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 0,
+          "challenger_stored_probability": 0,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 0
+        },
+        "shadow": {
+          "brier": 0.5133063174429623,
+          "logloss": 0.706447087316703
+        }
+      },
+      "INTEGER": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 2101252845750191466,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401866468",
+          "401858529",
+          "401864545",
+          "401858310",
+          "401871080",
+          "401862832",
+          "401856755",
+          "401858532",
+          "401864543",
+          "401858534",
+          "401858307",
+          "401860925"
+        ],
+        "games": 12,
+        "market": {
+          "brier": 0.6558935502882226,
+          "logloss": 1.2234582871640607
+        },
+        "mean_market_push": 0.0232091052636908,
+        "mean_shadow_push": 0.023199200865570705,
+        "observed_push_rate": 0.16666666666666666,
+        "outcomes": {
+          "AWAY_COVER": 5,
+          "HOME_COVER": 5,
+          "PUSH": 2
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              -0.00816411563642752,
+              0.0190666886829631
+            ],
+            "mean": 0.005428734504073478
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              -0.008366870525037423,
+              0.0195335206325287
+            ],
+            "mean": 0.00555906972492549
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 0,
+          "challenger_stored_probability": 0,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 0
+        },
+        "shadow": {
+          "brier": 0.6504648157841492,
+          "logloss": 1.2178992174391354
+        }
+      }
+    },
+    "ABS_GT3_LE7": {
+      "HALF_POINT": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 846338598411676720,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401862834",
+          "401862835",
+          "401871077",
+          "401871078",
+          "401856871",
+          "401858528",
+          "401856751"
+        ],
+        "games": 7,
+        "market": {
+          "brier": 0.5001424526948178,
+          "logloss": 0.6932896944380326
+        },
+        "mean_market_push": 0.0,
+        "mean_shadow_push": 0.0,
+        "observed_push_rate": 0.0,
+        "outcomes": {
+          "AWAY_COVER": 2,
+          "HOME_COVER": 5
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              -0.014288534795606322,
+              0.028984233165919922
+            ],
+            "mean": 0.007853036421934658
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              -0.014291846967475177,
+              0.028999545079513873
+            ],
+            "mean": 0.00785940256260133
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 0,
+          "challenger_stored_probability": 0,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 0
+        },
+        "shadow": {
+          "brier": 0.4922894162728832,
+          "logloss": 0.6854302918754314
+        }
+      },
+      "INTEGER": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 7743088984113789088,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401856866",
+          "401858533",
+          "401862831",
+          "401871081",
+          "401856752",
+          "401871101",
+          "401856865",
+          "401864544",
+          "401862836",
+          "401856872",
+          "401864541"
+        ],
+        "games": 11,
+        "market": {
+          "brier": 0.5703788869065538,
+          "logloss": 0.9082354299953702
+        },
+        "mean_market_push": 0.03592537693366173,
+        "mean_shadow_push": 0.03590167283204522,
+        "observed_push_rate": 0.09090909090909091,
+        "outcomes": {
+          "AWAY_COVER": 4,
+          "HOME_COVER": 6,
+          "PUSH": 1
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              -0.011132402975144859,
+              0.01211467419350805
+            ],
+            "mean": 0.0014255200463094647
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              -0.011508052282888849,
+              0.012385333318381424
+            ],
+            "mean": 0.001385617771572463
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 0,
+          "challenger_stored_probability": 0,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 0
+        },
+        "shadow": {
+          "brier": 0.5689533668602444,
+          "logloss": 0.9068498122237977
+        }
+      }
+    },
+    "ABS_GT7_LE14": {
+      "HALF_POINT": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 6299380550095530744,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401858303",
+          "401864542",
+          "401856748",
+          "401858527",
+          "401869929",
+          "401869946",
+          "401858535",
+          "401861968",
+          "401869938",
+          "401858306",
+          "401860919"
+        ],
+        "games": 11,
+        "market": {
+          "brier": 0.5005140420800117,
+          "logloss": 0.6936610176195444
+        },
+        "mean_market_push": 0.0,
+        "mean_shadow_push": 0.0,
+        "observed_push_rate": 0.0,
+        "outcomes": {
+          "AWAY_COVER": 6,
+          "HOME_COVER": 5
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              -0.0035950342668501956,
+              0.03693242674230377
+            ],
+            "mean": 0.018943237262715726
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              -0.0036039825384143664,
+              0.03696282839139184
+            ],
+            "mean": 0.018956438248146038
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 0,
+          "challenger_stored_probability": 0,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 0
+        },
+        "shadow": {
+          "brier": 0.48157080481729597,
+          "logloss": 0.6747045793713983
+        }
+      },
+      "INTEGER": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 11689068791354895449,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401856868",
+          "401871079",
+          "401858304",
+          "401869953",
+          "401860920"
+        ],
+        "games": 5,
+        "market": {
+          "brier": 0.5024411175552062,
+          "logloss": 0.7169099964339527
+        },
+        "mean_market_push": 0.021753271517225774,
+        "mean_shadow_push": 0.021765511151881366,
+        "observed_push_rate": 0.0,
+        "outcomes": {
+          "AWAY_COVER": 3,
+          "HOME_COVER": 2
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              0.009110661558492283,
+              0.02792011628488521
+            ],
+            "mean": 0.018515388921688747
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              0.009302433541137866,
+              0.028524286367978102
+            ],
+            "mean": 0.018913359954557986
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 0,
+          "challenger_stored_probability": 0,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 0
+        },
+        "shadow": {
+          "brier": 0.4839257286335174,
+          "logloss": 0.6979966364793948
+        }
+      }
+    },
+    "ABS_LE3": {
+      "HALF_POINT": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 3576778426588993988,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401856869",
+          "401858309",
+          "401858305",
+          "401869958",
+          "401858308"
+        ],
+        "games": 5,
+        "market": {
+          "brier": 0.5096445080700275,
+          "logloss": 0.7027936863108777
+        },
+        "mean_market_push": 0.0,
+        "mean_shadow_push": 0.0,
+        "observed_push_rate": 0.0,
+        "outcomes": {
+          "AWAY_COVER": 2,
+          "HOME_COVER": 3
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              -0.04671470058777054,
+              0.023664894243430424
+            ],
+            "mean": -0.014324285512409107
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              -0.04677928609801472,
+              0.02368032683149359
+            ],
+            "mean": -0.014349620956487752
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 1,
+          "challenger_stored_probability": 1,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 1
+        },
+        "shadow": {
+          "brier": 0.5239687935824366,
+          "logloss": 0.7171433072673654
+        }
+      },
+      "INTEGER": {
+        "bootstrap": {
+          "resamples": 20000,
+          "scope": "EXPLORATORY_POINTWISE_SINGLE_WEEK_NOT_SIMULTANEOUS",
+          "seed": 2584079269721008491,
+          "unit": "ONE_CANONICAL_PHYSICAL_GAME"
+        },
+        "game_ids": [
+          "401862830",
+          "401856867",
+          "401858530",
+          "401858531",
+          "401862833",
+          "401856754",
+          "401856870"
+        ],
+        "games": 7,
+        "market": {
+          "brier": 0.6119240784952067,
+          "logloss": 1.0200469625210802
+        },
+        "mean_market_push": 0.053048198612485616,
+        "mean_shadow_push": 0.05304418564424289,
+        "observed_push_rate": 0.14285714285714285,
+        "outcomes": {
+          "AWAY_COVER": 1,
+          "HOME_COVER": 5,
+          "PUSH": 1
+        },
+        "paired_gain": {
+          "brier": {
+            "empirical_percentile_95_interval": [
+              -0.005884339250347653,
+              0.03685277491431977
+            ],
+            "mean": 0.01596790154770585
+          },
+          "logloss": {
+            "empirical_percentile_95_interval": [
+              -0.006324810503132637,
+              0.03816047053866457
+            ],
+            "mean": 0.016468937458671333
+          }
+        },
+        "selective_model_coverage": {
+          "challenger_nonpass": 1,
+          "challenger_stored_probability": 1,
+          "champion_nonpass": 0,
+          "champion_stored_probability": 1
+        },
+        "shadow": {
+          "brier": 0.5959561769475009,
+          "logloss": 1.0035780250624087
+        }
+      }
+    }
+  },
+  "full_cohort": {
+    "game_ids": [
+      "401862830",
+      "401856869",
+      "401858303",
+      "401866468",
+      "401858529",
+      "401864545",
+      "401864542",
+      "401856748",
+      "401856866",
+      "401856867",
+      "401858309",
+      "401858310",
+      "401858530",
+      "401858531",
+      "401858533",
+      "401862831",
+      "401862834",
+      "401862835",
+      "401858305",
+      "401856868",
+      "401871080",
+      "401862832",
+      "401871079",
+      "401871081",
+      "401858527",
+      "401862833",
+      "401869929",
+      "401869946",
+      "401871077",
+      "401871078",
+      "401856754",
+      "401856755",
+      "401856871",
+      "401858304",
+      "401858528",
+      "401858532",
+      "401858535",
+      "401861968",
+      "401856752",
+      "401864543",
+      "401869953",
+      "401869958",
+      "401871101",
+      "401860920",
+      "401858534",
+      "401856865",
+      "401858302",
+      "401864544",
+      "401869938",
+      "401856751",
+      "401856753",
+      "401858306",
+      "401858307",
+      "401858308",
+      "401860918",
+      "401862836",
+      "401856872",
+      "401860925",
+      "401856870",
+      "401860919",
+      "401864541"
+    ],
+    "games": 61,
+    "market": {
+      "brier": 0.5575199981620999,
+      "logloss": 0.8768354323816852
+    },
+    "mean_market_push": 0.01891462552964093,
+    "mean_shadow_push": 0.01890894535751562,
+    "observed_push_rate": 0.06557377049180328,
+    "outcomes": {
+      "AWAY_COVER": 26,
+      "HOME_COVER": 31,
+      "PUSH": 4
+    },
+    "paired_gain": {
+      "brier": {
+        "mean": 0.007381401542196886
+      },
+      "logloss": {
+        "mean": 0.007491364905200359
+      }
+    },
+    "selective_model_coverage": {
+      "challenger_nonpass": 2,
+      "challenger_stored_probability": 2,
+      "champion_nonpass": 0,
+      "champion_stored_probability": 2
+    },
+    "shadow": {
+      "brier": 0.5501385966199029,
+      "logloss": 0.8693440674764848
+    }
+  },
+  "full_cohort_prior_intervals": {
+    "brier": {
+      "bootstrap_percentile_95ci": [
+        -0.0008110347467317152,
+        0.015151396029757411
+      ],
+      "mean": 0.0073814015421968865
+    },
+    "logloss": {
+      "bootstrap_percentile_95ci": [
+        -0.0007858659591782961,
+        0.015329198487113881
+      ],
+      "mean": 0.007491364905200359
+    }
+  },
+  "model_authority_changed": false,
+  "model_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "new_verified_prospective_games": 0,
+  "per_game_csv_sha256": "6762cbc7a560e7f6da10209c04c7aabd5e8b414dd275504e525f41abcbb80ec0",
+  "prior_full_score_parity": true,
+  "reference_summary_sha256": "44dcb9d6a084068c708c5c52d9de3009b10085502565bbb190b865d2fa706029",
+  "research_state": "DESCRIPTIVE_FIXED_BIN_SINGLE_WEEK",
+  "source_hashes": {
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_AUDIT_V0.json": "aee4ca9e0623199ce0f823e179a31e3f27e2d4cce12dfc8e724c243b5bc784f3",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_VALIDATION_ROWS.csv": "3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_FREEZE_MANIFEST.json": "85a745eb7fc6a7e4975a747b5f0965ac3a24ecaac835e36130327655e99645b8",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_PREGAME.csv": "d6313cff7d1fa3663ebaa07e32864f9165b7fbe09c2a9c5bb33bf11d17dd607c",
+    "NCAAFB_WEEK12_FROZEN_FORWARD_FUTURE61_V2.csv": "fca61cfa25ede6ca6374ddc1bf7f1de17d09f1d6adba3c3312855a516bb7a70a"
+  },
+  "tier_metadata_scope": "ARCHIVED_SELECTED_STRATEGY; NOT CANONICAL_AWAY_AUTHORIZATION",
+  "verification_ledger_sha256": "73a17b125ab5847d07eba7c8f0c993cb2d9b93164fcd2ce3ebcc871e06e19078"
+}

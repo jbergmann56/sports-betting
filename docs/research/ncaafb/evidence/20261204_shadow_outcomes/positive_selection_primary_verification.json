@@ -1,0 +1,111 @@
+{
+  "verified_on_local_date": "2026-12-04",
+  "previous_primary_count": 2,
+  "new_primary_count": 8,
+  "total_primary_count": 10,
+  "remaining_secondary_only": 51,
+  "verification_population": "all eight remaining positive-EV Shadow selections, chosen using saved selection flag",
+  "score_conflicts": 0,
+  "prior_result_file": "libfile_2775bf7a81e081918775e0d196715b4f",
+  "rows": [
+    {
+      "game_id": "401858303",
+      "away": "Clemson",
+      "home": "Duke",
+      "away_final": 20,
+      "home_final": 10,
+      "official_source_url": "https://goduke.com/sports/football/stats/2026/clemson/boxscore/24832",
+      "game_date": "2026-11-20",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    },
+    {
+      "game_id": "401856748",
+      "away": "Vanderbilt",
+      "home": "Florida",
+      "away_final": 27,
+      "home_final": 34,
+      "official_source_url": "https://floridagators.com/game-center/27913",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    },
+    {
+      "game_id": "401858535",
+      "away": "Indiana",
+      "home": "Washington",
+      "away_final": 24,
+      "home_final": 27,
+      "official_source_url": "https://gohuskies.com/game-center/25208",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    },
+    {
+      "game_id": "401856753",
+      "away": "Georgia",
+      "home": "South Carolina",
+      "away_final": 34,
+      "home_final": 6,
+      "official_source_url": "https://georgiadogs.com/game-center/26397",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    },
+    {
+      "game_id": "401871078",
+      "away": "Florida International",
+      "home": "Kennesaw State",
+      "away_final": 24,
+      "home_final": 35,
+      "official_source_url": "https://ksuowls.com/news/2026/11/21/football-owls-soar-to-fourth-straight-win-taming-fiu-35-24.aspx",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    },
+    {
+      "game_id": "401860918",
+      "away": "Colorado State",
+      "home": "Fresno State",
+      "away_final": 42,
+      "home_final": 49,
+      "official_source_url": "https://gobulldogs.com/game-center/19139",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    },
+    {
+      "game_id": "401858308",
+      "away": "Stanford",
+      "home": "California",
+      "away_final": 44,
+      "home_final": 28,
+      "official_source_url": "https://gostanford.com/news/2026/11/21/stanford-secures-bowl-berth-with-big-game-win",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    },
+    {
+      "game_id": "401860919",
+      "away": "Utah State",
+      "home": "Oregon State",
+      "away_final": 24,
+      "home_final": 31,
+      "official_source_url": "https://osubeavers.com/game-center/22719",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "archive_score_matches": true
+    }
+  ],
+  "positive_side_record": {
+    "wins": 7,
+    "losses": 3,
+    "pushes": 0
+  },
+  "limitations": [
+    "Selection-targeted verification; not a representative validation sample",
+    "Official IDs joined through archived matchup mapping; school pages use their own event IDs",
+    "No raw HTTP byte archive or shared modeldata import receipt created",
+    "No recalculation or change to frozen probabilities, prices, tiers or sizing"
+  ]
+}

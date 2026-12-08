@@ -1,0 +1,156 @@
+{
+  "review_date_chicago": "2026-12-06",
+  "source_review_commit": "cf026900e20f22d7cbf96243bb1a1611e38d5495",
+  "research_state": "DESCRIPTIVE_OFFICIAL_SCHEDULE_SUPPLEMENT_NOT_OBSERVATION_TIMING",
+  "population_rule": "ALL_TWO_NON_TBD_CONFLICTS_IN_PRIOR_PINNED_CLOCK_AUDIT;NO_OUTCOME_SELECTION",
+  "prior_clock_artifact": "docs/research/ncaafb/evidence/20261206_week13_clock_lineage/results.json",
+  "rows": [
+    {
+      "archived_event_id": "401864546",
+      "matchup": "Air Force @ New Mexico",
+      "source_rows": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "archived_schedule_start_utc": "2026-11-28T21:30:00.000Z",
+      "archived_feature_start_utc": "2026-11-28T21:30:00.000Z",
+      "archived_schedule_tbd": "False",
+      "saved_board_start": "2026-11-27T15:30:00-06:00",
+      "original_classification": "NON_TBD_SCHEDULE_CONFLICT_UNRESOLVED",
+      "official_scheduled_local": "2026-11-27T14:30:00-07:00",
+      "official_scheduled_utc": "2026-11-27T21:30:00+00:00",
+      "timezone_basis": "MT_EXPLICIT_IN_SCHOOL_PREVIEW;NOVEMBER_AMERICA_DENVER_CONVERSION",
+      "schedule_review_status": "OFFICIAL_PREGAME_SCHEDULE_SUPPORTS_SAVED_BOARD",
+      "primary_sources": [
+        {
+          "url": "https://goairforcefalcons.com/news/2026/11/23/football-game-12-air-force-at-new-mexico",
+          "publisher": "Air Force Academy Athletics",
+          "source_date": "2026-11-23",
+          "displayed_publication_time": "10:40 AM; timezone not stated",
+          "source_publication_utc": null,
+          "source_type": "PREGAME_PREVIEW",
+          "observation": "School preview names Friday November27,2:30PM MT,Air Force at New Mexico in Albuquerque."
+        },
+        {
+          "url": "https://goairforcefalcons.com/documents/download/2026/11/23/12._Air_Force_Game_Notes_at_New_Mexico.pdf",
+          "publisher": "Air Force Academy Athletics",
+          "source_date": "2026-11-23 URL directory; not an authenticated issuance timestamp",
+          "source_publication_utc": null,
+          "source_type": "OFFICIAL_GAME_NOTES_PDF",
+          "reviewed_pages": [
+            1
+          ],
+          "observation": "First page visually corroborates November27,2:30PM MT; full issued-file timing not attested."
+        }
+      ],
+      "revision_history_status": "OFFICIAL_PREGAME_DATE_CONFIRMED;ORIGINAL_SCHEDULE_REVISION_PATH_UNKNOWN",
+      "board_matches_official_schedule_instant": true,
+      "old_schedule_minus_official_seconds": 86400,
+      "quote_capture_utc": null,
+      "feature_observation_cutoff_utc": null,
+      "score_time_utc": null,
+      "independent_timing_ready": false,
+      "wager_authorized": false,
+      "old_projection_modified": false,
+      "actual_kickoff_time_verified": false
+    },
+    {
+      "archived_event_id": "401866475",
+      "matchup": "Massachusetts @ Bowling Green",
+      "source_rows": [
+        632,
+        633,
+        634,
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641
+      ],
+      "archived_schedule_start_utc": "2026-11-28T17:00:00.000Z",
+      "archived_feature_start_utc": "2026-11-28T17:00:00.000Z",
+      "archived_schedule_tbd": "False",
+      "saved_board_start": "2026-11-28T14:30:00-06:00",
+      "original_classification": "NON_TBD_SCHEDULE_CONFLICT_UNRESOLVED",
+      "official_scheduled_local": "2026-11-28T15:30:00-05:00",
+      "official_scheduled_utc": "2026-11-28T20:30:00+00:00",
+      "timezone_basis": "LOCAL_3_30_PM_IN_OFFICIAL_TEXT;AMERICA_NEW_YORK_FROM_BOWLING_GREEN_OHIO_GEOGRAPHY;ET_NOT_EXPLICIT_IN_REVIEWED_TEXT",
+      "schedule_review_status": "OFFICIAL_PREGAME_SCHEDULE_SUPPORTS_SAVED_BOARD_WITH_EXPLICIT_GEOGRAPHIC_TIMEZONE_INFERENCE",
+      "primary_sources": [
+        {
+          "url": "https://bgsufalcons.com/news/2026/11/16/bgsu-umass-football-moved-back-to-3-30-pm-kickoff-time",
+          "publisher": "Bowling Green State University Athletics",
+          "source_date": "2026-11-16",
+          "source_publication_utc": null,
+          "source_type": "KICKOFF_ADJUSTMENT_ANNOUNCEMENT",
+          "observation": "School announces changed kickoff to3:30PM on Saturday November28; exact intraday publication time not stated."
+        },
+        {
+          "url": "https://bgsufalcons.com/news/2026/11/23/football-bowling-green-to-conclude-regular-season-with-senior-day-festivities-saturday",
+          "publisher": "Bowling Green State University Athletics",
+          "source_date": "2026-11-23",
+          "source_publication_utc": null,
+          "source_type": "PREGAME_PREVIEW",
+          "observation": "Home-school preview corroborates UMass matchup at Doyt Perry Stadium on November28,3:30PM."
+        },
+        {
+          "url": "https://umassathletics.com/news/2026/11/23/football-heads-back-to-bowling-green-for-the-first-time-since-2015-on-saturday",
+          "publisher": "University of Massachusetts Athletics",
+          "source_date": "2026-11-23",
+          "source_publication_utc": null,
+          "source_type": "PREGAME_PREVIEW",
+          "observation": "Visiting-school preview also gives November28,3:30PM in Bowling Green Ohio."
+        }
+      ],
+      "revision_history_status": "OFFICIAL_KICKOFF_ADJUSTMENT_ANNOUNCEMENT_LOCATED",
+      "board_matches_official_schedule_instant": true,
+      "old_schedule_minus_official_seconds": -12600,
+      "quote_capture_utc": null,
+      "feature_observation_cutoff_utc": null,
+      "score_time_utc": null,
+      "independent_timing_ready": false,
+      "wager_authorized": false,
+      "old_projection_modified": false,
+      "actual_kickoff_time_verified": false
+    }
+  ],
+  "summary": {
+    "target_games": 2,
+    "official_pregame_schedule_corroborations": 2,
+    "exact_timezone_label_cases": 1,
+    "geographic_timezone_inference_cases": 1,
+    "source_rows_referenced": 20,
+    "old_source_rows_changed": 0,
+    "new_quote_capture_receipts": 0,
+    "new_feature_observation_receipts": 0,
+    "new_model_score_receipts": 0,
+    "new_prospective_games": 0
+  },
+  "publication_limit": "School-dated pages observed now; no preserved pregame web capture,authenticated revision history,or publisher delivery receipt. Dates support pregame document context,not historical reader access.",
+  "unused_sources": "Final recaps/box scores surfaced in search but were not adopted as outcome,settlement,or actual-start evidence.",
+  "access_limits": [
+    {
+      "url": "https://bgsufalcons.com/documents/2026/11/23/GM_12_2026_BGSUvUMass.pdf",
+      "observed": "Viewer shell; alternate download inaccessible; no explicit ET label certified from that PDF."
+    },
+    {
+      "url": "https://umassathletics.com/documents/2026/11/23/2026_FB_Game_Notes_Bowling_Green.pdf",
+      "observed": "Viewer shell; alternate download inaccessible. School HTML previews remain readable."
+    }
+  ],
+  "model_authority_changed": false,
+  "outcomes_joined": 0,
+  "actual_cash_pnl": null,
+  "modeldata_import_receipt": null,
+  "prior_clock_artifact_sha256": "412e45db9341e699f42087fb3ad225af78f76fb8a3ab076d3af49eb4cfb13603"
+}
