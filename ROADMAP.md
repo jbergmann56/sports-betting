@@ -499,3 +499,14 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
+
+## Hands-off NBA daily run — 2026-12-08 (Claude Code)
+
+- [x] `python -m gambling daily <SPORT> --date D --fetch`: capture the sport's Bovada board and score that capture in one step. Incomplete fetch → `BLOCKED` (exit 2), never an older capture; no game on D → `NO GAMES` (exit 0). See `docs/sports/nba.md`.
+- [x] `tools/scheduled/run_daily_nba.ps1` and a user Task Scheduler entry (`\Sports-Betting\NBA daily 0730 CT`, 07:30 Central daily through 2027-06-30) running from a dedicated runner worktree (`C:\Github\sb-runner-nba`) against the shared data folder: ESPN finals for the last 7 days, then `daily NBA --fetch`, recorded in `gambling.sqlite`.
+- [x] Migrations 0011/0012 applied to the local `gambling.sqlite` at the user's direction after a verified backup (integrity `ok`, counts unchanged); `sync preflight` reports no pending, unknown or mismatched migrations.
+- [x] Verification: `python -m unittest tests.test_daily_fetch -v` 6/6 OK; `python -m unittest discover -s tests` 419 run, 4 skipped, 1 error: the existing Windows-only temp-folder cleanup error in `test_nba_runtime.IncompleteBoard.test_split_clippers_blocks_only_affected_quotes` (all its assertions pass; also fails on `main`). Live end-to-end: the scheduled task run of 2026-12-08 16:03Z exited 0 (ESPN finals Dec 1–7 recorded, Bovada NBA OK 3/4 variants, run `20261208T160351Z` recorded, 24 rows).
+- [ ] Neutral-site games (NBA Cup semifinals/final in Las Vegas) are scored with the listed home team at home; research decision for ChatGPT.
+- [ ] Fix the Windows temp-folder cleanup error in `test_split_clippers_blocks_only_affected_quotes` (workbook file handle still open at cleanup).
+
+No frozen scorer, probability, tier, EV/Kelly method, authorization, wager record or account P&L was changed.

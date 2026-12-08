@@ -36,6 +36,7 @@ $log = Join-Path $logDir ('nba_daily_{0}_{1}.log' -f $slate, [DateTime]::UtcNow.
 
 function Write-Log([string]$Text) { Add-Content -Path $log -Value $Text -Encoding UTF8 }
 
+# Start-Process joins -ArgumentList with spaces and does not quote: no argument may contain a space.
 function Invoke-Step([string]$Name, [string]$Exe, [string[]]$Arguments) {
     Write-Log ("`r`n=== {0} ({1:u})`r`n> {2} {3}" -f $Name, [DateTime]::UtcNow, $Exe, ($Arguments -join ' '))
     $out = [IO.Path]::GetTempFileName()
@@ -61,7 +62,7 @@ if (-not $NoUpdate) {
         Write-Log 'fast-forward failed; continuing on the current commit'
     }
 }
-Invoke-Step 'code commit' 'git' @('log', '-1', '--format=%H %cI %s') | Out-Null
+Invoke-Step 'code commit' 'git' @('log', '-1', '--format=%H|%cI') | Out-Null
 $results = Invoke-Step 'ESPN finals' $Python @('-m', 'gambling', 'results', 'fetch', '--sport', 'NBA',
     '--date', $resultsFrom, '--through', $resultsThrough)
 if ($results -ne 0) { Write-Log 'results fetch failed; the scorer blocks on its own if history is too stale' }
