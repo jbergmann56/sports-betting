@@ -1,0 +1,52 @@
+name: NHL completed-results certification
+
+on:
+  pull_request:
+    branches: ["sport/nhl"]
+    paths:
+      - "gambling/betsheets/nhl/completed_results.py"
+      - "gambling/db/official_results.py"
+      - "gambling/db/migrations/0012_official_result_evidence.sql"
+      - "tests/test_nhl_completed_results.py"
+      - ".github/workflows/nhl-results-certification.yml"
+  workflow_dispatch:
+    inputs:
+      result_date:
+        description: "America/Chicago date with all games completed (YYYY-MM-DD)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  completed-results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Capture and import completed official results
+        env:
+          REQUESTED_RESULT_DATE: ${{ github.event.inputs.result_date }}
+        run: |
+          set -euo pipefail
+          result_date="$REQUESTED_RESULT_DATE"
+          if [ -z "$result_date" ]; then
+            result_date=$(python -c "import datetime as dt; from zoneinfo import ZoneInfo; print((dt.datetime.now(ZoneInfo(\"America/Chicago\")).date() - dt.timedelta(days=2)).isoformat())")
+          fi
+          echo "Certifying completed NHL results for $result_date"
+          python -m gambling.betsheets.nhl.completed_results --date "$result_date" --output artifacts/official-results
+          python -m gambling.db.official_results --capture artifacts/official-results --database modeldata-cert.sqlite
+      - name: Run completed-results tests
+        run: python -m unittest tests.test_nhl_completed_results -v
+      - name: Upload official result evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-completed-results-${{ github.run_id }}
+          path: artifacts/official-results
+          if-no-files-found: error
+          retention-days: 30

@@ -1,10 +1,11 @@
 # Model-input store (`md_*` tables in `data/gambling.sqlite`)
 
-**Status (2026-11-25):** migration `0006_model_data`, import pipeline and reproduction proof implemented
-in `gambling/modeldata/`. Proven on a copy of the history database rebuilt from the frozen archive: the
-five golden fixtures replay identically from inputs materialized from the database, and the 19
-pre-existing tables are unchanged. **Not yet applied to the user's real `data/gambling.sqlite`** (M1 in
-`ROADMAP.md`). MySQL/Azure was dropped by user decision; there is one SQLite file and one migrator.
+**Status (2026-12-03):** migration `0006_model_data`, import pipeline and reproduction proof are implemented
+in `gambling/modeldata/`. The user's real `data/gambling.sqlite` had migrations 0006–0009 already applied
+when checked on December 3; migration 0010 and the NBA history master were then validated on a copy and
+applied to that live file after an external verified backup. Four published NBA history versions reproduce
+10,546 rows through December 2. The five golden fixtures had already replayed identically on a copy.
+MySQL/Azure was dropped by user decision; there is one SQLite file and one migrator.
 
 ## 1. Purpose and scope
 
@@ -114,11 +115,17 @@ the database as dataset `ncaabb/master`:
 - **Each run:** `append_records(dataset, records, run_id=...)` or `python -m gambling.modeldata append FILE --dataset ncaabb/master --run-id RUN` writes one `APPEND` version. It is chained to the previous head by `parent_version_id` and records which run produced it in `produced_by_run`. Only new or changed records are stored. A record identical to one already in the chain is skipped, and a rerun with nothing new writes nothing. Passing a full re-export is fine: only its delta is stored, and the re-export's SHA-256 goes into the provenance.
 - **Corrections:** a record with an existing `game_id` (for example, a final score filled in) supersedes the earlier one in the master view. The earlier record is kept (`master_rows(..., latest_by_key=False)`).
 - **Reading:** `master_rows("ncaabb/master")`, `master_rows(..., as_of_utc=T)` (the master as it stood at T), or `python -m gambling.modeldata master ncaabb/master OUT.csv`.
+- **Availability:** an append without `--available-from` gets its import time, so `version_as_of` can select it. Set `--available-from` only to a verified time at which the source was actually available. An as-of master includes a version only after both its creation and availability times. A later result must never appear in an earlier pregame replay.
 - **Rules:** the columns must match the base exactly; a schema change needs a new `FULL` version. A `RETRACTED` append drops out of the chain, and the next append attaches to the last good version. Appends to a published master are published. Appends inherit the base's sensitivity (`CONTAINS_USER_OBSERVATION_FLAGS`).
 
 Verified on the real file: the rebuilt master matches the original on all 29,008 × 134 values, and re-appending the full file stores 0 records (2.6 s).
 
-**Not yet wired:** the NCAABB adapter is last in the sport order, so no daily NCAABB run calls `append_records` yet. That call becomes the final step of the NCAABB pipeline when it is built.
+**From a scoring run:** `gambling.models.ncaabb.v4_legacy.append_run_to_master(store, inputs, run_id)` turns the run's pregame scoring inputs into master rows and appends them.
+- **Key:** the ESPN `game_id`, the same key the master uses.
+- **Columns:** the 58 columns the inputs share with the master are copied verbatim. The 76 master-only columns (results, unit nets, source audit) are left empty, because the archive has no builder that derives them. `record_origin` and `notes` say so.
+- **Reruns:** the records hold no run ID, so a rerun of the same inputs appends nothing. The run is recorded as the version's `produced_by_run` and must be registered first.
+- **Verified on the real master:** 29,008 + 13 records after the Nov 1 run, and 0 added on rerun.
+- **Not yet automatic:** there is no daily NCAABB pipeline yet. The call becomes its final step.
 
 ## 7. Import pipeline
 
@@ -164,6 +171,16 @@ The import produced 48 sources and 37 versions. The runs reference 13 registered
 1. Make a verified offline backup of `data/gambling.sqlite` with `snapshot` or a file copy plus SHA-256, stored outside the repository.
 2. Copy the file, run `python -m gambling.modeldata --db COPY migrate`, and confirm the counts (32 batches, 10,158 quotes, 10,173 scores) and the hashes of the existing tables are unchanged.
 3. Only then migrate the live file. `python -m gambling db` applies 0006 automatically the next time the database is opened, so step 1 must come first.
+
+The December 3 NBA application followed this order. The pre-import live file had 10,173 model scores,
+10,158 market quotes and no `md_datasets`; migrations 0006–0009 were present. An SQLite online backup was
+verified outside the repository (SHA-256 `55892b770e0037f56ef738b00658e76e6bfbbb24e710b350e35a98b1cb862222`).
+On a copy, migration 0010 and the four NBA history versions passed lossless verification; the materialized
+10,546-row master matched the independently derived history SHA-256
+`7291f54d8862f74d124c66bc7284838f7582ad2062ccdda1b9f86e7bc57c55ef`. The same import then
+passed on the live file, with original `model_scores`, `market_quotes`, `capture_batches`, `quote_cohorts`
+and `wager_links` row hashes unchanged. Full capture and score provenance is in
+`docs/model-data/NBA-live-integration-2026-12-03.md`.
 
 ## 10. Backup and recovery
 
@@ -234,3 +251,13 @@ Tested with the SHA-256-pinned archive (9a1989e736f310a697c21affd339e5bdd384b0da
 ### NFL capture bridge verification
 
 The third archived timestamped November 17 board produced 132 shared scoring rows for 66 quotes, with zero production authorization. Six bridge safety/contract tests passed from hash-verified repository code after adding the cutoff-before-start gate, including missing sides, duplicate IDs, unsupported week, mirrored lines, unknown teams, conditional ties and authorization isolation. The third-board execution preceded the final cutoff gate; the new gate passed unit tests. R2 remains archived research only: feature freshness and retrospective cutoff safety have not been certified, and the bridge is not a live scoring adapter. Continue with a current authoritative chronology and per-run as-of feature certification.
+
+## Cross-sport synchronization (2026-11-28 draft)
+
+See [authoritative dataset synchronization inventory](dataset-sync-inventory-2026-11-28.md). Explicit reviewed manifests support a read-only audit and atomic STAGED import of CSV sources via `python -m gambling.modeldata.sync_sources`. Actual accounts retain the separate importer; missing archives remain explicit blockers. This is not a completed operational database sync.
+
+## M1 live database status (2026-12-07)
+
+A fresh read-only search did not find SQLite database bytes in this workspace, Library, Shared with me, or the accessible Google Drive locations. The December 6 import receipt identifies the PC database path, its pre- and post-import SHA-256 values and a verified pre-import backup, but those files remain on the user's Windows machine and were not readable from this workspace. A separate historical rolling archive was available in the workspace and passed ZIP CRC plus embedded SQLite integrity/readback checks; its hash, contents, and date coverage are documented in [the inventory](dataset-sync-inventory-2026-11-28.md). It was not imported or treated as the current working database. The frozen history archive and disposable test databases are not substitutes for the current database.
+
+PR #22's manifest-based staged importer and tests are in the repository branch; its passing CI validates code only. The December 6 NCAABB receipt identifies the working PC database and a verified pre-import backup. The migration freeze record documents prior PC application of 0006 and 0007. Current migration verification, Plan F source readback and restore verification require access to the SQLite files. Account records remain separate and were not imported. See the dated locator audit in dataset-sync-inventory-2026-11-28.md.

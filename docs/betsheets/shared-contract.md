@@ -55,6 +55,41 @@ A sheet has one row per quoted side × each release **registered for that side's
 
 When a release supplies its own push probability (NHL Day-0 totals on integer lines), the row is `SCORED` with `push_probability_status=MODEL`, and EV and Full Kelly use it. This is in contrast to `CONDITIONAL_SCORED` (push unknown).
 
+### NHL V11 pasted-board compatibility view (draft)
+
+The native V11 output is a separate research compatibility view, not a normalized shared-schema replacement. Inline Betsheet is the chronologically sorted positive-EV view; Inline All Scored retains every row, including Pass, Lean, unavailable, zero and negative EV. Grand Salami retains all supplied sides, with market-side actual P&L distinguished from model attribution. Baseline EV, Full/Adjusted Kelly, actual dollars, paper units, counts, cutoffs, original tier and source status remain alongside each applicable row. Blank values stay blank. The strict pasted-board adapter requires all attested games and complete paired main markets; partial-board handling and live quote certification remain separate gates.
+
+NHL V11 partial mode conserves every expected model-side slot for the attested schedule and every supplied GS side. Missing/incomplete games are explicitly blocked with known prices preserved, no inferred line or model output, and no eligibility. The positive-EV view excludes blocked rows. Grand Salami is blocked, not rescaled, when slate coverage is incomplete. This is a conservative fallback until within-game market dependency parity is independently verified.
+
+For NHL V11 partial mode, independently supported Day-0 pairs may replace blocked slots using the frozen scorer's original functions. The derived output distinguishes recovered research rows from native rows and remaining blocked records, retains source provenance and original tiers, and may include exact saved external EV and historical segment aggregates. No implied substitute market or price is allowed. Other incomplete-game models and aggregate slate markets remain blocked unless independently validated.
+
+NHL standalone output acceptance separates verified scoring from Excel delivery. Retry uses only manifest-pinned accepted CSVs, receipts and diagnostics; no re-scoring, quote refresh or database access. A failed renderer retains the full score ledger and records a separate delivery error. Never present a missing or failed workbook as complete. A previously accepted research snapshot is not a current quote solely because the workbook is regenerated.
+
+The NHL aggregate feed adapter may recover six Grand Salami sides from the exact selected raw captured event only when dated official-time settlement rules, schedule membership attestation, valid paired prices/lines and pregame freshness are documented. Unrecognized rule schemas or incomplete aggregate pairs remain blocked in source audit; valid captured contracts with incomplete individual slate coverage remain explicitly blocked in the all-row output. A synthetic feed replay does not certify live source semantics.
+
+The recovered V14 original Grand Salami empirical totals method is a historical replay diagnostic only: its residual-equality mass can be nonzero on half-goal contracts, where pushes are impossible. Do not emit it as an accepted settlement probability or operational EV/Kelly record. Preserve the existing frozen V11 research outputs pending a separately evaluated and reviewed coherent distribution.
+
+NHL workbook delivery now requires a 35-field standardized output schema, row identity uniqueness and chronological primary views. The all-row and positive/GS views are verified cell-by-cell against the accepted CSV (numeric tolerance only for spreadsheet storage precision); blanks must stay blank and blocked forecast fields must be empty. No derived replacement Kelly or missing baseline. Real archived retry produced 18 sheets and independently passed 10,010 primary-view cell checks. Diagnostic tabs retain structural checks; no full diagnostic-cell parity claim.
+
+NHL complete archived one-command acceptance passed (240 records, 43 positives, 18 sheets, 10,220 primary-view cells, byte-identical native scoring reference). Partial scoring produced byte-identical 240-row derived ledger and independently retried Excel successfully (10,010 cells); outer execution timeout interrupted the initial renderer. Each new delivery attempt persists started.json before invoking renderer; no final receipt means incomplete, never certified as delivered. Neither archive run establishes live quote availability.
+
+
+## Interactive in-chat betsheet standard (user approved 2026-11-29)
+
+Applies to every sport. Default view includes every calculated positive-EV model signal, including provisional/research, with verified and provisional evidence distinguished. Show All and model-specific filters with counts, a confirmed-new-only toggle, and sorting by scheduled Central Time (default), EV, historical actual P&L, or paper P&L. Unknown prior comparison is not confirmed new. Show displayed signal count, unique physical contract count (event/market/selection/line, independent of release), and arithmetic mean EV of displayed signals; no implied portfolio EV. Include time, selection/line, exact model release and role, original tier, EV, Full Kelly, Adjusted Kelly, actual historical segment P&L, actual P&L per bet, primary baseline EV (instead of paper P&L units in chat), evidence/status and change status. Keep source timestamps and odds in complete exports; nulls display as dash, not zero. Separate actual and paper results, report their cutoff and attribution; do not sum overlapping cohorts. All-row Excel/CSV remain unfiltered. Grand Salami supplied paired markets score independently of absent unrelated spread quotes when full-slate and frozen model dependencies are met; missing quotes remain unavailable, not Pass. No new authorization or model changes. This is an approved presentation specification, not a claim of implemented UI or replay parity.
+
+Revision approved 2026-11-29: show primary baseline EV in chat even when unavailable; retain paper P&L units in complete exports. NHL primary PuckCast, secondary MomentumNHL; NBA Dunks & Threes with Hoops comparison; NCAABB T-Rank. Other sports use only established sourced baselines. Compare identical Bovada contract, price and settlement semantics; missing forecast or unsupported market stays null. Sorting by baseline EV may be offered; nulls last.
+
+NHL copied Grand Salami header supports the original six-side layout and exact four-side layout with spread heading but no spread quotes (ML and totals paired). Do not require an unrelated spread or synthesize an unoffered contract. Complete attested schedule remains mandatory for aggregate scoring; partial slate blocks only the supplied aggregate sides. Implementation tests pending CI at this revision.
+
+### ChatGPT manual sportsbook intake scope (2026-11-29)
+
+User decision: sportsbook lines are always pasted by the user when operating through ChatGPT, including NHL Grand Salami. Automated Bovada and Grand Salami retrieval are excluded from ChatGPT acceptance requirements and deferred to the standalone scoring application. Earlier live sportsbook capture milestones are superseded for this interface only; retain existing capture code and manual intake validation. Automated official schedules, completed results and external forecast baselines remain in scope. Continue partial-slate delivery acceptance, baseline ingestion, modeldata integration and reproducibility; no statistical calibration or model promotion.
+
+
+## Completed-result evidence (2026-12-03)
+
+Official completed-result captures are supporting provenance for historical reconciliation only. They do not add or alter bet-sheet columns, EV/Kelly calculations, model tiers, bet status, authorization, or wager/account records. A result import must retain the raw-response hash, capture timestamp, source URL, and per-game evidence while preserving all previously recorded quote and score rows.
 ### Single-release markets and one-sided rules (2026-11-25, NCAAFB)
 
 A market may have one shared release instead of a champion/challenger pair. NCAAFB moneyline and totals are such components, used by both spread configurations; the adapter asserts that both configurations' columns are identical before emitting one row per side. Rules that evaluate only one side emit `NOT_EVALUATED_BY_MODEL` for the other side, with the rule as reason (`RULE_EVALUATES_UNDERDOG_ONLY`, `RULE_EVALUATES_UNDER_ONLY`, `RULE_EVALUATES_HIGHER_SLOPE_SIDE_ONLY`). A rule that evaluated its side and passed is `EVALUATED` with the recorded reason.
@@ -62,3 +97,26 @@ A market may have one shared release instead of a champion/challenger pair. NCAA
 ### Registered releases without artifacts (2026-11-25, NBA R3)
 
 A release that is registered for the sport but whose artifacts are missing still gets one row per quote. These rows have `model_status=BLOCKED`, a reason that starts with `ARTIFACTS_MISSING`, and no probability. The champion/challenger view therefore shows the missing challenger explicitly. No stand-in probability is ever reconstructed for it.
+
+### NHL V11 offline compatibility output (2026-11-28, draft)
+
+The V11 store-only runtime is a frozen saved-board compatibility path, not yet an implementation of the common v2 sheet schema. Its native all-scored CSV/Excel output must preserve every row, original model/tier, full and adjusted Kelly where available, external baseline EV, separate actual-dollar and paper-unit historical segment P&L, and Grand Salami rows with their research status. The runtime's source pins do not confer model release or wagering authority. A future normalized adapter must map release IDs and quote IDs explicitly, retain native values/provenance, and verify all-row parity before replacing this output. See [NHL V11 source authority](../model-data/nhl-v11-authority.md).
+
+For the draft NHL compatibility path, a run using a modeldata research checkpoint emits a separate modeldata_state_pin.json receipt containing the exact source digest. Existing native V11 output hashes are not rewritten. An explicit research checkpoint is required unless the caller chooses an isolated compatible state file; no implicit latest selection or account fallback is permitted.
+
+### Recorded eligibility flags (2026-11-25, NCAABB)
+
+When a release records its own pre-bet eligibility decision (NCAABB V4 `stake_eligible`), `action_class` follows that flag: eligible means QUALIFIED. The model's tier label stays in `original_tier` and may differ (V4 marks some "Lean" rows eligible). The adapter never re-tiers. A difference between flag and label is documented in the sport file for review.
+
+### Project-wide interactive ChatGPT presentation (2026-11-29)
+
+User preference: use an interactive positive-EV table for NBA, NCAABB, NCAAFB, NFL and NHL. Default to All models, with model/release filters (Champion, Challenger, research or external baseline as applicable), counts derived from displayed rows, and an optional new-signals-only checkbox (off by default). Retain chronological Central Time ordering, odds, original tier, EV, Full Kelly, Adjusted Kelly when supplied, supported external baseline EV and new/existing labels. Distinguish conditional EV, unverified quote timing and research-only authorization; distinguish unavailable Adjusted Kelly from zero authorized stake. Keep all rows in Excel/CSV. UI filtering never changes model eligibility, data, settlement or authorization. This is a ChatGPT presentation preference, not an application implementation claim.
+For an NBA manual board with a split Clippers history identity, Current Lines retains every affected quote with the status `BLOCKED_SPLIT_TEAM_IDENTITY`. Other matchups can still be scored.
+
+Manual NBA boards may show historical reconciled cash totals and cash per bet. Market aggregates appear in P&L Summary. Scored rows receive cash attribution only with strict pre-bet release, market, and tier evidence. The earliest board quote time bounds the eligible settlements.
+
+For an NBA cash segment, the account link must have the cleanser's exact-contract-and-price grade, its quote time must match the linked score at recorded millisecond precision, and its recorded original frozen tier must agree with the linked production-authorized score. Missing tier or a moved-price link leaves model cash P&L unavailable; market-level ledger amounts remain separate.
+
+The manual NBA workbook status and run manifest identify ESPN-checked history or an offline snapshot. An unresolved or conflicting required result blocks the operational scoring run.
+
+Open exposure is displayed only when a complete separate-account export window covers the board quote time. Reconstruct the open set from each NBA ticket's recorded placement and settlement times at that cutoff, including tickets now settled and excluding tickets placed later. A missing placement time that could affect the open set is `UNKNOWN_TICKET_TIME`; an uncovered cutoff is `UNKNOWN_COVERAGE`. Neither status substitutes zero.

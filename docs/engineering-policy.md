@@ -36,4 +36,6 @@ Each PR must declare verification commands/results and whether historical score/
 
 ## Branch and release policy
 
+Research branches (`research/*`, `codex/*`) may change only `docs/research/` and `scripts/research/`; CI enforces this with `scripts/check_research_paths.py`. Scheduled ChatGPT/Codex jobs follow `docs/research/JOB_SCOPE_RULES.md` and reach the application only through decision records.
+
 `main` = validated integration/production authority. The branches `sport/nfl`, `sport/ncaafb`, `sport/nba`, `sport/nhl`, `sport/ncaabb`, and `ui/streamlit` isolate ongoing work; shared work uses short-lived `feature/core-*` branches. All promotions require PR review, CI, regression evidence, and explicit model-authorization records. Follow `docs/branch-strategy.md`.

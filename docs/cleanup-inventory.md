@@ -13,6 +13,12 @@ The reorganization may identify low-value historical files. A Git-ignored direct
 
 **Must remain tracked:** `legacy_models/` published artifacts and hashes, `legacy_ops/` audit scripts, `legacy/v1_app/` historic code, `data/GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip`, tests/fixtures, numbered SQLite migrations and release registry. These are evidence, even if not needed at runtime.
 
+## Redactions of tracked evidence
+
+| Date | Path | Change | Original | Authority |
+|---|---|---|---|---|
+| 2026-11-26 | `legacy/v1_app/odds_api_historical_nfl_events.py` | Hard-coded Odds API key replaced with `None`; script exits if run. Still tracked; no other line changed. | Unchanged in Git history at `0cc1195` / `39a8f89` | User instruction "quarantine the odds api key" (`docs/security/odds-api-key-quarantine.md`) |
+
 ## Safe local archival procedure
 
 1. Make an independent snapshot of repository and non-Git data; verify checksums/restoration.
@@ -21,3 +27,7 @@ The reorganization may identify low-value historical files. A Git-ignored direct
 4. Never move already committed credentials into an ignored folder and assume history is clean. Rotate exposed credentials and explicitly remediate old commits if applicable.
 
 `.gitignore` blocks future additions to `.local_archive/`; it does not untrack already committed files.
+
+## NBA consolidated branch review (2026-11-29)
+
+Retain the recovered R3 and V3 frozen release folders alongside R4, including release manifests, coefficients, historical correction inputs and provenance. They are required by the consolidated scorer and portable runtime verification. Retain the original golden fixtures even when reporting schemas evolve; tests project the older reference into the new cash-only schema. No deletion, untracking or backup claim is made by this review. Generated portable ZIPs and refreshed derived histories are distributions, not replacements for frozen release artifacts; private accounts data remains outside the portable package.

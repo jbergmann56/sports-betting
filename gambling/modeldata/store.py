@@ -316,15 +316,17 @@ class Store:
                     latest_by_key: bool = True) -> list[dict]:
         """The cumulative master: every record of the chain, later records superseding earlier ones by key.
 
-        ``as_of_utc`` limits the chain to versions created at or before the cutoff, so a historical run
-        sees the master as it stood then.
+        ``as_of_utc`` limits the chain to versions created and available at or before the cutoff, so a
+        historical run cannot read data before it was observed.
         """
         chain = self.chain(dataset_id)
         if as_of_utc:
             cut = _ts(as_of_utc)
-            created = dict(self.fetchall("SELECT version_id, created_utc FROM md_dataset_versions WHERE dataset_id = ?",
-                                         (dataset_id,)))
-            chain = [v for v in chain if _ts(created[v]) <= cut]
+            visible = {vid: (created, available) for vid, created, available in self.fetchall(
+                "SELECT version_id, created_utc, available_from_utc FROM md_dataset_versions WHERE dataset_id = ?",
+                (dataset_id,))}
+            chain = [v for v in chain if _ts(visible[v][0]) <= cut and
+                     (visible[v][1] is None or _ts(visible[v][1]) <= cut)]
         if not chain:
             return []
         keys = self._version_meta(chain[0])["key_columns"] if latest_by_key else None
@@ -349,6 +351,8 @@ class Store:
         chain = self.chain(dataset_id)
         if not chain:
             raise ModelDataError(f"{dataset_id} has no FULL base version to append to")
+        if run_id and not self.fetchone("SELECT run_id FROM md_model_runs WHERE run_id = ?", (run_id,)):
+            raise ModelDataError(f"run {run_id!r} is not registered; register_run before appending its records")
         head, base = chain[-1], self._version_meta(chain[0])
         columns = self.columns(chain[0])
         for n, rec in enumerate(records):
@@ -374,6 +378,9 @@ class Store:
         w.writerows(new)
         data = buf.getvalue().encode("utf-8")
         label = label or f"append-{utcnow()}-{sha256_bytes(data)[:12]}"
+        # An unpinned append is observable no earlier than this import. Without
+        # an availability time, version_as_of can never select the new head.
+        available_from_utc = available_from_utc if available_from_utc is not None else utcnow()
         with self.tx():
             sha = self.register_source(data, f"{dataset_id.replace('/', '_')}_{label}.csv", base["sensitivity"],
                                        provenance, actor)
