@@ -13,6 +13,11 @@ A discussion is never evidence that a model was promoted. The model registry and
 
 - `decisions/2026-11-24-claude-replay-six-questions.md`: six methodological answers to Claude's five-sport replay questions, with verified repository evidence and unresolved provenance separated.
 
+## Sport research plans
+
+- [NBA authority index and Plan B](nba/README.md): external calibration, internal
+  comparison, features/early-season models and portfolio research.
+
 ## NHL Grand Salami research
 
 - [Research plan](plans/2026-12-03-nhl-grand-salami.md): evidence, prioritized work, paired comparison protocol and promotion gates.

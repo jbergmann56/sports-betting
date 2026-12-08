@@ -1,0 +1,98 @@
+# Plan B — NBA Model Research and Calibration
+
+Recorded November 29, 2026 from the user's plan. This is a separate, non-blocking research workstream. Plan A retains operational daily scoring and betsheets. Pending research does not block an already approved operational release.
+
+GitHub records the plan, decisions and implementation handoffs. Use the existing `gambling/modeldata` store for research data. Start at [the NBA authority index](README.md).
+
+## 1. External baseline calibration
+
+| ID | Research task | Status |
+| --- | --- | --- |
+| EXT-01 | Dunks & Threes historical projection collection | Pending |
+| EXT-02 | D&T moneyline probability calibration | Pending |
+| EXT-03 | D&T margin residual distribution analysis | Pending |
+| EXT-04 | D&T spread probability calibration | Pending |
+| EXT-05 | D&T total residual distribution analysis | Pending |
+| EXT-06 | D&T totals probability calibration | Pending |
+| EXT-07 | D&T integer-line push probability estimation | Pending |
+| EXT-08 | D&T out-of-sample validation | Pending |
+| EXT-09 | Hoops probability calibration | Pending |
+| EXT-10 | Historical external baseline performance comparison | Pending |
+
+## 2. Champion and challenger research
+
+| ID | Research task | Status |
+| --- | --- | --- |
+| MOD-01 | R3 versus R4 comparative backtesting | In progress — retrospective frozen diagnostic complete; chronological OOS and profitability pending |
+| MOD-02 | V3 broad-market profitability analysis | Pending |
+| MOD-03 | Spread segment profitability research | Pending |
+| MOD-04 | Moneyline segment profitability research | Pending |
+| MOD-05 | Over/Under segment profitability research | Pending |
+| MOD-06 | Positive-EV threshold optimization | Pending |
+| MOD-07 | Probability calibration diagnostics | Pending |
+| MOD-08 | Seasonal and market regime stability | Pending |
+| MOD-09 | Challenger promotion evaluation | Pending |
+
+## 3. Feature engineering and early-season models
+
+| ID | Research task | Status |
+| --- | --- | --- |
+| FEAT-01 | Exact original V27 feature parity certification | Partially established |
+| FEAT-02 | Early-season 0-day model validation | Pending |
+| FEAT-03 | First 10 games versus regular-season model | Pending |
+| FEAT-04 | Prior-season versus current-season SRS transition | Pending |
+| FEAT-05 | SRS slope research | Pending |
+| FEAT-06 | Elo and rolling-margin research | Pending |
+| FEAT-07 | Back-to-back fatigue effects | Pending |
+| FEAT-08 | Three games in four days effects | Pending |
+| FEAT-09 | Four games in six days effects | Pending |
+| FEAT-10 | Offensive and defensive form analysis | Pending |
+| FEAT-11 | Playoff-specific model segmentation | Pending |
+
+## 4. Adjusted Kelly and portfolio research
+
+| ID | Research task | Status |
+| --- | --- | --- |
+| SIZE-01 | Adjusted Kelly methodology certification | Pending |
+| SIZE-02 | Historical sizing performance | Pending |
+| SIZE-03 | Probability uncertainty adjustments | Pending |
+| SIZE-04 | Same-game exposure dependence | Pending |
+| SIZE-05 | Cross-game correlation research | Pending |
+| SIZE-06 | Existing wager exposure optimization | Pending |
+| SIZE-07 | Fractional Kelly evaluation | Pending |
+| SIZE-08 | Portfolio drawdown analysis | Pending |
+| SIZE-09 | Out-of-sample sizing validation | Pending |
+
+## Scope of established feature evidence
+
+FEAT-01 includes a research replay of all 28 features on the 8,909-game corrected prior-day training reference, including missing masks, within 1e-10. Frozen reduced-spread and ten-game totals forecasts reproduce within numerical tolerance. Original V27 executable identity, current live feature parity, chronology provenance and out-of-sample calibration remain uncertified. See [the scoped decision](../decisions/2026-11-29-nba-feature-compatibility.md).
+
+## MOD-01 checkpoint status
+
+The first frozen R3/R4 comparison is now recorded under
+[checkpoint 1](checkpoint-1/README.md). It is a retrospective structural
+diagnostic on identical historical outcomes, not an out-of-sample backtest:
+R3 has lower retrospective margin MAE and moneyline loss in this cohort, while
+total MAE is indistinguishable at the reported precision. The result does not
+authorize a promotion, profitability claim, calibration refit or production
+change. Chronological out-of-sample scoring with authentic price cohorts and
+pre-registered decision rules remains open.
+
+## Research governance
+
+- Preserve frozen R4, R3 and V3 releases.
+- Conduct research independently of operational scoring.
+- Use authoritative modeldata with chronological, out-of-sample validation.
+- Preserve historical evidence and reproducibility.
+- Keep proposed model changes separate from production.
+- Never automatically promote a challenger.
+- Return validated research artifacts to Plan A only when ready for integration.
+
+Fractional Kelly is a research comparison, not permission to change frozen sizing or apply a second uncertainty haircut. R3 and R4 alternative portfolios remain separate. Actual P&L always means reconciled cash winnings/losses from the separate accounts store. Label simulated returns separately.
+
+## Execution and handoff
+
+Begin with source reconciliation and FEAT-01 evidence, collect contemporaneous external projections, compare internal models on identical authoritative chronology and authentic price cohorts, then evaluate sizing with its own uncertainty/exposure evidence. Threshold selection stays within chronological development; previously examined periods are not untouched holdouts.
+
+Each completed task records exact versions/hashes, exclusions, code commit, chronological fit/test boundaries, uncertainty and decision under `docs/research/decisions/`. Operational integration follows [the research-to-development protocol](../../handoff/RESEARCH_TO_DEVELOPMENT.md), with regression evidence, review and a separate authority decision. No production probability, tier, calibration or sizing change is authorized by this plan.
+

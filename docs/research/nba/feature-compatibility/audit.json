@@ -1,0 +1,13 @@
+{
+  "games": 8909,
+  "historical_feature_parity_verified": true,
+  "remaining_mismatch_features": [],
+  "max_league_difference": 8.526512829121202e-14,
+  "production_authorized": false,
+  "inputs": {
+    "nba_historical_source/NBA_V27_CORRECTED_PREGAME_COMPARISON/reference_engine.py": "205bda15db7572eabd7157bd3a3b373384b58910c79129088ed8e5f1073195a8",
+    "nba_nested/v414/platform/live_platform/code/features.py": "d9f8b2bc16da2ff7c5df70a48ddc5745bd7ed38f20eb67ac6f592a07c77bc398",
+    "nba_recovered/historical_features_reference.csv": "31152f8d9694d88c0a2f10bc5cb69db6f22d8db15a9dadc264e9042a8853d301",
+    "nba_recovered/v0817-research/parameters.json": "61a8a07141ff874b48b7cf7749fac52a7f1bec2953da2e39f6d8f989165c7e14"
+  }
+}

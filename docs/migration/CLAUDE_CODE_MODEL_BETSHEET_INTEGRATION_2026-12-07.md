@@ -181,3 +181,41 @@ No existing work requires deployment to a remote cloud server. Claude Code can b
 **Primary success metric:** one deterministic software run of a user-pasted or validated captured board produces the same immutable quote+release-scored complete betsheet, fully traceable account P&L and derived views, whether accessed by CLI, workbook, UI or supplied to ChatGPT.
 
 **Related:** `CLAUDE.md`, `docs/engineering-policy.md`, `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`, `docs/betsheets/shared-contract.md`, `docs/model-authority.md`, `ROADMAP.md`.
+
+## Ownership and synchronization amendment — 2026-12-07
+
+**Decision direction:** consolidate all operational bet-sheet development and production in Claude Code's application. ChatGPT/Codex retains model research, calibration, evaluation, challenger implementation in research branches, reproducible experiments and model-transfer packages. This amendment is the proposed operating policy; it does not certify any sport for live cutover or promote a release. Once adopted, it supersedes the transitional routine ChatGPT bet-sheet production language in section 1 and related handoff guidance. Existing operational code, historic bet sheets and unresolved tasks must be preserved and transferred, not deleted.
+
+### Responsibilities
+
+| Activity | Owner |
+|---|---|
+| Daily pasted Bovada board, parsing, quote/feature refresh, runtime scoring, all-rows ledger, Excel/CSV/JSON, mobile/dashboard presentation and troubleshooting | Claude Code |
+| Actual account import, settlement reconciliation, operational cash P&L joins | Claude Code |
+| Statistical hypotheses, historical evaluation, calibration, model/segment research, challenger experiments, uncertainty and dependence | ChatGPT/Codex |
+| Candidate executable scorer/parameters, data manifest, model specification and reproducible golden expectations | ChatGPT/Codex |
+| Candidate integration, adapter parity, release registry, regression tests, operational deployment/rollback | Claude Code |
+| Independent model-performance evaluation and promotion recommendation | ChatGPT/Codex |
+| Production model promotion and sport cutover approval | User |
+
+ChatGPT may execute historical or matched-board scoring for research, replay and independent verification. It must not maintain another routine daily bet-sheet engine. A research forecast is not an authorized operational score. Where Claude's sport runtime is not yet certified, report the gap rather than present a fresh unverified board as a production result.
+
+### Minimum synchronization protocol
+
+1. **Before work:** fetch current remote main and the relevant operational/research branch; record full base SHA, currently registered release IDs and roles, latest verified input snapshot identity, schema version and data cutoff. Inspect pending handoffs and relevant PR dependencies. Report divergence and conflicts; do not silently overwrite another branch's work.
+2. **After a meaningful research result:** publish one dated decision record using the existing research decision/implementation convention. Include exact model ID and role, executable implementation or precise mathematical/feature specification, coefficient/artifact hashes, environment, source dataset IDs and cutoffs, uncertainty, evaluation and golden tests, exclusions, intended output-contract changes, and unresolved blockers. Keep private/large data outside the public repository in the established private store; supply verified manifests and retrieval instructions. No need to commit every intermediate experiment.
+3. **Implementation receipt:** Claude acknowledges the decision with its GitHub issue/PR or decision-document reference, candidate release ID, source and local snapshot checksums, implementation SHA, parity report and remaining blockers. Integrate candidate releases first as research/shadow; preserve previous model versions and observed scores. Report work that cannot be reproduced.
+4. **Approval and deployment:** compare old vs candidate on identical cohorts, evaluate prospectively where required, and obtain explicit user approval for role/authorization changes. Use the existing append-only model registry rather than a second source of authority. Record the actual installed operational SHA and model manifest hash; each operational run pins the approved release. Test rollback. An approved code merge is not itself permission to promote a model.
+5. **Feedback:** Claude exports immutable predictions, quote provenance, outcomes and reconciled, privacy-safe cash P&L evidence to the existing research handoff path. ChatGPT evaluates them against the exact release and cohort. Do not equate cash P&L with hypothetical or backtest returns.
+6. **Reconciliation:** after meaningful release changes and at least weekly during active integration, compare research candidate IDs, received/implemented versions, deployed champion/challenger IDs, Git SHAs, data snapshot hashes and cutoffs, unresolved blockers and golden-test results. Reuse existing decision records and PRs to record workflow states RESEARCH, READY_FOR_IMPLEMENTATION, IMPLEMENTED, VALIDATED, APPROVED/DEPLOYED or BLOCKED. These workflow states do not replace model authorization. Schedule automation only when explicitly configured and verified.
+
+GitHub synchronizes versioned code, specifications, fixtures and manifests, not chat histories, uncommitted changes or local SQLite data. Keep the existing modeldata SQLite store and separate accounts SQLite store on local disk, transfer consistent checksummed backups or controlled extracts through the approved private storage, and verify restore/import integrity and source coverage. Do not commit sensitive data to Git. Do not create another database or registry just to support the handoff.
+
+### Transition and acceptance
+
+Claude must acknowledge and inventory the unfinished operational scope for NFL, NHL, NBA, NCAAFB and NCAABB, classify the open PRs by operational dependency versus scientific research, and reconcile the operational dependency stack on the actual current heads. Preserve all existing requirements (manual lines; exact source odds; all-row ledger; positive-EV filtered view; tiers; push/tie refunds; full/adjusted Kelly and method/status; external comparisons where available; chronological export and cash P&L with verified lineage). Missing inputs stay blocked, not zero or pass. Do not mass-merge research PRs, retire historical artifacts, or enable a new model by implication.
+
+Retain C0–C7: common runtime/contract, golden replays, per-sport prospective comparisons, account lineage, user-approved cutover and rollback. Claude owns operational implementation even while a sport remains blocked. ChatGPT's matched-board checks are independent scientific acceptance evidence only. The research plans and their scheduled analyses remain separate, nonblocking and unchanged unless explicitly revised. Cloud hosting remains separate from the application handoff.
+
+**Completion evidence:** per-sport acknowledgement, operational dependency reconciliation, verified installed release/data manifests, test and prospective parity report, dated approved cutover record, and a successful reproducible application run. This documentation alone does not establish synchronized runtime or data.
+
