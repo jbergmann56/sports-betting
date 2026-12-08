@@ -31,3 +31,39 @@ Track missing artifacts, exceptions, and any observed discrepancy under the corr
 [The NBA index and Plan B](research/nba/README.md) connect research and implementation
 evidence without changing release status. Existing modeldata remains the shared input
 store. Cataloging does not import data or promote models.
+
+## Adapter status (append-only log)
+
+| Date | Release(s) | Adapter | Evidence | Authority change |
+|---|---|---|---|---|
+| 2026-11-25 | `NFL_REV2_CAL_20261024`, `NFL_W8_FULL_SLOPE_20261026` | `gambling/models/nfl/rev2_legacy.py` (frozen replay) | Golden `NFL_20261110_072712CST`; 72/72 archived score rows match | **None** — roles, tiers, probabilities and wagering flags unchanged |
+| 2026-11-25 | `NHL_ML_DAY0_V1_20261025`, `NHL_PL_DAY0_V1_20261025`, `NHL_OU_DAY0_V1_20261025`, `NHL_ML_V3`, `NHL_PL_V1`, `NHL_V15_CONDITIONAL_COUNT` | `gambling/models/nhl/day0_legacy.py` (frozen replay) | Golden `NHL_DAY0_20261112`; 132/132 archived rows; EV/Full Kelly recomputed by shared pricing equal archived values | **None**: Day-0 remains scoreboard champion with `wagering_authorized=false`; challengers unchanged; PL V1/V15 stay UNSCORED |
+
+### NHL Grand Salami V14 historical replay (2026-11-28)
+
+The original October 12 V14 source package and daily-residual method are recovered for audit. Exact archived checkpoint parity is not settlement certification: the historical method has nonzero residual equality on half-goal lines. It remains historical reference only, not a new release or promoted scorer. See [recovery evidence](sports/nhl-grand-salami-recovery.md). Any integer-goal distribution challenger is a separate research track; existing V11 authority is unchanged.
+
+Two integer-goal GS totals research challengers (symmetric split and parity-matched residuals) eliminate impossible half-goal pushes; neither is promoted. Season-forward 728-slate proxy-line comparison shows near-identical aggregate performance to market-sum Poisson baseline, not V15. No actual price ROI or staking/Kelly authorization. See [research evidence](sports/nhl-grand-salami-recovery.md).
+
+Original V13 paired-moneyline source archive recovered with exact November 4 source checksum; 2621 game IDs and reconstructed bin PMFs match original inputs within floating rounding. Original spread-contract checkpoint still unavailable. Matched V15 *clone* historical research (536 slates; 49 all-observed constituent inputs) does not establish improvement over market-sum Poisson or certify original V15. No new production release, authority switch or staking. See [GS recovery](sports/nhl-grand-salami-recovery.md).
+| 2026-11-25 | `NCAAFB_SPREAD_PP_V2_20261028`, `NCAAFB_SPREAD_CONTINUOUS_V1_20261023`, `NCAAFB_ML_W8PLUS_RULE`, `NCAAFB_OU_RESEARCH` | `gambling/models/ncaafb/w8plus_legacy.py` (frozen replay) | Golden `NCAAFB_20261102`; 186/186 archived rows; rerun identical within 1e-9 | **None**: PP-V2 and ML rule stay wager-authorized as registered; continuous V1 stays challenger (not authorized); OU stays research with zero allocation |
+| 2026-11-25 | `NBA_R4_V27_20261030` (champion), `NBA_R3_20261029` (challenger) | `gambling/models/nba/r4_legacy.py` (frozen replay) | Golden `NBA_R4_20261112`; 12/12 archived rows; rerun identical within 1e-9 | **None**: R4 stays wager-authorized champion; portfolio Adjusted Kelly stays shadow/not certified; R3 shown BLOCKED (artifacts missing) |
+| 2026-11-25 | `NCAABB_V4_PROD_THROUGH2025` | `gambling/models/ncaabb/v4_legacy.py` (frozen replay + master append) | Golden `NCAABB_V4_20261101`; 35/35 archived rows; full rerun identical | **None**: V4 stays wager-authorized champion; action classes follow the recorded `stake_eligible` (7 tier-Lean rows eligible), flagged for review; V5 shadow and V4 validation release not on the sheet (no scorer for this board) |
+| 2026-11-28 | `NFL_REV2_CAL_20261024`, `NFL_W8_FULL_SLOPE_20261026` | `gambling/models/nfl/live.py` + `gambling/pipeline/nfl.py` (week driver: frozen `score.py`, only Week-10 literals parameterized; `UNVALIDATED_GENERALIZED_WRAPPER`) | Week-10 driver text byte-identical to the frozen file; Nov 10 board reproduced by the converter; 36/36 archived rows reproduced by daily runs (1e-12) | **None** — releases, tiers, calibration and wagering flags unchanged; new weeks are not yet validated (M3/M4) |
+| 2026-11-28 | `NBA_R3_20261029` (challenger), `NBA_MODEL_AUTHORITY_V3_FULL_MARKET` (probability layer) | `gambling/models/nba/fullmarket.py` + `gambling/pipeline/nba_fullmarket.py` (frozen R3 scorer recovered from ChatGPT V4.14; V3 layer hash-checked) | Nov 28 handoff regression: R4 3/3 and R3 1/1 original-tier contracts, Full Kelly exact, push-aware EV equals ChatGPT within rounding; 128/128 V3 tiers equal native scorer tiers | **None** — R4 stays champion; R3 challenger, never authorized; V3 broad probabilities shadow for authorization; Adjusted Kelly shadow only |
+| 2026-11-28 | `NBA_R3_20261029` (challenger) | `gambling/models/nba/r3_legacy.py` + opt-in `daily NBA --r3-release-dir` (ChatGPT `feature/nba-r3-recovery` consolidated onto the V4.14 reconciliation) | Pinned manifest `0b7a7519…` = in-repo `legacy_models/nba_r3`; adapter path reproduces the Nov 28 R3 fixture within 1e-9; real R3 on the archived Nov 12 board leaves every R4 champion row unchanged | **None** — opt-in only; R3 stays CHALLENGER, not wager-authorized; registry `ARTIFACTS_MISSING` status not migrated |
+| 2026-11-28 | `NBA_R3_20261029` (artifact status), `NBA_V3_FULL_MARKET_20261122` (new registration) | Migration `0010_nba_r3_recovery.sql` (append-only); daily NBA pipeline scores R3 by default when its pinned release verifies; V3 push table makes integer-line EV unconditional | Golden fixture `tests/fixtures/nba_consolidated_20261128` (verified Nov 28 capture): real frozen R4/R3 reproduce within 1e-9; injected run byte-identical; workbook path byte-identical to daily `fullmarket.csv`; push-aware EV = ChatGPT handoff (Milwaukee +12 4.06%) | **None** — no `model_release_status` row added or changed for R4 or R3 (test-checked); R3 scoring availability only, never PRODUCTION_QUALIFIED; V3 registered SHADOW (scoring 0, wagering 0); R4 V27 segment P&L not assigned to R3 |
+
+### NHL V11 candidate source pin (2026-11-28)
+
+See [V11 source identity and integration status](model-data/nhl-v11-authority.md). The archive is pinned evidence, not a newly promoted release. Registering source bytes does not add or alter model release/status records.
+
+The V11 runtime source pins identify 33 exact assets for private modeldata registration. The derived runtime reconstructs only needed source archive members; it is not a new model release, and import does not change the registry or authorization.
+
+### NFL R2 recovery candidate pin (2026-12-08)
+
+The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksum-pinned research evidence in the shared store (see [model-data/README.md](model-data/README.md)). No release is promoted, no tier or authorization changes, and `NFL_REV2_CAL_20261024` remains the frozen champion; R2 rows stay outside authorized `model_scores`.
+
+### NFL recovery checkpoint import (2026-12-08)
+
+The NFL checkpoint (manual Bovada paste runner, nfelo guard/provisional import, board comparison, scoring archive, wager attribution, release-source workflow) is imported from the external recovery branch `sport/nfl-checkpoint-20261128`, preserved as `archive/nfl-checkpoint-20261128`. It promotes no release and changes no tier or authorization; `NFL_REV2_CAL_20261024` stays the frozen champion and `NFL_W8_FULL_SLOPE_20261026` research-only. nfelo remains a guarded, provisional baseline. See [NFL recovery checkpoint](handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md).

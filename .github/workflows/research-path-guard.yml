@@ -1,0 +1,22 @@
+name: Research path guard
+on:
+  pull_request:
+
+jobs:
+  research-path-guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Research branches change only research paths
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/check_research_paths.py "$HEAD_REF" "$BASE_SHA" "$HEAD_SHA"
