@@ -8,9 +8,9 @@
 3. **Scoring:** ``gambling.models.nfl.live.run_week_scorer`` (frozen score.py with only its Week-10
    literals parameterized; frozen model files), run twice (decision 2026-12-08):
    - SLATE_BOUNDARY features (all games before the first gameday of W) -> champion
-     ``NFL_REV2_CAL_SLATE_20261208``;
+     ``NFL_REV2_CAL_SLATE_20261208`` and challenger ``NFL_W8_FULL_SLOPE_SLATE_20261208`` (migration 0014);
    - FROZEN_ASOF_FALLBACK features (the archived script's snapshot fallback to 2026-10-27) -> the stale
-     ``NFL_REV2_CAL_20261024`` comparison column (SHADOW) and the W8 challenger as registered.
+     ``NFL_REV2_CAL_20261024`` and ``NFL_W8_FULL_SLOPE_20261026`` comparison columns (both SHADOW).
 4. **Sheet/record:** as for NBA/NHL.
 """
 from __future__ import annotations
@@ -23,17 +23,18 @@ from typing import Optional
 from gambling.core.quotes import from_capture_csv
 from gambling.models.base import UNSCORED, ScoreRow
 from gambling.models.nfl import live
-from gambling.models.nfl.rev2_legacy import CHALLENGER, CHAMPION, CHAMPION_SLATE, adapt_dual_sheet
+from gambling.models.nfl.rev2_legacy import (CHALLENGER, CHALLENGER_SLATE, CHAMPION, CHAMPION_SLATE,
+                                             adapt_dual_sheet)
 from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, central_date, finish, git_commit,
                                       new_run_dir, sha)
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
 
 PIPELINE_ID = "gambling.pipeline.nfl/2"
-SHEET_RELEASES = (CHAMPION_SLATE, CHALLENGER, CHAMPION)
+SHEET_RELEASES = (CHAMPION_SLATE, CHALLENGER_SLATE, CHAMPION, CHALLENGER)
 # feature cutoff -> what each column group of that run's frozen sheet is recorded as
 RUN_MAPPINGS = {
-    live.CUTOFF_SLATE: ((CHAMPION_SLATE, "champion", "CHAMPION"),),
-    live.CUTOFF_FROZEN: ((CHAMPION, "champion", "SHADOW"), (CHALLENGER, "challenger", "CHALLENGER")),
+    live.CUTOFF_SLATE: ((CHAMPION_SLATE, "champion", "CHAMPION"), (CHALLENGER_SLATE, "challenger", "CHALLENGER")),
+    live.CUTOFF_FROZEN: ((CHAMPION, "champion", "SHADOW"), (CHALLENGER, "challenger", "SHADOW")),
 }
 
 
@@ -92,7 +93,8 @@ def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     manifest = {
         "pipeline": PIPELINE_ID, "validation_status": VALIDATION_STATUS, "sport": "NFL", "slate_date": slate,
         "run_id": run_id, "started_utc": started.isoformat(), "code_commit": git_commit(),
-        "releases": {"champion": CHAMPION_SLATE, "challenger": CHALLENGER, "comparison": CHAMPION,
+        "releases": {"champion": CHAMPION_SLATE, "challenger": CHALLENGER_SLATE, "comparison": CHAMPION,
+                     "comparison_challenger": CHALLENGER,
                      "driver": "frozen score.py with parameterized Week-10 literals (gambling.models.nfl.live)",
                      "runs": {k: {x: v[x] for x in ("driver_sha256", "sheet_sha256", "releases")}
                               for k, v in runs.items()}},

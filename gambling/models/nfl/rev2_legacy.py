@@ -51,6 +51,9 @@ CHALLENGER = "NFL_W8_FULL_SLOPE_20261026"
 RELEASES = (CHAMPION, CHALLENGER)
 # Champion from 2026-12-08 (migration 0013): same frozen REV2-CAL files scored on slate-cutoff features.
 CHAMPION_SLATE = "NFL_REV2_CAL_SLATE_20261208"
+# Challenger from 2026-12-08 (migration 0014): same frozen W8 full-slope files on slate-cutoff features.
+# The old CHALLENGER release is a SHADOW comparison column from the same date.
+CHALLENGER_SLATE = "NFL_W8_FULL_SLOPE_SLATE_20261208"
 # (release, frozen-sheet column prefix, recorded role)
 DEFAULT_MAPPING = ((CHAMPION, "champion", "CHAMPION"), (CHALLENGER, "challenger", "CHALLENGER"))
 FROZEN_ZIP = PACKAGE_ROOT / "data" / "GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip"
@@ -223,5 +226,5 @@ def score_frozen_board(zip_path: Path = FROZEN_ZIP, prefix: str = NOV10_PREFIX,
     return board["quotes"], rows
 
 
-__all__ = ["CHAMPION", "CHALLENGER", "CHAMPION_SLATE", "DEFAULT_MAPPING", "RELEASES", "adapt_dual_sheet", "load_frozen_board", "run_frozen_scorer",
+__all__ = ["CHAMPION", "CHALLENGER", "CHAMPION_SLATE", "CHALLENGER_SLATE", "DEFAULT_MAPPING", "RELEASES", "adapt_dual_sheet", "load_frozen_board", "run_frozen_scorer",
            "score_frozen_board", "snapshot_quote_sides"]

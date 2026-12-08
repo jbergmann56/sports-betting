@@ -7,6 +7,7 @@
   - `gambling/models/nfl/rev2_legacy.py`: `CHAMPION_SLATE`, `adapt_dual_sheet(mapping=...)`.
   - `gambling/pipeline/nfl.py`: pipeline `gambling.pipeline.nfl/2`.
 - **Tests:** `tests/test_nfl_slate_cutoff.py`; fixture `tests/fixtures/chatgpt_nfl_authority_v1/`.
+- **Update 2026-12-08 (later):** decision item 3 and the first "Open" item below are settled by `2026-12-08-nfl-w8-slate-cutoff.md` (Berg approved moving W8 to slate features; migration 0014).
 
 ## Problem
 
