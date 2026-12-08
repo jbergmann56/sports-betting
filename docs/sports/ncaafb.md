@@ -47,6 +47,13 @@ Preserve market-specific champion/challenger/research distinctions, immutable re
 
 Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positive/zero/negative, Pass, Lean, blocked/unscorable), chronological order, original tier, model release, actual quoted price, EV, Kelly variants and reason when a figure is unavailable. Where an outside baseline or sport-specific diagnostic is used, document the real source, refresh time, and comparison calculation.
 
+The daily output provides `all_records_display.html` for the complete interactive ledger, with an All records / Positive EV control. `chat_display.html` continues to present the positive-EV summary. Both are derived from `all.csv`; the view does not change scoring authority.
+
+The NCAAFB interactive ledger also surfaces available Champion, Challenger,
+Shadow V3, Shared ML, and Shared PFPA EV side by side, with conditional EV
+clearly separated from unconditional EV. Empty values remain unavailable with
+their source status reason; no comparison value is inferred.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.
@@ -54,3 +61,25 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## Plan A daily research presentation
+
+The R13 daily projection uses the frozen ledger contract plus available quote provenance to show model EV side by side. Negative comparisons are retained and conditional EV has a separate label. The complete Excel view includes all ledger records and a numeric baseline EV when supplied. Model scores, segments, tiers, Kelly eligibility, and cash attribution still come from the ledger. Week 90 postseason Champion scoring requires the original executable and calibration documented in the postseason recovery record.
+
+The frozen R13 runtime can emit Full Kelly on an integer-line conditional EV row while its push probability is unknown. This is a conditional single-bet diagnostic under refunded pushes; the operational projection labels that basis without altering the archived number. Adjusted Kelly remains subject to the frozen release's own allocation authority.
+
+The daily HTML uses the shared compact table presentation: default positive-EV chat view, separate all-record view, EV-first sorting, compact model/market/tier filters, and a null dash with provenance reasons. This only changes presentation of the frozen ledger.
+
+The separate SP+ moneyline research EV field uses the normalized published side probability and that row's American price. It is displayed as retrospective and unverified, includes negative estimates, and does not populate certified baseline EV or alter any R13 value.
+
+The interactive complete ledger displays the structural Segment field beside Model, Tier, and Status. A segment absent from the model's scored row remains unavailable; its status or explicit reason is available in the cell tooltip. Tier is never used as a segment substitute.
+
+When EV or Full Kelly is null without a supplied reason, the display adapter preserves the null and uses the row's existing `status_reason` or `status`; when neither exists it records `NOT_SUPPLIED_BY_RELEASE`. When Adjusted Kelly is null without a supplied reason, it records `NOT_SUPPLIED_BY_RELEASE`. Release-provided values and reasons pass through unchanged.
+
+
+
+
+The complete Excel/CSV/JSON export preserves display and source fields. To
+remain importable by case-insensitive CSV readers, source tier, ev, segment,
+and market fields use model_tier, model_ev, model_segment, and model_market;
+none are dropped or substituted for their display counterparts.
