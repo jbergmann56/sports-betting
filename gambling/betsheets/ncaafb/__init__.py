@@ -19,4 +19,14 @@ def build_frozen_sheet(authority: Optional[Authority], rerun: bool = False, prev
                                          market_releases=MARKET_RELEASES), previous)
 
 
-__all__ = ["build_frozen_sheet"]
+def build_research_sheet(archive, **options) -> dict:
+    """Run the pinned R13 daily research pipeline; returns its run receipt.
+
+    This is deliberately separate from the historical shared ScoreRow interface.
+    No registry authority is inferred from the frozen replay.
+    """
+    from .r13_bridge import run
+    return run(archive, **options)
+
+
+__all__ = ["build_frozen_sheet", "build_research_sheet"]

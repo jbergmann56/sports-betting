@@ -1,0 +1,78 @@
+name: NFL pinned release source export
+on:
+  push:
+    branches: [sport/nfl-checkpoint-20261128]
+    paths: ['.github/workflows/nfl-release-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and export pinned sources
+        shell: python
+        run: |
+          import hashlib, json, subprocess, zipfile
+          from pathlib import PurePosixPath
+          index_rev = '6624b5a93a1f9792e2e48049d1aabd5f6138acab'
+          index_path = 'docs/handoff/NFL_CHECKPOINT62_RELEASE_INDEX.json'
+          def read(rev, path):
+              return subprocess.check_output(['git', 'show', f'{rev}:{path}'])
+          def blob(data):
+              return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+          raw = read(index_rev, index_path)
+          if blob(raw) != '6b09d17567f2c1beeb66054a92aaa65a219042ce':
+              raise ValueError('Release index mismatch')
+          index = json.loads(raw)
+          payloads = {'release_index.json': raw}
+          for path, expected in index['source_blob_sha1'].items():
+              p = PurePosixPath(path)
+              if p.is_absolute() or '..' in p.parts:
+                  raise ValueError('Unsafe path')
+              data = read(index['source_commit'], path)
+              if blob(data) != expected:
+                  raise ValueError('Source mismatch: ' + path)
+              payloads['source/' + path] = data
+          with zipfile.ZipFile('NFL_CP63_PINNED_SOURCE.zip', 'x', zipfile.ZIP_DEFLATED) as z:
+              for path, data in payloads.items():
+                  z.writestr(path, data)
+              z.writestr('source_manifest.json', json.dumps({'source_commit': index['source_commit'], 'files': {p: hashlib.sha256(d).hexdigest() for p, d in payloads.items()}}, indent=2))
+          with zipfile.ZipFile('NFL_CP63_PINNED_SOURCE.zip') as z:
+              if z.testzip() is not None:
+                  raise ValueError('ZIP CRC failed')
+              for p, data in payloads.items():
+                  if z.read(p) != data:
+                      raise ValueError('ZIP payload mismatch')
+          print(f'Verified {len(payloads)-1} source files')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NFL_CP63_PINNED_SOURCE
+          path: NFL_CP63_PINNED_SOURCE.zip
+          if-no-files-found: error
+          retention-days: 7
+      - name: Export shared package dependencies
+        shell: python
+        run: |
+          import hashlib, json, subprocess, zipfile
+          pins = {"gambling/__init__.py":"037c57870f18e2f647a87dc7b82cdc006a7ea1db","gambling/betsheets/__init__.py":"b87a0af4157d78d5ef0e5a6cb8112363d2510a32","gambling/models/__init__.py":"78cd465e52912d3fbdf207dbbaf7f8f94cd2616b","gambling/models/nfl/__init__.py":"f913769511915a23800e0b5f774215044f79042b","gambling/models/nfl/rev2_legacy.py":"8f8c0b04f951c493b6eb0616c80569109c4ff325","gambling/scoring/__init__.py":"74cd9fa157ee9955826467d608485c6be8d459ae","gambling/scoring/sheet.py":"325614ede02999414ba4eba5e6569b28e1abb466","gambling/config.py":"2d3b1ec187071c26dc284a3c6d4546703e635117","gambling/core/__init__.py":"6c140e73522477698eefef322ebbea9e98cb3b2d","gambling/core/quotes.py":"9c488853c1cbfd59c867d5363a93b8e907343ccf","gambling/models/base.py":"6e760d1412a3e6e562ceb3a73f04e4eb558387ab","gambling/scoring/pricing.py":"588cbe8f56044e0aad593e9c986b5cd2ca882531"}
+          rev = 'ca5ebc626bd97c179f44162bbdec9789a20cf41b'
+          with zipfile.ZipFile('NFL_CP64_SHARED_DEPENDENCIES.zip', 'x', zipfile.ZIP_DEFLATED) as z:
+              for p, expected in pins.items():
+                  data = subprocess.check_output(['git', 'show', f'{rev}:{p}'])
+                  actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+                  if actual != expected:
+                      raise ValueError('Dependency mismatch: ' + p)
+                  z.writestr('source/' + p, data)
+              z.writestr('dependency_manifest.json', json.dumps({'source_commit': rev, 'blob_sha1': pins}, indent=2))
+          print(f'Verified {len(pins)} shared dependencies')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NFL_CP64_SHARED_DEPENDENCIES
+          path: NFL_CP64_SHARED_DEPENDENCIES.zip
+          if-no-files-found: error
+          retention-days: 7

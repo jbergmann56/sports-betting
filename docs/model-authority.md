@@ -57,3 +57,7 @@ The V11 runtime source pins identify 33 exact assets for private modeldata regis
 ### NFL R2 recovery candidate pin (2026-12-08)
 
 The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksum-pinned research evidence in the shared store (see [model-data/README.md](model-data/README.md)). No release is promoted, no tier or authorization changes, and `NFL_REV2_CAL_20261024` remains the frozen champion; R2 rows stay outside authorized `model_scores`.
+
+### NFL recovery checkpoint import (2026-12-08)
+
+The NFL checkpoint (manual Bovada paste runner, nfelo guard/provisional import, board comparison, scoring archive, wager attribution, release-source workflow) is imported from the external recovery branch `sport/nfl-checkpoint-20261128`, preserved as `archive/nfl-checkpoint-20261128`. It promotes no release and changes no tier or authorization; `NFL_REV2_CAL_20261024` stays the frozen champion and `NFL_W8_FULL_SLOPE_20261026` research-only. nfelo remains a guarded, provisional baseline. See [NFL recovery checkpoint](handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md).
