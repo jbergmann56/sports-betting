@@ -53,3 +53,7 @@ ChatGPT reviews exact code, frozen outputs and report; repeats or independently 
 - Dataset version, release and quote cohorts must not drift between research and implementation without an explicit audit trail.
 - Keep personal account and financial data out of Git; pass only privacy-safe, aggregated synthetic or redacted fixtures for engineering.
 - Claude should not conduct unapproved research-based auto-refits; it may surface engineering or test anomalies for ChatGPT to assess.
+
+## Implementation receipts (2026-12-07)
+
+Claude records each handoff with `python -m gambling sync receipt` (stored in `docs/research/implementations/receipts/`) and reports drift with `python -m gambling sync reconcile`. A receipt is evidence only; it cannot change a release role. Acknowledgement of the operational transfer: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md`.

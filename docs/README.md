@@ -18,3 +18,5 @@ Before merging a behavior change, update the relevant docs, golden test fixtures
 - `handoff/MODEL_TRANSFER_AUDIT_2026-11-24.md`: read-only primary-source release inventory and sport-specific porting blockers.
 - `handoff/LOCAL_INPUT_INVENTORY_2026-11-24.md`: hashes, coverage and quality issues of six ChatGPT-side NCAAFB attachments (not in Git).
 - `handoff/CLAUDE_MODEL_TRANSFER_RUNBOOK.md`: implementation checklist and collaboration procedure for the transfer.
+
+- `migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md`: latest cross-sport ChatGPT-to-Claude Code integration, staged cutover and future cloud-hosting boundary.
