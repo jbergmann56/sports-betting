@@ -573,3 +573,12 @@ Plan: research jobs produce research only; one local checkout, one `main` line, 
 - [ ] Merge C2 (#21, #22, #20, #19, #29); fold duplicate runtimes per sport; retire merged branches.
 
 No model, score, tier, Kelly method, authorization or account record changed.
+
+## Morning command — 2026-12-08 (Claude Code)
+
+- [x] `python -m gambling morning NBA` (results → Bovada capture → sheet) and `scripts\morning_nba.bat`, taken from the `morning-command` handoff commit `c248c10` onto current `main` without the unmerged NBA N6–N8 / NFL slate-cutoff work (no migration). The user chose this over PR #49 (`daily --fetch`), which is closed. See `docs/operations/morning-routine.md`.
+- [x] Docs corrected for `main`: the sheet is `betsheet.xlsx` (the v1 sheet and the Basketball-Reference fallback are on the unmerged NBA migration branches); `.venv` setup via `uv sync --frozen --extra models`.
+- [x] User task `Gambling NBA morning`, daily 07:00 local (Central), registered with the documented `schtasks` command.
+- [x] Verification (`.venv`, Python 3.12.7, `uv.lock` versions): `python -m unittest tests.test_cli_morning -v` 2/2 OK; `python -m unittest discover -s tests` 454 run, OK (5 skipped).
+
+No frozen scorer, probability, tier, EV/Kelly method, authorization, wager record or account P&L was changed.
