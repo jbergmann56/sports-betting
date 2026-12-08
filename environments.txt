@@ -1,0 +1,11 @@
+# Complete installable Python 3.12/3.13 environment for the active research package.
+# Run from the repository root with either:
+#   uv pip install -r environments.txt
+#   python -m pip install -r environments.txt
+# The frozen model versions are maintained in requirements-models.txt and
+# pyproject.toml [models]. PyArrow covers the parquet modeldata import.
+# Archived legacy/v1_app/requirements.txt is a separate historical environment
+# with incompatible pandas/numpy pins; do not combine it with this one.
+-e .
+-r requirements-models.txt
+pyarrow>=15

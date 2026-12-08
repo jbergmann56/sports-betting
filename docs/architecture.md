@@ -1,5 +1,7 @@
 # Repository architecture — V1 target
 
+NHL completed-output publication uses `gambling/betsheets/nhl/publication.py`: Windows no-replace rename, POSIX hard link, always from staging on the destination filesystem. Existing outputs are never overwritten. This applies to workbook, display JSON and staged NHL state snapshots, with no schema, scoring or account-data changes.
+
 ## Source-of-truth hierarchy
 
 1. Immutable original snapshots: `data/GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip`, archived model artifacts and fixtures.
@@ -37,3 +39,64 @@ Register release and artifact hashes → fix feature cutoff/snapshot → compare
 ## Non-Git data
 
 `.local_archive/` is for verified local-only copies of nonessential material; files in that directory are ignored and **do not travel with a Git clone**. Personal exports and accounts require separately encrypted/offline backup. See `docs/cleanup-inventory.md`.
+
+## Implemented shared scoring and bet-sheet layers (2026-11-25)
+
+- `gambling/pipeline/` — daily pipelines (`nba.py`, `nhl.py`, `nfl.py`, shared `common.py`): capture → unchanged frozen scorer → complete bet sheet, with a hashed run manifest in a new run folder. Status `UNVALIDATED_GENERALIZED_WRAPPER` until dual-run and validation. `record.py` appends each run to `pipeline_runs` / `pipeline_sheet_rows` (migration 0009).
+- `gambling/accounts/nonsports.py` — DQ-14 raw non-sports ledger; treatment per raw category learned from the baseline and verified to the cent (migration `0004_raw_non_sports`). Zero-P&L label disagreements in the baseline are logged, not gate failures.
+- `gambling/accounts/ledger.py` — DQ-13 raw ticket ledger (one row per bet reference from raw sportsbook transactions), cross-checked to the cent against the P&L baseline (migration `0003_raw_tickets`).
+- `gambling/accounts/cleanse.py` — DQ-01…DQ-12 cleanse inside the accounts database: rule log, hard gates to the cent, canonical tables written only on PASS (migration `0002_cleanse`).
+- `gambling/accounts/importer.py` — raw import into the separate accounts database (own migrations in `gambling/accounts/migrations/`): verbatim files/pages, every transaction version and sighting, coverage windows, verbatim P&L baseline. Refuses `gambling.sqlite`.
+- `gambling/accounts/exports.py` — read-only pre-import profile of the Bovada exporter output (`*_pages.jsonl` as source; coverage, gaps, duplicates, balance chain, baseline reconciliation). Account data goes to a separate database, never `gambling.sqlite`.
+- `gambling/reconcile/` — read-only replay of recorded `model_scores` batches through the frozen adapters with inputs rebuilt from the database (NHL, NBA); named history variants document explained differences.
+- `gambling/results/espn.py` — ESPN scoreboard collector (migration 0007): raw captures, per-event observations, first final recorded in `official_game_results` and never overwritten (later differences go to `espn_result_conflicts`); identical re-fetches recorded as retrievals only (0008); NBA history feed for the R4 scorer. The network fetch runs on the user machine.
+- `gambling/results/basketball_reference.py` — independent NBA monthly-schedule results adapter. It retains each raw monthly HTML capture in the new scoring run with URL, retrieval time, byte count and SHA-256; checks the base history's last-day scores/matchups before deriving new finals; labels rows with BRef box-score IDs and source hashes; and never writes BRef identifiers into ESPN-keyed SQLite tables or mutates base/modeldata history. Manual runtime use is selected explicitly with `--basketball-reference`; ESPN remains the default `--results-db` path. This is a distinct source lineage, not an ESPN database replacement.
+- `gambling/core/bovada.py` — parser for archived Bovada coupon responses (main full-game Spread/Moneyline/Total, outcome price IDs as `quote_id`, `NOT_PREGAME` when captured at or after the start); shared by NCAAFB and NCAABB.
+- `gambling/core/quotes.py` — `QuoteSide` (selection-oriented lines), long-capture reader, `complete_board` (explicit `NOT_OFFERED` sides).
+- `gambling/models/base.py` — adapter contract v2 (`SCORED`, `CONDITIONAL_SCORED`, `EVALUATED`, `NOT_EVALUATED_BY_MODEL`, `UNSCORED`, `BLOCKED`); v1 positional construction unchanged.
+- `gambling/scoring/pricing.py` — push-aware EV / Full Kelly with basis and null reasons; Adjusted Kelly pass-through only.
+- `gambling/scoring/sheet.py` — assembly (quote side × release), labelled complements, registry authority at quote time, chronological sort, new-vs-previous.
+- `gambling/betsheets/export.py` — all-rows CSV and Excel workbook.
+- `gambling/scoring/sheet.assemble(..., market_releases=)` — optional per-market release list, for sports whose champion/challenger differ by market (NHL). Without it every release is paired with every quote (unchanged behaviour).
+- `gambling/scoring/sheet.Authority.from_connection(con)` — registry authority from an open connection (sport sheet builders, tests on a temporary migrated database).
+
+Dependency direction: adapters → `ScoreRow`; `scoring` reads `ScoreRow` + `QuoteSide` + registry; `betsheets` reads assembled rows. No layer below `scoring` assigns tier, EV or authorization. See `docs/betsheets/shared-contract.md` for column semantics.
+
+
+## External forecast evidence boundary (2026-12-03)
+
+Validated PuckCast captures are persisted as external evidence in append-only `external_forecast_captures` and `external_forecast_rows` tables through a numbered migration. These rows are a provider baseline/provenance ledger, not model releases or production scores. The importer verifies raw and normalized hashes, supports idempotent replay, and cannot write `model_scores`, model-release status, wager records, or the actual-account database.
+
+
+## Completed-result evidence boundary (2026-12-03)
+
+Official NHL completed-score captures are normalized and stored as append-only evidence with raw-response hashes, capture timestamps, and per-game scores. This evidence is separate from frozen model scores and staged historical-state publication; importing a result cannot rewrite prior observations or promote a model.
+## Model-input database (2026-11-25)
+
+`gambling/modeldata/` — versioned, append-only store for model inputs, in the same SQLite file as the rolling history (`data/gambling.sqlite`, migration `0006_model_data`, `md_*` tables): immutable source files by SHA-256, dataset versions with lossless rows and status events, time-safe retrieval, run input pins, column guard that rejects account/wager exports. It builds on the existing model: runs reference `model_releases`, link to `capture_batches`, `quote_cohorts` and `model_scores`, and rows carry `game_key`. Existing tables are not altered. Sportsbook account data stays out (separate accounts database). See `docs/model-data/README.md`.
+
+### NHL V11 private runtime source resolution (draft)
+
+The NHL saved-board adapter can reconstruct a minimal frozen runtime using the existing md_source_files store after one verified private archive import. See [NHL V11 authority](model-data/nhl-v11-authority.md). Working chronology and accounts require explicit compatible V11 state until reviewed shared-schema adapters are completed. No new authority registry or SQLite migration is introduced.
+
+The NHL research state can also be represented by explicit parent-linked immutable checkpoints in md_source_files. Derived V11-compatible state is disposable; no extra model registry or runtime state authority is introduced. Account DB remains separate. This compatibility checkpoint is not a substitute for the eventual normalized cross-sport results and forecast contracts.
+
+### All-sport source synchronization (draft)
+
+The existing modeldata database is the sole research-data store. Explicit source plans add verified staged dataset versions and report coverage; no alternate MySQL database, model promotion or implicit account import. See [sync inventory and gates](model-data/dataset-sync-inventory-2026-11-28.md).
+
+Growing-master appends now default `available_from_utc` to the import time when the caller does not supply an observed availability time. An `as_of_utc` materialization requires both creation and availability by the cutoff. This changes retrieval logic only; source bytes, earlier versions and migrations remain unchanged.
+
+## NBA consolidated runtime and cash reporting (2026-11-29)
+
+The consolidated NBA daily and portable runtime paths share the pin-verified R4/R3 launcher and frozen V3 probability framework. The portable runtime accepts user-supplied quotes, verifies its manifest, and exports the full-market workbook; the NBA application is manual-only: the user pastes sportsbook lines into ChatGPT, which normalizes and passes them to the offline runtime. Automated Bovada retrieval, polling, credentials and sportsbook network calls are explicitly excluded from this NBA application. Historical capture CSV replay remains supported for regression and existing evidence; the shared repository's other sport and archival capture tools are not removed. Its distribution excludes private account databases. The optional daily report reads the latest passed accounts run and separate scoring database read-only, requiring documented pre-bet links and an unambiguous release/market/tier before reporting settled segment cash amounts. Market aggregates are separate overlapping evidence, not additive to attributed segment totals. Historical and paper cash amounts remain unavailable absent documented stakes; historical ROI and sample counts remain evidence. Dunks & Threes EV is nullable until contemporaneous calibrated probabilities are supplied. ESPN raw observations remain unchanged; derived history append resolves the documented Clippers alias where the base has one identity and reports split identities. Cross-platform regression compares continuous generated values within 1e-9 while preserving exact frozen artifact and fixture checksums. Reporting and synthetic attribution regression tests have passed; reconciliation against the actual ledger remains outstanding. No model promotion is implied.
+
+Operational manual NBA scoring uses the existing ESPN result captures, observations and official finals tables. It compares them with the supplied model history and emits a new run-local history file. Offline snapshot replay does not write results.
+
+## Synchronization controls (`gambling/sync`, 2026-12-07)
+
+Read-only handoff controls between research and the application, built on the existing registry, migrations, modeldata and pipeline-run tables (no new store): `sync preflight` records the work base (Git, migrations, release roles, data snapshot); `sync receipt` validates and stores append-only implementation receipts in `docs/research/implementations/receipts/`; `sync reconcile` compares receipts, registry and Git. Workflow states never change `model_release_status`. See `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` §5.
+
+## NFL recovery checkpoint modules (2026-12-08)
+
+`gambling/betsheets/nfl/` gains the manual Bovada paste runner, nfelo guard and provisional import, board comparison, scoring archive and wager attribution modules, plus `gambling/betsheets/extended_export.py` and release-source scripts under `scripts/`. These are NFL-specific operational adapters over the existing quote, scoring and registry contracts; they add no tables and no shared-package behavior beyond two small edits in `gambling/cli.py` and `gambling/bovada/run.py`. Tests that need the private frozen export skip unless `NFL_FROZEN_EXPORT` is set.

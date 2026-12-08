@@ -1,0 +1,39 @@
+{
+  "revision": "NBA_AUTHORITATIVE_R3_20261029",
+  "effective_date": "2026-10-29",
+  "supersedes_operational_overlay": [
+    "NBA_RECOVERED_R2_20261029",
+    "V27_RECOVERED_FEATURE_RULES_CORRECTED_HISTORY_R1",
+    "NBA_V27_OCT29_SCORING_20261029"
+  ],
+  "structural_scoring": "recovered feature definitions and corrected history; frozen V27 coefficients",
+  "markets": {
+    "Total": {
+      "status": "SHADOW_ONLY",
+      "normal_wager": false
+    },
+    "Spread": {
+      "status": "RETAIN_REFERENCE",
+      "normal_wager": true
+    },
+    "Moneyline": {
+      "status": "RETAIN_REFERENCE",
+      "normal_wager": true
+    }
+  },
+  "probability_promotion": "NONE; new calibration models shadow only",
+  "kelly": "standalone Full Kelly plus joint posterior-predictive portfolio optimization; no N_eff multiplier",
+  "review": {
+    "cadence": "monthly manual review",
+    "promotion_requires": [
+      "future pregame-frozen paired probability scores",
+      "credible paired expected-growth improvement at identical odds",
+      "consistent membership and feature definitions",
+      "no selection based only on recent P&L"
+    ]
+  },
+  "limitations": "historical quotes accepted with documented missing provenance",
+  "status": "ACTIVE_FOR_SCORING",
+  "history_last_date": "2026-10-28",
+  "portfolio_status": "IMPLEMENTED_CONDITIONAL_DEPENDENCE_ESTIMATE_SHADOW"
+}
