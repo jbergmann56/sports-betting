@@ -1,0 +1,139 @@
+{
+  "archive_member_prefix": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/",
+  "archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf",
+  "book_date_header": "Tue, 17 Nov 2026 13:44:23 GMT",
+  "components": {
+    "Existing OU research": {
+      "frozen_numeric_selected_games": 2,
+      "frozen_original_tiers": {
+        "Lean": 2,
+        "Pass": 59
+      },
+      "independent_challenger_components": 0,
+      "original_numeric_selected_games": 2,
+      "source_challenger_label": "SHARED-OU-RESEARCH; no distinct current total challenger adopted",
+      "source_model_id": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "unique_grid_side_records": 122,
+      "unsupported_if_projected": 120
+    },
+    "Shared W8+ ML": {
+      "frozen_numeric_selected_games": 5,
+      "frozen_original_tiers": {
+        "A existing": 5,
+        "Pass": 56
+      },
+      "independent_challenger_components": 0,
+      "original_numeric_selected_games": 7,
+      "source_challenger_label": "SHARED-ML-COMPONENT; no distinct ML challenger adopted",
+      "source_model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "unique_grid_side_records": 122,
+      "unsupported_if_projected": 117
+    }
+  },
+  "duplicated_role_probability_values": 14,
+  "frozen_games": 61,
+  "ml_records": [
+    {
+      "archived_p": 0.23562622831714417,
+      "favorite_srs": -0.82,
+      "fixed_rule_abs_error": 0.0,
+      "game_id": "401871079",
+      "no_vig_anchor": 0.21809369951534735,
+      "original_tier": "A existing",
+      "quote_odds": 340.0,
+      "selection": "Missouri State",
+      "srs_source_url": "https://www.sports-reference.com/cfb/schools/jacksonville-state/2026-schedule.html"
+    },
+    {
+      "archived_p": 0.24312730216044756,
+      "favorite_srs": 0.75,
+      "fixed_rule_abs_error": 0.0,
+      "game_id": "401869946",
+      "no_vig_anchor": 0.22520107238605896,
+      "original_tier": "A existing",
+      "quote_odds": 325.0,
+      "selection": "Coastal Carolina",
+      "srs_source_url": "https://www.sports-reference.com/cfb/schools/louisiana-lafayette/2026-roster.html"
+    },
+    {
+      "archived_p": 0.25768501214596196,
+      "favorite_srs": 5.58,
+      "fixed_rule_abs_error": 0.0,
+      "game_id": "401858304",
+      "no_vig_anchor": 0.23902439024390243,
+      "original_tier": "A existing",
+      "quote_odds": 300.0,
+      "selection": "NC State",
+      "srs_source_url": "https://www.sports-reference.com/cfb/schools/florida-state/2026-schedule.html"
+    },
+    {
+      "archived_p": 0.278783533040643,
+      "favorite_srs": 1.09,
+      "fixed_rule_abs_error": 0.0,
+      "game_id": "401869953",
+      "no_vig_anchor": 0.2591283863368669,
+      "original_tier": "A existing",
+      "quote_odds": 270.0,
+      "selection": "Troy",
+      "srs_source_url": "https://www.sports-reference.com/cfb/schools/georgia-southern/2026-schedule.html"
+    },
+    {
+      "archived_p": 0.2715403602751484,
+      "favorite_srs": 3.48,
+      "fixed_rule_abs_error": 0.0,
+      "game_id": "401860919",
+      "no_vig_anchor": 0.2522172949002217,
+      "original_tier": "A existing",
+      "quote_odds": 280.0,
+      "selection": "Utah State",
+      "srs_source_url": "https://www.sports-reference.com/cfb/conferences/pac-12/2026-ratings.html"
+    }
+  ],
+  "new_outcomes_joined": 0,
+  "new_verified_prospective_games": 0,
+  "original_games": 66,
+  "original_roles_mirrored": true,
+  "predicted_contract_grid_records": 244,
+  "predicted_three_way_supported": 7,
+  "predicted_unsupported": 237,
+  "price_side_rows_matching": 488,
+  "published_srs_observed_utc_claim": "2026-11-17T13:48:05.640556+00:00",
+  "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+  "research_state": "DESCRIPTIVE_ARCHIVED_COMPONENT_INVENTORY",
+  "source_embedded_rows_matching": 488,
+  "source_hashes": {
+    "ALL_QUOTES_TODAY_AND_FUTURE.csv": "277dc4d695ee0f7cb176cc732caadb13f65a081c2c970b7e8761e3984073097c",
+    "ALL_SIDES_BOTH_MODELS.csv": "59b9a272b533457d335f881ba83bca8594259cc4b80da3a94f0a0faf01b2a818",
+    "DUAL_MODEL_SCORES.csv": "db352f048ff2768fc6f0c3ab49fc1cd29491d737458f3d39140860dad2979ebc",
+    "PUBLISHED_SRS_GATES.json": "d52468b3426cc490f72d204e5b6c0a8a62e9271acab2df359a0669790cd1c726",
+    "QUOTE_METADATA.json": "ed2a0ae051e88e7f45538a68fd0475cb7f15242eb0e850ce7a151135de27131a",
+    "RAW_BOVADA.json": "5522c5d8e476b322b6da7bf2ab4076dd2ea52eacc4d2ce3faf3b754686b6b6b6",
+    "UNCHANGED_RELEASE_REGISTRY.json": "51be1c1032a155507d83b339795a2b9fcc0e8139737ae628bbc2dca67a0506b0",
+    "scorer/score_both.py": "073cb93e2dc39b35a3fc9ad452cf5e26222943a409ce0e9510ab8ca4c5eb1e64"
+  },
+  "source_side_rows_checked": 488,
+  "srs_observation_after_quote_seconds": 221.793835,
+  "total_records": [
+    {
+      "archived_p": 0.5454545454545454,
+      "basis": "Existing research54/99; not validated production probability",
+      "game_id": "401856868",
+      "line": 70.5,
+      "matchup": "Houston (#14) @ West Virginia",
+      "original_tier": "Lean",
+      "selection": "Under",
+      "zero_push_reason": "HALF_POINT_TOTAL_INTEGER_GAME_SCORE"
+    },
+    {
+      "archived_p": 0.5454545454545454,
+      "basis": "Existing research54/99; not validated production probability",
+      "game_id": "401862833",
+      "line": 64.5,
+      "matchup": "South Florida @ Florida Atlantic",
+      "original_tier": "Lean",
+      "selection": "Under",
+      "zero_push_reason": "HALF_POINT_TOTAL_INTEGER_GAME_SCORE"
+    }
+  ],
+  "unique_component_probability_values": 7
+}

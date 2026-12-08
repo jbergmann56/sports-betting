@@ -18,6 +18,10 @@ A discussion is never evidence that a model was promoted. The model registry and
 - [NBA authority index and Plan B](nba/README.md): external calibration, internal
   comparison, features/early-season models and portfolio research.
 
+## NCAAFB standalone research
+
+[Plan B — Statistical Model Research and Calibration](ncaafb/PLAN_B.md) records the user-directed B1–B7 workstream. Conference championships are first priority. It runs independently of operational betsheet development and grants no model promotion.
+
 ## NFL research and calibration
 
 [Plan B](nfl/PLAN_B.md) records the user's fourteen ordered research workstreams. [SOURCE_INDEX.json](nfl/SOURCE_INDEX.json) links existing NFL adapter, operational, shared-modeldata and archived-research sources with their verification/import states. See the [adoption decision](decisions/2026-11-29-nfl-plan-b.md). Plan B does not change Plan A scoring or grant model promotion.

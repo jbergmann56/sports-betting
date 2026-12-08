@@ -1,0 +1,148 @@
+{
+  "assumption": "Each leg marginal W/P/L unchanged; common-rank ranks aligned. Weight q mixes joint scenarios; NOT a calibrated correlation coefficient.",
+  "research_status": "UNFITTED_DEPENDENCE_STRESS_TEST_NOT_RECOMMENDATIONS",
+  "snapshot_utc": "2026-11-10T18:11:49Z",
+  "source_ledger_sha256": "3eb4e8262299c0b10aa9df41379ae754d1d9252f1319243d1a63570e2361bda8",
+  "ticket_counts": {
+    "pairs": 15,
+    "singles": 6,
+    "triples": 20
+  },
+  "weights": [
+    {
+      "common_rank_mixture_weight_not_correlation": 0.0,
+      "matched_stake_mixed_minus_singles_expected_log_growth": -5.984019007752514e-05,
+      "mixed_minus_singles_expected_log_growth": 7.382697859055314e-05,
+      "p_all_35_parlays_loss": 0.1117466694239598,
+      "p_at_most_one_single_win": 0.12556890964167586,
+      "portfolios": {
+        "mixed": {
+          "expected_log_growth": 0.009586863017315388,
+          "expected_net_return_fraction": 0.019407323930593034,
+          "probability_loss_gt_20pct": 0.07269064166650827,
+          "std_dev_net_return_fraction": 0.1423024851113452
+        },
+        "mixed_matched_stake_exploratory": {
+          "expected_log_growth": 0.00945319584864731,
+          "expected_net_return_fraction": 0.02169302318042345,
+          "probability_loss_gt_20pct": 0.07269064166650827,
+          "std_dev_net_return_fraction": 0.15906217256909294
+        },
+        "singles": {
+          "expected_log_growth": 0.009513036038724835,
+          "expected_net_return_fraction": 0.018960267166917306,
+          "probability_loss_gt_20pct": 0.07269064166650827,
+          "std_dev_net_return_fraction": 0.1374075665671355
+        }
+      }
+    },
+    {
+      "common_rank_mixture_weight_not_correlation": 0.1,
+      "matched_stake_mixed_minus_singles_expected_log_growth": 0.0032588371258955046,
+      "mixed_minus_singles_expected_log_growth": 0.0039034372448408378,
+      "p_all_35_parlays_loss": 0.14552745848156384,
+      "p_at_most_one_single_win": 0.15949201867750828,
+      "portfolios": {
+        "mixed": {
+          "expected_log_growth": 0.009576832650299206,
+          "expected_net_return_fraction": 0.023342639255442683,
+          "probability_loss_gt_20pct": 0.11037703349985745,
+          "std_dev_net_return_fraction": 0.16934226737192443
+        },
+        "mixed_matched_stake_exploratory": {
+          "expected_log_growth": 0.008932232531353872,
+          "expected_net_return_fraction": 0.02609182060708291,
+          "probability_loss_gt_20pct": 0.11037703349985745,
+          "std_dev_net_return_fraction": 0.18928656751762538
+        },
+        "singles": {
+          "expected_log_growth": 0.005673395405458368,
+          "expected_net_return_fraction": 0.01896026716691731,
+          "probability_loss_gt_20pct": 0.11037703349985745,
+          "std_dev_net_return_fraction": 0.16256657501935146
+        }
+      }
+    },
+    {
+      "common_rank_mixture_weight_not_correlation": 0.25,
+      "matched_stake_mixed_minus_singles_expected_log_growth": 0.00823685309985505,
+      "mixed_minus_singles_expected_log_growth": 0.009647852644216269,
+      "p_all_35_parlays_loss": 0.19619864206796983,
+      "p_at_most_one_single_win": 0.21037668223125688,
+      "portfolios": {
+        "mixed": {
+          "expected_log_growth": 0.009561787099774935,
+          "expected_net_return_fraction": 0.029245612242717156,
+          "probability_loss_gt_20pct": 0.1669066212498812,
+          "std_dev_net_return_fraction": 0.20312296212692552
+        },
+        "mixed_matched_stake_exploratory": {
+          "expected_log_growth": 0.008150787555413716,
+          "expected_net_return_fraction": 0.0326900167470721,
+          "probability_loss_gt_20pct": 0.1669066212498812,
+          "std_dev_net_return_fraction": 0.227045786511022
+        },
+        "singles": {
+          "expected_log_growth": -8.606554444133292e-05,
+          "expected_net_return_fraction": 0.01896026716691731,
+          "probability_loss_gt_20pct": 0.1669066212498812,
+          "std_dev_net_return_fraction": 0.1942896529899454
+        }
+      }
+    },
+    {
+      "common_rank_mixture_weight_not_correlation": 0.5,
+      "matched_stake_mixed_minus_singles_expected_log_growth": 0.016533546389787622,
+      "mixed_minus_singles_expected_log_growth": 0.019221878309841983,
+      "p_all_35_parlays_loss": 0.2806506147119799,
+      "p_at_most_one_single_win": 0.29518445482083794,
+      "portfolios": {
+        "mixed": {
+          "expected_log_growth": 0.00953671118223448,
+          "expected_net_return_fraction": 0.03908390055484128,
+          "probability_loss_gt_20pct": 0.2611226008332541,
+          "std_dev_net_return_fraction": 0.2491471340066814
+        },
+        "mixed_matched_stake_exploratory": {
+          "expected_log_growth": 0.006848379262180123,
+          "expected_net_return_fraction": 0.04368701031372075,
+          "probability_loss_gt_20pct": 0.2611226008332541,
+          "std_dev_net_return_fraction": 0.2784904592035559
+        },
+        "singles": {
+          "expected_log_growth": -0.0096851671276075,
+          "expected_net_return_fraction": 0.01896026716691731,
+          "probability_loss_gt_20pct": 0.2611226008332541,
+          "std_dev_net_return_fraction": 0.23794137758701203
+        }
+      }
+    },
+    {
+      "common_rank_mixture_weight_not_correlation": 1.0,
+      "matched_stake_mixed_minus_singles_expected_log_growth": 0.03312693296965277,
+      "mixed_minus_singles_expected_log_growth": 0.03836992964109341,
+      "p_all_35_parlays_loss": 0.44955456,
+      "p_at_most_one_single_win": 0.4648,
+      "portfolios": {
+        "mixed": {
+          "expected_log_growth": 0.009486559347153575,
+          "expected_net_return_fraction": 0.058760477179089526,
+          "probability_loss_gt_20pct": 0.44955456,
+          "std_dev_net_return_fraction": 0.32112965631240303
+        },
+        "mixed_matched_stake_exploratory": {
+          "expected_log_growth": 0.004243562675712936,
+          "expected_net_return_fraction": 0.06568099744701805,
+          "probability_loss_gt_20pct": 0.44955456,
+          "std_dev_net_return_fraction": 0.35895072928241234
+        },
+        "singles": {
+          "expected_log_growth": -0.028883370293939836,
+          "expected_net_return_fraction": 0.018960267166917316,
+          "probability_loss_gt_20pct": 0.44955456,
+          "std_dev_net_return_fraction": 0.30716666320762787
+        }
+      }
+    }
+  ]
+}

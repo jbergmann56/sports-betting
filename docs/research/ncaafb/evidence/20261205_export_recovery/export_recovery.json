@@ -1,0 +1,273 @@
+{
+  "research_state": "DESCRIPTIVE_BOUNDED_SOURCE_RECOVERY_AUDIT",
+  "targets": {
+    "week13_board": "NCAAFB_20261125_EVENING_BOVADA_CURRENT_QUOTES_50G.csv",
+    "week13_features": "NCAAFB_20261125_WEEK13_REBUILT_SLOPE_Z_PARITY.csv",
+    "week13_script": "ncaafb_week13_slope_parity_20261125.py"
+  },
+  "target_current_copy_hashes": {
+    "week13_board": "54820950c4680281e0ff34db20d3125b5b81503839b0a4e50a2cf3c1ea553d6c",
+    "week13_features": "8a414740a10765fc44a6862bf9d7d2eb864d575b434ca7684569e993e74fefba"
+  },
+  "archives": [
+    {
+      "persistent_source_id": "libfile_7d99a41b74208191a1092614fbcf2826",
+      "name": "SAP_v06_Gambling_COMPLETE_2026-11-26.zip",
+      "sha256": "0efe2724c645cf97e0e7ce32dfa74c6f94a90e63e7cab50f5662d16fc1951d8d",
+      "scan": {
+        "members": 539,
+        "exact_filename_hits": {
+          "week13_board": [],
+          "week13_features": [],
+          "week13_script": []
+        },
+        "exact_content_reference_hits": {
+          "week13_board": [],
+          "week13_features": [],
+          "week13_script": []
+        },
+        "exact_byte_hash_hits": {
+          "week13_board": [],
+          "week13_features": []
+        },
+        "text_members_scanned": 505
+      },
+      "export_manifest": {
+        "built_utc": "2026-11-26T14:12:34.241019+00:00",
+        "source_coverage": "Original conversation artifacts and supporting source archives available as raw bytes in current runtime; does not imply complete Gambling project or full calendar-year transactions",
+        "original_file_count": 130,
+        "source_archive_member_count": 1971,
+        "original_python_module_count": 213,
+        "missing_asset_count": 11
+      },
+      "ncaafb_indexed_python_rows": 36,
+      "ncaafb_indexed_unique_module_hashes": 13,
+      "ncaafb_indexed_module_names": [
+        "BUILD_RESEARCH_FEATURES.py",
+        "analyze.py",
+        "audit.py",
+        "build11.py",
+        "fetch_finals.py",
+        "finalize.py",
+        "install_sp_baseline.py",
+        "ratings_tail.py",
+        "replay.py",
+        "score_both.py",
+        "validate_baseline.py"
+      ],
+      "ncaafb_indexed_hashes_valid": true,
+      "clean_historical_sha256": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23",
+      "historical_staging": {
+        "sha256": "28f8e165afd35560ac9e32ad4e0919bea35f6f2c061e98c65f49d32e6d627784",
+        "rows": 6079,
+        "columns": [
+          "year",
+          "week",
+          "Date",
+          "Time",
+          "NET $",
+          "Bet $",
+          "My Bet",
+          "Bet Type",
+          "OU Net $",
+          "OU $",
+          "OU Bet",
+          "Away",
+          "Home",
+          "Line Bet",
+          "Away Odds",
+          "Home Odds",
+          "Away Line",
+          "Over Under",
+          "OU Odds",
+          "Odds Away Win %",
+          "Odds Home Win %",
+          "Away SRS",
+          "Home SRS",
+          "Away Slope",
+          "Home Slope",
+          "Total OFF",
+          "Away Est Spread",
+          "Away Est Round",
+          "Spread Diff",
+          "Away Est %",
+          "Away % Diff",
+          "Away Score",
+          "Home Score",
+          "Away Diff",
+          "DIFF VS SPREAD",
+          "Away SWin",
+          "Away Win",
+          "My Win/Loss",
+          "Bet Count",
+          "OU Win/Loss",
+          "OU Count",
+          "OU Over Odds",
+          "OU Under Odds",
+          "Away Line Odds",
+          "Home Line Odds",
+          "Original Away SRS",
+          "Original Home SRS",
+          "Record Source",
+          "Game Source",
+          "Market Source",
+          "SRS Source",
+          "OFF Source",
+          "Reconstructed",
+          "Reconstruction Scope",
+          "Source Game ID",
+          "Data Completeness"
+        ],
+        "training_holdout_year_rows": 4382,
+        "training_holdout_year_counts": {
+          "2018": 236,
+          "2020": 202,
+          "2021": 802,
+          "2022": 1525,
+          "2024": 1617
+        },
+        "source_labels": {
+          "Record Source": {
+            "Existing authoritative master": 4382
+          },
+          "Game Source": {
+            "Existing authoritative master": 4382
+          },
+          "Market Source": {
+            "Existing authoritative master": 4382
+          },
+          "SRS Source": {
+            "Existing authoritative master / repaired where applicable": 4382
+          },
+          "Reconstructed": {
+            "No": 4382
+          },
+          "Reconstruction Scope": {
+            "": 4382
+          }
+        }
+      },
+      "nested_rolling": {
+        "path": "Sports_Analytics_Platform_v0.6_Gambling_Conversation_Export_2026-11-26/originals/recovered_archives/GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip",
+        "sha256": "84aafc9dc73613fb3d65bc37423d7671a46cca21aca4c27a74b25e12545ab87f",
+        "scan": {
+          "members": 1247,
+          "exact_filename_hits": {
+            "week13_board": [],
+            "week13_features": [],
+            "week13_script": []
+          },
+          "exact_content_reference_hits": {
+            "week13_board": [],
+            "week13_features": [],
+            "week13_script": []
+          },
+          "exact_byte_hash_hits": {
+            "week13_board": [],
+            "week13_features": []
+          },
+          "text_members_scanned": 1239
+        },
+        "ncaafb_member_names": [
+          "NCAAFB_20261111_REFRESH/FETCH_MANIFEST.json",
+          "NCAAFB_20261112_REFRESH/QUOTE_METADATA.json",
+          "NCAAFB_20261114_050524Z_UPDATE/QUOTE_METADATA.json",
+          "NCAAFB_20261114_165357Z_UPDATE/QUOTE_METADATA.json",
+          "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/QUOTE_METADATA.json",
+          "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/research_features/source_manifest.json",
+          "NCAAFB_WEEKEND_20261113_14/QUOTE_METADATA.json"
+        ]
+      }
+    },
+    {
+      "persistent_source_id": "libfile_909bcf3f406c8191985f099581e53994",
+      "name": "SAP_v06_Gambling_CORE_INTAKE_2026-11-26.zip",
+      "sha256": "b06d56380db98d9715eaa316de225d0dc0fd2b8c94b034a77cbc908f25010b7d",
+      "scan": {
+        "members": 22,
+        "exact_filename_hits": {
+          "week13_board": [],
+          "week13_features": [],
+          "week13_script": []
+        },
+        "exact_content_reference_hits": {
+          "week13_board": [],
+          "week13_features": [],
+          "week13_script": []
+        },
+        "exact_byte_hash_hits": {
+          "week13_board": [],
+          "week13_features": []
+        },
+        "text_members_scanned": 21
+      }
+    },
+    {
+      "persistent_source_id": "libfile_0e60acba7cbc8191a3e7e764a2d9357f",
+      "name": "GAMBLING_PROJECT_SETTINGS_EXPORT_20261128.zip",
+      "sha256": "9ced52e82c115d172e2542118c77a08167e84ac3a9850249cd9f7621f55b5138",
+      "scan": {
+        "members": 66,
+        "exact_filename_hits": {
+          "week13_board": [],
+          "week13_features": [],
+          "week13_script": []
+        },
+        "exact_content_reference_hits": {
+          "week13_board": [],
+          "week13_features": [],
+          "week13_script": []
+        },
+        "exact_byte_hash_hits": {
+          "week13_board": [],
+          "week13_features": []
+        },
+        "text_members_scanned": 66
+      }
+    }
+  ],
+  "recovered_followup_archive": {
+    "name": "GAMBLING_RECOVERED_AUTHORITIES_EXISTING_MODELS_20261117.zip",
+    "persistent_source_id": "libfile_f1ef562600a48191abfe908896508d11",
+    "sha256": "6d1ad03b2bfcca1bbc87e34d65be0ec5c2f5ec03f04893a06db52e58e6917de6",
+    "retrieval_status": "RECOVERED_AFTER_TRANSIENT_HTTP_503",
+    "outer_members": 15,
+    "nested_ncaafb_archive_sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb",
+    "nested_manifest_hash_match": true,
+    "nested_ncaafb_members": 44,
+    "target_filename_hits": [],
+    "target_content_reference_hits": [],
+    "prior_source_member_hash_comparisons": [
+      {
+        "member": "build11.py",
+        "sha256": "aa0ea90f71b9c84698cbf461caccf29c111c072926ee652fb1490394332dea39",
+        "equal_to_prior_source": true
+      },
+      {
+        "member": "ratings_tail.py",
+        "sha256": "8c8ec06764f7157339502d061ee566db74e6f43ee45ddd13b3ee4cec55ae9809",
+        "equal_to_prior_source": true
+      },
+      {
+        "member": "score_both.py",
+        "sha256": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6",
+        "equal_to_prior_source": true
+      },
+      {
+        "member": "inputs/evidence/replay.py",
+        "sha256": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015",
+        "equal_to_prior_source": true
+      },
+      {
+        "member": "results/schedule_through_week10.csv",
+        "sha256": "bec42d07a1aae44804168fffae282b1646106d303ab9de43126fdabf42ae069c",
+        "equal_to_prior_source": true
+      },
+      {
+        "member": "results/features_weeks8_11.csv",
+        "sha256": "b50b83ed169663e49e219425954a629373e49d2cebe4c02be99080930346a7b3",
+        "equal_to_prior_source": true
+      }
+    ]
+  }
+}
