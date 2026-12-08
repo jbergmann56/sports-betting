@@ -173,6 +173,17 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Build a new Streamlit frontend over the shared APIs; optional cloud deployment remains a separate future decision.
 
 No frozen scorer, price, tier, Kelly method, betting authorization, actual wager record or data migration was changed by this documentation update.
+ 
+## Operational ownership and synchronization — 2026-12-07 (adopted 2026-12-08)
+
+- [x] Document single operational owner, model research handoff, release/data checks and acknowledgement protocol in the existing migration plan.
+- [x] User adopted the ownership change (2026-12-08: ChatGPT is not updated further; overnight jobs limited to research per `docs/research/JOB_SCOPE_RULES.md`). Claude acknowledged the transfer in `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md`.
+- [ ] Reconcile actual operational PR dependencies and complete C0–C7, with research PRs kept separate.
+- [ ] Verify implementation receipts, installed release and source snapshot manifests, per-sport cutover evidence and rollback.
+- [ ] Establish recurring reconciliation report using existing decision records; verify any configured automation separately.
+
+No runtime, schedule, source database, model authority or account data is changed by this amendment.
+
 ## Executed transfer parity (2026-11-24, Claude Code)
 
 See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and the companion `2026-11-24-release-readiness-inventory.csv`.
