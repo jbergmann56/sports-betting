@@ -159,3 +159,17 @@ On the Dec 7 snapshot of your accounts database the join reports `NO_STRICT_PREB
 **Known divergence D5 (new):** for a pasted board, Clippers games are not scored while the history holds both Clippers spellings (the runtime's rule, kept); a capture is scored as before. Listed in the manifest and printed by the CLI. Resolves with the Clippers history decision (ChatGPT).
 
 **Next:** N7 dual-run needs three NBA slates with your board and your current reference sheet (§5.1).
+
+## 10. N6 complete, N7 complete, N8 prepared (2026-12-08)
+
+- **N6:** `daily NBA` takes `--dunks-probabilities` / `--hoops-probabilities` (documented external probabilities; stored,
+  hashed, comparison only) and falls back to Basketball-Reference monthly schedules when recorded ESPN finals leave
+  the history more than 7 days stale (`--no-bref-fallback` to disable; raw pages stored). `nba_runtime score` prints a
+  deprecation notice (alias for one release); `nba_export` is retired (refuses without `--allow-retired`). Partial-board
+  research rows dropped (user decision). Tests: `tests/test_nba_n6.py`.
+- **N7:** dual run against ChatGPT's own V4.14 runs: 269/269 rows exact on identical inputs; one material defect found
+  and fixed (Clippers split identity now blocked for captures too, D5 resolved). Details and evidence:
+  `docs/research/decisions/2026-12-08-nba-operational-cutover.md`; tool `gambling/pipeline/nba_dualrun.py`; tests
+  `tests/test_nba_n7_dualrun.py`.
+- **N8:** cutover record prepared, awaiting the user's dated approval.
+

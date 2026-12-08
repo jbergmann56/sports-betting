@@ -96,7 +96,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   r3_release_dir: Optional[Path] = r3.BUNDLED_RELEASE_DIR,
                   r3_scorer: Optional[Callable[[Path, Path], list[dict]]] = None,
                   full_market: bool = True, board: Optional[dict] = None,
-                  accounts_db: Optional[Path] = None, compare_previous: bool = True) -> dict:
+                  accounts_db: Optional[Path] = None, compare_previous: bool = True,
+                  dunks_probabilities: Optional[Path] = None, hoops_probabilities: Optional[Path] = None,
+                  bref_fallback: bool = False, bref_getter: Optional[Callable] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
 
     Defaults: R4 champion + R3 challenger (when its pinned release verifies) + the V3 full-market layer
@@ -107,6 +109,11 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     ``board`` (from ``nba_board.load_board``) supplies a pasted board instead of ``quotes_csv`` (N3). With the full
     market layer on, the run also writes the canonical ``betsheet_run_v1`` rows (N4) and, when ``accounts_db`` is
     given, the cash P&L and open-exposure columns from the separate accounts database (N5).
+
+    N6: ``dunks_probabilities`` / ``hoops_probabilities`` attach documented external pregame probabilities (JSON
+    records as in ``nba_fullmarket.apply_baseline_probabilities``; stored and hashed, never authorizing).
+    ``bref_fallback`` extends the history from Basketball-Reference monthly schedules when the recorded ESPN finals
+    leave it more than the scorer's 7-day limit behind; raw pages are stored and hashed in the run folder.
     """
     started = now or datetime.now(timezone.utc)
     Date.fromisoformat(slate)
@@ -145,12 +152,38 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     with open(history, newline="", encoding="utf-8") as f:
         last = max(r["date"] for r in csv.DictReader(f))
     stale = (Date.fromisoformat(slate) - Date.fromisoformat(last)).days
+    history_source = "ESPN_RECORDED_FINALS"
+    if stale > STALE_DAYS and bref_fallback:
+        from gambling.results import basketball_reference as bref
+        try:
+            feed, captures = bref.refresh_nba_history(history, through, getter=bref_getter)
+        except (bref.ResultsError, OSError, ValueError) as exc:
+            raise PipelineError(f"history ends {last} ({stale} days before the slate) and the Basketball-Reference "
+                                f"fallback failed: {exc}") from exc
+        bref_hist = inputs / f"nba_history_through_{through}_bref.csv"
+        history_sha = write_nba_history(history, feed["rows"], bref_hist)
+        for cap in captures:
+            (inputs / f"basketball_reference_{cap.requested_month}.html").write_bytes(cap.body)
+        history = bref_hist
+        with open(history, newline="", encoding="utf-8") as f:
+            last = max(r["date"] for r in csv.DictReader(f))
+        stale = (Date.fromisoformat(slate) - Date.fromisoformat(last)).days
+        history_source = f"ESPN_RECORDED_FINALS+BASKETBALL_REFERENCE ({len(feed['rows'])} rows, {len(captures)} pages)"
     if stale > STALE_DAYS:
         raise PipelineError(f"history ends {last}, {stale} days before the slate (scorer limit {STALE_DAYS}); "
                             "run `results fetch --sport NBA` for the missing dates")
     if pasted:
         quotes_csv, quotes_json, quotes, slate_games, blocked_identity, identity_audit = _pasted_board_inputs(
             board, slate, history, inputs)
+    else:
+        blocked_identity = _split_identity_games(history, [g[1] for g in json.loads(quotes_json)])
+        if blocked_identity:
+            games = [g for g in json.loads(quotes_json) if g[1] not in blocked_identity]
+            if not games:
+                raise PipelineError(f"every game on the slate is blocked by the split team identity: {blocked_identity}")
+            quotes_json = json.dumps(games, indent=2)
+            (inputs / f"{slate}_nba_quotes.json").write_bytes(quotes_json.encode("utf-8"))
+            slate_games = len(games)
 
     # 3) scoring
     forecasts = (scorer or r4.run_frozen_scorer)(inputs / f"{slate}_nba_quotes.json", history)
@@ -191,6 +224,18 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                               if pasted else ("VERIFIED", "native Bovada capture"))
         fm_rows, _ = fmp.build_rows(snap, "A", verification, note, v3, cfg, fm.v27_segments(),
                                     None, actual, started.isoformat(timespec="seconds"), authority)
+        external = {}
+        for name, path, apply in (("dunks_threes", dunks_probabilities, fmp.apply_dunks_probabilities),
+                                  ("hoops", hoops_probabilities, fmp.apply_hoops_probabilities)):
+            if path is not None:
+                raw = Path(path).read_bytes()
+                (inputs / f"{name}_probabilities.json").write_bytes(raw)
+                try:
+                    matched = apply(fm_rows, json.loads(raw))
+                except (ValueError, KeyError) as exc:
+                    raise PipelineError(f"{name} probabilities: {exc}") from exc
+                external[name] = {"sha256": _sha(inputs / f"{name}_probabilities.json"), "rows_matched": matched,
+                                  "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
         fmp.mark_groups(fm_rows)
         _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.ORDER)
         full_market_evidence = {"status": "SCORED", "release_id": fm.V3_RELEASE_ID, "label": fm.V3_LABEL,
@@ -200,6 +245,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
 
     # 4) sheet
     rows = assemble(quotes, scores, authority, releases=list(r4.RELEASES))
+    for r in rows:
+        if f"{r['away']} @ {r['home']}" in blocked_identity:
+            r["status_reason"] = SPLIT_IDENTITY_REASON
     previous = _previous_run(out_root, slate, run_id) if compare_previous else None
     rows = mark_new_vs_previous(rows, _remap_previous(previous, rows) if previous else None)
     as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc})
@@ -229,6 +277,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                     "games_quoted": len({q.event_id for q in quotes}), "games_scored": slate_games},
     }
     manifest["inputs"]["board"] = _board_evidence(board, quotes_csv, blocked_identity, identity_audit)
+    manifest["inputs"]["history"]["source"] = history_source
+    if full_market:
+        manifest["inputs"]["external_baselines"] = external or "NONE_SUPPLIED"
     manifest["previous_run"] = str(previous["run_dir"]) if previous else None
     if full_market:
         from gambling.pipeline.nba_v1 import latest_retro_report, write_v1
@@ -252,6 +303,24 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
 
 
 # ------------------------------------------------------------------ N3/N4 helpers
+CLIPPERS = {"LA Clippers", "Los Angeles Clippers"}
+SPLIT_IDENTITY_REASON = ("BLOCKED_SPLIT_TEAM_IDENTITY: the history holds both Clippers spellings, so the frozen scorer "
+                         "would rate one spelling on a truncated record (open research decision; not scored)")
+
+
+def _split_identity_games(history: Path, games: list[str]) -> list[str]:
+    """Games involving the Clippers while the history uses both spellings (same rule for captures and pastes).
+
+    N7 dual run (Nov 23 board): with the split history the frozen scorer rated "Los Angeles Clippers" on games through
+    Nov 8 only and produced an app-only Spread B on the Clippers game; ChatGPT's merged history did not.
+    """
+    with open(history, newline="", encoding="utf-8") as f:
+        known = {r[k] for r in csv.DictReader(f) for k in ("away", "home")}
+    if not CLIPPERS <= known:
+        return []
+    return sorted(g for g in games if CLIPPERS & set(g.split(" @ ")))
+
+
 def _pasted_board_inputs(board: dict, slate: str, history: Path, inputs: Path):
     """Convert a pasted board to the capture layout used by every later step; return the scorer inputs."""
     from gambling.pipeline import nba_runtime as rt
@@ -260,16 +329,13 @@ def _pasted_board_inputs(board: dict, slate: str, history: Path, inputs: Path):
     with open(history, newline="", encoding="utf-8") as f:
         known = {r[k] for r in csv.DictReader(f) for k in ("away", "home")}
     cap = [dict(r) for r in board["rows"]]
-    clippers = {"LA Clippers", "Los Angeles Clippers"}
-    blocked = []
-    if clippers <= known:   # same rule as nba_runtime: split identity in history -> Clippers games not scored
-        blocked = sorted({r["description"] for r in cap if clippers & set(r["description"].split(" @ "))})
-        cap = [r for r in cap if r["description"] not in blocked]
-    if not cap:
+    blocked = _split_identity_games(history, sorted({r["description"] for r in cap}))
+    scorable = [r for r in cap if r["description"] not in blocked]   # blocked games stay on the sheet, unscored
+    if not scorable:
         raise PipelineError(f"no scorable games on the pasted board (blocked: {blocked})")
-    games = nb.games_from_capture_rows(cap, slate)
+    games = nb.games_from_capture_rows(scorable, slate)
     try:
-        audit = rt.normalize_team_identity(games, cap, known)
+        audit = rt.normalize_team_identity(games, scorable, known)
     except rt.RuntimeInputError as exc:
         raise PipelineError(f"board: {exc}") from None
     quotes_csv = inputs / "quotes.csv"
