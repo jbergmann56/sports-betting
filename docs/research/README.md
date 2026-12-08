@@ -11,6 +11,8 @@ Only small human-readable specifications and safe test fixtures should be commit
 
 A discussion is never evidence that a model was promoted. The model registry and historical status history establish past scoring/authorization, and approved implementations record new release IDs.
 
+- `decisions/2026-11-24-claude-replay-six-questions.md`: six methodological answers to Claude's five-sport replay questions, with verified repository evidence and unresolved provenance separated.
+
 ## Sport research plans
 
 - [NBA authority index and Plan B](nba/README.md): external calibration, internal

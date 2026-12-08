@@ -156,6 +156,241 @@ def cmd_models(args, paths: Paths) -> int:
         con.close()
 
 
+def cmd_results(args, paths: Paths) -> int:
+    """ESPN results: fetch (network, user machine), conflicts, NBA history feed."""
+    from datetime import date, timedelta
+    from . import db
+    from .results import espn
+
+    con = db.open_database(paths)
+    try:
+        if args.results_command == "fetch":
+            start = date.fromisoformat(args.date)
+            end = date.fromisoformat(args.through) if args.through else start
+            days = [(start + timedelta(n)).isoformat() for n in range((end - start).days + 1)]
+            out = []
+            for sport in args.sport:
+                try:
+                    out += espn.collect(con, sport, days)
+                except (OSError, espn.ResultsError, ValueError) as exc:
+                    out.append({"sport": sport, "status": "ERROR", "error": str(exc)})
+            _emit(out)
+            return EXIT_FETCH_INCOMPLETE if any(r.get("status") == "ERROR" for r in out) else EXIT_OK
+        if args.results_command == "conflicts":
+            rows = con.execute("SELECT * FROM espn_result_conflicts ORDER BY conflict_id").fetchall()
+            _emit([dict(r) for r in rows])
+            return EXIT_CHECK_FAILED if rows else EXIT_OK
+        feed = espn.nba_history_rows(con, Path(args.base), args.through)
+        if feed["unknown_teams"] and not args.allow_new_names:
+            _emit({**{k: v for k, v in feed.items() if k != "rows"}, "new_rows": len(feed["rows"]),
+                   "status": "BLOCKED: team names not in the base history; review before scoring "
+                             "(--allow-new-names to write anyway)"})
+            return EXIT_CHECK_FAILED
+        digest = espn.write_nba_history(Path(args.base), feed["rows"], Path(args.out))
+        _emit({"out": args.out, "sha256": digest, "new_rows": len(feed["rows"]), "base_last_date": feed["base_last_date"],
+               "unknown_teams": feed["unknown_teams"], "duplicates": feed["duplicates"]})
+        return EXIT_OK
+    finally:
+        con.close()
+
+
+def _print_text(text: str) -> None:
+    """Print text, substituting characters the console cannot encode (e.g. '→' on a Windows cp1252 console).
+    Report files are always written as UTF-8; this only affects what the terminal shows."""
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        enc = getattr(sys.stdout, "encoding", None) or "ascii"
+        print(text.encode(enc, errors="replace").decode(enc))
+
+
+def cmd_accounts(args, paths: Paths) -> int:
+    """Bovada account exports: read-only profile, or import into the SEPARATE accounts database."""
+    from .accounts import exports
+    from .config import PACKAGE_ROOT
+
+    if args.accounts_command == "cleanse":  # works on the accounts DB only; takes no --export-dir
+        from .accounts.cleanse import run_cleanse
+        db = Path(args.db) if args.db else paths.data_dir / "accounts" / "accounts.sqlite"
+        scores = Path(args.scoring_db) if args.scoring_db else None
+        r = run_cleanse(db, scoring_db=scores)
+        failed = [k for k, v in r["gates"].items() if not k.startswith("_") and not v["pass"]]
+        print(f"DQ run {r['run_id']}: {r['status']}  fingerprint {r['fingerprint'][:16]}")
+        print(f"  wagers {r['wagers']}  open {r['open_wagers']}  adjustments {r['adjustments']}  exclusions "
+              f"{r['exclusions']}  non-sports {r['non_sports']}  links {r['links']}")
+        print(f"  issues by rule: {r['issues_by_rule']}")
+        print(f"  raw tickets {r['raw_tickets']}; not yet in the baseline (settled):")
+        for k, v in sorted(r["after_baseline"].items()):
+            print(f"    {k}: {v['tickets']} tickets, stake {v['stake_cents'] / 100:,.2f}, net {v['net_pnl_cents'] / 100:+,.2f}")
+        ns = r["non_sports_raw"]
+        print(f"  raw non-sports {r['raw_non_sports']} ({ns['matched_baseline_rows']} matched to baseline rows); "
+              "after the baseline:")
+        for k, v in ns["after_baseline"].items():
+            rec = "not classified" if v["recognized_pnl_cents"] is None else f"{v['recognized_pnl_cents'] / 100:+,.2f}"
+            print(f"    {k}: {v['rows']} rows, wallet {v['delta_cents'] / 100:+,.2f}, recognized P&L {rec}")
+        for k, v in r["gates"].items():
+            if not k.startswith("_"):
+                print(f"  [{'PASS' if v['pass'] else 'FAIL'}] {k}: {v['actual']} (expected {v['expected']})")
+        if failed:
+            print("No canonical rows written; see dq_issues for this run.")
+        return 0 if not failed else 1
+    folder = Path(args.export_dir or PACKAGE_ROOT / "bovada_transactions" / "bovada_export")
+    if not folder.is_dir():
+        raise FileNotFoundError(f"{folder} not found")
+    if args.accounts_command == "import":
+        from .accounts.importer import ImportRefused, import_exports
+        db = Path(args.db) if args.db else paths.data_dir / "accounts" / "accounts.sqlite"
+        try:
+            result = import_exports(db, folder, Path(args.baseline) if args.baseline else None,
+                                    scoring_db=paths.database, since=args.since)
+        except ImportRefused as exc:
+            _emit({"status": "REFUSED", "reason": str(exc)})
+            return EXIT_CHECK_FAILED
+        _emit({"status": "IMPORTED", "database": str(db), **result})
+        return EXIT_OK
+    report = exports.profile_exports(folder, Path(args.baseline) if args.baseline else None, args.since)
+    out = Path(args.out) if args.out else paths.data_dir / "accounts" / "reports"
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = report["generated_utc"][:19].replace(":", "").replace("-", "")
+    (out / f"export_profile_{stamp}.json").write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
+    (out / f"export_profile_{stamp}.md").write_text(exports.markdown(report), encoding="utf-8")
+    _print_text(exports.markdown(report))
+    _print_text(f"Written: {out / f'export_profile_{stamp}.md'} (+ .json)")
+    return EXIT_OK if report["import_ready"] else EXIT_CHECK_FAILED
+
+
+def cmd_daily(args, paths: Paths) -> int:
+    from .pipeline.common import PipelineError, latest_capture
+    try:
+        capture = Path(args.capture) if args.capture else latest_capture(paths.captures, args.sport)
+        if capture.is_dir():
+            capture = capture / "quotes.csv"
+        db = paths.database if paths.database.exists() else None
+        if args.sport == "NBA":
+            from .pipeline.nba import run_nba_daily
+            from .models.nba.r3_legacy import BUNDLED_RELEASE_DIR
+            r3_dir = None if args.no_r3 else Path(args.r3_release_dir) if args.r3_release_dir else BUNDLED_RELEASE_DIR
+            m = run_nba_daily(args.date, capture, paths.data_dir, db, allow_new_names=args.allow_new_names,
+                              r3_release_dir=r3_dir, full_market=not args.no_full_market)
+        elif args.sport == "NHL":
+            from .pipeline.nhl import run_nhl_daily
+            m = run_nhl_daily(args.date, capture, paths.data_dir, db)
+        else:
+            from .pipeline.nfl import run_nfl_daily
+            games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
+            m = run_nfl_daily(args.date, capture, paths.data_dir, db, games)
+    except PipelineError as exc:
+        print(f"BLOCKED: {exc}")
+        return 1
+    print(f"{args.sport} {m['slate_date']} run {m['run_id']} ({m['validation_status']})")
+    print(f"  capture {capture} (quotes as of {m['inputs']['capture_quotes_csv']['quote_as_of_utc_max']})")
+    h = m["inputs"].get("history")
+    if h:
+        print(f"  history through {h['last_date']} (+{h['espn_rows_added']} ESPN finals)")
+    print(f"  {m['outputs']['rows']} rows: {m['outputs']['sheet_status']}")
+    print(f"  written to {m['run_dir']}")
+    if args.no_record or db is None:
+        print("  not recorded in the database" + (" (--no-record)" if args.no_record else " (no gambling.sqlite)"))
+        return 0
+    return _record_run(paths, Path(m["run_dir"]))
+
+
+def _record_run(paths: Paths, run_dir: Path) -> int:
+    from . import db as dbm
+    from .pipeline.record import RecordError, record_run
+    con = dbm.open_database(paths)
+    try:
+        r = record_run(con, run_dir)
+    except RecordError as exc:
+        print(f"NOT RECORDED: {exc}")
+        return 1
+    finally:
+        con.close()
+    print(f"  recorded {r['run_key']}: {r['rows']} sheet rows" if r["recorded"] else f"  {r['run_key']} already recorded")
+    return 0
+
+
+def cmd_nfl_schedule(args, paths: Paths) -> int:
+    """Download the nflverse games.csv (schedule + results) the NFL pipeline uses."""
+    import hashlib
+    import urllib.request
+    from datetime import datetime, timezone
+    from .models.nfl.live import NFLVERSE_GAMES_URL, read_games
+    dest = paths.data_dir / "nfl" / "nflverse_games.csv"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(NFLVERSE_GAMES_URL, timeout=60) as resp:  # noqa: S310 - fixed https host
+        body = resp.read()
+    tmp = dest.with_suffix(".download")
+    tmp.write_bytes(body)
+    read_games(tmp)  # refuse anything that is not an nflverse games.csv
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    archive = dest.parent / "archive" / f"nflverse_games_{stamp}.csv"
+    archive.parent.mkdir(exist_ok=True)
+    archive.write_bytes(body)
+    tmp.replace(dest)
+    print(f"nflverse games.csv: {len(body):,} bytes, sha256 {hashlib.sha256(body).hexdigest()[:16]}; "
+          f"current copy {dest}, archived {archive.name}")
+    return 0
+
+
+def cmd_morning(args, paths: Paths) -> int:
+    """Morning routine in one command: record recent finals -> capture Bovada -> score the slate.
+
+    1. ``results fetch`` for the last ``--lookback`` days (catches gaps; already-recorded finals are skipped).
+       A results error is reported and the run continues: the daily pipeline itself refuses stale history
+       (and falls back to Basketball-Reference for NBA).
+    2. ``fetch --sports <sport>``. If the capture fails the routine stops: no sheet from an old board.
+    3. ``daily <sport> --date <today>`` on that capture.
+    """
+    from datetime import date, datetime, timedelta
+    from zoneinfo import ZoneInfo
+
+    today = date.fromisoformat(args.date) if args.date else datetime.now(ZoneInfo("America/Chicago")).date()
+    first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
+    worst = EXIT_OK
+    for sport in args.sport:
+        steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
+                              "--through", last.isoformat()]),
+                 ("capture", ["fetch", "--sports", sport]),
+                 ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
+        for name, argv in steps:
+            print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
+            rc = main(argv, paths)
+            if rc != EXIT_OK:
+                print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
+                worst = rc
+                if name != "results":
+                    break
+    return worst
+
+
+def cmd_daily_record(args, paths: Paths) -> int:
+    return _record_run(paths, Path(args.run_dir))
+
+
+def cmd_reconcile(args, paths: Paths) -> int:
+    """Replay recorded batches through the frozen adapters (read-only)."""
+    import sqlite3
+    if not paths.database.exists():
+        raise FileNotFoundError(f"{paths.database} does not exist")
+    con = sqlite3.connect(f"file:{paths.database}?mode=ro", uri=True)
+    try:
+        if args.sport == "NHL":
+            from .reconcile import nhl as rec
+        else:
+            from .reconcile import nba as rec
+        reports = [r for b in args.batch for r in (lambda x: x if isinstance(x, list) else [x])(
+            rec.reconcile_batch(con, b))] if args.batch else rec.reconcile_all(con)
+        _emit(reports)
+        bad = [r for r in reports if r.get("status", "COMPARED") != "COMPARED"
+               or any(k in (r.get("outcomes") or {}) for k in ("DIFFERS", "PROBABILITY_DIFFERS", "EV_DIFFERS",
+                                                                "NOT_REPLAYED", "SIDE_UNRESOLVED"))
+               and not (r.get("decisions_only") or {}).get("outcomes", {}).get("MATCH")]
+        return EXIT_CHECK_FAILED if bad else EXIT_OK
+    finally:
+        con.close()
+
+
 # -- parser ------------------------------------------------------------------
 
 def build_parser() -> argparse.ArgumentParser:
@@ -188,6 +423,9 @@ def build_parser() -> argparse.ArgumentParser:
     grab.add_argument("--no-recover", action="store_true", help="Skip event-page recovery of incomplete games")
     grab.add_argument("--replay", metavar="RUN_DIR", help="Rebuild a captured run offline instead of fetching")
     grab.set_defaults(handler=cmd_fetch)
+
+    from .betsheets.nfl.daily_cli import register_nfl_daily
+    register_nfl_daily(commands)
 
     database = commands.add_parser("db", help="Rolling SQLite database")
     db_commands = database.add_subparsers(dest="db_command", required=True)
@@ -226,7 +464,113 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("release_id", nargs="?")
     m_commands.add_parser("attribution", help="How recorded scores map to releases; duplicates collapsed")
     registry.set_defaults(handler=cmd_models)
+
+    results = commands.add_parser("results", help="ESPN finals: capture, record, NBA history feed (read-only)")
+    r_commands = results.add_subparsers(dest="results_command", required=True)
+    rf = r_commands.add_parser("fetch", help="Capture ESPN scoreboards and record new finals")
+    rf.add_argument("--sport", action="append", required=True, choices=["NBA", "NHL", "NFL", "NCAAFB", "NCAABB"])
+    rf.add_argument("--date", required=True, help="Scoreboard date YYYY-MM-DD")
+    rf.add_argument("--through", help="Last date (inclusive) for a range")
+    r_commands.add_parser("conflicts", help="Observed finals that differ from recorded ones (exit 1 if any)")
+    nh = r_commands.add_parser("nba-history", help="Write base NBA history + new ESPN finals to a NEW file")
+    nh.add_argument("--base", required=True)
+    nh.add_argument("--through", required=True, help="Last game date to include (the day before the slate)")
+    nh.add_argument("--out", required=True)
+    nh.add_argument("--allow-new-names", action="store_true")
+    results.set_defaults(handler=cmd_results)
+
+    daily = commands.add_parser("daily", help="Daily pipeline: capture -> frozen scorer -> bet sheet (NBA, NHL, NFL)")
+    daily.add_argument("sport", choices=["NBA", "NHL", "NFL"])
+    daily.add_argument("--schedule", help="NFL: nflverse games.csv (default <data>/nfl/nflverse_games.csv)")
+    daily.add_argument("--date", required=True, help="slate date (Central), YYYY-MM-DD")
+    daily.add_argument("--capture", help="capture quotes.csv or run folder (default: newest capture with NBA)")
+    daily.add_argument("--allow-new-names", action="store_true", help="NBA: accept ESPN team names the history never used")
+    daily.add_argument("--r3-release-dir", help="NBA: frozen R3 challenger release to use instead of the in-repo "
+                       "legacy_models/nba_r3 (must match the pinned manifest; failure stops the run)")
+    daily.add_argument("--no-r3", action="store_true", help="NBA: do not score the R3 challenger")
+    daily.add_argument("--no-full-market", action="store_true",
+                       help="NBA: skip the V3 full-market layer (original R4-only probability basis)")
+    daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    daily.set_defaults(handler=cmd_daily)
+    mo = commands.add_parser("morning", help="Record recent finals, capture Bovada and score today's slate (NBA, NHL)")
+    mo.add_argument("sport", nargs="+", choices=["NBA", "NHL"])
+    mo.add_argument("--date", help="slate date (Central), YYYY-MM-DD (default: today in Central time)")
+    mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
+    mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    mo.set_defaults(handler=cmd_morning)
+    ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
+    ns.set_defaults(handler=cmd_nfl_schedule)
+    dr = commands.add_parser("daily-record", help="Record an existing daily run folder in gambling.sqlite")
+    dr.add_argument("run_dir")
+    dr.set_defaults(handler=cmd_daily_record)
+
+    reconcile = commands.add_parser("reconcile", help="Replay recorded score batches through frozen adapters (read-only)")
+    reconcile.add_argument("--sport", required=True, choices=["NHL", "NBA"])
+    reconcile.add_argument("--batch", action="append", help="batch_id (repeatable); default every recorded batch")
+    reconcile.set_defaults(handler=cmd_reconcile)
+
+    accounts = commands.add_parser("accounts", help="Bovada account exports (read-only profile; import comes after review)")
+    a_commands = accounts.add_subparsers(dest="accounts_command", required=True)
+    prof = a_commands.add_parser("profile", help="Coverage, counts, missing periods, duplicates, balance chain")
+    prof.add_argument("--export-dir", help="default bovada_transactions/bovada_export")
+    prof.add_argument("--baseline", help="P&L baseline gambling_pnl_*.sqlite to reconcile wagers against")
+    prof.add_argument("--since", help="assess coverage from this date (e.g. 2026-09-02); earlier gaps reported")
+    prof.add_argument("--out", help="report folder (default <data>/accounts/reports, outside Git)")
+    imp = a_commands.add_parser("import", help="Import raw exports (+ P&L baseline) into data/accounts/accounts.sqlite")
+    imp.add_argument("--export-dir", help="default bovada_transactions/bovada_export")
+    imp.add_argument("--baseline", help="P&L baseline gambling_pnl_*.sqlite (copied verbatim)")
+    imp.add_argument("--since", help="coverage assessment start, as for profile")
+    imp.add_argument("--db", help="accounts database (default <data>/accounts/accounts.sqlite; never gambling.sqlite)")
+    cl = a_commands.add_parser("cleanse", help="DQ-01..DQ-12 cleanse of the accounts DB raw layer (gated, append-only)")
+    cl.add_argument("--db", help="accounts database (default <data>/accounts/accounts.sqlite)")
+    cl.add_argument("--scoring-db", help="optional gambling.sqlite to reconcile score ids (DQ-10), opened read-only")
+    accounts.set_defaults(handler=cmd_accounts)
+
+    sync = commands.add_parser("sync", help="Research<->application handoff controls (read-only; never changes authority)")
+    s_commands = sync.add_subparsers(dest="sync_command", required=True)
+    pf = s_commands.add_parser("preflight", help="Record Git base, migrations, release roles and data snapshot before work")
+    pf.add_argument("--db", help="database to inspect read-only (default <data>/gambling.sqlite; absent = code registry)")
+    pf.add_argument("--hash-db", action="store_true", help="also SHA-256 the database file")
+    pf.add_argument("--out", help="write the JSON here as well (keep under data/, outside Git)")
+    rc = s_commands.add_parser("receipt", help="Validate an implementation receipt JSON and store it append-only")
+    rc.add_argument("receipt_json")
+    rc.add_argument("--db", help="registry database (default <data>/gambling.sqlite; absent = code registry)")
+    rc.add_argument("--check-only", action="store_true", help="validate without writing")
+    rcn = s_commands.add_parser("reconcile", help="Registry vs receipts vs Git; exit 1 if any issue")
+    rcn.add_argument("--db", help="registry database (default <data>/gambling.sqlite; absent = code registry)")
+    rcn.add_argument("--format", choices=["json", "md"], default="md")
+    sync.set_defaults(handler=cmd_sync)
     return parser
+
+
+def cmd_sync(args, paths: Paths) -> int:
+    from . import sync as s
+
+    repo = Path(__file__).resolve().parent.parent
+    db = Path(args.db) if args.db else paths.database
+    if args.sync_command == "preflight":
+        report = s.preflight(repo, db, hash_db=args.hash_db)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
+        _emit(report)
+        return EXIT_CHECK_FAILED if report["problems"] else EXIT_OK
+    if args.sync_command == "receipt":
+        con, _ = s._registry_connection(db)
+        try:
+            receipt = s.build_receipt(json.loads(Path(args.receipt_json).read_text(encoding="utf-8")), con, repo)
+        except s.SyncError as e:
+            print(f"receipt rejected: {e}", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        finally:
+            con.close()
+        if not args.check_only:
+            receipt["stored_at"] = str(s.write_receipt(receipt, repo))
+        _emit(receipt)
+        return EXIT_OK
+    report = s.reconcile(repo, db)
+    print(s.reconcile_markdown(report) if args.format == "md" else json.dumps(report, indent=2, default=str))
+    return EXIT_CHECK_FAILED if report["issues"] else EXIT_OK
 
 
 def main(argv: list[str] | None = None, paths: Paths | None = None) -> int:

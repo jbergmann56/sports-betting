@@ -1,0 +1,11 @@
+{
+  "nba.py": "d11df93868d1cc664d0d32f26f6a8442340cc52d0b86c46b6223cc6bfc71d238",
+  "scoring_core.py": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e",
+  "portfolio_kelly.py": "09476d0eaa2d8a7435fe5db092bc69a5aff4f3a14e24e44520424cf742fe546a",
+  "dependence.py": "3130924b30d23352f6f0b5f6849f0718985867738d3aff828df6ea0d046e8483",
+  "ACTIVE_RELEASE.json": "f08344defb9babcb5c412e98365f150cc364a6f02a75b999cbd880b521683636",
+  "DEPENDENCE_MODEL.json": "54e75861eb9bb0de623063453c3a31ef9e59d84e06e40ed5619e6ccc63cab67b",
+  "data/v27_coefficients.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "data/history.csv": "1ef416304f687bd731cb9f6529b3a79feb076e5ac70c42364231e80a4c3bf09a",
+  "data/corrected_historical_master.csv": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a"
+}

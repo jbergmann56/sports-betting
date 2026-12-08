@@ -2,7 +2,78 @@
 
 **Archived source:** `legacy_models/nba_r4/`  
 **Working scope:** NBA V27/R4 production candidate, earlier R3 research challenger  
-**Current certification:** historical reference only for any newly generalized adapter. No new production `gambling/models/nba/` adapter is certified by this reorganization.
+**Current certification:** frozen-replay adapter `gambling/models/nba/r4_legacy.py` reproduces the archived Nov 12 R4 output exactly (golden `NBA_R4_20261112`). It covers that archived board; live use needs the items below.
+
+## Frozen R4 adapter (2026-11-25)
+
+| Release | Registry | On the sheet |
+|---|---|---|
+| `NBA_R4_V27_20261030` (scorer label `NBA_PREVIOUS_PRODUCTION_R4_20261030`) | CHAMPION, wager-authorized in all three markets | Scored by the unchanged `legacy_models/nba_r4/nba.py score`, which verifies its own `RELEASE_HASHES.json` |
+| `NBA_R3_20261029` | CHALLENGER, not wager-authorized; artifacts recovered 2026-11-28 (effective artifact status `COMPLETE`, migration 0010) | Nov 12 archived replay: `BLOCKED`. Daily pipeline since 2026-11-28: scored by the pinned frozen R3 release (below) |
+
+- **Sides each rule evaluates:**
+  - Spread: the margin-gap side; B if it is the underdog and the gap is ≥ 5.
+  - Moneyline: the larger-residual side; B+ if market p < 0.30 and the residual is 3–6 pp; Lean at 6–8 pp.
+  - Total: Under only; B if the predicted total is ≤ market − 10.
+  - The other side is `NOT_EVALUATED_BY_MODEL`.
+- **Probability basis:** Spread B (0.5459) and OU B (0.5852) are Beta posterior means on wins/losses, i.e. P(win | decisive). Half-point lines are unconditional; integer lines (Toronto +9.0 on Nov 12) are `CONDITIONAL_SCORED` with push UNKNOWN. ML B+ is logistic(logit(no-vig) + 0.359), on a two-way moneyline.
+- **Actions:** B or B+ with `QUALIFIED_POSITIVE_EV` → QUALIFIED; with `NO_POSITIVE_EV` → PASS; Lean → LEAN; Pass → PASS.
+- **Adjusted Kelly:** the scorer's joint posterior-predictive expected-log portfolio stake (`portfolio_kelly.py` + `DEPENDENCE_MODEL.json`), passed through unchanged. It is labelled `LEGACY_NOT_PORTFOLIO_CERTIFIED`, because the dependence model is "SHADOW_ADJUSTED_KELLY; not validated joint calibration". When the scorer reports it unavailable (any Total in the active set), it is null with that reason.
+- **Quotes:** `quotes_json_from_capture` rebuilds the scorer's 12-field JSON from the Nov 12 capture `quotes.csv` (batch `20261112T134056Z_68f7ec`, stored once in the NHL fixture) using the archived builder's rules. It matches the archived input byte-for-byte, so every row carries the capture's Bovada price id and timestamp. The scorer's own label `USER_BOVADA_UNTIMESTAMPED` is kept in diagnostics.
+- **Nov 12 sheet:** 48 rows (4 games × 6 sides × R4/R3). Two rows are PRODUCTION_QUALIFIED: Washington +10.5 and Toronto +9.0 (Spread B, EV +0.042, Full Kelly 0.0464, portfolio Adjusted Kelly 0.0463 each). Ten are PASS; R3 is BLOCKED on all 24 of its rows. Regression sheet: `tests/fixtures/betsheets/NBA_R4_20261112_betsheet.csv` (SHA-256 `495ed026…`).
+
+**Results feed (2026-11-25):** `python -m gambling results fetch --sport NBA --date D` records ESPN finals. Then `python -m gambling results nba-history --base <history.csv> --through <slate−1> --out <new.csv>` writes the base history plus the new finals to a new file, which the unchanged scorer can read with `--history`.
+- **Unknown names:** the feed stops on team names the base never used, unless `--allow-new-names` is passed.
+- **Checked against the database:** the database's 15 NBA finals for Nov 8–9 match the manual history.
+- **Reconciliation (2026-11-25):** see `docs/reconciliation/2026-11-25-recorded-history.md`. The Nov 9–11 runs had the Nov 8 Pelicans @ Clippers final under "LA Clippers"; the frozen history renamed it, so the archived Nov 12 forecast was scored on a different history than those runs.
+- **Data-quality finding (not changed):** the frozen history uses both "Los Angeles Clippers" (2018 through 2026-11-08) and "LA Clippers" (2026-10-28 onward, 6 rows), so the V27 features treat them as two teams. Any change belongs to ChatGPT research and a new release; this frozen release is not altered.
+
+**Daily pipeline (2026-11-27, `UNVALIDATED_GENERALIZED_WRAPPER`):** `python -m gambling daily NBA --date D [--capture <quotes.csv or run folder>]` (`gambling/pipeline/nba.py`).
+- **Quotes:** newest capture with NBA quotes unless `--capture` is given. Only games starting on D (Central) are on the sheet; the scorer gets complete six-side pregame boards (archived builder rules).
+- **History:** the frozen base (through 2026-11-11, hash-checked) + recorded ESPN finals through D−1, written to a new file in the run folder. Stops on team names the base never used (unless `--allow-new-names`) and on history more than 7 days before D. Fetch the finals first: `python -m gambling results fetch --sport NBA --date 2026-11-12 --through <D−1>`.
+- **Scoring and sheet:** the unchanged frozen scorer; authority from the release registry in `gambling.sqlite` (read-only). Without the database the sheet cannot show production statuses.
+- **Output:** a new folder `data/daily/NBA/<D>/<run_id>/` with `inputs/` (scorer quote JSON, history), `forecasts.csv`, `betsheet.csv`, `betsheet.xlsx` and `manifest.json` (hashes of every input/output, quote times, code commit, releases, status counts). Nothing is written to `gambling.sqlite`.
+- **Validation:** through the pipeline, the Nov 12 capture reproduces the frozen regression sheet byte for byte with the archived forecasts, and identically except the scorer's own `score_as_of_utc` when the frozen scorer is re-executed (`tests/test_pipeline_nba.py`).
+- **Database (migration 0009):** after the files are written, the run is recorded in `gambling.sqlite`: `pipeline_runs` (manifest, hashes) and `pipeline_sheet_rows` (every sheet row: key columns + full row JSON). Append-only; hashes re-checked before writing; recording twice is a no-op. Views `latest_pipeline_runs` / `latest_pipeline_sheets` show the newest run per sport and date. `--no-record` skips it; `python -m gambling daily-record <run folder>` records an earlier run. These rows are not written into the legacy `model_scores` table.
+- **Not yet:** a dual-run period against independent output and validation of features beyond Nov 11. (R3 and V3: see the consolidated sheet below.)
+
+**Consolidated daily NBA sheet (2026-11-28, `feature/nba-r3-consolidated`, PR #24):** `python -m gambling daily NBA --date D` now scores, by default:
+
+| Component | Release (registry) | Role / authority | How |
+|---|---|---|---|
+| R4 | `NBA_R4_V27_20261030` (label `NBA_PREVIOUS_PRODUCTION_R4_20261030`) | CHAMPION, wager-authorized (unchanged) | frozen `legacy_models/nba_r4`, manifest pinned `72aba790…` |
+| R3 | `NBA_R3_20261029` (label `NBA_AUTHORITATIVE_R3_20261029`) | CHALLENGER, **not** wager-authorized (unchanged) | frozen `legacy_models/nba_r3`, manifest pinned `0b7a7519…`; scored when it verifies, else every R3 row is `BLOCKED` with `R3_UNAVAILABLE: …` |
+| V3 full market | `NBA_V3_FULL_MARKET_20261122` (migration 0010) | SHADOW, never production | frozen `legacy_models/nba_v3_full_market` (code/config hash-checked) |
+
+- **One launcher, one set of artifacts:** `gambling/models/nba/fullmarket.py` `run_frozen` verifies the pinned manifest and every listed file, then runs the unchanged `nba.py score`; R4 (`r4_legacy.run_frozen_scorer`), R3 (`r3_legacy.run_frozen_scorer`) and the workbook all use it.
+- **Probability bases.** `ev` is unconditional and push-aware. Half-point lines and moneylines have P(push) = 0. Integer lines use the frozen V3 line push table: P(win) = (1 − P(push)) × P(win | decisive), `push_probability_status=MODEL`, source in diagnostics. The model's P(win | decisive) stays in `p_win_given_decisive`, and the frozen scorer's conditional EV stays in `legacy_ev`. Full Kelly is unchanged by the push (it cancels).
+- **Outputs:** `forecasts.csv` (R4), `forecasts_r3.csv`, `betsheet.csv/.xlsx` (canonical contract, R4+R3), `fullmarket.csv` (R4/R3 × original-tier and broad V3 bases, with `EV (per 1u risked)` push-aware, `EV | Decisive (conditional)`, frozen scorer EV, release IDs, registry role), manifest `r3_evidence`, `full_market`, `ev_convention`.
+- **Workbook:** `python -m gambling.pipeline.nba_fullmarket --run <run folder> --out <dir> --scoring-db data/gambling.sqlite` uses the run's own `forecasts_r3.csv` (hash-checked against the run manifest; older runs re-run the pinned R3), the same `build_rows`, and the registry for production status. Without `--scoring-db` no row is production (`QUALIFIED_REGISTRY_NOT_SUPPLIED`).
+- **Historical P&L:** V27 segment hypothetical P&L is shown for R4 only; R3 shows `UNAVAILABLE` (not assigned R4 performance).
+- **Flags:** `--no-r3` (R3 placeholders as in the archived Nov 12 replay), `--no-full-market` (original R4-only probability basis), `--r3-release-dir <dir>` (other copy; must match the pin, failure stops the run). The archived Nov 12 regression sheet is reproduced with both `--no-*` flags.
+- **Golden fixture** `tests/fixtures/nba_consolidated_20261128` uses the verified native capture `20261128T154022Z_b11a20` and the Nov 27 history. It has 60 sheet rows, and 3 of them are PRODUCTION_QUALIFIED (all R4): Brooklyn +6.5 −115 (EV 2.06%), Milwaukee +12 −110 (push-aware EV 4.06%, conditional 4.21%) and Philadelphia +13 −115 (2.02% / 2.06%). R3 Philadelphia +13 is QUALIFIED_NOT_WAGER_AUTHORIZED. `fullmarket.csv` has 64 rows. Tests: `tests/test_nba_consolidated_golden.py`, `tests/test_nba_r3_integration.py`, `tests/test_migration_0010_nba_r3.py`.
+- **Portable offline package (2026-11-29):** `python -m gambling.pipeline.nba_export --out <dir> --scoring-db data/gambling.sqlite --through <D-1> --wheels <dir>` writes `NBA_SCORING_RUNTIME.zip` and its `.sha256`. Contents:
+  - the frozen R4/R3/V3 release folders, byte-identical, including the historical masters and correction files;
+  - the `gambling` source, with no data;
+  - the current history, built by the pipeline's own functions;
+  - the NBA regression tests and their fixtures;
+  - pinned wheels: Python 3.11, Windows x64;
+  - `PACKAGE_MANIFEST.json`, with every file's SHA-256 and size, the source commit, release IDs and pins, and the history coverage.
+  - **Never included:** databases, captures, account files and credentials. The exporter refuses to write a package containing them.
+
+  Inside the package:
+  - `python nba_runtime.py verify` checks every file and the release pins.
+  - `python nba_runtime.py score --quotes lines.json --as-of <UTC>` scores a hand-entered board and writes the standard full-market workbook. It also accepts a capture `quotes.csv` with `--date`.
+  - `python nba_runtime.py test` runs the bundled NBA tests.
+
+  The runtime (`gambling/pipeline/nba_runtime.py`) adds no model code: it uses `fullmarket.run_frozen`, the frozen V3 layer, and `nba_fullmarket.build_rows`/`write_workbook`, with authority from the bundled registry migrations. On the Nov 28 capture its rows equal the daily golden `fullmarket.csv` within 1e-9, and on the handoff JSON it reproduces ChatGPT's EV/Full Kelly figures (`tests/test_nba_runtime.py`). Bad input is rejected: odds with |odds| < 100, missing or non-half-point lines, timestamps without an offset, quotes read at or after tip, mixed dates and duplicate games.
+- **Registry (migration 0010, append-only):** R3's 10 artifact hashes are registered, and its effective artifact status is `COMPLETE` (in `model_release_artifact_status`). The original `model_releases` row keeps `ARTIFACTS_MISSING`. No status row changed for R4 or R3. V3 is registered as SHADOW.
+
+**Before live use:**
+- An automated completed-results feed. (Done: ESPN collector, above; first live fetch pending on the user PC.) The scorer rejects history more than 7 days stale, and the Nov 6–11 finals were transcribed manually (PR #4 decision 5).
+- R3: artifacts recovered and registered (2026-11-28, migration 0010). Still open: the research decision to keep R3 as a challenger or retire it.
+- The Oct 29 pipeline remains unresolved (research Q1).
+- The user database has R4/R3 batches for Nov 6–11 but not Nov 12; reconciling them is a follow-up.
 
 ## Required model audit
 
@@ -29,3 +100,19 @@ All NBA model work is connected through [the authority index](../research/nba/RE
 The index pins newer R3/V3 development commits separately from this integration baseline.
 The 8,909-game replay is scoped historical compatibility, not full original-V27/live certification.
 No production model authority changes.
+
+The manual runtime blocks Clippers matchups when both historical aliases are present and continues scoring the other games. It preserves the affected quotes on Current Lines and records the blocked games in the run manifest.
+
+For manual runtime scoring, pass `--accounts-db` for reconciled historical USD amounts and `--scoring-db` for strict release and tier attribution. Both databases are read-only and separate. The earliest board quote time caps eligible settlements. Open exposure requires separate current ticket coverage.
+
+Strict cash attribution accepts the accounts cleanser's `PREBET_EXACT_CONTRACT_AND_PRICE` link grade and compares linked quote times at their shared millisecond precision. It still requires a recorded original frozen wager tier matching the linked, pre-bet, production-authorized score. In the current reconciled account run, both NBA exact pre-bet wagers have no original tier, so their −$110 combined cash remains market-level evidence and no release/tier or per-bet model cash value is reported.
+
+For an older manual board, open NBA risk is calculated at the quote time from raw ticket placement and settlement timestamps, within a complete account-export coverage window. The December 1 09:32 CT board had zero open NBA tickets and $0 risk by this test. The two tickets totaling $6 risk in the latest export were placed at 15:42 CT that afternoon, after the morning board. Later boards remain `UNKNOWN_COVERAGE` until a newer account export covers their quote times.
+
+When account coverage reaches the board quote time, the status sheet reports open NBA ticket count and risk from the raw ticket ledger. Earlier account coverage leaves exposure `UNKNOWN_COVERAGE`.
+
+Run the repository manual scorer with `--history <modeldata export.csv> --results-db <initialized history.sqlite>` for the default ESPN operational refresh. An explicit alternative is `--history <modeldata export.csv> --basketball-reference`, which fetches every needed NBA monthly schedule from the history's last day through the day before the slate. Both paths validate final scores and matchups against the history's last covered day and write only to a new run-local history CSV. The BRef path preserves each raw monthly HTML body under `inputs/` and records source URL, retrieval time, byte count and SHA-256 in `run_manifest.json`; derived rows use BRef box-score IDs and source-hash labels. It does not insert BRef IDs into ESPN-keyed SQLite tables, update the user's modeldata database, or overwrite source history. Team spellings are kept in the raw capture; when appending Clippers rows, the most recently observed frozen-history spelling is used for the derived key and the alias correction is recorded. The old split remains reported and is not repaired by this adapter. The provider flags are mutually exclusive. Use `--offline` for a snapshot replay. The portable package defaults to offline.
+
+For the next history cutoff, an isolated ESPN result-store copy captured all eight December 1 finals with no conflicts. The derived history has 10,535 rows through December 1 (SHA-256 `8c94901a…`), and a published modeldata append reproduces that file byte-for-byte. This is available only after the December 1 games; the original 9:32 a.m. December 1 board keeps its earlier history pin. The split Clippers identity is still reported, and the affected matchup stays blocked under the frozen release.
+
+The following isolated ESPN run captured all 11 December 2 finals with no conflicts. Its derived history has 10,546 rows through December 2 (SHA-256 `7291f54d8862f74d124c66bc7284838f7582ad2062ccdda1b9f86e7bc57c55ef`); published modeldata version 5 reproduces it byte-for-byte. The December 3 morning cutoff still selects the preceding version. These results do not retroactively alter earlier pregame sheets or remove the split Clippers block.

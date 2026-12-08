@@ -18,7 +18,39 @@ offered EV. Nothing here logs in to a sportsbook or places wagers.
 
 ## Run locally
 
-Python 3.11+, standard library only.
+The core package needs Python 3.11+ and uses the standard library. The full
+research environment needs Python 3.12 or 3.13 because its pinned NumPy 2.5.5
+does not support 3.11. Model scoring, Excel exports and Parquet input use the
+complete research environment in [`environments.txt`](environments.txt). Run
+the commands from the checkout containing this file and `uv.lock`. Check that
+`Test-Path .\uv.lock` returns `True` before using `--locked`. On Windows:
+
+```powershell
+# uv creates the environment; choose an installed Python 3.12/3.13 interpreter.
+uv venv --python "C:\ProgramData\anaconda3\python.exe" .venv
+uv pip install --python .venv\Scripts\python.exe -r environments.txt
+uv pip check --python .venv\Scripts\python.exe
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+If your Python is installed elsewhere, replace the example interpreter path
+with its actual path. Point Visual Studio at `.venv\Scripts\python.exe`. `py`
+and a `python` command on `PATH` are not required for these commands. Without
+uv, create a venv with your interpreter and run
+`.venv\Scripts\python.exe -m pip install -r environments.txt`.
+
+`pyproject.toml` declares the active package and optional `models`/`parquet`
+dependencies; `uv.lock` records the resolved versions for Python 3.12–3.13.
+For project-managed uv use, run:
+
+```powershell
+Test-Path .\uv.lock  # must return True in this checkout
+uv sync --locked --all-extras --python "C:\ProgramData\anaconda3\python.exe"
+```
+
+This installs the same active features in `.venv`. The frozen scorer pins remain
+in `requirements-models.txt`; the archived Streamlit v1 app has conflicting historical pins in
+`legacy/v1_app/requirements.txt` and needs its own isolated environment.
 
 ```powershell
 # one-time: build the rolling database from the frozen archive

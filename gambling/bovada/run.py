@@ -256,20 +256,22 @@ class Fetcher:
             incomplete = [e for e in events.values()
                           if e.physical_game and not e.live and not e.complete and e.link]
             for event in incomplete[: self.config.max_recoveries_per_sport]:
-                replacement = self._recover(event, sport, attempts)
+                replacement = self._recover(event, sport, attempts, chosen_as_of[event.event_id])
                 if replacement is not None:
                     new_event, source = replacement
                     events[event.event_id] = new_event
                     provenance[event.event_id] = self._provenance(source)
                     recovered.append(event.event_id)
-                if not events[event.event_id].complete:
-                    unrecovered.append(event.event_id)
+        # Include games skipped by the recovery cap, disabled recovery, or missing links.
+        unrecovered = [e.event_id for e in events.values()
+                       if e.physical_game and not e.live and not e.complete]
 
         status, detail = self._sport_status(good, verdicts)
         ordered = sorted(events.values(), key=lambda e: (e.start_utc or "", e.event_id))
         return SportResult(sport, status, detail, ordered, provenance, coverage, attempts, recovered, unrecovered)
 
-    def _recover(self, event: Event, sport: str, attempts: list[dict[str, Any]]) -> tuple[Event, Source] | None:
+    def _recover(self, event: Event, sport: str, attempts: list[dict[str, Any]],
+                 minimum_as_of: datetime | None) -> tuple[Event, Source] | None:
         """Try the event's own page. Accept it only if it is fresh and strictly better."""
         usable_before = sum(q.usable for q in event.quotes)
         for endpoint in event_variants(event.link):
@@ -277,7 +279,10 @@ class Fetcher:
                                label=f"{sport}_{event.event_id}_{endpoint.variant}", attempts=attempts)
             if source.verdict.outcome is not Outcome.OK:
                 continue
-            for candidate in parse_feed(source.verdict.payload, sport, source.verdict.snapshot_as_of_utc):
+            as_of = source.verdict.snapshot_as_of_utc
+            if as_of is None or (minimum_as_of is not None and as_of < minimum_as_of):
+                continue  # A better-covered but older snapshot must not replace newer prices.
+            for candidate in parse_feed(source.verdict.payload, sport, as_of):
                 if candidate.event_id == event.event_id and sum(q.usable for q in candidate.quotes) > usable_before:
                     return candidate, source
             return None  # page fetched fine; book simply has nothing more posted
