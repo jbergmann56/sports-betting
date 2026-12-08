@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 import subprocess
 from collections import Counter
 from datetime import datetime, timezone
@@ -36,8 +37,14 @@ def git_commit() -> Optional[str]:
 
 
 def latest_capture(captures: Path, sport: str) -> Path:
-    """Newest capture run folder with a quotes.csv containing ``sport`` rows."""
-    for run in sorted((p for p in Path(captures).iterdir() if (p / "quotes.csv").is_file()), reverse=True):
+    """Newest capture run folder with a quotes.csv containing ``sport`` rows.
+
+    Only folders named by a capture run id (``YYYYMMDDTHHMMSSZ_…``) are ordered by time; hand-made folders
+    (e.g. ``USER_20261128_HANDOFF``) sort after every run id and are used only through ``--capture``.
+    """
+    runs = (p for p in Path(captures).iterdir()
+            if re.match(r"\d{8}T\d{6}Z", p.name) and (p / "quotes.csv").is_file())
+    for run in sorted(runs, reverse=True):
         with open(run / "quotes.csv", newline="", encoding="utf-8") as f:
             if any(r["sport"] == sport for r in csv.DictReader(f)):
                 return run / "quotes.csv"
