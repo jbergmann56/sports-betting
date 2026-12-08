@@ -1,0 +1,52 @@
+{
+  "approval_ref": "docs/research/decisions/2026-12-08-nfl-w8-slate-cutoff.md (user approval 2026-12-08)",
+  "base_sha": "025a8dc0b9bd6d98e27e56ceb422a2c81412f023",
+  "blockers": [],
+  "decision_ref": "docs/research/decisions/2026-12-08-nfl-w8-slate-cutoff.md ; claude/2026-12-08-nfl-betsheet-migration-plan.md (F0, decision 1)",
+  "implementation_sha": "3fda37ff410ef3190b48272e8c724f157d099a2d",
+  "inputs": [
+    {
+      "name": "tests/fixtures/chatgpt_nfl_authority_v1/expected.json",
+      "sha256": "c014eaf9f31b9e3410bc40f400d6982f41be0f750df671263bc8556e917ee69b"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_nfl_authority_v1/history.csv",
+      "sha256": "2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_nfl_authority_v1/w11_board.json",
+      "sha256": "9ec4e22986127fad09225d40679bbde2077a8bd9be2559dc2a0fa505a55bb1c9"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_nfl_authority_v1/n17_board.json",
+      "sha256": "25241598de83952dc8d11fbd5dd2585b3a82c6fb4650940e7c03637f8b0a8440"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_nfl_authority_v1/n18_board.json",
+      "sha256": "6a90ffc81888a2327d4d5f5c757782bab909d0f25907de05c8db7850100f947d"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_nfl_authority_v1/w12_board.json",
+      "sha256": "2ecee11a4cdf03fdc1ad34952bfa0fbb01ba8cb9b1a913b5d218c3e5b8802712"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "CHALLENGER only: no scoring authority, no wagering. Migration 0014 applied to the live database 2026-12-08 after a verified backup. NFL bet sizing unchanged. Implementation commit is on branch nfl-f0 pending merge to main.",
+  "parity": {
+    "detail": "16/16 challenger selections (Week 11 3, Nov 17 3, Nov 18 3, Week 12 7) with calibrated probability within 1e-12 vs ChatGPT NFL Authority V1, checked through the pipeline's slate RUN_MAPPINGS and adapter",
+    "fixture": "tests/fixtures/chatgpt_nfl_authority_v1/expected.json",
+    "status": "EXACT"
+  },
+  "receipt_id": "2026-12-08-NFL-NFL_W8_FULL_SLOPE_SLATE_20261208-7e28da2f",
+  "recorded_utc": "2026-12-08T17:11:35+00:00",
+  "registry_at_receipt": {
+    "role": "CHALLENGER",
+    "scoring_authority": 0,
+    "sport": "NFL",
+    "wagering_authorized": 0
+  },
+  "release_id": "NFL_W8_FULL_SLOPE_SLATE_20261208",
+  "role": "CHALLENGER",
+  "sport": "NFL",
+  "workflow_state": "APPROVED_DEPLOYED"
+}
