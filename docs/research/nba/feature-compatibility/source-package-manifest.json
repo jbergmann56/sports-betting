@@ -1,0 +1,50 @@
+{
+  "outputs/nba_research_20261128/training_semantics_date_batch_features.csv": {
+    "sha256": "29057e65bd9fd6c7605bf9920d72651e8f99bdcfeb3363c4fc1ddba302ba40a5",
+    "bytes": 2096630
+  },
+  "outputs/nba_research_20261128/RESEARCH_REPORT.md": {
+    "sha256": "24025dc2591c76b68152b28058563680c005e07fa5fe372b93ab8af102b734b9",
+    "bytes": 4562
+  },
+  "outputs/nba_research_20261128/frozen_candidate_sensitivity.csv": {
+    "sha256": "df2b116da8b41fb58dd5d652b3a31977e275511a14e3523ecad6e378562e720c",
+    "bytes": 310
+  },
+  "outputs/nba_research_20261128/audit.json": {
+    "sha256": "0c962460209fe6c43746100bf62697aec4099927b4b772aebc1d60ae9d8cdd74",
+    "bytes": 732
+  },
+  "outputs/nba_research_20261128/canonical_r4_features.csv": {
+    "sha256": "d6cd5a1985cb93b4160fbed6c65b967f6e69a8c0b2fd9da44c32d3652e338151",
+    "bytes": 2092413
+  },
+  "outputs/nba_research_20261128/feature_parity.csv": {
+    "sha256": "24665e5d43d2f59e8a796854ae5c47d61be3fb1c44c189bc8e94499a17e3c306",
+    "bytes": 4176
+  },
+  "research_feature_audit.py": {
+    "sha256": "c3216f2a998a623e1f0f6260a62ae5a019fc227870474860f478cbb6b7e5028a",
+    "bytes": 4506
+  },
+  "nba_recovered/historical_features_reference.csv": {
+    "sha256": "31152f8d9694d88c0a2f10bc5cb69db6f22d8db15a9dadc264e9042a8853d301",
+    "bytes": 3253166
+  },
+  "nba_recovered/v0817-research/parameters.json": {
+    "sha256": "61a8a07141ff874b48b7cf7749fac52a7f1bec2953da2e39f6d8f989165c7e14",
+    "bytes": 4892
+  },
+  "nba_nested/v414/platform/live_platform/code/features.py": {
+    "sha256": "d9f8b2bc16da2ff7c5df70a48ddc5745bd7ed38f20eb67ac6f592a07c77bc398",
+    "bytes": 5829
+  },
+  "nba_historical_source/NBA_V27_CORRECTED_PREGAME_COMPARISON/reference_engine.py": {
+    "sha256": "205bda15db7572eabd7157bd3a3b373384b58910c79129088ed8e5f1073195a8",
+    "bytes": 6553
+  },
+  "nba_historical_source/NBA_V27_CORRECTED_PREGAME_COMPARISON/run_audit.py": {
+    "sha256": "0f8bc14eef3e93519917bac7eb970d7a39e73ede286951921880c1aa8de77ffe",
+    "bytes": 8064
+  }
+}

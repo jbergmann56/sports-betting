@@ -54,3 +54,7 @@ Every change PR must update corresponding documentation, tests/fixtures, and `RO
 ## Model research and implementation roles
 
 Read `docs/handoff/README.md` and `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`. ChatGPT owns model evaluation/refinement decisions and Claude Code owns application implementation. A user-approved research ticket becomes a scoped code/fixture/docs PR; merge and recorded model authorization are separate. Historical data and previous approved scoring states are immutable.
+ 
+## Single operational bet-sheet owner and synchronization (adopted 2026-12-08)
+
+Read the ownership amendment in `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md` and `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`. Claude Code owns the operational bet-sheet/application work; ChatGPT/Codex owns model research, executable candidate handoffs and independent model evaluation. Once adopted, this replaces routine dual bet-sheet development, not research or frozen-replay verification. Fetch and record the actual base SHA, registered release and data snapshot before work; return linked, reproducible implementation evidence after handoff. Preserve all original authorization and per-sport cutover gates. This proposed documentation does not certify deployment.

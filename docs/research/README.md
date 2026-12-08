@@ -11,6 +11,13 @@ Only small human-readable specifications and safe test fixtures should be commit
 
 A discussion is never evidence that a model was promoted. The model registry and historical status history establish past scoring/authorization, and approved implementations record new release IDs.
 
+- `decisions/2026-11-24-claude-replay-six-questions.md`: six methodological answers to Claude's five-sport replay questions, with verified repository evidence and unresolved provenance separated.
+
+## Sport research plans
+
+- [NBA authority index and Plan B](nba/README.md): external calibration, internal
+  comparison, features/early-season models and portfolio research.
+
 ## NFL research and calibration
 
 [Plan B](nfl/PLAN_B.md) records the user's fourteen ordered research workstreams. [SOURCE_INDEX.json](nfl/SOURCE_INDEX.json) links existing NFL adapter, operational, shared-modeldata and archived-research sources with their verification/import states. See the [adoption decision](decisions/2026-11-29-nfl-plan-b.md). Plan B does not change Plan A scoring or grant model promotion.
