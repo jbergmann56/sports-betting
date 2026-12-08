@@ -1,6 +1,6 @@
 # NBA operational cutover to `python -m gambling daily NBA` (migration N7/N8)
 
-**Status:** AWAITING USER APPROVAL (N8). Prepared 2026-12-08 by Claude Code (operational owner).
+**Status:** APPROVED 2026-12-08 by the user (N8). Prepared 2026-12-08 by Claude Code (operational owner).
 **Scope:** which code produces the NBA bet sheet. **No model change:** R4 `NBA_R4_V27_20261030` stays CHAMPION, R3
 `NBA_R3_20261029` CHALLENGER (never wager-authorized), V3 `NBA_V3_FULL_MARKET_20261122` SHADOW (registry 0005/0010).
 
@@ -55,4 +55,4 @@ Cutover takes effect when the user records approval (date and wording) below; Cl
 `APPROVED_DEPLOYED` for `NBA_R4_V27_20261030` pinned to the merged commit, and `sync reconcile` must be clean.
 Rollback: previous commit plus the deprecated `nba_runtime` alias.
 
-- User approval: _pending_
+- User approval: **approved 2026-12-08 10:3x CT** ("Approve NBA cutover", in the Claude session that ran the N7 dual run). Effective once `migration/nba-n3-n5` (through `35fea4f`) is merged into `main`.
