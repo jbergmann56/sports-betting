@@ -1,0 +1,2863 @@
+{
+  "experiment_id": "NFL_ELIGIBLE_PUSH_TIE_AUDIT_20261204",
+  "source_sha256": {
+    "nfl_calibration_v2.py": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+    "results/WALK_FORWARD_ALL_CONTRACTS.csv": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+    "results/OUTER_FITS.json": "f3b2a2585e030ddba519c4bb405e21d7a0eb4c5cfdc8f4cf5f5c276f519ae1fc",
+    "results/PREGAME_FEATURES.csv": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8"
+  },
+  "unique_games": 974,
+  "observed_probability_rows": 17532,
+  "prior_metrics_reproduced": true,
+  "population_counts": [
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ]
+    },
+    {
+      "market": "Spread",
+      "population": "half_point",
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "wilson95": null
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ]
+    },
+    {
+      "market": "Total",
+      "population": "half_point",
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "wilson95": null
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "structural_zero_push": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.004478450568603982,
+      "expected_refunds": 4.362010853820278,
+      "prediction_minus_observed": 0.0024250624782549057,
+      "brier": 0.002065568805198764,
+      "binary_logloss": 0.031039270028777325,
+      "zero_probability_refunds": 1
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "observed_rate_wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ],
+      "mean_predicted_probability": 0.03806103832940481,
+      "expected_refunds": 17.393894516537998,
+      "prediction_minus_observed": -0.01445537304915099,
+      "brier": 0.05072531162925499,
+      "binary_logloss": 0.3547882727233588,
+      "zero_probability_refunds": 4
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "observed_rate_wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ],
+      "mean_predicted_probability": 0.029406882661305603,
+      "expected_refunds": 12.056821891135296,
+      "prediction_minus_observed": 0.0050166387588665776,
+      "brier": 0.02400639784723469,
+      "binary_logloss": 0.11750931561132365,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "structural_zero_push": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005389983257971648,
+      "expected_refunds": 5.249843693264385,
+      "prediction_minus_observed": 0.0033365951676225716,
+      "brier": 0.00206032877090414,
+      "binary_logloss": 0.016054877000612436,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "observed_rate_wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ],
+      "mean_predicted_probability": 0.041829754095643816,
+      "expected_refunds": 19.116197621709222,
+      "prediction_minus_observed": -0.01068665728291198,
+      "brier": 0.049128155447448724,
+      "binary_logloss": 0.20126422625250664,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "observed_rate_wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ],
+      "mean_predicted_probability": 0.028241818880980228,
+      "expected_refunds": 11.579145741201893,
+      "prediction_minus_observed": 0.003851574978541203,
+      "brier": 0.023912924558364006,
+      "binary_logloss": 0.11588537320920121,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "structural_zero_push": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005357468591157804,
+      "expected_refunds": 5.218174407787701,
+      "prediction_minus_observed": 0.003304080500808728,
+      "brier": 0.0020600522793995514,
+      "binary_logloss": 0.01602222326296212,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "observed_rate_wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ],
+      "mean_predicted_probability": 0.051837398089291435,
+      "expected_refunds": 23.689690926806186,
+      "prediction_minus_observed": -0.0006790132892643616,
+      "brier": 0.04924663893600711,
+      "binary_logloss": 0.19996724272672609,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "observed_rate_wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ],
+      "mean_predicted_probability": 0.029338457412131806,
+      "expected_refunds": 12.02876753897404,
+      "prediction_minus_observed": 0.004948213509692781,
+      "brier": 0.023969778082943604,
+      "binary_logloss": 0.11692849259599164,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "structural_zero_push": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005389983257971648,
+      "expected_refunds": 5.249843693264385,
+      "prediction_minus_observed": 0.0033365951676225716,
+      "brier": 0.00206032877090414,
+      "binary_logloss": 0.016054877000612432,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "observed_rate_wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ],
+      "mean_predicted_probability": 0.042503818254820074,
+      "expected_refunds": 19.424244942452773,
+      "prediction_minus_observed": -0.010012593123735723,
+      "brier": 0.04912731387064425,
+      "binary_logloss": 0.20108823903512113,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "observed_rate_wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ],
+      "mean_predicted_probability": 0.028243705636212247,
+      "expected_refunds": 11.579919310847021,
+      "prediction_minus_observed": 0.0038534617337732217,
+      "brier": 0.02390615794182554,
+      "binary_logloss": 0.11586428362199777,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "structural_zero_push": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.00538985637559863,
+      "expected_refunds": 5.249720109833065,
+      "prediction_minus_observed": 0.0033364682852495536,
+      "brier": 0.0020603272999477036,
+      "binary_logloss": 0.016054749251112155,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "observed_rate_wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ],
+      "mean_predicted_probability": 0.0519958062727363,
+      "expected_refunds": 23.762083466640487,
+      "prediction_minus_observed": -0.0005206051058194994,
+      "brier": 0.04908494127309764,
+      "binary_logloss": 0.19939969673532074,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "observed_rate_wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ],
+      "mean_predicted_probability": 0.02933909476189109,
+      "expected_refunds": 12.029028852375347,
+      "prediction_minus_observed": 0.004948850859452066,
+      "brier": 0.023964540538455217,
+      "binary_logloss": 0.11684871318617576,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "structural_zero_push": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005389983257971648,
+      "expected_refunds": 5.249843693264385,
+      "prediction_minus_observed": 0.0033365951676225716,
+      "brier": 0.00206032877090414,
+      "binary_logloss": 0.016054877000612436,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "observed_rate_wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ],
+      "mean_predicted_probability": 0.0424970167589485,
+      "expected_refunds": 19.421136658839465,
+      "prediction_minus_observed": -0.010019394619607297,
+      "brier": 0.04913078438047115,
+      "binary_logloss": 0.2010869700018539,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "observed_rate_wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ],
+      "mean_predicted_probability": 0.028245678184068267,
+      "expected_refunds": 11.58072805546799,
+      "prediction_minus_observed": 0.003855434281629242,
+      "brier": 0.0239074143851445,
+      "binary_logloss": 0.11586700083721099,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "structural_zero_push": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.0022280499598963223,
+      "expected_refunds": 2.170120660939018,
+      "prediction_minus_observed": 0.00017466186954724627,
+      "brier": 0.00205153768551588,
+      "binary_logloss": 0.015391803776432952,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Spread",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 517,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Spread",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 457,
+      "refunds": 24,
+      "observed_rate": 0.0525164113785558,
+      "observed_rate_wilson95": [
+        0.035541750266909054,
+        0.0769512944199944
+      ],
+      "mean_predicted_probability": 0.07319109686494363,
+      "expected_refunds": 33.44833126727924,
+      "prediction_minus_observed": 0.02067468548638783,
+      "brier": 0.05107746152321109,
+      "binary_logloss": 0.21505139235353649,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Total",
+      "population": "half_point",
+      "structural_zero_push": true,
+      "games": 564,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": null,
+      "mean_predicted_probability": 0.0,
+      "expected_refunds": 0.0,
+      "prediction_minus_observed": 0.0,
+      "brier": 0.0,
+      "binary_logloss": 0.0,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Total",
+      "population": "integer",
+      "structural_zero_push": false,
+      "games": 410,
+      "refunds": 10,
+      "observed_rate": 0.024390243902439025,
+      "observed_rate_wilson95": [
+        0.01330120413213076,
+        0.04430892243332763
+      ],
+      "mean_predicted_probability": 0.025922712254693815,
+      "expected_refunds": 10.628312024424464,
+      "prediction_minus_observed": 0.00153246835225479,
+      "brier": 0.023811809097993544,
+      "binary_logloss": 0.1149925473013199,
+      "zero_probability_refunds": 0
+    }
+  ],
+  "reliability_bins": [
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.004478450568603982,
+      "expected_refunds": 4.362010853820278,
+      "prediction_minus_observed": 0.0024250624782549057,
+      "brier": 0.002065568805198764,
+      "binary_logloss": 0.031039270028777325,
+      "zero_probability_refunds": 1
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 127,
+      "refunds": 5,
+      "observed_rate": 0.03937007874015748,
+      "observed_rate_wilson95": [
+        0.016931797475218995,
+        0.08885622220486222
+      ],
+      "mean_predicted_probability": 0.0016513966659291305,
+      "expected_refunds": 0.20972737657299959,
+      "prediction_minus_observed": -0.03771868207422835,
+      "brier": 0.03928045121954178,
+      "binary_logloss": 0.693988228876298,
+      "zero_probability_refunds": 4
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 81,
+      "refunds": 3,
+      "observed_rate": 0.037037037037037035,
+      "observed_rate_wilson95": [
+        0.012675114183298107,
+        0.10332311306893818
+      ],
+      "mean_predicted_probability": 0.017401995079259873,
+      "expected_refunds": 1.4095616014200496,
+      "prediction_minus_observed": -0.019635041957777162,
+      "brier": 0.035957277536135666,
+      "binary_logloss": 0.1643433589046794,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 123,
+      "refunds": 5,
+      "observed_rate": 0.04065040650406504,
+      "observed_rate_wilson95": [
+        0.01748635648148216,
+        0.09163773393331442
+      ],
+      "mean_predicted_probability": 0.036881818918810004,
+      "expected_refunds": 4.53646372701363,
+      "prediction_minus_observed": -0.0037685875852550357,
+      "brier": 0.03971186449102725,
+      "binary_logloss": 0.18070475039580308,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 91,
+      "refunds": 8,
+      "observed_rate": 0.08791208791208792,
+      "observed_rate_wilson95": [
+        0.045220207808304075,
+        0.16398638883637745
+      ],
+      "mean_predicted_probability": 0.0670812896940656,
+      "expected_refunds": 6.10439736215997,
+      "prediction_minus_observed": -0.02083079821802232,
+      "brier": 0.08002730569425621,
+      "binary_logloss": 0.29612299019569194,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.1,
+      "bin_upper": 1.0,
+      "upper_inclusive": true,
+      "games": 35,
+      "refunds": 3,
+      "observed_rate": 0.08571428571428572,
+      "observed_rate_wilson95": [
+        0.02958236826696982,
+        0.22379273965896496
+      ],
+      "mean_predicted_probability": 0.14667841283918148,
+      "expected_refunds": 5.133744449371352,
+      "prediction_minus_observed": 0.06096412712489577,
+      "brier": 0.08895047081963049,
+      "binary_logloss": 0.3290299168432674,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 6,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        2.7755575615628914e-17,
+        0.3903342879021653
+      ],
+      "mean_predicted_probability": 0.006590915117162268,
+      "expected_refunds": 0.039545490702973606,
+      "prediction_minus_observed": 0.006590915117162268,
+      "brier": 4.666664514746131e-05,
+      "binary_logloss": 0.006614366528819428,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 190,
+      "refunds": 7,
+      "observed_rate": 0.03684210526315789,
+      "observed_rate_wilson95": [
+        0.017958892122649724,
+        0.0740826088505642
+      ],
+      "mean_predicted_probability": 0.02016092870363581,
+      "expected_refunds": 3.8305764536908042,
+      "prediction_minus_observed": -0.01668117655952208,
+      "brier": 0.03565684534278275,
+      "binary_logloss": 0.16072197403641647,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 185,
+      "refunds": 2,
+      "observed_rate": 0.010810810810810811,
+      "observed_rate_wilson95": [
+        0.0029697381686438866,
+        0.03855429405216007
+      ],
+      "mean_predicted_probability": 0.03540956329154954,
+      "expected_refunds": 6.550769208936664,
+      "prediction_minus_observed": 0.024598752480738728,
+      "brier": 0.011323366297115098,
+      "binary_logloss": 0.0711773166547072,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 29,
+      "refunds": 1,
+      "observed_rate": 0.034482758620689655,
+      "observed_rate_wilson95": [
+        0.006113214292762653,
+        0.17175521879320288
+      ],
+      "mean_predicted_probability": 0.05641140475189155,
+      "expected_refunds": 1.6359307378048549,
+      "prediction_minus_observed": 0.021928646131201893,
+      "brier": 0.03354205991035585,
+      "binary_logloss": 0.1529018811527524,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005389983257971648,
+      "expected_refunds": 5.249843693264385,
+      "prediction_minus_observed": 0.0033365951676225716,
+      "brier": 0.00206032877090414,
+      "binary_logloss": 0.016054877000612436,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 30,
+      "refunds": 1,
+      "observed_rate": 0.03333333333333333,
+      "observed_rate_wilson95": [
+        0.005908590381612455,
+        0.16670390991409173
+      ],
+      "mean_predicted_probability": 0.00672695801728399,
+      "expected_refunds": 0.2018087405185197,
+      "prediction_minus_observed": -0.02660637531604934,
+      "brier": 0.032772767515551963,
+      "binary_logloss": 0.16275519470287447,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 151,
+      "refunds": 4,
+      "observed_rate": 0.026490066225165563,
+      "observed_rate_wilson95": [
+        0.010348630256959545,
+        0.06612610016008266
+      ],
+      "mean_predicted_probability": 0.019895942680585848,
+      "expected_refunds": 3.0042873447684633,
+      "prediction_minus_observed": -0.006594123544579715,
+      "brier": 0.025848129040820057,
+      "binary_logloss": 0.12492297089318453,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 110,
+      "refunds": 5,
+      "observed_rate": 0.045454545454545456,
+      "observed_rate_wilson95": [
+        0.019569460659234733,
+        0.10201593506636907
+      ],
+      "mean_predicted_probability": 0.03704560555999227,
+      "expected_refunds": 4.07501661159915,
+      "prediction_minus_observed": -0.008408939894553186,
+      "brier": 0.0435251334740541,
+      "binary_logloss": 0.18728591271892797,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 166,
+      "refunds": 14,
+      "observed_rate": 0.08433734939759036,
+      "observed_rate_wilson95": [
+        0.050901346094600966,
+        0.13657619349901468
+      ],
+      "mean_predicted_probability": 0.0712956923182114,
+      "expected_refunds": 11.835084924823091,
+      "prediction_minus_observed": -0.01304165707937896,
+      "brier": 0.07697320389582968,
+      "binary_logloss": 0.28692937682142394,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 6,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        2.7755575615628914e-17,
+        0.3903342879021653
+      ],
+      "mean_predicted_probability": 0.007733178840447929,
+      "expected_refunds": 0.046399073042687575,
+      "prediction_minus_observed": 0.007733178840447929,
+      "brier": 6.237041466132119e-05,
+      "binary_logloss": 0.00776453919561157,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 183,
+      "refunds": 5,
+      "observed_rate": 0.0273224043715847,
+      "observed_rate_wilson95": [
+        0.011725746680430384,
+        0.06235555683784999
+      ],
+      "mean_predicted_probability": 0.01975843725731698,
+      "expected_refunds": 3.6157940180890074,
+      "prediction_minus_observed": -0.007563967114267718,
+      "brier": 0.026539302188077322,
+      "binary_logloss": 0.12406550976963239,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 203,
+      "refunds": 4,
+      "observed_rate": 0.019704433497536946,
+      "observed_rate_wilson95": [
+        0.007688696710442183,
+        0.04956026531200808
+      ],
+      "mean_predicted_probability": 0.034048108214985356,
+      "expected_refunds": 6.911765967642028,
+      "prediction_minus_observed": 0.01434367471744841,
+      "brier": 0.01970695553434915,
+      "binary_logloss": 0.10285059978101657,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 18,
+      "refunds": 1,
+      "observed_rate": 0.05555555555555555,
+      "observed_rate_wilson95": [
+        0.009875190978303097,
+        0.25757300781872594
+      ],
+      "mean_predicted_probability": 0.05584370457934276,
+      "expected_refunds": 1.0051866824281697,
+      "prediction_minus_observed": 0.00028814902378720975,
+      "brier": 0.052595587363902525,
+      "binary_logloss": 0.21576420762276352,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005357468591157804,
+      "expected_refunds": 5.218174407787701,
+      "prediction_minus_observed": 0.003304080500808728,
+      "brier": 0.0020600522793995514,
+      "binary_logloss": 0.01602222326296212,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 35,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        6.938893903907228e-18,
+        0.09890099232440402
+      ],
+      "mean_predicted_probability": 0.0029178937893591314,
+      "expected_refunds": 0.1021262826275696,
+      "prediction_minus_observed": 0.0029178937893591314,
+      "brier": 2.1276064324045257e-05,
+      "binary_logloss": 0.0029285881949264888,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 59,
+      "refunds": 3,
+      "observed_rate": 0.05084745762711865,
+      "observed_rate_wilson95": [
+        0.01744271747299006,
+        0.139165022152769
+      ],
+      "mean_predicted_probability": 0.017238438267303743,
+      "expected_refunds": 1.017067857770921,
+      "prediction_minus_observed": -0.033609019359814904,
+      "brier": 0.04921955489893762,
+      "binary_logloss": 0.2184214778135123,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 135,
+      "refunds": 4,
+      "observed_rate": 0.02962962962962963,
+      "observed_rate_wilson95": [
+        0.011581456715444326,
+        0.07370617221956058
+      ],
+      "mean_predicted_probability": 0.03567356233413481,
+      "expected_refunds": 4.815930915108199,
+      "prediction_minus_observed": 0.006043932704505178,
+      "brier": 0.028891533520037548,
+      "binary_logloss": 0.134838346391367,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 218,
+      "refunds": 16,
+      "observed_rate": 0.07339449541284404,
+      "observed_rate_wilson95": [
+        0.04567886470211208,
+        0.11588452841307381
+      ],
+      "mean_predicted_probability": 0.07652937129017771,
+      "expected_refunds": 16.68340294125874,
+      "prediction_minus_observed": 0.0031348758773336732,
+      "brier": 0.06782234292964533,
+      "binary_logloss": 0.2608359546625483,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.1,
+      "bin_upper": 1.0,
+      "upper_inclusive": true,
+      "games": 10,
+      "refunds": 1,
+      "observed_rate": 0.1,
+      "observed_rate_wilson95": [
+        0.017876213095072896,
+        0.4041500267952385
+      ],
+      "mean_predicted_probability": 0.10711629300407555,
+      "expected_refunds": 1.0711629300407555,
+      "prediction_minus_observed": 0.007116293004075541,
+      "brier": 0.09153878085988351,
+      "binary_logloss": 0.33302472690240753,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 5,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "mean_predicted_probability": 0.007016726467088399,
+      "expected_refunds": 0.035083632335442,
+      "prediction_minus_observed": 0.007016726467088399,
+      "brier": 5.054210114854575e-05,
+      "binary_logloss": 0.007042122364664076,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 191,
+      "refunds": 7,
+      "observed_rate": 0.03664921465968586,
+      "observed_rate_wilson95": [
+        0.01786427342628781,
+        0.07370483578015169
+      ],
+      "mean_predicted_probability": 0.020362023991101864,
+      "expected_refunds": 3.889146582300456,
+      "prediction_minus_observed": -0.016287190668583997,
+      "brier": 0.03543985410963289,
+      "binary_logloss": 0.1592390333471916,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 185,
+      "refunds": 2,
+      "observed_rate": 0.010810810810810811,
+      "observed_rate_wilson95": [
+        0.0029697381686438866,
+        0.03855429405216007
+      ],
+      "mean_predicted_probability": 0.03495858311496329,
+      "expected_refunds": 6.467337876268209,
+      "prediction_minus_observed": 0.02414777230415248,
+      "brier": 0.01128240767775333,
+      "binary_logloss": 0.07064858013886886,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 29,
+      "refunds": 1,
+      "observed_rate": 0.034482758620689655,
+      "observed_rate_wilson95": [
+        0.006113214292762653,
+        0.17175521879320288
+      ],
+      "mean_predicted_probability": 0.05645515338172191,
+      "expected_refunds": 1.6371994480699354,
+      "prediction_minus_observed": 0.021972394761032257,
+      "brier": 0.0334861637302375,
+      "binary_logloss": 0.15244236750099718,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005389983257971648,
+      "expected_refunds": 5.249843693264385,
+      "prediction_minus_observed": 0.0033365951676225716,
+      "brier": 0.00206032877090414,
+      "binary_logloss": 0.016054877000612432,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 24,
+      "refunds": 1,
+      "observed_rate": 0.041666666666666664,
+      "observed_rate_wilson95": [
+        0.0073934561655057685,
+        0.20241806478655938
+      ],
+      "mean_predicted_probability": 0.006084745930935703,
+      "expected_refunds": 0.14603390234245686,
+      "prediction_minus_observed": -0.035581920735730965,
+      "brier": 0.040886710937479025,
+      "binary_logloss": 0.19805739128085975,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 145,
+      "refunds": 3,
+      "observed_rate": 0.020689655172413793,
+      "observed_rate_wilson95": [
+        0.007060912231321711,
+        0.05905950138643182
+      ],
+      "mean_predicted_probability": 0.01922014019720403,
+      "expected_refunds": 2.7869203285945847,
+      "prediction_minus_observed": -0.0014695149752097618,
+      "brier": 0.020296375041296357,
+      "binary_logloss": 0.10257617572975,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 108,
+      "refunds": 6,
+      "observed_rate": 0.05555555555555555,
+      "observed_rate_wilson95": [
+        0.02570772960918387,
+        0.11593436794331126
+      ],
+      "mean_predicted_probability": 0.035469705936545616,
+      "expected_refunds": 3.8307282411469266,
+      "prediction_minus_observed": -0.020085849619009936,
+      "brier": 0.05290247684614697,
+      "binary_logloss": 0.22130360205915012,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 180,
+      "refunds": 14,
+      "observed_rate": 0.07777777777777778,
+      "observed_rate_wilson95": [
+        0.046893422637744854,
+        0.12630722005161726
+      ],
+      "mean_predicted_probability": 0.07033645816871557,
+      "expected_refunds": 12.660562470368802,
+      "prediction_minus_observed": -0.007441319609062205,
+      "brier": 0.07118588608896158,
+      "binary_logloss": 0.26872007413948756,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 6,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        2.7755575615628914e-17,
+        0.3903342879021653
+      ],
+      "mean_predicted_probability": 0.007974782015440758,
+      "expected_refunds": 0.04784869209264454,
+      "prediction_minus_observed": 0.007974782015440758,
+      "brier": 6.634343872405918e-05,
+      "binary_logloss": 0.008008145977183384,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 177,
+      "refunds": 4,
+      "observed_rate": 0.022598870056497175,
+      "observed_rate_wilson95": [
+        0.008822532035141908,
+        0.05665724731365793
+      ],
+      "mean_predicted_probability": 0.01953114904657733,
+      "expected_refunds": 3.4570133812441872,
+      "prediction_minus_observed": -0.003067721009919845,
+      "brier": 0.022062094716954583,
+      "binary_logloss": 0.107055380962994,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 209,
+      "refunds": 5,
+      "observed_rate": 0.023923444976076555,
+      "observed_rate_wilson95": [
+        0.010260967614128726,
+        0.05477081189624715
+      ],
+      "mean_predicted_probability": 0.03377016968180552,
+      "expected_refunds": 7.057965463497354,
+      "prediction_minus_observed": 0.009846724705728963,
+      "brier": 0.02368500313710207,
+      "binary_logloss": 0.11785231660221399,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 18,
+      "refunds": 1,
+      "observed_rate": 0.05555555555555555,
+      "observed_rate_wilson95": [
+        0.009875190978303097,
+        0.25757300781872594
+      ],
+      "mean_predicted_probability": 0.05650509855626868,
+      "expected_refunds": 1.0170917740128362,
+      "prediction_minus_observed": 0.0009495430007131281,
+      "brier": 0.052553904164490656,
+      "binary_logloss": 0.21535393382462903,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.00538985637559863,
+      "expected_refunds": 5.249720109833065,
+      "prediction_minus_observed": 0.0033364682852495536,
+      "brier": 0.0020603272999477036,
+      "binary_logloss": 0.016054749251112155,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 13,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        0.0,
+        0.22809537235419838
+      ],
+      "mean_predicted_probability": 0.0051477582330739236,
+      "expected_refunds": 0.066920857029961,
+      "prediction_minus_observed": 0.0051477582330739236,
+      "brier": 3.5217823592786884e-05,
+      "binary_logloss": 0.0051654546771483035,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 64,
+      "refunds": 2,
+      "observed_rate": 0.03125,
+      "observed_rate_wilson95": [
+        0.008612138346171874,
+        0.10697291770958313
+      ],
+      "mean_predicted_probability": 0.018288702558233918,
+      "expected_refunds": 1.1704769637269707,
+      "prediction_minus_observed": -0.012961297441766082,
+      "brier": 0.03058247866961853,
+      "binary_logloss": 0.1464463752358589,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 161,
+      "refunds": 5,
+      "observed_rate": 0.031055900621118012,
+      "observed_rate_wilson95": [
+        0.013336707248041375,
+        0.0706316033924883
+      ],
+      "mean_predicted_probability": 0.03358031828699076,
+      "expected_refunds": 5.406431244205512,
+      "prediction_minus_observed": 0.0025244176658727503,
+      "brier": 0.03020200075021727,
+      "binary_logloss": 0.1396220582945384,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 218,
+      "refunds": 17,
+      "observed_rate": 0.0779816513761468,
+      "observed_rate_wilson95": [
+        0.04925541313507275,
+        0.12132342736597135
+      ],
+      "mean_predicted_probability": 0.07804172449493983,
+      "expected_refunds": 17.013095939896882,
+      "prediction_minus_observed": 6.007311879303867e-05,
+      "brier": 0.07156193244208336,
+      "binary_logloss": 0.2710811122388562,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.1,
+      "bin_upper": 1.0,
+      "upper_inclusive": true,
+      "games": 1,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "mean_predicted_probability": 0.1051584617811636,
+      "expected_refunds": 0.1051584617811636,
+      "prediction_minus_observed": 0.1051584617811636,
+      "brier": 0.011058302084180446,
+      "binary_logloss": 0.11110862865234158,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 5,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "mean_predicted_probability": 0.007009183707813541,
+      "expected_refunds": 0.0350459185390677,
+      "prediction_minus_observed": 0.007009183707813541,
+      "brier": 5.0474268591097895e-05,
+      "binary_logloss": 0.00703454553107946,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 191,
+      "refunds": 6,
+      "observed_rate": 0.031413612565445025,
+      "observed_rate_wilson95": [
+        0.014475082091587845,
+        0.06682927128667582
+      ],
+      "mean_predicted_probability": 0.020461503299546886,
+      "expected_refunds": 3.908147130213455,
+      "prediction_minus_observed": -0.010952109265898138,
+      "brier": 0.03045737394948766,
+      "binary_logloss": 0.13989939244635916,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 186,
+      "refunds": 3,
+      "observed_rate": 0.016129032258064516,
+      "observed_rate_wilson95": [
+        0.005500229247155104,
+        0.0463401794909036
+      ],
+      "mean_predicted_probability": 0.03497802279696999,
+      "expected_refunds": 6.505912240236418,
+      "prediction_minus_observed": 0.018848990538905472,
+      "brier": 0.016344280442488167,
+      "binary_logloss": 0.09026650196941846,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 28,
+      "refunds": 1,
+      "observed_rate": 0.03571428571428571,
+      "observed_rate_wilson95": [
+        0.0063325198490377516,
+        0.1771219774335332
+      ],
+      "mean_predicted_probability": 0.05642584154951448,
+      "expected_refunds": 1.5799235633864055,
+      "prediction_minus_observed": 0.020711555835228768,
+      "brier": 0.0345648093845979,
+      "binary_logloss": 0.1558016555396516,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.005389983257971648,
+      "expected_refunds": 5.249843693264385,
+      "prediction_minus_observed": 0.0033365951676225716,
+      "brier": 0.00206032877090414,
+      "binary_logloss": 0.016054877000612436,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 24,
+      "refunds": 1,
+      "observed_rate": 0.041666666666666664,
+      "observed_rate_wilson95": [
+        0.0073934561655057685,
+        0.20241806478655938
+      ],
+      "mean_predicted_probability": 0.006095295016246348,
+      "expected_refunds": 0.14628708038991234,
+      "prediction_minus_observed": -0.03557137165042032,
+      "brier": 0.04087808720218673,
+      "binary_logloss": 0.19761752211992778,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 145,
+      "refunds": 3,
+      "observed_rate": 0.020689655172413793,
+      "observed_rate_wilson95": [
+        0.007060912231321711,
+        0.05905950138643182
+      ],
+      "mean_predicted_probability": 0.019260859598570997,
+      "expected_refunds": 2.7928246417927944,
+      "prediction_minus_observed": -0.0014287955738427963,
+      "brier": 0.020299705878730638,
+      "binary_logloss": 0.10263949820469959,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 108,
+      "refunds": 6,
+      "observed_rate": 0.05555555555555555,
+      "observed_rate_wilson95": [
+        0.02570772960918387,
+        0.11593436794331126
+      ],
+      "mean_predicted_probability": 0.03553542831159002,
+      "expected_refunds": 3.837826257651722,
+      "prediction_minus_observed": -0.020020127243965534,
+      "brier": 0.052891991694753,
+      "binary_logloss": 0.22115804774624942,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 180,
+      "refunds": 14,
+      "observed_rate": 0.07777777777777778,
+      "observed_rate_wilson95": [
+        0.046893422637744854,
+        0.12630722005161726
+      ],
+      "mean_predicted_probability": 0.07024554821669465,
+      "expected_refunds": 12.644198679005036,
+      "prediction_minus_observed": -0.007532229561083126,
+      "brier": 0.0711994550754087,
+      "binary_logloss": 0.2688118242427366,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 6,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        2.7755575615628914e-17,
+        0.3903342879021653
+      ],
+      "mean_predicted_probability": 0.007931738258296211,
+      "expected_refunds": 0.04759042954977727,
+      "prediction_minus_observed": 0.007931738258296211,
+      "brier": 6.558892702686335e-05,
+      "binary_logloss": 0.007964721539727432,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 177,
+      "refunds": 4,
+      "observed_rate": 0.022598870056497175,
+      "observed_rate_wilson95": [
+        0.008822532035141908,
+        0.05665724731365793
+      ],
+      "mean_predicted_probability": 0.019568541870182015,
+      "expected_refunds": 3.4636319110222167,
+      "prediction_minus_observed": -0.00303032818631516,
+      "brier": 0.022057942385822735,
+      "binary_logloss": 0.10695054425104329,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 209,
+      "refunds": 5,
+      "observed_rate": 0.023923444976076555,
+      "observed_rate_wilson95": [
+        0.010260967614128726,
+        0.05477081189624715
+      ],
+      "mean_predicted_probability": 0.03376166554524041,
+      "expected_refunds": 7.0561880989552455,
+      "prediction_minus_observed": 0.009838220569163857,
+      "brier": 0.02369013762026154,
+      "binary_logloss": 0.1179392261545022,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 18,
+      "refunds": 1,
+      "observed_rate": 0.05555555555555555,
+      "observed_rate_wilson95": [
+        0.009875190978303097,
+        0.25757300781872594
+      ],
+      "mean_predicted_probability": 0.056295423107819494,
+      "expected_refunds": 1.0133176159407509,
+      "prediction_minus_observed": 0.0007398675522639411,
+      "brier": 0.052563988856766476,
+      "binary_logloss": 0.21545207862736224,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Moneyline",
+      "population": "moneyline",
+      "bin_lower": 0.0,
+      "bin_upper": 0.01,
+      "upper_inclusive": false,
+      "games": 974,
+      "refunds": 2,
+      "observed_rate": 0.002053388090349076,
+      "observed_rate_wilson95": [
+        0.0005632938068474273,
+        0.0074558577130228385
+      ],
+      "mean_predicted_probability": 0.0022280499598963223,
+      "expected_refunds": 2.170120660939018,
+      "prediction_minus_observed": 0.00017466186954724627,
+      "brier": 0.00205153768551588,
+      "binary_logloss": 0.015391803776432952,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.05,
+      "bin_upper": 0.1,
+      "upper_inclusive": false,
+      "games": 380,
+      "refunds": 24,
+      "observed_rate": 0.06315789473684211,
+      "observed_rate_wilson95": [
+        0.04280585669834146,
+        0.09225370403793405
+      ],
+      "mean_predicted_probability": 0.06749388861186315,
+      "expected_refunds": 25.647677672507996,
+      "prediction_minus_observed": 0.004335993875021038,
+      "brier": 0.059347730589017676,
+      "binary_logloss": 0.23698370519883905,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Spread",
+      "population": "integer",
+      "bin_lower": 0.1,
+      "bin_upper": 1.0,
+      "upper_inclusive": true,
+      "games": 77,
+      "refunds": 0,
+      "observed_rate": 0.0,
+      "observed_rate_wilson95": [
+        0.0,
+        0.04751842528243408
+      ],
+      "mean_predicted_probability": 0.10130718954248362,
+      "expected_refunds": 7.800653594771239,
+      "prediction_minus_observed": 0.10130718954248362,
+      "brier": 0.010263146652996708,
+      "binary_logloss": 0.10681400428580942,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.01,
+      "bin_upper": 0.025,
+      "upper_inclusive": false,
+      "games": 58,
+      "refunds": 2,
+      "observed_rate": 0.034482758620689655,
+      "observed_rate_wilson95": [
+        0.009507928331165413,
+        0.11729145464312694
+      ],
+      "mean_predicted_probability": 0.02362948960302457,
+      "expected_refunds": 1.370510396975425,
+      "prediction_minus_observed": -0.010853269017665083,
+      "brier": 0.03341149142696673,
+      "binary_logloss": 0.15223544137624193,
+      "zero_probability_refunds": 0
+    },
+    {
+      "family": "prior_season_eligible_frequency",
+      "stage": "reference",
+      "market": "Total",
+      "population": "integer",
+      "bin_lower": 0.025,
+      "bin_upper": 0.05,
+      "upper_inclusive": false,
+      "games": 352,
+      "refunds": 8,
+      "observed_rate": 0.022727272727272728,
+      "observed_rate_wilson95": [
+        0.011560283531633821,
+        0.04419898321162695
+      ],
+      "mean_predicted_probability": 0.026300572805252945,
+      "expected_refunds": 9.257801627449037,
+      "prediction_minus_observed": 0.0035733000779802175,
+      "brier": 0.02223004325969683,
+      "binary_logloss": 0.10885593407306571,
+      "zero_probability_refunds": 0
+    }
+  ],
+  "bin_edges": [
+    0.0,
+    0.01,
+    0.025,
+    0.05,
+    0.1,
+    1.0
+  ],
+  "paired_comparisons": [
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "comparison": "calibration projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "brier_delta": -5.2400342946239625e-06,
+      "logloss_delta": -0.01498439302816489,
+      "brier_ci95": [
+        -2.7682410386966882e-05,
+        6.483343703570704e-06
+      ],
+      "logloss_ci95": [
+        -0.047295287614819874,
+        0.0010263155122252478
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "comparison": "calibration projected minus prior-season reference",
+      "games": 974,
+      "season_week_blocks": 65,
+      "brier_delta": 8.791085388260474e-06,
+      "logloss_delta": 0.0006630732241794841,
+      "brier_ci95": [
+        -1.586195551223525e-05,
+        2.5628616679357992e-05
+      ],
+      "logloss_ci95": [
+        -0.003502661790112546,
+        0.003323052808589917
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "comparison": "market projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "brier_delta": 2.7649150458896833e-07,
+      "logloss_delta": 3.265373765031769e-05,
+      "brier_ci95": [
+        1.3372896934814434e-07,
+        4.574987273549672e-07
+      ],
+      "logloss_ci95": [
+        1.4329832988997543e-05,
+        5.666468209640404e-05
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "comparison": "market projected minus prior-season reference",
+      "games": 974,
+      "season_week_blocks": 65,
+      "brier_delta": 8.791085388260467e-06,
+      "logloss_delta": 0.0006630732241794838,
+      "brier_ci95": [
+        -1.586195551223526e-05,
+        2.562861667935799e-05
+      ],
+      "logloss_ci95": [
+        -0.003502661790112547,
+        0.003323052808589917
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "comparison": "market_only projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "brier_delta": 1.4709564360338982e-09,
+      "logloss_delta": 1.2774950027931158e-07,
+      "brier_ci95": [
+        -1.0811102228154873e-11,
+        4.459025277463985e-09
+      ],
+      "logloss_ci95": [
+        -9.741950332333258e-10,
+        3.8731383703904085e-07
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "comparison": "market_only projected minus prior-season reference",
+      "games": 974,
+      "season_week_blocks": 65,
+      "brier_delta": 8.79108538826047e-06,
+      "logloss_delta": 0.0006630732241794841,
+      "brier_ci95": [
+        -1.5861955512235252e-05,
+        2.5628616679357996e-05
+      ],
+      "logloss_ci95": [
+        -0.003502661790112546,
+        0.003323052808589917
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "comparison": "market projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "brier_delta": -3.673374917045344e-21,
+      "logloss_delta": -3.4373884072230366e-19,
+      "brier_ci95": [
+        -1.257173261589468e-20,
+        4.491485742694302e-21
+      ],
+      "logloss_ci95": [
+        -1.1529242544607983e-18,
+        4.595176142234392e-19
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "comparison": "calibration projected minus original",
+      "games": 457,
+      "season_week_blocks": 65,
+      "brier_delta": -0.0015971561818062627,
+      "logloss_delta": -0.15352404647085216,
+      "brier_ci95": [
+        -0.0031039536852864543,
+        -0.00014416046629577478
+      ],
+      "logloss_ci95": [
+        -0.2988753660633193,
+        -0.03454501014506199
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "comparison": "calibration projected minus prior-season reference",
+      "games": 457,
+      "season_week_blocks": 65,
+      "brier_delta": -0.0019493060757623602,
+      "logloss_delta": -0.013787166101029811,
+      "brier_ci95": [
+        -0.0031231365771879874,
+        -0.0006981836983004438
+      ],
+      "logloss_ci95": [
+        -0.028323922378107297,
+        0.002943210648719933
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "comparison": "market projected minus original",
+      "games": 457,
+      "season_week_blocks": 65,
+      "brier_delta": -0.00011932506536284894,
+      "logloss_delta": 0.0011209963083950868,
+      "brier_ci95": [
+        -0.0005898299400778407,
+        0.00042606367020691944
+      ],
+      "logloss_ci95": [
+        -0.003847842154953511,
+        0.006584258040703381
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "comparison": "market projected minus prior-season reference",
+      "games": 457,
+      "season_week_blocks": 65,
+      "brier_delta": -0.0019501476525668317,
+      "logloss_delta": -0.013963153318415343,
+      "brier_ci95": [
+        -0.003120225539649098,
+        -0.0007025374911152066
+      ],
+      "logloss_ci95": [
+        -0.028269922371466378,
+        0.002327097407955504
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "comparison": "market_only projected minus original",
+      "games": 457,
+      "season_week_blocks": 65,
+      "brier_delta": 4.584310737350139e-05,
+      "logloss_delta": 0.0016872732665331553,
+      "brier_ci95": [
+        -0.000401835842569276,
+        0.0005593259193040233
+      ],
+      "logloss_ci95": [
+        -0.003255963644798388,
+        0.0071091045365317875
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "comparison": "market_only projected minus prior-season reference",
+      "games": 457,
+      "season_week_blocks": 65,
+      "brier_delta": -0.0019466771427399353,
+      "logloss_delta": -0.013964422351682586,
+      "brier_ci95": [
+        -0.003106565349944201,
+        -0.0007080027238481796
+      ],
+      "logloss_ci95": [
+        -0.02815784310503045,
+        0.0023067165888684825
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "comparison": "market projected minus projected market_only",
+      "games": 457,
+      "season_week_blocks": 65,
+      "brier_delta": -3.4705098268958397e-06,
+      "logloss_delta": 1.2690332672434427e-06,
+      "brier_ci95": [
+        -1.4231097712460607e-05,
+        6.027325142590728e-06
+      ],
+      "logloss_ci95": [
+        -9.830138232352996e-05,
+        0.00010982323136273693
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "comparison": "calibration projected minus original",
+      "games": 410,
+      "season_week_blocks": 53,
+      "brier_delta": -9.347328887068276e-05,
+      "logloss_delta": -0.0016239424021224163,
+      "brier_ci95": [
+        -0.00018917512791447315,
+        -1.4758475720557095e-06
+      ],
+      "logloss_ci95": [
+        -0.003510695879376061,
+        -0.00015190448937231355
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "comparison": "calibration projected minus prior-season reference",
+      "games": 410,
+      "season_week_blocks": 53,
+      "brier_delta": 0.00010111546037045439,
+      "logloss_delta": 0.0008928259078813229,
+      "brier_ci95": [
+        -0.0002593614572587089,
+        0.00036023281932852635
+      ],
+      "logloss_ci95": [
+        -0.004324995467377969,
+        0.004935332379536443
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "comparison": "market projected minus original",
+      "games": 410,
+      "season_week_blocks": 53,
+      "brier_delta": -6.362014111806792e-05,
+      "logloss_delta": -0.0010642089739938843,
+      "brier_ci95": [
+        -0.00011588210680098414,
+        1.6857742614055136e-06
+      ],
+      "logloss_ci95": [
+        -0.0018797882014649507,
+        -0.00019414138274668468
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "comparison": "market projected minus prior-season reference",
+      "games": 410,
+      "season_week_blocks": 53,
+      "brier_delta": 9.434884383198649e-05,
+      "logloss_delta": 0.0008717363206778617,
+      "brier_ci95": [
+        -0.00027947600704308673,
+        0.00036527139403937857
+      ],
+      "logloss_ci95": [
+        -0.004524742842607319,
+        0.005194660023990974
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "comparison": "market_only projected minus original",
+      "games": 410,
+      "season_week_blocks": 53,
+      "brier_delta": -5.7126153310715944e-05,
+      "logloss_delta": -0.0009817123489647844,
+      "brier_ci95": [
+        -0.00010507114660849127,
+        8.213588891860834e-06
+      ],
+      "logloss_ci95": [
+        -0.0016444420191152294,
+        -0.00027122820690657156
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "comparison": "market_only projected minus prior-season reference",
+      "games": 410,
+      "season_week_blocks": 53,
+      "brier_delta": 9.56052871509505e-05,
+      "logloss_delta": 0.0008744535358910909,
+      "brier_ci95": [
+        -0.000273198199852413,
+        0.0003628908119303398
+      ],
+      "logloss_ci95": [
+        -0.004470240055976599,
+        0.005079701828478594
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "comparison": "market projected minus projected market_only",
+      "games": 410,
+      "season_week_blocks": 53,
+      "brier_delta": -1.2564433189639796e-06,
+      "logloss_delta": -2.717215213230036e-06,
+      "brier_ci95": [
+        -6.752230154635609e-06,
+        3.7912749700087093e-06
+      ],
+      "logloss_ci95": [
+        -9.059948753952888e-05,
+        9.495343548051535e-05
+      ],
+      "bootstrap_replicates": 2000,
+      "multiplicity_adjusted": false
+    }
+  ],
+  "season_population_counts": [
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "season": 2020,
+      "games": 151,
+      "refunds": 0
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "season": 2021,
+      "games": 165,
+      "refunds": 1
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "season": 2022,
+      "games": 163,
+      "refunds": 1
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "season": 2023,
+      "games": 166,
+      "refunds": 0
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "season": 2024,
+      "games": 165,
+      "refunds": 0
+    },
+    {
+      "market": "Moneyline",
+      "population": "moneyline",
+      "season": 2025,
+      "games": 164,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "half_point",
+      "season": 2020,
+      "games": 74,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "half_point",
+      "season": 2021,
+      "games": 79,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "half_point",
+      "season": 2022,
+      "games": 83,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "half_point",
+      "season": 2023,
+      "games": 79,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "half_point",
+      "season": 2024,
+      "games": 82,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "half_point",
+      "season": 2025,
+      "games": 120,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "season": 2020,
+      "games": 77,
+      "refunds": 0
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "season": 2021,
+      "games": 86,
+      "refunds": 4
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "season": 2022,
+      "games": 80,
+      "refunds": 7
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "season": 2023,
+      "games": 87,
+      "refunds": 9
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "season": 2024,
+      "games": 83,
+      "refunds": 3
+    },
+    {
+      "market": "Spread",
+      "population": "integer",
+      "season": 2025,
+      "games": 44,
+      "refunds": 1
+    },
+    {
+      "market": "Total",
+      "population": "half_point",
+      "season": 2020,
+      "games": 60,
+      "refunds": 0
+    },
+    {
+      "market": "Total",
+      "population": "half_point",
+      "season": 2021,
+      "games": 64,
+      "refunds": 0
+    },
+    {
+      "market": "Total",
+      "population": "half_point",
+      "season": 2022,
+      "games": 85,
+      "refunds": 0
+    },
+    {
+      "market": "Total",
+      "population": "half_point",
+      "season": 2023,
+      "games": 84,
+      "refunds": 0
+    },
+    {
+      "market": "Total",
+      "population": "half_point",
+      "season": 2024,
+      "games": 107,
+      "refunds": 0
+    },
+    {
+      "market": "Total",
+      "population": "half_point",
+      "season": 2025,
+      "games": 164,
+      "refunds": 0
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "season": 2020,
+      "games": 91,
+      "refunds": 3
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "season": 2021,
+      "games": 101,
+      "refunds": 2
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "season": 2022,
+      "games": 78,
+      "refunds": 2
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "season": 2023,
+      "games": 82,
+      "refunds": 1
+    },
+    {
+      "market": "Total",
+      "population": "integer",
+      "season": 2024,
+      "games": 58,
+      "refunds": 2
+    }
+  ],
+  "reference_training": [
+    {
+      "forecast_season": 2020,
+      "market": "Spread",
+      "training_games": 152,
+      "training_refunds": 15,
+      "probability": 0.10130718954248366,
+      "train_end_season": 2019
+    },
+    {
+      "forecast_season": 2020,
+      "market": "Moneyline",
+      "training_games": 299,
+      "training_refunds": 0,
+      "probability": 0.0016666666666666668,
+      "train_end_season": 2019
+    },
+    {
+      "forecast_season": 2020,
+      "market": "Total",
+      "training_games": 176,
+      "training_refunds": 4,
+      "probability": 0.025423728813559324,
+      "train_end_season": 2019
+    },
+    {
+      "forecast_season": 2021,
+      "market": "Spread",
+      "training_games": 229,
+      "training_refunds": 15,
+      "probability": 0.06739130434782609,
+      "train_end_season": 2020
+    },
+    {
+      "forecast_season": 2021,
+      "market": "Moneyline",
+      "training_games": 450,
+      "training_refunds": 0,
+      "probability": 0.0011086474501108647,
+      "train_end_season": 2020
+    },
+    {
+      "forecast_season": 2021,
+      "market": "Total",
+      "training_games": 267,
+      "training_refunds": 7,
+      "probability": 0.027985074626865673,
+      "train_end_season": 2020
+    },
+    {
+      "forecast_season": 2022,
+      "market": "Spread",
+      "training_games": 315,
+      "training_refunds": 19,
+      "probability": 0.061708860759493674,
+      "train_end_season": 2021
+    },
+    {
+      "forecast_season": 2022,
+      "market": "Moneyline",
+      "training_games": 615,
+      "training_refunds": 1,
+      "probability": 0.002435064935064935,
+      "train_end_season": 2021
+    },
+    {
+      "forecast_season": 2022,
+      "market": "Total",
+      "training_games": 368,
+      "training_refunds": 9,
+      "probability": 0.025745257452574527,
+      "train_end_season": 2021
+    },
+    {
+      "forecast_season": 2023,
+      "market": "Spread",
+      "training_games": 395,
+      "training_refunds": 26,
+      "probability": 0.06691919191919192,
+      "train_end_season": 2022
+    },
+    {
+      "forecast_season": 2023,
+      "market": "Moneyline",
+      "training_games": 778,
+      "training_refunds": 2,
+      "probability": 0.003209242618741977,
+      "train_end_season": 2022
+    },
+    {
+      "forecast_season": 2023,
+      "market": "Total",
+      "training_games": 446,
+      "training_refunds": 11,
+      "probability": 0.025727069351230425,
+      "train_end_season": 2022
+    },
+    {
+      "forecast_season": 2024,
+      "market": "Spread",
+      "training_games": 482,
+      "training_refunds": 35,
+      "probability": 0.07349896480331262,
+      "train_end_season": 2023
+    },
+    {
+      "forecast_season": 2024,
+      "market": "Moneyline",
+      "training_games": 944,
+      "training_refunds": 2,
+      "probability": 0.0026455026455026454,
+      "train_end_season": 2023
+    },
+    {
+      "forecast_season": 2024,
+      "market": "Total",
+      "training_games": 528,
+      "training_refunds": 12,
+      "probability": 0.023629489603024575,
+      "train_end_season": 2023
+    },
+    {
+      "forecast_season": 2025,
+      "market": "Spread",
+      "training_games": 565,
+      "training_refunds": 38,
+      "probability": 0.06802120141342756,
+      "train_end_season": 2024
+    },
+    {
+      "forecast_season": 2025,
+      "market": "Moneyline",
+      "training_games": 1109,
+      "training_refunds": 2,
+      "probability": 0.0022522522522522522,
+      "train_end_season": 2024
+    },
+    {
+      "forecast_season": 2025,
+      "market": "Total",
+      "training_games": 586,
+      "training_refunds": 14,
+      "probability": 0.024701873935264053,
+      "train_end_season": 2024
+    }
+  ],
+  "reference_definition": "Jeffreys (earlier eligible Week8+ refunds + 0.5)/(games + 1); half-point probability exactly zero",
+  "source_bytes_unchanged": true,
+  "models_refitted": 0,
+  "prospective_games_added": 0,
+  "production_authority": false,
+  "actual_cash_pnl_computed": false,
+  "limitations": [
+    "Previously inspected retrospective cohort; prices may be closing and features revised.",
+    "Reliability bins and eligible-frequency reference fixed before audit; no calibrator or parameter tuning.",
+    "Wilson intervals are descriptive binomial intervals and ignore game dependence.",
+    "Paired proper-loss intervals use season-week blocks with 2000 draws and no multiplicity/refit correction.",
+    "Moneyline ties are rare; aggregate agreement does not establish calibration across games.",
+    "Historical feature/quote publication timing remains unverified."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "reviewed_on_ct": "2026-12-03",
+  "scope": "Evidence inventory for NFL-B01, not a current performance estimate",
+  "review_basis": "Prior document/CSV review in this research conversation; no source database query or replay was performed by this commit",
+  "sources": [
+    {
+      "id": "checkpoint51",
+      "archive": "NFL_MANUAL_RESEARCH_ACCEPTANCE_CHECKPOINT51.zip",
+      "documents_reviewed": [
+        "CERTIFICATION.md",
+        "validation.json"
+      ],
+      "reported_status": "ARCHIVED_RESEARCH_REGRESSION_PASSED_NOT_LIVE_CERTIFIED",
+      "frozen_release_sha256": "ab2511277601ff659bee6bfa102574578735e031130603431ad9cbdac88fa8c8",
+      "reported_replays": {
+        "frozen_record_counts": [
+          144,
+          132,
+          132,
+          156
+        ],
+        "manual_record_counts": [
+          144,
+          144,
+          144,
+          144
+        ],
+        "strict_manual_scored_records": 0,
+        "strict_manual_blocked_records": 144
+      },
+      "blockers": [
+        "PRIOR_FINAL_AVAILABILITY_UNVERIFIED",
+        "MISSING_EXACT_QUOTE_TIMESTAMPS"
+      ],
+      "limitations": "Repeated scenarios are not independent games. Strict replay counts describe the reviewed package, not every historical NFL record. Source ZIP bytes and remote receipts were not reverified here."
+    },
+    {
+      "id": "week11_phase5",
+      "report": "NFL_WEEK11_PHASE5_AUDIT_REPORT_20261119.md",
+      "freeze_context": "Before the Week 11 Thursday kickoff on 2026-11-19",
+      "reported_registered_games": 13,
+      "reported_settled_in_saved_registry_at_freeze": 0,
+      "reported_positive_research_contracts": 12,
+      "limitations": "Saved registry state at that freeze, not present-day unsettled status. Subsequent finals and immutable forecast identities have not been reconciled in this work."
+    },
+    {
+      "id": "archived_benchmark_audit",
+      "file": "archived_benchmark_audit.csv",
+      "parsed_rows": 234,
+      "unique_game_keys": 13,
+      "capture_counts": {
+        "current_20261118": 78,
+        "recovered_current": 78,
+        "refresh_20261118_evening": 78
+      },
+      "nfelo_status_counts": {
+        "WIN_PUBLISHED_TIE_HANDLING_UNSPECIFIED": 66,
+        "EXACT_PUBLISHED_SPREAD": 52,
+        "UNSUPPORTED_TOTAL": 78,
+        "LINE_MISMATCH": 14,
+        "KICKOFF_MISMATCH": 24
+      },
+      "model_labels": [
+        "CHAMPION"
+      ],
+      "limitations": "Three captures of the same 13 game keys; the CSV lacks paired internal Champion/Challenger probabilities, frozen forecast IDs, score/feature chronology and original release authority. It cannot by itself produce prospective comparative performance. Raw file bytes were not rehashed for this inventory."
+    }
+  ],
+  "admissible_pairs_from_reviewed_documents": null,
+  "note_on_null": "Not calculated: no complete reviewed export of individually traceable paired forecasts has been admitted. Zero strict manual scores in checkpoint51 is a package-scoped fact, not a global zero-cohort claim.",
+  "outcome_reconciliation_completed": false,
+  "realized_cash_performance_computed": false,
+  "model_promotion": false
+}
