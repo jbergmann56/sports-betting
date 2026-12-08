@@ -67,3 +67,15 @@ Each PR must declare verification commands/results and whether historical score/
 Research branches (`research/*`, `codex/*`) may change only `docs/research/` and `scripts/research/`; CI enforces this with `scripts/check_research_paths.py`. Scheduled ChatGPT/Codex jobs follow `docs/research/JOB_SCOPE_RULES.md` and reach the application only through decision records.
 
 `main` = validated integration/production authority. The branches `sport/nfl`, `sport/ncaafb`, `sport/nba`, `sport/nhl`, `sport/ncaabb`, and `ui/streamlit` isolate ongoing work; shared work uses short-lived `feature/core-*` branches. All promotions require PR review, CI, regression evidence, and explicit model-authorization records. Follow `docs/branch-strategy.md`.
+
+## Model analysis reporting — all sports and runs
+
+For every model research run, including scheduled overnight runs and runs with no new result, show the substantive analysis in the user-facing report. A link or progress label alone does not satisfy this requirement. Include, as applicable:
+
+1. Research objective and hypothesis; exact data/artifact references, date range, population, inclusion/exclusion rules, sample sizes and coverage.
+2. Model family, release/role, feature and quote cutoffs, chronology, method, assumptions and comparison baseline.
+3. Numerical findings and model comparisons with useful tables or charts and interpretation. Show calibration, errors, returns, segment and Kelly metrics only where supported by verified data.
+4. Uncertainty, missing evidence and limitations. Distinguish descriptive and retrospective diagnostics, out-of-sample validation, prospective evidence and reconciled actual cash performance.
+5. What changed since the previous run, decision implications, tests and verification results, evidence and PR/commit links where applicable, full current plan status, exact blockers and next task.
+
+If no analysis could be completed, state what was checked, why it was blocked, and the evidence needed to proceed. Mark unavailable figures explicitly; do not fabricate estimates. This reporting contract applies to model evaluation, calibration, attribution, validation, segment/tier research and portfolio/Kelly methodology across every sport. Reporting does not itself change release authorization.

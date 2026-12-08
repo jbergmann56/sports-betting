@@ -63,3 +63,4 @@ scratch/
 tmp/
 *.tmp
 # Already tracked files require a separate, backup-verified untracking PR.
+data/logs/
