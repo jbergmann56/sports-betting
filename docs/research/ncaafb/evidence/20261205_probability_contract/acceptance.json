@@ -1,0 +1,80 @@
+{
+  "adapter_version": "NCAAFB-W12-PROBABILITY-ADAPTER-v1",
+  "authorized_rows": 0,
+  "chronological_order_verified": true,
+  "deterministic_replay_equal": true,
+  "eligibility": {
+    "BLOCKED": 368,
+    "PASS": 120
+  },
+  "feature_cutoff_null": 488,
+  "games": 61,
+  "max_shadow_probability_error": 0.0,
+  "model_authority_changed": false,
+  "models": {
+    "Challenger 1": {
+      "reasons": {
+        "DECISIVE_ESTIMATE_HALF_POINT_NO_PUSH": 1,
+        "OUTSIDE_ORIGINAL_SELECTED_DOMAIN": 120,
+        "PUSH_PROBABILITY_UNAVAILABLE": 1
+      },
+      "records": 122,
+      "statuses": {
+        "SUPPORTED": 1,
+        "UNSUPPORTED": 121
+      }
+    },
+    "Challenger 2": {
+      "reasons": {
+        "MISSING_RELEASE_ARTIFACT": 122
+      },
+      "records": 122,
+      "statuses": {
+        "UNSUPPORTED": 122
+      }
+    },
+    "Champion V2": {
+      "reasons": {
+        "DECISIVE_ESTIMATE_HALF_POINT_NO_PUSH": 1,
+        "OUTSIDE_ORIGINAL_SELECTED_DOMAIN": 120,
+        "PUSH_PROBABILITY_UNAVAILABLE": 1
+      },
+      "records": 122,
+      "statuses": {
+        "SUPPORTED": 1,
+        "UNSUPPORTED": 121
+      }
+    },
+    "Shadow V3": {
+      "reasons": {
+        "ARCHIVED_THREE_WAY_ESTIMATE": 122
+      },
+      "records": 122,
+      "statuses": {
+        "SUPPORTED": 122
+      }
+    }
+  },
+  "outcomes_joined": 0,
+  "output_sha256": "8ff508b57ed7c117c93e91e7bc21fb369ebd0ee64be5400ece22f8e1ebc5c678",
+  "records": 488,
+  "source_corruption_checks_passed": 3,
+  "source_hashes": {
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_AUDIT_V0.json": "aee4ca9e0623199ce0f823e179a31e3f27e2d4cce12dfc8e724c243b5bc784f3",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_VALIDATION_ROWS.csv": "3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_FREEZE_MANIFEST.json": "85a745eb7fc6a7e4975a747b5f0965ac3a24ecaac835e36130327655e99645b8",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_PREGAME.csv": "d6313cff7d1fa3663ebaa07e32864f9165b7fbe09c2a9c5bb33bf11d17dd607c",
+    "NCAAFB_WEEK12_FROZEN_FORWARD_FUTURE61_V2.csv": "fca61cfa25ede6ca6374ddc1bf7f1de17d09f1d6adba3c3312855a516bb7a70a"
+  },
+  "supported_eligibility_cross_tab": {
+    "SUPPORTED": {
+      "BLOCKED": 123,
+      "PASS": 1
+    },
+    "UNSUPPORTED": {
+      "BLOCKED": 245,
+      "PASS": 119
+    }
+  },
+  "unit_tests_passed": 14
+}
