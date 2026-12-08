@@ -264,9 +264,29 @@ def cmd_daily(args, paths: Paths) -> int:
     try:
         db = paths.database if paths.database.exists() else None
         board = None
-        if getattr(args, "board", None):
+        nfl_week_mode = args.sport == "NFL" and (getattr(args, "week", None) is not None or
+                                                  (getattr(args, "board", None) and not args.date))
+        if args.sport != "NFL" and getattr(args, "week", None) is not None:
+            raise PipelineError("--week is for NFL only (NFL boards are a week, not a date)")
+        if not args.date and not nfl_week_mode:
+            raise PipelineError("--date is required (NFL may use --week instead)")
+        if nfl_week_mode:
+            if args.date:
+                raise PipelineError("give either --date (one Central date) or --week (the whole week), not both")
+            if args.board and args.capture:
+                raise PipelineError("give either --capture or --board, not both")
+            from .pipeline.nfl import run_nfl_week
+            if args.board:
+                capture = Path(args.board)
+            else:
+                capture = Path(args.capture) if args.capture else latest_capture(paths.captures, "NFL")
+                if capture.is_dir():
+                    capture = capture / "quotes.csv"
+            games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
+            m = run_nfl_week(args.week, capture, paths.data_dir, db, games, as_of_utc=args.as_of)
+        elif getattr(args, "board", None):
             if args.sport != "NBA":
-                raise PipelineError("--board is implemented for NBA only (migration sport 1 of 5)")
+                raise PipelineError("--board is implemented for NBA, and for NFL with --week")
             if args.capture:
                 raise PipelineError("give either --capture or --board, not both")
             from .pipeline.nba_board import load_board
@@ -276,7 +296,9 @@ def cmd_daily(args, paths: Paths) -> int:
             capture = Path(args.capture) if args.capture else latest_capture(paths.captures, args.sport)
             if capture.is_dir():
                 capture = capture / "quotes.csv"
-        if args.sport == "NBA":
+        if nfl_week_mode:
+            pass
+        elif args.sport == "NBA":
             from .pipeline.nba import run_nba_daily
             from .models.nba.r3_legacy import BUNDLED_RELEASE_DIR
             r3_dir = None if args.no_r3 else Path(args.r3_release_dir) if args.r3_release_dir else BUNDLED_RELEASE_DIR
@@ -478,7 +500,9 @@ def build_parser() -> argparse.ArgumentParser:
     daily = commands.add_parser("daily", help="Daily pipeline: capture -> frozen scorer -> bet sheet (NBA, NHL, NFL)")
     daily.add_argument("sport", choices=["NBA", "NHL", "NFL"])
     daily.add_argument("--schedule", help="NFL: nflverse games.csv (default <data>/nfl/nflverse_games.csv)")
-    daily.add_argument("--date", required=True, help="slate date (Central), YYYY-MM-DD")
+    daily.add_argument("--date", help="slate date (Central), YYYY-MM-DD (NFL: or use --week)")
+    daily.add_argument("--week", type=int, help="NFL: score the whole week of the capture/--board (Thursday to "
+                       "Monday) in one run; a pasted board needs it, a capture can omit it")
     daily.add_argument("--capture", help="capture quotes.csv or run folder (default: newest capture with NBA)")
     daily.add_argument("--allow-new-names", action="store_true", help="NBA: accept ESPN team names the history never used")
     daily.add_argument("--r3-release-dir", help="NBA: frozen R3 challenger release to use instead of the in-repo "
@@ -486,9 +510,10 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--no-r3", action="store_true", help="NBA: do not score the R3 challenger")
     daily.add_argument("--no-full-market", action="store_true",
                        help="NBA: skip the V3 full-market layer (original R4-only probability basis)")
-    daily.add_argument("--board", help="NBA: pasted board (.json scorer rows or .txt/.md pipe table) or a capture "
-                       "quotes.csv, instead of --capture")
-    daily.add_argument("--as-of", help="NBA --board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z")
+    daily.add_argument("--board", help="NBA, or NFL with --week: pasted board (.json rows, .txt/.md pipe table, NFL: "
+                       "ChatGPT long quotes .csv) or a capture quotes.csv, instead of --capture")
+    daily.add_argument("--as-of", help="--board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z "
+                       "(required for a pasted board unless the file carries observed times)")
     daily.add_argument("--accounts-db", help="NBA: accounts SQLite for cash P&L and open exposure "
                        "(default <data>/accounts/accounts.sqlite when present)")
     daily.add_argument("--no-accounts", action="store_true", help="NBA: do not join the accounts database")

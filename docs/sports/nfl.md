@@ -14,6 +14,15 @@
 - **Validation:** daily runs for Nov 12, 15 and 16 on the Nov 10 capture reproduce all 36 archived Week-10 rows (within 1e-12; the archived numbers differ from any re-execution by ≤ 3.6e-14), with the frozen snapshot and with the current nflverse file alike (`tests/test_pipeline_nfl.py`).
 - **Not yet:** dual-run/validation (M3/M4); playoffs (`game_type` other than REG) are out of scope of the frozen release.
 
+## Week-based board intake (2026-12-08, migration step F2)
+
+`python -m gambling daily NFL --week W [--capture … | --board FILE --as-of UTC]` (`gambling/pipeline/nfl_board.py`, `run_nfl_week` in `gambling/pipeline/nfl.py`). `--date D` still works and is a thin wrapper that scores the games of one Central date.
+- **Boards:** a Bovada capture `quotes.csv` (`gambling fetch`); a pasted pipe table (`| Game | Away spread | Home spread | Away ML | Home ML | Total | [Tip] |`, team codes or full names); ChatGPT's long quotes CSV (`CHAMPION` rows carry the board; per-row observed times are used); or `board.json` rows. A pasted board needs `--week` and `--as-of` (or per-row observed times). No time or price is ever invented.
+- **Start times:** the board's own time is kept. The nflverse `gameday` + `gametime` (Eastern) is joined as a named second source (`start_source`: `BOVADA_CAPTURE`, `BOARD` or `NFLVERSE_SCHEDULE_ET`). A disagreement over 60 s is recorded as a start-time conflict with both times; the board's time is never overwritten. The earlier of the two decides whether a game had started.
+- **Freshness (per game):** `CAPTURE_TIMESTAMPED`, `USER_ASSERTED_PREGAME`, `HISTORICAL_OR_UNVERIFIED`.
+- **Started games:** a game whose quote time is at or after its earliest known start is excluded from scoring and carried on the sheet as UNSCORED (`STARTED_AT_QUOTE_TIME`), for every release.
+- **Evidence:** ChatGPT's Week 11, Nov 17, Nov 18 and Week 12 boards load to exactly the `board.json` of the parity fixture; the week run reproduces ChatGPT's Week 12 champion rows (`tests/test_nfl_board.py`). The Week 12 board has three start-time conflicts between ChatGPT's tips and the nflverse schedule, which the intake reports.
+
 ## Frozen-replay adapter (2026-11-25)
 
 - Releases: `NFL_REV2_CAL_20261024` (champion, wagering authorized per registry), `NFL_W8_FULL_SLOPE_20261026` (challenger, research). Unchanged: the scorer is the frozen-ZIP `score.py`; its `model/src` files are byte-identical to `legacy_models/nfl/` (the "REV1 primitives" `core.py` is what REV2-CAL executes).
