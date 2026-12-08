@@ -1,0 +1,361 @@
+{
+  "acceptance": {
+    "combined_week12_tests_passed": 40,
+    "corrupted_ledger_rejected_before_source_load": true,
+    "deterministic_replay_equal": true,
+    "existing_ledger_modified": false,
+    "independent_point_metrics": {
+      "MONEYLINE": {
+        "independent_metrics_match": true,
+        "n": 5,
+        "wins": 1
+      },
+      "TOTAL": {
+        "independent_metrics_match": true,
+        "n": 2,
+        "wins": 2
+      }
+    },
+    "new_source_verification_performed": false,
+    "new_unit_tests_passed": 12
+  },
+  "actual_cash_pnl": null,
+  "groups": {
+    "MONEYLINE": {
+      "games": 5,
+      "hit_rate": 0.2,
+      "hit_rate_95_reference_interval": [
+        0.0050507633794680575,
+        0.7164179361180896
+      ],
+      "losses": 4,
+      "market": {
+        "binary_brier": 0.16162506957362402,
+        "log_loss": 0.5045865105105698
+      },
+      "mean_archived_probability": 0.257352487187869,
+      "mean_market_probability": 0.23873296867647947,
+      "model": {
+        "binary_brier": 0.16342331425450038,
+        "log_loss": 0.5093829841808357
+      },
+      "paired_gain": {
+        "binary_brier": {
+          "empirical_percentile_95_interval": [
+            -0.009958734836293706,
+            0.01321631024770544
+          ],
+          "enumerated_resamples": 3125,
+          "interpretation": "Conditional empirical resampling, not reliable small-sample or prospective validation",
+          "mean": -0.0017982446808763625
+        },
+        "log_loss": {
+          "empirical_percentile_95_interval": [
+            -0.025908990136603804,
+            0.03533176957931435
+          ],
+          "enumerated_resamples": 3125,
+          "interpretation": "Conditional empirical resampling, not reliable small-sample or prospective validation",
+          "mean": -0.004796473670265977
+        }
+      },
+      "wins": 1
+    },
+    "TOTAL": {
+      "games": 2,
+      "hit_rate": 1.0,
+      "hit_rate_95_reference_interval": [
+        0.15811388300841894,
+        1.0
+      ],
+      "losses": 0,
+      "market": {
+        "binary_brier": 0.2500187467703064,
+        "log_loss": 0.693184675506394
+      },
+      "mean_archived_probability": 0.5454545454545454,
+      "mean_market_probability": 0.5,
+      "model": {
+        "binary_brier": 0.20661157024793392,
+        "log_loss": 0.6061358035703156
+      },
+      "paired_gain": {
+        "binary_brier": {
+          "empirical_percentile_95_interval": [
+            0.03940215400765133,
+            0.047412199037093636
+          ],
+          "enumerated_resamples": 4,
+          "interpretation": "Conditional empirical resampling, not reliable small-sample or prospective validation",
+          "mean": 0.043407176522372484
+        },
+        "log_loss": {
+          "empirical_percentile_95_interval": [
+            0.079038626680995,
+            0.09505911719116182
+          ],
+          "enumerated_resamples": 4,
+          "interpretation": "Conditional empirical resampling, not reliable small-sample or prospective validation",
+          "mean": 0.08704887193607841
+        }
+      },
+      "wins": 2
+    }
+  },
+  "input_probability_records": 244,
+  "metrics": "Binary Brier=(p-y)^2, not the sum over two categories; natural-log loss; boundary floor1e-15 inactive here",
+  "model_authority_changed": false,
+  "new_verified_prospective_games": 0,
+  "research_state": "DESCRIPTIVE_SELECTED_RETROSPECTIVE_COMPARISON",
+  "rows": [
+    {
+      "archived_probability": 0.5454545454545454,
+      "away_final": 34,
+      "eligibility_status": "LEAN",
+      "feature_cutoff_utc": null,
+      "gains_market_minus_model": {
+        "binary_brier": 0.03907742245240367,
+        "log_loss": 0.07838914733598823
+      },
+      "game_id": "401856868",
+      "home_final": 31,
+      "line": 70.5,
+      "market": "TOTAL",
+      "market_losses": {
+        "binary_brier": 0.2456889927003376,
+        "log_loss": 0.6845249509063038
+      },
+      "market_no_vig_probability": 0.5043297540699688,
+      "matchup": "Houston (#14) @ West Virginia",
+      "model_id": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "model_losses": {
+        "binary_brier": 0.20661157024793392,
+        "log_loss": 0.6061358035703156
+      },
+      "original_tier": "Lean",
+      "probability_record_id": "shared:1f8c9979acf928470f0facc39a9b9203249bbd82604f406704792e9e87c26404",
+      "quote_as_of_utc": "2026-11-17T13:44:23.846721+00:00",
+      "score_as_of_utc": "2026-11-17T13:48:06.485673+00:00",
+      "selection": "UNDER",
+      "source_url": "https://wvusports.com/news/2026/11/21/football-houston-kicks-late-field-goal-to-down-west-virginia",
+      "wager_authorized": false,
+      "won": 1
+    },
+    {
+      "archived_probability": 0.23562622831714417,
+      "away_final": 20,
+      "eligibility_status": "BLOCKED",
+      "feature_cutoff_utc": null,
+      "gains_market_minus_model": {
+        "binary_brier": -0.007954857702672333,
+        "log_loss": -0.022678013530225527
+      },
+      "game_id": "401871079",
+      "home_final": 25,
+      "line": null,
+      "market": "MONEYLINE",
+      "market_losses": {
+        "binary_brier": 0.04756486176829062,
+        "log_loss": 0.24602036596796434
+      },
+      "market_no_vig_probability": 0.21809369951534735,
+      "matchup": "Missouri State @ Jacksonville State",
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model_losses": {
+        "binary_brier": 0.05551971947096295,
+        "log_loss": 0.26869837949818987
+      },
+      "original_tier": "A existing",
+      "probability_record_id": "shared:6232d780bb8fcd71cdf47e41b3817f6f93f0dc794e352332a5ada012071b6885",
+      "quote_as_of_utc": "2026-11-17T13:44:23.846721+00:00",
+      "score_as_of_utc": "2026-11-17T13:48:06.485673+00:00",
+      "selection": "AWAY",
+      "source_url": "https://jaxstatesports.com/sports/football/stats/2026/missouri-state/boxscore/8715",
+      "wager_authorized": false,
+      "won": 0
+    },
+    {
+      "archived_probability": 0.5454545454545454,
+      "away_final": 14,
+      "eligibility_status": "LEAN",
+      "feature_cutoff_utc": null,
+      "gains_market_minus_model": {
+        "binary_brier": 0.0477369305923413,
+        "log_loss": 0.09570859653616859
+      },
+      "game_id": "401862833",
+      "home_final": 35,
+      "line": 64.5,
+      "market": "TOTAL",
+      "market_losses": {
+        "binary_brier": 0.2543485008402752,
+        "log_loss": 0.7018444001064842
+      },
+      "market_no_vig_probability": 0.4956702459300312,
+      "matchup": "South Florida @ Florida Atlantic",
+      "model_id": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "model_losses": {
+        "binary_brier": 0.20661157024793392,
+        "log_loss": 0.6061358035703156
+      },
+      "original_tier": "Lean",
+      "probability_record_id": "shared:f8adf6057d5bec74775ba3142f7d06a129fbf14da44fdc816b727f8088fdc93c",
+      "quote_as_of_utc": "2026-11-17T13:44:23.846721+00:00",
+      "score_as_of_utc": "2026-11-17T13:48:06.485673+00:00",
+      "selection": "UNDER",
+      "source_url": "https://fausports.com/sports/football/stats/2026/south-fla-/boxscore/24586",
+      "wager_authorized": false,
+      "won": 1
+    },
+    {
+      "archived_probability": 0.24312730216044756,
+      "away_final": 24,
+      "eligibility_status": "BLOCKED",
+      "feature_cutoff_utc": null,
+      "gains_market_minus_model": {
+        "binary_brier": -0.008395362051986599,
+        "log_loss": -0.02340847481335412
+      },
+      "game_id": "401869946",
+      "home_final": 38,
+      "line": null,
+      "market": "MONEYLINE",
+      "market_losses": {
+        "binary_brier": 0.05071552300383097,
+        "log_loss": 0.25515173153138326
+      },
+      "market_no_vig_probability": 0.22520107238605896,
+      "matchup": "Coastal Carolina @ UL Lafayette",
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model_losses": {
+        "binary_brier": 0.05911088505581757,
+        "log_loss": 0.2785602063447374
+      },
+      "original_tier": "A existing",
+      "probability_record_id": "shared:ad35ffffcc6619f433f66aa1595388b5829280335ef65b0e94891ce01fe376f0",
+      "quote_as_of_utc": "2026-11-17T13:44:23.846721+00:00",
+      "score_as_of_utc": "2026-11-17T13:48:06.485673+00:00",
+      "selection": "AWAY",
+      "source_url": "https://ragincajuns.com/game-center/15366",
+      "wager_authorized": false,
+      "won": 0
+    },
+    {
+      "archived_probability": 0.25768501214596196,
+      "away_final": 28,
+      "eligibility_status": "BLOCKED",
+      "feature_cutoff_utc": null,
+      "gains_market_minus_model": {
+        "binary_brier": 0.028052337450923837,
+        "log_loss": 0.07517235792708221
+      },
+      "game_id": "401858304",
+      "home_final": 10,
+      "line": null,
+      "market": "MONEYLINE",
+      "market_losses": {
+        "binary_brier": 0.5790838786436645,
+        "log_loss": 1.4311896810277815
+      },
+      "market_no_vig_probability": 0.23902439024390243,
+      "matchup": "NC State @ Florida State",
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model_losses": {
+        "binary_brier": 0.5510315411927407,
+        "log_loss": 1.3560173231006993
+      },
+      "original_tier": "A existing",
+      "probability_record_id": "shared:79ce6d5c169b2cc148ac40c87ab5069422a18a0bf2a52521a9ead16fcaa05442",
+      "quote_as_of_utc": "2026-11-17T13:44:23.846721+00:00",
+      "score_as_of_utc": "2026-11-17T13:48:06.485673+00:00",
+      "selection": "AWAY",
+      "source_url": "https://seminoles.com/game-center/16683",
+      "wager_authorized": false,
+      "won": 1
+    },
+    {
+      "archived_probability": 0.278783533040643,
+      "away_final": 45,
+      "eligibility_status": "BLOCKED",
+      "feature_cutoff_utc": null,
+      "gains_market_minus_model": {
+        "binary_brier": -0.01057273768907474,
+        "log_loss": -0.026888025580383113
+      },
+      "game_id": "401869953",
+      "home_final": 7,
+      "line": null,
+      "market": "MONEYLINE",
+      "market_losses": {
+        "binary_brier": 0.06714752060554856,
+        "log_loss": 0.29992792961090686
+      },
+      "market_no_vig_probability": 0.2591283863368669,
+      "matchup": "Georgia Southern @ Troy",
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model_losses": {
+        "binary_brier": 0.0777202582946233,
+        "log_loss": 0.32681595519129
+      },
+      "original_tier": "A existing",
+      "probability_record_id": "shared:59584db08e7f1bed1653d4bdc60497c403ec3b76d7902209f8f292a8f0a4eb4b",
+      "quote_as_of_utc": "2026-11-17T13:44:23.846721+00:00",
+      "score_as_of_utc": "2026-11-17T13:48:06.485673+00:00",
+      "selection": "HOME",
+      "source_url": "https://troytrojans.com/news/2026/11/21/football-troy-drops-senior-day-to-georgia-southern",
+      "wager_authorized": false,
+      "won": 0
+    },
+    {
+      "archived_probability": 0.2715403602751484,
+      "away_final": 24,
+      "eligibility_status": "BLOCKED",
+      "feature_cutoff_utc": null,
+      "gains_market_minus_model": {
+        "binary_brier": -0.010120603411571977,
+        "log_loss": -0.02618021235444934
+      },
+      "game_id": "401860919",
+      "home_final": 31,
+      "line": null,
+      "market": "MONEYLINE",
+      "market_losses": {
+        "binary_brier": 0.0636135638467854,
+        "log_loss": 0.2906428444148131
+      },
+      "market_no_vig_probability": 0.2522172949002217,
+      "matchup": "Utah State @ Oregon State",
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model_losses": {
+        "binary_brier": 0.07373416725835738,
+        "log_loss": 0.3168230567692624
+      },
+      "original_tier": "A existing",
+      "probability_record_id": "shared:cc1ec367d2f4c36e33ed84cca9c22a395ef42ae2b4176362f69ea2c99b69a8e5",
+      "quote_as_of_utc": "2026-11-17T13:44:23.846721+00:00",
+      "score_as_of_utc": "2026-11-17T13:48:06.485673+00:00",
+      "selection": "AWAY",
+      "source_url": "https://osubeavers.com/game-center/22719",
+      "wager_authorized": false,
+      "won": 0
+    }
+  ],
+  "selected_contracts": 7,
+  "source_hashes": {
+    "ALL_QUOTES_TODAY_AND_FUTURE.csv": "277dc4d695ee0f7cb176cc732caadb13f65a081c2c970b7e8761e3984073097c",
+    "ALL_SIDES_BOTH_MODELS.csv": "59b9a272b533457d335f881ba83bca8594259cc4b80da3a94f0a0faf01b2a818",
+    "DUAL_MODEL_SCORES.csv": "db352f048ff2768fc6f0c3ab49fc1cd29491d737458f3d39140860dad2979ebc",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_AUDIT_V0.json": "aee4ca9e0623199ce0f823e179a31e3f27e2d4cce12dfc8e724c243b5bc784f3",
+    "NCAAFB_SLOPE_SIGNAL_FORWARD_VALIDATION_ROWS.csv": "3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_FREEZE_MANIFEST.json": "85a745eb7fc6a7e4975a747b5f0965ac3a24ecaac835e36130327655e99645b8",
+    "NCAAFB_WEEK12_COHERENT_SHADOW_V3_PREGAME.csv": "d6313cff7d1fa3663ebaa07e32864f9165b7fbe09c2a9c5bb33bf11d17dd607c",
+    "NCAAFB_WEEK12_FROZEN_FORWARD_FUTURE61_V2.csv": "fca61cfa25ede6ca6374ddc1bf7f1de17d09f1d6adba3c3312855a516bb7a70a",
+    "PUBLISHED_SRS_GATES.json": "d52468b3426cc490f72d204e5b6c0a8a62e9271acab2df359a0669790cd1c726",
+    "QUOTE_METADATA.json": "ed2a0ae051e88e7f45538a68fd0475cb7f15242eb0e850ce7a151135de27131a",
+    "archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf"
+  },
+  "uncertainty": "Empirical bootstrap conditioned on tiny observed cohorts; exact hit-rate reference assumes identical independent trials. Neither resolves season/game dependence, calibration, selection or model-family uncertainty.",
+  "unique_selected_games": 7,
+  "unsupported_records_excluded": 237,
+  "verification_ledger_sha256": "73a17b125ab5847d07eba7c8f0c993cb2d9b93164fcd2ce3ebcc871e06e19078"
+}

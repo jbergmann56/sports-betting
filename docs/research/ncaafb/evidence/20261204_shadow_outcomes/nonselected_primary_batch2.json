@@ -1,0 +1,244 @@
+{
+  "verification_date_local": "2026-12-04",
+  "prior_primary_count": 30,
+  "new_primary_count": 8,
+  "total_primary_count": 38,
+  "remaining_secondary_count": 23,
+  "score_conflicts": 0,
+  "source_artifact": "libfile_2775bf7a81e081918775e0d196715b4f",
+  "source_sha256": "68125d68018c4453e6beded3b5321297912e3e491b2c7f3072699e7e84348816",
+  "validation": "Local Python checked 61 unique settlement games, eight unique IDs, exact away/home scores and nonselected membership. Connector check confirmed all eight belong to prior remaining roster, no overlap with batch 1, and 23 remain.",
+  "verified_rows": [
+    {
+      "game_id": "401871079",
+      "matchup": "Missouri State @ Jacksonville State",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 20,
+      "home_final": 25,
+      "source_url": "https://jaxstatesports.com/sports/football",
+      "source_web_reference": "turn605425search13",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858527",
+      "matchup": "Iowa  (#15) @ Illinois",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 34,
+      "home_final": 17,
+      "source_url": "https://fightingillini.com/sports/football/stats/2026",
+      "source_web_reference": "turn605425search15",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401862833",
+      "matchup": "South Florida @ Florida Atlantic",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 14,
+      "home_final": 35,
+      "source_url": "https://gousfbulls.com/news/2026/11/21/football-bulls-fall-at-florida-atlantic-35-14-in-weather-delayed-contest",
+      "source_web_reference": "turn605425search7",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401869929",
+      "matchup": "UL Monroe @ Appalachian State",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 16,
+      "home_final": 17,
+      "source_url": "https://appstatesports.com/news/2026/11/21/football-postgame-notes-from-app-states-win-vs-ulm.aspx",
+      "source_web_reference": "turn605425search34",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401869946",
+      "matchup": "Coastal Carolina @ UL Lafayette",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 24,
+      "home_final": 38,
+      "source_url": "https://ragincajuns.com/news/2026/11/21/football-home-perfection-louisiana-gets-past-coastal-carolina-38-24",
+      "source_web_reference": "turn662649search29",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401871077",
+      "matchup": "Delaware @ New Mexico State",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 42,
+      "home_final": 30,
+      "source_url": "https://nmstatesports.com/news/2026/11/21/football-aggie-drop-home-finale-versus-delaware.aspx",
+      "source_web_reference": "turn662649search14",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401856755",
+      "matchup": "Arkansas @ Texas (#6)",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 3,
+      "home_final": 45,
+      "source_url": "https://texaslonghorns.com/news/2026/11/21/no-8-8-5-football-routs-arkansas-45-3",
+      "source_web_reference": "turn662649search8",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858304",
+      "matchup": "NC State @ Florida State",
+      "game_date": "2026-11-21",
+      "status": "PRIMARY_VERIFIED",
+      "away_final": 28,
+      "home_final": 10,
+      "source_url": "https://seminoles.com/news/2026/11/21/football-seminoles-fall-to-nc-state",
+      "source_web_reference": "turn662649search4",
+      "archived_scores_match": true
+    }
+  ],
+  "remaining_rows": [
+    {
+      "game_id": "401861968",
+      "matchup": "Old Dominion @ Connecticut",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858532",
+      "matchup": "Rutgers @ Penn State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856871",
+      "matchup": "Texas Tech (#12) @ Baylor",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858528",
+      "matchup": "UCLA (#4) @ Michigan",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856752",
+      "matchup": "Texas A&M @ Oklahoma",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869953",
+      "matchup": "Georgia Southern @ Troy",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869958",
+      "matchup": "Georgia State @ Marshall",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401864543",
+      "matchup": "Northern Illinois @ North Dakota State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401871101",
+      "matchup": "South Alabama @ Southern Mississippi",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401860920",
+      "matchup": "Washington State @ Texas State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858534",
+      "matchup": "Maryland @ USC (#18)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856865",
+      "matchup": "Arizona (#23) @ Kansas State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869938",
+      "matchup": "Arkansas State @ Louisiana Tech",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401864544",
+      "matchup": "UNLV @ San Jose State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858302",
+      "matchup": "Virginia Tech @ Miami Florida (#7)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856751",
+      "matchup": "Kentucky (#11) @ Missouri (#22)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858306",
+      "matchup": "Pittsburgh @ Louisville",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858307",
+      "matchup": "SMU @ Notre Dame (#5)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401862836",
+      "matchup": "UTSA @ UAB",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856872",
+      "matchup": "Utah (#2) @ TCU",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401860925",
+      "matchup": "San Diego State @ Boise State (#24)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856870",
+      "matchup": "Oklahoma State (#25) @ Arizona State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401864541",
+      "matchup": "Hawaii @ Nevada",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    }
+  ],
+  "model_authority_changed": false,
+  "raw_http_captures_created": false,
+  "modeldata_import_performed": false
+}

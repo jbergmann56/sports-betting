@@ -1,0 +1,1167 @@
+{
+  "label": "RESEARCH AUDIT OF NOV10 CHAMPION QUOTES; PARLAY PRICES THEORETICAL ONLY",
+  "input_report": "archive_inspect/NCAABB_CURRENT_SETTINGS_BET_SHEET_20261110_1211CST.md",
+  "input_capture_utc": "2026-11-10T18:11:49Z",
+  "schedule_source": {
+    "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball?marketFilterId=def&preMatchOnly=true&lang=en",
+    "header_date": "Tue, 10 Nov 2026 18:24:30 GMT",
+    "cdn_age_seconds": 564,
+    "captured_utc": "2026-11-10T18:24:30+00:00",
+    "raw_sha256": "d953313caa02c46206967db216c699916d4020ea94c87dd2b4c37d8d58a68d8c"
+  },
+  "quote_failures": {},
+  "all_champion_B_or_Bplus_audits": [
+    {
+      "game": "Iona @ Fordham",
+      "tip_cst": "6:00 PM",
+      "selection": "Fordham -11.5",
+      "odds": "-105",
+      "p_win_conditional_non_push": 0.5352,
+      "p_push": 0.0,
+      "champion_tier": "B+",
+      "previous_ev": 0.0449,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208591",
+      "event_link": "/basketball/college-basketball/iona-fordham-202611101900",
+      "event_start_utc": "2026-11-11T00:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/iona-fordham-202611101900?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "07bf0deeae24d0e7c7a3728a9b0b452e334bda3749ebdc7f269fa76c1bbe0153"
+      },
+      "matched_quotes": [
+        {
+          "american": "-105",
+          "handicap": "-11.5",
+          "price_id": "41166343879",
+          "market_id": "542088767"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-105",
+          "handicap": "-11.5",
+          "market_id": "542088767"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "STALE_CDN_AGE"
+    },
+    {
+      "game": "Wright State @ Toledo",
+      "tip_cst": "6:00 PM",
+      "selection": "Wright State -1",
+      "odds": "-110",
+      "p_win_conditional_non_push": 0.5352,
+      "p_push": 0.032799999999999996,
+      "champion_tier": "B",
+      "previous_ev": 0.021,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208593",
+      "event_link": "/basketball/college-basketball/wright-state-toledo-202611101900",
+      "event_start_utc": "2026-11-11T00:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/wright-state-toledo-202611101900?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:39 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:39+00:00",
+        "raw_sha256": "8ce2adf281856c03db1a98ce5bcfab592141a39313e9981ea4422a739b4cb3a5"
+      },
+      "matched_quotes": [],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-110",
+          "handicap": "-1.0",
+          "market_id": "542088218"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 770.0,
+      "status": "CONTRACT_LINE_CHANGED_SINCE_SCORE"
+    },
+    {
+      "game": "Detroit\u00a0U @ Xavier",
+      "tip_cst": "6:00 PM",
+      "selection": "Detroit\u00a0U +35",
+      "odds": "-110",
+      "p_win_conditional_non_push": 0.5472,
+      "p_push": 0.0453,
+      "champion_tier": "B",
+      "previous_ev": 0.042699999999999995,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208781",
+      "event_link": "/basketball/college-basketball/detroit-u-xavier-202611101900",
+      "event_start_utc": "2026-11-11T00:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/detroit-u-xavier-202611101900?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "bea1f3c25c45bf5cea9b673e234130eef577bc8a09950a4a99b35d078e2bfeec"
+      },
+      "matched_quotes": [],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-110",
+          "handicap": "35.0",
+          "market_id": "542088185"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "CONTRACT_LINE_CHANGED_SINCE_SCORE"
+    },
+    {
+      "game": "Loyola Marymount @ Troy",
+      "tip_cst": "6:00 PM",
+      "selection": "Loyola Marymount -1",
+      "odds": "-110",
+      "p_win_conditional_non_push": 0.5352,
+      "p_push": 0.032799999999999996,
+      "champion_tier": "B",
+      "previous_ev": 0.021,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33209163",
+      "event_link": "/basketball/college-basketball/loyola-marymount-troy-202611101900",
+      "event_start_utc": "2026-11-11T00:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/loyola-marymount-troy-202611101900?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "31384348a71156b6376695e4af282ffb836a40e7238c7f749130ce33a9efce5e"
+      },
+      "matched_quotes": [],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-110",
+          "handicap": "-1.0",
+          "market_id": "542087253"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "CONTRACT_LINE_CHANGED_SINCE_SCORE"
+    },
+    {
+      "game": "Texas State @ UT Rio Grande Valley",
+      "tip_cst": "6:30 PM",
+      "selection": "UT Rio Grande Valley +5",
+      "odds": "-105",
+      "p_win_conditional_non_push": 0.5472,
+      "p_push": 0.0453,
+      "champion_tier": "B+",
+      "previous_ev": 0.0653,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33209366",
+      "event_link": "/basketball/college-basketball/texas-state-ut-rio-grande-valley-202611101930",
+      "event_start_utc": "2026-11-11T00:30:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/texas-state-ut-rio-grande-valley-202611101930?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "218fb81e3d8b0894b424f27eb150d866bcba0b1c38d47fc8a1caf179fb7f16b9"
+      },
+      "matched_quotes": [],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-105",
+          "handicap": "5.0",
+          "market_id": "542088224"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "CONTRACT_LINE_CHANGED_SINCE_SCORE"
+    },
+    {
+      "game": "Wisconsin Green Bay @ Northern Iowa",
+      "tip_cst": "7:00 PM",
+      "selection": "Wisconsin Green Bay ML",
+      "odds": "+150",
+      "p_win_conditional_non_push": 0.43229999999999996,
+      "p_push": 0.0,
+      "champion_tier": "B",
+      "previous_ev": 0.0809,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208790",
+      "event_link": "/basketball/college-basketball/wisconsin-green-bay-northern-iowa-202611102000",
+      "event_start_utc": "2026-11-11T01:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/wisconsin-green-bay-northern-iowa-202611102000?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:39 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:39+00:00",
+        "raw_sha256": "00e22eaa472ef0a1ba7d3ed2073f36a1f902b9a7d3a5a1d7fb824e747fcd5def"
+      },
+      "matched_quotes": [
+        {
+          "american": "+150",
+          "handicap": null,
+          "price_id": "41165845995",
+          "market_id": "542088753"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "+150",
+          "handicap": null,
+          "market_id": "542088753"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 770.0,
+      "status": "STALE_CDN_AGE"
+    },
+    {
+      "game": "UT Martin @ Arkansas State",
+      "tip_cst": "7:00 PM",
+      "selection": "UT Martin ML",
+      "odds": "+190",
+      "p_win_conditional_non_push": 0.37479999999999997,
+      "p_push": 0.0,
+      "champion_tier": "B",
+      "previous_ev": 0.08689999999999999,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33209164",
+      "event_link": "/basketball/college-basketball/ut-martin-arkansas-state-202611102000",
+      "event_start_utc": "2026-11-11T01:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/ut-martin-arkansas-state-202611102000?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:39 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:39+00:00",
+        "raw_sha256": "1b0e7961932c92216cf82e5b3c1858946b1f0d95355696cd0056751dad5c8792"
+      },
+      "matched_quotes": [
+        {
+          "american": "+190",
+          "handicap": null,
+          "price_id": "41161577031",
+          "market_id": "542087499"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "+190",
+          "handicap": null,
+          "market_id": "542087499"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 770.0,
+      "status": "STALE_CDN_AGE"
+    },
+    {
+      "game": "SE Louisiana @ Mississippi",
+      "tip_cst": "7:30 PM",
+      "selection": "Mississippi -26.5",
+      "odds": "-105",
+      "p_win_conditional_non_push": 0.5352,
+      "p_push": 0.0,
+      "champion_tier": "B+",
+      "previous_ev": 0.0449,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208377",
+      "event_link": "/basketball/college-basketball/se-louisiana-mississippi-202611102030",
+      "event_start_utc": "2026-11-11T01:30:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/se-louisiana-mississippi-202611102030?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "be3f50eabc41f338bd71f9eadc0d79fefe85330b249ea98dab4baf0a98480c9b"
+      },
+      "matched_quotes": [
+        {
+          "american": "-105",
+          "handicap": "-26.5",
+          "price_id": "41167232253",
+          "market_id": "542088514"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-105",
+          "handicap": "-26.5",
+          "market_id": "542088514"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "STALE_CDN_AGE"
+    },
+    {
+      "game": "Northern Arizona @ Arizona (#5)",
+      "tip_cst": "8:00 PM",
+      "selection": "Northern Arizona +35.5",
+      "odds": "-105",
+      "p_win_conditional_non_push": 0.5307,
+      "p_push": 0.0,
+      "champion_tier": "B",
+      "previous_ev": 0.0362,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33207628",
+      "event_link": "/basketball/college-basketball/northern-arizona-arizona-5-202611102100",
+      "event_start_utc": "2026-11-11T02:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/northern-arizona-arizona-5-202611102100?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "e6b24ae629cbdba6446443cdc285b8f4136b531a2d54ed88140d2083a52f5326"
+      },
+      "matched_quotes": [],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-105",
+          "handicap": "35.5",
+          "market_id": "542087645"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "CONTRACT_LINE_CHANGED_SINCE_SCORE"
+    },
+    {
+      "game": "Georgia State @ Fresno State",
+      "tip_cst": "8:00 PM",
+      "selection": "Georgia State ML",
+      "odds": "+220",
+      "p_win_conditional_non_push": 0.34159999999999996,
+      "p_push": 0.0,
+      "champion_tier": "B",
+      "previous_ev": 0.0932,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33207996",
+      "event_link": "/basketball/college-basketball/georgia-state-fresno-state-202611102100",
+      "event_start_utc": "2026-11-11T02:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/georgia-state-fresno-state-202611102100?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 399,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "ae00b9f1f8d9a681517f02f57c8f8e8083f1b9baa38f48eec3bae4f824ded0cb"
+      },
+      "matched_quotes": [
+        {
+          "american": "+220",
+          "handicap": null,
+          "price_id": "41164087242",
+          "market_id": "542088337"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "+220",
+          "handicap": null,
+          "market_id": "542088337"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "STALE_CDN_AGE"
+    },
+    {
+      "game": "Creighton @ Kansas State",
+      "tip_cst": "8:00 PM",
+      "selection": "Creighton -3.5",
+      "odds": "-110",
+      "p_win_conditional_non_push": 0.5352,
+      "p_push": 0.0,
+      "champion_tier": "B",
+      "previous_ev": 0.0217,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208595",
+      "event_link": "/basketball/college-basketball/creighton-kansas-state-202611102100",
+      "event_start_utc": "2026-11-11T02:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/creighton-kansas-state-202611102100?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "d47af9c830c6aad1ae516e73d22659266bff22311af4c05211d9075eaee83253"
+      },
+      "matched_quotes": [
+        {
+          "american": "-110",
+          "handicap": "-3.5",
+          "price_id": "41164727749",
+          "market_id": "542089063"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-110",
+          "handicap": "-3.5",
+          "market_id": "542089063"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "STALE_CDN_AGE"
+    },
+    {
+      "game": "Hofstra @ Arizona State",
+      "tip_cst": "8:00 PM",
+      "selection": "Arizona State ML",
+      "odds": "-1800",
+      "p_win_conditional_non_push": 0.9639,
+      "p_push": 0.0,
+      "champion_tier": "B",
+      "previous_ev": 0.0175,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208793",
+      "event_link": "/basketball/college-basketball/hofstra-arizona-state-202611102100",
+      "event_start_utc": "2026-11-11T02:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/hofstra-arizona-state-202611102100?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "575b821fa3e141ec7e86cbb537cd90b4e4f8a7982bb33eaad69629c8799e282c"
+      },
+      "matched_quotes": [
+        {
+          "american": "-1800",
+          "handicap": null,
+          "price_id": "41153819427",
+          "market_id": "542089285"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-1800",
+          "handicap": null,
+          "market_id": "542089285"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "STALE_CDN_AGE"
+    },
+    {
+      "game": "Queens NC @ BYU (#25)",
+      "tip_cst": "8:00 PM",
+      "selection": "BYU (#25) -29",
+      "odds": "-105",
+      "p_win_conditional_non_push": 0.5352,
+      "p_push": 0.032799999999999996,
+      "champion_tier": "B+",
+      "previous_ev": 0.0434,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33208796",
+      "event_link": "/basketball/college-basketball/queens-nc-byu-25-202611102100",
+      "event_start_utc": "2026-11-11T02:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/queens-nc-byu-25-202611102100?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:36 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:36+00:00",
+        "raw_sha256": "6c2733d62a8dc9f749af646f9399e0f51cee6e09bb0c41b1bc440281e5d06b83"
+      },
+      "matched_quotes": [],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-105",
+          "handicap": "-29.0",
+          "market_id": "542088345"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 767.0,
+      "status": "CONTRACT_LINE_CHANGED_SINCE_SCORE"
+    },
+    {
+      "game": "Weber State @ Utah",
+      "tip_cst": "8:00 PM",
+      "selection": "Utah -16.5",
+      "odds": "-110",
+      "p_win_conditional_non_push": 0.5352,
+      "p_push": 0.0,
+      "champion_tier": "B",
+      "previous_ev": 0.0217,
+      "source_capture_utc": "2026-11-10T18:11:49Z",
+      "champion_model": "V4 through2025 Champion",
+      "game_id": "33285589",
+      "event_link": "/basketball/college-basketball/weber-state-utah-202611102100",
+      "event_start_utc": "2026-11-11T02:00:00+00:00",
+      "quote_audit": {
+        "url": "https://www.bovada.lv/services/sports/event/v2/events/A/description/basketball/college-basketball/weber-state-utah-202611102100?marketFilterId=def&preMatchOnly=true&lang=en",
+        "header_date": "Tue, 10 Nov 2026 18:24:39 GMT",
+        "cdn_age_seconds": 250,
+        "captured_utc": "2026-11-10T18:24:39+00:00",
+        "raw_sha256": "239b244a8b6e670f8c73c70533b70a1a52af8f90d4ccc5b8064729a7ef5baeb3"
+      },
+      "matched_quotes": [
+        {
+          "american": "-110",
+          "handicap": "-16.5",
+          "price_id": "41164859415",
+          "market_id": "542599061"
+        }
+      ],
+      "other_offered_quotes_same_team": [
+        {
+          "american": "-110",
+          "handicap": "-16.5",
+          "market_id": "542599061"
+        }
+      ],
+      "fresh_age_le_120": false,
+      "pregame": true,
+      "quote_score_clock_skew_seconds": 770.0,
+      "status": "STALE_CDN_AGE"
+    }
+  ],
+  "excluded_opposing_model_side_conflict": "UT Martin @ Arkansas State",
+  "six_fresh_distinct_game_research_legs": [],
+  "number_hypothetical_singles_pairs_triples": 0,
+  "single_only_growth_optimal": null,
+  "singles_plus_theoretical_parlays_growth_optimal": null,
+  "credit_400_target_theoretical": null,
+  "without_1800_favorite_sensitivity": null,
+  "standalone_growth_rank": [],
+  "rollover_per_bankroll_at_full_kelly_rank": [],
+  "real_book_parlay_quotes_verified": 0,
+  "time_alignment_gate": ">120s score-to-quote skew blocks prospective eligibility",
+  "historical_1211_synced_snapshot_comparison": {
+    "as_of": "2026-11-10T18:11:49Z",
+    "historical_only": true,
+    "model_version": "NCAABB V4 through2025 champion, frozen at source capture",
+    "six_unique_matchups": [
+      {
+        "game": "Georgia State @ Fresno State",
+        "tip_cst": "8:00 PM",
+        "selection": "Georgia State ML",
+        "odds": "+220",
+        "p_win_conditional_non_push": 0.34159999999999996,
+        "p_push": 0.0,
+        "champion_tier": "B",
+        "previous_ev": 0.0932,
+        "source_capture_utc": "2026-11-10T18:11:49Z",
+        "champion_model": "V4 through2025 Champion"
+      },
+      {
+        "game": "Wisconsin Green Bay @ Northern Iowa",
+        "tip_cst": "7:00 PM",
+        "selection": "Wisconsin Green Bay ML",
+        "odds": "+150",
+        "p_win_conditional_non_push": 0.43229999999999996,
+        "p_push": 0.0,
+        "champion_tier": "B",
+        "previous_ev": 0.0809,
+        "source_capture_utc": "2026-11-10T18:11:49Z",
+        "champion_model": "V4 through2025 Champion"
+      },
+      {
+        "game": "Texas State @ UT Rio Grande Valley",
+        "tip_cst": "6:30 PM",
+        "selection": "UT Rio Grande Valley +5",
+        "odds": "-105",
+        "p_win_conditional_non_push": 0.5472,
+        "p_push": 0.0453,
+        "champion_tier": "B+",
+        "previous_ev": 0.0653,
+        "source_capture_utc": "2026-11-10T18:11:49Z",
+        "champion_model": "V4 through2025 Champion"
+      },
+      {
+        "game": "Iona @ Fordham",
+        "tip_cst": "6:00 PM",
+        "selection": "Fordham -11.5",
+        "odds": "-105",
+        "p_win_conditional_non_push": 0.5352,
+        "p_push": 0.0,
+        "champion_tier": "B+",
+        "previous_ev": 0.0449,
+        "source_capture_utc": "2026-11-10T18:11:49Z",
+        "champion_model": "V4 through2025 Champion"
+      },
+      {
+        "game": "SE Louisiana @ Mississippi",
+        "tip_cst": "7:30 PM",
+        "selection": "Mississippi -26.5",
+        "odds": "-105",
+        "p_win_conditional_non_push": 0.5352,
+        "p_push": 0.0,
+        "champion_tier": "B+",
+        "previous_ev": 0.0449,
+        "source_capture_utc": "2026-11-10T18:11:49Z",
+        "champion_model": "V4 through2025 Champion"
+      },
+      {
+        "game": "Queens NC @ BYU (#25)",
+        "tip_cst": "8:00 PM",
+        "selection": "BYU (#25) -29",
+        "odds": "-105",
+        "p_win_conditional_non_push": 0.5352,
+        "p_push": 0.032799999999999996,
+        "champion_tier": "B+",
+        "previous_ev": 0.0434,
+        "source_capture_utc": "2026-11-10T18:11:49Z",
+        "champion_model": "V4 through2025 Champion"
+      }
+    ],
+    "hypothetical_parlay_count": 35,
+    "singles_growth_optimal": {
+      "status": "HYPOTHETICAL_POINT_PROBABILITY_RESEARCH_ONLY",
+      "expected_log_growth": 0.009513036,
+      "bankroll": 1000,
+      "fractions": {
+        "Georgia State ML": 0.04171,
+        "Wisconsin Green Bay ML": 0.053055,
+        "UT Rio Grande Valley +5": 0.070725,
+        "Fordham -11.5": 0.046354,
+        "Mississippi -26.5": 0.046354,
+        "BYU (#25) -29": 0.046351
+      },
+      "expected_rollover_by_bonus": {
+        "B1": 294.56,
+        "B2": 0.0
+      },
+      "one_slate_completion_probability_by_bonus": {
+        "B1": 0.0,
+        "B2": 0.0
+      },
+      "expected_incremental_bonus_release_by_bonus": {
+        "B1": null,
+        "B2": null
+      },
+      "expected_log_growth_including_bonus_if_values_verified": null,
+      "joint_adjusted_kelly_status": "SIZING BLOCKED: posterior and bonus wealth-at-risk mapping unverified"
+    },
+    "singles_plus_parlays_growth_optimal": {
+      "status": "HYPOTHETICAL_POINT_PROBABILITY_RESEARCH_ONLY",
+      "expected_log_growth": 0.009586863,
+      "bankroll": 1000,
+      "fractions": {
+        "Georgia State ML": 0.032213,
+        "Wisconsin Green Bay ML": 0.041454,
+        "UT Rio Grande Valley +5": 0.05631,
+        "Fordham -11.5": 0.036068,
+        "Mississippi -26.5": 0.036067,
+        "BYU (#25) -29": 0.036066,
+        "Georgia State ML + Wisconsin Green Bay ML": 0.001796,
+        "Georgia State ML + UT Rio Grande Valley +5": 0.002449,
+        "Georgia State ML + Fordham -11.5": 0.00156,
+        "Georgia State ML + Mississippi -26.5": 0.00156,
+        "Georgia State ML + BYU (#25) -29": 0.00156,
+        "Wisconsin Green Bay ML + UT Rio Grande Valley +5": 0.00316,
+        "Wisconsin Green Bay ML + Fordham -11.5": 0.002014,
+        "Wisconsin Green Bay ML + Mississippi -26.5": 0.002014,
+        "Wisconsin Green Bay ML + BYU (#25) -29": 0.002015,
+        "UT Rio Grande Valley +5 + Fordham -11.5": 0.002746,
+        "UT Rio Grande Valley +5 + Mississippi -26.5": 0.002746,
+        "UT Rio Grande Valley +5 + BYU (#25) -29": 0.002747,
+        "Fordham -11.5 + Mississippi -26.5": 0.001749,
+        "Fordham -11.5 + BYU (#25) -29": 0.00175,
+        "Mississippi -26.5 + BYU (#25) -29": 0.00175,
+        "Georgia State ML + Wisconsin Green Bay ML + UT Rio Grande Valley +5": 0.000162,
+        "Georgia State ML + Wisconsin Green Bay ML + Fordham -11.5": 0.000107,
+        "Georgia State ML + Wisconsin Green Bay ML + Mississippi -26.5": 0.000107,
+        "Georgia State ML + Wisconsin Green Bay ML + BYU (#25) -29": 0.000107,
+        "Georgia State ML + UT Rio Grande Valley +5 + Fordham -11.5": 0.000142,
+        "Georgia State ML + UT Rio Grande Valley +5 + Mississippi -26.5": 0.000142,
+        "Georgia State ML + UT Rio Grande Valley +5 + BYU (#25) -29": 0.000142,
+        "Georgia State ML + Fordham -11.5 + Mississippi -26.5": 9.4e-05,
+        "Georgia State ML + Fordham -11.5 + BYU (#25) -29": 9.4e-05,
+        "Georgia State ML + Mississippi -26.5 + BYU (#25) -29": 9.4e-05,
+        "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + Fordham -11.5": 0.00018,
+        "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + Mississippi -26.5": 0.00018,
+        "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + BYU (#25) -29": 0.00018,
+        "Wisconsin Green Bay ML + Fordham -11.5 + Mississippi -26.5": 0.000119,
+        "Wisconsin Green Bay ML + Fordham -11.5 + BYU (#25) -29": 0.000119,
+        "Wisconsin Green Bay ML + Mississippi -26.5 + BYU (#25) -29": 0.000119,
+        "UT Rio Grande Valley +5 + Fordham -11.5 + Mississippi -26.5": 0.000158,
+        "UT Rio Grande Valley +5 + Fordham -11.5 + BYU (#25) -29": 0.000158,
+        "UT Rio Grande Valley +5 + Mississippi -26.5 + BYU (#25) -29": 0.000158,
+        "Fordham -11.5 + Mississippi -26.5 + BYU (#25) -29": 0.000104
+      },
+      "expected_rollover_by_bonus": {
+        "B1": 264.58,
+        "B2": 0.0
+      },
+      "one_slate_completion_probability_by_bonus": {
+        "B1": 0.0,
+        "B2": 0.0
+      },
+      "expected_incremental_bonus_release_by_bonus": {
+        "B1": null,
+        "B2": null
+      },
+      "expected_log_growth_including_bonus_if_values_verified": null,
+      "joint_adjusted_kelly_status": "SIZING BLOCKED: posterior and bonus wealth-at-risk mapping unverified"
+    },
+    "B1_credit_min_400": {
+      "status": "HYPOTHETICAL_POINT_PROBABILITY_RESEARCH_ONLY",
+      "expected_log_growth": 0.008309765,
+      "bankroll": 1000,
+      "fractions": {
+        "Georgia State ML": 0.051483,
+        "Wisconsin Green Bay ML": 0.067165,
+        "UT Rio Grande Valley +5": 0.091738,
+        "Fordham -11.5": 0.067807,
+        "Mississippi -26.5": 0.067807,
+        "BYU (#25) -29": 0.067789
+      },
+      "expected_rollover_by_bonus": {
+        "B1": 400.0,
+        "B2": 0.0
+      },
+      "one_slate_completion_probability_by_bonus": {
+        "B1": 0.0,
+        "B2": 0.0
+      },
+      "expected_incremental_bonus_release_by_bonus": {
+        "B1": null,
+        "B2": null
+      },
+      "expected_log_growth_including_bonus_if_values_verified": null,
+      "joint_adjusted_kelly_status": "SIZING BLOCKED: posterior and bonus wealth-at-risk mapping unverified"
+    },
+    "top_standalone_log": [
+      {
+        "ticket": "Wisconsin Green Bay ML + UT Rio Grande Valley +5",
+        "type": "parlay",
+        "legs": [
+          "Wisconsin Green Bay ML",
+          "UT Rio Grande Valley +5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.151266,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.040113,
+        "standalone_growth_log": 0.0029277,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.040113,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Georgia State ML + UT Rio Grande Valley +5",
+        "type": "parlay",
+        "legs": [
+          "Georgia State ML",
+          "UT Rio Grande Valley +5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.164443,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.032201,
+        "standalone_growth_log": 0.00253819,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.032201,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + BYU (#25) -29",
+        "type": "parlay",
+        "legs": [
+          "Wisconsin Green Bay ML",
+          "UT Rio Grande Valley +5",
+          "BYU (#25) -29"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.201278,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.024681,
+        "standalone_growth_log": 0.00234773,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.024681,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "UT Rio Grande Valley +5",
+        "type": "single",
+        "legs": [
+          "UT Rio Grande Valley +5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.065247,
+        "credit_per_dollar_risked": 0.929823,
+        "standalone_full_kelly_fraction": 0.07176,
+        "standalone_growth_log": 0.00234566,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.066724,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + Fordham -11.5",
+        "type": "parlay",
+        "legs": [
+          "Wisconsin Green Bay ML",
+          "UT Rio Grande Valley +5",
+          "Fordham -11.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.202974,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.024419,
+        "standalone_growth_log": 0.00234239,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.024419,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML + UT Rio Grande Valley +5 + Mississippi -26.5",
+        "type": "parlay",
+        "legs": [
+          "Wisconsin Green Bay ML",
+          "UT Rio Grande Valley +5",
+          "Mississippi -26.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.202974,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.024419,
+        "standalone_growth_log": 0.00234239,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.024419,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "UT Rio Grande Valley +5 + Fordham -11.5",
+        "type": "parlay",
+        "legs": [
+          "UT Rio Grande Valley +5",
+          "Fordham -11.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.113092,
+        "credit_per_dollar_risked": 0.998845,
+        "standalone_full_kelly_fraction": 0.041469,
+        "standalone_growth_log": 0.00229094,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.041421,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "UT Rio Grande Valley +5 + Mississippi -26.5",
+        "type": "parlay",
+        "legs": [
+          "UT Rio Grande Valley +5",
+          "Mississippi -26.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.113092,
+        "credit_per_dollar_risked": 0.998845,
+        "standalone_full_kelly_fraction": 0.041469,
+        "standalone_growth_log": 0.00229094,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.041421,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "UT Rio Grande Valley +5 + BYU (#25) -29",
+        "type": "parlay",
+        "legs": [
+          "UT Rio Grande Valley +5",
+          "BYU (#25) -29"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.111522,
+        "credit_per_dollar_risked": 0.996582,
+        "standalone_full_kelly_fraction": 0.041833,
+        "standalone_growth_log": 0.00227915,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.04169,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Georgia State ML + Wisconsin Green Bay ML",
+        "type": "parlay",
+        "legs": [
+          "Georgia State ML",
+          "Wisconsin Green Bay ML"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.181389,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.025913,
+        "standalone_growth_log": 0.00223857,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.025913,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Georgia State ML + Wisconsin Green Bay ML + UT Rio Grande Valley +5",
+        "type": "parlay",
+        "legs": [
+          "Georgia State ML",
+          "Wisconsin Green Bay ML",
+          "UT Rio Grande Valley +5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.258471,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.018129,
+        "standalone_growth_log": 0.00217443,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.018129,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML",
+        "type": "single",
+        "legs": [
+          "Wisconsin Green Bay ML"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.08075,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.053833,
+        "standalone_growth_log": 0.00215581,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.053833,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      }
+    ],
+    "top_credit_at_full_kelly": [
+      {
+        "ticket": "UT Rio Grande Valley +5",
+        "type": "single",
+        "legs": [
+          "UT Rio Grande Valley +5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.065247,
+        "credit_per_dollar_risked": 0.929823,
+        "standalone_full_kelly_fraction": 0.07176,
+        "standalone_growth_log": 0.00234566,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.066724,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML",
+        "type": "single",
+        "legs": [
+          "Wisconsin Green Bay ML"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.08075,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.053833,
+        "standalone_growth_log": 0.00215581,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.053833,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Fordham -11.5",
+        "type": "single",
+        "legs": [
+          "Fordham -11.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.044914,
+        "credit_per_dollar_risked": 0.974514,
+        "standalone_full_kelly_fraction": 0.04716,
+        "standalone_growth_log": 0.00106025,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.045958,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Mississippi -26.5",
+        "type": "single",
+        "legs": [
+          "Mississippi -26.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.044914,
+        "credit_per_dollar_risked": 0.974514,
+        "standalone_full_kelly_fraction": 0.04716,
+        "standalone_growth_log": 0.00106025,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.045958,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "BYU (#25) -29",
+        "type": "single",
+        "legs": [
+          "BYU (#25) -29"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.043441,
+        "credit_per_dollar_risked": 0.94255,
+        "standalone_full_kelly_fraction": 0.04716,
+        "standalone_growth_log": 0.00102547,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.044451,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Georgia State ML",
+        "type": "single",
+        "legs": [
+          "Georgia State ML"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.09312,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.042327,
+        "standalone_growth_log": 0.00193943,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.042327,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "UT Rio Grande Valley +5 + BYU (#25) -29",
+        "type": "parlay",
+        "legs": [
+          "UT Rio Grande Valley +5",
+          "BYU (#25) -29"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.111522,
+        "credit_per_dollar_risked": 0.996582,
+        "standalone_full_kelly_fraction": 0.041833,
+        "standalone_growth_log": 0.00227915,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.04169,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "UT Rio Grande Valley +5 + Fordham -11.5",
+        "type": "parlay",
+        "legs": [
+          "UT Rio Grande Valley +5",
+          "Fordham -11.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.113092,
+        "credit_per_dollar_risked": 0.998845,
+        "standalone_full_kelly_fraction": 0.041469,
+        "standalone_growth_log": 0.00229094,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.041421,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "UT Rio Grande Valley +5 + Mississippi -26.5",
+        "type": "parlay",
+        "legs": [
+          "UT Rio Grande Valley +5",
+          "Mississippi -26.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.113092,
+        "credit_per_dollar_risked": 0.998845,
+        "standalone_full_kelly_fraction": 0.041469,
+        "standalone_growth_log": 0.00229094,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.041421,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML + UT Rio Grande Valley +5",
+        "type": "parlay",
+        "legs": [
+          "Wisconsin Green Bay ML",
+          "UT Rio Grande Valley +5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.151266,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.040113,
+        "standalone_growth_log": 0.0029277,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.040113,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML + BYU (#25) -29",
+        "type": "parlay",
+        "legs": [
+          "Wisconsin Green Bay ML",
+          "BYU (#25) -29"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.127699,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.0336,
+        "standalone_growth_log": 0.00208138,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.0336,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      },
+      {
+        "ticket": "Wisconsin Green Bay ML + Fordham -11.5",
+        "type": "parlay",
+        "legs": [
+          "Wisconsin Green Bay ML",
+          "Fordham -11.5"
+        ],
+        "bonus_assigned": "B1",
+        "real_quote_qualified": false,
+        "model_unit_ev": 0.129291,
+        "credit_per_dollar_risked": 1.0,
+        "standalone_full_kelly_fraction": 0.033314,
+        "standalone_growth_log": 0.00208923,
+        "expected_rollover_per_dollar_bankroll_at_full_kelly": 0.033314,
+        "adjusted_joint_kelly": null,
+        "reason_sizing_blocked": "No verified joint posterior and not all offered prices verified"
+      }
+    ],
+    "parlay_book_quotes_verified": 0,
+    "sizing_status": "BLOCKED: old as-of prices, joint posterior unavailable"
+  },
+  "real_bet_recommendations": [],
+  "adjusted_joint_kelly": "BLOCKED: no joint calibrated posterior or genuine parlay prices",
+  "bonus_release_value": "UNKNOWN"
+}

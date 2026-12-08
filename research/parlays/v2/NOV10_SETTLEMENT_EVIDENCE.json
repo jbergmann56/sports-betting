@@ -1,0 +1,13 @@
+{
+  "scope": "FROZEN_NOV10_SIX_GAME_NCAABB_V4_COHORT",
+  "evidence_policy": "Scores are postgame evidence only and must never alter frozen pregame probabilities, prices, or eligibility flags.",
+  "research_verified_date_utc": "2026-11-28", "exact_retrieval_timestamp_utc": null,
+  "records": [
+    {"game": "Georgia State @ Fresno State", "game_key": "NCAABB:BOVADA:33207996", "away": 92, "home": 95, "evidence_class": "AUTHORITY_SQLITE_SETTLEMENT", "source": "ESPN scoreboard final 401929180; retrieved 2026-11-11T06:50:08.952166+00:00"},
+    {"game": "Wisconsin Green Bay @ Northern Iowa", "game_key": "NCAABB:BOVADA:33208790", "away": 76, "home": 89, "evidence_class": "EXTERNAL_OFFICIAL_TEAM_REPORT", "source": "https://greenbayphoenix.com/news/2026/11/10/mens-basketball-phoenix-battles-can-t-overcome-northern-iowa-hot-shooting-.aspx"},
+    {"game": "Texas State @ UT Rio Grande Valley", "game_key": "NCAABB:BOVADA:33209366", "away": 72, "home": 65, "evidence_class": "AUTHORITY_SQLITE_SETTLEMENT", "source": "ESPN scoreboard final 401925107; retrieved 2026-11-11T06:50:08.952166+00:00"},
+    {"game": "Iona @ Fordham", "game_key": "NCAABB:BOVADA:33208591", "away": 72, "home": 78, "evidence_class": "AUTHORITY_SQLITE_SETTLEMENT", "source": "ESPN scoreboard final 401911196; retrieved 2026-11-11T06:50:08.952166+00:00"},
+    {"game": "SE Louisiana @ Mississippi", "game_key": "NCAABB:BOVADA:33208377", "away": 51, "home": 91, "evidence_class": "EXTERNAL_OFFICIAL_TEAM_REPORT", "source": "https://olemisssports.com/news/2026/11/10/mens-basketball-dominates-southeastern-louisiana-in-91-51-victory-at-home"},
+    {"game": "Queens NC @ BYU (#25)", "game_key": "NCAABB:BOVADA:33208796", "away": 82, "home": 98, "evidence_class": "AUTHORITY_SQLITE_SETTLEMENT", "source": "ESPN scoreboard final 401921740; retrieved 2026-11-11T06:50:08.952166+00:00"}
+  ]
+}

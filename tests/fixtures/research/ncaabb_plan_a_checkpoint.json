@@ -1,0 +1,52 @@
+{
+  "archive": "data/GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip",
+  "sha256": "a6ab7b0a36a0bedf6c55a769396034208b1fc98fe83edf4e6ced00b81effa9e1",
+  "batches": [
+    {
+      "entry": "canonical_batches/NCAABB_20261110_181149Z_UPDATE_CANONICAL_IMPORT.json",
+      "events": 56,
+      "quotes": 336,
+      "scores": 657,
+      "models": {
+        "NCAABB_V4_THROUGH2025": 331,
+        "NCAABB_V5_PROSPECTIVE_SHADOW": 326
+      },
+      "season_week": 2,
+      "week_source": "Second competition week inferred from Nov2 season opening; original source WEEK unavailable",
+      "prior_srs_present": 56,
+      "slopes_present": 0
+    },
+    {
+      "entry": "NCAABB_20261110_142104Z_UPDATE_CANONICAL_IMPORT.json",
+      "events": 56,
+      "quotes": 336,
+      "scores": 657,
+      "models": {
+        "NCAABB_V4_THROUGH2025": 331,
+        "NCAABB_V5_PROSPECTIVE_SHADOW": 326
+      },
+      "season_week": 2,
+      "week_source": "Second competition week inferred from Nov2 season opening; original source WEEK unavailable",
+      "prior_srs_present": 56,
+      "slopes_present": 0
+    },
+    {
+      "entry": "NCAABB_20261110_132610Z_UPDATE_CANONICAL_IMPORT.json",
+      "events": 56,
+      "quotes": 336,
+      "scores": 657,
+      "models": {
+        "NCAABB_V4_THROUGH2025": 331,
+        "NCAABB_V5_PROSPECTIVE_SHADOW": 326
+      },
+      "season_week": 2,
+      "week_source": "Second competition week inferred from Nov2 season opening; original source WEEK unavailable",
+      "prior_srs_present": 56,
+      "slopes_present": 0
+    }
+  ],
+  "certification": "RECOVERED_OBSERVATIONS_ONLY",
+  "prediction_parity": "NOT_RUN",
+  "promotion": false
+}
+

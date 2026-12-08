@@ -1,0 +1,172 @@
+{
+  "objective": "Recover original Champion calibration membership without fitting, scorer execution or population substitution",
+  "source_archives": [
+    {
+      "filename": "NCAAFB_CONTINUOUS_SCORING_SUPPORT.zip",
+      "sha256": "021852c4f025e4696f6b6161daae37347edee8d8e430a72201a7af45f0683b2e"
+    },
+    {
+      "filename": "NCAAFB_CONTINUATION_AND_FROZEN_VALIDATION_20261028.zip",
+      "sha256": "6d8a75d29c884ebff8e3b7aa675fa87cc83ed2b702bd3a508dd917d06cc87d5e"
+    },
+    {
+      "filename": "NCAAFB_CALIBRATION_CLOSURE_20261023.zip",
+      "sha256": "87ba4bed5ed5aa90e11d073fe12d01972914f743d2dd07a1ce8d5ecd80433ea2"
+    }
+  ],
+  "original41": {
+    "member": "slope_calibration_oct23/frozen_primary_population.csv",
+    "sha256": "cb85b4d2119d18e9dbfcece2f8db5fc079a806541797c6660860cf2fd50041c2",
+    "hash_matches_original_receipt": true,
+    "rows": 41,
+    "unique_game_ids": 41,
+    "season_counts": {
+      "2023": 15,
+      "2024": 16,
+      "2025": 10
+    },
+    "groups": [
+      {
+        "group": "Moderate",
+        "grade": "L",
+        "n": 14
+      },
+      {
+        "group": "Moderate",
+        "grade": "W",
+        "n": 14
+      },
+      {
+        "group": "Strong",
+        "grade": "L",
+        "n": 2
+      },
+      {
+        "group": "Strong",
+        "grade": "W",
+        "n": 11
+      }
+    ],
+    "provider_stage_counts": [
+      {
+        "provider": "ESPN BET 58",
+        "stage": "close",
+        "n": 41
+      }
+    ],
+    "columns": [
+      "Year",
+      "Week",
+      "GameID",
+      "Away",
+      "Home",
+      "Selection",
+      "Z",
+      "SlopeDiff",
+      "AwayLine",
+      "DogSpread",
+      "Dog",
+      "Odds",
+      "OppOdds",
+      "MarketP",
+      "Grade",
+      "Profit",
+      "Provider",
+      "Stage",
+      "x",
+      "group",
+      "y"
+    ],
+    "missing_timing": "No per-game feature, native quote capture or score-execution timestamp columns"
+  },
+  "week8_additions": {
+    "member": "current_baseline/week8_model_result_ledger.csv",
+    "member_sha256": "ec3518dc39b1e9f19a1b8b4317e0ca319982d6ea7741480769717fd8667091e7",
+    "all_market_rows": 168,
+    "calibration_rows": 4,
+    "rows": [
+      {
+        "GameID": "401856732",
+        "Selection": "Ole Miss",
+        "Z": "1.3686272772226415",
+        "CalibrationGroup": "Moderate",
+        "Outcome": "L",
+        "ArtifactSavedUTC": "2026-10-24T04:52:32.847787Z",
+        "SourceArtifact": "libfile_2fe83dd63f1481918ebd0b5a64020a86",
+        "FeatureMaxWeek": "7",
+        "CaptureUTC": "",
+        "KickoffUTC": "2026-10-24T23:30:00.000Z",
+        "RegistrationBasis": "Library artifact saved before kickoff; exact original bookmaker capture timestamp unavailable"
+      },
+      {
+        "GameID": "401856837",
+        "Selection": "Houston",
+        "Z": "2.070797650525627",
+        "CalibrationGroup": "Strong",
+        "Outcome": "L",
+        "ArtifactSavedUTC": "2026-10-24T04:52:32.847787Z",
+        "SourceArtifact": "libfile_2fe83dd63f1481918ebd0b5a64020a86",
+        "FeatureMaxWeek": "7",
+        "CaptureUTC": "",
+        "KickoffUTC": "2026-10-25T02:15:00.000Z",
+        "RegistrationBasis": "Library artifact saved before kickoff; exact original bookmaker capture timestamp unavailable"
+      },
+      {
+        "GameID": "401862811",
+        "Selection": "Tulane",
+        "Z": "-1.615010404132779",
+        "CalibrationGroup": "Moderate",
+        "Outcome": "L",
+        "ArtifactSavedUTC": "2026-10-24T04:52:32.847787Z",
+        "SourceArtifact": "libfile_2fe83dd63f1481918ebd0b5a64020a86",
+        "FeatureMaxWeek": "7",
+        "CaptureUTC": "",
+        "KickoffUTC": "2026-10-25T00:00:00.000Z",
+        "RegistrationBasis": "Library artifact saved before kickoff; exact original bookmaker capture timestamp unavailable"
+      },
+      {
+        "GameID": "401866450",
+        "Selection": "Western Michigan",
+        "Z": "1.2723965489681563",
+        "CalibrationGroup": "Moderate",
+        "Outcome": "L",
+        "ArtifactSavedUTC": "2026-10-24T04:52:32.847787Z",
+        "SourceArtifact": "libfile_2fe83dd63f1481918ebd0b5a64020a86",
+        "FeatureMaxWeek": "7",
+        "CaptureUTC": "",
+        "KickoffUTC": "2026-10-24T16:00:00.000Z",
+        "RegistrationBasis": "Library artifact saved before kickoff; exact original bookmaker capture timestamp unavailable"
+      }
+    ]
+  },
+  "combined45_groups": [
+    {
+      "group": "Moderate",
+      "grade": "L",
+      "n": 17
+    },
+    {
+      "group": "Moderate",
+      "grade": "W",
+      "n": 14
+    },
+    {
+      "group": "Strong",
+      "grade": "L",
+      "n": 3
+    },
+    {
+      "group": "Strong",
+      "grade": "W",
+      "n": 11
+    }
+  ],
+  "combined_n": 45,
+  "combined_wins": 25,
+  "combined_losses": 20,
+  "authority_counts_exact_match": true,
+  "independently_timed_prospective_games_added": 0,
+  "model_fit_or_scorer_executions": 0,
+  "new_outcome_metrics": false,
+  "raw_financial_fields_exported": false
+}
