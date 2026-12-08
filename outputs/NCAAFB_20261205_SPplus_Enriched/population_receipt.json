@@ -1,0 +1,100 @@
+{
+  "status": "RESEARCH_ONLY_POPULATION_RECONSTRUCTION",
+  "production": "NO",
+  "scoring_reexecuted": false,
+  "scoring_source": "Existing 2026-12-05 10:01 CT complete workbook; values and reasons preserved",
+  "source_workbook_sha256": "c19b446d878156344be889389e8444e9fcccf6bca3eec37286b62bfae17e973a",
+  "source_workbook_input": "inputs/NCAAFB_20261205_1001_betsheet_verified.xlsx",
+  "published_spplus_capture_sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b",
+  "published_spplus_capture": "data/benchmarks/ncaafb/spplus_20261205_week90_source_capture.csv",
+  "published_spplus_source_status": "RETROSPECTIVE_UNVERIFIED",
+  "certified_baseline_ev_changed": false,
+  "manual_board_quote_time": "unverified",
+  "model_rows": 50,
+  "positive_internal_ev_rows": 1,
+  "spplus_research_ev_rows": 10,
+  "numerical_coverage": {
+    "internal_ev": {
+      "populated": 10,
+      "total": 50,
+      "missing": 40,
+      "invalid": 0
+    },
+    "conditional_ev": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "full_kelly": {
+      "populated": 10,
+      "total": 50,
+      "missing": 40,
+      "invalid": 0
+    },
+    "adjusted_kelly": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "baseline_ev": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "historical_cash_pnl": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "cash_pnl_per_bet": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "published_spplus_probability": {
+      "populated": 50,
+      "total": 50,
+      "missing": 0,
+      "invalid": 0
+    },
+    "published_spplus_margin": {
+      "populated": 50,
+      "total": 50,
+      "missing": 0,
+      "invalid": 0
+    },
+    "published_spplus_ml_ev_research": {
+      "populated": 10,
+      "total": 50,
+      "missing": 40,
+      "invalid": 0
+    }
+  },
+  "outputs": {
+    "all_records_display.html": "e9480f0668457377fa7995eb26725a0a950def0a9dd23753486eaa4c5daa5183",
+    "all_records_display.json": "4e2d489f87f98e12d33ba16d26df6db897de4f931c152ed83238e3f54f3455ad",
+    "chat_display.html": "b3b70705202dd26356c0415a894b4d2e84a400806bc4dbf129948783f026ddd9",
+    "chat_display.json": "82b9b9373897e84bcfb04d105845d9b9c6065b9b1679df9c1fdb7e670f565d17",
+    "complete_export.json": "677db6be74c96a2fd67a5931cf70106c2ea59a418357d6e4adaf845a414b54de",
+    "NCAAFB_20261205_complete.csv": "e404eb6a8bdbd1f38832632c5fe3d4b77ba1e9f0e937b0816d42e17bd71ca9c0",
+    "presentation_receipt.json": "eb3feb132afd04fee11a7a0b31a03fb68acbf33a7b20c3f411c4e1e694572c82",
+    "source_all.csv": "913b801e3d36533917c30d2c5454c0a39cadf062cb923217257cc5292736ca59",
+    "NCAAFB_20261205_SPplus_Enriched.xlsx": "7f9176f29453b64594c7c6cf9055e9db5884bb5aa170607506947ed3e2fe248a"
+  },
+  "xlsx_readback": {
+    "sheets": [
+      "Positive EV",
+      "All records",
+      "Read me"
+    ],
+    "all_records": 50,
+    "positive_internal_ev_rows": 1,
+    "research_spplus_values": 10,
+    "time_values_preserved_as_ct_text": true
+  }
+}

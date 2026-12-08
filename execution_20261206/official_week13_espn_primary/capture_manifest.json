@@ -1,0 +1,75 @@
+{
+  "provider": "ESPN site API scoreboard",
+  "sport": "FBS college football",
+  "purpose": "Retrospective Week 13 official-result cross-check",
+  "board_cutoff_utc": "2026-12-05T16:01:00Z",
+  "retrieval_date_utc": "2026-12-06T10:00:48.9076970+00:00",
+  "captures": [
+    {
+      "date_requested": "20261124",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261124&groups=80&limit=500",
+      "retrieved_utc": "2026-12-06T10:00:47.9840212+00:00",
+      "http_status": 200,
+      "server_date": [
+        "Sun, 06 Dec 2026 10:00:47 GMT"
+      ],
+      "bytes": 40711,
+      "sha256": "4f56b042afe5d77482ebe45c6b3f271a1c9e73f007cfba4b28313f01ce1a80bf",
+      "events": 2,
+      "file": "scoreboard_20261124.json"
+    },
+    {
+      "date_requested": "20261125",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261125&groups=80&limit=500",
+      "retrieved_utc": "2026-12-06T10:00:48.2624755+00:00",
+      "http_status": 200,
+      "server_date": [
+        "Sun, 06 Dec 2026 10:00:47 GMT"
+      ],
+      "bytes": 3819,
+      "sha256": "8b12babd213d7e8120be2545d206c9dfb38bf4b1fca6a3ba3eff5b491d8a2680",
+      "events": 0,
+      "file": "scoreboard_20261125.json"
+    },
+    {
+      "date_requested": "20261127",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261127&groups=80&limit=500",
+      "retrieved_utc": "2026-12-06T10:00:48.4044573+00:00",
+      "http_status": 200,
+      "server_date": [
+        "Sun, 06 Dec 2026 10:00:47 GMT"
+      ],
+      "bytes": 224625,
+      "sha256": "583c935d90195f39d181dba6fde64ea29d87d12f2dd76cf95a147720a428fc15",
+      "events": 13,
+      "file": "scoreboard_20261127.json"
+    },
+    {
+      "date_requested": "20261128",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261128&groups=80&limit=500",
+      "retrieved_utc": "2026-12-06T10:00:48.5625768+00:00",
+      "http_status": 200,
+      "server_date": [
+        "Sun, 06 Dec 2026 10:00:47 GMT"
+      ],
+      "bytes": 877280,
+      "sha256": "9c85f7a23bd7a7b968bb875c9c60fb93cc4fc54f84b0e701302151bec608f94e",
+      "events": 53,
+      "file": "scoreboard_20261128.json"
+    },
+    {
+      "date_requested": "20261129",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261129&groups=80&limit=500",
+      "retrieved_utc": "2026-12-06T10:00:48.7943547+00:00",
+      "http_status": 200,
+      "server_date": [
+        "Sun, 06 Dec 2026 10:00:47 GMT"
+      ],
+      "bytes": 3819,
+      "sha256": "8b12babd213d7e8120be2545d206c9dfb38bf4b1fca6a3ba3eff5b491d8a2680",
+      "events": 0,
+      "file": "scoreboard_20261129.json"
+    }
+  ],
+  "production_authorized": "NO"
+}

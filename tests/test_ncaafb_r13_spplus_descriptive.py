@@ -77,3 +77,37 @@ class PublishedTests(unittest.TestCase):
         self.assertEqual(all_view["rows"][0]["_metadata"]["published_spplus_ml_ev_status"],
                          "RETROSPECTIVE_UNVERIFIED")
         self.assertEqual(receipt["numerical_coverage"]["overall"]["published_spplus_ml_ev_research"]["populated"], 1)
+
+    def test_dec5_source_capture_populates_retrospective_ml_estimates(self):
+        path = Path(__file__).parents[1] / "data/benchmarks/ncaafb/spplus_20261205_week90_source_capture.csv"
+        with path.open(newline="", encoding="utf-8") as f:
+            forecasts = list(csv.DictReader(f))
+        contracts = [
+            ("2026-12-05 11:00 CT", "Toledo @ Buffalo", "Away", "-310"),
+            ("2026-12-05 11:00 CT", "Toledo @ Buffalo", "Home", "255"),
+            ("2026-12-05 11:00 CT", "Wake Forest @ Miami", "Away", "132"),
+            ("2026-12-05 11:00 CT", "Wake Forest @ Miami", "Home", "-155"),
+            ("2026-12-05 15:00 CT", "Texas @ Georgia", "Away", "270"),
+            ("2026-12-05 15:00 CT", "Texas @ Georgia", "Home", "-340"),
+            ("2026-12-05 19:00 CT", "North Texas @ UTSA", "Away", "172"),
+            ("2026-12-05 19:00 CT", "North Texas @ UTSA", "Home", "-205"),
+            ("2026-12-05 19:00 CT", "UCLA @ Indiana", "Away", "500"),
+            ("2026-12-05 19:00 CT", "UCLA @ Indiana", "Home", "-700"),
+        ]
+        rows = [dict(tip=tip, matchup=matchup, market="Moneyline", side=side,
+                     odds=odds, baseline_ev="", ev="", production="NO")
+                for tip, matchup, side, odds in contracts]
+        result = attach_published(rows, forecasts, {"miami-fl": "miami"})
+        expected = [.77 * (100/310) - .23, .23 * 2.55 - .77,
+                    .48 * 1.32 - .52, .52 * (100/155) - .48,
+                    .26 * 2.7 - .74, .74 * (100/340) - .26,
+                    .39 * 1.72 - .61, .61 * (100/205) - .39,
+                    .38 * 5 - .62, .62 * (100/700) - .38]
+        self.assertEqual(len(forecasts), 5)
+        self.assertEqual([r["published_spplus_ml_ev_status"] for r in result],
+                         ["RETROSPECTIVE_UNVERIFIED"] * 10)
+        for row, want in zip(result, expected, strict=True):
+            self.assertAlmostEqual(row["published_spplus_ml_ev_research"], want)
+            self.assertEqual(row["baseline_ev"], "")
+            self.assertEqual(row["ev"], "")
+            self.assertEqual(row["production"], "NO")

@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "games": 67,
+  "market_records": 201,
+  "max_absolute_errors": {
+    "ChampionP": 0.0,
+    "ChallengerP": 0.0,
+    "ChampionEV": 0.0,
+    "ChallengerEV": 0.0,
+    "ChampionFullKelly": 0.0,
+    "ChallengerFullKelly": 0.0
+  },
+  "tiers": "exact"
+}

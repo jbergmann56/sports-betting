@@ -1,0 +1,147 @@
+{
+  "version": "v15 aggregate cash-window reconciliation",
+  "created_utc": "2026-12-07T03:33:30.079681+00:00",
+  "scope": "Research-only extension of the Dec 5 10:01 CT scorecard; score rows and all pre-existing worksheet XML are unchanged.",
+  "scorecard": {
+    "rows": 50,
+    "numeric_ev_rows": 10,
+    "numeric_full_kelly_rows": 10,
+    "adjusted_kelly_rows": 0,
+    "certified_spplus_ev_rows": 0,
+    "historical_cash_join_rows": 0,
+    "production_authorized": false
+  },
+  "cash_bridge": {
+    "bet_records": 274,
+    "risk_usd": 7105.92,
+    "itemized_pnl_usd": -1048.31,
+    "itemized_pnl_per_bet_usd": -3.825948905109489,
+    "unallocated_adjustment_usd": -130.12,
+    "account_pnl_usd": -1178.43,
+    "account_pnl_per_bet_usd": null
+  },
+  "account_source": {
+    "sqlite_run_id": 5,
+    "dq_status": "PASSED",
+    "capture_windows": [
+      "Recovered account baseline",
+      "bovada_transactions_2026-11-10_to_2026-11-18",
+      "bovada_transactions_2026-11-10_to_2026-11-18",
+      "bovada_transactions_2026-11-17_to_2026-11-24",
+      "bovada_transactions_2026-11-24_to_2026-12-01"
+    ]
+  },
+  "inputs": {
+    "NCAAFB_BETSHEET_20261125_RESEARCH_RECOVERED_PNL.xlsx": {
+      "sha256": "ab2e0c298a352dabe855f698279e3be8e4788809a871aa5cca094ef79ee35be0"
+    },
+    "accounts.sqlite": {
+      "sha256": "8aa2c2a0f5e2e99b80bbf68f51360bceda6c3932c1fee100379b6d451cfba404"
+    },
+    "NCAAFB_20261205_integrated_research_complete.xlsx": {
+      "sha256": "389007e897ce5701196da887f2e0ba101df0b15aef2c734993d8e8c994eb9838"
+    },
+    "NCAAFB_20261205_complete.csv": {
+      "sha256": "30c8aa938fd30b2ce69884d04bee3a95a04695eb21a0c4b844d82172a454c9d1"
+    },
+    "NCAAFB_20261205_complete.json": {
+      "sha256": "f7c68755901bf0787a29a13e7eaa24a0a4bf53907cca255bafd9d5bbf4eace97"
+    },
+    "NCAAFB_20261205_all_records_interactive.html": {
+      "sha256": "b06d4266cd659080dba8da739afa444436d08dfc360d019672500d1dcc9ac02a"
+    }
+  },
+  "validation": {
+    "score_csv_rows": 50,
+    "json_score_rows_unchanged": true,
+    "all_existing_workbook_worksheet_xml_identical": true,
+    "formula_cells_with_verified_cached_values": 12,
+    "cached_itemized_pnl_per_bet": -3.82594890510949,
+    "cached_account_pnl": -1178.43,
+    "interactive_controls_preserved": true,
+    "cash_window_rows": 8,
+    "cash_scorecard_join_rows": 0
+  },
+  "outputs": {
+    "NCAAFB_20261205_Actual_Cash_Windows.csv": {
+      "bytes": 2159,
+      "sha256": "d5eec73eeda43465620ef5ce802874c6a67129c4aff031656b68bddd257837e7"
+    },
+    "NCAAFB_20261205_Betsheet_Reconciled.csv": {
+      "bytes": 41615,
+      "sha256": "30c8aa938fd30b2ce69884d04bee3a95a04695eb21a0c4b844d82172a454c9d1"
+    },
+    "NCAAFB_20261205_Betsheet_Reconciled.html": {
+      "bytes": 137524,
+      "sha256": "e27513c97d88588b9b806770306f02610fb4cb4d75c7378af0865ab2d4bc64ed"
+    },
+    "NCAAFB_20261205_Betsheet_Reconciled.json": {
+      "bytes": 156225,
+      "sha256": "3cefbf4f8436c36bdc25e58adf398a44d062b8525fe834fc6d86a40867861e2c"
+    },
+    "NCAAFB_20261205_Betsheet_Reconciled.xlsx": {
+      "bytes": 43434,
+      "sha256": "450f7dafcaf0db8f519210ddfd687b9dda2d69faaa38cff8d80934d3685d5c7b"
+    },
+    "NCAAFB_20261205_positive_ev.csv": {
+      "bytes": 2317,
+      "sha256": "bece7f2184737ec647bda2da543cc453cbb3417fe839d91ceeec625fe11379ff"
+    },
+    "NCAAFB_20261205_prior_pipeline_run_receipt.json": {
+      "bytes": 1546,
+      "sha256": "ec2c854e6512b3b4f1708b73b155939cfb15e2063098e62d82f879fe82cc8443"
+    }
+  },
+  "pipeline_receipt": {
+    "file": "NCAAFB_20261205_prior_pipeline_run_receipt.json",
+    "sha256": "ec2c854e6512b3b4f1708b73b155939cfb15e2063098e62d82f879fe82cc8443",
+    "status": "COMPLETE_RESEARCH_ONLY",
+    "date": "2026-12-05",
+    "model_rows": 50,
+    "positive_contracts": 1,
+    "feature_matches": 5,
+    "source_authentication": "NOT VERIFIED",
+    "retrospective": true,
+    "feature_cutoff_utc": "2026-12-04T06:00:00+00:00",
+    "feature_source_observed_utc": "2026-12-06T06:34:50+00:00",
+    "cash_attribution_rows": 0,
+    "spplus_forecast_rows_at_run": 0,
+    "note": "This is the prior scoring-run receipt. V15 adds aggregate account cash windows only; it does not rerun model scoring."
+  },
+  "testing": {
+    "local_ncaafb_suite": {
+      "result": "PASS WITH SKIP",
+      "tests": 97,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0,
+      "skip_reason": "NCAAFB frozen golden replay requires pinned SciPy/model environment; see remote CI run 233."
+    },
+    "local_chat_display": {
+      "result": "PASS",
+      "tests": 17,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "local_full_suite": {
+      "result": "PASS WITH SKIPS",
+      "tests": 219,
+      "skipped": 6,
+      "failures": 0,
+      "errors": 0,
+      "skip_reasons": [
+        "NBA, NCAAFB and NFL golden replays: SciPy not installed in local model environment.",
+        "NCAABB golden replay: external GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip not found in searched project, Gambling, Downloads and OneDrive sources.",
+        "NCAAFB and NFL frozen adapter replays: pinned model environment not installed."
+      ]
+    },
+    "github_ci": {
+      "head_sha": "321c5e6e40c39e549e10bd14de551f44b9c99880",
+      "workflow_run": 233,
+      "url": "https://github.com/jbergmann56/sports-betting/actions/runs/47733124443",
+      "ncaafb_golden_replay": "success",
+      "operational_regression_with_skip_rejection": "success"
+    }
+  }
+}

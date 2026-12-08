@@ -1,0 +1,61 @@
+{
+  "package": "NCAAFB_20261205_R13_replay_v9_side_by_side",
+  "created_local": "2026-12-06T03:33:01.693761-06:00",
+  "source_package": "NCAAFB_20261205_R13_replay_v8_raw",
+  "source_ledger": "complete_export.json",
+  "source_ledger_sha256": "92c8ffd0c500801b49eda93274f26baf4405b32e0114c95f3bbb3546944d361c",
+  "presentation_only_rebuild": true,
+  "scoring_rerun": false,
+  "frozen_model_changed": false,
+  "production_authorized": "NO",
+  "source_authentication": "NOT VERIFIED; see integrated_run_receipt.json",
+  "rows": 50,
+  "positive_internal_ev_rows": 1,
+  "workbook_side_by_side_columns_confirmed_in_existing_readback": [
+    "Champion EV",
+    "Champion Conditional EV",
+    "Challenger EV",
+    "Challenger Conditional EV",
+    "Shadow V3 EV",
+    "Shadow V3 Conditional EV",
+    "Shared ML EV",
+    "Shared ML Conditional EV",
+    "Shared PFPA EV",
+    "Shared PFPA Conditional EV",
+    "Baseline EV",
+    "published_spplus_ml_ev_research"
+  ],
+  "caveat": "Workbook and scored data were copied byte-identically from v8. Interactive views were regenerated from the existing complete_export.json with the current local NCAAFB display code.",
+  "source_audit_addendum": "source_audit_addendum.json",
+  "source_audit_sha256": "02c29d4ec1da9316aa1c9e0d2f66bbb57233e4ceb8ad19f5fd8f2ff854e44712",
+  "cash_pnl_on_dec5_rows": "NOT ASSIGNED; source coverage and prebet attribution do not support a row-level join",
+  "sha256": {
+    "all_records_display_side_by_side.html": "b06d4266cd659080dba8da739afa444436d08dfc360d019672500d1dcc9ac02a",
+    "all_records_display_side_by_side.json": "edcbecd42fcf081ecedc7ff23234973a3c10f332b03b78c3f285992942c3c778",
+    "chat_display_side_by_side.html": "0368b1480148aab82cf3b87c2728928fff2cfc11354277c0d7d2363518037e06",
+    "chat_display_side_by_side.json": "ba2348d88d29a7170dcc1cabdd7f4446ad752ee0f5dff3f476ade2a5836eacef",
+    "complete_export.json": "92c8ffd0c500801b49eda93274f26baf4405b32e0114c95f3bbb3546944d361c",
+    "NCAAFB_20261205_complete.csv": "68ab41c22ce13fc4189c0fe636614b52cae76ef9b6eafbb9fac62b37596d4875",
+    "NCAAFB_20261205_integrated_research_complete.xlsx": "bc54bfd54f106dd94818eb0e377c63f619fad43274d9342197f778a24259dfc0",
+    "NCAAFB_20261205_integrated_research.xlsx": "83e2037fcb16c709aec93325953121b931de67265ff616f7473fe44eb7fd2918",
+    "NCAAFB_20261205_positive_ev.csv": "647a5cb14530ed6a2c203aa644be02d1993045c872c9fa74becbec3acde2defa",
+    "source_audit_addendum.json": "02c29d4ec1da9316aa1c9e0d2f66bbb57233e4ceb8ad19f5fd8f2ff854e44712",
+    "NCAAFB_20261205_integrated_research_complete.xlsx.inspect.ndjson": "4dbb97b52701de8dd4b42ec3f2c6712f4f5a9b131863d89256ac505a14f44b0c"
+  },
+  "presentation_source_commit": "af32d81cd0393336c6edd690bb43093056bada96",
+  "presentation_source_comparison": "Remote PR source and local renderer logic were compared. EV/null-reason behavior matches; only local metadata ordering differed. The HTML min-width was aligned from 88rem to the committed 145rem.",
+  "plan_progress_current": {
+    "overall": "23/52",
+    "percent": 44.2,
+    "workstreams": {
+      "A": "3/11",
+      "B": "3/7",
+      "C": "6/10",
+      "D": "3/9",
+      "E": "1/6",
+      "F": "7/9"
+    }
+  },
+  "plan_task_newly_mapped": "F6 — Populate cross-model comparisons; interactive display and complete workbook expose model-specific EV and conditional EV, with negative and missing values preserved.",
+  "plan_task_evidence": "PR #29 commit af32d81cd0393336c6edd690bb43093056bada96; 46 focused tests passed; 50-row workbook headers confirmed; refreshed all-record JSON/HTML and positive view are consistent."
+}

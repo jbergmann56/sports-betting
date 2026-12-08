@@ -1,0 +1,49 @@
+{
+  "release": "NCAAFB_RESEARCH_AUTHORITY_R13",
+  "parent_sha256": "9891caaa09e5b20964fa19f0e7ff47d1f97e4e7e04efa68828029c2c1276b437",
+  "status": "OFFLINE_RESEARCH_ONLY",
+  "production_authorized": false,
+  "database_integration": "OUT_OF_SCOPE",
+  "model_policy": {
+    "champion": "frozen W8+ partial pooling V2",
+    "challenger": "frozen continuous V1",
+    "moneyline": "probabilities withheld",
+    "totals": "PFPA Under zero allocation",
+    "shadow": "frozen V3 research only"
+  },
+  "certification": {
+    "unique_contracts": 258,
+    "priced_contracts": 256,
+    "model_rows": 420,
+    "positive_contracts": 2,
+    "arithmetic_rows": 77,
+    "max_error": 0,
+    "period_rows": {
+      "Full game": 380,
+      "2H": 40
+    },
+    "scope": "Offline research replay only"
+  },
+  "blockers": [
+    "original joint Kelly optimizer and exposure",
+    "live provider connection and four game IDs",
+    "complete cash segment history",
+    "current SP+ and quote timing",
+    "cross-date and workbook parity",
+    "GitHub full asset synchronization"
+  ],
+  "supersedes_for_local_research": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "retention": "Keep original archives immutable; supersession is not deletion or model promotion."
+}

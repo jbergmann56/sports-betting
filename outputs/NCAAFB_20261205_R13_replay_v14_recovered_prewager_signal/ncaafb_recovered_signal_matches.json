@@ -1,0 +1,70 @@
+{
+  "classification": "PRE_WAGER_RESEARCH_SIGNAL_MATCH_SHARED_TICKET",
+  "production_authorized": false,
+  "signal_report_completed_ct": "2026-11-25T18:21:19.411-06:00",
+  "ticket_placed_ct": "2026-11-25T18:34:43.305512844-06:00",
+  "lead_minutes": 13.4,
+  "event": "LSU @ Arkansas",
+  "selection": "Arkansas +14.5",
+  "american_odds": -115,
+  "game_date_ct": "2026-11-28",
+  "actual_cash_ticket_count": 1,
+  "risk_usd": 38,
+  "outcome": "Loss",
+  "actual_cash_pnl_usd": -38,
+  "pnl_per_bet_usd": -38,
+  "models": [
+    {
+      "date_ct": "2026-11-28",
+      "kickoff_ct": "11:45 AM CT",
+      "event": "LSU @ Arkansas",
+      "selection": "Arkansas +14.5",
+      "american_odds": -115,
+      "model": "W8+ Spread Champion v2",
+      "segment": "Spread | B+ provisional",
+      "tier": "B+ provisional",
+      "model_ev_pct": 9.258,
+      "spplus_ev": null,
+      "full_kelly_pct": 10.6468,
+      "adjusted_kelly_pct": null,
+      "actual_cash_pnl_per_signal_usd": -38,
+      "cash_pnl_linkage": "SHARED ACTUAL TICKET — NON-ADDITIVE ACROSS SIGNALS",
+      "signal_status": "PRE-WAGER REPORT; RESEARCH ONLY",
+      "production_authorized": false
+    },
+    {
+      "date_ct": "2026-11-28",
+      "kickoff_ct": "11:45 AM CT",
+      "event": "LSU @ Arkansas",
+      "selection": "Arkansas +14.5",
+      "american_odds": -115,
+      "model": "Frozen Continuous v1",
+      "segment": "Spread | B+ provisional",
+      "tier": "B+ provisional",
+      "model_ev_pct": 11.1724,
+      "spplus_ev": null,
+      "full_kelly_pct": 12.8483,
+      "adjusted_kelly_pct": null,
+      "actual_cash_pnl_per_signal_usd": -38,
+      "cash_pnl_linkage": "SHARED ACTUAL TICKET — NON-ADDITIVE ACROSS SIGNALS",
+      "signal_status": "PRE-WAGER REPORT; RESEARCH ONLY",
+      "production_authorized": false
+    }
+  ],
+  "deduplication": "Both model signals refer to the same actual ticket. Per-signal outcome is shown for comparison; cash aggregate counts one ticket and -$38 once.",
+  "dec5_scorecard_rows_changed": false,
+  "dec5_scorecard_cash_joined_rows": 0,
+  "evidence": {
+    "recovered_workbook_sha256": "ab2e0c298a352dabe855f698279e3be8e4788809a871aa5cca094ef79ee35be0",
+    "reconciled_cash_source_sha256": "f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab",
+    "source_chat_title": "NCAAFB Betsheet",
+    "source_chat_id": "6afdba72-f5ac-83ea-9f35-97fe46135a11",
+    "quote_timestamp": "Nov 25 evening public Bovada HTML; no native event timestamp unavailable"
+  },
+  "limitations": [
+    "Signals are research-only; not production-authorized.",
+    "Exact line and price match; report completed 13m24s before placement.",
+    "Causal reliance on either model is not established.",
+    "SP+ cover EV and Adjusted Kelly remain unavailable."
+  ]
+}

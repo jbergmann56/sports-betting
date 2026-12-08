@@ -1,0 +1,34 @@
+{
+  "version": "v13 recovered pre-wager signal match",
+  "source_workbook_sha256": "ab2e0c298a352dabe855f698279e3be8e4788809a871aa5cca094ef79ee35be0",
+  "prior_integrated_workbook_sha256": "5b08325d5ee9247ffa6298563f85453a1079bc8e133492ea2ac196195f281a99",
+  "reconciled_cash_source_sha256": "f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab",
+  "output_workbook_sha256": "ab95db3c50c352b3b3695c6fe497c218cd94b1ab1d73ac26a99e6ae4098f57e0",
+  "matched_model_signals": 2,
+  "distinct_actual_tickets": 1,
+  "actual_cash_pnl_usd": -38,
+  "cash_cohort": {
+    "tickets": 2,
+    "risk_usd": 39,
+    "pnl_usd": -39,
+    "pnl_per_bet_usd": -19.5
+  },
+  "dec5_score_rows": 50,
+  "dec5_score_rows_with_cash_assigned": 0,
+  "production_authorized": false,
+  "readback": {
+    "sheets": [
+      "Positive EV",
+      "All records",
+      "Read me",
+      "Historical cash P&L",
+      "Wager-to-score audit",
+      "Archived model cash",
+      "Archived exact score rows",
+      "Recovered signal match"
+    ],
+    "historical_arkansas_status": "NO_VERIFIED_PREBET_MODEL_JOIN",
+    "wager_audit_decision": "NO_VERIFIED_PREBET_MODEL_JOIN",
+    "complete_csv_sha256": "30c8aa938fd30b2ce69884d04bee3a95a04695eb21a0c4b844d82172a454c9d1"
+  }
+}

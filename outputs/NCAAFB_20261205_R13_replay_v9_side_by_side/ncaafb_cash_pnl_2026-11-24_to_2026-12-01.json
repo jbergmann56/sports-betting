@@ -1,0 +1,42 @@
+{
+  "status": "RECONCILED_HISTORICAL_SETTLEMENTS",
+  "source_chat": "Gambling P&L",
+  "source_attachment": "bovada_transactions_2026-11-24_to_2026-12-01.json",
+  "source_attachment_sha256": "F77DAE0D962630AD4E35AEE9EF87D86D6193A47C2AFD57C5C8ADD767DE9460AB",
+  "settlement_window": "2026-11-24 through 2026-12-01",
+  "sport": "NCAAFB",
+  "settled_bets": 2,
+  "wins": 0,
+  "losses": 2,
+  "voids": 0,
+  "risk_usd": 39.0,
+  "pnl_usd": -39.0,
+  "roi": -1.0,
+  "pnl_per_bet_usd": -19.5,
+  "settlements": [
+    {
+      "settlement_id": "BGSS_84111244211_7121145054_LOST",
+      "event_id": 34026405,
+      "event": "LSU @ Arkansas",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "selection": "Arkansas +14.5",
+      "price": -115,
+      "risk_usd": 38.0,
+      "outcome": "Loss",
+      "pnl_usd": -38.0
+    },
+    {
+      "settlement_id": "BGSS_84072683582_7124393226_LOST",
+      "event_id": 34036831,
+      "event": "Tulsa @ UTSA",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "selection": "Tulsa -1.0",
+      "price": -112,
+      "risk_usd": 1.0,
+      "outcome": "Loss",
+      "pnl_usd": -1.0
+    }
+  ],
+  "matching_note": "These settled wagers predate the Dec. 1 Week 90 board and are not assigned to any current board row or model tier without a verified pre-bet forecast join.",
+  "accounting_note": "This is actual settled sportsbook P&L from the reconciled Gambling P&L export, not hypothetical quote outcome inference."
+}

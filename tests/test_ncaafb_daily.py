@@ -66,9 +66,70 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(p.read_bytes(), before)
         for source, rendered in zip(self.rows, export["rows"]):
             for k, v in source.items():
-                self.assertEqual(rendered[k], v)
+                field = {"tier": "model_tier", "ev": "model_ev",
+                         "segment": "model_segment", "market": "model_market"}.get(k, k)
+                self.assertEqual(rendered[field], v)
         self.assertIsNone(export["rows"][2]["EV"])
         self.assertIsNone(chat["rows"][0]["Hist. P&L"])
+
+    def test_missing_adjusted_kelly_has_release_reason_in_complete_and_chat_exports(self):
+        self.rows = [dict(self.rows[0], ev="", full_kelly="", adjusted_kelly="",
+                          ev_null_reason="", full_kelly_null_reason="",
+                          adjusted_kelly_null_reason="", status="MODEL_NOT_ELIGIBLE")]
+        ledger = self.root / "adjusted-kelly-reason.csv"
+        self.write(ledger)
+        _, export, _ = daily.render_ledger(ledger)
+        self.assertIsNone(export["rows"][0]["EV"])
+        self.assertIsNone(export["rows"][0]["Full Kelly"])
+        self.assertEqual(export["rows"][0]["ev_null_reason"], "MODEL_NOT_ELIGIBLE")
+        self.assertEqual(export["rows"][0]["full_kelly_null_reason"], "MODEL_NOT_ELIGIBLE")
+        self.assertIsNone(export["rows"][0]["Adj. Kelly"])
+        self.assertEqual(export["rows"][0]["adjusted_kelly_null_reason"],
+                         "NOT_SUPPLIED_BY_RELEASE")
+        all_view = daily.project(export["rows"], "NCAAFB", positive_only=False)
+        self.assertEqual(all_view["rows"][0]["_metadata"]["ev_null_reason"],
+                         "MODEL_NOT_ELIGIBLE")
+        self.assertEqual(all_view["rows"][0]["_metadata"]["full_kelly_null_reason"],
+                         "MODEL_NOT_ELIGIBLE")
+        self.assertEqual(all_view["rows"][0]["_metadata"]["adjusted_kelly_null_reason"],
+                         "NOT_SUPPLIED_BY_RELEASE")
+
+        self.rows = [dict(self.rows[0], adjusted_kelly=".02",
+                          adjusted_kelly_null_reason="")]
+        self.write(ledger)
+        _, provided, _ = daily.render_ledger(ledger)
+        self.assertEqual(provided["rows"][0]["Adj. Kelly"], .02)
+        self.assertEqual(provided["rows"][0]["adjusted_kelly_null_reason"], "")
+
+    def test_interactive_complete_view_shows_structural_segment(self):
+        self.rows = [dict(self.rows[0], segment="", status="Original spread eligibility not met",
+                          segment_null_reason="Original spread eligibility not met")]
+        ledger = self.root / "segment-reason.csv"
+        self.write(ledger)
+        _, complete, _ = daily.render_ledger(ledger)
+        self.assertIn("Segment", complete["columns"])
+        self.assertIsNone(complete["rows"][0]["Segment"])
+        self.assertEqual(complete["rows"][0]["segment_null_reason"],
+                         "Original spread eligibility not met")
+        interactive = daily.project(complete["rows"], "NCAAFB", positive_only=False)
+        self.assertEqual(interactive["rows"][0]["_metadata"]["segment_null_reason"],
+                         "Original spread eligibility not met")
+        template = (Path(daily.__file__).with_name("ncaafb_interactive.html")
+                    .read_text(encoding="utf-8"))
+        self.assertIn("<th>Segment</th>", template)
+        self.assertIn("cell(row.Segment", template)
+
+    def test_interactive_has_side_by_side_model_and_conditional_ev_columns(self):
+        template = (Path(daily.__file__).with_name("ncaafb_interactive.html")
+                    .read_text(encoding="utf-8"))
+        for column in ("Champion EV", "Champion Conditional EV", "Challenger EV",
+                       "Challenger Conditional EV", "Shadow V3 EV",
+                       "Shadow V3 Conditional EV", "Shared ML EV",
+                       "Shared ML Conditional EV", "Shared PFPA EV",
+                       "Shared PFPA Conditional EV", "Certified SP+ EV"):
+            with self.subTest(column=column):
+                self.assertIn(f"<th>{column}</th>", template)
+        self.assertIn("meta.comparison_ev?.[key]", template)
 
     def test_comparisons_keep_negative_and_conditional_ev_at_exact_price(self):
         shared = dict(self.rows[0], matchup="Opponent @ Test Team", side="Home",
@@ -88,7 +149,7 @@ class DailyTests(unittest.TestCase):
         comparison = chat["rows"][0]["_metadata"]["comparison_ev"]
         self.assertEqual(comparison["Champion EV"], -.04)
         self.assertEqual(comparison["Challenger Conditional EV"], -.02)
-        self.assertNotIn("Challenger EV", comparison)
+        self.assertIsNone(comparison["Challenger EV"])
         self.assertIsNone(export["rows"][0]["Challenger EV"])
         self.assertEqual(export["rows"][1]["conditional_ev"], "-.02")
         self.assertEqual(export["rows"][-1]["Challenger EV"], -.09)

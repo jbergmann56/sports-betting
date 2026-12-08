@@ -1,0 +1,5 @@
+scope,market,settled_bets,stake_usd,itemized_pnl_usd,itemized_pnl_per_bet_usd,itemized_roi,prior_adjustment_usd,account_pnl_usd,account_pnl_per_bet_usd,account_roi,missing_reason
+NCAAFB account total,All markets,237,6841.69,-882.59,-3.7240084388185655,-0.12900175,-130.12,-1012.71,-4.273037974683544,-0.14802045,
+NCAAFB account market aggregate,Moneyline,58,1106.02,18.71,0.32258620689655176,0.01691651,,,,,PRIOR_ADJUSTMENT_NOT_ALLOCATED_BY_MARKET
+NCAAFB account market aggregate,Spread,105,2544.78,-294.72,-2.806857142857143,-0.11581355,,,,,PRIOR_ADJUSTMENT_NOT_ALLOCATED_BY_MARKET
+NCAAFB account market aggregate,Total,74,3190.89,-606.58,-8.197027027027028,-0.19009743,,,,,PRIOR_ADJUSTMENT_NOT_ALLOCATED_BY_MARKET

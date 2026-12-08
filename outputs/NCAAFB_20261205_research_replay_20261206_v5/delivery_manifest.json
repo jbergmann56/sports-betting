@@ -1,0 +1,88 @@
+{
+  "status": "COMPLETE_RESEARCH_ONLY",
+  "production": "NO",
+  "model_archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "source_ledger_sha256": "c01885dd9bd14e9707694b74f41f0d24c1b5b7bebca540d982cb6d753719a557",
+  "spplus_source_sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b",
+  "score_rows": 50,
+  "positive_internal_ev_rows": 1,
+  "spplus_research_ev_populated": 10,
+  "certified_spplus_ev_populated": 0,
+  "adjusted_kelly_populated": 0,
+  "cash_score_row_pnl_populated": 0,
+  "segment_values_populated": 0,
+  "files": {
+    "all_records_display.json": {
+      "bytes": 105935,
+      "sha256": "3526fe1cec2f5608378eb04dde376d423c358746771d4bcb0f1ad22bf73fdf53"
+    },
+    "board_manual_chat.csv": {
+      "bytes": 969,
+      "sha256": "a70cb14a1f36a766bcb3375a7a1863d525f5e6742ec4413d909f4451aeccb52c"
+    },
+    "chat_display.json": {
+      "bytes": 3522,
+      "sha256": "7d2fdfc73064de9cf4d23e3738a3a29974f1f054fd4f9d291cde14baceaea840"
+    },
+    "historical_cash_cohort_unmatched.csv": {
+      "bytes": 314,
+      "sha256": "af07a11511f0fb1f2e2e4b172a60c092b82e8ccf9234b2dc9b2e1760209cc80d"
+    },
+    "model_features.csv": {
+      "bytes": 2583,
+      "sha256": "306ac031385a08344924d510f51efeb4d88ebf66897263341296aeee7994b915"
+    },
+    "NCAAFB_20261205_Betsheet.csv": {
+      "bytes": 41610,
+      "sha256": "e94a15f05e441e942165482f98f6d7491cc035441255aaaa39245303d228eb5f"
+    },
+    "NCAAFB_20261205_Betsheet.html": {
+      "bytes": 90881,
+      "sha256": "1d39f738b4033514bcf1a67257e6df2a2c793fbd4a92bd0e82157e7ffad0d1b7"
+    },
+    "NCAAFB_20261205_Betsheet.json": {
+      "bytes": 144459,
+      "sha256": "fb8c39170d5e46ccee5a1b99291ab252a690d382abe6f43d3b27059988017c66"
+    },
+    "NCAAFB_20261205_Betsheet.xlsx": {
+      "bytes": 55264,
+      "sha256": "a4f07a8fc474f0f49141b0a81bf2877072e5ee0a5d9e95d1fc19e316480ba182"
+    },
+    "NCAAFB_20261205_Positive_EV_View.html": {
+      "bytes": 90881,
+      "sha256": "810f8f384691795dd24b32198deb28dbb40b67c9d6e8f391c00e1102df242fec"
+    },
+    "presentation_receipt.json": {
+      "bytes": 9217,
+      "sha256": "cac3ac1c51abf9b2b8bb10423b71011dd5035fc7d05d34674f50bb2094e21b76"
+    },
+    "r13_raw_all.csv": {
+      "bytes": 19551,
+      "sha256": "c01885dd9bd14e9707694b74f41f0d24c1b5b7bebca540d982cb6d753719a557"
+    },
+    "run_receipt.json": {
+      "bytes": 1546,
+      "sha256": "ec2c854e6512b3b4f1708b73b155939cfb15e2063098e62d82f879fe82cc8443"
+    },
+    "schedule_research_reconstructed.csv": {
+      "bytes": 195157,
+      "sha256": "9fee6870956f2b6cd1c3a2d8e216c084e2b0f9a010a73b8bfd7c20d338228448"
+    },
+    "spplus_capture_unverified.csv": {
+      "bytes": 1983,
+      "sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b"
+    },
+    "week13_results_secondary_transcription.csv": {
+      "bytes": 20679,
+      "sha256": "110dcf7ee3912c433bc7b9231966821097a54c747e472e950f3cd9ecd81c98a1"
+    },
+    "week13_secondary_source_receipt.json": {
+      "bytes": 909,
+      "sha256": "890fc885b55decff5e52ff1c160f47bf0f2cdbf3c56fce372b923144bbd64590"
+    },
+    "week14_schedule_extension.csv": {
+      "bytes": 2712,
+      "sha256": "3d606c4e99c21622b085e3a771ca6ee8168bf2533418e58b34c4610dc8d53278"
+    }
+  }
+}

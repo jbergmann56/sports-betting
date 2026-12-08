@@ -1,0 +1,3 @@
+"settlement_id","event_id","event","kickoff_utc","selection","price","risk_usd","outcome","pnl_usd","cohort_role"
+"BGSS_84111244211_7121145054_LOST","34026405","LSU @ Arkansas","2026-11-28T17:45:00Z","Arkansas +14.5","-115","38.00","Loss","-38.00","PRIMARY_HISTORICAL_COHORT"
+"BGSS_84072683582_7124393226_LOST","34036831","Tulsa @ UTSA","2026-11-27T17:00:00Z","Tulsa -1.0","-112","1.00","Loss","-1.00","CONTROL_1_USD"

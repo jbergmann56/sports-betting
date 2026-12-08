@@ -1,0 +1,105 @@
+{
+  "columns": [
+    "Time CT",
+    "Bet",
+    "Model",
+    "Tier",
+    "EV",
+    "Full Kelly",
+    "Adj. Kelly",
+    "Hist. P&L",
+    "$/Bet",
+    "Paper P&L"
+  ],
+  "rows": [
+    {
+      "Time CT": "2026-12-05T11:00:00-06:00",
+      "Bet": "Wake Forest +3",
+      "Model": "Shadow V3",
+      "Tier": "Research only",
+      "EV": 0.007071906972280273,
+      "Full Kelly": 0.008477668583474141,
+      "Adj. Kelly": null,
+      "Hist. P&L": null,
+      "$/Bet": null,
+      "Paper P&L": 3.3577807056067925,
+      "Market": "Spread",
+      "_metadata": {
+        "model_version": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+        "segment": "",
+        "production": "NO",
+        "status": "RESEARCH_ONLY",
+        "cash_coverage": "",
+        "feature_source": "RETROSPECTIVE_FEATURES_ONLY",
+        "quote_source": "User pasted updated December 5 board; capture time unverified",
+        "full_kelly_basis": "SINGLE_BET_UNCONDITIONAL",
+        "cash_attribution_status": "NO_VERIFIED_EXACT_SEGMENT",
+        "baseline_status": "NO_FORECAST_MATCH",
+        "baseline_id": "NCAAFB-SPPLUS-PUBLISHED-BASELINE-V1-20261117",
+        "baseline_forecast_id": "",
+        "baseline_source_url": "",
+        "baseline_observed_utc": "",
+        "published_spplus_status": "NORMALIZED_UNVERIFIED",
+        "published_spplus_board_second_probability": 0.52,
+        "published_spplus_board_second_margin": 0.7,
+        "published_spplus_winner": "Miami-FL",
+        "published_spplus_source": "https://docs.google.com/spreadsheets/d/1vwoVl-Dxy0es87Z9I1RTvFzr72Lb1fAkREfbLxbK-eg/edit#gid=2052151302",
+        "published_spplus_kickoff": "2026-12-05T12:00:00-05:00",
+        "published_spplus_ml_ev_research": null,
+        "published_spplus_ml_ev_status": "UNSUPPORTED_MARKET",
+        "paper_reference_bets": 10,
+        "paper_reference_cohort": "Positive EV",
+        "paper_reference_units": "flat stake units",
+        "paper_reference_first": "2026-11-20",
+        "paper_reference_last": "2026-11-21",
+        "paper_reference_source": "R13 evidence/paper_forward_segments.csv",
+        "paper_reference_coverage": "Regular-season historical reference; not exact postseason segment; repeated cohort not additive",
+        "conditional_ev": null,
+        "comparison_ev": {
+          "SP+ EV": "",
+          "Shadow V3 EV": 0.007071906972280273
+        },
+        "baseline_ev": null,
+        "baseline_point_edge": null,
+        "baseline_probability": null
+      }
+    }
+  ],
+  "filters": {
+    "Model": [
+      "Shadow V3"
+    ],
+    "Market": [
+      "Spread"
+    ],
+    "Tier": [
+      "Research only"
+    ]
+  },
+  "sort_options": [
+    "Time CT",
+    "EV",
+    "Full Kelly",
+    "Adj. Kelly",
+    "Hist. P&L",
+    "$/Bet",
+    "Paper P&L"
+  ],
+  "reset_filters": true,
+  "total_records": 50,
+  "eligible_records": 1,
+  "visible_records": 1,
+  "missing_value": null,
+  "presentation_version": 1,
+  "default_sort": "EV",
+  "numeric_sort_direction": "descending",
+  "missing_sort_position": "last",
+  "field_units": {
+    "EV": "fraction",
+    "Full Kelly": "fraction",
+    "Adj. Kelly": "fraction",
+    "Hist. P&L": "USD",
+    "$/Bet": "USD",
+    "Paper P&L": "stake_units"
+  }
+}

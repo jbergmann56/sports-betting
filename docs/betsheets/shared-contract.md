@@ -2,6 +2,13 @@
 
 Each sport owns its implementation under `gambling/betsheets/<sport>/` and its spec under `docs/sports/<sport>.md`. The consolidated display uses the same fixed row schema across sports but may add genuinely sport-specific diagnostic fields.
 
+For NCAAFB, the interactive all-record view shows side-by-side Champion,
+Challenger, Shadow V3, Shared ML, and Shared PFPA EV comparisons, with separate
+explicitly labeled conditional EV columns. Certified SP+ EV and retrospective
+SP+ ML EV remain separate fields. Missing comparison values stay blank and
+carry their existing eligibility/status reason; negative and zero values remain
+visible.
+
 ## Required record-level fields
 
 - `event_id`, `sport`, `start_time_utc`, `start_time_ct`, home/away, `market`, `selection`, `line`, book price (American and implied break-even)
@@ -17,9 +24,15 @@ Store **every** scored market-side row, including positive/zero/negative EV, `Pa
 
 Default chronological order is scheduled start (Central Time) then sport/event/market/side. The positive-EV in-chat summary is a **view**; Excel/CSV exports must include all records, full/adjusted Kelly when computable, original tier, model, statuses and source identities. A challenger or outside-model comparison is shown only if it has a real sourced/reproducible value; never fabricate an outside forecast.
 
+Complete NCAAFB exports use case-insensitively unique headers so CSV readers
+such as Excel and PowerShell can import them without rejecting the file. The
+compact presentation fields remain `Tier`, `EV`, `Segment`, and `Market`; the
+parallel source fields are named `model_tier`, `model_ev`, `model_segment`, and
+`model_market`. Values are preserved separately even when they happen to match.
+
 The NCAAFB daily renderer also emits an interactive all-record view. It opens on every row and offers a positive-EV filter; the separate chat summary remains positive-EV only. Both views use the same scored ledger and retain missing-value reasons.
 
-The NCAAFB interactive views use a compact, horizontally scrollable table with one row per model record, Model/Market/Tier filters, EV-first sorting, and a reset control. Both HTML views embed the complete ledger so the view switch is truthful; the chat view opens on positive EV and the complete view opens on all records. The separate `chat_display.json` remains a positive-only summary. Null fields display as a dash with available reasons in cell tooltips.
+The NCAAFB interactive views use a compact, horizontally scrollable table with one row per model record, Model/Market/Tier filters, EV-first sorting, and a reset control. The table displays Model, Segment, Tier, and Status. An absent structural segment remains unavailable and its model status/reason appears on hover; no tier is substituted for a segment. Both HTML views embed the complete ledger so the view switch is truthful; the chat view opens on positive EV and the complete view opens on all records. The separate `chat_display.json` remains a positive-only summary. Null fields display as a dash with available reasons in cell tooltips.
 
 Where an exact SP+ published probability, matchup, kickoff, and quote price are available but their point-in-time relationship is unverified, the UI may show separately named `published_spplus_ml_ev_research` with status `RETROSPECTIVE_UNVERIFIED`. It never fills certified `Baseline EV`; internal EV is kept distinct.
 

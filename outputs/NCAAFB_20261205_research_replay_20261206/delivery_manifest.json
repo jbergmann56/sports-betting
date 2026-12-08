@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-05",
+  "created_utc": "2026-12-06T06:34:50Z",
+  "status": "COMPLETE_RESEARCH_ONLY",
+  "production": "NO",
+  "model_archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "scored_rows": 50,
+  "positive_ev_rows": 1,
+  "coverage": {
+    "probability": 10,
+    "internal_ev": 10,
+    "full_kelly": 10,
+    "adjusted_kelly": 0,
+    "certified_spplus_ev": 0,
+    "cash_pnl_by_score": 0,
+    "cash_pnl_per_score": 0,
+    "segment": 0
+  },
+  "week13_scores": {
+    "games": 69,
+    "quality": "SECONDARY_SOURCE_CROSSCHECKED_RESEARCH_ONLY"
+  },
+  "week14_games": 10,
+  "rows_by_status": {
+    "Original ML eligibility not met": 9,
+    "Week 13 probability authority withheld; no ML probability emitted": 1,
+    "Original spread eligibility not met": 20,
+    "RESEARCH_ONLY": 10,
+    "Original PFPA Under eligibility not met": 10
+  },
+  "files": {
+    "board_manual_chat.csv": {
+      "bytes": 969,
+      "sha256": "a70cb14a1f36a766bcb3375a7a1863d525f5e6742ec4413d909f4451aeccb52c"
+    },
+    "historical_cash_cohort_unmatched.csv": {
+      "bytes": 314,
+      "sha256": "af07a11511f0fb1f2e2e4b172a60c092b82e8ccf9234b2dc9b2e1760209cc80d"
+    },
+    "model_features.csv": {
+      "bytes": 2583,
+      "sha256": "306ac031385a08344924d510f51efeb4d88ebf66897263341296aeee7994b915"
+    },
+    "NCAAFB_20261205_Betsheet.csv": {
+      "bytes": 29886,
+      "sha256": "f07d955633c7e6174c285c06b1bf0284a6e9929c060e5c1ca166a5eabdc6f0ae"
+    },
+    "NCAAFB_20261205_Betsheet.html": {
+      "bytes": 64960,
+      "sha256": "c6219f048460f0516c7166f0de879313cdd33d3beaa3b6222520e90af24e0a47"
+    },
+    "NCAAFB_20261205_Betsheet.json": {
+      "bytes": 115174,
+      "sha256": "fc4b20666a639ffeab94e8b19ad67db180160486bc7b85f2d5eee2a8ec57527b"
+    },
+    "NCAAFB_20261205_Betsheet.xlsx": {
+      "bytes": 55671,
+      "sha256": "2e7481a34729a93041dbaacbb87711c274de0e8d4a3a10d0dd8af51275e7983d"
+    },
+    "NCAAFB_20261205_Betsheet.xlsx.inspect.ndjson": {
+      "bytes": 1325592,
+      "sha256": "127d07934818857ee2b91e1ff6e63d8877d703f125c654c8b574b41cac4b0747"
+    },
+    "NCAAFB_20261205_Positive_EV_View.html": {
+      "bytes": 64960,
+      "sha256": "3b15500f6f93ebc52bddd73abd27e8f7e789353893a583e6f6535760fa021e86"
+    },
+    "presentation_receipt.json": {
+      "bytes": 9053,
+      "sha256": "9861b96fbbece7bad53a03d0a2ae1673863e65d505503828d0cdac579858d340"
+    },
+    "r13_raw_all.csv": {
+      "bytes": 19551,
+      "sha256": "c01885dd9bd14e9707694b74f41f0d24c1b5b7bebca540d982cb6d753719a557"
+    },
+    "run_receipt.json": {
+      "bytes": 1546,
+      "sha256": "ec2c854e6512b3b4f1708b73b155939cfb15e2063098e62d82f879fe82cc8443"
+    },
+    "schedule_research_reconstructed.csv": {
+      "bytes": 195157,
+      "sha256": "9fee6870956f2b6cd1c3a2d8e216c084e2b0f9a010a73b8bfd7c20d338228448"
+    },
+    "spplus_capture_unverified.csv": {
+      "bytes": 1983,
+      "sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b"
+    },
+    "week13_results_secondary_transcription.csv": {
+      "bytes": 20679,
+      "sha256": "110dcf7ee3912c433bc7b9231966821097a54c747e472e950f3cd9ecd81c98a1"
+    },
+    "week13_secondary_source_receipt.json": {
+      "bytes": 909,
+      "sha256": "890fc885b55decff5e52ff1c160f47bf0f2cdbf3c56fce372b923144bbd64590"
+    },
+    "week14_schedule_extension.csv": {
+      "bytes": 2712,
+      "sha256": "3d606c4e99c21622b085e3a771ca6ee8168bf2533418e58b34c4610dc8d53278"
+    }
+  }
+}

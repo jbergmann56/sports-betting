@@ -1,0 +1,17 @@
+{
+  "status": "RESEARCH_ONLY_INPUT_RECONSTRUCTION",
+  "model_archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "schedule_base_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+  "board_source": "NCAAFB Betsheet chat, user-pasted 2026-12-05 board; time described as 10:01 CT, unverified; raw Bovada response and bookmaker quote IDs unavailable",
+  "schedule_source": "College Football Playoff conference-title schedule, published 2026-12-03 17:10 ET; ten matchups, dates, kickoff times, sites",
+  "schedule_source_url": "https://collegefootballplayoff.com/news/2026/12/3/wk-14-storylines",
+  "provider_event_ids": "ESPN event identifiers were crosschecked against indexed ESPN event/recap records and independent event pages where surfaced; raw ESPN API response unavailable in this environment. Keep provider crosswalk provisional and run research-only.",
+  "cutoff_utc": "2026-12-04T06:00:00Z",
+  "schedule_observed_utc": "2026-12-03T22:10:00Z",
+  "not_production_authorized": true,
+  "limitations": [
+    "manual board quote timing unverified",
+    "event IDs not captured from raw ESPN API response",
+    "retrospective features; schedule week normalization includes all 10 conference title games"
+  ]
+}

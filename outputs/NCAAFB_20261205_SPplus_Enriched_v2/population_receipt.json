@@ -1,0 +1,406 @@
+{
+  "status": "RESEARCH_ONLY_POPULATION_RECONSTRUCTION",
+  "production": "NO",
+  "scoring_reexecuted": false,
+  "scoring_source": "Existing 2026-12-05 10:01 CT complete workbook; values and reasons preserved",
+  "source_workbook_sha256": "c19b446d878156344be889389e8444e9fcccf6bca3eec37286b62bfae17e973a",
+  "published_spplus_capture_sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b",
+  "model_rows": 50,
+  "adjusted_kelly_reason_rows": 50,
+  "numerical_coverage": {
+    "overall": {
+      "internal_ev": {
+        "populated": 10,
+        "total": 50,
+        "missing": 40,
+        "invalid": 0
+      },
+      "conditional_ev": {
+        "populated": 0,
+        "total": 50,
+        "missing": 50,
+        "invalid": 0
+      },
+      "full_kelly": {
+        "populated": 10,
+        "total": 50,
+        "missing": 40,
+        "invalid": 0
+      },
+      "adjusted_kelly": {
+        "populated": 0,
+        "total": 50,
+        "missing": 50,
+        "invalid": 0
+      },
+      "baseline_ev": {
+        "populated": 0,
+        "total": 50,
+        "missing": 50,
+        "invalid": 0
+      },
+      "historical_cash_pnl": {
+        "populated": 0,
+        "total": 50,
+        "missing": 50,
+        "invalid": 0
+      },
+      "cash_pnl_per_bet": {
+        "populated": 0,
+        "total": 50,
+        "missing": 50,
+        "invalid": 0
+      },
+      "published_spplus_probability": {
+        "populated": 50,
+        "total": 50,
+        "missing": 0,
+        "invalid": 0
+      },
+      "published_spplus_margin": {
+        "populated": 50,
+        "total": 50,
+        "missing": 0,
+        "invalid": 0
+      },
+      "published_spplus_ml_ev_research": {
+        "populated": 10,
+        "total": 50,
+        "missing": 40,
+        "invalid": 0
+      }
+    },
+    "by_model": {
+      "Challenger": {
+        "internal_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "conditional_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "full_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "adjusted_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "baseline_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "historical_cash_pnl": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "cash_pnl_per_bet": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "published_spplus_probability": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_margin": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_ml_ev_research": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        }
+      },
+      "Champion": {
+        "internal_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "conditional_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "full_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "adjusted_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "baseline_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "historical_cash_pnl": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "cash_pnl_per_bet": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "published_spplus_probability": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_margin": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_ml_ev_research": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        }
+      },
+      "Shadow V3": {
+        "internal_ev": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "conditional_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "full_kelly": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "adjusted_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "baseline_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "historical_cash_pnl": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "cash_pnl_per_bet": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "published_spplus_probability": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_margin": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_ml_ev_research": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        }
+      },
+      "Shared ML": {
+        "internal_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "conditional_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "full_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "adjusted_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "baseline_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "historical_cash_pnl": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "cash_pnl_per_bet": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "published_spplus_probability": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_margin": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_ml_ev_research": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        }
+      },
+      "Shared PFPA": {
+        "internal_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "conditional_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "full_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "adjusted_kelly": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "baseline_ev": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "historical_cash_pnl": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "cash_pnl_per_bet": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        },
+        "published_spplus_probability": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_margin": {
+          "populated": 10,
+          "total": 10,
+          "missing": 0,
+          "invalid": 0
+        },
+        "published_spplus_ml_ev_research": {
+          "populated": 0,
+          "total": 10,
+          "missing": 10,
+          "invalid": 0
+        }
+      }
+    }
+  },
+  "xlsx_readback": {
+    "sheets": [
+      "Positive EV",
+      "All records",
+      "Read me"
+    ],
+    "all_records": 50,
+    "adjusted_kelly_reason_rows": 50,
+    "reason_column_present": true
+  },
+  "outputs": {
+    "all_records_display.html": "ae5f13cd2ffdc73dd7a9f1047804643593226f8efd14b219d69e5b160aeab1c1",
+    "all_records_display.json": "fac495da843db1500a88399c290395df622e38132a56520555d5c92d94e4874f",
+    "chat_display.html": "a33b2dba571379c3936bfd9bcf8fcb3a5d021ce525ea5eb350b6d11196ade573",
+    "chat_display.json": "c69f9f8c6233020d352737f2ba3c592c53090ee8b5009fdd881bc81bed178536",
+    "complete_export.json": "d5477e75002cd968e7db5f51331c89861b598c882b0da32d77200196674df984",
+    "NCAAFB_20261205_complete.csv": "182883a2404978e4158904324b4d53b16ef86fdb5f74f2f1336b45eb1aa1853d",
+    "NCAAFB_20261205_SPplus_Enriched_v2.xlsx": "f41540e2645cc084e1f3b788b1ec589ac08f1618562f68ba2b64cf4f6ce8cf6e",
+    "presentation_receipt.json": "eb3feb132afd04fee11a7a0b31a03fb68acbf33a7b20c3f411c4e1e694572c82"
+  }
+}

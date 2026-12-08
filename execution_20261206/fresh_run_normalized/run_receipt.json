@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05",
+  "production": "NO",
+  "source_authentication": "NOT VERIFIED",
+  "board_sha256": "a70cb14a1f36a766bcb3375a7a1863d525f5e6742ec4413d909f4451aeccb52c",
+  "schedule_sha256": "ba14fe304061d07b695107c610199e9bb1d2306f5db9d12b0388002251cc081b",
+  "retrospective": true,
+  "status": "FAILED",
+  "error": "Prior week incomplete"
+}

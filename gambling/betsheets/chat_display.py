@@ -10,6 +10,22 @@ from math import isfinite
 from datetime import datetime
 
 CONFIG = Path(__file__).with_name("chat_display_contract.json")
+MODEL_EV_COLUMNS = (
+    "Champion EV", "Champion Conditional EV",
+    "Challenger EV", "Challenger Conditional EV",
+    "Shadow V3 EV", "Shadow V3 Conditional EV",
+    "Shared ML EV", "Shared ML Conditional EV",
+    "Shared PFPA EV", "Shared PFPA Conditional EV",
+)
+
+# Keep spreadsheet and CSV headers unique for case-insensitive consumers while
+# retaining the compact display fields (EV, Tier, Segment, Market).
+EXPORT_COLUMN_ALIASES = {
+    "tier": "model_tier",
+    "ev": "model_ev",
+    "segment": "model_segment",
+    "market": "model_market",
+}
 
 def load_contract():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -42,10 +58,12 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
         r = {k: numeric(source.get(k)) if k in numeric_fields else source.get(k)
              for k in columns}
         r["Market"] = source["Market"]
-        r["_metadata"] = {k: source[k] for k in (
+        r["_metadata"] = {k: source.get(
+            k, source.get(EXPORT_COLUMN_ALIASES.get(k, ""))) for k in (
             "model_version", "segment", "production", "status", "cash_coverage",
             "feature_source", "quote_source",
-            "full_kelly_basis", "full_kelly_null_reason", "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
+            "ev_null_reason", "full_kelly_basis", "full_kelly_null_reason", "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
+            "segment_null_reason", "status_reason",
             "baseline_forecast_id", "baseline_source_url", "baseline_observed_utc",
             "published_spplus_status", "published_spplus_board_second_probability",
             "published_spplus_board_second_margin", "published_spplus_winner",
@@ -55,9 +73,15 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
             "paper_reference_first", "paper_reference_last", "paper_reference_source",
             "paper_reference_coverage") if k in source}
         if sport.upper() == "NCAAFB":
+            r["Segment"] = source.get("segment", source.get("model_segment")) or None
             r["_metadata"]["conditional_ev"] = numeric(source.get("conditional_ev"))
             r["_metadata"]["comparison_ev"] = {
-                k: v for k, v in source.items() if k.endswith(" EV") and k != "Baseline EV" and v is not None
+                key: numeric(source.get(key)) for key in MODEL_EV_COLUMNS
+            }
+            comparison_reason = source.get("status_reason") or source.get("status") or "NOT_SUPPLIED_BY_RELEASE"
+            r["_metadata"]["comparison_ev_null_reason"] = {
+                key: (None if r["_metadata"]["comparison_ev"][key] is not None else comparison_reason)
+                for key in MODEL_EV_COLUMNS
             }
             r["_metadata"]["baseline_ev"] = numeric(source.get("baseline_ev"))
             r["_metadata"]["baseline_point_edge"] = numeric(source.get("baseline_point_edge"))
@@ -97,9 +121,25 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
                             for k in columns if k in numeric_fields}}
 
 def excel_rows(rows, sport):
-    """Retain every input row and every diagnostic field, not just chat fields."""
+    """Retain every input row with portable, case-insensitively unique headers."""
     cfg = load_contract()
     columns = cfg["required_columns"] + cfg["sport_extensions"].get(sport.upper(), [])
     rows = list(rows)
     extra = list(dict.fromkeys(k for r in rows for k in r if k not in columns))
-    return columns + extra, [dict.fromkeys(columns) | r for r in rows]
+    aliases = {}
+    used = {name.casefold() for name in columns}
+    for field in extra:
+        output_name = EXPORT_COLUMN_ALIASES.get(field, field)
+        if output_name == field and output_name.casefold() in used:
+            output_name = f"source_{field}"
+        if output_name.casefold() in used:
+            raise ValueError(f"Export column name collision: {field}")
+        aliases[field] = output_name
+        used.add(output_name.casefold())
+    export_columns = columns + [aliases[field] for field in extra]
+    export_rows = []
+    for source in rows:
+        row = {field: source.get(field) for field in columns}
+        row.update({aliases[field]: source.get(field) for field in extra})
+        export_rows.append(row)
+    return export_columns, export_rows

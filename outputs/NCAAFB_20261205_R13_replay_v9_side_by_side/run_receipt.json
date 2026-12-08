@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-05",
+  "production": "NO",
+  "source_authentication": "NOT VERIFIED",
+  "board_sha256": "a70cb14a1f36a766bcb3375a7a1863d525f5e6742ec4413d909f4451aeccb52c",
+  "schedule_sha256": "7f8aeb43700e83d398e56c3dc3a3f3bf0e3a70305566a974bc03e596238fca74",
+  "retrospective": true,
+  "features": {
+    "rows": 381,
+    "week": 14,
+    "source_sha256": "7f8aeb43700e83d398e56c3dc3a3f3bf0e3a70305566a974bc03e596238fca74",
+    "cutoff": "2026-12-05T16:01:00+00:00",
+    "source_observed": "2026-12-07T00:35:34+00:00",
+    "retrospective": true,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze",
+    "target_rows": 5
+  },
+  "cash_attribution": {
+    "eligible_cohorts": 0,
+    "excluded_cohorts": 0,
+    "scope": "No reviewed exact-segment cash registry supplied",
+    "matched_model_rows": 0,
+    "matched_cohorts": 0
+  },
+  "spplus": {
+    "week_forecasts": 0,
+    "source_workbooks_verified": 0,
+    "row_status_counts": {
+      "NO_FORECAST_MATCH": 50
+    },
+    "scope": "Exact team names and kickoff; source-declared timestamps, not independently authenticated; comparison only"
+  },
+  "status": "COMPLETE_RESEARCH_ONLY",
+  "model_rows": 50,
+  "positive_contracts": 1,
+  "feature_matches": 5,
+  "outputs": {
+    "all.csv": "9088f4cec16731190f1c8322bdbb221d25de78b3e6fedc5b076321822b7799f7",
+    "features.csv": "75621aac67d1a905c957ced831d08e2cd0978ad9b5821513e01788061094112c",
+    "positive.csv": "75dad625b23aad4daa2708d29eef3ca1863019e4d566896ea7587a16cb738ed2"
+  }
+}

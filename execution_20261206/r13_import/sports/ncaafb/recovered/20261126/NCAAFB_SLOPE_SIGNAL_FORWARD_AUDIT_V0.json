@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-11-18",
+  "research_only": true,
+  "authority_change": false,
+  "source_clean_rows": 4572,
+  "historical_candidate_keys": 915,
+  "historical_conflicts_excluded": 11,
+  "historical_train_count": 762,
+  "historical_holdout_count": 142,
+  "forward_week11_count": 67,
+  "feature_missing": [],
+  "feature_mismatch": [],
+  "frozen_key_params": {
+    "sigma": 15.803,
+    "key_3_multiplier": 3.091,
+    "key_7_multiplier": 2.853
+  },
+  "fit": {
+    "method": "regression-through-zero of market-implied point margin error on AwaySlope-HomeSlope; on historical training only",
+    "train_beta_points_per_raw_slope_unit": 0.38714842260619253
+  },
+  "cohorts": {
+    "TRAIN_2018_2022": {
+      "n": 762,
+      "mean_signed_resid": 0.818241469816273,
+      "mean_signed_resid_95ci": [
+        -0.3011975065616798,
+        1.9265419947506557
+      ],
+      "mean_signed_resid_p_ttest": 0.15650027987288542,
+      "ols_beta_points_per_slope": 0.38714842260619253,
+      "pearson_r": 0.10484981152600936,
+      "n_abs_z_ge_1_243": 0,
+      "n_current_qualifier_regime": 0,
+      "market_three_way_logloss": 0.7557865832995743,
+      "market_plus_slope_three_way_logloss": 0.7489085008169178,
+      "three_way_logloss_gain_market_minus_slope": 0.006878082482656481,
+      "three_way_gain_bootstrap_95ci": [
+        0.0011642074723694658,
+        0.012598944883715423
+      ],
+      "three_way_gain_t_pvalue": 0.018595610893529832,
+      "market_exact_margin_logloss": 4.129525986333944,
+      "market_plus_slope_exact_margin_logloss": 4.122551108077882,
+      "exact_margin_logloss_gain": 0.006974878256061859,
+      "exact_margin_gain_bootstrap_95ci": [
+        -0.0007600168698792175,
+        0.0147687346050314
+      ],
+      "market_residual_rmse": 15.970825189007854,
+      "slope_adjusted_residual_rmse": 15.883046036750947,
+      "mean_point_mse_gain": 2.7961058122977924
+    },
+    "HOLDOUT_2024": {
+      "n": 142,
+      "mean_signed_resid": -0.07394366197183098,
+      "mean_signed_resid_95ci": [
+        -2.5423415492957746,
+        2.426056338028169
+      ],
+      "mean_signed_resid_p_ttest": 0.9529527022806238,
+      "ols_beta_points_per_slope": 0.230739479869266,
+      "pearson_r": 0.06170058609894301,
+      "n_abs_z_ge_1_243": 0,
+      "n_current_qualifier_regime": 0,
+      "market_three_way_logloss": 0.7415134892422495,
+      "market_plus_slope_three_way_logloss": 0.7401946347597191,
+      "three_way_logloss_gain_market_minus_slope": 0.0013188544825302238,
+      "three_way_gain_bootstrap_95ci": [
+        -0.011077687561827481,
+        0.013991154346213378
+      ],
+      "three_way_gain_t_pvalue": 0.8396052316767849,
+      "market_exact_margin_logloss": 4.10713648451443,
+      "market_plus_slope_exact_margin_logloss": 4.105236860462986,
+      "exact_margin_logloss_gain": 0.001899624051443383,
+      "exact_margin_gain_bootstrap_95ci": [
+        -0.01189126556396642,
+        0.015786741016763608
+      ],
+      "market_residual_rmse": 14.928232067999758,
+      "slope_adjusted_residual_rmse": 14.912253109340167,
+      "mean_point_mse_gain": 0.4768198790308598
+    },
+    "FORWARD_2026_WEEK11": {
+      "n": 67,
+      "mean_signed_resid": -4.567164179104478,
+      "mean_signed_resid_95ci": [
+        -8.574626865671641,
+        -0.6266791044776147
+      ],
+      "mean_signed_resid_p_ttest": 0.027749220853962444,
+      "ols_beta_points_per_slope": -0.9813357336295258,
+      "pearson_r": -0.10174773291652778,
+      "n_abs_z_ge_1_243": 2,
+      "n_current_qualifier_regime": 0,
+      "market_three_way_logloss": 0.7911185737350146,
+      "market_plus_slope_three_way_logloss": 0.792428955458711,
+      "three_way_logloss_gain_market_minus_slope": -0.0013103817236963075,
+      "three_way_gain_bootstrap_95ci": [
+        -0.009273844944308945,
+        0.006747967444279693
+      ],
+      "three_way_gain_t_pvalue": 0.7508075229056765,
+      "market_exact_margin_logloss": 4.301842760267092,
+      "market_plus_slope_exact_margin_logloss": 4.307530900484514,
+      "exact_margin_logloss_gain": -0.005688140217423766,
+      "exact_margin_gain_bootstrap_95ci": [
+        -0.015083639307151321,
+        0.0031529573305726904
+      ],
+      "market_residual_rmse": 17.1072124093293,
+      "slope_adjusted_residual_rmse": 17.191132442247543,
+      "mean_point_mse_gain": -2.8783182289855618
+    }
+  },
+  "week11_exploratory_robustness": {
+    "n_forward": 67,
+    "n_high_z": 2,
+    "n_positive_signed_residual": 27,
+    "n_negative_signed_residual": 38,
+    "n_push": 2,
+    "sign_test_p": 0.2145391940081784,
+    "mean_asof_signed_margin_error": -4.567164179104478,
+    "median_asof_signed_margin_error": -2.5,
+    "mean_abs_z_below_half": -7.555555555555555,
+    "n_abs_z_below_half": 36,
+    "mean_abs_z_ge_1_243": -1.25,
+    "trimmed_abs30_mean": -3.2698412698412698,
+    "trimmed_abs30_n": 63,
+    "trimmed_abs30_ttest_p": 0.06371693388539261,
+    "mean_market_away_residual": 0.14925373134328357,
+    "away_higher_slope_n": 34,
+    "home_higher_slope_n": 33
+  }
+}

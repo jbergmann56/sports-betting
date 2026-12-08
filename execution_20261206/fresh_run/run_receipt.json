@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-05",
+  "production": "NO",
+  "source_authentication": "NOT VERIFIED",
+  "board_sha256": "a70cb14a1f36a766bcb3375a7a1863d525f5e6742ec4413d909f4451aeccb52c",
+  "schedule_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+  "retrospective": true,
+  "schedule_extension": {
+    "base_rows": 765,
+    "added": 10,
+    "duplicates_skipped": 0,
+    "output_rows": 775,
+    "base_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+    "extension_sha256": "3d606c4e99c21622b085e3a771ca6ee8168bf2533418e58b34c4610dc8d53278",
+    "output_sha256": "480234f21762dec0b688d64d0856b8bfd7c3e355eb26cbfbd03d9f7ef9d058d0",
+    "observed": "2026-12-03T22:10:00+00:00",
+    "cutoff": "2026-12-04T06:00:00+00:00",
+    "scope": "Source-declared reviewed schedule; provider identity and completeness not independently authenticated"
+  },
+  "status": "FAILED",
+  "error": "'utf-8' codec can't decode byte 0x92 in position 29940: invalid start byte"
+}

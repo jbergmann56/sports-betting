@@ -1,0 +1,172 @@
+{
+  "status": "COMPLETE_RESEARCH_ONLY",
+  "production": "NO",
+  "fresh_scoring_executed": true,
+  "fresh_scoring_source": "verified extracted R13 import members plus manually supplied Dec. 5 board and retrospective secondary results schedule",
+  "date": "2026-12-05",
+  "provider_week": 14,
+  "model_week": 90,
+  "cutoff_utc": "2026-12-05T16:01:00Z",
+  "schedule_observation_recorded_utc": "2026-12-07T00:35:34Z",
+  "retrospective": true,
+  "source_authentication": "NOT VERIFIED",
+  "limitations": [
+    "manual Bovada raw response, quote IDs, and quote timestamp unavailable",
+    "Week 13 score transcription was retrieved after the board cutoff and used retrospectively",
+    "SP+ capture retrieved after cutoff; only retrospective research EV, certified baseline EV withheld",
+    "this run does not change frozen release authority",
+    "authoritative gambling/modeldata directory was not present in the inspected workspace; data/history.sqlite contained no NCAAFB official_game_results rows",
+    "the original 01d618\u2026 import ZIP container was not available for rehash in this turn; extracted members matched the bundled 55-file manifest"
+  ],
+  "verified_extracted_model_members": 55,
+  "model_member_manifest": "execution_20261206/r13_import/IMPORT_SHA256SUMS",
+  "model_archive_sha256_declared": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "board_sha256": "a70cb14a1f36a766bcb3375a7a1863d525f5e6742ec4413d909f4451aeccb52c",
+  "schedule_source_sha256": "9fee6870956f2b6cd1c3a2d8e216c084e2b0f9a010a73b8bfd7c20d338228448",
+  "derived_schedule_sha256": "7f8aeb43700e83d398e56c3dc3a3f3bf0e3a70305566a974bc03e596238fca74",
+  "spplus_capture_sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b",
+  "model_rows": 50,
+  "positive_model_rows": 1,
+  "coverage": {
+    "internal_ev": {
+      "populated": 10,
+      "total": 50,
+      "missing": 40,
+      "invalid": 0
+    },
+    "conditional_ev": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "full_kelly": {
+      "populated": 10,
+      "total": 50,
+      "missing": 40,
+      "invalid": 0
+    },
+    "adjusted_kelly": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "baseline_ev": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "historical_cash_pnl": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "cash_pnl_per_bet": {
+      "populated": 0,
+      "total": 50,
+      "missing": 50,
+      "invalid": 0
+    },
+    "published_spplus_probability": {
+      "populated": 50,
+      "total": 50,
+      "missing": 0,
+      "invalid": 0
+    },
+    "published_spplus_margin": {
+      "populated": 50,
+      "total": 50,
+      "missing": 0,
+      "invalid": 0
+    },
+    "published_spplus_ml_ev_research": {
+      "populated": 10,
+      "total": 50,
+      "missing": 40,
+      "invalid": 0
+    }
+  },
+  "current_score_row_cash_values_assigned": 0,
+  "certified_spplus_baseline_values": 0,
+  "research_spplus_ev_values": 10,
+  "xlsx": "NCAAFB_20261205_integrated_research.xlsx",
+  "complete_csv": "NCAAFB_20261205_complete.csv",
+  "positive_ev_csv": "NCAAFB_20261205_positive_ev.csv",
+  "json": "complete_export.json",
+  "interactive_html": "all_records_display.html",
+  "positive_ev_html": "chat_display.html",
+  "unique_contracts_with_model_ev_comparison": 10,
+  "model_ev_comparison_columns": [
+    "Challenger EV",
+    "Challenger Conditional EV",
+    "Champion EV",
+    "Champion Conditional EV",
+    "Shadow V3 EV",
+    "Shadow V3 Conditional EV",
+    "Shared ML EV",
+    "Shared ML Conditional EV",
+    "Shared PFPA EV",
+    "Shared PFPA Conditional EV"
+  ],
+  "distinct_shadow_v3_comparisons": {
+    "contracts": 10,
+    "positive": 1,
+    "negative": 9
+  },
+  "shadow_v3_raw_scores": {
+    "rows": 10,
+    "ev_populated": 10,
+    "full_kelly_populated": 10,
+    "positive_ev": 1,
+    "negative_ev": 9
+  },
+  "spplus_research_ev": {
+    "rows": 10,
+    "positive": 4,
+    "negative": 6,
+    "status": "RETROSPECTIVE_UNVERIFIED"
+  },
+  "output_sha256": {
+    "NCAAFB_20261205_integrated_research_complete.xlsx": "bc54bfd54f106dd94818eb0e377c63f619fad43274d9342197f778a24259dfc0",
+    "NCAAFB_20261205_complete.csv": "68ab41c22ce13fc4189c0fe636614b52cae76ef9b6eafbb9fac62b37596d4875",
+    "NCAAFB_20261205_positive_ev.csv": "647a5cb14530ed6a2c203aa644be02d1993045c872c9fa74becbec3acde2defa",
+    "complete_export.json": "92c8ffd0c500801b49eda93274f26baf4405b32e0114c95f3bbb3546944d361c",
+    "all_records_display.html": "aab26b736f19206c798bec795ce8ac4455fec13ef22f280a19de67390508ac60",
+    "chat_display.html": "b59005ac21596d4781d7396ab8fa6f5656595af0e5fc70c8e19bdbeef270f3d5",
+    "all.csv": "9088f4cec16731190f1c8322bdbb221d25de78b3e6fedc5b076321822b7799f7",
+    "features.csv": "75621aac67d1a905c957ced831d08e2cd0978ad9b5821513e01788061094112c",
+    "ncaafb_cash_pnl_2026-11-24_to_2026-12-01.csv": "af07a11511f0fb1f2e2e4b172a60c092b82e8ccf9234b2dc9b2e1760209cc80d",
+    "ncaafb_cash_join_audit.csv": "d7785e32ca6c791cf84999c96d2d6ec181c1677bc0e6032b6c468a90b9aab6a8",
+    "archived_exact_prebet_score_rows.csv": "108b8cc251cbcb3b9495ed10092ee39012965cf31793cd42c821af0f99e936b4"
+  },
+  "model_input_verification": {
+    "expected_import_archive_sha256_from_bridge": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+    "container_zip_available_for_rehash": false,
+    "extracted_import_members_verified_against_manifest": 55,
+    "manifest_entry_count": 55,
+    "manifest_sha256": "90b63c947a3e34f9cdd9a5c6012f8bd56948d7b04a24fe2438c16319fea1b9bd",
+    "code_and_model_file_sha256": {
+      "IMPORT_SHA256SUMS": "90b63c947a3e34f9cdd9a5c6012f8bd56948d7b04a24fe2438c16319fea1b9bd",
+      "tools/daily.py": "a4b351558d9d96ade980d6e748d4c017d6fc2d983271ff1707488bc54b0dd3f9",
+      "tools/refresh_features.py": "949b16e93547fc0280673ded90d4c7805a25f0b0b46b1188287e5b148574525c",
+      "tools/score_all.py": "c9ad7ae5dd8c2aec4b9b7b377bfdfc0cf6695e4e6e6273caa8714d2ee9fa4547",
+      "tools/score_shadow.py": "98c35acb58c476c5ef9c0cae19112c2a78df7a20d5775cfd4a9859b5a90ff382",
+      "tools/spplus.py": "7a83b2ed574aa76fafd625e880346389ce81d586986ff3520c51f5cbb72aff3f",
+      "tools/render_betsheet.py": "3bc28f0a05976b4ed07ebd8a84c665e3cd8c1101d730a1b077cdbaffefc35d29",
+      "src/sports_platform/models/cfb_features.py": "855ca8bb81c1d119b26d59bfda02564b6d2226ecbd09db22ace5abe4955a5ab4",
+      "models/NCAAFB_week11_complete_dual_score.zip": "7f877ac8ecf04ce8dd382b9096f01a1b841645adab4d587b1c89d217cf7e11cd"
+    }
+  },
+  "schedule_source_audit": {
+    "authoritative_modeldata_directory_present": false,
+    "project_history_db_sha256": "55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577",
+    "project_history_db_ncaafb_official_results": 0,
+    "week13_results_used": "secondary source cross-checked, complete 69-game schedule; retrieved after board cutoff",
+    "week14_full_schedule_games": 10,
+    "week14_board_games": 5,
+    "week14_nonboard_games_excluded": 5
+  }
+}

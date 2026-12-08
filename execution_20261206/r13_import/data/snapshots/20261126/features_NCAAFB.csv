@@ -1,0 +1,68 @@
+matchup,event_id,slope_diff,z,pfpa,source,status
+TCU @ Texas Tech,401856879,-1.2356958493646348,-0.5093470002499692,49.6,Nov25 reconstructed slope; archival PFPA,Research
+Buffalo @ Akron,401866472,0.7896583607532754,0.32549281239294897,51.3888889,Nov25 reconstructed slope; archival PFPA,Research
+Mississippi State @ Ole Miss,401856762,-0.9503629354141956,-0.3917343499623067,55.75,Nov25 reconstructed slope; archival PFPA,Research
+Nebraska @ Iowa,401858536,-0.7552577683813819,-0.31131307832614347,43.05,Nov25 reconstructed slope; archival PFPA,Research
+Toledo @ Ohio,401866473,1.1277682252318462,0.46485983002567194,52.05,Nov25 reconstructed slope; archival PFPA,Research
+Tulsa @ UTSA,401862840,2.8760585252546713,1.1854954300728935,58.35,Nov25 reconstructed slope; archival PFPA,Research
+Appalachian State @ South Alabama,401869930,-0.44402827001972156,-0.1830259990571441,55.65,Nov25 reconstructed slope; archival PFPA,Research
+Florida @ Florida State,401856759,0.2492635720910148,0.10274506690415038,56.75,Nov25 reconstructed slope; archival PFPA,Research
+North Dakota State @ San Jose State,401864549,-0.046918084236343915,-0.01933937503759093,41.1454545,Nov25 reconstructed slope; archival PFPA,Research
+Temple @ Memphis,401862838,-0.6829059533943604,-0.2814900600282114,59.0,Nov25 reconstructed slope; archival PFPA,Research
+Air Force @ New Mexico,401864546,2.356713664787499,0.9714243486573441,45.5,Nov25 reconstructed slope; archival PFPA,Research
+Minnesota @ Wisconsin,401858544,-0.429059590483702,-0.17685599207420014,43.3,Nov25 reconstructed slope; archival PFPA,Research
+Texas @ Texas A&M,401856756,1.9904549127387279,0.8204545151281146,45.3,Nov25 reconstructed slope; archival PFPA,Research
+West Virginia @ Utah,401856880,-0.4914790081022037,-0.20258493106649436,62.15,Nov25 reconstructed slope; archival PFPA,Research
+Boston College @ Miami Florida,401858311,1.5610757450026536,0.6434667950765747,,Nov25 reconstructed slope; archival PFPA,Research
+Central Michigan @ Ball State,401866474,0.5645542327311821,0.2327061348210435,51.2,Nov25 reconstructed slope; archival PFPA,Research
+Connecticut @ Wyoming,401861969,0.3584527403118918,0.1477522386298537,51.6,Nov25 reconstructed slope; archival PFPA,Research
+Louisiana Tech @ Georgia Southern,401869954,-0.4763978015164553,-0.19636854105551332,51.65,Nov25 reconstructed slope; archival PFPA,Research
+Louisville @ Kentucky,401856761,2.8281654640107634,1.1657541749008253,56.5,Nov25 reconstructed slope; archival PFPA,Research
+Michigan @ Ohio State,401858540,0.2683682700580241,0.11061991782736201,44.8181818,Nov25 reconstructed slope; archival PFPA,Research
+NC State @ North Carolina,401858313,1.5531395503796688,0.6401955395109793,52.2,Nov25 reconstructed slope; archival PFPA,Research
+Navy @ Charlotte,401862842,0.7250890659786796,0.2988777059178348,57.0166667,Nov25 reconstructed slope; archival PFPA,Research
+Notre Dame @ Syracuse,401858314,0.27081538591405285,0.11162860545965701,52.0045455,Nov25 reconstructed slope; archival PFPA,Research
+Illinois @ Northwestern,401858537,1.7568980926312951,0.7241836845909645,48.85,Nov25 reconstructed slope; archival PFPA,Research
+LSU @ Arkansas,401856758,-4.288708806962081,-1.7677820694266695,48.45,Nov25 reconstructed slope; archival PFPA,Research
+Florida Atlantic @ East Carolina,401862837,1.7318187739940925,0.7138461280452009,56.45,Nov25 reconstructed slope; archival PFPA,Research
+Kennesaw State @ Western Kentucky,401870804,-0.31743594816317744,-0.13084534357831965,54.2,Nov25 reconstructed slope; archival PFPA,Research
+Marshall @ UL Monroe,401871102,-0.979909971878766,-0.40391347510644604,,Nov25 reconstructed slope; archival PFPA,Research
+Southern Mississippi @ Old Dominion,401871103,-1.8995477381431618,-0.7829830801425073,54.6,Nov25 reconstructed slope; archival PFPA,Research
+Army @ Rice,401862841,-0.5060809397600876,-0.20860376660083915,54.1222222,Nov25 reconstructed slope; archival PFPA,Research
+Central Florida @ Colorado,401856875,-0.9273014304088378,-0.3822285250444936,51.35,Nov25 reconstructed slope; archival PFPA,Research
+Coastal Carolina @ James Madison,401869947,-0.05482631979436636,-0.02259910603111979,54.0,Nov25 reconstructed slope; archival PFPA,Research
+Kansas State @ Iowa State,401856878,-0.6173834389490129,-0.25448204167261607,56.8,Nov25 reconstructed slope; archival PFPA,Research
+Liberty @ Missouri State,401871063,-2.2275351938511494,-0.9181776968197268,50.05,Nov25 reconstructed slope; archival PFPA,Research
+New Mexico State @ Middle Tennessee State,401871083,-1.5570367814611883,-0.6418019566254121,52.6,Nov25 reconstructed slope; archival PFPA,Research
+Sam Houston State @ Florida International,401871082,-0.3038321151614234,-0.125237918794213,43.6,Nov25 reconstructed slope; archival PFPA,Research
+UL Lafayette @ Georgia State,401869959,0.036144567585248755,0.01489859101197497,56.4,Nov25 reconstructed slope; archival PFPA,Research
+South Carolina @ Clemson,401856764,-1.1678995116718054,-0.4814017245176504,47.9,Nov25 reconstructed slope; archival PFPA,Research
+Troy @ Arkansas State,401869939,-0.19415130219350774,-0.08002809382076947,50.2,Nov25 reconstructed slope; archival PFPA,Research
+Virginia @ Virginia Tech,401858317,2.488539195310147,1.0257621038279194,52.2,Nov25 reconstructed slope; archival PFPA,Research
+Cincinnati @ BYU,401856876,-1.328424142776197,-0.5475690903474338,54.45,Nov25 reconstructed slope; archival PFPA,Research
+Duke @ Wake Forest,401858312,-0.2719874887511158,-0.11211173977167194,51.35,Nov25 reconstructed slope; archival PFPA,Research
+Georgia Tech @ Georgia,401856760,-0.7503106424107824,-0.3092739003404933,54.7,Nov25 reconstructed slope; archival PFPA,Research
+Jacksonville State @ Delaware,401871062,-1.2874007886006527,-0.5306594904647043,54.0,Nov25 reconstructed slope; archival PFPA,Research
+Massachusetts @ Bowling Green,401866475,-0.78953104207317,-0.32544033233661407,47.6222222,Nov25 reconstructed slope; archival PFPA,Research
+Penn State @ Maryland,401858539,-1.9931916739195215,-0.8215825929626032,53.0,Nov25 reconstructed slope; archival PFPA,Research
+SMU @ Stanford,401858316,-2.8828324423467073,-1.1882876012633563,58.4,Nov25 reconstructed slope; archival PFPA,Research
+Tulane @ South Florida,401862839,0.11164550612391588,0.04601966063481188,46.3863636,Nov25 reconstructed slope; archival PFPA,Research
+USC @ UCLA,401858543,0.1699312979167944,0.07004474190554824,50.2272727,Nov25 reconstructed slope; archival PFPA,Research
+UTEP @ Northern Illinois,401864550,-1.2986618762656734,-0.535301248567784,49.55,Nov25 reconstructed slope; archival PFPA,Research
+UAB @ North Texas,401862843,1.6193928457534228,0.6675047817267301,57.55,Nov25 reconstructed slope; archival PFPA,Research
+Michigan State @ Rutgers,401858542,-0.9600335641717773,-0.39572052969313454,48.45,Nov25 reconstructed slope; archival PFPA,Research
+Oklahoma @ Missouri,401856763,2.006100186028667,0.8269034103173466,45.1636364,Nov25 reconstructed slope; archival PFPA,Research
+Boise State @ Colorado State,,,,72.95,Nov25 reconstructed slope; archival PFPA,Missing exact feature match
+Kansas @ Oklahoma State,401856877,0.9652030467742341,0.39785136185362097,62.95,Nov25 reconstructed slope; archival PFPA,Research
+San Diego State @ Washington State,,,,52.9,Nov25 reconstructed slope; archival PFPA,Missing exact feature match
+Purdue @ Indiana,401858538,-1.1511939503083384,-0.4745157844440078,51.0,Nov25 reconstructed slope; archival PFPA,Research
+Tennessee @ Vanderbilt,401856765,0.0005571877261143499,0.0002296697015033025,47.75,Nov25 reconstructed slope; archival PFPA,Research
+Auburn @ Alabama,401856757,1.532841289610575,0.6318287085967657,52.65,Nov25 reconstructed slope; archival PFPA,Research
+Pittsburgh @ California,401858315,-0.03569345657296963,-0.014712645545700042,51.2,Nov25 reconstructed slope; archival PFPA,Research
+Washington @ Oregon,401858541,-1.338435669199125,-0.5516957862120058,48.4,Nov25 reconstructed slope; archival PFPA,Research
+Arizona State @ Arizona,401856873,1.4438645289592063,0.5951529795708596,55.4,Nov25 reconstructed slope; archival PFPA,Research
+Nevada @ UNLV,401864548,-0.6562190075013197,-0.2704898484118637,46.55,Nov25 reconstructed slope; archival PFPA,Research
+Baylor @ Houston,401856874,0.9249319109861784,0.38125182223321025,51.25,Nov25 reconstructed slope; archival PFPA,Research
+Texas State @ Utah State,,,,53.4,Nov25 reconstructed slope; archival PFPA,Missing exact feature match
+Oregon State @ Fresno State,,,,59.6227273,Nov25 reconstructed slope; archival PFPA,Missing exact feature match
+Sacramento State @ Hawaii,401864547,-0.16498671700794,-0.06800661298028463,42.8,Nov25 reconstructed slope; archival PFPA,Research

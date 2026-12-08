@@ -1,0 +1,3 @@
+date_ct,kickoff_ct,event,selection,american_odds,model,segment,tier,model_ev_pct,spplus_ev,full_kelly_pct,adjusted_kelly_pct,actual_cash_pnl_per_signal_usd,cash_pnl_linkage,signal_status,production_authorized
+2026-11-28,11:45 AM CT,LSU @ Arkansas,Arkansas +14.5,-115,W8+ Spread Champion v2,Spread | B+ provisional,B+ provisional,9.258,,10.6468,,-38,SHARED ACTUAL TICKET — NON-ADDITIVE ACROSS SIGNALS,PRE-WAGER REPORT; RESEARCH ONLY,false
+2026-11-28,11:45 AM CT,LSU @ Arkansas,Arkansas +14.5,-115,Frozen Continuous v1,Spread | B+ provisional,B+ provisional,11.1724,,12.8483,,-38,SHARED ACTUAL TICKET — NON-ADDITIVE ACROSS SIGNALS,PRE-WAGER REPORT; RESEARCH ONLY,false

@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-12-06T08:52:16.5569073Z",
+  "supplements": "integrated_run_receipt.json",
+  "purpose": "Append-only verification after the Dec. 5 research run; original receipt and score exports are unchanged",
+  "r13_archive": {
+    "path": "C:\\Github\\Sports-Betting\\.local_archive\\NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip",
+    "bytes": 463703,
+    "sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+    "expected_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+    "verified": true
+  },
+  "historical_store_audit": {
+    "path": "C:\\Users\\jberg\\Documents\\ChatGPT\\Gambling\\CROSS_SPORT_PIPELINE_V2\\CROSS_SPORT_SCORING_PNL_BRIDGE_V1\\CROSS_SPORT_WITH_PNL_REV5_20261118.sqlite",
+    "sha256": "45ab1ae0091faee771f73f3ecfab60aeb32868fd6b6be72f8e2a16910eff87fd",
+    "sport": "NCAAFB",
+    "scored_rows": 6846,
+    "games": 188,
+    "latest_game_start_utc": "2026-11-22T03:30:00Z",
+    "non_null_adjusted_kelly": 36,
+    "adjusted_kelly_scope": "zero-allocation research totals only; none apply to the Dec. 5 board"
+  },
+  "verification": {
+    "local_focused_tests": "52 passed, 0 skipped",
+    "daily_workbook_integration": "not rerun locally; openpyxl unavailable",
+    "github_actions_run_id": "47629985310",
+    "github_actions_conclusion": "success",
+    "github_pr_head": "8840715afe17440f42832041ed7025d808e0b921",
+    "github_pr_state": "open draft, unmerged",
+    "model_promotion": "NO"
+  },
+  "scope_note": "Retrospective research only. No quote timing/IDs or exact current-board cash join added."
+}

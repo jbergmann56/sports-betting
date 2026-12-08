@@ -20,7 +20,19 @@ class DisplayTests(unittest.TestCase):
     def test_columns(self):
         row = translate(fixture())
         self.assertEqual(project([row], "NBA")["columns"], COLUMNS)
-        self.assertEqual(project([row], "NCAAFB")["columns"], COLUMNS + ["Paper P&L"])
+        self.assertEqual(project([row], "NCAAFB")["columns"], COLUMNS + ["Segment", "Paper P&L"])
+
+    def test_segment_is_visible_and_missing_reason_is_preserved(self):
+        missing = translate(fixture(segment="", status="Original spread eligibility not met"))
+        view = project([missing], "NCAAFB", positive_only=False)
+        self.assertIsNone(view["rows"][0]["Segment"])
+        self.assertEqual(view["rows"][0]["_metadata"]["segment_null_reason"],
+                         "Original spread eligibility not met")
+        self.assertIn("segment_null_reason", view["rows"][0]["_metadata"])
+
+        present = translate(fixture(segment="Moderate"))
+        projected = project([present], "NCAAFB", positive_only=False)["rows"][0]
+        self.assertEqual(projected["Segment"], "Moderate")
 
     def test_paper_values(self):
         self.assertAlmostEqual(translate(fixture())["Paper P&L"], 3.3577807056067925)
@@ -61,10 +73,15 @@ class DisplayTests(unittest.TestCase):
     def test_complete_export(self):
         source = fixture(ev="-.1")
         cols, rows = excel_rows([translate(source)],"NCAAFB")
-        self.assertEqual(cols[:10], COLUMNS + ["Paper P&L"])
+        self.assertEqual(cols[:11], COLUMNS + ["Segment", "Paper P&L"])
         self.assertEqual(len(rows),1)
-        for k,v in source.items():
-            self.assertEqual(rows[0][k],v)
+        self.assertEqual(len(cols), len({column.casefold() for column in cols}))
+        for source_field, export_field in (("tier", "model_tier"), ("ev", "model_ev"),
+                                           ("segment", "model_segment"), ("market", "model_market")):
+            self.assertIn(export_field, cols)
+            self.assertEqual(rows[0][export_field], translate(source).get(source_field))
+        self.assertEqual(rows[0]["EV"], -.1)
+        self.assertEqual(project(rows, "NCAAFB", positive_only=False)["rows"][0]["Segment"], None)
 
 
     def test_metadata_provenance(self):
@@ -110,7 +127,7 @@ class DisplayTests(unittest.TestCase):
         rows = [translate(fixture()), translate(fixture(ev="-.1"))]
         chat = project(rows, "NCAAFB")
         columns, export = excel_rows(rows, "NCAAFB")
-        self.assertEqual(columns[:10], chat["columns"])
+        self.assertEqual(columns[:11], chat["columns"])
         self.assertEqual(len(export), 2)
         self.assertEqual(len(chat["rows"]), 1)
         for field in chat["columns"]:
@@ -146,6 +163,18 @@ class DisplayTests(unittest.TestCase):
         self.assertEqual(row["_metadata"]["baseline_status"], "NO_FORECAST_MATCH")
         for key in ("baseline_ev", "baseline_point_edge", "baseline_probability"):
             self.assertIsNone(row["_metadata"][key])
+
+    def test_side_by_side_model_ev_keeps_negative_zero_and_missing(self):
+        row = translate(fixture(
+            **{"Champion EV": "-.025", "Champion Conditional EV": "0",
+               "Challenger EV": "", "status_reason": "NOT_ELIGIBLE"}))
+        meta = project([row], "NCAAFB")["rows"][0]["_metadata"]
+        self.assertEqual(meta["comparison_ev"]["Champion EV"], -.025)
+        self.assertEqual(meta["comparison_ev"]["Champion Conditional EV"], 0)
+        self.assertIsNone(meta["comparison_ev"]["Challenger EV"])
+        self.assertEqual(meta["comparison_ev_null_reason"]["Challenger EV"],
+                         "NOT_ELIGIBLE")
+        self.assertIsNone(meta["comparison_ev_null_reason"]["Champion EV"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,107 @@
+{
+  "status": "COMPLETE_RESEARCH_ONLY",
+  "production": "NO",
+  "model_archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "source_ledger_sha256": "c01885dd9bd14e9707694b74f41f0d24c1b5b7bebca540d982cb6d753719a557",
+  "spplus_source_sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b",
+  "score_rows": 50,
+  "positive_internal_ev_rows": 1,
+  "spplus_research_ev_populated": 10,
+  "certified_spplus_ev_populated": 0,
+  "adjusted_kelly_populated": 0,
+  "cash_score_row_pnl_populated": 0,
+  "segment_values_populated": 0,
+  "files": {
+    "NCAAFB_20261205_Betsheet.csv": {
+      "bytes": 41610,
+      "sha256": "e94a15f05e441e942165482f98f6d7491cc035441255aaaa39245303d228eb5f"
+    },
+    "NCAAFB_20261205_Betsheet.html": {
+      "bytes": 91802,
+      "sha256": "75cba340e865169f6124f0e371b04f439d1f486d46182bda72b8d300f30b7275"
+    },
+    "NCAAFB_20261205_Betsheet.json": {
+      "bytes": 143877,
+      "sha256": "e9e9bf8ce9eddaf6e0047bc67072704291eb80e62b1ec9b27a4c2638e820ec28"
+    },
+    "NCAAFB_20261205_Betsheet.xlsx": {
+      "bytes": 59196,
+      "sha256": "d7241d8d0a9207a2a6f4646ad957209561c845797ceba7efa29236579dfa8a3e"
+    },
+    "NCAAFB_20261205_Positive_EV_View.html": {
+      "bytes": 91802,
+      "sha256": "47471164b22229a7dc5dd35a9bf1b8c771f6b6e79cd205155c2733a85f14bd91"
+    },
+    "NCAAFB_historical_account_cash_summary.csv": {
+      "bytes": 721,
+      "sha256": "89aa07f58551c80029d7b06159b65e93aea663d71022501d967ebc82244fc5b0"
+    },
+    "NCAAFB_historical_account_cash_summary.json": {
+      "bytes": 3015,
+      "sha256": "720f94e93f067dde439e84d52e9ca9d0c0f969903f1b6df4ad6d487ce79d8add"
+    },
+    "account_history_integration_receipt.json": {
+      "bytes": 3821,
+      "sha256": "4dba8c0c9066dd133e3a4468225d4bae68f277e4864d792e3584207f3fac9817"
+    },
+    "all_records_display.json": {
+      "bytes": 105935,
+      "sha256": "3526fe1cec2f5608378eb04dde376d423c358746771d4bcb0f1ad22bf73fdf53"
+    },
+    "board_manual_chat.csv": {
+      "bytes": 969,
+      "sha256": "a70cb14a1f36a766bcb3375a7a1863d525f5e6742ec4413d909f4451aeccb52c"
+    },
+    "chat_display.json": {
+      "bytes": 3522,
+      "sha256": "7d2fdfc73064de9cf4d23e3738a3a29974f1f054fd4f9d291cde14baceaea840"
+    },
+    "historical_cash_cohort_unmatched.csv": {
+      "bytes": 314,
+      "sha256": "af07a11511f0fb1f2e2e4b172a60c092b82e8ccf9234b2dc9b2e1760209cc80d"
+    },
+    "model_features.csv": {
+      "bytes": 2583,
+      "sha256": "306ac031385a08344924d510f51efeb4d88ebf66897263341296aeee7994b915"
+    },
+    "presentation_receipt.json": {
+      "bytes": 14253,
+      "sha256": "5dc9e825bf303dc561937093ed8b011cbb74bba022ccf9f92aa32f97202644fd"
+    },
+    "r13_raw_all.csv": {
+      "bytes": 19551,
+      "sha256": "c01885dd9bd14e9707694b74f41f0d24c1b5b7bebca540d982cb6d753719a557"
+    },
+    "run_receipt.json": {
+      "bytes": 1546,
+      "sha256": "ec2c854e6512b3b4f1708b73b155939cfb15e2063098e62d82f879fe82cc8443"
+    },
+    "schedule_research_reconstructed.csv": {
+      "bytes": 195157,
+      "sha256": "9fee6870956f2b6cd1c3a2d8e216c084e2b0f9a010a73b8bfd7c20d338228448"
+    },
+    "spplus_capture_unverified.csv": {
+      "bytes": 1983,
+      "sha256": "80c52f609f43d50aaee65c79a511bb487dd5721c576c51402639d61dc9c6440b"
+    },
+    "week13_results_secondary_transcription.csv": {
+      "bytes": 20679,
+      "sha256": "110dcf7ee3912c433bc7b9231966821097a54c747e472e950f3cd9ecd81c98a1"
+    },
+    "week13_secondary_source_receipt.json": {
+      "bytes": 909,
+      "sha256": "890fc885b55decff5e52ff1c160f47bf0f2cdbf3c56fce372b923144bbd64590"
+    },
+    "week14_schedule_extension.csv": {
+      "bytes": 2712,
+      "sha256": "3d606c4e99c21622b085e3a771ca6ee8168bf2533418e58b34c4610dc8d53278"
+    }
+  },
+  "historical_account_performance": {
+    "source_baseline_sha256": "da585166d45050f853d0fb22386db7fb4e7b437e3619ee9f08f71efc7d279665",
+    "source_dq_status": "PASSED",
+    "data_through": "2026-11-10",
+    "workbook_sheet": "Account cash history",
+    "score_row_values_assigned": false
+  }
+}

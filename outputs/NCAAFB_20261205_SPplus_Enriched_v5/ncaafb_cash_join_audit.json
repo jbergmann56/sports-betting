@@ -1,0 +1,48 @@
+{
+  "status": "RECONCILED_CASH_WITHOUT_VERIFIED_PREBET_MODEL_ATTRIBUTION",
+  "cash_source_sha256": "F77DAE0D962630AD4E35AEE9EF87D86D6193A47C2AFD57C5C8ADD767DE9460AB",
+  "r13_snapshot_path": "execution_20261206/r13_import/data/snapshots/20261126/ALL_SPORTS_BETSHEET_20261126_TIMESTAMPED.csv",
+  "r13_snapshot_sha256": "348A5082720042459586576FB7A59E61C3A17968E25E532A42D8C168BE7A9162",
+  "timestamp_basis": "R13 original betsheet submission proxy; native bookmaker time not verified",
+  "score_rows_unchanged": true,
+  "records": [
+    {
+      "event": "LSU @ Arkansas",
+      "selection": "Arkansas +14.5",
+      "actual_price": -115,
+      "risk_usd": 38,
+      "outcome": "Loss",
+      "pnl_usd": -38,
+      "placed_utc": "2026-11-26T00:34:43.305512844Z",
+      "settled_utc": "2026-11-28T21:11:27.050441506Z",
+      "candidate_record": "Shadow v3 | Arkansas +14.5 | -115.0 | Pass (shadow research)",
+      "candidate_quote_observed_at_proxy": "2026-11-26T07:48:52.645119-06:00",
+      "candidate_scoring_run_timestamp_proxy": "2026-11-26T08:00:31.256023-06:00",
+      "candidate_native_timestamp_verified": "NO",
+      "exact_selection_line_price_match": true,
+      "candidate_status": "Research positive",
+      "candidate_production": "NO",
+      "join_decision": "NO_VERIFIED_PREBET_MODEL_JOIN",
+      "join_rationale": "Selection, line, and price match, but the archived quote-observation and scoring-run timestamps are proxies that postdate placement; native bookmaker time is absent. The model row is shadow research / production NO."
+    },
+    {
+      "event": "Tulsa @ UTSA",
+      "selection": "Tulsa -1.0",
+      "actual_price": -112,
+      "risk_usd": 1,
+      "outcome": "Loss",
+      "pnl_usd": -1,
+      "placed_utc": "2026-11-27T13:49:00.488246324Z",
+      "settled_utc": "2026-11-27T20:34:01.993Z",
+      "candidate_record": "Shadow v3 | Tulsa +1 | -115.0 | Pass (shadow research)",
+      "candidate_quote_observed_at_proxy": "2026-11-26T07:48:52.645119-06:00",
+      "candidate_scoring_run_timestamp_proxy": "2026-11-26T08:00:31.256023-06:00",
+      "candidate_native_timestamp_verified": "NO",
+      "exact_selection_line_price_match": false,
+      "candidate_status": "Research positive",
+      "candidate_production": "NO",
+      "join_decision": "NO_EXACT_SELECTION_LINE_PRICE_MATCH",
+      "join_rationale": "The closest archived same-team row is Tulsa +1 at -115.0; it does not match the wager's selection, line, and price. No P&L is assigned."
+    }
+  ]
+}

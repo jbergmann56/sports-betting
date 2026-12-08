@@ -168,22 +168,48 @@ expand model research. Plan B statistical research remains separate.
       outputs. The output is explicitly research-only because the standalone
       schedule and quote timestamp are not verified.
 - [x] Add the complete scored ledger to the committed daily interactive output,
-      with a positive-EV view control; retain the chat summary as a separate view.
+      with a positive-EV view control; retain the chat summary as a separate
+      view. The complete view also displays Segment beside Model/Tier/Status;
+      missing structural segments remain blank with their reason available.
 - [x] Label integer-line conditional Full Kelly as a single-bet diagnostic while
       preserving the frozen ledger and distinct adjusted-sizing authority.
 - [x] Render the NCAAFB daily interactive chat and complete ledger as compact
       sortable tables with separate default views and mobile horizontal scrolling.
 - [x] Carry a separately labeled retrospective SP+ moneyline EV estimate through
       the full export, interactive ledger, and numerical coverage receipt.
+- [x] Surface all available model-specific EV comparisons side by side in the
+      NCAAFB interactive all-record view, including negative/zero values and
+      separately labeled conditional EV; keep unavailable comparisons blank
+      with the source row status reason.
 - [x] Exclude the unavailable postseason Champion from the current run at the
       user's direction. Use the available late-season regular-season models as
       research challengers only; keep production authorization `NO`.
 - [ ] Populate only independently computable model EV, SP+ EV, and Adjusted
       Kelly; retain explicit missing reasons.
+- [x] Capture the exact published SP+ Week 14 forecasts for all five games on
+      the Dec. 5 manual board from the identified `FBS Week 14` source sheet;
+      retain the source URL, row identity, kickoff, source modification time,
+      retrieval time, and unverified observation status. The existing 50-row
+      ledger was then projected through the presentation renderer, populating
+      separate retrospective SP+ ML EV for 10/50 records in the complete
+      exports. This did not rerun R13 scoring; certified baseline EV remains
+      empty and quote-timing reconciliation remains open.
+- [x] Preserve record-level EV, Full Kelly, and Adjusted Kelly missing reasons
+      in the complete NCAAFB export and interactive metadata. Existing reasons
+      pass through; missing EV/Full Kelly reasons use the row's existing status
+      reason; absent Adjusted Kelly defaults to `NOT_SUPPLIED_BY_RELEASE`. No
+      missing value is converted to zero.
+- [x] Make complete NCAAFB export headers import-safe for case-insensitive CSV
+      readers while retaining display and source fields under distinct names;
+      protect the schema with a regression test.
 - [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
       2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
       separate from the Dec. 1 Week 90 board because no verified pre-bet join
       exists.
+      A separate local-only historical archive audit found 2 of 36 score
+      archives predate placement and 34 postdate placement; all account rows
+      remain `NOT_INDEPENDENTLY_VERIFIED`, so none are treated as verified
+      model-attributed cash. See S21; the Dec. 5 ledger remains 0/50 cash-joined.
 - [ ] Reconcile the integrated outputs against standalone board/schedule and
       postseason authority; do not assign the historical cash cohort to current
       board rows without a verified join.

@@ -1,0 +1,53 @@
+{
+  "status": "RECONCILED_CASH_COHORTS_WITH_1USD_CONTROL_SEPARATED",
+  "source": "ncaafb_reconciled_historical_cash.csv",
+  "source_sha256": "AF07A11511F0FB1F2E2E4B172A60C092B82E8CCF9234B2DC9B2E1760209CC80D",
+  "board_score_row_join": 0,
+  "records": [
+    {
+      "settlement_id": "BGSS_84111244211_7121145054_LOST",
+      "event_id": "34026405",
+      "event": "LSU @ Arkansas",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "selection": "Arkansas +14.5",
+      "price": "-115",
+      "risk_usd": "38.00",
+      "outcome": "Loss",
+      "pnl_usd": "-38.00",
+      "cohort_role": "PRIMARY_HISTORICAL_COHORT"
+    },
+    {
+      "settlement_id": "BGSS_84072683582_7124393226_LOST",
+      "event_id": "34036831",
+      "event": "Tulsa @ UTSA",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "selection": "Tulsa -1.0",
+      "price": "-112",
+      "risk_usd": "1.00",
+      "outcome": "Loss",
+      "pnl_usd": "-1.00",
+      "cohort_role": "CONTROL_1_USD"
+    }
+  ],
+  "cohorts": {
+    "primary": {
+      "count": 1,
+      "risk_usd": 38.0,
+      "pnl_usd": -38.0,
+      "pnl_per_bet_usd": -38.0
+    },
+    "control_1_usd": {
+      "count": 1,
+      "risk_usd": 1.0,
+      "pnl_usd": -1.0,
+      "pnl_per_bet_usd": -1.0
+    },
+    "combined": {
+      "count": 2,
+      "risk_usd": 39.0,
+      "pnl_usd": -39.0,
+      "pnl_per_bet_usd": -19.5
+    }
+  },
+  "interpretation": "Control is separate from primary historical cohort; neither record is joined to Dec. 5 score rows or attributed to an original model."
+}

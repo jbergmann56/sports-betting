@@ -1,0 +1,59 @@
+{
+  "purpose": "Append-only source coverage audit for scorecard fields; no scoring or wager attribution was changed.",
+  "shared_modeldata": {
+    "current_database": "Sports-Betting/data/gambling.sqlite",
+    "sha256": "9c70f10fc7cab1c63e18f480eacb57f8be96b129eacca01e640c667157fb6514",
+    "ncaafb_official_results_rows": 0,
+    "ncaafb_model_score_rows": 2574,
+    "latest_ncaafb_score_utc": "2026-11-10T13:38:49.886063+00:00",
+    "ncaafb_quote_rows": 3288,
+    "latest_ncaafb_quote_utc": "2026-11-12T13:38:39+00:00",
+    "current_dec5_board_coverage": "NONE"
+  },
+  "latest_gambling_project_backup": {
+    "archive": "Gambling/backups/nba-plan-a-20261205/gambling-pre-dec04-finals.sqlite.zip",
+    "archive_sha256": "09521FCB500CCBEA72C7E6A4700EDEB5B76C3E28547D053BA8E5610F874B4187",
+    "embedded_database_sha256": "2210AEC9469C6E969950DDD949B952A374484680567559D6E225EE1FCC9197FA",
+    "ncaafb_official_results_rows": 0,
+    "ncaafb_model_score_rows": 2574,
+    "latest_ncaafb_score_utc": "2026-11-10T13:38:49.886063+00:00",
+    "latest_ncaafb_quote_utc": "2026-11-12T13:38:39+00:00"
+  },
+  "actual_accounts_database": {
+    "database": "Sports-Betting/data/accounts/accounts.sqlite",
+    "sha256": "8aa2c2a0f5e2e99b80bbf68f51360bceda6c3932c1fee100379b6d451cfba404",
+    "latest_cleansing_run_status": "PASSED",
+    "ncaafb_settled_baseline_wagers": 237,
+    "placed_utc_range": [
+      "2026-09-02T16:21:00Z",
+      "2026-11-07T11:34:33Z"
+    ],
+    "baseline_stake_usd": 6841.69,
+    "baseline_pnl_usd": -882.59,
+    "independent_validation": "NOT_INDEPENDENTLY_VERIFIED",
+    "exact_archive_prebet_cohort": {
+      "records": 36,
+      "stake_usd": 652.53,
+      "pnl_usd": -185.54,
+      "positive_sized": 31,
+      "pass_no_stake": 5,
+      "independent_validation": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    "dec5_board_attribution": "NONE; source coverage ends before the board, and model-score links do not provide a verified prebet join"
+  },
+  "reconciled_nov24_dec1_cash_cohort": {
+    "source_sha256": "F77DAE0D962630AD4E35AEE9EF87D86D6193A47C2AFD57C5C8ADD767DE9460AB",
+    "settled_bets": 2,
+    "stake_usd": 39.0,
+    "pnl_usd": -39.0,
+    "pnl_per_bet_usd": -19.5,
+    "current_score_row_attribution": "NONE; timestamp/authorization join not verified"
+  },
+  "scorecard_effect": {
+    "new_score_values_added": 0,
+    "cash_values_assigned_to_dec5_score_rows": 0,
+    "adjusted_kelly_values_added": 0,
+    "missing_reasons_preserved": true,
+    "production_authorized": "NO"
+  }
+}

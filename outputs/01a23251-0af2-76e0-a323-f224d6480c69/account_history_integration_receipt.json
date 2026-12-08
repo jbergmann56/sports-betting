@@ -1,0 +1,123 @@
+{
+  "status": "COMPLETE_RESEARCH_ONLY",
+  "production": "NO",
+  "score_rows": 50,
+  "historical_account_history": {
+    "status": "RECONCILED_ACCOUNT_AGGREGATE_NOT_JOINED_TO_SCORE_ROWS",
+    "source_database": "Sports-Betting/data/accounts/accounts.sqlite",
+    "source_table": "pnl_baseline_pnl_by_sport and pnl_baseline_pnl_by_sport_market",
+    "source_baseline_file": "gambling_pnl_2026-11-10.sqlite",
+    "source_baseline_sha256": "da585166d45050f853d0fb22386db7fb4e7b437e3619ee9f08f71efc7d279665",
+    "data_period": {
+      "captured_from": "2026-09-02",
+      "data_through": "2026-11-10",
+      "export_date": "2026-11-12"
+    },
+    "dq_check": {
+      "run_id": 5,
+      "started_utc": "2026-12-02T02:28:39.457493+00:00",
+      "raw_transactions": 2716,
+      "status": "PASSED"
+    },
+    "join_diagnostics": {
+      "settled_ncaafb_wagers": 237,
+      "wagers_with_saved_score_id": 10,
+      "match_grade_wager_counts": {
+        "POSTBET_SNAPSHOT_ONLY": 9,
+        "PREBET_LINE_ONLY_PRICE_MOVED": 1,
+        "PREBET_QUOTE_SCORED_AFTER_WAGER": 1,
+        "SAME_SIDE_DIFFERENT_LINE": 2
+      },
+      "score_row_cash_values_populated": 0,
+      "reason": "No exact point-in-time prebet score-and-quote join. Account aggregates are shown separately and never assigned to the Dec. 5 model rows."
+    },
+    "rows": [
+      {
+        "scope": "NCAAFB account total",
+        "market": "All markets",
+        "settled_bets": 237,
+        "stake_usd": 6841.69,
+        "itemized_pnl_usd": -882.59,
+        "itemized_pnl_per_bet_usd": -3.7240084388185655,
+        "itemized_roi": -0.12900175,
+        "prior_adjustment_usd": -130.12,
+        "account_pnl_usd": -1012.71,
+        "account_pnl_per_bet_usd": -4.273037974683544,
+        "account_roi": -0.14802045,
+        "missing_reason": null
+      },
+      {
+        "scope": "NCAAFB account market aggregate",
+        "market": "Moneyline",
+        "settled_bets": 58,
+        "stake_usd": 1106.02,
+        "itemized_pnl_usd": 18.71,
+        "itemized_pnl_per_bet_usd": 0.32258620689655176,
+        "itemized_roi": 0.01691651,
+        "prior_adjustment_usd": null,
+        "account_pnl_usd": null,
+        "account_pnl_per_bet_usd": null,
+        "account_roi": null,
+        "missing_reason": "PRIOR_ADJUSTMENT_NOT_ALLOCATED_BY_MARKET"
+      },
+      {
+        "scope": "NCAAFB account market aggregate",
+        "market": "Spread",
+        "settled_bets": 105,
+        "stake_usd": 2544.78,
+        "itemized_pnl_usd": -294.72,
+        "itemized_pnl_per_bet_usd": -2.806857142857143,
+        "itemized_roi": -0.11581355,
+        "prior_adjustment_usd": null,
+        "account_pnl_usd": null,
+        "account_pnl_per_bet_usd": null,
+        "account_roi": null,
+        "missing_reason": "PRIOR_ADJUSTMENT_NOT_ALLOCATED_BY_MARKET"
+      },
+      {
+        "scope": "NCAAFB account market aggregate",
+        "market": "Total",
+        "settled_bets": 74,
+        "stake_usd": 3190.89,
+        "itemized_pnl_usd": -606.58,
+        "itemized_pnl_per_bet_usd": -8.197027027027028,
+        "itemized_roi": -0.19009743,
+        "prior_adjustment_usd": null,
+        "account_pnl_usd": null,
+        "account_pnl_per_bet_usd": null,
+        "account_roi": null,
+        "missing_reason": "PRIOR_ADJUSTMENT_NOT_ALLOCATED_BY_MARKET"
+      }
+    ]
+  },
+  "workbook_sheets": [
+    "Summary",
+    "Scorecard",
+    "R13 Raw Output",
+    "Manual Board",
+    "Week 13 Results",
+    "Week 14 Schedule",
+    "Model Features",
+    "Cash Cohort",
+    "Sources & Run",
+    "Account cash history"
+  ],
+  "workbook_readback": {
+    "total_values": [
+      237,
+      6841.69,
+      -882.59,
+      -3.7240084388185655,
+      -0.12900175,
+      -130.12,
+      -1012.71,
+      -4.273037974683544,
+      -0.14802045
+    ],
+    "market_bets": [
+      58,
+      105,
+      74
+    ]
+  }
+}

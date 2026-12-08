@@ -1,0 +1,25 @@
+{
+  "source_quality": "SECONDARY_SOURCE_CROSSCHECKED_RESEARCH_ONLY",
+  "production_eligible": false,
+  "games": 69,
+  "week13_schedule_games": 69,
+  "identity_match": "EXACT_69_OF_69",
+  "sources": [
+    {
+      "url": "https://www.on3.com/college/football/scoreboard/?filter=fbs&phase=week-13",
+      "role": "full Week 13 FBS scoreboard"
+    },
+    {
+      "url": "https://cfbapex.com/?week=13",
+      "role": "independent full Week 13 scoreboard cross-check"
+    },
+    {
+      "url": "https://21sports.com/ncaaf-scores/?date=2026-11-28",
+      "role": "Saturday Nov 28 subset cross-check"
+    }
+  ],
+  "espn_or_ncaa_raw_receipt_available": false,
+  "model_or_archive_modified": false,
+  "transcription_file_sha256": "110dcf7ee3912c433bc7b9231966821097a54c747e472e950f3cd9ecd81c98a1",
+  "derived_schedule_sha256": "233106b696a7f256274e68090c1e7d2f2e10fc1c3b41c9ec757ddf1cb80cd2d6"
+}

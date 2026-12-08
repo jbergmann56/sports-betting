@@ -1,0 +1,26 @@
+{
+  "sheets": [
+    "Positive EV",
+    "All records",
+    "Read me",
+    "Historical cash P&L",
+    "Wager-to-score audit",
+    "Archived model cash",
+    "Archived exact score rows"
+  ],
+  "current_score_rows": 50,
+  "archived_exact_score_rows": 36,
+  "archived_cash": {
+    "wagers": 36,
+    "risk_usd": 652.53,
+    "actual_cash_pnl_usd": -185.54,
+    "pnl_per_bet_usd": -5.15
+  },
+  "null_adjusted_kelly_and_segment_verified": true,
+  "bridge_database_sha256": "45AB1AE0091FAEE771F73F3ECFAB60AEB32868FD6B6BE72F8E2A16910EFF87FD",
+  "output_sha256": {
+    "NCAAFB_20261205_SPplus_Enriched_v7.xlsx": "08a721b29c96d6d2e1cb3593ebe8607ba94613334bd5ae269d6a0c27abaac9be",
+    "archived_exact_prebet_score_rows.csv": "108b8cc251cbcb3b9495ed10092ee39012965cf31793cd42c821af0f99e936b4",
+    "archived_exact_prebet_score_rows.json": "17b899fd0778008043b0772fd08873782fc00e2be74b280f10620e925ef8edfd"
+  }
+}

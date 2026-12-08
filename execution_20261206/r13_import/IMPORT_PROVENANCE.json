@@ -1,0 +1,19 @@
+{
+  "source_archive_sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb",
+  "source_authority_sha256": "9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb",
+  "sanitized_archive_entries": {
+    "score_both.py": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6",
+    "inputs/evidence/replay.py": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015",
+    "inputs/posterior_quadrature.csv": "2779e0f259236df43ecd446ba139236006997bfa0cc8d0c24cf2c6faf79828c4",
+    "inputs/quoted_lines.csv": "18a9fa4069249314aa844ed0a1bc2a5bd14fc43494d562a39ae84d7576126a6c",
+    "results/features_weeks8_11.csv": "b50b83ed169663e49e219425954a629373e49d2cebe4c02be99080930346a7b3",
+    "NCAAFB_WEEK11_ALL_67_GAMES_DUAL_SCORE.csv": "fbe0b2650108bad70777d93d7b6f2c291ecb6792ca2eeea2fd7871641a0ab2f3"
+  },
+  "authority_fields_retained": [
+    "ModelVersion",
+    "Calibration"
+  ],
+  "production_authorized": false,
+  "note": "Minimal historical scoring fixture, not a replacement for original authority. Account and exposure fields omitted.",
+  "sanitized_archive_sha256": "7f877ac8ecf04ce8dd382b9096f01a1b841645adab4d587b1c89d217cf7e11cd"
+}
