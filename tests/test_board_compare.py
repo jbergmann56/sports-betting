@@ -1,10 +1,9 @@
 import copy, json, tempfile, unittest, csv, hashlib, os, importlib.util
 from pathlib import Path
-try:
-    from gambling.betsheets.nfl.board_compare import compare,read_run
-except ModuleNotFoundError:
-    from board_compare import compare,read_run
+import unittest
+from gambling.betsheets.nfl.board_compare import compare,read_run
 
+@unittest.skipUnless(os.environ.get('NFL_FROZEN_EXPORT'), 'requires private frozen export via NFL_FROZEN_EXPORT')
 class CompareTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

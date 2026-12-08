@@ -4,11 +4,9 @@ import importlib.util
 import os
 from pathlib import Path
 import unittest
-try:
-    from .chat_view import build,select
-except ImportError:
-    from chat_view import build,select
+from gambling.betsheets.nfl.chat_view import build,select
 
+@unittest.skipUnless(os.environ.get('NFL_FROZEN_EXPORT'), 'requires private frozen export via NFL_FROZEN_EXPORT')
 class ChatTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

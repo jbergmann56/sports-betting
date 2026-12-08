@@ -1,12 +1,8 @@
 import copy, json, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
-try:
-    from . import scoring_archive as sa
-    from .wager_attribution import audit, export, csv_out, WAGER_FIELDS, LINK_FIELDS
-except ImportError:
-    import scoring_archive as sa
-    from wager_attribution import audit, export, csv_out, WAGER_FIELDS, LINK_FIELDS
+from gambling.betsheets.nfl import scoring_archive as sa
+from gambling.betsheets.nfl.wager_attribution import audit, export, csv_out, WAGER_FIELDS, LINK_FIELDS
 
 class AttributionTests(unittest.TestCase):
     def setUp(self):
