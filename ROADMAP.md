@@ -497,3 +497,7 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
+
+## Shared Claude Code project settings — 2026-12-08
+
+- [x] Commit `.claude/settings.json` at the user's direction: shared Claude Code tool permissions and additional working directories for this repository. It holds no credentials; it does contain machine-specific local paths (`C:\Github\...` worktrees). Personal overrides stay in the git-ignored `.claude/settings.local.json`. No model, quote, score, authority or account data changed.

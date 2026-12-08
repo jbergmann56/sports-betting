@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Set-Location C:\\\\Github\\\\sb-accounts; $env:GAMBLING_DATA_DIR='C:\\\\Github\\\\Sports-Betting\\\\data'; python -m gambling results fetch --sport NBA --date 2026-11-27 --through 2026-11-27 > $env:TEMP\\\\r.json; Get-Content $env:TEMP\\\\r.json | Select-String 'events|finals_recorded|conflicts'; python -m gambling daily NBA --date 2026-11-28; \"EXIT=$LASTEXITCODE\"; git status --short)",
+      "PowerShell(python -m unittest discover -s tests -p \"test_nba_r3_integration.py\" -v)",
+      "PowerShell(git bundle list-heads data/handoff_patches/nba-v414-reconcile-20261128.bundle)",
+      "PowerShell(git fetch origin feature/nba-r3-recovery; git log --oneline -8 origin/feature/nba-r3-recovery; \"---merge-base with bundle\"; git merge-base origin/feature/nba-r3-recovery refs/remotes/bundle/nba-v414-reconcile; \"---merge-base with main\"; git merge-base origin/feature/nba-r3-recovery main)",
+      "PowerShell(git worktree add -b review/nba-r3-chatgpt C:\\\\Github\\\\sb-wt-chatgpt origin/feature/nba-r3-recovery; git worktree add -b review/nba-v414-claude C:\\\\Github\\\\sb-wt-claude refs/remotes/bundle/nba-v414-reconcile; git worktree list; \"=== chatgpt diff\"; git diff --stat 54fe5fc origin/feature/nba-r3-recovery; \"=== claude diff\"; git diff --stat 54fe5fc refs/remotes/bundle/nba-v414-reconcile)",
+      "PowerShell(Set-Location C:\\\\Github\\\\sb-wt-claude; \\(Get-FileHash legacy_models/nba_r3/RELEASE_HASHES.json -Algorithm SHA256\\).Hash.ToLower\\(\\); Get-Content legacy_models/nba_r3/RELEASE_HASHES.json; \"=== verify each listed file\"; python -c \"import json,hashlib,pathlib;d=json.load\\(open\\('legacy_models/nba_r3/RELEASE_HASHES.json'\\)\\);items=d.get\\('files',d\\) if isinstance\\(d,dict\\) else d;print\\(type\\(items\\)\\);[print\\(k, \\(hashlib.sha256\\(pathlib.Path\\('legacy_models/nba_r3',k\\).read_bytes\\(\\)\\).hexdigest\\(\\)==v\\) if pathlib.Path\\('legacy_models/nba_r3',k\\).exists\\(\\) else 'MISSING'\\) for k,v in items.items\\(\\) if isinstance\\(v,str\\)]\"; Get-Content legacy_models/nba_r3/PROVENANCE.md)",
+      "Read(//c/Github/sb-wt-consolidated/gambling/models/nba/**)",
+      "Read(//c/Github/sb-wt-consolidated/tests/**)",
+      "PowerShell(python --version)",
+      "PowerShell($d='C:\\\\Users\\\\jberg\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\360d86444b9967a3\\\\82539d88-5597-45ba-ac16-5885c2a5db7a\\\\scratchpad'; foreach \\($f in 'tests_chatgpt.txt','tests_claude.txt'\\) { \"== $f\"; Get-Content \"$d\\\\$f\" | Select-String -Pattern \"^Ran |^OK|^FAILED|^ERROR:|^FAIL:|skipped\" | Select-Object -Last 12 })",
+      "Read(//c/Github/sb-wt-consolidated/docs/sports/**)",
+      "Read(//c/Github/sb-wt-consolidated/gambling/pipeline/**)",
+      "Read(//c/Github/sb-wt-consolidated/**)",
+      "Read(//c/Github/sb-wt-consolidated/docs/**)",
+      "PowerShell(Set-Location C:\\\\Github\\\\Sports-Betting; Get-ChildItem data/daily/NBA/2026-11-28 | Select-Object Name; foreach \\($d in Get-ChildItem data/daily/NBA/2026-11-28 -Directory\\) { $m = Join-Path $d.FullName manifest.json; if \\(Test-Path $m\\) { $j = Get-Content $m -Raw | ConvertFrom-Json; \"$\\($d.Name\\) capture=$\\($j.inputs.capture_quotes_csv.path\\) sha=$\\($j.inputs.capture_quotes_csv.sha256.Substring\\(0,16\\)\\) asof=$\\($j.inputs.capture_quotes_csv.quote_as_of_utc_max\\) hist=$\\($j.inputs.history.sha256.Substring\\(0,16\\)\\) last=$\\($j.inputs.history.last_date\\)\" } }; Get-ChildItem data -Directory | Select-Object Name)",
+      "PowerShell(Set-Location C:\\\\Github\\\\Sports-Betting; $c='data\\\\captures\\\\20261128T154022Z_b11a20'; Get-ChildItem $c | Select-Object Name,Length; foreach \\($r in '20261128T154414Z','20261128T172138Z'\\) { \"$r quotes json: \" + \\(Get-FileHash \"data\\\\daily\\\\NBA\\\\2026-11-28\\\\$r\\\\inputs\\\\2026-11-28_nba_quotes.json\"\\).Hash.Substring\\(0,16\\).ToLower\\(\\) }; \"fixture quotes json: 48018a3f8cda32d2\"; git check-ignore -v data/captures/x 2>&1; python -c \"import csv;r=[x for x in csv.DictReader\\(open\\(r'$c\\\\quotes.csv',encoding='utf-8'\\)\\) if x['sport']=='NBA'];print\\(len\\(r\\), sorted\\({x['description'] for x in r}\\)\\)\")",
+      "PowerShell(Set-Location C:\\\\Github\\\\sb-wt-consolidated; Get-ChildItem -Recurse -File legacy_models/nba_r3, legacy_models/nba_v3_full_market | ForEach-Object { $rel = \\(Resolve-Path -Relative $_.FullName\\).TrimStart\\('.','\\\\'\\).Replace\\('\\\\','/'\\); \"{0} {1} {2}\" -f $rel, $_.Length, \\(Get-FileHash $_.FullName -Algorithm SHA256\\).Hash.ToLower\\(\\) }; Get-Content legacy_models/nba_v3_full_market/PROVENANCE.md; Get-Content legacy_models/nba_v3_full_market/NBA_MODEL_AUTHORITY_V3_FULL_MARKET_MANIFEST.txt -TotalCount 15)",
+      "PowerShell(Set-Location C:\\\\Github\\\\sb-wt-consolidated; Move-Item tests/golden/fixtures/NBA_CONSOLIDATED_20261128 tests/fixtures/nba_consolidated_20261128; $p='tests/fixtures/nba_consolidated_20261128/MANIFEST.json'; $t=[IO.File]::ReadAllText\\($p\\); $t=$t.Replace\\('\"path\": \"../../../fixtures/nba_20261128_handoff/inputs/nba_history_through_2026-11-27.csv\"','\"path\": \"../nba_20261128_handoff/inputs/nba_history_through_2026-11-27.csv\"'\\); [IO.File]::WriteAllBytes\\(\\(Resolve-Path $p\\), [Text.Encoding]::UTF8.GetBytes\\($t\\)\\); Select-String -Path $p -Pattern '\"path\"'; Get-ChildItem -Recurse tests/fixtures/nba_consolidated_20261128 | Select-Object FullName,Length | Format-Table -AutoSize | Out-String -Width 200)",
+      "Read(//c/Github/sb-wt-ncaabb/gambling/models/ncaabb/**)",
+      "Read(//c/Github/sb-wt-ncaabb/tests/**)",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Read(//c/Github/sb-wt-ncaabb/legacy_models/ncaabb_v5/**)"
+    ],
+    "additionalDirectories": [
+      "C:\\Github\\sb-wt-consolidated\\gambling\\models\\nba",
+      "C:\\Github\\sb-wt-consolidated\\tests",
+      "C:\\Github\\sb-wt-consolidated\\gambling\\pipeline",
+      "C:\\Github\\sb-wt-consolidated\\docs\\sports",
+      "C:\\Github\\sb-wt-consolidated\\docs",
+      "C:\\Github\\sb-wt-consolidated",
+      "C:\\Github\\sb-wt-ncaabb\\gambling\\models\\ncaabb"
+    ]
+  }
+}
