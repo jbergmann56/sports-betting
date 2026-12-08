@@ -3,11 +3,14 @@
 1. **Quotes:** NFL games in the capture starting on the slate date (Central), team names mapped to
    nflverse codes. Events without six offered pregame full-game sides are on the sheet as UNSCORED.
 2. **Schedule/results:** an nflverse ``games.csv`` (``python -m gambling nfl-schedule``), copied into the
-   run folder and hashed. The board's games must be one regular-season week W. The scorer uses
-   completed games before the first gameday of W, as the frozen Week-10 run did; the run is BLOCKED
-   unless every Week W-1 game is final (stale features are never scored).
+   run folder and hashed. The board's games must be one regular-season week W; the run is BLOCKED
+   unless every Week W-1 game is final.
 3. **Scoring:** ``gambling.models.nfl.live.run_week_scorer`` (frozen score.py with only its Week-10
-   literals parameterized; frozen model files).
+   literals parameterized; frozen model files), run twice (decision 2026-12-08):
+   - SLATE_BOUNDARY features (all games before the first gameday of W) -> champion
+     ``NFL_REV2_CAL_SLATE_20261208``;
+   - FROZEN_ASOF_FALLBACK features (the archived script's snapshot fallback to 2026-10-27) -> the stale
+     ``NFL_REV2_CAL_20261024`` comparison column (SHADOW) and the W8 challenger as registered.
 4. **Sheet/record:** as for NBA/NHL.
 """
 from __future__ import annotations
@@ -20,12 +23,18 @@ from typing import Optional
 from gambling.core.quotes import from_capture_csv
 from gambling.models.base import UNSCORED, ScoreRow
 from gambling.models.nfl import live
-from gambling.models.nfl.rev2_legacy import RELEASES, adapt_dual_sheet
+from gambling.models.nfl.rev2_legacy import CHALLENGER, CHAMPION, CHAMPION_SLATE, adapt_dual_sheet
 from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, central_date, finish, git_commit,
                                       new_run_dir, sha)
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
 
-PIPELINE_ID = "gambling.pipeline.nfl/1"
+PIPELINE_ID = "gambling.pipeline.nfl/2"
+SHEET_RELEASES = (CHAMPION_SLATE, CHALLENGER, CHAMPION)
+# feature cutoff -> what each column group of that run's frozen sheet is recorded as
+RUN_MAPPINGS = {
+    live.CUTOFF_SLATE: ((CHAMPION_SLATE, "champion", "CHAMPION"),),
+    live.CUTOFF_FROZEN: ((CHAMPION, "champion", "SHADOW"), (CHALLENGER, "challenger", "CHALLENGER")),
+}
 
 
 def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], games_csv: Path,
@@ -57,28 +66,36 @@ def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     inputs = run_dir / "inputs"
     live.write_board(board, inputs / "board.json")
     (inputs / "games_snapshot.csv").write_bytes(games_csv.read_bytes())
-    res = live.run_week_scorer(run_dir / "work", inputs / "board.json", inputs / "games_snapshot.csv", week,
-                               wi["cutoff"], wi["prev_games"])
-    (run_dir / "dual_model_bet_sheet.csv").write_bytes(res["sheet_bytes"])
     score_time = started.isoformat()
     on_board = {(r[0], r[1]) for r in board}
     board_quotes = [q for q in quotes if (q.away, q.home) in on_board and q.event_id not in skipped]
-    scores = adapt_dual_sheet(res["rows"], board_quotes, score_time, res["metadata"].get("adjusted_reason") or "")
+    scores, runs = [], {}
+    for cut, mapping in RUN_MAPPINGS.items():
+        res = live.run_week_scorer(run_dir / "work" / cut.lower(), inputs / "board.json",
+                                   inputs / "games_snapshot.csv", week, wi["cutoff"], wi["prev_games"],
+                                   feature_cutoff=cut)
+        suffix = "" if cut == live.CUTOFF_SLATE else "_" + cut.lower()
+        (run_dir / f"dual_model_bet_sheet{suffix}.csv").write_bytes(res["sheet_bytes"])
+        scores += adapt_dual_sheet(res["rows"], board_quotes, score_time,
+                                   res["metadata"].get("adjusted_reason") or "", mapping=mapping)
+        runs[cut] = {"driver_sha256": res["driver_sha256"], "sheet_sha256": live._sha(res["sheet_bytes"]),
+                     "releases": [m[0] for m in mapping], "scorer_metadata": res["metadata"]}
     for q in quotes:
         if q.event_id in skipped:
-            for rel in RELEASES:
+            for rel in SHEET_RELEASES:
                 scores.append(ScoreRow(rel, q.quote_id, UNSCORED,
                                        reason="INCOMPLETE_OR_NOT_PREGAME_BOARD: scorer needs six OFFERED_PREGAME sides"))
     if authority is None and scoring_db:
         authority = Authority.from_sqlite(str(scoring_db))
-    rows = mark_new_vs_previous(assemble(quotes, scores, authority, releases=list(RELEASES)), None)
+    rows = mark_new_vs_previous(assemble(quotes, scores, authority, releases=list(SHEET_RELEASES)), None)
     as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc})
     manifest = {
         "pipeline": PIPELINE_ID, "validation_status": VALIDATION_STATUS, "sport": "NFL", "slate_date": slate,
         "run_id": run_id, "started_utc": started.isoformat(), "code_commit": git_commit(),
-        "releases": {"champion": RELEASES[0], "challenger": RELEASES[1],
+        "releases": {"champion": CHAMPION_SLATE, "challenger": CHALLENGER, "comparison": CHAMPION,
                      "driver": "frozen score.py with parameterized Week-10 literals (gambling.models.nfl.live)",
-                     "driver_sha256": res["driver_sha256"]},
+                     "runs": {k: {x: v[x] for x in ("driver_sha256", "sheet_sha256", "releases")}
+                              for k, v in runs.items()}},
         "authority_source": str(scoring_db) if authority is not None and scoring_db else
         ("injected" if authority is not None else "NONE (no registry: sheet statuses cannot be production)"),
         "inputs": {
@@ -87,9 +104,9 @@ def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                                    "quote_as_of_utc_max": as_of[-1] if as_of else None},
             "board_json": {"sha256": sha(inputs / "board.json"), "games": len(board), "skipped_events": skipped},
             "schedule": {"path": str(games_csv), "sha256": sha(inputs / "games_snapshot.csv"),
-                         "source": live.NFLVERSE_GAMES_URL, "week": week, "feature_cutoff": wi["cutoff"],
+                         "source": live.NFLVERSE_GAMES_URL, "week": week, "slate_boundary": wi["cutoff"],
                          "prior_week_final": f"{wi['prev_complete']}/{wi['prev_games']}"},
         },
-        "outputs": {"scorer_metadata": res["metadata"], "games_quoted": len({q.event_id for q in quotes})},
+        "outputs": {"scorer_metadata": {k: v["scorer_metadata"] for k, v in runs.items()}, "games_quoted": len({q.event_id for q in quotes})},
     }
     return finish(run_dir, rows, manifest, now)

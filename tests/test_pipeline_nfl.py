@@ -95,8 +95,11 @@ class NflLiveTests(unittest.TestCase):
             m = run_nfl_daily(slate, cap, self.root, None, self.root / "games.csv", authority=registry_authority(),
                               now=NOW.replace(minute=n))
             self.assertEqual(m["inputs"]["schedule"]["week"], 10)
-            with open(Path(m["run_dir"]) / "dual_model_bet_sheet.csv", newline="", encoding="utf-8") as f:
+            # The archived Week-10 run used the frozen ASOF-fallback features: its comparison run reproduces it.
+            with open(Path(m["run_dir"]) / "dual_model_bet_sheet_frozen_asof_fallback.csv", newline="",
+                      encoding="utf-8") as f:
                 got += list(csv.DictReader(f))
+            self.assertEqual(m["releases"]["champion"], "NFL_REV2_CAL_SLATE_20261208")
         key = lambda r: (r["away"], r["home"], r["market"])
         want = {key(r): r for r in self.archived}
         self.assertEqual(sorted(map(key, got)), sorted(want))

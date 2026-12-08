@@ -102,8 +102,8 @@ class SyncTests(unittest.TestCase):
         rows = {x["release_id"]: x for x in report["releases"]}
         self.assertEqual(rows["NBA_R3_20261029"]["workflow_state"], "IMPLEMENTED")
         self.assertEqual(rows["NBA_R4_V27_20261030"]["workflow_state"], "APPROVED_DEPLOYED")
-        self.assertEqual(rows["NFL_REV2_CAL_20261024"]["workflow_state"], "NO_RECEIPT")
-        self.assertTrue(any("NFL_REV2_CAL_20261024: scoring champion has no implementation receipt" == i
+        self.assertEqual(rows["NFL_REV2_CAL_SLATE_20261208"]["workflow_state"], "NO_RECEIPT")
+        self.assertTrue(any("NFL_REV2_CAL_SLATE_20261208: scoring champion has no implementation receipt" == i
                             for i in report["issues"]))
         self.assertFalse(any(i.startswith("NBA_R4") for i in report["issues"]))
         self.assertIn("| NBA | `NBA_R3_20261029` | CHALLENGER", sync.reconcile_markdown(report))

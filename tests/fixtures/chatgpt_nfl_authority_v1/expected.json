@@ -1,0 +1,815 @@
+{
+ "history_sha256": "2c91c7f767d4cd594c13c60383db85bf65f863806aeabfae89262d587317e156",
+ "runs": {
+  "n17": {
+   "board": "n17_board.json",
+   "rows": {
+    "CHALLENGER|CIN@WAS|Spread": {
+     "p": 0.5233508851962885,
+     "selection": "WAS",
+     "tier": null
+    },
+    "CHALLENGER|PIT@PHI|Spread": {
+     "p": 0.5147294364048092,
+     "selection": "PHI",
+     "tier": null
+    },
+    "CHALLENGER|TEN@DAL|Spread": {
+     "p": 0.506419273777536,
+     "selection": "TEN",
+     "tier": null
+    },
+    "CHAMPION|ARI@KC|Moneyline": {
+     "p": null,
+     "selection": "ARI",
+     "tier": "Pass"
+    },
+    "CHAMPION|ARI@KC|Spread": {
+     "p": null,
+     "selection": "KC",
+     "tier": "Pass"
+    },
+    "CHAMPION|ARI@KC|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|CIN@WAS|Moneyline": {
+     "p": null,
+     "selection": "WAS",
+     "tier": "Lean"
+    },
+    "CHAMPION|CIN@WAS|Spread": {
+     "p": 0.5253069614137176,
+     "selection": "CIN",
+     "tier": "A"
+    },
+    "CHAMPION|CIN@WAS|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|IND@HOU|Moneyline": {
+     "p": null,
+     "selection": "IND",
+     "tier": "Pass"
+    },
+    "CHAMPION|IND@HOU|Spread": {
+     "p": null,
+     "selection": "IND",
+     "tier": "Pass"
+    },
+    "CHAMPION|IND@HOU|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|JAX@NYG|Moneyline": {
+     "p": null,
+     "selection": "NYG",
+     "tier": "Lean"
+    },
+    "CHAMPION|JAX@NYG|Spread": {
+     "p": null,
+     "selection": "JAX",
+     "tier": "Lean"
+    },
+    "CHAMPION|JAX@NYG|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|LV@DEN|Moneyline": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@DEN|Spread": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@DEN|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|MIA@BUF|Moneyline": {
+     "p": null,
+     "selection": "MIA",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIA@BUF|Spread": {
+     "p": null,
+     "selection": "BUF",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIA@BUF|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Moneyline": {
+     "p": null,
+     "selection": "MIN",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Spread": {
+     "p": null,
+     "selection": "MIN",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|NO@CHI|Moneyline": {
+     "p": null,
+     "selection": "NO",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CHI|Spread": {
+     "p": null,
+     "selection": "CHI",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CHI|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|PIT@PHI|Moneyline": {
+     "p": null,
+     "selection": "PHI",
+     "tier": "Pass"
+    },
+    "CHAMPION|PIT@PHI|Spread": {
+     "p": null,
+     "selection": "PIT",
+     "tier": "Lean"
+    },
+    "CHAMPION|PIT@PHI|Total": {
+     "p": null,
+     "selection": "Under",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Moneyline": {
+     "p": null,
+     "selection": "TB",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Spread": {
+     "p": null,
+     "selection": "TB",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|TEN@DAL|Moneyline": {
+     "p": null,
+     "selection": "TEN",
+     "tier": "Pass"
+    },
+    "CHAMPION|TEN@DAL|Spread": {
+     "p": null,
+     "selection": "DAL",
+     "tier": "Pass"
+    },
+    "CHAMPION|TEN@DAL|Total": {
+     "p": 0.5142488058631453,
+     "selection": "Under",
+     "tier": "B+"
+    }
+   },
+   "week": 11
+  },
+  "n18": {
+   "board": "n18_board.json",
+   "rows": {
+    "CHALLENGER|CIN@WAS|Spread": {
+     "p": 0.529819362328923,
+     "selection": "WAS",
+     "tier": null
+    },
+    "CHALLENGER|PIT@PHI|Spread": {
+     "p": 0.5190415740609253,
+     "selection": "PHI",
+     "tier": null
+    },
+    "CHALLENGER|TEN@DAL|Spread": {
+     "p": 0.506419273777536,
+     "selection": "TEN",
+     "tier": null
+    },
+    "CHAMPION|ARI@KC|Moneyline": {
+     "p": null,
+     "selection": "ARI",
+     "tier": "Pass"
+    },
+    "CHAMPION|ARI@KC|Spread": {
+     "p": null,
+     "selection": "KC",
+     "tier": "Pass"
+    },
+    "CHAMPION|ARI@KC|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@CAR|Moneyline": {
+     "p": null,
+     "selection": "BAL",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@CAR|Spread": {
+     "p": null,
+     "selection": "CAR",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@CAR|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|CIN@WAS|Moneyline": {
+     "p": null,
+     "selection": "WAS",
+     "tier": "Lean"
+    },
+    "CHAMPION|CIN@WAS|Spread": {
+     "p": 0.5253069614137176,
+     "selection": "CIN",
+     "tier": "A"
+    },
+    "CHAMPION|CIN@WAS|Total": {
+     "p": null,
+     "selection": "Under",
+     "tier": "Pass"
+    },
+    "CHAMPION|IND@HOU|Moneyline": {
+     "p": null,
+     "selection": "IND",
+     "tier": "Pass"
+    },
+    "CHAMPION|IND@HOU|Spread": {
+     "p": null,
+     "selection": "IND",
+     "tier": "Pass"
+    },
+    "CHAMPION|IND@HOU|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|JAX@NYG|Moneyline": {
+     "p": null,
+     "selection": "NYG",
+     "tier": "Lean"
+    },
+    "CHAMPION|JAX@NYG|Spread": {
+     "p": null,
+     "selection": "JAX",
+     "tier": "Lean"
+    },
+    "CHAMPION|JAX@NYG|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|LV@DEN|Moneyline": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@DEN|Spread": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@DEN|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|MIA@BUF|Moneyline": {
+     "p": null,
+     "selection": "MIA",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIA@BUF|Spread": {
+     "p": null,
+     "selection": "BUF",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIA@BUF|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Moneyline": {
+     "p": null,
+     "selection": "MIN",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Spread": {
+     "p": null,
+     "selection": "MIN",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|NO@CHI|Moneyline": {
+     "p": null,
+     "selection": "NO",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CHI|Spread": {
+     "p": null,
+     "selection": "CHI",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CHI|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYJ@LAC|Moneyline": {
+     "p": null,
+     "selection": "NYJ",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYJ@LAC|Spread": {
+     "p": 0.5253069614137176,
+     "selection": "NYJ",
+     "tier": "A"
+    },
+    "CHAMPION|NYJ@LAC|Total": {
+     "p": 0.5142488058631453,
+     "selection": "Under",
+     "tier": "B+"
+    },
+    "CHAMPION|PIT@PHI|Moneyline": {
+     "p": null,
+     "selection": "PHI",
+     "tier": "Pass"
+    },
+    "CHAMPION|PIT@PHI|Spread": {
+     "p": null,
+     "selection": "PIT",
+     "tier": "Lean"
+    },
+    "CHAMPION|PIT@PHI|Total": {
+     "p": null,
+     "selection": "Under",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Moneyline": {
+     "p": null,
+     "selection": "TB",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Spread": {
+     "p": null,
+     "selection": "TB",
+     "tier": "Lean"
+    },
+    "CHAMPION|TB@DET|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|TEN@DAL|Moneyline": {
+     "p": null,
+     "selection": "TEN",
+     "tier": "Pass"
+    },
+    "CHAMPION|TEN@DAL|Spread": {
+     "p": null,
+     "selection": "DAL",
+     "tier": "Pass"
+    },
+    "CHAMPION|TEN@DAL|Total": {
+     "p": 0.5142488058631453,
+     "selection": "Under",
+     "tier": "B+"
+    }
+   },
+   "week": 11
+  },
+  "w11": {
+   "board": "w11_board.json",
+   "rows": {
+    "CHALLENGER|CIN@WAS|Spread": {
+     "p": 0.5147294364048093,
+     "selection": "WAS",
+     "tier": null
+    },
+    "CHALLENGER|PIT@PHI|Spread": {
+     "p": 0.5147294364048093,
+     "selection": "PHI",
+     "tier": null
+    },
+    "CHALLENGER|TEN@DAL|Spread": {
+     "p": 0.5215394362540108,
+     "selection": "TEN",
+     "tier": null
+    },
+    "CHAMPION|ARI@KC|Moneyline": {
+     "p": null,
+     "selection": "ARI",
+     "tier": "Pass"
+    },
+    "CHAMPION|ARI@KC|Spread": {
+     "p": null,
+     "selection": "KC",
+     "tier": "Pass"
+    },
+    "CHAMPION|ARI@KC|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|BAL@CAR|Moneyline": {
+     "p": null,
+     "selection": "BAL",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@CAR|Spread": {
+     "p": null,
+     "selection": "CAR",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@CAR|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|CIN@WAS|Moneyline": {
+     "p": null,
+     "selection": "WAS",
+     "tier": "Lean"
+    },
+    "CHAMPION|CIN@WAS|Spread": {
+     "p": 0.5253069614137176,
+     "selection": "CIN",
+     "tier": "A"
+    },
+    "CHAMPION|CIN@WAS|Total": {
+     "p": null,
+     "selection": "Under",
+     "tier": "Pass"
+    },
+    "CHAMPION|JAX@NYG|Moneyline": {
+     "p": null,
+     "selection": "NYG",
+     "tier": "Lean"
+    },
+    "CHAMPION|JAX@NYG|Spread": {
+     "p": null,
+     "selection": "JAX",
+     "tier": "Lean"
+    },
+    "CHAMPION|JAX@NYG|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|LV@DEN|Moneyline": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@DEN|Spread": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@DEN|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|MIA@BUF|Moneyline": {
+     "p": null,
+     "selection": "MIA",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIA@BUF|Spread": {
+     "p": null,
+     "selection": "BUF",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIA@BUF|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Moneyline": {
+     "p": null,
+     "selection": "MIN",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Spread": {
+     "p": null,
+     "selection": "MIN",
+     "tier": "Pass"
+    },
+    "CHAMPION|MIN@SF|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|NO@CHI|Moneyline": {
+     "p": null,
+     "selection": "NO",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CHI|Spread": {
+     "p": null,
+     "selection": "CHI",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CHI|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYJ@LAC|Moneyline": {
+     "p": null,
+     "selection": "NYJ",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYJ@LAC|Spread": {
+     "p": 0.5253069614137176,
+     "selection": "NYJ",
+     "tier": "A"
+    },
+    "CHAMPION|NYJ@LAC|Total": {
+     "p": 0.5142488058631453,
+     "selection": "Under",
+     "tier": "B+"
+    },
+    "CHAMPION|PIT@PHI|Moneyline": {
+     "p": null,
+     "selection": "PHI",
+     "tier": "Lean"
+    },
+    "CHAMPION|PIT@PHI|Spread": {
+     "p": 0.5253069614137176,
+     "selection": "PIT",
+     "tier": "A"
+    },
+    "CHAMPION|PIT@PHI|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Moneyline": {
+     "p": null,
+     "selection": "TB",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Spread": {
+     "p": null,
+     "selection": "TB",
+     "tier": "Pass"
+    },
+    "CHAMPION|TB@DET|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|TEN@DAL|Moneyline": {
+     "p": null,
+     "selection": "TEN",
+     "tier": "Pass"
+    },
+    "CHAMPION|TEN@DAL|Spread": {
+     "p": null,
+     "selection": "DAL",
+     "tier": "Pass"
+    },
+    "CHAMPION|TEN@DAL|Total": {
+     "p": 0.5142488058631453,
+     "selection": "Under",
+     "tier": "B+"
+    }
+   },
+   "week": 11
+  },
+  "w12": {
+   "board": "w12_board.json",
+   "rows": {
+    "CHALLENGER|CAR@TB|Spread": {
+     "p": 0.51505615016015,
+     "selection": "CAR",
+     "tier": null
+    },
+    "CHALLENGER|LV@CLE|Spread": {
+     "p": 0.506419273777536,
+     "selection": "LV",
+     "tier": null
+    },
+    "CHALLENGER|NE@LAC|Spread": {
+     "p": 0.5341412388331286,
+     "selection": "LAC",
+     "tier": null
+    },
+    "CHALLENGER|NYJ@MIA|Spread": {
+     "p": 0.5147294364048093,
+     "selection": "MIA",
+     "tier": null
+    },
+    "CHALLENGER|SEA@SF|Spread": {
+     "p": 0.5190415740609253,
+     "selection": "SF",
+     "tier": null
+    },
+    "CHALLENGER|TEN@JAX|Moneyline": {
+     "p": 0.15545308898692944,
+     "selection": "TEN",
+     "tier": null
+    },
+    "CHALLENGER|TEN@JAX|Spread": {
+     "p": 0.5215394362540107,
+     "selection": "TEN",
+     "tier": null
+    },
+    "CHAMPION|ATL@MIN|Moneyline": {
+     "p": null,
+     "selection": "ATL",
+     "tier": "Pass"
+    },
+    "CHAMPION|ATL@MIN|Spread": {
+     "p": null,
+     "selection": "MIN",
+     "tier": "Pass"
+    },
+    "CHAMPION|ATL@MIN|Total": {
+     "p": null,
+     "selection": "Under",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@HOU|Moneyline": {
+     "p": null,
+     "selection": "BAL",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@HOU|Spread": {
+     "p": null,
+     "selection": "HOU",
+     "tier": "Pass"
+    },
+    "CHAMPION|BAL@HOU|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|CAR@TB|Moneyline": {
+     "p": null,
+     "selection": "CAR",
+     "tier": "Pass"
+    },
+    "CHAMPION|CAR@TB|Spread": {
+     "p": null,
+     "selection": "TB",
+     "tier": "Pass"
+    },
+    "CHAMPION|CAR@TB|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@CLE|Moneyline": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Pass"
+    },
+    "CHAMPION|LV@CLE|Spread": {
+     "p": null,
+     "selection": "LV",
+     "tier": "Lean"
+    },
+    "CHAMPION|LV@CLE|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|NE@LAC|Moneyline": {
+     "p": null,
+     "selection": "LAC",
+     "tier": "Pass"
+    },
+    "CHAMPION|NE@LAC|Spread": {
+     "p": null,
+     "selection": "NE",
+     "tier": "Lean"
+    },
+    "CHAMPION|NE@LAC|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CIN|Moneyline": {
+     "p": null,
+     "selection": "NO",
+     "tier": "Pass"
+    },
+    "CHAMPION|NO@CIN|Spread": {
+     "p": null,
+     "selection": "CIN",
+     "tier": "Lean"
+    },
+    "CHAMPION|NO@CIN|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYG@IND|Moneyline": {
+     "p": null,
+     "selection": "IND",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYG@IND|Spread": {
+     "p": null,
+     "selection": "NYG",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYG@IND|Total": {
+     "p": null,
+     "selection": "Under",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYJ@MIA|Moneyline": {
+     "p": null,
+     "selection": "MIA",
+     "tier": "Pass"
+    },
+    "CHAMPION|NYJ@MIA|Spread": {
+     "p": 0.5253069614137176,
+     "selection": "MIA",
+     "tier": "A"
+    },
+    "CHAMPION|NYJ@MIA|Total": {
+     "p": 0.5142488058631453,
+     "selection": "Under",
+     "tier": "B+"
+    },
+    "CHAMPION|SEA@SF|Moneyline": {
+     "p": null,
+     "selection": "SF",
+     "tier": "Pass"
+    },
+    "CHAMPION|SEA@SF|Spread": {
+     "p": null,
+     "selection": "SF",
+     "tier": "Lean"
+    },
+    "CHAMPION|SEA@SF|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Lean"
+    },
+    "CHAMPION|TEN@JAX|Moneyline": {
+     "p": null,
+     "selection": "TEN",
+     "tier": "Lean"
+    },
+    "CHAMPION|TEN@JAX|Spread": {
+     "p": null,
+     "selection": "JAX",
+     "tier": "Lean"
+    },
+    "CHAMPION|TEN@JAX|Total": {
+     "p": null,
+     "selection": "Over",
+     "tier": "Pass"
+    },
+    "CHAMPION|WAS@ARI|Moneyline": {
+     "p": null,
+     "selection": "ARI",
+     "tier": "Pass"
+    },
+    "CHAMPION|WAS@ARI|Spread": {
+     "p": null,
+     "selection": "ARI",
+     "tier": "Pass"
+    },
+    "CHAMPION|WAS@ARI|Total": {
+     "p": null,
+     "selection": "Under",
+     "tier": "Pass"
+    }
+   },
+   "week": 12
+  }
+ },
+ "source": "ChatGPT NFL_BETSHEET_AUTHORITY_V1.zip (backup_files), nfl_run_betsheet.py replays replay11, nov17_replay, nov18_replay, replay12; ledger.csv hashes matched authority_validation/output_hashes.json on 2026-12-08"
+}
