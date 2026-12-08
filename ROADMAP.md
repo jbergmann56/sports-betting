@@ -157,6 +157,10 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
 
+## Shared model-analysis reporting (2026-12-06)
+
+- [x] Specify the per-run analysis report in `docs/engineering-policy.md` for every model workstream and overnight iteration, including blocked runs; preserve source and uncertainty distinctions. This changes reporting only, not scoring, model authority or actual cash P&L.
+
 ## Claude Code model and bet-sheet integration — proposed revision 2026-12-07
 
 **Full cross-workstream plan:** `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md`. This documentation-only update reflects newer work on separate development branches and **does not** assert that it is merged to `main` or approved for production.
