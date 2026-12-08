@@ -27,3 +27,4 @@ include = ["gambling*"]
 
 [tool.setuptools.package-data]
 "gambling.db" = ["migrations/*.sql"]
+"gambling.betsheets.nhl" = ["v11_runtime_pins.json"]
