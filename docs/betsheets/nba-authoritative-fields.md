@@ -16,7 +16,7 @@ The daily sheet is `master_betsheet_pos_ev` (`.html` interactive, `.xlsx`, `.csv
 | Matchup | Away @ home | `away`, `home` |
 | Selection | Exact contract, including spread or total | `selection`, `line` |
 | Market | Moneyline, Spread or Total | `market` |
-| Model | Explicit release | `model_release_id` (registry) |
+| Model | Explicit release. A broad V3 research signal is shown once per contract under the V3 release, not under R4 and R3. | `model_release_id` (registry) / `research_release_id` |
 | Model Role | Champion, Challenger or Shadow at quote time | `release_role` |
 | Segment/Tier | Original frozen structural segment | `market` + `original_tier`; for a research row, also the broad V3 tier |
 | EV Basis | Native frozen-tier probability, or broad V3 calibrated (research) | `ev_signal_basis` |
@@ -26,7 +26,7 @@ The daily sheet is `master_betsheet_pos_ev` (`.html` interactive, `.xlsx`, `.csv
 | Cash P&L per Bet | Actual Cash P&L ÷ attributable settled wagers | `cash_pnl_per_bet` |
 | Historical Bet Count | Attributable settled wagers behind Actual Cash P&L | `cash_n_bets` |
 | Full Kelly | Unadjusted single-bet Kelly on the applicable probabilities | `full_kelly` or `research_full_kelly` |
-| Adjusted Kelly | The release's own recorded value. In the short sheet it appears only for production-qualified rows. | `adjusted_kelly` + `adjusted_kelly_certification` |
+| Adjusted Kelly | The release's own recorded value where one exists. Otherwise an uncalibrated shadow of 1/4 x Full Kelly (user decision 2026-12-09), until a calibrated V3 shrinkage is approved. `Adjusted Kelly Basis` says which. | `adjusted_kelly` + `adjusted_kelly_certification`; shadow in the short sheet |
 | Qualification | Production-qualified, Challenger, Research, Shadow or Pass; "Not evaluated" when the frozen rule did not evaluate the side and no research signal exists | `nba_qualification` |
 | Bet Status | Actual wager status of this contract from the account ledger: `NOT_BET`, `OPEN`, `SETTLED_<result>` (plus line and price if they differed), or `UNKNOWN: account export ends …` | `nba_bet_status` |
 | Signal Status | `NEW`, `EXISTING`, `CHANGED` (line, price or EV basis), `REMOVED`, `NOT_A_SIGNAL` or `NO_PREVIOUS_SHEET`, compared with the previous run of the same slate | `nba_signal_status` |
@@ -71,3 +71,5 @@ An unavailable value is shown as a dash. The reason for each unavailable column 
 8. **Presentation.**
    - The interactive standard of `shared-contract.md` (2026-11-29) applies: role and qualification filters with counts, a new-only toggle, sorting, and the displayed signal count, unique contract count and mean EV.
    - Exports keep every row.
+
+**One sheet per run (2026-12-09).** A run scores every game on the board into one folder named for the run time (`data/daily/NBA/runs/<run date>/<run id>/`). Every row keeps its game date.

@@ -5,7 +5,7 @@
 1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline refuses stale history itself and falls back to Basketball-Reference.
 2. NBA only: rebuild the look-back cash report (`data\accounts\reports\retro-nba-<UTC time>`) from `data\accounts\accounts.sqlite`. It takes a few minutes. If it fails the run continues on the previous report. New wagers appear only after a new Bovada export is imported into the accounts database.
 3. `fetch --sports NBA`: capture today's Bovada lines. If the capture fails the run stops, so no sheet is ever built from an old board. Then `ingest --all` loads every capture not yet in the database into the line-history tables (`quote_observations`, `line_movement`). An ingest error is reported but does not stop the sheet.
-4. `daily NBA`: score every market and write a bet sheet for each slate date in the capture from today onward (Central). Lines are often posted only for tomorrow's games; then tomorrow's sheet is written. With `--date YYYY-MM-DD`, only that date is scored. If the capture has no games from today on, the run ends without a sheet and says so.
+4. `daily NBA`: score every market of every game in the capture from today onward (Central) and write **one sheet for the run** (user decision 2026-12-09). Lines are often posted only for tomorrow's games; they are on the same sheet with their game date. With `--date YYYY-MM-DD`, only that date is scored. If the capture has no games from today on, the run ends without a sheet and says so.
 
 To score lines you pasted instead of capturing them:
 
@@ -21,8 +21,8 @@ Options:
 - `NBA NHL` runs both sports.
 - `--no-record` writes the run folder only, not `gambling.sqlite`.
 
-Outputs in `data\daily\NBA\<date>\<run time>\`:
-- `master_betsheet_pos_ev.html` / `.xlsx` / `.csv`: the short positive-EV sheet with the authoritative fields. The HTML view filters by model role and qualification, sorts by any column and can show new signals only.
+Outputs: one folder per run, `data\daily\NBA\runs\<run date>\<run time>\`. The per-date records (inputs, features, forecasts, context, per-date sheet) are in `slates\<game date>\` inside it. Runs before 2026-12-09 are in `data\daily\NBA\<game date>\<run time>\`.
+- `master_betsheet_pos_ev.html` / `.xlsx` / `.csv`: the short positive-EV sheet with the authoritative fields. A research (broad V3) signal appears once per contract as V3 research, with the frozen releases' own tiers listed. Adjusted Kelly is the release's recorded value where one exists, otherwise an uncalibrated 1/4 x Full Kelly shadow; `Adjusted Kelly Basis` says which. The HTML view filters by model role and qualification, sorts by any column and can show new signals only.
 - `betsheet_v1.xlsx` / `.csv` / `.json`: every scored contract, including negative, zero, Pass and research rows.
 
 ## 7:00 AM (Windows Task Scheduler)

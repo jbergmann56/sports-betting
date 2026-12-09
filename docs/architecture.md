@@ -100,3 +100,7 @@ Read-only handoff controls between research and the application, built on the ex
 ### Database snapshots (2026-12-09)
 
 `gambling/db/backup.py` (`python -m gambling db backup --dest DIR --keep N`) takes consistent snapshots of `gambling.sqlite` and `accounts/accounts.sqlite`. It uses the SQLite backup API, then `PRAGMA integrity_check`, then xz, and writes a SHA-256 manifest. It prunes only its own `db_backup_<stamp>` folders. The 7 AM task writes them to Google Drive. The repository and the live databases stay on the local disk: SQLite files and `.git` must not run from a synced folder.
+
+### One NBA sheet per run (2026-12-09)
+
+`gambling/pipeline/nba_run.py` wraps the per-date pipeline: one run folder per run time, per-date records under `slates/`, one combined `betsheet_v1` / `master_betsheet_pos_ev`, sealed with `run_archive`. `nba_v1.write_sheet_outputs` writes the sheet files for any set of v1 rows.

@@ -302,18 +302,23 @@ def write_v1(run_dir: Path, daily_rows: list[dict], fm_rows: list[dict], *, boar
              actual: Optional[dict], retro: Optional[dict] = None,
              previous_positive: Optional[list[dict]] = None) -> dict:
     """Write the v1 outputs into ``run_dir``; return the manifest block (hashes and counts)."""
-    run_dir = Path(run_dir)
     rows = sorted(build_v1(daily_rows, fm_rows, board=board, run_id=run_id, actual=actual, retro=retro), key=_chrono)
     removed = mark_signal_status(rows, c.positive_ev_view(rows), previous_positive)
+    return write_sheet_outputs(Path(run_dir), rows, removed, {"contract": c.CONTRACT, "run_id": run_id,
+                                                              "board": board})
+
+
+def write_sheet_outputs(run_dir: Path, rows: list[dict], removed: list[dict], run_info: dict) -> dict:
+    """betsheet_v1 (.csv/.json/.xlsx), its positive-EV view and master_betsheet_pos_ev for ``rows``."""
+    rows = sorted(rows, key=_chrono)
     positive = c.positive_ev_view(rows)
     _write_csv(run_dir / "betsheet_v1.csv", rows, c.V1_COLUMNS)
     _write_csv(run_dir / "betsheet_v1_positive_ev.csv", positive, POSITIVE_COLUMNS)
     (run_dir / "betsheet_v1.json").write_bytes(json.dumps(
-        {"contract": c.CONTRACT, "run_id": run_id, "columns": c.V1_COLUMNS, "rows": rows}, default=str,
-        indent=1).encode("utf-8"))
-    run_info = {"contract": c.CONTRACT, "run_id": run_id, "board": board, "rows": len(rows),
-                "positive_ev_rows": len(positive)}
-    note = _write_xlsx(run_dir / "betsheet_v1.xlsx", positive, rows, run_info)
+        {"contract": c.CONTRACT, "run_id": run_info.get("run_id"), "columns": c.V1_COLUMNS, "rows": rows},
+        default=str, indent=1).encode("utf-8"))
+    note = _write_xlsx(run_dir / "betsheet_v1.xlsx", positive, rows,
+                       {**run_info, "rows": len(rows), "positive_ev_rows": len(positive)})
     out = {"contract": c.CONTRACT, "rows": len(rows), "positive_ev_rows": len(positive),
            "positive_by_basis": {b: sum(r["ev_signal_basis"] == b for r in positive)
                                  for b in ("ORIGINAL_MODEL", "RESEARCH_BROAD_V3")},
@@ -331,5 +336,13 @@ def write_v1(run_dir: Path, daily_rows: list[dict], fm_rows: list[dict], *, boar
     return out
 
 
-__all__ = ["bet_status", "build_v1", "load_wager_tickets", "mark_signal_status", "previous_positive_view",
-           "qualification", "write_v1"]
+def off_board_removed(rows: list[dict], previous_positive: Optional[list[dict]]) -> list[dict]:
+    """Previous signals whose contract is no longer on the board (marked REMOVED)."""
+    if not previous_positive:
+        return []
+    on_board = {_signal_key(r) for r in rows}
+    return [{**p, "nba_signal_status": "REMOVED"} for p in previous_positive if _signal_key(p) not in on_board]
+
+
+__all__ = ["bet_status", "build_v1", "load_wager_tickets", "mark_signal_status", "off_board_removed",
+           "previous_positive_view", "qualification", "write_sheet_outputs", "write_v1"]

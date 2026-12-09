@@ -44,23 +44,25 @@ class MorningTests(unittest.TestCase):
     def test_results_cash_capture_sheet_in_order(self):
         rc, calls, seen = run({})
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, [RESULTS, ["lookback"], CAPTURE, INGEST, ["daily", "NBA", "--date", "2026-12-08"]])
-        self.assertEqual(seen["start"], "2026-12-08")
+        self.assertEqual(calls, [RESULTS, ["lookback"], CAPTURE, INGEST, ["daily", "NBA"]])
 
-    def test_future_slates_in_the_capture_are_scored(self):
-        rc, calls, _ = run({}, slates=("2026-12-10", "2026-12-11"))
-        self.assertEqual(rc, 0)
-        self.assertEqual(calls[4:], [["daily", "NBA", "--date", "2026-12-10"], ["daily", "NBA", "--date", "2026-12-11"]])
+    def test_nba_scores_every_date_in_one_sheet(self):
+        """NBA: one `daily NBA` call without --date; the run itself covers every date in the capture."""
+        rc, calls, seen = run({}, slates=("2026-12-10", "2026-12-11"))
+        self.assertEqual(calls[4:], [["daily", "NBA"]])
+        self.assertNotIn("start", seen)
 
-    def test_no_games_from_today_onward(self):
-        rc, calls, _ = run({}, slates=())
-        self.assertEqual((rc, calls), (1, [RESULTS, ["lookback"], CAPTURE, INGEST]))
+    def test_nba_no_games_is_reported_by_daily(self):
+        rc, calls, _ = run({"daily": 1}, slates=())
+        self.assertEqual((rc, calls[-1]), (1, ["daily", "NBA"]))
 
     def test_explicit_date_scores_only_that_date(self):
-        rc, calls, seen = run({}, date="2026-12-10", slates=("2026-12-10", "2026-12-11"))
+        rc, calls, _ = run({}, date="2026-12-10")
         self.assertEqual(calls[-1], ["daily", "NBA", "--date", "2026-12-10"])
-        self.assertEqual(sum(c[0] == "daily" for c in calls), 1)
-        self.assertNotIn("start", seen)
+
+    def test_nhl_scores_each_date_in_the_capture(self):
+        rc, calls, _ = run({}, sport=["NHL"], slates=("2026-12-10", "2026-12-11"))
+        self.assertEqual(calls[-2:], [["daily", "NHL", "--date", "2026-12-10"], ["daily", "NHL", "--date", "2026-12-11"]])
 
     def test_pasted_board_replaces_the_capture(self):
         rc, calls, _ = run({}, date="2026-12-08", board="board.md", as_of="2026-12-08T17:30:00Z")
@@ -80,9 +82,6 @@ class MorningTests(unittest.TestCase):
         rc, calls, _ = run({"results": 3, "lookback": 1})
         self.assertEqual((rc, calls[-1][0]), (1, "daily"))
 
-    def test_nhl(self):
-        rc, calls, _ = run({}, sport=["NHL"])
-        self.assertEqual([c[0] for c in calls], ["results", "fetch", "ingest", "daily"])
 
     def test_ingest_error_still_builds_the_sheet(self):
         rc, calls, _ = run({"ingest": 1})

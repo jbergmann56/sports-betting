@@ -4,7 +4,10 @@ A presentation of ``betsheet_run_v1`` rows; nothing is recomputed. Columns follo
 field list (2026-12-08, docs/betsheets/nba-authoritative-fields.md):
 
 * EV and Full Kelly of a native-tier signal are the frozen model's own; for a research signal they are the broad V3
-  values (``EV Basis`` says which). Adjusted Kelly is shown only for production-qualified rows.
+  values (``EV Basis`` says which). A research signal is shown once per contract, as V3 research, with each frozen
+  release's own tier in Segment/Tier.
+* Adjusted Kelly: the release's recorded value where one exists, otherwise an uncalibrated 1/4-Kelly shadow;
+  ``Adjusted Kelly Basis`` says which.
 * Actual Cash P&L / per bet / Historical Bet Count are strict pre-bet attribution only (``cash_*``). The look-back
   (retrospective) figures are separate, labelled research columns and are never added to them.
 * Qualification, Bet Status and Signal Status are three separate fields (model authority, account ledger, change
@@ -24,10 +27,10 @@ from gambling.pipeline.nba_board import TEAM_ABBR
 NAME = "master_betsheet_pos_ev"
 COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier", "EV Basis",
            "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "Full Kelly",
-           "Adjusted Kelly", "Qualification", "Bet Status", "Signal Status",
+           "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
            "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
-NOTE = ("Adjusted Kelly is the release's recorded calculation (certification in betsheet_v1), not a recommended "
-        "stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed. "
+NOTE = ("Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
+        "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed. "
         "Look-back columns are retrospective research: settled tickets the current release would qualify today, not "
         "the result of following these picks, and never added to actual cash.")
 MISSING = "—"
@@ -75,27 +78,48 @@ def _model(r: dict) -> str:
     return f"{short} ({r['model_release_id']})"
 
 
+# Interim Adjusted Kelly for signals without a certified sizing model (user decision 2026-12-09): a fixed fraction
+# of Full Kelly, labelled uncalibrated, until a calibrated V3 shrinkage is approved.
+SHADOW_FRACTION = 0.25
+SHADOW_BASIS = "Shadow: 1/4 x Full Kelly (uncalibrated)"
+
+
+def adjusted_kelly(r: dict, native: bool) -> tuple[Optional[float], str]:
+    """(value, basis). Production rows: the release's own recorded value. Challenger rows with a recorded value:
+    shown as not wager-authorized. Everything else: the uncalibrated 1/4-Kelly shadow."""
+    recorded = _num(r.get("adjusted_kelly"))
+    if native and recorded is not None:
+        if r.get("nba_qualification") == "Production-qualified":
+            return recorded, f"Release value ({r.get('adjusted_kelly_certification') or 'recorded'})"
+        return recorded, "Release value, not wager-authorized"
+    full = _num(r.get("full_kelly" if native else "research_full_kelly"))
+    if full is None:
+        return None, MISSING
+    return max(full, 0.0) * SHADOW_FRACTION, SHADOW_BASIS
+
+
 def _row(r: dict, *, off_board: bool = False) -> dict:
     native = r.get("ev_signal_basis") == "ORIGINAL_MODEL" or (
         r.get("ev_signal_basis") is None and _num(r.get("ev")) is not None)
     date, time = _when(r)
     tier = r.get("original_tier") or "NONE"
     mkt = "ML" if r["market"] == "Moneyline" else r["market"]
+    v3 = r.get("research_release_id") or "NBA_V3_FULL_MARKET_20261122"
+    adj, adj_basis = adjusted_kelly(r, native)
+    frozen = ", ".join(r.get("_frozen_tiers") or [f"{tier}"])
     return {
         "Date": date, "Game Time CT": time, "Matchup": f"{_team(r['away'])} @ {_team(r['home'])}",
         "Selection": _selection(r) + (" (off board)" if off_board else ""), "Market": r["market"],
-        "Model": _model(r), "Model Role": (r.get("release_role") or MISSING).title(),
-        "Segment/Tier": f"{mkt} {tier}" if native else f"{mkt} {tier}; broad V3 {r.get('research_tier') or MISSING}",
+        "Model": _model(r) if native else f"V3 ({v3})",
+        "Model Role": (r.get("release_role") or MISSING).title() if native else "Research",
+        "Segment/Tier": f"{mkt} {tier}" if native else f"V3 broad {mkt} (frozen tier: {frozen})",
         "EV Basis": "Native tier (frozen)" if native else "Broad V3 calibrated (research)",
         "EV": _num(r.get("ev" if native else "research_ev")),
         "D&T EV": _num(r.get("nba_dunks_threes_ev")),
         "Actual Cash P&L": _num(r.get("cash_pnl")), "Cash P&L per Bet": _num(r.get("cash_pnl_per_bet")),
         "Historical Bet Count": _num(r.get("cash_n_bets")),
         "Full Kelly": _num(r.get("full_kelly" if native else "research_full_kelly")),
-        # only a wager-authorized champion signal carries a model-authorized Adjusted Kelly; challenger/research
-        # values stay in betsheet_v1 with their certification label
-        "Adjusted Kelly": _num(r.get("adjusted_kelly")) if native and r.get("nba_qualification") ==
-        "Production-qualified" else None,
+        "Adjusted Kelly": adj, "Adjusted Kelly Basis": adj_basis,
         "Qualification": r.get("nba_qualification") or MISSING,
         "Bet Status": r.get("nba_bet_status") or MISSING,
         "Signal Status": r.get("nba_signal_status") or MISSING,
@@ -107,14 +131,37 @@ def _row(r: dict, *, off_board: bool = False) -> dict:
     }
 
 
+def _is_research(r: dict) -> bool:
+    return r.get("ev_signal_basis") not in (None, "", "ORIGINAL_MODEL")
+
+
+def _merge_research(rows: list[dict]) -> list[dict]:
+    """A broad V3 research signal is one signal per contract, not one per frozen release: the R4 and R3 rows of the
+    same contract carry the same V3 probability. Show it once, as V3 research, with each release's frozen tier."""
+    out, seen = [], {}
+    for r in rows:
+        if not _is_research(r):
+            out.append(r)
+            continue
+        key = tuple(str(r.get(k)) for k in ("event_id", "market", "side", "line", "american_odds",
+                                            "nba_signal_status"))
+        tier = f"{r['model_release_id'].split('_')[1] if '_' in r['model_release_id'] else r['model_release_id']} " \
+               f"{r.get('research_tier') or r.get('original_tier') or 'NONE'}"
+        if key in seen:
+            seen[key]["_frozen_tiers"].append(tier)
+            continue
+        merged = {**r, "_frozen_tiers": [tier]}
+        seen[key] = merged
+        out.append(merged)
+    return out
+
+
 def master_rows(positive: list[dict], removed: Optional[list[dict]] = None,
                 all_rows: Optional[list[dict]] = None) -> list[dict]:
     """Positive-EV rows plus signals REMOVED since the previous run; chronological, then highest EV first."""
-    out = [_row(r) for r in positive]
-    for r in all_rows or []:
-        if r.get("nba_signal_status") == "REMOVED":
-            out.append(_row(r))
-    out += [_row({**r, "nba_signal_status": "REMOVED"}, off_board=True) for r in removed or []]
+    rows = list(positive) + [r for r in all_rows or [] if r.get("nba_signal_status") == "REMOVED"]
+    out = [_row(r) for r in _merge_research(rows)]
+    out += [_row({**r, "nba_signal_status": "REMOVED"}, off_board=True) for r in _merge_research(removed or [])]
     return sorted(out, key=lambda x: (x["_start"], x["Signal Status"] == "REMOVED", -(x["EV"] or -1e9)))
 
 
@@ -125,14 +172,14 @@ def unavailable_reasons(rows: list[dict], v1_rows: list[dict]) -> list[str]:
         return "; ".join(v[:160] for v in vals[:3]) or "not recorded"
     out = []
     checks = [("D&T EV", "nba_dunks_threes_status"),
-              ("Actual Cash P&L", "cash_coverage"), ("Adjusted Kelly", "adjusted_kelly_null_reason"),
+              ("Actual Cash P&L", "cash_coverage"),
               ("Look-back Cash P&L (research)", "cash_retro_basis")]
     for col, src in checks:
         if any(r[col] is None for r in rows):
             out.append(f"{col} unavailable: {reasons(src)}")
-    if any(r["Adjusted Kelly"] is None and r["Qualification"] != "Production-qualified" for r in rows):
-        out.append("Adjusted Kelly is shown only for production-qualified rows; challenger and research values are "
-                   "in betsheet_v1 with their certification label")
+    if any(r["Model Role"] == "Research" for r in rows):
+        out.append("Research signals show research in Model Role and V3 as the model: their probability comes from the "
+                   "broad V3 layer, shown once per contract; Segment/Tier lists the frozen releases' own tier for it")
     return out
 
 
@@ -235,4 +282,4 @@ def write_html(path: Path, rows: list[dict], notes: list[str]) -> Path:
     return Path(path)
 
 
-__all__ = ["COLUMNS", "NAME", "NOTE", "master_rows", "unavailable_reasons", "write_html", "write_master"]
+__all__ = ["COLUMNS", "NAME", "NOTE", "SHADOW_BASIS", "SHADOW_FRACTION", "adjusted_kelly", "master_rows", "unavailable_reasons", "write_html", "write_master"]

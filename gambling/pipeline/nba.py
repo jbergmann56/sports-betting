@@ -212,8 +212,12 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   full_market: bool = True, board: Optional[dict] = None,
                   accounts_db: Optional[Path] = None, compare_previous: bool = True,
                   dunks_probabilities: Optional[Path] = None,
-                  bref_fallback: bool = False, bref_getter: Optional[Callable] = None) -> dict:
+                  bref_fallback: bool = False, bref_getter: Optional[Callable] = None,
+                  run_dir: Optional[Path] = None, previous_dir: Optional[Path] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
+
+    ``run_dir`` writes into that (new, empty) folder instead of ``daily/NBA/<slate>/<run id>`` (used by the
+    one-sheet-per-run wrapper ``nba_run.run_nba_board``); ``previous_dir`` names the run to compare with.
 
     Defaults: R4 champion + R3 challenger (when its pinned release verifies) + the V3 full-market layer
     (push-aware probabilities on the sheet, ``fullmarket.csv``). ``r3_release_dir=None`` and
@@ -234,7 +238,13 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     quotes_csv, base_history = Path(quotes_csv), Path(base_history)
     if base_history.resolve() == BASE_HISTORY.resolve() and _sha(base_history) != r4.HISTORY_SHA:
         raise PipelineError("frozen base history hash mismatch")
-    run_id, run_dir = new_run_dir(out_root, "NBA", slate, started)
+    if run_dir is None:
+        run_id, run_dir = new_run_dir(out_root, "NBA", slate, started)
+    else:
+        run_dir = Path(run_dir)
+        run_id = started.strftime("%Y%m%dT%H%M%SZ")
+        run_dir.mkdir(parents=True, exist_ok=False)
+        (run_dir / "inputs").mkdir()
     inputs = run_dir / "inputs"
 
     # 1) quotes (a pasted board is converted after the history step, which supplies the known team names)
@@ -369,7 +379,8 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     for r in rows:
         if f"{r['away']} @ {r['home']}" in blocked_identity:
             r["status_reason"] = SPLIT_IDENTITY_REASON
-    previous = _previous_run(out_root, slate, run_id) if compare_previous else None
+    previous = (_load_previous(previous_dir) if previous_dir else _previous_run(out_root, slate, run_id)) \
+        if compare_previous else None
     rows = mark_new_vs_previous(rows, _remap_previous(previous, rows) if previous else None)
     as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc})
     manifest = {
@@ -499,6 +510,14 @@ def _previous_run(out_root: Path, slate: str, run_id: str) -> Optional[dict]:
         return None
     with open(earlier[-1] / "betsheet.csv", newline="", encoding="utf-8") as f:
         return {"run_dir": earlier[-1], "rows": list(csv.DictReader(f))}
+
+
+def _load_previous(run_dir: Path) -> Optional[dict]:
+    run_dir = Path(run_dir)
+    if not (run_dir / "betsheet.csv").is_file():
+        return None
+    with open(run_dir / "betsheet.csv", newline="", encoding="utf-8") as f:
+        return {"run_dir": run_dir, "rows": list(csv.DictReader(f))}
 
 
 def _remap_previous(previous: dict, rows: list[dict]) -> list[dict]:

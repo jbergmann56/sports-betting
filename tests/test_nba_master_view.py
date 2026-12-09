@@ -32,11 +32,11 @@ RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="O
 
 class MasterView(unittest.TestCase):
     def test_required_fields_in_order(self):
-        self.assertEqual(COLUMNS[:19], [
+        self.assertEqual(COLUMNS[:20], [
             "Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
             "EV Basis", "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
-            "Full Kelly", "Adjusted Kelly", "Qualification", "Bet Status", "Signal Status"])
-        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[19:]))
+            "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status"])
+        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[20:]))
 
     def test_native_and_research_rows(self):
         research, native = master_rows([row(), RESEARCH])          # chronological: 5 PM before 8 PM
@@ -50,16 +50,30 @@ class MasterView(unittest.TestCase):
                          (-5.0, 1.0, 65.44, 39.0))
         self.assertEqual((native["Qualification"], native["Bet Status"], native["Signal Status"]),
                          ("Production-qualified", "NOT_BET", "NEW"))
-        self.assertEqual((research["Selection"], research["EV Basis"], research["EV"], research["Adjusted Kelly"],
-                          research["Segment/Tier"], research["Actual Cash P&L"]),
-                         ("Over 216.5", "Broad V3 calibrated (research)", 0.0003, None, "Total Pass; broad V3 B", None))
+        self.assertEqual((research["Selection"], research["EV Basis"], research["EV"], research["Segment/Tier"],
+                          research["Actual Cash P&L"], research["Model"], research["Model Role"]),
+                         ("Over 216.5", "Broad V3 calibrated (research)", 0.0003,
+                          "V3 broad Total (frozen tier: R4 B)", None, "V3 (NBA_V3_FULL_MARKET_20261122)",
+                          "Research"))
+        self.assertAlmostEqual(research["Adjusted Kelly"], 0.0003 * 0.25)
+        self.assertEqual(research["Adjusted Kelly Basis"], "Shadow: 1/4 x Full Kelly (uncalibrated)")
+        self.assertEqual(native["Adjusted Kelly"], 0.0501)
+        self.assertTrue(native["Adjusted Kelly Basis"].startswith("Release value"))
 
     def test_challenger_role_and_label(self):
         r3 = row(model_release_id="NBA_R3_20261029", release_role="CHALLENGER", status="QUALIFIED_NOT_WAGER_AUTHORIZED",
                  market="Spread", line="14.0", nba_qualification="Challenger")
         [out] = master_rows([r3])
-        self.assertEqual((out["Selection"], out["Model Role"], out["Qualification"], out["Adjusted Kelly"]),
-                         ("SAC +14", "Challenger", "Challenger", None))
+        self.assertEqual((out["Selection"], out["Model Role"], out["Qualification"], out["Adjusted Kelly"],
+                          out["Adjusted Kelly Basis"]),
+                         ("SAC +14", "Challenger", "Challenger", 0.0501, "Release value, not wager-authorized"))
+
+    def test_research_signal_shown_once(self):
+        r4 = {**RESEARCH, "research_tier": "Pass"}
+        r3 = {**RESEARCH, "model_release_id": "NBA_R3_20261029", "release_role": "CHALLENGER", "research_tier": "NONE"}
+        rows = master_rows([r4, r3])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["Segment/Tier"], "V3 broad Total (frozen tier: R4 Pass, R3 NONE)")
 
     def test_removed_signals_are_listed(self):
         gone = row(nba_signal_status="REMOVED", ev=-0.01)
