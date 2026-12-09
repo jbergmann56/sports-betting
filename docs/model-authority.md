@@ -57,3 +57,5 @@ The V11 runtime source pins identify 33 exact assets for private modeldata regis
 ### NFL R2 recovery candidate pin (2026-12-08)
 
 The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksum-pinned research evidence in the shared store (see [model-data/README.md](model-data/README.md)). No release is promoted, no tier or authorization changes, and `NFL_REV2_CAL_20261024` remains the frozen champion; R2 rows stay outside authorized `model_scores`.
+
+- 2026-12-09: `fullmarket.feature_snapshot` (NBA R4/R3) exports the frozen cores' own per-game inputs for the run record. It is read-only and changes no release, role, coefficient or authorization.

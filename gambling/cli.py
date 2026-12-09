@@ -456,6 +456,14 @@ def cmd_morning(args, paths: Paths) -> int:
     return worst
 
 
+def cmd_reproduce(args, paths: Paths) -> int:
+    """Re-score a stored NBA run folder from its own inputs and compare with what it recorded."""
+    from .pipeline.nba import reproduce_nba_run
+    report = reproduce_nba_run(Path(args.run_dir))
+    _emit(report)
+    return EXIT_OK if report.get("result") == "REPRODUCED" else EXIT_CHECK_FAILED
+
+
 def cmd_daily_record(args, paths: Paths) -> int:
     return _record_run(paths, Path(args.run_dir))
 
@@ -599,6 +607,10 @@ def build_parser() -> argparse.ArgumentParser:
     mo.add_argument("--board", help="NBA: score a pasted Bovada board instead of capturing (.txt/.md pipe table or .json)")
     mo.add_argument("--as-of", help="with --board: UTC time the lines were read, e.g. 2026-12-09T17:30:00Z")
     mo.set_defaults(handler=cmd_morning)
+    rp = commands.add_parser("reproduce", help="NBA: re-score a stored run folder from its inputs and compare "
+                                               "forecasts and model inputs with what it recorded")
+    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id>")
+    rp.set_defaults(handler=cmd_reproduce)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
     ns.set_defaults(handler=cmd_nfl_schedule)
     dr = commands.add_parser("daily-record", help="Record an existing daily run folder in gambling.sqlite")

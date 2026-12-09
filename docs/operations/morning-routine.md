@@ -55,3 +55,18 @@ Lines move and some games post late, so run `python -m gambling morning NBA` aga
 | Every capture's lines as line history | `quote_observations` / `line_movement` in `gambling.sqlite` (`ingest`) |
 | Every scoring run, with that run's line, price, probability, EV and status per row | `pipeline_runs` + `pipeline_sheet_rows` (keyed `NBA:<slate>:<run id>`) and `data\daily\NBA\<slate>\<run id>\` |
 | Change between runs | `new_vs_previous` per row and `nba_signal_status` per signal |
+| Model inputs at scoring time | `inputs\` in each run folder: the exact game history and scorer quotes (hashed in `manifest.json`) and a copy of the capture; `features_r4.csv` / `features_r3.csv`: each game's 28 model inputs (the frozen core's `makefeature` at the slate date) and structural predictions, checked against the scorer (`model_inputs` in the manifest) |
+| Code and environment | `code_commit`, `code_uncommitted_changes`, and `environment` (Python, numpy, scipy, pandas) in `manifest.json` |
+
+## Reproducing a run
+
+```
+python -m gambling reproduce data\daily\NBA\2026-12-10\<run id>
+```
+
+It re-runs the frozen R4 and R3 scorers on the run's stored inputs, checking their hashes first, and compares forecasts and model inputs with what the run recorded.
+- **`IDENTICAL`:** every value matches.
+- **`WITHIN_1E-9`:** values differ only in the last digits, which comes from a different numpy/scipy build.
+- **`DIFFERENT`:** a real difference.
+
+The scorer's own run timestamp is ignored. The command writes nothing.

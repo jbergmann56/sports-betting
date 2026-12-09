@@ -36,6 +36,18 @@ def git_commit() -> Optional[str]:
         return None
 
 
+def git_dirty() -> Optional[list[str]]:
+    """Tracked files under gambling/ or legacy_models/ that differ from the recorded commit (None if unknown)."""
+    try:
+        out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "gambling", "legacy_models"],
+                             cwd=PACKAGE_ROOT, capture_output=True, text=True, timeout=10)
+        if out.returncode != 0:
+            return None
+        return sorted(line[3:] for line in out.stdout.splitlines() if line.strip())
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def latest_capture(captures: Path, sport: str) -> Path:
     """Newest capture run folder with a quotes.csv containing ``sport`` rows.
 
