@@ -1,3 +1,4 @@
+import csv
 import json
 import tempfile
 import unittest
@@ -19,6 +20,7 @@ class MixedDispatchTests(unittest.TestCase):
             self.schedules[day] = path
         for name in ('archive','state','accounts','baseline','history'):
             (root/name).touch()
+        (root/'history').write_text('date,game\n2026-12-06,A\n2026-12-07,B\n2026-12-08,C\n')
         self.kw = dict(schedules=self.schedules,external_specs={'2026-12-08':[root/'baseline']},
                        archive=root/'archive',nhl_db=root/'state',accounts_db=root/'accounts',
                        history_start='2026-10-01',output=root/'out',archived_csv=root/'history',
@@ -40,6 +42,9 @@ class MixedDispatchTests(unittest.TestCase):
             self.assertIn('--allow-partial',args)
             self.assertIn('--csv-only',args)
             self.assertEqual(result['dates'][day]['history_cutoff_exclusive'],day)
+        for args,expected in zip(calls,(['A'],['A','B'])):
+            with Path(args[args.index('--archived-csv')+1]).open(newline='') as stream:
+                self.assertEqual([r['game'] for r in csv.DictReader(stream)],expected)
         self.assertNotIn('--external-spec',calls[0])
         self.assertIn('--external-spec',calls[1])
         self.assertEqual((self.root/'out/inputs/2026-12-07.txt').read_bytes(),(GS+PASTE).encode())
@@ -56,6 +61,12 @@ class MixedDispatchTests(unittest.TestCase):
         self.assertEqual(result['dates']['2026-12-07']['status'],'FAILED')
         self.assertEqual(result['dates']['2026-12-08']['status'],'COMPLETE')
         self.assertEqual(json.loads((self.root/'out/dispatch_receipt.json').read_text()),result)
+
+    def test_no_prior_history_rejected_before_writing(self):
+        (self.root/'history').write_text('date,game\n2026-12-07,B\n')
+        with self.assertRaisesRegex(ValueError,'no historical CSV rows'):
+            dispatch(self.raw,**self.kw,runner=lambda _:self.fail('runner called'))
+        self.assertFalse((self.root/'out').exists())
 
     def test_mismatched_schedule_rejected_before_writing(self):
         self.schedules['2026-12-07']=self.schedules['2026-12-08']
