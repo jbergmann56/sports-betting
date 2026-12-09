@@ -162,6 +162,8 @@ def write_v1(run_dir: Path, rows: list[dict], *, board: Mapping, run_id: str, we
     note = write_xlsx(run_dir / "betsheet_v1.xlsx", positive, built, info, c.NFL_V1_COLUMNS, POSITIVE_COLUMNS)
     short = write_short_sheet(run_dir, built, positive, info)
     out = {"contract": c.CONTRACT, "rows": len(built), "positive_ev_rows": len(positive), "short_sheet": short,
+           "positive_by_basis": {b: sum(r["ev_signal_basis"] == b for r in positive)
+                                 for b in ("ORIGINAL_MODEL", "RESEARCH_BROAD_V3")},
            "signal_status": {k: sum(r["nfl_signal_status"] == k for r in built) for k in c.NFL_SIGNAL_STATUSES},
            "validation_problems": 0, "csv_sha256": _sha(run_dir / "betsheet_v1.csv"),
            "json_sha256": _sha(run_dir / "betsheet_v1.json"),
