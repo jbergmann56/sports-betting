@@ -278,3 +278,7 @@ PR #22's manifest-based staged importer and tests are in the repository branch; 
 Overall status: `PASS`, `PASS_WITHOUT_RUN_PINS` (all checks pass but no run pins exist yet), `NOT_STARTED` (no datasets for the sport) or `FAIL`. Exit code 0 for the first two. With `--out`, `gate_<sport>_<utc>.json` and `.md` are written and never overwritten.
 
 First run, on the 2026-12-07 backup of `data/gambling.sqlite` (`ccf8948a…`), restored from the Google Drive copy: `nba-dec01-retrospective-history` 7 versions, 10,553 rows, 10,553 master records; lossless, point-in-time, idempotent re-import, source integrity (7 sources) and authority all PASS; run pins NOT_STARTED; status `PASS_WITHOUT_RUN_PINS`; database hash unchanged.
+
+## Package exchange (2026-12-09)
+
+`python -m gambling sync status|pull|push|verify` moves packages between ChatGPT, Claude and the PC importer through `G:\My Drive\Analytics\Gambling\exchange` (inbox, receipts, outbox). Imports go through `sync_sources` as STAGED versions with receipts; the outbox holds a verified snapshot plus catalog and never account data. See [exchange.md](exchange.md).

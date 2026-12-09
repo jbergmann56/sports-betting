@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -546,6 +547,21 @@ def build_parser() -> argparse.ArgumentParser:
     rcn = s_commands.add_parser("reconcile", help="Registry vs receipts vs Git; exit 1 if any issue")
     rcn.add_argument("--db", help="registry database (default <data>/gambling.sqlite; absent = code registry)")
     rcn.add_argument("--format", choices=["json", "md"], default="md")
+    ex_help = "exchange folder (default $GAMBLING_EXCHANGE), e.g. 'G:\\My Drive\\Analytics\\Gambling\\exchange'"
+    for name, text in (("status", "Inbox packages, receipt states and the newest outbox snapshot"),
+                       ("pull", "Check inbox packages; --apply imports ready ones as STAGED versions with receipts"),
+                       ("push", "Consistent snapshot of gambling.sqlite + catalog into the outbox (never accounts)"),
+                       ("verify", "Verify one package folder or outbox snapshot folder (checksums; no database write)")):
+        sp = s_commands.add_parser(name, help=text)
+        if name == "verify":
+            sp.add_argument("path", help="inbox/<package_id> or outbox/<UTC> folder")
+        else:
+            sp.add_argument("--exchange", help=ex_help)
+        if name in ("pull", "push"):
+            sp.add_argument("--db", help="model database (default <data>/gambling.sqlite)")
+        if name == "pull":
+            sp.add_argument("--apply", action="store_true", help="write STAGED versions and receipts (default: check only)")
+            sp.add_argument("--actor", default="exchange-pull")
     sync.set_defaults(handler=cmd_sync)
     return parser
 
@@ -556,10 +572,40 @@ def cmd_nhl(args, paths: Paths) -> int:
     return run(args.nhl_tool, [])
 
 
+def _cmd_exchange(args, paths: Paths) -> int:
+    from .sync import exchange as ex
+
+    try:
+        if args.sync_command == "verify":
+            target = Path(args.path)
+            report = ex.verify_outbox(target) if (target / "OUTBOX_MANIFEST.json").is_file() else ex.verify_package(target)
+            _emit(report)
+            return EXIT_OK if report["ok"] else EXIT_CHECK_FAILED
+        exchange = args.exchange or os.environ.get("GAMBLING_EXCHANGE")
+        if not exchange:
+            print("set --exchange or GAMBLING_EXCHANGE", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        if args.sync_command == "status":
+            _emit(ex.status(Path(exchange)))
+            return EXIT_OK
+        db = Path(args.db) if args.db else paths.database
+        if args.sync_command == "push":
+            _emit(ex.push(Path(exchange), db))
+            return EXIT_OK
+        report = ex.pull(Path(exchange), db, apply=args.apply, actor=args.actor)
+        _emit(report)
+        return EXIT_CHECK_FAILED if report["summary"].get("QUARANTINED") else EXIT_OK
+    except ex.ExchangeError as e:
+        print(f"exchange: {e}", file=sys.stderr)
+        return EXIT_CHECK_FAILED
+
+
 def cmd_sync(args, paths: Paths) -> int:
     from . import sync as s
 
     repo = Path(__file__).resolve().parent.parent
+    if args.sync_command in ("status", "pull", "push", "verify"):
+        return _cmd_exchange(args, paths)
     db = Path(args.db) if args.db else paths.database
     if args.sync_command == "preflight":
         report = s.preflight(repo, db, hash_db=args.hash_db)
