@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB Plan A SRS provenance — 2026-12-09
+
+- [x] Audit all three November 10 embedded boards: 56/56 away and home pregame SRS values equal prior SRS per cohort; all 56 event IDs join across captures with zero differences in rating fields or games-before counts. Recorded rating as-of is 2026-10-31 and maximum result date is 2026-04-07. See `docs/research/implementations/2026-12-09-ncaabb-srs-provenance-audit.md`.
+- [ ] A7: recover original ridge source/master and dated 2026-27 results; independently reconstruct current-season SRS at pregame cutoffs. The archive equality is descriptive, not algorithm parity or current-season certification. A6/A8/A9 remain limited.
+
 ## NCAABB Plan A research checkpoint — 2026-12-08
 
 The A6 original season-week certification remains blocked by the absent original WEEK source. The frozen boundary script also requires two external CSVs absent from this checkout. The archived November 10 `season_week=2` is explicitly inferred; three captures repeat 56 event rows rather than adding independent games. A9 boundary code can be inspected but its archived fixture cannot be executed here. Next: recover and hash the original week source and dated feature inputs, then compare event-level cutoffs before generalizing replay parity. No model or authorization change.
