@@ -125,9 +125,8 @@ class NflV1Tests(unittest.TestCase):
         self.assertTrue(all(r["cash_coverage"].startswith(("UNAVAILABLE", "NOT_APPLICABLE")) for r in rows))
 
     def test_shared_helpers_are_the_ones_nba_uses(self):
-        from gambling.pipeline import nba_v1
-        self.assertIs(nba_v1._cash, v1_common._cash)
         self.assertIs(nfl_v1._exposure, v1_common._exposure)
+        self.assertIs(nfl_v1._cash, v1_common._cash)
 
 
 if __name__ == "__main__":

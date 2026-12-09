@@ -22,16 +22,12 @@ from gambling.betsheets import contract as c
 from gambling.betsheets.v1_common import _cash, _chrono, _exposure, _retro, _sha, _write_csv, write_xlsx
 
 POSITIVE_COLUMNS = ["ev_signal_basis"] + c.NFL_V1_COLUMNS
-SHORT_FIELDS = [("Date", "start_date_ct"), ("Game Time CT", "start_time_ct"), ("Matchup", "matchup"),
-                ("Selection", "selection"), ("Line", "line"), ("Odds", "american_odds"), ("Market", "market"),
-                ("Model", "model_release_id"), ("Model Role", "release_role"), ("Segment/Tier", "original_tier"),
-                ("EV Basis", "ev_signal_basis"), ("EV", "ev"), ("Actual Cash P&L", "cash_pnl"),
-                ("Cash P&L per Bet", "cash_pnl_per_bet"), ("Historical Bet Count", "cash_n_bets"),
-                ("Full Kelly", "full_kelly"), ("Adjusted Kelly", "adjusted_kelly"),
-                ("Qualification", "nfl_qualification"), ("Bet Status", "nfl_bet_status"),
-                ("Signal Status", "nfl_signal_status"),
-                ("nfelo p(win)", "nfl_baseline_p_win"), ("nfelo status", "nfl_baseline_status"),
-                ("Stale-champion EV", "nfl_comparison_ev"), ("Stale-champion tier", "nfl_comparison_tier")]
+SHORT_LABELS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
+                "EV Basis", "EV", "nfelo EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
+                "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
+                "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)",
+                # sport-specific additions (the standard allows them; columns 1-23 are never removed or renamed)
+                "Stale-champion EV", "Stale-champion tier", "nfelo p(win)", "nfelo status"]
 DASH = "\u2014"
 
 
@@ -176,9 +172,41 @@ def write_v1(run_dir: Path, rows: list[dict], *, board: Mapping, run_id: str, we
     return out
 
 
+def _n(v):
+    try:
+        return None if v in (None, "") else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def baseline_ev(r: Mapping) -> Optional[float]:
+    """nfelo EV at the Bovada price, display only: Moneyline, or a half-point Spread (no push), pregame values only."""
+    p, odds, line = _n(r.get("nfl_baseline_p_win")), _n(r.get("american_odds")), _n(r.get("line"))
+    if p is None or odds is None:
+        return None
+    if r.get("market") == "Spread" and (line is None or line == int(line)):
+        return None
+    if r.get("market") not in ("Moneyline", "Spread"):
+        return None
+    b = odds / 100 if odds > 0 else 100 / -odds
+    return round(p * b - (1 - p), 6)
+
+
+def adjusted_kelly(r: Mapping) -> tuple:
+    """(value, basis): the release's recorded value, else a display-only uncalibrated 1/4 x Full Kelly shadow."""
+    adj, full = _n(r.get("adjusted_kelly")), _n(r.get("full_kelly"))
+    if adj is not None:
+        cert = r.get("adjusted_kelly_certification") or "UNLABELLED"
+        tag = "; not wager-authorized" if r.get("release_role") != "CHAMPION" else ""
+        return adj, f"Release value ({cert}){tag}"
+    if full is not None:
+        return round(0.25 * full, 6), "Uncalibrated shadow: 1/4 x Full Kelly (display only; sizing unchanged)"
+    return None, DASH
+
+
 def short_rows(built: list[dict], positive: list[dict]) -> list[dict]:
     """The short sheet is a filter over the v1 rows: every positive-EV signal plus signals removed since the previous
-    run. Nothing is computed here; unavailable values show a dash (never zero)."""
+    run. Nothing is re-scored; unavailable values show a dash (never zero)."""
     keep = {_signal_key(r): r for r in positive}
     keep.update({_signal_key(r): dict(r, ev_signal_basis="REMOVED_SINCE_PREVIOUS")
                  for r in built if r["nfl_signal_status"] == "REMOVED"})
@@ -188,9 +216,38 @@ def short_rows(built: list[dict], positive: list[dict]) -> list[dict]:
         if k not in keep:
             continue
         r = keep[k]
-        row = {"matchup": f"{r['away']} @ {r['home']}", "start_date_ct": (r.get("start_time_ct") or "")[:10] or None,
-               **r}
-        out.append({label: (DASH if c._blank(row.get(f)) else row[f]) for label, f in SHORT_FIELDS})
+        t = (r.get("start_time_ct") or "")
+        try:
+            from datetime import datetime
+            d = datetime.strptime(t, "%Y-%m-%d %I:%M %p CT")
+            date, time = d.strftime("%m/%d"), d.strftime("%I:%M %p").lstrip("0")
+        except ValueError:
+            date, time = None, None
+        line = _n(r.get("line"))
+        mkt = "ML" if r["market"] == "Moneyline" else r["market"]
+        sel = (r["selection"] if r["market"] == "Moneyline" else
+               f"{r['selection']} {line:+g}" if r["market"] == "Spread" and line is not None else
+               f"{r['selection']} {line:g}" if line is not None else r["selection"])
+        adj, basis = adjusted_kelly(r)
+        row = {"Date": date, "Game Time CT": time, "Matchup": f"{r['away']} @ {r['home']}",
+               "Selection": sel + ("" if r["market"] != "Moneyline" else " ML"), "Market": r["market"],
+               "Model": r["model_release_id"], "Model Role": (r.get("release_role") or "").title() or None,
+               "Segment/Tier": f"{mkt} {r.get('original_tier') or 'NONE'}",
+               "EV Basis": ("Removed since previous run" if r["ev_signal_basis"] == "REMOVED_SINCE_PREVIOUS" else
+                            "Native tier (frozen)" if r["ev_signal_basis"] == "ORIGINAL_MODEL" else
+                            "Broad V3 calibrated (research)"),
+               "EV": r.get("ev") if r["ev_signal_basis"] != "RESEARCH_BROAD_V3" else r.get("research_ev"),
+               "nfelo EV": baseline_ev(r), "Actual Cash P&L": r.get("cash_pnl"),
+               "Cash P&L per Bet": r.get("cash_pnl_per_bet"), "Historical Bet Count": r.get("cash_n_bets"),
+               "Full Kelly": r.get("full_kelly"), "Adjusted Kelly": adj, "Adjusted Kelly Basis": basis,
+               "Qualification": r.get("nfl_qualification"), "Bet Status": r.get("nfl_bet_status"),
+               "Signal Status": r.get("nfl_signal_status"),
+               "Look-back Cash P&L (research)": r.get("cash_retro_pnl"),
+               "Look-back P&L per Bet (research)": r.get("cash_retro_pnl_per_bet"),
+               "Look-back Bet Count (research)": r.get("cash_retro_n_bets"),
+               "Stale-champion EV": r.get("nfl_comparison_ev"), "Stale-champion tier": r.get("nfl_comparison_tier"),
+               "nfelo p(win)": r.get("nfl_baseline_p_win"), "nfelo status": r.get("nfl_baseline_status")}
+        out.append({lab: (DASH if c._blank(row.get(lab)) else row[lab]) for lab in SHORT_LABELS})
     return out
 
 
@@ -220,7 +277,7 @@ function draw(){let R=D.filter(r=>(!el("role").value||r["Model Role"]==el("role"
 
 def write_short_sheet(run_dir: Path, built: list[dict], positive: list[dict], info: Mapping) -> dict:
     rows = short_rows(built, positive)
-    labels = [lab for lab, _ in SHORT_FIELDS]
+    labels = SHORT_LABELS
     _write_csv(run_dir / "master_betsheet_pos_ev.csv", rows, labels)
     html = (_HTML.replace("__DATA__", json.dumps(rows).replace("</", "<\\/"))
             .replace("__WEEK__", str(info["week"])).replace("__RUN__", str(info["run_id"])))

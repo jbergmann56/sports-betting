@@ -30,18 +30,18 @@ class MorningNfl(unittest.TestCase):
         def fake(argv, paths):
             calls.append(argv)
             return codes.get(argv[0], 0)
-        args = SimpleNamespace(sport=["NFL"], date="2026-12-09", lookback=3, no_record=False)
+        args = SimpleNamespace(sport=["NFL"], date="2026-12-09", lookback=3, no_record=False, board=None, as_of=None)
         with mock.patch.object(cli, "main", fake):
             return cli.cmd_morning(args, None), calls
 
     def test_steps_in_order(self):
         rc, calls = self.run_morning({})
-        self.assertEqual((rc, calls), (0, [["nfl-schedule"], ["fetch", "--sports", "NFL"],
+        self.assertEqual((rc, calls), (0, [["nfl-schedule"], ["fetch", "--sports", "NFL"], ["ingest", "--all"],
                                            ["daily", "NFL", "--week", "auto"]]))
 
     def test_schedule_error_continues_capture_error_stops(self):
         rc, calls = self.run_morning({"nfl-schedule": 3})
-        self.assertEqual((rc, len(calls)), (3, 3))
+        self.assertEqual((rc, len(calls)), (3, 4))
         rc, calls = self.run_morning({"fetch": 3})
         self.assertEqual((rc, [x[0] for x in calls]), (3, ["nfl-schedule", "fetch"]))
 
@@ -96,7 +96,26 @@ class ShortSheet(unittest.TestCase):
         self.assertEqual([r["Signal Status"] for r in out], ["NEW", "REMOVED"])
         self.assertEqual(out[0]["EV"], "0.05")           # copied, not recomputed
         self.assertEqual(out[0]["Actual Cash P&L"], v1.DASH)  # unavailable is a dash, never zero
-        self.assertEqual(out[1]["EV Basis"], "REMOVED_SINCE_PREVIOUS")
+        self.assertEqual(out[1]["EV Basis"], "Removed since previous run")
+
+    def test_standard_columns_one_to_twenty_three_in_order(self):
+        std = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
+               "EV Basis", "EV", "nfelo EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
+               "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
+               "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
+        self.assertEqual(v1.SHORT_LABELS[:23], std)
+
+    def test_adjusted_kelly_basis_and_baseline_ev(self):
+        self.assertEqual(v1.adjusted_kelly(row(full_kelly="0.04"))[0], 0.01)
+        self.assertIn("Uncalibrated shadow", v1.adjusted_kelly(row(full_kelly="0.04"))[1])
+        v, basis = v1.adjusted_kelly(row(adjusted_kelly="0.02", adjusted_kelly_certification="X", role="CHALLENGER"))
+        self.assertEqual(v, 0.02)
+        self.assertIn("not wager-authorized", basis)
+        self.assertEqual(v1.adjusted_kelly(row())[0], None)
+        ml = row(market="Moneyline", nfl_baseline_p_win="0.60", odds="+100")
+        self.assertAlmostEqual(v1.baseline_ev(ml), 0.2)
+        self.assertIsNone(v1.baseline_ev(row(market="Total", nfl_baseline_p_win="0.6")))
+        self.assertIsNone(v1.baseline_ev(row(market="Spread", line="-3.0", nfl_baseline_p_win="0.6")))  # integer line: push unknown
 
     def test_files_written(self):
         built = [row(eid="1", nfl_signal_status="NEW", nfl_qualification="Production-qualified")]
