@@ -60,7 +60,8 @@ def _read_schedule(games_csv: Path) -> list[dict]:
 
 def run_nfl_week(week: Optional[int], board: Path, out_root: Path, scoring_db: Optional[Path], games_csv: Path,
                  as_of_utc: Optional[str] = None, authority: Optional[Authority] = None,
-                 now: Optional[datetime] = None, _raw_override: Optional[Path] = None) -> dict:
+                 now: Optional[datetime] = None, _raw_override: Optional[Path] = None,
+                 accounts_db: Optional[Path] = None) -> dict:
     """Score a whole NFL week from one board file. ``week`` may be None for a capture (derived from the schedule);
     a pasted board needs it. ``as_of_utc`` is the user-asserted read time of a pasted board."""
     started = now or datetime.now(timezone.utc)
@@ -68,11 +69,12 @@ def run_nfl_week(week: Optional[int], board: Path, out_root: Path, scoring_db: O
     board = Path(board)
     loaded = nfl_board.load_board(board, games=games, week=week, as_of_utc=as_of_utc)
     return _run(started, loaded, games, Path(games_csv), out_root, scoring_db, authority, now,
-                f"{live.SEASON}-W{loaded['week']:02d}", Path(_raw_override or board))
+                f"{live.SEASON}-W{loaded['week']:02d}", Path(_raw_override or board), accounts_db)
 
 
 def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], games_csv: Path,
-                  authority: Optional[Authority] = None, now: Optional[datetime] = None) -> dict:
+                  authority: Optional[Authority] = None, now: Optional[datetime] = None,
+                  accounts_db: Optional[Path] = None) -> dict:
     """The games of a capture that start on ``slate`` (Central), scored as one slice of their week."""
     started = now or datetime.now(timezone.utc)
     Date.fromisoformat(slate)
@@ -96,12 +98,12 @@ def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         sliced = Path(tmp) / "slate_capture.csv"
         write_slate_capture(quotes_csv, "NFL", slate, sliced)
         loaded = nfl_board.load_board(sliced, games=games, week=week)
-    return _run(started, loaded, games, games_csv, out_root, scoring_db, authority, now, slate, quotes_csv)
+    return _run(started, loaded, games, games_csv, out_root, scoring_db, authority, now, slate, quotes_csv, accounts_db)
 
 
 def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, out_root: Path,
          scoring_db: Optional[Path], authority: Optional[Authority], now: Optional[datetime], label: str,
-         raw_path: Path) -> dict:
+         raw_path: Path, accounts_db: Optional[Path] = None) -> dict:
     week = loaded["week"]
     wi = live.week_inputs(games, week)
     if wi["prev_complete"] != wi["prev_games"]:
@@ -183,4 +185,19 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
         "outputs": {"scorer_metadata": {k: v["scorer_metadata"] for k, v in runs.items()},
                     "games_quoted": len({q.event_id for q in quotes})},
     }
+    from gambling.pipeline.nfl_v1 import write_v1
+    from gambling.pipeline.nba_fullmarket import actual_attributable
+    actual = None
+    if accounts_db and Path(accounts_db).is_file():
+        as_of_min = as_of[0] if as_of else None
+        actual = actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
+                                     settled_through_utc=as_of_min, sport="NFL")
+        manifest["accounts"] = {"run_id": actual["run_id"], "attribution_status": actual["attribution_status"],
+                                "nfl_placements_through": actual["coverage_last_placed_utc"],
+                                "exposure": actual.get("exposure")}
+    board_info = dict(manifest["inputs"]["board"], source_kind=loaded["source_kind"], raw_sha256=loaded["raw_sha256"])
+    manifest["outputs"]["v1"] = write_v1(
+        run_dir, rows, board=board_info, run_id=run_id, week=week, slate_boundary=wi["cutoff"],
+        pairs={CHAMPION_SLATE: CHAMPION, CHALLENGER_SLATE: CHALLENGER},
+        slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual)
     return finish(run_dir, rows, manifest, now)

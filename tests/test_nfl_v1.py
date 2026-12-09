@@ -1,0 +1,134 @@
+"""betsheet_run_v1 for NFL (migration step F3)."""
+import csv
+import json
+import sqlite3
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from gambling.betsheets import contract as c
+from gambling.betsheets import v1_common
+from gambling.pipeline.nfl import STARTED_REASON, run_nfl_week
+from gambling.pipeline import nfl_v1
+
+FIX = Path(__file__).parent / "fixtures" / "chatgpt_nfl_authority_v1"
+NOW = datetime(2026, 11, 28, 14, 0, tzinfo=timezone.utc)
+
+
+def make_accounts(path: Path):
+    """Minimal accounts DB: one passed run, one settled NFL ticket, coverage through 2026-12-01."""
+    c_ = sqlite3.connect(path)
+    c_.executescript("""
+    create table latest_passed_run(run_id);
+    insert into latest_passed_run values (7);
+    create table wagers(run_id, sport, market, stake_cents, net_pnl_cents, prebet_evidence_category,
+                        settled_utc, placed_utc, wager_key, original_frozen_tier, odds_american);
+    create table c_raw_tickets(run_id, sport, market, ticket_status, risk_cents, net_pnl_cents, settled_utc, placed_utc);
+    insert into c_raw_tickets values (7,'NFL','Spread','SETTLED',1000,-1000,'2026-11-23T00:00:00+00:00','2026-11-22T17:00:00+00:00');
+    insert into c_raw_tickets values (7,'NFL','Total','OPEN',2500,NULL,NULL,'2026-11-28T10:00:00+00:00');
+    insert into c_raw_tickets values (7,'NBA','Total','OPEN',9900,NULL,NULL,'2026-11-28T10:00:00+00:00');
+    create table coverage_windows(from_utc, to_utc, covers);
+    insert into coverage_windows values ('2026-09-01T00:00:00+00:00','2026-12-01T00:00:00+00:00',1);
+    """)
+    c_.commit()
+    c_.close()
+
+
+class NflV1Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name)
+        cls.m = run_nfl_week(12, FIX / "w12_quotes.csv", cls.root / "a", None, FIX / "history.csv",
+                             as_of_utc="2026-11-29T19:00:00Z", now=NOW)
+        cls.rd = Path(cls.m["run_dir"])
+        with open(cls.rd / "betsheet_v1.csv", newline="", encoding="utf-8") as f:
+            cls.rows = list(csv.DictReader(f))
+        with open(cls.rd / "betsheet.csv", newline="", encoding="utf-8") as f:
+            cls.legacy = list(csv.DictReader(f))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_outputs_and_stable_columns(self):
+        for n in ("betsheet_v1.csv", "betsheet_v1.json", "betsheet_v1_positive_ev.csv"):
+            self.assertTrue((self.rd / n).is_file(), n)
+        with open(self.rd / "betsheet_v1.csv", newline="", encoding="utf-8") as f:
+            self.assertEqual(next(csv.reader(f)), c.NFL_V1_COLUMNS)
+        self.assertEqual(c.NFL_V1_COLUMNS[:len(c.CORE_COLUMNS)], list(c.CORE_COLUMNS))
+        v1 = self.m["outputs"]["v1"]
+        self.assertEqual((v1["contract"], v1["validation_problems"], v1["rows"]), ("betsheet_run_v1", 0, len(self.legacy)))
+
+    def test_rows_match_the_legacy_sheet_untouched(self):
+        key = lambda r: (r["quote_id"], r["model_release_id"])
+        leg = {key(r): r for r in self.legacy}
+        self.assertEqual({key(r) for r in self.rows}, set(leg))
+        for r in self.rows:
+            for col in ("p_win", "ev", "full_kelly", "adjusted_kelly", "original_tier", "american_odds", "line",
+                        "start_time_utc"):
+                self.assertEqual(r[col], leg[key(r)][col], (col, key(r)))
+
+    def test_feature_cutoff_comparison_and_unscored_rows(self):
+        slate = {self.m["releases"]["champion"], self.m["releases"]["challenger"]}
+        by = {(r["quote_id"], r["model_release_id"]): r for r in self.rows}
+        for r in self.rows:
+            rel = r["model_release_id"]
+            self.assertEqual(r["nfl_feature_cutoff"], "SLATE_BOUNDARY" if rel in slate else "FROZEN_ASOF_FALLBACK")
+            self.assertEqual(r["nfl_week"], "12")
+            if rel in slate:
+                self.assertTrue(r["nfl_slate_boundary"])
+                other = by[(r["quote_id"], r["nfl_comparison_release_id"])]
+                self.assertEqual(r["nfl_comparison_tier"], other["original_tier"])
+                self.assertEqual(r["nfl_comparison_ev"], other["ev"])
+            else:
+                self.assertEqual(r["nfl_comparison_release_id"], "")
+            if r["status_reason"] == STARTED_REASON:
+                self.assertEqual((r["p_win"], r["ev"], r["full_kelly"], r["nfl_comparison_ev"]), ("",) * 4)
+        self.assertTrue(any(r["status_reason"] == STARTED_REASON for r in self.rows))
+
+    def test_provenance_and_no_baseline_by_default(self):
+        for r in self.rows:
+            self.assertEqual(r["source_kind"], "USER_PASTED")
+            self.assertEqual(r["board_sha256"], self.m["inputs"]["capture_quotes_csv"]["sha256"])
+            self.assertEqual((r["nfl_baseline_p_win"], r["nfl_baseline_authorization"]), ("", ""))
+            self.assertEqual(r["cash_coverage"], "ACCOUNTS_DB_NOT_SUPPLIED")
+
+    def test_baseline_needs_its_authorization_label(self):
+        bad = dict.fromkeys(c.NFL_V1_COLUMNS)
+        bad.update(quote_id="q", model_release_id="r", nfl_baseline_p_win=0.5)
+        self.assertTrue(any(p.startswith("BASELINE_AUTHORIZATION") for p in c.validate_v1([bad])))
+
+    def test_unscored_row_with_a_price_is_rejected(self):
+        bad = dict.fromkeys(c.NFL_V1_COLUMNS)
+        bad.update(quote_id="q", model_release_id="r", model_status="UNSCORED", ev=0.1)
+        self.assertTrue(any(p.startswith("UNSCORED_PRICED") for p in c.validate_v1([bad])))
+
+    def test_accounts_blocks_are_sport_scoped(self):
+        db = self.root / "accounts.sqlite"
+        make_accounts(db)
+        from gambling.pipeline.nba_fullmarket import actual_attributable, exposure_summary
+        nfl = exposure_summary(db, as_of_utc="2026-11-29T00:00:00+00:00", sport="NFL")
+        nba = exposure_summary(db, as_of_utc="2026-11-29T00:00:00+00:00")
+        self.assertEqual((nfl["open_count"], nfl["risk"]), (1, 25.0))
+        self.assertEqual((nba["open_count"], nba["risk"]), (1, 99.0))      # default stays NBA
+        act = actual_attributable(db, None, sport="NFL")
+        self.assertEqual(act["raw_by_market"]["Spread"]["pnl"], -10.0)
+        self.assertNotIn("Total", act["raw_by_market"])                    # open ticket is not settled cash
+        m = run_nfl_week(12, FIX / "w12_quotes.csv", self.root / "b", None, FIX / "history.csv",
+                         as_of_utc="2026-11-28T14:00:00Z", now=NOW, accounts_db=db)
+        self.assertEqual(m["accounts"]["run_id"], 7)
+        with open(Path(m["run_dir"]) / "betsheet_v1.csv", newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertTrue(all(r["open_exposure_status"] == "COVERED" and r["open_exposure_count"] == "1" for r in rows))
+        self.assertTrue(all(r["cash_coverage"].startswith(("UNAVAILABLE", "NOT_APPLICABLE")) for r in rows))
+
+    def test_shared_helpers_are_the_ones_nba_uses(self):
+        from gambling.pipeline import nba_v1
+        self.assertIs(nba_v1._cash, v1_common._cash)
+        self.assertIs(nfl_v1._exposure, v1_common._exposure)
+
+
+if __name__ == "__main__":
+    unittest.main()

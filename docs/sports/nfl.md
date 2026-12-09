@@ -47,3 +47,16 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Compare new outputs to original historical model output without rewriting recorded observations.
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
+
+## betsheet_run_v1 for NFL (step F3)
+
+Every week run now also writes `betsheet_v1.csv` / `.json` / `.xlsx` and `betsheet_v1_positive_ev.csv` next to the
+legacy `betsheet.csv` (which is unchanged). One row per quoted side x release, so the slate champion, slate W8
+challenger and the two stale comparison releases each have rows. Slate-cutoff rows carry their stale counterpart as
+`nfl_comparison_*`; `nfl_feature_cutoff` says which feature cutoff produced a row. Scored values are copied from the
+frozen scorer, never recomputed, and NFL sizing is untouched. Games that had started at quote time stay on the sheet as
+UNSCORED with blank price columns. Cash P&L and open exposure come from the accounts database (`--accounts-db`, default
+`<data>/accounts/accounts.sqlite`, `--no-accounts` to skip) and are NFL-scoped. `nfl_baseline_*` is reserved for the
+nfelo external baseline (step F6) and stays blank until one is supplied; it is always labelled
+`EXTERNAL_BASELINE_NOT_AUTHORIZED`. The shared writer code lives in `gambling/betsheets/v1_common.py`; the NBA writer
+uses the same functions.

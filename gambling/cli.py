@@ -259,6 +259,19 @@ def cmd_accounts(args, paths: Paths) -> int:
     return EXIT_OK if report["import_ready"] else EXIT_CHECK_FAILED
 
 
+
+def _nfl_accounts(args, paths):
+    """Accounts database for the NFL cash and exposure blocks (same defaults as NBA); None when absent or disabled."""
+    if args.no_accounts:
+        return None
+    accounts = Path(args.accounts_db) if args.accounts_db else paths.data_dir / "accounts" / "accounts.sqlite"
+    if not accounts.is_file():
+        if args.accounts_db:
+            raise PipelineError(f"accounts database not found: {accounts}")
+        return None
+    return accounts
+
+
 def cmd_daily(args, paths: Paths) -> int:
     from .pipeline.common import PipelineError, latest_capture
     try:
@@ -283,7 +296,8 @@ def cmd_daily(args, paths: Paths) -> int:
                 if capture.is_dir():
                     capture = capture / "quotes.csv"
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
-            m = run_nfl_week(args.week, capture, paths.data_dir, db, games, as_of_utc=args.as_of)
+            m = run_nfl_week(args.week, capture, paths.data_dir, db, games, as_of_utc=args.as_of,
+                             accounts_db=_nfl_accounts(args, paths))
         elif getattr(args, "board", None):
             if args.sport != "NBA":
                 raise PipelineError("--board is implemented for NBA, and for NFL with --week")
@@ -321,7 +335,7 @@ def cmd_daily(args, paths: Paths) -> int:
         else:
             from .pipeline.nfl import run_nfl_daily
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
-            m = run_nfl_daily(args.date, capture, paths.data_dir, db, games)
+            m = run_nfl_daily(args.date, capture, paths.data_dir, db, games, accounts_db=_nfl_accounts(args, paths))
     except PipelineError as exc:
         print(f"BLOCKED: {exc}")
         return 1
@@ -514,9 +528,9 @@ def build_parser() -> argparse.ArgumentParser:
                        "ChatGPT long quotes .csv) or a capture quotes.csv, instead of --capture")
     daily.add_argument("--as-of", help="--board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z "
                        "(required for a pasted board unless the file carries observed times)")
-    daily.add_argument("--accounts-db", help="NBA: accounts SQLite for cash P&L and open exposure "
+    daily.add_argument("--accounts-db", help="NBA and NFL: accounts SQLite for cash P&L and open exposure "
                        "(default <data>/accounts/accounts.sqlite when present)")
-    daily.add_argument("--no-accounts", action="store_true", help="NBA: do not join the accounts database")
+    daily.add_argument("--no-accounts", action="store_true", help="NBA and NFL: do not join the accounts database")
     daily.add_argument("--dunks-probabilities", help="NBA: JSON records of documented Dunks & Threes pregame probabilities")
     daily.add_argument("--hoops-probabilities", help="NBA: JSON records of documented Hoops pregame probabilities")
     daily.add_argument("--no-bref-fallback", action="store_true",

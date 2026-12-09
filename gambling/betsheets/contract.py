@@ -62,6 +62,19 @@ NBA_EXTENSION_COLUMNS = [
 ]
 
 V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NBA_EXTENSION_COLUMNS
+
+# NFL extension (step F3). One row per quoted side x release, as for NBA. The slate-cutoff releases are the decision
+# columns; the stale (FROZEN_ASOF_FALLBACK) counterpart of each is attached as a comparison, never as authority.
+NFL_FEATURE_CUTOFFS = ("SLATE_BOUNDARY", "FROZEN_ASOF_FALLBACK")
+NFL_EXTENSION_COLUMNS = [
+    "nfl_week", "nfl_feature_cutoff", "nfl_slate_boundary",
+    "nfl_comparison_release_id", "nfl_comparison_tier", "nfl_comparison_status", "nfl_comparison_p_win",
+    "nfl_comparison_ev", "nfl_comparison_full_kelly",
+    "nfl_quote_freshness_game", "nfl_start_time_conflict",
+    "nfl_baseline_source", "nfl_baseline_p_win", "nfl_baseline_authorization",
+]
+NFL_V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NFL_EXTENSION_COLUMNS
+NFL_BASELINE_AUTHORIZATION = "EXTERNAL_BASELINE_NOT_AUTHORIZED"
 MAP_KINDS = ("core", "research", "ext", "key", "check", "split", "structural", "derived")
 
 
@@ -240,6 +253,12 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
             problems.append(f"RETRO_CASH_UNLABELLED {k}")
         if not _blank(r.get("open_exposure_count")) and r.get("open_exposure_status") != "COVERED":
             problems.append(f"EXPOSURE_WITHOUT_COVERAGE {k}")
+        if not _blank(r.get("nfl_feature_cutoff")) and r["nfl_feature_cutoff"] not in NFL_FEATURE_CUTOFFS:
+            problems.append(f"NFL_FEATURE_CUTOFF_VOCABULARY {k}: {r['nfl_feature_cutoff']!r}")
+        if not _blank(r.get("nfl_baseline_p_win")) and r.get("nfl_baseline_authorization") != NFL_BASELINE_AUTHORIZATION:
+            problems.append(f"BASELINE_AUTHORIZATION {k}: {r.get('nfl_baseline_authorization')!r}")
+        if r.get("model_status") == "UNSCORED" and not all(_blank(r.get(x)) for x in ("p_win", "ev", "full_kelly")):
+            problems.append(f"UNSCORED_PRICED {k}")
     return problems
 
 
