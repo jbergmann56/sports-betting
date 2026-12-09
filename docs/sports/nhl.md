@@ -202,6 +202,16 @@ GitHub Actions run 9 (46796168397) successfully captured the live forecast after
 
 The user approved treating Plan B as the operational NHL betsheet release. PuckCast capture/provenance and official NHL schedule capture are certified; the verification workflow now runs on pushes to `feature/nhl-pasted-betsheet` so partial-slate scoring, delivery, and frozen-regression tests are re-executed on the operational branch. Authoritative modeldata migration, automated completed-results ingestion, and cross-assistant replay are explicitly deferred follow-up work and do not block the manual daily betsheet. No model, tier, authorization, or account-boundary changes are permitted in this release.
 
+
+### NHL modeldata follow-up — PuckCast evidence ledger (2026-12-03)
+
+Follow-up PR #35 adds migration `0006_external_forecast_evidence.sql` and `gambling.db.puckcast.import_capture`. A successful, checksum-validated PuckCast capture is stored in append-only `external_forecast_captures` and `external_forecast_rows` tables. The importer is idempotent, rejects blocked or tampered captures, and deliberately does not write `model_scores`, release authority, wager records, or the separate actual-account database. This is provenance/modeldata integration only; it does not promote PuckCast or change frozen V11 scoring.
+
+
+### NHL completed-results follow-up — official score evidence (2026-12-03)
+
+Follow-up branch `feature/nhl-completed-results` adds strict normalization and provenance-backed import for completed NHL score API responses. Only `FINAL`/`OFF` games with valid IDs, teams, timestamps, and integer scores are accepted. Capture and row evidence is stored append-only in `official_result_captures` and `official_result_rows`; duplicate replay is idempotent, tampered evidence is rejected, and frozen scoring/history inputs are not overwritten.
+
 ### Operational delivery verification — December 4, 2026
 
 At release-boundary commit c4ac3df80e22ba20f6e0cd886d7b1bb55c4dc29e, Verify run 237 (47042545580) passed both contracts-and-offline-tests and golden-replay jobs, including frozen history audit; official schedule certification run 26 (47042545609) passed capture/verification and artifact upload. PR 23 had no review submissions or inline review threads at inspection; no merge performed.

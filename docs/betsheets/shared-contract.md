@@ -85,3 +85,8 @@ NHL copied Grand Salami header supports the original six-side layout and exact f
 ### ChatGPT manual sportsbook intake scope (2026-11-29)
 
 User decision: sportsbook lines are always pasted by the user when operating through ChatGPT, including NHL Grand Salami. Automated Bovada and Grand Salami retrieval are excluded from ChatGPT acceptance requirements and deferred to the standalone scoring application. Earlier live sportsbook capture milestones are superseded for this interface only; retain existing capture code and manual intake validation. Automated official schedules, completed results and external forecast baselines remain in scope. Continue partial-slate delivery acceptance, baseline ingestion, modeldata integration and reproducibility; no statistical calibration or model promotion.
+
+
+## Completed-result evidence (2026-12-03)
+
+Official completed-result captures are supporting provenance for historical reconciliation only. They do not add or alter bet-sheet columns, EV/Kelly calculations, model tiers, bet status, authorization, or wager/account records. A result import must retain the raw-response hash, capture timestamp, source URL, and per-game evidence while preserving all previously recorded quote and score rows.
