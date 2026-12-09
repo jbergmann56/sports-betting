@@ -157,3 +157,7 @@ CSV readers can import them without rejecting the file. Compact display fields
 remain Tier, EV, Segment, and Market; parallel source fields use model_tier,
 model_ev, model_segment, and model_market. Values are preserved separately
 even when they happen to match.
+
+### NHL CLI entry point (2026-12-08)
+
+`python -m gambling nhl <tool>` dispatches to the existing NHL bet-sheet modules without changing their inputs, outputs or the scored-market contract. See [docs/sports/nhl.md](../sports/nhl.md).

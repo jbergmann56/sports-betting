@@ -498,6 +498,13 @@ def build_parser() -> argparse.ArgumentParser:
     mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
     mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     mo.set_defaults(handler=cmd_morning)
+    from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
+    nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")
+    nhl_tools = nhl.add_subparsers(dest="nhl_tool", required=True)
+    for _name, (_mod, _help) in _NHL_TOOLS.items():
+        # listed for help only: main() forwards `nhl <tool> ...` before argparse runs
+        nhl_tools.add_parser(_name, help=_help)
+    nhl.set_defaults(handler=cmd_nhl)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
     ns.set_defaults(handler=cmd_nfl_schedule)
     dr = commands.add_parser("daily-record", help="Record an existing daily run folder in gambling.sqlite")
@@ -543,6 +550,12 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def cmd_nhl(args, paths: Paths) -> int:
+    from .betsheets.nhl.commands import run
+
+    return run(args.nhl_tool, [])
+
+
 def cmd_sync(args, paths: Paths) -> int:
     from . import sync as s
 
@@ -574,6 +587,12 @@ def cmd_sync(args, paths: Paths) -> int:
 
 
 def main(argv: list[str] | None = None, paths: Paths | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if len(argv) >= 2 and argv[0] == "nhl":
+        from .betsheets.nhl.commands import TOOLS, run
+
+        if argv[1] in TOOLS:  # forward everything after the tool name unchanged
+            return run(argv[1], argv[2:])
     args = build_parser().parse_args(argv)
     return args.handler(args, paths or default_paths())
 

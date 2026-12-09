@@ -578,6 +578,7 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [ ] User: approve the C1 merge to `main`.
 - [ ] C2 PRs rebased on the new `main`, one at a time; fix #19 tests; decide #32.
 - [ ] One runtime per sport: fold NHL V11, NCAABB operational + Dec 1 package, NCAAFB R13 + Dec 1 package into `python -m gambling`; register V11 and recovered NHL ML V3/PL V1/V15 artifacts without role changes.
+  - [x] NHL: `python -m gambling nhl <tool>` forwards to the 14 V11 research tools (`gambling/betsheets/nhl/commands.py`, tests `tests/test_nhl_cli_group.py`). `daily NHL` unchanged (Day-0). Artifact registration (ML V3/PL V1/V15) still open: needs the private archives.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.

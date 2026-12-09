@@ -223,3 +223,9 @@ Follow-up PR #35 adds migration `0011_external_forecast_evidence.sql` and `gambl
 ### NHL completed-results follow-up — official score evidence (2026-12-03)
 
 Follow-up branch `feature/nhl-completed-results` adds strict normalization and provenance-backed import for completed NHL score API responses. Only `FINAL`/`OFF` games with valid IDs, teams, timestamps, and integer scores are accepted. Capture and row evidence is stored append-only in `official_result_captures` and `official_result_rows`; duplicate replay is idempotent, tampered evidence is rejected, and frozen scoring/history inputs are not overwritten.
+
+## One CLI entry point for the V11 research tools (2026-12-08)
+
+`python -m gambling nhl <tool> ...` forwards its arguments unchanged to the existing module entry points (`gambling/betsheets/nhl/commands.py`); the `python -m gambling.betsheets.nhl.<module>` forms keep working. Tools: `v11-runtime`, `v11-bridge`, `v11-state`, `paste`, `paste-with-history`, `daily-update`, `results-update`, `completed-results`, `schedule`, `parse-board`, `capture-intake`, `puckcast`, `delivery`, `display`. Example: `python -m gambling nhl paste --date 2026-11-28 --archive /private/NHL_BETSHEET_AUTHORITY_V11.zip ...`.
+
+This is an entry point only. `daily NHL` still runs the frozen Day-0 scorer, V11 remains research, and no release role, tier, Kelly method or authorization changes. Registering the recovered ML V3 / PL V1 / V15 artifacts needs the private archives and is still open.
