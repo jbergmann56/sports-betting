@@ -602,3 +602,8 @@ User-adopted requirements, shared with ChatGPT: `docs/betsheets/nba-authoritativ
 - [ ] Final certification after one week of clean daily runs with the new fields.
 
 Full suite: 540 tests, OK (5 skipped).
+
+## NBA morning run — 2026-12-09 (Claude Code)
+
+- [x] User decision (2026-12-09): the 7 AM run records yesterday's results, refreshes look-back cash, captures Bovada lines, scores and writes the bet sheet. This supersedes the 2026-12-08 manual-only rule. `--board` still scores a pasted board instead. A failed capture stops the run. `test_cli_morning.py` 7/7.
+- [x] The scheduled task registers with StartWhenAvailable and WakeToRun (`docs/operations/morning-routine.md`). The 12/9 7:00 start was missed and its next run had moved to 12/10.

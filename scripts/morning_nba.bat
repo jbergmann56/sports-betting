@@ -1,6 +1,6 @@
 @echo off
-rem Morning prep: record recent NBA finals and refresh look-back cash. Bovada lines are never captured;
-rem the sheet is built later from the pasted board (see docs/operations/morning-routine.md).
+rem Morning routine: record recent NBA finals, refresh look-back cash, capture Bovada lines, score and
+rem write today's bet sheet (see docs/operations/morning-routine.md).
 rem Scheduled with Windows Task Scheduler (see docs/operations/morning-routine.md).
 rem Log: data\logs\morning.log (outside Git).
 setlocal

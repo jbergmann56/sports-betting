@@ -67,9 +67,7 @@ An unavailable value is shown as a dash. The reason for each unavailable column 
    7. Compare with the previous run.
 
    A missing benchmark or missing ledger never blocks core scoring. Ties and pushes refund the stake.
-7. **Bovada lines are supplied manually.**
-   - No routine or schedule captures them: `gambling morning` prepares results and cash, and scores only `--board`.
-   - The `fetch` command remains a manual tool only.
+7. **Bovada lines.** The morning run captures them, scores and writes the sheet (user decision 2026-12-09, superseding the 2026-12-08 manual-only rule). A pasted board (`--board`) can replace the capture. A failed capture stops the run rather than scoring an old board.
 8. **Presentation.**
    - The interactive standard of `shared-contract.md` (2026-11-29) applies: role and qualification filters with counts, a new-only toggle, sorting, and the displayed signal count, unique contract count and mean EV.
    - Exports keep every row.

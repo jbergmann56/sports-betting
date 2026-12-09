@@ -1,41 +1,48 @@
 # Morning routine
 
-Bovada lines are supplied manually (NBA betsheet requirements, 2026-12-08, `docs/betsheets/nba-authoritative-fields.md`). No routine or schedule captures them.
-
-`python -m gambling morning NBA` prepares the inputs:
+`python -m gambling morning NBA` runs the whole morning (user decision 2026-12-09):
 
 1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline refuses stale history itself and falls back to Basketball-Reference.
 2. NBA only: rebuild the look-back cash report (`data\accounts\reports\retro-nba-<UTC time>`) from `data\accounts\accounts.sqlite`. It takes a few minutes. If it fails the run continues on the previous report. New wagers appear only after a new Bovada export is imported into the accounts database.
+3. `fetch --sports NBA`: capture today's Bovada lines. If the capture fails the run stops, so no sheet is ever built from an old board.
+4. `daily NBA --date <today, Central>`: score every market and write the bet sheet.
 
-Without a board it stops there and says so. With the board you pasted it also scores the slate:
+To score lines you pasted instead of capturing them:
 
 ```
 python -m gambling morning NBA --board board.md --as-of 2026-12-09T17:30:00Z
 ```
 
-`--as-of` is the UTC time you read the lines. This runs steps 1–2 and then `daily NBA --date <today, Central> --board board.md --as-of ...`. If results and cash were refreshed earlier in the day, `python -m gambling daily NBA --date <today> --board board.md --as-of ...` alone is enough.
+`--as-of` is the UTC time you read the lines.
 
 Options:
 - `--date YYYY-MM-DD` scores another slate.
 - `--lookback N` sets how many days of finals to check.
+- `NBA NHL` runs both sports.
 - `--no-record` writes the run folder only, not `gambling.sqlite`.
 
 Outputs in `data\daily\NBA\<date>\<run time>\`:
-- `master_betsheet_pos_ev.html` / `.xlsx` / `.csv`: the short positive-EV sheet with the authoritative fields; the HTML view filters by model role and qualification, sorts by any column and can show new signals only.
+- `master_betsheet_pos_ev.html` / `.xlsx` / `.csv`: the short positive-EV sheet with the authoritative fields. The HTML view filters by model role and qualification, sorts by any column and can show new signals only.
 - `betsheet_v1.xlsx` / `.csv` / `.json`: every scored contract, including negative, zero, Pass and research rows.
 
-## 7:00 AM preparation (Windows Task Scheduler)
+## 7:00 AM (Windows Task Scheduler)
 
-`scripts\morning_nba.bat` runs the preparation (results and look-back cash, no lines, no sheet) and appends to `data\logs\morning.log`. Register it once from a Command Prompt:
+`scripts\morning_nba.bat` runs the routine above with the repo's `.venv` Python and appends to `data\logs\morning.log`.
+
+Register the task once, in PowerShell. Run it as yourself, not as Administrator, so it runs under your account:
 
 ```
-schtasks /Create /TN "Gambling NBA morning" /TR "C:\Github\Sports-Betting\scripts\morning_nba.bat" /SC DAILY /ST 07:00 /F
+$a = New-ScheduledTaskAction -Execute "C:\Github\Sports-Betting\scripts\morning_nba.bat"
+$t = New-ScheduledTaskTrigger -Daily -At 7:00AM
+$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+Register-ScheduledTask -TaskName "Gambling NBA morning" -Action $a -Trigger $t -Settings $s -Force
 ```
 
-- Check it: `schtasks /Query /TN "Gambling NBA morning"`.
-- Run it now: `schtasks /Run /TN "Gambling NBA morning"`.
-- Remove it: `schtasks /Delete /TN "Gambling NBA morning" /F`.
+- **`-StartWhenAvailable`** runs a missed 7:00 start as soon as the PC is on again.
+- **`-WakeToRun`** wakes a sleeping PC. It needs "Allow wake timers" enabled in the power plan. It cannot wake a PC that is shut down.
 
-The PC must be on and signed in at 7:00. To catch up after the PC was asleep, open the task in Task Scheduler and tick "Run task as soon as possible after a scheduled start is missed" (Settings tab).
+Commands:
+- Check it: `Get-ScheduledTaskInfo "Gambling NBA morning"` (LastRunTime, NextRunTime, LastTaskResult).
+- Run it now: `Start-ScheduledTask "Gambling NBA morning"`.
 
-Score again whenever you paste new lines. Each run gets its own folder; Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
+Lines move and some games post late, so run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
