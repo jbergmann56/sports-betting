@@ -132,12 +132,13 @@ def qualification(r: dict) -> str:
     return "Not evaluated"
 
 
-def load_wager_tickets(accounts_db: Path) -> list[dict]:
-    """NBA full-game single tickets (open and settled) of the latest passed accounts run, keyed by Bovada event."""
+def load_wager_tickets(accounts_db: Path, run_id=None) -> list[dict]:
+    """NBA full-game single tickets (open and settled) of the latest passed accounts run (or ``run_id``), keyed by
+    Bovada event."""
     import sqlite3
     from contextlib import closing
     with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as con:
-        rid = con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]
+        rid = run_id if run_id is not None else con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]
         if rid is None:
             return []
         cols = ("bovada_reference", "placed_utc", "ticket_status", "bet_type", "market", "is_live", "selection",

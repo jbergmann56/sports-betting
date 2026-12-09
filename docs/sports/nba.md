@@ -118,3 +118,5 @@ Plan: `docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md`. One operational
 ## Reproduction record (2026-12-09)
 
 Every `daily NBA` run writes `features_r4.csv` and `features_r3.csv`. Each holds every game's model inputs (the frozen core's `makefeature` at the slate date, 28 per game) and structural predictions. They come from `gambling.models.nba.fullmarket.feature_snapshot`, the same pin-verified core and history guards as the scorer, and are checked against the scorer's forecasts. `python -m gambling reproduce RUN_DIR` re-scores a run from its stored inputs. This is read-only: no coefficient, tier, threshold or release changed.
+
+Run archive (2026-12-09): each run also writes `inputs/context/` (accounts, look-back, registry roles, previous signals) and the seal `run_archive.json`; see `docs/operations/morning-routine.md`.

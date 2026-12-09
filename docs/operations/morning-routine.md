@@ -70,3 +70,24 @@ It re-runs the frozen R4 and R3 scorers on the run's stored inputs, checking the
 - **`DIFFERENT`:** a real difference.
 
 The scorer's own run timestamp is ignored. The command writes nothing.
+
+## Run archive (2026-12-09)
+
+Each NBA run folder is a self-contained, sealed record of everything the sheet used. Run folders stay out of Git (`data/daily/` is ignored), so the account data in them stays private.
+
+| Part | Files |
+|---|---|
+| Model inputs | `inputs\` (history, scorer quotes, capture copy or pasted board), `features_r4.csv`, `features_r3.csv` |
+| Accounts behind Actual Cash P&L, Bet Status and exposure | `inputs\context\accounts.json` (accounts import, coverage, exposure, attributable cash) and `accounts_tickets.csv` (the NBA tickets) |
+| Look-back (research) cash | `inputs\context\lookback.json`, `lookback_tickets.csv` |
+| Model roles and authority at quote time | `inputs\context\registry_roles.json` |
+| What Signal Status compared against | `inputs\context\previous_positive_ev.csv`, `previous_run.json` |
+| Outputs | `betsheet_v1.*`, `master_betsheet_pos_ev.*`, `forecasts*.csv`, `manifest.json` |
+| Seal | `run_archive.json`: every file's size and SHA-256, written last |
+
+Commands:
+- `python -m gambling archive verify <run folder>` checks a run against its seal and reports `INTACT` or `MODIFIED` (with the files).
+- `python -m gambling archive backfill` seals the NBA runs made before the archive existed. It adds the features and whatever context is still on disk, and records what could not be recovered in `backfill.json`. It never overwrites a file the run wrote.
+- `reproduce` also reports the seal status.
+
+The morning task copies `data\daily` and `data\captures` to Google Drive (`G:\My Drive\Analytics\Gambling\run_archive`). It only adds and updates files, never deletes them, and it is skipped if G: is not available. That gives the archive an off-PC copy.

@@ -184,6 +184,8 @@ def reproduce_nba_run(run_dir: Path) -> dict:
     ok = ("IDENTICAL", "WITHIN_1E-9", "NOT_STORED")
     report["result"] = "REPRODUCED" if checks and all(v in ok for v in checks) and \
         any(v in ok[:2] for v in checks) else "NOT_REPRODUCED"
+    from gambling.pipeline import run_archive
+    report["archive"] = run_archive.verify(run_dir)["status"]
     report["environment_then"] = m.get("environment")
     report["environment_now"] = runtime_environment()
     return report
@@ -415,6 +417,10 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
             manifest["accounts"] = {"run_id": actual["run_id"], "attribution_status": actual["attribution_status"],
                                     "nba_placements_through": actual["coverage_last_placed_utc"],
                                     "exposure": actual.get("exposure")}
+    from gambling.pipeline import run_archive
+    manifest["archive_context"] = run_archive.write_context(
+        run_dir, rows=rows, actual=actual if full_market else None,
+        retro=retro if full_market else None, previous_run_dir=Path(previous["run_dir"]) if previous else None)
     manifest["run_validation"] = {
         "frozen_release_hashes": "VERIFIED_BY_SCORER (nba.py checks RELEASE_HASHES.json before scoring)",
         "history_days_before_slate": stale,
@@ -423,7 +429,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         "v1_contract": ("CLEAN" if full_market else "NOT_WRITTEN (--no-full-market)"),
         "dual_run": "PENDING_N7 (three slates against the current reference sheet)",
     }
-    return finish(run_dir, rows, manifest, now)
+    out = finish(run_dir, rows, manifest, now)
+    out["archive_sha256"] = run_archive.seal(run_dir, now)     # last: every file of the run, hashed
+    return out
 
 
 # ------------------------------------------------------------------ N3/N4 helpers

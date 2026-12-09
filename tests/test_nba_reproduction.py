@@ -62,3 +62,45 @@ class Reproduction(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Archive(unittest.TestCase):
+    """Rolling run archive (2026-12-09): context outside the model, sealed folder, backfill of older runs."""
+
+    def test_full_run_writes_context_and_seal(self):
+        import csv
+        from gambling.pipeline import run_archive
+        from tests.test_pipeline_nba import archived_forecasts
+        with tempfile.TemporaryDirectory() as d:
+            m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, Path(d), None, authority=registry_authority(),
+                              scorer=lambda q, h: archived_forecasts(), full_market=False, r3_release_dir=None)
+            run = Path(m["run_dir"])
+            ctx = run / "inputs" / "context"
+            for f in ("accounts.json", "lookback.json", "registry_roles.json", "previous_run.json"):
+                self.assertTrue((ctx / f).is_file(), f)
+            roles = json.loads((ctx / "registry_roles.json").read_text())
+            self.assertEqual(roles["NBA_R4_V27_20261030"]["applied"][0]["role"], "CHAMPION")
+            self.assertEqual(run_archive.verify(run)["status"], "INTACT")
+            (run / "betsheet.csv").write_text("tampered", encoding="utf-8")
+            self.assertEqual(run_archive.verify(run)["changed_or_missing"], ["betsheet.csv"])
+
+    def test_backfill_adds_without_overwriting(self):
+        from gambling.pipeline import run_archive
+        from tests.test_pipeline_nba import archived_forecasts
+        with tempfile.TemporaryDirectory() as d:
+            m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, Path(d), None, authority=registry_authority(),
+                              scorer=lambda q, h: archived_forecasts(), full_market=False, r3_release_dir=None)
+            run = Path(m["run_dir"])
+            # make it look like a pre-archive run
+            import shutil
+            (run / "run_archive.json").unlink()
+            shutil.rmtree(run / "inputs" / "context")
+            before = {p.name: p.read_bytes() for p in run.iterdir() if p.is_file()}
+            res = run_archive.backfill_run(run, Path(d))
+            self.assertEqual(res["status"], "BACKFILLED")
+            for name, data in before.items():
+                self.assertEqual((run / name).read_bytes(), data, name)
+            self.assertTrue((run / "backfill.json").is_file())
+            self.assertTrue((run / "inputs" / "context" / "registry_roles.json").is_file())
+            self.assertEqual(run_archive.verify(run)["status"], "INTACT")
+            self.assertEqual(run_archive.backfill_run(run, Path(d))["status"], "ALREADY_SEALED")
