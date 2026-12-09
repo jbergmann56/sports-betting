@@ -619,3 +619,4 @@ Full suite: 540 tests, OK (5 skipped).
 - [x] Research (broad V3) signals are shown once per contract under the V3 release with role Research. Segment/Tier lists the frozen releases' own tiers (previously mislabelled "broad V3 Pass").
 - [x] Adjusted Kelly on every positive row with an `Adjusted Kelly Basis` column. Release values are kept; signals without one get an uncalibrated 1/4 x Full Kelly shadow until ChatGPT's calibrated V3 shrinkage is approved. `test_nba_master_view.py` 9/9. Full suite 561 OK.
 - [ ] Attribution workstream: spec first (linker rules, Bet Status, V3 look-back, weekly P&L package to Drive for ChatGPT, all sports).
+- [x] The NBA sheet is the standard for all bet-sheet migrations (user decision 2026-12-09): `docs/betsheets/betsheet-standard.md`, with a per-sport adoption checklist.

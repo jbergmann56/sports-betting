@@ -170,3 +170,7 @@ Every NBA run also writes `master_betsheet_pos_ev.csv` and `.xlsx` (`gambling/pi
 ### NBA authoritative fields (2026-12-08)
 
 The NBA daily sheet follows `docs/betsheets/nba-authoritative-fields.md` (adopted by the user 2026-12-08), shared by Claude and ChatGPT. It supersedes the 2026-12-08 `master_betsheet_pos_ev` choices recorded above where they differ: Bet Status is restored as the actual wager status from the ledger (not attribution); actual pre-bet cash and look-back research cash are separate columns; Qualification uses Production-qualified / Challenger / Research / Shadow / Pass; Signal Status adds REMOVED. Bovada lines: the morning run captures them (user decision 2026-12-09, superseding the 2026-12-08 manual-only rule); a pasted board can replace the capture.
+
+### Bet-sheet standard (2026-12-09)
+
+The NBA sheet is the standard for every sport's migration: `docs/betsheets/betsheet-standard.md` (one sheet per run, short-sheet columns, research once under its layer, Adjusted Kelly with basis, three statuses, archive and reproduction, weekly account P&L).
