@@ -59,7 +59,11 @@ NBA_EXTENSION_COLUMNS = [
     "nba_actual_attribution_basis", "nba_production_qualification", "nba_native_tier_check",
     "nba_same_opportunity_group", "nba_edge_metric", "nba_model_home_margin", "nba_model_total",
     "nba_structural_home_win_p", "nba_runtime_scored_utc", "nba_runtime_reason",
+    # NBA betsheet authoritative fields (2026-12-08): three separate statuses, never conflated
+    "nba_qualification", "nba_bet_status", "nba_signal_status",
 ]
+QUALIFICATIONS = ("Production-qualified", "Challenger", "Research", "Shadow", "Pass", "Not evaluated")
+SIGNAL_STATUSES = ("NEW", "EXISTING", "CHANGED", "REMOVED", "NOT_A_SIGNAL", "NO_PREVIOUS_SHEET")
 
 V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NBA_EXTENSION_COLUMNS
 MAP_KINDS = ("core", "research", "ext", "key", "check", "split", "structural", "derived")
@@ -240,6 +244,13 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
             problems.append(f"RETRO_CASH_UNLABELLED {k}")
         if not _blank(r.get("open_exposure_count")) and r.get("open_exposure_status") != "COVERED":
             problems.append(f"EXPOSURE_WITHOUT_COVERAGE {k}")
+        if not _blank(r.get("nba_qualification")) and r["nba_qualification"] not in QUALIFICATIONS:
+            problems.append(f"QUALIFICATION_VOCABULARY {k}: {r['nba_qualification']!r}")
+        if not _blank(r.get("nba_signal_status")) and r["nba_signal_status"] not in SIGNAL_STATUSES:
+            problems.append(f"SIGNAL_STATUS_VOCABULARY {k}: {r['nba_signal_status']!r}")
+        for ext in ("nba_dunks_threes", "nba_hoops"):
+            if not _blank(r.get(f"{ext}_ev")) and _blank(r.get(f"{ext}_status")):
+                problems.append(f"BASELINE_EV_WITHOUT_STATUS {k}: {ext}")
     return problems
 
 

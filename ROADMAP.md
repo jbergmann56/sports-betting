@@ -587,3 +587,18 @@ No model, score, tier, Kelly method, authorization or account record changed.
 - [x] User change (2026-12-08): `master_betsheet_pos_ev` cash columns now show the labelled look-back figures; Bet status column removed. `test_nba_master_view.py` 5/5; `test_nba_n6.py` OK.
 - [x] User change (2026-12-08): `gambling morning NBA` rebuilds the look-back cash report (`accounts/reports/retro-nba-<UTC>`) before the capture; failure is reported and the previous report is used. `test_cli_morning.py` 4/4; live run wrote report `retro-nba-20261208T231143Z` (accounts run 6) and the sheet read it.
 - [ ] D&T EV / Hoops EV: no automated source. D&T needs a user subscription/API key and permission under its terms, and a research-approved margin-to-spread/total probability method; the "Hoops" provider is not identified.
+
+## NBA betsheet authoritative fields — 2026-12-08 (Claude Code)
+
+User-adopted requirements, shared with ChatGPT: `docs/betsheets/nba-authoritative-fields.md`. Evidence and findings: `docs/reconciliation/2026-12-08-nba-betsheet-requirements-audit.md`. No model, coefficient, tier, threshold or registry change.
+
+- [x] `betsheet_v1` adds `nba_qualification`, `nba_bet_status` (actual wager status from the ledger, not attribution) and `nba_signal_status` (NEW/EXISTING/CHANGED/REMOVED); D&T and Hoops always carry a status. `test_nba_policy_fields.py` 13/13.
+- [x] `master_betsheet_pos_ev` follows the required field list and adds an interactive HTML view. Actual pre-bet cash and look-back research cash are separate columns, superseding the earlier same-day look-back-only and no-Bet-status choices. `test_nba_master_view.py` 8/8. Real Dec 8 23:15Z rebuild: model columns unchanged.
+- [x] `gambling morning` no longer captures Bovada; lines are supplied manually (`--board`). The 7 AM task prepares results and look-back cash only. `test_cli_morning.py` 6/6.
+- [x] D&T history: 62 Nov 9–16 values, all retrospective (captured after tip); no pregame D&T ever captured. Forecast Card Dec 6 artifact verified (`237e58e1…`).
+- [ ] Hoops: provider unidentified; removal recommended, awaiting the user's decision.
+- [ ] D&T pregame source: paid route and its terms await the user's decision.
+- [ ] Remove the hypothetical-unit runtime columns from the shared contract (needs ChatGPT agreement).
+- [ ] Final certification after one week of clean daily runs with the new fields.
+
+Full suite: 540 tests, OK (5 skipped).

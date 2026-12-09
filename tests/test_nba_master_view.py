@@ -1,67 +1,106 @@
-"""master_betsheet_pos_ev: a presentation of the positive-EV rows, with research signals kept apart."""
+"""master_betsheet_pos_ev: the NBA authoritative fields (2026-12-08) presented from betsheet_run_v1 rows."""
 import csv
+import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 
-from gambling.pipeline.nba_master import COLUMNS, NOTE, master_rows, write_master
+from gambling.pipeline.nba_master import COLUMNS, NOTE, master_rows, unavailable_reasons, write_master
 
 
 def row(**kw):
-    base = dict(ev_signal_basis="ORIGINAL_MODEL", start_time_ct="2026-12-06 08:00 PM CT", away="Sacramento Kings",
-                home="Los Angeles Clippers", market="Moneyline", selection="Sacramento Kings", line="",
-                model_release_id="NBA_R4_V27_20261030", original_tier="B+", status="PRODUCTION_QUALIFIED",
-                ev=0.2878, full_kelly=0.0501, adjusted_kelly=0.0501, research_ev=0.01, research_full_kelly=0.002,
-                cash_pnl=-5.0, cash_pnl_per_bet=-5.0, cash_retro_pnl=65.44, cash_retro_pnl_per_bet=1.68)
+    base = dict(ev_signal_basis="ORIGINAL_MODEL", start_time_ct="2026-12-06 08:00 PM CT",
+                start_time_utc="2026-12-07T02:00:00+00:00", away="Sacramento Kings", home="Los Angeles Clippers",
+                event_id="1", side="Away", market="Moneyline", selection="Sacramento Kings", line="",
+                model_release_id="NBA_R4_V27_20261030", release_role="CHAMPION", original_tier="B+",
+                status="PRODUCTION_QUALIFIED", ev=0.2878, full_kelly=0.0501, adjusted_kelly=0.0501, research_ev=0.01,
+                research_full_kelly=0.002, research_tier="B", cash_pnl=-5.0, cash_pnl_per_bet=-5.0, cash_n_bets=1,
+                cash_retro_pnl=65.44, cash_retro_pnl_per_bet=1.68, cash_retro_n_bets=39,
+                nba_qualification="Production-qualified", nba_bet_status="NOT_BET", nba_signal_status="NEW",
+                nba_dunks_threes_status="NOT_SUPPLIED: no timestamped pregame D&T forecast")
     return {**base, **kw}
 
 
-RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="Over", line="216.5",
+RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="Over", line="216.5", side="Over",
                away="Washington Wizards", home="New York Knicks", original_tier="Pass", status="PASS",
-               start_time_ct="2026-12-06 05:00 PM CT", ev="", full_kelly="", adjusted_kelly="",
-               research_ev=0.0003, research_full_kelly=0.0003)
+               start_time_ct="2026-12-06 05:00 PM CT", start_time_utc="2026-12-06T23:00:00+00:00", ev="",
+               full_kelly="", adjusted_kelly="", research_ev=0.0003, research_full_kelly=0.0003, research_tier="B",
+               cash_pnl="", cash_pnl_per_bet="", cash_n_bets="", nba_qualification="Research",
+               cash_coverage="NOT_APPLICABLE: no original tier on this side")
 
 
 class MasterView(unittest.TestCase):
-    def test_rows_match_the_requested_columns(self):
-        first, second = master_rows([RESEARCH, row()])        # highest EV first
-        self.assertEqual(list(first), COLUMNS)
-        self.assertEqual((first["Date"], first["Time CT"], first["Selection"], first["Model"], first["Segment"]),
-                         ("12/06", "8:00 PM", "SAC ML", "R4", "ML B+"))
-        self.assertEqual((first["EV"], first["Adj. Kelly"], first["Qualification"]), (0.2878, 0.0501, "Qualified"))
-        # look-back cash only, under headers that say so; the strict figure (-5.0) is not mixed in
-        self.assertEqual((first["Cash P&L (look-back)"], first["P&L/Bet (look-back)"]), (65.44, 1.68))
-        self.assertNotIn("Bet status", first)
-        self.assertEqual((second["Selection"], second["Segment"], second["EV"], second["Adj. Kelly"],
-                          second["Qualification"]),
-                         ("WAS/NYK Over 216.5", "Total Pass", 0.0003, None, "Research"))
+    def test_required_fields_in_order(self):
+        self.assertEqual(COLUMNS[:20], [
+            "Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
+            "EV Basis", "EV", "D&T EV", "Hoops EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
+            "Full Kelly", "Adjusted Kelly", "Qualification", "Bet Status", "Signal Status"])
+        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[20:]))
 
-    def test_unauthorized_release_is_research(self):
-        r3 = row(model_release_id="NBA_R3_20261029", status="QUALIFIED_NOT_WAGER_AUTHORIZED", market="Spread",
-                 line="14.0")
+    def test_native_and_research_rows(self):
+        research, native = master_rows([row(), RESEARCH])          # chronological: 5 PM before 8 PM
+        self.assertEqual((native["Date"], native["Game Time CT"], native["Matchup"], native["Selection"]),
+                         ("12/06", "8:00 PM", "SAC @ LAC", "SAC ML"))
+        self.assertEqual((native["Model"], native["Model Role"], native["Segment/Tier"], native["EV Basis"]),
+                         ("R4 (NBA_R4_V27_20261030)", "Champion", "ML B+", "Native tier (frozen)"))
+        # actual (strict pre-bet) cash and the look-back research figures stay in separate columns
+        self.assertEqual((native["Actual Cash P&L"], native["Historical Bet Count"],
+                          native["Look-back Cash P&L (research)"], native["Look-back Bet Count (research)"]),
+                         (-5.0, 1.0, 65.44, 39.0))
+        self.assertEqual((native["Qualification"], native["Bet Status"], native["Signal Status"]),
+                         ("Production-qualified", "NOT_BET", "NEW"))
+        self.assertEqual((research["Selection"], research["EV Basis"], research["EV"], research["Adjusted Kelly"],
+                          research["Segment/Tier"], research["Actual Cash P&L"]),
+                         ("Over 216.5", "Broad V3 calibrated (research)", 0.0003, None, "Total Pass; broad V3 B", None))
+
+    def test_challenger_role_and_label(self):
+        r3 = row(model_release_id="NBA_R3_20261029", release_role="CHALLENGER", status="QUALIFIED_NOT_WAGER_AUTHORIZED",
+                 market="Spread", line="14.0", nba_qualification="Challenger")
         [out] = master_rows([r3])
-        self.assertEqual((out["Selection"], out["Model"], out["Qualification"]), ("SAC +14", "R3", "Research"))
+        self.assertEqual((out["Selection"], out["Model Role"], out["Qualification"], out["Adjusted Kelly"]),
+                         ("SAC +14", "Challenger", "Challenger", None))
+
+    def test_removed_signals_are_listed(self):
+        gone = row(nba_signal_status="REMOVED", ev=-0.01)
+        off = row(away="Utah Jazz", home="Phoenix Suns", selection="Utah Jazz", event_id="2")
+        rows = master_rows([RESEARCH], removed=[off], all_rows=[RESEARCH, gone])
+        self.assertEqual([r["Signal Status"] for r in rows], ["NEW", "REMOVED", "REMOVED"])
+        self.assertEqual(sorted(r["Selection"] for r in rows[1:]), ["SAC ML", "UTA ML (off board)"])
 
     def test_unknown_start_time_is_blank_not_guessed(self):
-        [out] = master_rows([row(start_time_ct="")])
-        self.assertEqual((out["Date"], out["Time CT"]), ("—", "—"))
+        [out] = master_rows([row(start_time_ct="", start_time_utc="")])
+        self.assertEqual((out["Date"], out["Game Time CT"]), ("—", "—"))
+
+    def test_unavailable_values_have_reasons(self):
+        rows = master_rows([row(), RESEARCH])
+        notes = unavailable_reasons(rows, [row(), RESEARCH])
+        self.assertTrue(any(n.startswith("D&T EV unavailable: NOT_SUPPLIED") for n in notes))
+        self.assertTrue(any(n.startswith("Actual Cash P&L unavailable: NOT_APPLICABLE") for n in notes))
 
     def test_files(self):
         with tempfile.TemporaryDirectory() as d:
-            paths = write_master(Path(d), [row(), RESEARCH])
-            self.assertEqual(paths[0].name, "master_betsheet_pos_ev.csv")
+            paths = write_master(Path(d), [row(), RESEARCH], all_rows=[row(), RESEARCH])
+            self.assertEqual([p.name for p in paths[:2]], ["master_betsheet_pos_ev.csv", "master_betsheet_pos_ev.html"])
             with open(paths[0], newline="", encoding="utf-8-sig") as f:
                 got = list(csv.reader(f))
             self.assertEqual(got[0], COLUMNS)
-            self.assertEqual(got[1][5:], ["+28.78%", "—", "—", "$65.44", "$1.68", "5.01%", "5.01%",
-                                          "Qualified"])
-            if len(paths) > 1:
+            native = got[2]
+            self.assertEqual(native[COLUMNS.index("EV")], "+28.78%")
+            self.assertEqual(native[COLUMNS.index("D&T EV")], "—")
+            self.assertEqual(native[COLUMNS.index("Actual Cash P&L")], "-$5.00")
+            self.assertEqual(native[COLUMNS.index("Look-back Cash P&L (research)")], "$65.44")
+            page = paths[1].read_text(encoding="utf-8")
+            data = json.loads(re.search(r"ROWS=(\[.*?\]),NOTES", page).group(1))
+            self.assertEqual(len(data), 2)
+            self.assertIn("New signals only", page)
+            if len(paths) > 2:
                 from openpyxl import load_workbook
-                wb = load_workbook(paths[1])
+                wb = load_workbook(paths[2])
                 ws = wb["Positive EV"]
                 self.assertEqual([c.value for c in ws[1]], COLUMNS)
-                self.assertEqual(ws["F2"].value, 0.2878)
-                self.assertEqual(ws.cell(row=ws.max_row, column=1).value, NOTE)
+                self.assertEqual(ws.cell(row=3, column=COLUMNS.index("EV") + 1).value, 0.2878)
+                self.assertIn(NOTE, [ws.cell(row=i, column=1).value for i in range(1, ws.max_row + 1)])
                 wb.close()
 
     def test_no_positive_rows_still_writes_the_header(self):

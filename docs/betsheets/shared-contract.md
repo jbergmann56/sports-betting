@@ -166,3 +166,7 @@ Every NBA run also writes `master_betsheet_pos_ev.csv` and `.xlsx` (`gambling/pi
 - Cash columns are the look-back (`cash_retro_*`, RETROSPECTIVE_CURRENT_AUTHORITY) figures for the row's release, market and tier, labelled in the header; they are not results of following the picks and are never mixed with strict pre-bet cash, which stays in `betsheet_v1`. They change only when the retro report is regenerated. Missing values show as a dash, never zero.
 - No bet-status column (user, 2026-12-08): nothing can be attributed to a row until a wager is placed.
 - The file covers one run's slate; it does not accumulate across dates.
+
+### NBA authoritative fields (2026-12-08)
+
+The NBA daily sheet follows `docs/betsheets/nba-authoritative-fields.md` (adopted by the user 2026-12-08), shared by Claude and ChatGPT. It supersedes the 2026-12-08 `master_betsheet_pos_ev` choices recorded above where they differ: Bet Status is restored as the actual wager status from the ledger (not attribution); actual pre-bet cash and look-back research cash are separate columns; Qualification uses Production-qualified / Challenger / Research / Shadow / Pass; Signal Status adds REMOVED. Bovada lines are supplied manually; no routine captures them.

@@ -220,6 +220,8 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
             as_of_min = min(q.quote_as_of_utc for q in quotes if q.quote_as_of_utc)
             actual = fmp.actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
                                              settled_through_utc=as_of_min)
+            from gambling.pipeline.nba_v1 import load_wager_tickets
+            actual["tickets"] = load_wager_tickets(Path(accounts_db))   # actual wager status, not attribution
         verification, note = (("PROVISIONAL", f"user-pasted board ({board['format']}); lines and time user-asserted")
                               if pasted else ("VERIFIED", "native Bovada capture"))
         fm_rows, _ = fmp.build_rows(snap, "A", verification, note, v3, cfg, fm.v27_segments(),
@@ -282,10 +284,12 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         manifest["inputs"]["external_baselines"] = external or "NONE_SUPPLIED"
     manifest["previous_run"] = str(previous["run_dir"]) if previous else None
     if full_market:
-        from gambling.pipeline.nba_v1 import latest_retro_report, write_v1
+        from gambling.pipeline.nba_v1 import latest_retro_report, previous_positive_view, write_v1
         retro = latest_retro_report(out_root) if accounts_db else None
         manifest["outputs"]["v1"] = write_v1(run_dir, rows, fm_rows, board=manifest["inputs"]["board"],
-                                             run_id=run_id, actual=actual, retro=retro)
+                                             run_id=run_id, actual=actual, retro=retro,
+                                             previous_positive=previous_positive_view(
+                                                 previous["run_dir"] if previous else None))
         manifest["retro_attribution_report"] = retro.get("report") if retro else None
         if actual is not None:
             manifest["accounts"] = {"run_id": actual["run_id"], "attribution_status": actual["attribution_status"],

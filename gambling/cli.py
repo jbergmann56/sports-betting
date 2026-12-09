@@ -385,29 +385,37 @@ def _refresh_lookback(paths: Paths) -> int:
 
 
 def cmd_morning(args, paths: Paths) -> int:
-    """Morning routine in one command: record recent finals -> capture Bovada -> score the slate.
+    """Morning routine: record recent finals -> refresh look-back cash -> score a manually supplied board.
+
+    Bovada lines are supplied by the user (NBA betsheet requirements, 2026-12-08): this routine never captures them.
 
     1. ``results fetch`` for the last ``--lookback`` days (catches gaps; already-recorded finals are skipped).
        A results error is reported and the run continues: the daily pipeline itself refuses stale history
        (and falls back to Basketball-Reference for NBA).
     2. NBA only: rebuild the look-back cash report from the accounts database (a failure is reported and the
-       run continues on the previous report). It takes minutes, so it runs before the quotes are captured.
-    3. ``fetch --sports <sport>``. If the capture fails the routine stops: no sheet from an old board.
-    4. ``daily <sport> --date <today>`` on that capture.
+       run continues on the previous report).
+    3. With ``--board FILE --as-of UTC``: ``daily NBA --date <today> --board FILE --as-of UTC``. Without a board the
+       routine stops after step 2 and says so; the scheduled 7 AM run therefore only prepares results and cash.
     """
     from datetime import date, datetime, timedelta
     from zoneinfo import ZoneInfo
+    from .pipeline.common import PipelineError
 
+    if args.board and not args.as_of:
+        raise PipelineError("--board needs --as-of (the UTC time the lines were read)")
+    if args.board and args.sport != ["NBA"]:
+        raise PipelineError("--board is an NBA board; run `morning NBA --board ...`")
     today = date.fromisoformat(args.date) if args.date else datetime.now(ZoneInfo("America/Chicago")).date()
     first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
     worst = EXIT_OK
     for sport in args.sport:
         steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
-                              "--through", last.isoformat()]),
-                 ("capture", ["fetch", "--sports", sport]),
-                 ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
+                              "--through", last.isoformat()])]
         if sport == "NBA":
-            steps.insert(1, ("lookback", None))   # before the capture: quotes stay fresh
+            steps.append(("lookback", None))
+        if args.board:
+            steps.append(("sheet", ["daily", sport, "--date", today.isoformat(), "--board", str(args.board),
+                                    "--as-of", args.as_of] + (["--no-record"] if args.no_record else [])))
         for name, argv in steps:
             if argv is None:
                 print(f"[morning] {sport} {name}: refresh the look-back cash report", file=sys.stderr, flush=True)
@@ -420,6 +428,10 @@ def cmd_morning(args, paths: Paths) -> int:
                 worst = rc
                 if name not in ("results", "lookback"):
                     break
+        if not args.board:
+            print(f"[morning] {sport}: results and cash are ready. No sheet: Bovada lines are supplied manually; "
+                  f"run `python -m gambling morning {sport} --board FILE --as-of UTC` (or `daily {sport} --board`) "
+                  "with the pasted board.", file=sys.stderr, flush=True)
     return worst
 
 
@@ -558,11 +570,14 @@ def build_parser() -> argparse.ArgumentParser:
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
-    mo = commands.add_parser("morning", help="Record recent finals, capture Bovada and score today's slate (NBA, NHL)")
+    mo = commands.add_parser("morning", help="Record recent finals, refresh look-back cash and score a supplied "
+                                             "board (lines are never captured automatically)")
     mo.add_argument("sport", nargs="+", choices=["NBA", "NHL"])
     mo.add_argument("--date", help="slate date (Central), YYYY-MM-DD (default: today in Central time)")
     mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
     mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    mo.add_argument("--board", help="NBA: the manually supplied Bovada board (.txt/.md pipe table or .json)")
+    mo.add_argument("--as-of", help="with --board: UTC time the lines were read, e.g. 2026-12-09T17:30:00Z")
     mo.set_defaults(handler=cmd_morning)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
     ns.set_defaults(handler=cmd_nfl_schedule)
