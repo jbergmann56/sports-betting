@@ -13,6 +13,8 @@ rem Off-PC copy of the run archive (adds/updates only, never deletes); skipped w
 if exist "G:\My Drive\Analytics\Gambling" (
   robocopy "data\daily" "G:\My Drive\Analytics\Gambling\run_archive\daily" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\morning.log"
   robocopy "data\captures" "G:\My Drive\Analytics\Gambling\run_archive\captures" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\morning.log"
+  rem Database snapshot (backup API, integrity-checked, xz); keeps the newest 14.
+  ".venv\Scripts\python.exe" -m gambling db backup --dest "G:\My Drive\Analytics\Gambling\db_backups" --keep 14 >> "data\logs\morning.log" 2>&1
 )
 echo exit %RC% >> "data\logs\morning.log"
 exit /b %RC%

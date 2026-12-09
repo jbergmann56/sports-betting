@@ -77,6 +77,12 @@ def cmd_db(args, paths: Paths) -> int:
     if args.db_command == "init":
         _emit(db.init_database(paths))
         return EXIT_OK
+    if args.db_command == "backup":
+        from .db.backup import snapshot
+        result = snapshot({"gambling": paths.database, "accounts": paths.data_dir / "accounts" / "accounts.sqlite"},
+                          Path(args.dest), keep=args.keep)
+        _emit(result)
+        return EXIT_OK if result["status"] == "OK" else EXIT_CHECK_FAILED
     con = db.open_database(paths)
     try:
         if args.db_command == "status":
@@ -541,6 +547,10 @@ def build_parser() -> argparse.ArgumentParser:
     db_commands.add_parser("init", help="Create/upgrade the database and import the frozen archive once")
     db_commands.add_parser("status", help="Migrations, imports, counts and integrity")
     db_commands.add_parser("export", help="Write a new point-in-time archive ZIP")
+    bk = db_commands.add_parser("backup", help="Snapshot gambling.sqlite and accounts.sqlite (SQLite backup API, "
+                                               "integrity-checked, xz) into DEST, keeping the newest KEEP")
+    bk.add_argument("--dest", required=True, help="e.g. \"G:\\My Drive\\Analytics\\Gambling\\db_backups\"")
+    bk.add_argument("--keep", type=int, default=14, help="snapshots to keep (default 14)")
     database.set_defaults(handler=cmd_db)
 
     ingest = commands.add_parser("ingest", help="Load capture JSON files into the rolling database")

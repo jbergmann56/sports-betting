@@ -96,3 +96,7 @@ Operational manual NBA scoring uses the existing ESPN result captures, observati
 ## Synchronization controls (`gambling/sync`, 2026-12-07)
 
 Read-only handoff controls between research and the application, built on the existing registry, migrations, modeldata and pipeline-run tables (no new store): `sync preflight` records the work base (Git, migrations, release roles, data snapshot); `sync receipt` validates and stores append-only implementation receipts in `docs/research/implementations/receipts/`; `sync reconcile` compares receipts, registry and Git. Workflow states never change `model_release_status`. See `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` §5.
+
+### Database snapshots (2026-12-09)
+
+`gambling/db/backup.py` (`python -m gambling db backup --dest DIR --keep N`) takes consistent snapshots of `gambling.sqlite` and `accounts/accounts.sqlite`. It uses the SQLite backup API, then `PRAGMA integrity_check`, then xz, and writes a SHA-256 manifest. It prunes only its own `db_backup_<stamp>` folders. The 7 AM task writes them to Google Drive. The repository and the live databases stay on the local disk: SQLite files and `.git` must not run from a synced folder.

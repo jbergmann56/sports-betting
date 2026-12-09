@@ -91,3 +91,21 @@ Commands:
 - `reproduce` also reports the seal status.
 
 The morning task copies `data\daily` and `data\captures` to Google Drive (`G:\My Drive\Analytics\Gambling\run_archive`). It only adds and updates files, never deletes them, and it is skipped if G: is not available. That gives the archive an off-PC copy.
+
+## Database snapshots (2026-12-09)
+
+The repository and the live data stay on the local disk. Nothing runs from a synced folder, because Google Drive can upload a half-written SQLite file or create conflict copies. Drive receives one-way copies:
+- **Run folders and captures:** mirrored as above.
+- **Databases:** after the morning routine, `python -m gambling db backup --dest "G:\My Drive\Analytics\Gambling\db_backups" --keep 14` snapshots `gambling.sqlite` and `accounts\accounts.sqlite`:
+  1. It takes a consistent copy with SQLite's backup API, safe while a database is open.
+  2. It requires `PRAGMA integrity_check` = ok.
+  3. It writes `<name>.sqlite.xz` plus `BACKUP_MANIFEST.json` (SHA-256 of the snapshot and of the .xz, plus restore steps) into `db_backup_<UTC stamp>\`.
+
+Only the newest 14 of its own snapshot folders are kept. Nothing else in the folder is touched.
+
+**Restore:**
+1. Decompress the `.xz`.
+2. Check its SHA-256 against `snapshot_sha256`.
+3. Copy it over `data\<name>.sqlite` while nothing is running.
+
+Code is on GitHub and data is on Drive, so the PC can be rebuilt from the two.
