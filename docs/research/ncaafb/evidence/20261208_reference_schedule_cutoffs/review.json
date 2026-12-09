@@ -1,0 +1,348 @@
+{
+  "closure_zip_sha256": "87ba4bed5ed5aa90e11d073fe12d01972914f743d2dd07a1ce8d5ecd80433ea2",
+  "feature_member_sha256": "a5b0af6a75b1bd45acd03bd6c4c0ba92e138dc45ecd9105bb9a179991514e34c",
+  "independent_historical_observation_cutoffs_certified": 0,
+  "new_prospective_games": 0,
+  "objective": "Audit retained schedule/week/result-inclusion lineage without refitting or scoring",
+  "recovered_2023_source": {
+    "basis": "Exact retained field/population match; no original closure hash receipt for external2023 filename",
+    "filename": "cfb_schedules_2023.txt",
+    "library_created_at": "2026-09-11T17:36:35.470502Z",
+    "library_file_id": "libfile_39f4d488a90c81918205c292658c0f66",
+    "library_modified_at": "2026-09-11T17:36:35.470502Z"
+  },
+  "reference_rows_total": 1158,
+  "scope_limits": [
+    "Completed flags are retrospective states, not historical publication timestamps",
+    "Start-order screening does not certify that final results were available before a forecast",
+    "Source schedule weeks are preserved; no calendar renumbering imposed",
+    "No rating/model fitting, scorer execution, probability or gate recalculation",
+    "No modeldata import or actual cash P&L"
+  ],
+  "seasons": [
+    {
+      "checkpoint_input_sets": [
+        {
+          "latest_prior_game_start_utc": "2023-10-15T03:00:00+00:00",
+          "latest_rating_checkpoint_week": 7,
+          "prior_completed_n": 376,
+          "prior_game_ids_sha256": "157087b319821c3043d7d138cac4a26253d153dabf89f499651bfebb2b5b21d6",
+          "slope_checkpoint_weeks": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "target_week": 8
+        },
+        {
+          "latest_prior_game_start_utc": "2023-10-22T02:30:00+00:00",
+          "latest_rating_checkpoint_week": 8,
+          "prior_completed_n": 430,
+          "prior_game_ids_sha256": "7234533f8725606bcd3c0b1311f5b7c5e4aebd600eb1693392022c8cbc3f60fa",
+          "slope_checkpoint_weeks": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "target_week": 9
+        },
+        {
+          "latest_prior_game_start_utc": "2023-10-29T03:59:00+00:00",
+          "latest_rating_checkpoint_week": 9,
+          "prior_completed_n": 484,
+          "prior_game_ids_sha256": "4ef2a4b647b0b62115246ed470e0905456f0fa4c04432815295845005eb5f119",
+          "slope_checkpoint_weeks": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "target_week": 10
+        },
+        {
+          "latest_prior_game_start_utc": "2023-11-05T02:30:00+00:00",
+          "latest_rating_checkpoint_week": 10,
+          "prior_completed_n": 546,
+          "prior_game_ids_sha256": "9461fa0290b06c870af4636e9ef32dad981d23751d040be7ac32d803527b4db6",
+          "slope_checkpoint_weeks": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "target_week": 11
+        },
+        {
+          "latest_prior_game_start_utc": "2023-11-12T04:00:00+00:00",
+          "latest_rating_checkpoint_week": 11,
+          "prior_completed_n": 610,
+          "prior_game_ids_sha256": "aaf95cda51c919b093e9a5033ef16ca7a75b3c9e915a4d6e4a49ba8a4e71abeb",
+          "slope_checkpoint_weeks": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "target_week": 12
+        },
+        {
+          "latest_prior_game_start_utc": "2023-11-19T03:30:00+00:00",
+          "latest_rating_checkpoint_week": 12,
+          "prior_completed_n": 674,
+          "prior_game_ids_sha256": "07688df848233f7ea81ba1099017ff2bede3e0403580bfb44f8ab49f27b1443b",
+          "slope_checkpoint_weeks": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "target_week": 13
+        }
+      ],
+      "feature_source_field_conflicts": 0,
+      "local_date_conflicts": 0,
+      "minimum_latest_prior_start_lead_hours": 67.01666666666667,
+      "original_zip_receipt_verified": false,
+      "prior_input_target_pairs_screened": 191326,
+      "raw_schedule_rows": 3734,
+      "reference_rows_matched": 363,
+      "regular_fbs_fbs_rows": 750,
+      "schedule_csv_sha256": "7ffc245da1242fc44c021dae724029074aece78544ba498937cc7703417f0dff",
+      "schedule_raw_sha256": "7ffc245da1242fc44c021dae724029074aece78544ba498937cc7703417f0dff",
+      "season": 2023,
+      "target_date_range": [
+        "2023-10-17",
+        "2023-11-25"
+      ],
+      "target_or_same_later_start_inclusions": 0
+    },
+    {
+      "checkpoint_input_sets": [
+        {
+          "latest_prior_game_start_utc": "2024-10-13T03:00:00+00:00",
+          "latest_rating_checkpoint_week": 7,
+          "prior_completed_n": 347,
+          "prior_game_ids_sha256": "8ed32c5e877ccd22210e5ce4f00861026e812935cc35937c1ccde4fdf18782b6",
+          "slope_checkpoint_weeks": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "target_week": 8
+        },
+        {
+          "latest_prior_game_start_utc": "2024-10-20T02:30:00+00:00",
+          "latest_rating_checkpoint_week": 8,
+          "prior_completed_n": 406,
+          "prior_game_ids_sha256": "d78ba68630d8881254ec9f8d186c855c722ce8cf73802e623a53f7f455123d13",
+          "slope_checkpoint_weeks": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "target_week": 9
+        },
+        {
+          "latest_prior_game_start_utc": "2024-10-27T03:59:00+00:00",
+          "latest_rating_checkpoint_week": 9,
+          "prior_completed_n": 462,
+          "prior_game_ids_sha256": "7cf0e091fb78e0aa45e614d456122b2ced9ce72106eea8954eb1a3c260bd2056",
+          "slope_checkpoint_weeks": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "target_week": 10
+        },
+        {
+          "latest_prior_game_start_utc": "2024-11-03T00:00:00+00:00",
+          "latest_rating_checkpoint_week": 10,
+          "prior_completed_n": 510,
+          "prior_game_ids_sha256": "d18db5f3fea76249c49591797203564f5e1d55e696e3b411697470bdd015a08b",
+          "slope_checkpoint_weeks": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "target_week": 11
+        },
+        {
+          "latest_prior_game_start_utc": "2024-11-10T03:30:00+00:00",
+          "latest_rating_checkpoint_week": 11,
+          "prior_completed_n": 560,
+          "prior_game_ids_sha256": "2a238e70596c1127bbb20bbcebe6c5c46f64f9bbe3141d48a6c8b8a9e7c8bbbe",
+          "slope_checkpoint_weeks": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "target_week": 12
+        },
+        {
+          "latest_prior_game_start_utc": "2024-11-17T03:30:00+00:00",
+          "latest_rating_checkpoint_week": 12,
+          "prior_completed_n": 613,
+          "prior_game_ids_sha256": "0ed022164cc7b31242c71be2cdd0c53f5ca6466895ff84d87643e0d4ca29f777",
+          "slope_checkpoint_weeks": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "target_week": 13
+        },
+        {
+          "latest_prior_game_start_utc": "2024-11-24T03:30:00+00:00",
+          "latest_rating_checkpoint_week": 13,
+          "prior_completed_n": 675,
+          "prior_game_ids_sha256": "3182c7c1aefdd2c036de06b450d4e7e1482e53e9d6c86fe92f571c05970fa912",
+          "slope_checkpoint_weeks": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "target_week": 14
+        }
+      ],
+      "feature_source_field_conflicts": 0,
+      "local_date_conflicts": 0,
+      "minimum_latest_prior_start_lead_hours": 67.01666666666667,
+      "original_zip_receipt_verified": true,
+      "prior_input_target_pairs_screened": 203796,
+      "raw_schedule_rows": 3801,
+      "reference_rows_matched": 395,
+      "regular_fbs_fbs_rows": 753,
+      "schedule_csv_sha256": "1af02e84569b76c5407ce56afb200770952a519c35c0280928034a6b4901d5a7",
+      "schedule_raw_sha256": "2b9f86d67f592b9ec0e3941391afb82394666fbc6463863b58d001de3e044d53",
+      "season": 2024,
+      "target_date_range": [
+        "2024-10-15",
+        "2024-11-30"
+      ],
+      "target_or_same_later_start_inclusions": 0
+    },
+    {
+      "checkpoint_input_sets": [
+        {
+          "latest_prior_game_start_utc": "2025-10-12T03:59:00+00:00",
+          "latest_rating_checkpoint_week": 7,
+          "prior_completed_n": 352,
+          "prior_game_ids_sha256": "9bb8bab4869997b4dd747f82036463b78501825ecd0e8087c2339e774a00e2be",
+          "slope_checkpoint_weeks": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "target_week": 8
+        },
+        {
+          "latest_prior_game_start_utc": "2025-10-19T02:30:00+00:00",
+          "latest_rating_checkpoint_week": 8,
+          "prior_completed_n": 411,
+          "prior_game_ids_sha256": "8c9ac57fdb34537f2bad842f3d71894e9152a61610c92918095443a753400b55",
+          "slope_checkpoint_weeks": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "target_week": 9
+        },
+        {
+          "latest_prior_game_start_utc": "2025-10-26T02:15:00+00:00",
+          "latest_rating_checkpoint_week": 9,
+          "prior_completed_n": 464,
+          "prior_game_ids_sha256": "ccd5210cca2b49f1901c4c36be803da1ecc65cfbcc409bf15774ec8cb2e861e9",
+          "slope_checkpoint_weeks": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "target_week": 10
+        },
+        {
+          "latest_prior_game_start_utc": "2025-11-02T02:30:00+00:00",
+          "latest_rating_checkpoint_week": 10,
+          "prior_completed_n": 516,
+          "prior_game_ids_sha256": "f30e924a72a5d627278a928a34e9b7beb71af57e8decaffd82a436f6b1930b36",
+          "slope_checkpoint_weeks": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "target_week": 11
+        },
+        {
+          "latest_prior_game_start_utc": "2025-11-09T04:00:00+00:00",
+          "latest_rating_checkpoint_week": 11,
+          "prior_completed_n": 567,
+          "prior_game_ids_sha256": "ae7047bee2769c91c5492fafc00941f552b3edc9ed62b79a0e78ed7c44c3979c",
+          "slope_checkpoint_weeks": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "target_week": 12
+        },
+        {
+          "latest_prior_game_start_utc": "2025-11-16T03:30:00+00:00",
+          "latest_rating_checkpoint_week": 12,
+          "prior_completed_n": 625,
+          "prior_game_ids_sha256": "e713cef3878312e777e20708de6ab88333a3b3a7f7067820aa450b38745c725b",
+          "slope_checkpoint_weeks": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "target_week": 13
+        },
+        {
+          "latest_prior_game_start_utc": "2025-11-23T03:30:00+00:00",
+          "latest_rating_checkpoint_week": 13,
+          "prior_completed_n": 685,
+          "prior_game_ids_sha256": "987f0156abf98b8df1ce3fcc8af50da4ea64fbf4dfffc4a809d134e23377b313",
+          "slope_checkpoint_weeks": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "target_week": 14
+        }
+      ],
+      "feature_source_field_conflicts": 0,
+      "local_date_conflicts": 0,
+      "minimum_latest_prior_start_lead_hours": 66.0,
+      "original_zip_receipt_verified": true,
+      "prior_input_target_pairs_screened": 209276,
+      "raw_schedule_rows": 3831,
+      "reference_rows_matched": 400,
+      "regular_fbs_fbs_rows": 762,
+      "schedule_csv_sha256": "721307ec5aa3fc4b398ef20baf48cebe33350212ca8201ac31b8a7ba0de041ae",
+      "schedule_raw_sha256": "2f1e178b15aa1469398d88e58a66a4702a7190d939735a324f188b7559a3a749",
+      "season": 2025,
+      "target_date_range": [
+        "2025-10-14",
+        "2025-11-29"
+      ],
+      "target_or_same_later_start_inclusions": 0
+    }
+  ],
+  "source_code_hashes": {
+    "audit/all_seasons.py": "3117e3bbf8945b93c4c1f0da8693f1507bd119edcaa8e0f1c8c460d8105ed5b3",
+    "audit/replay.py": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015"
+  }
+}

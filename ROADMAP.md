@@ -344,4 +344,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Original41 crosswalk](docs/research/ncaafb/CHAMPION_FEATURE_REFERENCE_CROSSWALK_20261208.md) matches all IDs/features and16 cumulative reference sets;41 provider58 close records match frozen lines/prices. Preserve32 intermediate-line differences. Source timestamps remain absent; no prospective/model/operational change. Source assertions and deterministic replay pass; documentation/evidence only.
 
-- [ ] Trace1158 primary-season reference rows to original seasonal schedules/calendar-week mapping and result-inclusion cutoffs; recover exact2023 external schedule dependency and independent retrieval/execution receipts without refitting or replacing source quotes.
+- [x] Match1158 primary-season reference rows to retained schedules/week/date fields and screen declared prior-week result sets. The2023 original external-source hash and independent observation/execution receipts remain unverified.
+
+
+## NCAAFB reference schedule/cutoff structure (2026-12-08)
+
+[The1158-row schedule audit](docs/research/ncaafb/REFERENCE_SCHEDULE_CUTOFF_AUDIT_20261208.md) has zero source-field/date conflicts and zero target/later-start inclusions across604398 repeated pairs. Saved2023 dependency recovered; its original external-source hash and all independent observation/execution clocks remain uncertified. No model/probability/operational change.
+
+- [ ] Inspect original calibration/validation packages for timestamped ID-linked upstream retrieval, rating-checkpoint, feature-build and execution receipts. Preserve retrospective/as-of separation; if exact receipts cannot be recovered, keep chronology blocked and advance an independent supported diagnostic.
