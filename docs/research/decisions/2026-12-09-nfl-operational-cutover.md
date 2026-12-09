@@ -1,7 +1,7 @@
 # NFL operational cutover to `python -m gambling daily NFL --week` (migration F7)
 
-**Status:** PROPOSED. Prepared 2026-12-09 by Claude Code (operational owner). Takes effect only when Berg records approval
-(date and wording) in the Approval section. Nothing below changes a model.
+**Status:** APPROVED 2026-12-08 (22:55-23:35 CT) by Berg (Jeremy Bergmann). Prepared 2026-12-09 UTC by Claude Code (operational owner).
+Nothing below changes a model.
 **Scope:** which code produces the NFL bet sheet. **No model change:** `NFL_REV2_CAL_SLATE_20261208` stays CHAMPION
 (migration 0013), `NFL_W8_FULL_SLOPE_SLATE_20261208` CHALLENGER (migration 0014, never wager-authorized), the two older
 releases SHADOW comparison columns. **NFL bet sizing is unchanged** (same Kelly fraction and caps the REV2-CAL champion
@@ -54,4 +54,4 @@ Cutover takes effect when Berg records approval (date and wording) below; Claude
 champion pinned to the merged commit, runs `sync reconcile` (must be clean), and updates `IMPLEMENTATION_PLAN.md`.
 Rollback: previous commit; the legacy `run_nfl_daily` path still writes `betsheet.csv`.
 
-- Berg approval: _pending_
+- Berg approval: **approved 2026-12-08 (CT)**, answered "Approve" to "Do you approve the NFL cutover record ... as written?" in the Claude session that ran F0 to F7. Effective once `nfl-f7` is merged into `main` with a merge commit. PR #19: Berg chose "Close as superseded"; close it after the merge.
