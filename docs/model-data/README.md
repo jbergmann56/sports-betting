@@ -261,3 +261,20 @@ See [authoritative dataset synchronization inventory](dataset-sync-inventory-202
 A fresh read-only search did not find SQLite database bytes in this workspace, Library, Shared with me, or the accessible Google Drive locations. The December 6 import receipt identifies the PC database path, its pre- and post-import SHA-256 values and a verified pre-import backup, but those files remain on the user's Windows machine and were not readable from this workspace. A separate historical rolling archive was available in the workspace and passed ZIP CRC plus embedded SQLite integrity/readback checks; its hash, contents, and date coverage are documented in [the inventory](dataset-sync-inventory-2026-11-28.md). It was not imported or treated as the current working database. The frozen history archive and disposable test databases are not substitutes for the current database.
 
 PR #22's manifest-based staged importer and tests are in the repository branch; its passing CI validates code only. The December 6 NCAABB receipt identifies the working PC database and a verified pre-import backup. The migration freeze record documents prior PC application of 0006 and 0007. Current migration verification, Plan F source readback and restore verification require access to the SQLite files. Account records remain separate and were not imported. See the dated locator audit in dataset-sync-inventory-2026-11-28.md.
+
+## Data gate (2026-12-08)
+
+`python -m gambling.modeldata gate --sport NBA [--dataset ID ...] [--out DIR]` checks one sport's store without writing it. It copies the database with the SQLite online backup API (opened read-only), runs every check on the copy, and confirms the original's SHA-256 is unchanged afterwards. It imports, publishes and authorizes nothing.
+
+| Check | Passes when |
+| --- | --- |
+| `lossless` | every version re-parses from its preserved source to the stored rows, columns and content hash |
+| `point_in_time` | nothing is visible before the first version; `version_as_of` returns the version available at each cutoff; `master_rows(as_of=...)` matches an independent merge of the versions created and available by then; no append is available before its parent |
+| `idempotent_reimport` | re-importing each version and re-appending the master as a full re-export add no versions, rows or sources (on the copy; runs last) |
+| `source_integrity` | every source behind the datasets and run pins re-reads byte-for-byte |
+| `run_pins` | every run for the sport, or pinning its versions, materializes from the database; `NOT_STARTED` when there are none |
+| `authority_unchanged` | `model_releases`, `model_release_status` and `model_release_files` are identical before and after |
+
+Overall status: `PASS`, `PASS_WITHOUT_RUN_PINS` (all checks pass but no run pins exist yet), `NOT_STARTED` (no datasets for the sport) or `FAIL`. Exit code 0 for the first two. With `--out`, `gate_<sport>_<utc>.json` and `.md` are written and never overwritten.
+
+First run, on the 2026-12-07 backup of `data/gambling.sqlite` (`ccf8948a…`), restored from the Google Drive copy: `nba-dec01-retrospective-history` 7 versions, 10,553 rows, 10,553 master records; lossless, point-in-time, idempotent re-import, source integrity (7 sources) and authority all PASS; run pins NOT_STARTED; status `PASS_WITHOUT_RUN_PINS`; database hash unchanged.
