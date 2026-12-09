@@ -827,3 +827,34 @@ Formal NCAAFB scorecard progress: **26/52 (50.0%)** — A 3/11, B 3/7, C 6/10, D
 - [x] Imported research-only content (docs/research, scripts/research, research/, research tests and one fixture) from #26 (NCAAFB), #28 (NFL), #30 and #39 (NHL), #31 (parlays), #40 and #42 (NCAABB) in one PR per sport. Every imported test file passed on current `main`.
 - [x] Dropped the platform edits those research branches carried (CLAUDE.md, AGENTS.md, CI workflows, policy, sport and model-authority docs, ROADMAP), per `docs/research/JOB_SCOPE_RULES.md`. Original branches are kept unchanged as the closed PRs' heads.
 - No model, tier, authorization, frozen evidence or account data changed. Imported research does not promote any release.
+## NBA master_betsheet_pos_ev — 2026-12-08 (Claude Code)
+
+- [x] Every NBA run writes `master_betsheet_pos_ev.csv/.xlsx` with the user's requested columns, from the existing positive-EV rows. No score, EV, Kelly, tier, authorization or P&L changed.
+- [x] Verification: `test_nba_master_view.py` 5/5; `test_nba_n6.py`, `test_nba_n7_dualrun.py`, `test_pipeline_nba.py` OK; `test_nba_n3_n5.py` 14 run with the known Windows-only temp-folder cleanup error. Live `gambling morning NBA` run `20261208T223311Z` wrote the sheet.
+- [x] User change (2026-12-08): `master_betsheet_pos_ev` cash columns now show the labelled look-back figures; Bet status column removed. `test_nba_master_view.py` 5/5; `test_nba_n6.py` OK.
+- [x] User change (2026-12-08): `gambling morning NBA` rebuilds the look-back cash report (`accounts/reports/retro-nba-<UTC>`) before the capture; failure is reported and the previous report is used. `test_cli_morning.py` 4/4; live run wrote report `retro-nba-20261208T231143Z` (accounts run 6) and the sheet read it.
+- [ ] D&T EV / Hoops EV: no automated source. D&T needs a user subscription/API key and permission under its terms, and a research-approved margin-to-spread/total probability method; the "Hoops" provider is not identified.
+
+## NBA betsheet authoritative fields — 2026-12-08 (Claude Code)
+
+User-adopted requirements, shared with ChatGPT: `docs/betsheets/nba-authoritative-fields.md`. Evidence and findings: `docs/reconciliation/2026-12-08-nba-betsheet-requirements-audit.md`. No model, coefficient, tier, threshold or registry change.
+
+- [x] `betsheet_v1` adds `nba_qualification`, `nba_bet_status` (actual wager status from the ledger, not attribution) and `nba_signal_status` (NEW/EXISTING/CHANGED/REMOVED); D&T and Hoops always carry a status. `test_nba_policy_fields.py` 13/13.
+- [x] `master_betsheet_pos_ev` follows the required field list and adds an interactive HTML view. Actual pre-bet cash and look-back research cash are separate columns, superseding the earlier same-day look-back-only and no-Bet-status choices. `test_nba_master_view.py` 8/8. Real Dec 8 23:15Z rebuild: model columns unchanged.
+- [x] `gambling morning` no longer captures Bovada; lines are supplied manually (`--board`). The 7 AM task prepares results and look-back cash only. `test_cli_morning.py` 6/6.
+- [x] D&T history: 62 Nov 9–16 values, all retrospective (captured after tip); no pregame D&T ever captured. Forecast Card Dec 6 artifact verified (`237e58e1…`).
+- [x] Hoops EV removed (user decision 2026-12-08); contract maps the runtime columns as `removed`; `daily --hoops-probabilities` withdrawn.
+- [ ] D&T pregame source: the public page reveals a game's prediction only after it is final (live check Dec 9 ~04:45Z), so scraping cannot give pregame values; the subscription route awaits the user.
+- [x] Hypothetical-unit backtest/paper columns removed from `betsheet_v1` (user decision 2026-12-08). `test_nba_policy_fields.py` 14/14; full suite 541 OK.
+- [ ] Final certification after one week of clean daily runs with the new fields.
+
+Full suite: 540 tests, OK (5 skipped).
+
+## NBA morning run — 2026-12-09 (Claude Code)
+
+- [x] User decision (2026-12-09): the 7 AM run records yesterday's results, refreshes look-back cash, captures Bovada lines, scores and writes the bet sheet. This supersedes the 2026-12-08 manual-only rule. `--board` still scores a pasted board instead. A failed capture stops the run. `test_cli_morning.py` 7/7.
+- [x] The scheduled task registers with StartWhenAvailable and WakeToRun (`docs/operations/morning-routine.md`). The 12/9 7:00 start was missed and its next run had moved to 12/10.
+- [x] Without `--date`, `morning` scores every slate in the capture from today onward. The 12/9 8:02 capture held only Dec 10 and Dec 11 games, and the old today-only run stopped `BLOCKED`. `test_cli_morning.py` 10/10.
+- [x] `morning` runs `ingest --all` after the capture, so every capture reaches `quote_observations`/`line_movement`. They had last been fed on Nov 12; 13 captures were pending. Tested on a copy of the live database: 2 real Dec 8–9 captures ingested (48 NBA quotes). `test_cli_morning.py` 11/11.
+- [x] Reproduction record per NBA run: `features_r4.csv` / `features_r3.csv` hold the 28 model inputs per game from the frozen core at the slate date, checked against the scorer. The run also keeps a copy of the capture and records the history file name, uncommitted code changes and the library versions. `python -m gambling reproduce RUN_DIR` re-scores a run and compares the results. Real Dec 8 23:15Z run: inputs hash-match; R4/R3 forecasts within 1e-9 (2 values differ by ~3e-17 across numpy/scipy builds); features not stored, since that run predates the change. `test_nba_reproduction.py` 4/4.
+- [x] Rolling run archive (user decision 2026-12-09). Every NBA run stores the context outside the model/tier calculation: the accounts import and tickets behind cash, bet status and exposure; the look-back report; registry roles at quote time; the previous run's signals. It then seals the folder (`run_archive.json`). `archive verify` checks a seal; `archive backfill` seals older runs without overwriting anything. The morning task mirrors `data\daily` and `data\captures` to Google Drive. `test_nba_reproduction.py` 6/6.

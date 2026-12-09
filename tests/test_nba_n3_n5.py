@@ -34,7 +34,7 @@ TABLE = """| Game | Away spread | Home spread | Away ML | Home ML | Total |
 PROVENANCE = {"event_id", "start_time_utc", "start_time_ct", "quote_id", "score_as_of_utc", "new_vs_previous",
               "start_time_status", "evidence_category", "verification_status", "contract_id",
               "source_quotes_sha256_16", "run_id", "source_kind", "quote_freshness", "start_time_source",
-              "board_sha256", "nba_runtime_scored_utc"}
+              "board_sha256", "nba_runtime_scored_utc", "nba_signal_status"}
 
 
 def read(p):

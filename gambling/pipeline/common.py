@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 import subprocess
 from collections import Counter
 from datetime import datetime, timezone
@@ -35,13 +36,39 @@ def git_commit() -> Optional[str]:
         return None
 
 
+def git_dirty() -> Optional[list[str]]:
+    """Tracked files under gambling/ or legacy_models/ that differ from the recorded commit (None if unknown)."""
+    try:
+        out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "gambling", "legacy_models"],
+                             cwd=PACKAGE_ROOT, capture_output=True, text=True, timeout=10)
+        if out.returncode != 0:
+            return None
+        return sorted(line[3:] for line in out.stdout.splitlines() if line.strip())
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def latest_capture(captures: Path, sport: str) -> Path:
-    """Newest capture run folder with a quotes.csv containing ``sport`` rows."""
-    for run in sorted((p for p in Path(captures).iterdir() if (p / "quotes.csv").is_file()), reverse=True):
+    """Newest capture run folder with a quotes.csv containing ``sport`` rows.
+
+    Only folders named by a capture run id (``YYYYMMDDTHHMMSSZ_…``) are ordered by time; hand-made folders
+    (e.g. ``USER_20261128_HANDOFF``) sort after every run id and are used only through ``--capture``.
+    """
+    runs = (p for p in Path(captures).iterdir()
+            if re.match(r"\d{8}T\d{6}Z", p.name) and (p / "quotes.csv").is_file())
+    for run in sorted(runs, reverse=True):
         with open(run / "quotes.csv", newline="", encoding="utf-8") as f:
             if any(r["sport"] == sport for r in csv.DictReader(f)):
                 return run / "quotes.csv"
     raise PipelineError(f"no capture with {sport} quotes under {captures}")
+
+
+def capture_slates(quotes_csv: Path, sport: str, on_or_after: str) -> list[str]:
+    """Central slate dates of the ``sport`` pregame games in a capture, from ``on_or_after`` (YYYY-MM-DD) onward."""
+    with open(quotes_csv, newline="", encoding="utf-8") as f:
+        dates = {central_date(r["start_utc"]) for r in csv.DictReader(f)
+                 if r["sport"] == sport and r.get("start_utc") and str(r.get("live", "")).lower() not in ("1", "true")}
+    return sorted(d for d in dates if d >= on_or_after)
 
 
 def central_date(start_utc: str) -> str:

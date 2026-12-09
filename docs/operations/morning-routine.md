@@ -8,6 +8,23 @@
 
 Options:
 - `--date YYYY-MM-DD` scores another slate.
+`python -m gambling morning NBA` runs the whole morning (user decision 2026-12-09):
+
+1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline refuses stale history itself and falls back to Basketball-Reference.
+2. NBA only: rebuild the look-back cash report (`data\accounts\reports\retro-nba-<UTC time>`) from `data\accounts\accounts.sqlite`. It takes a few minutes. If it fails the run continues on the previous report. New wagers appear only after a new Bovada export is imported into the accounts database.
+3. `fetch --sports NBA`: capture today's Bovada lines. If the capture fails the run stops, so no sheet is ever built from an old board. Then `ingest --all` loads every capture not yet in the database into the line-history tables (`quote_observations`, `line_movement`). An ingest error is reported but does not stop the sheet.
+4. `daily NBA`: score every market and write a bet sheet for each slate date in the capture from today onward (Central). Lines are often posted only for tomorrow's games; then tomorrow's sheet is written. With `--date YYYY-MM-DD`, only that date is scored. If the capture has no games from today on, the run ends without a sheet and says so.
+
+To score lines you pasted instead of capturing them:
+
+```
+python -m gambling morning NBA --board board.md --as-of 2026-12-09T17:30:00Z
+```
+
+`--as-of` is the UTC time you read the lines.
+
+Options:
+- `--date YYYY-MM-DD` scores only that slate.
 - `--lookback N` sets how many days of finals to check.
 - `NBA NHL` runs both sports.
 - `--no-record` writes the run folder only, not `gambling.sqlite`.
@@ -45,3 +62,73 @@ NFL lines move through the week, so one run a day is not enough. Run it Tuesday 
 The short sheet is `master_betsheet_pos_ev.html` (filters, new-only toggle, sorting, signal count, unique contracts, mean EV), `.xlsx` and `.csv` beside `betsheet_v1.*`. It is a filter over the `betsheet_v1` rows (positive EV plus signals removed since the previous run), never a separate computation. Unavailable values show a dash.
 
 `scripts\morning_nfl.bat` is the NFL counterpart of `morning_nba.bat` (same `.venv`, same log).
+Outputs in `data\daily\NBA\<date>\<run time>\`:
+- `master_betsheet_pos_ev.html` / `.xlsx` / `.csv`: the short positive-EV sheet with the authoritative fields. The HTML view filters by model role and qualification, sorts by any column and can show new signals only.
+- `betsheet_v1.xlsx` / `.csv` / `.json`: every scored contract, including negative, zero, Pass and research rows.
+
+## 7:00 AM (Windows Task Scheduler)
+
+`scripts\morning_nba.bat` runs the routine above with the repo's `.venv` Python and appends to `data\logs\morning.log`.
+
+Register the task once, in PowerShell. Run it as yourself, not as Administrator, so it runs under your account:
+
+```
+$a = New-ScheduledTaskAction -Execute "C:\Github\Sports-Betting\scripts\morning_nba.bat"
+$t = New-ScheduledTaskTrigger -Daily -At 7:00AM
+$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+Register-ScheduledTask -TaskName "Gambling NBA morning" -Action $a -Trigger $t -Settings $s -Force
+```
+
+- **`-StartWhenAvailable`** runs a missed 7:00 start as soon as the PC is on again.
+- **`-WakeToRun`** wakes a sleeping PC. It needs "Allow wake timers" enabled in the power plan. It cannot wake a PC that is shut down.
+
+Commands:
+- Check it: `Get-ScheduledTaskInfo "Gambling NBA morning"` (LastRunTime, NextRunTime, LastTaskResult).
+- Run it now: `Start-ScheduledTask "Gambling NBA morning"`.
+
+Lines move and some games post late, so run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
+
+## What is recorded when a game is run more than once
+
+| What | Where |
+|---|---|
+| Every capture (raw responses, `quotes.csv`, manifest) | `data\captures\<capture id>\`, kept |
+| Every capture's lines as line history | `quote_observations` / `line_movement` in `gambling.sqlite` (`ingest`) |
+| Every scoring run, with that run's line, price, probability, EV and status per row | `pipeline_runs` + `pipeline_sheet_rows` (keyed `NBA:<slate>:<run id>`) and `data\daily\NBA\<slate>\<run id>\` |
+| Change between runs | `new_vs_previous` per row and `nba_signal_status` per signal |
+| Model inputs at scoring time | `inputs\` in each run folder: the exact game history and scorer quotes (hashed in `manifest.json`) and a copy of the capture; `features_r4.csv` / `features_r3.csv`: each game's 28 model inputs (the frozen core's `makefeature` at the slate date) and structural predictions, checked against the scorer (`model_inputs` in the manifest) |
+| Code and environment | `code_commit`, `code_uncommitted_changes`, and `environment` (Python, numpy, scipy, pandas) in `manifest.json` |
+
+## Reproducing a run
+
+```
+python -m gambling reproduce data\daily\NBA\2026-12-10\<run id>
+```
+
+It re-runs the frozen R4 and R3 scorers on the run's stored inputs, checking their hashes first, and compares forecasts and model inputs with what the run recorded.
+- **`IDENTICAL`:** every value matches.
+- **`WITHIN_1E-9`:** values differ only in the last digits, which comes from a different numpy/scipy build.
+- **`DIFFERENT`:** a real difference.
+
+The scorer's own run timestamp is ignored. The command writes nothing.
+
+## Run archive (2026-12-09)
+
+Each NBA run folder is a self-contained, sealed record of everything the sheet used. Run folders stay out of Git (`data/daily/` is ignored), so the account data in them stays private.
+
+| Part | Files |
+|---|---|
+| Model inputs | `inputs\` (history, scorer quotes, capture copy or pasted board), `features_r4.csv`, `features_r3.csv` |
+| Accounts behind Actual Cash P&L, Bet Status and exposure | `inputs\context\accounts.json` (accounts import, coverage, exposure, attributable cash) and `accounts_tickets.csv` (the NBA tickets) |
+| Look-back (research) cash | `inputs\context\lookback.json`, `lookback_tickets.csv` |
+| Model roles and authority at quote time | `inputs\context\registry_roles.json` |
+| What Signal Status compared against | `inputs\context\previous_positive_ev.csv`, `previous_run.json` |
+| Outputs | `betsheet_v1.*`, `master_betsheet_pos_ev.*`, `forecasts*.csv`, `manifest.json` |
+| Seal | `run_archive.json`: every file's size and SHA-256, written last |
+
+Commands:
+- `python -m gambling archive verify <run folder>` checks a run against its seal and reports `INTACT` or `MODIFIED` (with the files).
+- `python -m gambling archive backfill` seals the NBA runs made before the archive existed. It adds the features and whatever context is still on disk, and records what could not be recovered in `backfill.json`. It never overwrites a file the run wrote.
+- `reproduce` also reports the seal status.
+
+The morning task copies `data\daily` and `data\captures` to Google Drive (`G:\My Drive\Analytics\Gambling\run_archive`). It only adds and updates files, never deletes them, and it is skipped if G: is not available. That gives the archive an off-PC copy.

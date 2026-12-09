@@ -51,15 +51,16 @@ QUOTE_FRESHNESS = ("CAPTURE_TIMESTAMPED", "USER_ASSERTED_PREGAME", "HISTORICAL_O
 NBA_EXTENSION_COLUMNS = [
     "nba_snapshot_label", "nba_betline", "nba_model_name", "nba_model_version", "nba_probability_framework",
     "nba_original_probability_basis", "nba_segment", "nba_segment_total_pnl", "nba_segment_pnl_per_bet",
-    "nba_dunks_threes_ev", "nba_dunks_threes_status", "nba_hoops_ev", "nba_hoops_status",
-    "nba_hist_sample_size", "nba_hist_backtest_cash_pnl", "nba_hist_backtest_cash_pnl_per_bet",
-    "nba_hist_hypothetical_bet_count", "nba_hist_evidence_basis",
-    "nba_paper_bets_settled", "nba_paper_cash_pnl", "nba_paper_basis",
+    "nba_dunks_threes_ev", "nba_dunks_threes_status",
     "nba_actual_attributable_pnl", "nba_actual_attributable_pnl_per_bet", "nba_actual_wager_count",
     "nba_actual_attribution_basis", "nba_production_qualification", "nba_native_tier_check",
     "nba_same_opportunity_group", "nba_edge_metric", "nba_model_home_margin", "nba_model_total",
     "nba_structural_home_win_p", "nba_runtime_scored_utc", "nba_runtime_reason",
+    # NBA betsheet authoritative fields (2026-12-08): three separate statuses, never conflated
+    "nba_qualification", "nba_bet_status", "nba_signal_status",
 ]
+QUALIFICATIONS = ("Production-qualified", "Challenger", "Research", "Shadow", "Pass", "Not evaluated")
+SIGNAL_STATUSES = ("NEW", "EXISTING", "CHANGED", "REMOVED", "NOT_A_SIGNAL", "NO_PREVIOUS_SHEET")
 
 V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NBA_EXTENSION_COLUMNS
 
@@ -79,7 +80,10 @@ NFL_QUALIFICATIONS = ("Production-qualified", "Challenger", "Research", "Shadow"
 NFL_SIGNAL_STATUSES = ("NEW", "EXISTING", "CHANGED", "REMOVED", "NOT_A_SIGNAL", "NO_PREVIOUS_SHEET")
 NFL_V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NFL_EXTENSION_COLUMNS
 NFL_BASELINE_AUTHORIZATION = "EXTERNAL_BASELINE_NOT_AUTHORIZED"
-MAP_KINDS = ("core", "research", "ext", "key", "check", "split", "structural", "derived")
+MAP_KINDS = ("core", "research", "ext", "key", "check", "split", "structural", "derived", "removed")
+# Runtime columns the user removed from the NBA betsheet on 2026-12-08: Hoops (provider unidentified) and the
+# hypothetical-unit backtest/paper columns (the sheet reports actual cash only). Not copied into v1.
+REMOVED_REASON = "removed by the user 2026-12-08 (docs/betsheets/nba-authoritative-fields.md)"
 
 
 class ContractError(ValueError):
@@ -125,16 +129,16 @@ RUNTIME_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "Adjusted Kelly Status": ("core", "adjusted_kelly_exposure_status"),
     "Dunks & Threes EV": ("ext", "nba_dunks_threes_ev"),
     "Dunks & Threes Status": ("ext", "nba_dunks_threes_status"),
-    "Hoops EV": ("ext", "nba_hoops_ev"),
-    "Hoops Status": ("ext", "nba_hoops_status"),
-    "Historical Sample Size": ("ext", "nba_hist_sample_size"),
-    "Historical Backtest Cash P&L ($)": ("ext", "nba_hist_backtest_cash_pnl"),
-    "Historical Backtest Cash P&L per Bet ($)": ("ext", "nba_hist_backtest_cash_pnl_per_bet"),
-    "Historical Hypothetical Bet Count": ("ext", "nba_hist_hypothetical_bet_count"),
-    "Historical Evidence Basis": ("ext", "nba_hist_evidence_basis"),
-    "Prospective Paper Bets (settled)": ("ext", "nba_paper_bets_settled"),
-    "Prospective Paper Cash P&L ($)": ("ext", "nba_paper_cash_pnl"),
-    "Prospective Paper Basis": ("ext", "nba_paper_basis"),
+    "Hoops EV": ("removed", REMOVED_REASON),
+    "Hoops Status": ("removed", REMOVED_REASON),
+    "Historical Sample Size": ("removed", REMOVED_REASON),
+    "Historical Backtest Cash P&L ($)": ("removed", REMOVED_REASON),
+    "Historical Backtest Cash P&L per Bet ($)": ("removed", REMOVED_REASON),
+    "Historical Hypothetical Bet Count": ("removed", REMOVED_REASON),
+    "Historical Evidence Basis": ("removed", REMOVED_REASON),
+    "Prospective Paper Bets (settled)": ("removed", REMOVED_REASON),
+    "Prospective Paper Cash P&L ($)": ("removed", REMOVED_REASON),
+    "Prospective Paper Basis": ("removed", REMOVED_REASON),
     "Actual Attributable P&L ($)": ("ext", "nba_actual_attributable_pnl"),
     "Actual Attributable P&L per Bet ($)": ("ext", "nba_actual_attributable_pnl_per_bet"),
     "Actual Wager Count": ("ext", "nba_actual_wager_count"),
@@ -263,6 +267,13 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
             problems.append(f"BASELINE_AUTHORIZATION {k}: {r.get('nfl_baseline_authorization')!r}")
         if r.get("model_status") == "UNSCORED" and not all(_blank(r.get(x)) for x in ("p_win", "ev", "full_kelly")):
             problems.append(f"UNSCORED_PRICED {k}")
+        if not _blank(r.get("nba_qualification")) and r["nba_qualification"] not in QUALIFICATIONS:
+            problems.append(f"QUALIFICATION_VOCABULARY {k}: {r['nba_qualification']!r}")
+        if not _blank(r.get("nba_signal_status")) and r["nba_signal_status"] not in SIGNAL_STATUSES:
+            problems.append(f"SIGNAL_STATUS_VOCABULARY {k}: {r['nba_signal_status']!r}")
+        for ext in ("nba_dunks_threes",):
+            if not _blank(r.get(f"{ext}_ev")) and _blank(r.get(f"{ext}_status")):
+                problems.append(f"BASELINE_EV_WITHOUT_STATUS {k}: {ext}")
     return problems
 
 

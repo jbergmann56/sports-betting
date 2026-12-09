@@ -135,6 +135,14 @@ class NbaPipelineTests(unittest.TestCase):
         with self.assertRaises(PipelineError):
             latest_capture(caps, "NFL")
 
+    def test_latest_capture_ignores_hand_made_folders(self):
+        """2026-12-08: USER_20261128_HANDOFF sorts after every run id and blocked each morning run."""
+        caps = self.root / "captures"
+        for name in ("20261208T222108Z_e47e64", "USER_20261128_HANDOFF"):
+            (caps / name).mkdir(parents=True)
+            (caps / name / "quotes.csv").write_text("sport,event_id\nNBA,1\n", encoding="utf-8")
+        self.assertEqual(latest_capture(caps).parent.name, "20261208T222108Z_e47e64")
+
     @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
     def test_frozen_scorer_through_the_pipeline(self):
         m = run_nba_daily("2026-11-12", r4.CAPTURE_20261112, self.root, None, authority=self.auth, **LEGACY)

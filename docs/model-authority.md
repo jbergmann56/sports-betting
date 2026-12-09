@@ -26,12 +26,6 @@ python -m unittest discover -s tests -v
 
 Track missing artifacts, exceptions, and any observed discrepancy under the corresponding sport document. A command in this document is a required verification step, not evidence that it has already passed.
 
-## NBA research record (November 29, 2026)
-
-[The NBA index and Plan B](research/nba/README.md) connect research and implementation
-evidence without changing release status. Existing modeldata remains the shared input
-store. Cataloging does not import data or promote models.
-
 ## Adapter status (append-only log)
 
 | Date | Release(s) | Adapter | Evidence | Authority change |
@@ -64,6 +58,4 @@ The V11 runtime source pins identify 33 exact assets for private modeldata regis
 
 The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksum-pinned research evidence in the shared store (see [model-data/README.md](model-data/README.md)). No release is promoted, no tier or authorization changes, and `NFL_REV2_CAL_20261024` remains the frozen champion; R2 rows stay outside authorized `model_scores`.
 
-### NFL recovery checkpoint import (2026-12-08)
-
-The NFL checkpoint (manual Bovada paste runner, nfelo guard/provisional import, board comparison, scoring archive, wager attribution, release-source workflow) is imported from the external recovery branch `sport/nfl-checkpoint-20261128`, preserved as `archive/nfl-checkpoint-20261128`. It promotes no release and changes no tier or authorization; `NFL_REV2_CAL_20261024` stays the frozen champion and `NFL_W8_FULL_SLOPE_20261026` research-only. nfelo remains a guarded, provisional baseline. See [NFL recovery checkpoint](handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md).
+- 2026-12-09: `fullmarket.feature_snapshot` (NBA R4/R3) exports the frozen cores' own per-game inputs for the run record. It is read-only and changes no release, role, coefficient or authorization.

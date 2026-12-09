@@ -1,5 +1,6 @@
 @echo off
-rem Morning routine: record recent NBA finals, capture Bovada, score today's slate.
+rem Morning routine: record recent NBA finals, refresh look-back cash, capture Bovada lines, score and
+rem write today's bet sheet (see docs/operations/morning-routine.md).
 rem Scheduled with Windows Task Scheduler (see docs/operations/morning-routine.md).
 rem Log: data\logs\morning.log (outside Git).
 setlocal
@@ -8,5 +9,10 @@ if not exist "data\logs" mkdir "data\logs"
 echo ==== %DATE% %TIME% ==== >> "data\logs\morning.log"
 ".venv\Scripts\python.exe" -m gambling morning NBA >> "data\logs\morning.log" 2>&1
 set RC=%ERRORLEVEL%
+rem Off-PC copy of the run archive (adds/updates only, never deletes); skipped when G: is not available.
+if exist "G:\My Drive\Analytics\Gambling" (
+  robocopy "data\daily" "G:\My Drive\Analytics\Gambling\run_archive\daily" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\morning.log"
+  robocopy "data\captures" "G:\My Drive\Analytics\Gambling\run_archive\captures" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\morning.log"
+)
 echo exit %RC% >> "data\logs\morning.log"
 exit /b %RC%

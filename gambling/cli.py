@@ -358,7 +358,6 @@ def cmd_daily(args, paths: Paths) -> int:
                               r3_release_dir=r3_dir, full_market=not args.no_full_market, board=board,
                               accounts_db=accounts,
                               dunks_probabilities=Path(args.dunks_probabilities) if args.dunks_probabilities else None,
-                              hoops_probabilities=Path(args.hoops_probabilities) if args.hoops_probabilities else None,
                               bref_fallback=not args.no_bref_fallback)
         elif args.sport == "NHL":
             from .pipeline.nhl import run_nhl_daily
@@ -430,42 +429,128 @@ def cmd_nfl_schedule(args, paths: Paths) -> int:
     return 0
 
 
+def _refresh_lookback(paths: Paths) -> int:
+    """Write a new NBA look-back report (``gambling.performance.retro_nba``) from the accounts database.
+
+    Without an accounts or scoring database there is nothing to refresh. Reports are append-only: each run gets
+    its own ``accounts/reports/retro-nba-<UTC time>`` folder and the sheet reads the newest one.
+    """
+    from datetime import datetime, timezone
+
+    accounts = paths.data_dir / "accounts" / "accounts.sqlite"
+    if not accounts.exists() or not paths.database.exists():
+        print("[morning] NBA lookback skipped: no accounts or scoring database", file=sys.stderr, flush=True)
+        return EXIT_OK
+    out = accounts.parent / "reports" / f"retro-nba-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+    try:
+        from .performance import retro_nba
+        return retro_nba.main(["--accounts-db", str(accounts), "--scoring-db", str(paths.database), "--out", str(out)])
+    except Exception as exc:  # the sheet still runs, on the previous report; the failure is visible
+        print(f"[morning] NBA lookback failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        return EXIT_CHECK_FAILED
+
+
+def _central_today():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("America/Chicago")).date()
+
+
 def cmd_morning(args, paths: Paths) -> int:
-    """Morning routine in one command: record recent finals -> capture Bovada -> score the slate.
+    """Morning routine (user decision 2026-12-09): record recent finals -> refresh look-back cash -> get today's
+    Bovada lines -> score -> write the bet sheet.
 
     1. ``results fetch`` for the last ``--lookback`` days (catches gaps; already-recorded finals are skipped).
        A results error is reported and the run continues: the daily pipeline itself refuses stale history
        (and falls back to Basketball-Reference for NBA).
-    2. ``fetch --sports <sport>``. If the capture fails the routine stops: no sheet from an old board.
-    3. ``daily <sport> --date <today>`` on that capture.
+    2. NBA only: rebuild the look-back cash report from the accounts database (a failure is reported and the
+       run continues on the previous report).
+    3. Lines: ``fetch --sports <sport>`` captures the Bovada board, unless ``--board FILE --as-of UTC`` supplies a
+       pasted board instead. If the capture fails the routine stops: no sheet from an old board. ``ingest --all``
+       then loads every not-yet-ingested capture into the line-history tables (an error is reported, not fatal).
+    4. ``daily <sport>`` on that capture (or the pasted board). Without ``--date``, every slate date in the capture
+       from today onward is scored (lines are often posted only for tomorrow's games); with ``--date``, that date.
     """
-    from datetime import date, datetime, timedelta
-    from zoneinfo import ZoneInfo
+    from datetime import date, timedelta
+    from .pipeline.common import PipelineError
 
-    today = date.fromisoformat(args.date) if args.date else datetime.now(ZoneInfo("America/Chicago")).date()
+    if args.board and not args.as_of:
+        raise PipelineError("--board needs --as-of (the UTC time the lines were read)")
+    if args.board and args.sport != ["NBA"]:
+        raise PipelineError("--board is an NBA board; run `morning NBA --board ...`")
+    today = date.fromisoformat(args.date) if args.date else _central_today()
     first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
     worst = EXIT_OK
     for sport in args.sport:
-        if sport == "NFL":
-            # a week, not a date: refresh the nflverse schedule/results (non-fatal: `daily` refuses an incomplete
-            # prior week itself), capture Bovada (fatal), score the earliest week with a game today or later
-            steps = [("results", ["nfl-schedule"]),
-                     ("capture", ["fetch", "--sports", sport]),
-                     ("sheet", ["daily", sport, "--week", "auto"] + (["--no-record"] if args.no_record else []))]
+        # NFL: a week, not a date. Refresh the nflverse schedule/results (the scorer refuses an incomplete prior
+        # week itself), then `daily NFL --week auto` (the earliest week with a game today or later, Central).
+        steps = [("results", ["nfl-schedule"] if sport == "NFL" else
+                  ["results", "fetch", "--sport", sport, "--date", first.isoformat(), "--through", last.isoformat()])]
+        if sport == "NBA":
+            steps.append(("lookback", None))
+        sheet = ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else [])
+        if args.board:
+            steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
-            steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
-                                  "--through", last.isoformat()]),
-                     ("capture", ["fetch", "--sports", sport]),
-                     ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
+            steps += [("capture", ["fetch", "--sports", sport]), ("ingest", ["ingest", "--all"]), ("sheets", None)]
         for name, argv in steps:
-            print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
-            rc = main(argv, paths)
+            if name == "sheets" and sport == "NFL":
+                argv = ["daily", "NFL", "--week", "auto"] + (["--no-record"] if args.no_record else [])
+                print(f"[morning] NFL sheet: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
+                rc = main(argv, paths)
+                if rc != EXIT_OK:
+                    print(f"[morning] NFL sheet exited {rc}", file=sys.stderr, flush=True)
+                    worst = rc
+                continue
+            if name == "sheets":
+                from .pipeline.common import capture_slates, latest_capture
+                slates = [today.isoformat()] if args.date else \
+                    capture_slates(latest_capture(paths.captures, sport), sport, today.isoformat())
+                if not slates:
+                    print(f"[morning] {sport}: the capture has no games from {today} onward; no sheet",
+                          file=sys.stderr, flush=True)
+                    worst = worst or EXIT_CHECK_FAILED
+                for slate in slates:
+                    argv = ["daily", sport, "--date", slate] + (["--no-record"] if args.no_record else [])
+                    print(f"[morning] {sport} sheet {slate}: python -m gambling {' '.join(argv)}", file=sys.stderr,
+                          flush=True)
+                    rc = main(argv, paths)
+                    if rc != EXIT_OK:
+                        print(f"[morning] {sport} sheet {slate} exited {rc}", file=sys.stderr, flush=True)
+                        worst = rc
+                continue
+            if argv is None:
+                print(f"[morning] {sport} {name}: refresh the look-back cash report", file=sys.stderr, flush=True)
+                rc = _refresh_lookback(paths)
+            else:
+                print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
+                rc = main(argv, paths)
             if rc != EXIT_OK:
                 print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
                 worst = rc
-                if name != "results":
+                if name not in ("results", "lookback", "ingest"):
                     break
     return worst
+
+
+def cmd_reproduce(args, paths: Paths) -> int:
+    """Re-score a stored NBA run folder from its own inputs and compare with what it recorded."""
+    from .pipeline.nba import reproduce_nba_run
+    report = reproduce_nba_run(Path(args.run_dir))
+    _emit(report)
+    return EXIT_OK if report.get("result") == "REPRODUCED" else EXIT_CHECK_FAILED
+
+
+def cmd_archive(args, paths: Paths) -> int:
+    """Run archive: ``verify`` a sealed run folder, or ``backfill`` the NBA runs made before the archive existed."""
+    from .pipeline import run_archive
+    if args.archive_command == "verify":
+        report = run_archive.verify(Path(args.run_dir))
+        _emit(report)
+        return EXIT_OK if report["status"] == "INTACT" else EXIT_CHECK_FAILED
+    results = run_archive.backfill_all(paths.data_dir, "NBA")
+    _emit({"backfill": results})
+    return EXIT_CHECK_FAILED if any(r["status"] == "ERROR" for r in results) else EXIT_OK
 
 
 def cmd_daily_record(args, paths: Paths) -> int:
@@ -610,18 +695,29 @@ def build_parser() -> argparse.ArgumentParser:
                        "pinned commit into <data>/nfl/nfelo/<utc>/ (URL, time and hash recorded)")
     daily.add_argument("--no-accounts", action="store_true", help="NBA and NFL: do not join the accounts database")
     daily.add_argument("--dunks-probabilities", help="NBA: JSON records of documented Dunks & Threes pregame probabilities")
-    daily.add_argument("--hoops-probabilities", help="NBA: JSON records of documented Hoops pregame probabilities")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
-    mo = commands.add_parser("morning", help="Record recent finals, capture Bovada and score today's slate (NBA, NHL) "
-                             "or this week's games (NFL)")
+    mo = commands.add_parser("morning", help="Record recent finals, refresh look-back cash, capture Bovada lines and "
+                                             "write today's bet sheet (NBA, NHL) or this week's (NFL)")
     mo.add_argument("sport", nargs="+", choices=["NBA", "NHL", "NFL"])
     mo.add_argument("--date", help="slate date (Central), YYYY-MM-DD (default: today in Central time)")
     mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
     mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    mo.add_argument("--board", help="NBA: score a pasted Bovada board instead of capturing (.txt/.md pipe table or .json)")
+    mo.add_argument("--as-of", help="with --board: UTC time the lines were read, e.g. 2026-12-09T17:30:00Z")
     mo.set_defaults(handler=cmd_morning)
+    ar = commands.add_parser("archive", help="NBA run archive: verify a sealed run folder or backfill older runs")
+    ar_c = ar.add_subparsers(dest="archive_command", required=True)
+    av = ar_c.add_parser("verify", help="check every file of a run folder against its run_archive.json")
+    av.add_argument("run_dir")
+    ar_c.add_parser("backfill", help="add features, context and the seal to NBA runs made before the archive")
+    ar.set_defaults(handler=cmd_archive)
+    rp = commands.add_parser("reproduce", help="NBA: re-score a stored run folder from its inputs and compare "
+                                               "forecasts and model inputs with what it recorded")
+    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id>")
+    rp.set_defaults(handler=cmd_reproduce)
     from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
     nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")
     nhl_tools = nhl.add_subparsers(dest="nhl_tool", required=True)
