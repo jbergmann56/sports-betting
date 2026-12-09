@@ -337,4 +337,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Recovered41+4 membership](docs/research/ncaafb/CHAMPION_CALIBRATION_MEMBERSHIP_20261206.md) matches original source hashes and V2 group counts exactly:45 decisive,25W20L. Native capture/historical feature chronology remains open; no new prospective games or model changes. Standing [analysis reporting](docs/handoff/MODEL_ANALYSIS_REPORTING.md) now persists the user requirement for every run.
 
-- [ ] Crosswalk exact41 original identities/slope/Z to retained closure/support feature and reference-population frames; separately audit observation cutoffs without replacing frozen membership or prices.
+- [x] Crosswalk exact41 original identities/slope/Z to retained closure/support feature and reference-population frames; separately audit observation cutoffs without replacing frozen membership or prices.
+
+
+## NCAAFB Champion feature/reference lineage (2026-12-08)
+
+[Original41 crosswalk](docs/research/ncaafb/CHAMPION_FEATURE_REFERENCE_CROSSWALK_20261208.md) matches all IDs/features and16 cumulative reference sets;41 provider58 close records match frozen lines/prices. Preserve32 intermediate-line differences. Source timestamps remain absent; no prospective/model/operational change. Source assertions and deterministic replay pass; documentation/evidence only.
+
+- [ ] Trace1158 primary-season reference rows to original seasonal schedules/calendar-week mapping and result-inclusion cutoffs; recover exact2023 external schedule dependency and independent retrieval/execution receipts without refitting or replacing source quotes.
