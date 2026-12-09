@@ -72,7 +72,11 @@ NFL_EXTENSION_COLUMNS = [
     "nfl_comparison_ev", "nfl_comparison_full_kelly",
     "nfl_quote_freshness_game", "nfl_start_time_conflict",
     "nfl_baseline_source", "nfl_baseline_status", "nfl_baseline_p_win", "nfl_baseline_authorization",
+    # three separate fields, never combined (claude/nba-authoritative-fields.md)
+    "nfl_qualification", "nfl_bet_status", "nfl_signal_status",
 ]
+NFL_QUALIFICATIONS = ("Production-qualified", "Challenger", "Research", "Shadow", "Pass", "Not evaluated")
+NFL_SIGNAL_STATUSES = ("NEW", "EXISTING", "CHANGED", "REMOVED", "NOT_A_SIGNAL", "NO_PREVIOUS_SHEET")
 NFL_V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NFL_EXTENSION_COLUMNS
 NFL_BASELINE_AUTHORIZATION = "EXTERNAL_BASELINE_NOT_AUTHORIZED"
 MAP_KINDS = ("core", "research", "ext", "key", "check", "split", "structural", "derived")

@@ -31,3 +31,17 @@ schtasks /Create /TN "Gambling NBA morning" /TR "C:\Github\Sports-Betting\script
 The PC must be on and signed in at 7:00. To catch up after the PC was asleep, open the task in Task Scheduler and tick "Run task as soon as possible after a scheduled start is missed" (Settings tab).
 
 At 7 AM some NBA lines are not posted yet (injury-dependent games). Run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and rows show `NEW` / `PRICE_CHANGED` / `LINE_CHANGED` versus the previous run.
+
+## NFL (`morning NFL`)
+
+`python -m gambling morning NFL` does the same three steps with a week instead of a date:
+
+1. `nfl-schedule` refreshes the nflverse `games.csv` (schedule and results). If it fails, the run continues; `daily NFL` refuses a week whose prior week is not fully final in the file.
+2. `fetch --sports NFL` (Bovada capture). If it fails, the run stops, so no sheet is built from an old board.
+3. `daily NFL --week auto`. `auto` is the earliest regular-season week with a game today or later (Central): Tuesday after Monday night rolls to the next week; Monday morning is still the old week, and games already started at quote time are UNSCORED with the reason.
+
+NFL lines move through the week, so one run a day is not enough. Run it Tuesday to Saturday morning, Sunday morning, and before each Thursday, Sunday and Monday window. Each run has its own folder under `data\daily\NFL\<season>-W<week>\<run time>\` and is compared with the previous run of the same week: `new_vs_previous` in `betsheet.csv`, and `nfl_signal_status` (NEW / EXISTING / CHANGED / REMOVED / NOT_A_SIGNAL / NO_PREVIOUS_SHEET) in `betsheet_v1.csv`.
+
+The short sheet is `master_betsheet_pos_ev.html` (filters, new-only toggle, sorting, signal count, unique contracts, mean EV), `.xlsx` and `.csv` beside `betsheet_v1.*`. It is a filter over the `betsheet_v1` rows (positive EV plus signals removed since the previous run), never a separate computation. Unavailable values show a dash.
+
+`scripts\morning_nfl.bat` is the NFL counterpart of `morning_nba.bat` (same `.venv`, same log).

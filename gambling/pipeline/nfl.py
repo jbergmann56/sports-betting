@@ -22,6 +22,7 @@ Two entry points share one core (migration step F2):
 """
 from __future__ import annotations
 
+import csv
 import json
 from datetime import date as Date, datetime, timezone
 from pathlib import Path
@@ -44,6 +45,8 @@ RUN_MAPPINGS = {
     live.CUTOFF_SLATE: ((CHAMPION_SLATE, "champion", "CHAMPION"), (CHALLENGER_SLATE, "challenger", "CHALLENGER")),
     live.CUTOFF_FROZEN: ((CHAMPION, "champion", "SHADOW"), (CHALLENGER, "challenger", "SHADOW")),
 }
+UNVERIFIED_KICKOFF_REASON = ("KICKOFF_NOT_INDEPENDENTLY_VERIFIED: the only start time is the schedule's; a board or "
+                             "capture start time is needed to cross-check it (shared-contract.md), so the game is not scored")
 STARTED_REASON = ("STARTED_AT_QUOTE_TIME: the quote was read at or after the game's earliest known start; "
                   "pregame scoring only")
 
@@ -101,6 +104,20 @@ def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     return _run(started, loaded, games, games_csv, out_root, scoring_db, authority, now, slate, quotes_csv, accounts_db, nfelo)
 
 
+def _previous_run(out_root: Path, label: str, run_id: str) -> Optional[dict]:
+    """Latest earlier run for the same label (week, or slate date) that wrote both sheets."""
+    base = Path(out_root) / "daily" / "NFL" / label
+    earlier = sorted(p for p in base.iterdir() if p.is_dir() and p.name < run_id and (p / "betsheet.csv").is_file()
+                     and (p / "betsheet_v1.csv").is_file()) if base.is_dir() else []
+    if not earlier:
+        return None
+    out = {"run_dir": earlier[-1]}
+    for key, name in (("rows", "betsheet.csv"), ("v1_rows", "betsheet_v1.csv")):
+        with open(earlier[-1] / name, newline="", encoding="utf-8") as f:
+            out[key] = list(csv.DictReader(f))
+    return out
+
+
 def _nfelo_baseline(nfelo: Optional[dict], quotes, week: int) -> Optional[dict]:
     """quote_id -> baseline for every quoted side; comparison only (nfelo never feeds the tier or sizing)."""
     if not nfelo:
@@ -139,6 +156,8 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
         raise PipelineError(str(exc)) from exc
     per_game = loaded["per_game"]
     excluded = {eid: STARTED_REASON for eid, g in per_game.items() if g["started"]}
+    excluded.update({eid: UNVERIFIED_KICKOFF_REASON for eid, g in per_game.items()
+                     if not g["started"] and g["start_source"] == nfl_board.START_SCHEDULE})
     pre = [q for q in quotes if q.event_id not in excluded]
     board, skipped = live.board_rows(pre)
     if not board:
@@ -168,7 +187,9 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
                 scores.append(ScoreRow(rel, q.quote_id, UNSCORED, reason=why))
     if authority is None and scoring_db:
         authority = Authority.from_sqlite(str(scoring_db))
-    rows = mark_new_vs_previous(assemble(quotes, scores, authority, releases=list(SHEET_RELEASES)), None)
+    previous = _previous_run(out_root, label, run_id)
+    rows = mark_new_vs_previous(assemble(quotes, scores, authority, releases=list(SHEET_RELEASES)),
+                                previous["rows"] if previous else None)
     as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc})
     fresh = {}
     for g in per_game.values():
@@ -194,7 +215,7 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
                       "games": {eid: {k: v for k, v in g.items() if k not in ("away", "home")}
                                 for eid, g in per_game.items()},
                       "start_time_conflicts": conflicts,
-                      "excluded_started": sorted(excluded), "out_of_week_events": loaded["out_of_week_events"]},
+                      "excluded_started": sorted(excluded), "excluded_reasons": dict(sorted(excluded.items())), "out_of_week_events": loaded["out_of_week_events"]},
             "board_json": {"sha256": sha(inputs / "board.json"), "games": len(board), "skipped_events": skipped,
                            "excluded_started_events": sorted(excluded)},
             "schedule": {"path": str(games_csv), "sha256": sha(inputs / "games_snapshot.csv"),
@@ -221,5 +242,7 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
     manifest["outputs"]["v1"] = write_v1(
         run_dir, rows, board=board_info, run_id=run_id, week=week, slate_boundary=wi["cutoff"],
         pairs={CHAMPION_SLATE: CHAMPION, CHALLENGER_SLATE: CHALLENGER},
-        slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual, baseline=baseline)
+        slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual, baseline=baseline,
+        previous=previous["v1_rows"] if previous else None)
+    manifest["previous_run"] = str(previous["run_dir"]) if previous else None
     return finish(run_dir, rows, manifest, now)

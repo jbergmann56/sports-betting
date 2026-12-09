@@ -141,6 +141,17 @@ def week_of(games: list[dict], pairs: Iterable[tuple[str, str]], slate: str) -> 
     return weeks.pop()
 
 
+def auto_week(games: list[dict], today: Date) -> int:
+    """The NFL week to score today (Central date): the earliest regular-season week with a game on or after today.
+    Tuesday after Monday night rolls to the next week; Monday morning is still the old week (started games are
+    excluded later). Raises when the regular season has no game left."""
+    ahead = [int(g["week"]) for g in games if g["season"] == str(SEASON) and g["game_type"] == "REG"
+             and Date.fromisoformat(g["gameday"]) >= today]
+    if not ahead:
+        raise NflInputError(f"no regular-season {SEASON} game on or after {today} in the schedule file")
+    return min(ahead)
+
+
 def week_inputs(games: list[dict], week: int) -> dict:
     """Cut-off (first gameday of the week) and prior-week completeness, as the frozen Week-10 run used them."""
     wk = [g for g in games if g["season"] == str(SEASON) and g["game_type"] == "REG" and int(g["week"]) == week]

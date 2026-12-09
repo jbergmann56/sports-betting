@@ -304,6 +304,16 @@ def cmd_daily(args, paths: Paths) -> int:
             raise PipelineError("--week is for NFL only (NFL boards are a week, not a date)")
         if not args.date and not nfl_week_mode:
             raise PipelineError("--date is required (NFL may use --week instead)")
+        if nfl_week_mode and args.week == "auto":
+            from datetime import datetime as _dt
+            from zoneinfo import ZoneInfo
+            from .models.nfl import live as _live
+            games_for_week = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
+            try:
+                args.week = _live.auto_week(_live.read_games(games_for_week), _dt.now(ZoneInfo("America/Chicago")).date())
+            except (OSError, _live.NflInputError) as exc:
+                raise PipelineError(f"--week auto: {exc}") from exc
+            print(f"[daily] NFL --week auto -> week {args.week}", file=sys.stderr, flush=True)
         if nfl_week_mode:
             if args.date:
                 raise PipelineError("give either --date (one Central date) or --week (the whole week), not both")
@@ -436,10 +446,17 @@ def cmd_morning(args, paths: Paths) -> int:
     first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
     worst = EXIT_OK
     for sport in args.sport:
-        steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
-                              "--through", last.isoformat()]),
-                 ("capture", ["fetch", "--sports", sport]),
-                 ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
+        if sport == "NFL":
+            # a week, not a date: refresh the nflverse schedule/results (non-fatal: `daily` refuses an incomplete
+            # prior week itself), capture Bovada (fatal), score the earliest week with a game today or later
+            steps = [("results", ["nfl-schedule"]),
+                     ("capture", ["fetch", "--sports", sport]),
+                     ("sheet", ["daily", sport, "--week", "auto"] + (["--no-record"] if args.no_record else []))]
+        else:
+            steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
+                                  "--through", last.isoformat()]),
+                     ("capture", ["fetch", "--sports", sport]),
+                     ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
         for name, argv in steps:
             print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
             rc = main(argv, paths)
@@ -570,8 +587,10 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("sport", choices=["NBA", "NHL", "NFL"])
     daily.add_argument("--schedule", help="NFL: nflverse games.csv (default <data>/nfl/nflverse_games.csv)")
     daily.add_argument("--date", help="slate date (Central), YYYY-MM-DD (NFL: or use --week)")
-    daily.add_argument("--week", type=int, help="NFL: score the whole week of the capture/--board (Thursday to "
-                       "Monday) in one run; a pasted board needs it, a capture can omit it")
+    daily.add_argument("--week", type=lambda v: v if v == "auto" else int(v),
+                       help="NFL: score the whole week of the capture/--board (Thursday to Monday) in one run; "
+                       "'auto' picks the earliest week with a game today or later (Central); a pasted board "
+                       "needs a number, a capture can omit it")
     daily.add_argument("--capture", help="capture quotes.csv or run folder (default: newest capture with NBA)")
     daily.add_argument("--allow-new-names", action="store_true", help="NBA: accept ESPN team names the history never used")
     daily.add_argument("--r3-release-dir", help="NBA: frozen R3 challenger release to use instead of the in-repo "
@@ -596,8 +615,9 @@ def build_parser() -> argparse.ArgumentParser:
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
-    mo = commands.add_parser("morning", help="Record recent finals, capture Bovada and score today's slate (NBA, NHL)")
-    mo.add_argument("sport", nargs="+", choices=["NBA", "NHL"])
+    mo = commands.add_parser("morning", help="Record recent finals, capture Bovada and score today's slate (NBA, NHL) "
+                             "or this week's games (NFL)")
+    mo.add_argument("sport", nargs="+", choices=["NBA", "NHL", "NFL"])
     mo.add_argument("--date", help="slate date (Central), YYYY-MM-DD (default: today in Central time)")
     mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
     mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")

@@ -22,6 +22,69 @@ from gambling.betsheets import contract as c
 from gambling.betsheets.v1_common import _cash, _chrono, _exposure, _retro, _sha, _write_csv, write_xlsx
 
 POSITIVE_COLUMNS = ["ev_signal_basis"] + c.NFL_V1_COLUMNS
+SHORT_FIELDS = [("Date", "start_date_ct"), ("Game Time CT", "start_time_ct"), ("Matchup", "matchup"),
+                ("Selection", "selection"), ("Line", "line"), ("Odds", "american_odds"), ("Market", "market"),
+                ("Model", "model_release_id"), ("Model Role", "release_role"), ("Segment/Tier", "original_tier"),
+                ("EV Basis", "ev_signal_basis"), ("EV", "ev"), ("Actual Cash P&L", "cash_pnl"),
+                ("Cash P&L per Bet", "cash_pnl_per_bet"), ("Historical Bet Count", "cash_n_bets"),
+                ("Full Kelly", "full_kelly"), ("Adjusted Kelly", "adjusted_kelly"),
+                ("Qualification", "nfl_qualification"), ("Bet Status", "nfl_bet_status"),
+                ("Signal Status", "nfl_signal_status"),
+                ("nfelo p(win)", "nfl_baseline_p_win"), ("nfelo status", "nfl_baseline_status"),
+                ("Stale-champion EV", "nfl_comparison_ev"), ("Stale-champion tier", "nfl_comparison_tier")]
+DASH = "\u2014"
+
+
+def qualification(row: Mapping) -> str:
+    """Production-qualified / Challenger / Research / Shadow / Pass / Not evaluated, from the scorer's own status."""
+    st = row.get("status")
+    if st in ("NOT_EVALUATED_BY_MODEL", "UNSCORED", "BLOCKED", "QUOTE_NOT_OFFERED"):
+        return "Not evaluated"
+    if st == "PRODUCTION_QUALIFIED":
+        return "Production-qualified"
+    if st == "QUALIFIED_NOT_WAGER_AUTHORIZED":
+        return {"CHALLENGER": "Challenger", "SHADOW": "Shadow"}.get(row.get("release_role"), "Research")
+    return "Pass"
+
+
+def bet_status(actual: Optional[Mapping]) -> str:
+    """Per-contract ledger links are not built for NFL: the status is UNKNOWN with the coverage end, never NOT_BET."""
+    if actual is None:
+        return "UNKNOWN: ACCOUNTS_DB_NOT_SUPPLIED"
+    to = (actual.get("exposure") or {}).get("coverage_to")
+    return f"UNKNOWN: account export ends {to}; per-contract ledger link not implemented for NFL"
+
+
+def _signal_key(r: Mapping) -> tuple:
+    return (str(r.get("event_id")), r.get("market"), r.get("side"), r.get("model_release_id"))
+
+
+def _same(a, b) -> bool:
+    if c._blank(a) and c._blank(b):
+        return True
+    try:
+        return abs(float(a) - float(b)) < 1e-9
+    except (TypeError, ValueError):
+        return str(a) == str(b)
+
+
+def signal_status(rows: list[dict], previous: Optional[list]) -> None:
+    """NEW / EXISTING / CHANGED / REMOVED / NOT_A_SIGNAL / NO_PREVIOUS_SHEET against the previous run (in place)."""
+    if previous is None:
+        for r in rows:
+            r["nfl_signal_status"] = "NO_PREVIOUS_SHEET"
+        return
+    now = {_signal_key(r): r for r in c.positive_ev_view(rows)}
+    before = {_signal_key(r): r for r in c.positive_ev_view(previous)}
+    for r in rows:
+        k = _signal_key(r)
+        if k in now:
+            p, n = before.get(k), now[k]
+            r["nfl_signal_status"] = ("NEW" if p is None else
+                                      "EXISTING" if all(_same(n.get(f), p.get(f)) for f in
+                                                        ("line", "american_odds", "ev_signal_basis")) else "CHANGED")
+        else:
+            r["nfl_signal_status"] = "REMOVED" if k in before else "NOT_A_SIGNAL"
 
 
 def _cutoff_of(release_id: str, slate_releases: set) -> str:
@@ -30,8 +93,10 @@ def _cutoff_of(release_id: str, slate_releases: set) -> str:
 
 def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_boundary: Optional[str],
              pairs: Mapping[str, str], slate_releases: set, actual: Optional[dict] = None,
-             retro: Optional[dict] = None, baseline: Optional[Mapping] = None) -> list[dict]:
-    """``pairs`` maps each slate release id to its stale comparison release id."""
+             retro: Optional[dict] = None, baseline: Optional[Mapping] = None,
+             previous: Optional[list] = None) -> list[dict]:
+    """``pairs`` maps each slate release id to its stale comparison release id; ``previous`` is the earlier run's
+    betsheet_v1 rows for the same week (None: no previous sheet)."""
     by_key = {(r["quote_id"], r["model_release_id"]): r for r in rows}
     exposure = _exposure(actual)
     per_game = board.get("games") or {}
@@ -51,6 +116,8 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
         r.update(exposure)
         rel = src["model_release_id"]
         r["nfl_week"] = week
+        r["nfl_qualification"] = qualification(src)
+        r["nfl_bet_status"] = bet_status(actual)
         r["nfl_feature_cutoff"] = _cutoff_of(rel, slate_releases)
         r["nfl_slate_boundary"] = slate_boundary if rel in slate_releases else None
         r["nfl_quote_freshness_game"] = g.get("freshness")
@@ -72,6 +139,7 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
             if r[k] == "":
                 r[k] = None
         out.append(r)
+    signal_status(out, previous)
     problems = c.validate_v1(out)
     if problems:
         raise c.ContractError(f"betsheet_run_v1 (NFL) validation failed ({len(problems)}): {problems[:5]}")
@@ -80,10 +148,12 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
 
 def write_v1(run_dir: Path, rows: list[dict], *, board: Mapping, run_id: str, week: int,
              slate_boundary: Optional[str], pairs: Mapping[str, str], slate_releases: set,
-             actual: Optional[dict] = None, retro: Optional[dict] = None, baseline: Optional[Mapping] = None) -> dict:
+             actual: Optional[dict] = None, retro: Optional[dict] = None, baseline: Optional[Mapping] = None,
+             previous: Optional[list] = None) -> dict:
     run_dir = Path(run_dir)
     built = sorted(build_v1(rows, board=board, run_id=run_id, week=week, slate_boundary=slate_boundary, pairs=pairs,
-                            slate_releases=slate_releases, actual=actual, retro=retro, baseline=baseline),
+                            slate_releases=slate_releases, actual=actual, retro=retro, baseline=baseline,
+                            previous=previous),
                    key=_chrono)
     positive = c.positive_ev_view(built)
     _write_csv(run_dir / "betsheet_v1.csv", built, c.NFL_V1_COLUMNS)
@@ -94,7 +164,9 @@ def write_v1(run_dir: Path, rows: list[dict], *, board: Mapping, run_id: str, we
     info = {"contract": c.CONTRACT, "sport": "NFL", "run_id": run_id, "week": week, "rows": len(built),
             "positive_ev_rows": len(positive)}
     note = write_xlsx(run_dir / "betsheet_v1.xlsx", positive, built, info, c.NFL_V1_COLUMNS, POSITIVE_COLUMNS)
-    out = {"contract": c.CONTRACT, "rows": len(built), "positive_ev_rows": len(positive),
+    short = write_short_sheet(run_dir, built, positive, info)
+    out = {"contract": c.CONTRACT, "rows": len(built), "positive_ev_rows": len(positive), "short_sheet": short,
+           "signal_status": {k: sum(r["nfl_signal_status"] == k for r in built) for k in c.NFL_SIGNAL_STATUSES},
            "validation_problems": 0, "csv_sha256": _sha(run_dir / "betsheet_v1.csv"),
            "json_sha256": _sha(run_dir / "betsheet_v1.json"),
            "positive_ev_csv_sha256": _sha(run_dir / "betsheet_v1_positive_ev.csv"),
@@ -104,4 +176,58 @@ def write_v1(run_dir: Path, rows: list[dict], *, board: Mapping, run_id: str, we
     return out
 
 
-__all__ = ["build_v1", "write_v1"]
+def short_rows(built: list[dict], positive: list[dict]) -> list[dict]:
+    """The short sheet is a filter over the v1 rows: every positive-EV signal plus signals removed since the previous
+    run. Nothing is computed here; unavailable values show a dash (never zero)."""
+    keep = {_signal_key(r): r for r in positive}
+    keep.update({_signal_key(r): dict(r, ev_signal_basis="REMOVED_SINCE_PREVIOUS")
+                 for r in built if r["nfl_signal_status"] == "REMOVED"})
+    out = []
+    for r in built:
+        k = _signal_key(r)
+        if k not in keep:
+            continue
+        r = keep[k]
+        row = {"matchup": f"{r['away']} @ {r['home']}", "start_date_ct": (r.get("start_time_ct") or "")[:10] or None,
+               **r}
+        out.append({label: (DASH if c._blank(row.get(f)) else row[f]) for label, f in SHORT_FIELDS})
+    return out
+
+
+_HTML = """<!doctype html><meta charset="utf-8"><title>NFL positive-EV signals</title>
+<style>body{font:13px system-ui;margin:16px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:3px 6px}
+th{cursor:pointer;background:#f3f3f3}#s{margin:8px 0}</style>
+<h3>NFL Week __WEEK__ positive-EV signals (run __RUN__)</h3>
+<div>Role <select id=role><option value="">All</option></select> Qualification <select id=qual><option value="">All</option></select>
+<label><input type=checkbox id=newonly> confirmed-new only</label></div><div id=s></div><table id=t></table>
+<script>const D=__DATA__,H=Object.keys(D[0]||{});let sortk="Date",asc=true;
+const el=i=>document.getElementById(i);
+for(const [id,k] of [["role","Model Role"],["qual","Qualification"]])
+ for(const v of [...new Set(D.map(r=>r[k]))].sort())el(id).add(new Option(v,v));
+function num(v){const n=parseFloat(v);return isNaN(n)?null:n}
+function draw(){let R=D.filter(r=>(!el("role").value||r["Model Role"]==el("role").value)&&
+ (!el("qual").value||r["Qualification"]==el("qual").value)&&(!el("newonly").checked||r["Signal Status"]=="NEW"));
+ R.sort((a,b)=>{let x=a[sortk],y=b[sortk];const nx=num(x),ny=num(y);if(nx!==null&&ny!==null){x=nx;y=ny}
+ return (x>y?1:x<y?-1:0)*(asc?1:-1)});
+ const ev=R.map(r=>num(r["EV"])).filter(v=>v!==null);
+ const uniq=new Set(R.map(r=>[r.Matchup,r.Market,r.Selection,r.Line].join("|"))).size;
+ el("s").textContent=`${R.length} signals, ${uniq} unique contracts, mean EV `+(ev.length?(ev.reduce((a,b)=>a+b,0)/ev.length).toFixed(4):"\u2014");
+ el("t").innerHTML="<tr>"+H.map(h=>`<th data-k="${h}">${h}</th>`).join("")+"</tr>"+
+ R.map(r=>"<tr>"+H.map(h=>`<td>${r[h]}</td>`).join("")+"</tr>").join("");
+ document.querySelectorAll("th").forEach(t=>t.onclick=()=>{asc=sortk==t.dataset.k?!asc:true;sortk=t.dataset.k;draw()})}
+["role","qual","newonly"].forEach(i=>el(i).onchange=draw);draw();</script>"""
+
+
+def write_short_sheet(run_dir: Path, built: list[dict], positive: list[dict], info: Mapping) -> dict:
+    rows = short_rows(built, positive)
+    labels = [lab for lab, _ in SHORT_FIELDS]
+    _write_csv(run_dir / "master_betsheet_pos_ev.csv", rows, labels)
+    html = (_HTML.replace("__DATA__", json.dumps(rows).replace("</", "<\\/"))
+            .replace("__WEEK__", str(info["week"])).replace("__RUN__", str(info["run_id"])))
+    (run_dir / "master_betsheet_pos_ev.html").write_text(html, encoding="utf-8")
+    note = write_xlsx(run_dir / "master_betsheet_pos_ev.xlsx", rows, rows, info, labels, labels)
+    return {"rows": len(rows), "csv_sha256": _sha(run_dir / "master_betsheet_pos_ev.csv"),
+            "html_sha256": _sha(run_dir / "master_betsheet_pos_ev.html"), "xlsx_note": note}
+
+
+__all__ = ["build_v1", "write_v1", "short_rows", "write_short_sheet", "qualification", "signal_status"]

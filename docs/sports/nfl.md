@@ -110,3 +110,10 @@ See [checkpoint handoff](../handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md). The 
 The saved 14-game source normalized to 84 contracts: 13 schedule matches with unverified kickoff and six unresolved KC–LA contracts. All 84 parsed sides match the saved contract audit by matchup, market, side, line and price. The workbook-source reconstruction hash differs from the prior manifest audit-source hash; the discrepancy is recorded locally. The current board has 0/168 scorer rows, EV, or Kelly values. Quote receipt time and exact run cutoff are missing; nfelo was not supplied; no verified previous board or ticket-to-model link exists. The separate 13-game research replay is not current-board scoring.
 
 The local Phase 3 workbook and task-by-task progress are recorded in [the combined-plan Phase 3 checkpoint](../handoff/NFL_COMBINED_PLAN_PHASE3_2026-12-06.md). No model probability, tier, authority, or cash attribution changed.
+
+## F8: NBA-style routine (morning NFL, short sheet, run-to-run comparison)
+
+- `morning NFL`, `daily NFL --week auto`, `scripts/morning_nfl.bat`: see `docs/operations/morning-routine.md`.
+- **Kickoff verification (shared-contract.md).** A game whose only start time is the schedule's (the board or capture gave none) is not scored: UNSCORED with `KICKOFF_NOT_INDEPENDENTLY_VERIFIED`, listed in `manifest.inputs.board.excluded_reasons`. Known gap: a pasted matchup that does not resolve to exactly one scheduled game still stops the whole run instead of staying in the audit as `BLOCKED` rows.
+- **Three separate fields.** `nfl_qualification` (Production-qualified, Challenger, Research, Shadow, Pass, Not evaluated; from the scorer's own status and the registry role), `nfl_bet_status` (always `UNKNOWN: ...` until per-contract ledger links exist for NFL; it never says NOT_BET), `nfl_signal_status` (against the previous run of the same week).
+- **Short sheet.** `master_betsheet_pos_ev.{html,xlsx,csv}`; nfelo and stale-champion columns stand where Dunks & Threes stands for NBA. Sizing is unchanged.
