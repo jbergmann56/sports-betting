@@ -388,7 +388,27 @@ def cmd_daily(args, paths: Paths) -> int:
     if args.no_record or db is None:
         print("  not recorded in the database" + (" (--no-record)" if args.no_record else " (no gambling.sqlite)"))
         return 0
-    return _record_run(paths, Path(m["run_dir"]))
+    rc = _record_run(paths, Path(m["run_dir"]))
+    if args.sport == "NFL" and rc == EXIT_OK:
+        rc = _pin_nfl_run(paths, Path(m["run_dir"])) or rc
+    return rc
+
+
+def _pin_nfl_run(paths: Paths, run_dir: Path) -> int:
+    """Pin the run's exact inputs and outputs in the model-data store (F9). A failure is reported, not fatal."""
+    try:
+        from .modeldata.nfl_authority import pin_daily_run
+        from .modeldata.store import open_store
+        store = open_store(paths.database, migrate=False)
+        try:
+            r = pin_daily_run(store, run_dir)
+        finally:
+            store.con.close()
+        print(f"  pinned {r['run_id']}: {r['new_pins']} new pins ({r['existing_pins']} existing)")
+        return EXIT_OK
+    except Exception as exc:  # the sheet and record already exist; the pin can be redone with the same run folder
+        print(f"  PIN NOT WRITTEN: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return EXIT_CHECK_FAILED
 
 
 def _record_run(paths: Paths, run_dir: Path) -> int:
