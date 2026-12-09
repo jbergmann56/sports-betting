@@ -50,3 +50,66 @@ def partition(raw):
     if not games or set(aggregates)-set(games):
         raise ValueError('missing games for supplied slate date')
     return {day: ('\n'.join(aggregates.get(day,[])+games[day])+'\n').encode('utf-8') for day in sorted(games)}
+
+
+def dispatch(raw, *, schedules, external_specs, archive, nhl_db, accounts_db,
+             history_start, output, archived_csv=None, saved_dir=None,
+             csv_only=False, allow_partial=False, runner=None):
+    """Run one independent historical refresh and scoring command per slate date.
+
+    All input partitions are materialized before the first run. Each date retains
+    its own verified outputs and history evidence; a failed date cannot silently
+    disappear. No combined workbook or display is asserted by this dispatcher.
+    """
+    import json
+    from pathlib import Path
+    if runner is None:
+        from .run_with_history import main as runner
+    parts = partition(raw)
+    if set(schedules) != set(parts) or set(external_specs)-set(parts):
+        raise ValueError('date-specific input coverage mismatch')
+    if archived_csv is not None and saved_dir is not None:
+        raise ValueError('choose one historical source mode')
+    start = dt.date.fromisoformat(history_start)
+    if start >= dt.date.fromisoformat(min(parts)):
+        raise ValueError('history start must precede each slate')
+    if Path(nhl_db).resolve() == Path(accounts_db).resolve():
+        raise ValueError('state and accounts databases must be distinct')
+    for path in (archive,nhl_db,accounts_db,*schedules.values(),
+                 *(p for paths in external_specs.values() for p in paths)):
+        if not Path(path).is_file():
+            raise FileNotFoundError(path)
+    for day,path in schedules.items():
+        if json.loads(Path(path).read_text(encoding='utf-8'))['date_ct'] != day:
+            raise ValueError('schedule date mismatch')
+    out = Path(output).resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    (out/'raw.txt').write_bytes(raw)
+    inputs = out/'inputs'
+    inputs.mkdir()
+    for day,data in parts.items():
+        (inputs/(day+'.txt')).write_bytes(data)
+    report = dict(format='nhl-mixed-date-dispatch/1',raw_sha256=pb.sha(raw),
+                  status='STARTED',dates={},combined_delivery=False,
+                  live_certified=False,wager_authorization=False)
+    for day,data in parts.items():
+        entry = dict(status='STARTED',input_sha256=pb.sha(data),history_cutoff_exclusive=day)
+        report['dates'][day] = entry
+        args = ['--date',day,'--history-start',history_start,'--archive',str(archive),
+                '--nhl-db',str(nhl_db),'--accounts-db',str(accounts_db),
+                '--paste',str(inputs/(day+'.txt')),'--schedule',str(schedules[day]),
+                '--output',str(out/day)]
+        if archived_csv is not None: args.extend(['--archived-csv',str(archived_csv)])
+        if saved_dir is not None: args.extend(['--saved-dir',str(saved_dir)])
+        for path in external_specs.get(day,[]): args.extend(['--external-spec',str(path)])
+        if csv_only: args.append('--csv-only')
+        if allow_partial: args.append('--allow-partial')
+        try:
+            code = runner(args)
+            entry.update(status='COMPLETE' if code==0 else 'FAILED',exit_code=code)
+        except Exception as exc:
+            entry.update(status='FAILED',error_type=type(exc).__name__,error=str(exc))
+    report['status'] = 'COMPLETE' if all(e['status']=='COMPLETE' for e in report['dates'].values()) else 'PARTIAL_OR_FAILED'
+    with (out/'dispatch_receipt.json').open('x',encoding='utf-8') as stream:
+        json.dump(report,stream,indent=2,allow_nan=False)
+    return report
