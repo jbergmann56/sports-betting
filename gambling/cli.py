@@ -383,6 +383,12 @@ def _refresh_lookback(paths: Paths) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _central_today():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("America/Chicago")).date()
+
+
 def cmd_morning(args, paths: Paths) -> int:
     """Morning routine (user decision 2026-12-09): record recent finals -> refresh look-back cash -> get today's
     Bovada lines -> score -> write the bet sheet.
@@ -394,17 +400,17 @@ def cmd_morning(args, paths: Paths) -> int:
        run continues on the previous report).
     3. Lines: ``fetch --sports <sport>`` captures the Bovada board, unless ``--board FILE --as-of UTC`` supplies a
        pasted board instead. If the capture fails the routine stops: no sheet from an old board.
-    4. ``daily <sport> --date <today>`` on that capture (or the pasted board).
+    4. ``daily <sport>`` on that capture (or the pasted board). Without ``--date``, every slate date in the capture
+       from today onward is scored (lines are often posted only for tomorrow's games); with ``--date``, that date.
     """
-    from datetime import date, datetime, timedelta
-    from zoneinfo import ZoneInfo
+    from datetime import date, timedelta
     from .pipeline.common import PipelineError
 
     if args.board and not args.as_of:
         raise PipelineError("--board needs --as-of (the UTC time the lines were read)")
     if args.board and args.sport != ["NBA"]:
         raise PipelineError("--board is an NBA board; run `morning NBA --board ...`")
-    today = date.fromisoformat(args.date) if args.date else datetime.now(ZoneInfo("America/Chicago")).date()
+    today = date.fromisoformat(args.date) if args.date else _central_today()
     first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
     worst = EXIT_OK
     for sport in args.sport:
@@ -416,8 +422,25 @@ def cmd_morning(args, paths: Paths) -> int:
         if args.board:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
-            steps += [("capture", ["fetch", "--sports", sport]), ("sheet", sheet)]
+            steps += [("capture", ["fetch", "--sports", sport]), ("sheets", None)]
         for name, argv in steps:
+            if name == "sheets":
+                from .pipeline.common import capture_slates, latest_capture
+                slates = [today.isoformat()] if args.date else \
+                    capture_slates(latest_capture(paths.captures, sport), sport, today.isoformat())
+                if not slates:
+                    print(f"[morning] {sport}: the capture has no games from {today} onward; no sheet",
+                          file=sys.stderr, flush=True)
+                    worst = worst or EXIT_CHECK_FAILED
+                for slate in slates:
+                    argv = ["daily", sport, "--date", slate] + (["--no-record"] if args.no_record else [])
+                    print(f"[morning] {sport} sheet {slate}: python -m gambling {' '.join(argv)}", file=sys.stderr,
+                          flush=True)
+                    rc = main(argv, paths)
+                    if rc != EXIT_OK:
+                        print(f"[morning] {sport} sheet {slate} exited {rc}", file=sys.stderr, flush=True)
+                        worst = rc
+                continue
             if argv is None:
                 print(f"[morning] {sport} {name}: refresh the look-back cash report", file=sys.stderr, flush=True)
                 rc = _refresh_lookback(paths)

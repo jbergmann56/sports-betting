@@ -51,6 +51,14 @@ def latest_capture(captures: Path, sport: str) -> Path:
     raise PipelineError(f"no capture with {sport} quotes under {captures}")
 
 
+def capture_slates(quotes_csv: Path, sport: str, on_or_after: str) -> list[str]:
+    """Central slate dates of the ``sport`` pregame games in a capture, from ``on_or_after`` (YYYY-MM-DD) onward."""
+    with open(quotes_csv, newline="", encoding="utf-8") as f:
+        dates = {central_date(r["start_utc"]) for r in csv.DictReader(f)
+                 if r["sport"] == sport and r.get("start_utc") and str(r.get("live", "")).lower() not in ("1", "true")}
+    return sorted(d for d in dates if d >= on_or_after)
+
+
 def central_date(start_utc: str) -> str:
     return datetime.fromisoformat(start_utc.replace("Z", "+00:00")).astimezone(CENTRAL).date().isoformat()
 
