@@ -1,0 +1,1439 @@
+{
+  "experiment_id": "NFL_FIXED_PUSH_V1_THREE_BRANCH_COMPARISON_20261204",
+  "projection_definition": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204 unchanged",
+  "source_sha256": {
+    "nfl_calibration_v2.py": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+    "results/WALK_FORWARD_ALL_CONTRACTS.csv": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+    "results/OUTER_FITS.json": "f3b2a2585e030ddba519c4bb405e21d7a0eb4c5cfdc8f4cf5f5c276f519ae1fc",
+    "results/PREGAME_FEATURES.csv": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8"
+  },
+  "unique_games": 974,
+  "projected_branch_game_cases": 2922,
+  "projected_branch_game_market_cases": 8766,
+  "solver_success_games_by_family": {
+    "calibration": 974,
+    "market": 974,
+    "market_only": 974
+  },
+  "max_normalization_error": 1.1102230246251565e-15,
+  "max_push_mass_error": 2.185751579730777e-16,
+  "max_complement_error": 0.0,
+  "metrics": [
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "games": 974,
+      "brier3": 0.4491011610404506,
+      "brier_decisive": 0.2233520523864831,
+      "logloss": 0.6674721277495744
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "games": 974,
+      "brier3": 0.5243114050650478,
+      "brier_decisive": 0.2504938054628721,
+      "logloss": 0.8435036145431856
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "games": 974,
+      "brier3": 0.5106572758817346,
+      "brier_decisive": 0.25032037686832237,
+      "logloss": 0.7361299932026387
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "games": 974,
+      "brier3": 0.44813947030541473,
+      "brier_decisive": 0.22287478350242504,
+      "logloss": 0.65154519745995
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "games": 974,
+      "brier3": 0.5230700076511274,
+      "brier_decisive": 0.25044145773521453,
+      "logloss": 0.7713716866451839
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "games": 974,
+      "brier3": 0.5105974202757763,
+      "brier_decisive": 0.25032037098605847,
+      "logloss": 0.7354463918332627
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "games": 974,
+      "brier3": 0.41181979468912616,
+      "brier_decisive": 0.20468856772251173,
+      "logloss": 0.610321040805196
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "games": 974,
+      "brier3": 0.5218728144075052,
+      "brier_decisive": 0.2497343382047779,
+      "logloss": 0.7693732340455884
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "games": 974,
+      "brier3": 0.509802084381031,
+      "brier_decisive": 0.24988644308723634,
+      "logloss": 0.7350256503098347
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "games": 974,
+      "brier3": 0.41193530816039864,
+      "brier_decisive": 0.2047464140309646,
+      "logloss": 0.610470741025786
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "games": 974,
+      "brier3": 0.521642189501299,
+      "brier_decisive": 0.2496687204664499,
+      "logloss": 0.7697707279028757
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "games": 974,
+      "brier3": 0.509759579368552,
+      "brier_decisive": 0.2498864448049205,
+      "logloss": 0.7345776807410515
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "games": 974,
+      "brier3": 0.4117793487210045,
+      "brier_decisive": 0.20467062252825502,
+      "logloss": 0.6103719521603882
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "games": 974,
+      "brier3": 0.5212795238882185,
+      "brier_decisive": 0.24950266166627444,
+      "logloss": 0.7686546582147813
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "games": 974,
+      "brier3": 0.5094206220880868,
+      "brier_decisive": 0.24969517437362646,
+      "logloss": 0.7346135680683352
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "games": 974,
+      "brier3": 0.4117964017377048,
+      "brier_decisive": 0.20467918089666925,
+      "logloss": 0.6103891294169939
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "games": 974,
+      "brier3": 0.5212822127965929,
+      "brier_decisive": 0.24949111529321188,
+      "logloss": 0.7694237989607192
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "games": 974,
+      "brier3": 0.5093828837358247,
+      "brier_decisive": 0.24969517359277574,
+      "logloss": 0.7342003200492656
+    }
+  ],
+  "season_metrics": [
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.6550947985871886
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7046009043732177
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.7780209200666701
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.6358081384208925
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.5940835726229214
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6375246230995221
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7163259910142366
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.8841932841967779
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.8339876050062109
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2023,
+      "games": 166,
+      "logloss": 1.0445488005428833
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7432570949760344
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.826481114952853
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7674511428970217
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7450920312410045
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.7416647564477478
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.7271083427609106
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7446863240238122
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6932970852678719
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.6568256266657018
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7023239901196124
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.6818202807248692
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.6356756003568309
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.5955096031428475
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6379448438644926
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7142801009631937
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7901287087555499
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.816380797437684
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.8364603834736773
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7467407754668944
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.7192302988493326
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7658885865394849
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7450594678904071
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.740990017464911
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.7258247208048751
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7440715171115175
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6932970734904159
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.6038248045426853
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.6703047349504121
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.5948993017613088
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.623092948651228
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.5529922305000573
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6160313005840904
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7179880240025481
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.785058351615169
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.8077090565193026
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.8277557923408012
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7552682043888784
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.7178988954520199
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7671681185331012
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7429580711336918
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.7399820985614973
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.7271236925454155
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7420565769267428
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6934485703978412
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.6041210920744945
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.6702839367434963
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.5954551354797323
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.6231006709461621
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.5530687044808024
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6160312963024298
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7112957734291022
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7879491378991196
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.8128788608290789
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.8324656111454958
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7522371634934402
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.716656961552085
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.76753128525004
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7425221138402657
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.7392331533208737
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.7260462519035114
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7413396493620025
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6934485623985883
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.6034415923689199
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.6719786549981288
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.5965778688787199
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.6235085901160458
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.5511788190500919
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6147377997076818
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7159228574469203
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7845291323822994
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.8072538408099215
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.82757355521941
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7539497044117328
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.7180286057149842
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7673462632824589
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.743255016539249
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.7401008176480565
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.7267999520540246
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7395231664493217
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6932969758060472
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.6035180046812115
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.6717840377166431
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.5966204603219392
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.6235575050385774
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.5513136199634519
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6147377985316679
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7100317211107192
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.788106612813999
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.8131769240351935
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.832730276510535
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7508489560752523
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.7164344933829881
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2020,
+      "games": 151,
+      "logloss": 0.7674530650571245
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2021,
+      "games": 165,
+      "logloss": 0.7428285072825044
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2022,
+      "games": 163,
+      "logloss": 0.7397232025597525
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2023,
+      "games": 166,
+      "logloss": 0.7257314357585221
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2024,
+      "games": 165,
+      "logloss": 0.7388605540815184
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "season": 2025,
+      "games": 164,
+      "logloss": 0.6932969721106153
+    }
+  ],
+  "paired_logloss_comparisons": [
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.0721319278980017,
+      "ci95": [
+        -0.1433509857995679,
+        -0.01589071300953445
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.0003974938572871877,
+      "ci95": [
+        -0.0019241422167001778,
+        0.0029164499662700395
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "market_only projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.0007691407459379536,
+      "ci95": [
+        -0.001590729292733285,
+        0.0033246437471609195
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.0019478876844645713,
+      "ci95": [
+        -0.0011611556260334058,
+        0.005088912813432271
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.00034692894215644887,
+      "ci95": [
+        -0.0003759488898638102,
+        0.0011051881165888252
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.015926930289624466,
+      "ci95": [
+        -0.04841788819262982,
+        0.0006964267361616686
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.00014970022059011007,
+      "ci95": [
+        -3.442511645764937e-05,
+        0.00036005563782253385
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market_only projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 1.7177256605680045e-05,
+      "ci95": [
+        -6.708129547202406e-05,
+        9.733622802942946e-05
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.04115606804295606,
+      "ci95": [
+        0.028119592813415344,
+        0.05518097078559435
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 8.161160879228498e-05,
+      "ci95": [
+        -0.0013400769351134773,
+        0.0015002600519984108
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.0006836013693760397,
+      "ci95": [
+        -0.001597597357251574,
+        -4.103709831674874e-05
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.00044796956878322396,
+      "ci95": [
+        -0.0008102370795961606,
+        -8.726599678264187e-05
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "market_only projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.00041324801906954435,
+      "ci95": [
+        -0.0006915209551544846,
+        -0.00011263437044237964
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.0012460717839969334,
+      "ci95": [
+        -0.0005844349846501166,
+        0.00321450974143223
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.00037736069178571745,
+      "ci95": [
+        -0.0005093277599457778,
+        0.0012920532327776952
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    }
+  ],
+  "target_movement": [
+    {
+      "family": "calibration",
+      "previously_flagged": false,
+      "market": "Spread",
+      "games": 778,
+      "mean_abs_target_change": 0.0011744538550276379,
+      "max_abs_target_change": 0.07966654689042774,
+      "games_change_over_1e6": 65
+    },
+    {
+      "family": "calibration",
+      "previously_flagged": false,
+      "market": "Moneyline",
+      "games": 778,
+      "mean_abs_target_change": 0.0012098523027605417,
+      "max_abs_target_change": 0.0805970589996613,
+      "games_change_over_1e6": 65
+    },
+    {
+      "family": "calibration",
+      "previously_flagged": false,
+      "market": "Total",
+      "games": 778,
+      "mean_abs_target_change": 3.6931093034680045e-08,
+      "max_abs_target_change": 2.8369931642791e-07,
+      "games_change_over_1e6": 0
+    },
+    {
+      "family": "calibration",
+      "previously_flagged": true,
+      "market": "Spread",
+      "games": 196,
+      "mean_abs_target_change": 0.03197373692708141,
+      "max_abs_target_change": 0.16386823068626188,
+      "games_change_over_1e6": 196
+    },
+    {
+      "family": "calibration",
+      "previously_flagged": true,
+      "market": "Moneyline",
+      "games": 196,
+      "mean_abs_target_change": 0.03267850538801746,
+      "max_abs_target_change": 0.17607328313660386,
+      "games_change_over_1e6": 196
+    },
+    {
+      "family": "calibration",
+      "previously_flagged": true,
+      "market": "Total",
+      "games": 196,
+      "mean_abs_target_change": 2.3220444946666347e-08,
+      "max_abs_target_change": 3.080940173538771e-07,
+      "games_change_over_1e6": 0
+    },
+    {
+      "family": "market",
+      "previously_flagged": false,
+      "market": "Spread",
+      "games": 956,
+      "mean_abs_target_change": 0.0002194647864806899,
+      "max_abs_target_change": 0.026326734494309445,
+      "games_change_over_1e6": 35
+    },
+    {
+      "family": "market",
+      "previously_flagged": false,
+      "market": "Moneyline",
+      "games": 956,
+      "mean_abs_target_change": 0.00022212656255358798,
+      "max_abs_target_change": 0.026616618478926934,
+      "games_change_over_1e6": 35
+    },
+    {
+      "family": "market",
+      "previously_flagged": false,
+      "market": "Total",
+      "games": 956,
+      "mean_abs_target_change": 3.696117637406126e-08,
+      "max_abs_target_change": 2.932132899813311e-07,
+      "games_change_over_1e6": 0
+    },
+    {
+      "family": "market",
+      "previously_flagged": true,
+      "market": "Spread",
+      "games": 18,
+      "mean_abs_target_change": 0.008435220808388592,
+      "max_abs_target_change": 0.01497223503042694,
+      "games_change_over_1e6": 18
+    },
+    {
+      "family": "market",
+      "previously_flagged": true,
+      "market": "Moneyline",
+      "games": 18,
+      "mean_abs_target_change": 0.008535897532365987,
+      "max_abs_target_change": 0.015137287103675567,
+      "games_change_over_1e6": 18
+    },
+    {
+      "family": "market",
+      "previously_flagged": true,
+      "market": "Total",
+      "games": 18,
+      "mean_abs_target_change": 1.0602567851458744e-08,
+      "max_abs_target_change": 6.35436090412611e-08,
+      "games_change_over_1e6": 0
+    },
+    {
+      "family": "market_only",
+      "previously_flagged": false,
+      "market": "Spread",
+      "games": 973,
+      "mean_abs_target_change": 0.00012157619553080494,
+      "max_abs_target_change": 0.0046757767037919895,
+      "games_change_over_1e6": 51
+    },
+    {
+      "family": "market_only",
+      "previously_flagged": false,
+      "market": "Moneyline",
+      "games": 973,
+      "mean_abs_target_change": 0.00012304891607973207,
+      "max_abs_target_change": 0.004728768154139362,
+      "games_change_over_1e6": 51
+    },
+    {
+      "family": "market_only",
+      "previously_flagged": false,
+      "market": "Total",
+      "games": 973,
+      "mean_abs_target_change": 3.73248297193712e-08,
+      "max_abs_target_change": 3.015520284588291e-07,
+      "games_change_over_1e6": 0
+    },
+    {
+      "family": "market_only",
+      "previously_flagged": true,
+      "market": "Spread",
+      "games": 1,
+      "mean_abs_target_change": 0.004647430609490022,
+      "max_abs_target_change": 0.004647430609490022,
+      "games_change_over_1e6": 1
+    },
+    {
+      "family": "market_only",
+      "previously_flagged": true,
+      "market": "Moneyline",
+      "games": 1,
+      "mean_abs_target_change": 0.004700104565938945,
+      "max_abs_target_change": 0.004700104565938945,
+      "games_change_over_1e6": 1
+    },
+    {
+      "family": "market_only",
+      "previously_flagged": true,
+      "market": "Total",
+      "games": 1,
+      "mean_abs_target_change": 5.010475456757035e-08,
+      "max_abs_target_change": 5.010475456757035e-08,
+      "games_change_over_1e6": 0
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "models_refitted": 0,
+  "prospective_games_added": 0,
+  "production_authority": false,
+  "actual_cash_pnl_computed": false,
+  "limitations": [
+    "Previously inspected retrospective seasons; archived prices may be closing.",
+    "Original fold fits and branch-specific support/hyperparameters reused; no refit or new nested selection.",
+    "Fixed prior pushes are a restrictive repair specification; numerical validity is not predictive calibration.",
+    "Intervals resample 65 season-week blocks, exploratory and not multiplicity-adjusted; no refit uncertainty.",
+    "No hypothetical profitability, Kelly allocation or actual cash P&L computed."
+  ]
+}

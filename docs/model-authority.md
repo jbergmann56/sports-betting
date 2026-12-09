@@ -26,6 +26,12 @@ python -m unittest discover -s tests -v
 
 Track missing artifacts, exceptions, and any observed discrepancy under the corresponding sport document. A command in this document is a required verification step, not evidence that it has already passed.
 
+## NBA research record (November 29, 2026)
+
+[The NBA index and Plan B](research/nba/README.md) connect research and implementation
+evidence without changing release status. Existing modeldata remains the shared input
+store. Cataloging does not import data or promote models.
+
 ## Adapter status (append-only log)
 
 | Date | Release(s) | Adapter | Evidence | Authority change |
@@ -47,3 +53,17 @@ Original V13 paired-moneyline source archive recovered with exact November 4 sou
 | 2026-11-28 | `NBA_R3_20261029` (challenger), `NBA_MODEL_AUTHORITY_V3_FULL_MARKET` (probability layer) | `gambling/models/nba/fullmarket.py` + `gambling/pipeline/nba_fullmarket.py` (frozen R3 scorer recovered from ChatGPT V4.14; V3 layer hash-checked) | Nov 28 handoff regression: R4 3/3 and R3 1/1 original-tier contracts, Full Kelly exact, push-aware EV equals ChatGPT within rounding; 128/128 V3 tiers equal native scorer tiers | **None** — R4 stays champion; R3 challenger, never authorized; V3 broad probabilities shadow for authorization; Adjusted Kelly shadow only |
 | 2026-11-28 | `NBA_R3_20261029` (challenger) | `gambling/models/nba/r3_legacy.py` + opt-in `daily NBA --r3-release-dir` (ChatGPT `feature/nba-r3-recovery` consolidated onto the V4.14 reconciliation) | Pinned manifest `0b7a7519…` = in-repo `legacy_models/nba_r3`; adapter path reproduces the Nov 28 R3 fixture within 1e-9; real R3 on the archived Nov 12 board leaves every R4 champion row unchanged | **None** — opt-in only; R3 stays CHALLENGER, not wager-authorized; registry `ARTIFACTS_MISSING` status not migrated |
 | 2026-11-28 | `NBA_R3_20261029` (artifact status), `NBA_V3_FULL_MARKET_20261122` (new registration) | Migration `0010_nba_r3_recovery.sql` (append-only); daily NBA pipeline scores R3 by default when its pinned release verifies; V3 push table makes integer-line EV unconditional | Golden fixture `tests/fixtures/nba_consolidated_20261128` (verified Nov 28 capture): real frozen R4/R3 reproduce within 1e-9; injected run byte-identical; workbook path byte-identical to daily `fullmarket.csv`; push-aware EV = ChatGPT handoff (Milwaukee +12 4.06%) | **None** — no `model_release_status` row added or changed for R4 or R3 (test-checked); R3 scoring availability only, never PRODUCTION_QUALIFIED; V3 registered SHADOW (scoring 0, wagering 0); R4 V27 segment P&L not assigned to R3 |
+
+### NHL V11 candidate source pin (2026-11-28)
+
+See [V11 source identity and integration status](model-data/nhl-v11-authority.md). The archive is pinned evidence, not a newly promoted release. Registering source bytes does not add or alter model release/status records.
+
+The V11 runtime source pins identify 33 exact assets for private modeldata registration. The derived runtime reconstructs only needed source archive members; it is not a new model release, and import does not change the registry or authorization.
+
+### NFL R2 recovery candidate pin (2026-12-08)
+
+The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksum-pinned research evidence in the shared store (see [model-data/README.md](model-data/README.md)). No release is promoted, no tier or authorization changes, and `NFL_REV2_CAL_20261024` remains the frozen champion; R2 rows stay outside authorized `model_scores`.
+
+### NFL recovery checkpoint import (2026-12-08)
+
+The NFL checkpoint (manual Bovada paste runner, nfelo guard/provisional import, board comparison, scoring archive, wager attribution, release-source workflow) is imported from the external recovery branch `sport/nfl-checkpoint-20261128`, preserved as `archive/nfl-checkpoint-20261128`. It promotes no release and changes no tier or authorization; `NFL_REV2_CAL_20261024` stays the frozen champion and `NFL_W8_FULL_SLOPE_20261026` research-only. nfelo remains a guarded, provisional baseline. See [NFL recovery checkpoint](handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md).

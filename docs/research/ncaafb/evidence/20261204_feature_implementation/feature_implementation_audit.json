@@ -1,0 +1,148 @@
+{
+  "research_state": "DESCRIPTIVE_FEATURE_IMPLEMENTATION_AUDIT",
+  "source_file_hashes": {
+    "features_weeks8_12.csv": "5b8e148037bed2953dd8837cd91b2cf91f8926fd93610e1bfcb090bd5943db04",
+    "ncaafb_2026_fbs_schedule_frozen_week10.csv": "bec42d07a1aae44804168fffae282b1646106d303ab9de43126fdabf42ae069c",
+    "ncaafb_week11_golden.csv": "b50b83ed169663e49e219425954a629373e49d2cebe4c02be99080930346a7b3",
+    "original_replay.py": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015",
+    "other_sports.py": "15767c1b1c3ef7300496a338d29281af3fe39c1ae4b0514bf4a11d0817a1e0bb",
+    "schedule_with_archived_finals.csv": "b2e2cb51870c897894c29ffe2cfe09b63d61a333b472cdf824c361f9228f068d",
+    "source.py": "5c6cd2333bef3ec7b56e292643bed8241e449d76e00429c41cc9005ba129f7ab",
+    "weekly_ratings.csv": "86ffcd778eb3f057c5c716c3e3bfd8c73c39959af00888349c59043fbdf29bbd"
+  },
+  "baseline_rows": 761,
+  "baseline_prior_complete": true,
+  "baseline_future_incomplete": true,
+  "week11_golden": {
+    "n": 241,
+    "max_error": {
+      "SlopeDiff": 1.7763568394002505e-15,
+      "PFPA_Total": 7.105427357601002e-15,
+      "Z": 4.440892098500626e-16
+    }
+  },
+  "week12_all_features": {
+    "n": 307,
+    "max_error": {
+      "SlopeDiff": 7.072120666862247e-14,
+      "PFPA_Total": 7.105427357601002e-15,
+      "Z": 2.556288514199423e-14
+    }
+  },
+  "week12_rows": {
+    "n": 66,
+    "max_error": {
+      "SlopeDiff": 4.551914400963142e-14,
+      "PFPA_Total": 7.105427357601002e-15,
+      "Z": 1.740274591099933e-14
+    }
+  },
+  "score_invariance": [
+    {
+      "n": 56,
+      "max_error": {
+        "SlopeDiff": 0.0,
+        "PFPA_Total": 0.0,
+        "Z": 0.0
+      },
+      "perturb_from_week": 8,
+      "mutated_rows": 373
+    },
+    {
+      "n": 112,
+      "max_error": {
+        "SlopeDiff": 0.0,
+        "PFPA_Total": 0.0,
+        "Z": 0.0
+      },
+      "perturb_from_week": 9,
+      "mutated_rows": 317
+    },
+    {
+      "n": 174,
+      "max_error": {
+        "SlopeDiff": 0.0,
+        "PFPA_Total": 0.0,
+        "Z": 0.0
+      },
+      "perturb_from_week": 10,
+      "mutated_rows": 261
+    },
+    {
+      "n": 241,
+      "max_error": {
+        "SlopeDiff": 0.0,
+        "PFPA_Total": 0.0,
+        "Z": 0.0
+      },
+      "perturb_from_week": 11,
+      "mutated_rows": 199
+    },
+    {
+      "n": 307,
+      "max_error": {
+        "SlopeDiff": 0.0,
+        "PFPA_Total": 0.0,
+        "Z": 0.0
+      },
+      "perturb_from_week": 12,
+      "mutated_rows": 132
+    }
+  ],
+  "prior_score_positive_control": {
+    "n": 66,
+    "max_error": {
+      "SlopeDiff": 0.34647820745706914,
+      "PFPA_Total": 0.5555555555555571,
+      "Z": 0.13283056038476138
+    }
+  },
+  "prior_week_schedule_time_order": {
+    "8": {
+      "prior_latest_scheduled_start": "2026-10-18T03:00:00+00:00",
+      "target_earliest_scheduled_start": "2026-10-20T23:00:00+00:00",
+      "prior_starts_before_targets": true
+    },
+    "9": {
+      "prior_latest_scheduled_start": "2026-10-25T02:00:00+00:00",
+      "target_earliest_scheduled_start": "2026-10-27T23:00:00+00:00",
+      "prior_starts_before_targets": true
+    },
+    "10": {
+      "prior_latest_scheduled_start": "2026-11-01T02:30:00+00:00",
+      "target_earliest_scheduled_start": "2026-11-04T00:00:00+00:00",
+      "prior_starts_before_targets": true
+    },
+    "11": {
+      "prior_latest_scheduled_start": "2026-11-08T03:30:00+00:00",
+      "target_earliest_scheduled_start": "2026-11-11T00:00:00+00:00",
+      "prior_starts_before_targets": true
+    },
+    "12": {
+      "prior_latest_scheduled_start": "2026-11-15T04:59:00+00:00",
+      "target_earliest_scheduled_start": "2026-11-18T00:00:00+00:00",
+      "prior_starts_before_targets": true
+    }
+  },
+  "original_week11_schedule": {
+    "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/results/schedule_through_week10.csv",
+    "sha256": "bec42d07a1aae44804168fffae282b1646106d303ab9de43126fdabf42ae069c",
+    "rows": 761,
+    "all_compared_cells_equal": true,
+    "columns": [
+      "game_id",
+      "week",
+      "a",
+      "h",
+      "neutral_site",
+      "away_points",
+      "home_points",
+      "completed",
+      "start_date"
+    ]
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

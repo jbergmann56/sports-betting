@@ -1,0 +1,85 @@
+{
+  "base_authority_archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf",
+  "base_authority_database_sha256": "e484d0b4b9e64882e19c33b481c8dc430d33e19e20685b8e1f8136b5431d628c",
+  "date_chicago": "2026-11-10",
+  "limitations": [
+    "One dated slate, six independent physical-game outcomes, not 35 independent parlay outcomes",
+    "Model predictions and base single prices frozen pregame; parlay prices theoretical, not contemporaneous Bovada offers",
+    "Exact promotion eligibility, bonus value, original deposit and active deadlines not verified",
+    "No user bets placed; no authorized staking, no production promotion",
+    "Independent W/P/L marginals are a sensitivity baseline, not a validated joint outcome distribution"
+  ],
+  "matched_total_stake_comparison": {
+    "basis": "Post-hoc sensitivity ONLY, NOT a precommitted trading policy",
+    "mixed_minus_singles_shadow_profit_usd": -11.790831,
+    "mixed_replay_stake_scale": 1.117775086,
+    "mixed_rescaled_shadow_profit_usd": -225.839164,
+    "singles_only_shadow_profit_usd": -214.048333
+  },
+  "original_ledger_sha256": "3eb4e8262299c0b10aa9df41379ae754d1d9252f1319243d1a63570e2361bda8",
+  "precommitted_theoretical_portfolios": [
+    {
+      "allocated_qualifying_stake_per_bonus_unverified": true,
+      "expected_log_growth_pre_event": 0.009513036,
+      "hypothetical_bonus_rollover_credit_usd_not_verified": 302.341667,
+      "realized_shadow_bankroll_usd": 785.951667,
+      "realized_shadow_log_growth": -0.2408599812,
+      "realized_shadow_profit_usd": -214.048333,
+      "source_policy": "singles_growth_optimal",
+      "total_theoretical_stake_usd": 304.549
+    },
+    {
+      "allocated_qualifying_stake_per_bonus_unverified": true,
+      "expected_log_growth_pre_event": 0.009586863,
+      "hypothetical_bonus_rollover_credit_usd_not_verified": 270.742524,
+      "realized_shadow_bankroll_usd": 797.956524,
+      "realized_shadow_log_growth": -0.2257011645,
+      "realized_shadow_profit_usd": -202.043476,
+      "source_policy": "singles_plus_parlays_growth_optimal",
+      "total_theoretical_stake_usd": 272.46
+    },
+    {
+      "allocated_qualifying_stake_per_bonus_unverified": true,
+      "expected_log_growth_pre_event": 0.008309765,
+      "hypothetical_bonus_rollover_credit_usd_not_verified": 410.560095,
+      "realized_shadow_bankroll_usd": 718.596095,
+      "realized_shadow_log_growth": -0.3304558382,
+      "realized_shadow_profit_usd": -281.403905,
+      "source_policy": "B1_credit_min_400",
+      "total_theoretical_stake_usd": 413.789
+    }
+  ],
+  "probability_experiment": {
+    "assumed_model": "Six distinct-game independent three-state W/P/L marginals; no fitted cross-game posterior",
+    "expected_number_winning_parlay_tickets": 6.003468,
+    "probability_all_35_hypothetical_parlays_lose": 0.1117466694,
+    "probability_at_most_one_singles_win": 0.1255689096,
+    "probability_no_parlay_pays_profit_including_pushes": 0.1118666506,
+    "probability_warning": "All 35 tickets share six game outcomes: they are NOT independent Bernoulli observations."
+  },
+  "singles": {
+    "BYU (#25) -29": "L",
+    "Fordham -11.5": "L",
+    "Georgia State ML": "L",
+    "Mississippi -26.5": "W",
+    "UT Rio Grande Valley +5": "L",
+    "Wisconsin Green Bay ML": "L"
+  },
+  "status": "FROZEN_PRE_GAME_OUT_OF_SAMPLE_SETTLEMENT_SHADOW_ONLY",
+  "ticket_outcomes_by_type": {
+    "parlay": {
+      "count": 35,
+      "losses": 35,
+      "net_units_equal_ticket_stakes": -35.0,
+      "pushes": 0,
+      "wins": 0
+    },
+    "single": {
+      "count": 6,
+      "losses": 5,
+      "net_units_equal_ticket_stakes": -4.047619048,
+      "pushes": 0,
+      "wins": 1
+    }
+  }
+}

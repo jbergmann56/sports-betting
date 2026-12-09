@@ -195,3 +195,90 @@ and `wager_links` row hashes unchanged. Full capture and score provenance is in
 - **Size:** each source is stored once as chunks and once as parsed rows. Importing the NCAABB externals (the 51.6 MB master plus the 29.6 MB schedule) grows the file by about 260 MB; the proof copy went from 42 MB to 304 MB. The user decided the master stays in the live database. Appends add only their delta.
 - The NCAABB master carries user-observation flags (`CONTAINS_USER_OBSERVATION_FLAGS`). A snapshot that includes it must not be shared publicly.
 - `md_dataset_rows.game_key` is not a foreign key, because `events` is keyed by `(batch_id, sport, event_id)` and a game appears in many batches. Joins go through `md_rows_by_game`.
+
+## NFL R2 candidate import (draft, 2026-11-28)
+
+The checksum-pinned recovery ZIP is in the shared private migration folder. The
+new `gambling.modeldata.nfl_recovery` module uses the existing Store and
+migration 0006; it never creates a second database, applies a migration to a
+live database, publishes a dataset, changes release authority, or writes account data.
+
+On a verified, locally stored, already migrated copy of the history database:
+
+```sh
+python -m gambling.modeldata.nfl_recovery --db COPY.sqlite --archive NFL_BETSHEET_RECOVERY_CANDIDATE_R2_20261128.zip --report nfl_import.json
+python -m gambling.modeldata --db COPY.sqlite materialize-run NFL_RECOVERY_R2_20261128_W12 WORK_W12
+python -m gambling.modeldata --db COPY.sqlite materialize-run NFL_RECOVERY_R2_20261128_W11 WORK_W11
+```
+
+The import verifies the pinned archive hash and all 23 manifest members,
+registers the original archive and all members as content-addressed evidence,
+stages the history and two normalized quote CSVs, and pins two separate RESEARCH
+runs against the existing release IDs. The entire import is transactional;
+duplicates are reconciled, conflicts roll back. The report records sources,
+versions, runs, pins and checksum status. No historical cutoff or book quote
+timestamp is inferred from the import time. R2 is not a live scoring authority.
+
+Run the existing R2 README commands in each materialized directory (Week 11 uses
+its own quotes and no research push proxy). Compare the respective summary to
+the pinned expected summary. Do not insert proxy scores into model_scores.
+No account ledger or cash P&L is included. The candidate's archived runner
+remains outside Git as pinned evidence; a future integration PR must implement
+the shared scoring interface without changing model authority.
+
+Tests: `python -m unittest discover -s tests -p test_nfl_recovery_modeldata.py -v`.
+The tests are staged; execution on a GitHub checkout and real candidate
+import/materialized replay are still required. See the NFL checkpoint PR #19.
+
+### Executed R2 database-backed reproduction (2026-11-28)
+
+Verified 32 source files at pinned Git commit 15ebc6bba78524ef786064a166c70f3c01d2310b using Git blob SHA-1. All four NFLRecoveryTests passed against the actual Store and migrations 0001–0006. On a freshly migrated disposable SQLite database (not the user's live history database), actual R2 imported 26 sources, 3 STAGED versions (7,239 history rows and 66/72 quote rows), 2 RESEARCH runs and 47 pins. Repeat import created zero objects and skipped 26 sources. Integrity check OK, zero foreign-key errors. Materialized all 47 pins and verified their hashes. Executed both R2 README commands from database-only materialized files: Week 11 144/144 and Week 12 132/132 model rows, both expected summaries exact; all scoring fields match previous replay. Week 11 quote_source metadata differs on 144 rows due to relocation; Week 12 every field identical. Both Excel ZIP integrity checks passed. Recorded PASSED_RESEARCH_REPLAY for both in md_run_results, no rows added to model_scores, no authority changes. Remaining: existing populated history DB copy, repository-wide test/CI, shared live adapter and current input provenance. No production certification.
+
+### Populated archived-history validation (2026-11-28)
+
+Retrieved shared GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip. Canonical SQLite SHA-256 9a1989e736f310a697c21affd339e5bdd384b0da3d03cf09596a4115144f2e9d matched manifest. Imported all ten BASELINE_TABLES through existing baseline loader into a migrated disposable database; every original column/row matched by content hash. R2 staging and duplicate import left all 19 non-md application tables (39,379 rows, including 21,528 model scores) unchanged by full-row SHA-256 fingerprints. 26 new sources, 3 versions, 2 runs, 47 pins; repeat import zero new objects. All 47 materialized files verified; both slates regenerated 276/276 exactly matching ledger rows and expected summaries, Excel integrity passed. SQLite integrity OK, no foreign-key violations or authority changes. Shared test_modeldata.py: 23 passed, 1 skipped (pyarrow unavailable), 1 initialization error (bundled golden archive absent at checkout path). Not repository-wide CI. Important scope: the retrieved historical archive has 19 additional research tables outside BASELINE_TABLES, including NFL external forecasts and champion coverage; they remain in original archive, not migrated by the existing baseline loader. This is a populated archived baseline test, not a copy of the user's current local rolling database. Do not treat omitted research tables as transferred or certify live scoring.
+
+## All-sport authoritative dataset synchronization (2026-11-28)
+
+User requested that authoritative datasets be synchronized to the corresponding project databases. Existing documented architecture is SQLite (MySQL/Azure previously dropped); no MySQL deployment identified in the repository. Retain one local operational `data/gambling.sqlite` with md_* and separate accounts SQLite; do not open a second authority store. Cloud storage holds verified snapshots, never the open working database. For every sport (NFL, NBA, NHL, NCAAFB, NCAABB), inventory source/archive/hash, logical dataset, release, availability time, lifecycle and target DB; ingest only reviewed sources, reconcile new/duplicate/conflict/missing objects and checksums, preserve old rows, and back up after successful commit. Account data never enters modeldata or Git. No import promotes a release. Unknown sources remain unresolved and staging never implies publication.
+
+### Executed omitted-table reconciliation
+
+`python -m gambling.modeldata.archived_research --db COPY.sqlite --source GAMBLING_ROLLING_SCORING_HISTORY.sqlite --report reconcile.json`
+
+Tested with the SHA-256-pinned archive (9a1989e736f310a697c21affd339e5bdd384b0da3d03cf09596a4115144f2e9d) and a copy of the populated validation database. All 19 previously omitted research tables staged as 19 immutable JSON dataset versions under archive/research/*; 35,638 typed rows verified against source, including nfelo, NBA and NCAABB comparison snapshots, NCAAFB diagnostics and cross-sport baselines. The NCAAFB diagnostic's profit fields are explicitly one-unit paper policy returns in the archived analysis source, not cash. Original archive remains the source; staged table exports preserve values, not the original table's SQL schema or row order. Re-import added zero versions. All 19 existing non-md tables (39,379 records) preserved; integrity OK, zero FK errors. No release changed. This is a scoped archive import, not synchronization of all external sport masters or the user's actual PC database. Remaining: inventory all current sport masters and accounts separately; compare and import on verified local working database copy; apply only after backup and review, then update private backup and reconcile after each ingestion. No MySQL write was attempted because no configured destination was verified.
+
+### NFL capture bridge verification
+
+The third archived timestamped November 17 board produced 132 shared scoring rows for 66 quotes, with zero production authorization. Six bridge safety/contract tests passed from hash-verified repository code after adding the cutoff-before-start gate, including missing sides, duplicate IDs, unsupported week, mirrored lines, unknown teams, conditional ties and authorization isolation. The third-board execution preceded the final cutoff gate; the new gate passed unit tests. R2 remains archived research only: feature freshness and retrospective cutoff safety have not been certified, and the bridge is not a live scoring adapter. Continue with a current authoritative chronology and per-run as-of feature certification.
+
+## Cross-sport synchronization (2026-11-28 draft)
+
+See [authoritative dataset synchronization inventory](dataset-sync-inventory-2026-11-28.md). Explicit reviewed manifests support a read-only audit and atomic STAGED import of CSV sources via `python -m gambling.modeldata.sync_sources`. Actual accounts retain the separate importer; missing archives remain explicit blockers. This is not a completed operational database sync.
+
+## M1 live database status (2026-12-07)
+
+A fresh read-only search did not find SQLite database bytes in this workspace, Library, Shared with me, or the accessible Google Drive locations. The December 6 import receipt identifies the PC database path, its pre- and post-import SHA-256 values and a verified pre-import backup, but those files remain on the user's Windows machine and were not readable from this workspace. A separate historical rolling archive was available in the workspace and passed ZIP CRC plus embedded SQLite integrity/readback checks; its hash, contents, and date coverage are documented in [the inventory](dataset-sync-inventory-2026-11-28.md). It was not imported or treated as the current working database. The frozen history archive and disposable test databases are not substitutes for the current database.
+
+PR #22's manifest-based staged importer and tests are in the repository branch; its passing CI validates code only. The December 6 NCAABB receipt identifies the working PC database and a verified pre-import backup. The migration freeze record documents prior PC application of 0006 and 0007. Current migration verification, Plan F source readback and restore verification require access to the SQLite files. Account records remain separate and were not imported. See the dated locator audit in dataset-sync-inventory-2026-11-28.md.
+
+## Data gate (2026-12-08)
+
+`python -m gambling.modeldata gate --sport NBA [--dataset ID ...] [--out DIR]` checks one sport's store without writing it. It copies the database with the SQLite online backup API (opened read-only), runs every check on the copy, and confirms the original's SHA-256 is unchanged afterwards. It imports, publishes and authorizes nothing.
+
+| Check | Passes when |
+| --- | --- |
+| `lossless` | every version re-parses from its preserved source to the stored rows, columns and content hash |
+| `point_in_time` | nothing is visible before the first version; `version_as_of` returns the version available at each cutoff; `master_rows(as_of=...)` matches an independent merge of the versions created and available by then; no append is available before its parent |
+| `idempotent_reimport` | re-importing each version and re-appending the master as a full re-export add no versions, rows or sources (on the copy; runs last) |
+| `source_integrity` | every source behind the datasets and run pins re-reads byte-for-byte |
+| `run_pins` | every run for the sport, or pinning its versions, materializes from the database; `NOT_STARTED` when there are none |
+| `authority_unchanged` | `model_releases`, `model_release_status` and `model_release_files` are identical before and after |
+
+Overall status: `PASS`, `PASS_WITHOUT_RUN_PINS` (all checks pass but no run pins exist yet), `NOT_STARTED` (no datasets for the sport) or `FAIL`. Exit code 0 for the first two. With `--out`, `gate_<sport>_<utc>.json` and `.md` are written and never overwritten.
+
+First run, on the 2026-12-07 backup of `data/gambling.sqlite` (`ccf8948a…`), restored from the Google Drive copy: `nba-dec01-retrospective-history` 7 versions, 10,553 rows, 10,553 master records; lossless, point-in-time, idempotent re-import, source integrity (7 sources) and authority all PASS; run pins NOT_STARTED; status `PASS_WITHOUT_RUN_PINS`; database hash unchanged.
+
+## Package exchange (2026-12-09)
+
+`python -m gambling sync status|pull|push|verify` moves packages between ChatGPT, Claude and the PC importer through `G:\My Drive\Analytics\Gambling\exchange` (inbox, receipts, outbox). Imports go through `sync_sources` as STAGED versions with receipts; the outbox holds a verified snapshot plus catalog and never account data. See [exchange.md](exchange.md).

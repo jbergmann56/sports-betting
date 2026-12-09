@@ -93,6 +93,14 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
 
+## NBA authority and separate Plan B (November 29, 2026)
+
+All NBA model work is connected through [the authority index](../research/nba/README.md).
+[Plan B](../research/nba/PLAN_B.md) is non-blocking research/calibration.
+The index pins newer R3/V3 development commits separately from this integration baseline.
+The 8,909-game replay is scoped historical compatibility, not full original-V27/live certification.
+No production model authority changes.
+
 The manual runtime blocks Clippers matchups when both historical aliases are present and continues scoring the other games. It preserves the affected quotes on Current Lines and records the blocked games in the run manifest.
 
 For manual runtime scoring, pass `--accounts-db` for reconciled historical USD amounts and `--scoring-db` for strict release and tier attribution. Both databases are read-only and separate. The earliest board quote time caps eligible settlements. Open exposure requires separate current ticket coverage.

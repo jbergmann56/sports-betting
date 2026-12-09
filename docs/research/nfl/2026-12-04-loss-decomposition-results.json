@@ -1,0 +1,1022 @@
+{
+  "experiment_id": "NFL_V1_LOSS_DECOMPOSITION_20261204",
+  "source_sha256": {
+    "nfl_calibration_v2.py": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+    "results/WALK_FORWARD_ALL_CONTRACTS.csv": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+    "results/OUTER_FITS.json": "f3b2a2585e030ddba519c4bb405e21d7a0eb4c5cfdc8f4cf5f5c276f519ae1fc",
+    "results/PREGAME_FEATURES.csv": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8"
+  },
+  "projection_definition": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204 unchanged",
+  "unique_games": 974,
+  "branch_game_cases": 2922,
+  "observed_probability_rows": 17532,
+  "prior_three_branch_metrics_reproduced": true,
+  "max_row_identity_error": 0.0,
+  "component_denominator": "all games; decisive component is zero on push outcomes",
+  "probability_floor": 1e-09,
+  "summary": [
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Moneyline",
+      "games": 974,
+      "push_outcomes": 2,
+      "decisive_outcomes": 972,
+      "push_gate_loss": 0.031039270028777398,
+      "decisive_loss_contribution": 0.6364328577207969,
+      "floor_correction": 4.844402314842829e-18,
+      "full_loss": 0.6674721277495744,
+      "joint_floor_rows": 1,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Spread",
+      "games": 974,
+      "push_outcomes": 24,
+      "decisive_outcomes": 950,
+      "push_gate_loss": 0.16646636615459448,
+      "decisive_loss_contribution": 0.6770372483885911,
+      "floor_correction": 6.611184335550214e-18,
+      "full_loss": 0.8435036145431856,
+      "joint_floor_rows": 4,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "original",
+      "market": "Total",
+      "games": 974,
+      "push_outcomes": 10,
+      "decisive_outcomes": 964,
+      "push_gate_loss": 0.04946490698217941,
+      "decisive_loss_contribution": 0.6866650862204593,
+      "floor_correction": 7.067128082829539e-18,
+      "full_loss": 0.7361299932026387,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Moneyline",
+      "games": 974,
+      "push_outcomes": 2,
+      "decisive_outcomes": 972,
+      "push_gate_loss": 0.016054877000612405,
+      "decisive_loss_contribution": 0.6354903204593375,
+      "floor_correction": -4.359962083358546e-18,
+      "full_loss": 0.65154519745995,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Spread",
+      "games": 974,
+      "push_outcomes": 24,
+      "decisive_outcomes": 950,
+      "push_gate_loss": 0.09443300964825004,
+      "decisive_loss_contribution": 0.6769386769969337,
+      "floor_correction": 0.0,
+      "full_loss": 0.7713716866451839,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "calibration",
+      "stage": "projected",
+      "market": "Total",
+      "games": 974,
+      "push_outcomes": 10,
+      "decisive_outcomes": 964,
+      "push_gate_loss": 0.04878131726465347,
+      "decisive_loss_contribution": 0.6866650745686091,
+      "floor_correction": 4.445451535973419e-18,
+      "full_loss": 0.7354463918332627,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Moneyline",
+      "games": 974,
+      "push_outcomes": 2,
+      "decisive_outcomes": 972,
+      "push_gate_loss": 0.0160222232629622,
+      "decisive_loss_contribution": 0.5942988175422338,
+      "floor_correction": -1.8095267470148212e-18,
+      "full_loss": 0.610321040805196,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Spread",
+      "games": 974,
+      "push_outcomes": 24,
+      "decisive_outcomes": 950,
+      "push_gate_loss": 0.09382446604323806,
+      "decisive_loss_contribution": 0.6755487680023504,
+      "floor_correction": 2.1657327995767942e-18,
+      "full_loss": 0.7693732340455884,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market",
+      "stage": "original",
+      "market": "Total",
+      "games": 974,
+      "push_outcomes": 10,
+      "decisive_outcomes": 964,
+      "push_gate_loss": 0.04922041269441134,
+      "decisive_loss_contribution": 0.6858052376154233,
+      "floor_correction": 6.953142146009707e-18,
+      "full_loss": 0.7350256503098347,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Moneyline",
+      "games": 974,
+      "push_outcomes": 2,
+      "decisive_outcomes": 972,
+      "push_gate_loss": 0.016054877000612398,
+      "decisive_loss_contribution": 0.5944158640251739,
+      "floor_correction": 2.4506976416263724e-18,
+      "full_loss": 0.610470741025786,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Spread",
+      "games": 974,
+      "push_outcomes": 24,
+      "decisive_outcomes": 950,
+      "push_gate_loss": 0.09435043659040075,
+      "decisive_loss_contribution": 0.6754202913124749,
+      "floor_correction": 4.3314655991535884e-18,
+      "full_loss": 0.7697707279028757,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market",
+      "stage": "projected",
+      "market": "Total",
+      "games": 974,
+      "push_outcomes": 10,
+      "decisive_outcomes": 964,
+      "push_gate_loss": 0.0487724397176787,
+      "decisive_loss_contribution": 0.6858052410233726,
+      "floor_correction": 4.217479662333757e-18,
+      "full_loss": 0.7345776807410515,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Moneyline",
+      "games": 974,
+      "push_outcomes": 2,
+      "decisive_outcomes": 972,
+      "push_gate_loss": 0.016054749251112232,
+      "decisive_loss_contribution": 0.5943172029092759,
+      "floor_correction": 2.7641589678809084e-18,
+      "full_loss": 0.6103719521603882,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Spread",
+      "games": 974,
+      "push_outcomes": 24,
+      "decisive_outcomes": 950,
+      "push_gate_loss": 0.09355817393022757,
+      "decisive_loss_contribution": 0.6750964842845537,
+      "floor_correction": 4.901395283252745e-18,
+      "full_loss": 0.7686546582147813,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "original",
+      "market": "Total",
+      "games": 974,
+      "push_outcomes": 10,
+      "decisive_outcomes": 964,
+      "push_gate_loss": 0.049186829985967274,
+      "decisive_loss_contribution": 0.6854267380823679,
+      "floor_correction": 9.80279056650549e-18,
+      "full_loss": 0.7346135680683352,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Moneyline",
+      "games": 974,
+      "push_outcomes": 2,
+      "decisive_outcomes": 972,
+      "push_gate_loss": 0.016054877000612408,
+      "decisive_loss_contribution": 0.5943342524163814,
+      "floor_correction": -4.388458567563504e-18,
+      "full_loss": 0.6103891294169939,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Spread",
+      "games": 974,
+      "push_outcomes": 24,
+      "decisive_outcomes": 950,
+      "push_gate_loss": 0.09434984116103409,
+      "decisive_loss_contribution": 0.675073957799685,
+      "floor_correction": 4.445451535973419e-18,
+      "full_loss": 0.7694237989607192,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    },
+    {
+      "family": "market_only",
+      "stage": "projected",
+      "market": "Total",
+      "games": 974,
+      "push_outcomes": 10,
+      "decisive_outcomes": 964,
+      "push_gate_loss": 0.048773583514637044,
+      "decisive_loss_contribution": 0.6854267365346285,
+      "floor_correction": 4.673423409613082e-18,
+      "full_loss": 0.7342003200492656,
+      "joint_floor_rows": 0,
+      "nonzero_floor_correction_rows": 0
+    }
+  ],
+  "paired_component_contrasts": [
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -0.07203335650634445,
+        "decisive_loss_contribution": -9.857139165725062e-05,
+        "floor_correction": -6.611184335550214e-18,
+        "full_loss": -0.0721319278980017
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.14375824945804624,
+          -0.016219241055185466
+        ],
+        "decisive_loss_contribution": [
+          -0.0010562726204612983,
+          0.0008378612693642874
+        ],
+        "floor_correction": [
+          -1.228620174277305e-17,
+          -1.131466045748306e-18
+        ],
+        "full_loss": [
+          -0.1433509857995679,
+          -0.015890713009534454
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": 0.0005259705471626891,
+        "decisive_loss_contribution": -0.00012847668987550306,
+        "floor_correction": 2.1657327995767942e-18,
+        "full_loss": 0.0003974938572871877
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.0017571066814573825,
+          0.0030720789468042606
+        ],
+        "decisive_loss_contribution": [
+          -0.00033654933192020335,
+          5.7433577287948534e-05
+        ],
+        "floor_correction": [
+          -2.418598421047908e-18,
+          6.625298860695495e-18
+        ],
+        "full_loss": [
+          -0.0019241422167001778,
+          0.002916449966270041
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "market_only projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": 0.000791667230806535,
+        "decisive_loss_contribution": -2.252648486858096e-05,
+        "floor_correction": -4.559437472793251e-19,
+        "full_loss": 0.0007691407459379536
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.0015355035594951188,
+          0.003311911084285142
+        ],
+        "decisive_loss_contribution": [
+          -0.00010110012359284526,
+          6.025019459704908e-05
+        ],
+        "floor_correction": [
+          -6.162474549745437e-18,
+          5.1136167971475995e-18
+        ],
+        "full_loss": [
+          -0.001590729292733285,
+          0.0033246437471609186
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": 8.31684872159342e-05,
+        "decisive_loss_contribution": 0.0018647191972486427,
+        "floor_correction": -4.445451535973419e-18,
+        "full_loss": 0.0019478876844645713
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.0002051214794537805,
+          0.00040805936255900105
+        ],
+        "decisive_loss_contribution": [
+          -0.001213826052970198,
+          0.004978904168037257
+        ],
+        "floor_correction": [
+          -8.996115488951345e-18,
+          2.3034869886401763e-19
+        ],
+        "full_loss": [
+          -0.0011611556260334058,
+          0.0050889128134322704
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": 5.954293666517345e-07,
+        "decisive_loss_contribution": 0.0003463335127897979,
+        "floor_correction": -1.1398593681983127e-19,
+        "full_loss": 0.00034692894215644887
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -4.6525722651612886e-05,
+          5.061509635766123e-05
+        ],
+        "decisive_loss_contribution": [
+          -0.00037294088067060333,
+          0.001102432612735757
+        ],
+        "floor_correction": [
+          -5.129763349000303e-18,
+          5.015381220072576e-18
+        ],
+        "full_loss": [
+          -0.0003759488898638102,
+          0.0011051881165888248
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -0.014984393028164993,
+        "decisive_loss_contribution": -0.0009425372614594743,
+        "floor_correction": -9.204364398201375e-18,
+        "full_loss": -0.015926930289624466
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.047295287614819985,
+          0.0010263155122251456
+        ],
+        "decisive_loss_contribution": [
+          -0.0018979817400433785,
+          -1.795829301467437e-05
+        ],
+        "floor_correction": [
+          -1.6867869938124267e-17,
+          -1.5422889380547807e-18
+        ],
+        "full_loss": [
+          -0.04841788819262983,
+          0.0006964267361616686
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": 3.265373765019687e-05,
+        "decisive_loss_contribution": 0.00011704648293990877,
+        "floor_correction": 4.260224388641194e-18,
+        "full_loss": 0.00014970022059011007
+      },
+      "ci95": {
+        "push_gate_loss": [
+          1.4329832988882205e-05,
+          5.666468209629038e-05
+        ],
+        "decisive_loss_contribution": [
+          -6.974762396314149e-05,
+          0.0003231871993671535
+        ],
+        "floor_correction": [
+          -1.8860617191399737e-18,
+          1.0406589887876212e-17
+        ],
+        "full_loss": [
+          -3.442511645764937e-05,
+          0.0003600556378225338
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market_only projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": 1.2774950017728792e-07,
+        "decisive_loss_contribution": 1.704950710550532e-05,
+        "floor_correction": -7.152617535444412e-18,
+        "full_loss": 1.7177256605680045e-05
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -9.741951372577146e-10,
+          3.8731383693775016e-07
+        ],
+        "decisive_loss_contribution": [
+          -6.72043786677312e-05,
+          9.711994670445626e-05
+        ],
+        "floor_correction": [
+          -1.3478366636514211e-17,
+          -5.674971001191206e-19
+        ],
+        "full_loss": [
+          -6.708129547202406e-05,
+          9.733622802942946e-05
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -4.363524143884166e-18,
+        "decisive_loss_contribution": 0.04115606804295606,
+        "floor_correction": 2.849648420495782e-20,
+        "full_loss": 0.04115606804295606
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -2.3023484347267386e-17,
+          1.431430515051309e-17
+        ],
+        "decisive_loss_contribution": [
+          0.028119592813415344,
+          0.055180970785594356
+        ],
+        "floor_correction": [
+          -7.828183867625263e-18,
+          7.867693708557739e-18
+        ],
+        "full_loss": [
+          0.028119592813415344,
+          0.055180970785594356
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -1.4675689365553275e-17,
+        "decisive_loss_contribution": 8.161160879229552e-05,
+        "floor_correction": 6.839156209189876e-18,
+        "full_loss": 8.161160879228498e-05
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -3.5993161204508325e-17,
+          8.286802101948496e-18
+        ],
+        "decisive_loss_contribution": [
+          -0.0013400769351134437,
+          0.0015002600519984052
+        ],
+        "floor_correction": [
+          -1.9765913724342281e-19,
+          1.3806680468218295e-17
+        ],
+        "full_loss": [
+          -0.0013400769351134773,
+          0.001500260051998411
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -0.0006835897175259447,
+        "decisive_loss_contribution": -1.1651850094060212e-08,
+        "floor_correction": -2.621676546856119e-18,
+        "full_loss": -0.0006836013693760397
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.0015976020057456592,
+          -4.102969051701453e-05
+        ],
+        "decisive_loss_contribution": [
+          -4.2603884798799826e-08,
+          1.6656060804163316e-08
+        ],
+        "floor_correction": [
+          -7.18886456338887e-18,
+          2.1748887769435977e-18
+        ],
+        "full_loss": [
+          -0.001597597357251574,
+          -4.103709831674874e-05
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -0.0004479729767326323,
+        "decisive_loss_contribution": 3.4079494113778187e-09,
+        "floor_correction": -2.7356624836759505e-18,
+        "full_loss": -0.00044796956878322396
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.0008102470176574567,
+          -8.726255325644298e-05
+        ],
+        "decisive_loss_contribution": [
+          -4.520829114170257e-09,
+          1.1620732928528597e-08
+        ],
+        "floor_correction": [
+          -7.748633518509561e-18,
+          2.0518524052910545e-18
+        ],
+        "full_loss": [
+          -0.0008102370795961606,
+          -8.726599678264187e-05
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "market_only projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -0.00041324647133023177,
+        "decisive_loss_contribution": -1.5477393082655171e-09,
+        "floor_correction": -5.129367156892407e-18,
+        "full_loss": -0.00041324801906954435
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.0006915212360339712,
+          -0.00011262890710198018
+        ],
+        "decisive_loss_contribution": [
+          -1.0088977068408505e-08,
+          6.957658730845474e-09
+        ],
+        "floor_correction": [
+          -9.876469808163658e-18,
+          -1.1442389690989716e-19
+        ],
+        "full_loss": [
+          -0.0006915209551544846,
+          -0.00011263437044237964
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": 7.733750016420678e-06,
+        "decisive_loss_contribution": 0.001238338033980513,
+        "floor_correction": -2.2797187363966254e-19,
+        "full_loss": 0.0012460717839969334
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -0.0001522072311522476,
+          0.00015790086372289162
+        ],
+        "decisive_loss_contribution": [
+          -0.0006293237522011834,
+          0.003204455325008602
+        ],
+        "floor_correction": [
+          -4.5455535832750325e-18,
+          3.990315175354732e-18
+        ],
+        "full_loss": [
+          -0.0005844349846501166,
+          0.003214509741432229
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus projected market_only",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_deltas": {
+        "push_gate_loss": -1.1437969583487435e-06,
+        "decisive_loss_contribution": 0.00037850448874406556,
+        "floor_correction": -4.559437472793251e-19,
+        "full_loss": 0.00037736069178571745
+      },
+      "ci95": {
+        "push_gate_loss": [
+          -4.139208075518988e-05,
+          4.1700352420567105e-05
+        ],
+        "decisive_loss_contribution": [
+          -0.0004994288528561131,
+          0.0012965783832495335
+        ],
+        "floor_correction": [
+          -4.911733627828499e-18,
+          3.9691323658713464e-18
+        ],
+        "full_loss": [
+          -0.0005093277599457778,
+          0.001292053232777695
+        ]
+      },
+      "bootstrap_replicates": 2000,
+      "negative_favors_candidate": true,
+      "multiplicity_adjusted": false
+    }
+  ],
+  "outcome_strata_diagnostics": [
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus original",
+      "push_outcome": false,
+      "games": 950,
+      "mean_full_loss_delta": 0.0012723256719512003,
+      "sum_full_loss_delta": 1.2087093883536404
+    },
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus original",
+      "push_outcome": true,
+      "games": 24,
+      "mean_full_loss_delta": -2.977716965041971,
+      "sum_full_loss_delta": -71.4652071610073
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus original",
+      "push_outcome": false,
+      "games": 950,
+      "mean_full_loss_delta": -0.004653375623836057,
+      "sum_full_loss_delta": -4.420706842644254
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus original",
+      "push_outcome": true,
+      "games": 24,
+      "mean_full_loss_delta": 0.20032774415174895,
+      "sum_full_loss_delta": 4.807865859641975
+    },
+    {
+      "market": "Spread",
+      "comparison": "market_only projected minus original",
+      "push_outcome": false,
+      "games": 950,
+      "mean_full_loss_delta": -0.004581373770064681,
+      "sum_full_loss_delta": -4.352305081561447
+    },
+    {
+      "market": "Spread",
+      "comparison": "market_only projected minus original",
+      "push_outcome": true,
+      "games": 24,
+      "mean_full_loss_delta": 0.2125603403377089,
+      "sum_full_loss_delta": 5.101448168105014
+    },
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus projected market_only",
+      "push_outcome": false,
+      "games": 950,
+      "mean_full_loss_delta": 0.0015901258902833782,
+      "sum_full_loss_delta": 1.5106195957692092
+    },
+    {
+      "market": "Spread",
+      "comparison": "calibration projected minus projected market_only",
+      "push_outcome": true,
+      "games": 24,
+      "mean_full_loss_delta": 0.016109292037470135,
+      "sum_full_loss_delta": 0.38662300889928325
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus projected market_only",
+      "push_outcome": false,
+      "games": 950,
+      "mean_full_loss_delta": 0.000357430024610704,
+      "sum_full_loss_delta": 0.3395585233801688
+    },
+    {
+      "market": "Spread",
+      "comparison": "market projected minus projected market_only",
+      "push_outcome": true,
+      "games": 24,
+      "mean_full_loss_delta": -6.873890499115021e-05,
+      "sum_full_loss_delta": -0.001649733719787605
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus original",
+      "push_outcome": false,
+      "games": 972,
+      "mean_full_loss_delta": -3.3696742884387304e-05,
+      "sum_full_loss_delta": -0.03275323408362446
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus original",
+      "push_outcome": true,
+      "games": 2,
+      "mean_full_loss_delta": -7.740038434005304,
+      "sum_full_loss_delta": -15.480076868010608
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus original",
+      "push_outcome": false,
+      "games": 972,
+      "mean_full_loss_delta": 0.00015000808715148506,
+      "sum_full_loss_delta": 0.1458078607112435
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus original",
+      "push_outcome": true,
+      "games": 2,
+      "mean_full_loss_delta": 7.707176186144693e-08,
+      "sum_full_loss_delta": 1.5414352372289386e-07
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market_only projected minus original",
+      "push_outcome": false,
+      "games": 972,
+      "mean_full_loss_delta": 1.7212473127194534e-05,
+      "sum_full_loss_delta": 0.016730523879633086
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market_only projected minus original",
+      "push_outcome": true,
+      "games": 2,
+      "mean_full_loss_delta": 6.202714963876588e-08,
+      "sum_full_loss_delta": 1.2405429927753175e-07
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus projected market_only",
+      "push_outcome": false,
+      "games": 972,
+      "mean_full_loss_delta": 0.04124075131053415,
+      "sum_full_loss_delta": 40.0860102738392
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "calibration projected minus projected market_only",
+      "push_outcome": true,
+      "games": 2,
+      "mean_full_loss_delta": 0.0,
+      "sum_full_loss_delta": 0.0
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus projected market_only",
+      "push_outcome": false,
+      "games": 972,
+      "mean_full_loss_delta": 8.17795339132567e-05,
+      "sum_full_loss_delta": 0.07948970696368551
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "market projected minus projected market_only",
+      "push_outcome": true,
+      "games": 2,
+      "mean_full_loss_delta": 0.0,
+      "sum_full_loss_delta": 0.0
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus original",
+      "push_outcome": false,
+      "games": 964,
+      "mean_full_loss_delta": -0.0005160844655448922,
+      "sum_full_loss_delta": -0.49750542478527615
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus original",
+      "push_outcome": true,
+      "games": 10,
+      "mean_full_loss_delta": -0.016832230898698654,
+      "sum_full_loss_delta": -0.16832230898698652
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus original",
+      "push_outcome": false,
+      "games": 964,
+      "mean_full_loss_delta": -0.0004795979850994884,
+      "sum_full_loss_delta": -0.4623324576359068
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus original",
+      "push_outcome": true,
+      "games": 10,
+      "mean_full_loss_delta": 0.002601009764104667,
+      "sum_full_loss_delta": 0.02601009764104667
+    },
+    {
+      "market": "Total",
+      "comparison": "market_only projected minus original",
+      "push_outcome": false,
+      "games": 964,
+      "mean_full_loss_delta": -0.0004775936120009903,
+      "sum_full_loss_delta": -0.4604002419689547
+    },
+    {
+      "market": "Total",
+      "comparison": "market_only projected minus original",
+      "push_outcome": true,
+      "games": 10,
+      "mean_full_loss_delta": 0.005789667139521848,
+      "sum_full_loss_delta": 0.05789667139521848
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus projected market_only",
+      "push_outcome": false,
+      "games": 964,
+      "mean_full_loss_delta": 0.0012507787193398398,
+      "sum_full_loss_delta": 1.2057506854436055
+    },
+    {
+      "market": "Total",
+      "comparison": "calibration projected minus projected market_only",
+      "push_outcome": true,
+      "games": 10,
+      "mean_full_loss_delta": 0.0007923232169407601,
+      "sum_full_loss_delta": 0.007923232169407601
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus projected market_only",
+      "push_outcome": false,
+      "games": 964,
+      "mean_full_loss_delta": 0.0003813094438467115,
+      "sum_full_loss_delta": 0.3675823038682299
+    },
+    {
+      "market": "Total",
+      "comparison": "market projected minus projected market_only",
+      "push_outcome": true,
+      "games": 10,
+      "mean_full_loss_delta": -3.299006894108558e-06,
+      "sum_full_loss_delta": -3.299006894108558e-05
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "models_refitted": 0,
+  "forecasts_changed": false,
+  "prospective_games_added": 0,
+  "production_authority": false,
+  "limitations": [
+    "Previously inspected retrospective cohort; archived possibly closing prices and revised features.",
+    "Algebraic attribution explains saved loss changes, not causal feature value or future calibration.",
+    "Clipped-score contributions include an explicit numerical floor correction.",
+    "Intervals use 65 season-week blocks with 2000 draws; no multiplicity or refit uncertainty.",
+    "Outcome strata are diagnostic only; no outcome-based selection or repair tuning."
+  ]
+}

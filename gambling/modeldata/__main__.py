@@ -14,6 +14,7 @@
     python -m gambling.modeldata master DATASET DEST.csv      # write the cumulative master
     python -m gambling.modeldata snapshot DEST.sqlite         # consistent copy + .sha256 for sharing/backup
     python -m gambling.modeldata golden [--external DIR]      # import golden fixtures + prove replay
+    python -m gambling.modeldata gate [--sport NBA] [--dataset ID ...] [--out DIR]   # read-only data gate
 
 The database is the rolling history SQLite file: --db, else $GAMBLING_DB, else data/gambling.sqlite.
 The md_* tables are created by migration 0006 through the same migrator as the rest of the file.
@@ -98,11 +99,29 @@ def main(argv=None) -> int:
     ve.add_argument("version_ids", nargs="*", type=int)
     sn = sub.add_parser("snapshot")
     sn.add_argument("dest")
+    ga = sub.add_parser("gate", help="read-only data gate on a private copy of the database")
+    ga.add_argument("--sport", choices=["NBA", "NHL", "NCAAFB", "NCAABB", "NFL"])
+    ga.add_argument("--dataset", action="append", default=[])
+    ga.add_argument("--out", help="directory for gate_<sport>_<utc>.json and .md (never overwritten)")
     go = sub.add_parser("golden")
     go.add_argument("--external", default=os.environ.get("GOLDEN_EXTERNAL_DIR"))
     args = ap.parse_args(argv)
     actor = os.environ.get("GAMBLING_MODELDATA_ACTOR") or getpass.getuser()
 
+    if args.cmd == "gate":
+        from gambling.modeldata.gate import run_gate, to_markdown
+        report = run_gate(_db(args), args.sport, args.dataset or None)
+        if args.out:
+            stem = f"gate_{(args.sport or 'all').lower()}_{report['executed_utc'][:19].replace(':', '')}"
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            for ext, text in (("json", json.dumps(report, indent=2, default=str)), ("md", to_markdown(report))):
+                dest = out / f"{stem}.{ext}"
+                if dest.exists():
+                    sys.exit(f"{dest} exists; gate reports are never overwritten")
+                dest.write_text(text + ("\n" if ext == "json" else ""), encoding="utf-8")
+        print(to_markdown(report))
+        return 0 if report["status"] in ("PASS", "PASS_WITHOUT_RUN_PINS") else 1
     if args.cmd == "golden":
         return golden_main(["--db", str(_db(args))] + (["--external", args.external] if args.external else []))
     s = _store(args)

@@ -1,0 +1,55 @@
+{
+  "audit": "NHL-DRIVE-WORKBOOK-PROVENANCE-2026-12-04",
+  "audit_run_at_utc": "2026-12-04T08:42:44Z",
+  "source_scope": "Connected Google Drive metadata and read-only native-workbook inspection; no project ingestion",
+  "rows_ingested": 0,
+  "quote_eligible_rows": 0,
+  "production_authority_changed": false,
+  "artifacts": [
+    {
+      "drive_file_id": "1lLK4ScVKmqHYRl6qTOGiz1euRs1JxNZG",
+      "name": "NHL_DB_Gamble_Excel.xlsx",
+      "sha256": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+      "native_sheet_count": 8,
+      "hidden_sheet_count": 0,
+      "provenance_headers": [],
+      "status": "RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED"
+    },
+    {
+      "drive_file_id": "1rD8HBQldT25gMIWIvMUDKJSMor89rDz5",
+      "name": "NHL_DB_Gamble_Excel2.xlsx",
+      "sha256": "ec08985f77faf4e1354c96bc58d87071b0a8f4f961fcc6cc40eb118978a919c2",
+      "native_sheet_count": 9,
+      "hidden_sheet_count": 0,
+      "provenance_headers": [],
+      "status": "RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED"
+    },
+    {
+      "drive_file_id": "1QHsxb9rITlFROzZANA29IDypdJaDAmRi",
+      "name": "NHL_DB_Gamble.xlsx",
+      "sha256": "abdb68642365c95a67066fc307a4d0b443bae8b560993917617df416fafff484",
+      "native_sheet_count": 8,
+      "hidden_sheet_count": 0,
+      "provenance_headers": [],
+      "status": "RESEARCH_ONLY_DERIVED_WORKBOOK_BLOCKED"
+    },
+    {
+      "drive_file_id": "1JfoiXtPyMZohmlWNbIao98MYNvWnnfZU",
+      "name": "NHL_DB_Gamble2.xlsx",
+      "sha256": "9cc985b3a93c20be6ac20f8f8ae3fd680b1ce2e7fb356729262db923d0631ed8",
+      "native_sheet_titles": [
+        "NFL_Results",
+        "NFL_Model",
+        "NFL_Model_Data",
+        "Kelly Criterion",
+        "Gambling Win Probability",
+        "NFL_DB_HISTORY",
+        "ODDS_API_NFL_Hist",
+        "NFL_DB_Data",
+        "Picks",
+        "Working"
+      ],
+      "status": "WRONG_SPORT_NFL_BLOCKED"
+    }
+  ]
+}

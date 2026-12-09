@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -419,6 +420,37 @@ def cmd_nfl_schedule(args, paths: Paths) -> int:
     return 0
 
 
+def cmd_morning(args, paths: Paths) -> int:
+    """Morning routine in one command: record recent finals -> capture Bovada -> score the slate.
+
+    1. ``results fetch`` for the last ``--lookback`` days (catches gaps; already-recorded finals are skipped).
+       A results error is reported and the run continues: the daily pipeline itself refuses stale history
+       (and falls back to Basketball-Reference for NBA).
+    2. ``fetch --sports <sport>``. If the capture fails the routine stops: no sheet from an old board.
+    3. ``daily <sport> --date <today>`` on that capture.
+    """
+    from datetime import date, datetime, timedelta
+    from zoneinfo import ZoneInfo
+
+    today = date.fromisoformat(args.date) if args.date else datetime.now(ZoneInfo("America/Chicago")).date()
+    first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
+    worst = EXIT_OK
+    for sport in args.sport:
+        steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
+                              "--through", last.isoformat()]),
+                 ("capture", ["fetch", "--sports", sport]),
+                 ("sheet", ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else []))]
+        for name, argv in steps:
+            print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
+            rc = main(argv, paths)
+            if rc != EXIT_OK:
+                print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
+                worst = rc
+                if name != "results":
+                    break
+    return worst
+
+
 def cmd_daily_record(args, paths: Paths) -> int:
     return _record_run(paths, Path(args.run_dir))
 
@@ -478,6 +510,9 @@ def build_parser() -> argparse.ArgumentParser:
     grab.add_argument("--no-recover", action="store_true", help="Skip event-page recovery of incomplete games")
     grab.add_argument("--replay", metavar="RUN_DIR", help="Rebuild a captured run offline instead of fetching")
     grab.set_defaults(handler=cmd_fetch)
+
+    from .betsheets.nfl.daily_cli import register_nfl_daily
+    register_nfl_daily(commands)
 
     database = commands.add_parser("db", help="Rolling SQLite database")
     db_commands = database.add_subparsers(dest="db_command", required=True)
@@ -561,6 +596,19 @@ def build_parser() -> argparse.ArgumentParser:
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
+    mo = commands.add_parser("morning", help="Record recent finals, capture Bovada and score today's slate (NBA, NHL)")
+    mo.add_argument("sport", nargs="+", choices=["NBA", "NHL"])
+    mo.add_argument("--date", help="slate date (Central), YYYY-MM-DD (default: today in Central time)")
+    mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
+    mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    mo.set_defaults(handler=cmd_morning)
+    from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
+    nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")
+    nhl_tools = nhl.add_subparsers(dest="nhl_tool", required=True)
+    for _name, (_mod, _help) in _NHL_TOOLS.items():
+        # listed for help only: main() forwards `nhl <tool> ...` before argparse runs
+        nhl_tools.add_parser(_name, help=_help)
+    nhl.set_defaults(handler=cmd_nhl)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
     ns.set_defaults(handler=cmd_nfl_schedule)
     dr = commands.add_parser("daily-record", help="Record an existing daily run folder in gambling.sqlite")
@@ -602,14 +650,65 @@ def build_parser() -> argparse.ArgumentParser:
     rcn = s_commands.add_parser("reconcile", help="Registry vs receipts vs Git; exit 1 if any issue")
     rcn.add_argument("--db", help="registry database (default <data>/gambling.sqlite; absent = code registry)")
     rcn.add_argument("--format", choices=["json", "md"], default="md")
+    ex_help = "exchange folder (default $GAMBLING_EXCHANGE), e.g. 'G:\\My Drive\\Analytics\\Gambling\\exchange'"
+    for name, text in (("status", "Inbox packages, receipt states and the newest outbox snapshot"),
+                       ("pull", "Check inbox packages; --apply imports ready ones as STAGED versions with receipts"),
+                       ("push", "Consistent snapshot of gambling.sqlite + catalog into the outbox (never accounts)"),
+                       ("verify", "Verify one package folder or outbox snapshot folder (checksums; no database write)")):
+        sp = s_commands.add_parser(name, help=text)
+        if name == "verify":
+            sp.add_argument("path", help="inbox/<package_id> or outbox/<UTC> folder")
+        else:
+            sp.add_argument("--exchange", help=ex_help)
+        if name in ("pull", "push"):
+            sp.add_argument("--db", help="model database (default <data>/gambling.sqlite)")
+        if name == "pull":
+            sp.add_argument("--apply", action="store_true", help="write STAGED versions and receipts (default: check only)")
+            sp.add_argument("--actor", default="exchange-pull")
     sync.set_defaults(handler=cmd_sync)
     return parser
+
+
+def cmd_nhl(args, paths: Paths) -> int:
+    from .betsheets.nhl.commands import run
+
+    return run(args.nhl_tool, [])
+
+
+def _cmd_exchange(args, paths: Paths) -> int:
+    from .sync import exchange as ex
+
+    try:
+        if args.sync_command == "verify":
+            target = Path(args.path)
+            report = ex.verify_outbox(target) if (target / "OUTBOX_MANIFEST.json").is_file() else ex.verify_package(target)
+            _emit(report)
+            return EXIT_OK if report["ok"] else EXIT_CHECK_FAILED
+        exchange = args.exchange or os.environ.get("GAMBLING_EXCHANGE")
+        if not exchange:
+            print("set --exchange or GAMBLING_EXCHANGE", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        if args.sync_command == "status":
+            _emit(ex.status(Path(exchange)))
+            return EXIT_OK
+        db = Path(args.db) if args.db else paths.database
+        if args.sync_command == "push":
+            _emit(ex.push(Path(exchange), db))
+            return EXIT_OK
+        report = ex.pull(Path(exchange), db, apply=args.apply, actor=args.actor)
+        _emit(report)
+        return EXIT_CHECK_FAILED if report["summary"].get("QUARANTINED") else EXIT_OK
+    except ex.ExchangeError as e:
+        print(f"exchange: {e}", file=sys.stderr)
+        return EXIT_CHECK_FAILED
 
 
 def cmd_sync(args, paths: Paths) -> int:
     from . import sync as s
 
     repo = Path(__file__).resolve().parent.parent
+    if args.sync_command in ("status", "pull", "push", "verify"):
+        return _cmd_exchange(args, paths)
     db = Path(args.db) if args.db else paths.database
     if args.sync_command == "preflight":
         report = s.preflight(repo, db, hash_db=args.hash_db)
@@ -637,6 +736,12 @@ def cmd_sync(args, paths: Paths) -> int:
 
 
 def main(argv: list[str] | None = None, paths: Paths | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if len(argv) >= 2 and argv[0] == "nhl":
+        from .betsheets.nhl.commands import TOOLS, run
+
+        if argv[1] in TOOLS:  # forward everything after the tool name unchanged
+            return run(argv[1], argv[2:])
     args = build_parser().parse_args(argv)
     return args.handler(args, paths or default_paths())
 
