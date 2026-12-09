@@ -168,11 +168,11 @@ class ResearchLookback(unittest.TestCase):
         T = dict(market="Spread", model="R4", release_id="NBA_R4_V27_20261030", retro_tier="Pass",
                  retro_status="EVALUATED_PASS", stake=10.0)
         retro = dict(accounts_run_id=6, report="retro-nba-x", tickets=[
-            dict(T, research_segment="V3 EV 5-10%", settled_utc="2026-12-07T04:00:00+00:00", pnl=9.09),
-            dict(T, research_segment="V3 EV 5-10%", settled_utc="2026-12-08T04:00:00+00:00", pnl=-10.0),
-            dict(T, research_segment="V3 EV 5-10%", model="R3", settled_utc="2026-12-08T04:00:00+00:00", pnl=5.0),
-            dict(T, research_segment="V3 EV 2-5%", settled_utc="2026-12-08T04:00:00+00:00", pnl=9.09),
-            dict(T, research_segment="V3 EV 5-10%", settled_utc="2026-12-10T04:00:00+00:00", pnl=9.09)])
+            dict(T, research_segment="EV_5_10", settled_utc="2026-12-07T04:00:00+00:00", pnl=9.09),
+            dict(T, research_segment="EV_5_10", settled_utc="2026-12-08T04:00:00+00:00", pnl=-10.0),
+            dict(T, research_segment="EV_5_10", model="R3", settled_utc="2026-12-08T04:00:00+00:00", pnl=5.0),
+            dict(T, research_segment="EV_2_5", settled_utc="2026-12-08T04:00:00+00:00", pnl=9.09),
+            dict(T, research_segment="EV_5_10", settled_utc="2026-12-10T04:00:00+00:00", pnl=9.09)])
         row = r(status="NOT_EVALUATED_BY_MODEL", model_status="NOT_EVALUATED_BY_MODEL", original_tier="NONE",
                 research_ev="0.07", research_release_id="NBA_V3_FULL_MARKET_20261122",
                 quote_as_of_utc="2026-12-09T14:00:00+00:00")
@@ -180,3 +180,26 @@ class ResearchLookback(unittest.TestCase):
         self.assertEqual((got.get("cash_retro_n_bets"), got.get("cash_retro_pnl")), (2, -0.91))
         self.assertIn("broad V3 EV", got["cash_retro_basis"])
         self.assertIn("RETROSPECTIVE", got["cash_retro_basis"])
+
+
+class LookbackSegments(unittest.TestCase):
+    """retro_nba research segments: every champion row bucketed once, with observed W/L/P and predicted sums."""
+
+    def test_buckets_include_negative_and_unavailable(self):
+        from gambling.performance.retro_nba import V3_RELEASE, by_research_segment
+        base = dict(market="Spread", stake=10.0)
+        rows = [dict(base, research_segment="EV_2_5", broad_p_win=0.55, broad_p_push=0.02, broad_ev=0.03,
+                     result="WIN", pnl=9.09),
+                dict(base, research_segment="EV_2_5", broad_p_win=0.52, broad_p_push=0.04, broad_ev=0.04,
+                     result="PUSH", pnl=0.0),
+                dict(base, research_segment="EV_NEGATIVE", broad_p_win=0.45, broad_p_push=0.0, broad_ev=-0.1,
+                     result="LOSS", pnl=-10.0),
+                dict(base, research_segment="EV_UNAVAILABLE", result="LOSS", pnl=-10.0),
+                dict(base, research_segment=None, result="WIN", pnl=9.09)]        # an R3 row: not bucketed
+        seg = by_research_segment({"rows": rows})
+        a = seg[(V3_RELEASE, "Spread", "EV_2_5")]
+        self.assertEqual((a["n"], a["wins"], a["pushes"], a["prob_bets"], a["sum_p_win"], a["sum_p_push"],
+                          a["expected_pnl"]), (2, 1, 1, 2, 1.07, 0.06, 0.7))
+        u = seg[(V3_RELEASE, "Spread", "EV_UNAVAILABLE")]
+        self.assertEqual((u["n"], u["prob_bets"], u["expected_pnl"], u["sum_p_win"]), (1, 0, None, None))  # null, not 0
+        self.assertIn((V3_RELEASE, "Spread", "EV_NEGATIVE"), seg)

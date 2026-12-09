@@ -61,3 +61,5 @@ The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksu
 - 2026-12-09: `fullmarket.feature_snapshot` (NBA R4/R3) exports the frozen cores' own per-game inputs for the run record. It is read-only and changes no release, role, coefficient or authorization.
 
 2026-12-09 attribution: the NBA look-back (`retro_nba`) also groups settled tickets by broad V3 EV bucket for research rows. This is reporting only; no release, tier rule or registry role changed.
+
+2026-12-09 look-back calibration columns (observed vs predicted) added to `retro_nba` segments. Reporting only; no release, tier rule or registry role changed.

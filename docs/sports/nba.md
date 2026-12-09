@@ -124,3 +124,5 @@ Run archive (2026-12-09): each run also writes `inputs/context/` (accounts, look
 One sheet per run (2026-12-09): `gambling/pipeline/nba_run.py` scores every date on the board with `run_nba_daily` into `runs/<run date>/<run id>/slates/<date>` and writes one combined sheet. Research signals are shown once under V3. Adjusted Kelly has a basis column (release value, or an uncalibrated 1/4-Kelly shadow). Presentation only; no release, tier or threshold changed.
 
 Attribution (2026-12-09): Actual Cash P&L now comes from tickets linked to sealed sheet rows (`accounts link`), and the look-back adds broad V3 research segments (market × EV bucket at the ticket's own price, champion forecast only). No frozen probability, EV, tier or release changed. See `docs/betsheets/attribution-spec.md`.
+
+Look-back (2026-12-09, ChatGPT review): research buckets are `EV_NEGATIVE`, `EV_0_2`, `EV_2_5`, `EV_5_10`, `EV_10_PLUS`, `EV_UNAVAILABLE`; each look-back group carries observed W/L/P, the sums of predicted P(win) and P(push) and expected P&L at the ticket prices. Reporting only.

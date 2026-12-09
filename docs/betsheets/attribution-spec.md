@@ -1,6 +1,6 @@
 # Attribution spec (all sports): APPROVED
 
-- **Status:** approved by Berg 2026-12-09 (decisions D1–D5 as recommended in §8). Built 2026-12-09 for NBA and NFL (§9). ChatGPT still reviews the §6 package format before the first Tuesday package is relied on.
+- **Status:** approved by Berg 2026-12-09 (decisions D1–D5 as recommended in §8). Built 2026-12-09 for NBA and NFL (§9). Package format (§6) approved by ChatGPT 2026-12-09 with the adjustments in §10, which are built.
 - **Scope:** links each Bovada ticket to the sealed bet-sheet row it was bet from, so cash P&L is attributable to sport, release, market and original segment. Covers Bet Status, the look-back for research segments, and the weekly P&L package for ChatGPT. Applies to every sport, following `docs/betsheets/betsheet-standard.md`.
 - **Out of scope:** model changes, sizing, promotion decisions. Account data never goes to the public repo.
 
@@ -19,10 +19,12 @@ A settled ticket gets exactly one class:
 |---|---|---|
 | `SHEET_SIGNAL_EXACT` | Matches a positive-EV row of a run scored before placement: same contract, line and price | Actual Cash P&L of that row's release, market and segment |
 | `SHEET_SIGNAL_PRICE_DIFF` | Same contract and line as a positive-EV row, but a different price at placement | Actual cash of that segment, also reported separately with the price difference |
-| `SHEET_SCORED_NOT_SIGNAL` | The contract was on a sheet but not as a positive-EV signal (Pass or negative EV) | "Against model", per segment; never in the segment's signal P&L |
+| `SHEET_SCORED_NOT_SIGNAL` | The contract was on a sheet but not as a positive-EV signal | "Against model" (`AGAINST_MODEL_*`) only when the model judged this side: a frozen-model EV, a frozen Pass, or a broad research EV. A row the model never evaluated is `MISSING_PROBABILITY`: unattributed, not against the model |
 | `NOT_ON_SHEET` | No run scored the contract before placement (off-board market, unsupported sport, live bet) | Discretionary |
 | `MULTI_LEG` | Parlay or teaser | Discretionary; legs are not attributed |
 | `PRE_ARCHIVE` | Placed before sealed runs existed for that sport | Existing `wager_links` attribution where present; otherwise look-back only |
+
+Every link also carries a `reason_code`: `SIGNAL_EXACT`, `SIGNAL_PRICE_DIFF`, `AGAINST_MODEL_EV`, `AGAINST_MODEL_PASS`, `AGAINST_MODEL_RESEARCH_EV`, `MISSING_PROBABILITY`, `MULTI_LEG`, `UNSUPPORTED_SPORT`, `LIVE_BET`, `NON_FULL_GAME`, `UNSUPPORTED_MARKET`, `PRE_ARCHIVE`, `SEAL_BROKEN`, `CHRONOLOGY_UNVERIFIED` (quote or score time missing or out of order), `SCORED_AFTER_PLACEMENT`, `MISMATCHED_LINE_OR_SIDE` (game on a sheet, not this side and line), `MISSING_EVENT` (no recorded run covered the game).
 
 Actual (classes 1–2) and look-back are never added together. A ticket without a match is never $0 for a segment; it is simply not in that segment.
 
@@ -39,12 +41,13 @@ Input: settled and open tickets of the latest accounts import, and every recorde
 7. **Seal check:** a row from a run folder whose seal is not `INTACT` is not used, and the ticket is reported.
 
 The output is an append-only `ticket_sheet_links` table in the **accounts database**, since it is account data. One row per ticket and credited row:
-- ticket reference and accounts import run;
-- `run_key`, `row_no`, `run_archive_sha256`;
-- class, release, role, market, segment (original tier, or research layer and bucket);
-- line and price at score and at placement;
-- stake, P&L and result;
-- linker version.
+- ticket reference and accounts import run; class, reason code, `attribution_basis = original_prebet`;
+- the sheet row: `run_key`, `row_no` (recorded row), `quote_id`, run folder and its seal status;
+- chronology (`VERIFIED`: quote ≤ score ≤ placement), score time and placement time;
+- release, role, market, segment (original tier, or research EV bucket);
+- quoted line and price, placed line and price;
+- the credited view's P(win) and P(push), EV at the sheet price and **push-aware EV at the ticket's own price**;
+- stake, P&L and result; linker version on the link run.
 
 A re-link after a new import adds rows under the new import and never edits old ones.
 
@@ -58,28 +61,33 @@ A re-link after a new import adds rows under the new import and never edits old 
 
 ## 5. Look-back for research segments
 
-Settled tickets are re-scored under the research layer (NBA broad V3) at the ticket's own line and price, with history as of that game, the same way `retro_nba` does for native tiers. Results are grouped by research segment: market × EV bucket (0–2%, 2–5%, 5–10%, 10%+). Each ticket is evaluated once, on the champion's (R4) structural forecast, so a ticket never counts twice. They are labelled `RETROSPECTIVE_CURRENT_AUTHORITY` and never added to actual cash.
+Settled tickets are re-scored under the research layer (NBA broad V3) at the ticket's own line and price, with history as of that game, the same way `retro_nba` does for native tiers. Results are grouped by research segment: market × EV bucket. Each ticket is evaluated once, on the champion's (R4) structural forecast, so a ticket never counts twice. Buckets (lower bound inclusive): `EV_NEGATIVE` (< 0), `EV_0_2` [0, 2%), `EV_2_5` [2, 5%), `EV_5_10` [5, 10%), `EV_10_PLUS` (≥ 10%), `EV_UNAVAILABLE` (no usable probability, e.g. a moneyline without both prices). Negative and unavailable tickets are kept, never dropped or set to zero EV. Each segment carries observed wins, losses and pushes, the sums of predicted P(win) and P(push), and expected P&L at the ticket prices, for calibration. They are labelled `RETROSPECTIVE_CURRENT_AUTHORITY` and never added to actual cash.
 
 ## 6. Weekly P&L package (for ChatGPT)
 
-After the Tuesday import, `python -m gambling accounts weekly-report` writes to `G:\My Drive\Analytics\Gambling\pnl_weekly\<import date>\`:
+After the Tuesday import, cleanse and link, `python -m gambling accounts weekly-report` writes to `G:\My Drive\Analytics\Gambling\pnl_weekly\<export cutoff date, CT>\`:
 
 | File | Contents |
 |---|---|
-| `tickets.csv` | Every ticket of the import: sport, market, side, line, price, stake, P&L, result, placed/settled time, attribution class |
-| `segment_pnl.csv` | Actual cash by sport × release × market × segment, for the week and to date |
-| `lookback_pnl.csv` | Look-back by the same keys, labelled research: native release tiers and broad V3 research buckets (`kind`) |
-| `ticket_sheet_links.csv` | The links: ticket → run, row, price difference |
-| `unattributed.csv` | Primary links not in a signal class (3–6), with the reason |
-| `MANIFEST.json` | Accounts import run ID, coverage dates, row counts, SHA-256 of each file, linker version |
+| `tickets.csv` | **Authoritative actual cash**: every ticket of the import, once: sport, market, side, line, price, stake and P&L (USD), result, placed and settled time, settlement date and week (CT), primary class and reason code |
+| `segment_pnl.csv` | Original pre-bet attribution (`attribution_basis = original_prebet`) by `sport`, `release_id`, `market`, `segment`, `kind` (`signal` / `against_model`). For `week_` and `to_date_`: `bets`, `stake_usd`, `pnl_usd`, `expected_pnl_usd` (null when no bet had a usable probability), `price_diff_bets`, `wins`, `losses`, `pushes`, `prob_bets`, `sum_p_win`, `sum_p_push` |
+| `lookback_pnl.csv` | Retrospective only, never cash: `kind` (`release_tier` / `broad_v3_research`), `attribution_basis` (`retrospective_champion` / `retrospective_challenger` / `retrospective_shadow`; from the report's own label, else the release's registry role), the same keys, and the same cash, expected and calibration columns |
+| `ticket_sheet_links.csv` | Every link with the audit fields of §3 |
+| `unattributed.csv` | Every ticket whose primary link is not a signal, with its reason code |
+| `MANIFEST.json` | Export window and cutoff; report week; the partial week after it; to-date start; reconciliation; import data-quality gates; accounting adjustments; data quality of the links; SHA-256 of each file |
 
-ChatGPT reads the folder via its Drive connector or a direct upload. Segment definitions and column names are agreed with ChatGPT before the first package. The package lives on Google Drive and is never committed to the repository.
+- **Weeks:** Monday–Sunday by settlement date, America/Chicago. The report week is the last complete week before the export cutoff. Settlements after it (the partial week) count to date only, and the manifest lists them.
+- **Cash counted once:** a ticket may sit in several analytical views (D3), so `segment_pnl.csv` is not additive across releases. Authoritative totals are `tickets.csv` and the primary links.
+- **Reconciliation** (`MANIFEST.json` → `reconciliation.balanced`): the same ticket IDs (and their SHA-256) in the import and the primary links; one primary link per ticket; stake and settled P&L equal to the cent; signal plus unattributed P&L equal to the total; the import passed its data-quality gates, which tie the tickets to the raw Bovada transactions (gate values copied into the manifest).
+- **Accounting adjustments** (casino, poker, bonuses, deposits, the prior adjustment) are listed separately and never mixed with ticket P&L.
+
+The package lives on Google Drive and is never committed to the repository.
 
 ## 7. Acceptance
 
 - Unit tests for each class and rule (1–7 in §3), including ties, price differences, open tickets and a broken seal.
 - On real data, link the Dec 8–15 tickets against the sealed Dec 8+ runs. Report the counts per class and the reason for every `NOT_ON_SHEET`, and check them by hand on 10 tickets.
-- The primary links (one per ticket) reconcile to the import's own raw ticket table: same ticket count, and signal P&L plus `unattributed.csv` P&L equal the import's settled total to the cent (`MANIFEST.json` → `reconciliation.balanced`).
+- The primary links reconcile to the import as described in §6 (`MANIFEST.json` → `reconciliation.balanced`).
 - A second link run on the same import adds nothing.
 
 ## 8. Decisions for Berg
@@ -104,6 +112,21 @@ ChatGPT reads the folder via its Drive connector or a direct upload. Segment def
 
 `NOT_ON_SHEET` reasons distinguish "no recorded run covered this game (gap in the run archive)" from "game on a recorded sheet, but not this side and line scored before placement".
 
-**First real link (accounts import 6, 12 recorded NBA runs, no recorded NFL run yet, so every NFL ticket is pre-archive or live):** 1,377 tickets → 189 pre-archive, 9 multi-leg, 1,176 not on a sheet (mostly other sports, live, and 20 NBA games in the Nov 29–Dec 7 gap with no recorded run), 1 signal at a different price (R4 Spread B, +$6.09), 2 against the model (R4 Total, +$1.82). Reconciliation balanced. All three linked tickets and the 22 NBA not-on-sheet tickets were checked by hand. The first Tuesday import after Dec 8 is the first one that overlaps the daily sealed runs.
+**First real link (accounts import 6, 12 recorded NBA runs, no recorded NFL run yet, so every NFL ticket is pre-archive or live):** 1,377 tickets. Reason codes: 1,126 unsupported sport, 189 pre-archive, 28 live, 20 missing event (the Nov 29–Dec 7 NBA gap with no recorded run), 9 multi-leg, 2 mismatched line, 2 missing probability (R4 Total Over on an 11/28 legacy row: R4 does not evaluate Overs, so these are not "against model"), 1 signal at a different price (R4 Spread B, +$6.09; its legacy row has only the decisive-only probability, so expected P&L is null). Reconciliation balanced; report week Nov 30–Dec 6, partial week Dec 7 (10 tickets, +$33.37). All three linked tickets and the 22 NBA not-on-sheet tickets were checked by hand. The first Tuesday import after Dec 8 is the first one that overlaps the daily sealed runs.
 
 Weekly routine (Tuesday, by hand): `accounts import` → `accounts cleanse` → `accounts link` → `accounts weekly-report` (commands in `docs/operations/morning-routine.md`).
+
+## 10. ChatGPT review of the package (2026-12-09)
+
+Approved the six-file structure and keys, with adjustments, all built:
+
+1. Segment metrics named `week_*` / `to_date_*` in USD, with `expected_pnl_usd` (null without a usable probability). `kind` is `signal` / `against_model`, judged on the actual wager's side against the model's own evaluation of that side.
+2. `attribution_basis` separates original pre-bet attribution from retrospective classifications, which never create cash or overwrite the original prediction.
+3. EV bucket keys with explicit bounds, plus `EV_NEGATIVE` and `EV_UNAVAILABLE`. EV at the ticket's own line and price, push-aware.
+4. Auditable links: row ID, release, role, score and placement times, quoted and placed side, line and price, basis and match status. Post-placement scores, unverified chronology and line mismatches are flagged with reason codes, never silently dropped.
+5. `tickets.csv` is the authoritative cash, Monday–Sunday CT settlement weeks, explicit cutoff, partial week and to-date start, reconciliation by ID, count, stake and P&L, and adjustments kept separately.
+6. Calibration: observed W/L/P and the sums of predicted P(win) and P(push) per segment and look-back group.
+
+Two deviations to confirm with ChatGPT:
+- `retrospective_shadow` is added for the NFL look-back's former champion (`stale_champion`), now a SHADOW release; labelling it a challenger would be wrong.
+- `derived_complement` is accepted in the vocabulary but nothing produces it yet: no report derives the opposite side's probability from the selected side's.

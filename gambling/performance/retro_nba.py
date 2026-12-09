@@ -33,6 +33,7 @@ from datetime import date as Date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from gambling.accounts.sheet_links import ev_bucket
 from gambling.models.nba import fullmarket as fm
 from gambling.models.nba import r4_legacy as r4
 from gambling.results.espn import nba_history_rows, write_nba_history
@@ -165,7 +166,10 @@ def evaluate(accounts_db: Path, scoring_db: Path) -> dict:
                         struct[(model, g[1], g[2])] = {"error": str(exc)}
             for t in ts:
                 for model in ("R4", "R3"):
-                    out.append(_classify(t, model, struct, split, v3, cfg, scoring_db, recorded))
+                    row = _classify(t, model, struct, split, v3, cfg, scoring_db, recorded)
+                    if model == "R4":   # research bucket once per ticket, on the champion forecast (incl. negative)
+                        row["research_segment"] = ev_bucket(row.get("broad_ev"))
+                    out.append(row)
     return dict(accounts_run_id=rid, rows=out, skipped=skipped)
 
 
@@ -224,10 +228,7 @@ def _priced(base, diag, r, model, basis) -> dict:
         tier = "Shadow"
     out = {**base, **diag, "retro_tier": tier, "reason": basis}
     if r.get("broad_ev") is not None:          # broad V3 research layer at the ticket's own line and price
-        out.update(broad_p_win=r.get("broad_p_win"), broad_ev=r["broad_ev"])
-        if model == "R4" and r["broad_ev"] > 0:
-            from gambling.accounts.sheet_links import research_segment
-            out["research_segment"] = research_segment(V3_RELEASE, r["broad_ev"])
+        out.update(broad_p_win=r.get("broad_p_win"), broad_p_push=r.get("broad_p_push"), broad_ev=r["broad_ev"])
     t = r.get("tier_score")
     if tier in ("B", "B+") and t:
         out.update(p_win=t["p_win"], p_push=t["p_push"], p_loss=t["p_loss"], ev=t["ev"], full_kelly=t["full_kelly"])
@@ -253,24 +254,43 @@ def summarize(res: dict) -> list[dict]:
     return out
 
 
+def _stats() -> dict:
+    return dict(n=0, stake=0.0, pnl=0.0, wins=0, losses=0, pushes=0, prob_bets=0, sum_p_win=None, sum_p_push=None,
+                expected_pnl=None)          # probability sums stay null (not zero) until a bet has a probability
+
+
+def _add(a: dict, r: dict, p_win, p_push, ev) -> None:
+    """Accumulate one settled ticket: cash, observed W/L/P and, where the model gave a probability, the predicted
+    win and push probabilities and the expected P&L at the ticket's price."""
+    a["n"] += 1
+    a["stake"] = round(a["stake"] + float(r["stake"]), 2)
+    a["pnl"] = round(a["pnl"] + float(r["pnl"]), 2)
+    res = r.get("result")
+    a["wins"] += res == "WIN"; a["losses"] += res == "LOSS"; a["pushes"] += res == "PUSH"  # noqa: E702
+    if p_win not in (None, "") and ev not in (None, ""):
+        a["prob_bets"] += 1
+        a["sum_p_win"] = round((a["sum_p_win"] or 0) + float(p_win), 6)
+        a["sum_p_push"] = round((a["sum_p_push"] or 0) + float(p_push or 0), 6)
+        a["expected_pnl"] = round((a["expected_pnl"] or 0) + float(r["stake"]) * float(ev), 2)
+
+
 def by_segment(res: dict) -> dict:
     """{(release_id, market, tier): {n, stake, pnl}} for qualifying R4/R3 tickets (for the bet-sheet cash block)."""
-    seg = defaultdict(lambda: dict(n=0, stake=0.0, pnl=0.0))
+    seg = defaultdict(_stats)
     for r in res["rows"]:
         if r["retro_status"].endswith("RETRO_QUALIFIED_POSITIVE_EV"):
-            a = seg[(r["release_id"], r["market"], r["retro_tier"])]
-            a["n"] += 1; a["stake"] += r["stake"]; a["pnl"] = round(a["pnl"] + r["pnl"], 2)  # noqa: E702
+            _add(seg[(r["release_id"], r["market"], r["retro_tier"])], r, r.get("p_win"), r.get("p_push"), r.get("ev"))
     return dict(seg)
 
 
 def by_research_segment(res: dict) -> dict:
-    """{(V3 release, market, research segment): {n, stake, pnl}}: settled tickets whose broad V3 EV at the ticket's
-    own price was positive, evaluated once (on the champion's structural forecast) so no ticket counts twice."""
-    seg = defaultdict(lambda: dict(n=0, stake=0.0, pnl=0.0))
+    """{(V3 release, market, EV bucket): stats}: every settled ticket by its broad V3 EV at the ticket's own line and
+    price (EV_NEGATIVE and EV_UNAVAILABLE included), evaluated once on the champion's forecast."""
+    seg = defaultdict(_stats)
     for r in res["rows"]:
         if r.get("research_segment"):
-            a = seg[(V3_RELEASE, r["market"], r["research_segment"])]
-            a["n"] += 1; a["stake"] += r["stake"]; a["pnl"] = round(a["pnl"] + r["pnl"], 2)  # noqa: E702
+            _add(seg[(V3_RELEASE, r["market"], r["research_segment"])], r, r.get("broad_p_win"), r.get("broad_p_push"),
+                 r.get("broad_ev"))
     return dict(seg)
 
 
@@ -279,7 +299,7 @@ def write_report(res: dict, out: Path) -> dict:
     cols = ["bovada_reference", "placed_utc", "settled_utc", "game_date", "event_id", "game", "market", "selection", "side", "line",
             "price_american", "stake", "pnl", "result", "model", "release_id", "attribution_class", "retro_status",
             "retro_tier", "p_win", "p_push", "p_loss", "ev", "full_kelly", "model_home_margin", "model_total",
-            "structural_home_win_p", "broad_p_win", "broad_ev", "research_segment", "reason"]
+            "structural_home_win_p", "broad_p_win", "broad_p_push", "broad_ev", "research_segment", "reason"]
     with open(out / "tickets.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader(); w.writerows(res["rows"])  # noqa: E702
@@ -291,8 +311,11 @@ def write_report(res: dict, out: Path) -> dict:
     with open(out / "summary.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(summ[0]), lineterminator="\n")
         w.writeheader(); w.writerows(summ)  # noqa: E702
-    seg = {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in by_segment(res).items()}
-    rseg = {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in by_research_segment(res).items()}
+    basis = {RELEASE["R4"]: "retrospective_champion", RELEASE["R3"]: "retrospective_challenger",
+             V3_RELEASE: "retrospective_champion"}       # V3 research is evaluated on the champion's forecast
+    seg = {f"{k[0]}|{k[1]}|{k[2]}": {**v, "attribution_basis": basis[k[0]]} for k, v in by_segment(res).items()}
+    rseg = {f"{k[0]}|{k[1]}|{k[2]}": {**v, "attribution_basis": basis[k[0]]}
+            for k, v in by_research_segment(res).items()}
     (out / "segments.json").write_text(json.dumps(dict(attribution_class=CLASS, accounts_run_id=res["accounts_run_id"],
                                                        segments=seg, research_segments=rseg), indent=2),
                                        encoding="utf-8")

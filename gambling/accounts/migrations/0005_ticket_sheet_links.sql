@@ -19,15 +19,27 @@ CREATE TABLE ticket_sheet_links (
  attribution_class TEXT NOT NULL CHECK (attribution_class IN (
    'SHEET_SIGNAL_EXACT', 'SHEET_SIGNAL_PRICE_DIFF', 'SHEET_SCORED_NOT_SIGNAL',
    'NOT_ON_SHEET', 'MULTI_LEG', 'PRE_ARCHIVE')),
+ reason_code TEXT NOT NULL CHECK (reason_code IN (
+   'SIGNAL_EXACT', 'SIGNAL_PRICE_DIFF', 'AGAINST_MODEL_EV', 'AGAINST_MODEL_PASS', 'AGAINST_MODEL_RESEARCH_EV',
+   'MISSING_PROBABILITY', 'MULTI_LEG', 'UNSUPPORTED_SPORT', 'LIVE_BET', 'NON_FULL_GAME', 'UNSUPPORTED_MARKET',
+   'PRE_ARCHIVE', 'SEAL_BROKEN', 'CHRONOLOGY_UNVERIFIED', 'SCORED_AFTER_PLACEMENT', 'MISMATCHED_LINE_OR_SIDE',
+   'MISSING_EVENT')),
  reason TEXT,
+ attribution_basis TEXT CHECK (attribution_basis IS NULL OR attribution_basis = 'original_prebet'),
  sport TEXT, event_id TEXT, market TEXT, side TEXT, away TEXT, home TEXT,
  placed_utc TEXT, settled_utc TEXT, ticket_status TEXT, result TEXT,
  risk_cents INTEGER, net_pnl_cents INTEGER,
  line_placed REAL, price_placed REAL,
- run_key TEXT, run_dir TEXT, archive_status TEXT,             -- the credited sheet run (D1: latest before placement)
- release_id TEXT, release_role TEXT, signal_basis TEXT,       -- ORIGINAL_MODEL | RESEARCH_BROAD_V3 | NOT_SIGNAL
- segment TEXT,                                                -- original tier, or research layer and EV bucket
- line_scored REAL, price_scored REAL, ev_scored REAL, quote_as_of_utc TEXT, score_as_of_utc TEXT,
+ run_key TEXT, row_no INTEGER, quote_id TEXT,                 -- the credited sheet row (D1: latest run before placement)
+ run_dir TEXT, archive_status TEXT,
+ chronology TEXT CHECK (chronology IS NULL OR chronology = 'VERIFIED'),   -- quote <= score <= placement
+ release_id TEXT, release_role TEXT,
+ signal_basis TEXT,                                           -- ORIGINAL_MODEL | RESEARCH_BROAD_V3 | NOT_SIGNAL:<basis>
+ segment TEXT,                                                -- original tier, or research EV bucket (EV_0_2 ...)
+ line_scored REAL, price_scored REAL, ev_scored REAL,
+ p_win_scored REAL, p_push_scored REAL,                       -- the credited view's probabilities (NULL if none)
+ ev_placed REAL,                                              -- push-aware EV at the ticket's own price
+ quote_as_of_utc TEXT, score_as_of_utc TEXT,
  PRIMARY KEY (link_run_id, bovada_reference, link_no)
 );
 CREATE INDEX idx_ticket_links_segment ON ticket_sheet_links(release_id, market, segment);

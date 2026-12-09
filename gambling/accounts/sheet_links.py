@@ -28,10 +28,14 @@ from typing import Optional
 
 from gambling.betsheets import contract as c
 
-LINKER = "gambling.accounts.sheet_links/1"
+LINKER = "gambling.accounts.sheet_links/2"
 SPORTS = ("NBA", "NFL")
 SIGNAL_CLASSES = ("SHEET_SIGNAL_EXACT", "SHEET_SIGNAL_PRICE_DIFF")
-EV_BUCKETS = ((0.02, "0-2%"), (0.05, "2-5%"), (0.10, "5-10%"), (float("inf"), "10%+"))
+# research EV buckets (agreed with ChatGPT 2026-12-09): lower bound inclusive, upper bound exclusive
+EV_BUCKETS = ((0.0, "EV_NEGATIVE"), (0.02, "EV_0_2"), (0.05, "EV_2_5"), (0.10, "EV_5_10"), (float("inf"), "EV_10_PLUS"))
+EV_UNAVAILABLE = "EV_UNAVAILABLE"
+MODEL_MARKETS = ("Moneyline", "Spread", "Total")
+ATTRIBUTION_BASIS = "original_prebet"
 
 
 def _num(v) -> Optional[float]:
@@ -48,14 +52,33 @@ def _t(v) -> Optional[datetime]:
 
 
 def ev_bucket(ev: Optional[float]) -> str:
+    """EV_NEGATIVE (<0), EV_0_2 [0, 2%), EV_2_5 [2, 5%), EV_5_10 [5, 10%), EV_10_PLUS (>=10%), EV_UNAVAILABLE."""
+    if ev is None or ev != ev:
+        return EV_UNAVAILABLE
     for top, name in EV_BUCKETS:
-        if ev is not None and ev < top:
+        if ev < top:
             return name
-    return "unknown"
+    return EV_BUCKETS[-1][1]
 
 
 def research_segment(release_id: str, ev: Optional[float]) -> str:
-    return f"{release_id.split('_')[1] if '_' in release_id else release_id} EV {ev_bucket(ev)}"
+    """The research segment of a broad-layer EV (the release id is carried separately)."""
+    return ev_bucket(ev)
+
+
+def american_profit(price: Optional[float]) -> Optional[float]:
+    if price is None or price == 0:
+        return None
+    return price / 100 if price > 0 else 100 / abs(price)
+
+
+def ev_at_price(p_win: Optional[float], p_push: Optional[float], price: Optional[float]) -> Optional[float]:
+    """Push-aware EV per unit staked at an American price: P(win) * profit - P(loss)."""
+    b = american_profit(price)
+    if p_win is None or b is None:
+        return None
+    p_loss = 1 - p_win - (p_push or 0)
+    return p_win * b - p_loss
 
 
 # ------------------------------------------------------------------------------------------------ tickets
@@ -110,10 +133,12 @@ def load_sheet_rows(scoring_db: Path, data_dir: Path, sports=SPORTS) -> tuple[li
             else:
                 rs = [json.loads(j) for (j,) in con.execute(
                     "SELECT row_json FROM pipeline_sheet_rows WHERE run_key=? ORDER BY row_no", (run_key,))]
+            nos = {(q, rel): n for n, q, rel in con.execute(
+                "SELECT row_no, quote_id, model_release_id FROM pipeline_sheet_rows WHERE run_key=?", (run_key,))}
             for r in rs:
                 r.setdefault("sport", sport)
                 rows.append({**r, "_run_key": run_key, "_run_dir": str(local), "_seal": seal,
-                             "_started": started})
+                             "_started": started, "_row_no": nos.get((r.get("quote_id"), r.get("model_release_id")))})
     return rows, seals
 
 
@@ -133,9 +158,18 @@ def _contract_match(t: dict, leg: dict, r: dict, line: Optional[float]) -> bool:
     return True
 
 
-def _scored_before(r: dict, placed: datetime) -> bool:
-    q, s = _t(r.get("quote_as_of_utc")), _t(r.get("score_as_of_utc")) or _t(r.get("_started"))
-    return q is not None and s is not None and q <= s <= placed and q <= placed
+def _chronology(r: dict, placed: datetime) -> str:
+    """VERIFIED (quote <= score <= placement), AFTER_PLACEMENT, or UNVERIFIED (a time missing or out of order)."""
+    q, sc = _t(r.get("quote_as_of_utc")), _t(r.get("score_as_of_utc")) or _t(r.get("_started"))
+    if q is None or sc is None or q > sc:
+        return "UNVERIFIED"
+    return "VERIFIED" if sc <= placed and q <= placed else "AFTER_PLACEMENT"
+
+
+def _probabilities(r: dict, basis: str) -> tuple[Optional[float], Optional[float]]:
+    if basis == "RESEARCH_BROAD_V3":
+        return _num(r.get("research_p_win")), _num(r.get("research_p_push"))
+    return _num(r.get("p_win")), _num(r.get("p_push"))
 
 
 def _signal(r: dict) -> Optional[tuple[str, str, str]]:
@@ -150,81 +184,122 @@ def _signal(r: dict) -> Optional[tuple[str, str, str]]:
     return basis, rel, research_segment(rel, _num(r.get("research_ev")))
 
 
+def _not_signal(r: dict) -> tuple[str, str, str, str]:
+    """(basis, release, segment, reason_code) for a scored row without a positive-EV signal.
+
+    "Against model" needs the model to have judged this side: a frozen-model EV, a frozen tier of Pass, or a broad
+    research EV. A row the model never evaluated is MISSING_PROBABILITY, not against the model."""
+    if _num(r.get("ev")) is not None:
+        return "ORIGINAL_MODEL", r.get("model_release_id"), r.get("original_tier") or "NONE", "AGAINST_MODEL_EV"
+    if r.get("original_tier") == "Pass":
+        return "ORIGINAL_MODEL", r.get("model_release_id"), "Pass", "AGAINST_MODEL_PASS"
+    rev = _num(r.get("research_ev"))
+    if rev is not None:
+        rel = r.get("research_release_id") or "RESEARCH"
+        return "RESEARCH_BROAD_V3", rel, research_segment(rel, rev), "AGAINST_MODEL_RESEARCH_EV"
+    return "NOT_EVALUATED", r.get("model_release_id"), r.get("original_tier") or "NONE", "MISSING_PROBABILITY"
+
+
 # ------------------------------------------------------------------------------------------------ linking
+def _no_link(base: dict, cls: str, code: str, reason: str) -> list[dict]:
+    return [{**base, "attribution_class": cls, "reason_code": code, "reason": reason}]
+
+
 def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
-    """The link rows for one ticket (first is primary)."""
+    """The link rows for one ticket (first is primary). Every ticket gets a reason_code."""
     base = dict(bovada_reference=t["bovada_reference"], sport=t["sport"], market=t["market"], side=t["direction"],
                 away=t["away"], home=t["home"], placed_utc=t["placed_utc"], settled_utc=t["settled_utc"],
                 ticket_status=t["ticket_status"], result=t["result"], risk_cents=t["risk_cents"],
                 net_pnl_cents=t["net_pnl_cents"], price_placed=t["price_american"], line_placed=_ticket_line(t))
     legs = json.loads(t["legs_json"]) if t["legs_json"] else []
     if t["bet_type"] != "Single" or len(legs) != 1:
-        return [{**base, "attribution_class": "MULTI_LEG", "reason": f"{t['bet_type']} ({len(legs)} legs)"}]
+        return _no_link(base, "MULTI_LEG", "MULTI_LEG", f"{t['bet_type']} ({len(legs)} legs)")
     leg = legs[0]
     base["event_id"] = str(leg.get("event_id", ""))
     if t["sport"] not in SPORTS:
-        return [{**base, "attribution_class": "NOT_ON_SHEET", "reason": "sport not in the first build (D5)"}]
-    if t["is_live"] or (leg.get("period") not in (None, "Game")):
-        return [{**base, "attribution_class": "NOT_ON_SHEET",
-                 "reason": "live bet" if t["is_live"] else f"period {leg.get('period')}"}]
+        return _no_link(base, "NOT_ON_SHEET", "UNSUPPORTED_SPORT", "sport not in the first build (D5)")
+    if t["is_live"]:
+        return _no_link(base, "NOT_ON_SHEET", "LIVE_BET", "live bet")
+    if leg.get("period") not in (None, "Game"):
+        return _no_link(base, "NOT_ON_SHEET", "NON_FULL_GAME", f"period {leg.get('period')}")
+    if t["market"] not in MODEL_MARKETS:
+        return _no_link(base, "NOT_ON_SHEET", "UNSUPPORTED_MARKET", f"market {t['market']}")
     placed = _t(t["placed_utc"])
     first = first_run_utc.get(t["sport"])
     if first is None or placed < first:
-        return [{**base, "attribution_class": "PRE_ARCHIVE", "reason": "placed before the first recorded sheet run"}]
+        return _no_link(base, "PRE_ARCHIVE", "PRE_ARCHIVE", "placed before the first recorded sheet run")
     line = base["line_placed"]
-    cands = [r for r in rows if r.get("sport") == t["sport"] and _contract_match(t, leg, r, line)
-             and _scored_before(r, placed)]
-    broken = [r for r in cands if r["_seal"] == "MODIFIED"]
-    cands = [r for r in cands if r["_seal"] != "MODIFIED"]
+    same = [r for r in rows if r.get("sport") == t["sport"] and _contract_match(t, leg, r, line)]
+    timed = [(r, _chronology(r, placed)) for r in same]
+    cands = [r for r, ch in timed if ch == "VERIFIED" and r["_seal"] != "MODIFIED"]
     if not cands:
-        if broken:
-            reason = "seal broken on the only matching run"
-        elif any(r.get("sport") == t["sport"] and _same_event(t, leg, r) for r in rows):
-            reason = "game on a recorded sheet, but not this side and line scored before placement"
-        else:
-            reason = "no recorded run covered this game (gap in the run archive)"
-        return [{**base, "attribution_class": "NOT_ON_SHEET", "reason": reason}]
+        if any(ch == "VERIFIED" for _, ch in timed):
+            return _no_link(base, "NOT_ON_SHEET", "SEAL_BROKEN", "seal broken on the only matching run")
+        if any(ch == "UNVERIFIED" for _, ch in timed):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
+                            "this contract and line was scored, but quote or score time is missing or out of order")
+        if same:
+            return _no_link(base, "NOT_ON_SHEET", "SCORED_AFTER_PLACEMENT",
+                            "this contract and line was scored only after placement")
+        if any(r.get("sport") == t["sport"] and _same_event(t, leg, r) for r in rows):
+            return _no_link(base, "NOT_ON_SHEET", "MISMATCHED_LINE_OR_SIDE",
+                            "game on a recorded sheet, but not this side and line")
+        return _no_link(base, "NOT_ON_SHEET", "MISSING_EVENT",
+                        "no recorded run covered this game (gap in the run archive)")
     latest = max(_t(r.get("score_as_of_utc")) or _t(r["_started"]) for r in cands)          # D1
     run_rows = [r for r in cands if (_t(r.get("score_as_of_utc")) or _t(r["_started"])) == latest]
     links = []
     for r in run_rows:
-        sig = _signal(r)
         price = _num(r.get("american_odds"))
-        common = dict(run_key=r["_run_key"], run_dir=r["_run_dir"], archive_status=r["_seal"],
-                      release_role=r.get("release_role"), line_scored=_num(r.get("line")), price_scored=price,
-                      quote_as_of_utc=r.get("quote_as_of_utc"), score_as_of_utc=r.get("score_as_of_utc"))
+        common = dict(run_key=r["_run_key"], run_dir=r["_run_dir"], archive_status=r["_seal"], row_no=r.get("_row_no"),
+                      quote_id=r.get("quote_id"), release_role=r.get("release_role"), line_scored=_num(r.get("line")),
+                      price_scored=price, quote_as_of_utc=r.get("quote_as_of_utc"),
+                      score_as_of_utc=r.get("score_as_of_utc") or r.get("_started"), chronology="VERIFIED",
+                      attribution_basis=ATTRIBUTION_BASIS)
+        sig = _signal(r)
         if sig:
             basis, rel, seg = sig
             exact = price is not None and t["price_american"] is not None and abs(price - t["price_american"]) < 1e-9
-            links.append({**base, **common, "attribution_class": "SHEET_SIGNAL_EXACT" if exact
-                          else "SHEET_SIGNAL_PRICE_DIFF", "reason": None if exact else
-                          f"sheet {price:+g}, placed {t['price_american']:+g}", "release_id": rel,
-                          "signal_basis": basis, "segment": seg,
-                          "ev_scored": _num(r.get("ev" if basis == "ORIGINAL_MODEL" else "research_ev"))})
+            cls, code = ("SHEET_SIGNAL_EXACT", "SIGNAL_EXACT") if exact else \
+                ("SHEET_SIGNAL_PRICE_DIFF", "SIGNAL_PRICE_DIFF")
+            reason = None if exact else f"sheet {price:+g}, placed {t['price_american']:+g}"
+            ev_scored = _num(r.get("ev" if basis == "ORIGINAL_MODEL" else "research_ev"))
         else:
-            links.append({**base, **common, "attribution_class": "SHEET_SCORED_NOT_SIGNAL",
-                          "reason": "on the sheet without a positive-EV signal (against model, D4)",
-                          "release_id": r.get("model_release_id"), "signal_basis": "NOT_SIGNAL",
-                          "segment": r.get("original_tier") or "NONE", "ev_scored": _num(r.get("ev"))})
-    # one link per release view (D3): research rows repeat the same V3 signal under R4 and R3; keep one
+            basis, rel, seg, code = _not_signal(r)
+            cls = "SHEET_SCORED_NOT_SIGNAL"
+            reason = ("on the sheet, model did not evaluate this side" if code == "MISSING_PROBABILITY"
+                      else "on the sheet without a positive-EV signal (against model, D4)")
+            ev_scored = _num(r.get("research_ev" if basis == "RESEARCH_BROAD_V3" else "ev"))
+        pw, pp = _probabilities(r, basis) if basis != "NOT_EVALUATED" else (None, None)
+        links.append({**base, **common, "attribution_class": cls, "reason_code": code, "reason": reason,
+                      "release_id": rel, "signal_basis": basis if sig else f"NOT_SIGNAL:{basis}", "segment": seg,
+                      "ev_scored": ev_scored, "p_win_scored": pw, "p_push_scored": pp,
+                      "ev_placed": ev_at_price(pw, pp, t["price_american"])})
+    # one link per release view (D3): research rows repeat the same V3 view under R4 and R3; keep one
     uniq, seen = [], set()
     for lk in links:
-        k = (lk["release_id"], lk["segment"], lk["attribution_class"])
+        k = (lk["release_id"], lk["segment"], lk["attribution_class"], lk["reason_code"])
         if k not in seen:
             seen.add(k)
             uniq.append(lk)
     order = {"SHEET_SIGNAL_EXACT": 0, "SHEET_SIGNAL_PRICE_DIFF": 1, "SHEET_SCORED_NOT_SIGNAL": 2}
     role = {"CHAMPION": 0, "CHALLENGER": 1}
-    uniq.sort(key=lambda lk: (order[lk["attribution_class"]], lk["signal_basis"] != "ORIGINAL_MODEL",
-                              role.get(lk.get("release_role"), 2)))
+    uniq.sort(key=lambda lk: (order[lk["attribution_class"]], lk["reason_code"] == "MISSING_PROBABILITY",
+                              not lk["signal_basis"].endswith("ORIGINAL_MODEL"), role.get(lk.get("release_role"), 2)))
     return uniq
 
 
-COLUMNS = ("link_run_id", "bovada_reference", "link_no", "is_primary", "attribution_class", "reason", "sport",
-           "event_id", "market", "side", "away", "home", "placed_utc", "settled_utc", "ticket_status", "result",
-           "risk_cents", "net_pnl_cents", "line_placed", "price_placed", "run_key", "run_dir", "archive_status",
-           "release_id", "release_role", "signal_basis", "segment", "line_scored", "price_scored", "ev_scored",
-           "quote_as_of_utc", "score_as_of_utc")
+COLUMNS = ("link_run_id", "bovada_reference", "link_no", "is_primary", "attribution_class", "reason_code", "reason",
+           "attribution_basis", "sport", "event_id", "market", "side", "away", "home", "placed_utc", "settled_utc",
+           "ticket_status", "result", "risk_cents", "net_pnl_cents", "line_placed", "price_placed", "run_key",
+           "row_no", "quote_id", "run_dir", "archive_status", "chronology", "release_id", "release_role",
+           "signal_basis", "segment", "line_scored", "price_scored", "ev_scored", "p_win_scored", "p_push_scored",
+           "ev_placed", "quote_as_of_utc", "score_as_of_utc")
+REASON_CODES = ("SIGNAL_EXACT", "SIGNAL_PRICE_DIFF", "AGAINST_MODEL_EV", "AGAINST_MODEL_PASS",
+                "AGAINST_MODEL_RESEARCH_EV", "MISSING_PROBABILITY", "MULTI_LEG", "UNSUPPORTED_SPORT", "LIVE_BET",
+                "NON_FULL_GAME", "UNSUPPORTED_MARKET", "PRE_ARCHIVE", "SEAL_BROKEN", "CHRONOLOGY_UNVERIFIED",
+                "SCORED_AFTER_PLACEMENT", "MISMATCHED_LINE_OR_SIDE", "MISSING_EVENT")
+AGAINST_MODEL_CODES = ("AGAINST_MODEL_EV", "AGAINST_MODEL_PASS", "AGAINST_MODEL_RESEARCH_EV")
 
 
 def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optional[datetime] = None,
@@ -260,7 +335,9 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
         con.commit()
     return {"status": "LINKED", "link_run_id": lrid, "accounts_run_id": rid, "tickets": len(tickets),
             "links": len(out), "counts": counts, "runs": len(seals),
-            "runs_with_broken_seal": sorted(k for k, v in seals.items() if v == "MODIFIED")}
+            "runs_with_broken_seal": sorted(k for k, v in seals.items() if v == "MODIFIED"),
+            # recorded rows only (no research layer): attribution of research signals is incomplete for these runs
+            "runs_without_folder": sorted(k for k, v in seals.items() if v == "FOLDER_MISSING")}
 
 
 def signal_links(accounts_db: Path) -> Optional[dict]:
@@ -282,5 +359,5 @@ def signal_links(accounts_db: Path) -> Optional[dict]:
                            pnl=(r[4] or 0) / 100, settled_utc=r[5]) for r in rows]}
 
 
-__all__ = ["LINKER", "SIGNAL_CLASSES", "classify", "ev_bucket", "link_tickets", "load_sheet_rows", "load_tickets",
+__all__ = ["AGAINST_MODEL_CODES", "COLUMNS", "LINKER", "REASON_CODES", "SIGNAL_CLASSES", "ev_at_price", "classify", "ev_bucket", "link_tickets", "load_sheet_rows", "load_tickets",
            "research_segment", "signal_links"]

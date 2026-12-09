@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import datetime, timezone
 
-from gambling.accounts.sheet_links import classify, ev_bucket, research_segment
+from gambling.accounts.sheet_links import classify, ev_at_price, ev_bucket, research_segment
 
 FIRST = {"NBA": datetime(2026, 11, 28, tzinfo=timezone.utc)}
 
@@ -51,7 +51,7 @@ class Classify(unittest.TestCase):
         self.assertEqual([(lk["release_id"], lk["signal_basis"]) for lk in links],
                          [("NBA_R4_V27_20261030", "ORIGINAL_MODEL"),
                           ("NBA_V3_FULL_MARKET_20261122", "RESEARCH_BROAD_V3")])
-        self.assertEqual(links[1]["segment"], "V3 EV 2-5%")
+        self.assertEqual(links[1]["segment"], "EV_2_5")
 
     def test_research_repeated_under_r4_and_r3_is_one_view(self):
         s = "2026-12-09T14:00:00+00:00"
@@ -62,7 +62,8 @@ class Classify(unittest.TestCase):
 
     def test_against_model(self):                                                      # D4
         [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", ev="-0.03", original_tier="Pass")], FIRST)
-        self.assertEqual((lk["attribution_class"], lk["segment"]), ("SHEET_SCORED_NOT_SIGNAL", "Pass"))
+        self.assertEqual((lk["attribution_class"], lk["segment"], lk["reason_code"]),
+                         ("SHEET_SCORED_NOT_SIGNAL", "Pass", "AGAINST_MODEL_EV"))
 
     def test_other_classes(self):
         s = "2026-12-09T14:00:00+00:00"
@@ -72,22 +73,44 @@ class Classify(unittest.TestCase):
         self.assertEqual(classify(ticket(is_live=1), rows, FIRST)[0]["reason"], "live bet")
         self.assertEqual(classify(ticket(placed_utc="2026-11-20T00:00:00+00:00"), rows, FIRST)[0]["attribution_class"],
                          "PRE_ARCHIVE")
-        self.assertEqual(classify(ticket(selection="Boston Celtics -4.5"), rows, FIRST)[0]["reason"],
-                         "game on a recorded sheet, but not this side and line scored before placement")
+        self.assertEqual(classify(ticket(selection="Boston Celtics -4.5"), rows, FIRST)[0]["reason_code"],
+                         "MISMATCHED_LINE_OR_SIDE")
         other_game = json.dumps([{"event_id": 999, "event_date": "2026-12-11T00:00:00Z", "period": "Game"}])
-        self.assertEqual(classify(ticket(legs_json=other_game, away="X", home="Y"), rows, FIRST)[0]["reason"],
-                         "no recorded run covered this game (gap in the run archive)")
-        self.assertEqual(classify(ticket(), [row("A", "2026-12-09T21:00:00+00:00")], FIRST)[0]["attribution_class"],
-                         "NOT_ON_SHEET")                                                  # scored after the bet
+        self.assertEqual(classify(ticket(legs_json=other_game, away="X", home="Y"), rows, FIRST)[0]["reason_code"],
+                         "MISSING_EVENT")
+        self.assertEqual(classify(ticket(market="Player Points"), rows, FIRST)[0]["reason_code"], "UNSUPPORTED_MARKET")
+        self.assertEqual(classify(ticket(), [row("A", "2026-12-09T21:00:00+00:00")], FIRST)[0]["reason_code"],
+                         "SCORED_AFTER_PLACEMENT")                                        # flagged, not dropped
+        self.assertEqual(classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", quote_as_of_utc="")],
+                                  FIRST)[0]["reason_code"], "CHRONOLOGY_UNVERIFIED")
 
     def test_broken_seal_is_not_used(self):
         [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", _seal="MODIFIED")], FIRST)
-        self.assertEqual((lk["attribution_class"], lk["reason"]),
-                         ("NOT_ON_SHEET", "seal broken on the only matching run"))
+        self.assertEqual((lk["attribution_class"], lk["reason_code"]), ("NOT_ON_SHEET", "SEAL_BROKEN"))
 
-    def test_buckets(self):
-        self.assertEqual([ev_bucket(x) for x in (0.005, 0.03, 0.07, 0.2)], ["0-2%", "2-5%", "5-10%", "10%+"])
-        self.assertEqual(research_segment("NBA_V3_FULL_MARKET_20261122", 0.0875), "V3 EV 5-10%")
+    def test_buckets(self):                       # lower bound inclusive, upper exclusive (agreed 2026-12-09)
+        self.assertEqual([ev_bucket(x) for x in (-0.01, 0.0, 0.0199, 0.02, 0.05, 0.0999, 0.10, None)],
+                         ["EV_NEGATIVE", "EV_0_2", "EV_0_2", "EV_2_5", "EV_5_10", "EV_5_10", "EV_10_PLUS",
+                          "EV_UNAVAILABLE"])
+        self.assertEqual(research_segment("NBA_V3_FULL_MARKET_20261122", 0.0875), "EV_5_10")
+
+    def test_ev_at_placed_price_is_push_aware(self):
+        self.assertAlmostEqual(ev_at_price(0.5, 0.0, -110), 0.5 * 100 / 110 - 0.5)
+        self.assertAlmostEqual(ev_at_price(0.5, 0.04, 150), 0.5 * 1.5 - 0.46)
+        self.assertIsNone(ev_at_price(None, None, -110))
+
+    def test_link_carries_audit_fields(self):
+        r = row("A", "2026-12-09T14:00:00+00:00", p_win="0.55", p_push="0.03", quote_id="BOVADA:1", _row_no=7)
+        [lk] = classify(ticket(price_american=-115.0), [r], FIRST)
+        self.assertEqual((lk["row_no"], lk["quote_id"], lk["chronology"], lk["attribution_basis"]),
+                         (7, "BOVADA:1", "VERIFIED", "original_prebet"))
+        self.assertAlmostEqual(lk["ev_placed"], ev_at_price(0.55, 0.03, -115.0))   # at the ticket's price
+
+    def test_not_evaluated_is_missing_probability_not_against_model(self):
+        r = row("A", "2026-12-09T14:00:00+00:00", ev="", original_tier="NONE", model_status="NOT_EVALUATED_BY_MODEL",
+                research_ev="")
+        [lk] = classify(ticket(), [r], FIRST)
+        self.assertEqual((lk["attribution_class"], lk["reason_code"]), ("SHEET_SCORED_NOT_SIGNAL", "MISSING_PROBABILITY"))
 
 
 if __name__ == "__main__":
