@@ -60,3 +60,12 @@ UNSCORED with blank price columns. Cash P&L and open exposure come from the acco
 nfelo external baseline (step F6) and stays blank until one is supplied; it is always labelled
 `EXTERNAL_BASELINE_NOT_AUTHORIZED`. The shared writer code lives in `gambling/betsheets/v1_common.py`; the NBA writer
 uses the same functions.
+
+## Retrospective attribution (step F4)
+
+`python -m gambling.performance.retro_nfl --accounts-db ... --games ... --out data/accounts/reports/retro-nfl-<date>`
+re-scores settled pregame single NFL tickets with the slate-cutoff champion at the price taken (class
+`RETROSPECTIVE_CURRENT_AUTHORITY`, never pre-bet evidence), with the stale champion beside it. Spread and Total are
+determinable from the ticket's own line (the frozen rule reads only that market's line); Moneyline needs both prices
+and the spread, so it is UNDETERMINED unless a captured board before placement supplies them. The report is written
+outside the repository.
