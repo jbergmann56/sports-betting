@@ -34,6 +34,11 @@ Every PR must update documentation **in the same commit series** as behavior cha
 
 Each PR must declare verification commands/results and whether historical score/EV/tier or real P&L changed. If unable to run required parity tests, keep the PR draft and label it unverified. Never merge a destructive archival cleanup until a separate offline backup is verified.
 
+
+## Model research run reporting
+
+Every Sports-Betting model research run, including blocked, failed and unchanged runs, reports substantive analysis directly to the user. State the objective and hypothesis; exact source artifacts, date range, population, sample sizes, coverage and exclusions; release identity, feature cutoff, quote timing and chronology; methods, assumptions and baseline; supported numerical comparisons; uncertainty and missing evidence; changes, validation and links; full plan status, blockers and next task. Mark unavailable metrics explicitly. Separate descriptive, retrospective, synthetic, out-of-sample, prospective and reconciled actual-cash evidence. This applies to modeling, attribution, calibration, validation, segments, tiers and portfolio/Kelly research. Preserve private account data and frozen authorization.
+
 ## Branch and release policy
 
 `main` = validated integration/production authority. The branches `sport/nfl`, `sport/ncaafb`, `sport/nba`, `sport/nhl`, `sport/ncaabb`, and `ui/streamlit` isolate ongoing work; shared work uses short-lived `feature/core-*` branches. All promotions require PR review, CI, regression evidence, and explicit model-authorization records. Follow `docs/branch-strategy.md`.
