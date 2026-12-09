@@ -351,4 +351,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [The1158-row schedule audit](docs/research/ncaafb/REFERENCE_SCHEDULE_CUTOFF_AUDIT_20261208.md) has zero source-field/date conflicts and zero target/later-start inclusions across604398 repeated pairs. Saved2023 dependency recovered; its original external-source hash and all independent observation/execution clocks remain uncertified. No model/probability/operational change.
 
-- [ ] Inspect original calibration/validation packages for timestamped ID-linked upstream retrieval, rating-checkpoint, feature-build and execution receipts. Preserve retrospective/as-of separation; if exact receipts cannot be recovered, keep chronology blocked and advance an independent supported diagnostic.
+- [x] Inspect original calibration/validation packages for ID-linked timing receipts. Recover exact2023 dependency hash; retain independent observation/execution chronology as blocked within reviewed sources.
+
+
+## NCAAFB original support-package receipts (2026-12-08)
+
+[Receipt audit](docs/research/ncaafb/ORIGINAL_CALIBRATION_RECEIPTS_20261208.md): original validation receipt authenticates the recovered2023 schedule bytes; nested closure and frozen41 hashes match. Four original register rows remain blank/unverified; no historical cutoff or prospective admission. Three packages/56 members/27 CSVs inventoried; no source/model/probability changes.
+
+- [ ] Audit original outer/prequential fold denominators, training/test season disjointness and training-only selection boundaries as independent B5 work; preserve retrospective status and avoid repeating outcome scores or fitting probabilities.

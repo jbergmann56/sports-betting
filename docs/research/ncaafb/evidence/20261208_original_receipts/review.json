@@ -1,0 +1,229 @@
+{
+  "archives": [
+    {
+      "csv_members": [
+        {
+          "columns": [
+            "CaptureUTC",
+            "Outcome"
+          ],
+          "member": "candidate_snapshot.csv",
+          "rows": 4
+        },
+        {
+          "columns": [
+            "Outcome"
+          ],
+          "member": "historical_primary.csv",
+          "rows": 41
+        },
+        {
+          "columns": [],
+          "member": "price_sensitivity.csv",
+          "rows": 8
+        },
+        {
+          "columns": [
+            "CaptureUTC",
+            "KickoffUTC",
+            "FeatureCutoffUTC",
+            "Outcome",
+            "OutcomeSource"
+          ],
+          "member": "prospective_register.csv",
+          "rows": 4
+        },
+        {
+          "columns": [],
+          "member": "season_results.csv",
+          "rows": 3
+        },
+        {
+          "columns": [
+            "date"
+          ],
+          "member": "slate_screen.csv",
+          "rows": 56
+        }
+      ],
+      "filename": "NCAAFB_VALIDATION_SUPPORT.zip",
+      "members": 19,
+      "sha256": "69a56985605ffe36b04ca3a71c7d301c32e2aecd65561172b5b46991a5374b5a"
+    },
+    {
+      "csv_members": [
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/band_calibration.csv",
+          "rows": 2
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/diagnostic_current_probabilities.csv",
+          "rows": 4
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/diagnostic_probability_curve.csv",
+          "rows": 8
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/frozen_primary_population.csv",
+          "rows": 41
+        },
+        {
+          "columns": [
+            "ObservedWinRate"
+          ],
+          "member": "slope_calibration_oct23/model_comparison.csv",
+          "rows": 11
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/nested_choices.csv",
+          "rows": 2
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/outer_predictions.csv",
+          "rows": 78
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/paired_week_bootstrap.csv",
+          "rows": 6
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/posterior_intervals.csv",
+          "rows": 15
+        },
+        {
+          "columns": [],
+          "member": "slope_calibration_oct23/training_prequential_predictions.csv",
+          "rows": 138
+        },
+        {
+          "columns": [],
+          "member": "segmentation_scoring_oct23/strict_close_universe.csv",
+          "rows": 1141
+        },
+        {
+          "columns": [
+            "Date",
+            "CaptureUTC"
+          ],
+          "member": "segmentation_scoring_oct23/betsheet.csv",
+          "rows": 4
+        }
+      ],
+      "filename": "NCAAFB_SLOPE_CALIBRATION_SUPPORT.zip",
+      "members": 22,
+      "sha256": "d26edebb597baa5aafa9a470380546fda084d5aba9f6041ad79c1dc16aab84c5"
+    },
+    {
+      "csv_members": [
+        {
+          "columns": [],
+          "member": "chronological_probability_folds.csv",
+          "rows": 3
+        },
+        {
+          "columns": [],
+          "member": "current_slate_research_screen.csv",
+          "rows": 52
+        },
+        {
+          "columns": [],
+          "member": "expanding_selected_games.csv",
+          "rows": 91
+        },
+        {
+          "columns": [
+            "date",
+            "rating_cutoff_week"
+          ],
+          "member": "inputs/2026_reconstructed_features.csv",
+          "rows": 503
+        },
+        {
+          "columns": [
+            "rating_asof_week8",
+            "slope_asof_week8"
+          ],
+          "member": "inputs/current_proxy.csv",
+          "rows": 136
+        },
+        {
+          "columns": [],
+          "member": "inputs/recovered_2024_scores_sources.csv",
+          "rows": 16
+        },
+        {
+          "columns": [
+            "Date"
+          ],
+          "member": "inputs/source_features.csv",
+          "rows": 1898
+        },
+        {
+          "columns": [],
+          "member": "season_results.csv",
+          "rows": 6
+        },
+        {
+          "columns": [],
+          "member": "weekly_denominator_audit.csv",
+          "rows": 30
+        }
+      ],
+      "filename": "NCAAFB_PROSPECTIVE_SLOPE_REPLAY_20261023.zip",
+      "members": 15,
+      "sha256": "733f70ba5af85199fcca796cc414f107b8c16e09b03686d2edadf8517d20749f"
+    }
+  ],
+  "candidate_snapshot": {
+    "capture_blank": 4,
+    "rows": 4
+  },
+  "nested_closure_sha256": "87ba4bed5ed5aa90e11d073fe12d01972914f743d2dd07a1ce8d5ecd80433ea2",
+  "nested_original_closure_hash_match": true,
+  "objective": "Recover exact dependency hashes and inspect original source timing receipts, without model execution",
+  "prospective_register": {
+    "capture_blank": 4,
+    "feature_cutoff_blank": 4,
+    "kickoff_blank": 4,
+    "member_sha256": "bde6dcb7712dd6223f42c845420c07520ce5c07d961ce9f93b440f44cfb1bd86",
+    "rows": 4,
+    "verified_registration_no": 4
+  },
+  "recovered_2023_dependency_receipt": {
+    "actual_sha256": "7ffc245da1242fc44c021dae724029074aece78544ba498937cc7703417f0dff",
+    "archive": "NCAAFB_VALIDATION_SUPPORT.zip",
+    "exact_match": true,
+    "expected_sha256": "7ffc245da1242fc44c021dae724029074aece78544ba498937cc7703417f0dff",
+    "key": "project_sources/06-cfb_schedules_2023.txt",
+    "member": "source_hashes.json",
+    "member_sha256": "517c063e1245e9cd4e5a03017e87d2757b36b75b6979ff95ff81af79ebe59721",
+    "observation_timestamp_provided": false
+  },
+  "same41_validation_population": true,
+  "scope": {
+    "actual_cash_pnl": false,
+    "historical_reference_rows_targeted": 1158,
+    "independent_historical_cutoffs_recovered": 0,
+    "model_fit_or_scorer_execution": false,
+    "modeldata_import": false,
+    "new_prospective_games": 0
+  },
+  "slope_frozen41_sha256": "cb85b4d2119d18e9dbfcece2f8db5fc079a806541797c6660860cf2fd50041c2",
+  "source_limits": [
+    "A source hash authenticates bytes, not their historical availability",
+    "Prospective normalization replay declares current-week feature freezing as an assumption and does not independently certify native slope chronology",
+    "Library package creation times in2026 do not establish2023\u201325 observation timestamps",
+    "Calibration comparison report explicitly describes retrospective design and chronological replay rather than untouched validation"
+  ],
+  "validation_primary_rows": 41,
+  "validation_primary_sha256": "ba899be8d5a4bb709c339846f5bdc12bb763b37ee10b17152c599dfce6e62f03"
+}
