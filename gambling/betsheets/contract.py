@@ -71,7 +71,7 @@ NFL_EXTENSION_COLUMNS = [
     "nfl_comparison_release_id", "nfl_comparison_tier", "nfl_comparison_status", "nfl_comparison_p_win",
     "nfl_comparison_ev", "nfl_comparison_full_kelly",
     "nfl_quote_freshness_game", "nfl_start_time_conflict",
-    "nfl_baseline_source", "nfl_baseline_p_win", "nfl_baseline_authorization",
+    "nfl_baseline_source", "nfl_baseline_status", "nfl_baseline_p_win", "nfl_baseline_authorization",
 ]
 NFL_V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NFL_EXTENSION_COLUMNS
 NFL_BASELINE_AUTHORIZATION = "EXTERNAL_BASELINE_NOT_AUTHORIZED"

@@ -61,7 +61,7 @@ def _read_schedule(games_csv: Path) -> list[dict]:
 def run_nfl_week(week: Optional[int], board: Path, out_root: Path, scoring_db: Optional[Path], games_csv: Path,
                  as_of_utc: Optional[str] = None, authority: Optional[Authority] = None,
                  now: Optional[datetime] = None, _raw_override: Optional[Path] = None,
-                 accounts_db: Optional[Path] = None) -> dict:
+                 accounts_db: Optional[Path] = None, nfelo: Optional[dict] = None) -> dict:
     """Score a whole NFL week from one board file. ``week`` may be None for a capture (derived from the schedule);
     a pasted board needs it. ``as_of_utc`` is the user-asserted read time of a pasted board."""
     started = now or datetime.now(timezone.utc)
@@ -69,12 +69,12 @@ def run_nfl_week(week: Optional[int], board: Path, out_root: Path, scoring_db: O
     board = Path(board)
     loaded = nfl_board.load_board(board, games=games, week=week, as_of_utc=as_of_utc)
     return _run(started, loaded, games, Path(games_csv), out_root, scoring_db, authority, now,
-                f"{live.SEASON}-W{loaded['week']:02d}", Path(_raw_override or board), accounts_db)
+                f"{live.SEASON}-W{loaded['week']:02d}", Path(_raw_override or board), accounts_db, nfelo)
 
 
 def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], games_csv: Path,
                   authority: Optional[Authority] = None, now: Optional[datetime] = None,
-                  accounts_db: Optional[Path] = None) -> dict:
+                  accounts_db: Optional[Path] = None, nfelo: Optional[dict] = None) -> dict:
     """The games of a capture that start on ``slate`` (Central), scored as one slice of their week."""
     started = now or datetime.now(timezone.utc)
     Date.fromisoformat(slate)
@@ -98,12 +98,31 @@ def run_nfl_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         sliced = Path(tmp) / "slate_capture.csv"
         write_slate_capture(quotes_csv, "NFL", slate, sliced)
         loaded = nfl_board.load_board(sliced, games=games, week=week)
-    return _run(started, loaded, games, games_csv, out_root, scoring_db, authority, now, slate, quotes_csv, accounts_db)
+    return _run(started, loaded, games, games_csv, out_root, scoring_db, authority, now, slate, quotes_csv, accounts_db, nfelo)
+
+
+def _nfelo_baseline(nfelo: Optional[dict], quotes, week: int) -> Optional[dict]:
+    """quote_id -> baseline for every quoted side; comparison only (nfelo never feeds the tier or sizing)."""
+    if not nfelo:
+        return None
+    from gambling.models.nfl import nfelo as nf
+    src = nfelo["source"]
+    label = f"{nf.MODEL}@{(src.get('commit') or 'UNPINNED')[:12]}"
+    out = {}
+    for q in quotes:
+        res = nf.baseline(nfelo["rows"].get((week, nf._code(q.away), nf._code(q.home))), q.market, q.side, q.line)
+        retrieved, start = src.get("retrieved_utc"), q.start_utc
+        if res.get("p_win") is not None and not retrieved:
+            res = dict(status="RETRIEVAL_TIME_UNKNOWN")
+        elif res.get("p_win") is not None and retrieved >= start.replace("Z", "+00:00"):
+            res = dict(status="NFELO_RETRIEVED_AFTER_KICKOFF")
+        out[q.quote_id] = dict(source=label, **res)
+    return out
 
 
 def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, out_root: Path,
          scoring_db: Optional[Path], authority: Optional[Authority], now: Optional[datetime], label: str,
-         raw_path: Path, accounts_db: Optional[Path] = None) -> dict:
+         raw_path: Path, accounts_db: Optional[Path] = None, nfelo: Optional[dict] = None) -> dict:
     week = loaded["week"]
     wi = live.week_inputs(games, week)
     if wi["prev_complete"] != wi["prev_games"]:
@@ -195,9 +214,12 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
         manifest["accounts"] = {"run_id": actual["run_id"], "attribution_status": actual["attribution_status"],
                                 "nfl_placements_through": actual["coverage_last_placed_utc"],
                                 "exposure": actual.get("exposure")}
+    baseline = _nfelo_baseline(nfelo, quotes, week)
+    manifest["inputs"]["nfelo"] = ({k: v for k, v in nfelo["source"].items()} | {"role": "EXTERNAL_BASELINE_NOT_AUTHORIZED"}
+                                   if nfelo else "NONE_SUPPLIED")
     board_info = dict(manifest["inputs"]["board"], source_kind=loaded["source_kind"], raw_sha256=loaded["raw_sha256"])
     manifest["outputs"]["v1"] = write_v1(
         run_dir, rows, board=board_info, run_id=run_id, week=week, slate_boundary=wi["cutoff"],
         pairs={CHAMPION_SLATE: CHAMPION, CHALLENGER_SLATE: CHALLENGER},
-        slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual)
+        slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual, baseline=baseline)
     return finish(run_dir, rows, manifest, now)

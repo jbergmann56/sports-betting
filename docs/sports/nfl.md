@@ -69,3 +69,13 @@ re-scores settled pregame single NFL tickets with the slate-cutoff champion at t
 determinable from the ticket's own line (the frozen rule reads only that market's line); Moneyline needs both prices
 and the spread, so it is UNDETERMINED unless a captured board before placement supplies them. The report is written
 outside the repository.
+
+## nfelo external baseline (step F6)
+
+`daily NFL --week N --fetch-nfelo` downloads `nfelo_games.csv` from greerreNFL/nfelo at the current pinned commit into
+`<data>/nfl/nfelo/<utc>/` (with `nfelo_source.json`: URL, commit, retrieval time, SHA-256); `--nfelo <folder>` reuses a
+saved copy. It is comparison only: Moneyline win probability, and Spread cover probability when the Bovada line equals
+nfelo's closing line exactly; totals are unsupported. Columns `nfl_baseline_*` carry source, status and p, always
+labelled `EXTERNAL_BASELINE_NOT_AUTHORIZED`, and the manifest records `inputs.nfelo`. No upstream code is executed, no
+tier, probability or sizing reads the baseline, and a run without nfelo still produces the sheet (`NOT_SUPPLIED`). A
+baseline fetched after a game's kickoff is not shown for that game.

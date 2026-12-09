@@ -260,6 +260,26 @@ def cmd_accounts(args, paths: Paths) -> int:
 
 
 
+def _nfl_nfelo(args, paths):
+    """nfelo comparison baseline: --nfelo <dir or csv> (a ``fetch`` folder), or --fetch-nfelo to download at the
+    current pinned commit. Never required: without it the sheet carries NOT_SUPPLIED."""
+    from datetime import datetime, timezone
+    from .models.nfl import nfelo
+    if getattr(args, "nfelo", None):
+        p = Path(args.nfelo)
+        csv_path, meta = (p / "nfelo_games.csv", p / "nfelo_source.json") if p.is_dir() else (p, p.with_name("nfelo_source.json"))
+        return nfelo.load(csv_path, meta if meta.is_file() else None)
+    if getattr(args, "fetch_nfelo", False):
+        dest = paths.data_dir / "nfl" / "nfelo" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        try:
+            nfelo.fetch(dest)
+        except Exception as exc:   # noqa: BLE001 - the baseline is optional; the sheet is still produced
+            print(f"WARNING: nfelo fetch failed ({exc}); baseline columns will read NOT_SUPPLIED")
+            return None
+        return nfelo.load(dest / "nfelo_games.csv", dest / "nfelo_source.json")
+    return None
+
+
 def _nfl_accounts(args, paths):
     """Accounts database for the NFL cash and exposure blocks (same defaults as NBA); None when absent or disabled."""
     if args.no_accounts:
@@ -297,7 +317,7 @@ def cmd_daily(args, paths: Paths) -> int:
                     capture = capture / "quotes.csv"
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
             m = run_nfl_week(args.week, capture, paths.data_dir, db, games, as_of_utc=args.as_of,
-                             accounts_db=_nfl_accounts(args, paths))
+                             accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths))
         elif getattr(args, "board", None):
             if args.sport != "NBA":
                 raise PipelineError("--board is implemented for NBA, and for NFL with --week")
@@ -335,7 +355,7 @@ def cmd_daily(args, paths: Paths) -> int:
         else:
             from .pipeline.nfl import run_nfl_daily
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
-            m = run_nfl_daily(args.date, capture, paths.data_dir, db, games, accounts_db=_nfl_accounts(args, paths))
+            m = run_nfl_daily(args.date, capture, paths.data_dir, db, games, accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths))
     except PipelineError as exc:
         print(f"BLOCKED: {exc}")
         return 1
@@ -530,6 +550,10 @@ def build_parser() -> argparse.ArgumentParser:
                        "(required for a pasted board unless the file carries observed times)")
     daily.add_argument("--accounts-db", help="NBA and NFL: accounts SQLite for cash P&L and open exposure "
                        "(default <data>/accounts/accounts.sqlite when present)")
+    daily.add_argument("--nfelo", help="NFL: nfelo comparison baseline, a folder written by --fetch-nfelo (or its "
+                       "nfelo_games.csv). Comparison only; never feeds a tier or sizing")
+    daily.add_argument("--fetch-nfelo", action="store_true", help="NFL: download nfelo_games.csv at the current "
+                       "pinned commit into <data>/nfl/nfelo/<utc>/ (URL, time and hash recorded)")
     daily.add_argument("--no-accounts", action="store_true", help="NBA and NFL: do not join the accounts database")
     daily.add_argument("--dunks-probabilities", help="NBA: JSON records of documented Dunks & Threes pregame probabilities")
     daily.add_argument("--hoops-probabilities", help="NBA: JSON records of documented Hoops pregame probabilities")

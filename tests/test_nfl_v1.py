@@ -158,3 +158,68 @@ class DualRunTests(unittest.TestCase):
         r = compare(want, {"CHAMPION|A@B|Spread": dict(selection="A", tier="T1", p=0.6000001)})
         self.assertEqual(r["mismatches"][0]["verdict"], "DIFF: p")
         self.assertEqual(compare(want, {})["mismatches"][0]["verdict"], "MISSING_IN_APP")
+
+
+NFELO_HEADER = ("game_id,nfelo_home_probability_close,nfelo_home_line_close,nfelo_home_cover_prob_close,"
+                "nfelo_away_cover_prob_close\n")
+
+
+class NfeloBaselineTests(unittest.TestCase):
+    def _write(self, d, rows):
+        csv_path = Path(d) / "nfelo_games.csv"
+        csv_path.write_text(NFELO_HEADER + "\n".join(rows) + "\n", encoding="utf-8")
+        import hashlib
+        (Path(d) / "nfelo_source.json").write_text(json.dumps(dict(
+            url="https://raw.githubusercontent.com/greerreNFL/nfelo/" + "a" * 40 + "/output_data/nfelo_games.csv",
+            commit="a" * 40, retrieved_utc="2026-11-28T13:00:00+00:00",
+            sha256=hashlib.sha256(csv_path.read_bytes()).hexdigest())), encoding="utf-8")
+        return csv_path
+
+    def test_baseline_contract_by_market(self):
+        from gambling.models.nfl import nfelo as nf
+        row = dict(nfelo_home_probability_close="0.8", nfelo_home_line_close="-6.5", nfelo_home_cover_prob_close="0.52",
+                   nfelo_away_cover_prob_close="0.48")
+        self.assertAlmostEqual(nf.baseline(row, "Moneyline", "Away", None)["p_win"], 0.2)
+        self.assertEqual(nf.baseline(row, "Spread", "Home", -6.5), dict(status="EXACT_PUBLISHED_SPREAD", p_win=0.52))
+        self.assertEqual(nf.baseline(row, "Spread", "Away", 6.5)["p_win"], 0.48)
+        self.assertEqual(nf.baseline(row, "Spread", "Home", -7.0), dict(status="LINE_MISMATCH"))
+        self.assertEqual(nf.baseline(row, "Total", "Over", 44.5), dict(status="UNSUPPORTED_TOTAL"))
+        self.assertEqual(nf.baseline(None, "Spread", "Home", -6.5), dict(status="NO_NFELO_GAME"))
+
+    def test_hash_mismatch_is_refused(self):
+        from gambling.models.nfl import nfelo as nf
+        with tempfile.TemporaryDirectory() as d:
+            p = self._write(d, ["2026_12_ATL_MIN,0.8,-6.5,0.52,0.48"])
+            p.write_text(p.read_text() + "\n")
+            with self.assertRaises(ValueError):
+                nf.load(p, Path(d) / "nfelo_source.json")
+
+    def test_run_with_nfelo_labels_comparison_only_and_records_provenance(self):
+        from gambling.models.nfl import nfelo as nf
+        with tempfile.TemporaryDirectory() as d:
+            p = self._write(d, ["2026_12_ATL_MIN,0.8,-6.5,0.52,0.48", "2026_12_CAR_TB,0.4,-2.5,0.5,0.5"])
+            m = run_nfl_week(12, FIX / "w12_quotes.csv", Path(d) / "run", None, FIX / "history.csv",
+                             as_of_utc="2026-11-28T14:00:00Z", now=NOW, nfelo=nf.load(p, Path(d) / "nfelo_source.json"))
+            with open(Path(m["run_dir"]) / "betsheet_v1.csv", newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(m["inputs"]["nfelo"]["commit"], "a" * 40)
+            self.assertEqual(m["inputs"]["nfelo"]["role"], "EXTERNAL_BASELINE_NOT_AUTHORIZED")
+            atl = [r for r in rows if r["away"] == "ATL" and r["market"] == "Moneyline" and r["side"] == "Home"]
+            self.assertTrue(atl)
+            for r in atl:
+                self.assertEqual((r["nfl_baseline_p_win"], r["nfl_baseline_authorization"]),
+                                 ("0.8", "EXTERNAL_BASELINE_NOT_AUTHORIZED"))
+            tot = [r for r in rows if r["market"] == "Total" and r["away"] in ("ATL", "CAR")]
+            self.assertTrue(tot)
+            self.assertTrue(all(r["nfl_baseline_status"] == "UNSUPPORTED_TOTAL" and r["nfl_baseline_p_win"] == "" for r in tot))
+            # games nfelo does not list stay unsupplied, and no champion number moved because of the baseline
+            self.assertTrue(any(r["nfl_baseline_status"] == "NO_NFELO_GAME" for r in rows))
+            base = run_nfl_week(12, FIX / "w12_quotes.csv", Path(d) / "run2", None, FIX / "history.csv",
+                                as_of_utc="2026-11-28T14:00:00Z", now=NOW)
+            with open(Path(base["run_dir"]) / "betsheet_v1.csv", newline="", encoding="utf-8") as f:
+                plain = list(csv.DictReader(f))
+            self.assertTrue(all(r["nfl_baseline_status"] == "NOT_SUPPLIED" for r in plain))
+            self.assertEqual(base["inputs"]["nfelo"], "NONE_SUPPLIED")
+            for a, b in zip(rows, plain):
+                for col in c.CORE_COLUMNS:
+                    self.assertEqual(a[col], b[col], col)

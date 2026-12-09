@@ -9,7 +9,8 @@ the board did not supply.
 Each slate-cutoff row carries its stale (FROZEN_ASOF_FALLBACK) counterpart as ``nfl_comparison_*``; the stale
 releases also appear as rows of their own, marked ``nfl_feature_cutoff=FROZEN_ASOF_FALLBACK``.
 An external baseline (nfelo, step F6) is accepted only as ``nfl_baseline_*`` with authorization
-``EXTERNAL_BASELINE_NOT_AUTHORIZED``; with none supplied the columns stay blank.
+``EXTERNAL_BASELINE_NOT_AUTHORIZED``; with none supplied ``nfl_baseline_status`` is NOT_SUPPLIED and the rest stay blank.
+``baseline`` maps quote_id -> dict(source, status, p_win).
 """
 from __future__ import annotations
 
@@ -60,11 +61,13 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
             r.update(nfl_comparison_release_id=cmp_rel, nfl_comparison_tier=other["original_tier"],
                      nfl_comparison_status=other["model_status"], nfl_comparison_p_win=other["p_win"],
                      nfl_comparison_ev=other["ev"], nfl_comparison_full_kelly=other["full_kelly"])
-        if baseline:
-            b = baseline.get((src["quote_id"]))
-            if b:
-                r.update(nfl_baseline_source=b["source"], nfl_baseline_p_win=b["p_win"],
-                         nfl_baseline_authorization=c.NFL_BASELINE_AUTHORIZATION)
+        b = baseline.get(src["quote_id"]) if baseline else None
+        if b is None:
+            r["nfl_baseline_status"] = "NOT_SUPPLIED"
+        else:
+            r.update(nfl_baseline_source=b["source"], nfl_baseline_status=b["status"])
+            if b.get("p_win") is not None:
+                r.update(nfl_baseline_p_win=b["p_win"], nfl_baseline_authorization=c.NFL_BASELINE_AUTHORIZATION)
         for k in c.NFL_V1_COLUMNS:
             if r[k] == "":
                 r[k] = None
