@@ -132,3 +132,13 @@ The ROADMAP keeps "NBA Plan A 24/33". The 33 milestones are not listed in the re
 - 9 is certified after a week of runs.
 
 That puts it at 6 of 9 verified done, 2 waiting on your decisions and 1 time-gated.
+
+## 9. Decisions (Berg, 2026-12-08 22:41 CT)
+
+1. **Hoops EV removed.** It is gone from the sheet, the contract and the `daily` command. The legacy runtime module keeps its code as frozen evidence.
+2. **Hypothetical-unit backtest and paper columns removed** from `betsheet_v1`. They are mapped as `removed` in the contract.
+3. **D&T scraping for trial use:** see the reply of 2026-12-08. A live check of `dunksandthrees.com/games` at about 04:45Z on Dec 9 showed:
+   - each finished game's win % and predicted score;
+   - the game in progress (SAS @ MEM, 3rd quarter) as "Premium" with no values.
+
+   Non-subscribers see a prediction only after the game is final, so no scrape can produce a pregame value.

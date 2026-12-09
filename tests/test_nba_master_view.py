@@ -32,11 +32,11 @@ RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="O
 
 class MasterView(unittest.TestCase):
     def test_required_fields_in_order(self):
-        self.assertEqual(COLUMNS[:20], [
+        self.assertEqual(COLUMNS[:19], [
             "Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
-            "EV Basis", "EV", "D&T EV", "Hoops EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
+            "EV Basis", "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
             "Full Kelly", "Adjusted Kelly", "Qualification", "Bet Status", "Signal Status"])
-        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[20:]))
+        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[19:]))
 
     def test_native_and_research_rows(self):
         research, native = master_rows([row(), RESEARCH])          # chronological: 5 PM before 8 PM

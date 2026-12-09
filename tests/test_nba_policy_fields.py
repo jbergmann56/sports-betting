@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from gambling.betsheets import contract as c
-from gambling.pipeline.nba_v1 import (DUNKS_NOT_SUPPLIED, HOOPS_NOT_SUPPLIED, bet_status, load_wager_tickets,
+from gambling.pipeline.nba_v1 import (DUNKS_NOT_SUPPLIED, bet_status, load_wager_tickets,
                                       mark_signal_status, qualification)
 
 
@@ -122,7 +122,19 @@ class Contract(unittest.TestCase):
 
     def test_unsupplied_baselines_say_why(self):
         self.assertTrue(DUNKS_NOT_SUPPLIED.startswith("NOT_SUPPLIED"))
-        self.assertIn("unidentified", HOOPS_NOT_SUPPLIED)
+
+    def test_removed_fields_2026_12_08(self):
+        """Hoops (provider unidentified) and the hypothetical-unit backtest/paper columns are not in the sheet."""
+        gone = [x for x in c.V1_COLUMNS if x.startswith(("nba_hoops", "nba_hist_", "nba_paper_"))]
+        self.assertEqual(gone, [])
+        removed = {k for k, (kind, _) in c.RUNTIME_COLUMN_MAP.items() if kind == "removed"}
+        self.assertEqual(removed, {"Hoops EV", "Hoops Status", "Historical Sample Size",
+                                   "Historical Backtest Cash P&L ($)", "Historical Backtest Cash P&L per Bet ($)",
+                                   "Historical Hypothetical Bet Count", "Historical Evidence Basis",
+                                   "Prospective Paper Bets (settled)", "Prospective Paper Cash P&L ($)",
+                                   "Prospective Paper Basis"})
+        from gambling.pipeline.nba_master import COLUMNS
+        self.assertNotIn("Hoops EV", COLUMNS)
 
 
 if __name__ == "__main__":

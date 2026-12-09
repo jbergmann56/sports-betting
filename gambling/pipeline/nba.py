@@ -97,7 +97,7 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   r3_scorer: Optional[Callable[[Path, Path], list[dict]]] = None,
                   full_market: bool = True, board: Optional[dict] = None,
                   accounts_db: Optional[Path] = None, compare_previous: bool = True,
-                  dunks_probabilities: Optional[Path] = None, hoops_probabilities: Optional[Path] = None,
+                  dunks_probabilities: Optional[Path] = None,
                   bref_fallback: bool = False, bref_getter: Optional[Callable] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
 
@@ -110,7 +110,7 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     market layer on, the run also writes the canonical ``betsheet_run_v1`` rows (N4) and, when ``accounts_db`` is
     given, the cash P&L and open-exposure columns from the separate accounts database (N5).
 
-    N6: ``dunks_probabilities`` / ``hoops_probabilities`` attach documented external pregame probabilities (JSON
+    N6: ``dunks_probabilities`` attaches documented external pregame probabilities (JSON
     records as in ``nba_fullmarket.apply_baseline_probabilities``; stored and hashed, never authorizing).
     ``bref_fallback`` extends the history from Basketball-Reference monthly schedules when the recorded ESPN finals
     leave it more than the scorer's 7-day limit behind; raw pages are stored and hashed in the run folder.
@@ -227,8 +227,7 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         fm_rows, _ = fmp.build_rows(snap, "A", verification, note, v3, cfg, fm.v27_segments(),
                                     None, actual, started.isoformat(timespec="seconds"), authority)
         external = {}
-        for name, path, apply in (("dunks_threes", dunks_probabilities, fmp.apply_dunks_probabilities),
-                                  ("hoops", hoops_probabilities, fmp.apply_hoops_probabilities)):
+        for name, path, apply in (("dunks_threes", dunks_probabilities, fmp.apply_dunks_probabilities),):
             if path is not None:
                 raw = Path(path).read_bytes()
                 (inputs / f"{name}_probabilities.json").write_bytes(raw)

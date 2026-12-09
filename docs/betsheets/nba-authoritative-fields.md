@@ -22,7 +22,6 @@ The daily sheet is `master_betsheet_pos_ev` (`.html` interactive, `.xlsx`, `.csv
 | EV Basis | Native frozen-tier probability, or broad V3 calibrated (research) | `ev_signal_basis` |
 | EV | Return per $1 risked, push-aware: `p_win·b − p_loss`, with `p_loss = 1 − p_win − p_push` | `ev` (native) or `research_ev` |
 | D&T EV | Same formula with documented pregame Dunks & Threes probabilities on the same Bovada contract and price | `nba_dunks_threes_ev` / `_status` |
-| Hoops EV | Provider unidentified; the field is retained pending a decision (see audit §4) | `nba_hoops_ev` / `_status` |
 | Actual Cash P&L | Settled cash of wagers linked before placement to this exact release, market and original tier | `cash_pnl` / `cash_coverage` |
 | Cash P&L per Bet | Actual Cash P&L ÷ attributable settled wagers | `cash_pnl_per_bet` |
 | Historical Bet Count | Attributable settled wagers behind Actual Cash P&L | `cash_n_bets` |
@@ -49,12 +48,16 @@ An unavailable value is shown as a dash. The reason for each unavailable column 
    - Postgame or live values are never substituted.
    - Moneyline uses the published win probability. Spread and total need a validated margin-to-probability conversion.
    - Input: `--dunks-probabilities FILE`.
-3. **External research baselines.** The Forecast Card (see the audit) is a separately named research baseline. It is never labelled as D&T or Hoops, and it is not a production field without approval.
-4. **Cash.**
+3. **External research baselines.** The Forecast Card (see the audit) is a separately named research baseline. It is never labelled as D&T, and it is not a production field without approval.
+4. **Removed 2026-12-08 (user decision).**
+   - Hoops EV: provider never identified.
+   - The hypothetical-unit backtest and paper columns (`Historical Sample Size`, `Historical Backtest Cash P&L`, `Historical Hypothetical Bet Count`, `Historical Evidence Basis`, `Prospective Paper *`).
+   - The contract maps these legacy runtime columns as `removed`, and `daily` no longer accepts `--hoops-probabilities`.
+5. **Cash.**
    - Actual cash only, never hypothetical units.
    - Original pre-bet attribution and retrospective attribution are reported separately.
    - Missing records are never treated as $0.
-5. **Daily execution, whenever lines are supplied:**
+6. **Daily execution, whenever lines are supplied:**
    1. Record new finals.
    2. Update history without look-ahead.
    3. Run the frozen scorer on every available market (partial slates are supported).
@@ -64,9 +67,9 @@ An unavailable value is shown as a dash. The reason for each unavailable column 
    7. Compare with the previous run.
 
    A missing benchmark or missing ledger never blocks core scoring. Ties and pushes refund the stake.
-6. **Bovada lines are supplied manually.**
+7. **Bovada lines are supplied manually.**
    - No routine or schedule captures them: `gambling morning` prepares results and cash, and scores only `--board`.
    - The `fetch` command remains a manual tool only.
-7. **Presentation.**
+8. **Presentation.**
    - The interactive standard of `shared-contract.md` (2026-11-29) applies: role and qualification filters with counts, a new-only toggle, sorting, and the displayed signal count, unique contract count and mean EV.
    - Exports keep every row.

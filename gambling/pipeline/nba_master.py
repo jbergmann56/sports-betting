@@ -23,7 +23,7 @@ from gambling.pipeline.nba_board import TEAM_ABBR
 
 NAME = "master_betsheet_pos_ev"
 COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier", "EV Basis",
-           "EV", "D&T EV", "Hoops EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "Full Kelly",
+           "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "Full Kelly",
            "Adjusted Kelly", "Qualification", "Bet Status", "Signal Status",
            "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
 NOTE = ("Adjusted Kelly is the release's recorded calculation (certification in betsheet_v1), not a recommended "
@@ -31,7 +31,7 @@ NOTE = ("Adjusted Kelly is the release's recorded calculation (certification in 
         "Look-back columns are retrospective research: settled tickets the current release would qualify today, not "
         "the result of following these picks, and never added to actual cash.")
 MISSING = "—"
-SIGNED_PCT, PCT = ("EV", "D&T EV", "Hoops EV"), ("Full Kelly", "Adjusted Kelly")
+SIGNED_PCT, PCT = ("EV", "D&T EV"), ("Full Kelly", "Adjusted Kelly")
 MONEY = ("Actual Cash P&L", "Cash P&L per Bet", "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)")
 COUNT = ("Historical Bet Count", "Look-back Bet Count (research)")
 
@@ -88,7 +88,7 @@ def _row(r: dict, *, off_board: bool = False) -> dict:
         "Segment/Tier": f"{mkt} {tier}" if native else f"{mkt} {tier}; broad V3 {r.get('research_tier') or MISSING}",
         "EV Basis": "Native tier (frozen)" if native else "Broad V3 calibrated (research)",
         "EV": _num(r.get("ev" if native else "research_ev")),
-        "D&T EV": _num(r.get("nba_dunks_threes_ev")), "Hoops EV": _num(r.get("nba_hoops_ev")),
+        "D&T EV": _num(r.get("nba_dunks_threes_ev")),
         "Actual Cash P&L": _num(r.get("cash_pnl")), "Cash P&L per Bet": _num(r.get("cash_pnl_per_bet")),
         "Historical Bet Count": _num(r.get("cash_n_bets")),
         "Full Kelly": _num(r.get("full_kelly" if native else "research_full_kelly")),
@@ -124,7 +124,7 @@ def unavailable_reasons(rows: list[dict], v1_rows: list[dict]) -> list[str]:
         vals = sorted({str(r.get(col)) for r in v1_rows if r.get(col) not in (None, "")})
         return "; ".join(v[:160] for v in vals[:3]) or "not recorded"
     out = []
-    checks = [("D&T EV", "nba_dunks_threes_status"), ("Hoops EV", "nba_hoops_status"),
+    checks = [("D&T EV", "nba_dunks_threes_status"),
               ("Actual Cash P&L", "cash_coverage"), ("Adjusted Kelly", "adjusted_kelly_null_reason"),
               ("Look-back Cash P&L (research)", "cash_retro_basis")]
     for col, src in checks:

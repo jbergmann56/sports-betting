@@ -104,7 +104,6 @@ def _exposure(actual: Optional[dict]) -> dict:
 # --- authoritative betsheet fields (2026-12-08): qualification, actual wager status, signal status ---------------
 DUNKS_NOT_SUPPLIED = ("NOT_SUPPLIED: no timestamped pregame D&T forecast for this run (public pregame cells are "
                       "locked; API route needs a subscription and terms check)")
-HOOPS_NOT_SUPPLIED = "NOT_SUPPLIED: Hoops provider unidentified (see 2026-12-08 NBA betsheet requirements audit)"
 _PASS_STATUSES = ("PASS", "EVALUATED_NO_ACTION", "LEAN")
 
 
@@ -240,8 +239,6 @@ def build_v1(daily_rows: list[dict], fm_rows: list[dict], *, board: dict, run_id
         r["nba_bet_status"] = bet_status(r, actual)
         if _blank_text(r.get("nba_dunks_threes_status")):
             r["nba_dunks_threes_status"] = DUNKS_NOT_SUPPLIED
-        if _blank_text(r.get("nba_hoops_status")):
-            r["nba_hoops_status"] = HOOPS_NOT_SUPPLIED
     problems = c.validate_v1(rows)
     if problems:
         raise c.ContractError(f"betsheet_run_v1 validation failed ({len(problems)}): {problems[:5]}")

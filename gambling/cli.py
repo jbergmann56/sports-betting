@@ -291,7 +291,6 @@ def cmd_daily(args, paths: Paths) -> int:
                               r3_release_dir=r3_dir, full_market=not args.no_full_market, board=board,
                               accounts_db=accounts,
                               dunks_probabilities=Path(args.dunks_probabilities) if args.dunks_probabilities else None,
-                              hoops_probabilities=Path(args.hoops_probabilities) if args.hoops_probabilities else None,
                               bref_fallback=not args.no_bref_fallback)
         elif args.sport == "NHL":
             from .pipeline.nhl import run_nhl_daily
@@ -565,7 +564,6 @@ def build_parser() -> argparse.ArgumentParser:
                        "(default <data>/accounts/accounts.sqlite when present)")
     daily.add_argument("--no-accounts", action="store_true", help="NBA: do not join the accounts database")
     daily.add_argument("--dunks-probabilities", help="NBA: JSON records of documented Dunks & Threes pregame probabilities")
-    daily.add_argument("--hoops-probabilities", help="NBA: JSON records of documented Hoops pregame probabilities")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")

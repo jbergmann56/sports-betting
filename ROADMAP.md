@@ -596,9 +596,9 @@ User-adopted requirements, shared with ChatGPT: `docs/betsheets/nba-authoritativ
 - [x] `master_betsheet_pos_ev` follows the required field list and adds an interactive HTML view. Actual pre-bet cash and look-back research cash are separate columns, superseding the earlier same-day look-back-only and no-Bet-status choices. `test_nba_master_view.py` 8/8. Real Dec 8 23:15Z rebuild: model columns unchanged.
 - [x] `gambling morning` no longer captures Bovada; lines are supplied manually (`--board`). The 7 AM task prepares results and look-back cash only. `test_cli_morning.py` 6/6.
 - [x] D&T history: 62 Nov 9–16 values, all retrospective (captured after tip); no pregame D&T ever captured. Forecast Card Dec 6 artifact verified (`237e58e1…`).
-- [ ] Hoops: provider unidentified; removal recommended, awaiting the user's decision.
-- [ ] D&T pregame source: paid route and its terms await the user's decision.
-- [ ] Remove the hypothetical-unit runtime columns from the shared contract (needs ChatGPT agreement).
+- [x] Hoops EV removed (user decision 2026-12-08); contract maps the runtime columns as `removed`; `daily --hoops-probabilities` withdrawn.
+- [ ] D&T pregame source: the public page reveals a game's prediction only after it is final (live check Dec 9 ~04:45Z), so scraping cannot give pregame values; the subscription route awaits the user.
+- [x] Hypothetical-unit backtest/paper columns removed from `betsheet_v1` (user decision 2026-12-08). `test_nba_policy_fields.py` 14/14; full suite 541 OK.
 - [ ] Final certification after one week of clean daily runs with the new fields.
 
 Full suite: 540 tests, OK (5 skipped).
