@@ -4,7 +4,7 @@
 
 1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline refuses stale history itself and falls back to Basketball-Reference.
 2. NBA only: rebuild the look-back cash report (`data\accounts\reports\retro-nba-<UTC time>`) from `data\accounts\accounts.sqlite`. It takes a few minutes. If it fails the run continues on the previous report. New wagers appear only after a new Bovada export is imported into the accounts database.
-3. `fetch --sports NBA`: capture today's Bovada lines. If the capture fails the run stops, so no sheet is ever built from an old board.
+3. `fetch --sports NBA`: capture today's Bovada lines. If the capture fails the run stops, so no sheet is ever built from an old board. Then `ingest --all` loads every capture not yet in the database into the line-history tables (`quote_observations`, `line_movement`). An ingest error is reported but does not stop the sheet.
 4. `daily NBA`: score every market and write a bet sheet for each slate date in the capture from today onward (Central). Lines are often posted only for tomorrow's games; then tomorrow's sheet is written. With `--date YYYY-MM-DD`, only that date is scored. If the capture has no games from today on, the run ends without a sheet and says so.
 
 To score lines you pasted instead of capturing them:
@@ -46,3 +46,12 @@ Commands:
 - Run it now: `Start-ScheduledTask "Gambling NBA morning"`.
 
 Lines move and some games post late, so run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
+
+## What is recorded when a game is run more than once
+
+| What | Where |
+|---|---|
+| Every capture (raw responses, `quotes.csv`, manifest) | `data\captures\<capture id>\`, kept |
+| Every capture's lines as line history | `quote_observations` / `line_movement` in `gambling.sqlite` (`ingest`) |
+| Every scoring run, with that run's line, price, probability, EV and status per row | `pipeline_runs` + `pipeline_sheet_rows` (keyed `NBA:<slate>:<run id>`) and `data\daily\NBA\<slate>\<run id>\` |
+| Change between runs | `new_vs_previous` per row and `nba_signal_status` per signal |

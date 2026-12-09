@@ -399,7 +399,8 @@ def cmd_morning(args, paths: Paths) -> int:
     2. NBA only: rebuild the look-back cash report from the accounts database (a failure is reported and the
        run continues on the previous report).
     3. Lines: ``fetch --sports <sport>`` captures the Bovada board, unless ``--board FILE --as-of UTC`` supplies a
-       pasted board instead. If the capture fails the routine stops: no sheet from an old board.
+       pasted board instead. If the capture fails the routine stops: no sheet from an old board. ``ingest --all``
+       then loads every not-yet-ingested capture into the line-history tables (an error is reported, not fatal).
     4. ``daily <sport>`` on that capture (or the pasted board). Without ``--date``, every slate date in the capture
        from today onward is scored (lines are often posted only for tomorrow's games); with ``--date``, that date.
     """
@@ -422,7 +423,7 @@ def cmd_morning(args, paths: Paths) -> int:
         if args.board:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
-            steps += [("capture", ["fetch", "--sports", sport]), ("sheets", None)]
+            steps += [("capture", ["fetch", "--sports", sport]), ("ingest", ["ingest", "--all"]), ("sheets", None)]
         for name, argv in steps:
             if name == "sheets":
                 from .pipeline.common import capture_slates, latest_capture
@@ -450,7 +451,7 @@ def cmd_morning(args, paths: Paths) -> int:
             if rc != EXIT_OK:
                 print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
                 worst = rc
-                if name not in ("results", "lookback"):
+                if name not in ("results", "lookback", "ingest"):
                     break
     return worst
 
