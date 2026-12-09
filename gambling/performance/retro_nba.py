@@ -38,6 +38,7 @@ from gambling.models.nba import r4_legacy as r4
 from gambling.results.espn import nba_history_rows, write_nba_history
 
 CENTRAL = ZoneInfo("America/Chicago")
+V3_RELEASE = "NBA_V3_FULL_MARKET_20261122"   # broad research layer (registry)
 CLASS = "RETROSPECTIVE_CURRENT_AUTHORITY"
 BASE_HISTORY = r4.FIXTURE / "inputs" / "nba_history_through_2026-11-11.csv"
 BOVADA_NAMES = {"L.A. Clippers": "LA Clippers", "L.A. Lakers": "Los Angeles Lakers"}
@@ -222,6 +223,11 @@ def _priced(base, diag, r, model, basis) -> dict:
     if model == "R3" and base["market"] == "Total" and tier == "B":
         tier = "Shadow"
     out = {**base, **diag, "retro_tier": tier, "reason": basis}
+    if r.get("broad_ev") is not None:          # broad V3 research layer at the ticket's own line and price
+        out.update(broad_p_win=r.get("broad_p_win"), broad_ev=r["broad_ev"])
+        if model == "R4" and r["broad_ev"] > 0:
+            from gambling.accounts.sheet_links import research_segment
+            out["research_segment"] = research_segment(V3_RELEASE, r["broad_ev"])
     t = r.get("tier_score")
     if tier in ("B", "B+") and t:
         out.update(p_win=t["p_win"], p_push=t["p_push"], p_loss=t["p_loss"], ev=t["ev"], full_kelly=t["full_kelly"])
@@ -257,12 +263,23 @@ def by_segment(res: dict) -> dict:
     return dict(seg)
 
 
+def by_research_segment(res: dict) -> dict:
+    """{(V3 release, market, research segment): {n, stake, pnl}}: settled tickets whose broad V3 EV at the ticket's
+    own price was positive, evaluated once (on the champion's structural forecast) so no ticket counts twice."""
+    seg = defaultdict(lambda: dict(n=0, stake=0.0, pnl=0.0))
+    for r in res["rows"]:
+        if r.get("research_segment"):
+            a = seg[(V3_RELEASE, r["market"], r["research_segment"])]
+            a["n"] += 1; a["stake"] += r["stake"]; a["pnl"] = round(a["pnl"] + r["pnl"], 2)  # noqa: E702
+    return dict(seg)
+
+
 def write_report(res: dict, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=False)
     cols = ["bovada_reference", "placed_utc", "settled_utc", "game_date", "event_id", "game", "market", "selection", "side", "line",
             "price_american", "stake", "pnl", "result", "model", "release_id", "attribution_class", "retro_status",
             "retro_tier", "p_win", "p_push", "p_loss", "ev", "full_kelly", "model_home_margin", "model_total",
-            "structural_home_win_p", "reason"]
+            "structural_home_win_p", "broad_p_win", "broad_ev", "research_segment", "reason"]
     with open(out / "tickets.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader(); w.writerows(res["rows"])  # noqa: E702
@@ -275,9 +292,11 @@ def write_report(res: dict, out: Path) -> dict:
         w = csv.DictWriter(f, fieldnames=list(summ[0]), lineterminator="\n")
         w.writeheader(); w.writerows(summ)  # noqa: E702
     seg = {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in by_segment(res).items()}
+    rseg = {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in by_research_segment(res).items()}
     (out / "segments.json").write_text(json.dumps(dict(attribution_class=CLASS, accounts_run_id=res["accounts_run_id"],
-                                                       segments=seg), indent=2), encoding="utf-8")
-    return dict(summary=summ, segments=seg)
+                                                       segments=seg, research_segments=rseg), indent=2),
+                                       encoding="utf-8")
+    return dict(summary=summ, segments=seg, research_segments=rseg)
 
 
 def main(argv=None) -> int:

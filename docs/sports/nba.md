@@ -122,3 +122,5 @@ Every `daily NBA` run writes `features_r4.csv` and `features_r3.csv`. Each holds
 Run archive (2026-12-09): each run also writes `inputs/context/` (accounts, look-back, registry roles, previous signals) and the seal `run_archive.json`; see `docs/operations/morning-routine.md`.
 
 One sheet per run (2026-12-09): `gambling/pipeline/nba_run.py` scores every date on the board with `run_nba_daily` into `runs/<run date>/<run id>/slates/<date>` and writes one combined sheet. Research signals are shown once under V3. Adjusted Kelly has a basis column (release value, or an uncalibrated 1/4-Kelly shadow). Presentation only; no release, tier or threshold changed.
+
+Attribution (2026-12-09): Actual Cash P&L now comes from tickets linked to sealed sheet rows (`accounts link`), and the look-back adds broad V3 research segments (market × EV bucket at the ticket's own price, champion forecast only). No frozen probability, EV, tier or release changed. See `docs/betsheets/attribution-spec.md`.

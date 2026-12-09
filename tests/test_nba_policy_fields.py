@@ -61,9 +61,10 @@ class BetStatus(unittest.TestCase):
         got = bet_status(r(line="-4.5"), self.actual([TICKET]))
         self.assertEqual(got, "SETTLED_WIN (bet at -5 -110)")
 
-    def test_export_older_than_the_quote_is_unknown_not_zero(self):
+    def test_export_older_than_the_quote_names_the_export_date(self):
+        # weekly exports: the status says how old the evidence is (export date in Central time) instead of UNKNOWN
         got = bet_status(r(), self.actual([], export_to="2026-12-07T04:31:08+00:00"))
-        self.assertEqual(got, "UNKNOWN: account export ends 2026-12-07T04:31:08+00:00")
+        self.assertEqual(got, "NOT_BET as of the 12/06 export")
 
     def test_several_tickets(self):
         two = [TICKET, {**TICKET, "result": "LOSS", "placed_utc": "2026-12-08T21:00:00+00:00"}]
@@ -139,3 +140,43 @@ class Contract(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LinkedCash(unittest.TestCase):
+    """Actual cash from ticket_sheet_links (attribution spec): signal links settled by the row's quote time."""
+
+    def test_segment_sum_and_cutoff(self):
+        from gambling.pipeline.nba_v1 import _cash
+        seg = dict(release_id="NBA_R4_V27_20261030", market="Spread", segment="B")
+        links = dict(link_run_id=1, accounts_run_id=6, links=[
+            dict(seg, settled_utc="2026-12-07T04:00:00+00:00", stake=10.0, pnl=9.09),
+            dict(seg, settled_utc="2026-12-08T04:00:00+00:00", stake=10.0, pnl=-10.0),
+            dict(seg, segment="A", settled_utc="2026-12-08T04:00:00+00:00", stake=10.0, pnl=9.09),  # other tier
+            dict(seg, settled_utc="2026-12-09T20:00:00+00:00", stake=10.0, pnl=9.09)])           # after the quote
+        actual = dict(run_id=6, sheet_links=links, exposure=dict(coverage_to="2026-12-08T05:00:00+00:00"))
+        got = _cash(r(original_tier="B", quote_as_of_utc="2026-12-09T14:00:00+00:00"), actual)
+        self.assertEqual((got.get("cash_n_bets"), got.get("cash_pnl")), (2, -0.91))
+        none = _cash(r(original_tier="A", market="Total", quote_as_of_utc="2026-12-09T14:00:00+00:00"), actual)
+        self.assertTrue(none["cash_coverage"].startswith("NO_LINKED_BETS"))
+
+
+class ResearchLookback(unittest.TestCase):
+    """Attribution spec 5: a research row's look-back is broad-V3 tickets in its EV bucket, labelled research."""
+
+    def test_bucket_and_cutoff(self):
+        from gambling.pipeline.nba_v1 import _retro
+        T = dict(market="Spread", model="R4", release_id="NBA_R4_V27_20261030", retro_tier="Pass",
+                 retro_status="EVALUATED_PASS", stake=10.0)
+        retro = dict(accounts_run_id=6, report="retro-nba-x", tickets=[
+            dict(T, research_segment="V3 EV 5-10%", settled_utc="2026-12-07T04:00:00+00:00", pnl=9.09),
+            dict(T, research_segment="V3 EV 5-10%", settled_utc="2026-12-08T04:00:00+00:00", pnl=-10.0),
+            dict(T, research_segment="V3 EV 5-10%", model="R3", settled_utc="2026-12-08T04:00:00+00:00", pnl=5.0),
+            dict(T, research_segment="V3 EV 2-5%", settled_utc="2026-12-08T04:00:00+00:00", pnl=9.09),
+            dict(T, research_segment="V3 EV 5-10%", settled_utc="2026-12-10T04:00:00+00:00", pnl=9.09)])
+        row = r(status="NOT_EVALUATED_BY_MODEL", model_status="NOT_EVALUATED_BY_MODEL", original_tier="NONE",
+                research_ev="0.07", research_release_id="NBA_V3_FULL_MARKET_20261122",
+                quote_as_of_utc="2026-12-09T14:00:00+00:00")
+        got = _retro(row, retro)
+        self.assertEqual((got.get("cash_retro_n_bets"), got.get("cash_retro_pnl")), (2, -0.91))
+        self.assertIn("broad V3 EV", got["cash_retro_basis"])
+        self.assertIn("RETROSPECTIVE", got["cash_retro_basis"])

@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.betsheets import contract as c
+from gambling.pipeline.common import CENTRAL as CT
 from gambling.pipeline.nba_master import write_master
 
 POSITIVE_COLUMNS = ["ev_signal_basis"] + c.V1_COLUMNS
@@ -38,6 +39,9 @@ def _cash(row: dict, actual: Optional[dict]) -> dict:
     through = actual.get("coverage_last_placed_utc")   # last placement with pre-bet attribution evidence
     ledger_to = (actual.get("exposure") or {}).get("coverage_to")   # end of the raw Bovada export coverage
     tier = row.get("original_tier")
+    links = actual.get("sheet_links")
+    if links is not None:     # attribution spec (2026-12-09): tickets linked to the sealed sheet rows they were bet from
+        return _linked_cash(row, actual, links, ledger_to)
     if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
         return dict(cash_coverage="NOT_APPLICABLE: no original tier on this side")
     if actual.get("attribution_status") != "STRICT_PREBET_LINKS":
@@ -52,20 +56,59 @@ def _cash(row: dict, actual: Optional[dict]) -> dict:
                               f"pre-bet attribution evidence through {through}")
 
 
+def row_segment(row: dict) -> Optional[tuple]:
+    """(release, market, segment) a signal on this row is attributed to: the native tier for a frozen-model row,
+    the research layer and EV bucket for a research row; None when the row carries neither."""
+    from gambling.accounts.sheet_links import research_segment
+    tier = row.get("original_tier")
+    if row.get("model_status") != "NOT_EVALUATED_BY_MODEL" and tier not in (None, "", "NONE", "Pass"):
+        return row["model_release_id"], row["market"], tier
+    rev = _num(row.get("research_ev"))
+    if rev is not None and rev > 0 and row.get("research_release_id"):
+        return row["research_release_id"], row["market"], research_segment(row["research_release_id"], rev)
+    return None
+
+
+def _linked_cash(row: dict, actual: dict, links: dict, ledger_to) -> dict:
+    """Actual cash of settled tickets linked (exact or price-difference) to this row's release, market and segment,
+    settled before this row's quote time."""
+    key = row_segment(row)
+    src = (f"ticket links (link run {links.get('link_run_id')}, accounts import {links.get('accounts_run_id')}, "
+           f"export through {ledger_to})")
+    if key is None:
+        return dict(cash_coverage="NOT_APPLICABLE: no original tier or research signal on this side")
+    cutoff = _instant(row["quote_as_of_utc"]) if row.get("quote_as_of_utc") else None
+    mine = [lk for lk in links.get("links", []) if (lk["release_id"], lk["market"], lk["segment"]) == key
+            and lk["settled_utc"] and (cutoff is None or _instant(lk["settled_utc"]) <= cutoff)]
+    if not mine:
+        return dict(cash_coverage=f"NO_LINKED_BETS in {key[0]} {key[1]} {key[2]}: {src}")
+    n, stake, pnl = len(mine), sum(lk["stake"] for lk in mine), sum(lk["pnl"] for lk in mine)
+    return dict(cash_pnl=round(pnl, 2), cash_stake=round(stake, 2), cash_n_bets=n,
+                cash_pnl_per_bet=round(pnl / n, 2), cash_coverage=f"LINKED_PREBET: {src}")
+
+
 def _retro(row: dict, retro: Optional[dict]) -> dict:
     """Cash of tickets the CURRENT release retrospectively qualifies (gambling.performance.retro_nba report)."""
     if retro is None:
         return dict(cash_retro_basis="RETRO_REPORT_NOT_SUPPLIED")
     tier = row.get("original_tier")
-    if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
-        return {}
-    basis = (f"RETROSPECTIVE_CURRENT_AUTHORITY (not pre-bet): settled tickets the release qualifies today at the "
-             f"price taken; accounts run {retro.get('accounts_run_id')}; report {retro.get('report')}")
     cutoff = row.get("quote_as_of_utc") or ""
-    tickets = [t for t in retro.get("tickets", []) if t["release_id"] == row["model_release_id"]
-               and t["market"] == row["market"] and t["retro_tier"] == tier
-               and t["retro_status"].endswith("RETRO_QUALIFIED_POSITIVE_EV")
-               and t["settled_utc"] and _instant(t["settled_utc"]) <= _instant(cutoff)] if cutoff else []
+    if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
+        key = row_segment(row)          # a research signal: broad V3 look-back by EV bucket (attribution spec 5)
+        if key is None:
+            return {}
+        basis = (f"RETROSPECTIVE_CURRENT_AUTHORITY (not pre-bet): settled tickets whose broad V3 EV at the price "
+                 f"taken was in {key[2]}; accounts run {retro.get('accounts_run_id')}; report {retro.get('report')}")
+        tickets = [t for t in retro.get("tickets", []) if t.get("research_segment") == key[2]
+                   and t["market"] == row["market"] and t.get("model") == "R4"
+                   and t["settled_utc"] and _instant(t["settled_utc"]) <= _instant(cutoff)] if cutoff else []
+    else:
+        basis = (f"RETROSPECTIVE_CURRENT_AUTHORITY (not pre-bet): settled tickets the release qualifies today at the "
+                 f"price taken; accounts run {retro.get('accounts_run_id')}; report {retro.get('report')}")
+        tickets = [t for t in retro.get("tickets", []) if t["release_id"] == row["model_release_id"]
+                   and t["market"] == row["market"] and t["retro_tier"] == tier
+                   and t["retro_status"].endswith("RETRO_QUALIFIED_POSITIVE_EV")
+                   and t["settled_utc"] and _instant(t["settled_utc"]) <= _instant(cutoff)] if cutoff else []
     seg = dict(n=len(tickets), stake=sum(float(t["stake"]) for t in tickets),
                pnl=sum(float(t["pnl"]) for t in tickets)) if tickets else None
     basis += f"; tickets settled by {cutoff}"
@@ -178,7 +221,10 @@ def bet_status(r: dict, actual: Optional[dict]) -> str:
         quoted = r.get("quote_as_of_utc")
         if export_to and quoted and _instant(export_to) >= _instant(quoted):
             return "NOT_BET"
-        return f"UNKNOWN: account export ends {export_to or 'unknown'}"
+        if not export_to:
+            return "UNKNOWN: no account export imported"
+        # weekly Tuesday import (2026-12-09): a bet placed after the export is not visible yet
+        return f"NOT_BET as of the {_instant(export_to).astimezone(CT).strftime('%m/%d')} export"
     parts = []
     for t in sorted(mine, key=lambda t: t["placed_utc"] or ""):
         st = "OPEN" if t["status"] != "SETTLED" else f"SETTLED_{t['result'] or 'UNKNOWN'}"

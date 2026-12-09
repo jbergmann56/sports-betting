@@ -1,6 +1,6 @@
-# Attribution spec (all sports): DRAFT for approval
+# Attribution spec (all sports): APPROVED
 
-- **Status:** draft, 2026-12-09. Needs Berg's approval of the decisions in §8 and ChatGPT's review of §6 (the weekly package) before any build.
+- **Status:** approved by Berg 2026-12-09 (decisions D1–D5 as recommended in §8). Built 2026-12-09 for NBA and NFL (§9). ChatGPT still reviews the §6 package format before the first Tuesday package is relied on.
 - **Scope:** links each Bovada ticket to the sealed bet-sheet row it was bet from, so cash P&L is attributable to sport, release, market and original segment. Covers Bet Status, the look-back for research segments, and the weekly P&L package for ChatGPT. Applies to every sport, following `docs/betsheets/betsheet-standard.md`.
 - **Out of scope:** model changes, sizing, promotion decisions. Account data never goes to the public repo.
 
@@ -53,12 +53,12 @@ A re-link after a new import adds rows under the new import and never edits old 
 | Column | Source |
 |---|---|
 | Actual Cash P&L / per Bet / Historical Bet Count | Sums of classes 1–2 for the row's release, market and segment, settled before the row's quote time |
-| Bet Status | This contract's own tickets: `NOT_BET`, `OPEN`, `SETTLED_<result>` (with price or line if different), each stated **as of the import date**, e.g. `NOT_BET (as of Tue 12/15 export)` |
+| Bet Status | This contract's own tickets: `NOT_BET`, `OPEN`, `SETTLED_<result>` (with price or line if different), each stated **as of the import date** when the export ends before the row's quote, e.g. `NOT_BET as of the 12/15 export` |
 | Look-back (research) | The existing retro report, extended to research segments (§5) |
 
 ## 5. Look-back for research segments
 
-Settled tickets are re-scored under the research layer (NBA broad V3) at the ticket's own line and price, with history as of that game, the same way `retro_nba` does for native tiers. Results are grouped by research segment: market × EV bucket. They are labelled `RETROSPECTIVE_CURRENT_AUTHORITY` and never added to actual cash.
+Settled tickets are re-scored under the research layer (NBA broad V3) at the ticket's own line and price, with history as of that game, the same way `retro_nba` does for native tiers. Results are grouped by research segment: market × EV bucket (0–2%, 2–5%, 5–10%, 10%+). Each ticket is evaluated once, on the champion's (R4) structural forecast, so a ticket never counts twice. They are labelled `RETROSPECTIVE_CURRENT_AUTHORITY` and never added to actual cash.
 
 ## 6. Weekly P&L package (for ChatGPT)
 
@@ -68,9 +68,9 @@ After the Tuesday import, `python -m gambling accounts weekly-report` writes to 
 |---|---|
 | `tickets.csv` | Every ticket of the import: sport, market, side, line, price, stake, P&L, result, placed/settled time, attribution class |
 | `segment_pnl.csv` | Actual cash by sport × release × market × segment, for the week and to date |
-| `lookback_pnl.csv` | Look-back by the same keys, labelled research |
+| `lookback_pnl.csv` | Look-back by the same keys, labelled research: native release tiers and broad V3 research buckets (`kind`) |
 | `ticket_sheet_links.csv` | The links: ticket → run, row, price difference |
-| `unattributed.csv` | Tickets in classes 3–6, with the reason |
+| `unattributed.csv` | Primary links not in a signal class (3–6), with the reason |
 | `MANIFEST.json` | Accounts import run ID, coverage dates, row counts, SHA-256 of each file, linker version |
 
 ChatGPT reads the folder via its Drive connector or a direct upload. Segment definitions and column names are agreed with ChatGPT before the first package. The package lives on Google Drive and is never committed to the repository.
@@ -79,7 +79,7 @@ ChatGPT reads the folder via its Drive connector or a direct upload. Segment def
 
 - Unit tests for each class and rule (1–7 in §3), including ties, price differences, open tickets and a broken seal.
 - On real data, link the Dec 8–15 tickets against the sealed Dec 8+ runs. Report the counts per class and the reason for every `NOT_ON_SHEET`, and check them by hand on 10 tickets.
-- The totals of `segment_pnl.csv` plus `unattributed.csv` equal the import's settled total to the cent.
+- The primary links (one per ticket) reconcile to the import's own raw ticket table: same ticket count, and signal P&L plus `unattributed.csv` P&L equal the import's settled total to the cent (`MANIFEST.json` → `reconciliation.balanced`).
 - A second link run on the same import adds nothing.
 
 ## 8. Decisions for Berg
@@ -91,3 +91,19 @@ ChatGPT reads the folder via its Drive connector or a direct upload. Segment def
 | D3 | Contract with signals from two releases (native and research) | (a) credit each release's view, no double count in totals; (b) native wins | **(a)** |
 | D4 | Bets on non-signal rows | (a) "against model" bucket per segment; (b) discretionary | **(a)**: tells you when you overrode the model |
 | D5 | Sports in the first build | (a) NBA and NFL (sealed runs exist); (b) all five | **(a)**: the others as their migrations adopt the standard |
+
+## 9. Build record (2026-12-09)
+
+| Piece | Where |
+|---|---|
+| Tables `link_runs`, `ticket_sheet_links` (append-only), views `latest_link_run`, `latest_ticket_sheet_links` | accounts DB migration `0005_ticket_sheet_links.sql` |
+| Linker (§2–3) | `gambling/accounts/sheet_links.py`; `python -m gambling accounts link` |
+| Weekly package (§6) | `gambling/accounts/weekly_report.py`; `python -m gambling accounts weekly-report [--dest]` |
+| Sheet columns (§4) | `gambling/pipeline/nba_v1.py` (`_linked_cash`, `bet_status`); NFL adopts them with the standard |
+| Research look-back (§5) | `gambling/performance/retro_nba.py` (`research_segment`, `research_segments` in `segments.json`) |
+
+`NOT_ON_SHEET` reasons distinguish "no recorded run covered this game (gap in the run archive)" from "game on a recorded sheet, but not this side and line scored before placement".
+
+**First real link (accounts import 6, 12 recorded NBA runs, no recorded NFL run yet, so every NFL ticket is pre-archive or live):** 1,377 tickets → 189 pre-archive, 9 multi-leg, 1,176 not on a sheet (mostly other sports, live, and 20 NBA games in the Nov 29–Dec 7 gap with no recorded run), 1 signal at a different price (R4 Spread B, +$6.09), 2 against the model (R4 Total, +$1.82). Reconciliation balanced. All three linked tickets and the 22 NBA not-on-sheet tickets were checked by hand. The first Tuesday import after Dec 8 is the first one that overlaps the daily sealed runs.
+
+Weekly routine (Tuesday, by hand): `accounts import` → `accounts cleanse` → `accounts link` → `accounts weekly-report` (commands in `docs/operations/morning-routine.md`).

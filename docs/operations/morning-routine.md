@@ -109,3 +109,16 @@ Only the newest 14 of its own snapshot folders are kept. Nothing else in the fol
 3. Copy it over `data\<name>.sqlite` while nothing is running.
 
 Code is on GitHub and data is on Drive, so the PC can be rebuilt from the two.
+
+## Weekly (Tuesday, by hand): account P&L
+
+After you export from Bovada:
+
+```
+python -m gambling accounts import --export-dir <export folder> --baseline <gambling_pnl_*.sqlite>
+python -m gambling accounts cleanse
+python -m gambling accounts link
+python -m gambling accounts weekly-report
+```
+
+`link` credits each ticket to the latest sealed run that scored it before placement; the next morning's sheet shows the result in Actual Cash P&L and Bet Status. `weekly-report` writes the package for ChatGPT to `G:\My Drive\Analytics\Gambling\pnl_weekly\<export date>\`; check that `MANIFEST.json` shows `"balanced": true`.

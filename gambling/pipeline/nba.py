@@ -352,6 +352,8 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                                              settled_through_utc=as_of_min)
             from gambling.pipeline.nba_v1 import load_wager_tickets
             actual["tickets"] = load_wager_tickets(Path(accounts_db))   # actual wager status, not attribution
+            from gambling.accounts.sheet_links import signal_links
+            actual["sheet_links"] = signal_links(Path(accounts_db))     # None until the first link run
         verification, note = (("PROVISIONAL", f"user-pasted board ({board['format']}); lines and time user-asserted")
                               if pasted else ("VERIFIED", "native Bovada capture"))
         fm_rows, _ = fmp.build_rows(snap, "A", verification, note, v3, cfg, fm.v27_segments(),

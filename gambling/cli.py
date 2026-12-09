@@ -215,6 +215,19 @@ def cmd_accounts(args, paths: Paths) -> int:
     from .accounts import exports
     from .config import PACKAGE_ROOT
 
+    if args.accounts_command in ("link", "weekly-report"):
+        db = Path(args.db) if args.db else paths.data_dir / "accounts" / "accounts.sqlite"
+        if args.accounts_command == "link":
+            from .accounts.sheet_links import link_tickets
+            r = link_tickets(db, paths.database, paths.data_dir)
+            _emit(r)
+            return EXIT_OK
+        from .accounts.weekly_report import weekly_report
+        dest = Path(args.dest) if args.dest else Path(r"G:\My Drive\Analytics\Gambling\pnl_weekly")
+        r = weekly_report(db, paths.data_dir, dest)
+        _emit(r)
+        return EXIT_OK if r["reconciliation"]["balanced"] else EXIT_CHECK_FAILED
+
     if args.accounts_command == "cleanse":  # works on the accounts DB only; takes no --export-dir
         from .accounts.cleanse import run_cleanse
         db = Path(args.db) if args.db else paths.data_dir / "accounts" / "accounts.sqlite"
@@ -699,6 +712,12 @@ def build_parser() -> argparse.ArgumentParser:
     cl = a_commands.add_parser("cleanse", help="DQ-01..DQ-12 cleanse of the accounts DB raw layer (gated, append-only)")
     cl.add_argument("--db", help="accounts database (default <data>/accounts/accounts.sqlite)")
     cl.add_argument("--scoring-db", help="optional gambling.sqlite to reconcile score ids (DQ-10), opened read-only")
+    lk = a_commands.add_parser("link", help="Link the latest import's tickets to the sealed bet-sheet rows they were "
+                                            "bet from (attribution spec; append-only)")
+    lk.add_argument("--db", help="accounts database (default <data>/accounts/accounts.sqlite)")
+    wr = a_commands.add_parser("weekly-report", help="Weekly P&L package for ChatGPT (after import and link)")
+    wr.add_argument("--db", help="accounts database (default <data>/accounts/accounts.sqlite)")
+    wr.add_argument("--dest", help="default G:\\My Drive\\Analytics\\Gambling\\pnl_weekly")
     accounts.set_defaults(handler=cmd_accounts)
 
     sync = commands.add_parser("sync", help="Research<->application handoff controls (read-only; never changes authority)")
