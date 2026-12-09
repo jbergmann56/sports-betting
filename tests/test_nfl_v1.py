@@ -132,3 +132,29 @@ class NflV1Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DualRunTests(unittest.TestCase):
+    """F5: every ChatGPT Authority V1 board, compared at the betsheet_run_v1 level."""
+    BOARDS = (("w11", "w11_quotes.csv", 11, "2026-11-22T14:00:00Z"), ("w12", "w12_quotes.csv", 12, "2026-11-28T14:00:00Z"),
+              ("n17", "n17_quotes.csv", 11, None), ("n18", "n18_quotes.csv", 11, None))
+
+    def test_all_boards_match_chatgpt_at_v1_level(self):
+        from gambling.pipeline.nfl_dualrun import dual_run
+        exp = json.loads((FIX / "expected.json").read_text(encoding="utf-8"))["runs"]
+        with tempfile.TemporaryDirectory() as d:
+            for tag, q, week, as_of in self.BOARDS:
+                with self.subTest(board=tag):
+                    rep = dual_run(FIX / q, week, as_of, exp[tag]["rows"], FIX / "history.csv", Path(d) / tag, now=NOW)
+                    self.assertEqual(rep["mismatches"], [])
+                    self.assertEqual(rep["app_only_challenger"], [])
+                    self.assertEqual(rep["matches"], len(exp[tag]["rows"]))
+                    self.assertTrue(rep["n"] > 0)
+
+    def test_compare_flags_a_changed_probability(self):
+        from gambling.pipeline.nfl_dualrun import compare
+        want = {"CHAMPION|A@B|Spread": dict(selection="A", tier="T1", p=0.6)}
+        self.assertEqual(compare(want, {"CHAMPION|A@B|Spread": dict(selection="A", tier="T1", p=0.6)})["matches"], 1)
+        r = compare(want, {"CHAMPION|A@B|Spread": dict(selection="A", tier="T1", p=0.6000001)})
+        self.assertEqual(r["mismatches"][0]["verdict"], "DIFF: p")
+        self.assertEqual(compare(want, {})["mismatches"][0]["verdict"], "MISSING_IN_APP")
