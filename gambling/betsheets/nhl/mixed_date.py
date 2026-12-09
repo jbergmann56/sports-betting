@@ -61,6 +61,8 @@ def dispatch(raw, *, schedules, external_specs, archive, nhl_db, accounts_db,
     its own verified outputs and history evidence; a failed date cannot silently
     disappear. No combined workbook or display is asserted by this dispatcher.
     """
+    import csv
+    import io
     import json
     from pathlib import Path
     if runner is None:
@@ -82,6 +84,29 @@ def dispatch(raw, *, schedules, external_specs, archive, nhl_db, accounts_db,
     for day,path in schedules.items():
         if json.loads(Path(path).read_text(encoding='utf-8'))['date_ct'] != day:
             raise ValueError('schedule date mismatch')
+    history_inputs = {}
+    history_source_hash = None
+    if archived_csv is not None:
+        source = Path(archived_csv).read_bytes()
+        history_source_hash = pb.sha(source)
+        reader = csv.DictReader(io.StringIO(source.decode('utf-8-sig'),newline=''))
+        fields = reader.fieldnames
+        if not fields or 'date' not in fields or len(fields)!=len(set(fields)):
+            raise ValueError('invalid historical CSV header')
+        dated = []
+        for row in reader:
+            if None in row or any(v is None for v in row.values()):
+                raise ValueError('ragged historical CSV row')
+            dated.append((dt.date.fromisoformat(row['date']),row))
+        for day in parts:
+            cutoff = dt.date.fromisoformat(day)
+            selected = [row for date,row in dated if date < cutoff]
+            if not selected:
+                raise ValueError('no historical CSV rows before '+day)
+            stream = io.StringIO(newline='')
+            writer = csv.DictWriter(stream,fieldnames=fields)
+            writer.writeheader(); writer.writerows(selected)
+            history_inputs[day] = stream.getvalue().encode('utf-8')
     out = Path(output).resolve()
     out.mkdir(parents=True,exist_ok=False)
     (out/'raw.txt').write_bytes(raw)
@@ -89,7 +114,13 @@ def dispatch(raw, *, schedules, external_specs, archive, nhl_db, accounts_db,
     inputs.mkdir()
     for day,data in parts.items():
         (inputs/(day+'.txt')).write_bytes(data)
+    if history_inputs:
+        history_dir = out/'history_inputs'
+        history_dir.mkdir()
+        for day,data in history_inputs.items():
+            (history_dir/(day+'.csv')).write_bytes(data)
     report = dict(format='nhl-mixed-date-dispatch/1',raw_sha256=pb.sha(raw),
+                  historical_source_sha256=history_source_hash,
                   status='STARTED',dates={},combined_delivery=False,
                   live_certified=False,wager_authorization=False)
     for day,data in parts.items():
@@ -99,7 +130,10 @@ def dispatch(raw, *, schedules, external_specs, archive, nhl_db, accounts_db,
                 '--nhl-db',str(nhl_db),'--accounts-db',str(accounts_db),
                 '--paste',str(inputs/(day+'.txt')),'--schedule',str(schedules[day]),
                 '--output',str(out/day)]
-        if archived_csv is not None: args.extend(['--archived-csv',str(archived_csv)])
+        if archived_csv is not None:
+            path = history_dir/(day+'.csv')
+            entry['historical_csv_sha256'] = pb.sha(history_inputs[day])
+            args.extend(['--archived-csv',str(path)])
         if saved_dir is not None: args.extend(['--saved-dir',str(saved_dir)])
         for path in external_specs.get(day,[]): args.extend(['--external-spec',str(path)])
         if csv_only: args.append('--csv-only')
