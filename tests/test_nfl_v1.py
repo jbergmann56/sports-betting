@@ -11,6 +11,7 @@ from gambling.betsheets import contract as c
 from gambling.betsheets import v1_common
 from gambling.pipeline.nfl import STARTED_REASON, run_nfl_week
 from gambling.pipeline import nfl_v1
+from tests.test_nba_adapter import MODEL_ENV
 
 FIX = Path(__file__).parent / "fixtures" / "chatgpt_nfl_authority_v1"
 NOW = datetime(2026, 11, 28, 14, 0, tzinfo=timezone.utc)
@@ -35,6 +36,7 @@ def make_accounts(path: Path):
     c_.close()
 
 
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class NflV1Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -133,6 +135,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class DualRunTests(unittest.TestCase):
     """F5: every ChatGPT Authority V1 board, compared at the betsheet_run_v1 level."""
     BOARDS = (("w11", "w11_quotes.csv", 11, "2026-11-22T14:00:00Z"), ("w12", "w12_quotes.csv", 12, "2026-11-28T14:00:00Z"),
@@ -163,6 +166,7 @@ NFELO_HEADER = ("game_id,nfelo_home_probability_close,nfelo_home_line_close,nfel
                 "nfelo_away_cover_prob_close\n")
 
 
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class NfeloBaselineTests(unittest.TestCase):
     def _write(self, d, rows):
         csv_path = Path(d) / "nfelo_games.csv"

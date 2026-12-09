@@ -10,6 +10,7 @@ from gambling import cli
 from gambling.betsheets import contract as c
 from gambling.models.nfl import live
 from gambling.pipeline import nfl_v1 as v1
+from tests.test_nba_adapter import MODEL_ENV
 
 
 def games(*weeks_days):
@@ -127,6 +128,7 @@ class ShortSheet(unittest.TestCase):
                 self.assertTrue((Path(t) / f"master_betsheet_pos_ev.{n}").is_file())
 
 
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class PipelineRerun(unittest.TestCase):
     def test_second_run_compares_with_the_first_and_short_sheet_is_a_filter(self):
         import csv
@@ -154,6 +156,7 @@ class PipelineRerun(unittest.TestCase):
             self.assertEqual([r["EV"] for r in short if r["Signal Status"] != "REMOVED"], [r["ev"] for r in pos])
 
 
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class KickoffVerification(unittest.TestCase):
     def test_schedule_only_kickoff_is_blocked_from_scoring(self):
         import csv
