@@ -14,10 +14,16 @@ def parse(raw, date, schedule, tolerance=15):
     if not 0 <= tolerance <= 15 or schedule['date_ct'] != date or schedule['full_slate_attested'] is not True or not schedule.get('source'):
         raise ValueError('invalid or unattested schedule')
     games = {}
+    partial_update = schedule.get('partial_update') is True
+    states = ('PRE','STARTED') if partial_update else ('PRE',)
+    captured = None
+    if partial_update:
+        captured = dt.datetime.fromisoformat(schedule['captured_utc'].replace('Z','+00:00'))
+        if captured.tzinfo is None: raise ValueError('partial update requires capture timezone')
     teams = set(pb.TEAMS.values())
     for g in schedule['games']:
         k = (g['away'],g['home']); t = dt.datetime.fromisoformat(g['start_utc'].replace('Z','+00:00'))
-        if k in games or k[0] == k[1] or not set(k) <= teams or t.tzinfo is None or t.astimezone(pb.CT).date() != day or g['state'] != 'PRE':
+        if k in games or k[0] == k[1] or not set(k) <= teams or t.tzinfo is None or t.astimezone(pb.CT).date() != day or g['state'] not in states:
             raise ValueError('invalid or non-pregame schedule')
         games[k] = (g,t)
     x = [v.strip() for v in raw.decode('utf-8-sig').splitlines() if v.strip()]
@@ -40,6 +46,8 @@ def parse(raw, date, schedule, tolerance=15):
         seen.add(k); g,official=games[k]; book=dt.datetime.combine(day,dt.datetime.strptime(t,'%I:%M %p').time(),pb.CT)
         if abs((book-official).total_seconds())>tolerance*60: raise ValueError('start time mismatch')
         start=min(book,official)
+        if g['state'] != 'PRE' or (captured is not None and captured >= start):
+            raise ValueError('pasted game already started or past pregame cutoff')
         pa,ph=optional(al,lambda v:pb.line(v,True)),optional(hl,lambda v:pb.line(v,True))
         over,under=optional(ol,lambda v:pb.total(v,'o')),optional(ul,lambda v:pb.total(v,'u'))
         if (pa is not None and abs(pa)!=1.5) or (ph is not None and abs(ph)!=1.5) or (pa is not None and ph is not None and pa!=-ph) or (over is not None and under is not None and over!=under): raise ValueError('unsupported or unpaired main lines')
@@ -53,10 +61,11 @@ def parse(raw, date, schedule, tolerance=15):
             board.extend(normalized); state='COMPLETE_GAME'
             if first is None: first=(block,subset)
         coverage.append(dict(game=' @ '.join(k),status=state,start_utc=pb.iso(start),priced_sides=sum(v[3] is not None and (v[0]=='ML' or v[2] is not None) for v in q)))
-    for k,(_,t) in games.items():
+    for k,(g,t) in games.items():
         if k in seen: continue
-        slots(k,t,[('ML',k[0],None,None),('ML',k[1],None,None),('PL',k[0],None,None),('PL',k[1],None,None),('OU','Over',None,None),('OU','Under',None,None)],'BLOCKED_GAME_NOT_IN_PASTE')
-        coverage.append(dict(game=' @ '.join(k),status='BLOCKED_GAME_NOT_IN_PASTE',start_utc=pb.iso(t),priced_sides=0))
+        reason = 'BLOCKED_GAME_ALREADY_STARTED' if g['state'] == 'STARTED' or (captured is not None and captured >= t) else 'BLOCKED_GAME_NOT_IN_PASTE'
+        slots(k,t,[('ML',k[0],None,None),('ML',k[1],None,None),('PL',k[0],None,None),('PL',k[1],None,None),('OU','Over',None,None),('OU','Under',None,None)],reason)
+        coverage.append(dict(game=' @ '.join(k),status=reason,start_utc=pb.iso(t),priced_sides=0))
     if not board: raise ValueError('no complete games; frozen V11 cannot score without full paired markets')
     spec=None
     if header:

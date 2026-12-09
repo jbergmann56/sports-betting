@@ -90,3 +90,8 @@ User decision: sportsbook lines are always pasted by the user when operating thr
 ## Completed-result evidence (2026-12-03)
 
 Official completed-result captures are supporting provenance for historical reconciliation only. They do not add or alter bet-sheet columns, EV/Kelly calculations, model tiers, bet status, authorization, or wager/account records. A result import must retain the raw-response hash, capture timestamp, source URL, and per-game evidence while preserving all previously recorded quote and score rows.
+
+
+### NHL date-scoped and partial delivery
+
+The NHL manual runner publishes a manifest-bound data-readiness report independently of display and Excel delivery. Missing optional evidence is not a zero value or certification. In explicitly requested partial-update mode, started games remain unpriced blocked records, and incomplete slate coverage blocks Grand Salami. Unquoted and started games are distinguished. Mixed-date intake requires explicit canonical slate dates; history cutoffs and external forecast inputs are bound separately per slate. Combined display identity includes the Central slate date, and source manifests and row counts must reconcile before CSV/JSON delivery. Combined Excel uses the same native field formatting plus a date column and separate date-readiness evidence; workbook cells are validated against accepted rows before exclusive publication. Retries do not rescore or rewrite accepted source receipts. Actual cash P&L remains dollars, missing Adjusted Kelly remains unavailable, and no model promotion or wager authorization follows from this delivery contract. Offline acceptance does not establish live price freshness, full historical coverage or actual ledger completeness.

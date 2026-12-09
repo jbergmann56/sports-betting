@@ -317,3 +317,8 @@ Follow-up PR #35 adds migration `0006_external_forecast_evidence.sql` and `gambl
 ### NHL completed-results follow-up — official score evidence (2026-12-03)
 
 Follow-up branch `feature/nhl-completed-results` adds strict normalization and provenance-backed import for completed NHL score API responses. Only `FINAL`/`OFF` games with valid IDs, teams, timestamps, and integer scores are accepted. Capture and row evidence is stored append-only in `official_result_captures` and `official_result_rows`; duplicate replay is idempotent, tampered evidence is rejected, and frozen scoring/history inputs are not overwritten.
+
+
+### NHL Plan B operational follow-up — 2026-12-08
+
+PR #58 follows the already merged PR #23. Readiness publication, late-slate intake, independently dated history/scoring dispatch, and combined verified CSV/JSON/Excel delivery have passed offline acceptance. Native archived replay verified 90 quoted model records across 900 fields and 7,172 combined workbook cells; independent partial-market replay verified 24 numeric scores and 7,035 primary-view cells. B15/B16 are accepted for the manual offline release, not live quote freshness or complete results coverage. B13 (newer actual-settlement ledger and exact attribution) remains open; stale or unavailable actual P&L is explicitly labeled, not inferred. B17 follows final PR verification. Existing separate official-results, PuckCast and cross-assistant research work is preserved. No frozen model, tier, Kelly or authorization changes.
