@@ -32,13 +32,14 @@ The columns, in order:
 | 12 | Actual Cash P&L |
 | 13 | Cash P&L per Bet |
 | 14 | Historical Bet Count |
-| 15 | Full Kelly |
-| 16 | Adjusted Kelly |
-| 17 | Adjusted Kelly Basis |
-| 18 | Qualification |
-| 19 | Bet Status |
-| 20 | Signal Status |
-| 21–23 | Look-back Cash P&L / per Bet / Bet Count, each marked **(research)** |
+| 15 | **P&L Current To** (Central time: the last Bovada export imported, or the row's quote time if earlier) |
+| 16 | Full Kelly |
+| 17 | Adjusted Kelly |
+| 18 | Adjusted Kelly Basis |
+| 19 | Qualification |
+| 20 | Bet Status |
+| 21 | Signal Status |
+| 22–24 | Look-back Cash P&L / per Bet / Bet Count, each marked **(research)** |
 
 Sports may add columns for their own comparisons, for example NFL's stale-champion comparison. They never remove or rename the columns above.
 
@@ -86,7 +87,7 @@ No frozen model, coefficient, calibration, tier, threshold, registry role or siz
 ## 7. Per-sport adoption checklist
 
 - [ ] One run folder per run; per-slate records under `slates/`; one combined sheet.
-- [ ] Short sheet columns 1–23 in order, with the sport's baseline named in column 11.
+- [ ] Short sheet columns 1–24 in order, with the sport's baseline named in column 11 and P&L Current To in column 15.
 - [ ] Research signals once under their layer; Adjusted Kelly with basis; three separate statuses.
 - [ ] Signal Status against the latest earlier run that scored the game.
 - [ ] Archive context, features, seal; `reproduce` returns REPRODUCED on a real run.

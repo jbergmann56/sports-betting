@@ -25,6 +25,7 @@ The daily sheet is `master_betsheet_pos_ev` (`.html` interactive, `.xlsx`, `.csv
 | Actual Cash P&L | Settled cash of wagers linked before placement to this exact release, market and original tier | `cash_pnl` / `cash_coverage` |
 | Cash P&L per Bet | Actual Cash P&L ÷ attributable settled wagers | `cash_pnl_per_bet` |
 | Historical Bet Count | Attributable settled wagers behind Actual Cash P&L | `cash_n_bets` |
+| P&L Current To | How current the account P&L is, in Central time: the end of the last imported Bovada export (weekly), or the row's quote time if earlier. Blank without an accounts import | `cash_current_to_utc` |
 | Full Kelly | Unadjusted single-bet Kelly on the applicable probabilities | `full_kelly` or `research_full_kelly` |
 | Adjusted Kelly | The release's own recorded value where one exists. Otherwise an uncalibrated shadow of 1/4 x Full Kelly (user decision 2026-12-09), until a calibrated V3 shrinkage is approved. `Adjusted Kelly Basis` says which. | `adjusted_kelly` + `adjusted_kelly_certification`; shadow in the short sheet |
 | Qualification | Production-qualified, Challenger, Research, Shadow or Pass; "Not evaluated" when the frozen rule did not evaluate the side and no research signal exists | `nba_qualification` |

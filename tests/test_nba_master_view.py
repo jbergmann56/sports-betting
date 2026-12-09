@@ -32,11 +32,24 @@ RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="O
 
 class MasterView(unittest.TestCase):
     def test_required_fields_in_order(self):
-        self.assertEqual(COLUMNS[:20], [
+        self.assertEqual(COLUMNS[:21], [
             "Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
             "EV Basis", "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
-            "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status"])
-        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[20:]))
+            "P&L Current To", "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status",
+            "Signal Status"])
+        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[21:]))
+
+    def test_pnl_current_to(self):
+        from gambling.pipeline.nba_v1 import pnl_current_to
+        actual = dict(run_id=6, exposure=dict(coverage_to="2026-12-08T05:42:59+00:00"))
+        # the export is older than the quote: P&L is current to the export (Central time on the sheet)
+        got = pnl_current_to({"quote_as_of_utc": "2026-12-09T13:00:00+00:00"}, actual)
+        self.assertEqual(master_rows([row(cash_current_to_utc=got)])[0]["P&L Current To"], "12/07/2026 11:42 PM CT")
+        # a quote older than the export: only tickets settled before the quote count
+        self.assertEqual(pnl_current_to({"quote_as_of_utc": "2026-12-07T20:00:00+00:00"}, actual),
+                         "2026-12-07T20:00:00+00:00")
+        self.assertIsNone(pnl_current_to({}, None))
+        self.assertIsNone(master_rows([row()])[0]["P&L Current To"])
 
     def test_native_and_research_rows(self):
         research, native = master_rows([row(), RESEARCH])          # chronological: 5 PM before 8 PM

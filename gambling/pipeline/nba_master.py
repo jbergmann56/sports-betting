@@ -26,11 +26,11 @@ from gambling.pipeline.nba_board import TEAM_ABBR
 
 NAME = "master_betsheet_pos_ev"
 COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier", "EV Basis",
-           "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "Full Kelly",
+           "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "P&L Current To", "Full Kelly",
            "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
            "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
 NOTE = ("Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
-        "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed. "
+        "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, settled by the P&L Current To time (the last Bovada export imported, weekly). "
         "Look-back columns are retrospective research: settled tickets the current release would qualify today, not "
         "the result of following these picks, and never added to actual cash.")
 MISSING = "—"
@@ -98,6 +98,16 @@ def adjusted_kelly(r: dict, native: bool) -> tuple[Optional[float], str]:
     return max(full, 0.0) * SHADOW_FRACTION, SHADOW_BASIS
 
 
+def _current_to(v) -> Optional[str]:
+    """The account P&L cutoff in Central time, e.g. 12/07/2026 11:42 PM CT (the last Bovada export imported)."""
+    if not v:
+        return None
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    t = datetime.fromisoformat(str(v).replace("Z", "+00:00")).astimezone(ZoneInfo("America/Chicago"))
+    return t.strftime("%m/%d/%Y %I:%M %p CT")
+
+
 def _row(r: dict, *, off_board: bool = False) -> dict:
     native = r.get("ev_signal_basis") == "ORIGINAL_MODEL" or (
         r.get("ev_signal_basis") is None and _num(r.get("ev")) is not None)
@@ -118,6 +128,7 @@ def _row(r: dict, *, off_board: bool = False) -> dict:
         "D&T EV": _num(r.get("nba_dunks_threes_ev")),
         "Actual Cash P&L": _num(r.get("cash_pnl")), "Cash P&L per Bet": _num(r.get("cash_pnl_per_bet")),
         "Historical Bet Count": _num(r.get("cash_n_bets")),
+        "P&L Current To": _current_to(r.get("cash_current_to_utc")),
         "Full Kelly": _num(r.get("full_kelly" if native else "research_full_kelly")),
         "Adjusted Kelly": adj, "Adjusted Kelly Basis": adj_basis,
         "Qualification": r.get("nba_qualification") or MISSING,

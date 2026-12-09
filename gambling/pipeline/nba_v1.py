@@ -119,6 +119,21 @@ def _retro(row: dict, retro: Optional[dict]) -> dict:
                 cash_retro_basis=basis)
 
 
+def pnl_current_to(row: dict, actual: Optional[dict]) -> Optional[str]:
+    """How current the row's account P&L is (UTC): the end of the last imported Bovada export, or the row's quote
+    time when that is earlier (only tickets settled before the quote count). None without an accounts import."""
+    if not actual or actual.get("run_id") is None:
+        return None
+    ledger_to = (actual.get("exposure") or {}).get("coverage_to")
+    if not ledger_to:
+        return None
+    quote = row.get("quote_as_of_utc")
+    end = _instant(ledger_to)
+    if quote and _instant(quote) < end:
+        end = _instant(quote)
+    return end.isoformat()
+
+
 def _instant(v: str):
     from datetime import datetime, timezone
     return datetime.fromisoformat(str(v).replace("Z", "+00:00")).astimezone(timezone.utc)
@@ -281,6 +296,7 @@ def build_v1(daily_rows: list[dict], fm_rows: list[dict], *, board: dict, run_id
                  board_sha256=board["raw_sha256"], start_time_source=_start_source(r, board))
         r.update(_cash(r, actual))
         r.update(_retro(r, retro))
+        r["cash_current_to_utc"] = pnl_current_to(r, actual)
         r.update(exposure)
         r["nba_qualification"] = qualification(r)
         r["nba_bet_status"] = bet_status(r, actual)
