@@ -167,6 +167,10 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB Plan A research checkpoint — 2026-12-08
+
+The A6 original season-week certification remains blocked by the absent original WEEK source. The frozen boundary script also requires two external CSVs absent from this checkout. The archived November 10 `season_week=2` is explicitly inferred; three captures repeat 56 event rows rather than adding independent games. A9 boundary code can be inspected but its archived fixture cannot be executed here. Next: recover and hash the original week source and dated feature inputs, then compare event-level cutoffs before generalizing replay parity. No model or authorization change.
+
 ## NCAABB operational betsheet workflow — 2026-12-02
 
 - [x] Synchronize the manual Bovada parser, cash-manifest validator, pregame gate, same-date replay/export interfaces, workflow documentation, acceptance record, and focused regression tests into `sport/ncaabb` (merged PR #33).
