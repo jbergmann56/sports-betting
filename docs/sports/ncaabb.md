@@ -51,3 +51,7 @@ This workflow remains research-only. The December 1 workbook is preserved as an 
 ## Input-gate hardening (2026-12-02)
 
 The operational gate now rejects empty boards and invalid tip dates, validates required ISO-8601 start times, validates optional scoring timestamps, and has explicit regression coverage for missing total prices. The focused operational suite passes 25/25. This remains research-only; quote timing, fresh-date feature acquisition, and V5 production authorization remain unresolved.
+
+### NCAABB read-only cash export (2026-12-07)
+
+`gambling/betsheets/ncaabb/cash_reference.py` exports settled NCAABB cash from the accounts database (schema 4) without writing to it. It checks the source hash, backup, DQ run, market controls and integer cents. Cash is assigned to a model segment only when the original score, the pregame quote and the ticket placement time are all verified in order; other cash stays unattributed. Outputs are account data and stay outside Git. It changes no model, tier, EV or authorization.

@@ -79,3 +79,37 @@ For every model research run, including scheduled overnight runs and runs with n
 5. What changed since the previous run, decision implications, tests and verification results, evidence and PR/commit links where applicable, full current plan status, exact blockers and next task.
 
 If no analysis could be completed, state what was checked, why it was blocked, and the evidence needed to proceed. Mark unavailable figures explicitly; do not fabricate estimates. This reporting contract applies to model evaluation, calibration, attribution, validation, segment/tier research and portfolio/Kelly methodology across every sport. Reporting does not itself change release authorization.
+
+## Authoritative project settings
+
+The user reaffirmed these rules as mandatory project settings on 2026-11-29. They apply to all contributors and assistants throughout this repository. `AGENTS.md` and `CLAUDE.md` are entry points to this canonical contract. Sport specifications and implementation settings must conform to it. Record approved rule changes here and keep both entry points consistent; chat memory and informal summaries cannot silently override this contract or frozen model authorization.
+
+### Required scoring and evidence details
+
+- Only score configured pregame main-market spread, moneyline, and totals. Retain each full bookmaker response, source URL, retrieval timestamp, bookmaker event ID, and market-side quote ID. Never assign a single timestamp to differently timed pulls.
+- Model P/EV/Kelly must come from a verifiable frozen release, never hand-derived approximations. Joint portfolio Kelly requires calibrated probability uncertainty, available prices, open exposures, and dependence.
+- Same-day parlays require historical validation, exact book-quoted combined odds, promotion controls, and push behavior before production authorization. Archived Nov11 combinations remain **research-only/sizing blocked**. Bonus rollover speed is not proven without actual qualifying credit rules.
+- Do not submit actual wagers, place orders, or manage real stakes, whether through an assistant or application code.
+
+### Required development workflow
+
+- Every code change must pass tests. Prefer a failing golden replay fixture before changing a production scorer. Record hashes of model binaries, schema migrations, source snapshots, and release parameters, plus run times.
+- Never modify or overwrite bundled original archived evidence. Use append-only migrations and create new result archives only after tests pass.
+- Explain incomplete migrations honestly. A wrapper around a legacy date-specific scorer is not a validated generalized live pipeline. Do not claim placeholder sport or Streamlit modules are implemented.
+- Read `docs/architecture.md`, `docs/branch-strategy.md`, and relevant `docs/sports/<sport>.md` and `docs/betsheets/shared-contract.md` before workstream changes. Every change PR updates corresponding documentation, tests/fixtures, and `ROADMAP.md`, recording commands and actual results.
+- Never untrack old files before a verified local/offline backup; follow `docs/cleanup-inventory.md`.
+- Read `docs/handoff/README.md` and `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`. ChatGPT owns model evaluation/refinement decisions; Claude Code owns application implementation. User-approved research tickets become scoped code/fixture/docs PRs. Merge and recorded model authorization are separate. Historical data and previous approved scoring states remain immutable.
+
+Starting commands:
+
+```bash
+python -m gambling audit
+python -m gambling replay --date 2026-11-11
+python -m unittest discover -s tests -v
+```
+
+## Required reporting for scheduled model work
+
+User-approved setting, December 6, 2026. For every scheduled or overnight run, display a detailed analysis report in the originating chat, including blocked or unchanged runs. Applies to every sport and all model research, calibration, replay and implementation.
+
+Report run times, objective and model versions; sources/hashes/cutoffs/sample sizes/exclusions; methods, chronology, holdout, clustering and multiplicity controls; numerical results and uncertainty against baseline; changes since last run; actual commands/tests and failures; artifact paths and GitHub commit/PR; decision, authorization, blockers and next action. Use N/A with reasons when appropriate. Distinguish completed work from plans and exploratory results from independent validation. Save an append-only dated report when workspace access permits. Preserve task scope and pause state; this setting does not authorize promotion or resuming paused work.
