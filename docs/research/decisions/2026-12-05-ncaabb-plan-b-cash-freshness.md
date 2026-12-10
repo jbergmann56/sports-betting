@@ -1,5 +1,7 @@
 # NCAABB Plan B: cash provenance and display freshness
 
+**Source-recovery update:** the original Dec. 5 pasted board and its 102 embedded frozen-input rows have now been recovered and replayed successfully with V4/V5. Dec. 3 also has a complete archived paste/reference pair. A new Dec. 7 board is not required to continue archival Plan B work. See `../implementations/2026-12-06-ncaabb-plan-b-input-recovery.md`. Freshness certification and recovery of Dec. 6's standalone feature file remain separate open limits.
+
 **Date:** 2026-12-05 America/Chicago. **Scope:** operational betsheet research and cash source selection; no model, tier, wager-authorization or P&L recalculation. **Status:** implementation handoff, not certified daily scoring. Inspected local checkout: `main` at `734d44c`, with unrelated local changes already present.
 
 ## Observed evidence
@@ -24,3 +26,19 @@ The pinned, inspected account cohort has 84 baseline settled plus 194 later sett
 
 **Status:** source found; exporter and refreshed board pending. The existing synthetic tests do not satisfy these gates. No code, frozen evidence, authorization, or cash transaction changed in this review.
 
+## Execution update - 2026-12-06
+
+- The local schema-aware exporter has now run against the unchanged schema-4 account database, with a verified backup and the expected completed Dec. 1 export. Baseline and market controls, integer-cent arithmetic, DQ state, and open/void exclusions passed. Private outputs remain under the ignored account-reports directory.
+- A separate identity audit uniquely matched each of the three baseline rows lacking a Bovada reference to one settled record. The Bovada reference fields remain absent and are reported as partial reference coverage.
+- Added eight synthetic schema-4 cash-export tests. Focused tests passed 8/8; the full repository suite passed 71/71 when run with a standard Windows temp directory and the installed timezone data.
+- The initial follow-up audit reported 25 exact prebet links; a later raw-timestamp review found that only 4 meet the prebet timing requirement. The earlier 25-wager/15-group statement is withdrawn; see the corrected Dec. 7 implementation report.
+- **Still blocked:** refreshed board integration and Excel/CSV/JSON parity. The latest saved Dec. 6 output retains history through Nov. 28, cash through Nov. 24, T-Rank through Nov. 26, and an incomplete Marist-Iona quote. No Dec. 7 pasted lines or matching current feature snapshot are present in this checkout. The saved Dec. 6 artifacts have parity, but they are not a refreshed board. Quote timing and wagering authorization remain unresolved.
+- No account database bytes, raw wager identifiers, private ledgers, model scores, or authorizations were changed. No change was committed.
+
+## Execution update - 2026-12-07
+
+- Executed the revised read-only exporter against the pinned schema-4 account database and the model score database. The account source hash and backup verification passed; both SQLite sources remained unchanged during export.
+- The export reconciles 278 settled singles through Dec. 1 Chicago time: [amount held privately] risk and [amount held privately] cash P&L. It separately reports 4 open and 3 void tickets and retains partial reference coverage for three baseline wagers.
+- Four later-settled single-market wagers pass exact contract, offered-pregame quote, run-completion timestamp, raw placement timestamp, and original structural segment checks. They account for [amount held privately] risk and [amount held privately] actual cash P&L over three V4 groups.
+- Twenty-one baseline exact links were excluded from prebet attribution: 11 score completion times fall after the wager placement; 10 have only output-file modification timestamps. One two-leg ticket is excluded from single-market attribution.
+- The previous claim of 25 verified wagers, 15 groups, and the related aggregate cash is withdrawn. The Dec. 7 run is a private research export, not wagering authorization or a refreshed daily board.

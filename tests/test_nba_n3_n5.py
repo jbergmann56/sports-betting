@@ -168,7 +168,11 @@ class PastedVersusCaptured(unittest.TestCase):
         from openpyxl import load_workbook
         run = Path(self.cap["run_dir"])
         wb = load_workbook(run / "betsheet_v1.xlsx", read_only=True)
-        rows = list(wb["All Rows"].iter_rows(values_only=True))
+        try:
+            rows = list(wb["All Rows"].iter_rows(values_only=True))
+        finally:
+            # Release the read-only ZIP file handle before Windows temp cleanup.
+            wb.close()
         self.assertEqual(list(rows[0]), c.V1_COLUMNS)
         self.assertEqual(len(rows) - 1, len(self.a))
         for x, y in zip(rows[1:], self.a):

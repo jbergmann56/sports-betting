@@ -882,3 +882,28 @@ Full suite: 540 tests, OK (5 skipped).
 - [ ] Certify NFL after a week of clean scheduled runs (each `INTACT` and `REPRODUCED`).
 
 No model role, tier, probability, sizing, recorded score or P&L changed. Details: `docs/model-data/README.md`.
+
+## Authoritative project rules (2026-11-29)
+
+- Reaffirmed the existing AGENTS.md rules as mandatory settings in `docs/engineering-policy.md`, with explicit authority links in both assistant entry points.
+- Made provenance, pregame scope, parlay validation, immutable evidence, testing, and research/development workflow requirements explicit in the canonical contract.
+- Added regression coverage for authority links and required workflow documents. No model outputs, tiers, EV/Kelly, frozen evidence, account records, or real P&L changed.
+- Local verification: `python --version` failed because the WindowsApps executable is inaccessible. Local tests, audit, and replay remain unverified; GitHub CI and review are required before merge. See PR for actual whitespace-check and CI results.
+
+## NHL history reconciliation (2026-11-28)
+
+- [x] Reconcile the rebuilt NHL master against official 2020–21 through 2024–25 finals. See the [November 28 research decision](docs/research/decisions/2026-11-28-nhl-history-and-segment-readiness.md).
+- [ ] Recover the frozen NHL v0.1 registry and provenance-complete historical ML/PL/OU pairs for the unchanged replay and subsequent chronological discovery.
+
+## NCAABB Plan B cash-source checkpoint (2026-12-05 CT)
+
+- [x] Compare the Dec. 4-5 research betsheet's Nov. 24 cash label with the prior Dec. 1 cash refresh and inspect the local accounts schema read-only. Record evidence and the schema mismatch in `docs/research/decisions/2026-12-05-ncaabb-plan-b-cash-freshness.md`.
+- [x] Locate the Dec. 1 export in the local schema-4 accounts DB. The `wagers` view is the old 84-row baseline; `tickets_after_baseline` holds 194 later settled NCAABB rows. Three baseline rows lack Bovada references; their source-transaction lineages were independently matched while the missing references remain explicit.
+- [x] In the local worktree, execute the read-only schema-aware baseline-plus-later cash manifest and add a synthetic schema-4 regression fixture. Open/void exclusions, source hash, backup, settled cutoff, IDs, integer cents, and market controls passed. No raw account ledger or database was added to Git.
+- [x] Validate the saved Dec. 6 artifacts: all 336 JSON contracts match the Excel `All contracts` sheet exactly; the 22 positive rows match across JSON, CSV, and Excel exactly. Confirmed five worksheets and 28 matchups.
+- [x] Audit original V4 score links against raw wager placement timestamps. Four later-settled singles pass exact quote, score-completion, placement, and segment checks across 3 groups; 21 baseline matches are excluded (11 scores after placement, 10 with file-modification time only). The remaining baseline-open match settled as a two-leg ticket and is outside the single-market cohort.
+- [x] Join the verified subset to the private schema-aware cash export and reconcile coverage against 278 settled singles. Verified segment cash is [amount held privately] risk and [amount held privately] P&L; other wagers remain unattributed pending original prebet evidence.
+- [x] Recover the Dec. 3 original paste/reference archive and the Dec. 5 102-game pasted board with all 55 embedded feature fields. The exact Dec. 5 paste matches all 1,122 team/line/price fields; frozen V4/V5 replay passes 5,100 checks. See `docs/research/implementations/2026-12-06-ncaabb-plan-b-input-recovery.md`. A new Dec. 7 paste is not needed for this archival research work.
+- [x] Refresh the recovered Dec. 5 research board with the reconciled Dec. 1 settled-cash export. Verified 1,224 contracts, 90 positive signals, and five workbook tabs; Excel round-trip and JSON/CSV row parity passed. Added an interactive in-chat display for all 90 signals. Frozen replay and archival quote-timing limits remain explicit.
+- [ ] Remaining Plan B gates: B5-B7 historical attribution coverage, B14 fresh feature-input certification, and B15 generalized fresh-date adapter certification. B18 display and B19 workbook generation are complete for the recovered Dec. 5 archive. Plan B stands at 34/39 provisionally complete (87.2%). See the input-recovery report and `docs/research/implementations/2026-12-07-ncaabb-plan-b-cash-export.md` for gate-by-gate status.
+- [x] Adopt detailed reporting for every scheduled model-work run across all sports; policy and both assistant entry points updated. NBA/NHL automation prompts updated; NHL remains paused.

@@ -197,6 +197,10 @@ even when they happen to match.
 
 `python -m gambling nhl <tool>` dispatches to the existing NHL bet-sheet modules without changing their inputs, outputs or the scored-market contract. See [docs/sports/nhl.md](../sports/nhl.md).
 
+### NCAABB read-only cash export (2026-12-07)
+
+`gambling/betsheets/ncaabb/cash_reference.py` exports settled NCAABB cash from the accounts database (schema 4) without writing to it. It checks the source hash, backup, DQ run, market controls and integer cents. Cash is assigned to a model segment only when the original score, the pregame quote and the ticket placement time are all verified in order; other cash stays unattributed. Outputs are account data and stay outside Git. It changes no model, tier, EV or authorization.
+
 ## master_betsheet_pos_ev (NBA, user requested 2026-12-08)
 
 Every NBA run also writes `master_betsheet_pos_ev.csv` and `.xlsx` (`gambling/pipeline/nba_master.py`): a presentation of the `betsheet_run_v1` positive-EV view, never a separate computation. Columns: Date, Time CT, Selection, Model, Segment, EV, D&T EV, Hoops EV, Cash P&L (look-back), P&L/Bet (look-back), Full Kelly, Adj. Kelly, Qualification. Highest EV first within a date.
