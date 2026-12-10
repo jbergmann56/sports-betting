@@ -32,7 +32,7 @@ The columns, in order:
 | 12 | Actual Cash P&L |
 | 13 | Cash P&L per Bet |
 | 14 | Historical Bet Count |
-| 15 | **P&L Current To** (Central time: the last Bovada export imported, or the row's quote time if earlier) |
+| 15 | **P&L Current To** (Central time: the cutoff of the last weekly P&L summary, i.e. the Tuesday Bovada export; the same on every row) |
 | 16 | Full Kelly |
 | 17 | Adjusted Kelly |
 | 18 | Adjusted Kelly Basis |

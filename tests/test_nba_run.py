@@ -76,3 +76,28 @@ class OneSheetPerRun(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
+class PnlCurrentTo(unittest.TestCase):
+    """The run's sheet shows the cutoff of the accounts import it used, on every row (Berg 2026-12-09)."""
+
+    def test_every_row_shows_the_import_cutoff(self):
+        from tests.test_weekly_report import WeeklyPackage
+        with tempfile.TemporaryDirectory() as d:
+            fx = WeeklyPackage("test_link_then_package")
+            fx.setUp()                                 # accounts DB: import run 1, export cutoff 2026-12-15T05:00Z
+            try:
+                run = run_nba_board(r4.CAPTURE_20261112, Path(d), None, now=NOW, authority=registry_authority(),
+                                    accounts_db=fx.acct)
+                master = rows_bom(Path(run["run_dir"]) / "master_betsheet_pos_ev.csv")
+                self.assertTrue(master)
+                self.assertEqual({r["P&L Current To"] for r in master}, {"12/14/2026 11:00 PM CT"})
+                self.assertEqual(run["sheet"]["pnl_current_to_utc"], "2026-12-15T05:00:00+00:00")
+            finally:
+                fx.tearDown()
+
+
+def rows_bom(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
