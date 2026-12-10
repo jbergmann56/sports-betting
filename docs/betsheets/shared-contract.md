@@ -239,3 +239,7 @@ The NFL short sheet adds `P&L Current To` after Historical Bet Count, as the bet
 - the output hash.
 
 The schedule is labelled `PROVISIONAL_SOURCE_DECLARED_NOT_AUTHENTICATED`. It is a feature input, not an authenticated pregame chronology, so it does not change any row's quote or verification status.
+
+### NCAAFB moneyline rule (`ncaafb ml`)
+
+Input: pasted-board CSV (`paste_board` fields) plus a published-SRS receipt CSV (`team,srs,source_url,observed_utc,as_of_description`). Output: one JSON row per full-game price pair with status `SCORED`, `NOT_MODEL_SELECTED`, `UNSCORED_SRS_GATE` or `UNSCORED_MISSING_PRICE`; `adjusted_kelly` is null with status `UNAVAILABLE`; `production` is `NO`. No SRS is inferred or carried over from another date.

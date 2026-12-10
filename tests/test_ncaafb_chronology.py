@@ -225,7 +225,7 @@ class R13BaseIntegrationTests(unittest.TestCase):
 
 class NcaafbCliGroupTests(unittest.TestCase):
     def test_tools_import_and_help(self):
-        self.assertEqual(set(commands.TOOLS), {"chronology", "score", "r13"})
+        self.assertEqual(set(commands.TOOLS), {"chronology", "score", "r13", "ml"})
         for tool in commands.TOOLS:
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(cli.main(["ncaafb", tool, "--help"]), 0, tool)

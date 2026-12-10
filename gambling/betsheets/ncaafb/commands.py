@@ -13,6 +13,7 @@ import sys
 TOOLS: dict[str, tuple[str, str]] = {
     "chronology": ("chronology", "Provisional season schedule from recorded ESPN observations (R13 schema)"),
     "score": ("score_cli", "Score a pasted Bovada board with the pinned R13 runtime (research only)"),
+    "ml": ("ml_rule", "Original W8+ moneyline rule from a board CSV + published-SRS receipt (research only)"),
     "r13": ("r13_bridge", "Verify or run the checksum-pinned R13 archive directly"),
 }
 

@@ -923,7 +923,8 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
   - R13 `cfb_features.compute` accepts the result in strict mode for Week 15 and matches an independent port on 387 rows (|ΔZ| 4.4e-16).
   - `tests/test_ncaafb_chronology.py`: 16 tests (2 need the external R13 archive).
 - [x] User decision D1 (2026-12-10): keep the Oct 28 moneyline authority; recorded in `docs/research/decisions/2026-12-10-ncaafb-ml-authority-and-workbook.md` and `docs/model-authority.md`.
-- [ ] Implement D1: original ML rule probability with a published-SRS receipt as a separate release row beside R13, with a parity test against the Week 11/12 rows.
+- [x] D1 scorer: `ncaafb ml` (original ML rule, published-SRS receipt, separate release row beside R13; grid parity with legacy arithmetic and `r13_ml_recovery`).
+- [ ] D1 integration: connect `ncaafb ml` output to the daily ledger, in-chat view and workbook; re-run parity on the archived Week 11/12 ML rows when they are available locally.
 - [x] User decision D3 (2026-12-10): NCAAFB workbook = bet-sheet standard + Model Comparison and SP+ Benchmark sheets.
 - [ ] Run `ncaafb chronology` from raw `results fetch` captures on the user's machine and compare with the browser-observation run.
 - [ ] Army–Navy (Week 15, 2026-12-12): score from the pasted Bovada board.
