@@ -222,3 +222,7 @@ The NBA sheet is the standard for every sport's migration: `docs/betsheets/betsh
 ### NFL short sheet and run archive (2026-12-10)
 
 The NFL short sheet adds `P&L Current To` after Historical Bet Count, as the bet-sheet standard requires. NFL run folders are sealed and can be reproduced from their stored inputs. No `betsheet_run_v1` column changed.
+
+## NFL standalone tools entry point (2026-12-10)
+
+`python -m gambling nfl <tool>` is routing only over the existing NFL tool modules (see `docs/sports/nfl.md`). The `betsheet_run_v1` contract, columns and statuses are unchanged.

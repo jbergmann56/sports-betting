@@ -136,3 +136,8 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 - **Layout.** NFL keeps `data/daily/NFL/<season>-W<week>/<run id>/`. A week is one slate, so a run is already one sheet; there is no separate `slates/` level.
 - **Not done.** NFL bet status is still `UNKNOWN` per contract, so no ticket list is archived. There is no NFL look-back report in the run. Certification needs a week of clean scheduled runs.
 - No model, tier, probability, role or sizing changed.
+
+## One entry point for the standalone tools (2026-12-10)
+
+`python -m gambling nfl <tool> ...` forwards its arguments unchanged to the existing module entry points (`gambling/betsheets/nfl/commands.py`); the `python -m gambling.betsheets.nfl.<module>` forms keep working. Tools: `authority-replay`, `external-replay`, `manual-run`, `preflight`, `nfelo-ingest`, `archive`, `refresh`, `attribution`, `cash-reference`, `phase-y-export`, `feature-cutoff`. `refresh` and `attribution` are script-style modules without a `main()`; they run under their `__main__` guard. The pipeline commands (`daily NFL`, `morning NFL`, `nfl-schedule`, `reproduce`, `archive` at top level) are separate and unchanged; `nfl archive` here is the content-addressed run archive tool, not the sealed run folder.
+This adds routing only: no scorer, release role, tier, probability, sizing or wagering authority changes, and no database writes beyond what each tool already did. Tests: `tests/test_nfl_cli_group.py`.
