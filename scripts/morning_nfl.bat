@@ -1,12 +1,14 @@
 @echo off
 rem NFL routine: refresh the nflverse schedule/results, capture Bovada, score this week's games.
-rem Run Tuesday-Saturday morning, Sunday morning and before each Thursday/Sunday/Monday window
-rem (see docs/operations/morning-routine.md). Log: data\logs\morning.log (outside Git).
+rem Scheduled by scripts\register_nfl_task.ps1, which passes "scheduled": the run then waits for the NBA task to
+rem finish (up to 30 minutes), so the two never write the database together. Run by hand it starts at once.
+rem See docs/operations/morning-routine.md. Log: data\logs\morning_nfl.log (outside Git; not shared with NBA).
 setlocal
 cd /d "%~dp0.."
 if not exist "data\logs" mkdir "data\logs"
-echo ==== %DATE% %TIME% NFL ==== >> "data\logs\morning.log"
-".venv\Scripts\python.exe" -m gambling morning NFL >> "data\logs\morning.log" 2>&1
+echo ==== %DATE% %TIME% NFL ==== >> "data\logs\morning_nfl.log"
+if /i "%~1"=="scheduled" powershell -NoProfile -Command "Start-Sleep 60; $n=0; while (((Get-ScheduledTask -TaskName 'Gambling NBA morning' -ErrorAction SilentlyContinue).State -eq 'Running') -and ($n -lt 60)) { Start-Sleep 30; $n++ }"
+".venv\Scripts\python.exe" -m gambling morning NFL >> "data\logs\morning_nfl.log" 2>&1
 set RC=%ERRORLEVEL%
-echo exit %RC% >> "data\logs\morning.log"
+echo exit %RC% >> "data\logs\morning_nfl.log"
 exit /b %RC%

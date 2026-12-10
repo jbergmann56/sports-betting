@@ -97,5 +97,5 @@ No frozen model, coefficient, calibration, tier, threshold, registry role or siz
 | Sport | Status (2026-12-09) |
 |---|---|
 | NBA | Reference implementation; all items done |
-| NFL | `betsheet_v1`, intake, nfelo, dual run, cutover done. Short sheet, statuses, previous-run comparison and `morning NFL` are planned in F8 (`claude/2026-12-08-nfl-betsheet-migration-plan.md`), now to this standard |
+| NFL | Short sheet (columns 1-24), statuses, previous-run comparison, `morning NFL`, seal and `reproduce` done (2026-12-10). Keeps week folders: one week is one slate. Open: per-contract bet status, attribution and look-back columns, and a week of clean runs |
 | NHL, NCAAFB, NCAABB | Not started; adopt at migration |

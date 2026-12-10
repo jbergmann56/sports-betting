@@ -88,6 +88,18 @@ def write_slate_capture(quotes_csv: Path, sport: str, slate: str, dest: Path) ->
     return len(rows)
 
 
+def runtime_environment() -> dict:
+    """Interpreter and numerical-library versions (last-digit float results depend on them)."""
+    import platform
+    out = {"python": platform.python_version(), "platform": platform.platform()}
+    for mod in ("numpy", "scipy", "pandas"):
+        try:
+            out[mod] = __import__(mod).__version__
+        except ImportError:
+            out[mod] = None
+    return out
+
+
 def new_run_dir(out_root: Path, sport: str, slate: str, started: datetime) -> tuple[str, Path]:
     run_id = started.strftime("%Y%m%dT%H%M%SZ")
     run_dir = Path(out_root) / "daily" / sport / slate / run_id

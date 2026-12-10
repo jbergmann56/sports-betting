@@ -38,7 +38,7 @@ from gambling.models.nba import r4_legacy as r4
 from gambling.models.nba import r3_legacy as r3
 from gambling.models.nba import fullmarket as fm
 from gambling.results.espn import nba_history_rows, write_nba_history
-from gambling.pipeline.common import (CENTRAL, VALIDATION_STATUS, PipelineError, finish, git_commit, git_dirty,
+from gambling.pipeline.common import (CENTRAL, VALIDATION_STATUS, PipelineError, finish, git_commit, git_dirty, runtime_environment,
                                      new_run_dir, sha)
 from gambling.pipeline.common import latest_capture as _latest_capture
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
@@ -128,6 +128,7 @@ def write_feature_snapshots(run_dir: Path, history: Path, r4_forecasts, r3_forec
 def reproduce_nba_run(run_dir: Path) -> dict:
     """Re-run the frozen scorers on a run folder's stored inputs and compare with what that run recorded:
     forecasts (R4, R3) row for row and model inputs (features). Writes nothing."""
+    from gambling.pipeline import run_archive
     run_dir = Path(run_dir)
     m = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     slate = m["slate_date"]
@@ -141,29 +142,8 @@ def reproduce_nba_run(run_dir: Path) -> dict:
     report["inputs"]["status"] = "HASHES_MATCH"
 
     def compare(stored: Path, fresh: list[dict]) -> str:
-        if not stored.is_file():
-            return "NOT_STORED"
-        with open(stored, newline="", encoding="utf-8") as f:
-            old = list(csv.DictReader(f))
-        new = [{k: str(v) for k, v in r.items()} for r in fresh]
-        for r in old + new:      # the frozen scorer stamps its own run time; every other value must be identical
-            r.pop("Frozen_UTC", None)
-        if old == new:
-            return "IDENTICAL"
-        if len(old) != len(new) or any(a.keys() != b.keys() for a, b in zip(old, new)):
-            return "DIFFERENT (rows or columns)"
-        bad = []
-        for a, b in zip(old, new):
-            for k in a:
-                if a[k] == b[k]:
-                    continue
-                try:      # numpy/scipy builds other than the run's differ in the last digits (~1e-17)
-                    if abs(float(a[k]) - float(b[k])) <= 1e-9:
-                        continue
-                except ValueError:
-                    pass
-                bad.append(k)
-        return "WITHIN_1E-9" if not bad else f"DIFFERENT ({len(bad)} values, e.g. {bad[0]})"
+        # the frozen scorer stamps its own run time; every other value must be identical
+        return run_archive.compare_rows(stored, fresh, ignore=("Frozen_UTC",))
 
     r4_fc = r4.run_frozen_scorer(quotes_json, history)
     report["R4_forecasts"] = compare(run_dir / "forecasts.csv", r4_fc)
@@ -184,23 +164,10 @@ def reproduce_nba_run(run_dir: Path) -> dict:
     ok = ("IDENTICAL", "WITHIN_1E-9", "NOT_STORED")
     report["result"] = "REPRODUCED" if checks and all(v in ok for v in checks) and \
         any(v in ok[:2] for v in checks) else "NOT_REPRODUCED"
-    from gambling.pipeline import run_archive
     report["archive"] = run_archive.verify(run_dir)["status"]
     report["environment_then"] = m.get("environment")
     report["environment_now"] = runtime_environment()
     return report
-
-
-def runtime_environment() -> dict:
-    """Interpreter and numerical-library versions (last-digit float results depend on them)."""
-    import platform
-    out = {"python": platform.python_version(), "platform": platform.platform()}
-    for mod in ("numpy", "scipy", "pandas"):
-        try:
-            out[mod] = __import__(mod).__version__
-        except ImportError:
-            out[mod] = None
-    return out
 
 
 def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Optional[Path],

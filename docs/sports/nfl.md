@@ -125,3 +125,13 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 - A recorded `daily NFL` run pins its exact inputs and outputs in the store. If the pin fails, the sheet and the score record remain and the command exits with a check failure.
 - The frozen parameter files are already registered by hash as release artifacts of the two slate-cutoff releases.
 - No release role, tier, probability, sizing or wagering authority changed. Commands, counts and limits: [model-data README](../model-data/README.md).
+
+## F8 part 2: sealed runs and reproduction (2026-12-10)
+
+- Every week run is sealed (`run_archive.json`) after it writes its context, its features (`features_*.csv`, `model_inputs_*.csv`, one pair per feature cutoff) and, when used, the nfelo file. The manifest records uncommitted code changes and library versions.
+- `reproduce` and `archive backfill --sport NFL`: see `docs/operations/morning-routine.md`. Code: `gambling/pipeline/nfl_archive.py`.
+- The short sheet has `P&L Current To` in standard column 15.
+- A recorded run also pins the stored nfelo file in the model-data store.
+- **Layout.** NFL keeps `data/daily/NFL/<season>-W<week>/<run id>/`. A week is one slate, so a run is already one sheet; there is no separate `slates/` level.
+- **Not done.** NFL bet status is still `UNKNOWN` per contract, so no ticket list is archived. There is no NFL look-back report in the run. Certification needs a week of clean scheduled runs.
+- No model, tier, probability, role or sizing changed.

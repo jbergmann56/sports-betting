@@ -876,7 +876,9 @@ Full suite: 540 tests, OK (5 skipped).
 - [x] Stage `NFL_BETSHEET_AUTHORITY_V1` in the model-data store and replay its four boards from database pins: 157/157 exact. Applied to the live database after a verified backup.
 - [x] Register the nflverse schedule and the pinned nfelo file as content-versioned datasets. Live import added 2 versions with no conflicts; `sync reconcile` lists no issues. Parameter files were already registered as release artifacts.
 - [x] `daily NFL` pins each recorded run's inputs and outputs.
-- [ ] Pin a live NFL run. The Week 14 run `20261209T202423Z` is not pinned in the live database.
-- [ ] F8 part 2. `gambling/pipeline/nba_run.py`, which it needs, is now on the same branch.
+- [x] Pin a live NFL run: Week 14 run `20261210T142515Z`, 6 pins.
+- [x] F8 part 2 (2026-12-10): NFL runs are sealed; `archive verify`, `reproduce` and `archive backfill --sport NFL` work on them. On copies of the two real Week 14 runs every bet-sheet probability, EV, Kelly and tier was identical, and backfill changed no existing file. `test_nfl_archive.py` 9/9.
+- [x] NFL schedule: `scripts/register_nfl_task.ps1` registers daily and pre-kickoff runs through Week 18.
+- [ ] Certify NFL after a week of clean scheduled runs (each `INTACT` and `REPRODUCED`).
 
 No model role, tier, probability, sizing, recorded score or P&L changed. Details: `docs/model-data/README.md`.

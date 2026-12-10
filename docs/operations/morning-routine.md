@@ -137,4 +137,25 @@ NFL lines move through the week, so one run a day is not enough. Run it Tuesday 
 
 The short sheet is `master_betsheet_pos_ev.html` (filters, new-only toggle, sorting, signal count, unique contracts, mean EV), `.xlsx` and `.csv` beside `betsheet_v1.*`. It is a filter over the `betsheet_v1` rows (positive EV plus signals removed since the previous run), never a separate computation. Unavailable values show a dash.
 
-`scripts\morning_nfl.bat` is the NFL counterpart of `morning_nba.bat` (same `.venv`, same log).
+### NFL schedule (Windows Task Scheduler)
+
+`scripts\morning_nfl.bat` is the NFL counterpart of `morning_nba.bat` (same `.venv`). Its log is `data\logs\morning_nfl.log`. Register the task once, in PowerShell, as yourself:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\register_nfl_task.ps1
+```
+
+| When (Central) | For |
+|---|---|
+| Daily 7:30 AM | the week's board |
+| Thursday and Monday 6:15 PM | 7:15 PM kickoff |
+| Sunday 11:00 AM, 2:15 PM, 6:15 PM | noon, mid-afternoon and night games |
+| Dec 19 at 3:00 and 6:15 PM; Dec 25 at 11:00 AM, 2:30 and 6:15 PM | Saturday and Christmas games |
+
+A scheduled run waits for a running NBA task, so the two do not write the database together. The triggers end on Jan 11, 2027, after Week 18. Week 18 kickoff times were still placeholders on 2026-12-10; check them against the schedule when they are set.
+
+### NFL run archive
+
+Each NFL run folder is sealed like an NBA one. `archive verify` and `reproduce` take an NFL run folder, for example `data\daily\NFL\2026-W14\<run id>`. `reproduce` re-runs the frozen scorer for both feature cutoffs on the stored inputs. It compares the scorer sheets, the features, and the probability, EV, Full Kelly and tier on every bet-sheet row. It writes nothing to the run.
+
+`python -m gambling archive backfill --sport NFL` seals runs made before this existed. A run that does not reproduce is not sealed.
