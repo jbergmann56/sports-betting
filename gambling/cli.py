@@ -449,7 +449,26 @@ def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
     rc = 0
     for d in run["dates"]:
         rc = max(rc, _record_run(paths, Path(run["run_dir"]) / "slates" / d))
+        rc = max(rc, _pin_nba_run(paths, Path(run["run_dir"]) / "slates" / d))
     return rc
+
+
+def _pin_nba_run(paths: Paths, run_dir: Path) -> int:
+    """Pin the slate run's exact inputs and outputs in the model-data store (NBA data gate). A failure is reported,
+    not fatal: the sheet, record and seal already exist, and the pin can be redone from the same folder."""
+    try:
+        from .modeldata.nba_runs import pin_daily_run
+        from .modeldata.store import open_store
+        store = open_store(paths.database, migrate=False)
+        try:
+            r = pin_daily_run(store, run_dir)
+        finally:
+            store.con.close()
+        print(f"  pinned {r['run_id']}: {r['new_pins']} new pins ({r['existing_pins']} existing)")
+        return EXIT_OK
+    except Exception as exc:  # noqa: BLE001
+        print(f"  PIN NOT WRITTEN: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return EXIT_CHECK_FAILED
 
 
 def _record_run(paths: Paths, run_dir: Path) -> int:
