@@ -293,10 +293,10 @@ def _nfl_nfelo(args, paths):
         dest = paths.data_dir / "nfl" / "nfelo" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         try:
             nfelo.fetch(dest)
+            return nfelo.load(dest / "nfelo_games.csv", dest / "nfelo_source.json")
         except Exception as exc:   # noqa: BLE001 - the baseline is optional; the sheet is still produced
             print(f"WARNING: nfelo fetch failed ({exc}); baseline columns will read NOT_SUPPLIED")
             return None
-        return nfelo.load(dest / "nfelo_games.csv", dest / "nfelo_source.json")
     return None
 
 
@@ -565,7 +565,7 @@ def cmd_morning(args, paths: Paths) -> int:
                     worst = rc
                 continue
             if name == "sheets" and sport == "NFL":
-                argv = ["daily", "NFL", "--week", "auto"] + (["--no-record"] if args.no_record else [])
+                argv = ["daily", "NFL", "--week", "auto", "--fetch-nfelo"] + (["--no-record"] if args.no_record else [])
                 print(f"[morning] NFL sheet: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
                 rc = main(argv, paths)
                 if rc != EXIT_OK:

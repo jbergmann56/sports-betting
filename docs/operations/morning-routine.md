@@ -131,7 +131,7 @@ python -m gambling accounts weekly-report
 
 1. `nfl-schedule` refreshes the nflverse `games.csv` (schedule and results). If it fails, the run continues; `daily NFL` refuses a week whose prior week is not fully final in the file.
 2. `fetch --sports NFL` (Bovada capture). If it fails, the run stops, so no sheet is built from an old board.
-3. `daily NFL --week auto`. `auto` is the earliest regular-season week with a game today or later (Central): Tuesday after Monday night rolls to the next week; Monday morning is still the old week, and games already started at quote time are UNSCORED with the reason.
+3. `daily NFL --week auto --fetch-nfelo`. nfelo is comparison only (user decision 2026-12-10: download it on every morning run); if it cannot be downloaded or read, the run continues and its columns read `NOT_SUPPLIED`. `auto` is the earliest regular-season week with a game today or later (Central): Tuesday after Monday night rolls to the next week; Monday morning is still the old week, and games already started at quote time are UNSCORED with the reason.
 
 NFL lines move through the week, so one run a day is not enough. Run it Tuesday to Saturday morning, Sunday morning, and before each Thursday, Sunday and Monday window. Each run has its own folder under `data\daily\NFL\<season>-W<week>\<run time>\` and is compared with the previous run of the same week: `new_vs_previous` in `betsheet.csv`, and `nfl_signal_status` (NEW / EXISTING / CHANGED / REMOVED / NOT_A_SIGNAL / NO_PREVIOUS_SHEET) in `betsheet_v1.csv`.
 

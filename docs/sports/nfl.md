@@ -131,6 +131,7 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 - Every week run is sealed (`run_archive.json`) after it writes its context, its features (`features_*.csv`, `model_inputs_*.csv`, one pair per feature cutoff) and, when used, the nfelo file. The manifest records uncommitted code changes and library versions.
 - `reproduce` and `archive backfill --sport NFL`: see `docs/operations/morning-routine.md`. Code: `gambling/pipeline/nfl_archive.py`.
 - The short sheet has `P&L Current To` in standard column 15.
+- `morning NFL` downloads nfelo on every run. A blank published value reads `NFELO_VALUE_UNAVAILABLE`.
 - A recorded run also pins the stored nfelo file in the model-data store.
 - **Layout.** NFL keeps `data/daily/NFL/<season>-W<week>/<run id>/`. A week is one slate, so a run is already one sheet; there is no separate `slates/` level.
 - **Not done.** NFL bet status is still `UNKNOWN` per contract, so no ticket list is archived. There is no NFL look-back report in the run. Certification needs a week of clean scheduled runs.

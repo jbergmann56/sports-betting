@@ -38,7 +38,7 @@ class MorningNfl(unittest.TestCase):
     def test_steps_in_order(self):
         rc, calls = self.run_morning({})
         self.assertEqual((rc, calls), (0, [["nfl-schedule"], ["fetch", "--sports", "NFL"], ["ingest", "--all"],
-                                           ["daily", "NFL", "--week", "auto"]]))
+                                           ["daily", "NFL", "--week", "auto", "--fetch-nfelo"]]))
 
     def test_schedule_error_continues_capture_error_stops(self):
         rc, calls = self.run_morning({"nfl-schedule": 3})

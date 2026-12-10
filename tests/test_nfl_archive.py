@@ -44,6 +44,33 @@ class ShortSheetColumn(unittest.TestCase):
         self.assertEqual(nfl_v1.SHORT_LABELS.index("Full Kelly"), 15)
 
 
+class NfeloNeverStopsTheRun(unittest.TestCase):
+    def test_failed_download_or_malformed_file_is_a_warning(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from gambling.models.nfl import nfelo
+
+        def malformed(dest, commit=None):
+            Path(dest).mkdir(parents=True)
+            (Path(dest) / "nfelo_games.csv").write_text("unexpected\n1\n", encoding="utf-8")
+            (Path(dest) / "nfelo_source.json").write_text("{}", encoding="utf-8")
+
+        for fetch in (mock.Mock(side_effect=OSError("offline")), malformed):
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(nfelo, "fetch", fetch):
+                self.assertIsNone(cli._nfl_nfelo(SimpleNamespace(nfelo=None, fetch_nfelo=True),
+                                                 SimpleNamespace(data_dir=Path(d))))
+
+    def test_blank_published_value_is_unavailable(self):
+        from types import SimpleNamespace
+        from gambling.pipeline.nfl import _nfelo_baseline
+        q = SimpleNamespace(quote_id="q", away="CAR", home="TB", market="Moneyline", side="Home", line=None,
+                            start_utc="2026-11-29T18:00:00Z")
+        src = {"commit": "c" * 40, "retrieved_utc": "2026-11-28T12:00:00+00:00"}
+        out = _nfelo_baseline({"source": src, "rows": {(12, "CAR", "TB"): {"nfelo_home_probability_close": ""}}}, [q], 12)
+        self.assertEqual(out["q"]["status"], "NFELO_VALUE_UNAVAILABLE")
+        self.assertIsNone(out["q"].get("p_win"))
+
+
 @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class SealedWeekRun(unittest.TestCase):
     @classmethod

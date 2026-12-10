@@ -128,7 +128,10 @@ def _nfelo_baseline(nfelo: Optional[dict], quotes, week: int) -> Optional[dict]:
     label = f"{nf.MODEL}@{(src.get('commit') or 'UNPINNED')[:12]}"
     out = {}
     for q in quotes:
-        res = nf.baseline(nfelo["rows"].get((week, nf._code(q.away), nf._code(q.home))), q.market, q.side, q.line)
+        try:
+            res = nf.baseline(nfelo["rows"].get((week, nf._code(q.away), nf._code(q.home))), q.market, q.side, q.line)
+        except (KeyError, TypeError, ValueError):      # a blank or missing published value never stops the run
+            res = dict(status="NFELO_VALUE_UNAVAILABLE")
         retrieved, start = src.get("retrieved_utc"), q.start_utc
         if res.get("p_win") is not None and not retrieved:
             res = dict(status="RETRIEVAL_TIME_UNKNOWN")
