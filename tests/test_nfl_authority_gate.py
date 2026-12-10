@@ -11,6 +11,7 @@ from pathlib import Path
 
 from gambling.modeldata import nfl_authority as na
 from gambling.modeldata.store import ModelDataError, open_store
+from tests.test_nba_adapter import MODEL_ENV
 
 FIX = Path(__file__).parent / "fixtures" / "chatgpt_nfl_authority_v1"
 MAP = {"inputs/history.csv": "history.csv", "inputs/week11_quotes.csv": "w11_quotes.csv",
@@ -57,6 +58,7 @@ class AuthorityGate(unittest.TestCase):
         self.assertEqual((again["new_sources"], again["new_versions"], again["new_runs"], again["new_pins"]), (0, 0, 0, 0))
         self.assertEqual(again["existing_pins"], 16)
 
+    @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
     def test_parity_reproduces_from_pins(self):
         self.stage(mini_archive())
         p = na.prove(self.store)
@@ -78,6 +80,7 @@ class AuthorityGate(unittest.TestCase):
         with self.assertRaises(ModelDataError):
             na.verified_members(raw, hashlib.sha256(raw).hexdigest())            # member differs from manifest
 
+    @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
     def test_daily_run_is_pinned_and_reproducible_from_the_store(self):
         from datetime import datetime, timezone
         from gambling.pipeline.nfl import run_nfl_week
