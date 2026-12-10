@@ -48,6 +48,7 @@ class RetroNflTests(unittest.TestCase):
         self.assertEqual(rn._row("ATL", "MIN", "Spread", t2)[2], 6.5)
         self.assertIsNone(rn.ticket_line(dict(market="Moneyline", selection="X")))
 
+    @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
     def test_placeholders_do_not_change_the_target_markets_tier(self):
         """Spread rule reads spread line only; Total rule reads total line only (frozen core.score)."""
         games_csv = FIX / "history.csv"
