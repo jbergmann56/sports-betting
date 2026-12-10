@@ -314,3 +314,7 @@ Limits:
 - Reference files are registered only when the importer is run with these flags; a daily run does not register them.
 - Runs made before 2026-12-10 do not pin the nfelo file; their manifest records its hash. Later runs store and pin it when it was used.
 - The Week 14 run `20261209T202423Z` was never recorded or pinned. The first pinned LIVE run is `20261210T142515Z` (Week 14, 6 pins).
+
+## NBA run pins (2026-12-10)
+
+`python -m gambling.modeldata.nba_runs --db <copy> pin <run folder | data/daily/NBA>` and `prove [run_id ...]`; see `docs/sports/nba.md` (Data gate: run pins). Counterpart of the NFL F9 daily-run pin.
