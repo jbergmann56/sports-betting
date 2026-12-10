@@ -30,7 +30,7 @@ COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "M
            "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
            "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
 NOTE = ("Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
-        "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, settled by the P&L Current To time (the last Bovada export imported, weekly). "
+        "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, as of P&L Current To: the cutoff of the last weekly P&L summary (Tuesday Bovada export). "
         "Look-back columns are retrospective research: settled tickets the current release would qualify today, not "
         "the result of following these picks, and never added to actual cash.")
 MISSING = "—"
@@ -99,7 +99,7 @@ def adjusted_kelly(r: dict, native: bool) -> tuple[Optional[float], str]:
 
 
 def _current_to(v) -> Optional[str]:
-    """The account P&L cutoff in Central time, e.g. 12/07/2026 11:42 PM CT (the last Bovada export imported)."""
+    """The last weekly P&L summary's cutoff in Central time, e.g. 12/07/2026 11:42 PM CT."""
     if not v:
         return None
     from datetime import datetime

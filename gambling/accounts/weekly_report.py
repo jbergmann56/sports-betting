@@ -4,14 +4,15 @@ It runs after the Tuesday import, cleanse and link. It writes, to a folder per e
 
 * tickets.csv: the authoritative actual cash, one row per ticket of the import, with its primary attribution;
 * segment_pnl.csv: original pre-bet attribution by sport x release x market x segment x kind (signal / against_model),
-  to date (Berg 2026-12-09: no weekly segment figures): bets, stake, P&L, expected P&L, price-difference bets,
-  observed W/L/P and the sums of predicted win and push probabilities (calibration);
+  for the report week and to date: bets, stake, P&L, expected P&L, price-difference bets, observed W/L/P and the sums
+  of predicted win and push probabilities (calibration);
 * lookback_pnl.csv: the latest look-back reports by the same keys, retrospective only (never cash);
 * ticket_sheet_links.csv: every link (ticket -> run, row, chronology, quoted and placed line and price);
 * unattributed.csv: every ticket whose primary link is not a signal, with a reason code;
-* MANIFEST.json: export window and cutoff (to-date period), reconciliation and SHA-256 of every file.
+* MANIFEST.json: export cutoff, report week, to-date start, reconciliation and SHA-256 of every file.
 
-To date runs from the start of the export coverage through the export cutoff; settlement dates are in America/Chicago.
+Weeks are Monday-Sunday by settlement date in America/Chicago. The report week is the last complete week before the
+export cutoff; settlements after it are counted to date and listed in the manifest as the partial week.
 A ticket can sit in several analytical views (D3), but its cash counts once: tickets.csv and the primary links.
 Account data: written to the destination folder only, never to the repository.
 """
@@ -22,16 +23,16 @@ import hashlib
 import json
 import sqlite3
 from contextlib import closing
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 from zoneinfo import ZoneInfo
 
 from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, SIGNAL_CLASSES
 
-REPORT = "gambling.accounts.weekly_report/3"
+REPORT = "gambling.accounts.weekly_report/2"
 CT = ZoneInfo("America/Chicago")
-WINDOWS = ("to_date",)
+WINDOWS = ("week", "to_date")
 
 
 def _write(path: Path, rows: list[dict], fields: list[str]) -> None:
@@ -58,7 +59,17 @@ def _ct_date(v) -> Optional[date]:
     return t.astimezone(CT).date() if t else None
 
 
-def _segment_rows(links: list[dict]) -> list[dict]:
+def _monday(d: date) -> date:
+    return d - timedelta(days=d.weekday())
+
+
+def report_week(cutoff_utc: datetime) -> tuple[date, date]:
+    """The last complete Monday-Sunday week (Central) whose Sunday ends at or before the export cutoff."""
+    monday = _monday(cutoff_utc.astimezone(CT).date())        # the cutoff's own (incomplete) week starts here
+    return monday - timedelta(days=7), monday - timedelta(days=1)
+
+
+def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
     seg: dict = {}
     for lk in links:                                  # per-release views (D3): every signal and against-model link
         if lk["ticket_status"] != "SETTLED":
@@ -72,7 +83,10 @@ def _segment_rows(links: list[dict]) -> list[dict]:
         k = (lk["sport"], lk["release_id"], lk["market"], lk["segment"], kind)
         a = seg.setdefault(k, {f"{w}_{m}": 0 for w in WINDOWS for m in (
             "bets", "stake_cents", "pnl_cents", "price_diff_bets", "wins", "losses", "pushes", "prob_bets")})
+        settled = _ct_date(lk["settled_utc"])
         for w in WINDOWS:
+            if w == "week" and not (settled and week[0] <= settled <= week[1]):
+                continue
             a[f"{w}_bets"] += 1
             a[f"{w}_stake_cents"] += lk["risk_cents"] or 0
             a[f"{w}_pnl_cents"] += lk["net_pnl_cents"] or 0
@@ -185,6 +199,7 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
     if cov[1] is None:
         raise RuntimeError("the import has no covered export window: nothing to date the report by")
     cutoff = _ts(cov[1])
+    week = report_week(cutoff)
     primary = {lk["bovada_reference"]: lk for lk in links if lk["is_primary"]}
     out = Path(dest_root) / cutoff.astimezone(CT).date().isoformat()
     out.mkdir(parents=True, exist_ok=True)
@@ -194,16 +209,17 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
         p = primary.get(t["bovada_reference"], {})
         settled = _ct_date(t["settled_utc"])
         tickets.append({**t, "settled_date_ct": settled.isoformat() if settled else None,
+                        "settlement_week_ct": _monday(settled).isoformat() if settled else None,
                         "stake_usd": _usd(t["risk_cents"]), "pnl_usd": _usd(t["net_pnl_cents"]),
                         "line_placed": p.get("line_placed"), "attribution_class": p.get("attribution_class"),
                         "reason_code": p.get("reason_code"), "release_id": p.get("release_id"),
                         "segment": p.get("segment")})
     _write(out / "tickets.csv", tickets, [
         "bovada_reference", "sport", "market", "direction", "away", "home", "selection", "line_placed",
-        "price_american", "placed_utc", "settled_utc", "settled_date_ct", "ticket_status",
+        "price_american", "placed_utc", "settled_utc", "settled_date_ct", "settlement_week_ct", "ticket_status",
         "result", "stake_usd", "pnl_usd", "attribution_class", "reason_code", "release_id", "segment"])
     _write(out / "ticket_sheet_links.csv", links, list(COLUMNS) + ["is_primary"])
-    seg_rows = _segment_rows(links)
+    seg_rows = _segment_rows(links, week)
     _write(out / "segment_pnl.csv", seg_rows, SEGMENT_FIELDS)
     unattr = [{**lk, "stake_usd": _usd(lk["risk_cents"]), "pnl_usd": _usd(lk["net_pnl_cents"])}
               for lk in primary.values() if lk["attribution_class"] not in SIGNAL_CLASSES]
@@ -227,12 +243,19 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
         "import_passed_dq_gates": bool(dq) and dq["status"] == "PASSED",
     }
     gates = json.loads(dq["gates_json"]) if dq else {}
+    after_week = [t for t in settled_raw if (_ct_date(t["settled_utc"]) or date.min) > week[1]]
     first_link = min((lk["placed_utc"] for lk in links if lk["attribution_class"] in SIGNAL_CLASSES
                       or lk["reason_code"] in AGAINST_MODEL_CODES), default=None)
     manifest = {
         "report": REPORT, "created_utc": now.isoformat(), "accounts_run_id": rid,
         "link_run_id": lr["link_run_id"], "linker": lr["linker"],
         "export": {"from_utc": cov[0], "cutoff_utc": cov[1]},
+        "report_week": {"start_ct": week[0].isoformat(), "end_ct": week[1].isoformat(), "complete": True,
+                        "basis": "Monday-Sunday by settlement date, America/Chicago"},
+        "partial_week_after_report_week": {"from_ct": (week[1] + timedelta(days=1)).isoformat(),
+                                           "through_cutoff_utc": cov[1], "settled_tickets": len(after_week),
+                                           "pnl_usd": _usd(sum(t["net_pnl_cents"] or 0 for t in after_week)),
+                                           "counted_in": "to_date only"},
         "to_date": {"cash_from_utc": cov[0], "through_cutoff_utc": cov[1],
                     "through_cutoff_ct": cutoff.astimezone(CT).strftime("%m/%d/%Y %I:%M %p CT"),
                     "first_attributed_placement_utc": first_link,
@@ -267,7 +290,8 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
         manifest["files"][p.name] = {"sha256": _sha(p), "bytes": p.stat().st_size}
     (out / "MANIFEST.json").write_bytes(json.dumps(manifest, indent=2).encode("utf-8"))
     return {"dir": str(out), "accounts_run_id": rid, "link_run_id": lr["link_run_id"], "counts": manifest["counts"],
-            "to_date": manifest["to_date"], "reconciliation": manifest["reconciliation"]}
+            "report_week": manifest["report_week"], "to_date": manifest["to_date"],
+            "reconciliation": manifest["reconciliation"]}
 
 
-__all__ = ["REPORT", "weekly_report"]
+__all__ = ["REPORT", "report_week", "weekly_report"]

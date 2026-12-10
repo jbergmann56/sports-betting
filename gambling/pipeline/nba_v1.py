@@ -120,18 +120,12 @@ def _retro(row: dict, retro: Optional[dict]) -> dict:
 
 
 def pnl_current_to(row: dict, actual: Optional[dict]) -> Optional[str]:
-    """How current the row's account P&L is (UTC): the end of the last imported Bovada export, or the row's quote
-    time when that is earlier (only tickets settled before the quote count). None without an accounts import."""
+    """The cutoff of the last weekly P&L summary (UTC): the end of the Bovada export behind it. The same on every row
+    of a run (Berg 2026-12-09). None without an accounts import."""
     if not actual or actual.get("run_id") is None:
         return None
     ledger_to = (actual.get("exposure") or {}).get("coverage_to")
-    if not ledger_to:
-        return None
-    quote = row.get("quote_as_of_utc")
-    end = _instant(ledger_to)
-    if quote and _instant(quote) < end:
-        end = _instant(quote)
-    return end.isoformat()
+    return _instant(ledger_to).isoformat() if ledger_to else None
 
 
 def _instant(v: str):
