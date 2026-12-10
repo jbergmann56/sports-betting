@@ -106,3 +106,19 @@ Read-only handoff controls between research and the application, built on the ex
 ### One NBA sheet per run (2026-12-09)
 
 `gambling/pipeline/nba_run.py` wraps the per-date pipeline: one run folder per run time, per-date records under `slates/`, one combined `betsheet_v1` / `master_betsheet_pos_ev`, sealed with `run_archive`. `nba_v1.write_sheet_outputs` writes the sheet files for any set of v1 rows.
+
+## NFL recovery checkpoint modules (2026-12-08)
+
+`gambling/betsheets/nfl/` gains the manual Bovada paste runner, nfelo guard and provisional import, board comparison, scoring archive and wager attribution modules, plus `gambling/betsheets/extended_export.py` and release-source scripts under `scripts/`. These are NFL-specific operational adapters over the existing quote, scoring and registry contracts; they add no tables and no shared-package behavior beyond two small edits in `gambling/cli.py` and `gambling/bovada/run.py`. Tests that need the private frozen export skip unless `NFL_FROZEN_EXPORT` is set.
+
+## Operational bet-sheet runtime: NBA reference and NFL (2026-12-09)
+
+Shared operational pieces added over `main` for the single-owner bet-sheet workstream (see `docs/betsheets/shared-contract.md` and the bet-sheet standard adopted 2026-12-09):
+
+- `gambling/betsheets/contract.py` defines the `betsheet_run_v1` row contract: one row per quoted side and model release, the shared 54-column core plus additive columns, with sport-specific diagnostics in a prefixed extension. `gambling/betsheets/v1_common.py` holds the sport-neutral writers (strict pre-bet cash P&L from the accounts database, retrospective cash, open exposure, chronology, CSV/XLSX); callers pass their own column lists.
+- `gambling/pipeline/common.py` and `gambling/pipeline/run_archive.py` share capture selection, slate filtering and run folders. `run_archive` seals each run folder (inputs, features, outputs, hashes) as an append-only record; sealed runs are never rewritten.
+- `gambling/pipeline/nba*.py` and `gambling/betsheets/nba/` are the NBA reference implementation (runtime, board, dual-run comparison, full-market export). `gambling/pipeline/nfl*.py`, `gambling/models/nfl/` and `gambling/betsheets/nfl/` are the NFL adapters over the same contract, plus the optional nfelo comparison baseline (never required; absent baselines read `NOT_SUPPLIED`).
+- `gambling/performance/retro_nba.py` and `retro_nfl.py` are read-only retrospective reports. `gambling/accounts/exports.py` profiles Bovada account exports read-only before any import; the account database remains separate from `gambling.sqlite`.
+- Migrations 0013 and 0014 record the NFL Rev2 calibration slate cutoffs (append-only; no earlier row is changed). `gambling/cli.py` gains the `nfl` and `nba` daily-run subcommands and options only.
+
+Limits: the NFL path is a validated wrapper over the frozen Rev2 scorer for registered releases, not a generalized live pipeline; NFL data gate (F9) and the Week 14 Bovada capture are still outstanding. No model promotion, quote substitution or wager placement is implied.

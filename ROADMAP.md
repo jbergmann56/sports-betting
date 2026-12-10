@@ -157,6 +157,19 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Implement the certified shared scoring interface and first live adapter **without changing frozen model outputs**.
 - [ ] Reconcile current-season chronology, exact quotes, original tiers, score statuses and all-rows bet-sheet exports.
 
+## NBA Plan B (November 29, 2026)
+
+- Recorded the [39-task research plan](docs/research/nba/PLAN_B.md) independently of Plan A.
+- Connected 526 NBA-named source artifacts and pinned R3/R4/V3, runtime and modeldata
+  work through [the NBA index](docs/research/nba/README.md).
+- Recorded 8,909-game/28-feature replay evidence; full original-V27/live certification is partial.
+- Full source reconciliation/import into existing modeldata remains pending. No promotion
+  or account import is implied by this documentation.
+
+## Shared model-analysis reporting (2026-12-06)
+
+- [x] Specify the per-run analysis report in `docs/engineering-policy.md` for every model workstream and overnight iteration, including blocked runs; preserve source and uncertainty distinctions. This changes reporting only, not scoring, model authority or actual cash P&L.
+
 ## Claude Code model and bet-sheet integration — proposed revision 2026-12-07
 
 **Full cross-workstream plan:** `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEGRATION_2026-12-07.md`. This documentation-only update reflects newer work on separate development branches and **does not** assert that it is merged to `main` or approved for production.
@@ -169,6 +182,17 @@ Historical provenance, immutable original score/authorization and unknown accoun
 - [ ] Build a new Streamlit frontend over the shared APIs; optional cloud deployment remains a separate future decision.
 
 No frozen scorer, price, tier, Kelly method, betting authorization, actual wager record or data migration was changed by this documentation update.
+ 
+## Operational ownership and synchronization — 2026-12-07 (adopted 2026-12-08)
+
+- [x] Document single operational owner, model research handoff, release/data checks and acknowledgement protocol in the existing migration plan.
+- [x] User adopted the ownership change (2026-12-08: ChatGPT is not updated further; overnight jobs limited to research per `docs/research/JOB_SCOPE_RULES.md`). Claude acknowledged the transfer in `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md`.
+- [ ] Reconcile actual operational PR dependencies and complete C0–C7, with research PRs kept separate.
+- [ ] Verify implementation receipts, installed release and source snapshot manifests, per-sport cutover evidence and rollback.
+- [ ] Establish recurring reconciliation report using existing decision records; verify any configured automation separately.
+
+No runtime, schedule, source database, model authority or account data is changed by this amendment.
+
 ## Executed transfer parity (2026-11-24, Claude Code)
 
 See `docs/research/implementations/2026-11-24-model-transfer-readiness.md` and the companion `2026-11-24-release-readiness-inventory.csv`.
@@ -554,6 +578,9 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 - [ ] User: approve the C1 merge to `main`.
 - [ ] C2 PRs rebased on the new `main`, one at a time; fix #19 tests; decide #32.
 - [ ] One runtime per sport: fold NHL V11, NCAABB operational + Dec 1 package, NCAAFB R13 + Dec 1 package into `python -m gambling`; register V11 and recovered NHL ML V3/PL V1/V15 artifacts without role changes.
+  - [x] NHL: `python -m gambling nhl <tool>` forwards to the 14 V11 research tools (`gambling/betsheets/nhl/commands.py`, tests `tests/test_nhl_cli_group.py`). `daily NHL` unchanged (Day-0). Artifact registration (ML V3/PL V1/V15) still open: needs the private archives.
+- [x] S2 data gate: `python -m gambling.modeldata gate` (`gambling/modeldata/gate.py`, tests `tests/test_modeldata_gate.py`) runs lossless, point-in-time, idempotent re-import, source, run-pin and authority checks on a private copy; NBA history on the Dec 7 backup: PASS_WITHOUT_RUN_PINS (no run pins yet). S0 Drive source search and S5 restore test done 2026-12-08 (reports kept privately in `data/catalog/20261208_drive/`).
+- [x] S3 package exchange: `python -m gambling sync status|pull|push|verify` (`gambling/sync/exchange.py`, tests `tests/test_sync_exchange.py`, docs `docs/model-data/exchange.md`); exchange folder `G:\My Drive\Analytics\Gambling\exchange`. Four of five exchange acceptance tests pass on synthetic packages; the cross-assistant output-hash test and the first real package are open.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
@@ -580,6 +607,226 @@ Plan: research jobs produce research only; one local checkout, one `main` line, 
 
 No model, score, tier, Kelly method, authorization or account record changed.
 
+## Morning command — 2026-12-08 (Claude Code)
+
+- [x] `python -m gambling morning NBA` (results → Bovada capture → sheet) and `scripts\morning_nba.bat`, taken from the `morning-command` handoff commit `c248c10` onto current `main` without the unmerged NBA N6–N8 / NFL slate-cutoff work (no migration). The user chose this over PR #49 (`daily --fetch`), which is closed. See `docs/operations/morning-routine.md`.
+- [x] Docs corrected for `main`: the sheet is `betsheet.xlsx` (the v1 sheet and the Basketball-Reference fallback are on the unmerged NBA migration branches); `.venv` setup via `uv sync --frozen --extra models`.
+- [x] User task `Gambling NBA morning`, daily 07:00 local (Central), registered with the documented `schtasks` command.
+- [x] Verification (`.venv`, Python 3.12.7, `uv.lock` versions): `python -m unittest tests.test_cli_morning -v` 2/2 OK; `python -m unittest discover -s tests` 454 run, OK (5 skipped).
+
+No frozen scorer, probability, tier, EV/Kelly method, authorization, wager record or account P&L was changed.
+
+## NFL recovery candidate transfer (2026-11-28)
+
+- [x] Verify numerical EV coverage classification and expose it in the positive-only interactive payload. Detected and tested the empty partial-coverage case.
+- [x] Run native nfelo ingestion against the genuine pinned CAR-TB source. The actual capture was after kickoff and was rejected. A time-eligible quote-level benchmark remains pending.
+- Frozen archive unit recheck: `python -m unittest discover -v` from the verified V1 extraction. Initial import failed without SciPy. With the existing local SciPy 1.18.1 dependency directory, 44/44 passed, including analytical parity and push refunds. The runtime verifier still reported a version mismatch (Python 3.12.14 and installed artifact_tool_v2 2.8.148 versus verified Python 3.13.5 and artifact_tool_v2 2.8.66). This recheck did not execute a full scoring replay or change model authority.
+- [x] Recover and execute the attached Phase Y public-page research package. Adapter tests passed 18/18. Phase Y repricing tests passed 9/9. The repricer produced 16 games, 96 contracts, 192 Champion/Challenger research rows and 52 positive research rows, with 25 Champion and 27 Slope challenger rows. Registry observation timestamps are 2026-11-24T23:29:14.389Z. The repricer execution generated a new manifest at 2026-12-02T00:32:35.673Z. Market timestamps remain `NOT_PUBLISHED` and the result remains research-only.
+- [x] Repair the recovered workbook's invalid generated sheet title. The original ZIP was structurally intact but could not be reopened because one worksheet name contained `/`. Rebuilt [NFL_WEEK12_PHASE_Y_RECOVERED_RESEARCH_20261124.xlsx](<C:/Users/jberg/Documents/ChatGPT/Gambling/NFL_WEEK12_PHASE_Y_RECOVERED_RESEARCH_20261124.xlsx>) from the verified CSV and manifest. ZIP integrity, 192 model rows and zero spreadsheet error cells passed.
+- [x] Add and test a portable recovered-Phase-Y exporter that does not depend on artifact_tool. The exporter uses safe worksheet names, preserves the research-only fields and verifies ZIP integrity and spreadsheet error cells. The regenerated portable workbook is [NFL_WEEK12_PHASE_Y_RECOVERED_RESEARCH_PORTABLE_20261124.xlsx](<C:/Users/jberg/Documents/ChatGPT/Gambling/NFL_WEEK12_PHASE_Y_RECOVERED_RESEARCH_PORTABLE_20261124.xlsx>).
+- [x] Add a reproducible CLI wrapper for the portable exporter. Focused regression coverage is 2/2 with the bundled interpreter; the CLI accepts only the verified model CSV, observation CSV, manifest JSON and a new output path.
+- [ ] Complete Nov 30 replay and Plan A operational acceptance/package refresh. The Windows runtime check is mismatched, including absent artifact_tool_v2, SciPy, scikit-learn and joblib. The Dec 6-7 source has no verified manual quote receipt, updated chronology inputs were unavailable, and frozen history puts Chiefs-Rams on Dec 3. Keep frozen authorization and unavailable sizing and cash values intact.
+- Verification: Python 3.12.14, `python -m unittest discover -s tests -v` with the hash-verified V1 exporter as NFL_FROZEN_EXPORT, NFL test module path on PYTHONPATH and an SQLite-safe temporary directory. Ran 265 tests, 232 passed, 33 skipped for unavailable model dependencies/fixtures. Frozen V1 archive and all 83 members passed hash checks. The strict Week 13 command stopped on missing operational inputs before scoring. Historical score, EV, tier, model authority and actual cash P&L were unchanged.
+- Latest branch recheck: 265/265 runnable tests passed with 33 dependency/fixture skips. `python -m gambling audit` and `python -m gambling replay --date 2026-11-11` both exited 0. No model authority or historical cash P&L changed.
+- Post-change focused recheck: `tests.test_nfl_recovered_phase_y_export` 2/2 passed. A repository-wide rerun in this Windows session reached 224 tests with 33 skips but could not complete because the sandboxed temporary SQLite URI was not openable and top-level discovery lacks the historical `tests` package import context; this is an environment/fixture invocation failure, not a recovered-export assertion failure. The previously recorded 265-test configured run remains the last complete repository-wide result.
+- Acceptance recheck: `python -m gambling audit` and `python -m gambling replay --date 2026-11-11` both exited 0. The Dec. 6-7 blocked workbook reopened with 4 sheets, 84 contracts, 168 model records and zero spreadsheet error cells. Its missing-quote, missing-kickoff and unavailable sizing/cash states remain explicit; no authority or P&L was changed.
+- Frozen-package replay attempt: a disposable extraction verified the 83 payload files, then stopped at the first replay because the bundled Windows interpreter lacks SciPy (`ModuleNotFoundError: scipy`). The 64 recorded replay-output hashes therefore remain unverified in this runtime; no bundled evidence was modified.
+- Evidence boundary recheck: the repository and attached transfer area contain no reconciled Bovada account export or wager-settlement file. NFL forecast material is limited to archived Nov. 18 inputs plus a CAR-TB schedule review with blank forecast values; no time-eligible current benchmark was admitted.
+- Current-state nfelo recheck (retrieved 2026-12-01): ingestion report records `accepted: 0`; the Dec. 1 CAR-TB candidate is explicitly rejected as `NOT_OBSERVED_PREGAME`. No benchmark or production score was populated.
+- Settlement evidence recovered from the Gambling P&L chat: attachment `bovada_transactions_2026-11-24_to_2026-12-01.json`, 485 transaction records, SHA-256 `f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab`. The export contains 19 settled NFL wagers plus corresponding placement records. It supports separate actual-cash accounting, but does not contain verified model prediction IDs, so wager-to-model attribution remains unassigned.
+- Receipt handling decision: when neither chat history nor settlement evidence contains a pregame quote receipt, exclude the affected quote/wager from eligible scoring and attribution as `MISSING_PREGAME_RECEIPT`; retain it audit-only rather than waiting indefinitely or inventing provenance.
+- Weekly cash workflow: reuse the recovered Nov. 24–Dec. 1 reconciled settlement export as the standing cash authority for weekly NFL sheets until a newer export supersedes it. No duplicate P&L upload is required; model links remain explicit-only.
+- [x] Add a read-only weekly settlement adapter and regression coverage. It emits transaction-level settlement facts and wallet components with source hash, `SOURCE_SETTLEMENT_FACTS_ONLY`, and `NOT_INFERRED` model-attribution statuses; focused tests passed 4/4 with the recovered workbook exporter.
+- Real-source adapter validation: the recovered 485-record export produced 213 settled sportsbook rows and 19 settled NFL rows. All NFL rows retained `SOURCE_SETTLEMENT_FACTS_ONLY` and `NOT_INFERRED`; no model cash P&L was synthesized.
+- NFL-focused regression recheck: 60 tests passed with 29 skips for unavailable optional dependencies/fixtures, using the authority exporter and repository-root import path. No frozen evidence or model authority changed.
+- Frozen replay dependency progress: installed the pinned model stack (`numpy 2.5.5`, `pandas 3.1.1`, `scipy 1.18.1`, `scikit-learn 1.8.0`, `joblib 1.6.0`). The disposable scorer reached workbook export through a temporary `artifact_tool_v2` alias and UTF-8 mode, but the artifact RPC daemon timed out even with a 60-second startup window; deterministic replay hashes remain unverified.
+- [x] Add a CLI to the weekly settlement adapter. Running it against the standing export with `--sport NFL` produced 19 audit rows; focused cash-reference tests passed 3/3.
+- [x] Resolve the Windows replay-archive newline defect: `manual_run.py` now writes normalized `paste.txt` as UTF-8 bytes, preserving the hashed LF payload. The regression test passed, and a real 13-game Dec. 6–7 replay registered its append-only archive receipt successfully.
+- [x] Re-run the frozen scorer with the recovered artifact runtime outside the restricted process context. The 13 valid-kickoff games produced 78 contracts and 156 model rows, all explicitly `AUDIT_ONLY_BLOCKED` (`TARGET_KICKOFF_NOT_INDEPENDENTLY_VERIFIED;MISSING_PRIOR_FINALS`), with 0 numerical EV and 0 positive records; workbook inspection found no Excel error cells.
+- The full 14-game workbook remains the existing audit-only deliverable: the KC–LAR row has no pasted kickoff and frozen history places it on Dec. 3, so it remains retained but blocked rather than assigned a date. No model score, adjusted Kelly, nfelo value, cash P&L, or wagering authority was invented.
+- Chronology overlay recheck: an append-only external overlay recorded the official Week 13 schedule (NFL.com) and cross-checked all 16 Week 12 final scores against two secondary score pages. Frozen evidence stayed unchanged. With the overlay, the 13 date-bearing games were admitted to the research path, but the scorer failed closed with `NO_EXACT_RUN_CUTOFF`, `PRIOR_FINAL_AVAILABILITY_UNVERIFIED`, and `MISSING_EXACT_QUOTE_TIMESTAMPS`; no model rows or EV were emitted. The overlay explicitly contains no raw final receipts and no quote receipts.
+- Windows runtime recheck: the disposable replay now aliases the installed `artifact_tool_v2` API as `artifact_tool`, forces UTF-8 for the frozen child process, and requests a 120-second artifact-daemon startup window. Focused regression coverage passed 11/11. The replay reached workbook creation but the restricted session still timed out waiting for the artifact daemon; no scoring or provenance gates were bypassed and the run remains blocked.
+- Full-context replay acceptance: after the parent presentation import fallback, the 13-game chronology-overlay replay completed and registered an append-only receipt (`2aa57dc809e1cbfbe8d9fb727d4a89ec8c25ca47de2929944324e1f97817dc42`). It produced 78 contracts/156 model rows, 11 numerical EV rows and one positive research record, with a valid XLSX ZIP and zero spreadsheet error markers. Status remains `RESEARCH_REPLAY_NOT_CERTIFIED`; production authority, wagering authorization, nfelo and cash attribution remain unavailable because the chronology/receipt blockers are still explicit.
+- NFL-focused acceptance rerun: 63 tests passed and 28 optional dependency/fixture tests skipped with the repository-root import context and pinned exporter environment. No frozen evidence or model authority changed.
+- Windows release-builder recheck after merging CP65: the pinned release package now uses an exclusive rename on Windows because hard-link publication failed with `WinError 5` in this environment. The seven release-builder regression tests passed after the change. The fixed builder does not change pinned source, frozen evidence, or research-only authority.
+- Dec. 6-7 combined scorecard: a local research workbook retains the original 14-game audit (84 contracts/168 blocked records) and adds the completed 13-game replay as a separate 156-record source sheet. Source audit tables and paste were value-identical on readback; ZIP integrity and zero Excel error cells passed. Output SHA-256 `23791a1197a55c5d4cd68089f91a017d8e56462f4daec1f64ddd9bc83f548c51`. The private workbook is not committed; no production or wagering authorization was added.
+- Scorecard follow-up (2026-12-05): verified the standing reconciled Gambling P&L export against SHA-256 `f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab`. The adapter matched all 19 NFL placements to settlements through their exact shared wallet references, validating risk amounts, and preserved `SOURCE_SETTLEMENT_FACTS_ONLY` / `NOT_INFERRED` model status. Historical settled wallet net is $76.86 ($49.02 BonusFunds; $27.84 LockedFunds). This is separately shown from board/model outcomes; current-board ticket-to-model P&L remains blocked because no verified prediction links exist. The private combined workbook has a separate `Cash settlements` sheet with all 19 exact links. Workbook SHA-256 `4b30296cf5a0a6edb1e1bf4335f616d22c7e9662874b75c04ff11188b3be99e2`; 6 sheets, original 84/168 audit rows and 156 replay rows preserved, ZIP integrity passed, 0 spreadsheet error cells. The file and account rows remain local-only.
+- Verification after disk space was cleared (2026-12-05): the isolated SQLite archive-export test passed; configured repository discovery `python -m unittest discover -s tests -v` passed 293 tests with 29 optional skips. NFL-specific discovery passed 71 tests with 28 optional skips. `python -m gambling audit` passed with integrity `ok` and zero FK errors; `python -m gambling replay --date 2026-11-11` exited 0. Replay output is the frozen Nov. 11 multi-sport historical batch and does not certify the Dec. 6–7 board.
+- NFL Plan Part 4 execution (2026-12-06): tasks 4.4–4.9 are implemented and verified. The positive inline view exposes selected EV/basis, Champion/Challenger comparisons, original source action, current status/reason, authorization, and cash/paper coverage reasons. The combined research workbook preserves the original audit tabs and has separate replay, cash, and inline-display sheets. Rebuilt XLSX read-back matches the replay ledger, cash CSV (including exact ISO timestamps), and positive display CSV; JSON and CSV rows match; spreadsheet error search returned zero cells. The output remains `RESEARCH_REPLAY_NOT_CERTIFIED`, with production and wagering authority false. Manifest and workbook SHA-256: `06db3ad48ccdee0db04ff53b7b455045e3fe8b58f6a444bb883c18d6b4b3c4d2`. Repository verification: `python -m unittest discover -s tests -v` passed 296 tests with 29 optional skips; `python -m gambling audit` reported integrity `ok` and zero FK errors; `python -m gambling replay --date 2026-11-11` exited 0. Full combined-plan complete count is now 17/48 (35.4%); phases 1–3 and 5 retain their prior statuses. The private scorecard and account facts remain local-only.
+- NFL Plan A Part 2 data checkpoint (2026-12-06): tasks 2.1–2.9 complete within the plan’s recoverable-data scope. The 2026 results database has 180 completed finals through Dec. 3: 122 archive-derived results, 14 exact existing matches, and 44 results parsed from retained official NFL page responses. All 272 schedule rows passed unique-ID, weekday/date, kickoff-time and team-week uniqueness checks. The frozen feature function produced a 32-team Week 13 pregame research snapshot through Week 12; target-week mutation invariance passed. All 180 result records have valid values and source references; historical availability is left explicitly unknown where no timestamp exists. Re-aggregated 77 Challenger paper segments across 24,248 candidate rows and six market-policy summaries across 4,938 rows. Champion performance is available at aggregate market-policy level; exact Champion rule attribution is unavailable. Champion and Challenger paper counts/P&L per bet are recorded separately from the reconciled $76.86 cash wallet net, with no ticket-to-model attribution. The package output verifier still reports missing `replay11/all_contracts.csv`. No model authority or cash attribution changed. Full plan: 26/48 complete (54.2%); see `docs/handoff/NFL_PLAN_A_PART2_2026-12-06.md`.
+- Verification after Part 2 refresh: configured `python -m unittest discover -s tests -v` passed 296 tests with 34 optional/external-input skips; `python -m gambling audit` reported integrity `ok` and zero FK errors; `python -m gambling replay --date 2026-11-11` previously exited 0. These are repository/frozen replay checks, not current-board certification.
+- NFL Combined Plan Phase 1 checkpoint (2026-12-06): tasks 1.1–1.10 complete. The recovered V1 authority package’s 83 source payload checksums pass and its regression suite passes 44/44. Its hash-verified validation record documents four archived R8 frozen-scoring runs, 16/16 deterministic output matches per board, valid XLSX integrity and zero spreadsheet errors. A fresh R8 invocation in the configured Python 3.12.14 runtime generated a 12-game/72-contract/144-model-row ledger, then stopped at workbook export because `artifact_tool` is unavailable. The package output verifier also finds `replay11/all_contracts.csv` missing, preventing a new local output-hash rerun. Archived runtime execution completes task 1.10; current-environment export reproduction remains limited. No model files or frozen evidence changed. Phase 1 is 10/10; combined plan is 28/48 (58.3%). Evidence: `docs/handoff/NFL_PHASE1_CHECKPOINT_2026-12-06.md`.
+
+
+- [x] Register external recovery candidate and transfer to shared migration folder; see `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`.
+- [x] Stage provisional Excel/Markdown ledger exporter and synthetic regression tests on draft NFL checkpoint branch.
+- [x] Run second-slate replay from R2 candidate with verified hashes; numeric event-ID ingestion fixed, Week 12 ledger unchanged.
+- [ ] Run repository-wide tests and independent historical score parity (distinct from execution coverage).
+- [ ] Integrate into shared modeldata and scoring interfaces with real quote provenance and current features.
+- [ ] Resolve calibration coverage, benchmark and sizing inputs; certify release before naming NFL_BETSHEET_AUTHORITY_V1.zip.
+
+No promotion or cash-account data publication.
+
+## NFL Week 13 display authority review (2026-12-04 CT)
+
+- [x] Audit the saved 312-row Week 13 display against its display script and source-row status; document the positive proxy-EV MIA +17 authorization conflict in `docs/research/decisions/2026-12-04-nfl-week13-display-authorization-gate.md`.
+- [ ] Implement and test a separate effective display-eligibility gate without rewriting archived `source_action`; preserve the full board and keep research proxy EV separate from exact model EV.
+- [ ] Verify the saved research inputs, exact quote receipts, frozen release parity and runtime before any production scoring or wagering-authority claim. Default `python.exe` could not start in this session; this review made no code change or model promotion.
+
+## NCAAFB Plan A operational continuation (2026-12-01)
+
+- [x] Connect configured EV-first sorting and same-quote negative and conditional EV comparisons to the daily interactive HTML and JSON projections.
+- [x] Round-trip the standardized Excel export in the daily integration test. Require the NCAAFB golden replay to execute in CI.
+- [x] Preserve a provenance-only Week 90 SP+ source capture with provider/model week separation and source timestamps.
+- [x] Recover and SHA-verify the pinned R13 model-only archive; its untouched Week 11 replay reproduces 67 games / 201 market records and remains offline research-only.
+- [ ] Recover standalone December 1 board and schedule evidence plus the original postseason executable/certification. Run exact committed Week 90 end-to-end scoring and reconcile the interactive view and workbook against those original inputs.
+- [ ] Verify any applicable SP+ forecast and actual-cash cohort evidence before showing sourced benchmark EV or settled cash performance.
+
+## NCAAFB Plan A operational completion — consolidated 2026-12-03
+
+This section consolidates the existing NCAAFB Plan A continuation with the
+approved operational completion request. It does not reopen completed work or
+expand model research. Plan B statistical research remains separate.
+
+- [x] Preserve frozen R13 authority, regular-season Champion, and approved
+      postseason Challenger boundary.
+- [x] Recover and SHA-verify the R13 model-only archive; keep it
+      `OFFLINE_RESEARCH_ONLY` and never promote it automatically.
+- [x] Verify the existing daily presentation, all-row ledger, negative and
+      conditional EV comparisons, Excel/CSV/JSON export contracts, and fail-closed
+      missing-data behavior.
+- [x] Re-run the NCAAFB adapter, bridge, workbook, and daily integration tests.
+- [x] Recover the surviving Dec. 1 Week 90 workbook and preserve its source,
+      quote-timing, and research-only limitations.
+- [x] Execute the integrated R13 research scorer against the latest supplied
+      Dec. 5 board and project the 50-row ledger into dynamic HTML plus complete
+      Excel, CSV, and JSON outputs. It is explicitly retrospective/research-only
+      because the standalone schedule, results chronology, and quote timing are
+      not verified; keep every missing field and reason intact.
+- [x] Add the complete scored ledger to the committed daily interactive output,
+      with a positive-EV view control; retain the chat summary as a separate view.
+      Display Segment beside Model/Tier/Status; missing structural segments
+      remain blank with their row reason available.
+- [x] Label integer-line conditional Full Kelly as a single-bet diagnostic while
+      preserving the frozen ledger and distinct adjusted-sizing authority.
+- [x] Render the NCAAFB daily interactive chat and complete ledger as compact
+      sortable tables with separate default views and mobile horizontal scrolling.
+- [x] Carry a separately labeled retrospective SP+ moneyline EV estimate through
+      the full export, interactive ledger, and numerical coverage receipt.
+- [x] Surface all available model-specific EV comparisons side by side in the
+      NCAAFB interactive all-record view, including negative/zero values and
+      separately labeled conditional EV; keep unavailable comparisons blank
+      with the source row status reason.
+- [x] Exclude the unavailable postseason Champion from the current run at the
+      user's direction. Use the available late-season regular-season models as
+      research challengers only; keep production authorization `NO`.
+- [ ] Finish numerical coverage where authenticated sources and quotes support it.
+      Latest Dec. 5 research run: internal EV and Full Kelly 10/50; SP+ forecasts
+      50/50 and retrospective SP+ ML EV 10/50; certified baseline EV and
+      Adjusted Kelly 0/50. Keep every timing/release gap explicit.
+- [x] Capture the exact published SP+ Week 14 forecasts for all five games on
+      the Dec. 5 manual board from the identified `FBS Week 14` source sheet;
+      retain the source URL, row identity, kickoff, source modification time,
+      retrieval time, and unverified observation status. The existing 50-row
+      ledger was then projected through the presentation renderer, populating
+      separate retrospective SP+ ML EV for 10/50 records in the complete
+      exports. This did not rerun R13 scoring; certified baseline EV remains
+      empty and quote-timing reconciliation remains open.
+- [x] Preserve record-level EV, Full Kelly, and Adjusted Kelly missing reasons
+      in the complete NCAAFB export and interactive metadata. Existing reasons
+      pass through; missing EV/Full Kelly reasons use the row's existing status
+      reason; absent Adjusted Kelly defaults to `NOT_SUPPLIED_BY_RELEASE`. No
+      missing value is converted to zero.
+- [x] Reconcile the historical NCAAFB cash cohort from the Gambling P&L export:
+      2 settled bets, $39.00 risk, −$39.00 P&L, and −$19.50 per bet. Keep it
+      separate from the Dec. 1 Week 90 board because no verified pre-bet join
+      exists.
+- [ ] Reconcile the integrated outputs against a standalone, timestamped
+      board/schedule; do not assign the historical cash cohort to current-board
+      rows without a verified join. Postseason Champion scoring is deferred at
+      the user's direction; late-season regular-season models remain research-only.
+- [x] Synchronize the implementation and public-safe verification record to
+      NCAAFB draft PR #29 without merging or promoting models.
+
+Current blockers for an authenticated Dec. 5 run are the missing raw
+Bovada response, quote IDs and capture timestamp; retrospective Week 13 results
+retrieved after the board cutoff; unverified SP+ observation/quote chronology
+(so certified baseline EV stays empty); no verified current-board wager join;
+and no release-supported Adjusted Kelly for the current slate. The local shared
+historical score store ends on Nov. 22 and does not fill these gaps. Postseason
+Champion scoring is deferred at the user's direction. These limits do not block
+the research-only late-season scorer or justify invented values.
+
+
+
+
+## NCAAFB Scorecard Population Remediation — S20 verification (2026-12-05)
+
+- [x] Re-run the targeted NCAAFB renderer, display, workbook, and SP+ tests: 42 passed, zero skipped.
+- [x] Execute the archived `NCAAFB_20261102` golden replay with `--require-execution`: all eight output artifacts matched; no differing columns; maximum absolute numeric difference 2.08e-14.
+- [x] Run full test discovery: 215 passed, zero failures, zero errors; one unrelated NCAABB golden fixture skipped because its external historical inputs are unavailable. Strict zero-skip validation remains red for that skip.
+- [ ] Re-run the latest Dec. 5 manual board through the exact integrated scorer. It remains blocked by the missing authoritative Week 14 schedule.
+- [ ] Populate certified SP+ EV only after quote/forecast timing is verified; current 10/50 retrospective SP+ ML values remain explicitly unverified.
+- [ ] Recover Adjusted Kelly from an approved model-specific calibration; no calibration was inferred.
+- [ ] Populate cash performance by score row only after verified pre-bet wager attribution; keep the reconciled historical cash cohort separate meanwhile.
+
+Formal scorecard plan count is now 22/52 (42.3%) after reconciliation to the original task list: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 6/9. Newly counted complete: C6 supported retrospective SP+ ML EV comparisons; D9 reconciliation of the current NCAAFB cash cohort to the authoritative accounts export; F5 NHL-style interactive table; F7 cross-format export parity. The complete coverage boundaries and exact commands are in `docs/research/ncaafb-scoring-completeness-s20.md`. Frozen R13 and Plan B separation are unchanged; PR #29 remains draft and unmerged.
+
+
+Latest Dec. 5 board scoring, exact R13 archive rehash, and historical-source
+coverage audit are recorded in `docs/operational/ncaafb-plan-a-20261201.md`.
+The formal 52-task count remains 22/52 until evidence is mapped to its task
+ledger. The Dec. 5 R13 run remains retrospective and research-only.
+
+
+## NCAAFB export compatibility — 2026-12-06
+
+- [x] Give complete-export source columns distinct names when they collide with display headers under case-insensitive CSV readers; preserve every value and validate the schema with regression tests.
+
+
+## NCAAFB scorecard delivery — S22 (2026-12-06)
+
+- [x] Regenerate and read back the complete Dec. 5 scorecard package with portable case-insensitive CSV headers and a separate reconciled historical cash cohort export. Preserve zero score-row cash joins and all missing-value reasons.
+- [x] Verify 50-row key and numeric parity against the latest integrated retrospective run, validate all export formats, and run the 46-test focused local suite with zero skips.
+- [x] Populate the available cross-model comparison columns in the regenerated all-record view and exports, preserving negative values and missing reasons (F6).
+- [x] Execute and reconcile the fully regenerated 50-row scorecard package across the integrated ledger, HTML, Excel, CSV and JSON (F8).
+- [ ] Certify repeatable daily scoring from authenticated point-in-time board, schedule, benchmark and model inputs (F9); no missing values are estimated or promoted.
+
+Formal 52-task progress is 24/52: A 3/11, B 3/7, C 6/10, D 3/9, E 1/6, F 8/9. See `docs/research/ncaafb-scoring-completeness-s22.md` for coverage, hashes, and remaining evidence limits.
+
+
+## NCAAFB scorecard delivery — S23 control wager separation (2026-12-06)
+
+- [x] Separate the reconciled $1 Tulsa control ticket from the $38 primary historical wager in append-only cash CSV/JSON outputs and the updated Dec. 5 Excel workbook. Keep both outside current score rows and original-model attribution.
+- [x] Read back the cash labels and amounts, confirm the 50 score rows are unchanged, and scan the workbook for formula errors (zero matched).
+- [x] Run full test discovery: 219 passed, 1 skipped, 0 failures, 0 errors. Strict zero-skip gate remains open for the unavailable external NCAABB historical input.
+- [ ] Certify repeatable daily scoring from authenticated point-in-time board, schedule, benchmark and model inputs (F9). Two repeated saved-bundle runs match, but their board and features are not authenticated point-in-time evidence.
+
+Formal progress is 25/52: A 3/11, B 3/7, C 6/10, D 4/9, E 1/6, F 8/9. Newly complete: D5, isolate the $1 control. See `docs/research/ncaafb-scoring-completeness-s23.md` for verification, hashes, and limits. The Dec. 5 run remains retrospective/research-only, production is NO, and PR #29 remains draft/open/unmerged.
+
+## NCAAFB Scorecard Population Remediation — S24 (2026-12-06)
+
+- [x] Reconstruct the missing pre-wager linkage for the primary historical ticket from the recovered workbook, its pre-placement NCAAFB Betsheet report, and the reconciled settlement source. The local audit records a shared match to two research-only signals; private ticket detail stays out of Git, both signals remain unauthorized, and their shared cash result is not added twice.
+- [x] Preserve the Dec. 5 score ledger unchanged while adding a local historical signal-match view; no current score row receives cash P&L.
+- [x] Verify the eight-output frozen NCAAFB golden replay; all outputs are IDENTICAL. Focused suite: 59 passed, zero skipped. Full suite: 219 passed, one unrelated NCAABB external-input skip.
+
+Formal NCAAFB scorecard progress: **26/52 (50.0%)** — A 3/11, B 3/7, C 6/10, D 5/9, E 1/6, F 8/9. Remaining: A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E2–E6; F9. F9 remains open pending authenticated point-in-time inputs. The Dec. 5 run is research-only; PR #29 remains draft/open/unmerged. No model promotion or merge.
+
+
+## NCAAFB Scorecard Population Remediation — S25 (2026-12-06)
+
+- Progress: **27/52 tasks complete (51.9%)**. See the [S25 checkpoint](docs/research/ncaafb-scoring-completeness-s25.md) for the full task status and evidence.
+- Newly completed: E2 (archive search for an NCAAFB Adjusted Kelly optimizer; no NCAAFB-specific executable optimizer or Champion posterior-node archive was found).
+- Cash timing correction: later v10/v14 account-time review supersedes the early v7 interpretation. Of 36 exact-contract archive matches, 34 are post-bet; the remaining two account rows are not independently verified. D6–D8 remain open. The reconciled two-ticket cash cohort stays separate from model attribution.
+- Remaining: A4–A11; B3, B5–B7; C7–C10; D3, D6–D8; E3–E6; F9.
+- Dec. 5 output remains research-only; zero current score rows receive historical cash. Adjusted Kelly, verified structural segments and certified SP+ spread/total EV remain unavailable.
+- PR #29 remains draft/open/unmerged. No model promotion or wager authorization changed.
+
+## Research PR consolidation — 2026-12-08
+
+- [x] Imported research-only content (docs/research, scripts/research, research/, research tests and one fixture) from #26 (NCAAFB), #28 (NFL), #30 and #39 (NHL), #31 (parlays), #40 and #42 (NCAABB) in one PR per sport. Every imported test file passed on current `main`.
+- [x] Dropped the platform edits those research branches carried (CLAUDE.md, AGENTS.md, CI workflows, policy, sport and model-authority docs, ROADMAP), per `docs/research/JOB_SCOPE_RULES.md`. Original branches are kept unchanged as the closed PRs' heads.
+- No model, tier, authorization, frozen evidence or account data changed. Imported research does not promote any release.
 ## NBA master_betsheet_pos_ev — 2026-12-08 (Claude Code)
 
 - [x] Every NBA run writes `master_betsheet_pos_ev.csv/.xlsx` with the user's requested columns, from the existing positive-EV rows. No score, EV, Kelly, tier, authorization or P&L changed.

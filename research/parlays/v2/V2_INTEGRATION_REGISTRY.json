@@ -1,0 +1,25 @@
+{
+  "append_only_path": "research/parlays/v2/",
+  "authority_class": "AUTHORITATIVE_RESEARCH_METHODOLOGY_AND_SETTLEMENT_EVIDENCE_ONLY",
+  "based_on_library_version": "87",
+  "canonical_sqlite_modified": false,
+  "files_to_append": [
+    "METHODOLOGY_VALIDATION_20261128.md",
+    "NOV10_PORTFOLIO_REPLAY_V2.json",
+    "NOV10_SETTLEMENT_EVIDENCE.json",
+    "NOV10_SETTLEMENT_OVERLAY_V2.jsonl",
+    "SHA256SUMS.txt",
+    "V2_INTEGRATION_REGISTRY.json",
+    "parlay_settlement_replay_v2.py",
+    "tests/test_parlay_settlement_replay_v2.py"
+  ],
+  "parlay_model_status": "CHALLENGER_EXPERIMENTAL_NO_PRODUCTION_APPROVAL",
+  "promotion": false,
+  "research_release": "PARLAY_RESEARCH_V2_SETTLEMENT_2026_11_28",
+  "source_archive_sha256": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf",
+  "source_canonical_library_id": "libfile_5d1408a5ee8081919992fa996312cf98",
+  "source_date_chicago": "2026-11-10",
+  "source_integrity_statement": "original authority archive members copied unchanged; new V2 research members appended",
+  "source_pre_game_observation_count": 41,
+  "unique_underlying_game_count": 6
+}

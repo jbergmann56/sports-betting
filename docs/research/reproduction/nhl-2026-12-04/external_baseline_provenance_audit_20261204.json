@@ -1,0 +1,28 @@
+{
+  "audit": "NHL-EXTERNAL-BASELINE-PROVENANCE-AUDIT-2026-12-04",
+  "primary_capture": {
+    "path": "C:/Users/jberg/Documents/ChatGPT/Gambling/outputs/NHL-Dec03-04/puckcast03.json",
+    "sha256": "ad92a84caa1bdd95c848a7a8bb4e8db0b65976570a9a42598bcf758dc0a1a6ab",
+    "provider": "PuckCast",
+    "slate_date": "2026-12-03",
+    "published_utc": "2026-12-03T19:17:00Z",
+    "source_url": "https://puckcast.ai/predictions",
+    "source_kind": "RENDERED_TEXT_UNAUTHENTICATED",
+    "forecast_rows": 12,
+    "unique_games": 12
+  },
+  "receipt_sha256": "ad92a84caa1bdd95c848a7a8bb4e8db0b65976570a9a42598bcf758dc0a1a6ab",
+  "receipt_hash_matches_primary_capture": true,
+  "refresh_captures": [{
+    "path": "C:/Users/jberg/Documents/ChatGPT/Gambling/outputs/NHL-Dec03-04/Refresh-20261203-190026/puckcast03.json",
+    "sha256": "b708e7eaa432a9de9e69fb47e2f16dfc03de918a5415a7eba1625cc7a267f03a",
+    "forecast_rows": 6,
+    "unique_games": 6
+  }],
+  "row_level_source_hashes": ["60d3cfd63d75547028b0afde6802afc9b804b715d3a56d48539b7c6e30e216b6"],
+  "row_level_hashes_match_primary_capture": false,
+  "provenance_consistent": false,
+  "disposition": "RESEARCH_ONLY_PROVENANCE_VARIANT; NO_PROMOTION",
+  "production_authority_changed": false,
+  "missing_data_policy": "HASH_VARIANTS_OR_UNAUTHENTICATED_EXTERNAL_FIELDS_REMAIN_RESEARCH_ONLY"
+}

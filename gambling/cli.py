@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -278,18 +279,80 @@ def cmd_accounts(args, paths: Paths) -> int:
     return EXIT_OK if report["import_ready"] else EXIT_CHECK_FAILED
 
 
+
+def _nfl_nfelo(args, paths):
+    """nfelo comparison baseline: --nfelo <dir or csv> (a ``fetch`` folder), or --fetch-nfelo to download at the
+    current pinned commit. Never required: without it the sheet carries NOT_SUPPLIED."""
+    from datetime import datetime, timezone
+    from .models.nfl import nfelo
+    if getattr(args, "nfelo", None):
+        p = Path(args.nfelo)
+        csv_path, meta = (p / "nfelo_games.csv", p / "nfelo_source.json") if p.is_dir() else (p, p.with_name("nfelo_source.json"))
+        return nfelo.load(csv_path, meta if meta.is_file() else None)
+    if getattr(args, "fetch_nfelo", False):
+        dest = paths.data_dir / "nfl" / "nfelo" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        try:
+            nfelo.fetch(dest)
+        except Exception as exc:   # noqa: BLE001 - the baseline is optional; the sheet is still produced
+            print(f"WARNING: nfelo fetch failed ({exc}); baseline columns will read NOT_SUPPLIED")
+            return None
+        return nfelo.load(dest / "nfelo_games.csv", dest / "nfelo_source.json")
+    return None
+
+
+def _nfl_accounts(args, paths):
+    """Accounts database for the NFL cash and exposure blocks (same defaults as NBA); None when absent or disabled."""
+    if args.no_accounts:
+        return None
+    accounts = Path(args.accounts_db) if args.accounts_db else paths.data_dir / "accounts" / "accounts.sqlite"
+    if not accounts.is_file():
+        if args.accounts_db:
+            raise PipelineError(f"accounts database not found: {accounts}")
+        return None
+    return accounts
+
+
 def cmd_daily(args, paths: Paths) -> int:
     from .pipeline.common import PipelineError, latest_capture
     try:
         db = paths.database if paths.database.exists() else None
         board = None
-        if args.sport != "NBA" and not args.date:
-            raise PipelineError("--date is required for NHL and NFL")
-        if getattr(args, "board", None):
-            if not args.date:
-                raise PipelineError("a pasted board needs its game date (--date)")
+        nfl_week_mode = args.sport == "NFL" and (getattr(args, "week", None) is not None or
+                                                  (getattr(args, "board", None) and not args.date))
+        if args.sport != "NFL" and getattr(args, "week", None) is not None:
+            raise PipelineError("--week is for NFL only (NFL boards are a week, not a date)")
+        if args.sport != "NBA" and not args.date and not nfl_week_mode:
+            raise PipelineError("--date is required for NHL and NFL (NFL may use --week instead)")
+        if args.sport == "NBA" and getattr(args, "board", None) and not args.date:
+            raise PipelineError("a pasted board needs its game date (--date)")
+        if nfl_week_mode and args.week == "auto":
+            from datetime import datetime as _dt
+            from zoneinfo import ZoneInfo
+            from .models.nfl import live as _live
+            games_for_week = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
+            try:
+                args.week = _live.auto_week(_live.read_games(games_for_week), _dt.now(ZoneInfo("America/Chicago")).date())
+            except (OSError, _live.NflInputError) as exc:
+                raise PipelineError(f"--week auto: {exc}") from exc
+            print(f"[daily] NFL --week auto -> week {args.week}", file=sys.stderr, flush=True)
+        if nfl_week_mode:
+            if args.date:
+                raise PipelineError("give either --date (one Central date) or --week (the whole week), not both")
+            if args.board and args.capture:
+                raise PipelineError("give either --capture or --board, not both")
+            from .pipeline.nfl import run_nfl_week
+            if args.board:
+                capture = Path(args.board)
+            else:
+                capture = Path(args.capture) if args.capture else latest_capture(paths.captures, "NFL")
+                if capture.is_dir():
+                    capture = capture / "quotes.csv"
+            games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
+            m = run_nfl_week(args.week, capture, paths.data_dir, db, games, as_of_utc=args.as_of,
+                             accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths))
+        elif getattr(args, "board", None):
             if args.sport != "NBA":
-                raise PipelineError("--board is implemented for NBA only (migration sport 1 of 5)")
+                raise PipelineError("--board is implemented for NBA, and for NFL with --week")
             if args.capture:
                 raise PipelineError("give either --capture or --board, not both")
             from .pipeline.nba_board import load_board
@@ -299,7 +362,9 @@ def cmd_daily(args, paths: Paths) -> int:
             capture = Path(args.capture) if args.capture else latest_capture(paths.captures, args.sport)
             if capture.is_dir():
                 capture = capture / "quotes.csv"
-        if args.sport == "NBA":
+        if nfl_week_mode:
+            pass
+        elif args.sport == "NBA":
             from .pipeline.nba import run_nba_daily
             from .models.nba.r3_legacy import BUNDLED_RELEASE_DIR
             r3_dir = None if args.no_r3 else Path(args.r3_release_dir) if args.r3_release_dir else BUNDLED_RELEASE_DIR
@@ -323,7 +388,7 @@ def cmd_daily(args, paths: Paths) -> int:
         else:
             from .pipeline.nfl import run_nfl_daily
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
-            m = run_nfl_daily(args.date, capture, paths.data_dir, db, games)
+            m = run_nfl_daily(args.date, capture, paths.data_dir, db, games, accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths))
     except PipelineError as exc:
         print(f"BLOCKED: {exc}")
         return 1
@@ -458,8 +523,10 @@ def cmd_morning(args, paths: Paths) -> int:
     first, last = today - timedelta(days=args.lookback), today - timedelta(days=1)
     worst = EXIT_OK
     for sport in args.sport:
-        steps = [("results", ["results", "fetch", "--sport", sport, "--date", first.isoformat(),
-                              "--through", last.isoformat()])]
+        # NFL: a week, not a date. Refresh the nflverse schedule/results (the scorer refuses an incomplete prior
+        # week itself), then `daily NFL --week auto` (the earliest week with a game today or later, Central).
+        steps = [("results", ["nfl-schedule"] if sport == "NFL" else
+                  ["results", "fetch", "--sport", sport, "--date", first.isoformat(), "--through", last.isoformat()])]
         if sport == "NBA":
             steps.append(("lookback", None))
         sheet = ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else [])
@@ -475,6 +542,14 @@ def cmd_morning(args, paths: Paths) -> int:
                 rc = main(argv, paths)
                 if rc != EXIT_OK:
                     print(f"[morning] NBA sheet exited {rc}", file=sys.stderr, flush=True)
+                    worst = rc
+                continue
+            if name == "sheets" and sport == "NFL":
+                argv = ["daily", "NFL", "--week", "auto"] + (["--no-record"] if args.no_record else [])
+                print(f"[morning] NFL sheet: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
+                rc = main(argv, paths)
+                if rc != EXIT_OK:
+                    print(f"[morning] NFL sheet exited {rc}", file=sys.stderr, flush=True)
                     worst = rc
                 continue
             if name == "sheets":
@@ -588,6 +663,9 @@ def build_parser() -> argparse.ArgumentParser:
     grab.add_argument("--replay", metavar="RUN_DIR", help="Rebuild a captured run offline instead of fetching")
     grab.set_defaults(handler=cmd_fetch)
 
+    from .betsheets.nfl.daily_cli import register_nfl_daily
+    register_nfl_daily(commands)
+
     database = commands.add_parser("db", help="Rolling SQLite database")
     db_commands = database.add_subparsers(dest="db_command", required=True)
     db_commands.add_parser("init", help="Create/upgrade the database and import the frozen archive once")
@@ -648,7 +726,11 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("sport", choices=["NBA", "NHL", "NFL"])
     daily.add_argument("--schedule", help="NFL: nflverse games.csv (default <data>/nfl/nflverse_games.csv)")
     daily.add_argument("--date", help="game date (Central), YYYY-MM-DD. NBA: optional, default every date in the "
-                                      "capture from today on, in one sheet; NHL/NFL: required")
+                                      "capture from today on, in one sheet; NHL: required; NFL: or use --week")
+    daily.add_argument("--week", type=lambda v: v if v == "auto" else int(v),
+                       help="NFL: score the whole week of the capture/--board (Thursday to Monday) in one run; "
+                       "'auto' picks the earliest week with a game today or later (Central); a pasted board "
+                       "needs a number, a capture can omit it")
     daily.add_argument("--capture", help="capture quotes.csv or run folder (default: newest capture with NBA)")
     daily.add_argument("--allow-new-names", action="store_true", help="NBA: accept ESPN team names the history never used")
     daily.add_argument("--r3-release-dir", help="NBA: frozen R3 challenger release to use instead of the in-repo "
@@ -656,20 +738,25 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--no-r3", action="store_true", help="NBA: do not score the R3 challenger")
     daily.add_argument("--no-full-market", action="store_true",
                        help="NBA: skip the V3 full-market layer (original R4-only probability basis)")
-    daily.add_argument("--board", help="NBA: pasted board (.json scorer rows or .txt/.md pipe table) or a capture "
-                       "quotes.csv, instead of --capture")
-    daily.add_argument("--as-of", help="NBA --board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z")
-    daily.add_argument("--accounts-db", help="NBA: accounts SQLite for cash P&L and open exposure "
+    daily.add_argument("--board", help="NBA, or NFL with --week: pasted board (.json rows, .txt/.md pipe table, NFL: "
+                       "ChatGPT long quotes .csv) or a capture quotes.csv, instead of --capture")
+    daily.add_argument("--as-of", help="--board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z "
+                       "(required for a pasted board unless the file carries observed times)")
+    daily.add_argument("--accounts-db", help="NBA and NFL: accounts SQLite for cash P&L and open exposure "
                        "(default <data>/accounts/accounts.sqlite when present)")
-    daily.add_argument("--no-accounts", action="store_true", help="NBA: do not join the accounts database")
+    daily.add_argument("--nfelo", help="NFL: nfelo comparison baseline, a folder written by --fetch-nfelo (or its "
+                       "nfelo_games.csv). Comparison only; never feeds a tier or sizing")
+    daily.add_argument("--fetch-nfelo", action="store_true", help="NFL: download nfelo_games.csv at the current "
+                       "pinned commit into <data>/nfl/nfelo/<utc>/ (URL, time and hash recorded)")
+    daily.add_argument("--no-accounts", action="store_true", help="NBA and NFL: do not join the accounts database")
     daily.add_argument("--dunks-probabilities", help="NBA: JSON records of documented Dunks & Threes pregame probabilities")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
     daily.set_defaults(handler=cmd_daily)
     mo = commands.add_parser("morning", help="Record recent finals, refresh look-back cash, capture Bovada lines and "
-                                             "write today's bet sheet (NBA, NHL)")
-    mo.add_argument("sport", nargs="+", choices=["NBA", "NHL"])
+                                             "write today's bet sheet (NBA, NHL) or this week's (NFL)")
+    mo.add_argument("sport", nargs="+", choices=["NBA", "NHL", "NFL"])
     mo.add_argument("--date", help="slate date (Central), YYYY-MM-DD (default: today in Central time)")
     mo.add_argument("--lookback", type=int, default=3, help="days of ESPN finals to (re)check before the slate")
     mo.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
@@ -686,6 +773,13 @@ def build_parser() -> argparse.ArgumentParser:
                                                "forecasts and model inputs with what it recorded")
     rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id>")
     rp.set_defaults(handler=cmd_reproduce)
+    from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
+    nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")
+    nhl_tools = nhl.add_subparsers(dest="nhl_tool", required=True)
+    for _name, (_mod, _help) in _NHL_TOOLS.items():
+        # listed for help only: main() forwards `nhl <tool> ...` before argparse runs
+        nhl_tools.add_parser(_name, help=_help)
+    nhl.set_defaults(handler=cmd_nhl)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
     ns.set_defaults(handler=cmd_nfl_schedule)
     dr = commands.add_parser("daily-record", help="Record an existing daily run folder in gambling.sqlite")
@@ -733,14 +827,65 @@ def build_parser() -> argparse.ArgumentParser:
     rcn = s_commands.add_parser("reconcile", help="Registry vs receipts vs Git; exit 1 if any issue")
     rcn.add_argument("--db", help="registry database (default <data>/gambling.sqlite; absent = code registry)")
     rcn.add_argument("--format", choices=["json", "md"], default="md")
+    ex_help = "exchange folder (default $GAMBLING_EXCHANGE), e.g. 'G:\\My Drive\\Analytics\\Gambling\\exchange'"
+    for name, text in (("status", "Inbox packages, receipt states and the newest outbox snapshot"),
+                       ("pull", "Check inbox packages; --apply imports ready ones as STAGED versions with receipts"),
+                       ("push", "Consistent snapshot of gambling.sqlite + catalog into the outbox (never accounts)"),
+                       ("verify", "Verify one package folder or outbox snapshot folder (checksums; no database write)")):
+        sp = s_commands.add_parser(name, help=text)
+        if name == "verify":
+            sp.add_argument("path", help="inbox/<package_id> or outbox/<UTC> folder")
+        else:
+            sp.add_argument("--exchange", help=ex_help)
+        if name in ("pull", "push"):
+            sp.add_argument("--db", help="model database (default <data>/gambling.sqlite)")
+        if name == "pull":
+            sp.add_argument("--apply", action="store_true", help="write STAGED versions and receipts (default: check only)")
+            sp.add_argument("--actor", default="exchange-pull")
     sync.set_defaults(handler=cmd_sync)
     return parser
+
+
+def cmd_nhl(args, paths: Paths) -> int:
+    from .betsheets.nhl.commands import run
+
+    return run(args.nhl_tool, [])
+
+
+def _cmd_exchange(args, paths: Paths) -> int:
+    from .sync import exchange as ex
+
+    try:
+        if args.sync_command == "verify":
+            target = Path(args.path)
+            report = ex.verify_outbox(target) if (target / "OUTBOX_MANIFEST.json").is_file() else ex.verify_package(target)
+            _emit(report)
+            return EXIT_OK if report["ok"] else EXIT_CHECK_FAILED
+        exchange = args.exchange or os.environ.get("GAMBLING_EXCHANGE")
+        if not exchange:
+            print("set --exchange or GAMBLING_EXCHANGE", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        if args.sync_command == "status":
+            _emit(ex.status(Path(exchange)))
+            return EXIT_OK
+        db = Path(args.db) if args.db else paths.database
+        if args.sync_command == "push":
+            _emit(ex.push(Path(exchange), db))
+            return EXIT_OK
+        report = ex.pull(Path(exchange), db, apply=args.apply, actor=args.actor)
+        _emit(report)
+        return EXIT_CHECK_FAILED if report["summary"].get("QUARANTINED") else EXIT_OK
+    except ex.ExchangeError as e:
+        print(f"exchange: {e}", file=sys.stderr)
+        return EXIT_CHECK_FAILED
 
 
 def cmd_sync(args, paths: Paths) -> int:
     from . import sync as s
 
     repo = Path(__file__).resolve().parent.parent
+    if args.sync_command in ("status", "pull", "push", "verify"):
+        return _cmd_exchange(args, paths)
     db = Path(args.db) if args.db else paths.database
     if args.sync_command == "preflight":
         report = s.preflight(repo, db, hash_db=args.hash_db)
@@ -768,6 +913,12 @@ def cmd_sync(args, paths: Paths) -> int:
 
 
 def main(argv: list[str] | None = None, paths: Paths | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if len(argv) >= 2 and argv[0] == "nhl":
+        from .betsheets.nhl.commands import TOOLS, run
+
+        if argv[1] in TOOLS:  # forward everything after the tool name unchanged
+            return run(argv[1], argv[2:])
     args = build_parser().parse_args(argv)
     return args.handler(args, paths or default_paths())
 

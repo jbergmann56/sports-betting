@@ -1,0 +1,93 @@
+{
+  "schema": "NFL_PLAN_A_RELEASE_INDEX_V1",
+  "status": "RESEARCH_RELEASE_CANDIDATE_INDEX_ONLY",
+  "repository": "jbergmann56/sports-betting",
+  "source_commit": "ca5ebc626bd97c179f44162bbdec9789a20cf41b",
+  "source_blob_sha1": {
+    "gambling/betsheets/nfl/__init__.py": "be63afb91fdca4a2680e15cc2712e6ea687c0da2",
+    "gambling/betsheets/nfl/authority_v1.py": "68c35e846f7ae819db972ab88049b2abc1c9c125",
+    "gambling/betsheets/nfl/authority_v1_runner.py": "3c2b7765bf6c80a877b38819373cd73353f2cfc2",
+    "gambling/betsheets/nfl/board_compare.py": "354d7503f1940094f4fcfcb53456400e9c0fffb2",
+    "gambling/betsheets/nfl/capture_v1.py": "4d2a7aea25843bf0611959ff3fb88434a4441fbd",
+    "gambling/betsheets/nfl/cash_reference.py": "29ff6c5e82f73bb4f4bec9dc3998f9afae454aa6",
+    "gambling/betsheets/nfl/chat_view.py": "1e9c10113022206cf20111d67319ffccb6d9ac5b",
+    "gambling/betsheets/nfl/checkpoint_export.py": "60f7a63719f434b0e27cbbbb50c4a2c008a4403e",
+    "gambling/betsheets/nfl/daily_cli.py": "4cb9a42146b218ea327511ca8a4d41f7321ddb26",
+    "gambling/betsheets/nfl/daily_v1.py": "6d879c627e2d380d154b30a2651881d0392c8801",
+    "gambling/betsheets/nfl/external_v1.py": "cfbc655caba4aa10737578a6f579dec240ec322a",
+    "gambling/betsheets/nfl/manual_run.py": "b028e7f5fd239306a27d22701ad760c27ae66433",
+    "gambling/betsheets/nfl/manual_v1.py": "f04a222384591d5b3543dcfeebb827c24c646ca3",
+    "gambling/betsheets/nfl/nfelo_guard.py": "edeba6c8d255d5fdafa100972f877a41f59f862e",
+    "gambling/betsheets/nfl/nfelo_import.py": "e3102fb405c5c38767c5e7546c3e2a6bf100f78c",
+    "gambling/betsheets/nfl/nfelo_ingest.py": "5e0c46ee1674fab6e74dc6040fa275e8b9a9ddf4",
+    "gambling/betsheets/nfl/nfelo_provisional.py": "5b0c39e48ab66ee337fc23c6892058cc035da418",
+    "gambling/betsheets/nfl/nfelo_schedule.py": "115b64e472bca9b53e8e3b370b455b2da0b04397",
+    "gambling/betsheets/nfl/operational_preflight.py": "7a257ff57b8fbe08b398942a313c3c33cfe34d2f",
+    "gambling/betsheets/nfl/recovered_phase_y_export.py": "813e706268f3b94f752dfe8a827a7b5ee419f8aa",
+    "gambling/betsheets/nfl/refresh.py": "fbfa9b195d9ca1d49fe02b15a2cc218dfa0b06f5",
+    "gambling/betsheets/nfl/scoring_archive.py": "60400201fe405730977d6a6534248ff07de19e2c",
+    "gambling/betsheets/nfl/wager_attribution.py": "e28bf6df40cfec66b6a0d4abbe82c811aa1592b4",
+    "tests/test_board_compare.py": "677014a702c73faf7036f5ba7534a73ac1b96735",
+    "tests/test_chat_view.py": "cb28f3a55a41b7477cac90c22f57f66ead04ac4b",
+    "tests/test_nfelo_guard.py": "50d3e7633139458a2def3cc1d5a949ea82f76407",
+    "tests/test_nfelo_import.py": "f5c2fbac4c1ffea25b79c746aa69c566e045e0ae",
+    "tests/test_nfelo_ingest.py": "9c1a887c60161381428fdba25762f308dfe8ccbf",
+    "tests/test_nfelo_provisional.py": "1e416c8a9e3a98aa59eb224e1f1cc750bcb0b092",
+    "tests/test_nfl_adapter.py": "3475bbace146177d73425c6f30f814aefe2c5761",
+    "tests/test_nfl_authority_v1.py": "652e05c19fc235bea90d68ca4645c3ea4289b3ae",
+    "tests/test_nfl_authority_v1_runner.py": "fe40f3731c7b648a4fe8d5b9dce9f253716160a8",
+    "tests/test_nfl_board_coverage.py": "40cc8a0bcfbcd386b3168864dfa8f4cc40300873",
+    "tests/test_nfl_capture_v1.py": "b5caa2fe41b2a64cd564b9a6938c303c32af8ae3",
+    "tests/test_nfl_cash_reference.py": "f1fd68d9fe4111f2449cd679dad9ff2b38acf8db",
+    "tests/test_nfl_checkpoint_export.py": "f4abd00be1cdb8a1ea8c92102d6f2d9aed202d55",
+    "tests/test_nfl_daily_cli.py": "4fbffde33b26a077d28671cc23527873ef590375",
+    "tests/test_nfl_early_board.py": "23b651e7ca753bfe53b0f8058b4b00aaee08ba35",
+    "tests/test_nfl_manual_run_bytes.py": "59c01bd7644a0d43a8a5c3d58adc835f86ea0643",
+    "tests/test_nfl_multi_capture.py": "3735d4172028db389349ace0187a8ffab2996023",
+    "tests/test_nfl_nfelo_source_staging.py": "e4912ff560f091b24da489b4433235aded32c3d6",
+    "tests/test_nfl_recovered_phase_y_export.py": "bc6e22e3ab368a833e1022d6ef624348e0083b49",
+    "tests/test_scoring_archive.py": "e7d8a69860fcb8fb7fb69da3fd7ebb36d164ea54",
+    "tests/test_wager_attribution.py": "9cc943cabb9660edd596fc6c925e4617c1ecaf41",
+    "docs/handoff/NFL_CHECKPOINT58_ADAPTER_VALIDATION.md": "f958ef6faee7b66f8a0b8f3a43eca757ebcdfbc6",
+    "docs/handoff/NFL_CHECKPOINT58_CURRENT_NFELO_SOURCE.md": "fa62f7be71a69e6a7da99466cbfd6dbbbe39210d",
+    "docs/handoff/NFL_CHECKPOINT58_INTEGRATED_ACCEPTANCE.md": "55b92e4f3d0ffa16bd5a841b0c104a00b4ad688f",
+    "docs/handoff/NFL_CHECKPOINT59_CURRENT_SOURCE_ADMISSION.md": "dea237b98ce67550cc4b11b1710ad0beccb4cc72",
+    "docs/handoff/NFL_CHECKPOINT59_IMPORT_VALIDATION.md": "13ef43ecefda4e7083f50362ebbdcd566760d334",
+    "docs/handoff/NFL_CHECKPOINT60_NFELO_INGEST_RUNBOOK.md": "cf072bdb4fdc341522b1763d6aceb72c926fa269",
+    "docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md": "4b2a5e37573cc5075a71f230dc90e74b272797b8"
+  },
+  "baseline_archives": [
+    {
+      "filename": "NFL_MANUAL_RESEARCH_RELEASE_CHECKPOINT50.zip",
+      "drive_id": "1KLnp3ar6IfoO1hoMGAkktFBTSpJBBv9_",
+      "sha256": "ab2511277601ff659bee6bfa102574578735e031130603431ad9cbdac88fa8c8",
+      "verified_payloads": 41
+    },
+    {
+      "filename": "NFL_SCORING_ARCHIVE_CHECKPOINT56.zip",
+      "drive_id": "1lzWRSrdFH-6hMSzYQeIoixOClzOPsOOp",
+      "sha256": "07a1b10ed85abd2d1d0c0b86bd67a56abc4b2ec0d639fbbd091cdc6f6e8cd5a8",
+      "verified_payloads": 63
+    }
+  ],
+  "frozen_authority": {
+    "archive_member": "authority/NFL_BETSHEET_AUTHORITY_V1.zip",
+    "sha256": "6431b1f6e4861e308f203ef4cf9f8f869d921a7779307c43e16c0a8265d297d3",
+    "verified_payloads": 83
+  },
+  "documented_dec4_candidate": {
+    "sha256": "681d8d12fc9c4418128c329bc122767d8da169903b53c537db992883aa351835",
+    "bytes": 13977405,
+    "payloads": 49,
+    "recovered": false
+  },
+  "scope": "manual research scoring and presentation; optional external comparison",
+  "production_authority": false,
+  "wagering_authorized": false,
+  "limitations": [
+    "Source inventory from pinned GitHub directory metadata; not a downloaded full checkout or verified source byte bundle.",
+    "Existing archive payloads reverified locally; newer documented December 4 candidate not recovered.",
+    "No new full-runner execution or cross-assistant verification.",
+    "Authenticated bookmaker receipts, supported cash attribution and calibrated adjusted Kelly unavailable."
+  ]
+}

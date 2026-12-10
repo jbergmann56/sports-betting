@@ -14,6 +14,15 @@
 - **Validation:** daily runs for Nov 12, 15 and 16 on the Nov 10 capture reproduce all 36 archived Week-10 rows (within 1e-12; the archived numbers differ from any re-execution by ≤ 3.6e-14), with the frozen snapshot and with the current nflverse file alike (`tests/test_pipeline_nfl.py`).
 - **Not yet:** dual-run/validation (M3/M4); playoffs (`game_type` other than REG) are out of scope of the frozen release.
 
+## Week-based board intake (2026-12-08, migration step F2)
+
+`python -m gambling daily NFL --week W [--capture … | --board FILE --as-of UTC]` (`gambling/pipeline/nfl_board.py`, `run_nfl_week` in `gambling/pipeline/nfl.py`). `--date D` still works and is a thin wrapper that scores the games of one Central date.
+- **Boards:** a Bovada capture `quotes.csv` (`gambling fetch`); a pasted pipe table (`| Game | Away spread | Home spread | Away ML | Home ML | Total | [Tip] |`, team codes or full names); ChatGPT's long quotes CSV (`CHAMPION` rows carry the board; per-row observed times are used); or `board.json` rows. A pasted board needs `--week` and `--as-of` (or per-row observed times). No time or price is ever invented.
+- **Start times:** the board's own time is kept. The nflverse `gameday` + `gametime` (Eastern) is joined as a named second source (`start_source`: `BOVADA_CAPTURE`, `BOARD` or `NFLVERSE_SCHEDULE_ET`). A disagreement over 60 s is recorded as a start-time conflict with both times; the board's time is never overwritten. The earlier of the two decides whether a game had started.
+- **Freshness (per game):** `CAPTURE_TIMESTAMPED`, `USER_ASSERTED_PREGAME`, `HISTORICAL_OR_UNVERIFIED`.
+- **Started games:** a game whose quote time is at or after its earliest known start is excluded from scoring and carried on the sheet as UNSCORED (`STARTED_AT_QUOTE_TIME`), for every release.
+- **Evidence:** ChatGPT's Week 11, Nov 17, Nov 18 and Week 12 boards load to exactly the `board.json` of the parity fixture; the week run reproduces ChatGPT's Week 12 champion rows (`tests/test_nfl_board.py`). The Week 12 board has three start-time conflicts between ChatGPT's tips and the nflverse schedule, which the intake reports.
+
 ## Frozen-replay adapter (2026-11-25)
 
 - Releases: `NFL_REV2_CAL_20261024` (champion, wagering authorized per registry), `NFL_W8_FULL_SLOPE_20261026` (challenger, research). Unchanged: the scorer is the frozen-ZIP `score.py`; its `model/src` files are byte-identical to `legacy_models/nfl/` (the "REV1 primitives" `core.py` is what REV2-CAL executes).
@@ -31,6 +40,22 @@ Preserve market-specific champion/challenger/research distinctions, immutable re
 
 Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positive/zero/negative, Pass, Lean, blocked/unscorable), chronological order, original tier, model release, actual quoted price, EV, Kelly variants and reason when a figure is unavailable. Where an outside baseline or sport-specific diagnostic is used, document the real source, refresh time, and comparison calculation.
 
+The manual runner uses the frozen exporter's EV basis to count numerical coverage. The run report and interactive payload expose overall and per-role coverage. The positive-only payload and export include the selected signal's EV/basis, original source action, current score status/reason, authorization, cash/paper coverage reasons, and unavailable-field statuses beside Champion/Challenger comparison values. A positive-EV view may have zero rows while retaining board status and coverage. The current Dec. 6–7 scorecard's filterable view is derived from the archived research replay and remains explicitly `NOT_CERTIFIED`.
+
+## Settlement reference adapter and Dec. 6–7 scorecard (2026-12-05)
+
+`gambling/betsheets/nfl/cash_reference.py` retains reconciled NFL settlement facts separately from model rows. A placed ticket may be paired to a settlement only through a unique exact shared `wallet.references` value and matching source risk; ambiguous, absent, or risk-mismatched pairs keep realized wallet net blank. For a verified pair, the adapter records placement and settlement wallet deltas by fund type and their net change. This is account-wallet accounting, not model cash P&L or prediction attribution. Model attribution remains `NOT_INFERRED` unless a separately verified ticket-to-prediction link exists.
+
+The Dec. 6–7, 2026 private scorecard uses the reconciled Nov. 24–Dec. 1 export (SHA-256 `f77dae0d962630ad4e35aee9ef87d86d6193a47c2afd57c5c8add767de9460ab`). It contains 19 NFL settlements and 19 exact placement-reference matches, with wallet net $76.86 across fund types ($49.02 BonusFunds; $27.84 LockedFunds). These historical account records remain on a separate cash worksheet; none are joined to the current board. Current-board cash attribution is blocked, as are authenticated quote-time receipts and calibrated Adjusted Kelly. The workbook is local-only and remains research-only; this does not change frozen model authority or wagering authorization.
+
+## NFL Plan A Part 2 data refresh (2026-12-06)
+
+The local results table now contains 180 completed 2026 regular-season games through Dec. 3. It was refreshed append-only: 122 early-season results came from the hash-verified archived history input, 14 existing rows matched exactly, and 44 Week 10–13 results were parsed from retained raw NFL weekly-page responses with retrieval timestamps, URLs and response hashes. Full-season schedule checks passed for all 272 rows, including unique ESPN IDs, weekday/date and kickoff-time consistency, and one game per team per week. Historical point-in-time result availability remains unverified for the archive-derived rows.
+
+The recovered frozen feature function generated a 32-team Week 13 pregame feature snapshot through Week 12 and passed a target-week outcome mutation check. The output remains research-only; it does not certify a current scoring run. Raw captures, parsed results, the refreshed history, and feature JSON are under the ignored local `outputs/` directory.
+
+The historical Challenger archive re-aggregates 77 exact segment rules over 24,248 candidate records (823 games, 2021–2025, Weeks 8+, flat-unit paper results); six market-policy summaries cover 4,938 policy rows. Champion performance is available at aggregate market-policy level; exact Champion rule-level attribution and historical wager-to-model cash P&L are unavailable. The 19 settled Bovada tickets remain separately reconciled at $76.86 wallet net ($4.05 per settled ticket), without model attribution. Task statuses and executed verification are recorded in [the Part 2 checkpoint](../handoff/NFL_PLAN_A_PART2_2026-12-06.md). No model probabilities, authority, cash attribution or frozen source bytes changed.
+
 ## Before production promotion
 
 - [ ] Name and hash frozen model release and inputs.
@@ -39,6 +64,56 @@ Use `docs/betsheets/shared-contract.md`. Show all event/market/side rows (positi
 - [ ] Document version, tier/eligibility changes, new-versus-existing bet logic, and tests.
 - [ ] Update `ROADMAP.md`, `docs/model-authority.md`, and this file in the same PR.
 
+## betsheet_run_v1 for NFL (step F3)
+
+Every week run now also writes `betsheet_v1.csv` / `.json` / `.xlsx` and `betsheet_v1_positive_ev.csv` next to the
+legacy `betsheet.csv` (which is unchanged). One row per quoted side x release, so the slate champion, slate W8
+challenger and the two stale comparison releases each have rows. Slate-cutoff rows carry their stale counterpart as
+`nfl_comparison_*`; `nfl_feature_cutoff` says which feature cutoff produced a row. Scored values are copied from the
+frozen scorer, never recomputed, and NFL sizing is untouched. Games that had started at quote time stay on the sheet as
+UNSCORED with blank price columns. Cash P&L and open exposure come from the accounts database (`--accounts-db`, default
+`<data>/accounts/accounts.sqlite`, `--no-accounts` to skip) and are NFL-scoped. `nfl_baseline_*` is reserved for the
+nfelo external baseline (step F6) and stays blank until one is supplied; it is always labelled
+`EXTERNAL_BASELINE_NOT_AUTHORIZED`. The shared writer code lives in `gambling/betsheets/v1_common.py`; the NBA writer
+uses the same functions.
+
+## Retrospective attribution (step F4)
+
+`python -m gambling.performance.retro_nfl --accounts-db ... --games ... --out data/accounts/reports/retro-nfl-<date>`
+re-scores settled pregame single NFL tickets with the slate-cutoff champion at the price taken (class
+`RETROSPECTIVE_CURRENT_AUTHORITY`, never pre-bet evidence), with the stale champion beside it. Spread and Total are
+determinable from the ticket's own line (the frozen rule reads only that market's line); Moneyline needs both prices
+and the spread, so it is UNDETERMINED unless a captured board before placement supplies them. The report is written
+outside the repository.
+
+## nfelo external baseline (step F6)
+
+`daily NFL --week N --fetch-nfelo` downloads `nfelo_games.csv` from greerreNFL/nfelo at the current pinned commit into
+`<data>/nfl/nfelo/<utc>/` (with `nfelo_source.json`: URL, commit, retrieval time, SHA-256); `--nfelo <folder>` reuses a
+saved copy. It is comparison only: Moneyline win probability, and Spread cover probability when the Bovada line equals
+nfelo's closing line exactly; totals are unsupported. Columns `nfl_baseline_*` carry source, status and p, always
+labelled `EXTERNAL_BASELINE_NOT_AUTHORIZED`, and the manifest records `inputs.nfelo`. No upstream code is executed, no
+tier, probability or sizing reads the baseline, and a run without nfelo still produces the sheet (`NOT_SUPPLIED`). A
+baseline fetched after a game's kickoff is not shown for that game.
 ## R2 recovery candidate: shared-store staging and research bridge (2026-12-08)
 
 `gambling/modeldata/nfl_recovery.py` stages the checksum-pinned NFL R2 recovery archive (23 manifest members) in the existing modeldata store as STAGED dataset versions plus two RESEARCH run pins (2026 Weeks 11 and 12). `gambling/models/nfl/recovery_bridge.py` maps shared QuoteSide inputs to the archived R2 runner for those two weeks only. Both are research-only: no live feature source, no rows to an authority-enabled assembler, no insertion into `model_scores`, no account or cash data. This does not change the REV2-CAL champion or any challenger role, and it is not a validated generalized live pipeline.
+
+## November 28 recovery candidate (draft)
+
+See [checkpoint handoff](../handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md). The external recovery candidate contains a parameterized replay and staged inputs; the branch includes a provisional ledger exporter, not a certified live model adapter. Independent tests and live input provenance remain outstanding. Proxy EV is research only, and is not release-authorized EV. No frozen release or registry flags changed.
+
+## Manual paste parsing and Phase 3 status (2026-12-06)
+
+`gambling/betsheets/nfl/manual_v1.py` now retains each six-contract market block when matchup/date/time cannot be matched uniquely to the frozen schedule. Such rows receive a deterministic unresolved local key, blank official `event_id` and kickoff, and explicit `BLOCKED` input status; they are excluded from scoring. A schedule match whose kickoff lacks independent verification remains matched for auditing but is also blocked. The preflight keeps these rows in its report rather than aborting the entire board. This prevents the KC–LA Dec. 6 paste from being rebound to the Dec. 3 event.
+
+The saved 14-game source normalized to 84 contracts: 13 schedule matches with unverified kickoff and six unresolved KC–LA contracts. All 84 parsed sides match the saved contract audit by matchup, market, side, line and price. The workbook-source reconstruction hash differs from the prior manifest audit-source hash; the discrepancy is recorded locally. The current board has 0/168 scorer rows, EV, or Kelly values. Quote receipt time and exact run cutoff are missing; nfelo was not supplied; no verified previous board or ticket-to-model link exists. The separate 13-game research replay is not current-board scoring.
+
+The local Phase 3 workbook and task-by-task progress are recorded in [the combined-plan Phase 3 checkpoint](../handoff/NFL_COMBINED_PLAN_PHASE3_2026-12-06.md). No model probability, tier, authority, or cash attribution changed.
+
+## F8: NBA-style routine (morning NFL, short sheet, run-to-run comparison)
+
+- `morning NFL`, `daily NFL --week auto`, `scripts/morning_nfl.bat`: see `docs/operations/morning-routine.md`.
+- **Kickoff verification (shared-contract.md).** A game whose only start time is the schedule's (the board or capture gave none) is not scored: UNSCORED with `KICKOFF_NOT_INDEPENDENTLY_VERIFIED`, listed in `manifest.inputs.board.excluded_reasons`. Known gap: a pasted matchup that does not resolve to exactly one scheduled game still stops the whole run instead of staying in the audit as `BLOCKED` rows.
+- **Three separate fields.** `nfl_qualification` (Production-qualified, Challenger, Research, Shadow, Pass, Not evaluated; from the scorer's own status and the registry role), `nfl_bet_status` (always `UNKNOWN: ...` until per-contract ledger links exist for NFL; it never says NOT_BET), `nfl_signal_status` (against the previous run of the same week).
+- **Short sheet.** `master_betsheet_pos_ev.{html,xlsx,csv}`; nfelo and stale-champion columns stand where Dunks & Threes stands for NBA. Sizing is unchanged.

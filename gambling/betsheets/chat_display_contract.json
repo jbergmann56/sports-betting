@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "all_chatgpt_betsheets",
+  "required_columns": [
+    "Time CT",
+    "Bet",
+    "Model",
+    "Tier",
+    "EV",
+    "Full Kelly",
+    "Adj. Kelly",
+    "Hist. P&L",
+    "$/Bet"
+  ],
+  "sport_extensions": {
+    "NCAAFB": [
+      "Segment",
+      "Paper P&L"
+    ]
+  },
+  "filters": [
+    "Model",
+    "Market",
+    "Tier"
+  ],
+  "sort_options": [
+    "Time CT",
+    "EV",
+    "Full Kelly",
+    "Adj. Kelly",
+    "Hist. P&L",
+    "$/Bet"
+  ],
+  "reset_filters": true,
+  "chat_view": "positive_ev_only",
+  "excel_view": "all_scoring_records",
+  "missing_values": "unavailable_not_zero",
+  "historical_pnl": "actual_settled_cash_by_verified_model_and_segment",
+  "per_bet": "actual_pnl_divided_by_settled_count",
+  "paper_pnl": "separate_simulated_performance_with_cohort_and_units",
+  "timezone": "America/Chicago",
+  "odds_ingestion": "user_pasted",
+  "push_policy": "refund_when_market_rules_apply",
+  "production_authority_changed": false,
+  "chat_rendering": {
+    "mode": "interactive_required",
+    "scope": "all_sports",
+    "default_sort": "EV",
+    "numeric_sort": "descending",
+    "missing_sort": "last",
+    "filters": [
+      "Model",
+      "Market",
+      "Tier"
+    ],
+    "reset_filters": true,
+    "layout": "mobile_friendly",
+    "include_bet_status": true,
+    "include_sport_specific_benchmark_ev": true,
+    "static_fallback": "only_when_interactive_rendering_unavailable_disclose_limitation"
+  }
+}

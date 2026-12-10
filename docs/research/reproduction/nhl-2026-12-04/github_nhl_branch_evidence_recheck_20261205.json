@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-05T00:00:00Z",
+  "repository": "jbergmann56/sports-betting",
+  "purpose": "Read-only scan of known NHL-related remote branch trees for recoverable frozen registry or provenance-complete historical quote payloads.",
+  "method": "GitHub REST recursive tree lookup at the pinned branch head SHA; path names were filtered for NHL registry/quote/odds/Bovada/historical/cohort/Grand Salami terms.",
+  "branches": [
+    {"name":"codex/nhl-plan-b-continuation","head":"a43c12760325e49179d879aee9fbb975c12a9ccc","tree_truncated":false,"matching_paths":["docs/sports/nhl-grand-salami-recovery.md","gambling/betsheets/nhl/capture_grand_salami.py","tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv","tests/test_nhl_grand_salami_capture.py"]},
+    {"name":"feature/nhl-completed-results","head":"67dd53081ec610a339803a75a03bcc68c995278e","tree_truncated":false,"matching_paths":["docs/sports/nhl-grand-salami-recovery.md","gambling/betsheets/nhl/capture_grand_salami.py","tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv","tests/test_nhl_grand_salami_capture.py"]},
+    {"name":"feature/nhl-cross-assistant-replay","head":"d84053c209ead8c176ae84fb4d9d7b4f76c756c0","tree_truncated":false,"matching_paths":["docs/sports/nhl-grand-salami-recovery.md","gambling/betsheets/nhl/capture_grand_salami.py","tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv","tests/test_nhl_grand_salami_capture.py"]},
+    {"name":"feature/nhl-modeldata-integration","head":"9535d373bcfba9c8263c5b42631026d0e2c0b739","tree_truncated":false,"matching_paths":["docs/sports/nhl-grand-salami-recovery.md","gambling/betsheets/nhl/capture_grand_salami.py","tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv","tests/test_nhl_grand_salami_capture.py"]},
+    {"name":"feature/nhl-pasted-betsheet","head":"4cbbdc06cb15a10ee31bb4133bdaec2a6ef83cb6","tree_truncated":false,"matching_paths":["docs/sports/nhl-grand-salami-recovery.md","gambling/betsheets/nhl/capture_grand_salami.py","tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv","tests/test_nhl_grand_salami_capture.py"]},
+    {"name":"feature/nhl-reproducibility-certification","head":"c1c90c211583588ecdc29b5cf1c455093a930764","tree_truncated":false,"matching_paths":["docs/sports/nhl-grand-salami-recovery.md","gambling/betsheets/nhl/capture_grand_salami.py","tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv","tests/test_nhl_grand_salami_capture.py"]},
+    {"name":"feature/nhl-v11-authority","head":"67494c30af71afbd6ee1fd57bec6eb091f44d8f4","tree_truncated":false,"matching_paths":["tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv"]},
+    {"name":"research/nhl-grand-salami-plan-20261203","head":"64fdbce059c4434024304c5911db089a96a080b2","tree_truncated":false,"matching_paths":["docs/research/nhl-grand-salami-source-index.json","docs/research/plans/2026-12-03-nhl-grand-salami.md","docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md","docs/research/plans/2026-12-05-nhl-grand-salami-recency-sensitivity.md"]},
+    {"name":"sport/nhl","head":"9816cdf27a35eca1cf698670b591b5062580d738","tree_truncated":false,"matching_paths":["docs/sports/nhl-grand-salami-recovery.md","gambling/betsheets/nhl/capture_grand_salami.py","tests/golden/fixtures/NHL_DAY0_20261112/inputs/20261112_quotes.csv","tests/test_nhl_grand_salami_capture.py"]}
+  ],
+  "finding": "No scanned branch contains an exact frozen-v0.1 segment registry payload or a new provenance-complete historical ML/PL/OU quote cohort. Matching quote paths are the known current Day-0 fixture; Grand Salami paths are documentation/code, not historical quote evidence.",
+  "production_authority_changed": false
+}

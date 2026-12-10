@@ -1,0 +1,54 @@
+name: NCAAFB operational regression
+on:
+  push:
+    branches: [feature/ncaafb-r13-authority]
+  pull_request:
+    branches: [sport/ncaafb]
+permissions:
+  contents: read
+jobs:
+  offline-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install workbook dependency
+        run: python -m pip install 'openpyxl>=3.1,<4'
+      - name: Run operational tests and reject skips
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import sys
+          import unittest
+
+          patterns = (
+              "test_ncaafb_r13*.py",
+              "test_chat_display.py",
+              "test_ncaafb_daily.py",
+              "test_ncaafb_paste_board.py",
+              "test_ncaafb_workbook.py",
+              "test_ncaafb_cross_date_coverage.py",
+          )
+          suite = unittest.TestSuite()
+          for pattern in patterns:
+              tests = unittest.TestLoader().discover("tests", pattern=pattern)
+              if not tests.countTestCases():
+                  sys.exit(f"No tests found for {pattern}")
+              suite.addTests(tests)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          sys.exit(not result.wasSuccessful() or bool(result.skipped))
+          PYTHON
+
+  ncaafb-golden-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - name: Install pinned replay environment
+        run: python -m pip install -r requirements-models.txt
+      - name: Replay archived NCAAFB Week 10 scoring
+        run: python -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution

@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "snapshot_sha256": "ebb3025426f011bd0ede09dc4c73a88ceb2fa2f06db578dc398a27d9bb8561a4",
+  "schema_migrations": [
+    [
+      1,
+      "baseline",
+      "76eeb319e910e7061b7ede0923b8a6b58ed691bd9922c5816b7dcd0e290eb239"
+    ],
+    [
+      2,
+      "rolling_capture",
+      "de99e0a442814bc264971c013a4edace2091ba423ea3310cb8fdbb59503c42d6"
+    ],
+    [
+      3,
+      "history_views",
+      "6bf696e013d2139c69554949225006e90d9ca93466bed35e62ccd11f03296dda"
+    ],
+    [
+      4,
+      "model_registry",
+      "85b1cf15bc6c2b1161789841cad9916bab30a32e3b1370ac5b792c6a0b9bb64c"
+    ],
+    [
+      5,
+      "seed_model_registry",
+      "52fb3fcb247949d2f29a933d30da25b1315db8a5b7063f1c0f2c9bea4464eeb0"
+    ],
+    [
+      6,
+      "model_data",
+      "1e552dd23f882249ee3f42c0d702aedaaf526170f28ac865999471bf636eff9f"
+    ],
+    [
+      7,
+      "espn_results",
+      "e17c9f733016182ebf5789ce32d80f56f38c5b772a3b147ffb3905aaa6562ec0"
+    ],
+    [
+      8,
+      "espn_retrievals",
+      "0911ea20f428df9b465d1470772723dabc75e240e79508b4b2fbc81bb866a302"
+    ],
+    [
+      9,
+      "pipeline_runs",
+      "6c7624cff61de9f09231e2bd938720cd23f1cb4cded4b8e7b55163613593ed54"
+    ],
+    [
+      10,
+      "nba_r3_recovery",
+      "251958e78a842b0a57d86ffa9b7e1b5de4bedbc4e6d113a8d245cb3515eab331"
+    ]
+  ],
+  "started_utc": "2026-12-04T05:06:31.202378+00:00",
+  "finished_utc": "2026-12-04T05:06:31.921942+00:00",
+  "coverage": [
+    {
+      "slate_utc": "2026-11-06",
+      "sport": "NCAABB",
+      "games": 7,
+      "cohorts": 1,
+      "quote_sides": 38,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-07",
+      "sport": "NBA",
+      "games": 10,
+      "cohorts": 3,
+      "quote_sides": 60,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-07",
+      "sport": "NCAABB",
+      "games": 81,
+      "cohorts": 7,
+      "quote_sides": 902,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-07",
+      "sport": "NCAAFB",
+      "games": 40,
+      "cohorts": 5,
+      "quote_sides": 660,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-07",
+      "sport": "NHL",
+      "games": 6,
+      "cohorts": 3,
+      "quote_sides": 72,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-08",
+      "sport": "NBA",
+      "games": 8,
+      "cohorts": 2,
+      "quote_sides": 48,
+      "graded_quote_sides": 12,
+      "graded_games": 2,
+      "pregame_score_links": 2,
+      "pregame_scored_games": 1,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-08",
+      "sport": "NCAABB",
+      "games": 28,
+      "cohorts": 9,
+      "quote_sides": 550,
+      "graded_quote_sides": 140,
+      "graded_games": 12,
+      "pregame_score_links": 105,
+      "pregame_scored_games": 12,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-08",
+      "sport": "NCAAFB",
+      "games": 15,
+      "cohorts": 3,
+      "quote_sides": 270,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-08",
+      "sport": "NFL",
+      "games": 12,
+      "cohorts": 3,
+      "quote_sides": 216,
+      "graded_quote_sides": 216,
+      "graded_games": 12,
+      "pregame_score_links": 8,
+      "pregame_scored_games": 5,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-08",
+      "sport": "NHL",
+      "games": 12,
+      "cohorts": 4,
+      "quote_sides": 168,
+      "graded_quote_sides": 18,
+      "graded_games": 3,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-09",
+      "sport": "NBA",
+      "games": 5,
+      "cohorts": 3,
+      "quote_sides": 30,
+      "graded_quote_sides": 30,
+      "graded_games": 5,
+      "pregame_score_links": 5,
+      "pregame_scored_games": 4,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-09",
+      "sport": "NCAABB",
+      "games": 7,
+      "cohorts": 7,
+      "quote_sides": 126,
+      "graded_quote_sides": 126,
+      "graded_games": 7,
+      "pregame_score_links": 138,
+      "pregame_scored_games": 7,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-09",
+      "sport": "NFL",
+      "games": 1,
+      "cohorts": 3,
+      "quote_sides": 18,
+      "graded_quote_sides": 18,
+      "graded_games": 1,
+      "pregame_score_links": 1,
+      "pregame_scored_games": 1,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-09",
+      "sport": "NHL",
+      "games": 3,
+      "cohorts": 1,
+      "quote_sides": 18,
+      "graded_quote_sides": 18,
+      "graded_games": 3,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-12",
+      "sport": "NBA",
+      "games": 10,
+      "cohorts": 4,
+      "quote_sides": 234,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-12",
+      "sport": "NCAABB",
+      "games": 41,
+      "cohorts": 6,
+      "quote_sides": 730,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-12",
+      "sport": "NCAAFB",
+      "games": 3,
+      "cohorts": 6,
+      "quote_sides": 108,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-12",
+      "sport": "NHL",
+      "games": 7,
+      "cohorts": 5,
+      "quote_sides": 150,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-13",
+      "sport": "NBA",
+      "games": 4,
+      "cohorts": 1,
+      "quote_sides": 24,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-13",
+      "sport": "NCAABB",
+      "games": 19,
+      "cohorts": 1,
+      "quote_sides": 114,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-13",
+      "sport": "NCAAFB",
+      "games": 2,
+      "cohorts": 6,
+      "quote_sides": 72,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-13",
+      "sport": "NFL",
+      "games": 1,
+      "cohorts": 6,
+      "quote_sides": 36,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-13",
+      "sport": "NHL",
+      "games": 10,
+      "cohorts": 1,
+      "quote_sides": 60,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-14",
+      "sport": "NCAAFB",
+      "games": 43,
+      "cohorts": 6,
+      "quote_sides": 1536,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-15",
+      "sport": "NCAAFB",
+      "games": 16,
+      "cohorts": 6,
+      "quote_sides": 568,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-15",
+      "sport": "NFL",
+      "games": 11,
+      "cohorts": 6,
+      "quote_sides": 366,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-16",
+      "sport": "NFL",
+      "games": 1,
+      "cohorts": 6,
+      "quote_sides": 36,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    },
+    {
+      "slate_utc": "2026-11-17",
+      "sport": "NFL",
+      "games": 1,
+      "cohorts": 6,
+      "quote_sides": 36,
+      "graded_quote_sides": 0,
+      "graded_games": 0,
+      "pregame_score_links": 0,
+      "pregame_scored_games": 0,
+      "direct_release_links": 0
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}

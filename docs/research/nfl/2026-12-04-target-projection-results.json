@@ -1,0 +1,245 @@
+{
+  "candidate_id": "NFL_TARGET_PROJECTION_FIXED_PUSH_V1_RESEARCH_20261204",
+  "source_sha256": {
+    "nfl_calibration_v2.py": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+    "results/WALK_FORWARD_ALL_CONTRACTS.csv": "0c2d933eaf4755aba772460373e0aaf079aa24893f3b0b1c06a7f65cc5c042a9",
+    "results/OUTER_FITS.json": "f3b2a2585e030ddba519c4bb405e21d7a0eb4c5cfdc8f4cf5f5c276f519ae1fc",
+    "results/PREGAME_FEATURES.csv": "198974ba30d5c94851718090374bc4500d3484988d5d280518fa51c13724fcc8"
+  },
+  "games": 974,
+  "contract_comparisons": 2922,
+  "flagged_games": 196,
+  "seasons": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "solver_success_games": 974,
+  "max_normalization_error": 1.1102230246251565e-15,
+  "max_push_mass_error": 1.3877787807814457e-16,
+  "target_movement": [
+    {
+      "previously_flagged": false,
+      "market": "Spread",
+      "games": 778,
+      "mean_absolute_target_change": 0.0011744538550276379,
+      "maximum_absolute_target_change": 0.07966654689042774,
+      "games_change_over_1e6": 65
+    },
+    {
+      "previously_flagged": false,
+      "market": "Moneyline",
+      "games": 778,
+      "mean_absolute_target_change": 0.0012098523027605417,
+      "maximum_absolute_target_change": 0.0805970589996613,
+      "games_change_over_1e6": 65
+    },
+    {
+      "previously_flagged": false,
+      "market": "Total",
+      "games": 778,
+      "mean_absolute_target_change": 3.6931093034680045e-08,
+      "maximum_absolute_target_change": 2.8369931642791e-07,
+      "games_change_over_1e6": 0
+    },
+    {
+      "previously_flagged": true,
+      "market": "Spread",
+      "games": 196,
+      "mean_absolute_target_change": 0.03197373692708141,
+      "maximum_absolute_target_change": 0.16386823068626188,
+      "games_change_over_1e6": 196
+    },
+    {
+      "previously_flagged": true,
+      "market": "Moneyline",
+      "games": 196,
+      "mean_absolute_target_change": 0.03267850538801746,
+      "maximum_absolute_target_change": 0.17607328313660386,
+      "games_change_over_1e6": 196
+    },
+    {
+      "previously_flagged": true,
+      "market": "Total",
+      "games": 196,
+      "mean_absolute_target_change": 2.3220444946666347e-08,
+      "maximum_absolute_target_change": 3.080940173538771e-07,
+      "games_change_over_1e6": 0
+    }
+  ],
+  "metrics": [
+    {
+      "market": "Moneyline",
+      "model": "projected",
+      "games": 974,
+      "brier3": 0.44813947030541473,
+      "logloss": 0.65154519745995,
+      "brier_decisive": 0.22287478350242504
+    },
+    {
+      "market": "Moneyline",
+      "model": "original",
+      "games": 974,
+      "brier3": 0.4491011610404506,
+      "logloss": 0.6674721277495744,
+      "brier_decisive": 0.2233520523864831
+    },
+    {
+      "market": "Moneyline",
+      "model": "market_control",
+      "games": 974,
+      "brier3": 0.4117793487210045,
+      "logloss": 0.6103719521603882,
+      "brier_decisive": 0.20467062252825502
+    },
+    {
+      "market": "Spread",
+      "model": "projected",
+      "games": 974,
+      "brier3": 0.5230700076511274,
+      "logloss": 0.7713716866451839,
+      "brier_decisive": 0.25044145773521453
+    },
+    {
+      "market": "Spread",
+      "model": "original",
+      "games": 974,
+      "brier3": 0.5243114050650478,
+      "logloss": 0.8435036145431856,
+      "brier_decisive": 0.2504938054628721
+    },
+    {
+      "market": "Spread",
+      "model": "market_control",
+      "games": 974,
+      "brier3": 0.5212795238882185,
+      "logloss": 0.7686546582147813,
+      "brier_decisive": 0.24950266166627444
+    },
+    {
+      "market": "Total",
+      "model": "projected",
+      "games": 974,
+      "brier3": 0.5105974202757763,
+      "logloss": 0.7354463918332627,
+      "brier_decisive": 0.25032037098605847
+    },
+    {
+      "market": "Total",
+      "model": "original",
+      "games": 974,
+      "brier3": 0.5106572758817346,
+      "logloss": 0.7361299932026387,
+      "brier_decisive": 0.25032037686832237
+    },
+    {
+      "market": "Total",
+      "model": "market_control",
+      "games": 974,
+      "brier3": 0.5094206220880868,
+      "logloss": 0.7346135680683352,
+      "brier_decisive": 0.24969517437362646
+    }
+  ],
+  "paired_logloss_comparisons": [
+    {
+      "market": "Moneyline",
+      "comparison": "projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.01592693028962447,
+      "ci95": [
+        -0.04841788819262982,
+        0.0006964267361616686
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors": "projected",
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Moneyline",
+      "comparison": "projected minus market_control",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.04117324529956174,
+      "ci95": [
+        0.02806616457926569,
+        0.05515445014215928
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors": "projected",
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.0721319278980017,
+      "ci95": [
+        -0.14335098579956795,
+        -0.01589071300953445
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors": "projected",
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Spread",
+      "comparison": "projected minus market_control",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.002717028430402525,
+      "ci95": [
+        -0.0014523910624491374,
+        0.006984988697061592
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors": "projected",
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "projected minus original",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": -0.0006836013693760397,
+      "ci95": [
+        -0.001597597357251574,
+        -4.103709831674874e-05
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors": "projected",
+      "multiplicity_adjusted": false
+    },
+    {
+      "market": "Total",
+      "comparison": "projected minus market_control",
+      "games": 974,
+      "season_week_blocks": 65,
+      "mean_logloss_delta": 0.0008328237649273891,
+      "ci95": [
+        -0.0010648036159602572,
+        0.00285488785227734
+      ],
+      "bootstrap_replicates": 2000,
+      "negative_favors": "projected",
+      "multiplicity_adjusted": false
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "models_refitted": 0,
+  "prospective_games_added": 0,
+  "original_forecasts_changed": false,
+  "production_authority": false,
+  "limitations": [
+    "Previously inspected retrospective seasons and archived possibly closing prices.",
+    "Fixed push constraints deliberately restrict the repair; other projection objectives may behave differently.",
+    "Saved hyperparameters/support reused; no nested selection for this new candidate.",
+    "Intervals are exploratory season-week block bootstrap; no multiplicity correction or refit uncertainty.",
+    "No stakes, actual cash P&L, allocation or promotion is computed."
+  ]
+}

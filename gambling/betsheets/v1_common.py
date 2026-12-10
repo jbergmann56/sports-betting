@@ -1,0 +1,131 @@
+"""Sport-neutral pieces of the betsheet_run_v1 writers (NBA: steps N4-N5; NFL: step F3).
+
+Cash P&L from the accounts database (strict pre-bet links only), retrospective cash, open exposure, chronology and
+the CSV/XLSX writers. Nothing here knows a sport's columns: callers pass the column lists. The behaviour is exactly
+what ``gambling.pipeline.nba_v1`` had before step F3 (it now imports these).
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from pathlib import Path
+from typing import Optional
+
+from gambling.betsheets import contract as c
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _cash(row: dict, actual: Optional[dict]) -> dict:
+    if actual is None:
+        return dict(cash_coverage="ACCOUNTS_DB_NOT_SUPPLIED")
+    if actual.get("run_id") is None:
+        return dict(cash_coverage="NO_PASSED_ACCOUNTS_RUN")
+    through = actual.get("coverage_last_placed_utc")   # last placement with pre-bet attribution evidence
+    ledger_to = (actual.get("exposure") or {}).get("coverage_to")   # end of the raw Bovada export coverage
+    tier = row.get("original_tier")
+    if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
+        return dict(cash_coverage="NOT_APPLICABLE: no original tier on this side")
+    if actual.get("attribution_status") != "STRICT_PREBET_LINKS":
+        return dict(cash_coverage=f"UNAVAILABLE: {actual.get('attribution_status')} (scoring database needed for links)")
+    ev = actual.get("by_segment", {}).get((row["model_release_id"], row["market"], tier))
+    if not ev:
+        return dict(cash_coverage=f"NO_STRICT_PREBET_LINKS: accounts run {actual['run_id']}; ledger through {ledger_to}; "
+                                  f"pre-bet attribution evidence through {through}")
+    return dict(cash_pnl=ev["pnl"], cash_stake=ev["stake"], cash_n_bets=ev["n"],
+                cash_pnl_per_bet=round(ev["pnl"] / ev["n"], 2) if ev["n"] else None,
+                cash_coverage=f"STRICT_PREBET_LINKS: accounts run {actual['run_id']}; ledger through {ledger_to}; "
+                              f"pre-bet attribution evidence through {through}")
+
+
+def _retro(row: dict, retro: Optional[dict]) -> dict:
+    """Cash of tickets the CURRENT release retrospectively qualifies (gambling.performance.retro_nba report)."""
+    if retro is None:
+        return dict(cash_retro_basis="RETRO_REPORT_NOT_SUPPLIED")
+    tier = row.get("original_tier")
+    if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
+        return {}
+    basis = (f"RETROSPECTIVE_CURRENT_AUTHORITY (not pre-bet): settled tickets the release qualifies today at the "
+             f"price taken; accounts run {retro.get('accounts_run_id')}; report {retro.get('report')}")
+    cutoff = row.get("quote_as_of_utc") or ""
+    tickets = [t for t in retro.get("tickets", []) if t["release_id"] == row["model_release_id"]
+               and t["market"] == row["market"] and t["retro_tier"] == tier
+               and t["retro_status"].endswith("RETRO_QUALIFIED_POSITIVE_EV")
+               and t["settled_utc"] and _instant(t["settled_utc"]) <= _instant(cutoff)] if cutoff else []
+    seg = dict(n=len(tickets), stake=sum(float(t["stake"]) for t in tickets),
+               pnl=sum(float(t["pnl"]) for t in tickets)) if tickets else None
+    basis += f"; tickets settled by {cutoff}"
+    if not seg:
+        return dict(cash_retro_basis=basis + "; no qualifying tickets")
+    return dict(cash_retro_pnl=round(seg["pnl"], 2), cash_retro_stake=round(seg["stake"], 2),
+                cash_retro_n_bets=seg["n"], cash_retro_pnl_per_bet=round(seg["pnl"] / seg["n"], 2),
+                cash_retro_basis=basis)
+
+
+def _instant(v: str):
+    from datetime import datetime, timezone
+    return datetime.fromisoformat(str(v).replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def latest_retro_report(data_dir: Path, sport: str = "nba") -> Optional[dict]:
+    reports = sorted(Path(data_dir).glob(f"accounts/reports/retro-{sport.lower()}-*/segments.json"))
+    if not reports:
+        return None
+    out = json.loads(reports[-1].read_text(encoding="utf-8"))
+    out["report"] = reports[-1].parent.name
+    with open(reports[-1].parent / "tickets.csv", newline="", encoding="utf-8") as f:
+        out["tickets"] = list(csv.DictReader(f))
+    return out
+
+
+def _exposure(actual: Optional[dict]) -> dict:
+    if actual is None:
+        return dict(open_exposure_status="ACCOUNTS_DB_NOT_SUPPLIED")
+    e = actual.get("exposure") or {}
+    if e.get("status") == "COVERED":
+        return dict(open_exposure_status="COVERED", open_exposure_count=e["open_count"], open_exposure_risk=e["risk"])
+    return dict(open_exposure_status=e.get("status") or "UNKNOWN")
+
+
+def _chrono(r: dict) -> tuple:
+    return (r.get("start_time_utc") or "9999", r.get("away") or "", r.get("market") or "", r.get("side") or "",
+            r.get("release_role") or "")
+
+
+def _write_csv(path: Path, rows: list[dict], cols: list[str]) -> None:
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        w.writerows([{k: ("" if r.get(k) is None else r.get(k)) for k in cols} for r in rows])
+
+
+def write_xlsx(path: Path, positive: list[dict], rows: list[dict], run: dict, columns: list[str],
+               positive_columns: list[str]) -> Optional[str]:
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Font
+    except ImportError:
+        return "openpyxl not installed; CSV and JSON are the record"
+    wb = Workbook()
+    wb.remove(wb.active)
+    for title, data, cols in (("Positive EV", positive, positive_columns), ("All Rows", rows, columns)):
+        ws = wb.create_sheet(title)
+        ws.append(cols)
+        for cell in ws[1]:
+            cell.font = Font(bold=True)
+        for r in data:
+            ws.append([r.get(k) for k in cols])
+        ws.freeze_panes = "A2"
+        if data:
+            ws.auto_filter.ref = ws.dimensions
+    ws = wb.create_sheet("Run")
+    for k, v in run.items():
+        ws.append([k, json.dumps(v) if isinstance(v, (dict, list)) else v])
+    wb.save(path)
+    return None
+
+
+__all__ = ["_cash", "_chrono", "_exposure", "_instant", "_retro", "_sha", "_write_csv", "latest_retro_report", "write_xlsx"]

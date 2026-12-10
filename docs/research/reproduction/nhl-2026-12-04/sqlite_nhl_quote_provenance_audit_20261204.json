@@ -1,0 +1,20 @@
+{
+  "audit": "NHL-SQLITE-QUOTE-PROVENANCE-AUDIT-2026-12-04",
+  "database_sha256": "55e8774b2c286df6d9f80c12b6afd81b2960ae8d37a63366df666a4868773577",
+  "market_quotes_schema_columns": ["quote_id", "batch_id", "sport", "event_id", "game_key", "quote_cohort_id", "quote_captured_utc", "market", "period", "side", "line", "odds_american", "break_even_probability", "quote_status", "source_file", "source_sha256"],
+  "offered_pregame_rows": 354,
+  "market_counts": {"Moneyline": 118, "Spread": 118, "Total": 118},
+  "quote_cohorts": 7,
+  "distinct_events": 37,
+  "distinct_games": 37,
+  "quote_date_range": {"min": "2026-11-06T21:57:04.862622Z", "max": "2026-11-11T06:34:56.673313Z"},
+  "field_presence_counts": {"quote_id": 354, "event_id": 354, "game_key": 354, "quote_cohort_id": 354, "quote_captured_utc": 354, "market": 354, "period": 354, "side": 354, "quote_status": 354, "source_file": 354, "source_sha256": 354},
+  "source_files": ["NHL_main_board.csv", "NHL_main_board_20261106.csv"],
+  "source_hashes": ["0d7f24fa04232d29deda78c3d0fe63faf36897008670ae11d259d241127e7637", "193e38818d7d0eb73942fa2b3ccfbb69ff497dfd8600b99d0eaf54ac99b281b9", "57bf596bd195b5a7d0d0f8939e37dd21a8252c78d7196bbc52a40fe70a4f3905", "58734e6cace33150011344626b131da4e6fb7ce065d6fe35425ea470066d9104", "6f41e44fee02ecef3709f1af9c3bc6e7f845d7d8501cd4763243b5fa08574cd6", "a34acf3df2faf659500940ac46819143b5526effd5f67ade64113e5e1af6f10f", "f6ed80f8203025a996aec79dcc2b9346ec68be02863bae2b9ee3a549b0cfc0a3"],
+  "missing_required_provenance_schema_fields": {"bookmaker": "explicit bookmaker field", "market_side_quote_id": "market-side quote ID", "raw_bookmaker_response": "full raw bookmaker response", "source_url": "source URL"},
+  "explicit_bookmaker_column_present": false,
+  "historical_target_seasons_present": false,
+  "status": "CURRENT_SQLITE_QUOTES_PROVENANCE_PARTIAL; HISTORICAL_TARGET_BLOCKED",
+  "production_authority_changed": false,
+  "missing_data_policy": "MISSING_SOURCE_URL_OR_RAW_RESPONSE_OR_HISTORICAL_TARGET_REMAINS_BLOCKED"
+}

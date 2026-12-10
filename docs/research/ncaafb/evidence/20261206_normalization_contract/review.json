@@ -1,0 +1,261 @@
+{
+  "actual_cash_pnl": null,
+  "authority_explicit_normalization_keys": [],
+  "authority_selected_fields": {
+    "Challenger": "Former continuous slope posterior; retained frozen; never blended silently",
+    "Eligibility": "Higher-slope team is underdog and abs(Z)>=1.243; offered-price EV must be positive",
+    "FutureScoring": "Use posterior_nodes.csv and group probabilities from this authority; retain absZ1.243/1.75 boundaries, update pregame rating/slope inputs normally; explicit versioned decision required to refit calibration",
+    "Groups": {
+      "Moderate": "1.243<=abs(Z)<1.75",
+      "Strong": "abs(Z)>=1.75"
+    },
+    "ModelVersion": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+    "Scope": "NCAAFB regular-season FBS-versus-FBS Weeks8+ spread markets; existing input feature construction unchanged",
+    "TrainingPopulation": "2023–25 frozen41 + four pregame-eligible Week8 2026 contracts;45decisive,25W20L"
+  },
+  "independent_timing_ready_games": 0,
+  "members": {
+    "authority": {
+      "path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/scorer/inputs/authority.json",
+      "sha256": "9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb"
+    },
+    "daily_builder": {
+      "path": "daily_features/other_sports.py",
+      "relevant_lines": [
+        {
+          "line": 58,
+          "text": "def compute_cfb_features(schedule,through_week):"
+        },
+        {
+          "line": 74,
+          "text": "    late=s[s.week.between(8,through_week)].copy()"
+        },
+        {
+          "line": 91,
+          "text": "        sigma=late[late.week<=wk].SlopeDiff.std(ddof=1)"
+        },
+        {
+          "line": 93,
+          "text": "        late.loc[late.week==wk,'Z']=late.loc[late.week==wk,'SlopeDiff']/sigma"
+        }
+      ],
+      "sha256": "15767c1b1c3ef7300496a338d29281af3fe39c1ae4b0514bf4a11d0817a1e0bb"
+    },
+    "historical_replay": {
+      "path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/scorer/inputs/evidence/replay.py",
+      "relevant_lines": [
+        {
+          "line": 27,
+          "text": "for year in [2023,2025]:"
+        },
+        {
+          "line": 33,
+          "text": " for wk in sorted(a.week.unique()):a.loc[a.week==wk,'Z']=a.loc[a.week==wk,'SlopeDiff']/a[a.week<=wk].SlopeDiff.std(ddof=1)"
+        }
+      ],
+      "sha256": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015"
+    },
+    "registry": {
+      "path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/UNCHANGED_RELEASE_REGISTRY.json",
+      "sha256": "51be1c1032a155507d83b339795a2b9fcc0e8139737ae628bbc2dca67a0506b0"
+    },
+    "research_driver": {
+      "path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/BUILD_RESEARCH_FEATURES.py",
+      "relevant_lines": [
+        {
+          "line": 4,
+          "text": "from daily_features.other_sports import _read_schedule,_apply_cfb_finals,compute_cfb_features,verify_cfb_week11"
+        },
+        {
+          "line": 20,
+          "text": "f,w=compute_cfb_features(new,12);f.to_csv(out/'features_weeks8_12.csv',index=False);w.to_csv(out/'weekly_ratings.csv',index=False);new.to_csv(out/'schedule_with_archived_finals.csv',index=False);(out/'finals_67.json').write_text(json.dumps(list(finals.values()),indent=2));(out/'schedule_time_differences.json').write_text(json.dumps(corrections,indent=2));(out/'source_manifest.json').write_text(json.dumps({'asof_utc':cutoff,'finals':67,'sources':sources,'authority':'RESEARCH ONLY; frozen new-date production gate unchanged','calendar_identity':'All67 event and numeric home/away IDs match. Calendar discrepancies retained; baseline unmodified.','golden':golden},indent=2));print('FEATURES',len(f),'WEEK12',len(f[f.week==12]),'TIME_DIFFERENCES',len(corrections),flush=True)"
+        }
+      ],
+      "sha256": "1d84c6a8f38691f0b78d917d8969b6d47ca7f47234020322aae58ed6bd322da7"
+    },
+    "week11_builder": {
+      "path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/scorer/ratings_tail.py",
+      "relevant_lines": [
+        {
+          "line": 8,
+          "text": "late=s[s.week.between(8,11)].copy()"
+        },
+        {
+          "line": 16,
+          "text": "for wk in [8,9,10,11]:late.loc[late.week==wk,'Z']=late.loc[late.week==wk,'SlopeDiff']/late[late.week<=wk].SlopeDiff.std(ddof=1)"
+        }
+      ],
+      "sha256": "8c8ec06764f7157339502d061ee566db74e6f43ee45ddd13b3ee4cec55ae9809"
+    },
+    "week12_scorer": {
+      "path": "NCAAFB_20261117_134423Z_WEEK12_RESEARCH/scorer/score_both.py",
+      "relevant_lines": [
+        {
+          "line": 8,
+          "text": "f=pd.read_csv(O/'features_weeks8_12.csv');f=f[f.week==12];board=q.merge(f[['game_id','a','h','SlopeDiff','Z','PFPA_Total']],on=['a','h'],validate='one_to_one');print(\"MATCHED\",len(board),\"OF\",len(q)); print(q[~q.EventID.isin(board.EventID)][[\"Away\",\"Home\"]].to_string(index=False))"
+        },
+        {
+          "line": 24,
+          "text": " away=r.SlopeDiff>0;sel=r.Away if away else r.Home;line=float(r.AwaySpread if away else r.HomeSpread);o=odds(r.AwaySpreadOdds if away else r.HomeSpreadOdds);z=abs(r.Z);eligible=line>0 and z>=1.243;group='Strong' if z>=1.75 else 'Moderate';tier='B+ provisional' if group=='Strong' else 'B provisional'"
+        },
+        {
+          "line": 27,
+          "text": "  p=cal[group];pc=float(post.PosteriorWeight@expit(post.Intercept+post.Slope*(z-1.243)));fill(row,p,o,'Champion',tier);fill(row,pc,o,'Challenger',tier)"
+        }
+      ],
+      "sha256": "073cb93e2dc39b35a3fc9ad452cf5e26222943a409ce0e9510ab8ca4c5eb1e64"
+    }
+  },
+  "model_authority_changed": false,
+  "modeldata_import_receipt": null,
+  "nested_archive": {
+    "members": {
+      "inputs/authority.json": {
+        "sha256": "9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb"
+      },
+      "inputs/evidence/replay.py": {
+        "sha256": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015"
+      },
+      "ratings_tail.py": {
+        "sha256": "8c8ec06764f7157339502d061ee566db74e6f43ee45ddd13b3ee4cec55ae9809"
+      },
+      "score_both.py": {
+        "relevant_lines": [
+          {
+            "line": 8,
+            "text": "f=pd.read_csv(O/'features_weeks8_11.csv');f=f[f.week==11];board=q.merge(f[['game_id','a','h','SlopeDiff','Z','PFPA_Total']],on=['a','h'],validate='one_to_one');print(\"MATCHED\",len(board),\"OF\",len(q)); print(q[~q.EventID.isin(board.EventID)][[\"Away\",\"Home\"]].to_string(index=False))"
+          },
+          {
+            "line": 24,
+            "text": " away=r.SlopeDiff>0;sel=r.Away if away else r.Home;line=float(r.AwaySpread if away else r.HomeSpread);o=odds(r.AwaySpreadOdds if away else r.HomeSpreadOdds);z=abs(r.Z);eligible=line>0 and z>=1.243;group='Strong' if z>=1.75 else 'Moderate';tier='B+ provisional' if group=='Strong' else 'B provisional'"
+          },
+          {
+            "line": 27,
+            "text": "  p=cal[group];pc=float(post.PosteriorWeight@expit(post.Intercept+post.Slope*(z-1.243)));fill(row,p,o,'Champion',tier);fill(row,pc,o,'Challenger',tier)"
+          }
+        ],
+        "sha256": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6"
+      }
+    },
+    "path": "GAMBLING_RECOVERED_AUTHORITIES_20261117/original_archives/NCAAFB_week11_complete_dual_score.zip",
+    "sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb"
+  },
+  "operational_registry_ncaafb": {
+    "feature_source": "models/ncaafb/DUAL_MODEL_SCORES.csv",
+    "health_note": "Only games present in frozen Week 11 inputs can be repriced. Nonmatched games must fail closed.",
+    "model_id": "NCAAFB_WEEK11_CHAMPION",
+    "original_builder_recovery": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/build11.py",
+    "role": "FROZEN_PRODUCTION_CLASSIFICATION",
+    "valid_event_date_from": "2026-11-12",
+    "valid_event_date_through": "2026-11-14"
+  },
+  "source_archives": {
+    "GAMBLING_DAILY_FEATURE_AUDIT_V6_20261117.zip": "9964339ac83eb3d285faae393b017a640c5d53c86c6adb8799ae3757fb2b08b1",
+    "GAMBLING_RECOVERED_AUTHORITIES_EXISTING_MODELS_20261117.zip": "6d1ad03b2bfcca1bbc87e34d65be0ec5c2f5ec03f04893a06db52e58e6917de6",
+    "GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip": "d48390447e7450de5b90a76e8071ac668145dcdc6bd5acefbc771ae0bb5144bf"
+  },
+  "source_scripts_executed": false,
+  "source_review_commit": "25c6a2c2a5fe556c2a376775294bd51252558bc7",
+  "github_sources": [
+    {
+      "path": "legacy_models/ncaafb/authority.json",
+      "blob_sha": "f64f7b1a71eeeb5f17ce9236b56ad7385996a164",
+      "scope": "SELECTED_NONFINANCIAL_MODEL_FIELDS_MATCH_SAVED_AUTHORITY"
+    },
+    {
+      "path": "legacy_models/ncaafb/score_both.py",
+      "blob_sha": "03962cb2944505bc5043122d050a9e7909c1529e",
+      "relevant_lines": [
+        {
+          "line": 8,
+          "text": "f=pd.read_csv(O/'features_weeks8_10.csv');f=f[f.week==10];board=q.merge(f[['game_id','a','h','SlopeDiff','Z','PFPA_Total']],on=['a','h'],validate='one_to_one');assert len(board)==62"
+        },
+        {
+          "line": 24,
+          "text": " away=r.SlopeDiff>0;sel=r.Away if away else r.Home;line=float(r.AwaySpread if away else r.HomeSpread);o=odds(r.AwaySpreadOdds if away else r.HomeSpreadOdds);z=abs(r.Z);eligible=line>0 and z>=1.243;group='Strong' if z>=1.75 else 'Moderate';tier='B+ provisional' if group=='Strong' else 'B provisional'"
+        },
+        {
+          "line": 27,
+          "text": "  p=cal[group];pc=float(post.PosteriorWeight@expit(post.Intercept+post.Slope*(z-1.243)));fill(row,p,o,'Champion',tier);fill(row,pc,o,'Challenger',tier)"
+        }
+      ]
+    },
+    {
+      "path": "legacy_models/ncaafb/build_features.py",
+      "blob_sha": "3b0b715c28c8b5cd0160e4805a20d96cd71c86a0",
+      "relevant_lines": [
+        {
+          "line": 8,
+          "text": "s=pd.read_csv(E/'schedule2026.csv.gz',low_memory=False);s=s[(s.season_type=='regular')&(s.home_division=='fbs')&(s.away_division=='fbs')].copy();s['a']=s.away_team.map(norm);s['h']=s.home_team.map(norm)"
+        },
+        {
+          "line": 38,
+          "text": "late=s[s.week.between(8,10)].copy()"
+        },
+        {
+          "line": 46,
+          "text": "for wk in [8,9,10]:late.loc[late.week==wk,'Z']=late.loc[late.week==wk,'SlopeDiff']/late[late.week<=wk].SlopeDiff.std(ddof=1)"
+        }
+      ]
+    },
+    {
+      "path": "legacy_models/ncaafb/README.md",
+      "blob_sha": "07d6aa73cc6d4bf89226dcd702260bd25e9bb2d0",
+      "relevant_lines": [
+        {
+          "line": 15,
+          "text": "Data reconstruction: original FBS-v-FBS least-squares SRS, +2.5 nonneutral home field, four-checkpoint slope, and expanding Week8+ Z denominator are preserved. Features for all56 Week9 games reproduce saved slopes and Z to <1e-10 before rolling forward to Week10. Scores are sourced from the prior verified Week8/9 result files and ESPN's October27 scoreboard, all included. Pregame model probabilities are not refitted on those recent results. The historical master remains unchanged."
+        }
+      ]
+    }
+  ],
+  "normalization_contract": {
+    "shape": "EXPANDING_WITHIN_SEASON_WEEK8_THROUGH_TARGET_WEEK",
+    "statistic": "SAMPLE_STANDARD_DEVIATION_DDOF1",
+    "denominator_includes_current_week_schedule_feature_rows": true,
+    "quote_or_eligibility_filter_in_denominator": false,
+    "scorers_consume_precomputed_Z": true,
+    "fixed_numeric_divisor_declared": false,
+    "exact_week13_membership_authorized_by_this_review": false,
+    "independent_asof_reference_receipt_recovered": false
+  },
+  "observed_week13_paths": {
+    "nov24": {
+      "reference_rows": 376,
+      "composition": "307 retained historical +69 full-roster feature slopes",
+      "approximate_sample_sd_from_rounded_roster": 2.4161202046262944,
+      "source_status": "ROSTER_AUGMENTED_RECOVERY_PATH_NOT_RELEASE_PROMOTION"
+    },
+    "nov25": {
+      "reference_rows": 372,
+      "composition": "307 retained historical +65 archived-ID feature slopes",
+      "stored_sample_sd": 2.4260393184964273,
+      "source_status": "STRUCTURALLY_CONSISTENT_WITH_UNAUGMENTED_RETAINED_SCHEDULE_RULE;EXECUTION_AND_MEMBERSHIP_AUTHORITY_UNVERIFIED"
+    }
+  },
+  "inaccessible_path": {
+    "path": "legacy_models/ncaafb/tools/score_all.py",
+    "ref": "25c6a2c2a5fe556c2a376775294bd51252558bc7",
+    "result": "NOT_FOUND_404;current directory lists README,authority,build_features,score_both;not evidence that all original scorer artifacts are unavailable"
+  },
+  "population_boundaries": {
+    "historical_replay_years": [
+      2023,
+      2025
+    ],
+    "modern_builder_year": 2026,
+    "shadow_training_years": "2018–2022",
+    "shadow_holdout_year": 2024,
+    "shadow_training_rows": 762,
+    "shadow_holdout_rows": 142,
+    "warning": "RECONSTRUCTED_2023_2025_FEATURE_CODE_DOES_NOT_AUTHENTICATE_ORIGINAL_2018_2024_TRAINING_GENERATOR"
+  },
+  "counts": {
+    "builder_replay_paths_with_cumulative_sample_sd_rule": 4,
+    "scorer_contexts_consuming_precomputed_Z": 3,
+    "fixed_divisor_policies_recovered": 0,
+    "new_reference_population_approvals": 0,
+    "new_prospective_games": 0,
+    "source_scripts_executed": 0
+  }
+}

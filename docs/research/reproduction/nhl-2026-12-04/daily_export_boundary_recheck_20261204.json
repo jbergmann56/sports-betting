@@ -1,0 +1,25 @@
+{
+  "audit": "NHL-DAILY-EXPORT-BOUNDARY-RECHECK-2026-12-04",
+  "exports": [
+    {
+      "path": "C:/Users/jberg/Documents/ChatGPT/Gambling/outputs/NHL-Dec03-04/Betsheets/NHL_2026-12-03.csv",
+      "sha256": "cb45ab4152b9e5b274d2db74abda702c4f2e45d7d8ddc2b73b8e3e79a6993813",
+      "rows": 222,
+      "markets": {"GS ML": 2, "GS Spread": 2, "GS Total": 2, "ML": 72, "OU": 72, "PL": 72},
+      "quote_statuses": {"SAVED_INPUT_UNVERIFIED": 216, "USER_PASTED_UNAUTHENTICATED": 6},
+      "authorized_stake_rows": 0,
+      "adjusted_kelly_populated": 0
+    },
+    {
+      "path": "C:/Users/jberg/Documents/ChatGPT/Gambling/outputs/NHL-Dec03-04/Betsheets/NHL_2026-12-04_PROVISIONAL.csv",
+      "sha256": "f22b1b33a3ead1491359c5157548e200dfc92126e6e6b455f5474ec44444d8ba",
+      "rows": 72,
+      "markets": {"ML": 24, "OU": 24, "PL": 24},
+      "quote_statuses": {"SAVED_INPUT_UNVERIFIED": 72},
+      "authorized_stake_rows": 0,
+      "adjusted_kelly_populated": 0
+    }
+  ],
+  "production_authority_changed": false,
+  "disposition": "PRESENTATION_ONLY_UNVERIFIED; ZERO_AUTHORIZED_STAKE"
+}

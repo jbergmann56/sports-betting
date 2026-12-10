@@ -1,0 +1,424 @@
+{
+  "verification_date_local": "2026-12-04",
+  "prior_primary_count": 10,
+  "new_primary_count": 20,
+  "total_primary_count": 30,
+  "remaining_secondary_count": 31,
+  "score_conflicts": 0,
+  "method": "First 20 remaining nonselected games in archived chronological order; matchup/date/home-away/final reviewed on official school pages",
+  "source_artifact": "libfile_2775bf7a81e081918775e0d196715b4f",
+  "validation": "20 unique IDs, exact score agreement, nonselected membership, disjoint prior ledger and complete 61-game accounting passed",
+  "verified_rows": [
+    {
+      "game_id": "401862830",
+      "matchup": "Rice @ Temple",
+      "game_date": "2026-11-19",
+      "away_final": 31,
+      "home_final": 27,
+      "source_url": "https://owlsports.com/game-center/14981",
+      "source_web_reference": "turn331002142view0",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401866468",
+      "matchup": "Bowling Green @ Toledo",
+      "game_date": "2026-11-20",
+      "away_final": 0,
+      "home_final": 19,
+      "source_url": "https://utrockets.com/sports/football/stats/2026/bowling-green/boxscore/24560",
+      "source_web_reference": "turn331002142view1",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858529",
+      "matchup": "Oregon (#16) @ Michigan State",
+      "game_date": "2026-11-20",
+      "away_final": 45,
+      "home_final": 7,
+      "source_url": "https://goducks.com/game-center/24387",
+      "source_web_reference": "turn331002142view2",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401864545",
+      "matchup": "UTEP @ Air Force",
+      "game_date": "2026-11-20",
+      "away_final": 3,
+      "home_final": 52,
+      "source_url": "https://goairforcefalcons.com/game-center/24318",
+      "source_web_reference": "turn331002142view3",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401864542",
+      "matchup": "New Mexico @ Wyoming",
+      "game_date": "2026-11-20",
+      "away_final": 24,
+      "home_final": 17,
+      "source_url": "https://gowyo.com/sports/football/stats/2026/new-mexico/boxscore/6931",
+      "source_web_reference": "turn374090012view0",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401856866",
+      "matchup": "BYU (#10) @ Kansas",
+      "game_date": "2026-11-21",
+      "away_final": 31,
+      "home_final": 29,
+      "source_url": "https://kuathletics.com/game-center/20538",
+      "source_web_reference": "turn374090012view1",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401856867",
+      "matchup": "Colorado @ Cincinnati",
+      "game_date": "2026-11-21",
+      "away_final": 28,
+      "home_final": 35,
+      "source_url": "https://gobearcats.com/news/2026/11/21/tabbs-four-touchdown-performance-powers-cincinnati-past-colorado-35-28",
+      "source_web_reference": "turn374090012view2",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401862831",
+      "matchup": "East Carolina @ Army",
+      "game_date": "2026-11-21",
+      "away_final": 10,
+      "home_final": 6,
+      "source_url": "https://goarmywestpoint.com/game-center/20142",
+      "source_web_reference": "turn374090012view3",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401862834",
+      "matchup": "Memphis @ Navy",
+      "game_date": "2026-11-21",
+      "away_final": 34,
+      "home_final": 38,
+      "source_url": "https://navysports.com/sports/football/stats/2026/memphis/boxscore/27701",
+      "source_web_reference": "turn125230152view0",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401862835",
+      "matchup": "North Texas @ Tulane",
+      "game_date": "2026-11-21",
+      "away_final": 24,
+      "home_final": 28,
+      "source_url": "https://tulanegreenwave.com/game-center/23458",
+      "source_web_reference": "turn125230152view1",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858530",
+      "matchup": "Northwestern @ Minnesota",
+      "game_date": "2026-11-21",
+      "away_final": 17,
+      "home_final": 20,
+      "source_url": "https://gophersports.com/game-center/22843",
+      "source_web_reference": "turn125230152view2",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858531",
+      "matchup": "Ohio State (#20) @ Nebraska",
+      "game_date": "2026-11-21",
+      "away_final": 28,
+      "home_final": 31,
+      "source_url": "https://huskers.com/news/2026/11/21/huskers-upset-no-16-buckeyes",
+      "source_web_reference": "turn125230152view3",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858309",
+      "matchup": "Syracuse @ Boston College",
+      "game_date": "2026-11-21",
+      "away_final": 15,
+      "home_final": 27,
+      "source_url": "https://bceagles.com/game-center/26788",
+      "source_web_reference": "turn789638482view0",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858310",
+      "matchup": "Wake Forest (#13) @ Georgia Tech",
+      "game_date": "2026-11-21",
+      "away_final": 50,
+      "home_final": 29,
+      "source_url": "https://ramblinwreck.com/news/2026/11/21/fb-recap-wf-26",
+      "source_web_reference": "turn789638482view1",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858533",
+      "matchup": "Wisconsin @ Purdue",
+      "game_date": "2026-11-21",
+      "away_final": 42,
+      "home_final": 10,
+      "source_url": "https://purduesports.com/news/2026/11/21/boilers-fall-in-home-finale-to-wisconsin",
+      "source_web_reference": "turn789638482view2",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401858305",
+      "matchup": "North Carolina @ Virginia",
+      "game_date": "2026-11-21",
+      "away_final": 24,
+      "home_final": 41,
+      "source_url": "https://virginiasports.com/news/2026/11/21/bowl-bound-cavaliers-ride-past-tar-heels-in-home-finale",
+      "source_web_reference": "turn789638482view3",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401856868",
+      "matchup": "Houston (#14) @ West Virginia",
+      "game_date": "2026-11-21",
+      "away_final": 34,
+      "home_final": 31,
+      "source_url": "https://wvusports.com/news/2026/11/21/football-houston-kicks-late-field-goal-to-down-west-virginia",
+      "source_web_reference": "turn871838313view0",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401871080",
+      "matchup": "Western Kentucky @ Liberty",
+      "game_date": "2026-11-21",
+      "away_final": 14,
+      "home_final": 45,
+      "source_url": "https://libertyflames.com/game-center/15419",
+      "source_web_reference": "turn871838313view1",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401862832",
+      "matchup": "Charlotte @ Tulsa",
+      "game_date": "2026-11-21",
+      "away_final": 14,
+      "home_final": 42,
+      "source_url": "https://tulsahurricane.com/news/2026/11/21/football-tulsa-earns-seventh-victory-of-the-season-with-win-over-charlotte",
+      "source_web_reference": "turn871838313view2",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    },
+    {
+      "game_id": "401871081",
+      "matchup": "Middle Tennessee State @ Sam Houston State",
+      "game_date": "2026-11-21",
+      "away_final": 31,
+      "home_final": 28,
+      "source_url": "https://gobearkats.com/game-center/15549",
+      "source_web_reference": "turn871838313view3",
+      "status": "PRIMARY_VERIFIED",
+      "archived_scores_match": true
+    }
+  ],
+  "remaining_rows": [
+    {
+      "game_id": "401871079",
+      "matchup": "Missouri State @ Jacksonville State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858527",
+      "matchup": "Iowa  (#15) @ Illinois",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401862833",
+      "matchup": "South Florida @ Florida Atlantic",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869929",
+      "matchup": "UL Monroe @ Appalachian State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869946",
+      "matchup": "Coastal Carolina @ UL Lafayette",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401871077",
+      "matchup": "Delaware @ New Mexico State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856755",
+      "matchup": "Arkansas @ Texas (#6)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858304",
+      "matchup": "NC State @ Florida State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401861968",
+      "matchup": "Old Dominion @ Connecticut",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858532",
+      "matchup": "Rutgers @ Penn State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856871",
+      "matchup": "Texas Tech (#12) @ Baylor",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858528",
+      "matchup": "UCLA (#4) @ Michigan",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856752",
+      "matchup": "Texas A&M @ Oklahoma",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869953",
+      "matchup": "Georgia Southern @ Troy",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869958",
+      "matchup": "Georgia State @ Marshall",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401864543",
+      "matchup": "Northern Illinois @ North Dakota State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401871101",
+      "matchup": "South Alabama @ Southern Mississippi",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401860920",
+      "matchup": "Washington State @ Texas State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858534",
+      "matchup": "Maryland @ USC (#18)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856865",
+      "matchup": "Arizona (#23) @ Kansas State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401869938",
+      "matchup": "Arkansas State @ Louisiana Tech",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401864544",
+      "matchup": "UNLV @ San Jose State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858302",
+      "matchup": "Virginia Tech @ Miami Florida (#7)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856751",
+      "matchup": "Kentucky (#11) @ Missouri (#22)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858306",
+      "matchup": "Pittsburgh @ Louisville",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401858307",
+      "matchup": "SMU @ Notre Dame (#5)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401862836",
+      "matchup": "UTSA @ UAB",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856872",
+      "matchup": "Utah (#2) @ TCU",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401860925",
+      "matchup": "San Diego State @ Boise State (#24)",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401856870",
+      "matchup": "Oklahoma State (#25) @ Arizona State",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    },
+    {
+      "game_id": "401864541",
+      "matchup": "Hawaii @ Nevada",
+      "game_date": "2026-11-21",
+      "status": "SECONDARY_ONLY"
+    }
+  ],
+  "model_authority_changed": false,
+  "raw_http_captures_created": false,
+  "modeldata_import_performed": false
+}
