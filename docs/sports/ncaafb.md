@@ -103,3 +103,5 @@ The chronology is a feature input, not a certified chronology. R13's `cfb_featur
 ## Moneyline rule scorer (2026-12-10)
 
 `python -m gambling ncaafb ml --board BOARD.csv --srs-receipt SRS.csv --output OUT.json` scores the original W8+ moneyline rule (`NCAAFB_ML_W8PLUS_RULE`) as a separate release row beside R13, per decision D1. The favorite's published SRS must come from a receipt with source URL and observation time; a missing receipt row gives `UNSCORED_SRS_GATE`. Research only (`production: NO`); Adjusted Kelly unavailable. Not yet wired into the daily ledger or workbook. See the decision record.
+
+`ncaafb ml --internal-srs INTERNAL.csv` (team,srs) adds a diagnostic engine-SRS tier and a disagreement flag beside the published-SRS result; it never fills a missing published SRS and never changes the scored row.

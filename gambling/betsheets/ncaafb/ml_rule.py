@@ -93,9 +93,28 @@ def score_game(away_ml, home_ml, total, favorite_srs):
             "favorite_srs": srs, "production": "NO"}
 
 
-def score_board(board_csv, srs_receipt):
-    """One output row per board game with a full-game price pair. Board = paste_board CSV."""
+def load_internal_srs(path):
+    """Engine (point-in-time) SRS: columns team,srs[,week]. Diagnostic only; never the default gate."""
+    out = {}
+    with Path(path).open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            key = _norm(r["team"])
+            if key in out:
+                raise ValueError("Duplicate internal SRS team: " + r["team"])
+            v = float(r["srs"])
+            if not isfinite(v):
+                raise ValueError("Invalid internal SRS for " + r["team"])
+            out[key] = v
+    return out
+
+
+def score_board(board_csv, srs_receipt, internal_srs=None):
+    """One output row per board game with a full-game price pair. Board = paste_board CSV.
+
+    internal_srs (optional CSV): adds `internal_*` diagnostics and `gate_disagreement`;
+    the published-SRS result stays the scored row."""
     receipt = load_srs_receipt(srs_receipt) if srs_receipt else {}
+    internal = load_internal_srs(internal_srs) if internal_srs else {}
     rows = []
     with Path(board_csv).open(encoding="utf-8-sig", newline="") as f:
         for g in csv.DictReader(f):
@@ -108,6 +127,16 @@ def score_board(board_csv, srs_receipt):
                 fav_team = g["home"] if hm < am else g["away"]
                 srs_row = receipt.get(_norm(fav_team))
             r = score_game(am, hm, tot, srs_row["srs"] if srs_row else None)
+            if internal and fav_team is not None:
+                iv = internal.get(_norm(fav_team))
+                ir = score_game(am, hm, tot, iv)
+                pub_tier, int_tier = r.get("tier"), ir.get("tier")
+                r |= {"internal_favorite_srs": iv, "internal_tier": int_tier, "internal_p": ir["p"],
+                      "internal_ev": ir["ev"],
+                      "gate_disagreement": bool(r["status"] == "SCORED"
+                                                and ir["status"] == "SCORED" and pub_tier != int_tier),
+                      "published_srs_missing_internal_available": bool(
+                          r["status"] == "UNSCORED_SRS_GATE" and ir["status"] == "SCORED")}
             r |= {"date": g["date"], "tip": g.get("tip", ""), "away": g["away"], "home": g["home"],
                   "market_total": tot, "favorite": fav_team,
                   "srs_source_url": srs_row["source_url"] if srs_row else None,
@@ -121,9 +150,10 @@ def main(argv=None):
                                  description="Score the original NCAAFB ML rule from a board CSV + SRS receipt")
     ap.add_argument("--board", required=True)
     ap.add_argument("--srs-receipt", required=False, help="CSV: " + ",".join(RECEIPT_FIELDS))
+    ap.add_argument("--internal-srs", help="optional diagnostic CSV: team,srs (engine point-in-time SRS)")
     ap.add_argument("--output", required=True, help="JSON path (must not exist)")
     a = ap.parse_args(argv)
-    rows = score_board(a.board, a.srs_receipt)
+    rows = score_board(a.board, a.srs_receipt, a.internal_srs)
     payload = {"release": RELEASE, "generated_utc": datetime.now(timezone.utc).isoformat(),
                "board_sha256": hashlib.sha256(Path(a.board).read_bytes()).hexdigest(),
                "srs_receipt_sha256": hashlib.sha256(Path(a.srs_receipt).read_bytes()).hexdigest()

@@ -60,3 +60,9 @@ Not done, and not claimed:
 - The archived Week 11/12 ML rows are not in the repository, so parity against those rows themselves is not re-run here. S04 recorded that comparison locally (7 populated rows, 14 role comparisons, max error 5.6e-17); the grid test is the in-repo substitute.
 - The scorer is not yet connected to the daily ledger, in-chat view or workbook. Until it is, the `ml` output is a separate file.
 - No current published SRS has been collected. Receipts must be supplied by the operator from a primary source with its observation time.
+
+### Internal-SRS diagnostic (2026-12-10)
+
+Berg's position: the engine's own point-in-time SRS should be preferred over an external source; ChatGPT's note (Oct 22 / Nov 25 artifacts) closes SRS reconciliation but reports only 0.913 correlation and 3.86-point RMSE against published SRS, and warns against casual substitution. The 10-point gate was set on the published scale, so the published receipt stays the scored default and `ncaafb ml --internal-srs INTERNAL.csv` adds `internal_favorite_srs`, `internal_tier`, `internal_p`, `internal_ev`, `gate_disagreement` (published scored and tiers differ) and `published_srs_missing_internal_available`. A missing published SRS is never filled from the internal value.
+
+Nov 2 archived ML rows (golden fixture, engine SRS as of Week 9): 7 eligible rows; 5 same tier; Arkansas +325 at Auburn flips (published 9.04 A existing, internal 13.10 B descriptive); Charlotte at UAB has no published SRS (internal -11.43 would be A existing). Weeks 8-13 beyond this slate are not in the repository, so the comparison is one slate and no outcomes were evaluated. Decision on the default gate remains with Berg after more slates are compared.

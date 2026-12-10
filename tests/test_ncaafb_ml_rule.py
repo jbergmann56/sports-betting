@@ -95,6 +95,19 @@ class Board(unittest.TestCase):
         self.assertEqual(by["Dog B"]["status"], "UNSCORED_SRS_GATE")   # no receipt row: nothing substituted
         self.assertEqual(by["X"]["status"], "NOT_MODEL_SELECTED")
 
+    def test_internal_srs_diagnostic_flags_disagreement(self):
+        internal = self.d / "internal.csv"
+        internal.write_text("team,srs\nFav A,13.1\nFav B,2.0\n")
+        rows = {r["away"]: r for r in ml_rule.score_board(self.board, self.receipt, internal)}
+        a, b = rows["Dog A"], rows["Dog B"]
+        self.assertEqual((a["tier"], a["internal_tier"], a["gate_disagreement"]), ("A existing", "B descriptive", True))
+        self.assertEqual(a["status"], "SCORED")           # published stays the scored row
+        self.assertEqual(b["status"], "UNSCORED_SRS_GATE")  # internal never fills a missing published SRS
+        self.assertFalse(b["gate_disagreement"])
+        self.assertTrue(b["published_srs_missing_internal_available"])
+        rows0 = ml_rule.score_board(self.board, self.receipt)
+        self.assertNotIn("gate_disagreement", rows0[0])
+
     def test_receipt_validation(self):
         for body in ("team,srs,source_url,observed_utc,as_of_description\nA,1,,2026-12-10T00:00:00Z,x\n",
                      "team,srs,source_url,observed_utc,as_of_description\nA,1,u,2026-12-10T00:00:00,x\n",
