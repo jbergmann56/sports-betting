@@ -282,3 +282,35 @@ First run, on the 2026-12-07 backup of `data/gambling.sqlite` (`ccf8948a…`), r
 ## Package exchange (2026-12-09)
 
 `python -m gambling sync status|pull|push|verify` moves packages between ChatGPT, Claude and the PC importer through `G:\My Drive\Analytics\Gambling\exchange` (inbox, receipts, outbox). Imports go through `sync_sources` as STAGED versions with receipts; the outbox holds a verified snapshot plus catalog and never account data. See [exchange.md](exchange.md).
+
+## NFL Authority V1 import and run pins (F9, 2026-12-09)
+
+`python -m gambling.modeldata.nfl_authority` adds NFL evidence to the existing store. It needs a migrated database and creates no tables. Run it on a copy first, and back up the live database before applying it.
+
+```
+python -m gambling.modeldata.nfl_authority --db data/gambling.sqlite   --archive <NFL_BETSHEET_AUTHORITY_V1.zip>   --expected tests/fixtures/chatgpt_nfl_authority_v1/expected.json   --report <report.json> --prove   --nflverse-games data/nfl/nflverse_games.csv   --nfelo-games data/nfl/nfelo/<utc>/nfelo_games.csv
+```
+
+| Dataset | Version label | Content |
+| --- | --- | --- |
+| `nfl/authority_v1/history`, `nfl/authority_v1/quotes/{w11,w12,n17,n18}` | `AUTHORITY_V1` | ChatGPT package (archive SHA-256 `6431b1f6...`), staged research evidence |
+| `nfl/nflverse/games` | `SNAPSHOT_<sha8>` | nflverse schedule and results |
+| `nfl/nfelo/games` | `SNAPSHOT_<sha8>` | nfelo ratings file, comparison baseline only |
+
+Each distinct nflverse or nfelo file is its own version; an unchanged file adds nothing. `--prove` replays the four pinned boards from the store alone. `daily NFL` calls `pin_daily_run` after recording, which stores the board, schedule snapshot, sheet and manifest as a LIVE run.
+
+Applied to the live database in two steps, each after a verified backup:
+
+| Step (UTC) | Added | Replay |
+| --- | --- | --- |
+| 2026-12-09 20:57 | 85 sources (1 duplicate skipped), 5 versions, 4 RESEARCH runs, 16 pins | 157/157 exact |
+| 2026-12-10 04:22 | 2 sources, 2 versions: `SNAPSHOT_386b0b15` (nflverse, 7,548 rows), `SNAPSHOT_a429f990` (nfelo, 4,838 rows) | 157/157 exact |
+
+No conflicts in either step. After the second, the integrity check was `ok` and `sync reconcile` listed no issues. On a copy, a second identical run added nothing.
+
+Limits:
+
+- The nfelo file was downloaded again on 2026-12-10 at commit `a61a8dd97c9c815af6bb0d9c5c9a674b9499d870`. Its SHA-256 matches the one in the Week 14 run manifest (`20261209T202423Z`). The URL, commit and retrieval time are in `nfelo_source.json` beside the file, not in the store.
+- Reference files are registered only when the importer is run with these flags; a daily run does not register them.
+- Run pins do not include the nfelo file. The run manifest records its hash.
+- The Week 14 run `20261209T202423Z` was not pinned in the live database as of this import; the store holds no LIVE NFL run yet.

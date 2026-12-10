@@ -858,3 +858,13 @@ Full suite: 540 tests, OK (5 skipped).
 - [x] `morning` runs `ingest --all` after the capture, so every capture reaches `quote_observations`/`line_movement`. They had last been fed on Nov 12; 13 captures were pending. Tested on a copy of the live database: 2 real Dec 8–9 captures ingested (48 NBA quotes). `test_cli_morning.py` 11/11.
 - [x] Reproduction record per NBA run: `features_r4.csv` / `features_r3.csv` hold the 28 model inputs per game from the frozen core at the slate date, checked against the scorer. The run also keeps a copy of the capture and records the history file name, uncommitted code changes and the library versions. `python -m gambling reproduce RUN_DIR` re-scores a run and compares the results. Real Dec 8 23:15Z run: inputs hash-match; R4/R3 forecasts within 1e-9 (2 values differ by ~3e-17 across numpy/scipy builds); features not stored, since that run predates the change. `test_nba_reproduction.py` 4/4.
 - [x] Rolling run archive (user decision 2026-12-09). Every NBA run stores the context outside the model/tier calculation: the accounts import and tickets behind cash, bet status and exposure; the look-back report; registry roles at quote time; the previous run's signals. It then seals the folder (`run_archive.json`). `archive verify` checks a seal; `archive backfill` seals older runs without overwriting anything. The morning task mirrors `data\daily` and `data\captures` to Google Drive. `test_nba_reproduction.py` 6/6.
+
+## NFL model-data import (F9) — 2026-12-09 (Claude Code)
+
+- [x] Stage `NFL_BETSHEET_AUTHORITY_V1` in the model-data store and replay its four boards from database pins: 157/157 exact. Applied to the live database after a verified backup.
+- [x] Register the nflverse schedule and the pinned nfelo file as content-versioned datasets. Live import added 2 versions with no conflicts; `sync reconcile` lists no issues. Parameter files were already registered as release artifacts.
+- [x] `daily NFL` pins each recorded run's inputs and outputs.
+- [ ] Pin a live NFL run. The Week 14 run `20261209T202423Z` is not pinned in the live database.
+- [ ] F8 part 2. It needs `gambling/pipeline/nba_run.py`, which is on `local/morning-integration` and not yet on this branch.
+
+No model role, tier, probability, sizing, recorded score or P&L changed. Details: `docs/model-data/README.md`.
