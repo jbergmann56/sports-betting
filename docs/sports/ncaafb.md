@@ -83,3 +83,19 @@ The complete Excel/CSV/JSON export preserves display and source fields. To
 remain importable by case-insensitive CSV readers, source tier, ev, segment,
 and market fields use model_tier, model_ev, model_segment, and model_market;
 none are dropped or substituted for their display counterparts.
+
+## Chronology refresh and command group (2026-12-10)
+
+`python -m gambling ncaafb <tool>` is the NCAAFB entry point:
+
+| Tool | Module | Purpose |
+|---|---|---|
+| `chronology` | `gambling/betsheets/ncaafb/chronology.py` | New R13-schema season schedule from recorded ESPN observations (raw captures from `results fetch`, or a browser-observation TSV). Fills finals, applies provider kickoff corrections, resolves `LOCAL_REVIEW:` placeholders only on an exact season/week/team-ID/kickoff match, and appends regular-season FBS events. Skips FCS opponents and postseason games. Stops on any conflicting final, tie or identity mismatch. Never edits the base. Output is labelled `PROVISIONAL_SOURCE_DECLARED_NOT_AUTHENTICATED` |
+| `score` | `gambling/betsheets/ncaafb/score_cli.py` | Pasted Bovada board → `ncaafb_daily.build_from_paste` → pinned R13 runtime → ledger, HTML/JSON, optional Excel. Every input is explicit; output stays `COMPLETE_RESEARCH_ONLY` / production `NO` |
+| `r13` | `gambling/betsheets/ncaafb/r13_bridge.py` | Verify or run the checksum-pinned R13 archive directly |
+
+The chronology is a feature input, not a certified chronology. R13's `cfb_features.compute` accepts the 2026-12-10 output in strict mode for Week 15 and agrees with an independent port of the frozen formula on all 387 Week 8–15 rows. Evidence and the open authority question (ML probabilities withheld by R13 versus the user's 2026-12-01 decision to keep the Oct 28 authority) are in `docs/operational/ncaafb-claude-cutover-20261210.md`. No model, tier, eligibility, sizing or authorization changed.
+
+**User decisions 2026-12-10** ([record](../research/decisions/2026-12-10-ncaafb-ml-authority-and-workbook.md)):
+- **D1:** the operational sheet follows the Oct 28 moneyline authority (A existing probability when the favorite's published SRS < 10). The R13 withheld-ML restriction is not adopted. Implementation is pending and is not a patch to R13.
+- **D3:** the NCAAFB workbook follows the all-sport bet-sheet standard plus NCAAFB Model Comparison and SP+ Benchmark sheets.

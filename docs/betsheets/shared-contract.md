@@ -226,3 +226,16 @@ The NFL short sheet adds `P&L Current To` after Historical Bet Count, as the bet
 ## NFL standalone tools entry point (2026-12-10)
 
 `python -m gambling nfl <tool>` is routing only over the existing NFL tool modules (see `docs/sports/nfl.md`). The `betsheet_run_v1` contract, columns and statuses are unchanged.
+
+## NCAAFB command group and schedule input (2026-12-10)
+
+`python -m gambling ncaafb chronology|score|r13` is the NCAAFB entry point. Bet-sheet rows, columns, sorting, eligibility and authorization are unchanged: `score` calls the existing `build_from_paste` path, and R13 output stays `COMPLETE_RESEARCH_ONLY` / production `NO`. The only new input is the schedule a run uses.
+
+`chronology` writes a new R13-schema schedule from recorded ESPN observations. Each run receipt records:
+
+- the base schedule hash;
+- the evidence class of every observation (`ESPN_RAW_CAPTURE` or `BROWSER_OBSERVATION_TEXT`), with its capture or text hash;
+- applied finals, kickoff corrections, resolved placeholders, appended and skipped events;
+- the output hash.
+
+The schedule is labelled `PROVISIONAL_SOURCE_DECLARED_NOT_AUTHENTICATED`. It is a feature input, not an authenticated pregame chronology, so it does not change any row's quote or verification status.

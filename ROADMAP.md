@@ -908,3 +908,25 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Refresh the recovered Dec. 5 research board with the reconciled Dec. 1 settled-cash export. Verified 1,224 contracts, 90 positive signals, and five workbook tabs; Excel round-trip and JSON/CSV row parity passed. Added an interactive in-chat display for all 90 signals. Frozen replay and archival quote-timing limits remain explicit.
 - [ ] Remaining Plan B gates: B5-B7 historical attribution coverage, B14 fresh feature-input certification, and B15 generalized fresh-date adapter certification. B18 display and B19 workbook generation are complete for the recovered Dec. 5 archive. Plan B stands at 34/39 provisionally complete (87.2%). See the input-recovery report and `docs/research/implementations/2026-12-07-ncaabb-plan-b-cash-export.md` for gate-by-gate status.
 - [x] Adopt detailed reporting for every scheduled model-work run across all sports; policy and both assistant entry points updated. NBA/NHL automation prompts updated; NHL remains paused.
+
+## NCAAFB operational cutover to Claude — Phases 1–3 and chronology refresh (2026-12-10)
+
+- [x] Phase 1: PRs #52 and #53 are in `main` (`9ecc3fa`, `4a4ac13`). R13 archive SHA-256 `01d61849…` verified (56 members). The handoff's v14 workbook hash is a corrupted 59-character copy; the canonical S25 value stands.
+- [x] Phase 3 (pinned model environment):
+  - `NCAAFB_20261102` golden replay: 9/9 artifacts IDENTICAL.
+  - R13 Week 11 replay: 67 games / 201 records, drift 9.9e-17.
+  - R13 internal suite: 51 OK.
+  - Shadow V3 replay: Week 12 61 games, 3.9e-16; Week 13 126 rows, 4.2e-16.
+  - Full discovery: 1,312 OK, 69 skipped (private or external inputs only).
+- [x] `python -m gambling ncaafb chronology|score|r13`. The chronology builder turns recorded ESPN observations into an R13-schema schedule without editing the base.
+  - 2026-12-10 run: 69 Week 13 finals, 4 flex-game placeholders resolved to ESPN IDs (401860926–29), 44 kickoff corrections, 10 championship games appended, 0 conflicts.
+  - R13 `cfb_features.compute` accepts the result in strict mode for Week 15 and matches an independent port on 387 rows (|ΔZ| 4.4e-16).
+  - `tests/test_ncaafb_chronology.py`: 16 tests (2 need the external R13 archive).
+- [x] User decision D1 (2026-12-10): keep the Oct 28 moneyline authority; recorded in `docs/research/decisions/2026-12-10-ncaafb-ml-authority-and-workbook.md` and `docs/model-authority.md`.
+- [ ] Implement D1: original ML rule probability with a published-SRS receipt as a separate release row beside R13, with a parity test against the Week 11/12 rows.
+- [x] User decision D3 (2026-12-10): NCAAFB workbook = bet-sheet standard + Model Comparison and SP+ Benchmark sheets.
+- [ ] Run `ncaafb chronology` from raw `results fetch` captures on the user's machine and compare with the browser-observation run.
+- [ ] Army–Navy (Week 15, 2026-12-12): score from the pasted Bovada board.
+- [ ] Plan A 52-task register: the original task text is not in the repo; status stays 27/52 (S25) until acceptance criteria can be checked.
+
+No historical score, EV, tier, Kelly, recorded P&L or model authority changed. Details: `docs/operational/ncaafb-claude-cutover-20261210.md`.

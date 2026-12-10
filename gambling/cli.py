@@ -813,6 +813,13 @@ def build_parser() -> argparse.ArgumentParser:
         # listed for help only: main() forwards `nfl <tool> ...` before argparse runs
         nfl_tools.add_parser(_name, help=_help)
     nfl.set_defaults(handler=cmd_nfl)
+    from .betsheets.ncaafb.commands import TOOLS as _NCAAFB_TOOLS
+    ncaafb = commands.add_parser("ncaafb", help="NCAAFB operational tools (chronology, R13 scoring; no authority change)")
+    ncaafb_tools = ncaafb.add_subparsers(dest="ncaafb_tool", required=True)
+    for _name, (_mod, _help) in _NCAAFB_TOOLS.items():
+        # listed for help only: main() forwards `ncaafb <tool> ...` before argparse runs
+        ncaafb_tools.add_parser(_name, help=_help)
+    ncaafb.set_defaults(handler=cmd_ncaafb)
     ns = commands.add_parser("nfl-schedule", help="Download the nflverse games.csv used by `daily NFL`")
     ns.set_defaults(handler=cmd_nfl_schedule)
     dr = commands.add_parser("daily-record", help="Record an existing daily run folder in gambling.sqlite")
@@ -891,6 +898,12 @@ def cmd_nfl(args, paths: Paths) -> int:
     return run(args.nfl_tool, [])
 
 
+def cmd_ncaafb(args, paths: Paths) -> int:
+    from .betsheets.ncaafb.commands import run
+
+    return run(args.ncaafb_tool, [])
+
+
 def _cmd_exchange(args, paths: Paths) -> int:
     from .sync import exchange as ex
 
@@ -963,6 +976,11 @@ def main(argv: list[str] | None = None, paths: Paths | None = None) -> int:
 
         if argv[1] in _NFL:
             return _run_nfl(argv[1], argv[2:])
+    if len(argv) >= 2 and argv[0] == "ncaafb":
+        from .betsheets.ncaafb.commands import TOOLS as _NCAAFB, run as _run_ncaafb
+
+        if argv[1] in _NCAAFB:
+            return _run_ncaafb(argv[1], argv[2:])
     args = build_parser().parse_args(argv)
     return args.handler(args, paths or default_paths())
 
