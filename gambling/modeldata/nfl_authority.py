@@ -207,6 +207,33 @@ def pin_daily_run(store, run_dir: Path) -> dict:
     return {"run_id": rid, "new_pins": new, "existing_pins": existing}
 
 
+def stage_reference(store, nflverse_games: Optional[Path] = None, nfelo_games: Optional[Path] = None) -> dict:
+    """Register the NFL reference inputs the scorer reads (nflverse schedule/results, pinned nfelo file) as
+    point-in-time dataset versions. Every distinct file content is its own version (``SNAPSHOT_<sha8>``); an unchanged
+    file adds nothing. nfelo stays a comparison baseline: no scoring authority."""
+    items = [(nflverse_games, "nfl/nflverse/games", "games", "nflverse games.csv (schedule, results; public)"),
+             (nfelo_games, "nfl/nfelo/games", "ratings", "nfelo public ratings file (comparison baseline only)")]
+    out = {"new_versions": 0, "existing_versions": 0, "versions": {}}
+    with store.tx():
+        for path, ds, domain, desc in items:
+            if path is None:
+                continue
+            data = Path(path).read_bytes()
+            sha = digest(data)
+            if not store.fetchone("SELECT sha256 FROM md_source_files WHERE sha256=?", (sha,)):
+                store.register_source(data, Path(path).name, "PUBLIC_MARKET", f"{desc}: {Path(path).name}", ACTOR)
+            store.ensure_dataset(ds, domain, "NFL", desc)
+            label = f"SNAPSHOT_{sha[:8]}"
+            found = store.fetchone("SELECT version_id FROM md_dataset_versions WHERE dataset_id=? AND version_label=?",
+                                   (ds, label))
+            vid = store.import_version(ds, label, sha, "csv", ACTOR, notes="Reference input snapshot")
+            if not store.verify_version(vid)["lossless"]:
+                raise ModelDataError(f"Lossless import failed: {ds}")
+            out["existing_versions" if found else "new_versions"] += 1
+            out["versions"][ds] = {"version_id": vid, "label": label, "sha256": sha}
+    return out
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--db", type=Path, required=True, help="Existing migrated database or a verified COPY of it")
@@ -214,12 +241,16 @@ def main(argv=None) -> int:
     p.add_argument("--expected", type=Path, required=True, help="expected.json (ChatGPT recorded outputs)")
     p.add_argument("--report", type=Path, required=True)
     p.add_argument("--prove", action="store_true", help="also replay every pinned board from the store")
+    p.add_argument("--nflverse-games", type=Path, help="data/nfl/nflverse_games.csv to register as a snapshot")
+    p.add_argument("--nfelo-games", type=Path, help="pinned nfelo_games.csv to register as a snapshot")
     args = p.parse_args(argv)
     if not args.db.is_file():
         p.error("Database must already exist; do not create a parallel store")
     store = open_store(args.db, migrate=False)
     try:
         report = stage(store, args.archive, args.expected)
+        if args.nflverse_games or args.nfelo_games:
+            report["reference_inputs"] = stage_reference(store, args.nflverse_games, args.nfelo_games)
         if args.prove:
             report["proof"] = prove(store)
         args.report.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")

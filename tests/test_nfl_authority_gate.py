@@ -91,6 +91,15 @@ class AuthorityGate(unittest.TestCase):
         for name in ("inputs/board.json", "inputs/games_snapshot.csv", "betsheet_v1.csv"):
             self.assertEqual((out / name).read_bytes(), (Path(m["run_dir"]) / name).read_bytes())
 
+    def test_reference_inputs_are_versioned_by_content(self):
+        games = self.root / "games.csv"
+        games.write_text("game_id,week\n2026_14_A_B,14\n", encoding="utf-8")
+        a = na.stage_reference(self.store, games, None)
+        self.assertEqual((a["new_versions"], a["existing_versions"]), (1, 0))
+        self.assertEqual(na.stage_reference(self.store, games, None)["new_versions"], 0)
+        games.write_text("game_id,week\n2026_14_A_B,14\n2026_14_C_D,14\n", encoding="utf-8")
+        self.assertEqual(na.stage_reference(self.store, games, None)["new_versions"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
