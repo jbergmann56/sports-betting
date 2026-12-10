@@ -120,18 +120,12 @@ def _retro(row: dict, retro: Optional[dict]) -> dict:
 
 
 def pnl_current_to(row: dict, actual: Optional[dict]) -> Optional[str]:
-    """How current the row's account P&L is (UTC): the end of the last imported Bovada export, or the row's quote
-    time when that is earlier (only tickets settled before the quote count). None without an accounts import."""
+    """The cutoff of the last weekly P&L summary (UTC): the end of the Bovada export behind it. The same on every row
+    of a run (Berg 2026-12-09). None without an accounts import."""
     if not actual or actual.get("run_id") is None:
         return None
     ledger_to = (actual.get("exposure") or {}).get("coverage_to")
-    if not ledger_to:
-        return None
-    quote = row.get("quote_as_of_utc")
-    end = _instant(ledger_to)
-    if quote and _instant(quote) < end:
-        end = _instant(quote)
-    return end.isoformat()
+    return _instant(ledger_to).isoformat() if ledger_to else None
 
 
 def _instant(v: str):
@@ -367,7 +361,8 @@ def write_v1(run_dir: Path, daily_rows: list[dict], fm_rows: list[dict], *, boar
     rows = sorted(build_v1(daily_rows, fm_rows, board=board, run_id=run_id, actual=actual, retro=retro), key=_chrono)
     removed = mark_signal_status(rows, c.positive_ev_view(rows), previous_positive)
     return write_sheet_outputs(Path(run_dir), rows, removed, {"contract": c.CONTRACT, "run_id": run_id,
-                                                              "board": board})
+                                                              "board": board,
+                                                              "pnl_current_to_utc": pnl_current_to({}, actual)})
 
 
 def write_sheet_outputs(run_dir: Path, rows: list[dict], removed: list[dict], run_info: dict) -> dict:
@@ -393,8 +388,9 @@ def write_sheet_outputs(run_dir: Path, rows: list[dict], removed: list[dict], ru
     out["signal_status"] = {k: sum(r.get("nba_signal_status") == k for r in rows) for k in c.SIGNAL_STATUSES}
     out["removed_signals_off_board"] = [{k: p.get(k) for k in ("away", "home", "market", "side", "line",
                                          "american_odds", "model_release_id")} for p in removed]
-    out["master_sha256"] = {p.name: _sha(p) for p in write_master(run_dir, positive, removed=removed,
-                                                                    all_rows=rows)}
+    out["pnl_current_to_utc"] = run_info.get("pnl_current_to_utc")
+    out["master_sha256"] = {p.name: _sha(p) for p in write_master(
+        run_dir, positive, removed=removed, all_rows=rows, pnl_current_to=run_info.get("pnl_current_to_utc"))}
     return out
 
 

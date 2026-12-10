@@ -30,7 +30,7 @@ COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "M
            "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
            "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
 NOTE = ("Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
-        "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, settled by the P&L Current To time (the last Bovada export imported, weekly). "
+        "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, as of P&L Current To: the cutoff of the last weekly P&L summary (Tuesday Bovada export). "
         "Look-back columns are retrospective research: settled tickets the current release would qualify today, not "
         "the result of following these picks, and never added to actual cash.")
 MISSING = "—"
@@ -99,7 +99,7 @@ def adjusted_kelly(r: dict, native: bool) -> tuple[Optional[float], str]:
 
 
 def _current_to(v) -> Optional[str]:
-    """The account P&L cutoff in Central time, e.g. 12/07/2026 11:42 PM CT (the last Bovada export imported)."""
+    """The last weekly P&L summary's cutoff in Central time, e.g. 12/07/2026 11:42 PM CT."""
     if not v:
         return None
     from datetime import datetime
@@ -168,11 +168,15 @@ def _merge_research(rows: list[dict]) -> list[dict]:
 
 
 def master_rows(positive: list[dict], removed: Optional[list[dict]] = None,
-                all_rows: Optional[list[dict]] = None) -> list[dict]:
-    """Positive-EV rows plus signals REMOVED since the previous run; chronological, then highest EV first."""
+                all_rows: Optional[list[dict]] = None, pnl_current_to: Optional[str] = None) -> list[dict]:
+    """Positive-EV rows plus signals REMOVED since the previous run; chronological, then highest EV first.
+    ``pnl_current_to``: the run's last weekly P&L summary cutoff (UTC), shown on every row."""
     rows = list(positive) + [r for r in all_rows or [] if r.get("nba_signal_status") == "REMOVED"]
     out = [_row(r) for r in _merge_research(rows)]
     out += [_row({**r, "nba_signal_status": "REMOVED"}, off_board=True) for r in _merge_research(removed or [])]
+    if pnl_current_to:
+        for r in out:
+            r["P&L Current To"] = _current_to(pnl_current_to)
     return sorted(out, key=lambda x: (x["_start"], x["Signal Status"] == "REMOVED", -(x["EV"] or -1e9)))
 
 
@@ -209,9 +213,9 @@ def _text(col: str, v) -> str:
 
 
 def write_master(run_dir: Path, positive: list[dict], *, removed: Optional[list[dict]] = None,
-                 all_rows: Optional[list[dict]] = None) -> list[Path]:
+                 all_rows: Optional[list[dict]] = None, pnl_current_to: Optional[str] = None) -> list[Path]:
     """Write ``master_betsheet_pos_ev.csv``, ``.html`` and, when openpyxl is installed, ``.xlsx``."""
-    rows = master_rows(positive, removed, all_rows)
+    rows = master_rows(positive, removed, all_rows, pnl_current_to)
     notes = unavailable_reasons(rows, all_rows if all_rows is not None else positive)
     path = Path(run_dir) / f"{NAME}.csv"
     with open(path, "w", newline="", encoding="utf-8-sig") as f:      # BOM: Excel shows the dash correctly

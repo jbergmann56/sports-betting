@@ -9,7 +9,7 @@ from pathlib import Path
 
 from gambling.accounts.importer import open_accounts_db
 from gambling.accounts.sheet_links import link_tickets, signal_links
-from gambling.accounts.weekly_report import weekly_report
+from gambling.accounts.weekly_report import report_week, weekly_report
 
 R4 = "NBA_R4_V27_20261030"
 
@@ -72,7 +72,7 @@ class WeeklyPackage(unittest.TestCase):
         s.close()
 
     def _coverage(self):
-        """Export cutoff Tue 2026-12-15 05:00 UTC (Mon 12/14 11:00 PM CT)."""
+        """Export cutoff Tue 2026-12-15 05:00 UTC (Mon 12/14 23:00 CT) -> report week Mon 12/7 - Sun 12/13."""
         con = sqlite3.connect(self.acct)
         cols = [r[1] for r in con.execute("PRAGMA table_info(export_runs)")]
         notnull = {r[1]: r[2] for r in con.execute("PRAGMA table_info(export_runs)") if r[3]}
@@ -99,6 +99,12 @@ class WeeklyPackage(unittest.TestCase):
                          ["retrospective_champion", "retrospective_challenger", "retrospective_champion",
                           "retrospective_shadow", "retrospective_champion", "retrospective_unlabelled"])
 
+    def test_report_week_is_last_complete_monday_to_sunday_ct(self):
+        self.assertEqual(report_week(datetime(2026, 12, 15, 5, tzinfo=timezone.utc)),     # Mon 12/14 23:00 CT
+                         (date(2026, 12, 7), date(2026, 12, 13)))
+        self.assertEqual(report_week(datetime(2026, 12, 14, 6, tzinfo=timezone.utc)),     # Mon 12/14 00:00 CT
+                         (date(2026, 12, 7), date(2026, 12, 13)))
+
     def test_link_then_package(self):
         now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
         res = link_tickets(self.acct, self.scoring, self.data, now=now)
@@ -112,6 +118,7 @@ class WeeklyPackage(unittest.TestCase):
         rec = w["reconciliation"]
         self.assertTrue(rec["balanced"], rec["checks"])
         self.assertEqual((rec["tickets"], rec["settled_pnl_usd"], rec["signal_primary_pnl_usd"]), (6, 53.0, 10.0))
+        self.assertEqual((w["report_week"]["start_ct"], w["report_week"]["end_ct"]), ("2026-12-07", "2026-12-13"))
         self.assertEqual(w["to_date"]["through_cutoff_ct"], "12/14/2026 11:00 PM CT")
         out = Path(w["dir"])
         self.assertEqual(out.name, "2026-12-14")                             # export cutoff date, Central
@@ -122,8 +129,7 @@ class WeeklyPackage(unittest.TestCase):
             seg = {(r["segment"], r["kind"]): r for r in csv.DictReader(f)}
         self.assertEqual(set(seg), {("B", "signal"), ("Pass", "against_model")})   # not-evaluated M1 is not here
         b = seg[("B", "signal")]
-        self.assertFalse([k for k in b if k.startswith("week_")])          # to date only (Berg 2026-12-09)
-        self.assertEqual((b["to_date_bets"], b["to_date_pnl_usd"], b["to_date_wins"], b["to_date_prob_bets"]),
+        self.assertEqual((b["week_bets"], b["week_pnl_usd"], b["to_date_wins"], b["to_date_prob_bets"]),
                          ("1", "10.0", "1", "1"))
         self.assertEqual((b["to_date_sum_p_win"], b["to_date_sum_p_push"]), ("0.56", "0.03"))
         self.assertAlmostEqual(float(b["to_date_expected_pnl_usd"]), 11 * (0.56 * 100 / 110 - 0.41), places=2)
@@ -135,6 +141,7 @@ class WeeklyPackage(unittest.TestCase):
         m = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(set(m["files"]), {"lookback_pnl.csv", "segment_pnl.csv", "ticket_sheet_links.csv",
                                            "tickets.csv", "unattributed.csv"})
+        self.assertEqual(m["partial_week_after_report_week"]["settled_tickets"], 0)
         self.assertFalse(m["views"]["segment_pnl_additive_across_releases"])
 
 if __name__ == "__main__":
