@@ -214,3 +214,7 @@ The NBA daily sheet follows `docs/betsheets/nba-authoritative-fields.md` (adopte
 ### Bet-sheet standard (2026-12-09)
 
 The NBA sheet is the standard for every sport's migration: `docs/betsheets/betsheet-standard.md` (one sheet per run, short-sheet columns, research once under its layer, Adjusted Kelly with basis, three statuses, archive and reproduction, weekly account P&L).
+
+### NFL short sheet and run archive (2026-12-10)
+
+The NFL short sheet adds `P&L Current To` after Historical Bet Count, as the bet-sheet standard requires. NFL run folders are sealed and can be reproduced from their stored inputs. No `betsheet_run_v1` column changed.

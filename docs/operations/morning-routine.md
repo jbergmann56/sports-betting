@@ -131,10 +131,31 @@ python -m gambling accounts weekly-report
 
 1. `nfl-schedule` refreshes the nflverse `games.csv` (schedule and results). If it fails, the run continues; `daily NFL` refuses a week whose prior week is not fully final in the file.
 2. `fetch --sports NFL` (Bovada capture). If it fails, the run stops, so no sheet is built from an old board.
-3. `daily NFL --week auto`. `auto` is the earliest regular-season week with a game today or later (Central): Tuesday after Monday night rolls to the next week; Monday morning is still the old week, and games already started at quote time are UNSCORED with the reason.
+3. `daily NFL --week auto --fetch-nfelo`. nfelo is comparison only (user decision 2026-12-10: download it on every morning run); if it cannot be downloaded or read, the run continues and its columns read `NOT_SUPPLIED`. `auto` is the earliest regular-season week with a game today or later (Central): Tuesday after Monday night rolls to the next week; Monday morning is still the old week, and games already started at quote time are UNSCORED with the reason.
 
 NFL lines move through the week, so one run a day is not enough. Run it Tuesday to Saturday morning, Sunday morning, and before each Thursday, Sunday and Monday window. Each run has its own folder under `data\daily\NFL\<season>-W<week>\<run time>\` and is compared with the previous run of the same week: `new_vs_previous` in `betsheet.csv`, and `nfl_signal_status` (NEW / EXISTING / CHANGED / REMOVED / NOT_A_SIGNAL / NO_PREVIOUS_SHEET) in `betsheet_v1.csv`.
 
 The short sheet is `master_betsheet_pos_ev.html` (filters, new-only toggle, sorting, signal count, unique contracts, mean EV), `.xlsx` and `.csv` beside `betsheet_v1.*`. It is a filter over the `betsheet_v1` rows (positive EV plus signals removed since the previous run), never a separate computation. Unavailable values show a dash.
 
-`scripts\morning_nfl.bat` is the NFL counterpart of `morning_nba.bat` (same `.venv`, same log).
+### NFL schedule (Windows Task Scheduler)
+
+`scripts\morning_nfl.bat` is the NFL counterpart of `morning_nba.bat` (same `.venv`). Its log is `data\logs\morning_nfl.log`. Register the task once, in PowerShell, as yourself:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\register_nfl_task.ps1
+```
+
+| When (Central) | For |
+|---|---|
+| Daily 7:30 AM | the week's board |
+| Thursday and Monday 6:15 PM | 7:15 PM kickoff |
+| Sunday 11:00 AM, 2:15 PM, 6:15 PM | noon, mid-afternoon and night games |
+| Dec 19 at 3:00 and 6:15 PM; Dec 25 at 11:00 AM, 2:30 and 6:15 PM | Saturday and Christmas games |
+
+A scheduled run waits for a running NBA task, so the two do not write the database together. The triggers end on Jan 11, 2027, after Week 18. Week 18 kickoff times were still placeholders on 2026-12-10; check them against the schedule when they are set.
+
+### NFL run archive
+
+Each NFL run folder is sealed like an NBA one. `archive verify` and `reproduce` take an NFL run folder, for example `data\daily\NFL\2026-W14\<run id>`. `reproduce` re-runs the frozen scorer for both feature cutoffs on the stored inputs. It compares the scorer sheets, the features, and the probability, EV, Full Kelly and tier on every bet-sheet row. It writes nothing to the run.
+
+`python -m gambling archive backfill --sport NFL` seals runs made before this existed. A run that does not reproduce is not sealed.

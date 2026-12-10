@@ -113,6 +113,8 @@ Read-only handoff controls between research and the application, built on the ex
 
 ## Operational bet-sheet runtime: NBA reference and NFL (2026-12-09)
 
+NFL run archive (2026-12-10): `gambling/pipeline/nfl_archive.py` adds the NFL model files, reproduction and backfill to the shared seal in `run_archive.py`. The row comparison (`run_archive.compare_rows`) and `common.runtime_environment` are now shared by NBA and NFL. No tables changed.
+
 Shared operational pieces added over `main` for the single-owner bet-sheet workstream (see `docs/betsheets/shared-contract.md` and the bet-sheet standard adopted 2026-12-09):
 
 - `gambling/betsheets/contract.py` defines the `betsheet_run_v1` row contract: one row per quoted side and model release, the shared 54-column core plus additive columns, with sport-specific diagnostics in a prefixed extension. `gambling/betsheets/v1_common.py` holds the sport-neutral writers (strict pre-bet cash P&L from the accounts database, retrospective cash, open exposure, chronology, CSV/XLSX); callers pass their own column lists.

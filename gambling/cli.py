@@ -293,10 +293,10 @@ def _nfl_nfelo(args, paths):
         dest = paths.data_dir / "nfl" / "nfelo" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         try:
             nfelo.fetch(dest)
+            return nfelo.load(dest / "nfelo_games.csv", dest / "nfelo_source.json")
         except Exception as exc:   # noqa: BLE001 - the baseline is optional; the sheet is still produced
             print(f"WARNING: nfelo fetch failed ({exc}); baseline columns will read NOT_SUPPLIED")
             return None
-        return nfelo.load(dest / "nfelo_games.csv", dest / "nfelo_source.json")
     return None
 
 
@@ -565,7 +565,7 @@ def cmd_morning(args, paths: Paths) -> int:
                     worst = rc
                 continue
             if name == "sheets" and sport == "NFL":
-                argv = ["daily", "NFL", "--week", "auto"] + (["--no-record"] if args.no_record else [])
+                argv = ["daily", "NFL", "--week", "auto", "--fetch-nfelo"] + (["--no-record"] if args.no_record else [])
                 print(f"[morning] NFL sheet: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
                 rc = main(argv, paths)
                 if rc != EXIT_OK:
@@ -604,21 +604,26 @@ def cmd_morning(args, paths: Paths) -> int:
 
 
 def cmd_reproduce(args, paths: Paths) -> int:
-    """Re-score a stored NBA run folder from its own inputs and compare with what it recorded."""
-    from .pipeline.nba import reproduce_nba_run
-    report = reproduce_nba_run(Path(args.run_dir))
+    """Re-score a stored NBA or NFL run folder from its own inputs and compare with what it recorded."""
+    import json
+    manifest = json.loads((Path(args.run_dir) / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("sport") == "NFL":
+        from .pipeline.nfl_archive import reproduce_nfl_run as reproduce
+    else:
+        from .pipeline.nba import reproduce_nba_run as reproduce
+    report = reproduce(Path(args.run_dir))
     _emit(report)
     return EXIT_OK if report.get("result") == "REPRODUCED" else EXIT_CHECK_FAILED
 
 
 def cmd_archive(args, paths: Paths) -> int:
-    """Run archive: ``verify`` a sealed run folder, or ``backfill`` the NBA runs made before the archive existed."""
+    """Run archive: ``verify`` a sealed run folder, or ``backfill`` the runs made before the archive existed."""
     from .pipeline import run_archive
     if args.archive_command == "verify":
         report = run_archive.verify(Path(args.run_dir))
         _emit(report)
         return EXIT_OK if report["status"] == "INTACT" else EXIT_CHECK_FAILED
-    results = run_archive.backfill_all(paths.data_dir, "NBA")
+    results = run_archive.backfill_all(paths.data_dir, args.sport)
     _emit({"backfill": results})
     return EXIT_CHECK_FAILED if any(r["status"] == "ERROR" for r in results) else EXIT_OK
 
@@ -783,15 +788,16 @@ def build_parser() -> argparse.ArgumentParser:
     mo.add_argument("--board", help="NBA: score a pasted Bovada board instead of capturing (.txt/.md pipe table or .json)")
     mo.add_argument("--as-of", help="with --board: UTC time the lines were read, e.g. 2026-12-09T17:30:00Z")
     mo.set_defaults(handler=cmd_morning)
-    ar = commands.add_parser("archive", help="NBA run archive: verify a sealed run folder or backfill older runs")
+    ar = commands.add_parser("archive", help="Run archive (NBA, NFL): verify a sealed run folder or backfill older runs")
     ar_c = ar.add_subparsers(dest="archive_command", required=True)
     av = ar_c.add_parser("verify", help="check every file of a run folder against its run_archive.json")
     av.add_argument("run_dir")
-    ar_c.add_parser("backfill", help="add features, context and the seal to NBA runs made before the archive")
+    ab = ar_c.add_parser("backfill", help="add features, context and the seal to runs made before the archive")
+    ab.add_argument("--sport", choices=["NBA", "NFL"], default="NBA")
     ar.set_defaults(handler=cmd_archive)
-    rp = commands.add_parser("reproduce", help="NBA: re-score a stored run folder from its inputs and compare "
+    rp = commands.add_parser("reproduce", help="NBA, NFL: re-score a stored run folder from its inputs and compare "
                                                "forecasts and model inputs with what it recorded")
-    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id>")
+    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id> or data/daily/NFL/<season>-W<week>/<run id>")
     rp.set_defaults(handler=cmd_reproduce)
     from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
     nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")

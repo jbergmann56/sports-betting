@@ -181,6 +181,9 @@ def pin_daily_run(store, run_dir: Path) -> dict:
              "inputs/games_snapshot.csv": ("INPUT", run_dir / "inputs" / "games_snapshot.csv"),
              "betsheet_v1.csv": ("EXPECTED_OUTPUT", run_dir / "betsheet_v1.csv"),
              "manifest.json": ("MANIFEST", run_dir / "manifest.json")}
+    nfelo = run_dir / "inputs" / "nfelo_games.csv"
+    if nfelo.is_file():                      # comparison baseline, stored by the run when it was used
+        files["inputs/nfelo_games.csv"] = ("INPUT", nfelo)
     new = existing = 0
     with store.tx():
         for name, (_, path) in files.items():

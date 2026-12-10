@@ -12,6 +12,7 @@
    - FROZEN_ASOF_FALLBACK features (the archived script's snapshot fallback to 2026-10-27) -> the stale
      ``NFL_REV2_CAL_20261024`` and ``NFL_W8_FULL_SLOPE_20261026`` comparison columns (both SHADOW).
 4. **Sheet/record:** as for NBA/NHL.
+5. **Archive:** context, features and a seal over every file (:mod:`gambling.pipeline.nfl_archive`).
 
 Two entry points share one core (migration step F2):
 
@@ -34,8 +35,8 @@ from gambling.models.nfl import live
 from gambling.models.nfl.rev2_legacy import (CHALLENGER, CHALLENGER_SLATE, CHAMPION, CHAMPION_SLATE,
                                              adapt_dual_sheet)
 from gambling.pipeline import nfl_board
-from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, central_date, finish, git_commit,
-                                      new_run_dir, sha, write_slate_capture)
+from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, central_date, finish, git_commit, git_dirty,
+                                      new_run_dir, runtime_environment, sha, write_slate_capture)
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
 
 PIPELINE_ID = "gambling.pipeline.nfl/3"
@@ -127,7 +128,10 @@ def _nfelo_baseline(nfelo: Optional[dict], quotes, week: int) -> Optional[dict]:
     label = f"{nf.MODEL}@{(src.get('commit') or 'UNPINNED')[:12]}"
     out = {}
     for q in quotes:
-        res = nf.baseline(nfelo["rows"].get((week, nf._code(q.away), nf._code(q.home))), q.market, q.side, q.line)
+        try:
+            res = nf.baseline(nfelo["rows"].get((week, nf._code(q.away), nf._code(q.home))), q.market, q.side, q.line)
+        except (KeyError, TypeError, ValueError):      # a blank or missing published value never stops the run
+            res = dict(status="NFELO_VALUE_UNAVAILABLE")
         retrieved, start = src.get("retrieved_utc"), q.start_utc
         if res.get("p_win") is not None and not retrieved:
             res = dict(status="RETRIEVAL_TIME_UNKNOWN")
@@ -198,6 +202,7 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
     manifest = {
         "pipeline": PIPELINE_ID, "validation_status": VALIDATION_STATUS, "sport": "NFL", "slate_date": label,
         "week": week, "run_id": run_id, "started_utc": started.isoformat(), "code_commit": git_commit(),
+        "code_uncommitted_changes": git_dirty(), "environment": runtime_environment(),
         "releases": {"champion": CHAMPION_SLATE, "challenger": CHALLENGER_SLATE, "comparison": CHAMPION,
                      "comparison_challenger": CHALLENGER,
                      "driver": "frozen score.py with parameterized Week-10 literals (gambling.models.nfl.live)",
@@ -245,4 +250,13 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
         slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual, baseline=baseline,
         previous=previous["v1_rows"] if previous else None)
     manifest["previous_run"] = str(previous["run_dir"]) if previous else None
-    return finish(run_dir, rows, manifest, now)
+    from gambling.pipeline import nfl_archive, run_archive
+    manifest["model_inputs"] = nfl_archive.store_features(
+        run_dir, {cut: run_dir / "work" / cut.lower() / "scoring" for cut in RUN_MAPPINGS})
+    if nfelo:
+        manifest["inputs"]["nfelo_stored"] = nfl_archive.store_nfelo(run_dir, manifest["inputs"]["nfelo"])
+    manifest["archive_context"] = run_archive.write_context(
+        run_dir, rows=rows, actual=actual, retro=None, previous_run_dir=previous["run_dir"] if previous else None)
+    out = finish(run_dir, rows, manifest, now)
+    out["archive_sha256"] = run_archive.seal(run_dir, now)     # last: every file of the run, hashed
+    return out

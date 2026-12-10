@@ -38,7 +38,7 @@ class MorningNfl(unittest.TestCase):
     def test_steps_in_order(self):
         rc, calls = self.run_morning({})
         self.assertEqual((rc, calls), (0, [["nfl-schedule"], ["fetch", "--sports", "NFL"], ["ingest", "--all"],
-                                           ["daily", "NFL", "--week", "auto"]]))
+                                           ["daily", "NFL", "--week", "auto", "--fetch-nfelo"]]))
 
     def test_schedule_error_continues_capture_error_stops(self):
         rc, calls = self.run_morning({"nfl-schedule": 3})
@@ -99,12 +99,12 @@ class ShortSheet(unittest.TestCase):
         self.assertEqual(out[0]["Actual Cash P&L"], v1.DASH)  # unavailable is a dash, never zero
         self.assertEqual(out[1]["EV Basis"], "Removed since previous run")
 
-    def test_standard_columns_one_to_twenty_three_in_order(self):
+    def test_standard_columns_one_to_twenty_four_in_order(self):
         std = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
-               "EV Basis", "EV", "nfelo EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
+               "EV Basis", "EV", "nfelo EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "P&L Current To",
                "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
                "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
-        self.assertEqual(v1.SHORT_LABELS[:23], std)
+        self.assertEqual(v1.SHORT_LABELS[:24], std)
 
     def test_adjusted_kelly_basis_and_baseline_ev(self):
         self.assertEqual(v1.adjusted_kelly(row(full_kelly="0.04"))[0], 0.01)

@@ -1,6 +1,7 @@
 """Rolling archive of everything a bet-sheet run used (user decision 2026-12-09).
 
-Each NBA run folder (``data/daily/NBA/<slate>/<run id>/``) is a self-contained, sealed record:
+Each NBA run folder (``data/daily/NBA/<slate>/<run id>/``) is a self-contained, sealed record (NFL week runs use the
+same seal and context; their model files are in :mod:`gambling.pipeline.nfl_archive`):
 
 * model inputs: ``inputs/`` (history, scorer quotes, capture copy, pasted board) and ``features_r4.csv`` /
   ``features_r3.csv`` (the frozen cores' per-game inputs);
@@ -63,6 +64,31 @@ def _write_rows(path: Path, rows: list[dict]) -> None:
 def _read_rows(path: Path) -> list[dict]:
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def compare_rows(stored, fresh: list[dict], ignore: tuple = ()) -> str:
+    """Stored rows (a CSV path or rows) against fresh ones: IDENTICAL, WITHIN_1E-9, NOT_STORED or DIFFERENT (why)."""
+    if isinstance(stored, Path):
+        if not stored.is_file():
+            return "NOT_STORED"
+        stored = _read_rows(stored)
+    old, new = ([{k: str(v) for k, v in r.items() if k not in ignore} for r in rows] for rows in (stored, fresh))
+    if old == new:
+        return "IDENTICAL"
+    if len(old) != len(new) or any(a.keys() != b.keys() for a, b in zip(old, new)):
+        return "DIFFERENT (rows or columns)"
+    bad = []
+    for a, b in zip(old, new):
+        for k in a:
+            if a[k] == b[k]:
+                continue
+            try:      # numpy/scipy builds other than the run's differ in the last digits (~1e-17)
+                if abs(float(a[k]) - float(b[k])) <= 1e-9:
+                    continue
+            except ValueError:
+                pass
+            bad.append(k)
+    return "WITHIN_1E-9" if not bad else f"DIFFERENT ({len(bad)} values, e.g. {bad[0]})"
 
 
 def registry_roles(rows: list[dict]) -> dict:
@@ -211,14 +237,18 @@ def backfill_run(run_dir: Path, data_dir: Path, now: Optional[datetime] = None) 
 
 
 def backfill_all(data_dir: Path, sport: str = "NBA") -> list[dict]:
+    if sport == "NFL":
+        from gambling.pipeline.nfl_archive import backfill_nfl_run as one
+    else:
+        one = backfill_run
     out = []
     for run_dir in sorted(Path(data_dir).glob(f"daily/{sport}/*/*")):
         if (run_dir / "manifest.json").is_file():
             try:
-                out.append(backfill_run(run_dir, data_dir))
+                out.append(one(run_dir, data_dir))
             except Exception as exc:     # one bad folder must not stop the others; the failure is reported
                 out.append({"run_dir": str(run_dir), "status": "ERROR", "error": f"{type(exc).__name__}: {exc}"[:300]})
     return out
 
 
-__all__ = ["ARCHIVE_INDEX", "backfill_all", "backfill_run", "registry_roles", "seal", "verify", "write_context"]
+__all__ = ["ARCHIVE_INDEX", "backfill_all", "backfill_run", "compare_rows", "registry_roles", "seal", "verify", "write_context"]

@@ -312,5 +312,5 @@ Limits:
 
 - The nfelo file was downloaded again on 2026-12-10 at commit `a61a8dd97c9c815af6bb0d9c5c9a674b9499d870`. Its SHA-256 matches the one in the Week 14 run manifest (`20261209T202423Z`). The URL, commit and retrieval time are in `nfelo_source.json` beside the file, not in the store.
 - Reference files are registered only when the importer is run with these flags; a daily run does not register them.
-- Run pins do not include the nfelo file. The run manifest records its hash.
-- The Week 14 run `20261209T202423Z` was not pinned in the live database as of this import; the store holds no LIVE NFL run yet.
+- Runs made before 2026-12-10 do not pin the nfelo file; their manifest records its hash. Later runs store and pin it when it was used.
+- The Week 14 run `20261209T202423Z` was never recorded or pinned. The first pinned LIVE run is `20261210T142515Z` (Week 14, 6 pins).

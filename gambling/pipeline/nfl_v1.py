@@ -24,9 +24,9 @@ from gambling.betsheets.v1_common import _cash, _chrono, _exposure, _retro, _sha
 POSITIVE_COLUMNS = ["ev_signal_basis"] + c.NFL_V1_COLUMNS
 SHORT_LABELS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
                 "EV Basis", "EV", "nfelo EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
-                "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
+                "P&L Current To", "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
                 "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)",
-                # sport-specific additions (the standard allows them; columns 1-23 are never removed or renamed)
+                # sport-specific additions (the standard allows them; columns 1-24 are never removed or renamed)
                 "Stale-champion EV", "Stale-champion tier", "nfelo p(win)", "nfelo status"]
 DASH = "\u2014"
 
@@ -160,7 +160,8 @@ def write_v1(run_dir: Path, rows: list[dict], *, board: Mapping, run_id: str, we
     info = {"contract": c.CONTRACT, "sport": "NFL", "run_id": run_id, "week": week, "rows": len(built),
             "positive_ev_rows": len(positive)}
     note = write_xlsx(run_dir / "betsheet_v1.xlsx", positive, built, info, c.NFL_V1_COLUMNS, POSITIVE_COLUMNS)
-    short = write_short_sheet(run_dir, built, positive, info)
+    current_to = ((actual or {}).get("exposure") or {}).get("coverage_to")
+    short = write_short_sheet(run_dir, built, positive, info, current_to)
     out = {"contract": c.CONTRACT, "rows": len(built), "positive_ev_rows": len(positive), "short_sheet": short,
            "positive_by_basis": {b: sum(r["ev_signal_basis"] == b for r in positive)
                                  for b in ("ORIGINAL_MODEL", "RESEARCH_BROAD_V3")},
@@ -206,9 +207,12 @@ def adjusted_kelly(r: Mapping) -> tuple:
     return None, DASH
 
 
-def short_rows(built: list[dict], positive: list[dict]) -> list[dict]:
+def short_rows(built: list[dict], positive: list[dict], pnl_current_to: Optional[str] = None) -> list[dict]:
     """The short sheet is a filter over the v1 rows: every positive-EV signal plus signals removed since the previous
-    run. Nothing is re-scored; unavailable values show a dash (never zero)."""
+    run. Nothing is re-scored; unavailable values show a dash (never zero).
+    ``pnl_current_to``: the last weekly P&L summary cutoff (UTC), shown in Central time on every row."""
+    from gambling.pipeline.nba_master import _current_to
+    current_to = _current_to(pnl_current_to)
     keep = {_signal_key(r): r for r in positive}
     keep.update({_signal_key(r): dict(r, ev_signal_basis="REMOVED_SINCE_PREVIOUS")
                  for r in built if r["nfl_signal_status"] == "REMOVED"})
@@ -241,6 +245,7 @@ def short_rows(built: list[dict], positive: list[dict]) -> list[dict]:
                "EV": r.get("ev") if r["ev_signal_basis"] != "RESEARCH_BROAD_V3" else r.get("research_ev"),
                "nfelo EV": baseline_ev(r), "Actual Cash P&L": r.get("cash_pnl"),
                "Cash P&L per Bet": r.get("cash_pnl_per_bet"), "Historical Bet Count": r.get("cash_n_bets"),
+               "P&L Current To": current_to,
                "Full Kelly": r.get("full_kelly"), "Adjusted Kelly": adj, "Adjusted Kelly Basis": basis,
                "Qualification": r.get("nfl_qualification"), "Bet Status": r.get("nfl_bet_status"),
                "Signal Status": r.get("nfl_signal_status"),
@@ -277,8 +282,9 @@ function draw(){let R=D.filter(r=>(!el("role").value||r["Model Role"]==el("role"
 ["role","qual","newonly"].forEach(i=>el(i).onchange=draw);draw();</script>"""
 
 
-def write_short_sheet(run_dir: Path, built: list[dict], positive: list[dict], info: Mapping) -> dict:
-    rows = short_rows(built, positive)
+def write_short_sheet(run_dir: Path, built: list[dict], positive: list[dict], info: Mapping,
+                      pnl_current_to: Optional[str] = None) -> dict:
+    rows = short_rows(built, positive, pnl_current_to)
     labels = SHORT_LABELS
     _write_csv(run_dir / "master_betsheet_pos_ev.csv", rows, labels)
     html = (_HTML.replace("__DATA__", json.dumps(rows).replace("</", "<\\/"))
