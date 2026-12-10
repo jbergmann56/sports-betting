@@ -47,6 +47,9 @@ class MasterView(unittest.TestCase):
         self.assertEqual(master_rows([row(cash_current_to_utc=got)])[0]["P&L Current To"], "12/07/2026 11:42 PM CT")
         self.assertEqual(pnl_current_to({"quote_as_of_utc": "2026-12-07T20:00:00+00:00"}, actual), got)
         self.assertIsNone(pnl_current_to({}, None))
+        # the run passes the date once: every row shows it, whatever the per-row field says
+        out = master_rows([row(), row(cash_current_to_utc=None)], pnl_current_to="2026-12-08T05:42:59+00:00")
+        self.assertEqual({r["P&L Current To"] for r in out}, {"12/07/2026 11:42 PM CT"})
         self.assertIsNone(master_rows([row()])[0]["P&L Current To"])
 
     def test_native_and_research_rows(self):

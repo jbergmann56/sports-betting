@@ -65,7 +65,7 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
             raise PipelineError(f"the capture has no NBA games from {today} (Central) onward")
     run_dir = Path(out_root) / RUNS / today / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
-    slates, rows, removed, problems = {}, [], [], {}
+    slates, rows, removed, problems, current_to = {}, [], [], {}, set()
     for slate in sorted(dates):
         sdir = run_dir / "slates" / slate
         prev = previous_for_slate(out_root, slate, run_id)
@@ -79,6 +79,11 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
                          "previous": str(prev) if prev else None, "rows": m["outputs"]["rows"],
                          "sheet_status": m["outputs"]["sheet_status"],
                          "v1": (m["outputs"].get("v1") or {}).get("rows")}
+        acct = sdir / "inputs" / "context" / "accounts.json"     # the accounts import this slate used (archived)
+        if acct.is_file():
+            cov = (json.loads(acct.read_text(encoding="utf-8")).get("exposure") or {}).get("coverage_to")
+            if cov:
+                current_to.add(cov)
         if (sdir / "betsheet_v1.csv").is_file():
             srows = _read_rows(sdir / "betsheet_v1.csv")
             rows += srows
@@ -90,7 +95,11 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
                 "dates": sorted(slates), "slates": slates, "dates_not_scored": problems,
                 "capture": str(quotes_csv) if board is None else None}
     if rows:
-        manifest["sheet"] = write_sheet_outputs(run_dir, rows, removed, {"run_id": run_id, "dates": sorted(slates)})
+        manifest["sheet"] = write_sheet_outputs(run_dir, rows, removed, {
+            "run_id": run_id, "dates": sorted(slates),
+            # every slate of a run reads the same accounts import; the latest cutoff if they ever differ
+            "pnl_current_to_utc": max(current_to, key=lambda v: datetime.fromisoformat(v.replace("Z", "+00:00")))
+            if current_to else None})
     (run_dir / "manifest.json").write_bytes(json.dumps(manifest, indent=2, default=str).encode("utf-8"))
     manifest["archive_sha256"] = run_archive.seal(run_dir, started)
     return {**manifest, "run_dir": str(run_dir)}

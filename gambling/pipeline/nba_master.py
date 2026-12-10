@@ -168,11 +168,15 @@ def _merge_research(rows: list[dict]) -> list[dict]:
 
 
 def master_rows(positive: list[dict], removed: Optional[list[dict]] = None,
-                all_rows: Optional[list[dict]] = None) -> list[dict]:
-    """Positive-EV rows plus signals REMOVED since the previous run; chronological, then highest EV first."""
+                all_rows: Optional[list[dict]] = None, pnl_current_to: Optional[str] = None) -> list[dict]:
+    """Positive-EV rows plus signals REMOVED since the previous run; chronological, then highest EV first.
+    ``pnl_current_to``: the run's last weekly P&L summary cutoff (UTC), shown on every row."""
     rows = list(positive) + [r for r in all_rows or [] if r.get("nba_signal_status") == "REMOVED"]
     out = [_row(r) for r in _merge_research(rows)]
     out += [_row({**r, "nba_signal_status": "REMOVED"}, off_board=True) for r in _merge_research(removed or [])]
+    if pnl_current_to:
+        for r in out:
+            r["P&L Current To"] = _current_to(pnl_current_to)
     return sorted(out, key=lambda x: (x["_start"], x["Signal Status"] == "REMOVED", -(x["EV"] or -1e9)))
 
 
@@ -209,9 +213,9 @@ def _text(col: str, v) -> str:
 
 
 def write_master(run_dir: Path, positive: list[dict], *, removed: Optional[list[dict]] = None,
-                 all_rows: Optional[list[dict]] = None) -> list[Path]:
+                 all_rows: Optional[list[dict]] = None, pnl_current_to: Optional[str] = None) -> list[Path]:
     """Write ``master_betsheet_pos_ev.csv``, ``.html`` and, when openpyxl is installed, ``.xlsx``."""
-    rows = master_rows(positive, removed, all_rows)
+    rows = master_rows(positive, removed, all_rows, pnl_current_to)
     notes = unavailable_reasons(rows, all_rows if all_rows is not None else positive)
     path = Path(run_dir) / f"{NAME}.csv"
     with open(path, "w", newline="", encoding="utf-8-sig") as f:      # BOM: Excel shows the dash correctly
