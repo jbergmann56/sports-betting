@@ -46,9 +46,16 @@ from gambling.models.base import (
     binary_probability_row, push_possible,
 )
 
-CHAMPION = "NFL_REV2_CAL_20261024"
+CHAMPION = "NFL_REV2_CAL_20261024"          # frozen ASOF-fallback features; SHADOW comparison since 2026-12-08
 CHALLENGER = "NFL_W8_FULL_SLOPE_20261026"
 RELEASES = (CHAMPION, CHALLENGER)
+# Champion from 2026-12-08 (migration 0013): same frozen REV2-CAL files scored on slate-cutoff features.
+CHAMPION_SLATE = "NFL_REV2_CAL_SLATE_20261208"
+# Challenger from 2026-12-08 (migration 0014): same frozen W8 full-slope files on slate-cutoff features.
+# The old CHALLENGER release is a SHADOW comparison column from the same date.
+CHALLENGER_SLATE = "NFL_W8_FULL_SLOPE_SLATE_20261208"
+# (release, frozen-sheet column prefix, recorded role)
+DEFAULT_MAPPING = ((CHAMPION, "champion", "CHAMPION"), (CHALLENGER, "challenger", "CHALLENGER"))
 FROZEN_ZIP = PACKAGE_ROOT / "data" / "GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip"
 NOV10_PREFIX = "NFL_20261110_072712CST/"
 
@@ -112,8 +119,11 @@ def _check_price(q: QuoteSide, line: Optional[float], odds: Optional[float], who
 
 
 def adapt_dual_sheet(rows: Iterable[Mapping], quotes: Iterable[QuoteSide], score_as_of_utc: Optional[str],
-                     adjusted_reason: str) -> list[ScoreRow]:
-    """Map the frozen ``dual_model_bet_sheet.csv`` rows to ScoreRows for every quoted side."""
+                     adjusted_reason: str, mapping=DEFAULT_MAPPING) -> list[ScoreRow]:
+    """Map the frozen ``dual_model_bet_sheet.csv`` rows to ScoreRows for every quoted side.
+
+    ``mapping`` says which release each column group of the frozen sheet is recorded as."""
+    quotes = list(quotes)
     by_game: dict[tuple[str, str], dict[str, dict[str, QuoteSide]]] = {}
     for q in quotes:
         by_game.setdefault((q.away, q.home), {}).setdefault(q.market, {})[q.side] = q
@@ -123,7 +133,7 @@ def adapt_dual_sheet(rows: Iterable[Mapping], quotes: Iterable[QuoteSide], score
     for r in rows:
         market = r["market"]
         sides = by_game[(r["away"], r["home"])][market]
-        for release, prefix, role in ((CHAMPION, "champion", "CHAMPION"), (CHALLENGER, "challenger", "CHALLENGER")):
+        for release, prefix, role in mapping:
             seen.add((release, r["away"] + "@" + r["home"], market))
             action = r[f"{prefix}_action"]
             selection = r.get(f"{prefix}_selection") or ""
@@ -155,7 +165,7 @@ def adapt_dual_sheet(rows: Iterable[Mapping], quotes: Iterable[QuoteSide], score
             out.append(ScoreRow(release, opp.quote_id, NOT_EVALUATED_BY_MODEL,
                                 reason="MODEL_SELECTED_OPPOSITE_SIDE", recorded_role=role,
                                 score_as_of_utc=score_as_of_utc))
-    expected = {(rel, f"{q.away}@{q.home}", q.market) for q in quotes for rel in RELEASES}
+    expected = {(rel, f"{q.away}@{q.home}", q.market) for q in quotes for rel, _, _ in mapping}
     missing = expected - seen
     if missing:
         raise ValueError(f"frozen output lacks markets {sorted(missing)[:3]}")
@@ -216,5 +226,5 @@ def score_frozen_board(zip_path: Path = FROZEN_ZIP, prefix: str = NOV10_PREFIX,
     return board["quotes"], rows
 
 
-__all__ = ["CHAMPION", "CHALLENGER", "RELEASES", "adapt_dual_sheet", "load_frozen_board", "run_frozen_scorer",
+__all__ = ["CHAMPION", "CHALLENGER", "CHAMPION_SLATE", "CHALLENGER_SLATE", "DEFAULT_MAPPING", "RELEASES", "adapt_dual_sheet", "load_frozen_board", "run_frozen_scorer",
            "score_frozen_board", "snapshot_quote_sides"]

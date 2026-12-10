@@ -1,0 +1,273 @@
+"""Weekly P&L package for ChatGPT (docs/betsheets/attribution-spec.md section 6; format agreed with ChatGPT 2026-12-09).
+
+It runs after the Tuesday import, cleanse and link. It writes, to a folder per export date (Google Drive by default):
+
+* tickets.csv: the authoritative actual cash, one row per ticket of the import, with its primary attribution;
+* segment_pnl.csv: original pre-bet attribution by sport x release x market x segment x kind (signal / against_model),
+  to date (Berg 2026-12-09: no weekly segment figures): bets, stake, P&L, expected P&L, price-difference bets,
+  observed W/L/P and the sums of predicted win and push probabilities (calibration);
+* lookback_pnl.csv: the latest look-back reports by the same keys, retrospective only (never cash);
+* ticket_sheet_links.csv: every link (ticket -> run, row, chronology, quoted and placed line and price);
+* unattributed.csv: every ticket whose primary link is not a signal, with a reason code;
+* MANIFEST.json: export window and cutoff (to-date period), reconciliation and SHA-256 of every file.
+
+To date runs from the start of the export coverage through the export cutoff; settlement dates are in America/Chicago.
+A ticket can sit in several analytical views (D3), but its cash counts once: tickets.csv and the primary links.
+Account data: written to the destination folder only, never to the repository.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import sqlite3
+from contextlib import closing
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Optional
+from zoneinfo import ZoneInfo
+
+from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, SIGNAL_CLASSES
+
+REPORT = "gambling.accounts.weekly_report/3"
+CT = ZoneInfo("America/Chicago")
+WINDOWS = ("to_date",)
+
+
+def _write(path: Path, rows: list[dict], fields: list[str]) -> None:
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _usd(cents) -> Optional[float]:
+    return None if cents is None else round(cents / 100, 2)
+
+
+def _ts(v) -> Optional[datetime]:
+    return datetime.fromisoformat(str(v).replace("Z", "+00:00")).astimezone(timezone.utc) if v else None
+
+
+def _ct_date(v) -> Optional[date]:
+    t = _ts(v)
+    return t.astimezone(CT).date() if t else None
+
+
+def _segment_rows(links: list[dict]) -> list[dict]:
+    seg: dict = {}
+    for lk in links:                                  # per-release views (D3): every signal and against-model link
+        if lk["ticket_status"] != "SETTLED":
+            continue
+        if lk["attribution_class"] in SIGNAL_CLASSES:
+            kind = "signal"
+        elif lk["reason_code"] in AGAINST_MODEL_CODES:
+            kind = "against_model"
+        else:
+            continue
+        k = (lk["sport"], lk["release_id"], lk["market"], lk["segment"], kind)
+        a = seg.setdefault(k, {f"{w}_{m}": 0 for w in WINDOWS for m in (
+            "bets", "stake_cents", "pnl_cents", "price_diff_bets", "wins", "losses", "pushes", "prob_bets")})
+        for w in WINDOWS:
+            a[f"{w}_bets"] += 1
+            a[f"{w}_stake_cents"] += lk["risk_cents"] or 0
+            a[f"{w}_pnl_cents"] += lk["net_pnl_cents"] or 0
+            a[f"{w}_price_diff_bets"] += lk["attribution_class"] == "SHEET_SIGNAL_PRICE_DIFF"
+            a[f"{w}_wins"] += lk["result"] == "WIN"
+            a[f"{w}_losses"] += lk["result"] == "LOSS"
+            a[f"{w}_pushes"] += lk["result"] == "PUSH"
+            if lk["p_win_scored"] is not None and lk["ev_placed"] is not None:
+                a[f"{w}_prob_bets"] += 1
+                a[f"{w}_expected"] = a.get(f"{w}_expected", 0.0) + (lk["risk_cents"] or 0) / 100 * lk["ev_placed"]
+                a[f"{w}_sum_p_win"] = a.get(f"{w}_sum_p_win", 0.0) + lk["p_win_scored"]
+                a[f"{w}_sum_p_push"] = a.get(f"{w}_sum_p_push", 0.0) + (lk["p_push_scored"] or 0)
+    out = []
+    for k, a in sorted(seg.items(), key=lambda kv: tuple(str(x) for x in kv[0])):
+        row = {"sport": k[0], "release_id": k[1], "market": k[2], "segment": k[3], "kind": k[4],
+               "attribution_basis": "original_prebet"}
+        for w in WINDOWS:
+            row.update({f"{w}_bets": a[f"{w}_bets"], f"{w}_stake_usd": _usd(a[f"{w}_stake_cents"]),
+                        f"{w}_pnl_usd": _usd(a[f"{w}_pnl_cents"]),
+                        # null (not zero) when no bet in the group had a usable model probability
+                        f"{w}_expected_pnl_usd": round(a[f"{w}_expected"], 2) if f"{w}_expected" in a else None,
+                        f"{w}_price_diff_bets": a[f"{w}_price_diff_bets"], f"{w}_wins": a[f"{w}_wins"],
+                        f"{w}_losses": a[f"{w}_losses"], f"{w}_pushes": a[f"{w}_pushes"],
+                        f"{w}_prob_bets": a[f"{w}_prob_bets"],
+                        f"{w}_sum_p_win": round(a[f"{w}_sum_p_win"], 6) if f"{w}_sum_p_win" in a else None,
+                        f"{w}_sum_p_push": round(a[f"{w}_sum_p_push"], 6) if f"{w}_sum_p_push" in a else None})
+        out.append(row)
+    return out
+
+
+SEGMENT_FIELDS = ["sport", "release_id", "market", "segment", "kind", "attribution_basis"] + [
+    f"{w}_{m}" for w in WINDOWS for m in ("bets", "stake_usd", "pnl_usd", "expected_pnl_usd", "price_diff_bets",
+                                          "wins", "losses", "pushes", "prob_bets", "sum_p_win", "sum_p_push")]
+LOOKBACK_FIELDS = ["sport", "report", "kind", "attribution_basis", "release_id", "market", "segment", "bets",
+                   "stake_usd", "pnl_usd", "expected_pnl_usd", "wins", "losses", "pushes", "prob_bets", "sum_p_win",
+                   "sum_p_push", "basis"]
+
+
+def _registry_roles(data_dir: Path) -> dict:
+    """{release_id: role} from the scoring database's registry, read-only; {} when it is not there."""
+    db = Path(data_dir) / "gambling.sqlite"
+    if not db.is_file():
+        return {}
+    try:
+        with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
+            return dict(con.execute("SELECT release_id, role FROM current_release_status"))
+    except sqlite3.Error:
+        return {}
+
+
+ROLE_BASIS = {"CHAMPION": "retrospective_champion", "CHALLENGER": "retrospective_challenger",
+              "SHADOW": "retrospective_shadow"}
+
+
+def _lookback_basis(release: str, v: dict, roles: dict) -> str:
+    """The report's own label first; else the release's registry role; else the NFL report's labels."""
+    if v.get("attribution_basis"):
+        return v["attribution_basis"]
+    if release in roles:
+        return ROLE_BASIS.get(roles[release], "retrospective_unlabelled")
+    if release.startswith("slate_champion"):
+        return "retrospective_champion"
+    if release.startswith("stale_champion"):
+        return "retrospective_shadow"     # NFL: the former champion, now SHADOW
+    return "retrospective_unlabelled"
+
+
+def _lookback_rows(data_dir: Path) -> list[dict]:
+    look, latest, roles = [], {}, _registry_roles(data_dir)
+    for rep in sorted(Path(data_dir).glob("accounts/reports/retro-*")):     # newest look-back report per sport
+        if (rep / "segments.json").is_file():
+            latest[rep.name.split("-")[1]] = rep
+    for sport, rep in sorted(latest.items()):
+        data = json.loads((rep / "segments.json").read_text(encoding="utf-8"))
+        for kind, block in (("release_tier", "segments"), ("broad_v3_research", "research_segments")):
+            for key, v in (data.get(block) or {}).items():
+                parts = key.split("|")
+                look.append({"sport": sport.upper(), "report": rep.name, "kind": kind,
+                             "attribution_basis": _lookback_basis(parts[0], v, roles), "release_id": parts[0],
+                             "market": parts[1] if len(parts) > 1 else "", "segment": "|".join(parts[2:]),
+                             "bets": v.get("n"), "stake_usd": v.get("stake"), "pnl_usd": v.get("pnl"),
+                             "expected_pnl_usd": v.get("expected_pnl"), "wins": v.get("wins"),
+                             "losses": v.get("losses"), "pushes": v.get("pushes"), "prob_bets": v.get("prob_bets"),
+                             "sum_p_win": v.get("sum_p_win"), "sum_p_push": v.get("sum_p_push"),
+                             "basis": "RETROSPECTIVE_CURRENT_AUTHORITY: re-scored after the fact; never cash, never "
+                                      "replaces the original pre-bet attribution"})
+    return look
+
+
+def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optional[datetime] = None) -> dict:
+    now = now or datetime.now(timezone.utc)
+    with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as con:
+        con.row_factory = sqlite3.Row
+        lr = con.execute("SELECT * FROM link_runs ORDER BY link_run_id DESC LIMIT 1").fetchone()
+        if lr is None:
+            raise RuntimeError("no link run yet: run `python -m gambling accounts link` after the import")
+        rid = lr["accounts_run_id"]
+        links = [dict(r) for r in con.execute("SELECT * FROM ticket_sheet_links WHERE link_run_id=? "
+                                              "ORDER BY placed_utc, bovada_reference, link_no", (lr["link_run_id"],))]
+        raw = [dict(r) for r in con.execute(
+            "SELECT bovada_reference, sport, market, direction, away, home, selection, price_american, placed_utc, "
+            "settled_utc, ticket_status, result, risk_cents, net_pnl_cents FROM c_raw_tickets WHERE run_id=? "
+            "ORDER BY placed_utc, bovada_reference", (rid,))]
+        cov = con.execute("SELECT min(from_utc), max(to_utc) FROM coverage_windows WHERE covers = 1").fetchone()
+        dq = con.execute("SELECT status, gates_json FROM dq_runs WHERE run_id=?", (rid,)).fetchone()
+        adjustments = [dict(r) for r in con.execute(
+            "SELECT ledger_category, treatment, count(*) AS transactions, sum(delta_cents) AS wallet_delta_cents, "
+            "sum(recognized_pnl_cents) AS recognized_pnl_cents FROM c_raw_non_sports WHERE run_id=? "
+            "GROUP BY 1, 2 ORDER BY 1, 2", (rid,))]
+    if cov[1] is None:
+        raise RuntimeError("the import has no covered export window: nothing to date the report by")
+    cutoff = _ts(cov[1])
+    primary = {lk["bovada_reference"]: lk for lk in links if lk["is_primary"]}
+    out = Path(dest_root) / cutoff.astimezone(CT).date().isoformat()
+    out.mkdir(parents=True, exist_ok=True)
+
+    tickets = []
+    for t in raw:
+        p = primary.get(t["bovada_reference"], {})
+        settled = _ct_date(t["settled_utc"])
+        tickets.append({**t, "settled_date_ct": settled.isoformat() if settled else None,
+                        "stake_usd": _usd(t["risk_cents"]), "pnl_usd": _usd(t["net_pnl_cents"]),
+                        "line_placed": p.get("line_placed"), "attribution_class": p.get("attribution_class"),
+                        "reason_code": p.get("reason_code"), "release_id": p.get("release_id"),
+                        "segment": p.get("segment")})
+    _write(out / "tickets.csv", tickets, [
+        "bovada_reference", "sport", "market", "direction", "away", "home", "selection", "line_placed",
+        "price_american", "placed_utc", "settled_utc", "settled_date_ct", "ticket_status",
+        "result", "stake_usd", "pnl_usd", "attribution_class", "reason_code", "release_id", "segment"])
+    _write(out / "ticket_sheet_links.csv", links, list(COLUMNS) + ["is_primary"])
+    seg_rows = _segment_rows(links)
+    _write(out / "segment_pnl.csv", seg_rows, SEGMENT_FIELDS)
+    unattr = [{**lk, "stake_usd": _usd(lk["risk_cents"]), "pnl_usd": _usd(lk["net_pnl_cents"])}
+              for lk in primary.values() if lk["attribution_class"] not in SIGNAL_CLASSES]
+    _write(out / "unattributed.csv", unattr, ["bovada_reference", "sport", "market", "attribution_class",
+                                              "reason_code", "reason", "placed_utc", "settled_utc", "ticket_status",
+                                              "result", "stake_usd", "pnl_usd"])
+    _write(out / "lookback_pnl.csv", _lookback_rows(data_dir), LOOKBACK_FIELDS)
+
+    # reconciliation: tickets.csv (raw import) == primary links, by ID, count, stake and cash P&L; cash counted once
+    settled_raw = [t for t in raw if t["ticket_status"] == "SETTLED"]
+    settled_primary = [lk for lk in primary.values() if lk["ticket_status"] == "SETTLED"]
+    raw_ids = sorted(t["bovada_reference"] for t in raw)
+    sig_pnl = sum(lk["net_pnl_cents"] or 0 for lk in settled_primary if lk["attribution_class"] in SIGNAL_CLASSES)
+    other_pnl = sum(lk["net_pnl_cents"] or 0 for lk in settled_primary
+                    if lk["attribution_class"] not in SIGNAL_CLASSES)
+    checks = {
+        "ticket_ids_match": raw_ids == sorted(primary),
+        "one_primary_link_per_ticket": sum(lk["is_primary"] for lk in links) == len(primary) == len(raw),
+        "stake_matches": sum(t["risk_cents"] for t in raw) == sum(lk["risk_cents"] or 0 for lk in primary.values()),
+        "settled_pnl_matches": sum(t["net_pnl_cents"] or 0 for t in settled_raw) == sig_pnl + other_pnl,
+        "import_passed_dq_gates": bool(dq) and dq["status"] == "PASSED",
+    }
+    gates = json.loads(dq["gates_json"]) if dq else {}
+    first_link = min((lk["placed_utc"] for lk in links if lk["attribution_class"] in SIGNAL_CLASSES
+                      or lk["reason_code"] in AGAINST_MODEL_CODES), default=None)
+    manifest = {
+        "report": REPORT, "created_utc": now.isoformat(), "accounts_run_id": rid,
+        "link_run_id": lr["link_run_id"], "linker": lr["linker"],
+        "export": {"from_utc": cov[0], "cutoff_utc": cov[1]},
+        "to_date": {"cash_from_utc": cov[0], "through_cutoff_utc": cov[1],
+                    "through_cutoff_ct": cutoff.astimezone(CT).strftime("%m/%d/%Y %I:%M %p CT"),
+                    "first_attributed_placement_utc": first_link,
+                    "note": "to_date sums every settled ticket of the import; sheet attribution exists only from each "
+                            "sport's first recorded run"},
+        "counts": json.loads(lr["counts_json"]), "tickets": len(raw),
+        "reconciliation": {
+            "tickets": len(raw), "settled_tickets": len(settled_raw),
+            "stake_usd": _usd(sum(t["risk_cents"] for t in raw)),
+            "settled_pnl_usd": _usd(sum(t["net_pnl_cents"] or 0 for t in settled_raw)),
+            "signal_primary_pnl_usd": _usd(sig_pnl), "unattributed_primary_pnl_usd": _usd(other_pnl),
+            "ticket_ids_sha256": hashlib.sha256("\n".join(raw_ids).encode()).hexdigest(),
+            "checks": checks, "balanced": all(checks.values()),
+            "raw_transaction_gates": {k: gates[k] for k in (
+                "stake_total", "itemized_pnl", "sportsbook_account_pnl", "settled_ticket_rows_conserved",
+                "raw_vs_baseline_pnl_mismatches", "raw_vs_baseline_stake_mismatches") if k in gates},
+        },
+        "accounting_adjustments": {
+            "note": "Non-ticket wallet items, kept apart from sportsbook ticket P&L",
+            "prior_adjustment": gates.get("prior_adjustment"), "non_sports": adjustments},
+        "data_quality": {
+            "links_by_archive_status": {k: sum(1 for lk in links if lk["run_key"] and lk["archive_status"] == k)
+                                        for k in sorted({lk["archive_status"] for lk in links if lk["run_key"]})},
+            "note": "FOLDER_MISSING links were read from the recorded rows in gambling.sqlite, which lack the research "
+                    "(V3) layer; INTACT links were read from the sealed run folder"},
+        "views": {"segment_pnl_additive_across_releases": False,
+                  "authoritative_cash": "tickets.csv (each ticket once)",
+                  "lookback_is_cash": False},
+        "files": {},
+    }
+    for p in sorted(out.glob("*.csv")):
+        manifest["files"][p.name] = {"sha256": _sha(p), "bytes": p.stat().st_size}
+    (out / "MANIFEST.json").write_bytes(json.dumps(manifest, indent=2).encode("utf-8"))
+    return {"dir": str(out), "accounts_run_id": rid, "link_run_id": lr["link_run_id"], "counts": manifest["counts"],
+            "to_date": manifest["to_date"], "reconciliation": manifest["reconciliation"]}
+
+
+__all__ = ["REPORT", "weekly_report"]

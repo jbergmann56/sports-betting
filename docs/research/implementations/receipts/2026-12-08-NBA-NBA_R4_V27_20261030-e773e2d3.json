@@ -1,0 +1,48 @@
+{
+  "approval_ref": "docs/research/decisions/2026-12-08-nba-operational-cutover.md (user approval 2026-12-08)",
+  "base_sha": "6bdc35b312fcf89399941ef14c7e85f51a5a8f95",
+  "blockers": [],
+  "decision_ref": "docs/research/decisions/2026-12-08-nba-operational-cutover.md ; docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md",
+  "implementation_sha": "35fea4fb188ac20187464ddb4c4f0a2a132a6ccc",
+  "inputs": [
+    {
+      "name": "tests/golden/fixtures/NBA_R4_20261112/MANIFEST.json",
+      "sha256": "5139d970413a390c1c259e1e361f1f80eb0f9adf04119ba06e3f78a879ae0013"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_v414_nba/0507e090db46448dbee606da/PREDICTIONS.csv",
+      "sha256": "645c8b00f965857082e16634748cf18a85ce9b0dd9512a248037ca470358ba12"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_v414_nba/0507e090db46448dbee606da/QUOTES.csv",
+      "sha256": "1e47aa6f8b533d870eb1072d2f4e7e1f8974c44be1a9a85838760fa72f41afca"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_v414_nba/e50793d0f367aaaebc88a28c/PREDICTIONS.csv",
+      "sha256": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4"
+    },
+    {
+      "name": "tests/fixtures/chatgpt_v414_nba/e50793d0f367aaaebc88a28c/QUOTES.csv",
+      "sha256": "7f81d73d45afc9c8279fdfc3e4e9338629e584d160dd5866f694a751e99089db"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "Operational cutover: python -m gambling daily NBA is the NBA bet sheet; ChatGPT NBA sheets are comparison only. No role, tier, threshold or calibration change. Known limits (not blockers): Clippers games unscored while the history holds both spellings; Dunks & Threes unavailable unless supplied; Adjusted Kelly shadow only.",
+  "parity": {
+    "detail": "N7 dual run: 269/269 ChatGPT V4.14 prediction rows reproduced exactly on identical board and history; golden NBA_R4_20261112 exact",
+    "fixture": "tests/fixtures/chatgpt_v414_nba/e50793d0f367aaaebc88a28c/PREDICTIONS.csv",
+    "status": "EXACT"
+  },
+  "receipt_id": "2026-12-08-NBA-NBA_R4_V27_20261030-e773e2d3",
+  "recorded_utc": "2026-12-08T16:45:00+00:00",
+  "registry_at_receipt": {
+    "role": "CHAMPION",
+    "scoring_authority": 1,
+    "sport": "NBA",
+    "wagering_authorized": 1
+  },
+  "release_id": "NBA_R4_V27_20261030",
+  "role": "CHAMPION",
+  "sport": "NBA",
+  "workflow_state": "APPROVED_DEPLOYED"
+}

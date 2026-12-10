@@ -92,7 +92,15 @@ def run_frozen(model: str, quotes_json: Path, history: Path, release_dir: Path |
     return rows
 
 
-def structural_forecasts(model: str, history: Path, matchups: list[tuple]) -> list[dict]:
+def feature_snapshot(model: str, history: Path, matchups: list[tuple], release_dir: Path | None = None) -> list[dict]:
+    """Per game, the frozen core's own model inputs (``makefeature`` at the slate date) plus its structural
+    predictions: the record that lets a scored sheet be reproduced and audited. Same verified core, same history
+    guards and corrections as the scorer; no quotes, no new model."""
+    return structural_forecasts(model, history, matchups, release_dir=release_dir, with_features=True)
+
+
+def structural_forecasts(model: str, history: Path, matchups: list[tuple], release_dir: Path | None = None,
+                         with_features: bool = False) -> list[dict]:
     """Replay the verified core's state with no quote rows, then call its structural functions.
 
     This is an adapter, not a new model. Never supplies invented prices or authorizes
@@ -102,7 +110,7 @@ def structural_forecasts(model: str, history: Path, matchups: list[tuple]) -> li
     import math
     import pandas as pd
 
-    src = verify_release(model)
+    src = verify_release(model, release_dir)
     if not matchups:
         return []
     dates = {datetime.date.fromisoformat(q[0]) for q in matchups}
@@ -139,10 +147,13 @@ def structural_forecasts(model: str, history: Path, matchups: list[tuple]) -> li
             BASE=Path(tmp), hist=hist, C=coeff, QUOTES=[], POLICY=policy))
         for day, away, home in matchups:
             f = ns["makefeature"](home, away, cutoff)
-            result.append(dict(Date=day, Game=f"{away} @ {home}", Away=away, Home=home,
-                               Model_Home_Margin=ns["predict"]("spread_structural", f),
-                               Predicted_Total=ns["predict"]("total_structural", f),
-                               Structural_Home_Win_P=ns["predict"]("moneyline_structural", f)))
+            row = dict(Date=day, Game=f"{away} @ {home}", Away=away, Home=home,
+                       Model_Home_Margin=ns["predict"]("spread_structural", f),
+                       Predicted_Total=ns["predict"]("total_structural", f),
+                       Structural_Home_Win_P=ns["predict"]("moneyline_structural", f))
+            if with_features:
+                row = {**row, "Release": MODELS[model], **{f"f_{k}": v for k, v in sorted(f.items())}}
+            result.append(row)
     return result
 
 

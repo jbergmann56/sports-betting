@@ -81,14 +81,33 @@ def frozen_score_py(zip_path: Path = FROZEN_ZIP) -> str:
     return data.decode("utf-8")
 
 
-def driver_text(week: int, cutoff: str, prev_games: int, zip_path: Path = FROZEN_ZIP) -> str:
-    """The frozen score.py with only the Week-10 literals replaced."""
+# Feature cutoff of the latest weekly snapshot (decision 2026-12-08, docs/research/decisions/2026-12-08-nfl-rev2-cal-slate-cutoff.md).
+# FROZEN: the frozen script hands reconstruction.team_features only completed games, so the snapshot through week W-1
+#   finds no week W and falls back to reconstruction.ASOF = 2026-10-27 (stale: games through Week 7 only).
+# SLATE: the target week's schedule rows are appended WITHOUT scores, so the snapshot boundary is the first gameday of
+#   week W (ChatGPT NFL Authority V1 `nfl_feature_cutoff.prepare`). Same coefficients, calibration and rules.
+CUTOFF_FROZEN, CUTOFF_SLATE = "FROZEN_ASOF_FALLBACK", "SLATE_BOUNDARY"
+_FEATURE_CALL = "features=team_features(completed,2026,{week},{{}})"
+_SLATE_FEATURE_CALL = ("features=team_features(pd.concat([completed,raw[(raw.season==2026)&(raw.week=={week})]"
+                       ".assign(away_score=np.nan,home_score=np.nan)],ignore_index=True),2026,{week},{{}})")
+
+
+def driver_text(week: int, cutoff: str, prev_games: int, zip_path: Path = FROZEN_ZIP,
+                feature_cutoff: str = CUTOFF_FROZEN) -> str:
+    """The frozen score.py with only the Week-10 literals replaced (and, for SLATE, the feature boundary)."""
     text = frozen_score_py(zip_path)
     params = dict(week=week, prev_week=week - 1, cutoff=cutoff, prev_games=prev_games)
     for old, new in WEEK_REPLACEMENTS:
         if text.count(old) != 1:
             raise NflInputError(f"frozen score.py literal not found exactly once: {old!r}")
         text = text.replace(old, new.format(**params))
+    if feature_cutoff == CUTOFF_SLATE:
+        old = _FEATURE_CALL.format(week=week)
+        if text.count(old) != 1:
+            raise NflInputError("frozen feature call not found exactly once")
+        text = text.replace(old, _SLATE_FEATURE_CALL.format(week=week))
+    elif feature_cutoff != CUTOFF_FROZEN:
+        raise ValueError(f"unknown feature cutoff {feature_cutoff!r}")
     return text
 
 
@@ -120,6 +139,17 @@ def week_of(games: list[dict], pairs: Iterable[tuple[str, str]], slate: str) -> 
     if len(weeks) != 1:
         raise NflInputError(f"board spans weeks {sorted(weeks)}")
     return weeks.pop()
+
+
+def auto_week(games: list[dict], today: Date) -> int:
+    """The NFL week to score today (Central date): the earliest regular-season week with a game on or after today.
+    Tuesday after Monday night rolls to the next week; Monday morning is still the old week (started games are
+    excluded later). Raises when the regular season has no game left."""
+    ahead = [int(g["week"]) for g in games if g["season"] == str(SEASON) and g["game_type"] == "REG"
+             and Date.fromisoformat(g["gameday"]) >= today]
+    if not ahead:
+        raise NflInputError(f"no regular-season {SEASON} game on or after {today} in the schedule file")
+    return min(ahead)
 
 
 def week_inputs(games: list[dict], week: int) -> dict:
@@ -181,7 +211,7 @@ def write_board(rows: list[list], path: Path) -> None:
 
 # ------------------------------------------------------------------ run
 def run_week_scorer(workdir: Path, board_json: Path, games_csv: Path, week: int, cutoff: str, prev_games: int,
-                    zip_path: Path = FROZEN_ZIP) -> dict:
+                    zip_path: Path = FROZEN_ZIP, feature_cutoff: str = CUTOFF_FROZEN) -> dict:
     """Run the week driver with the frozen model files; return rows, metadata and the driver hash."""
     workdir = Path(workdir)
     scoring = workdir / "scoring"
@@ -194,7 +224,7 @@ def run_week_scorer(workdir: Path, board_json: Path, games_csv: Path, week: int,
         cfg = z.read(NOV10_PREFIX + "scoring/model/data/champion_config_preserved.json")
     if _sha(cfg) != PINNED_MEMBERS["scoring/model/data/champion_config_preserved.json"]:
         raise NflInputError("frozen champion config hash mismatch")
-    text = driver_text(week, cutoff, prev_games, zip_path)
+    text = driver_text(week, cutoff, prev_games, zip_path, feature_cutoff)
     (scoring / "score.py").write_bytes(text.encode("utf-8"))
     (scoring / "board.json").write_bytes(Path(board_json).read_bytes())
     (scoring / "games_snapshot.csv").write_bytes(Path(games_csv).read_bytes())

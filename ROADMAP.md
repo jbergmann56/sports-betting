@@ -585,6 +585,12 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
 
+## NBA runtime migration — N1 parity (2026-12-07)
+
+- [x] Plan: `docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md` (one runtime: `daily NBA` + runtime features).
+- [x] N1 `tests/test_nba_n1_parity.py`: pasted vs captured board identical on model fields; daily sheet vs runtime identical on all evaluated rows and coverage (60 contract × release pairs). Divergences D1–D4 recorded.
+- [x] N2 `gambling/betsheets/contract.py` + `tests/test_betsheet_contract_v1.py` (23 tests): `betsheet_run_v1` row contract (54 shared + 18 additive columns + `nba_*` extension), 66-column runtime map, `validate_v1`, `positive_ev_view`, `merge_nba_runtime`. D1–D3 resolved in the contract (not-evaluated stays `NONE`; one Adjusted Kelly vocabulary + exposure status; broad V3 probability as `research_*`, never authorized); D4 start-time status carried, intake is N3. Runtime outputs and scorers unchanged; no sport writes v1 files yet (N4).
+- [ ] N2 `betsheet_run_v1` contract resolving D1–D3 · N3 single intake (D4) · N4 single writer · N5 joins · N6 retire duplicates · N7 dual-run (3 slates) · N8 cutover.
 ## Repository consolidation — 2026-12-07
 
 Plan: research jobs produce research only; one local checkout, one `main` line, one runtime per sport. ChatGPT is not developed further as a platform.
@@ -821,3 +827,56 @@ Formal NCAAFB scorecard progress: **26/52 (50.0%)** — A 3/11, B 3/7, C 6/10, D
 - [x] Imported research-only content (docs/research, scripts/research, research/, research tests and one fixture) from #26 (NCAAFB), #28 (NFL), #30 and #39 (NHL), #31 (parlays), #40 and #42 (NCAABB) in one PR per sport. Every imported test file passed on current `main`.
 - [x] Dropped the platform edits those research branches carried (CLAUDE.md, AGENTS.md, CI workflows, policy, sport and model-authority docs, ROADMAP), per `docs/research/JOB_SCOPE_RULES.md`. Original branches are kept unchanged as the closed PRs' heads.
 - No model, tier, authorization, frozen evidence or account data changed. Imported research does not promote any release.
+## NBA master_betsheet_pos_ev — 2026-12-08 (Claude Code)
+
+- [x] Every NBA run writes `master_betsheet_pos_ev.csv/.xlsx` with the user's requested columns, from the existing positive-EV rows. No score, EV, Kelly, tier, authorization or P&L changed.
+- [x] Verification: `test_nba_master_view.py` 5/5; `test_nba_n6.py`, `test_nba_n7_dualrun.py`, `test_pipeline_nba.py` OK; `test_nba_n3_n5.py` 14 run with the known Windows-only temp-folder cleanup error. Live `gambling morning NBA` run `20261208T223311Z` wrote the sheet.
+- [x] User change (2026-12-08): `master_betsheet_pos_ev` cash columns now show the labelled look-back figures; Bet status column removed. `test_nba_master_view.py` 5/5; `test_nba_n6.py` OK.
+- [x] User change (2026-12-08): `gambling morning NBA` rebuilds the look-back cash report (`accounts/reports/retro-nba-<UTC>`) before the capture; failure is reported and the previous report is used. `test_cli_morning.py` 4/4; live run wrote report `retro-nba-20261208T231143Z` (accounts run 6) and the sheet read it.
+- [ ] D&T EV / Hoops EV: no automated source. D&T needs a user subscription/API key and permission under its terms, and a research-approved margin-to-spread/total probability method; the "Hoops" provider is not identified.
+
+## NBA betsheet authoritative fields — 2026-12-08 (Claude Code)
+
+User-adopted requirements, shared with ChatGPT: `docs/betsheets/nba-authoritative-fields.md`. Evidence and findings: `docs/reconciliation/2026-12-08-nba-betsheet-requirements-audit.md`. No model, coefficient, tier, threshold or registry change.
+
+- [x] `betsheet_v1` adds `nba_qualification`, `nba_bet_status` (actual wager status from the ledger, not attribution) and `nba_signal_status` (NEW/EXISTING/CHANGED/REMOVED); D&T and Hoops always carry a status. `test_nba_policy_fields.py` 13/13.
+- [x] `master_betsheet_pos_ev` follows the required field list and adds an interactive HTML view. Actual pre-bet cash and look-back research cash are separate columns, superseding the earlier same-day look-back-only and no-Bet-status choices. `test_nba_master_view.py` 8/8. Real Dec 8 23:15Z rebuild: model columns unchanged.
+- [x] `gambling morning` no longer captures Bovada; lines are supplied manually (`--board`). The 7 AM task prepares results and look-back cash only. `test_cli_morning.py` 6/6.
+- [x] D&T history: 62 Nov 9–16 values, all retrospective (captured after tip); no pregame D&T ever captured. Forecast Card Dec 6 artifact verified (`237e58e1…`).
+- [x] Hoops EV removed (user decision 2026-12-08); contract maps the runtime columns as `removed`; `daily --hoops-probabilities` withdrawn.
+- [ ] D&T pregame source: the public page reveals a game's prediction only after it is final (live check Dec 9 ~04:45Z), so scraping cannot give pregame values; the subscription route awaits the user.
+- [x] Hypothetical-unit backtest/paper columns removed from `betsheet_v1` (user decision 2026-12-08). `test_nba_policy_fields.py` 14/14; full suite 541 OK.
+- [ ] Final certification after one week of clean daily runs with the new fields.
+
+Full suite: 540 tests, OK (5 skipped).
+
+## NBA morning run — 2026-12-09 (Claude Code)
+
+- [x] User decision (2026-12-09): the 7 AM run records yesterday's results, refreshes look-back cash, captures Bovada lines, scores and writes the bet sheet. This supersedes the 2026-12-08 manual-only rule. `--board` still scores a pasted board instead. A failed capture stops the run. `test_cli_morning.py` 7/7.
+- [x] The scheduled task registers with StartWhenAvailable and WakeToRun (`docs/operations/morning-routine.md`). The 12/9 7:00 start was missed and its next run had moved to 12/10.
+- [x] Without `--date`, `morning` scores every slate in the capture from today onward. The 12/9 8:02 capture held only Dec 10 and Dec 11 games, and the old today-only run stopped `BLOCKED`. `test_cli_morning.py` 10/10.
+- [x] `morning` runs `ingest --all` after the capture, so every capture reaches `quote_observations`/`line_movement`. They had last been fed on Nov 12; 13 captures were pending. Tested on a copy of the live database: 2 real Dec 8–9 captures ingested (48 NBA quotes). `test_cli_morning.py` 11/11.
+- [x] Reproduction record per NBA run: `features_r4.csv` / `features_r3.csv` hold the 28 model inputs per game from the frozen core at the slate date, checked against the scorer. The run also keeps a copy of the capture and records the history file name, uncommitted code changes and the library versions. `python -m gambling reproduce RUN_DIR` re-scores a run and compares the results. Real Dec 8 23:15Z run: inputs hash-match; R4/R3 forecasts within 1e-9 (2 values differ by ~3e-17 across numpy/scipy builds); features not stored, since that run predates the change. `test_nba_reproduction.py` 4/4.
+- [x] Rolling run archive (user decision 2026-12-09). Every NBA run stores the context outside the model/tier calculation: the accounts import and tickets behind cash, bet status and exposure; the look-back report; registry roles at quote time; the previous run's signals. It then seals the folder (`run_archive.json`). `archive verify` checks a seal; `archive backfill` seals older runs without overwriting anything. The morning task mirrors `data\daily` and `data\captures` to Google Drive. `test_nba_reproduction.py` 6/6.
+- [x] Nightly database snapshot to Google Drive (user decision 2026-12-09). `db backup` uses the SQLite backup API, an integrity check, xz and SHA-256 manifests, and keeps 14. It runs from the 7 AM task. The repository and live data stay local, because SQLite and `.git` must not run from a synced folder. `test_db_backup.py` 2/2.
+
+## NBA sheet shape — 2026-12-09 (Claude Code)
+
+- [x] One sheet per run (`gambling/pipeline/nba_run.py`). `daily NBA` (no `--date`) scores every date in the capture from today into `data/daily/NBA/runs/<run date>/<run id>/` and writes one combined sheet; per-date records go under `slates/<date>`; the whole run is sealed. Signal Status compares each date with the latest earlier run that scored it. `test_nba_run.py` 6/6.
+- [x] Research (broad V3) signals are shown once per contract under the V3 release with role Research. Segment/Tier lists the frozen releases' own tiers (previously mislabelled "broad V3 Pass").
+- [x] Adjusted Kelly on every positive row with an `Adjusted Kelly Basis` column. Release values are kept; signals without one get an uncalibrated 1/4 x Full Kelly shadow until ChatGPT's calibrated V3 shrinkage is approved. `test_nba_master_view.py` 9/9. Full suite 561 OK.
+- [x] Attribution workstream (spec `docs/betsheets/attribution-spec.md`, D1–D5 approved 2026-12-09): ticket → sealed sheet-row linker (`accounts link`), Actual Cash P&L and Bet Status from the links, broad V3 research look-back by EV bucket, weekly P&L package (`accounts weekly-report`). First real link: accounts import 6 reconciled; 1 signal (price difference) and 2 against-model NBA tickets; 20 NBA tickets fall in the Nov 29–Dec 7 run-archive gap. Tests: `test_sheet_links.py`, `test_weekly_report.py`, `test_nba_policy_fields.py`.
+- [x] ChatGPT reviewed the weekly package format (2026-12-09): approved with adjustments, built (spec §10): reason codes, auditable links, EV bucket keys incl. negative/unavailable, to-date segment P&L (no weekly figures, Berg), expected P&L and calibration sums, reconciliation by ticket ID, stake and P&L. Open: ChatGPT to confirm `retrospective_shadow` and the unused `derived_complement`.
+- [x] NBA sheet: "P&L Current To" column (Central time) after Historical Bet Count (Berg 2026-12-09).
+- [ ] NFL adopts the attribution columns with the bet-sheet standard (linker already covers NFL runs).
+- [x] The NBA sheet is the standard for all bet-sheet migrations (user decision 2026-12-09): `docs/betsheets/betsheet-standard.md`, with a per-sport adoption checklist.
+
+## NFL model-data import (F9) — 2026-12-09 (Claude Code)
+
+- [x] Stage `NFL_BETSHEET_AUTHORITY_V1` in the model-data store and replay its four boards from database pins: 157/157 exact. Applied to the live database after a verified backup.
+- [x] Register the nflverse schedule and the pinned nfelo file as content-versioned datasets. Live import added 2 versions with no conflicts; `sync reconcile` lists no issues. Parameter files were already registered as release artifacts.
+- [x] `daily NFL` pins each recorded run's inputs and outputs.
+- [ ] Pin a live NFL run. The Week 14 run `20261209T202423Z` is not pinned in the live database.
+- [ ] F8 part 2. `gambling/pipeline/nba_run.py`, which it needs, is now on the same branch.
+
+No model role, tier, probability, sizing, recorded score or P&L changed. Details: `docs/model-data/README.md`.

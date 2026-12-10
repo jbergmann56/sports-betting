@@ -181,8 +181,9 @@ def ledger_paper(ledger: Path, scoring_db: Path) -> tuple[dict, list[dict]]:
 
 
 def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
-                        *, settled_through_utc: Optional[str] = None) -> dict:
-    """Read settled USD ledger amounts; attribute only unambiguous documented pre-bet scores."""
+                        *, settled_through_utc: Optional[str] = None, sport: str = "NBA") -> dict:
+    """Read settled USD ledger amounts; attribute only unambiguous documented pre-bet scores.
+    ``sport`` defaults to NBA (the original use); the same strict attribution serves any sport (NFL: step F3)."""
     from contextlib import closing
     cutoff_clause = "(? IS NULL OR julianday(w.settled_utc) <= julianday(?))"
     raw_cutoff_clause = "(? IS NULL OR julianday(t.settled_utc) <= julianday(?))"
@@ -194,9 +195,9 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                         attribution_status="NO_PASSED_ACCOUNTS_RUN")
         out = {}
         for market, n, stake, pnl in c.execute(
-                "select market, count(*), sum(stake_cents), sum(net_pnl_cents) from wagers w where run_id=? and sport='NBA' "
+                "select market, count(*), sum(stake_cents), sum(net_pnl_cents) from wagers w where run_id=? and sport=? "
                 "and prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED' "
-                f"and {cutoff_clause} group by market", (rid, *cutoff)):
+                f"and {cutoff_clause} group by market", (rid, sport, *cutoff)):
             out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100)
         # Raw-ticket cash evidence includes post-baseline tickets, but is never
         # treated as model attribution. Keep it separate from ``by_market`` so
@@ -205,15 +206,15 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
         try:
             for market, n, stake, pnl in c.execute(
                     "select market, count(*), sum(risk_cents), sum(net_pnl_cents) "
-                    "from c_raw_tickets t where run_id=? and sport='NBA' and ticket_status='SETTLED' "
-                    f"and {raw_cutoff_clause} group by market", (rid, *cutoff)):
+                    "from c_raw_tickets t where run_id=? and sport=? and ticket_status='SETTLED' "
+                    f"and {raw_cutoff_clause} group by market", (rid, sport, *cutoff)):
                 raw_out[market] = dict(n=n, stake=stake / 100, pnl=pnl / 100,
                                        basis="RAW_TICKET_LEDGER; unattributed")
         except sqlite3.OperationalError:
             raw_out = {}
         cov = c.execute(
-            f"select max(placed_utc) from wagers w where run_id=? and sport='NBA' and {cutoff_clause}",
-            (rid, *cutoff),
+            f"select max(placed_utc) from wagers w where run_id=? and sport=? and {cutoff_clause}",
+            (rid, sport, *cutoff),
         ).fetchone()[0]
         segment = {}
         if scoring_db:
@@ -225,7 +226,7 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 FROM wagers w JOIN wager_links l ON l.run_id=w.run_id AND l.wager_key=w.wager_key
                 JOIN scoring.model_score_attribution a ON CAST(a.score_id AS TEXT)=l.score_id
                 JOIN scoring.model_scores s ON s.score_id=a.score_id
-                WHERE w.run_id=? AND w.sport='NBA' AND a.sport='NBA'
+                WHERE w.run_id=? AND w.sport=? AND a.sport=?
                 AND w.prebet_evidence_category='EXACT_PREBET_PRODUCTION_QUALIFIED'
                 AND upper(l.match_grade) IN ('EXACT', 'PREBET_EXACT_CONTRACT_AND_PRICE')
                 AND a.attribution IN ('DIRECT','DOCUMENTED','USER_CONFIRMED')
@@ -239,7 +240,7 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 AND julianday(s.scored_at_utc)<=julianday(w.placed_utc)
                 AND julianday(w.placed_utc)<=julianday(w.settled_utc)
                 AND {cutoff_clause}
-                """, (rid, *cutoff)).fetchall()
+                """, (rid, sport, sport, *cutoff)).fetchall()
             candidates = defaultdict(set)
             for key, stake, pnl, release, market, tier in matches:
                 candidates[key].add((stake, pnl, release, market, tier))
@@ -254,12 +255,12 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 agg[2] += pnl
             segment = {k: dict(n=v[0], stake=v[1]/100, pnl=v[2]/100) for k,v in sums.items()}
     return dict(by_market=out, raw_by_market=raw_out, by_segment=segment, run_id=rid, coverage_last_placed_utc=cov,
-                exposure=exposure_summary(accounts_db, as_of_utc=settled_through_utc),
+                exposure=exposure_summary(accounts_db, as_of_utc=settled_through_utc, sport=sport),
                 attribution_status="STRICT_PREBET_LINKS" if scoring_db else "SCORING_DB_NOT_SUPPLIED")
 
 
-def exposure_summary(accounts_db: Path, *, as_of_utc: Optional[str] = None) -> dict:
-    """Return open NBA ticket exposure only when the account export covers ``as_of_utc``."""
+def exposure_summary(accounts_db: Path, *, as_of_utc: Optional[str] = None, sport: str = "NBA") -> dict:
+    """Return open ticket exposure for ``sport`` only when the account export covers ``as_of_utc``."""
     from contextlib import closing
     def instant(value):
         return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
@@ -284,7 +285,7 @@ def exposure_summary(accounts_db: Path, *, as_of_utc: Optional[str] = None) -> d
         count = risk_cents = 0
         for risk, placed, settled in c.execute(
                 "SELECT risk_cents, placed_utc, settled_utc FROM c_raw_tickets "
-                "WHERE run_id=? AND sport='NBA'", (rid,)):
+                "WHERE run_id=? AND sport=?", (rid, sport)):
             if placed is None:
                 if settled is None or instant(settled) > target:
                     return dict(status="UNKNOWN_TICKET_TIME", open_count=None, risk=None,
@@ -336,6 +337,11 @@ def score_run(run_dir: Path, v3, cfg, check_r4: bool = True) -> dict:
     return dict(run_dir=run_dir, manifest=man, games=games, forecasts={"R4": r4, "R3": r3}, capture=cap,
                 capture_path=capture, quotes_json=qjson, history=hist, r4_check=check, r3_source=r3_source,
                 shas=dict(quotes=_sha(qjson), history=_sha(hist), capture=_sha(capture)))
+
+
+# The frozen NBA rules evaluate a subset of the quoted sides. For any other side the runtime row carries this exact
+# reason (gambling.betsheets.contract keys the "not evaluated" status off it; a test pins the literal).
+NOT_EVALUATED_REASON = "side not evaluated by frozen rule"
 
 
 def _tip_ct(start_utc: str) -> str:
@@ -498,7 +504,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Probability Framework": f"{fm.V3_LABEL} ({fm.V3_RELEASE_ID})",
                                  "History SHA-256": snap["shas"]["history"][:16],
                                  "Quotes SHA-256": snap["shas"]["capture"][:16],
-                                 "Reason": "Partial board: candidate tier from frozen V3; native rule not replayed" if partial else native["Reason"] if native else "side not evaluated by frozen rule"})
+                                 "Reason": "Partial board: candidate tier from frozen V3; native rule not replayed" if partial else native["Reason"] if native else NOT_EVALUATED_REASON})
     return rows, lines
 
 

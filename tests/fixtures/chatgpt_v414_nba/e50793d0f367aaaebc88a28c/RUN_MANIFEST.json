@@ -1,0 +1,21 @@
+{
+  "batch_id": "e50793d0f367aaaebc88a28c",
+  "ledger": {
+    "entries": 23394,
+    "root_sha256": "8f8b7d6d8be8a1f22b844c57bf92d30965ef242e7cb0ab9a9bbd6cc48ed0e010",
+    "verified": true
+  },
+  "source_receipt": {
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&preMatchOnly=true&lang=en&eventsLimit=5000",
+    "request_utc": "2026-11-23T13:45:32.008337+00:00",
+    "received_utc": "2026-11-23T13:45:37.169475+00:00",
+    "status": 200,
+    "sha256": "436d6b694cd2b4165aa017866ee133547ac01a7b8ef85178ac5bf5c68354ccd3",
+    "http_date": null,
+    "provider_quote_creation_time": null,
+    "raw_file": "BOVADA_2026-11-23T134537169475+0000_436d6b694c.json"
+  },
+  "coverage": 60,
+  "predictions": 122,
+  "historical_inputs_are_not_prospective": true
+}

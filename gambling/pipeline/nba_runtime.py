@@ -34,6 +34,10 @@ from gambling.models.nba import fullmarket as fm
 from gambling.pipeline import nba_fullmarket as fmp
 
 MANIFEST_NAME = "PACKAGE_MANIFEST.json"
+DEPRECATION = ("DEPRECATED (NBA migration N6, 2026-12-08): the operational NBA command is "
+               "`python -m gambling daily NBA --date D --board FILE --as-of UTC` (or --capture). This command still "
+               "works for one release as a compatibility alias over the same frozen scorers and row builder; it writes no "
+               "run record and no betsheet_run_v1 files.")
 RUNTIME_ID = "gambling.pipeline.nba_runtime/2"
 FIELDS = ["date", "game", "away", "home", "away_spread", "away_spread_odds", "home_spread_odds", "away_ml",
           "home_ml", "total", "over_odds", "under_odds"]
@@ -616,6 +620,7 @@ def main(root: Optional[Path] = None, argv=None) -> int:
         suite = unittest.defaultTestLoader.loadTestsFromNames(TEST_MODULES)
         result = unittest.TextTestRunner(verbosity=2).run(suite)
         return 0 if result.wasSuccessful() else 1
+    print(DEPRECATION, file=sys.stderr)
     man = json.loads((root / MANIFEST_NAME).read_text(encoding="utf-8")) if root and (root / MANIFEST_NAME).is_file() else None
     if man and not a.skip_verify:
         res = verify_package(root)

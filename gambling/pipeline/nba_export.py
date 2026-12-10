@@ -304,7 +304,17 @@ def export(out_dir: Path, history: Optional[Path] = None, scoring_db: Optional[P
                 commit=commit, history=man["history"], wheels=len(wheel_names))
 
 
+RETIRED = ("RETIRED (NBA migration N6, 2026-12-08, user decision): the portable NBA_SCORING_RUNTIME.zip is no longer "
+           "produced. Run NBA from the repository: `python -m gambling daily NBA`. The export function stays for the "
+           "evidence tests only; pass --allow-retired to build one anyway.")
+
+
 def main(argv=None) -> int:
+    import sys
+    if "--allow-retired" not in (argv if argv is not None else sys.argv[1:]):
+        print(RETIRED)
+        return 2
+    argv = [x for x in (argv if argv is not None else sys.argv[1:]) if x != "--allow-retired"]
     ap = argparse.ArgumentParser(description="Export NBA_SCORING_RUNTIME.zip")
     ap.add_argument("--out", required=True)
     ap.add_argument("--history", help="history CSV to package as-is")

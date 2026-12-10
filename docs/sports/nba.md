@@ -116,3 +116,21 @@ Run the repository manual scorer with `--history <modeldata export.csv> --result
 For the next history cutoff, an isolated ESPN result-store copy captured all eight December 1 finals with no conflicts. The derived history has 10,535 rows through December 1 (SHA-256 `8c94901a…`), and a published modeldata append reproduces that file byte-for-byte. This is available only after the December 1 games; the original 9:32 a.m. December 1 board keeps its earlier history pin. The split Clippers identity is still reported, and the affected matchup stays blocked under the frozen release.
 
 The following isolated ESPN run captured all 11 December 2 finals with no conflicts. Its derived history has 10,546 rows through December 2 (SHA-256 `7291f54d8862f74d124c66bc7284838f7582ad2062ccdda1b9f86e7bc57c55ef`); published modeldata version 5 reproduces it byte-for-byte. The December 3 morning cutoff still selects the preceding version. These results do not retroactively alter earlier pregame sheets or remove the split Clippers block.
+
+## Runtime migration (2026-12-07)
+
+Plan: `docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md`. One operational runtime (`python -m gambling daily NBA`) absorbing the pasted-board, cash P&L and external-column features of `gambling.pipeline.nba_runtime`. N1 parity (`tests/test_nba_n1_parity.py`): the runtime and the daily sheet agree exactly on every evaluated row and on contract coverage; the pasted and captured forms of the same board differ only in provenance. Divergences D1–D4 (not-evaluated sides labelled Pass, Adjusted Kelly vocabulary, broad V3 probability placement, pasted-board start time): D1–D3 are resolved in the `betsheet_run_v1` row contract (`gambling/betsheets/contract.py`, N2; the runtime's own output still shows the legacy labels until N4), D4 in N3. `gambling.betsheets.nba.build_frozen_sheet` is a golden-test fixture only. No release, tier or authority changed.
+
+**Short positive-EV sheet (2026-12-08):** each run also writes `master_betsheet_pos_ev.csv/.xlsx`; columns and rules in `docs/betsheets/shared-contract.md`, tests in `tests/test_nba_master_view.py`.
+
+## Reproduction record (2026-12-09)
+
+Every `daily NBA` run writes `features_r4.csv` and `features_r3.csv`. Each holds every game's model inputs (the frozen core's `makefeature` at the slate date, 28 per game) and structural predictions. They come from `gambling.models.nba.fullmarket.feature_snapshot`, the same pin-verified core and history guards as the scorer, and are checked against the scorer's forecasts. `python -m gambling reproduce RUN_DIR` re-scores a run from its stored inputs. This is read-only: no coefficient, tier, threshold or release changed.
+
+Run archive (2026-12-09): each run also writes `inputs/context/` (accounts, look-back, registry roles, previous signals) and the seal `run_archive.json`; see `docs/operations/morning-routine.md`.
+
+One sheet per run (2026-12-09): `gambling/pipeline/nba_run.py` scores every date on the board with `run_nba_daily` into `runs/<run date>/<run id>/slates/<date>` and writes one combined sheet. Research signals are shown once under V3. Adjusted Kelly has a basis column (release value, or an uncalibrated 1/4-Kelly shadow). Presentation only; no release, tier or threshold changed.
+
+Attribution (2026-12-09): Actual Cash P&L now comes from tickets linked to sealed sheet rows (`accounts link`), and the look-back adds broad V3 research segments (market × EV bucket at the ticket's own price, champion forecast only). No frozen probability, EV, tier or release changed. See `docs/betsheets/attribution-spec.md`.
+
+Look-back (2026-12-09, ChatGPT review): research buckets are `EV_NEGATIVE`, `EV_0_2`, `EV_2_5`, `EV_5_10`, `EV_10_PLUS`, `EV_UNAVAILABLE`; each look-back group carries observed W/L/P, the sums of predicted P(win) and P(push) and expected P&L at the ticket prices. Reporting only.

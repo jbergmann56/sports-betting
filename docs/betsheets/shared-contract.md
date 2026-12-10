@@ -144,6 +144,41 @@ The manual NBA workbook status and run manifest identify ESPN-checked history or
 
 Open exposure is displayed only when a complete separate-account export window covers the board quote time. Reconstruct the open set from each NBA ticket's recorded placement and settlement times at that cutoff, including tickets now settled and excluding tickets placed later. A missing placement time that could affect the open set is `UNKNOWN_TICKET_TIME`; an uncovered cutoff is `UNKNOWN_COVERAGE`. Neither status substitutes zero.
 
+## betsheet_run_v1 row contract (N2, 2026-12-07)
+
+Implemented in `gambling/betsheets/contract.py`; tested in `tests/test_betsheet_contract_v1.py`. It is a **row contract only**: no scorer, tier, release authority or writer output changed, and no sport writes v1 files yet (single writer is N4). Plan and results: `docs/migration/NBA_RUNTIME_MIGRATION_PLAN_2026-12-07.md` §8.
+
+**Columns.** `V1_COLUMNS` = the 54 shared columns (unchanged order) + 18 additive columns + a sport-prefixed extension (`nba_*`, 34 columns). Additions: `start_time_status` (`KNOWN` / `UNKNOWN_NOT_SUPPLIED`; an unknown start time is never filled in), `snapshot_label`, `evidence_category`, `verification_status`, `contract_id`, `adjusted_kelly_exposure_status`, `source_history_sha256_16`, `source_quotes_sha256_16` (the runtime stores 16-character prefixes) and the research overlay below.
+
+**One row per (quoted side × release).** The row key is `(quote_id, model_release_id)`. A runtime workbook holds up to two rows for that key (an original-tier row and a broad-market research row); v1 merges them into one, so a contract is never counted twice. `validate_v1` reports duplicate keys.
+
+**D1 — not evaluated is not Pass.** A side the frozen rule never evaluated keeps `model_status=NOT_EVALUATED_BY_MODEL`, `original_tier=NONE`, and no `p_*`, `ev`, `full_kelly` or `adjusted_kelly`. The runtime's `Pass` for such a side is a V3 broad-research label and lands in `research_tier`. The validator rejects a not-evaluated row with a tier or pricing.
+
+**D2 — one Adjusted Kelly vocabulary.** `adjusted_kelly_certification` ∈ `PORTFOLIO_CERTIFIED`, `LEGACY_NOT_PORTFOLIO_CERTIFIED`, `RELEASE_METHOD_AS_RECORDED`. `adjusted_kelly_exposure_status` ∈ `OPEN_EXPOSURE_NOT_SUPPLIED`, `OPEN_EXPOSURE_APPLIED`, `UNKNOWN_TICKET_TIME`, `UNKNOWN_COVERAGE` (the account-export coverage rules above). A non-null Adjusted Kelly needs both; the runtime's free-text status is parsed into them and an unrecognized text is refused, not guessed. `SHADOW_ONLY` is not a v1 value.
+
+**D3 — research probability is not a model probability.** The runtime's broad V3 probability goes in `research_p_win`, `research_p_push`, `research_p_loss`, `research_p_win_given_decisive`, `research_ev`, `research_full_kelly`, `research_tier`, with `research_probability_source` (`BROAD_V3_CALIBRATED`), `research_release_id` and `research_authorization=RESEARCH_ONLY_NOT_AUTHORIZED`. These never feed `original_tier`, `status`, stake or the frozen `p_*`/`ev`/`full_kelly` columns. They are separate from the `derived_*` complement columns, which by decision 3 carry no EV or Kelly.
+
+**Positive-EV view.** A filter over the same rows (`positive_ev_view`): a row is shown once, labelled `ev_signal_basis` = `ORIGINAL_MODEL` when the frozen `ev` is positive, else `RESEARCH_BROAD_V3` when only `research_ev` is. This implements the 2026-11-29 standard (research signals shown and labelled) without the runtime's double listing.
+
+**NBA merge.** `merge_nba_runtime(daily_rows, runtime_rows)` takes core columns from the daily sheet and the research and extension columns from the runtime rows. It raises `ContractError` when the runtime's original-tier row disagrees with the daily sheet (tier, probabilities, EV, Kelly, Adjusted Kelly), when the two paths disagree on whether the frozen rule evaluated a side, on an event-id mismatch (a synthetic `MANUAL:` id from a pasted board is exempt), or when any runtime row has no daily counterpart. Rows match on game, market, side, release, line and odds, so a pasted board without price IDs matches too. `RUNTIME_COLUMN_MAP` assigns each of the 66 runtime columns one destination (core, research, extension, key, check, split by row class, structural or derived); a test fails when a runtime column has none.
+
+**Limits.** The runtime CSV marks a not-evaluated side only through its `Reason` text (`NOT_EVALUATED_REASON` in `nba_fullmarket.py`, pinned by a test) and does not say which rule skipped it, so the daily sheet remains the source of `status_reason`. `model_signal`, `model_action` and `action_class` exist only on the daily path. N4 builds v1 directly from adapter rows so neither is needed from a runtime CSV.
+
+### v1 additions for N3-N5 (2026-12-07)
+
+| Column | Meaning |
+|---|---|
+| `run_id` | Daily run folder id |
+| `source_kind` | `USER_PASTED` / `PUBLIC_FEED_CAPTURE` / `ARCHIVED_CAPTURE` |
+| `quote_freshness` | `CAPTURE_TIMESTAMPED`; `USER_ASSERTED_PREGAME` (pasted, as-of before a known tip); `HISTORICAL_OR_UNVERIFIED` (pasted, tip unknown) |
+| `start_time_source` | `BOVADA_CAPTURE`, `BOARD`, `ESPN_SCOREBOARD (<capture>)`, or `UNKNOWN_NOT_SUPPLIED` |
+| `board_sha256` | SHA-256 of the raw supplied board (stored in the run folder) |
+| `cash_pnl`, `cash_stake`, `cash_n_bets`, `cash_pnl_per_bet` | Accounts database only, strict pre-bet release/market/tier links; null otherwise |
+| `cash_coverage` | Always filled: evidence basis and coverage, or the reason the cash values are null |
+| `open_exposure_status`, `open_exposure_count`, `open_exposure_risk` | Count/risk only when `COVERED` (accounts export covers the quote time) |
+
+Validator additions: vocabulary of `source_kind` and `quote_freshness`; cash values require `cash_coverage`; exposure counts require `COVERED`.
+
 ## NFL recovery checkpoint (draft only)
 
 The provisional exporter stages all model-contract records plus a positive research-proxy view. Proxy values must not be relabeled as release-authorized EV. Missing nfelo, Adjusted Kelly and account attribution remain null; a signal row identifies the model used for Kelly. See `docs/handoff/NFL_RECOVERY_CHECKPOINT_2026-11-28.md`. The production contract above is unchanged.
@@ -161,3 +196,21 @@ even when they happen to match.
 ### NHL CLI entry point (2026-12-08)
 
 `python -m gambling nhl <tool>` dispatches to the existing NHL bet-sheet modules without changing their inputs, outputs or the scored-market contract. See [docs/sports/nhl.md](../sports/nhl.md).
+
+## master_betsheet_pos_ev (NBA, user requested 2026-12-08)
+
+Every NBA run also writes `master_betsheet_pos_ev.csv` and `.xlsx` (`gambling/pipeline/nba_master.py`): a presentation of the `betsheet_run_v1` positive-EV view, never a separate computation. Columns: Date, Time CT, Selection, Model, Segment, EV, D&T EV, Hoops EV, Cash P&L (look-back), P&L/Bet (look-back), Full Kelly, Adj. Kelly, Qualification. Highest EV first within a date.
+
+- Frozen-model signals show the model's EV, Full and Adjusted Kelly. Research-only signals show the research EV and Full Kelly, and no Adjusted Kelly.
+- `Qualified` only for `PRODUCTION_QUALIFIED`; everything else is `Research`.
+- Cash columns are the look-back (`cash_retro_*`, RETROSPECTIVE_CURRENT_AUTHORITY) figures for the row's release, market and tier, labelled in the header; they are not results of following the picks and are never mixed with strict pre-bet cash, which stays in `betsheet_v1`. They change only when the retro report is regenerated. Missing values show as a dash, never zero.
+- No bet-status column (user, 2026-12-08): nothing can be attributed to a row until a wager is placed.
+- The file covers one run's slate; it does not accumulate across dates.
+
+### NBA authoritative fields (2026-12-08)
+
+The NBA daily sheet follows `docs/betsheets/nba-authoritative-fields.md` (adopted by the user 2026-12-08), shared by Claude and ChatGPT. It supersedes the 2026-12-08 `master_betsheet_pos_ev` choices recorded above where they differ: Bet Status is restored as the actual wager status from the ledger (not attribution); actual pre-bet cash and look-back research cash are separate columns; Qualification uses Production-qualified / Challenger / Research / Shadow / Pass; Signal Status adds REMOVED. Bovada lines: the morning run captures them (user decision 2026-12-09, superseding the 2026-12-08 manual-only rule); a pasted board can replace the capture.
+
+### Bet-sheet standard (2026-12-09)
+
+The NBA sheet is the standard for every sport's migration: `docs/betsheets/betsheet-standard.md` (one sheet per run, short-sheet columns, research once under its layer, Adjusted Kelly with basis, three statuses, archive and reproduction, weekly account P&L).

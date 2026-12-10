@@ -1,0 +1,78 @@
+"""One NBA bet sheet per run (2026-12-09): every date on the board scored into one folder named for the run time,
+with the per-date records under slates/<date>, one combined sheet and one seal."""
+import csv
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from gambling.models.nba import r4_legacy as r4
+from gambling.pipeline import run_archive
+from gambling.pipeline.common import PipelineError
+from gambling.pipeline.nba import reproduce_nba_run
+from gambling.pipeline.nba_run import previous_for_slate, run_nba_board
+from tests.test_nba_adapter import MODEL_ENV, registry_authority
+
+NOW = datetime(2026, 11, 12, 15, 0, tzinfo=timezone.utc)
+
+
+def rows(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
+class OneSheetPerRun(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name)
+        cls.first = run_nba_board(r4.CAPTURE_20261112, cls.root, None, now=NOW, authority=registry_authority())
+        cls.second = run_nba_board(r4.CAPTURE_20261112, cls.root, None, now=NOW + timedelta(minutes=30),
+                                   authority=registry_authority())
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_folder_is_the_run_time(self):
+        run = Path(self.first["run_dir"])
+        self.assertEqual(run.relative_to(self.root).as_posix(), "daily/NBA/runs/2026-11-12/20261112T150000Z")
+        self.assertEqual(self.first["dates"], ["2026-11-12"])
+        self.assertTrue((run / "slates" / "2026-11-12" / "manifest.json").is_file())
+
+    def test_one_combined_sheet(self):
+        run = Path(self.first["run_dir"])
+        top = rows(run / "betsheet_v1.csv")
+        per_date = rows(run / "slates" / "2026-11-12" / "betsheet_v1.csv")
+        self.assertEqual(len(top), len(per_date))
+        for name in ("master_betsheet_pos_ev.csv", "master_betsheet_pos_ev.html", "betsheet_v1_positive_ev.csv"):
+            self.assertTrue((run / name).is_file(), name)
+        m = json.loads((run / "manifest.json").read_text())
+        self.assertEqual(m["sheet"]["rows"], len(top))
+
+    def test_sealed_and_reproducible(self):
+        run = Path(self.first["run_dir"])
+        self.assertEqual(run_archive.verify(run)["status"], "INTACT")
+        self.assertEqual(reproduce_nba_run(run / "slates" / "2026-11-12")["result"], "REPRODUCED")
+
+    def test_second_run_compares_with_the_first(self):
+        prev = previous_for_slate(self.root, "2026-11-12", self.second["run_id"])
+        self.assertEqual(prev, Path(self.first["run_dir"]) / "slates" / "2026-11-12")
+        statuses = {r["nba_signal_status"] for r in rows(Path(self.second["run_dir"]) / "betsheet_v1.csv")}
+        self.assertNotIn("NO_PREVIOUS_SHEET", statuses)
+        self.assertIn("EXISTING", statuses)
+
+    def test_no_games_from_today(self):
+        with self.assertRaises(PipelineError):
+            run_nba_board(r4.CAPTURE_20261112, self.root, None, now=NOW + timedelta(days=3),
+                          authority=registry_authority())
+
+    def test_pasted_board_needs_a_date(self):
+        with self.assertRaises(PipelineError):
+            run_nba_board(r4.CAPTURE_20261112, self.root, None, board={"games": []}, now=NOW)
+
+
+if __name__ == "__main__":
+    unittest.main()

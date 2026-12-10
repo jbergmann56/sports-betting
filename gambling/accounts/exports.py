@@ -220,6 +220,24 @@ def _merge(intervals: list[tuple[datetime, datetime]]) -> list[tuple[datetime, d
     return out
 
 
+OFFSETTING_CASINO_SNAPSHOT = "OFFSETTING_CASINO_SESSION_BALANCE_SNAPSHOT"
+
+
+def _explain_offsetting_casino_snapshots(breaks: list[dict]) -> None:
+    """Mark one narrow, documented provider artifact as explained (it never changes any amount).
+
+    Pattern: a casino session record (category ``CA-*``) reports a balance that differs from the chain by g, and the
+    very next record differs by exactly -g, so the chain is restored and every delta is unchanged. Observed
+    2026-12-04 (BRNG-22366478872, g = -4.00). Anything else stays an unexplained break.
+    """
+    for b1, b2 in zip(breaks, breaks[1:]):
+        if b1["explained_by"] or b1["same_timestamp"] or b2["same_timestamp"]:
+            continue
+        if (b2["after_id"] == b1["id"] and str(b1.get("category", "")).startswith("CA-")
+                and Decimal(b1["gap_amount"]) + Decimal(b2["gap_amount"]) == 0):
+            b1["explained_by"] = b2["explained_by"] = OFFSETTING_CASINO_SNAPSHOT
+
+
 def balance_chain(items: Iterable[dict], by_category: bool = True) -> dict:
     """Check balance[i] == balance[i-1] + delta[i] in time order, per currency (one shared balance) or per
     wallet category and currency. Which grouping Bovada uses is not documented; both are reported."""
@@ -231,7 +249,7 @@ def balance_chain(items: Iterable[dict], by_category: bool = True) -> dict:
             continue
         key = (_get(it, "aggregate.wallet.category") or "?" if by_category else "ALL",
                _get(it, "aggregate.wallet.currency") or "?")
-        groups[key].append((ts, str(it.get("id")), bal, delta))
+        groups[key].append((ts, str(it.get("id")), bal, delta, _get(it, "aggregate.wallet.category") or "?"))
     out = {}
     for key, rows in groups.items():
         rows.sort()
@@ -241,10 +259,13 @@ def balance_chain(items: Iterable[dict], by_category: bool = True) -> dict:
                 # same-timestamp ordering can be ambiguous; report it separately
                 breaks.append({"after_id": prev[1], "id": cur[1], "at_utc": cur[0].isoformat(),
                                "gap_amount": str(cur[2] - cur[3] - prev[2]),
-                               "same_timestamp": prev[0] == cur[0]})
+                               "same_timestamp": prev[0] == cur[0], "category": cur[4], "explained_by": None})
+        _explain_offsetting_casino_snapshots(breaks)
         out[f"{key[0]}|{key[1]}"] = {"transactions": len(rows), "first_utc": rows[0][0].isoformat(),
                                      "last_utc": rows[-1][0].isoformat(), "breaks": len(breaks),
-                                     "breaks_not_same_timestamp": sum(not b["same_timestamp"] for b in breaks),
+                                     "breaks_not_same_timestamp": sum(not b["same_timestamp"] and not b["explained_by"]
+                                                                      for b in breaks),
+                                     "breaks_explained": sum(bool(b["explained_by"]) for b in breaks),
                                      "break_details": breaks[:50]}
     return out
 
@@ -370,7 +391,8 @@ def markdown(report: dict) -> str:
         lines.append(f"- {grouping}:")
         for k, v in report["balance_chain"][grouping].items():
             lines.append(f"  - {k}: {v['transactions']} tx, {v['first_utc']} → {v['last_utc']}, breaks {v['breaks']} "
-                         f"({v['breaks_not_same_timestamp']} not explained by equal timestamps)")
+                         f"({v['breaks_not_same_timestamp']} unexplained; {v.get('breaks_explained', 0)} explained as "
+                         f"{OFFSETTING_CASINO_SNAPSHOT} pairs)")
     lines.append(f"- grouping with no unexplained breaks: {report['balance_chain']['grouping_that_holds']}")
     if "baseline_reconciliation" in report:
         lines += ["", "## P&L baseline reconciliation", ""] + [
