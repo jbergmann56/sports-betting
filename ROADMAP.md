@@ -922,7 +922,9 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
   - 2026-12-10 run: 69 Week 13 finals, 4 flex-game placeholders resolved to ESPN IDs (401860926–29), 44 kickoff corrections, 10 championship games appended, 0 conflicts.
   - R13 `cfb_features.compute` accepts the result in strict mode for Week 15 and matches an independent port on 387 rows (|ΔZ| 4.4e-16).
   - `tests/test_ncaafb_chronology.py`: 16 tests (2 need the external R13 archive).
-- [ ] User decision: record or reverse the 2026-12-01 decision to keep the Oct 28 authority (ML Tier A probability) against R13's withheld-ML restriction (S02).
+- [x] User decision D1 (2026-12-10): keep the Oct 28 moneyline authority; recorded in `docs/research/decisions/2026-12-10-ncaafb-ml-authority-and-workbook.md` and `docs/model-authority.md`.
+- [ ] Implement D1: original ML rule probability with a published-SRS receipt as a separate release row beside R13, with a parity test against the Week 11/12 rows.
+- [x] User decision D3 (2026-12-10): NCAAFB workbook = bet-sheet standard + Model Comparison and SP+ Benchmark sheets.
 - [ ] Run `ncaafb chronology` from raw `results fetch` captures on the user's machine and compare with the browser-observation run.
 - [ ] Army–Navy (Week 15, 2026-12-12): score from the pasted Bovada board.
 - [ ] Plan A 52-task register: the original task text is not in the repo; status stays 27/52 (S25) until acceptance criteria can be checked.

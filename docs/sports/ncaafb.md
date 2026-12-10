@@ -95,3 +95,7 @@ none are dropped or substituted for their display counterparts.
 | `r13` | `gambling/betsheets/ncaafb/r13_bridge.py` | Verify or run the checksum-pinned R13 archive directly |
 
 The chronology is a feature input, not a certified chronology. R13's `cfb_features.compute` accepts the 2026-12-10 output in strict mode for Week 15 and agrees with an independent port of the frozen formula on all 387 Week 8–15 rows. Evidence and the open authority question (ML probabilities withheld by R13 versus the user's 2026-12-01 decision to keep the Oct 28 authority) are in `docs/operational/ncaafb-claude-cutover-20261210.md`. No model, tier, eligibility, sizing or authorization changed.
+
+**User decisions 2026-12-10** ([record](../research/decisions/2026-12-10-ncaafb-ml-authority-and-workbook.md)):
+- **D1:** the operational sheet follows the Oct 28 moneyline authority (A existing probability when the favorite's published SRS < 10). The R13 withheld-ML restriction is not adopted. Implementation is pending and is not a patch to R13.
+- **D3:** the NCAAFB workbook follows the all-sport bet-sheet standard plus NCAAFB Model Comparison and SP+ Benchmark sheets.
