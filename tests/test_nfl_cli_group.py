@@ -8,12 +8,20 @@ from unittest import mock
 
 from gambling import cli
 from gambling.betsheets.nfl import commands
+from tests.test_nba_adapter import MODEL_ENV
+
+# feature-cutoff imports numpy at module level; the offline CI job installs only openpyxl
+NEEDS_MODEL_ENV = {"feature-cutoff"}
+
+
+def _tools():
+    return [t for t in commands.TOOLS if MODEL_ENV or t not in NEEDS_MODEL_ENV]
 
 
 class NflCliGroupTests(unittest.TestCase):
     def test_every_tool_module_imports(self):
-        for tool, (module, _) in commands.TOOLS.items():
-            importlib.import_module(commands._module_name(module))
+        for tool in _tools():
+            importlib.import_module(commands._module_name(commands.TOOLS[tool][0]))
 
     def test_eleven_tools_and_no_name_clash_with_pipeline_commands(self):
         self.assertEqual(len(commands.TOOLS), 11)
@@ -21,7 +29,7 @@ class NflCliGroupTests(unittest.TestCase):
             self.assertNotIn(reserved, commands.TOOLS)
 
     def test_help_exits_zero_for_every_tool(self):
-        for tool in commands.TOOLS:
+        for tool in _tools():
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(cli.main(["nfl", tool, "--help"]), 0, tool)
             self.assertIn(f"python -m gambling nfl {tool}", out.getvalue(), tool)
