@@ -117,3 +117,11 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 - **Kickoff verification (shared-contract.md).** A game whose only start time is the schedule's (the board or capture gave none) is not scored: UNSCORED with `KICKOFF_NOT_INDEPENDENTLY_VERIFIED`, listed in `manifest.inputs.board.excluded_reasons`. Known gap: a pasted matchup that does not resolve to exactly one scheduled game still stops the whole run instead of staying in the audit as `BLOCKED` rows.
 - **Three separate fields.** `nfl_qualification` (Production-qualified, Challenger, Research, Shadow, Pass, Not evaluated; from the scorer's own status and the registry role), `nfl_bet_status` (always `UNKNOWN: ...` until per-contract ledger links exist for NFL; it never says NOT_BET), `nfl_signal_status` (against the previous run of the same week).
 - **Short sheet.** `master_betsheet_pos_ev.{html,xlsx,csv}`; nfelo and stale-champion columns stand where Dunks & Threes stands for NBA. Sizing is unchanged.
+
+## F9: model-data import and run pins (2026-12-09)
+
+- `gambling/modeldata/nfl_authority.py` stages ChatGPT's `NFL_BETSHEET_AUTHORITY_V1` package as research evidence and replays its four boards from database pins: 157 of 157 recorded results exact.
+- The nflverse schedule and the pinned nfelo file are registered as datasets, one version per distinct file. nfelo stays comparison only.
+- A recorded `daily NFL` run pins its exact inputs and outputs in the store. If the pin fails, the sheet and the score record remain and the command exits with a check failure.
+- The frozen parameter files are already registered by hash as release artifacts of the two slate-cutoff releases.
+- No release role, tier, probability, sizing or wagering authority changed. Commands, counts and limits: [model-data README](../model-data/README.md).

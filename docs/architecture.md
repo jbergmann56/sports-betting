@@ -121,4 +121,4 @@ Shared operational pieces added over `main` for the single-owner bet-sheet works
 - `gambling/performance/retro_nba.py` and `retro_nfl.py` are read-only retrospective reports. `gambling/accounts/exports.py` profiles Bovada account exports read-only before any import; the account database remains separate from `gambling.sqlite`.
 - Migrations 0013 and 0014 record the NFL Rev2 calibration slate cutoffs (append-only; no earlier row is changed). `gambling/cli.py` gains the `nfl` and `nba` daily-run subcommands and options only.
 
-Limits: the NFL path is a validated wrapper over the frozen Rev2 scorer for registered releases, not a generalized live pipeline; NFL data gate (F9) and the Week 14 Bovada capture are still outstanding. No model promotion, quote substitution or wager placement is implied.
+Limits: the NFL path is a validated wrapper over the frozen Rev2 scorer for registered releases, not a generalized live pipeline; the NFL model-data import (F9) is described in `docs/model-data/README.md` ("NFL Authority V1 import and run pins"). No model promotion, quote substitution or wager placement is implied.

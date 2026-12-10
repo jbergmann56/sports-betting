@@ -870,3 +870,13 @@ Full suite: 540 tests, OK (5 skipped).
 - [x] NBA sheet: "P&L Current To" column (Central time) after Historical Bet Count (Berg 2026-12-09).
 - [ ] NFL adopts the attribution columns with the bet-sheet standard (linker already covers NFL runs).
 - [x] The NBA sheet is the standard for all bet-sheet migrations (user decision 2026-12-09): `docs/betsheets/betsheet-standard.md`, with a per-sport adoption checklist.
+
+## NFL model-data import (F9) — 2026-12-09 (Claude Code)
+
+- [x] Stage `NFL_BETSHEET_AUTHORITY_V1` in the model-data store and replay its four boards from database pins: 157/157 exact. Applied to the live database after a verified backup.
+- [x] Register the nflverse schedule and the pinned nfelo file as content-versioned datasets. Live import added 2 versions with no conflicts; `sync reconcile` lists no issues. Parameter files were already registered as release artifacts.
+- [x] `daily NFL` pins each recorded run's inputs and outputs.
+- [ ] Pin a live NFL run. The Week 14 run `20261209T202423Z` is not pinned in the live database.
+- [ ] F8 part 2. `gambling/pipeline/nba_run.py`, which it needs, is now on the same branch.
+
+No model role, tier, probability, sizing, recorded score or P&L changed. Details: `docs/model-data/README.md`.
