@@ -226,3 +226,7 @@ The NFL short sheet adds `P&L Current To` after Historical Bet Count, as the bet
 ## NFL standalone tools entry point (2026-12-10)
 
 `python -m gambling nfl <tool>` is routing only over the existing NFL tool modules (see `docs/sports/nfl.md`). The `betsheet_run_v1` contract, columns and statuses are unchanged.
+
+## NHL archived run pins (2026-12-11)
+
+NHL archived V11 runs are pinned as research runs, never as live runs, and never include account data. Pinning proves byte integrity only; scoring authority and wagering stay with the releases' registry status (V11 is a CHALLENGER with none).
