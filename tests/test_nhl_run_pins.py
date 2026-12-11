@@ -14,11 +14,22 @@ def make_run(root: Path) -> Path:
              "native/run/asof/paper.csv": "paper", "native/run/scored/all_scored.csv": "scored",
              "native/daily_receipt.json": "{}", "native/execution.log": "log",
              "native/state_snapshot/actual.sqlite": "ACCOUNT", "native/run/asof/actual.csv": "ACCOUNT",
-             "native/run/scored/actual_ledger.csv": "ACCOUNT"}
+             "native/run/scored/actual_ledger.csv": "ACCOUNT",
+             "native/run/scored/all_scored_with_pnl.csv": "a,b\n1,2",
+             "native/run/scored/positive_with_pnl.csv": "a,b\n1,2",
+             "native/run/scored/innocent_name.csv": "game,actual_net_usd\nx,5",
+             "native/run/other.sqlite": "x"}
     for rel, text in files.items():
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
+    db = root / "native/state_snapshot/nhl.sqlite"
+    db.unlink()
+    import sqlite3
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE games(date TEXT)")
+    con.commit()
+    con.close()
     return root
 
 
@@ -46,7 +57,7 @@ class NhlRunPins(unittest.TestCase):
 
     def test_pin_excludes_account_files_and_is_idempotent(self):
         res = nhl_runs.pin_run(self.store, self.run, "2026-12-05")
-        self.assertEqual((res["excluded"], res["new_pins"], res["existing_pins"]), (3, 8, 0))
+        self.assertEqual((res["excluded"], res["new_pins"], res["existing_pins"]), (7, 8, 0))
         paths = {p for p, *_ in self.store.run_inputs(res["run_id"])}
         self.assertFalse(any("actual" in p for p in paths))
         self.assertIn(nhl_runs.MANIFEST_NAME, paths)
@@ -81,8 +92,35 @@ class NhlRunPins(unittest.TestCase):
         with t.TemporaryDirectory() as d:
             out = self.store.materialize_source(sha, Path(d) / "m.json")
             manifest = json.loads(Path(out).read_text())
-        self.assertEqual(len(manifest["excluded_account_files"]), 3)
+        self.assertEqual(len(manifest["excluded_account_files"]), 7)
         self.assertNotIn("ACCOUNT", json.dumps(manifest))
+        self.assertTrue(all({"path", "reason"} == set(e) for e in manifest["excluded_account_files"]))
+
+    def test_account_guard_by_name_header_and_sqlite_tables(self):
+        r = nhl_runs.dry_run(self.run, "2026-12-05")
+        out = {e["path"]: e["reason"] for e in r["excluded"]}
+        self.assertIn("name contains 'pnl'", out["native/run/scored/all_scored_with_pnl.csv"])
+        self.assertIn("account column", out["native/run/scored/innocent_name.csv"])
+        self.assertIn("SQLite file other than nhl.sqlite", out["native/run/other.sqlite"])
+        self.assertNotIn("native/run/scored/all_scored.csv", out)
+        import sqlite3
+        db = self.run / "native/state_snapshot/nhl.sqlite"
+        db.unlink()
+        con = sqlite3.connect(db)
+        con.execute("CREATE TABLE games(date TEXT)")
+        con.execute("CREATE TABLE actual_bets(x TEXT)")
+        con.commit()
+        con.close()
+        r = nhl_runs.dry_run(self.run, "2026-12-05")
+        self.assertTrue(any(e["path"].endswith("state_snapshot/nhl.sqlite") and "outside the V11 state schema" in e["reason"]
+                            for e in r["excluded"]))
+        db.unlink()
+        con = sqlite3.connect(db)
+        con.execute("CREATE TABLE games(date TEXT)")
+        con.commit()
+        con.close()
+        r = nhl_runs.dry_run(self.run, "2026-12-05")
+        self.assertIn("native/state_snapshot/nhl.sqlite", [p["path"] for p in r["pinned"]])
 
     def test_refusals(self):
         with self.assertRaises(ModelDataError):

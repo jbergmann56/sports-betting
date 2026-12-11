@@ -321,4 +321,4 @@ Limits:
 
 ## NHL V11 run pins (2026-12-11)
 
-`python -m gambling.modeldata.nhl_runs --db <copy> pin <run folder> --date YYYY-MM-DD` and `verify [run_id ...]`; see `docs/sports/nhl.md` (V11 challenger release and archived run pins). Runs are `RESEARCH` runs against `NHL_V11_BETSHEET_AUTHORITY_20261128` (migration 0015); account files are excluded by name.
+`python -m gambling.modeldata.nhl_runs --db <copy> pin <run folder> --date YYYY-MM-DD` and `verify [run_id ...]`; see `docs/sports/nhl.md` (V11 challenger release and archived run pins). Runs are `RESEARCH` runs against `NHL_V11_BETSHEET_AUTHORITY_20261128` (migration 0015); account files are excluded by name, CSV header and SQLite table check; use `pin --dry-run` first.
