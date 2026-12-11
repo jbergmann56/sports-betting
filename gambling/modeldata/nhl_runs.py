@@ -2,8 +2,12 @@
 
 NHL V11 run folders carry no archive seal, so this module hashes every file itself. Each folder is pinned as one
 ``RESEARCH`` run against ``NHL_V11_BETSHEET_AUTHORITY_20261128`` (a CHALLENGER with no scoring or wagering authority,
-migration 0015). Account data is never imported: any file whose name starts with ``actual`` or ``accounts`` is left
-out and only its relative path is listed in the pinned ``PIN_MANIFEST.json``.
+migration 0015). Account data is never imported. A file is left out, and only its relative path and the reason are listed in the
+pinned ``PIN_MANIFEST.json``, when (1) its name contains an account word (``actual``, ``account``, ``ledger``, ``pnl``,
+``wager``, ``ticket``, ``bankroll``, ``balance``), (2) it is a CSV whose header has an account column, or (3) it is a
+SQLite file that is not a V11 research-state ``nhl.sqlite`` (exactly the ``v11_state`` tables, no others). The guard is
+fail-closed on names, CSV headers and SQLite tables; JSON and text content are not scanned, so review ``pin --dry-run``
+before pinning a new kind of folder.
 
 Pinning is idempotent. The run id contains a digest of the folder's (path, SHA-256) list, so changed bytes make a new
 run id and a pinned run is never overwritten. Always run against a copy of ``gambling.sqlite`` first.
@@ -23,7 +27,9 @@ from .store import ModelDataError, open_store
 ACTOR = "nhl-data-gate"
 RELEASE_ID = "NHL_V11_BETSHEET_AUTHORITY_20261128"
 MANIFEST_NAME = "PIN_MANIFEST.json"
-ACCOUNT_PREFIXES = ("actual", "accounts")
+ACCOUNT_WORDS = ("actual", "account", "ledger", "pnl", "wager", "ticket", "bankroll", "balance")
+ACCOUNT_COLUMNS = ("actual", "account", "pnl", "ticket", "wager", "balance", "payout", "stake_usd", "net_usd",
+                   "profit_usd", "bet_id", "transaction")
 INPUT_DIRS = {"paste_intake", "intake", "state_snapshot", "asof"}
 
 
@@ -31,8 +37,41 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def is_account_file(rel: str) -> bool:
-    return Path(rel).name.lower().startswith(ACCOUNT_PREFIXES)
+def account_reason(rel: str, data: bytes) -> Optional[str]:
+    """Why a file must not be pinned, or None. Fail-closed on name, CSV header and SQLite tables."""
+    name = Path(rel).name.lower()
+    word = next((w for w in ACCOUNT_WORDS if w in name), None)
+    if word:
+        return f"name contains '{word}'"
+    if name.endswith(".csv"):
+        header = data.split(b"\n", 1)[0].decode("utf-8", "replace").lower()
+        col = next((c for c in ACCOUNT_COLUMNS if c in header), None)
+        if col:
+            return f"CSV header has an account column ('{col}')"
+    if name.endswith((".sqlite", ".sqlite3", ".db")):
+        return _sqlite_reason(name, data)
+    return None
+
+
+def _sqlite_reason(name: str, data: bytes) -> Optional[str]:
+    import os
+    import sqlite3
+    import tempfile
+    from gambling.betsheets.nhl.v11_state import TABLES
+    if name != "nhl.sqlite":
+        return "SQLite file other than nhl.sqlite"
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "x.sqlite")
+        with open(path, "wb") as fh:
+            fh.write(data)
+        try:
+            con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+            tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            con.close()
+        except sqlite3.Error:
+            return "unreadable SQLite file"
+    extra = tables - set(TABLES) - {"sqlite_sequence"}
+    return f"SQLite tables outside the V11 state schema: {sorted(extra)}" if extra else None
 
 
 def role_for(rel: str) -> str:
@@ -45,8 +84,8 @@ def role_for(rel: str) -> str:
     return "EXPECTED_OUTPUT"
 
 
-def scan(run_dir: Path) -> tuple[list[tuple[str, bytes]], list[str]]:
-    """Return ``([(relative path, bytes)], excluded account paths)``. Symlinks are refused."""
+def scan(run_dir: Path) -> tuple[list[tuple[str, bytes]], list[dict]]:
+    """Return ``([(relative path, bytes)], [{path, reason}] excluded)``. Symlinks are refused."""
     files, excluded = [], []
     for p in sorted(Path(run_dir).rglob("*")):
         if p.is_symlink():
@@ -56,10 +95,12 @@ def scan(run_dir: Path) -> tuple[list[tuple[str, bytes]], list[str]]:
         rel = p.relative_to(run_dir).as_posix()
         if rel == MANIFEST_NAME:
             continue
-        if is_account_file(rel):
-            excluded.append(rel)
+        data = p.read_bytes()
+        reason = account_reason(rel, data)
+        if reason:
+            excluded.append({"path": rel, "reason": reason})
         else:
-            files.append((rel, p.read_bytes()))
+            files.append((rel, data))
     return files, excluded
 
 
@@ -68,6 +109,13 @@ def run_id_for(run_date: str, files: list[tuple[str, bytes]]) -> str:
         raise ModelDataError("run date must be YYYY-MM-DD")
     tree = digest(json.dumps([[r, digest(b)] for r, b in files], sort_keys=True).encode())
     return f"NHL_V11_RESEARCH_{run_date}_{tree[:12]}"
+
+
+def dry_run(run_dir: Path, run_date: str) -> dict:
+    """What ``pin_run`` would pin and leave out, without touching any database."""
+    files, excluded = scan(Path(run_dir))
+    return {"run_id": run_id_for(run_date, files) if files else None,
+            "pinned": [{"path": r, "role": role_for(r), "bytes": len(b)} for r, b in files], "excluded": excluded}
 
 
 def pin_run(store, run_dir: Path, run_date: str, label: str = "") -> dict:
@@ -133,9 +181,13 @@ def main(argv: Optional[list[str]] = None) -> int:
     pn.add_argument("path")
     pn.add_argument("--date", required=True, help="slate date of the run, YYYY-MM-DD")
     pn.add_argument("--label", default="")
+    pn.add_argument("--dry-run", action="store_true", help="list what would be pinned and excluded; no database access")
     pv = sub.add_parser("verify", help="re-hash pinned runs from the database alone")
     pv.add_argument("run_ids", nargs="*")
     a = ap.parse_args(argv)
+    if a.cmd == "pin" and a.dry_run:
+        print(json.dumps(dry_run(Path(a.path), a.date), indent=2))
+        return 0
     store = open_store(Path(a.db), migrate=False)
     try:
         if a.cmd == "pin":
