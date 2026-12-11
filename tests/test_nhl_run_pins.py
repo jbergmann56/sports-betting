@@ -136,3 +136,81 @@ class NhlRunPins(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NhlRecoveredBundle(unittest.TestCase):
+    HEADER = "game,market,p_win,authorized_stake_usd,actual_pnl_usd,actual_bets,paper_pnl_units,gs_pnl_scope\n"
+
+    def setUp(self):
+        import hashlib
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        db = root / "g.sqlite"
+        con = connect(db)
+        apply_migrations(con)
+        con.close()
+        self.store = open_store(db, migrate=False)
+        b = self.b = root / "bundle"
+        files = {
+            "runs/r1/run/scored/all_scored_with_pnl.csv": self.HEADER + "A@B,ML,0.55,0,-123.45,7,1.5,\n",
+            "runs/r1/daily_receipt.recovered.json": json.dumps({"state_snapshot_sha256": {"actual.sqlite": "a" * 64},
+                                                                "authorized_stake_usd": 0}),
+            "runs/r1/RECOVERY_MANIFEST.json": json.dumps({"actual_snapshot_byte_match": True}),
+            "runs/r1/state_snapshot/actual.sqlite": "ACCOUNT DB",
+            "historical/results.csv": "date,away,home\n2026-12-06,SJS,PIT\n",
+        }
+        for rel, text in files.items():
+            (b / rel).parent.mkdir(parents=True, exist_ok=True)
+            (b / rel).write_text(text)
+        sha = lambda rel: hashlib.sha256((b / rel).read_bytes()).hexdigest()
+        score = "runs/r1/run/scored/all_scored_with_pnl.csv"
+        (b / "RUN_INDEX.json").write_text(json.dumps([{
+            "run_id": "r1", "slate_date_ct": "2026-12-06", "started_utc": "", "score_path": score,
+            "score_sha256": sha(score), "score_evidence": "BYTE_MATCH_NATIVE_RECEIPT",
+            "history_path": "historical/results.csv", "history_sha256": sha("historical/results.csv"),
+            "missing": ["original execution.log"]}]))
+        (b / "SHA256SUMS.txt").write_text("".join(f"{sha(r)}  {r}\n" for r in list(files) + ["RUN_INDEX.json"]))
+
+    def tearDown(self):
+        self.store.con.close()
+        self.tmp.cleanup()
+
+    def test_projection_drops_account_columns_keeps_model_and_paper(self):
+        proj, dropped = nhl_runs.project_model_columns(self.HEADER.encode() + b"A@B,ML,0.55,0,-1,2,1.5,x\n")
+        self.assertEqual(dropped, ["actual_pnl_usd", "actual_bets", "gs_pnl_scope"])
+        self.assertEqual(proj.decode().splitlines(), ["game,market,p_win,authorized_stake_usd,paper_pnl_units",
+                                                      "A@B,ML,0.55,0,1.5"])
+
+    def test_pin_recovered_never_stores_account_values(self):
+        res = nhl_runs.pin_recovered(self.store, self.b)
+        self.assertEqual((len(res), res[0]["new_pins"]), (1, 5))
+        rid = res[0]["run_id"]
+        self.assertEqual(rid, "NHL_V11_RECOVERED_r1")
+        blob = b"".join(r[0] for r in self.store.fetchall("SELECT data FROM md_source_file_chunks"))
+        self.assertNotIn(b"-123.45", blob)
+        self.assertNotIn(b"ACCOUNT DB", blob)
+        paths = {p for p, *_ in self.store.run_inputs(rid)}
+        self.assertEqual(paths, {"run/scored/all_scored.model_only.csv", "daily_receipt.recovered.json",
+                                 "RECOVERY_MANIFEST.json", "historical/results.csv", nhl_runs.MANIFEST_NAME})
+        cutoff, notes = tuple(self.store.fetchone("SELECT input_cutoff_utc, notes FROM md_model_runs WHERE run_id=?",
+                                                  (rid,)))
+        self.assertIsNone(cutoff)
+        self.assertIn("RECOVERED_NOT_ORIGINAL", notes)
+        self.assertIn("MISSING", notes)
+        again = nhl_runs.pin_recovered(self.store, self.b)
+        self.assertEqual((again[0]["new_pins"], again[0]["existing_pins"]), (0, 5))
+        self.assertEqual(nhl_runs.verify_run(self.store, rid)["result"], "MATCH")
+
+    def test_tampered_bundle_is_refused_before_anything_is_written(self):
+        (self.b / "historical/results.csv").write_text("date,away,home\n2026-12-06,SJS,XXX\n")
+        with self.assertRaisesRegex(ModelDataError, "SHA256SUMS"):
+            nhl_runs.pin_recovered(self.store, self.b)
+        self.assertEqual(nhl_runs.pinned_runs(self.store), [])
+
+    def test_guard_excludes_workbooks_and_account_json(self):
+        self.assertIn("workbook", nhl_runs.account_reason("NHL_BETSHEET.xlsx", b"PK"))
+        self.assertIsNone(nhl_runs.account_reason("r.json", json.dumps({"actual.sqlite": "b" * 64}).encode()))
+        self.assertIsNone(nhl_runs.account_reason("r.json", json.dumps({"actual_snapshot_byte_match": True}).encode()))
+        self.assertIn("account-like", nhl_runs.account_reason("r.json", json.dumps({"rows": [{"actual_pnl_usd": 5}]}).encode()))
+        self.assertIn("account-like", nhl_runs.account_reason("r.json", json.dumps({"authorized_stake_usd": 25}).encode()))
+        self.assertIn("unparseable", nhl_runs.account_reason("r.json", b"{not json"))
