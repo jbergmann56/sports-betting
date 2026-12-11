@@ -230,3 +230,5 @@ The NFL short sheet adds `P&L Current To` after Historical Bet Count, as the bet
 ## NHL archived run pins (2026-12-11)
 
 NHL archived V11 runs are pinned as research runs, never as live runs, and never include account data. Pinning proves byte integrity only; scoring authority and wagering stay with the releases' registry status (V11 is a CHALLENGER with none).
+
+Recovered NHL runs (2026-12-11) are pinned with model-only score ledgers: account P&L columns are dropped before storage and only their names are recorded. Recovered runs are labelled RECOVERED_NOT_ORIGINAL and are never replay evidence.

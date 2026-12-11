@@ -128,3 +128,5 @@ Limits: the NFL path is a validated wrapper over the frozen Rev2 scorer for regi
 ## NHL V11 release and run pins (2026-12-11)
 
 `gambling/modeldata/nhl_runs.py` pins archived NHL V11 run folders in the model-data store as `RESEARCH` runs against the CHALLENGER release registered by migration 0015 (no scoring or wagering authority). It reuses `Store.register_run`, `pin_input` and `materialize_run`; it adds no table and no role. Account files are excluded by name before anything is read into the store.
+
+Recovered NHL runs (2026-12-11): `nhl_runs.pin_recovered` adds a bundle importer to the same module (no new table, no role change); a score ledger is pinned as a model-only CSV projection with the source hash and dropped column names in its manifest.
