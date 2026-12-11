@@ -124,3 +124,7 @@ Shared operational pieces added over `main` for the single-owner bet-sheet works
 - Migrations 0013 and 0014 record the NFL Rev2 calibration slate cutoffs (append-only; no earlier row is changed). `gambling/cli.py` gains the `nfl` and `nba` daily-run subcommands and options only.
 
 Limits: the NFL path is a validated wrapper over the frozen Rev2 scorer for registered releases, not a generalized live pipeline; the NFL model-data import (F9) is described in `docs/model-data/README.md` ("NFL Authority V1 import and run pins"). No model promotion, quote substitution or wager placement is implied.
+
+## NHL V11 release and run pins (2026-12-11)
+
+`gambling/modeldata/nhl_runs.py` pins archived NHL V11 run folders in the model-data store as `RESEARCH` runs against the CHALLENGER release registered by migration 0015 (no scoring or wagering authority). It reuses `Store.register_run`, `pin_input` and `materialize_run`; it adds no table and no role. Account files are excluded by name before anything is read into the store.
