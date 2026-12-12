@@ -358,4 +358,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Receipt audit](docs/research/ncaafb/ORIGINAL_CALIBRATION_RECEIPTS_20261208.md): original validation receipt authenticates the recovered2023 schedule bytes; nested closure and frozen41 hashes match. Four original register rows remain blank/unverified; no historical cutoff or prospective admission. Three packages/56 members/27 CSVs inventoried; no source/model/probability changes.
 
-- [ ] Audit original outer/prequential fold denominators, training/test season disjointness and training-only selection boundaries as independent B5 work; preserve retrospective status and avoid repeating outcome scores or fitting probabilities.
+- [x] Audit original outer/prequential fold denominators, training/test season disjointness and training-only selection boundaries as independent B5 work; preserve retrospective status and avoid repeating outcome scores or fitting probabilities.
+
+
+## NCAAFB original comparison fold integrity (2026-12-11)
+
+[Fold audit](docs/research/ncaafb/ORIGINAL_FOLD_INTEGRITY_20261211.md):26 outer test games/78 candidate rows,31 inner games/138 rows;zero same-fold overlap and two training-only saved choices reconciled. Repeated-fold/candidate counts are explicit; original retrospective and timestamp limits persist. No model/scorer/operational change.
+
+- [ ] Assess descriptive calibration slope/intercept identifiability from original26-game common outer forecasts: distinct values, season/week clusters and outcome support first; diagnostic estimates must not refit or replace operational probabilities.

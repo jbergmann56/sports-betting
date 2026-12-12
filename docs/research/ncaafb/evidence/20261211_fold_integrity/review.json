@@ -1,0 +1,178 @@
+{
+  "archive_sha256": "d26edebb597baa5aafa9a470380546fda084d5aba9f6041ad79c1dc16aab84c5",
+  "earlier_test_games_in_later_training": 16,
+  "folds": [
+    {
+      "inner_model_rows": 45,
+      "inner_week_sets": [
+        {
+          "prior_train_games": 0,
+          "target_games": 4,
+          "week": 8,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 4,
+          "target_games": 3,
+          "week": 9,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 7,
+          "target_games": 3,
+          "week": 10,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 10,
+          "target_games": 2,
+          "week": 11,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 12,
+          "target_games": 2,
+          "week": 12,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 14,
+          "target_games": 1,
+          "week": 13,
+          "year": 2023
+        }
+      ],
+      "outer_model_rows": 48,
+      "same_fold_training_test_overlap": 0,
+      "selected_model": "Continuous",
+      "test_games": 16,
+      "test_season": 2024,
+      "train_games": 15,
+      "training_logloss_metadata_reconciled": true,
+      "training_seasons": [
+        2023
+      ]
+    },
+    {
+      "inner_model_rows": 93,
+      "inner_week_sets": [
+        {
+          "prior_train_games": 0,
+          "target_games": 4,
+          "week": 8,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 4,
+          "target_games": 3,
+          "week": 9,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 7,
+          "target_games": 3,
+          "week": 10,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 10,
+          "target_games": 2,
+          "week": 11,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 12,
+          "target_games": 2,
+          "week": 12,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 14,
+          "target_games": 1,
+          "week": 13,
+          "year": 2023
+        },
+        {
+          "prior_train_games": 15,
+          "target_games": 5,
+          "week": 8,
+          "year": 2024
+        },
+        {
+          "prior_train_games": 20,
+          "target_games": 5,
+          "week": 9,
+          "year": 2024
+        },
+        {
+          "prior_train_games": 25,
+          "target_games": 1,
+          "week": 10,
+          "year": 2024
+        },
+        {
+          "prior_train_games": 26,
+          "target_games": 2,
+          "week": 11,
+          "year": 2024
+        },
+        {
+          "prior_train_games": 28,
+          "target_games": 1,
+          "week": 12,
+          "year": 2024
+        },
+        {
+          "prior_train_games": 29,
+          "target_games": 1,
+          "week": 13,
+          "year": 2024
+        },
+        {
+          "prior_train_games": 30,
+          "target_games": 1,
+          "week": 14,
+          "year": 2024
+        }
+      ],
+      "outer_model_rows": 30,
+      "same_fold_training_test_overlap": 0,
+      "selected_model": "Continuous",
+      "test_games": 10,
+      "test_season": 2025,
+      "train_games": 31,
+      "training_logloss_metadata_reconciled": true,
+      "training_seasons": [
+        2023,
+        2024
+      ]
+    }
+  ],
+  "inner_rows": 138,
+  "inner_unique_games": 31,
+  "inner_unique_outerfold_game_occurrences": 46,
+  "member_hashes": {
+    "analyze.py": "d02364019e711ef5564e83d03dccdb042f721f9b51e85f169744003628aabdac",
+    "frozen_comparison.json": "2c9037e5d74c2cf16324d1026ad090eaa77b1c1978b29853b797c43bd45b8809",
+    "frozen_primary_population.csv": "cb85b4d2119d18e9dbfcece2f8db5fc079a806541797c6660860cf2fd50041c2",
+    "nested_choices.csv": "c7d971ce5e6c5ec33aff44c162addbaade6ad2cc1c624ba36df87df696b04ea6",
+    "outer_predictions.csv": "974a7794f48253e9d24e50614b799ad69a4340a23e6f11f722743b72a3e5ab32",
+    "training_prequential_predictions.csv": "23fa2213d948d59448f9e5f787df7f80b720f5e03e67f59763dfaa851b999865"
+  },
+  "models": [
+    "Pooled",
+    "Partial pooling",
+    "Continuous"
+  ],
+  "new_prospective_games": 0,
+  "objective": "Audit saved outer/prequential fold structure without fitting models or repeating outcome metrics",
+  "outer_rows": 78,
+  "outer_unique_games": 26,
+  "scope_limits": [
+    "Audit reconstructs source-declared membership, not fitted parameter execution lineage",
+    "Stored training log-loss aggregates are checked only to reconcile saved selection metadata",
+    "Candidate families and threshold/split were retrospectively informed",
+    "Independent historical feature/quote/execution clocks remain missing",
+    "No probability refit, forecast generation, outcome regrading, actual cash P&L or modeldata import"
+  ]
+}
