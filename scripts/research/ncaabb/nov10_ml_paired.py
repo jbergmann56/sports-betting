@@ -1,4 +1,4 @@
-"""Read-only, one-date NCAABB away-moneyline probability diagnostic."""
+"""Read-only, named-date NCAABB away-moneyline probability diagnostics."""
 from __future__ import annotations
 
 import csv
@@ -17,6 +17,20 @@ RESULTS = "nov11_research/NOV10_FINAL_RESULTS_ESPN.csv"
 RESULTS_SHA = "861d4c0e33aed6d439cc79c02314985acb95c912538200b851155641e8b276b0"
 V4 = "NCAABB_V4_THROUGH2025"
 V5 = "NCAABB_V5_PROSPECTIVE_SHADOW"
+COHORTS = {
+    "2026-11-09": {
+        "board": "NCAABB_20261109_203707Z_UPDATE_CANONICAL_IMPORT.json",
+        "board_sha": "72126778c9a077c997a85349653233c3b4bc0cbc602e359c6c905c187029b7a5",
+        "results": "exports/official_game_results.csv",
+        "results_sha": "a8819e6357e75ad34f2c035535ad6c461d6aa48c06cb7485b62d788db5ea721c",
+        "boards": 34, "paired": 29,
+    },
+    "2026-11-10": {
+        "board": BOARD, "board_sha": None,
+        "results": RESULTS, "results_sha": RESULTS_SHA,
+        "boards": 56, "paired": 51,
+    },
+}
 
 
 def implied(american):
@@ -29,15 +43,19 @@ def iso(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def audit(archive_path=ARCHIVE):
+def audit(archive_path=ARCHIVE, date="2026-11-10"):
+    config = COHORTS[date]
     if hashlib.sha256(archive_path.read_bytes()).hexdigest() != ARCHIVE_SHA:
         raise ValueError("archive checksum mismatch")
     with zipfile.ZipFile(archive_path) as z:
-        if hashlib.sha256(z.read(RESULTS)).hexdigest() != RESULTS_SHA:
+        if hashlib.sha256(z.read(config["results"])).hexdigest() != config["results_sha"]:
             raise ValueError("result checksum mismatch")
-        batch = json.loads(z.read(BOARD))
-        results = {str(r["espn_game_id"]): r for r in csv.DictReader(io.StringIO(z.read(RESULTS).decode("utf-8-sig")))
-                   if r["sport"] == "NCAABB" and r["game_date"] == "2026-11-10" and r["status"] == "Final"}
+        board_bytes = z.read(config["board"])
+        if config["board_sha"] and hashlib.sha256(board_bytes).hexdigest() != config["board_sha"]:
+            raise ValueError("board checksum mismatch")
+        batch = json.loads(board_bytes)
+        results = {str(r["espn_game_id"]): r for r in csv.DictReader(io.StringIO(z.read(config["results"]).decode("utf-8-sig")))
+                   if r["sport"] == "NCAABB" and r["game_date"] == date and r["status"] == "Final"}
     boards = {e["event_id"]: json.loads(e["raw_board_json"]) for e in batch["events"]}
     scores = {(r["event_id"], r["model_version"]): r for r in batch["model_scores"]
               if r["market"] == "Moneyline" and r["selection_side"] == "Away"}
@@ -58,9 +76,9 @@ def audit(archive_path=ARCHIVE):
             raise ValueError("moneyline tie requires separate treatment")
         pa, ph = implied(board["away_moneyline"]), implied(board["home_moneyline"])
         paired.append((y, float(rows[0]["model_probability"]), float(rows[1]["model_probability"]), pa / (pa + ph)))
-    if len(boards) != 56 or len(paired) != 51:
+    if len(boards) != config["boards"] or len(paired) != config["paired"]:
         raise ValueError("named population or pairing coverage changed")
-    out = {"games": len(paired), "away_wins": sum(y for y, *_ in paired), "evidence_class": "ONE_DATE_RETROSPECTIVE"}
+    out = {"date": date, "games": len(paired), "away_wins": sum(y for y, *_ in paired), "evidence_class": "ONE_DATE_RETROSPECTIVE"}
     for label, pos in ((V4, 1), (V5, 2), ("MARKET_NO_VIG", 3)):
         probabilities = [r[pos] for r in paired]
         if not all(0 < p < 1 for p in probabilities):
