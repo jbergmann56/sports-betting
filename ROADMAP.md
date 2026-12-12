@@ -386,4 +386,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Original41 diagnostic](docs/research/ncaafb/SEGMENT_SEASON_STABILITY_20261212.md) finds a positive Strong–Moderate rate difference in3/3 seasons but tiny6/2/5 Strong cells; nominal binomial/Fisher and season-deletion uncertainty are explicit. The26-game slice is not independent additional evidence. Six focused tests and deterministic external replay pass; no model/operational change. B5 season stability Partial.
 
-- [ ] Inspect existing SP+ reports and original fixed61 benchmark fields, forecast units, game coverage and publication/observation timing before paired margin evaluation; retain unsupported probability states and original sources.
+- [x] Inspect existing SP+ reports and original fixed61 benchmark fields, forecast units, game coverage and publication/observation timing before paired margin evaluation; retain unsupported probability states and original sources.
+
+
+## NCAAFB SP+ source support (2026-12-12)
+
+[Fixed61 source audit](docs/research/ncaafb/SPPLUS_SOURCE_SUPPORT_20261212.md):61/61 forecast values/IDs match original workbook,all in retained FBS reference;home-margin sign and precise total transformation established. One225-minute kickoff conflict and missing independent capture/publication/training clocks remain. Original observed time is derived from file mtime and follows quotes by13.620hours. No later-snapshot substitution,new outcome metrics or prospective admission. Source assertions and deterministic replay pass;B5 benchmark Partial.
+
+- [ ] Evaluate paired margin errors for original61 SP+/market/Shadow forecasts against existing primary ledger using a hash-pinned research-only evaluator,with explicit sign convention,clock-conflict flag and retrospective paired uncertainty;no probability conversion or operational changes.

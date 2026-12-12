@@ -83,7 +83,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; all 61 finals now primary-source verified; historical chronology and multiweek uncertainty remain open, and multiweek dependence/parameter uncertainty remain open |
 | Segment stability across seasons | Partial — original41 Moderate/Strong season cells, nominal binomial uncertainty and deletion sensitivities audited; broader independent stability remains open |
 | Prospective paper performance | Partial |
-| SP+ benchmark comparison | Partial |
+| SP+ benchmark comparison | Partial — fixed61 source/unit/identity audit complete; declared observation follows quotes and independent chronology remains unverified |
 | Historical ROI and P&L evaluation | Partial |
 
 The [Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) adds two prospectively timestamped spread outcomes, with no actual cash P&L inferred. It is a small incremental sample, not completion of B5.
@@ -322,3 +322,10 @@ Research-only checksum-pinned CLI plus7 new tests and byte-identical external re
 [Stability diagnostic](SEGMENT_SEASON_STABILITY_20261212.md):Moderate W–L by2023/24/25 is6–3/7–7/1–4;Strong5–1/2–0/4–1. Strong has the higher observed rate in each season, but its season sizes6/2/5 and wide nominal binomial intervals limit inference. Pooled41 Strong11/13 versus Moderate14/28 has unadjusted Fisher p=.0447;the contained26 outer slice6/7 versus8/19 has p=.0809, not independent replication. Leave-one-season-out rate differences remain positive but do not establish a stable future effect.
 
 Research-only checksum-pinned aggregate CLI,6 focused tests, aggregate checks and deterministic replay pass. B5 season stability advances Pending to Partial; no group probability, tier, eligibility, sizing, actual cash/modeldata or prospective change. Next B5 SP+ benchmark task: inspect existing reports and original fixed61 field/unit/ID/time support before any paired margin evaluation; no unsupported probability conversion.
+
+
+## SP+ fixed61 source support — 2026-12-12
+
+[Source/unit/timing audit](SPPLUS_SOURCE_SUPPORT_20261212.md) matches61 original workbook forecasts to fixed/Shadow IDs and all margin/total/win-probability values;all61 are in the retained FBS reference. SP+ margins are home-minus-away points,opposite the Shadow/market convention. Publication clocks are absent;the importer derives capture from file mtime. All recorded observations follow original quotes by13.620hours. One workbook/fixed kickoff conflict remains (Texas A&M–Oklahoma,225minutes). Later snapshot values match but are not substituted or independent clock receipts.
+
+Source assertions and byte-identical replay pass;documentation/evidence only,no outcome scores repeated. B5 benchmark remains Partial;zero new prospective admissions or authority changes. Next: hash-pinned research-only paired margin MAE/RMSE on original61 SP+/market/Shadow forecasts and existing primary ledger,retaining orientation,clock conflict and retrospective uncertainty. Historical/Week13 independent capture/feature/training chronology remains blocked.
