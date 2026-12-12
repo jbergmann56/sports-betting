@@ -372,4 +372,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Design inventory](docs/research/ncaafb/CALIBRATION_IDENTIFIABILITY_20261212.md):26 games/10 week clusters,2/4/26 candidate forecast levels. Pooled slope is season-confounded; independent identity-reference sensitivity is weak even for Continuous. No fitted calibration coefficient or source probability change. B5 slope/intercept Partial; estimation remains open.
 
-- [ ] Estimate descriptive calibration-in-the-large and assess centered-logit free-slope diagnostics with likelihood and limited-cluster sensitivity on the fixed26-game population; keep diagnostic fitting separate from forecast/model recalibration.
+- [x] Estimate descriptive calibration-in-the-large and assess centered-logit free-slope diagnostics with likelihood and limited-cluster sensitivity on the fixed26-game population; keep diagnostic fitting separate from forecast/model recalibration.
+
+
+## NCAAFB fixed26 calibration diagnostic fits (2026-12-12)
+
+[Offsets/slopes and sensitivity](docs/research/ncaafb/CALIBRATION_DIAGNOSTICS_20261212.md) are research diagnostics only. Seven new tests and deterministic external replay pass. Nominal intervals are independent-likelihood approximations, not cluster-robust calibration authority; Pooled season confounding and a Partial pooling season-deletion separation remain explicit. No operational forecasts or modeldata changes.
+
+- [ ] Audit original41 Moderate/Strong segment support/stability by season, separating calibration from the26 original outer-test games and retaining small-cell uncertainty; no operational season-effect refit.

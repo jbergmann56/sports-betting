@@ -79,7 +79,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Walk-forward validation | Partial |
 | Out-of-sample probability calibration | Partial |
 | Brier score and log-loss evaluation | Partial |
-| Calibration slope and intercept | Partial — original26-game identifiability/design inventory completed; descriptive estimates and uncertainty remain open |
+| Calibration slope and intercept | Partial — original26-game diagnostic offset/slope fits, nominal likelihood intervals and deletion sensitivities complete; broader independent validation/uncertainty remain open |
 | Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; all 61 finals now primary-source verified; historical chronology and multiweek uncertainty remain open, and multiweek dependence/parameter uncertainty remain open |
 | Segment stability across seasons | Pending |
 | Prospective paper performance | Partial |
@@ -308,3 +308,10 @@ Source/metadata assertions only, no model fitting or repeated performance scores
 [The original26-game design inventory](CALIBRATION_IDENTIFIABILITY_20261212.md) finds2/4/26 forecast levels for Pooled/Partial pooling/Continuous, with8 for the paired market baseline, across10 season/week clusters. All simple intercept/logit-slope designs have rank2 and overlapping outcomes;Pooled is constant within season and adds no rank beyond a season indicator. Identity-reference independent-Bernoulli slope-SE sensitivities are117.208/7.342/2.905 (market4.147), not fitted or robust uncertainty estimates. No calibration coefficient or probability is fitted/changed.
 
 B5 calibration slope/intercept advances Pending to Partial; estimates/uncertainty remain open. No model/operational authority, new prospective evidence, cash P&L or modeldata change. Next: descriptive calibration-in-the-large and centered-logit diagnostic estimation with explicit small-sample likelihood and limited-cluster sensitivity on the same26 games; no forecast rewrite or promotion.
+
+
+## Fixed26 descriptive calibration diagnostics — 2026-12-12
+
+[Diagnostic fits](CALIBRATION_DIAGNOSTICS_20261212.md) separate slope-fixed1 offsets from centered-logit free slopes on the original26 games. All four nominal offset intervals include0. Pooled/Partial pooling/Continuous slopes are-36.315/18.280/5.521 (market3.192), with broad nominal profile intervals;Partial pooling's interval excludes1 under independent-likelihood assumptions but omitting2025 produces quasi-separation, and Pooled becomes unidentifiable after either season deletion. All missing/nonfinite states remain explicit. No coefficient is adopted or forecast replaced.
+
+Research-only checksum-pinned CLI plus7 new tests and byte-identical external replay pass. All40 week-deletion fits are finite; sensitivity ranges are not confidence intervals. B5 slope/intercept remains Partial and all frozen operational authority remains unchanged. No actual cash P&L, modeldata import or new prospective games. Next B5 task: original41 Moderate/Strong segment-by-season support and stability, preserving its separate calibration versus26-game outer-test roles.

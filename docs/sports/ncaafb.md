@@ -87,3 +87,8 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Frozen normalization source contract
 
 [The source-contract audit](../research/ncaafb/NORMALIZATION_CONTRACT_AUDIT_20261206.md) identifies an expanding within-season Week8-through-target sample-SD denominator and stored-Z scorer inputs. It does not authorize either observed Week13 reference population or a fixed replacement scalar. No source/model execution, gate changes or operational promotion occurs.
+
+
+## Research-only calibration diagnostic CLI
+
+[The fixed26 calibration diagnostic](../research/ncaafb/CALIBRATION_DIAGNOSTICS_20261212.md) uses scripts/research/ncaafb_calibration_diagnostics.py with a checksum-pinned external original archive. It estimates diagnostic offsets/slopes and nominal likelihood intervals, retaining constant/separated deletion states. It emits aggregate JSON only, cannot authorize bets or stakes, and does not update frozen probabilities, tiers, eligibility, Kelly or modeldata. The accompanying7 focused tests cover analytic solutions, missing/invalid/separated states and source integrity. Diagnostic parameter fitting is separate from production model fitting or promotion.

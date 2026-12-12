@@ -1,0 +1,899 @@
+{
+  "forecast_recalibration_authorized": false,
+  "interval_limit": "Independent Bernoulli Wilks approximation, not guaranteed small-sample or cluster coverage",
+  "method": "offset-intercept and centered-logit free-slope diagnostic MLE; nominal95 likelihood-ratio intervals",
+  "new_prospective_games": 0,
+  "physical_games": 26,
+  "results": [
+    {
+      "full": {
+        "cil_alpha": -0.06473369996562878,
+        "cil_nominal95_lr_interval": [
+          -0.8376495595341766,
+          0.7236507553883856
+        ],
+        "cil_score_residual": 3.717026686445024e-13,
+        "free_alpha": 8.103411195288302,
+        "free_beta": -36.31478995275912,
+        "free_beta_nominal95_profile_interval": [
+          -269.9643267630578,
+          195.13497179236313
+        ],
+        "free_centered_intercept": 0.1546550327882079,
+        "free_score_residual": 4.2506406494150096e-13,
+        "free_slope_status": "FINITE_MLE",
+        "logit_center": 0.2188848172560107,
+        "logit_scale": 0.0033668248932104093,
+        "n": 26,
+        "wins": 14
+      },
+      "leave_one_season_out": [
+        {
+          "cil_alpha": -0.22314355131420882,
+          "cil_score_residual": -3.3306690738754696e-15,
+          "free_slope_status": "NOT_IDENTIFIABLE_CONSTANT_PREDICTOR",
+          "n": 10,
+          "omitted_season": "2024",
+          "wins": 5
+        },
+        {
+          "cil_alpha": 0.03509131981127008,
+          "cil_score_residual": 0.0,
+          "free_slope_status": "NOT_IDENTIFIABLE_CONSTANT_PREDICTOR",
+          "n": 16,
+          "omitted_season": "2025",
+          "wins": 9
+        }
+      ],
+      "leave_one_week_out": [
+        {
+          "cil_alpha": -0.31482902135016383,
+          "cil_score_residual": -4.218847493575595e-15,
+          "free_alpha": -5.878797148938748,
+          "free_beta": 26.345359811275124,
+          "free_centered_intercept": -0.0955017678444526,
+          "free_score_residual": -7.700382400018664e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2195185574432427,
+          "logit_scale": 0.0034562960422117876,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "8"
+          ],
+          "wins": 10
+        },
+        {
+          "cil_alpha": 0.06816436860150718,
+          "cil_score_residual": 1.244448988302338e-12,
+          "free_alpha": 18.044315529507802,
+          "free_beta": -80.86415862450515,
+          "free_centered_intercept": 0.2931320793948798,
+          "free_score_residual": -1.535295442710693e-17,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2195185574432427,
+          "logit_scale": 0.0034562960422117876,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": 0.022171462130808568,
+          "cil_score_residual": -4.4142467459096224e-13,
+          "free_alpha": 13.07386336239462,
+          "free_beta": -58.5894742886158,
+          "free_centered_intercept": 0.2432790648650899,
+          "free_score_residual": 5.533994444731197e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2189912856074657,
+          "logit_scale": 0.0033903107526601244,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "10"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": -0.05205205553975322,
+          "cil_score_residual": 5.551115123125783e-16,
+          "free_alpha": 9.27605367720882,
+          "free_beta": -41.56989356213635,
+          "free_centered_intercept": 0.16781454226354015,
+          "free_score_residual": 7.0961103418975694e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2191066263215419,
+          "logit_scale": 0.00341182433357326,
+          "n": 24,
+          "omitted_year_week": [
+            "2024",
+            "11"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": 0.022171462130808568,
+          "cil_score_residual": -4.4142467459096224e-13,
+          "free_alpha": 13.07386336239462,
+          "free_beta": -58.5894742886158,
+          "free_centered_intercept": 0.2432790648650899,
+          "free_score_residual": 5.533994444731197e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2189912856074657,
+          "logit_scale": 0.0033903107526601244,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "12"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": -0.13894834673025627,
+          "cil_score_residual": -8.881784197001252e-16,
+          "free_alpha": 4.305601510101479,
+          "free_beta": -19.295209226273947,
+          "free_centered_intercept": 0.08011883557471325,
+          "free_score_residual": 5.71204081176537e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2189912856074657,
+          "logit_scale": 0.0033903107526601244,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "13"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.13894834673025627,
+          "cil_score_residual": -8.881784197001252e-16,
+          "free_alpha": 4.305601510101479,
+          "free_beta": -19.295209226273947,
+          "free_centered_intercept": 0.08011883557471325,
+          "free_score_residual": 5.71204081176537e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2189912856074657,
+          "logit_scale": 0.0033903107526601244,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "14"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.03578851096232568,
+          "cil_score_residual": -2.4424906541753444e-15,
+          "free_alpha": 8.103411195292647,
+          "free_beta": -36.31478995277879,
+          "free_centered_intercept": 0.1827741296588419,
+          "free_score_residual": -1.1397534387070844e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2181105019727017,
+          "logit_scale": 0.003082100684236477,
+          "n": 22,
+          "omitted_year_week": [
+            "2025",
+            "8"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": -0.131317730509347,
+          "cil_score_residual": 2.886579864025407e-15,
+          "free_alpha": 17.09178280004975,
+          "free_beta": -77.88468351491544,
+          "free_centered_intercept": 0.08727201501443932,
+          "free_score_residual": -5.732286820522941e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2183293302049412,
+          "logit_scale": 0.003184307952900617,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": 0.04403559772614175,
+          "cil_score_residual": 1.1102230246251565e-15,
+          "free_alpha": -0.8849604094643657,
+          "free_beta": 5.255103609357447,
+          "free_centered_intercept": 0.2623828417242146,
+          "free_score_residual": -9.987054956649606e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2183293302049412,
+          "logit_scale": 0.003184307952900617,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "10"
+          ],
+          "wins": 13
+        }
+      ],
+      "model": "Pooled"
+    },
+    {
+      "full": {
+        "cil_alpha": -0.132367122231719,
+        "cil_nominal95_lr_interval": [
+          -0.9055589900174741,
+          0.6562798336139483
+        ],
+        "cil_score_residual": 4.5197179332490123e-13,
+        "free_alpha": -4.99846441259535,
+        "free_beta": 18.28005594986638,
+        "free_beta_nominal95_profile_interval": [
+          1.424491097278705,
+          42.93778182090189
+        ],
+        "free_centered_intercept": 0.2413557248507713,
+        "free_score_residual": 6.953100638299119e-13,
+        "free_slope_status": "FINITE_MLE",
+        "logit_center": 0.2866413621389612,
+        "logit_scale": 0.05419394746963091,
+        "n": 26,
+        "wins": 14
+      },
+      "leave_one_season_out": [
+        {
+          "cil_alpha": -0.30308833320501805,
+          "cil_score_residual": 6.38378239159465e-15,
+          "free_alpha": -5.1187134855513365,
+          "free_beta": 16.888520357822326,
+          "free_centered_intercept": 0.0,
+          "free_score_residual": 2.076117056049043e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.30308833320501527,
+          "logit_scale": 0.08208500992082449,
+          "n": 10,
+          "omitted_season": "2024",
+          "wins": 5
+        },
+        {
+          "cil_alpha": -0.025028791049399715,
+          "cil_score_residual": -1.3322676295501878e-15,
+          "free_slope_status": "NO_FINITE_MLE_SEPARATION",
+          "n": 16,
+          "omitted_season": "2025",
+          "wins": 9
+        }
+      ],
+      "leave_one_week_out": [
+        {
+          "cil_alpha": -0.3835567999826803,
+          "cil_score_residual": -6.6058269965196814e-15,
+          "free_alpha": -5.202679345962715,
+          "free_beta": 17.851773707218634,
+          "free_centered_intercept": -0.058250675205142474,
+          "free_score_residual": 3.931761268300249e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2881746517253546,
+          "logit_scale": 0.059364975049923295,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "8"
+          ],
+          "wins": 10
+        },
+        {
+          "cil_alpha": -0.00022967995864711058,
+          "cil_score_residual": -8.893996650272129e-13,
+          "free_alpha": -4.351121297310931,
+          "free_beta": 16.46721474864721,
+          "free_centered_intercept": 0.3943125777671019,
+          "free_score_residual": 6.752247582379694e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2881746517253546,
+          "logit_scale": 0.059364975049923295,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": -0.04595363474301058,
+          "cil_score_residual": -2.8255175976710234e-13,
+          "free_alpha": -4.833074292102384,
+          "free_beta": 18.018885855237,
+          "free_centered_intercept": 0.3439048790115148,
+          "free_score_residual": 7.485558735142365e-14,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.28730850579250794,
+          "logit_scale": 0.05516240751651977,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "10"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": -0.12083522316409402,
+          "cil_score_residual": -5.551115123125783e-16,
+          "free_alpha": -5.010411850047576,
+          "free_beta": 18.299949854506345,
+          "free_centered_intercept": 0.2605454854179296,
+          "free_score_residual": 9.175509908037239e-17,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.288031244750517,
+          "logit_scale": 0.05618380145951417,
+          "n": 24,
+          "omitted_year_week": [
+            "2024",
+            "11"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.04595363474301058,
+          "cil_score_residual": -2.8255175976710234e-13,
+          "free_alpha": -4.833074292102384,
+          "free_beta": 18.018885855237,
+          "free_centered_intercept": 0.3439048790115148,
+          "free_score_residual": 7.485558735142365e-14,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.28730850579250794,
+          "logit_scale": 0.05516240751651977,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "12"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": -0.20719422925492398,
+          "cil_score_residual": -1.2212453270876722e-15,
+          "free_alpha": -5.191078812861066,
+          "free_beta": 18.6148448096749,
+          "free_centered_intercept": 0.15712443496605094,
+          "free_score_residual": -2.391129487556417e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.28730850579250794,
+          "logit_scale": 0.05516240751651977,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "13"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.20719422925492398,
+          "cil_score_residual": -1.2212453270876722e-15,
+          "free_alpha": -5.191078812861066,
+          "free_beta": 18.6148448096749,
+          "free_centered_intercept": 0.15712443496605094,
+          "free_score_residual": -2.391129487556417e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.28730850579250794,
+          "logit_scale": 0.05516240751651977,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "14"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.10122095252621592,
+          "cil_score_residual": -4.440892098500626e-16,
+          "free_alpha": -2.9304423132187165,
+          "free_beta": 11.05337886013971,
+          "free_centered_intercept": 0.20485969543611882,
+          "free_score_residual": 1.2221911244180088e-14,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.28365100376331503,
+          "logit_scale": 0.04677365532120207,
+          "n": 22,
+          "omitted_year_week": [
+            "2025",
+            "8"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": -0.18672890625070412,
+          "cil_score_residual": -1.1102230246251565e-15,
+          "free_alpha": -10.357756671194048,
+          "free_beta": 38.89557913581745,
+          "free_centered_intercept": 0.29143922688686114,
+          "free_score_residual": 5.2086573211866153e-14,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2737893646189336,
+          "logit_scale": 0.04345759069304275,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": -0.032654498474140356,
+          "cil_score_residual": 1.887379141862766e-15,
+          "free_alpha": -5.406659732122342,
+          "free_beta": 19.601946511927732,
+          "free_centered_intercept": 0.37989065490721063,
+          "free_score_residual": 3.877863541599166e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2952028454678443,
+          "logit_scale": 0.051815160254496624,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "10"
+          ],
+          "wins": 13
+        }
+      ],
+      "model": "Partial pooling"
+    },
+    {
+      "full": {
+        "cil_alpha": -0.18152703636315062,
+        "cil_nominal95_lr_interval": [
+          -0.9563064401081764,
+          0.6085630405132297
+        ],
+        "cil_score_residual": 9.595657601835228e-13,
+        "free_alpha": -1.6436582474361134,
+        "free_beta": 5.520794728240826,
+        "free_beta_nominal95_profile_interval": [
+          -0.8170273220680807,
+          14.63924055649894
+        ],
+        "free_centered_intercept": 0.21553064787983958,
+        "free_score_residual": 3.0326759467854562e-16,
+        "free_slope_status": "FINITE_MLE",
+        "logit_center": 0.3367610981450807,
+        "logit_scale": 0.14073397277684618,
+        "n": 26,
+        "wins": 14
+      },
+      "leave_one_season_out": [
+        {
+          "cil_alpha": -0.4089714780026236,
+          "cil_score_residual": 6.661338147750939e-16,
+          "free_alpha": -7.554847618616364,
+          "free_beta": 19.48811804025797,
+          "free_centered_intercept": 0.41796042256388966,
+          "free_score_residual": 2.9182652712162486e-17,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.40911123509772807,
+          "logit_scale": 0.12484324415243418,
+          "n": 10,
+          "omitted_season": "2024",
+          "wins": 5
+        },
+        {
+          "cil_alpha": -0.03874035161632099,
+          "cil_score_residual": 4.927169783286445e-13,
+          "free_alpha": -0.9060398248569708,
+          "free_beta": 4.0992793839119965,
+          "free_centered_intercept": 0.2890733615519749,
+          "free_score_residual": 2.7755575615628914e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.2915422625496761,
+          "logit_scale": 0.13087151611290063,
+          "n": 16,
+          "omitted_season": "2025",
+          "wins": 9
+        }
+      ],
+      "leave_one_week_out": [
+        {
+          "cil_alpha": -0.4321048996075332,
+          "cil_score_residual": -1.3100631690576847e-14,
+          "free_alpha": -2.8330632742195436,
+          "free_beta": 8.28034032853497,
+          "free_centered_intercept": -0.045691497278665734,
+          "free_score_residual": 6.495925169707502e-14,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.33662526736193266,
+          "logit_scale": 0.12094613542523372,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "8"
+          ],
+          "wins": 10
+        },
+        {
+          "cil_alpha": -0.058217909131288235,
+          "cil_score_residual": -1.3766765505351941e-14,
+          "free_alpha": -1.3536757766193521,
+          "free_beta": 4.908404247228059,
+          "free_centered_intercept": 0.35357547930576305,
+          "free_score_residual": 2.282720020573976e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.3478220557911988,
+          "logit_scale": 0.14933621421104637,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": -0.0937784051079116,
+          "cil_score_residual": -3.9968028886505635e-15,
+          "free_alpha": -1.6340939926859888,
+          "free_beta": 5.819516685175861,
+          "free_centered_intercept": 0.324169636876319,
+          "free_score_residual": 6.970090004389191e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.33649935819423304,
+          "logit_scale": 0.14351484917752458,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "10"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": -0.176804258012332,
+          "cil_score_residual": 9.992007221626409e-15,
+          "free_alpha": -1.6691663287678227,
+          "free_beta": 5.504270178067842,
+          "free_centered_intercept": 0.22996173053007668,
+          "free_score_residual": 2.591562328821831e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.3450281323153632,
+          "logit_scale": 0.1433498256001771,
+          "n": 24,
+          "omitted_year_week": [
+            "2024",
+            "11"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.10026803645560085,
+          "cil_score_residual": -2.55351295663786e-15,
+          "free_alpha": -1.3672119608940991,
+          "free_beta": 4.844192006379898,
+          "free_centered_intercept": 0.29392163417961886,
+          "free_score_residual": 2.0268486906590054e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.34291241818779516,
+          "logit_scale": 0.14005172595270232,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "12"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": -0.2592036930123681,
+          "cil_score_residual": -1.2212453270876722e-15,
+          "free_alpha": -1.8935945174094062,
+          "free_beta": 5.995974971209346,
+          "free_centered_intercept": 0.14492527088571674,
+          "free_score_residual": -1.0276737468627464e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.339981370516623,
+          "logit_scale": 0.14257864191202116,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "13"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.2586968395794617,
+          "cil_score_residual": 9.992007221626409e-16,
+          "free_alpha": -1.851977851199213,
+          "free_beta": 5.87424329335917,
+          "free_centered_intercept": 0.142197580093408,
+          "free_score_residual": -2.6430013654384795e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.3394778410943646,
+          "logit_scale": 0.1428509542800876,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "14"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": -0.14226733544407835,
+          "cil_score_residual": 3.3306690738754696e-16,
+          "free_alpha": -1.3583322938461024,
+          "free_beta": 4.908163804887083,
+          "free_centered_intercept": 0.2416728064693654,
+          "free_score_residual": 6.305536492431733e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.32598852929935523,
+          "logit_scale": 0.14737918087655216,
+          "n": 22,
+          "omitted_year_week": [
+            "2025",
+            "8"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": -0.22254242470917876,
+          "cil_score_residual": 1.9984014443252818e-15,
+          "free_alpha": -1.3861703510180523,
+          "free_beta": 4.849950329521209,
+          "free_centered_intercept": 0.11807568483034017,
+          "free_score_residual": 2.749816198687044e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.31015699824639087,
+          "logit_scale": 0.12029052749824697,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": -0.07809122863153524,
+          "cil_score_residual": 6.661338147750939e-16,
+          "free_alpha": -1.4622509380390163,
+          "free_beta": 5.248467883878957,
+          "free_centered_intercept": 0.3338420206912257,
+          "free_score_residual": 7.500421219493064e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.3422128130472265,
+          "logit_scale": 0.14839625303973422,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "10"
+          ],
+          "wins": 13
+        }
+      ],
+      "model": "Continuous"
+    },
+    {
+      "full": {
+        "cil_alpha": 0.16476992165526488,
+        "cil_nominal95_lr_interval": [
+          -0.6089893679199909,
+          0.9539967048627559
+        ],
+        "cil_score_residual": 1.8263168755083825e-13,
+        "free_alpha": 0.18728464858119948,
+        "free_beta": 3.191514319081093,
+        "free_beta_nominal95_profile_interval": [
+          -5.154101379637958,
+          13.847231623896029
+        ],
+        "free_centered_intercept": 0.1541453943149689,
+        "free_score_residual": -4.120340056783167e-13,
+        "free_slope_status": "FINITE_MLE",
+        "logit_center": -0.010383551804264536,
+        "logit_scale": 0.09555004758242787,
+        "n": 26,
+        "wins": 14
+      },
+      "leave_one_season_out": [
+        {
+          "cil_alpha": 0.04117912362148779,
+          "cil_score_residual": 1.1102230246251565e-16,
+          "free_alpha": -0.0352365775427271,
+          "free_beta": -0.8543179295047545,
+          "free_centered_intercept": 0.00015398921490186574,
+          "free_score_residual": 2.83268169301358e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.04142552267180529,
+          "logit_scale": 0.12480537662903865,
+          "n": 10,
+          "omitted_season": "2024",
+          "wins": 5
+        },
+        {
+          "cil_alpha": 0.24257729262467184,
+          "cil_score_residual": -3.3306690738754696e-16,
+          "free_alpha": 0.21338988154599564,
+          "free_beta": 16.213759028711635,
+          "free_centered_intercept": 0.35960037186862687,
+          "free_score_residual": 0.0,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.009017679987948439,
+          "logit_scale": 0.06420315256504777,
+          "n": 16,
+          "omitted_season": "2025",
+          "wins": 9
+        }
+      ],
+      "leave_one_week_out": [
+        {
+          "cil_alpha": -0.07594774255906568,
+          "cil_score_residual": 4.440892098500626e-16,
+          "free_alpha": -0.059689044596350736,
+          "free_beta": 1.8937098031539867,
+          "free_centered_intercept": -0.09704519620795814,
+          "free_score_residual": 8.739034025930137e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.019726439367526362,
+          "logit_scale": 0.09541059431404826,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "8"
+          ],
+          "wins": 10
+        },
+        {
+          "cil_alpha": 0.3011824891421824,
+          "cil_score_residual": 5.440092820663267e-14,
+          "free_alpha": 0.32444020921652994,
+          "free_beta": 2.6347887101780083,
+          "free_centered_intercept": 0.29056782389743274,
+          "free_score_residual": 7.938579918529329e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.012855826043375117,
+          "logit_scale": 0.10446984989756307,
+          "n": 21,
+          "omitted_year_week": [
+            "2024",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": 0.24891084080503403,
+          "cil_score_residual": -9.992007221626409e-16,
+          "free_alpha": 0.2605207592991425,
+          "free_beta": 2.4428282234539336,
+          "free_centered_intercept": 0.24264307045457723,
+          "free_score_residual": 6.891358119802211e-14,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.00731843879684993,
+          "logit_scale": 0.09618074752917354,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "10"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": 0.18220532388771488,
+          "cil_score_residual": -1.8096635301390052e-13,
+          "free_alpha": 0.2058087860695317,
+          "free_beta": 2.562446692854085,
+          "free_centered_intercept": 0.16769412928988206,
+          "free_score_residual": 1.923459437401484e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.014874321829187818,
+          "logit_scale": 0.09731767198742913,
+          "n": 24,
+          "omitted_year_week": [
+            "2024",
+            "11"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": 0.25241212652730255,
+          "cil_score_residual": -2.6645352591003757e-15,
+          "free_alpha": 0.2788326094135954,
+          "free_beta": 3.303525369829527,
+          "free_centered_intercept": 0.24315818952669524,
+          "free_score_residual": 9.902889424765831e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.010798893876435116,
+          "logit_scale": 0.09741929388865743,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "12"
+          ],
+          "wins": 14
+        },
+        {
+          "cil_alpha": 0.08917417636105016,
+          "cil_score_residual": -1.2212453270876722e-15,
+          "free_alpha": 0.10966189896072265,
+          "free_beta": 3.5507720464062222,
+          "free_centered_intercept": 0.0774736365357235,
+          "free_score_residual": 2.1456981554398898e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.009065144707776229,
+          "logit_scale": 0.09721013798802346,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "13"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": 0.09264762846456286,
+          "cil_score_residual": -2.4424906541753444e-15,
+          "free_alpha": 0.11353085896141696,
+          "free_beta": 2.738773073094337,
+          "free_centered_intercept": 0.0792067936548105,
+          "free_score_residual": 7.819848542588252e-13,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.012532643045094,
+          "logit_scale": 0.09682417381278159,
+          "n": 25,
+          "omitted_year_week": [
+            "2024",
+            "14"
+          ],
+          "wins": 13
+        },
+        {
+          "cil_alpha": 0.1889978644436227,
+          "cil_score_residual": 7.771561172376096e-16,
+          "free_alpha": 0.19551950597965187,
+          "free_beta": 1.9636830970576689,
+          "free_centered_intercept": 0.1830575052692064,
+          "free_score_residual": 3.3605026541485895e-16,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.006346238213853454,
+          "logit_scale": 0.10221249488013644,
+          "n": 22,
+          "omitted_year_week": [
+            "2025",
+            "8"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": 0.10636921860237941,
+          "cil_score_residual": 3.4416913763379853e-15,
+          "free_alpha": 0.1373767535424785,
+          "free_beta": 2.6507206488269253,
+          "free_centered_intercept": 0.08627901853846848,
+          "free_score_residual": -1.1795492246814647e-12,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": -0.019276921929371655,
+          "logit_scale": 0.09619705425748656,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "9"
+          ],
+          "wins": 12
+        },
+        {
+          "cil_alpha": 0.2545054853334376,
+          "cil_score_residual": 2.220446049250313e-15,
+          "free_alpha": 0.2431578037867916,
+          "free_beta": 17.936190913510977,
+          "free_centered_intercept": 0.3892399927258429,
+          "free_score_residual": 1.0241814077351858e-15,
+          "free_slope_status": "FINITE_MLE",
+          "logit_center": 0.008144549176771446,
+          "logit_scale": 0.06391920599112108,
+          "n": 23,
+          "omitted_year_week": [
+            "2025",
+            "10"
+          ],
+          "wins": 13
+        }
+      ],
+      "model": "No-vig market"
+    }
+  ],
+  "season_week_clusters": 10,
+  "sensitivity_limit": "Leave-one-week/season-out ranges are sensitivity analyses, not confidence intervals",
+  "source_member": "slope_calibration_oct23/outer_predictions.csv",
+  "source_sha256": "974a7794f48253e9d24e50614b799ad69a4340a23e6f11f722743b72a3e5ab32"
+}
