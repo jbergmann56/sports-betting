@@ -170,7 +170,8 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 ## NCAABB two-date paired ML comparison — 2026-12-12
 
 - [x] Extend the same-game away-ML retrospective comparison to the November 9 pregame cohort: 29/34 eligible games, four away wins; V4/V5/no-vig Brier 0.077935/0.080626/0.080097. With November 10, 80 games across only two date blocks yield pooled descriptive Brier 0.098699/0.100505/0.100830. The V5 improvement hypothesis is unsupported on these cohorts, with no temporal promotion inference. See `docs/research/implementations/2026-12-12-ncaabb-nov9-10-ml-two-date.md`.
-- [x] Add Nov 9 to the hash-pinned runner and regression fixture; both named date checks pass.\n- [ ] Acquire further independent dates and verified feature/quote cutoffs before calibration or challenger stability claims.
+- [x] Add Nov 9 to the hash-pinned runner and regression fixture; both named date checks pass.
+- [ ] Acquire further independent dates and verified feature/quote cutoffs before calibration or challenger stability claims.
 
 ## NCAABB paired ML reproduction gate — 2026-12-12
 
