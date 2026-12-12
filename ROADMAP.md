@@ -167,6 +167,10 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB paired ML reproduction gate — 2026-12-12
+
+- [x] Add hash-pinned, read-only `scripts/research/ncaabb/nov10_ml_paired.py` and one focused regression test. The runner reproduces the fixed 51-game one-date V4/V5/no-vig probability table, enforces pregame quote/score order and rejects altered coverage. It does not create wagers or certify temporal calibration.
+
 ## NCAABB Plan A paired ML diagnostic — 2026-12-12
 
 - [x] Retrospective, one-date paired away-ML scoring on 51/56 Nov 10 games with V4, V5, same-quote no-vig market and final score: Brier 0.110505 / 0.111809 / 0.112619; log loss 0.332949 / 0.340253 / 0.348511. V5 does not improve this fixed cohort; no date-cluster uncertainty or promotion inference is available. See `docs/research/implementations/2026-12-12-ncaabb-nov10-ml-paired-diagnostic.md`.
