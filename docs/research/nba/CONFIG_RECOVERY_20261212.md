@@ -1,0 +1,11 @@
+# V27 configuration recovery — December 12, 2026
+
+Objective: verify named configuration dependency of recovered season-forward source. Source NBA_MODEL_AUTHORITY_V2_V27_CONFIG.json, backing file_0000000037c881f595eb5ffa768e1b9d / libfile_10e6ee2addf8819189c218de10d886d5, 20581 bytes, SHA256 df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771. Privately recovered; no private data committed. PR #60 inspected at 87e5f02c609f1f76a9cd0febf17942c56db83eaa.
+
+JSON authority NBA_MODEL_AUTHORITY_V2_V27 effective 2026-10-07; master SHA256 f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485 exactly matches privately verified 8909-game master, 2018-10-16–2025-06-22. Config declares development 7588, chronological OOS 6276, holdout 1321. Structural ML/margin feature lists 11 each, total 18. These are configuration dimensions, not new fit sample sizes or independently validated OOS counts.
+
+Method: recover named dependency, hash bytes locally, parse JSON, inspect authority and feature-list lengths; compare recovered Git blob identity against current main legacy_models/nba_r4/data/v27_coefficients.json (39269b0100b9fe219f5776bb13f61d7d3e4ea15c). No refit/scorer run. Recovered independent_wf.py uses configuration feature lists and input hash but fits fold-specific parameters; presence of shared config does not turn refitted forecasts into frozen R3/R4 forecasts. Historical quote times remain unverified.
+
+Previously recovered predictions: 7597 games, 2019-10-22–2025-06-22, six declared expanding folds. New result is dependency recovery only; no new calibration, errors, EV, returns, Kelly, prospective or actual cash evidence. R3 NBA_R3_20261029, R4 NBA_R4_V27_20261030, V3 and Plan A unchanged. Next: verify complete generating-source output dependencies/fold report and reproduce only isolated research calculations after source audit; keep paired frozen OOS blocked pending actual paired post-selection evidence and pregame feature provenance.
+
+Validation: local SHA256, JSON parse, authority input hash and feature dimensions checked. No suite tests or execution claimed. Full Plan B unchanged: MOD-01 in progress/OOS blocked; FEAT-01 partial; EXT-01–10, MOD-02–09, FEAT-02–11, SIZE-01–09 pending. Detailed reporting policy already persisted.
