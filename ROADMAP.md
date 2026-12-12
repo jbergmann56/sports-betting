@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB two-date paired ML comparison — 2026-12-12
+
+- [x] Extend the same-game away-ML retrospective comparison to the November 9 pregame cohort: 29/34 eligible games, four away wins; V4/V5/no-vig Brier 0.077935/0.080626/0.080097. With November 10, 80 games across only two date blocks yield pooled descriptive Brier 0.098699/0.100505/0.100830. The V5 improvement hypothesis is unsupported on these cohorts, with no temporal promotion inference. See `docs/research/implementations/2026-12-12-ncaabb-nov9-10-ml-two-date.md`.
+- [ ] Add Nov 9 to the hash-pinned runner and regression fixture; acquire further independent dates and verified feature/quote cutoffs before calibration or challenger stability claims.
+
 ## NCAABB paired ML reproduction gate — 2026-12-12
 
 - [x] Add hash-pinned, read-only `scripts/research/ncaabb/nov10_ml_paired.py` and one focused regression test. The runner reproduces the fixed 51-game one-date V4/V5/no-vig probability table, enforces pregame quote/score order and rejects altered coverage. It does not create wagers or certify temporal calibration.
