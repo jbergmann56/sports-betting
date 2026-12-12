@@ -97,3 +97,8 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Research-only segment season diagnostic
 
 [Original41 segment support/stability](../research/ncaafb/SEGMENT_SEASON_STABILITY_20261212.md) uses scripts/research/ncaafb_segment_stability.py. Both external source members are checksum-pinned; empirical rates, nominal binomial intervals, exploratory Fisher tests and season deletion are aggregate diagnostics only. The26 outer games remain a subset of41, not additive evidence. Six focused tests cover boundary/missing-group and source-integrity cases. This CLI cannot change segment boundaries, probabilities, tiers, eligibility, Kelly, wagers or modeldata.
+
+
+## Research-only paired margin benchmark (2026-12-12)
+
+The isolated [fixed61 margin evaluator](../research/ncaafb/PAIRED_MARGIN_20261212.md) compares saved SP+/market/Shadow point margins against the existing primary verification ledger,with checksum-pinned inputs and paired bootstrap intervals. Eight focused tests and external replay/corruption checks pass. All paired MAE/RMSE intervals include zero. Source timing remains unverified;this is not a live scorer,probability conversion,operational model or eligibility/sizing change. Frozen probabilities and original authorization remain unchanged.

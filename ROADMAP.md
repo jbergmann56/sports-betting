@@ -393,4 +393,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Fixed61 source audit](docs/research/ncaafb/SPPLUS_SOURCE_SUPPORT_20261212.md):61/61 forecast values/IDs match original workbook,all in retained FBS reference;home-margin sign and precise total transformation established. One225-minute kickoff conflict and missing independent capture/publication/training clocks remain. Original observed time is derived from file mtime and follows quotes by13.620hours. No later-snapshot substitution,new outcome metrics or prospective admission. Source assertions and deterministic replay pass;B5 benchmark Partial.
 
-- [ ] Evaluate paired margin errors for original61 SP+/market/Shadow forecasts against existing primary ledger using a hash-pinned research-only evaluator,with explicit sign convention,clock-conflict flag and retrospective paired uncertainty;no probability conversion or operational changes.
+- [x] Evaluate paired margin errors for original61 SP+/market/Shadow forecasts against existing primary ledger using a hash-pinned research-only evaluator,with explicit sign convention,clock-conflict flag and retrospective paired uncertainty;no probability conversion or operational changes.
+
+
+## NCAAFB fixed61 paired margin evaluation (2026-12-12)
+
+[Research-only margin CLI/results](docs/research/ncaafb/PAIRED_MARGIN_20261212.md):SP+/market/Shadow MAE11.798/11.246/11.090;all paired MAE/RMSE intervals include zero. Known60-game clock-conflict sensitivity remains descriptive. Eight focused tests,independent formula/sign replay,deterministic repeat and3 changed-input rejections pass. No frozen source,model,probability,tier,eligibility,sizing,cash P&L or modeldata change;B5 Partial.
+
+- [ ] Score original fixed61 rounded SP+ML versus paired no-vig market probabilities after recording endpoint/rounding and exact quote coverage;explicit clipping,paired uncertainty,retrospective status,no Kelly/refit or new authority.

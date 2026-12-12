@@ -1,0 +1,1088 @@
+{
+  "exclude_preidentified_kickoff_conflict60": {
+    "bootstrap": {
+      "limitations": "one-week, independent-game assumption; no parameter, chronology or multiple-comparison adjustment",
+      "method": "paired percentile, same resampled games for every model",
+      "replicates": 20000,
+      "seed": 20261212,
+      "unit": "physical_game"
+    },
+    "metrics": {
+      "market": {
+        "mae_points": 11.248085794037312,
+        "mean_error_points": -0.342025549868554,
+        "n": 60,
+        "rmse_points": 13.975818347475641
+      },
+      "shadow": {
+        "mae_points": 11.094964809942715,
+        "mean_error_points": -0.3201884464400677,
+        "n": 60,
+        "rmse_points": 13.89136857528957
+      },
+      "spplus": {
+        "mae_points": 11.695,
+        "mean_error_points": -0.5616666666666668,
+        "n": 60,
+        "rmse_points": 14.533025608362951
+      }
+    },
+    "n": 60,
+    "paired": {
+      "shadow_minus_market": {
+        "a_lower_absolute_error_games": 37,
+        "b_lower_absolute_error_games": 23,
+        "mae_difference_points": -0.1531209840945973,
+        "mae_percentile95_points": [
+          -0.3231423242307618,
+          0.020450627127580407
+        ],
+        "rmse_difference_points": -0.08444977218607086,
+        "rmse_percentile95_points": [
+          -0.28226608713301327,
+          0.12014700511078567
+        ],
+        "tied_absolute_error_games": 0
+      },
+      "shadow_minus_spplus": {
+        "a_lower_absolute_error_games": 31,
+        "b_lower_absolute_error_games": 29,
+        "mae_difference_points": -0.6000351900572856,
+        "mae_percentile95_points": [
+          -1.6341795896432603,
+          0.3867853188660907
+        ],
+        "rmse_difference_points": -0.6416570330733808,
+        "rmse_percentile95_points": [
+          -2.035125347942974,
+          0.5263990463866792
+        ],
+        "tied_absolute_error_games": 0
+      },
+      "spplus_minus_market": {
+        "a_lower_absolute_error_games": 29,
+        "b_lower_absolute_error_games": 31,
+        "mae_difference_points": 0.44691420596268827,
+        "mae_percentile95_points": [
+          -0.501269482726308,
+          1.4295945197918296
+        ],
+        "rmse_difference_points": 0.55720726088731,
+        "rmse_percentile95_points": [
+          -0.5533640054851402,
+          1.8734792084391796
+        ],
+        "tied_absolute_error_games": 0
+      }
+    }
+  },
+  "full61": {
+    "bootstrap": {
+      "limitations": "one-week, independent-game assumption; no parameter, chronology or multiple-comparison adjustment",
+      "method": "paired percentile, same resampled games for every model",
+      "replicates": 20000,
+      "seed": 20261212,
+      "unit": "physical_game"
+    },
+    "metrics": {
+      "market": {
+        "mae_points": 11.245745839208281,
+        "mean_error_points": -0.15436367938765316,
+        "n": 61,
+        "rmse_points": 13.933529953754933
+      },
+      "shadow": {
+        "mae_points": 11.090305138186626,
+        "mean_error_points": -0.13771445825545547,
+        "n": 61,
+        "rmse_points": 13.846393283761028
+      },
+      "spplus": {
+        "mae_points": 11.798360655737707,
+        "mean_error_points": -0.257377049180328,
+        "n": 61,
+        "rmse_points": 14.596501938905055
+      }
+    },
+    "n": 61,
+    "paired": {
+      "shadow_minus_market": {
+        "a_lower_absolute_error_games": 38,
+        "b_lower_absolute_error_games": 23,
+        "mae_difference_points": -0.15544070102165541,
+        "mae_percentile95_points": [
+          -0.32346044696283,
+          0.01497714571606451
+        ],
+        "rmse_difference_points": -0.0871366699939049,
+        "rmse_percentile95_points": [
+          -0.28245134963168583,
+          0.11342291732994152
+        ],
+        "tied_absolute_error_games": 0
+      },
+      "shadow_minus_spplus": {
+        "a_lower_absolute_error_games": 32,
+        "b_lower_absolute_error_games": 29,
+        "mae_difference_points": -0.708055517551081,
+        "mae_percentile95_points": [
+          -1.7313920099402138,
+          0.2955571363363766
+        ],
+        "rmse_difference_points": -0.750108655144027,
+        "rmse_percentile95_points": [
+          -2.102554191821451,
+          0.4250880398390006
+        ],
+        "tied_absolute_error_games": 0
+      },
+      "spplus_minus_market": {
+        "a_lower_absolute_error_games": 29,
+        "b_lower_absolute_error_games": 32,
+        "mae_difference_points": 0.5526148165294256,
+        "mae_percentile95_points": [
+          -0.4131884853149444,
+          1.529066931753736
+        ],
+        "rmse_difference_points": 0.6629719851501221,
+        "rmse_percentile95_points": [
+          -0.45368726688488,
+          1.957225555527374
+        ],
+        "tied_absolute_error_games": 0
+      }
+    }
+  },
+  "games": [
+    {
+      "actual_away_margin": -7,
+      "away": "Vanderbilt",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856748",
+      "home": "Florida",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -16.057183617788823,
+        "shadow": -15.097808050917788,
+        "spplus": -11.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -14,
+      "away": "Kentucky (#11)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856751",
+      "home": "Missouri (#22)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -7.064534908273295,
+        "shadow": -7.472502912098069,
+        "spplus": -5.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -21,
+      "away": "Texas A&M",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856752",
+      "home": "Oklahoma",
+      "kickoff_conflict": true,
+      "predictions_away_margin": {
+        "market": -9.894651450533601,
+        "shadow": -10.189275167178721,
+        "spplus": -3.0
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 28,
+      "away": "Georgia (#1)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856753",
+      "home": "South Carolina (#17)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 18.525796061060596,
+        "shadow": 19.983937014442176,
+        "spplus": 18.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -14,
+      "away": "LSU (#21)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856754",
+      "home": "Tennessee (#8)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 0.46695739936229724,
+        "shadow": -0.9619889198025777,
+        "spplus": -1.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -42,
+      "away": "Arkansas",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856755",
+      "home": "Texas (#6)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -22.105610233563535,
+        "shadow": -21.49509126720238,
+        "spplus": -26.1
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 7,
+      "away": "Arizona (#23)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856865",
+      "home": "Kansas State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 9.119840317400008,
+        "shadow": 9.661277154727761,
+        "spplus": 8.0
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 2,
+      "away": "BYU (#10)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856866",
+      "home": "Kansas",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 7.525350300581667,
+        "shadow": 7.180608911084085,
+        "spplus": 10.7
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -7,
+      "away": "Colorado",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856867",
+      "home": "Cincinnati",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -4.672417844945246,
+        "shadow": -3.8484921846477937,
+        "spplus": -6.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 3,
+      "away": "Houston (#14)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856868",
+      "home": "West Virginia",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 11.199902658022335,
+        "shadow": 10.561099411938214,
+        "spplus": 12.5
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -31,
+      "away": "Iowa State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856869",
+      "home": "Central Florida",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -2.3343079170609062,
+        "shadow": -0.9514256779661145,
+        "spplus": -2.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 3,
+      "away": "Oklahoma State (#25)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856870",
+      "home": "Arizona State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 3.958509531400806,
+        "shadow": 3.3104542723455874,
+        "spplus": 7.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 10,
+      "away": "Texas Tech (#12)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856871",
+      "home": "Baylor",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 5.02971454484395,
+        "shadow": 4.559991856251715,
+        "spplus": 6.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 21,
+      "away": "Utah (#2)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401856872",
+      "home": "TCU",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 9.291951882001193,
+        "shadow": 9.400529703194415,
+        "spplus": 11.3
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -8,
+      "away": "Virginia Tech",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858302",
+      "home": "Miami Florida (#7)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -22.477624934426704,
+        "shadow": -23.033677182466707,
+        "spplus": -23.0
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 10,
+      "away": "Clemson",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858303",
+      "home": "Duke",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -15.715341793898963,
+        "shadow": -17.12092838030688,
+        "spplus": -12.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 18,
+      "away": "NC State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858304",
+      "home": "Florida State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -12.973394598679166,
+        "shadow": -12.512023059110449,
+        "spplus": -10.5
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -17,
+      "away": "North Carolina",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858305",
+      "home": "Virginia",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -1.2097107933719315,
+        "shadow": -0.7539342413479715,
+        "spplus": -1.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -32,
+      "away": "Pittsburgh",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858306",
+      "home": "Louisville",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -15.715341793898963,
+        "shadow": -16.14423539208005,
+        "spplus": -10.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -21,
+      "away": "SMU",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858307",
+      "home": "Notre Dame (#5)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -22.105610233563535,
+        "shadow": -22.320032577584406,
+        "spplus": -16.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 16,
+      "away": "Stanford",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858308",
+      "home": "California",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 2.1439707314440635,
+        "shadow": 3.342380140375206,
+        "spplus": 1.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -12,
+      "away": "Syracuse",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858309",
+      "home": "Boston College",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 3.001492948291022,
+        "shadow": 3.634106673371053,
+        "spplus": 3.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 21,
+      "away": "Wake Forest (#13)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858310",
+      "home": "Georgia Tech",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 22.10561023356354,
+        "shadow": 22.453948243542786,
+        "spplus": 25.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 17,
+      "away": "Iowa  (#15)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858527",
+      "home": "Illinois",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 11.46855137123734,
+        "shadow": 12.083684274296827,
+        "spplus": 8.0
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -2,
+      "away": "UCLA (#4)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858528",
+      "home": "Michigan",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 5.21822529971417,
+        "shadow": 5.301459162178615,
+        "spplus": 11.5
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 38,
+      "away": "Oregon (#16)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858529",
+      "home": "Michigan State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 18.08643964251425,
+        "shadow": 18.88803877260221,
+        "spplus": 18.7
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -3,
+      "away": "Northwestern",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858530",
+      "home": "Minnesota",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 3.958509531400806,
+        "shadow": 3.4258416738136157,
+        "spplus": 9.7
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -3,
+      "away": "Ohio State (#20)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858531",
+      "home": "Nebraska",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 4.403612969281549,
+        "shadow": 4.319658800294457,
+        "spplus": 4.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 1,
+      "away": "Rutgers",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858532",
+      "home": "Penn State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -25.19823045783583,
+        "shadow": -25.425153568988044,
+        "spplus": -25.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 32,
+      "away": "Wisconsin",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858533",
+      "home": "Purdue",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 7.7068715546169075,
+        "shadow": 7.155796884222643,
+        "spplus": 9.4
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -14,
+      "away": "Maryland",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858534",
+      "home": "USC (#18)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -18.803486448933327,
+        "shadow": -18.60269181301285,
+        "spplus": -17.4
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -3,
+      "away": "Indiana (#9)",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401858535",
+      "home": "Washington",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 10.576148909813725,
+        "shadow": 9.417277629143513,
+        "spplus": 10.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -7,
+      "away": "Colorado State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401860918",
+      "home": "Fresno State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -21.898525750207945,
+        "shadow": -23.182519916048978,
+        "spplus": -19.5
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -7,
+      "away": "Utah State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401860919",
+      "home": "Oregon State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -12.35703942345247,
+        "shadow": -11.292310335473761,
+        "spplus": -13.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -28,
+      "away": "Washington State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401860920",
+      "home": "Texas State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -13.855761625513587,
+        "shadow": -13.93936291108624,
+        "spplus": -19.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 2,
+      "away": "San Diego State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401860925",
+      "home": "Boise State (#24)",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -18.5572595493869,
+        "shadow": -18.230053970781892,
+        "spplus": -21.0
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -8,
+      "away": "Old Dominion",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401861968",
+      "home": "Connecticut",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -16.48503935216552,
+        "shadow": -16.754839307199347,
+        "spplus": -18.4
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 4,
+      "away": "Rice",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401862830",
+      "home": "Temple",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -3.6031829809888216,
+        "shadow": -3.252725167653851,
+        "spplus": -6.7
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 4,
+      "away": "East Carolina",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401862831",
+      "home": "Army",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -6.78731208906316,
+        "shadow": -6.4709920739388345,
+        "spplus": -3.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -28,
+      "away": "Charlotte",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401862832",
+      "home": "Tulsa",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -24.13749804802454,
+        "shadow": -24.985397304808934,
+        "spplus": -30.5
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -21,
+      "away": "South Florida",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401862833",
+      "home": "Florida Atlantic",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 0.46695739936229724,
+        "shadow": -0.5357476770472109,
+        "spplus": 3.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -4,
+      "away": "Memphis",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401862834",
+      "home": "Navy",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 4.556516481816206,
+        "shadow": 4.312544945423365,
+        "spplus": 10.3
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -4,
+      "away": "North Texas",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401862835",
+      "home": "Tulane",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 7.799312345653615,
+        "shadow": 8.589377284121268,
+        "spplus": 10.3
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 2,
+      "away": "UTSA",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401862836",
+      "home": "UAB",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 7.525350300581667,
+        "shadow": 6.859350256157158,
+        "spplus": 5.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -8,
+      "away": "Hawaii",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401864541",
+      "home": "Nevada",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -5.865475174815417,
+        "shadow": -5.735179296889693,
+        "spplus": -8.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 7,
+      "away": "New Mexico",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401864542",
+      "home": "Wyoming",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 9.94197512033875,
+        "shadow": 9.34857532498345,
+        "spplus": 13.9
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -6,
+      "away": "Northern Illinois",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401864543",
+      "home": "North Dakota State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -26.262755692897294,
+        "shadow": -25.796837408085505,
+        "spplus": -41.5
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 2,
+      "away": "UNLV",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401864544",
+      "home": "San Jose State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 8.86099707792459,
+        "shadow": 8.639373244635605,
+        "spplus": 7.0
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -49,
+      "away": "UTEP",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401864545",
+      "home": "Air Force",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -24.459168530459817,
+        "shadow": -24.836516453146828,
+        "spplus": -31.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -19,
+      "away": "Bowling Green",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401866468",
+      "home": "Toledo",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -17.92183358374484,
+        "shadow": -17.411144324820615,
+        "spplus": -23.7
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -1,
+      "away": "UL Monroe",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401869929",
+      "home": "Appalachian State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -16.057183617788823,
+        "shadow": -15.585797867457428,
+        "spplus": -22.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -45,
+      "away": "Arkansas State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401869938",
+      "home": "Louisiana Tech",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -16.313649276274255,
+        "shadow": -17.063704258512935,
+        "spplus": -14.3
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -14,
+      "away": "Coastal Carolina",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401869946",
+      "home": "UL Lafayette",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -13.06716131526196,
+        "shadow": -13.170070742078426,
+        "spplus": -14.0
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 38,
+      "away": "Georgia Southern",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401869953",
+      "home": "Troy",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 11.740566591276005,
+        "shadow": 12.316696039319638,
+        "spplus": 14.4
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -1,
+      "away": "Georgia State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401869958",
+      "home": "Marshall",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -1.3999663064034717,
+        "shadow": -1.6004472447061673,
+        "spplus": 1.1
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 12,
+      "away": "Delaware",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401871077",
+      "home": "New Mexico State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 4.556516481816206,
+        "shadow": 5.45761509821685,
+        "spplus": 5.8
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -11,
+      "away": "Florida International",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401871078",
+      "home": "Kennesaw State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -5.218225299714169,
+        "shadow": -6.260355564200907,
+        "spplus": -4.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -5,
+      "away": "Missouri State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401871079",
+      "home": "Jacksonville State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -13.514582330505768,
+        "shadow": -13.364429550672252,
+        "spplus": -18.4
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": -31,
+      "away": "Western Kentucky",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401871080",
+      "home": "Liberty",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": -19.130904744811822,
+        "shadow": -18.777261240758392,
+        "spplus": -29.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 3,
+      "away": "Middle Tennessee State",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401871081",
+      "home": "Sam Houston State",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 7.070485286736052,
+        "shadow": 8.020171269361464,
+        "spplus": 5.6
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    },
+    {
+      "actual_away_margin": 5,
+      "away": "South Alabama",
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "game_id": "401871101",
+      "home": "Southern Mississippi",
+      "kickoff_conflict": false,
+      "predictions_away_margin": {
+        "market": 5.497654303551944,
+        "shadow": 5.550577016452533,
+        "spplus": 5.2
+      },
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "shadow_freeze_utc": "2026-11-19T14:49:08.979391+00:00"
+    }
+  ],
+  "margin_convention": "away minus home points; prediction minus actual error",
+  "model_ids": {
+    "market": "frozen market_expected_away_margin (key-aware quote-implied location)",
+    "shadow": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+    "spplus": "NCAAFB-SPPLUS-PUBLISHED-BASELINE-V1-20261117"
+  },
+  "new_prospective_games": 0,
+  "research_state": "RETROSPECTIVE_FIXED61_MARGIN_DIAGNOSTIC",
+  "source_sha256": {
+    "frozen": "fca61cfa25ede6ca6374ddc1bf7f1de17d09f1d6adba3c3312855a516bb7a70a",
+    "ledger": "73a17b125ab5847d07eba7c8f0c993cb2d9b93164fcd2ce3ebcc871e06e19078",
+    "shadow": "d6313cff7d1fa3663ebaa07e32864f9165b7fbe09c2a9c5bb33bf11d17dd607c"
+  },
+  "spplus_spread_probability_status": "UNSUPPORTED_NO_VALIDATED_CONVERSION",
+  "wager_authorized": false
+}

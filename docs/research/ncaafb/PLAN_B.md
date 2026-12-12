@@ -83,7 +83,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; all 61 finals now primary-source verified; historical chronology and multiweek uncertainty remain open, and multiweek dependence/parameter uncertainty remain open |
 | Segment stability across seasons | Partial — original41 Moderate/Strong season cells, nominal binomial uncertainty and deletion sensitivities audited; broader independent stability remains open |
 | Prospective paper performance | Partial |
-| SP+ benchmark comparison | Partial — fixed61 source/unit/identity audit complete; declared observation follows quotes and independent chronology remains unverified |
+| SP+ benchmark comparison | Partial — fixed61 paired margin diagnostics complete; all paired error intervals include zero and independent chronology remains unverified |
 | Historical ROI and P&L evaluation | Partial |
 
 The [Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) adds two prospectively timestamped spread outcomes, with no actual cash P&L inferred. It is a small incremental sample, not completion of B5.
@@ -329,3 +329,10 @@ Research-only checksum-pinned aggregate CLI,6 focused tests, aggregate checks an
 [Source/unit/timing audit](SPPLUS_SOURCE_SUPPORT_20261212.md) matches61 original workbook forecasts to fixed/Shadow IDs and all margin/total/win-probability values;all61 are in the retained FBS reference. SP+ margins are home-minus-away points,opposite the Shadow/market convention. Publication clocks are absent;the importer derives capture from file mtime. All recorded observations follow original quotes by13.620hours. One workbook/fixed kickoff conflict remains (Texas A&M–Oklahoma,225minutes). Later snapshot values match but are not substituted or independent clock receipts.
 
 Source assertions and byte-identical replay pass;documentation/evidence only,no outcome scores repeated. B5 benchmark remains Partial;zero new prospective admissions or authority changes. Next: hash-pinned research-only paired margin MAE/RMSE on original61 SP+/market/Shadow forecasts and existing primary ledger,retaining orientation,clock conflict and retrospective uncertainty. Historical/Week13 independent capture/feature/training chronology remains blocked.
+
+
+## Fixed61 paired margin diagnostics — 2026-12-12
+
+[Paired margin evaluation](PAIRED_MARGIN_20261212.md) on61 original SP+/market/Shadow forecasts finds MAE11.798361/11.245746/11.090305 and RMSE14.596502/13.933530/13.846393. Shadow-minus-market MAE difference-0.155441 has paired game-bootstrap95% interval[-0.323460,+0.014977];all six paired MAE/RMSE intervals include zero. The preidentified60-game clock-conflict sensitivity retains the ranking but is not independent replication. No forecast,probability,eligibility or operational change is supported.
+
+New hash-pinned research CLI,8 focused tests,independent real-data formula/coverage/sign replay,byte-identical repeat and3 changed-input rejections pass. Prior verified ledger is consumed without new finals verification. B5 benchmark remains Partial;zero prospective admissions. Next: fixed61 published rounded SP+ML versus paired no-vig market probability scoring,with endpoint/rounding/quote coverage,explicit clipping,paired uncertainty and retrospective labeling. Historical independent timing and Week13 native quote/feature receipts remain blocked.
