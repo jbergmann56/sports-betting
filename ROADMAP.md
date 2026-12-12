@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB Plan A early-slope sensitivity — 2026-12-11
+
+- [x] On the named 56-game November 10 week-2 cohort, synthetic ±1000 slope perturbation left all three frozen V4 feature tables and tested spread structural fields exactly equal. The early branch masks `slope_gap`; this is conditional synthetic invariance, not original slope reconstruction or week-8 certification. See `docs/research/implementations/2026-12-11-ncaabb-early-slope-invariance.md`.
+- [ ] A8/A9: recover the original WEEK source and dated later-season pregame snapshots; independently test slope construction and the week-8 transition. No authorization change.
+
 ## NCAABB Plan A SRS provenance — 2026-12-09
 
 - [x] Audit all three November 10 embedded boards: 56/56 away and home pregame SRS values equal prior SRS per cohort; all 56 event IDs join across captures with zero differences in rating fields or games-before counts. Recorded rating as-of is 2026-10-31 and maximum result date is 2026-04-07. See `docs/research/implementations/2026-12-09-ncaabb-srs-provenance-audit.md`.
