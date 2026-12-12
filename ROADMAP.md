@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB Plan A week-boundary sensitivity — 2026-12-11
+
+- [x] Controlled 56-row November 10 archive sensitivity: changing current rating fields left frozen V4 Spread/ML/Total feature tables unchanged at synthetic week 7 (0/56) and changed all 56 at synthetic week 8; spread core/full segments changed 55/56 at week 8. This verifies only the frozen branch response, not original week chronology or historical parity. See `docs/research/implementations/2026-12-11-ncaabb-week-boundary-sensitivity.md`.
+- [ ] A9 certification: recover original WEEK source and independent, dated week-7/week-8 feature snapshots. A6–A8 source gates remain open; no release or authorization change.
+
 ## NCAABB Plan A early-slope sensitivity — 2026-12-11
 
 - [x] On the named 56-game November 10 week-2 cohort, synthetic ±1000 slope perturbation left all three frozen V4 feature tables and tested spread structural fields exactly equal. The early branch masks `slope_gap`; this is conditional synthetic invariance, not original slope reconstruction or week-8 certification. See `docs/research/implementations/2026-12-11-ncaabb-early-slope-invariance.md`.
