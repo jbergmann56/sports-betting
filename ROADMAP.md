@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB Plan A paired ML diagnostic — 2026-12-12
+
+- [x] Retrospective, one-date paired away-ML scoring on 51/56 Nov 10 games with V4, V5, same-quote no-vig market and final score: Brier 0.110505 / 0.111809 / 0.112619; log loss 0.332949 / 0.340253 / 0.348511. V5 does not improve this fixed cohort; no date-cluster uncertainty or promotion inference is available. See `docs/research/implementations/2026-12-12-ncaabb-nov10-ml-paired-diagnostic.md`.
+- [ ] A11/A12: lock per-game reproducible pair/grade artifact and extend to independent dates with verified cutoffs; keep spread/total push and segment/cash questions separate.
+
 ## NCAABB Plan A outcome-join coverage — 2026-12-12
 
 - [x] Join all 56 November 10 pregame board ESPN IDs to final away/home scores in the later archived result export (56/56). Both result CSVs are serializations of the same `NCAABB_espn_nov10.json` observation at 2026-11-11 06:50:08.952166 UTC, not independent outcome sources. The pregame board contains zero populated outcomes and its canonical batch has zero settlements. See `docs/research/implementations/2026-12-12-ncaabb-nov10-result-join-audit.md`.
