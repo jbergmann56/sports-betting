@@ -11,6 +11,13 @@ SPEC.loader.exec_module(MODULE)
 
 
 class PairedDiagnostic(unittest.TestCase):
+    def test_prior_date_cohort(self):
+        result = MODULE.audit(date="2026-11-09")
+        self.assertEqual((result["games"], result["away_wins"]), (29, 4))
+        self.assertAlmostEqual(result[MODULE.V4]["brier"], 0.07793538281995091)
+        self.assertAlmostEqual(result[MODULE.V5]["brier"], 0.08062558428457613)
+        self.assertAlmostEqual(result["MARKET_NO_VIG"]["brier"], 0.08009706949447505)
+
     def test_frozen_named_cohort(self):
         result = MODULE.audit()
         self.assertEqual((result["games"], result["away_wins"]), (51, 10))
