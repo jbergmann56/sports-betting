@@ -1,0 +1,385 @@
+{
+  "archive_sha256": "d26edebb597baa5aafa9a470380546fda084d5aba9f6041ad79c1dc16aab84c5",
+  "candidate_rows": 78,
+  "diagnostic_formula": "x=logit(p), w=p*(1-p), xbar_w=sum(w*x)/sum(w), I_slope=sum(w*(x-xbar_w)^2), reference_SE=1/sqrt(I_slope)",
+  "fitted_calibration_coefficients": false,
+  "models": [
+    {
+      "by_season": [
+        {
+          "distinct_forecasts_rounded12": 1,
+          "n": 16,
+          "year": 2024
+        },
+        {
+          "distinct_forecasts_rounded12": 1,
+          "n": 10,
+          "year": 2025
+        }
+      ],
+      "complete_or_quasi_separation_1d": false,
+      "distinct_forecasts_rounded12": 2,
+      "forecast_levels": [
+        {
+          "losses": 7,
+          "n": 16,
+          "p_rounded12": 0.553846153846,
+          "wins": 9
+        },
+        {
+          "losses": 5,
+          "n": 10,
+          "p_rounded12": 0.555555555556,
+          "wins": 5
+        }
+      ],
+      "identity_reference_slope_information": 7.279236324738576e-05,
+      "identity_reference_slope_se": 117.20795547937273,
+      "intercept_slope_design_rank": 2,
+      "logit_sd": 0.003433501165865964,
+      "losses": 12,
+      "model": "Pooled",
+      "n": 26,
+      "p_max": 0.5555555555555556,
+      "p_min": 0.5538461538461539,
+      "season_only_rank": 2,
+      "season_plus_logit_rank": 2,
+      "wins": 14
+    },
+    {
+      "by_season": [
+        {
+          "distinct_forecasts_rounded12": 2,
+          "n": 16,
+          "year": 2024
+        },
+        {
+          "distinct_forecasts_rounded12": 2,
+          "n": 10,
+          "year": 2025
+        }
+      ],
+      "complete_or_quasi_separation_1d": false,
+      "distinct_forecasts_rounded12": 4,
+      "forecast_levels": [
+        {
+          "losses": 4,
+          "n": 5,
+          "p_rounded12": 0.555027041551,
+          "wins": 1
+        },
+        {
+          "losses": 7,
+          "n": 14,
+          "p_rounded12": 0.567083765228,
+          "wins": 7
+        },
+        {
+          "losses": 0,
+          "n": 2,
+          "p_rounded12": 0.579606109794,
+          "wins": 2
+        },
+        {
+          "losses": 1,
+          "n": 5,
+          "p_rounded12": 0.595120241952,
+          "wins": 4
+        }
+      ],
+      "identity_reference_slope_information": 0.018552058050314166,
+      "identity_reference_slope_se": 7.341823720053434,
+      "intercept_slope_design_rank": 2,
+      "logit_sd": 0.055267199133254064,
+      "losses": 12,
+      "model": "Partial pooling",
+      "n": 26,
+      "p_max": 0.595120241951771,
+      "p_min": 0.5550270415507221,
+      "season_only_rank": 2,
+      "season_plus_logit_rank": 3,
+      "wins": 14
+    },
+    {
+      "by_season": [
+        {
+          "distinct_forecasts_rounded12": 16,
+          "n": 16,
+          "year": 2024
+        },
+        {
+          "distinct_forecasts_rounded12": 10,
+          "n": 10,
+          "year": 2025
+        }
+      ],
+      "complete_or_quasi_separation_1d": false,
+      "distinct_forecasts_rounded12": 26,
+      "forecast_levels": [
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.545617319174,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.549718853733,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.551482718082,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.553900696762,
+          "wins": 1
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.554749620291,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.555394605882,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.56282167215,
+          "wins": 1
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.563298138646,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.563715291132,
+          "wins": 1
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.564564187993,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.565675249082,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.566808724359,
+          "wins": 1
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.568493699943,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.576450471634,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.576503781497,
+          "wins": 1
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.579370087508,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.579786792823,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.584993025037,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.591633315085,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "n": 1,
+          "p_rounded12": 0.596829319236,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.598410276939,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.607140137351,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.6239280988,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.634522790704,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.663345129915,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.677110450198,
+          "wins": 1
+        }
+      ],
+      "identity_reference_slope_information": 0.1184986010160436,
+      "identity_reference_slope_se": 2.9049816166962463,
+      "intercept_slope_design_rank": 2,
+      "logit_sd": 0.14352105468291487,
+      "losses": 12,
+      "model": "Continuous",
+      "n": 26,
+      "p_max": 0.6771104501981332,
+      "p_min": 0.5456173191737124,
+      "season_only_rank": 2,
+      "season_plus_logit_rank": 3,
+      "wins": 14
+    },
+    {
+      "by_season": [
+        {
+          "distinct_forecasts_rounded12": 6,
+          "n": 16,
+          "year": 2024
+        },
+        {
+          "distinct_forecasts_rounded12": 6,
+          "n": 10,
+          "year": 2025
+        }
+      ],
+      "complete_or_quasi_separation_1d": false,
+      "distinct_forecasts_rounded12": 8,
+      "forecast_levels": [
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.408472012103,
+          "wins": 1
+        },
+        {
+          "losses": 3,
+          "n": 3,
+          "p_rounded12": 0.478260869565,
+          "wins": 0
+        },
+        {
+          "losses": 3,
+          "n": 6,
+          "p_rounded12": 0.489165763814,
+          "wins": 3
+        },
+        {
+          "losses": 4,
+          "n": 8,
+          "p_rounded12": 0.5,
+          "wins": 4
+        },
+        {
+          "losses": 2,
+          "n": 5,
+          "p_rounded12": 0.510834236186,
+          "wins": 3
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.521739130435,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.532467532468,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "n": 1,
+          "p_rounded12": 0.546769527483,
+          "wins": 1
+        }
+      ],
+      "identity_reference_slope_information": 0.058135883482668814,
+      "identity_reference_slope_se": 4.147418510149949,
+      "intercept_slope_design_rank": 2,
+      "logit_sd": 0.09744231142950376,
+      "losses": 12,
+      "model": "No-vig market",
+      "n": 26,
+      "p_max": 0.5467695274831245,
+      "p_min": 0.4084720121028743,
+      "season_only_rank": 2,
+      "season_plus_logit_rank": 3,
+      "wins": 14
+    }
+  ],
+  "new_forecasts_or_operational_changes": false,
+  "new_prospective_games": 0,
+  "objective": "Assess descriptive calibration intercept/slope identifiability without fitting or changing forecasts",
+  "outer_member": "slope_calibration_oct23/outer_predictions.csv",
+  "outer_member_sha256": "974a7794f48253e9d24e50614b799ad69a4340a23e6f11f722743b72a3e5ab32",
+  "physical_game_n": 26,
+  "reference_assumptions": "Expected information at alpha=0,beta=1 under independent Bernoulli outcomes; not a fitted SE, confidence interval or robust uncertainty estimate",
+  "season_n": 2,
+  "season_week_cluster_n": 10,
+  "verification": {
+    "finite_interior_probabilities": true,
+    "level_counts_and_outcomes_reconcile": true,
+    "pooled_season_confounding_verified": true,
+    "same26_game_ids_all_comparators": true,
+    "schur_complement_matches_full_information_inverse": true,
+    "simple_1d_separation_absent": true
+  }
+}

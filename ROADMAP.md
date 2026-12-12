@@ -365,4 +365,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Fold audit](docs/research/ncaafb/ORIGINAL_FOLD_INTEGRITY_20261211.md):26 outer test games/78 candidate rows,31 inner games/138 rows;zero same-fold overlap and two training-only saved choices reconciled. Repeated-fold/candidate counts are explicit; original retrospective and timestamp limits persist. No model/scorer/operational change.
 
-- [ ] Assess descriptive calibration slope/intercept identifiability from original26-game common outer forecasts: distinct values, season/week clusters and outcome support first; diagnostic estimates must not refit or replace operational probabilities.
+- [x] Assess descriptive calibration slope/intercept identifiability from original26-game common outer forecasts: distinct values, season/week clusters and outcome support first; diagnostic estimates must not refit or replace operational probabilities.
+
+
+## NCAAFB calibration identifiability (2026-12-12)
+
+[Design inventory](docs/research/ncaafb/CALIBRATION_IDENTIFIABILITY_20261212.md):26 games/10 week clusters,2/4/26 candidate forecast levels. Pooled slope is season-confounded; independent identity-reference sensitivity is weak even for Continuous. No fitted calibration coefficient or source probability change. B5 slope/intercept Partial; estimation remains open.
+
+- [ ] Estimate descriptive calibration-in-the-large and assess centered-logit free-slope diagnostics with likelihood and limited-cluster sensitivity on the fixed26-game population; keep diagnostic fitting separate from forecast/model recalibration.

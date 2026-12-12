@@ -79,7 +79,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Walk-forward validation | Partial |
 | Out-of-sample probability calibration | Partial |
 | Brier score and log-loss evaluation | Partial |
-| Calibration slope and intercept | Pending |
+| Calibration slope and intercept | Partial — original26-game identifiability/design inventory completed; descriptive estimates and uncertainty remain open |
 | Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; all 61 finals now primary-source verified; historical chronology and multiweek uncertainty remain open, and multiweek dependence/parameter uncertainty remain open |
 | Segment stability across seasons | Pending |
 | Prospective paper performance | Partial |
@@ -301,3 +301,10 @@ The56-member/27-CSV inventory finds no independent historical observation/execut
 [The fold audit](ORIGINAL_FOLD_INTEGRITY_20261211.md) reconciles78 outer rows to26 physical test games and138 inner rows to31 physical games/46 fold-game occurrences. Training2023/test2024 is15/16; training2023–24/test2025 is31/10. Same-fold train/test overlap is zero; all19 inner fold/week memberships exclude their targets. Both saved Continuous choices match minimum stored training-only prequential log loss. Sixteen2024 test games enter later2025 training as declared expanding history, not additional independent tests.
 
 Source/metadata assertions only, no model fitting or repeated performance scores. Retrospective design and missing historical observation/execution receipts persist; zero prospective admissions. B1–B5/B8 Partial; B6/B7 Pending. Next B5 calibration slope/intercept work begins with identifiability: distinct frozen forecasts, season/week clusters and outcome support on the original26-game common population, without operational probability changes.
+
+
+## Calibration slope/intercept identifiability — 2026-12-12
+
+[The original26-game design inventory](CALIBRATION_IDENTIFIABILITY_20261212.md) finds2/4/26 forecast levels for Pooled/Partial pooling/Continuous, with8 for the paired market baseline, across10 season/week clusters. All simple intercept/logit-slope designs have rank2 and overlapping outcomes;Pooled is constant within season and adds no rank beyond a season indicator. Identity-reference independent-Bernoulli slope-SE sensitivities are117.208/7.342/2.905 (market4.147), not fitted or robust uncertainty estimates. No calibration coefficient or probability is fitted/changed.
+
+B5 calibration slope/intercept advances Pending to Partial; estimates/uncertainty remain open. No model/operational authority, new prospective evidence, cash P&L or modeldata change. Next: descriptive calibration-in-the-large and centered-logit diagnostic estimation with explicit small-sample likelihood and limited-cluster sensitivity on the same26 games; no forecast rewrite or promotion.
