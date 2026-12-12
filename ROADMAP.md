@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB Plan A outcome-join coverage — 2026-12-12
+
+- [x] Join all 56 November 10 pregame board ESPN IDs to final away/home scores in the later archived result export (56/56). Both result CSVs are serializations of the same `NCAABB_espn_nov10.json` observation at 2026-11-11 06:50:08.952166 UTC, not independent outcome sources. The pregame board contains zero populated outcomes and its canonical batch has zero settlements. See `docs/research/implementations/2026-12-12-ncaabb-nov10-result-join-audit.md`.
+- [ ] A10/A11: define one capture-specific model/market/side pairing per physical game; verify quote and score chronology, push grading, then calculate retrospective calibration/segment diagnostics with one-date uncertainty. Account cash P&L remains separately gated.
+
 ## NCAABB Plan A week-boundary sensitivity — 2026-12-11
 
 - [x] Controlled 56-row November 10 archive sensitivity: changing current rating fields left frozen V4 Spread/ML/Total feature tables unchanged at synthetic week 7 (0/56) and changed all 56 at synthetic week 8; spread core/full segments changed 55/56 at week 8. This verifies only the frozen branch response, not original week chronology or historical parity. See `docs/research/implementations/2026-12-11-ncaabb-week-boundary-sensitivity.md`.
