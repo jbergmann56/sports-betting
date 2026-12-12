@@ -92,3 +92,8 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Research-only calibration diagnostic CLI
 
 [The fixed26 calibration diagnostic](../research/ncaafb/CALIBRATION_DIAGNOSTICS_20261212.md) uses scripts/research/ncaafb_calibration_diagnostics.py with a checksum-pinned external original archive. It estimates diagnostic offsets/slopes and nominal likelihood intervals, retaining constant/separated deletion states. It emits aggregate JSON only, cannot authorize bets or stakes, and does not update frozen probabilities, tiers, eligibility, Kelly or modeldata. The accompanying7 focused tests cover analytic solutions, missing/invalid/separated states and source integrity. Diagnostic parameter fitting is separate from production model fitting or promotion.
+
+
+## Research-only segment season diagnostic
+
+[Original41 segment support/stability](../research/ncaafb/SEGMENT_SEASON_STABILITY_20261212.md) uses scripts/research/ncaafb_segment_stability.py. Both external source members are checksum-pinned; empirical rates, nominal binomial intervals, exploratory Fisher tests and season deletion are aggregate diagnostics only. The26 outer games remain a subset of41, not additive evidence. Six focused tests cover boundary/missing-group and source-integrity cases. This CLI cannot change segment boundaries, probabilities, tiers, eligibility, Kelly, wagers or modeldata.

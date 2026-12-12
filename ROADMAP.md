@@ -379,4 +379,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Offsets/slopes and sensitivity](docs/research/ncaafb/CALIBRATION_DIAGNOSTICS_20261212.md) are research diagnostics only. Seven new tests and deterministic external replay pass. Nominal intervals are independent-likelihood approximations, not cluster-robust calibration authority; Pooled season confounding and a Partial pooling season-deletion separation remain explicit. No operational forecasts or modeldata changes.
 
-- [ ] Audit original41 Moderate/Strong segment support/stability by season, separating calibration from the26 original outer-test games and retaining small-cell uncertainty; no operational season-effect refit.
+- [x] Audit original41 Moderate/Strong segment support/stability by season, separating calibration from the26 original outer-test games and retaining small-cell uncertainty; no operational season-effect refit.
+
+
+## NCAAFB original segment season support (2026-12-12)
+
+[Original41 diagnostic](docs/research/ncaafb/SEGMENT_SEASON_STABILITY_20261212.md) finds a positive Strong–Moderate rate difference in3/3 seasons but tiny6/2/5 Strong cells; nominal binomial/Fisher and season-deletion uncertainty are explicit. The26-game slice is not independent additional evidence. Six focused tests and deterministic external replay pass; no model/operational change. B5 season stability Partial.
+
+- [ ] Inspect existing SP+ reports and original fixed61 benchmark fields, forecast units, game coverage and publication/observation timing before paired margin evaluation; retain unsupported probability states and original sources.

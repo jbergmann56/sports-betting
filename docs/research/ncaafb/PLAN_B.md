@@ -81,7 +81,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Brier score and log-loss evaluation | Partial |
 | Calibration slope and intercept | Partial — original26-game diagnostic offset/slope fits, nominal likelihood intervals and deletion sensitivities complete; broader independent validation/uncertainty remain open |
 | Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; all 61 finals now primary-source verified; historical chronology and multiweek uncertainty remain open, and multiweek dependence/parameter uncertainty remain open |
-| Segment stability across seasons | Pending |
+| Segment stability across seasons | Partial — original41 Moderate/Strong season cells, nominal binomial uncertainty and deletion sensitivities audited; broader independent stability remains open |
 | Prospective paper performance | Partial |
 | SP+ benchmark comparison | Partial |
 | Historical ROI and P&L evaluation | Partial |
@@ -315,3 +315,10 @@ B5 calibration slope/intercept advances Pending to Partial; estimates/uncertaint
 [Diagnostic fits](CALIBRATION_DIAGNOSTICS_20261212.md) separate slope-fixed1 offsets from centered-logit free slopes on the original26 games. All four nominal offset intervals include0. Pooled/Partial pooling/Continuous slopes are-36.315/18.280/5.521 (market3.192), with broad nominal profile intervals;Partial pooling's interval excludes1 under independent-likelihood assumptions but omitting2025 produces quasi-separation, and Pooled becomes unidentifiable after either season deletion. All missing/nonfinite states remain explicit. No coefficient is adopted or forecast replaced.
 
 Research-only checksum-pinned CLI plus7 new tests and byte-identical external replay pass. All40 week-deletion fits are finite; sensitivity ranges are not confidence intervals. B5 slope/intercept remains Partial and all frozen operational authority remains unchanged. No actual cash P&L, modeldata import or new prospective games. Next B5 task: original41 Moderate/Strong segment-by-season support and stability, preserving its separate calibration versus26-game outer-test roles.
+
+
+## Original41 segment-by-season support — 2026-12-12
+
+[Stability diagnostic](SEGMENT_SEASON_STABILITY_20261212.md):Moderate W–L by2023/24/25 is6–3/7–7/1–4;Strong5–1/2–0/4–1. Strong has the higher observed rate in each season, but its season sizes6/2/5 and wide nominal binomial intervals limit inference. Pooled41 Strong11/13 versus Moderate14/28 has unadjusted Fisher p=.0447;the contained26 outer slice6/7 versus8/19 has p=.0809, not independent replication. Leave-one-season-out rate differences remain positive but do not establish a stable future effect.
+
+Research-only checksum-pinned aggregate CLI,6 focused tests, aggregate checks and deterministic replay pass. B5 season stability advances Pending to Partial; no group probability, tier, eligibility, sizing, actual cash/modeldata or prospective change. Next B5 SP+ benchmark task: inspect existing reports and original fixed61 field/unit/ID/time support before any paired margin evaluation; no unsupported probability conversion.

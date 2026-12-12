@@ -1,0 +1,263 @@
+{
+  "actual_cash_pnl_computed": false,
+  "interval_limit": "Nominal marginal independent-Bernoulli intervals; not simultaneous or team/week-cluster robust",
+  "leave_one_season_out": [
+    {
+      "comparison": {
+        "status": "DESCRIPTIVE",
+        "strong_minus_moderate": 0.43609022556390975,
+        "two_sided_fisher_p_unadjusted": 0.0808695652173913
+      },
+      "n": 26,
+      "omitted_season": "2023",
+      "segments": {
+        "Moderate": {
+          "losses": 11,
+          "n": 19,
+          "nominal95_clopper_pearson": [
+            0.2025214389771628,
+            0.6650021559882646
+          ],
+          "rate": 0.42105263157894735,
+          "wins": 8
+        },
+        "Strong": {
+          "losses": 1,
+          "n": 7,
+          "nominal95_clopper_pearson": [
+            0.4212768029568048,
+            0.9963897031380994
+          ],
+          "rate": 0.8571428571428571,
+          "wins": 6
+        }
+      }
+    },
+    {
+      "comparison": {
+        "status": "DESCRIPTIVE",
+        "strong_minus_moderate": 0.31818181818181823,
+        "two_sided_fisher_p_unadjusted": 0.20771570870911293
+      },
+      "n": 25,
+      "omitted_season": "2024",
+      "segments": {
+        "Moderate": {
+          "losses": 7,
+          "n": 14,
+          "nominal95_clopper_pearson": [
+            0.23036054144806234,
+            0.7696394585519376
+          ],
+          "rate": 0.5,
+          "wins": 7
+        },
+        "Strong": {
+          "losses": 2,
+          "n": 11,
+          "nominal95_clopper_pearson": [
+            0.4822441476398273,
+            0.9771688017000404
+          ],
+          "rate": 0.8181818181818182,
+          "wins": 9
+        }
+      }
+    },
+    {
+      "comparison": {
+        "status": "DESCRIPTIVE",
+        "strong_minus_moderate": 0.3097826086956522,
+        "two_sided_fisher_p_unadjusted": 0.20281034007396637
+      },
+      "n": 31,
+      "omitted_season": "2025",
+      "segments": {
+        "Moderate": {
+          "losses": 10,
+          "n": 23,
+          "nominal95_clopper_pearson": [
+            0.3449466074523746,
+            0.7680858004617686
+          ],
+          "rate": 0.5652173913043478,
+          "wins": 13
+        },
+        "Strong": {
+          "losses": 1,
+          "n": 8,
+          "nominal95_clopper_pearson": [
+            0.47349032912479344,
+            0.9968402764687481
+          ],
+          "rate": 0.875,
+          "wins": 7
+        }
+      }
+    }
+  ],
+  "model_or_authority_changed": false,
+  "modeldata_import": false,
+  "new_prospective_games": 0,
+  "original26_outer_test_slice": {
+    "comparison": {
+      "status": "DESCRIPTIVE",
+      "strong_minus_moderate": 0.43609022556390975,
+      "two_sided_fisher_p_unadjusted": 0.0808695652173913
+    },
+    "n": 26,
+    "segments": {
+      "Moderate": {
+        "losses": 11,
+        "n": 19,
+        "nominal95_clopper_pearson": [
+          0.2025214389771628,
+          0.6650021559882646
+        ],
+        "rate": 0.42105263157894735,
+        "wins": 8
+      },
+      "Strong": {
+        "losses": 1,
+        "n": 7,
+        "nominal95_clopper_pearson": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "rate": 0.8571428571428571,
+        "wins": 6
+      }
+    }
+  },
+  "original41_calibration": {
+    "comparison": {
+      "status": "DESCRIPTIVE",
+      "strong_minus_moderate": 0.34615384615384615,
+      "two_sided_fisher_p_unadjusted": 0.04470945209910544
+    },
+    "n": 41,
+    "segments": {
+      "Moderate": {
+        "losses": 14,
+        "n": 28,
+        "nominal95_clopper_pearson": [
+          0.306470961532318,
+          0.693529038467682
+        ],
+        "rate": 0.5,
+        "wins": 14
+      },
+      "Strong": {
+        "losses": 2,
+        "n": 13,
+        "nominal95_clopper_pearson": [
+          0.5455289443234422,
+          0.9807933280174715
+        ],
+        "rate": 0.8461538461538461,
+        "wins": 11
+      }
+    }
+  },
+  "outer_slice_limit": "The26 games are contained in41; not independent additive evidence or untouched validation",
+  "seasons": [
+    {
+      "comparison": {
+        "status": "DESCRIPTIVE",
+        "strong_minus_moderate": 0.16666666666666674,
+        "two_sided_fisher_p_unadjusted": 0.6043956043956041
+      },
+      "n": 15,
+      "season": "2023",
+      "segments": {
+        "Moderate": {
+          "losses": 3,
+          "n": 9,
+          "nominal95_clopper_pearson": [
+            0.29929505620854036,
+            0.9251453685803082
+          ],
+          "rate": 0.6666666666666666,
+          "wins": 6
+        },
+        "Strong": {
+          "losses": 1,
+          "n": 6,
+          "nominal95_clopper_pearson": [
+            0.35876542100232517,
+            0.9957892554855106
+          ],
+          "rate": 0.8333333333333334,
+          "wins": 5
+        }
+      }
+    },
+    {
+      "comparison": {
+        "status": "DESCRIPTIVE",
+        "strong_minus_moderate": 0.5,
+        "two_sided_fisher_p_unadjusted": 0.475
+      },
+      "n": 16,
+      "season": "2024",
+      "segments": {
+        "Moderate": {
+          "losses": 7,
+          "n": 14,
+          "nominal95_clopper_pearson": [
+            0.23036054144806234,
+            0.7696394585519376
+          ],
+          "rate": 0.5,
+          "wins": 7
+        },
+        "Strong": {
+          "losses": 0,
+          "n": 2,
+          "nominal95_clopper_pearson": [
+            0.15811388300841897,
+            1.0
+          ],
+          "rate": 1.0,
+          "wins": 2
+        }
+      }
+    },
+    {
+      "comparison": {
+        "status": "DESCRIPTIVE",
+        "strong_minus_moderate": 0.6000000000000001,
+        "two_sided_fisher_p_unadjusted": 0.2063492063492064
+      },
+      "n": 10,
+      "season": "2025",
+      "segments": {
+        "Moderate": {
+          "losses": 4,
+          "n": 5,
+          "nominal95_clopper_pearson": [
+            0.0050507633794680575,
+            0.7164179361180895
+          ],
+          "rate": 0.2,
+          "wins": 1
+        },
+        "Strong": {
+          "losses": 1,
+          "n": 5,
+          "nominal95_clopper_pearson": [
+            0.2835820638819105,
+            0.9949492366205319
+          ],
+          "rate": 0.8,
+          "wins": 4
+        }
+      }
+    }
+  ],
+  "source_member_hashes": {
+    "slope_calibration_oct23/frozen_primary_population.csv": "cb85b4d2119d18e9dbfcece2f8db5fc079a806541797c6660860cf2fd50041c2",
+    "slope_calibration_oct23/outer_predictions.csv": "974a7794f48253e9d24e50614b799ad69a4340a23e6f11f722743b72a3e5ab32"
+  },
+  "test_limit": "Fisher association tests are unadjusted and exploratory on retrospectively selected segments"
+}
