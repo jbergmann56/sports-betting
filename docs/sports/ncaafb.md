@@ -102,3 +102,8 @@ The [Week 13 source audit](../research/ncaafb/WEEK13_SOURCE_AUDIT_20261204.md) r
 ## Research-only paired margin benchmark (2026-12-12)
 
 The isolated [fixed61 margin evaluator](../research/ncaafb/PAIRED_MARGIN_20261212.md) compares saved SP+/market/Shadow point margins against the existing primary verification ledger,with checksum-pinned inputs and paired bootstrap intervals. Eight focused tests and external replay/corruption checks pass. All paired MAE/RMSE intervals include zero. Source timing remains unverified;this is not a live scorer,probability conversion,operational model or eligibility/sizing change. Frozen probabilities and original authorization remain unchanged.
+
+
+## Research-only rounded SP+ ML benchmark (2026-12-12)
+
+The isolated [fixed61 ML evaluator](../research/ncaafb/SPPLUS_ML_20261212.md) uses original published rounded SP+ home-win probabilities and paired archived no-vig ML prices across61 physical games,including Pass rows. Brier/log loss and paired intervals include explicit endpoint,clipping,rounding and clock-conflict sensitivity. Eight focused tests and external replay/corruption checks pass. Both paired loss-difference intervals include zero. No probability calibration,ML coverage expansion,eligibility,tiers,sizing or operational authority changes;historical timing remains unverified.

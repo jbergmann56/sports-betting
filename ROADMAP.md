@@ -400,4 +400,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Research-only margin CLI/results](docs/research/ncaafb/PAIRED_MARGIN_20261212.md):SP+/market/Shadow MAE11.798/11.246/11.090;all paired MAE/RMSE intervals include zero. Known60-game clock-conflict sensitivity remains descriptive. Eight focused tests,independent formula/sign replay,deterministic repeat and3 changed-input rejections pass. No frozen source,model,probability,tier,eligibility,sizing,cash P&L or modeldata change;B5 Partial.
 
-- [ ] Score original fixed61 rounded SP+ML versus paired no-vig market probabilities after recording endpoint/rounding and exact quote coverage;explicit clipping,paired uncertainty,retrospective status,no Kelly/refit or new authority.
+- [x] Score original fixed61 rounded SP+ML versus paired no-vig market probabilities after recording endpoint/rounding and exact quote coverage;explicit clipping,paired uncertainty,retrospective status,no Kelly/refit or new authority.
+
+
+## NCAAFB fixed61 SP+ ML scoring (2026-12-12)
+
+[Research ML benchmark](docs/research/ncaafb/SPPLUS_ML_20261212.md):all61 paired games,including56 Pass. SP+ Brier/log loss.181011/.545235 versus market.172648/.526929;both paired difference intervals include zero. Endpoint,clipping,rounding envelope and60-game clock-conflict sensitivity remain descriptive. Eight focused tests,independent replay,deterministic repeat and2 input-corruption rejections pass. No source/model/operational or prospective change;B5 Partial.
+
+- [ ] Inventory original fixed61 favorite/underdog and exact odds-range support using original market-price-only selection,one observation per physical game,explicit balanced-price cases,Pass rows,endpoints and timing states;no threshold optimization or probability refit.

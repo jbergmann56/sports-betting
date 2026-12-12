@@ -83,7 +83,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Sample-size and uncertainty analysis | Partial — paired game-bootstrap intervals added for the recovered 61-game Shadow cohort; all 61 finals now primary-source verified; historical chronology and multiweek uncertainty remain open, and multiweek dependence/parameter uncertainty remain open |
 | Segment stability across seasons | Partial — original41 Moderate/Strong season cells, nominal binomial uncertainty and deletion sensitivities audited; broader independent stability remains open |
 | Prospective paper performance | Partial |
-| SP+ benchmark comparison | Partial — fixed61 paired margin diagnostics complete; all paired error intervals include zero and independent chronology remains unverified |
+| SP+ benchmark comparison | Partial — fixed61 margin and rounded ML diagnostics complete; paired loss intervals include zero and independent chronology remains unverified |
 | Historical ROI and P&L evaluation | Partial |
 
 The [Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md) adds two prospectively timestamped spread outcomes, with no actual cash P&L inferred. It is a small incremental sample, not completion of B5.
@@ -336,3 +336,10 @@ Source assertions and byte-identical replay pass;documentation/evidence only,no 
 [Paired margin evaluation](PAIRED_MARGIN_20261212.md) on61 original SP+/market/Shadow forecasts finds MAE11.798361/11.245746/11.090305 and RMSE14.596502/13.933530/13.846393. Shadow-minus-market MAE difference-0.155441 has paired game-bootstrap95% interval[-0.323460,+0.014977];all six paired MAE/RMSE intervals include zero. The preidentified60-game clock-conflict sensitivity retains the ranking but is not independent replication. No forecast,probability,eligibility or operational change is supported.
 
 New hash-pinned research CLI,8 focused tests,independent real-data formula/coverage/sign replay,byte-identical repeat and3 changed-input rejections pass. Prior verified ledger is consumed without new finals verification. B5 benchmark remains Partial;zero prospective admissions. Next: fixed61 published rounded SP+ML versus paired no-vig market probability scoring,with endpoint/rounding/quote coverage,explicit clipping,paired uncertainty and retrospective labeling. Historical independent timing and Week13 native quote/feature receipts remain blocked.
+
+
+## Fixed61 SP+ rounded ML diagnostics — 2026-12-12
+
+[Binary ML benchmark](SPPLUS_ML_20261212.md) scores all61 original same-game probabilities/price pairs and primary finals,including56 Pass/5 A existing. SP+ versus no-vig market Brier is.181011/.172648;log loss.545235/.526929. Paired SP+-minus-market differences+.008363 and+.018306 have95% intervals[-.005546,+.023511] and[-.019193,+.059656],both including zero. One published100% endpoint won;raw/clip sensitivity and assumed±.005 rounding envelopes are explicit,not calibrated probabilities. Known60-game kickoff-conflict sensitivity retains the observed ordering.
+
+Eight focused tests,independent decimal-odds/score/coverage replay,byte-identical repeat and2 changed-input rejections pass. No finals re-verification,new prospective games,probability/tier/eligibility/sizing/operational change or modeldata import. B5 benchmark remains Partial. Next B3 task:original fixed61 favorite/underdog and odds-range support inventory using price-only selection,physical-game denominators and explicit balanced-price/endpoint/Pass states,before subgroup scoring or threshold optimization. Historical/Week13 independent timing gates remain blocked.
