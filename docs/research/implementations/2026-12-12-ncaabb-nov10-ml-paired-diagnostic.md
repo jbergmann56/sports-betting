@@ -28,3 +28,7 @@ Paired V5 minus V4 Brier is +0.00130388 (higher/worse); V4 has lower squared err
 ## Decision and remaining evidence
 
 The hypothesis that V5 improves this cohort's away-ML probability scoring is not supported here. This does not establish that V4 is generally better: the sample is selected by shared quote/model coverage, one date, one side, and includes ten wins. No spread/total comparison or push grading is included. Archived quote status is a recorded claim, not independent raw-response timestamp certification. Neither release, tier, probability, EV, Kelly, wager authorization nor historical evidence is changed. ROI, segment profitability, actual cash P&L, out-of-sample and prospective metrics remain unavailable. Next: lock a reproducible per-game pairing/grade artifact, extend to independently dated cohorts with verified cutoffs, then assess calibration with date-block uncertainty and market-specific push conventions.
+
+## Reproduction checkpoint
+
+The read-only runner `python scripts/research/ncaabb/nov10_ml_paired.py` reproduces the 51-game paired table from the two hash-pinned archive members. It fails on changed archive/result hashes, changed 56/51 population coverage, non-pregame quote/score order, moneyline ties, or invalid probabilities. `tests/test_ncaabb_nov10_ml_paired.py` pins the named cohort, release comparison and Brier values; it does not claim general calibration. Focused test: 1/1 passed. Full suite and frozen audit are reported in the run checkpoint. Source data and account records remain outside new Git files.
