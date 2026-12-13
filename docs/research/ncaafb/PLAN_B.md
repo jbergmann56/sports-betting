@@ -65,7 +65,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 | Research task | Status |
 |---|---|
 | Existing PFPA model evaluation | Partial |
-| Offensive and defensive feature evaluation | Pending |
+| Offensive and defensive feature evaluation | Partial — fixed prior PF/PA formula,component-storage gaps and release domain audited;independent feature effects remain open |
 | Over versus under segmentation | Pending |
 | Projected total calibration | Pending |
 | Totals-line range segmentation | Pending |
@@ -373,3 +373,10 @@ Read-only schema/mass/normalization/export-parity assertions and byte-identical 
 Recursive target-hash search across22 ZIP-compatible containers/1216 member instances finds no8fb519… ledger. Recovered all.csv v17 is a different100-row Week14 revision(d20acb…);run_receipt.json v1 describesNov28/420 rows and hashes26d06…,not either Week14 candidate. Current CSV declares Nov29T16:00Z feature cutoff and Dec4 07:49CT user receipt time,explicitly not bookmaker quote time;retrospective/native timing gaps remain. No version is restored and no ledger reconstructed.
 
 Manifest/ancestry/receipt assertions and byte-identical repeat pass;documentation/allowlisted evidence only,no new metric,performance/prospective game or authority/import change. Exact ledger recovery remains blocked pending a read-only older-version/original export plus matching input/receipt bytes. Next unblocked B4 task:PFPA offense/defense feature and release-domain inventory from recovered R13 sources/feature tables,without scorer execution,fitting or model changes. All overall statuses remain unchanged.
+
+
+## PFPA offense/defense source inventory — 2026-12-13
+
+[Source/domain audit](PFPA_SOURCE_INVENTORY_20261213.md) confirms the original and R13 PFPA total is the equal-weight sum of four prior team scoring/allowing averages,not fitted offense/defense coefficients. Audited exports retain only the combined scalar:241/241 original and376/376 retrospective values,67/67 retrospective board values,but65/67 in the preserved Nov26 snapshot. Separate components/denominators are not stored;two original missing rows remain unchanged. Same-event score columns are not pregame component averages.
+
+The selective Under gap<=-5,research54/99,Lean/zero allocation and conditional-only integer-total treatment remain source rules;no general totals model or new domain is released. Source/formula/domain/coverage/ID/algebra assertions and exact repeat pass;no scorer or fitting. B4 offense/defense Pending→Partial(definitions/coverage);other statuses unchanged. Next:separate retrospective component ledger for the376 original IDs from retained765-row schedule,strict prior FBS/regular-week inputs,PFPA reconciliation only. No original input replacement,SRS/Z replay,missing-snapshot fill or native-ledger/prospective claim.

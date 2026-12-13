@@ -112,3 +112,8 @@ The isolated [fixed61 ML evaluator](../research/ncaafb/SPPLUS_ML_20261212.md) us
 ## Research-only fixed ML price bands (2026-12-12)
 
 [Favorite-price reliability CLI](../research/ncaafb/ML_PRICE_BAND_DIAGNOSTICS_20261212.md) partitions original61 SP+/market ML forecasts into the previously recorded9/22/23/7-game bands,one canonical favorite observation per game. Broad nominal Wilson intervals and all8 paired proper-loss intervals do not support a cutoff or calibration change. Eight focused tests and external replay/corruption checks pass. No source,model,probability,eligibility,tier,sizing or operational authority changes;timing remains unverified and underdog loss views are dependent complements.
+
+
+## PFPA source-definition audit (2026-12-13)
+
+[Original PFPA and offense/defense coverage](../research/ncaafb/PFPA_SOURCE_INVENTORY_20261213.md) documents fixed equal-weight prior points-for/against averages,regular FBS/FBS W8+ feature domain and the existing selective Under research rule. Audited exports do not persist separate components/denominators. Integer totals remain conditional-only;Over has no legacy emitted probability. Definitions/coverage are research evidence,not a new release,calibration or eligibility/sizing change. Source assertions and exact repeat pass;original snapshots remain immutable.

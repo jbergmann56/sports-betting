@@ -1,0 +1,209 @@
+{
+  "archived_code_executed": false,
+  "checks": {
+    "data_coverage_finite_and_id_assertions": true,
+    "legacy_and_adapter_under_gate_match": true,
+    "legacy_and_r13_formula_text_match": true,
+    "synthetic_decomposition_identity": true
+  },
+  "data_tables": [
+    {
+      "container": "full_R13",
+      "finite_pfpa_rows": 376,
+      "member": "data/feature_audit/cfb_retrospective_features.csv",
+      "missing_pfpa_rows": [],
+      "pfpa_field": "pfpa",
+      "pfpa_range_points": [
+        41.0,
+        72.95
+      ],
+      "raw_same_event_score_columns_present": false,
+      "rows": 376,
+      "same_saved_schedule_id_matches": 376,
+      "saved_scheduled_start_range_utc": [
+        "2026-10-20T23:00:00.000Z",
+        "2026-11-29T04:00:00.000Z"
+      ],
+      "separate_prior_points_for_points_against_averages_and_denominators_stored": false,
+      "sha256": "b1ad8c01aff8c0ea261d8d7240c613bb88857cc9d94c2615460e81c6eacb9127",
+      "source_observed_utc_values": null,
+      "unique_game_ids": 376,
+      "week_counts": {
+        "10": 62,
+        "11": 67,
+        "12": 66,
+        "13": 69,
+        "8": 56,
+        "9": 56
+      }
+    },
+    {
+      "container": "full_R13",
+      "finite_pfpa_rows": 67,
+      "member": "data/feature_audit/cfb_board_features_research.csv",
+      "missing_pfpa_rows": [],
+      "pfpa_field": "pfpa",
+      "pfpa_range_points": [
+        41.14545454545455,
+        72.95
+      ],
+      "raw_same_event_score_columns_present": false,
+      "rows": 67,
+      "same_saved_schedule_id_matches": 67,
+      "saved_scheduled_start_range_utc": [
+        "2026-11-27T01:00:00.000Z",
+        "2026-11-29T04:00:00.000Z"
+      ],
+      "separate_prior_points_for_points_against_averages_and_denominators_stored": false,
+      "sha256": "f107933608c7bd6a21b100e9724fae215794318b63cfd0a58eb6a9ff50ab1a05",
+      "source_observed_utc_values": {
+        "2026-11-27T03:50:00Z": 67
+      },
+      "unique_game_ids": 67,
+      "week_counts": {
+        "13": 67
+      }
+    },
+    {
+      "container": "full_R13",
+      "finite_pfpa_rows": 65,
+      "member": "data/snapshots/20261126/features_NCAAFB.csv",
+      "missing_pfpa_rows": [
+        "Boston College @ Miami Florida",
+        "Marshall @ UL Monroe"
+      ],
+      "pfpa_field": "pfpa",
+      "pfpa_range_points": [
+        41.1454545,
+        72.95
+      ],
+      "raw_same_event_score_columns_present": false,
+      "rows": 67,
+      "same_saved_schedule_id_matches": 0,
+      "saved_scheduled_start_range_utc": null,
+      "separate_prior_points_for_points_against_averages_and_denominators_stored": false,
+      "sha256": "0176bf33f7cb7d7659badc980948df70461ba48a5928834105eba1ef42c7b101",
+      "source_observed_utc_values": null,
+      "unique_game_ids": null,
+      "week_counts": {
+        "NOT_STORED": 67
+      }
+    },
+    {
+      "container": "nested_original_week11",
+      "finite_pfpa_rows": 241,
+      "member": "results/features_weeks8_11.csv",
+      "missing_pfpa_rows": [],
+      "pfpa_field": "PFPA_Total",
+      "pfpa_range_points": [
+        41.0,
+        71.83333333333334
+      ],
+      "raw_same_event_score_columns_present": true,
+      "rows": 241,
+      "same_saved_schedule_id_matches": 241,
+      "saved_scheduled_start_range_utc": [
+        "2026-10-20T23:00:00.000Z",
+        "2026-11-15T04:59:00.000Z"
+      ],
+      "separate_prior_points_for_points_against_averages_and_denominators_stored": false,
+      "sha256": "b50b83ed169663e49e219425954a629373e49d2cebe4c02be99080930346a7b3",
+      "source_observed_utc_values": null,
+      "unique_game_ids": 241,
+      "week_counts": {
+        "10": 62,
+        "11": 67,
+        "8": 56,
+        "9": 56
+      }
+    }
+  ],
+  "domain": {
+    "feature_builder_min_week": 8,
+    "postseason_fcs_early_season_certified": false,
+    "regular_fbs_fbs_only": true,
+    "single_season": true,
+    "source_declared_clock_guard_not_independent_authentication": true
+  },
+  "feature_formula": {
+    "coefficients_fitted": false,
+    "defense_pair_mean": "(PA_A/G_A + PA_H/G_H)/2",
+    "independent_components_identifiable_from_scalar_alone": false,
+    "offense_pair_mean": "(PF_A/G_A + PF_H/G_H)/2",
+    "prior_population": "completed same-season regular FBS-v-FBS games in earlier nominal weeks only",
+    "total": "(PF_A/G_A + PA_H/G_H + PF_H/G_H + PA_A/G_A)/2",
+    "total_equals_offense_plus_defense": true
+  },
+  "feature_receipt": {
+    "cutoff": "2026-11-24T00:00:00+00:00",
+    "retrospective": true,
+    "rows": 376,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze",
+    "source_observed": "2026-11-27T03:50:00+00:00",
+    "week": 13
+  },
+  "financial_values_exported": false,
+  "legacy_rule": {
+    "component_shared_champion_challenger": true,
+    "gate": "PFPA minus offered total <= -5; valid price; integer or half-point total",
+    "general_totals_probability_model_released": false,
+    "half_point_state": "stored research win scalar with zero push; not general totals calibration",
+    "integer_line_state": "CONDITIONAL_DECISIVE_ONLY; unconditional win/push/loss unavailable",
+    "label": "EXISTING-OU-RESEARCH-UNCHANGED",
+    "market": "full-game total",
+    "normal_allocation": "ZERO_IN_SOURCE",
+    "over_probability_emitted_by_legacy_export": false,
+    "research_probability_scalar": "54/99",
+    "selection": "Under",
+    "tier": "Lean"
+  },
+  "modeldata_import_performed": false,
+  "new_feature_values_generated": false,
+  "new_outcome_metrics": false,
+  "new_prospective_games": 0,
+  "original_week11_archive_sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb",
+  "raw_schedule": {
+    "division_pair": [
+      "fbs",
+      "fbs"
+    ],
+    "prior_week13_completed_flags": 695,
+    "prior_week13_rows": 695,
+    "rows": 765,
+    "same_event_points_are_not_pregame_component_averages": true,
+    "season": "2026",
+    "type": "regular",
+    "week_counts": {
+      "1": 51,
+      "10": 62,
+      "11": 67,
+      "12": 66,
+      "13": 69,
+      "15": 1,
+      "2": 49,
+      "3": 57,
+      "4": 58,
+      "5": 56,
+      "6": 58,
+      "7": 59,
+      "8": 56,
+      "9": 56
+    }
+  },
+  "research_state": "PFPA_FEATURE_DEFINITION_AND_DOMAIN_INVENTORY_ONLY",
+  "source_archive": {
+    "filename": "NCAAFB_RESEARCH_AUTHORITY_R13.zip",
+    "library_file_id": "libfile_d47bc04203d88191b521455ffa796894",
+    "sha256": "5f93116453d6a00c736a375c593bb85c03256424ba68908ab8b51b5f1be9437e"
+  },
+  "source_branch_checkpoint": "3ad2ab5db3738b5343d29be7b111b06209c31263",
+  "source_member_sha256": {
+    "data/feature_audit/cfb_rebuild_receipt.json": "56a7e724fd3aff6ab7b9b51cd7d07e8bc007dac930492b908c4a92b237600dda",
+    "data/feature_audit/cfb_retrospective_schedule.csv": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+    "nested_original/build11.py": "aa0ea90f71b9c84698cbf461caccf29c111c072926ee652fb1490394332dea39",
+    "nested_original/ratings_tail.py": "8c8ec06764f7157339502d061ee566db74e6f43ee45ddd13b3ee4cec55ae9809",
+    "nested_original/score_both.py": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6",
+    "src/sports_platform/models/cfb_features.py": "855ca8bb81c1d119b26d59bfda02564b6d2226ecbd09db22ace5abe4955a5ab4",
+    "tools/score_all.py": "c9ad7ae5dd8c2aec4b9b7b377bfdfc0cf6695e4e6e6273caa8714d2ee9fa4547"
+  }
+}
