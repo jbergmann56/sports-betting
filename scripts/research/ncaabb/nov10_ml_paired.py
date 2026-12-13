@@ -63,7 +63,12 @@ def audit(archive_path=ARCHIVE, date="2026-11-10"):
     boards = {e["event_id"]: json.loads(e["raw_board_json"]) for e in batch["events"]}
     scores = {(r["event_id"], r["model_version"]): r for r in batch["model_scores"]
               if r["market"] == "Moneyline" and r["selection_side"] == "Away"}
+    v4_by_event = {}
+    for row in batch["model_scores"]:
+        if row["market"] == "Moneyline" and row["model_version"] == V4:
+            v4_by_event.setdefault(row["event_id"], []).append(row)
     paired = []
+    selected_sides = {"Home": 0, "Away": 0}
     for event_id, board in boards.items():
         if not all((event_id, release) in scores for release in (V4, V5)):
             continue
@@ -73,6 +78,16 @@ def audit(archive_path=ARCHIVE, date="2026-11-10"):
         if result is None or board["away_moneyline"] is None or board["home_moneyline"] is None:
             continue
         rows = [scores[event_id, release] for release in (V4, V5)]
+        selected = [r for r in v4_by_event[event_id] if r["tier"] is not None]
+        if len(selected) != 1:
+            raise ValueError("ambiguous V4 selected side")
+        selected_row = selected[0]
+        selected_sides[selected_row["selection_side"]] += 1
+        oriented = float(selected_row["model_probability"])
+        if selected_row["selection_side"] == "Home":
+            oriented = 1 - oriented
+        if abs(oriented - float(rows[0]["model_probability"])) > 1e-12:
+            raise ValueError("V4 Away probability differs from selected-side orientation")
         if not all(iso(r["quote_captured_utc"]) < iso(r["scored_at_utc"]) < iso(board["start_time_utc"]) for r in rows):
             raise ValueError("non-pregame score or quote")
         y = int(float(result["away_score"]) > float(result["home_score"]))
@@ -82,7 +97,8 @@ def audit(archive_path=ARCHIVE, date="2026-11-10"):
         paired.append((y, float(rows[0]["model_probability"]), float(rows[1]["model_probability"]), pa / (pa + ph)))
     if len(boards) != config["boards"] or len(paired) != config["paired"]:
         raise ValueError("named population or pairing coverage changed")
-    out = {"date": date, "games": len(paired), "away_wins": sum(y for y, *_ in paired), "evidence_class": "ONE_DATE_RETROSPECTIVE"}
+    out = {"date": date, "games": len(paired), "away_wins": sum(y for y, *_ in paired),
+           "v4_selected_sides": selected_sides, "evidence_class": "ONE_DATE_RETROSPECTIVE"}
     for label, pos in ((V4, 1), (V5, 2), ("MARKET_NO_VIG", 3)):
         probabilities = [r[pos] for r in paired]
         if not all(0 < p < 1 for p in probabilities):
