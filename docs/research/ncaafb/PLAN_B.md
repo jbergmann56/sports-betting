@@ -55,7 +55,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 |---|---|
 | Existing Week 8+ model evaluation | Partial |
 | SRS-implied win probability calibration | Partial |
-| Favorite versus underdog segmentation | Partial — fixed61 source roles/price support and complementary-score identifiability audited; subgroup reliability and independent validation remain open |
+| Favorite versus underdog segmentation | Partial — fixed61 role/price support and descriptive band reliability/losses audited; independent subgroup validation remains open |
 | Odds-range optimization | Pending |
 | Spread and moneyline probability coherence | Pending |
 | Model-specific tier optimization | Pending |
@@ -350,3 +350,10 @@ Eight focused tests,independent decimal-odds/score/coverage replay,byte-identica
 [Source-only support audit](ML_ROLE_ODDS_SUPPORT_20261212.md) finds33 home/28 away favorites,61 paired favorite/underdog observations and zero balanced games. Four underdogs have negative prices;sign-only classification is invalid. Eight disjoint odds bands contain9/22/23/11/11/21/22/3 side rows;the11-row near-even negative band has only7 games. Original56 Pass/5 A existing labels and the one-game100%/0% endpoint pair remain preserved. SP+/market direction disagrees on2 games,without outcome interpretation.
 
 No outcome ledger or new loss metric is read/calculated. Complementary-side binary Brier/log loss identity prevents treating122 side rows as independent favorite-versus-underdog performance evidence. Source/boundary/metamorphic assertions,independent role replay,byte-identical repeat and changed-input rejection pass;documentation/evidence only. B3 favorite/underdog Pending→Partial(source/identifiability),odds optimization remains Pending. Next:descriptive reliability and paired losses on fixed market-favorite bands with9/22/23/7 games,one canonical observation per game,no optimized cutoffs/refit. Historical/Week13 timing remains blocked;zero prospective/operational authority changes.
+
+
+## Fixed favorite-price reliability diagnostics — 2026-12-12
+
+[Recorded-band diagnostics](ML_PRICE_BAND_DIAGNOSTICS_20261212.md) use9/22/23/7 distinct games with8/18/16/4 favorite wins. SP+ has lower Brier/log loss in the22-game band and market in the other3;all8 paired difference intervals include zero. Nominal Wilson frequency intervals are broad;matching a band mean does not validate individual probabilities. Complementary underdog losses are the same dependent game-level experiment. No cutoff is optimized or probability refitted.
+
+New isolated CLI,8 focused tests,independent real-data replay,byte-identical repeat,weighted reconciliation to prior whole61 scores and2 changed-input rejections pass. B3 segmentation stays Partial and odds optimization Pending;no prospective/model/operational change. Next source task:recover/inventory saved Week14/Dec9 NCAAFB artifacts for exact release/vector/input and quote/feature/build timing before any multiweek/postseason admission. Historical independent receipts and Week13 native chronology remain blocked.

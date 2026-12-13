@@ -414,4 +414,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Source inventory](docs/research/ncaafb/ML_ROLE_ODDS_SUPPORT_20261212.md):61 games/122 paired side rows;33 home/28 away favorites,4 negative-price underdogs,zero balanced games. Favorite bands have9/22/23/7 games. Complementary binary losses are identical per game,so paired roles are not independent comparison populations. Source assertions,independent replay,deterministic repeat and changed-input rejection pass;no outcome metric or code change. B3 favorite/underdog Partial;odds optimization Pending.
 
-- [ ] Evaluate descriptive favorite-price-band reliability and paired SP+/market losses with fixed9/22/23/7-game bands,one observation per game,uncertainty and dependent complementary-side interpretation;no optimized thresholds,refit or prospective claim.
+- [x] Evaluate descriptive favorite-price-band reliability and paired SP+/market losses with fixed9/22/23/7-game bands,one observation per game,uncertainty and dependent complementary-side interpretation;no optimized thresholds,refit or prospective claim.
+
+
+## NCAAFB fixed favorite-price diagnostics (2026-12-12)
+
+[Band reliability and paired losses](docs/research/ncaafb/ML_PRICE_BAND_DIAGNOSTICS_20261212.md):favorite wins8/9,18/22,16/23,4/7;all8 paired loss-difference intervals include zero. Eight focused tests,independent replay,deterministic repeat,prior-score reconciliation and2 changed-input rejections pass. B3 Partial;odds optimization Pending. No refit,threshold,operational or prospective change.
+
+- [ ] Recover/inventory saved week14_updated_betsheet(1).xlsx and NCAAFB_20261209_postseason_research(1).json for release/vector/input hashes and native quote/feature/build chronology before any supported multiweek/postseason admission;do not substitute later outputs for pregame evidence.

@@ -107,3 +107,8 @@ The isolated [fixed61 margin evaluator](../research/ncaafb/PAIRED_MARGIN_2026121
 ## Research-only rounded SP+ ML benchmark (2026-12-12)
 
 The isolated [fixed61 ML evaluator](../research/ncaafb/SPPLUS_ML_20261212.md) uses original published rounded SP+ home-win probabilities and paired archived no-vig ML prices across61 physical games,including Pass rows. Brier/log loss and paired intervals include explicit endpoint,clipping,rounding and clock-conflict sensitivity. Eight focused tests and external replay/corruption checks pass. Both paired loss-difference intervals include zero. No probability calibration,ML coverage expansion,eligibility,tiers,sizing or operational authority changes;historical timing remains unverified.
+
+
+## Research-only fixed ML price bands (2026-12-12)
+
+[Favorite-price reliability CLI](../research/ncaafb/ML_PRICE_BAND_DIAGNOSTICS_20261212.md) partitions original61 SP+/market ML forecasts into the previously recorded9/22/23/7-game bands,one canonical favorite observation per game. Broad nominal Wilson intervals and all8 paired proper-loss intervals do not support a cutoff or calibration change. Eight focused tests and external replay/corruption checks pass. No source,model,probability,eligibility,tier,sizing or operational authority changes;timing remains unverified and underdog loss views are dependent complements.

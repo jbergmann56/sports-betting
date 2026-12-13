@@ -1,0 +1,1221 @@
+{
+  "balanced_price_games": 0,
+  "band_specification_checkpoint": "efc2a60aaee0987b58d140385feae68f7b6fe040",
+  "bands": [
+    {
+      "bootstrap": {
+        "method": "paired percentile",
+        "replicates": 20000,
+        "seed": 20261212,
+        "unit": "physical_game"
+      },
+      "endpoint_games": [
+        "401864543"
+      ],
+      "endpoint_misses": 0,
+      "favorite_win_rate": 0.8888888888888888,
+      "favorite_win_rate_nominal_wilson95": [
+        0.5650002944233441,
+        0.9801091123614551
+      ],
+      "favorite_wins": 8,
+      "game_ids": [
+        "401856755",
+        "401858302",
+        "401858307",
+        "401858310",
+        "401858532",
+        "401860918",
+        "401862832",
+        "401864543",
+        "401864545"
+      ],
+      "kickoff_conflict_game_ids": [],
+      "mean_favorite_probability": {
+        "market": 0.9065773672779441,
+        "spplus": 0.9411111111111112
+      },
+      "metrics": {
+        "market": {
+          "brier": 0.10218004840622161,
+          "log_loss": 0.36933117000801047
+        },
+        "spplus": {
+          "brier": 0.10536666666666666,
+          "log_loss": 0.38895602396898676
+        }
+      },
+      "n_games": 9,
+      "observed_minus_mean_forecast": {
+        "market": -0.017688478389055295,
+        "spplus": -0.05222222222222239
+      },
+      "original_ml_tier_game_counts": {
+        "Pass": 9
+      },
+      "paired": {
+        "brier": {
+          "mean_spplus_minus_market": 0.0031866182604450566,
+          "paired_percentile95": [
+            -0.006466451535669235,
+            0.017489954830013785
+          ]
+        },
+        "log_loss": {
+          "mean_spplus_minus_market": 0.01962485396097629,
+          "paired_percentile95": [
+            -0.05625666291123457,
+            0.1407988139965155
+          ]
+        }
+      },
+      "price_band": "a_le_minus1000",
+      "rounding_assumption": "p +/- .005 truncated to [0,1]; outcome-wise best/worst envelopes, not confidence intervals or recalibration",
+      "rounding_sensitivity_mean_loss_bounds": {
+        "brier": [
+          0.10379999999999999,
+          0.10698055555555556
+        ],
+        "log_loss": [
+          0.3741928374437695,
+          0.40541542741205255
+        ]
+      },
+      "rounding_sensitivity_mean_spplus_minus_market_bounds": {
+        "brier": [
+          0.001619951593778382,
+          0.004800507149333957
+        ],
+        "log_loss": [
+          0.004861667435759054,
+          0.036084257404042086
+        ]
+      },
+      "spplus_log_loss_clip_1e_6": 0.38895613508004234,
+      "spplus_raw_log_loss": 0.3889560239688757,
+      "spplus_raw_log_loss_status": "FINITE",
+      "status": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "bootstrap": {
+        "method": "paired percentile",
+        "replicates": 20000,
+        "seed": 20261213,
+        "unit": "physical_game"
+      },
+      "endpoint_games": [],
+      "endpoint_misses": 0,
+      "favorite_win_rate": 0.8181818181818182,
+      "favorite_win_rate_nominal_wilson95": [
+        0.6148339256287347,
+        0.9269311541657794
+      ],
+      "favorite_wins": 18,
+      "game_ids": [
+        "401856748",
+        "401856753",
+        "401856868",
+        "401858303",
+        "401858304",
+        "401858306",
+        "401858527",
+        "401858529",
+        "401858534",
+        "401858535",
+        "401860919",
+        "401860920",
+        "401860925",
+        "401861968",
+        "401864542",
+        "401866468",
+        "401869929",
+        "401869938",
+        "401869946",
+        "401869953",
+        "401871079",
+        "401871080"
+      ],
+      "kickoff_conflict_game_ids": [],
+      "mean_favorite_probability": {
+        "market": 0.7968770878506022,
+        "spplus": 0.8322727272727272
+      },
+      "metrics": {
+        "market": {
+          "brier": 0.14879887142069748,
+          "log_loss": 0.47459363224797235
+        },
+        "spplus": {
+          "brier": 0.1413227272727273,
+          "log_loss": 0.4501120277327086
+        }
+      },
+      "n_games": 22,
+      "observed_minus_mean_forecast": {
+        "market": 0.02130473033121605,
+        "spplus": -0.014090909090908932
+      },
+      "original_ml_tier_game_counts": {
+        "A existing": 5,
+        "Pass": 17
+      },
+      "paired": {
+        "brier": {
+          "mean_spplus_minus_market": -0.007476144147970192,
+          "paired_percentile95": [
+            -0.019193608654301163,
+            0.006320752383634171
+          ]
+        },
+        "log_loss": {
+          "mean_spplus_minus_market": -0.02448160451526379,
+          "paired_percentile95": [
+            -0.06901612156472074,
+            0.034227911945140785
+          ]
+        }
+      },
+      "price_band": "minus1000_lt_a_le_minus300",
+      "rounding_assumption": "p +/- .005 truncated to [0,1]; outcome-wise best/worst envelopes, not confidence intervals or recalibration",
+      "rounding_sensitivity_mean_loss_bounds": {
+        "brier": [
+          0.13858863636363636,
+          0.14410681818181817
+        ],
+        "log_loss": [
+          0.4399294160817344,
+          0.46052553124445533
+        ]
+      },
+      "rounding_sensitivity_mean_spplus_minus_market_bounds": {
+        "brier": [
+          -0.010210235057061118,
+          -0.004692053238879307
+        ],
+        "log_loss": [
+          -0.03466421616623794,
+          -0.01406810100351702
+        ]
+      },
+      "spplus_log_loss_clip_1e_6": 0.4501120277327086,
+      "spplus_raw_log_loss": 0.4501120277327086,
+      "spplus_raw_log_loss_status": "FINITE",
+      "status": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "bootstrap": {
+        "method": "paired percentile",
+        "replicates": 20000,
+        "seed": 20261214,
+        "unit": "physical_game"
+      },
+      "endpoint_games": [],
+      "endpoint_misses": 0,
+      "favorite_win_rate": 0.6956521739130435,
+      "favorite_win_rate_nominal_wilson95": [
+        0.491342437312408,
+        0.8439597554678597
+      ],
+      "favorite_wins": 16,
+      "game_ids": [
+        "401856751",
+        "401856752",
+        "401856865",
+        "401856866",
+        "401856867",
+        "401856870",
+        "401856871",
+        "401856872",
+        "401858528",
+        "401858530",
+        "401858531",
+        "401858533",
+        "401862830",
+        "401862831",
+        "401862834",
+        "401862835",
+        "401862836",
+        "401864541",
+        "401864544",
+        "401871077",
+        "401871078",
+        "401871081",
+        "401871101"
+      ],
+      "kickoff_conflict_game_ids": [
+        "401856752"
+      ],
+      "mean_favorite_probability": {
+        "market": 0.6396270919137218,
+        "spplus": 0.6743478260869565
+      },
+      "metrics": {
+        "market": {
+          "brier": 0.20126665939605864,
+          "log_loss": 0.5916065295409496
+        },
+        "spplus": {
+          "brier": 0.22643913043478262,
+          "log_loss": 0.6499781177641385
+        }
+      },
+      "n_games": 23,
+      "observed_minus_mean_forecast": {
+        "market": 0.05602508199932166,
+        "spplus": 0.021304347826086922
+      },
+      "original_ml_tier_game_counts": {
+        "Pass": 23
+      },
+      "paired": {
+        "brier": {
+          "mean_spplus_minus_market": 0.02517247103872395,
+          "paired_percentile95": [
+            -0.006742037845954426,
+            0.0603581600581698
+          ]
+        },
+        "log_loss": {
+          "mean_spplus_minus_market": 0.058371588223188844,
+          "paired_percentile95": [
+            -0.014391794896121973,
+            0.13934412771697577
+          ]
+        }
+      },
+      "price_band": "minus300_lt_a_le_minus150",
+      "rounding_assumption": "p +/- .005 truncated to [0,1]; outcome-wise best/worst envelopes, not confidence intervals or recalibration",
+      "rounding_sensitivity_mean_loss_bounds": {
+        "brier": [
+          0.2220336956521739,
+          0.2308945652173913
+        ],
+        "log_loss": [
+          0.6396313427653558,
+          0.6604556994800066
+        ]
+      },
+      "rounding_sensitivity_mean_spplus_minus_market_bounds": {
+        "brier": [
+          0.020767036256115257,
+          0.02962790582133265
+        ],
+        "log_loss": [
+          0.048024813224406215,
+          0.06884916993905699
+        ]
+      },
+      "spplus_log_loss_clip_1e_6": 0.6499781177641385,
+      "spplus_raw_log_loss": 0.6499781177641385,
+      "spplus_raw_log_loss_status": "FINITE",
+      "status": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "bootstrap": {
+        "method": "paired percentile",
+        "replicates": 20000,
+        "seed": 20261215,
+        "unit": "physical_game"
+      },
+      "endpoint_games": [],
+      "endpoint_misses": 0,
+      "favorite_win_rate": 0.5714285714285714,
+      "favorite_win_rate_nominal_wilson95": [
+        0.25045836452765724,
+        0.8417801447485302
+      ],
+      "favorite_wins": 4,
+      "game_ids": [
+        "401856754",
+        "401856869",
+        "401858305",
+        "401858308",
+        "401858309",
+        "401862833",
+        "401869958"
+      ],
+      "kickoff_conflict_game_ids": [],
+      "mean_favorite_probability": {
+        "market": 0.5272210918283905,
+        "spplus": 0.5342857142857143
+      },
+      "metrics": {
+        "market": {
+          "brier": 0.24417399974678683,
+          "log_loss": 0.6815287142812638
+        },
+        "spplus": {
+          "brier": 0.25374285714285716,
+          "log_loss": 0.700970351909613
+        }
+      },
+      "n_games": 7,
+      "observed_minus_mean_forecast": {
+        "market": 0.0442074796001809,
+        "spplus": 0.037142857142857144
+      },
+      "original_ml_tier_game_counts": {
+        "Pass": 7
+      },
+      "paired": {
+        "brier": {
+          "mean_spplus_minus_market": 0.009568857396070317,
+          "paired_percentile95": [
+            -0.022903417894515634,
+            0.044717497219583645
+          ]
+        },
+        "log_loss": {
+          "mean_spplus_minus_market": 0.019441637628349145,
+          "paired_percentile95": [
+            -0.04578149752767243,
+            0.0901932554214779
+          ]
+        }
+      },
+      "price_band": "minus150_lt_a_le_minus100",
+      "rounding_assumption": "p +/- .005 truncated to [0,1]; outcome-wise best/worst envelopes, not confidence intervals or recalibration",
+      "rounding_sensitivity_mean_loss_bounds": {
+        "brier": [
+          0.24876785714285712,
+          0.25876785714285716
+        ],
+        "log_loss": [
+          0.6908616349284252,
+          0.7111840538408304
+        ]
+      },
+      "rounding_sensitivity_mean_spplus_minus_market_bounds": {
+        "brier": [
+          0.004593857396070294,
+          0.014593857396070331
+        ],
+        "log_loss": [
+          0.009332920647161402,
+          0.029655339559566563
+        ]
+      },
+      "spplus_log_loss_clip_1e_6": 0.700970351909613,
+      "spplus_raw_log_loss": 0.700970351909613,
+      "spplus_raw_log_loss_status": "FINITE",
+      "status": "DESCRIPTIVE_ONLY"
+    }
+  ],
+  "games": [
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -575.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401856748",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.817258883248731,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.76
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -220.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401856751",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6581196581196581,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.64
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -290.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401856752",
+      "kickoff_conflict": true,
+      "market_favorite_p": 0.7165697674418604,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.58
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -800.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401856753",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8524590163934426,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.88
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -112.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401856754",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5043297540699688,
+      "original_ml_tier": "Pass",
+      "price_band": "minus150_lt_a_le_minus100",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.44999999999999996
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -1500.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401856755",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8990536277602524,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.95
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -285.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401856865",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7126329539093115,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.69
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -225.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401856866",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6636481241914618,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.75
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -163.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401856867",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5959689065044398,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.67
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -320.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401856868",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7328244274809159,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.78
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -132.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401856869",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5467333541731791,
+      "original_ml_tier": "Pass",
+      "price_band": "minus150_lt_a_le_minus100",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.57
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -155.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401856870",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5850959973966807,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.67
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -173.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401856871",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6111332687596149,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.65
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -270.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401856872",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.700162074554295,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.76
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -1400.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401858302",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8936170212765957,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.93
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -550.0,
+      "favorite_side": "HOME",
+      "favorite_win": 0,
+      "game_id": "401858303",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8118668596237336,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.79
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -390.0,
+      "favorite_side": "HOME",
+      "favorite_win": 0,
+      "game_id": "401858304",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7609756097560976,
+      "original_ml_tier": "A existing",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.74
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -117.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401858305",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5151837230488916,
+      "original_ml_tier": "Pass",
+      "price_band": "minus150_lt_a_le_minus100",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.55
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -550.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401858306",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8118668596237336,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.75
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -1500.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401858307",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8990536277602524,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.85
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -130.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401858308",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5427435387673956,
+      "original_ml_tier": "Pass",
+      "price_band": "minus150_lt_a_le_minus100",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.53
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -140.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401858309",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5620437956204379,
+      "original_ml_tier": "Pass",
+      "price_band": "minus150_lt_a_le_minus100",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.58
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -1500.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401858310",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8990536277602523,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.95
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -330.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401858527",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7369226063016213,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.69
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -175.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401858528",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6140350877192982,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.77
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -725.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401858529",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8405797101449275,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.88
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -155.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401858530",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5850959973966807,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.73
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -155.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401858531",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5850959973966807,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.62
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -2200.0,
+      "favorite_side": "HOME",
+      "favorite_win": 0,
+      "game_id": "401858532",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.9198606271777005,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.95
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -235.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401858533",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6742037442256261,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.72
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -875.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401858534",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8583106267029972,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.86
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -310.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401858535",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7285666997682887,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.75
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -1400.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401860918",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8936170212765957,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.89
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -355.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401860919",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7477827050997783,
+      "original_ml_tier": "A existing",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.8
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -460.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401860920",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7889182058047495,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.89
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -875.0,
+      "favorite_side": "HOME",
+      "favorite_win": 0,
+      "game_id": "401860925",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8583106267029972,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.91
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -575.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401861968",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.817258883248731,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.88
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -150.0,
+      "favorite_side": "HOME",
+      "favorite_win": 0,
+      "game_id": "401862830",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5798319327731092,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.66
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -215.0,
+      "favorite_side": "HOME",
+      "favorite_win": 0,
+      "game_id": "401862831",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.653236459709379,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.59
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -1900.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401862832",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.9108138238573021,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.97
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -112.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401862833",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5043297540699688,
+      "original_ml_tier": "Pass",
+      "price_band": "minus150_lt_a_le_minus100",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.59
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -168.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401862834",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6036909972790725,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.74
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -240.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 0,
+      "game_id": "401862835",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.679245283018868,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.74
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -230.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401862836",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6690070210631895,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.63
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -190.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401864541",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6345305608065531,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.71
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -300.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401864542",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7241379310344828,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.81
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -3000.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401864543",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.9312638580931264,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 1.0
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -250.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401864544",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6888888888888889,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.67
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -2000.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401864545",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.9128630705394192,
+      "original_ml_tier": "Pass",
+      "price_band": "a_le_minus1000",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.98
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -750.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401866468",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8465011286681716,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.93
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -585.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401869929",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8204338423225637,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.92
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -585.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401869938",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8204338423225637,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.81
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -425.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401869946",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.774798927613941,
+      "original_ml_tier": "A existing",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.81
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -340.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401869953",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.740871613663133,
+      "original_ml_tier": "A existing",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.82
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -117.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401869958",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.5151837230488916,
+      "original_ml_tier": "Pass",
+      "price_band": "minus150_lt_a_le_minus100",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.47
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -168.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401871077",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6036909972790725,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.64
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -178.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401871078",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6183101298843947,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.61
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -440.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401871079",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.7819063004846527,
+      "original_ml_tier": "A existing",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.88
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -875.0,
+      "favorite_side": "HOME",
+      "favorite_win": 1,
+      "game_id": "401871080",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.8583106267029972,
+      "original_ml_tier": "Pass",
+      "price_band": "minus1000_lt_a_le_minus300",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.97
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -220.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401871081",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6581196581196581,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.64
+    },
+    {
+      "declared_spplus_observed_utc": "2026-11-18T03:21:35.780155+00:00",
+      "favorite_american": -180.0,
+      "favorite_side": "AWAY",
+      "favorite_win": 1,
+      "game_id": "401871101",
+      "kickoff_conflict": false,
+      "market_favorite_p": 0.6211096075778079,
+      "original_ml_tier": "Pass",
+      "price_band": "minus300_lt_a_le_minus150",
+      "quote_utc": "2026-11-17T13:44:23.846721+00:00",
+      "spplus_favorite_p": 0.63
+    }
+  ],
+  "market_baseline_id": "NCAAFB-PAIRED-NOVIG-ML-BASELINE-V1-20261118",
+  "model_id": "NCAAFB-SPPLUS-PUBLISHED-BASELINE-V1-20261117",
+  "n_games": 61,
+  "new_prospective_games": 0,
+  "probability_refit": false,
+  "research_state": "RETROSPECTIVE_FIXED_BAND_RELIABILITY_DIAGNOSTIC",
+  "source_sha256": {
+    "frozen": "fca61cfa25ede6ca6374ddc1bf7f1de17d09f1d6adba3c3312855a516bb7a70a",
+    "ledger": "73a17b125ab5847d07eba7c8f0c993cb2d9b93164fcd2ce3ebcc871e06e19078"
+  },
+  "threshold_optimization": false,
+  "wager_authorized": false,
+  "weighted_score_reconciliation": {
+    "market": {
+      "brier": 0.17264830772538023,
+      "log_loss": 0.5269293708022651
+    },
+    "spplus": {
+      "brier": 0.1810114754098361,
+      "log_loss": 0.5452353770128352
+    }
+  }
+}
