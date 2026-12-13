@@ -1,0 +1,181 @@
+{
+  "current_all_csv_candidate": {
+    "dates": [
+      "2026-12-04",
+      "2026-12-05"
+    ],
+    "declared_bookmaker_quote_timestamp_authenticated": false,
+    "feature_cutoff_declarations": {
+      "2026-11-29T16:00:00Z": 100
+    },
+    "feature_source_declarations": {
+      "RETROSPECTIVE_FEATURES_ONLY": 100
+    },
+    "library_version": "17",
+    "matches_target": false,
+    "matchup_tuples": 10,
+    "model_counts": {
+      "EXISTING-OU-RESEARCH-UNCHANGED": 20,
+      "EXISTING-W8PLUS-ML-UNCHANGED": 20,
+      "FROZEN-CONTINUOUS-v1-20261023": 20,
+      "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": 20,
+      "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": 20
+    },
+    "model_week_values": [
+      "90"
+    ],
+    "provider_week_values": [
+      "14"
+    ],
+    "quote_declarations": {
+      "User-pasted Bovada 2026-12-04 07:49 CT; receipt time, not bookmaker quote time": 100
+    },
+    "rows": 100,
+    "sha256": "d20acb97da50c62afd39ed55f02d887533eda307e93d42e847ae4320bc35e507"
+  },
+  "financial_values_exported": false,
+  "historical_versions_restored": false,
+  "inherited_feature_receipt": {
+    "cutoff": "2026-11-24T00:00:00+00:00",
+    "retrospective": true,
+    "rows": 376,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze",
+    "source_observed": "2026-11-27T03:50:00+00:00",
+    "source_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+    "week": 13
+  },
+  "model_only_common_identical": 50,
+  "model_only_common_members": 53,
+  "model_only_differing_members": [
+    "data/snapshots/20261126/ALL_SPORTS_BETSHEET_20261126_TIMESTAMPED.csv",
+    "data/snapshots/20261126/board_normalized.csv",
+    "models/NCAAFB_week11_complete_dual_score.zip"
+  ],
+  "model_only_importer_pin_matches": true,
+  "model_only_nested_original_and_sanitized_archive_hashes_match_provenance": true,
+  "model_only_source_authority_hash_matches_full_r13": false,
+  "model_only_source_authority_provenance_hash": "9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb",
+  "modeldata_import_performed": false,
+  "new_performance_games": 0,
+  "new_prospective_games": 0,
+  "package_manifest_checks": [
+    {
+      "archive": "NCAAFB_RESEARCH_AUTHORITY_R13.zip",
+      "entries": 151,
+      "hash_failures": 0,
+      "manifest_coverage_complete": true,
+      "manifest_rows": 150
+    },
+    {
+      "archive": "NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip",
+      "entries": 56,
+      "hash_failures": 0,
+      "manifest_coverage_complete": true,
+      "manifest_rows": 55
+    },
+    {
+      "archive": "NCAAFB_BETSHEET_AUTHORITY_V1_RECOVERY_CANDIDATE_R12.zip",
+      "entries": 148,
+      "hash_failures": 0,
+      "manifest_coverage_complete": true,
+      "manifest_rows": 147
+    }
+  ],
+  "r12_r13_python_byte_differences": 0,
+  "r12_r13_python_paths_identical": 39,
+  "r13_authority": {
+    "database_integration": "OUT_OF_SCOPE",
+    "parent_sha256": "9891caaa09e5b20964fa19f0e7ff47d1f97e4e7e04efa68828029c2c1276b437",
+    "production_authorized": false,
+    "release": "NCAAFB_RESEARCH_AUTHORITY_R13",
+    "status": "OFFLINE_RESEARCH_ONLY"
+  },
+  "r13_parent_matches_recovered_r12": true,
+  "recovered_receipt": {
+    "date": "2026-11-28",
+    "declared_all_csv_sha256": "26d06ab6525b52f99b0ad494d21bf18a7f216861e58eaebe80308aa58f760073",
+    "library_version": "1",
+    "matches_current_all_csv": false,
+    "matches_target_ledger": false,
+    "model_rows": 420,
+    "production": "NO",
+    "retrospective": true,
+    "semantically_matching_archived_receipts": [
+      "evidence/daily_R10_execution.json",
+      "evidence/daily_R11_execution.json"
+    ],
+    "sha256": "cf4f1b3df74cfabe8125c034ea7ad95471a33636435428c842366347d532aefd",
+    "source_authentication": "NOT VERIFIED"
+  },
+  "recursive_exact_hash_search": {
+    "max_recursion_depth": 3,
+    "member_instances_hashed": 1216,
+    "target_matches": [],
+    "uncompressed_bytes_hashed": 105915751,
+    "zip_compatible_containers": 22
+  },
+  "research_state": "R13_BYTE_LINEAGE_AND_NATIVE_CANDIDATE_AUDIT_ONLY",
+  "scorers_importers_bundled_tests_executed": false,
+  "source_branch_checkpoint": "2c2a9dac458d60dff8a31318d58eb99bebde157e",
+  "source_receipts": [
+    {
+      "bytes": 5916543,
+      "filename": "NCAAFB_RESEARCH_AUTHORITY_R13.zip",
+      "library_file_id": "libfile_d47bc04203d88191b521455ffa796894",
+      "sha256": "5f93116453d6a00c736a375c593bb85c03256424ba68908ab8b51b5f1be9437e"
+    },
+    {
+      "bytes": 463703,
+      "filename": "NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip",
+      "library_file_id": "libfile_480e9b6317b48191bbeefbd85cc4f172",
+      "sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247"
+    },
+    {
+      "bytes": 3637,
+      "filename": "import_ncaafb_r13.py",
+      "library_file_id": "libfile_1fb987e4a5108191932ceeaff130d182",
+      "sha256": "0f7f6e21edd914352591c50edc5c4f85a5b6b002538ea766db2326c98f3d1fce"
+    },
+    {
+      "bytes": 5915028,
+      "filename": "NCAAFB_BETSHEET_AUTHORITY_V1_RECOVERY_CANDIDATE_R12.zip",
+      "library_file_id": "libfile_6037a8e0e698819195295ae7d0725e7e",
+      "sha256": "9891caaa09e5b20964fa19f0e7ff47d1f97e4e7e04efa68828029c2c1276b437"
+    },
+    {
+      "bytes": 49874,
+      "filename": "all.csv",
+      "library_file_id": "libfile_6fbc6808d4c08191ba7801c5effdb078",
+      "sha256": "d20acb97da50c62afd39ed55f02d887533eda307e93d42e847ae4320bc35e507"
+    },
+    {
+      "bytes": 1628,
+      "filename": "run_receipt.json",
+      "library_file_id": "libfile_86717dd04af88191b91d02caf7b751f1",
+      "sha256": "cf4f1b3df74cfabe8125c034ea7ad95471a33636435428c842366347d532aefd"
+    }
+  ],
+  "target_week14_ledger_sha256": "8fb519760acbe3a471fca99bc4c465b60a99e77475fd4da9be13337b036fcf40",
+  "writer_contract": {
+    "declared_source_authentication": "NOT VERIFIED",
+    "inputs": [
+      "date",
+      "week",
+      "board",
+      "schedule",
+      "cutoff",
+      "source-observed",
+      "output-dir"
+    ],
+    "lineage_fields": [
+      "board_sha256",
+      "schedule_sha256",
+      "features",
+      "outputs"
+    ],
+    "output_name": "all.csv",
+    "receipt_name": "run_receipt.json",
+    "source": "tools/daily.py",
+    "source_only_inspected": true
+  }
+}

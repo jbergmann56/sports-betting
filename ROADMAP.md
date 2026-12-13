@@ -428,4 +428,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Nine-artifact audit](docs/research/ncaafb/NEWER_SOURCE_RECOVERY_20261213.md) excludes the NFL workbook/audit,recovers correctly named9/10-game NCAAFB Week14 source versions and41-matchup December9 external-baseline contracts. Native timing remains unverified;zero new performance/prospective admissions. Source assertions and exact repeat pass;documentation/allowlisted evidence only,no private financial values or operational changes.
 
-- [ ] Recover native Week14 ledger matching8fb519760acbe3a471fca99bc4c465b60a99e77475fd4da9be13337b036fcf40 and R13 writer/runtime/input manifests from saved project artifacts/retained archive contents;authenticate bytes and independent quote/feature execution evidence without scorer rerun or reconstructed-ledger substitution.
+- [ ] Native Week14 ledger8fb519760acbe3a471fca99bc4c465b60a99e77475fd4da9be13337b036fcf40 remains blocked pending read-only original/historical bytes and matching run/input artifacts. R13 writer/packages and parent lineage are recovered;do not restore current sources or reconstruct a replacement.
+
+
+## NCAAFB R13 lineage and native-output rejection (2026-12-13)
+
+[R13/R12 byte lineage](docs/research/ncaafb/R13_SOURCE_LINEAGE_20261213.md):352 manifest rows pass;exact parent and39 identical Python files verified. Target8fb519… ledger is absent from reviewed package members. Current all.csv v17(100 rows,d20acb…) and Nov28 run receipt(expected26d06…) are not the requested90-row ledger or a matching execution pair. Read-only assertions and exact repeat pass;no runtime/import or source-history write.
+
+- [ ] Next unblocked B4:inventory PFPA offense/defense feature definitions,coverage and release domain from recovered R13 code/original nested rule and feature tables;no scorer execution or fitting.
