@@ -421,4 +421,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Band reliability and paired losses](docs/research/ncaafb/ML_PRICE_BAND_DIAGNOSTICS_20261212.md):favorite wins8/9,18/22,16/23,4/7;all8 paired loss-difference intervals include zero. Eight focused tests,independent replay,deterministic repeat,prior-score reconciliation and2 changed-input rejections pass. B3 Partial;odds optimization Pending. No refit,threshold,operational or prospective change.
 
-- [ ] Recover/inventory saved week14_updated_betsheet(1).xlsx and NCAAFB_20261209_postseason_research(1).json for release/vector/input hashes and native quote/feature/build chronology before any supported multiweek/postseason admission;do not substitute later outputs for pregame evidence.
+- [x] Recover/inventory saved week14_updated_betsheet(1).xlsx and NCAAFB_20261209_postseason_research(1).json for release/vector/input hashes and native quote/feature/build chronology before any supported multiweek/postseason admission;do not substitute later outputs for pregame evidence.
+
+
+## NCAAFB newer source recovery (2026-12-13)
+
+[Nine-artifact audit](docs/research/ncaafb/NEWER_SOURCE_RECOVERY_20261213.md) excludes the NFL workbook/audit,recovers correctly named9/10-game NCAAFB Week14 source versions and41-matchup December9 external-baseline contracts. Native timing remains unverified;zero new performance/prospective admissions. Source assertions and exact repeat pass;documentation/allowlisted evidence only,no private financial values or operational changes.
+
+- [ ] Recover native Week14 ledger matching8fb519760acbe3a471fca99bc4c465b60a99e77475fd4da9be13337b036fcf40 and R13 writer/runtime/input manifests from saved project artifacts/retained archive contents;authenticate bytes and independent quote/feature execution evidence without scorer rerun or reconstructed-ledger substitution.

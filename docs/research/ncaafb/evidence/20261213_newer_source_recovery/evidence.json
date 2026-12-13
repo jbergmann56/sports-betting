@@ -1,0 +1,426 @@
+{
+  "archive_locator_searches": [
+    {
+      "archive": "GAMBLING_ROLLING_AUTHORITATIVE_QUOTES_AND_SCORES.zip",
+      "members": 2111,
+      "search_scope": "member names only; not exhaustive content/hash search",
+      "target_member_name_matches": 0
+    },
+    {
+      "archive": "SAP_v06_Gambling_COMPLETE_2026-11-26.zip",
+      "members": 539,
+      "search_scope": "member names only; not exhaustive content/hash search",
+      "target_member_name_matches": 0
+    },
+    {
+      "archive": "GAMBLING_PROJECT_SETTINGS_EXPORT_20261128.zip",
+      "members": 66,
+      "search_scope": "member names only; not exhaustive content/hash search",
+      "target_member_name_matches": 0
+    }
+  ],
+  "cash_paper_pnl_stake_kelly_values_exported": false,
+  "excluded_cross_sport_sources": {
+    "paired_audit.json": {
+      "actual_sport": "NFL",
+      "declared_contracts": 90,
+      "declared_games": 15,
+      "declared_paired_records": 180,
+      "ncaafb_receipt": false,
+      "research_model_labels": {
+        "NFL_CHAMPION_REPLAY_FIXED_INPUT_RESEARCH_V1": 34,
+        "NFL_SLOPE_REPAIRED_RESEARCH_V1": 33
+      }
+    },
+    "week14_updated_betsheet(1).xlsx": {
+      "actual_sport": "NFL",
+      "distinct_contracts": 90,
+      "matchups": 15,
+      "ncaafb_admitted_games": 0,
+      "paired_rows": 180,
+      "research_model_labels": {
+        "NFL_CHAMPION_REPLAY_FIXED_INPUT_RESEARCH_V1": 90,
+        "NFL_SLOPE_REPAIRED_RESEARCH_V1": 90
+      },
+      "structural_model_labels": {
+        "NFL_REV2_CAL": 90,
+        "NFL_W8_FULL_SLOPE": 90
+      }
+    }
+  },
+  "library_original_ledger_hash_search_indexed_matches": 0,
+  "modeldata_import_performed": false,
+  "native_ledger_materialized": false,
+  "new_performance_games": 0,
+  "new_prospective_games": 0,
+  "postseason_dec9": {
+    "bookmaker_capture_timestamp": "UNKNOWN_EXPLICIT_README",
+    "by_market": {
+      "Moneyline": {
+        "matchup_tuples": 41,
+        "numeric_prices": 82,
+        "point_edge_rows": 0,
+        "published_win_probability_rows": 82,
+        "rows": 82
+      },
+      "Spread": {
+        "matchup_tuples": 41,
+        "numeric_prices": 82,
+        "point_edge_rows": 82,
+        "published_win_probability_rows": 0,
+        "rows": 82
+      },
+      "Total": {
+        "matchup_tuples": 41,
+        "numeric_prices": 82,
+        "point_edge_rows": 82,
+        "published_win_probability_rows": 0,
+        "rows": 82
+      }
+    },
+    "contracts": 246,
+    "date_max": "2027-01-02",
+    "date_min": "2026-12-12",
+    "declared_date": "2026-12-09",
+    "declared_production": "NO",
+    "duplicate_json_byte_identical": true,
+    "internal_ev_numeric_count": 0,
+    "internal_runtime_executed": false,
+    "json_csv_xlsx_public_identity_line_odds_probability_edge_parity": true,
+    "matchup_tuples": 41,
+    "model_labels": {
+      "SP+ baseline (research only)": 246
+    },
+    "native_game_ids_quote_ids_feature_cutoff_hashes_in_schema": false,
+    "source_notes": {
+      "Date/time inferred from SP+ source": 6,
+      "Pasted CT time; SP+ source observed Dec 9": 216,
+      "SP+ date year corrected using official 2027 schedule": 24
+    },
+    "spplus_last_modified_excel_serial": 46364.07073234954,
+    "spplus_last_modified_naive_decode": "2026-12-08 01:41:51.275000",
+    "spplus_modified_timezone": null,
+    "spplus_source_snapshot_hash_in_artifact": null,
+    "unique_contract_keys": 246
+  },
+  "r27_r47_public_rows_equal_after_numeric_string_normalization": true,
+  "r47_declared_original_ledger_sha256": "8fb519760acbe3a471fca99bc4c465b60a99e77475fd4da9be13337b036fcf40",
+  "recovery_receipts": [
+    {
+      "bytes": 218687,
+      "filename": "NCAAFB_20261209_postseason_research(1).json",
+      "library_file_id": "libfile_84c616d69ee48191b9ca6b2eb04ffae8",
+      "sha256": "eaf2cef9b191039e035afe65cf5a6601f7ef9316559bef103c41a6724320630a"
+    },
+    {
+      "bytes": 49831,
+      "filename": "week14_updated_betsheet(1).xlsx",
+      "library_file_id": "libfile_3ccdbd4e09588191899752c32a65ca8b",
+      "sha256": "9aead789710f5455e16d87b9112c203554d156881cf5f4a4bacba08e2a7e713a"
+    },
+    {
+      "bytes": 85382,
+      "filename": "NCAAFB_20261209_postseason_research.csv",
+      "library_file_id": "libfile_b3838b79e65c81918c0d9072e3a0e2b4",
+      "sha256": "873c890137eba223d6bf8e69c852f542666a96c387e84025c4ce94aca3598656"
+    },
+    {
+      "bytes": 218687,
+      "filename": "NCAAFB_20261209_postseason_research.json",
+      "library_file_id": "libfile_f5ebb5884d2081919570d7e5a2177921",
+      "sha256": "eaf2cef9b191039e035afe65cf5a6601f7ef9316559bef103c41a6724320630a"
+    },
+    {
+      "bytes": 44350,
+      "filename": "NCAAFB_20261209_postseason_research.xlsx",
+      "library_file_id": "libfile_a5892bf54de08191ba86766914e18529",
+      "sha256": "9aa83be00fca83a289894ea897082fc5b37557ddc16b450040434cef2eb5de89"
+    },
+    {
+      "bytes": 36247,
+      "filename": "NCAAFB_Week14_R27.xlsx",
+      "library_file_id": "libfile_38ca7930e55481919ef551e5a9e28b49",
+      "sha256": "3b533ef1b5c44e468e2a52cc817149208e2ad1c52717a6fb0f2920784fef84c7"
+    },
+    {
+      "bytes": 30507,
+      "filename": "NCAAFB_Week14_R47.xlsx",
+      "library_file_id": "libfile_38dc771fafb88191852d847ced851e8d",
+      "sha256": "4306f85c195952916bb62ee0d5b96c32661fe88867eccf353737ea6e688be5bd"
+    },
+    {
+      "bytes": 29713,
+      "filename": "NCAAFB_Week14_Updated.xlsx",
+      "library_file_id": "libfile_7bc6742410348191ab3b8102f5ab660e",
+      "sha256": "2f7838a7dd469c56292df1d578435e5a8fe819587c4df5a106f4ab703a740bb8"
+    },
+    {
+      "bytes": 1413,
+      "filename": "paired_audit.json",
+      "library_file_id": "libfile_83c2ebb6d9408191964298919ced4e8c",
+      "sha256": "8451fb9b4ac7a0c2353adf9c7ffb50fa264b5d8f1cad0056f72824c2a7184116"
+    }
+  ],
+  "research_state": "NEWER_ARTIFACT_SOURCE_AUDIT_NO_PERFORMANCE_ADMISSION",
+  "source_branch_checkpoint": "036d9637066899e511461ce5c5d754c553ea4bca",
+  "updated_added_matchups": [
+    "North Dakota State @ New Mexico"
+  ],
+  "week14_workbooks": {
+    "NCAAFB_Week14_R27.xlsx": {
+      "baseline_status": {
+        "NO_FORECAST_MATCH": 90
+      },
+      "by_model": [
+        {
+          "matchups": 9,
+          "model_version": "EXISTING-OU-RESEARCH-UNCHANGED",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 0,
+            "p_win": 0
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "EXISTING-W8PLUS-ML-UNCHANGED",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 0,
+            "p_win": 0
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "FROZEN-CONTINUOUS-v1-20261023",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 1,
+            "p_win": 1
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 18,
+            "p_win": 18
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 1,
+            "p_win": 1
+          }
+        }
+      ],
+      "dates": [
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "distinct_contracts": 54,
+      "feature_declarations": {
+        "Week 14 championship research extrapolation; Week 13 finals observed Nov 29; no certified championship calibration": 90
+      },
+      "matchup_tuples": 9,
+      "native_quote_or_feature_clock_fields_present": false,
+      "nonempty_baseline_observed_utc": 0,
+      "p_win_storage": {
+        "native_numeric": 20,
+        "numeric_strings": 0
+      },
+      "production_values": {
+        "NO": 90
+      },
+      "quote_declarations": {
+        "User-pasted Bovada slate; capture timestamp unverified": 90
+      },
+      "rows": 90,
+      "shadow_side_pairs_pass_mass_checks": 9
+    },
+    "NCAAFB_Week14_R47.xlsx": {
+      "baseline_status": {
+        "NO_FORECAST_MATCH": 90
+      },
+      "by_model": [
+        {
+          "matchups": 9,
+          "model_version": "EXISTING-OU-RESEARCH-UNCHANGED",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 0,
+            "p_win": 0
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "EXISTING-W8PLUS-ML-UNCHANGED",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 0,
+            "p_win": 0
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "FROZEN-CONTINUOUS-v1-20261023",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 1,
+            "p_win": 1
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 18,
+            "p_win": 18
+          }
+        },
+        {
+          "matchups": 9,
+          "model_version": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+          "rows": 18,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 1,
+            "p_win": 1
+          }
+        }
+      ],
+      "dates": [
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "distinct_contracts": 54,
+      "feature_declarations": {
+        "Week 14 championship research extrapolation; Week 13 finals observed Nov 29; no certified championship calibration": 90
+      },
+      "matchup_tuples": 9,
+      "native_quote_or_feature_clock_fields_present": false,
+      "nonempty_baseline_observed_utc": 0,
+      "p_win_storage": {
+        "native_numeric": 0,
+        "numeric_strings": 20
+      },
+      "production_values": {
+        "NO": 90
+      },
+      "quote_declarations": {
+        "User-pasted Bovada slate; capture timestamp unverified": 90
+      },
+      "rows": 90,
+      "shadow_side_pairs_pass_mass_checks": 9
+    },
+    "NCAAFB_Week14_Updated.xlsx": {
+      "baseline_status": {
+        "NO_FORECAST_MATCH": 100
+      },
+      "by_model": [
+        {
+          "matchups": 10,
+          "model_version": "EXISTING-OU-RESEARCH-UNCHANGED",
+          "rows": 20,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 0,
+            "p_win": 0
+          }
+        },
+        {
+          "matchups": 10,
+          "model_version": "EXISTING-W8PLUS-ML-UNCHANGED",
+          "rows": 20,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 0,
+            "p_win": 0
+          }
+        },
+        {
+          "matchups": 10,
+          "model_version": "FROZEN-CONTINUOUS-v1-20261023",
+          "rows": 20,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 1,
+            "p_push": 0,
+            "p_win": 0
+          }
+        },
+        {
+          "matchups": 10,
+          "model_version": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+          "rows": 20,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 0,
+            "p_push": 20,
+            "p_win": 20
+          }
+        },
+        {
+          "matchups": 10,
+          "model_version": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+          "rows": 20,
+          "stored_numeric_or_numeric_string_counts": {
+            "baseline_probability": 0,
+            "conditional_probability": 1,
+            "p_push": 0,
+            "p_win": 0
+          }
+        }
+      ],
+      "dates": [
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "distinct_contracts": 60,
+      "feature_declarations": {
+        "RETROSPECTIVE_FEATURES_ONLY": 100
+      },
+      "matchup_tuples": 10,
+      "native_quote_or_feature_clock_fields_present": false,
+      "nonempty_baseline_observed_utc": 0,
+      "p_win_storage": {
+        "native_numeric": 20,
+        "numeric_strings": 0
+      },
+      "production_values": {
+        "NO": 100
+      },
+      "quote_declarations": {
+        "User-pasted Bovada updated Nov 30; capture timestamp unverified": 100
+      },
+      "rows": 100,
+      "shadow_side_pairs_pass_mass_checks": 10
+    }
+  }
+}
