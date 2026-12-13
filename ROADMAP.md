@@ -170,7 +170,8 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 ## NCAABB three-date paired ML sensitivity — 2026-12-12
 
 - [x] Audit the embedded SQLite Nov 8 cohort read-only: 14/16 moneyline-eligible games with three away wins; V4 selected-side probability oriented to away, V5 Away row, and same-quote no-vig Brier 0.208126/0.201215/0.204588. V5 leads on Nov 8, reversing the Nov 9–10 direction; pooled three-date Brier 0.114996/0.115504/0.116283 is descriptive only. See `docs/research/implementations/2026-12-12-ncaabb-nov8-10-ml-three-date.md`.
-- [ ] Pin Nov 8 orientation and hashes in a read-only regression runner; obtain more independent dates and certified feature/quote cutoffs before any stability or promotion claim.
+- [x] Pin Nov 8 orientation and archive/SQLite hashes in the read-only runner with a third regression check.
+- [ ] Obtain more independent dates and certified feature/quote cutoffs before any stability or promotion claim.
 
 ## NCAABB two-date paired ML comparison — 2026-12-12
 
