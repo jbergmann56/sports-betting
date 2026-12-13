@@ -30,3 +30,7 @@ V5 minus V4 Brier is +0.002690 on Nov 9, +0.001304 on Nov 10, and +0.001806 pool
 ## Decision and open gates
 
 The V5-improvement hypothesis is not supported on these two retrospective away-ML cohorts. Retain frozen roles and authorization. No spread/total push grading, calibration reliability curve, segment profitability, ROI, Kelly, out-of-sample/prospective performance or actual cash P&L is calculated. A10 remains pending separately reconciled cash and stable segment coverage. Next obtain additional independent dates and certified pregame feature/quote cutoffs before any broader calibration or V5 decision. No historical row, model artifact, tier, wager authorization or private account record changed.
+
+## Selected-side attribution correction — 2026-12-13
+
+The Nov 9/10 saved V4 Away probabilities used above include 65 opposite/non-selected rows with null original tier (25/29 and 40/51). For all 80 games, these probabilities equal the away orientation of the original V4 selected-side probability within 2.5e-16; the Brier/log-loss values are unchanged. The original selected V4 rows have 4 Away/25 Home sides on Nov 9 and 11 Away/40 Home on Nov 10. Tier and segment research must use those original selected rows, not the opposite Away rows. The runner now enforces this identity. See `docs/research/implementations/2026-12-13-ncaabb-ml-segment-cash-boundary.md`.
