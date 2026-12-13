@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB V4 moneyline segment density — 2026-12-13
+
+- [x] Count original selected-side V4 core/full segments across the 94 paired Nov 8–10 ML games and compare descriptive Brier within four V4-defined core segments. There are 59 distinct full segments; 37 occur once, 12 appear on multiple dates, and only one has at least five games. See `docs/research/implementations/2026-12-13-ncaabb-ml-segment-density.md`.
+- [ ] A10 segment stability and actual-cash profitability require more independent dates, certified timing, and separately reconciled wager/account links. No tier, Kelly or promotion inference from this three-date table.
+
 ## NCAABB selected-side and cash boundary — 2026-12-13
 
 - [x] Reconcile V4 original selected-side attribution on 94 paired ML games: 20 Away / 74 Home, with 94/94 selected rows carrying V4 core/full segments. The 65 opposite Away rows on Nov 9–10 used for binary probability scoring match selected-side complements within 2.5e-16 but have null original tiers. V5 matched-side segment IDs cover 2/94. See `docs/research/implementations/2026-12-13-ncaabb-ml-segment-cash-boundary.md`.
