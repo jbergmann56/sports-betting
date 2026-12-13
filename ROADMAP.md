@@ -407,4 +407,11 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Research ML benchmark](docs/research/ncaafb/SPPLUS_ML_20261212.md):all61 paired games,including56 Pass. SP+ Brier/log loss.181011/.545235 versus market.172648/.526929;both paired difference intervals include zero. Endpoint,clipping,rounding envelope and60-game clock-conflict sensitivity remain descriptive. Eight focused tests,independent replay,deterministic repeat and2 input-corruption rejections pass. No source/model/operational or prospective change;B5 Partial.
 
-- [ ] Inventory original fixed61 favorite/underdog and exact odds-range support using original market-price-only selection,one observation per physical game,explicit balanced-price cases,Pass rows,endpoints and timing states;no threshold optimization or probability refit.
+- [x] Inventory original fixed61 favorite/underdog and exact odds-range support using original market-price-only selection,one observation per physical game,explicit balanced-price cases,Pass rows,endpoints and timing states;no threshold optimization or probability refit.
+
+
+## NCAAFB fixed61 ML roles and odds support (2026-12-12)
+
+[Source inventory](docs/research/ncaafb/ML_ROLE_ODDS_SUPPORT_20261212.md):61 games/122 paired side rows;33 home/28 away favorites,4 negative-price underdogs,zero balanced games. Favorite bands have9/22/23/7 games. Complementary binary losses are identical per game,so paired roles are not independent comparison populations. Source assertions,independent replay,deterministic repeat and changed-input rejection pass;no outcome metric or code change. B3 favorite/underdog Partial;odds optimization Pending.
+
+- [ ] Evaluate descriptive favorite-price-band reliability and paired SP+/market losses with fixed9/22/23/7-game bands,one observation per game,uncertainty and dependent complementary-side interpretation;no optimized thresholds,refit or prospective claim.

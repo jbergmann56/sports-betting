@@ -55,7 +55,7 @@ The [Nov. 17 Week 12 paired spread check](WEEK12_PAIRED_SPREAD_CHECK_20261203.md
 |---|---|
 | Existing Week 8+ model evaluation | Partial |
 | SRS-implied win probability calibration | Partial |
-| Favorite versus underdog segmentation | Pending |
+| Favorite versus underdog segmentation | Partial — fixed61 source roles/price support and complementary-score identifiability audited; subgroup reliability and independent validation remain open |
 | Odds-range optimization | Pending |
 | Spread and moneyline probability coherence | Pending |
 | Model-specific tier optimization | Pending |
@@ -343,3 +343,10 @@ New hash-pinned research CLI,8 focused tests,independent real-data formula/cover
 [Binary ML benchmark](SPPLUS_ML_20261212.md) scores all61 original same-game probabilities/price pairs and primary finals,including56 Pass/5 A existing. SP+ versus no-vig market Brier is.181011/.172648;log loss.545235/.526929. Paired SP+-minus-market differences+.008363 and+.018306 have95% intervals[-.005546,+.023511] and[-.019193,+.059656],both including zero. One published100% endpoint won;raw/clip sensitivity and assumed±.005 rounding envelopes are explicit,not calibrated probabilities. Known60-game kickoff-conflict sensitivity retains the observed ordering.
 
 Eight focused tests,independent decimal-odds/score/coverage replay,byte-identical repeat and2 changed-input rejections pass. No finals re-verification,new prospective games,probability/tier/eligibility/sizing/operational change or modeldata import. B5 benchmark remains Partial. Next B3 task:original fixed61 favorite/underdog and odds-range support inventory using price-only selection,physical-game denominators and explicit balanced-price/endpoint/Pass states,before subgroup scoring or threshold optimization. Historical/Week13 independent timing gates remain blocked.
+
+
+## Fixed61 ML role/odds support — 2026-12-12
+
+[Source-only support audit](ML_ROLE_ODDS_SUPPORT_20261212.md) finds33 home/28 away favorites,61 paired favorite/underdog observations and zero balanced games. Four underdogs have negative prices;sign-only classification is invalid. Eight disjoint odds bands contain9/22/23/11/11/21/22/3 side rows;the11-row near-even negative band has only7 games. Original56 Pass/5 A existing labels and the one-game100%/0% endpoint pair remain preserved. SP+/market direction disagrees on2 games,without outcome interpretation.
+
+No outcome ledger or new loss metric is read/calculated. Complementary-side binary Brier/log loss identity prevents treating122 side rows as independent favorite-versus-underdog performance evidence. Source/boundary/metamorphic assertions,independent role replay,byte-identical repeat and changed-input rejection pass;documentation/evidence only. B3 favorite/underdog Pending→Partial(source/identifiability),odds optimization remains Pending. Next:descriptive reliability and paired losses on fixed market-favorite bands with9/22/23/7 games,one canonical observation per game,no optimized cutoffs/refit. Historical/Week13 timing remains blocked;zero prospective/operational authority changes.
