@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB Kelly-field coverage — 2026-12-13
+
+- [x] Audit 94 paired Nov 8–10 ML games: V4 selected rows have Full/Adjusted Kelly 94/94 but explicitly legacy evidence-factor, not joint portfolio certified; V5 has Full Kelly 94/94 and Adjusted Kelly 0/94 with pending joint-portfolio status. See `docs/research/implementations/2026-12-13-ncaabb-kelly-coverage-boundary.md`.
+- [ ] A14 methodology validation requires calibrated uncertainty, exposure/dependence, contemporaneous prices, bankroll policy and separately reconciled actual bets. Do not treat field presence as sizing approval.
+
 ## NCAABB T-Rank baseline gate — 2026-12-13
 
 - [x] Inventory repository, pinned archive and connected Drive metadata for a point-in-time T-Rank forecast covering the Nov 8–10 94-game paired ML cohort. No eligible raw forecast was verified; the documented Nov 26 `run28/trank_baseline.csv` belongs to a later 58-game board. See `docs/research/implementations/2026-12-13-ncaabb-trank-baseline-availability.md`.
