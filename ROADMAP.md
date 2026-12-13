@@ -167,6 +167,11 @@ MySQL/Azure dropped by user decision ("we are using sqlite in the project").
 - [x] Strengthen invalid odds, missing lines and scoring timestamp gates; run expanded tests (25/25 focused operational tests passed; merged PR #34).
 - [ ] Install checksum-verified private freeze artifacts, replay historical outputs through application adapter with explicit timing limitations, integrate scorer invocation and run full suite. No V5 authorization or database changes.
 
+## NCAABB T-Rank baseline gate — 2026-12-13
+
+- [x] Inventory repository, pinned archive and connected Drive metadata for a point-in-time T-Rank forecast covering the Nov 8–10 94-game paired ML cohort. No eligible raw forecast was verified; the documented Nov 26 `run28/trank_baseline.csv` belongs to a later 58-game board. See `docs/research/implementations/2026-12-13-ncaabb-trank-baseline-availability.md`.
+- [ ] A15: recover/hash a dated same-game pre-tip T-Rank snapshot, or use a separately named later cohort with paired frozen V4/V5 and quote evidence. Do not backfill the later forecast into Nov 8–10.
+
 ## NCAABB V4 moneyline segment density — 2026-12-13
 
 - [x] Count original selected-side V4 core/full segments across the 94 paired Nov 8–10 ML games and compare descriptive Brier within four V4-defined core segments. There are 59 distinct full segments; 37 occur once, 12 appear on multiple dates, and only one has at least five games. See `docs/research/implementations/2026-12-13-ncaabb-ml-segment-density.md`.
