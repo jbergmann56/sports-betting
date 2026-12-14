@@ -7,7 +7,9 @@ The seal, the context files and ``verify`` are the shared :mod:`gambling.pipelin
 * ``inputs/nfelo_games.csv`` + ``inputs/nfelo_source.json`` when the nfelo comparison baseline was used.
 
 ``reproduce_nfl_run`` re-runs the frozen week scorer on the stored inputs in a temporary folder and compares the scorer
-sheets, the features and the probability, EV, Full Kelly and tier on the bet sheet. It writes nothing to the run.
+sheets, the features and the probability, EV, Full Kelly and tier on the bet sheet; then the whole bet-sheet contract
+(:mod:`gambling.pipeline.nfl_semantic`, authority rebuilt from the run's own archive) and the CSV/JSON/XLSX views.
+``certification`` needs the INTACT seal and all of it. It writes nothing to the run.
 NFL bet status is not linked per contract, so no ticket list is part of an NFL run's accounts context.
 """
 from __future__ import annotations
@@ -23,7 +25,7 @@ from gambling.core.quotes import from_capture_csv
 from gambling.models.base import UNSCORED, ScoreRow
 from gambling.models.nfl import live
 from gambling.models.nfl.rev2_legacy import adapt_dual_sheet
-from gambling.pipeline import run_archive
+from gambling.pipeline import nfl_semantic, run_archive
 from gambling.pipeline.common import runtime_environment, sha
 from gambling.scoring.sheet import assemble
 
@@ -90,7 +92,7 @@ def rescore(run_dir: Path, m: dict, work: Path) -> dict:
             for cut in m["releases"]["runs"]}
 
 
-def _sheet_values(run_dir: Path, m: dict, results: dict) -> list[dict]:
+def _sheet_values(run_dir: Path, m: dict, results: dict, authority=None) -> list[dict]:
     """The model values of every bet-sheet row, rebuilt from fresh scorer output through the pipeline's own adapter."""
     from gambling.pipeline.nfl import RUN_MAPPINGS, SHEET_RELEASES
     quotes = live.coded(from_capture_csv(run_dir / "inputs" / "board_capture.csv", sport="NFL"))
@@ -101,9 +103,16 @@ def _sheet_values(run_dir: Path, m: dict, results: dict) -> list[dict]:
     for cut, res in results.items():
         scores += adapt_dual_sheet(res["rows"], scored, m["started_utc"],
                                    res["metadata"].get("adjusted_reason") or "", mapping=RUN_MAPPINGS[cut])
-    scores += [ScoreRow(rel, q.quote_id, UNSCORED, reason="not scored in the recorded run")
+    from gambling.pipeline.nfl import STARTED_REASON
+    reasons = m["inputs"]["board"].get("excluded_reasons") or \
+        {e: STARTED_REASON for e in m["inputs"]["board"].get("excluded_started") or ()}
+    skipped = set(m["inputs"]["board_json"]["skipped_events"])
+    # the recorded run's own reason per out-of-play game (semantic parity compares status_reason too)
+    scores += [ScoreRow(rel, q.quote_id, UNSCORED, reason=reasons.get(q.event_id) or (
+                   "INCOMPLETE_OR_NOT_PREGAME_BOARD: scorer needs six OFFERED_PREGAME sides" if q.event_id in skipped
+                   else "not scored in the recorded run"))
                for q in quotes if q.event_id in out_of_play for rel in SHEET_RELEASES]
-    return assemble(quotes, scores, None, releases=list(SHEET_RELEASES))
+    return assemble(quotes, scores, authority, releases=list(SHEET_RELEASES))
 
 
 def _keyed(rows: list[dict]) -> list[dict]:
@@ -121,6 +130,7 @@ def reproduce_nfl_run(run_dir: Path) -> dict:
     report["inputs"] = {"status": "INPUT_HASH_MISMATCH" if bad else "HASHES_MATCH", "mismatched": bad}
     if bad:
         report["result"] = "NOT_REPRODUCED"
+        report["certification"] = nfl_semantic.certification(report, run_dir)
         return report
     checks = {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -135,6 +145,12 @@ def reproduce_nfl_run(run_dir: Path) -> dict:
                     run_dir / feature_name(kind, cut), _rows(Path(tmp) / cut.lower() / "scoring" / src))
         checks["bet_sheet_values"] = run_archive.compare_rows(
             _keyed(_rows(run_dir / "betsheet.csv")), _keyed(_sheet_values(run_dir, m, results)))
+        recorded = _rows(run_dir / "betsheet.csv")
+        authority, report["authority_source"] = nfl_semantic.archived_authority(run_dir, recorded)
+        report["semantic"] = nfl_semantic.compare_semantic(
+            recorded, _sheet_values(run_dir, m, results, authority)) if authority is not None else \
+            {"status": "BLOCKED", "reason": report["authority_source"]}
+    report["views"] = nfl_semantic.view_conservation(run_dir)
     report["checks"] = checks
     # runs made before this archive have no stored features; the scorer sheets and the bet sheet must always match
     ok = all(v in ("IDENTICAL", "WITHIN_1E-9") or (v == "NOT_STORED" and k.endswith(tuple(SCORER_FILES)))
@@ -142,6 +158,7 @@ def reproduce_nfl_run(run_dir: Path) -> dict:
     report["result"] = "REPRODUCED" if ok else "NOT_REPRODUCED"
     report["environment_then"] = m.get("environment")
     report["environment_now"] = runtime_environment()
+    report["certification"] = nfl_semantic.certification(report, run_dir)
     return report
 
 

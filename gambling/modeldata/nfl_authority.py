@@ -154,9 +154,10 @@ def prove(store, *, now: Optional[datetime] = None) -> dict:
             exp = json.loads((work / "pins" / "expected.json").read_text(encoding="utf-8"))["runs"][tag]["rows"]
             rep = dual_run(work / "pins" / q, week, as_of, exp, work / "pins" / HISTORY, work / "out",
                            now=now or NOW)
-        ok = not rep["mismatches"] and not rep["app_only_challenger"] and rep["matches"] == len(exp) and rep["n"] > 0
+        ok = not rep["mismatches"] and rep["inventory_exact"] and rep["matches"] == len(exp) and rep["n"] > 0
         out["boards"][tag] = {"run_id": rid, "matches": rep["matches"], "expected": len(exp),
                               "mismatches": len(rep["mismatches"]), "app_only_challenger": len(rep["app_only_challenger"]),
+                              "app_only_champion": len(rep["app_only_champion"]), "duplicates": len(rep["duplicates"]),
                               "exact": ok}
         out["matches"] += rep["matches"]
         out["total"] += len(exp)
