@@ -1,0 +1,8 @@
+{
+  "exact_display_name_orientation_conflicts": 0,
+  "fitted_or_scored": false,
+  "independent_sqlite_identity_join": 69,
+  "invalid_score_field_pairs": 0,
+  "primary_authentication_performed": false,
+  "source_missing_game_date_and_observation_columns": true
+}

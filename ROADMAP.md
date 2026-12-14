@@ -460,4 +460,13 @@ Derived retrospective376-row component ledger reconciled to stored PFPA within1.
 
 [Five candidate split inventories](docs/research/ncaafb/PFPA_SPLIT_REUSE_20261213.md) retain disjoint target IDs but repeated teams/history. For307/69 rows:138 shared team labels,628 shared history games,all307 earlier targets in later history;source snapshot week13 scores0/69. Independent376 denominator-pair reconciliation and exact repeat pass. No outcome fit,prospective admission or operational change;all broad Plan B statuses unchanged.
 
-- [ ] Inventory exact69 Week13 target outcome coverage and receipt chronology in saved original project artifacts,using existing identity/verification evidence and exact date/orientation/ID keys;separate source presence,primary verification and probability/timing qualification. No fixed61 finals repetition,outcome fitting or untouched/prospective claim.
+- [x] Inventory exact69 Week13 target outcome coverage and receipt chronology in saved original project artifacts,using existing identity/verification evidence and exact date/orientation/ID keys;separate source presence,primary verification and probability/timing qualification. No fixed61 finals repetition,outcome fitting or untouched/prospective claim.
+
+
+## Week13 original outcome-source recovery — 2026-12-14
+
+[Saved-artifact inventory](docs/research/ncaafb/WEEK13_OUTCOME_COVERAGE_20261214.md) recovers original week13_finals.csv (a3d0d315…fc9b3),69/69 exact target IDs and valid score pairs,zero name/orientation conflicts. All69 cite one secondary On3 URL;no outcome dates,observation timestamps or raw receipt are stored. Retain65 numeric/4 LOCAL_REVIEW IDs. New primary/performance/prospective admissions all zero. Saved50-game Shadow and67-game retrospective-feature sources have50/67 matching outcome IDs respectively,coverage only. Generic official_finals_reconciliation.csv is NFL and excluded.
+
+Checksum/schema/identity assertions,independent SQLite69-row exact-name join and byte-identical repeat pass;documentation/evidence only. Old schedule0/69 remains immutable;source recovery is complete but independent outcome/date and forecast chronology remain open. No model,probability,tier,eligibility,sizing,cash P&L or modeldata import;all broad statuses unchanged.
+
+- [ ] Recover a dated producer/raw-response receipt for exact week13_finals.csv SHA256 a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3 from saved artifacts;otherwise document the bounded receipt search and begin bounded primary-source Week13 date/orientation/final review,preserving4 LOCAL_REVIEW provider gaps and independent forecast-timing gates. No fixed61 repetition,unverified-ledger integration or model fitting.

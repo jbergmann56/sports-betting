@@ -1,0 +1,867 @@
+{
+  "archive_sha256": "5f93116453d6a00c736a375c593bb85c03256424ba68908ab8b51b5f1be9437e",
+  "counts": {
+    "extra_outcome_ids": 0,
+    "local_review_ids": 4,
+    "matched_ids": 69,
+    "missing_target_ids": 0,
+    "name_orientation_conflicts": 0,
+    "new_performance_games": 0,
+    "new_primary_verified": 0,
+    "new_prospective_games": 0,
+    "numeric_ids": 65,
+    "original_schedule_completed_score_pairs": 0,
+    "score_pairs_present": 69,
+    "targets": 69,
+    "unique_outcome_ids": 69
+  },
+  "coverage_only_comparators": [
+    {
+      "contains_settlement_fields": false,
+      "file": "NCAAFB_SHADOW_V3_WEEK13_RESEARCH.csv",
+      "matched_recovered_outcomes": 50,
+      "rows": 100,
+      "sha256": "229891558cad532386756bad3439cdfc7df777c3b88c79cd4898332b221bbef3",
+      "unique_target_ids": 50
+    },
+    {
+      "contains_score_fields": false,
+      "declared_scope": [
+        "RETROSPECTIVE_FEATURES_ONLY"
+      ],
+      "declared_source_observed": [
+        "2026-11-27T03:50:00Z"
+      ],
+      "file": "SPORTS_PLATFORM_V084_CFB_RESEARCH_FEATURES.csv",
+      "matched_recovered_outcomes": 67,
+      "rows": 67,
+      "sha256": "f107933608c7bd6a21b100e9724fae215794318b63cfd0a58eb6a9ff50ab1a05",
+      "unique_target_ids": 67
+    }
+  ],
+  "feature_receipt": {
+    "cutoff": "2026-11-24T00:00:00+00:00",
+    "local_review_ids": 4,
+    "original_schedule_targets": 65,
+    "prior_week12_finals": 66,
+    "provider_crosswalk_missing": 4,
+    "retrospective": true,
+    "rows": 376,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze",
+    "source_observed": "2026-11-27T03:50:00+00:00",
+    "source_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+    "week": 13,
+    "week13_archive_targets": 69,
+    "week13_tbd": 41
+  },
+  "input_checkpoint": "ba02cff83b2c22ceac28c38bf2cb16d0340b7056",
+  "modeldata_import": false,
+  "outcome_source": {
+    "columns": [
+      "game_id",
+      "away_team",
+      "home_team",
+      "away_points",
+      "home_points",
+      "source"
+    ],
+    "creation_is_not_source_observation": true,
+    "filename": "week13_finals.csv",
+    "library_file_id": "libfile_a0e96d2368088191a47050e93e1d7679",
+    "saved_metadata_created_at": "2026-11-29T17:35:58.653291Z",
+    "sha256": "a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3",
+    "source_urls": [
+      "https://www.on3.com/college/football/scoreboard/?filter=fbs&phase=week-13"
+    ]
+  },
+  "outcomes_scored_or_fitted": false,
+  "rows": [
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856756",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T00:30:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856757",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856758",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856759",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T20:30:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856760",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856761",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856762",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T17:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856763",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856764",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856765",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856873",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856874",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856875",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856876",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856877",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856878",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856879",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T01:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401856880",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T02:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858311",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858312",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858313",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858314",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858315",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858316",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858317",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858536",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T17:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858537",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858538",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858539",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858540",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T17:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858541",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858542",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858543",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401858544",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T00:30:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401861969",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401862837",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401862838",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401862839",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401862840",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401862841",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401862842",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401862843",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401864546",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T21:30:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401864547",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-29T04:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401864548",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-29T02:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401864549",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T20:30:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401864550",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401866470",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-25T00:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401866471",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-24T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401866472",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T17:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401866473",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T17:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401866474",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T17:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401866475",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T17:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401869930",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-27T20:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401869939",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T20:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401869947",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401869954",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401869959",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401870804",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T18:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401871062",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T20:30:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401871063",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T19:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401871082",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T19:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401871083",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T19:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401871102",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "401871103",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "RETAINED_NUMERIC_ID_NOT_REVERIFIED",
+      "roster_scheduled_start_utc": "2026-11-28T05:00:00.000Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "LOCAL_REVIEW:2026:13:boisestate:coloradostate",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "LOCAL_REVIEW",
+      "roster_scheduled_start_utc": "2026-11-28T23:00:00Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "LOCAL_REVIEW:2026:13:oregonstate:fresnostate",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "LOCAL_REVIEW",
+      "roster_scheduled_start_utc": "2026-11-29T03:00:00Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "LOCAL_REVIEW:2026:13:sandiegostate:washingtonstate",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "LOCAL_REVIEW",
+      "roster_scheduled_start_utc": "2026-11-28T23:30:00Z",
+      "team_orientation_match": true
+    },
+    {
+      "both_integer_nonnegative_score_fields": true,
+      "date_origin": "RETAINED_ROSTER_NOT_OUTCOME_FILE",
+      "evidence_status": "RECOVERED_SECONDARY_DECLARATION_NOT_PRIMARY_VERIFIED",
+      "game_id": "LOCAL_REVIEW:2026:13:texasstate:utahstate",
+      "outcome_file_has_game_date": false,
+      "outcome_file_has_observation_or_raw_receipt": false,
+      "provider_crosswalk_status": "LOCAL_REVIEW",
+      "roster_scheduled_start_utc": "2026-11-29T02:30:00Z",
+      "team_orientation_match": true
+    }
+  ],
+  "schedule_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+  "source_url_fetched_or_authenticated": false,
+  "state": "OUTCOME_SOURCE_COVERAGE_ONLY",
+  "reviewed_exclusions": [
+    {
+      "filename": "official_finals_reconciliation.csv",
+      "sha256": "8736eddf2ac99cb76fbcfabf2779e17d0aadeaeb5a84cd6b9c2d55b75455487d",
+      "rows": 150,
+      "reason": "NFL game IDs and nfl.com sources; excluded from NCAAFB"
+    },
+    {
+      "filename": "NCAAFB_S26_reconstruction.zip",
+      "sha256": "643b05c364871a30f47c185c889b4fe32853d39626ed56118e24faa88769ce71",
+      "members": 5,
+      "reason": "Kelly reconstruction code/tests/docs; no outcome dataset; no code executed"
+    },
+    {
+      "filename": "NCAAFB_S31_probability_boundary.zip",
+      "sha256": "a3bd4b2e47cca146b90215c4d485c609bf0e166ffc5a7afe79be5515c6c8b3c3",
+      "members": 6,
+      "reason": "Probability boundary code/tests/docs; no outcome dataset; no code executed"
+    },
+    {
+      "filename": "NCAAFB_BETSHEET_20261125_RESEARCH_RECOVERED_PNL(2).xlsx",
+      "sha256": "ab2e0c298a352dabe855f698279e3be8e4788809a871aa5cca094ef79ee35be0",
+      "reason": "Only roster/coverage sheet headers and rows inspected; no score columns in those sheets; account sheets excluded"
+    }
+  ]
+}
