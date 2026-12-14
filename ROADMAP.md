@@ -913,3 +913,12 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Refresh the recovered Dec. 5 research board with the reconciled Dec. 1 settled-cash export. Verified 1,224 contracts, 90 positive signals, and five workbook tabs; Excel round-trip and JSON/CSV row parity passed. Added an interactive in-chat display for all 90 signals. Frozen replay and archival quote-timing limits remain explicit.
 - [ ] Remaining Plan B gates: B5-B7 historical attribution coverage, B14 fresh feature-input certification, and B15 generalized fresh-date adapter certification. B18 display and B19 workbook generation are complete for the recovered Dec. 5 archive. Plan B stands at 34/39 provisionally complete (87.2%). See the input-recovery report and `docs/research/implementations/2026-12-07-ncaabb-plan-b-cash-export.md` for gate-by-gate status.
 - [x] Adopt detailed reporting for every scheduled model-work run across all sports; policy and both assistant entry points updated. NBA/NHL automation prompts updated; NHL remains paused.
+
+## NFL consolidation (PR #73 implementation, 2026-12-14)
+
+- [x] C15 strict INTACT seal gate (linker /3), unconditional vs decisive probabilities, matched expectation cohorts (weekly report /3), canonical NFL look-back keys, full-contract semantic reproduction with archived authority, dual-run inventory hardening.
+- [x] C23 model-only exchange view of sealed NFL runs; daily NFL pins use it; store inventory; `sync push` refuses account-bearing pins.
+- [x] C16 database-only reproduction of all 12 Week 14 runs on a live-DB copy (REPRODUCED_FROM_STORE, semantic EXACT).
+- [x] C17 model-only exports + PR #73 comparator run (receipt `docs/research/nfl/2026-12-14-nfl-consolidation-model-only-receipt.json`).
+- [ ] Owner decision: remediation of 22 account-bearing NFL pins in the live store (see `docs/research/decisions/2026-12-14-nfl-consolidation-implementation.md`).
+- [ ] C18 real 2026-12-15 import with linker /3; C19 watch week to 2026-12-17; C20 cutover packet.
