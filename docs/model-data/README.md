@@ -326,3 +326,5 @@ Limits:
 `pin-recovered <bundle> [--dry-run]` imports a ChatGPT NHL recovery bundle (2026-12-11): sums verified first, model-only score ledgers, account files and workbooks never stored. See `docs/sports/nhl.md` (Recovered Dec 6-10 runs).
 
 `python -m gambling.modeldata.nhl_overnight` (2026-12-13): copy-only NHL rehearsal (pins, verify, gate, reconcile) with a report of morning apply commands. See `docs/operations/morning-routine.md`.
+
+`python -m gambling.modeldata.nhl_results --db <copy> register results.csv` (2026-12-13): registers a ChatGPT results file as the STAGED candidate dataset `NHL/GAME_RESULTS_CHATGPT_CANDIDATE`; rows failing deterministic checks go to a quarantine source and are not imported; nothing is published. See `docs/sports/nhl.md` (Results candidate dataset).

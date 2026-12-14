@@ -132,3 +132,5 @@ Limits: the NFL path is a validated wrapper over the frozen Rev2 scorer for regi
 Recovered NHL runs (2026-12-11): `nhl_runs.pin_recovered` adds a bundle importer to the same module (no new table, no role change); a score ledger is pinned as a model-only CSV projection with the source hash and dropped column names in its manifest.
 
 NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` composes existing pieces (SQLite backup-API copy, `nhl_runs`, `gate.run_gate`, `sync.reconcile`) on a copy; no new table, no write to the live file.
+
+NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
