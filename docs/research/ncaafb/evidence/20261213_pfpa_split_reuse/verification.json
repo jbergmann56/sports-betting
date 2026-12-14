@@ -1,0 +1,13 @@
+{
+  "candidate_splits_reconciled": 5,
+  "component_denominator_pairs_checked": 376,
+  "independent_replay": "PASS",
+  "week13_timing": {
+    "declared_cutoff_utc": "2026-11-24T00:00:00+00:00",
+    "declared_source_observed_utc": "2026-11-27T03:50:00+00:00",
+    "independently_authenticated_quote_feature_or_execution_times": false,
+    "receipt_retrospective": true,
+    "targets_with_saved_start_at_or_before_declared_cutoff": 0,
+    "targets_with_saved_start_at_or_before_declared_observation": 3
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "availability_counts_are_source_flags_not_new_verification": true,
+  "candidate_prefix_splits": [
+    {
+      "development": {
+        "history_game_uses": 614,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-10-20T23:00:00.000Z",
+          "2026-10-25T02:00:00.000Z"
+        ],
+        "source_completed_with_two_scores": 56,
+        "target_ids": 56,
+        "team_labels": 112,
+        "unique_history_game_ids": 372,
+        "unique_team_history_game_pairs": 614
+      },
+      "development_weeks": [
+        8,
+        8
+      ],
+      "diagnostic": {
+        "history_game_uses": 704,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-10-27T23:00:00.000Z",
+          "2026-11-01T02:30:00.000Z"
+        ],
+        "source_completed_with_two_scores": 56,
+        "target_ids": 56,
+        "team_labels": 112,
+        "unique_history_game_ids": 418,
+        "unique_team_history_game_pairs": 704
+      },
+      "diagnostic_history_games_also_development_targets": 52,
+      "diagnostic_targets_in_development_history": 0,
+      "diagnostic_team_labels_not_in_development": 26,
+      "diagnostic_week": 9,
+      "shared_history_game_ids": 350,
+      "shared_target_team_pairs_ignoring_date": 0,
+      "shared_team_history_pairs": 456,
+      "shared_team_labels": 86,
+      "target_id_overlap": 0
+    },
+    {
+      "development": {
+        "history_game_uses": 1318,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-10-20T23:00:00.000Z",
+          "2026-11-01T02:30:00.000Z"
+        ],
+        "source_completed_with_two_scores": 112,
+        "target_ids": 112,
+        "team_labels": 138,
+        "unique_history_game_ids": 440,
+        "unique_team_history_game_pairs": 862
+      },
+      "development_weeks": [
+        8,
+        9
+      ],
+      "diagnostic": {
+        "history_game_uses": 887,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-11-04T00:00:00.000Z",
+          "2026-11-08T03:30:00.000Z"
+        ],
+        "source_completed_with_two_scores": 62,
+        "target_ids": 62,
+        "team_labels": 124,
+        "unique_history_game_ids": 494,
+        "unique_team_history_game_pairs": 887
+      },
+      "diagnostic_history_games_also_development_targets": 109,
+      "diagnostic_targets_in_development_history": 0,
+      "diagnostic_team_labels_not_in_development": 0,
+      "diagnostic_week": 10,
+      "shared_history_game_ids": 437,
+      "shared_target_team_pairs_ignoring_date": 0,
+      "shared_team_history_pairs": 763,
+      "shared_team_labels": 124,
+      "target_id_overlap": 0
+    },
+    {
+      "development": {
+        "history_game_uses": 2205,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-10-20T23:00:00.000Z",
+          "2026-11-08T03:30:00.000Z"
+        ],
+        "source_completed_with_two_scores": 174,
+        "target_ids": 174,
+        "team_labels": 138,
+        "unique_history_game_ids": 497,
+        "unique_team_history_game_pairs": 986
+      },
+      "development_weeks": [
+        8,
+        10
+      ],
+      "diagnostic": {
+        "history_game_uses": 1090,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-11-11T00:00:00.000Z",
+          "2026-11-15T04:59:00.000Z"
+        ],
+        "source_completed_with_two_scores": 67,
+        "target_ids": 67,
+        "team_labels": 134,
+        "unique_history_game_ids": 562,
+        "unique_team_history_game_pairs": 1090
+      },
+      "diagnostic_history_games_also_development_targets": 174,
+      "diagnostic_targets_in_development_history": 0,
+      "diagnostic_team_labels_not_in_development": 0,
+      "diagnostic_week": 11,
+      "shared_history_game_ids": 497,
+      "shared_target_team_pairs_ignoring_date": 0,
+      "shared_team_history_pairs": 956,
+      "shared_team_labels": 134,
+      "target_id_overlap": 0
+    },
+    {
+      "development": {
+        "history_game_uses": 3295,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-10-20T23:00:00.000Z",
+          "2026-11-15T04:59:00.000Z"
+        ],
+        "source_completed_with_two_scores": 241,
+        "target_ids": 241,
+        "team_labels": 138,
+        "unique_history_game_ids": 562,
+        "unique_team_history_game_pairs": 1120
+      },
+      "development_weeks": [
+        8,
+        11
+      ],
+      "diagnostic": {
+        "history_game_uses": 1198,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-11-18T00:00:00.000Z",
+          "2026-11-22T03:30:00.000Z"
+        ],
+        "source_completed_with_two_scores": 66,
+        "target_ids": 66,
+        "team_labels": 132,
+        "unique_history_game_ids": 626,
+        "unique_team_history_game_pairs": 1198
+      },
+      "diagnostic_history_games_also_development_targets": 239,
+      "diagnostic_targets_in_development_history": 0,
+      "diagnostic_team_labels_not_in_development": 0,
+      "diagnostic_week": 12,
+      "shared_history_game_ids": 560,
+      "shared_target_team_pairs_ignoring_date": 0,
+      "shared_team_history_pairs": 1066,
+      "shared_team_labels": 132,
+      "target_id_overlap": 0
+    },
+    {
+      "development": {
+        "history_game_uses": 4493,
+        "local_review_target_ids": 0,
+        "saved_scheduled_start_range_utc": [
+          "2026-10-20T23:00:00.000Z",
+          "2026-11-22T03:30:00.000Z"
+        ],
+        "source_completed_with_two_scores": 307,
+        "target_ids": 307,
+        "team_labels": 138,
+        "unique_history_game_ids": 628,
+        "unique_team_history_game_pairs": 1252
+      },
+      "development_weeks": [
+        8,
+        12
+      ],
+      "diagnostic": {
+        "history_game_uses": 1386,
+        "local_review_target_ids": 4,
+        "saved_scheduled_start_range_utc": [
+          "2026-11-24T05:00:00.000Z",
+          "2026-11-29T04:00:00.000Z"
+        ],
+        "source_completed_with_two_scores": 0,
+        "target_ids": 69,
+        "team_labels": 138,
+        "unique_history_game_ids": 695,
+        "unique_team_history_game_pairs": 1390
+      },
+      "diagnostic_history_games_also_development_targets": 307,
+      "diagnostic_targets_in_development_history": 0,
+      "diagnostic_team_labels_not_in_development": 0,
+      "diagnostic_week": 13,
+      "shared_history_game_ids": 628,
+      "shared_target_team_pairs_ignoring_date": 4,
+      "shared_team_history_pairs": 1252,
+      "shared_team_labels": 138,
+      "target_id_overlap": 0
+    }
+  ],
+  "component_ledger_sha256": "946f0c59db4543348dd3c1c2ee171d175520f9da9331dd965e86d7bc96477e91",
+  "feature_table_sha256": "b1ad8c01aff8c0ea261d8d7240c613bb88857cc9d94c2615460e81c6eacb9127",
+  "input_archive_sha256": "5f93116453d6a00c736a375c593bb85c03256424ba68908ab8b51b5f1be9437e",
+  "local_review_prior_pair_reuse": [
+    {
+      "prior_source_game_ids": [
+        "401860911"
+      ],
+      "target_id": "LOCAL_REVIEW:2026:13:boisestate:coloradostate"
+    },
+    {
+      "prior_source_game_ids": [
+        "401860909"
+      ],
+      "target_id": "LOCAL_REVIEW:2026:13:sandiegostate:washingtonstate"
+    },
+    {
+      "prior_source_game_ids": [
+        "401860906"
+      ],
+      "target_id": "LOCAL_REVIEW:2026:13:texasstate:utahstate"
+    },
+    {
+      "prior_source_game_ids": [
+        "401860924"
+      ],
+      "target_id": "LOCAL_REVIEW:2026:13:oregonstate:fresnostate"
+    }
+  ],
+  "modeldata_import": false,
+  "new_performance_games": 0,
+  "new_prospective_games": 0,
+  "outcome_values_graded_or_fitted": false,
+  "same_or_later_saved_start_pairs": [],
+  "schedule_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+  "season": 2026,
+  "self_target_history_hits": [],
+  "source_branch_checkpoint": "3579fa6a60be5c401b10c4bebaad37f1a7b0ab18",
+  "source_rows": 376,
+  "state": "RETROSPECTIVE_SPLIT_AND_INPUT_DEPENDENCE_AUDIT_ONLY",
+  "week_counts": {
+    "10": 62,
+    "11": 67,
+    "12": 66,
+    "13": 69,
+    "8": 56,
+    "9": 56
+  }
+}

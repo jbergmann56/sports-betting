@@ -453,4 +453,11 @@ Derived retrospective376-row component ledger reconciled to stored PFPA within1.
 
 [Design audit](docs/research/ncaafb/PFPA_COMPONENT_IDENTIFIABILITY_20261213.md):376 rows,six weeks,full-rank O/D or T/S designs,but exact redundancy when T,O,D are all included. No response fitting. Numerical assertions and exact repeat pass;no model/operational change.
 
-- [ ] Audit team and prior-history reuse across candidate chronological week splits from the retained schedule,including307 weeks8–12/69 week13 IDs;source coverage only,no new finals review,outcome fitting or timing-qualified holdout claim.
+- [x] Audit team and prior-history reuse across candidate chronological week splits from the retained schedule,including307 weeks8–12/69 week13 IDs;source coverage only,no new finals review,outcome fitting or timing-qualified holdout claim.
+
+
+## PFPA chronological split input reuse — 2026-12-13 America/Chicago
+
+[Five candidate split inventories](docs/research/ncaafb/PFPA_SPLIT_REUSE_20261213.md) retain disjoint target IDs but repeated teams/history. For307/69 rows:138 shared team labels,628 shared history games,all307 earlier targets in later history;source snapshot week13 scores0/69. Independent376 denominator-pair reconciliation and exact repeat pass. No outcome fit,prospective admission or operational change;all broad Plan B statuses unchanged.
+
+- [ ] Inventory exact69 Week13 target outcome coverage and receipt chronology in saved original project artifacts,using existing identity/verification evidence and exact date/orientation/ID keys;separate source presence,primary verification and probability/timing qualification. No fixed61 finals repetition,outcome fitting or untouched/prospective claim.

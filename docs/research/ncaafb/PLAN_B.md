@@ -391,3 +391,12 @@ The selective Under gap<=-5,research54/99,Lean/zero allocation and conditional-o
 [Feature-only identifiability](PFPA_COMPONENT_IDENTIFIABILITY_20261213.md):376 rows/six weeks;O/D correlation-.401504,T/S+.021404. Intercept+O/D and intercept+T/S have rank3;adding T,O,D together is exactly redundant(rank3/4). All weekly and leave-one-week designs remain full rank. Over99.95% of contrast feature variance remains after total/week effects;this is not predictive improvement. No outcomes,fitting or probability changes.
 
 Input/rank/statistics/condition-number assertions and byte-identical repeat pass;documentation/evidence only. All broad statuses/timing blockers unchanged. Next:team/history reuse and candidate chronological split audit using retained schedule,including307 earlier/69 later rows;no outcome fit,new finals review or prospective admission.
+
+
+## PFPA team/history split reuse — 2026-12-13 (America/Chicago)
+
+[Source/dependence audit](PFPA_SPLIT_REUSE_20261213.md) completes five candidate prefix splits without outcome grading. The307 earlier/69 later partition has zero target-ID overlap,138/138 shared teams,628/695 later history games shared and all307 earlier targets reused in later features. All376 component denominator pairs reconcile independently. Zero self/later-start input pairs are found in retained schedule metadata;independent timing remains unverified. Week13 source snapshot has0/69 completed-with-scores and4 LOCAL_REVIEW IDs;this is not a global outcome-unavailability claim. Same-team-pair reuse on4 dates is preserved rather than merged.
+
+Archive/source assertions,independent per-team replay and byte-identical repeat pass;documentation/aggregate evidence only. No finals verification,model fitting,new performance/prospective games,probability/tier/eligibility/sizing/cash P&L or modeldata import. All broad statuses and native-ledger/timing blockers remain unchanged. PR26 remains closed/draft as observed;no reopen or merge.
+
+- [ ] Inventory exact69 Week13 target outcome coverage and receipt chronology in saved original project artifacts,using existing identity/verification evidence and exact date/orientation/ID keys;separate source presence,primary verification and probability/timing qualification. No fixed61 finals repetition,outcome fitting or untouched/prospective claim.
