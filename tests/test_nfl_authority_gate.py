@@ -81,18 +81,21 @@ class AuthorityGate(unittest.TestCase):
             na.verified_members(raw, hashlib.sha256(raw).hexdigest())            # member differs from manifest
 
     @unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
-    def test_daily_run_is_pinned_and_reproducible_from_the_store(self):
+    def test_daily_run_is_pinned_as_model_only_view(self):
         from datetime import datetime, timezone
         from gambling.pipeline.nfl import run_nfl_week
         m = run_nfl_week(12, FIX / "w12_quotes.csv", self.root / "out", None, FIX / "history.csv",
                          as_of_utc="2026-11-29T19:00:00Z", now=datetime(2026, 11, 28, 14, 0, tzinfo=timezone.utc))
         r = na.pin_daily_run(self.store, Path(m["run_dir"]))
-        self.assertEqual((r["new_pins"], r["existing_pins"]), (6, 0))
-        self.assertEqual(na.pin_daily_run(self.store, Path(m["run_dir"])), dict(r, new_pins=0, existing_pins=6))
+        self.assertTrue(r["run_id"].startswith("NFL_LIVE_MO_"))
+        self.assertEqual(na.pin_daily_run(self.store, Path(m["run_dir"])),
+                         dict(r, new_pins=0, existing_pins=r["new_pins"]))
         out = self.root / "mat"
         self.store.materialize_run(r["run_id"], out)
-        for name in ("inputs/board.json", "inputs/games_snapshot.csv", "betsheet_v1.csv"):
+        for name in ("inputs/board.json", "inputs/games_snapshot.csv", "betsheet.csv", "dual_model_bet_sheet.csv"):
             self.assertEqual((out / name).read_bytes(), (Path(m["run_dir"]) / name).read_bytes())
+        self.assertFalse((out / "betsheet_v1.csv").exists())
+        self.assertFalse((out / "manifest.json").exists())
 
     def test_reference_inputs_are_versioned_by_content(self):
         games = self.root / "games.csv"

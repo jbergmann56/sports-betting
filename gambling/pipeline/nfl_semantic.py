@@ -4,8 +4,11 @@
 let a changed P(win | decisive), probability basis, push state, authority, action/status, EV or Kelly basis, line or
 price through. This module compares the whole canonical contract row by row:
 
-* categorical fields must be identical strings (blank and ``None`` are the same: both mean "no value");
-* numeric fields agree within 1e-9 (numpy builds differ in the last digits), never through NaN;
+* categorical fields must be identical strings (blank and ``None`` are the same: both mean "no value"; booleans are
+  compared case-insensitively because the run writer and spreadsheet round trips spell them TRUE/True);
+* numeric values (the contract's numeric fields, and any other field whose two values are both finite numbers, such
+  as the scorer's ``model_signal`` margin) agree within 1e-9 (numpy builds differ in the last digits), never through
+  NaN; a number never equals a non-number;
 * the row inventory (quote_id x release) must match before any field is compared: a missing, extra or duplicated
   row is a failure on its own;
 * the authority stamped on each row is rebuilt from the run's archived context (``inputs/context/registry_roles.json``)
@@ -41,7 +44,15 @@ def _norm(v) -> str:
         return ""
     if isinstance(v, bool):
         return "True" if v else "False"
-    return str(v)
+    s = str(v)
+    return {"true": "True", "false": "False"}.get(s.lower(), s)
+
+
+def _finite(s: str) -> bool:
+    try:
+        return math.isfinite(float(s))
+    except ValueError:
+        return False
 
 
 def _num_equal(a: str, b: str) -> bool:
@@ -79,7 +90,7 @@ def compare_semantic(recorded: Iterable[dict], fresh: Iterable[dict], fields: Op
     for k in sorted(set(a) & set(b)):
         for f in cols:
             x, y = _norm(a[k].get(f)), _norm(b[k].get(f))
-            ok = _num_equal(x, y) if f in NUMERIC else x == y
+            ok = _num_equal(x, y) if (f in NUMERIC or (_finite(x) and _finite(y))) else x == y
             if not ok:
                 mism[f] = mism.get(f, 0) + 1
                 if len(examples) < 5:
@@ -107,9 +118,10 @@ def archived_authority(run_dir: Path, recorded_rows: list[dict]) -> tuple[Option
         e = applied[0]
         if _blank(e.get("role")):
             continue
-        truthy = ("True", "true", "1")
-        hist.append(dict(release_id=rel, role=e["role"], scoring_authority=str(e.get("scoring_authority")) in truthy,
-                         wagering_authorized=str(e.get("wager_authorized")) in truthy, effective_from_utc=None,
+        truthy = ("true", "1")
+        hist.append(dict(release_id=rel, role=e["role"],
+                         scoring_authority=str(e.get("scoring_authority")).lower() in truthy,
+                         wagering_authorized=str(e.get("wager_authorized")).lower() in truthy, effective_from_utc=None,
                          effective_until_utc=None))
     return Authority(hist), source
 

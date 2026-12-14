@@ -17,7 +17,7 @@ MUTATIONS = {
     "p_win_given_decisive": lambda v: str(float(v) + 0.01),
     "probability_basis": lambda v: "UNCONDITIONAL",
     "push_probability_status": lambda v: "ZERO_BY_LINE",
-    "release_wager_authorized": lambda v: "False" if v == "True" else "True",
+    "release_wager_authorized": lambda v: "False" if str(v).lower() in ("true", "1") else "True",
     "release_role": lambda v: "CHALLENGER" if v != "CHALLENGER" else "CHAMPION",
     "action_class": lambda v: (v or "") + "_X",
     "status": lambda v: (v or "") + "_X",
@@ -66,6 +66,14 @@ class SemanticParity(unittest.TestCase):
         both[self.target]["ev"] = "nan"
         self.assertEqual(nfl_semantic.compare_semantic(both, copy.deepcopy(both))["status"], "EXACT")  # same text
         self.assertFalse(nfl_semantic._num_equal("nan", "0.1"))
+
+    def test_boolean_spelling_and_numeric_signal(self):
+        fresh = copy.deepcopy(self.rows)
+        fresh[0]["release_wager_authorized"] = fresh[0]["release_wager_authorized"].upper()
+        fresh[self.target]["model_signal"] = str(float(fresh[self.target]["model_signal"]) + 1e-14)
+        self.assertEqual(nfl_semantic.compare_semantic(self.rows, fresh)["status"], "EXACT")
+        fresh[self.target]["model_signal"] = str(float(fresh[self.target]["model_signal"]) + 1e-6)
+        self.assertEqual(nfl_semantic.compare_semantic(self.rows, fresh)["mismatches"], {"model_signal": 1})
 
     def test_inventory_missing_extra_duplicate(self):
         r = nfl_semantic.compare_semantic(self.rows, self.rows[1:])

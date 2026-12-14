@@ -166,49 +166,11 @@ def prove(store, *, now: Optional[datetime] = None) -> dict:
 
 
 def pin_daily_run(store, run_dir: Path) -> dict:
-    """Pin the exact inputs and outputs of one live NFL run (``md_model_runs`` kind LIVE, ``md_run_inputs``,
-    ``md_run_releases``). The run is reproducible from the store: board, schedule snapshot, scorer board and the
-    recorded sheet are stored byte for byte. Idempotent; a second call with the same run changes nothing."""
-    from gambling.pipeline.nfl import SHEET_RELEASES
-    run_dir = Path(run_dir)
-    manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("sport") != "NFL":
-        raise ModelDataError(f"{run_dir} is not an NFL run")
-    rid = f"NFL_LIVE_{manifest['run_id']}_{manifest['slate_date']}"
-    board_raw = next((run_dir / "inputs").glob("board_raw.*"))
-    files = {"inputs/" + board_raw.name: ("INPUT", board_raw),
-             "inputs/board_capture.csv": ("INPUT", run_dir / "inputs" / "board_capture.csv"),
-             "inputs/board.json": ("INPUT", run_dir / "inputs" / "board.json"),
-             "inputs/games_snapshot.csv": ("INPUT", run_dir / "inputs" / "games_snapshot.csv"),
-             "betsheet_v1.csv": ("EXPECTED_OUTPUT", run_dir / "betsheet_v1.csv"),
-             "manifest.json": ("MANIFEST", run_dir / "manifest.json")}
-    nfelo = run_dir / "inputs" / "nfelo_games.csv"
-    if nfelo.is_file():                      # comparison baseline, stored by the run when it was used
-        files["inputs/nfelo_games.csv"] = ("INPUT", nfelo)
-    new = existing = 0
-    with store.tx():
-        for name, (_, path) in files.items():
-            data = Path(path).read_bytes()
-            if store.fetchone("SELECT sha256 FROM md_source_files WHERE sha256=?", (digest(data),)):
-                continue
-            store.register_source(data, name, "MODEL_INTERNAL", f"NFL live run {rid}: {name}", ACTOR)
-        scorer = {"pipeline": manifest["pipeline"], "week": manifest["week"], "code_commit": manifest.get("code_commit"),
-                  "slate_boundary": manifest["inputs"]["schedule"]["slate_boundary"],
-                  "source_kind": manifest["inputs"]["board"]["source_kind"], "production_authority": False}
-        store.register_run(rid, "LIVE", SHEET_RELEASES, {}, scorer, sport="NFL",
-                           input_cutoff_utc=manifest["inputs"]["capture_quotes_csv"].get("quote_as_of_utc_max"),
-                           notes="Live NFL run pinned by the daily pipeline")
-        previous = {p: (role, sha) for p, role, sha, _ in store.run_inputs(rid)}
-        for name, (role, path) in files.items():
-            sha = digest(Path(path).read_bytes())
-            if name in previous:
-                if previous[name] != (role, sha):
-                    raise ModelDataError(f"Conflicting pin: {rid}/{name}")
-                existing += 1
-            else:
-                store.pin_input(rid, name, role, sha)
-                new += 1
-    return {"run_id": rid, "new_pins": new, "existing_pins": existing}
+    """Pin a live NFL run in the shared store as its model-only view (C23). The earlier version pinned the raw
+    ``betsheet_v1.csv`` and ``manifest.json``, which carry account columns and an accounts block; those pins stay as
+    they are (append-only) and are listed by :func:`gambling.modeldata.nfl_exchange.inventory_store`."""
+    from .nfl_exchange import pin_model_only_run
+    return pin_model_only_run(store, run_dir)
 
 
 def stage_reference(store, nflverse_games: Optional[Path] = None, nfelo_games: Optional[Path] = None) -> dict:
