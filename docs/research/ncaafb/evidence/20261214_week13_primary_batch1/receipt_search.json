@@ -1,0 +1,35 @@
+{
+  "scope": "local NCAAFB-named ZIP text members <=2MB excluding account/wager/PnL/bankroll/credential paths",
+  "containers": [
+    "outcome-sources/Sports-Betting/NCAAFB_S26_reconstruction.zip",
+    "outcome-sources/Sports-Betting/NCAAFB_S31_probability_boundary.zip",
+    "r12-parent/Sports-Betting/NCAAFB_BETSHEET_AUTHORITY_V1_RECOVERY_CANDIDATE_R12.zip",
+    "r13-sources/Sports-Betting/NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip",
+    "r13-sources/Sports-Betting/NCAAFB_RESEARCH_AUTHORITY_R13.zip",
+    "receipt-source/Gambling/NCAAFB_PROSPECTIVE_SLOPE_REPLAY_20261023.zip",
+    "receipt-source/NCAAFB_SLOPE_CALIBRATION_SUPPORT.zip",
+    "receipt-source/NCAAFB_VALIDATION_SUPPORT.zip",
+    "sources/Gambling/NCAAFB_WEEK13_REPRODUCIBLE_RESEARCH_RUN_20261124.zip",
+    "sources-calibration/NCAAFB_ALL_MARKET_SUPPORT.zip",
+    "sources-calibration/NCAAFB_CALIBRATION_CLOSURE_20261023.zip",
+    "sources-calibration/NCAAFB_CONTINUATION_AND_FROZEN_VALIDATION_20261028.zip",
+    "sources-calibration/NCAAFB_CONTINUOUS_SCORING_SUPPORT.zip"
+  ],
+  "members_scanned": 707,
+  "hits": [],
+  "saved_file_queries": [
+    {
+      "q": "\"a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3\""
+    },
+    {
+      "q": "\"receipt\"",
+      "search_title_only": true
+    },
+    {
+      "q": "\"week13_finals\"",
+      "search_title_only": true
+    }
+  ],
+  "saved_file_results_returned": 0,
+  "interpretation": "No producing receipt found within this bounded scan/query scope; not a global absence claim"
+}

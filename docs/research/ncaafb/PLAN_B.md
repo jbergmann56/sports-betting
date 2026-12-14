@@ -408,4 +408,13 @@ Archive/source assertions,independent per-team replay and byte-identical repeat 
 
 Checksum/schema/identity assertions,independent SQLite69-row exact-name join and byte-identical repeat pass;documentation/evidence only. Old schedule0/69 remains immutable;source recovery is complete but independent outcome/date and forecast chronology remain open. No model,probability,tier,eligibility,sizing,cash P&L or modeldata import;all broad statuses unchanged.
 
-- [ ] Recover a dated producer/raw-response receipt for exact week13_finals.csv SHA256 a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3 from saved artifacts;otherwise document the bounded receipt search and begin bounded primary-source Week13 date/orientation/final review,preserving4 LOCAL_REVIEW provider gaps and independent forecast-timing gates. No fixed61 repetition,unverified-ledger integration or model fitting.
+- [x] Recover a dated producer/raw-response receipt for exact week13_finals.csv SHA256 a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3 from saved artifacts;otherwise document the bounded receipt search and begin bounded primary-source Week13 date/orientation/final review,preserving4 LOCAL_REVIEW provider gaps and independent forecast-timing gates. No fixed61 repetition,unverified-ledger integration or model fitting.
+
+
+## Week13 receipt search and primary batch1 — 2026-12-14
+
+[Bounded receipt/primary review](WEEK13_PRIMARY_BATCH1_20261214.md):13 local NCAAFB ZIPs/707 eligible text members and saved-file queries find no exact producer receipt in reviewed scope. First3 chronological targets have3 primary final-score matches,zero score conflicts;2 retained CT dates agree,Miami@WMU has a preserved TBD date conflict(Nov23 CT versus officialNov24). All original sources stay unchanged. This new supplement covers3/69,with66 not yet reviewed there;no forecast-timing,performance or prospective admissions and no evaluator-ledger integration.
+
+Checksum/membership/date/score assertions pass;manual opened primary pages supply corroboration. Documentation/evidence only;all broad Plan B statuses and original receipt/native-ledger/provider/forecast-timing blockers remain unchanged. No model/probability/tier/eligibility/sizing,cash P&L or modeldata import.
+
+- [ ] Week13 primary outcome batch2:review next3 retained rows401862837 Florida Atlantic@East Carolina,401862838 Temple@Memphis,401862839 Tulane@South Florida against official date/orientation/final sources;append cumulative review IDs/conflicts,do not repeat batch1/fixed61 or clear independent forecast-timing gates.
