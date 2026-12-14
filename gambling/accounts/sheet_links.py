@@ -283,6 +283,9 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
     if t["market"] not in MODEL_MARKETS:
         return _no_link(base, "NOT_ON_SHEET", "UNSUPPORTED_MARKET", f"market {t['market']}")
     placed = _t(t["placed_utc"])
+    if placed is None:               # placement outside the export's coverage: no chronology, never a strict link
+        return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
+                        f"placement time not in the export ({t['ticket_status']})")
     first = first_run_utc.get(t["sport"])
     if first is None or placed < first:
         return _no_link(base, "PRE_ARCHIVE", "PRE_ARCHIVE", "placed before the first recorded sheet run")

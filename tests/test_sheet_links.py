@@ -84,6 +84,11 @@ class Classify(unittest.TestCase):
         self.assertEqual(classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", quote_as_of_utc="")],
                                   FIRST)[0]["reason_code"], "CHRONOLOGY_UNVERIFIED")
 
+    def test_missing_placement_time_is_unverified_not_a_crash(self):
+        [lk] = classify(ticket(placed_utc=None, ticket_status="PLACEMENT_NOT_COVERED"),
+                        [row("A", "2026-12-09T14:00:00+00:00")], FIRST)
+        self.assertEqual((lk["attribution_class"], lk["reason_code"]), ("NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED"))
+
     def test_broken_seal_is_not_used(self):
         [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", _seal="MODIFIED")], FIRST)
         self.assertEqual((lk["attribution_class"], lk["reason_code"]), ("NOT_ON_SHEET", "SEAL_BROKEN"))
