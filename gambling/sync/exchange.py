@@ -252,6 +252,18 @@ def _refuse_accounts(con: sqlite3.Connection) -> None:
         raise ExchangeError(f"account tables {found} found: account data never goes to the outbox")
 
 
+def _refuse_account_pins(store) -> None:
+    """Fail closed (C23, PR #73 privacy boundary): model-data pins whose bytes carry account fields (the raw NFL
+    ``betsheet_v1.csv`` / ``manifest.json`` pinned before the model-only view) keep the snapshot out of the outbox
+    until the owner approves a remediation. Nothing is changed in the database here."""
+    from gambling.modeldata.nfl_exchange import inventory_store
+    inv = inventory_store(store)
+    if inv["affected_runs"]:
+        raise ExchangeError(f"{inv['affected_pins']} model-data pins in {len(inv['affected_runs'])} NFL runs carry "
+                            "account fields; the snapshot stays out of the outbox until the owner decides the "
+                            "remediation (see gambling.modeldata.nfl_exchange.inventory_store)")
+
+
 def write_catalog(store, dest: Path) -> int:
     rows = store.fetchall(
         "SELECT s.sha256, s.original_name, s.bytes, s.sensitivity, s.provenance, s.registered_utc, "
@@ -277,6 +289,7 @@ def push(exchange: Path, db: Path) -> dict:
     with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
         _refuse_accounts(con)
         store = Store(con)
+        _refuse_account_pins(store)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         out = layout(exchange)["outbox"] / stamp
         if out.exists():

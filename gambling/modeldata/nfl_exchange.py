@@ -172,7 +172,10 @@ def build_view(run_dir: Path) -> dict:
     for name, role in list(REQUIRED.items()) + list(OPTIONAL.items()):
         p = run_dir / name
         if p.is_file():
-            files[name], roles[name] = p.read_bytes(), role
+            data = p.read_bytes()
+            if name == "inputs/nfelo_source.json":      # provenance record: keep url, commit, hash; drop local path
+                data = json.dumps(_strip_paths(json.loads(data)), indent=2, sort_keys=True).encode("utf-8")
+            files[name], roles[name] = data, role
         elif name in REQUIRED:
             raise ModelDataError(f"{run_dir.name}: required file missing: {name}")
     raw = sorted((run_dir / "inputs").glob("board_raw.*"))
@@ -190,7 +193,7 @@ def build_view(run_dir: Path) -> dict:
     sealed = {f["path"]: f["sha256"] for f in json.loads(
         (run_dir / run_archive.ARCHIVE_INDEX).read_text(encoding="utf-8"))["files"]}
     lineage = {n: {"sha256": digest(b), "original_sealed_sha256": sealed.get(n),
-                   "derived": n not in sealed} for n, b in sorted(files.items())}
+                   "derived": sealed.get(n) != digest(b)} for n, b in sorted(files.items())}
     m = model_manifest(manifest, archive_sha, lineage)
     files["manifest_model_only.json"] = json.dumps(m, indent=2, sort_keys=True).encode("utf-8")
     roles["manifest_model_only.json"] = "MANIFEST"

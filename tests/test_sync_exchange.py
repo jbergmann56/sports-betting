@@ -173,6 +173,21 @@ class ExchangeTests(unittest.TestCase):
             fh.write("tampered\n")
         self.assertFalse(ex.verify_outbox(snap)["ok"])
 
+    def test_push_refuses_model_data_pins_with_account_fields(self):
+        from gambling.modeldata.store import open_store
+        data = b"quote_id,model_release_id,cash_pnl\nQ1,R,12.5\n"
+        store = open_store(self.db, migrate=False)
+        try:
+            with store.tx():
+                digest = store.register_source(data, "betsheet_v1.csv", "MODEL_INTERNAL", "raw pin", "t")
+                store.register_run("NFL_LIVE_RAW", "LIVE", [], {}, {}, sport="NFL")
+                store.pin_input("NFL_LIVE_RAW", "betsheet_v1.csv", "EXPECTED_OUTPUT", digest)
+        finally:
+            store.con.close()
+        with self.assertRaises(ex.ExchangeError) as cm:
+            ex.push(self.exchange, self.db)
+        self.assertIn("account fields", str(cm.exception))
+
     def test_package_verify_needs_no_database(self):
         d = self.package("claude-verify-only", "claude")
         self.assertTrue(ex.verify_package(d)["ok"])
