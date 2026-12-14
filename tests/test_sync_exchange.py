@@ -173,20 +173,39 @@ class ExchangeTests(unittest.TestCase):
             fh.write("tampered\n")
         self.assertFalse(ex.verify_outbox(snap)["ok"])
 
-    def test_push_refuses_model_data_pins_with_account_fields(self):
+    def test_push_redacts_account_pins_in_the_copy_only(self):
+        import hashlib
         from gambling.modeldata.store import open_store
         data = b"quote_id,model_release_id,cash_pnl\nQ1,R,12.5\n"
+        clean = b"quote_id,model_release_id,p_win\nQ1,R,0.55\n"
         store = open_store(self.db, migrate=False)
         try:
             with store.tx():
-                digest = store.register_source(data, "betsheet_v1.csv", "MODEL_INTERNAL", "raw pin", "t")
+                bad = store.register_source(data, "betsheet_v1.csv", "MODEL_INTERNAL", "raw pin", "t")
+                good = store.register_source(clean, "features.csv", "MODEL_INTERNAL", "view", "t")
                 store.register_run("NFL_LIVE_RAW", "LIVE", [], {}, {}, sport="NFL")
-                store.pin_input("NFL_LIVE_RAW", "betsheet_v1.csv", "EXPECTED_OUTPUT", digest)
+                store.pin_input("NFL_LIVE_RAW", "betsheet_v1.csv", "EXPECTED_OUTPUT", bad)
+                store.pin_input("NFL_LIVE_RAW", "features.csv", "EXPECTED_OUTPUT", good)
         finally:
             store.con.close()
-        with self.assertRaises(ex.ExchangeError) as cm:
-            ex.push(self.exchange, self.db)
-        self.assertIn("account fields", str(cm.exception))
+        live_before = hashlib.sha256(self.db.read_bytes()).hexdigest()
+        pushed = ex.push(self.exchange, self.db)
+        self.assertEqual(hashlib.sha256(self.db.read_bytes()).hexdigest(), live_before)     # live untouched
+        self.assertEqual([(r["run_id"], r["stage_path"]) for r in pushed["redacted_account_pins"]],
+                         [("NFL_LIVE_RAW", "betsheet_v1.csv")])
+        snap = Path(pushed["path"]) / "gambling.sqlite"
+        self.assertNotIn(b"12.5", snap.read_bytes())                                      # physically gone
+        self.assertTrue(ex.verify_outbox(Path(pushed["path"]))["ok"])
+        con = sqlite3.connect(str(snap))
+        try:
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM md_source_files WHERE sha256=?", (bad,)).fetchone()[0],
+                             0)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM md_run_inputs WHERE run_id='NFL_LIVE_RAW'").fetchone()[0],
+                             1)
+            with self.assertRaises(sqlite3.DatabaseError):                         # triggers restored
+                con.execute("DELETE FROM md_source_files WHERE sha256=?", (good,))
+        finally:
+            con.close()
 
     def test_package_verify_needs_no_database(self):
         d = self.package("claude-verify-only", "claude")

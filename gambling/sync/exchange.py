@@ -252,16 +252,58 @@ def _refuse_accounts(con: sqlite3.Connection) -> None:
         raise ExchangeError(f"account tables {found} found: account data never goes to the outbox")
 
 
-def _refuse_account_pins(store) -> None:
-    """Fail closed (C23, PR #73 privacy boundary): model-data pins whose bytes carry account fields (the raw NFL
-    ``betsheet_v1.csv`` / ``manifest.json`` pinned before the model-only view) keep the snapshot out of the outbox
-    until the owner approves a remediation. Nothing is changed in the database here."""
+REDACT_TRIGGERS = ("md_run_inputs_no_delete", "md_source_file_chunks_no_delete", "md_source_files_no_delete")
+
+
+def redact_account_pins(snapshot: Path) -> list[dict]:
+    """Remove model-data pins whose bytes carry account fields from an OUTBOX SNAPSHOT copy (never the live database).
+
+    Owner decision 2026-12-14 (option a): the live store keeps the 22 account-bearing NFL pins written by the F9 daily
+    pin (append-only, unchanged); the copy shared with ChatGPT leaves them out. In the snapshot only, the append-only
+    delete triggers are lifted for the three tables, the pins and their now-unreferenced bytes are deleted, the
+    triggers are restored with their original SQL, and the file is VACUUMed so the bytes are physically gone. The
+    snapshot is then rescanned; any account-bearing pin left, or a redacted object still referenced elsewhere, stops
+    the push."""
     from gambling.modeldata.nfl_exchange import inventory_store
-    inv = inventory_store(store)
-    if inv["affected_runs"]:
-        raise ExchangeError(f"{inv['affected_pins']} model-data pins in {len(inv['affected_runs'])} NFL runs carry "
-                            "account fields; the snapshot stays out of the outbox until the owner decides the "
-                            "remediation (see gambling.modeldata.nfl_exchange.inventory_store)")
+    from gambling.modeldata.store import Store
+    snapshot = Path(snapshot)
+    redacted = []
+    with closing(sqlite3.connect(str(snapshot))) as con:
+        inv = inventory_store(Store(con))
+        if not inv["affected_runs"]:
+            return []
+        targets = [(run, item["stage_path"], item["sha256"], "; ".join(item["findings"]))
+                   for run, items in inv["detail"].items() for item in items]
+        trig = {n: sql for n, sql in con.execute(
+            "SELECT name, sql FROM sqlite_master WHERE type='trigger' AND name IN (?,?,?)", REDACT_TRIGGERS)}
+        try:
+            con.execute("BEGIN")
+            for name in trig:
+                con.execute(f"DROP TRIGGER {name}")
+            for run, path, sha, why in targets:
+                con.execute("DELETE FROM md_run_inputs WHERE run_id=? AND stage_path=? AND source_sha256=?",
+                            (run, path, sha))
+                redacted.append({"run_id": run, "stage_path": path, "sha256": sha, "reason": why})
+            for sha in sorted({t[2] for t in targets}):
+                refs = con.execute(
+                    "SELECT (SELECT COUNT(*) FROM md_run_inputs WHERE source_sha256=?)"
+                    " + (SELECT COUNT(*) FROM md_dataset_versions WHERE source_sha256=?)"
+                    " + (SELECT COUNT(*) FROM md_source_files WHERE parent_sha256=?)", (sha, sha, sha)).fetchone()[0]
+                if refs:
+                    raise ExchangeError(f"account-bearing object {sha[:12]} is still referenced; snapshot not shared")
+                con.execute("DELETE FROM md_source_file_chunks WHERE sha256=?", (sha,))
+                con.execute("DELETE FROM md_source_files WHERE sha256=?", (sha,))
+            for sql in trig.values():
+                con.execute(sql)
+            con.execute("COMMIT")
+        except Exception:
+            con.execute("ROLLBACK")
+            raise
+        con.execute("VACUUM")
+        left = inventory_store(Store(con))
+        if left["affected_runs"]:
+            raise ExchangeError(f"redaction incomplete: {left['affected_pins']} account-bearing pins remain")
+    return redacted
 
 
 def write_catalog(store, dest: Path) -> int:
@@ -289,13 +331,18 @@ def push(exchange: Path, db: Path) -> dict:
     with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
         _refuse_accounts(con)
         store = Store(con)
-        _refuse_account_pins(store)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         out = layout(exchange)["outbox"] / stamp
         if out.exists():
             raise ExchangeError(f"{out} exists; outbox snapshots are never overwritten")
         out.mkdir(parents=True)
         snap = store.snapshot(out / "gambling.sqlite")
+        redacted = redact_account_pins(out / "gambling.sqlite")
+        if redacted:            # the copy changed: hash it again
+            snap["sha256"] = _sha_file(out / "gambling.sqlite")
+            snap["bytes"] = (out / "gambling.sqlite").stat().st_size
+            Path(str(out / "gambling.sqlite") + ".sha256").write_text(f"{snap['sha256']}  gambling.sqlite\n",
+                                                                         encoding="utf-8")
         with closing(sqlite3.connect(str(out / "gambling.sqlite"))) as snap_con:
             integrity = snap_con.execute("PRAGMA integrity_check").fetchone()[0]
             catalog_rows = write_catalog(Store(snap_con), out / "catalog.csv")
@@ -305,7 +352,10 @@ def push(exchange: Path, db: Path) -> dict:
                 "snapshot": {"file": "gambling.sqlite", "sha256": snap["sha256"], "bytes": snap["bytes"],
                              "migrations": snap["migrations"], "integrity_check": integrity},
                 "catalog": {"file": "catalog.csv", "sha256": _sha_file(out / "catalog.csv"), "rows": catalog_rows},
-                "dataset_versions": versions, "model_runs": runs, "contains_account_data": False}
+                "dataset_versions": versions, "model_runs": runs, "contains_account_data": False,
+                "redacted_account_pins": redacted,
+                "redaction_note": "account-bearing model-data pins are removed from this copy only; the source "
+                                  "database is unchanged (owner decision 2026-12-14, option a)" if redacted else None}
     (out / "OUTBOX_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return {"path": str(out), **manifest}
 
@@ -334,6 +384,9 @@ def verify_outbox(snapshot_dir: Path) -> dict:
                 bad.append(f"{digest[:12]}: {exc}")
         if bad:
             problems.append(f"{len(bad)} sources do not re-read: {bad[:3]}")
+        from gambling.modeldata.nfl_exchange import inventory_store
+        if inventory_store(store)["affected_runs"]:
+            problems.append("account-bearing model-data pins in the snapshot")
     with (d / "catalog.csv").open(encoding="utf-8", newline="") as fh:
         listed = {r["sha256"] for r in csv.DictReader(fh)}
     if listed != stored:

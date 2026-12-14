@@ -917,8 +917,8 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 ## NFL consolidation (PR #73 implementation, 2026-12-14)
 
 - [x] C15 strict INTACT seal gate (linker /3), unconditional vs decisive probabilities, matched expectation cohorts (weekly report /3), canonical NFL look-back keys, full-contract semantic reproduction with archived authority, dual-run inventory hardening.
-- [x] C23 model-only exchange view of sealed NFL runs; daily NFL pins use it; store inventory; `sync push` refuses account-bearing pins.
+- [x] C23 model-only exchange view of sealed NFL runs; daily NFL pins use it; store inventory; `sync push` redacts account-bearing pins from the outbox copy.
 - [x] C16 database-only reproduction of all 12 Week 14 runs on a live-DB copy (REPRODUCED_FROM_STORE, semantic EXACT).
 - [x] C17 model-only exports + PR #73 comparator run (receipt `docs/research/nfl/2026-12-14-nfl-consolidation-model-only-receipt.json`).
-- [ ] Owner decision: remediation of 22 account-bearing NFL pins in the live store (see `docs/research/decisions/2026-12-14-nfl-consolidation-implementation.md`).
+- [x] Owner decision (2026-12-14, option a): live store keeps the 22 account-bearing NFL pins; `sync push` redacts them from the outbox copy (rehearsed on a live-DB copy: 22 pins, 11 runs, verify ok).
 - [ ] C18 real 2026-12-15 import with linker /3; C19 watch week to 2026-12-17; C20 cutover packet.
