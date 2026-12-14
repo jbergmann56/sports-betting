@@ -8,9 +8,9 @@
     "operator_receipt": "c05b86a5eb3c14aa3eecc605051913833e6cf09f",
     "contract": "0c1da7de56672a0f6324326d0a45680d1b6add45"
   },
-  "comparator_sha256_computed": "unavailable:ReferenceError: TextEncoder is not defined",
+  "comparator_sha256_computed": "0ed5209afbaaedb465c583c0c319312d61f37e4691f519f110b557d296649fe8",
   "comparator_sha256_reported": "0ed5209afbaaedb465c583c0c319312d61f37e4691f519f110b557d296649fe8",
-  "comparator_hash_match": false,
+  "comparator_hash_match": true,
   "executed_original_comparator": {
     "fixture_self": {
       "profile": "CORE_54",
@@ -567,5 +567,6 @@
     "C23": "BLOCKED_PRIVACY_DEFECTS",
     "C16": "OPERATOR_RECEIPT_ONLY",
     "C17": "BLOCKED_MISSING_EXPORTS"
-  }
+  },
+  "hash_method": "SHA-256 of exact base64-decoded GitHub file bytes; abc known-answer self-test passed"
 }
