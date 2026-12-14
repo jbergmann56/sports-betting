@@ -251,3 +251,16 @@ The guard now also leaves out spreadsheet workbooks (never scanned; the bundled 
 ### Overnight rehearsal (2026-12-13)
 
 `gambling/modeldata/nhl_overnight.py` (see `docs/operations/morning-routine.md`) rehearses pinning the archived Dec 3-5 ChatGPT run folders on a copy of the live database overnight and reports the morning apply commands; it never writes the live file. State on 2026-12-13 (read-only check): the Dec 5 state checkpoint and the nine recovered Dec 6-10 runs are in the live database (applied 2026-12-11 after backup `20261211T232623Z_pre_nhl_dec5_state_and_recovered_runs`); the NHL gate reports NOT_STARTED because no NHL datasets are registered yet, with run pins PASS (9 runs, 41 files) and authority unchanged.
+
+### Results candidate dataset (2026-12-13)
+
+`gambling/modeldata/nhl_results.py` registers a ChatGPT-supplied NHL results file as the STAGED dataset `NHL/GAME_RESULTS_CHATGPT_CANDIDATE`. The file is a candidate, not an authoritative master: its rows come from aggregator sites and carry no retrieval timestamps (36 of 498 rows cite `api-web.nhle.com` or `nhl.com`). Registration keeps the supplied bytes untouched, moves rows that fail a deterministic check into a separate quarantine file, imports the rest as one STAGED version, and reports coverage gaps without guessing missing games. It never publishes a version and changes no release, role or authorization.
+
+Quarantine rules: invalid date, team, score or outcome; tied final score; OT or SO margin other than one goal; duplicate game key; a team playing twice on one date; the same matchup and score on two different dates. Coverage (report only): days with no games or fewer than three, and teams whose game count is three or more below the median.
+
+Rehearsal on a scratch database with the Dec 10 file (`results.csv`, sha256 `0d045ef3...`, 498 rows, Sep 29-Dec 9): 494 rows imported, 4 quarantined (BUF@MTL 3-4 on Oct 13 SO and Oct 17 OT; DAL@VGK 4-3 on Nov 17 OT and Nov 19 SO), a repeat registration adds nothing, and the NHL gate's lossless, point-in-time and idempotent checks pass. Against the Dec 5 file (463 rows) the Dec 10 file adds 35 rows and changes or removes none. Open coverage questions that only an official schedule can settle: Nov 20 and Nov 26 list no games, Nov 24 lists one, and CBJ, LAK and WSH have 28 games against a median of 31.
+
+Not done: primary-source checks of the quarantined rows, per-day counts against the official schedule, and retrieval timestamps per pull (a research request to ChatGPT); the live apply (a single-writer step after a backup); publishing any version.
+
+    python -m gambling.modeldata.nhl_results profile results.csv [--prior older.csv]
+    python -m gambling.modeldata.nhl_results --db <copy> register results.csv [--prior older.csv]
