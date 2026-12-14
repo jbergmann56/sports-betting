@@ -442,8 +442,15 @@ Multiweek statistical validation remains blocked by exact quote/feature/training
 
 [Original PFPA definition/coverage](docs/research/ncaafb/PFPA_SOURCE_INVENTORY_20261213.md):fixed prior PF/PA averaging,scalar-only exports,241/376 historical/reconstruction rows and65/67 snapshot coverage. Separate offense/defense effects are not identifiable from the sum alone. Source assertions and deterministic repeat pass;no scorer,probability or operational change. B4 offense/defense Partial;four other B4 tasks Pending.
 
-- [ ] Derive an explicitly retrospective research-only PF/PA component ledger for original376 feature IDs from the retained765-row schedule;strict prior nominal-week/FBS/regular inputs,record denominators and reconcile existing PFPA only. Do not replace originals,fill missing snapshot values,replay SRS/Z or claim native-ledger/causal availability.
+- [x] Derive an explicitly retrospective research-only PF/PA component ledger for original376 feature IDs from the retained765-row schedule;strict prior nominal-week/FBS/regular inputs,record denominators and reconcile existing PFPA only. Do not replace originals,fill missing snapshot values,replay SRS/Z or claim native-ledger/causal availability.
 
 ## PFPA component checkpoint — 2026-12-14
 
 Derived retrospective376-row component ledger reconciled to stored PFPA within1.42e-14;no originals or probabilities changed. Next:component variation/identifiability audit without outcome fitting. See docs/research/ncaafb/PFPA_COMPONENT_LEDGER_20261214.md.
+
+
+## PFPA component feature geometry (2026-12-13 America/Chicago)
+
+[Design audit](docs/research/ncaafb/PFPA_COMPONENT_IDENTIFIABILITY_20261213.md):376 rows,six weeks,full-rank O/D or T/S designs,but exact redundancy when T,O,D are all included. No response fitting. Numerical assertions and exact repeat pass;no model/operational change.
+
+- [ ] Audit team and prior-history reuse across candidate chronological week splits from the retained schedule,including307 weeks8–12/69 week13 IDs;source coverage only,no new finals review,outcome fitting or timing-qualified holdout claim.

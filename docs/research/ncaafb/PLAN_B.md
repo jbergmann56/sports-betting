@@ -384,3 +384,10 @@ The selective Under gap<=-5,research54/99,Lean/zero allocation and conditional-o
 ## PFPA components — 2026-12-14
 
 [Derived retrospective ledger](PFPA_COMPONENT_LEDGER_20261214.md) reconciles376/376 IDs;prior counts5–11,max error1.42e-14. No scorer,fitting,probability or authority change. Next:component variation/identifiability relative to fixed sum. All broad statuses and timing blockers unchanged.
+
+
+## PFPA component design — 2026-12-13 (America/Chicago)
+
+[Feature-only identifiability](PFPA_COMPONENT_IDENTIFIABILITY_20261213.md):376 rows/six weeks;O/D correlation-.401504,T/S+.021404. Intercept+O/D and intercept+T/S have rank3;adding T,O,D together is exactly redundant(rank3/4). All weekly and leave-one-week designs remain full rank. Over99.95% of contrast feature variance remains after total/week effects;this is not predictive improvement. No outcomes,fitting or probability changes.
+
+Input/rank/statistics/condition-number assertions and byte-identical repeat pass;documentation/evidence only. All broad statuses/timing blockers unchanged. Next:team/history reuse and candidate chronological split audit using retained schedule,including307 earlier/69 later rows;no outcome fit,new finals review or prospective admission.
