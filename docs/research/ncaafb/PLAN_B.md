@@ -435,4 +435,13 @@ Recovered2 pruned originals from saved artifacts with exact hashes. Source/membe
 
 Two original hashes,planned membership/excluded priorIDs,exact name/orientation/score/date,cumulative9-ID/count and next3 checks pass. Documentation/evidence only,no performance/prospective admissions,model/probability/tier/eligibility/sizing,cash P&L or modeldata import. All broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
 
-- [ ] Week13 primary outcome batch4:review next3 retained rows401866473 Toledo@Ohio,401869930 App State@South Alabama,401856759 Florida@Florida State against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior9,retain original clocks and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch4:review next3 retained rows401866473 Toledo@Ohio,401869930 App State@South Alabama,401856759 Florida@Florida State against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior9,retain original clocks and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch4 — 2026-12-14
+
+[Next3 official final/date reviews](WEEK13_PRIMARY_BATCH4_20261214.md) agree with all3 recovered scores and non-TBD CT dates. Cumulative supplement coverage12/69:12 score matches,zero score conflicts,8 date-concordant/4 date-conflicting rows;57 not yet reviewed there. Ohio recap's explicit noonET display matches retained Toledo scheduled UTC,but postgame event information does not certify pregame capture. All originals/prior conflicts unchanged.
+
+Two hashes,planned membership/excluded prior9,exact name/orientation/score/date,cumulative12-ID/count,Toledo scheduled conversion and next3 checks pass. Documentation/evidence only,no timing-qualified/performance/prospective admissions,model/probability/tier/eligibility/sizing,cash P&L or modeldata import. All broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
+
+- [ ] Week13 primary outcome batch5:review next3 retained rows401864549 North Dakota State@San José State,401856756 Texas@Texas A&M,401858544 Minnesota@Wisconsin against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior12,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
