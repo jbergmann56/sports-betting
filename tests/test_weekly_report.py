@@ -70,6 +70,15 @@ class WeeklyPackage(unittest.TestCase):
                       [(i, r["quote_id"], R4, json.dumps(r)) for i, r in enumerate(rows, 1)])
         s.commit()
         s.close()
+        self.run_dir = self.data / "daily/NBA/runs/A"         # the sealed run folder (linker /3: INTACT only)
+        self.run_dir.mkdir(parents=True)
+        cols = list(dict.fromkeys(k for r in rows for k in r)) + ["model_release_id"]
+        with open(self.run_dir / "betsheet_v1.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(cols)), lineterminator="\n")
+            w.writeheader()
+            w.writerows({**r, "model_release_id": R4} for r in rows)
+        from gambling.pipeline import run_archive
+        run_archive.seal(self.run_dir, now=datetime(2026, 12, 9, 14, 5, tzinfo=timezone.utc))
 
     def _coverage(self):
         """Export cutoff Tue 2026-12-15 05:00 UTC (Mon 12/14 23:00 CT) -> report week Mon 12/7 - Sun 12/13."""
@@ -138,11 +147,49 @@ class WeeklyPackage(unittest.TestCase):
             codes = {r["bovada_reference"]: r["reason_code"] for r in csv.DictReader(f)}
         self.assertEqual(codes, {"S2": "AGAINST_MODEL_EV", "M1": "MISSING_PROBABILITY", "P1": "MULTI_LEG",
                                  "N1": "UNSUPPORTED_SPORT"})
+        self.assertEqual((b["to_date_prob_pnl_usd"], b["to_date_uncovered_bets"]), ("10.0", "0"))
+        self.assertAlmostEqual(float(b["to_date_residual_pnl_usd"]),
+                               10.0 - 11 * (0.56 * 100 / 110 - 0.41), places=2)
         m = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(m["data_quality"]["links_by_archive_status"], {"INTACT": 4})
         self.assertEqual(set(m["files"]), {"lookback_pnl.csv", "segment_pnl.csv", "ticket_sheet_links.csv",
                                            "tickets.csv", "unattributed.csv"})
         self.assertEqual(m["partial_week_after_report_week"]["settled_tickets"], 0)
         self.assertFalse(m["views"]["segment_pnl_additive_across_releases"])
+    def test_unsealed_run_gives_no_strict_links_but_cash_still_balances(self):
+        (self.run_dir / "run_archive.json").unlink()
+        now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
+        res = link_tickets(self.acct, self.scoring, self.data, now=now)
+        self.assertEqual(res["counts"], {"NOT_ON_SHEET": 5, "MULTI_LEG": 1})
+        self.assertEqual(res["runs_by_evidence_status"], {"UNSEALED": 1})
+        w = weekly_report(self.acct, self.data, Path(self.tmp.name) / "out", now=now)
+        self.assertTrue(w["reconciliation"]["balanced"])
+        with open(Path(w["dir"]) / "unattributed.csv", encoding="utf-8") as f:
+            codes = {r["bovada_reference"]: r["reason_code"] for r in csv.DictReader(f)}
+        self.assertEqual({codes[k] for k in ("S1", "S2", "M1", "O1")}, {"SEAL_BROKEN"})
+
+
+class MatchedCohort(unittest.TestCase):
+    """PR #73 G1 synthetic example: the residual uses only the covered ticket (+85.91, not -14.09)."""
+
+    def test_residual_on_covered_tickets_only(self):
+        from gambling.accounts.weekly_report import _segment_rows
+        base = dict(sport="NFL", release_id="R", market="Spread", segment="A", attribution_class="SHEET_SIGNAL_EXACT",
+                    reason_code="SIGNAL_EXACT", ticket_status="SETTLED", settled_utc="2026-12-10T03:00:00+00:00",
+                    risk_cents=10000, p_push_scored=0.0)
+        covered = dict(base, bovada_reference="A", net_pnl_cents=9091, result="WIN", p_win_scored=0.55, ev_placed=0.05)
+        uncovered = dict(base, bovada_reference="B", net_pnl_cents=-10000, result="LOSS", p_win_scored=None,
+                         ev_placed=None, p_win_decisive_scored=0.55)
+        [r] = _segment_rows([covered, uncovered, dict(covered)], (date(2026, 12, 7), date(2026, 12, 13)))
+        self.assertEqual((r["to_date_bets"], r["to_date_pnl_usd"], r["to_date_expected_pnl_usd"]), (2, -9.09, 5.0))
+        self.assertEqual((r["to_date_prob_bets"], r["to_date_prob_pnl_usd"], r["to_date_residual_pnl_usd"]),
+                         (1, 90.91, 85.91))
+        self.assertEqual((r["to_date_uncovered_bets"], r["to_date_uncovered_pnl_usd"]), (1, -100.0))
+        self.assertEqual((r["to_date_decisive_bets"], r["to_date_decisive_wins"]), (1, 0))
+        [z] = _segment_rows([uncovered], (date(2026, 12, 7), date(2026, 12, 13)))
+        self.assertIsNone(z["to_date_expected_pnl_usd"])
+        self.assertIsNone(z["to_date_residual_pnl_usd"])
+
 
 if __name__ == "__main__":
     unittest.main()

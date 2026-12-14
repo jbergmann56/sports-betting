@@ -80,8 +80,38 @@ class RetroNflTests(unittest.TestCase):
             dict(status="UNDETERMINED", reason="X", market="Moneyline", week=5, stake=10.0, pnl=-10.0)])
         s = rn.summarize(res)
         self.assertEqual(s["counts"], dict(determined=1, undetermined=1))
-        self.assertEqual(s["segments"]["slate_champion|ALL|ALL|ALL"], dict(n=1, stake=10.0, pnl=9.09))
-        self.assertNotIn("stale_champion|ALL|ALL|ALL", s["segments"])
+        all_ = s["segments"]["NFL_REV2_CAL_SLATE_20261208|ALL|ALL|ALL"]
+        self.assertEqual((all_["n"], all_["stake"], all_["pnl"], all_["aggregation_level"], all_["attribution_basis"],
+                          all_["legacy_label"], all_["additive"]),
+                         (1, 10.0, 9.09, "ALL", "retrospective_champion", "slate_champion", False))
+        self.assertEqual(s["segments"]["NFL_REV2_CAL_SLATE_20261208|Spread|A|5"]["aggregation_level"],
+                         "MARKET_TIER_WEEK")
+        self.assertFalse(any(k.startswith("NFL_REV2_CAL_20261024") for k in s["segments"]))
+
+    def test_matched_cohort_and_conditional_semantics(self):
+        """PR #73 G1/G2: expectation only on unconditional rows; decisive calibration on wins and losses only."""
+        half = dict(status="DETERMINED", market="Spread", week=14, stake=100.0, pnl=90.91, result="WIN",
+                    slate_champion_qualifies=True, slate_champion_tier="A", slate_champion_p=0.55,
+                    slate_champion_probability_basis="UNCONDITIONAL_NO_PUSH", slate_champion_ev_unconditional=0.05)
+        integer = dict(half, pnl=0.0, result="PUSH", slate_champion_probability_basis="CONDITIONAL_DECISIVE",
+                       slate_champion_ev_unconditional=None)
+        a = rn.summarize(dict(run_id=1, out_of_scope=[], tickets=[half, integer]))["segments"][
+            "NFL_REV2_CAL_SLATE_20261208|ALL|ALL|ALL"]
+        self.assertEqual((a["n"], a["prob_bets"], a["prob_pnl"], a["expected_pnl"], a["pushes"]), (2, 1, 90.91, 5.0, 1))
+        self.assertEqual((a["decisive_bets"], a["decisive_wins"], a["sum_p_win_decisive"]), (1, 1, 0.55))
+
+    def test_ticket_side_probability_never_complemented(self):
+        t = dict(market="Spread", direction="Home", selection="MIN -3", price_american=-110.0)
+        game = dict(home_team="MIN", away_team="ATL")
+        rows = {"slate_champion": [dict(market="Spread", champion_selection="ATL", champion_tier="A",
+                                        champion_p="0.55")]}
+        r = rn.evaluate_ticket(t, game, rows)["slate_champion"]
+        self.assertEqual((r["same_side"], r["p"], r["ev"], r["model_side_p"], r["qualifies"]),
+                         (False, None, None, 0.55, False))
+        self.assertEqual(r["probability_basis"], "CONDITIONAL_DECISIVE")
+        t2 = dict(t, selection="MIN -3.5")
+        self.assertEqual(rn.probability_basis(t2), "UNCONDITIONAL_NO_PUSH")
+        self.assertEqual(rn.probability_basis(dict(t, market="Moneyline")), "MONEYLINE_TIE_RULE_UNVERIFIED")
 
 
 if __name__ == "__main__":

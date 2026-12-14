@@ -36,6 +36,12 @@ from typing import Optional
 from gambling.models.nfl import live
 
 CLASS = "RETROSPECTIVE_CURRENT_AUTHORITY"
+# canonical registry ids and look-back bases for the two retrospective views (PR #73 G3); the labels stay as lineage
+VIEWS = {"slate_champion": ("NFL_REV2_CAL_SLATE_20261208", "retrospective_champion"),
+         "stale_champion": ("NFL_REV2_CAL_20261024", "retrospective_shadow")}
+LEVELS = (("ALL", lambda r, lab: ("ALL", "ALL", "ALL")),
+          ("MARKET_TIER", lambda r, lab: (r["market"], r[f"{lab}_tier"], "ALL")),
+          ("MARKET_TIER_WEEK", lambda r, lab: (r["market"], r[f"{lab}_tier"], r["week"])))
 QUALIFYING = ("A", "B+")
 PLACEHOLDER = dict(ml=-110.0, price=-110.0, total=44.5, spread=0.0)
 
@@ -105,8 +111,26 @@ def _score(work: Path, week: int, games_csv: Path, wi: dict, board: list, cutoff
                                 feature_cutoff=cutoff)["rows"]
 
 
+def probability_basis(t: dict) -> str:
+    """What the frozen scorer's champion probability means for this ticket's contract (PR #73 G2).
+
+    Integer Spread/Total lines can push and the scorer's probability is conditional on a decisive result; half-point
+    lines cannot push, so it is unconditional. NFL moneyline ties refund under the book's rule, which is not yet
+    verified against the release's semantics, so no unconditional expectation is asserted for it."""
+    if t["market"] == "Moneyline":
+        return "MONEYLINE_TIE_RULE_UNVERIFIED"
+    line = ticket_line(t)
+    return "CONDITIONAL_DECISIVE" if line is not None and float(line).is_integer() else "UNCONDITIONAL_NO_PUSH"
+
+
 def evaluate_ticket(t: dict, game: dict, rows_by_cutoff: dict) -> dict:
-    """Champion outcome per cutoff for the ticket's market."""
+    """Champion outcome per cutoff for the ticket's market.
+
+    ``model_side_p`` is the champion's probability for the side it selected. ``p`` and the EVs are for the ticket's
+    own side only, and only when the ticket is on the champion's side (an opposite ticket is never given the
+    complement). ``ev_conditional`` is EV given a decisive result; ``ev_unconditional`` exists only when no push or
+    refund is possible (half-point lines)."""
+    basis = probability_basis(t)
     out = {}
     code_home = live._norm(game["home_team"])
     code_away = live._norm(game["away_team"])
@@ -124,10 +148,13 @@ def evaluate_ticket(t: dict, game: dict, rows_by_cutoff: dict) -> dict:
             same = sel == (code_away if t["direction"] == "Away" else code_home)
         else:
             same = sel == (code_away if t["direction"] == "Away" else code_home)
-        p = float(r["champion_p"]) if r["champion_p"] else None
+        mp = float(r["champion_p"]) if r["champion_p"] else None
         price = float(t["price_american"])
+        p = mp if same else None
         ev = p * payout(price) - (1 - p) if p is not None else None
-        out[label] = dict(tier=r["champion_tier"], selection=sel, same_side=same, p=p, ev=ev,
+        out[label] = dict(tier=r["champion_tier"], selection=sel, same_side=same, model_side_p=mp, p=p,
+                          probability_basis=basis, ev=ev, ev_conditional=ev,
+                          ev_unconditional=ev if basis == "UNCONDITIONAL_NO_PUSH" else None,
                           qualifies=bool(same and r["champion_tier"] in QUALIFYING and ev is not None and ev > 0))
     return out
 
@@ -192,8 +219,19 @@ def _capture_boards(captures: Path) -> dict:
     return out
 
 
+def _view() -> dict:
+    return dict(n=0, stake=0.0, pnl=0.0, wins=0, losses=0, pushes=0, prob_bets=0, prob_stake=0.0, prob_pnl=0.0,
+                expected_pnl=None, decisive_bets=0, decisive_wins=0, sum_p_win_decisive=None)
+
+
 def summarize(res: dict) -> dict:
-    seg = defaultdict(lambda: dict(n=0, stake=0.0, pnl=0.0))
+    """Look-back views keyed ``release|market|tier|week`` with canonical registry release ids (PR #73 G3).
+
+    Each record names its aggregation level; levels overlap (a ticket is in ALL, MARKET_TIER and MARKET_TIER_WEEK), so
+    rows are not additive across levels. Unconditional expectation is only summed on tickets whose probability is
+    unconditional (``prob_*`` is that matched cohort); decisive-outcome calibration (``decisive_*``) uses wins and
+    losses only."""
+    seg = defaultdict(_view)
     ever = dict(determined=0, undetermined=0)
     reasons = defaultdict(int)
     for r in res["tickets"]:
@@ -203,13 +241,31 @@ def summarize(res: dict) -> dict:
             continue
         ever["determined"] += 1
         for lab in ("slate_champion", "stale_champion"):
-            if r.get(f"{lab}_qualifies"):
-                for key in ((lab, "ALL", "ALL", "ALL"), (lab, r["market"], r[f"{lab}_tier"], "ALL"),
-                            (lab, r["market"], r[f"{lab}_tier"], r["week"])):
-                    s = seg["|".join(map(str, key))]
-                    s["n"] += 1
-                    s["stake"] += r["stake"]
-                    s["pnl"] = round(s["pnl"] + r["pnl"], 2)
+            if not r.get(f"{lab}_qualifies"):
+                continue
+            release, basis = VIEWS[lab]
+            for level, keyf in LEVELS:
+                market, tier, week = keyf(r, lab)
+                s = seg["|".join(map(str, (release, market, tier, week)))]
+                s.update(release_id=release, legacy_label=lab, attribution_basis=basis, aggregation_level=level,
+                         market=market, tier=tier, nfl_week=week, window="TO_DATE_OF_IMPORT", additive=False)
+                s["n"] += 1
+                s["stake"] = round(s["stake"] + r["stake"], 2)
+                s["pnl"] = round(s["pnl"] + r["pnl"], 2)
+                res_ = r.get("result")
+                s["wins"] += res_ == "WIN"; s["losses"] += res_ == "LOSS"; s["pushes"] += res_ == "PUSH"  # noqa: E702
+                evu = r.get(f"{lab}_ev_unconditional")
+                if evu is not None:
+                    s["prob_bets"] += 1
+                    s["prob_stake"] = round(s["prob_stake"] + r["stake"], 2)
+                    s["prob_pnl"] = round(s["prob_pnl"] + r["pnl"], 2)
+                    s["expected_pnl"] = round((s["expected_pnl"] or 0) + r["stake"] * evu, 2)
+                p = r.get(f"{lab}_p")
+                if p is not None and res_ in ("WIN", "LOSS") and r.get(f"{lab}_probability_basis") != \
+                        "MONEYLINE_TIE_RULE_UNVERIFIED":
+                    s["decisive_bets"] += 1
+                    s["decisive_wins"] += res_ == "WIN"
+                    s["sum_p_win_decisive"] = round((s["sum_p_win_decisive"] or 0) + p, 6)
     return dict(class_=CLASS, counts=ever, undetermined_reasons=dict(reasons), segments=dict(seg),
                 determined_not_qualified={lab: sum(1 for r in res["tickets"] if r["status"] == "DETERMINED"
                                                    and not r.get(f"{lab}_qualifies"))
