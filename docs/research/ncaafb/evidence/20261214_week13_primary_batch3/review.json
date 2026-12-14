@@ -1,0 +1,139 @@
+{
+  "batch": 3,
+  "counts": {
+    "batch_primary_final_score_matches": 3,
+    "batch_reviewed": 3,
+    "batch_roster_CT_date_concordant": 3,
+    "batch_roster_CT_date_conflicts": 0,
+    "batch_source_score_conflicts": 0,
+    "cumulative_primary_final_score_matches": 9,
+    "cumulative_reviewed": 9,
+    "cumulative_roster_CT_date_concordant": 5,
+    "cumulative_roster_CT_date_conflicts": 4,
+    "cumulative_source_score_conflicts": 0,
+    "new_performance_games": 0,
+    "new_prospective_games": 0,
+    "new_timing_qualified_games": 0,
+    "not_yet_reviewed_in_supplements": 60,
+    "population": 69
+  },
+  "cumulative_reviewed_ids": [
+    "401866471",
+    "401866470",
+    "401856879",
+    "401862837",
+    "401862838",
+    "401862839",
+    "401856762",
+    "401858536",
+    "401866472"
+  ],
+  "evaluator_integration": false,
+  "modeldata_import": false,
+  "next3": [
+    {
+      "away_team": "Toledo",
+      "game_id": "401866473",
+      "home_team": "Ohio"
+    },
+    {
+      "away_team": "App State",
+      "game_id": "401869930",
+      "home_team": "South Alabama"
+    },
+    {
+      "away_team": "Florida",
+      "game_id": "401856759",
+      "home_team": "Florida State"
+    }
+  ],
+  "outcome_file_sha256": "a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3",
+  "prior_reviews": [
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch1/review.json",
+      "sha256": "a802932eb8d5fb5c44cd8dc4237b972e6376da01fc062735ae10fd3b37e43bfc"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch2/review.json",
+      "sha256": "147309a30889245fef0fcae071d50044400e5503aebf870c69ef8d8d091366da"
+    }
+  ],
+  "provider_numeric_ids_independently_reverified": false,
+  "reviewed_on_America_Chicago": "2026-12-14",
+  "roster_archive_sha256": "5f93116453d6a00c736a375c593bb85c03256424ba68908ab8b51b5f1be9437e",
+  "rows": [
+    {
+      "away_points": 17,
+      "away_team": "Mississippi State",
+      "corroborating_source_url": "https://olemisssports.com/sports/football/stats/2026/mississippi-state/boxscore/14821",
+      "feature_observation_authenticated": false,
+      "game_id": "401856762",
+      "home_points": 41,
+      "home_team": "Ole Miss",
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Recap 11 AM; box score 11:07 AM",
+      "official_clock_timezone_basis": "Unlabelled displays; no exact UTC assigned",
+      "official_game_date": "2026-11-27",
+      "primary_source_url": "https://olemisssports.com/news/2026/11/27/no-22-football-defeats-mississippi-state-for-egg-bowl-victory",
+      "quote_as_of_utc": null,
+      "retained_date_CT": "2026-11-27",
+      "retained_start_time_tbd": false,
+      "retained_start_utc": "2026-11-27T17:00:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONCORDANT",
+      "roster_date_matches_primary": true,
+      "score_fields_match": true,
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    },
+    {
+      "away_points": 7,
+      "away_team": "Nebraska",
+      "corroborating_source_url": "https://huskers.com/news/2026/11/27/fb-vs-iowa-recap",
+      "feature_observation_authenticated": false,
+      "game_id": "401858536",
+      "home_points": 31,
+      "home_team": "Iowa",
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Friday afternoon; no exact kickoff asserted from recaps",
+      "official_clock_timezone_basis": "No exact UTC assigned",
+      "official_game_date": "2026-11-27",
+      "primary_source_url": "https://hawkeyesports.com/news/2026/11/27/hawkeyes-handle-huskers-in-heroes-game",
+      "quote_as_of_utc": null,
+      "retained_date_CT": "2026-11-27",
+      "retained_start_time_tbd": false,
+      "retained_start_utc": "2026-11-27T17:00:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONCORDANT",
+      "roster_date_matches_primary": true,
+      "score_fields_match": true,
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    },
+    {
+      "away_points": 17,
+      "away_team": "Buffalo",
+      "corroborating_source_url": "https://ubbulls.com/sports/football/schedule",
+      "feature_observation_authenticated": false,
+      "game_id": "401866472",
+      "home_points": 9,
+      "home_team": "Akron",
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Buffalo schedule 12:00 pm",
+      "official_clock_timezone_basis": "Unlabelled display; no exact UTC assigned",
+      "official_game_date": "2026-11-27",
+      "primary_source_url": "https://gozips.com/sports/football/stats/2026",
+      "quote_as_of_utc": null,
+      "retained_date_CT": "2026-11-27",
+      "retained_start_time_tbd": false,
+      "retained_start_utc": "2026-11-27T17:00:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONCORDANT",
+      "roster_date_matches_primary": true,
+      "score_fields_match": true,
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    }
+  ],
+  "schema": "WEEK13_PRIMARY_REVIEW_SUPPLEMENT_V1_NOT_EVALUATOR_LEDGER",
+  "selection": "Next3 retained start_date/game_id rows excluding prior6; exact IDs queued in prior GitHub PLAN_B",
+  "source_checkpoint": "778113e90e2bea352b4801774b0ed2b64a88976e",
+  "state": "RETROSPECTIVE_SOURCE_REVIEW_ONLY"
+}

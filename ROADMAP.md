@@ -487,4 +487,13 @@ Checksum/membership/date/score assertions pass;manual opened primary pages suppl
 
 Recovered2 pruned originals from saved artifacts with exact hashes. Source/membership/name/score/Central-date/cumulative-ID checks pass;documentation/evidence only. No model/probability/tier/eligibility/sizing,cash P&L or modeldata import;all broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
 
-- [ ] Week13 primary outcome batch3:review next3 retained rows401856762 Mississippi State@Ole Miss,401858536 Nebraska@Iowa,401866472 Buffalo@Akron against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior6,retain original clocks and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch3:review next3 retained rows401856762 Mississippi State@Ole Miss,401858536 Nebraska@Iowa,401866472 Buffalo@Akron against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior6,retain original clocks and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch3 — 2026-12-14
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH3_20261214.md) agree with all3 recovered scores and all3 retained non-TBD Central dates. Cumulative supplement coverage9/69:9 score matches,zero score conflicts,5 date-concordant/4 date-conflicting rows;60 not yet reviewed there. Prior4 conflicts and all original sources remain unchanged;event-date concordance does not certify quote/feature/training chronology.
+
+Two original hashes,planned membership/excluded priorIDs,exact name/orientation/score/date,cumulative9-ID/count and next3 checks pass. Documentation/evidence only,no performance/prospective admissions,model/probability/tier/eligibility/sizing,cash P&L or modeldata import. All broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
+
+- [ ] Week13 primary outcome batch4:review next3 retained rows401866473 Toledo@Ohio,401869930 App State@South Alabama,401856759 Florida@Florida State against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior9,retain original clocks and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
