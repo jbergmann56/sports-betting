@@ -478,4 +478,13 @@ Checksum/schema/identity assertions,independent SQLite69-row exact-name join and
 
 Checksum/membership/date/score assertions pass;manual opened primary pages supply corroboration. Documentation/evidence only;all broad Plan B statuses and original receipt/native-ledger/provider/forecast-timing blockers remain unchanged. No model/probability/tier/eligibility/sizing,cash P&L or modeldata import.
 
-- [ ] Week13 primary outcome batch2:review next3 retained rows401862837 Florida Atlantic@East Carolina,401862838 Temple@Memphis,401862839 Tulane@South Florida against official date/orientation/final sources;append cumulative review IDs/conflicts,do not repeat batch1/fixed61 or clear independent forecast-timing gates.
+- [x] Week13 primary outcome batch2:review next3 retained rows401862837 Florida Atlantic@East Carolina,401862838 Temple@Memphis,401862839 Tulane@South Florida against official date/orientation/final sources;append cumulative review IDs/conflicts,do not repeat batch1/fixed61 or clear independent forecast-timing gates.
+
+
+## Week13 primary batch2 — 2026-12-14
+
+[Next3 primary outcome reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH2_20261214.md) agree on all3 recovered finals,with3 preserved TBD CT-date conflicts. Cumulative supplement coverage6/69:6 score matches,zero score conflicts,2 date-concordant/4 date-conflicting rows;63 not yet reviewed there. USF Oct12/Tulane Nov16 primary schedule announcements corroborate Tulane's Nov28 date/time separately from feature/quote capture. No original source repair or forecast-timing admission.
+
+Recovered2 pruned originals from saved artifacts with exact hashes. Source/membership/name/score/Central-date/cumulative-ID checks pass;documentation/evidence only. No model/probability/tier/eligibility/sizing,cash P&L or modeldata import;all broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
+
+- [ ] Week13 primary outcome batch3:review next3 retained rows401856762 Mississippi State@Ole Miss,401858536 Nebraska@Iowa,401866472 Buffalo@Akron against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior6,retain original clocks and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
