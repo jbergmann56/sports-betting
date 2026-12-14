@@ -380,3 +380,7 @@ Manifest/ancestry/receipt assertions and byte-identical repeat pass;documentatio
 [Source/domain audit](PFPA_SOURCE_INVENTORY_20261213.md) confirms the original and R13 PFPA total is the equal-weight sum of four prior team scoring/allowing averages,not fitted offense/defense coefficients. Audited exports retain only the combined scalar:241/241 original and376/376 retrospective values,67/67 retrospective board values,but65/67 in the preserved Nov26 snapshot. Separate components/denominators are not stored;two original missing rows remain unchanged. Same-event score columns are not pregame component averages.
 
 The selective Under gap<=-5,research54/99,Lean/zero allocation and conditional-only integer-total treatment remain source rules;no general totals model or new domain is released. Source/formula/domain/coverage/ID/algebra assertions and exact repeat pass;no scorer or fitting. B4 offense/defense Pending→Partial(definitions/coverage);other statuses unchanged. Next:separate retrospective component ledger for the376 original IDs from retained765-row schedule,strict prior FBS/regular-week inputs,PFPA reconciliation only. No original input replacement,SRS/Z replay,missing-snapshot fill or native-ledger/prospective claim.
+
+## PFPA components — 2026-12-14
+
+[Derived retrospective ledger](PFPA_COMPONENT_LEDGER_20261214.md) reconciles376/376 IDs;prior counts5–11,max error1.42e-14. No scorer,fitting,probability or authority change. Next:component variation/identifiability relative to fixed sum. All broad statuses and timing blockers unchanged.
