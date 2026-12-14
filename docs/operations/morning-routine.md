@@ -159,3 +159,7 @@ A scheduled run waits for a running NBA task, so the two do not write the databa
 Each NFL run folder is sealed like an NBA one. `archive verify` and `reproduce` take an NFL run folder, for example `data\daily\NFL\2026-W14\<run id>`. `reproduce` re-runs the frozen scorer for both feature cutoffs on the stored inputs. It compares the scorer sheets, the features, and the probability, EV, Full Kelly and tier on every bet-sheet row. It writes nothing to the run.
 
 `python -m gambling archive backfill --sport NFL` seals runs made before this existed. A run that does not reproduce is not sealed.
+
+## NHL overnight rehearsal (2026-12-13)
+
+`scripts\register_nhl_overnight_task.ps1` registers **Gambling NHL overnight rehearsal** (default: once, 2:00 AM next night; `-Daily` to repeat). It runs `scripts\nhl_overnight.bat`, which waits while the NBA or NFL task is running, then `python -m gambling.modeldata.nhl_overnight`. That copies `data\gambling.sqlite` with the SQLite backup API and works only on the copy: finds archived NHL V11 run folders under `%USERPROFILE%\Documents\ChatGPT\Gambling\outputs` (folders with `native\daily_receipt.json`), dry-runs and pins each with the account guard, verifies them, runs the NHL data gate and `sync reconcile`, and writes `data\logs\nhl_overnight\<utc>\report.md` with the exact commands to apply the same pins to the live file. **It never writes the live database.** The live apply is a separate, approved morning step (backup first).

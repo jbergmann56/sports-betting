@@ -247,3 +247,7 @@ ChatGPT recovered nine Dec 6-10 V11 scoring runs as a bundle (`NHL_POST_DEC05_RU
 The guard now also leaves out spreadsheet workbooks (never scanned; the bundled bet sheets carry account columns on every scored sheet) and JSON whose account-named keys hold anything other than a SHA-256 digest, a boolean, null or a zero `authorized_*` amount.
 
 `RECONSTRUCTED_NOT_ORIGINAL/nhl.sqlite` (`0a107cd3…`) is **not registered**. Its games run to Dec 9 (498), but its forecast snapshots and paper settlements stop at Nov 23: it is the V11 zip's Nov 23 state with newer results imported, not a continuation of the Dec 5 snapshot `585C64D4…`. It passes `v11_state` validation. The Dec 6-8 original state hashes named by the receipts (`03f5e8a0…`, `054f0928…`, `3638723c…`, `6780a45c…`) were not found on the PC or Drive.
+
+### Overnight rehearsal (2026-12-13)
+
+`gambling/modeldata/nhl_overnight.py` (see `docs/operations/morning-routine.md`) rehearses pinning the archived Dec 3-5 ChatGPT run folders on a copy of the live database overnight and reports the morning apply commands; it never writes the live file. State on 2026-12-13 (read-only check): the Dec 5 state checkpoint and the nine recovered Dec 6-10 runs are in the live database (applied 2026-12-11 after backup `20261211T232623Z_pre_nhl_dec5_state_and_recovered_runs`); the NHL gate reports NOT_STARTED because no NHL datasets are registered yet, with run pins PASS (9 runs, 41 files) and authority unchanged.
