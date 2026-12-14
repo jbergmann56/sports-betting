@@ -1,6 +1,6 @@
 # NCAABB 94-game paired moneyline research projection
 
-**Date:** 2026-12-14 America/Chicago
+**Date:** 2026-12-13 America/Chicago (artifact dated 2026-12-14 UTC)
 **Status:** retrospective research; no model, tier, sizing, wager or account change.
 
 ## Objective and hypothesis
