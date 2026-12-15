@@ -20,6 +20,24 @@ Across all nine track/year cells, **12,594 of 12,594** predictions matched; maxi
 
 This is numerical reproduction of archived outcome predictions on historical rows already used in the archive's season-forward procedure. It is **not** a new untouched holdout, a check of pregame quote availability, or evidence of profitable bets. No original model binary was deserialized.
 
+## Descriptive outcome comparison
+
+On the same saved outcome rows, the paired Brier difference below is `GradientResidual − Anchor`; negative favors GradientResidual. Each interval resamples calendar weeks with replacement inside the stated season and track (2,000 replicates, NumPy seed `20261214`, weeks ending Sunday). This conditions on the saved forecasts and does not refit models. The 2023 slice selected the schema in the archive; the other seasons have already been inspected during earlier research. These intervals are exploratory and not adjusted for the nine comparisons.
+
+| Track | Season end | Games | Weeks | Anchor Brier | Gradient Brier | Paired difference | Week-bootstrap 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---|
+| ML | 2023 | 1,400 | 37 | .238060 | .241948 | +.003888 | [-.000196, +.007899] |
+| ML | 2024 | 1,400 | 38 | .236779 | .239527 | +.002748 | [-.000687, +.006341] |
+| ML | 2025 | 1,398 | 37 | .238415 | .236730 | -.001685 | [-.004367, +.000877] |
+| PL | 2023 | 1,400 | 37 | .210495 | .210071 | -.000424 | [-.004273, +.003499] |
+| PL | 2024 | 1,400 | 38 | .215290 | .213516 | -.001775 | [-.004590, +.001083] |
+| PL | 2025 | 1,398 | 37 | .225981 | .227580 | +.001599 | [-.001306, +.004515] |
+| OU | 2023 | 1,400 | 37 | .250241 | .255012 | +.004771 | [+.002660, +.006799] |
+| OU | 2024 | 1,400 | 38 | .248326 | .249588 | +.001262 | [-.001443, +.003746] |
+| OU | 2025 | 1,398 | 37 | .247455 | .248894 | +.001439 | [-.000769, +.003894] |
+
+The only interval excluding zero is the adverse 2023 OU comparison. No favorable track/year difference has a 95% week interval excluding zero, even before multiplicity correction. This outcome metric uses fixed outcome contracts in the saved ledger; it is not market-relative calibration at contemporaneous bookmaker lines. Across the nine cells, `Anchor` remains the comparison baseline, not proof of current production authority.
+
 ## Decision and remaining gates
 
 Retain current NHL probability authority. The exact historical v0.1 segment registry and provenance-complete 2022–25 Bovada ML/PL/OU quote cohorts are still absent. The later registries and market ledgers cannot replace them. Therefore the unchanged v0.1 replay, market-relative segment discovery, calibrated value tiers, and Kelly certification remain unverified. Continue independent source audits; if original artifacts are recovered, pin their hashes and run the unchanged registry before any candidate selection.
