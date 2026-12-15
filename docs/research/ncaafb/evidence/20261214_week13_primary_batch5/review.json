@@ -1,0 +1,165 @@
+{
+  "batch": 5,
+  "counts": {
+    "batch_primary_final_score_matches": 3,
+    "batch_reviewed": 3,
+    "batch_roster_CT_date_concordant": 3,
+    "batch_roster_CT_date_conflicts": 0,
+    "batch_source_score_conflicts": 0,
+    "cumulative_primary_final_score_matches": 15,
+    "cumulative_reviewed": 15,
+    "cumulative_roster_CT_date_concordant": 11,
+    "cumulative_roster_CT_date_conflicts": 4,
+    "cumulative_source_score_conflicts": 0,
+    "new_performance_games": 0,
+    "new_prospective_games": 0,
+    "new_timing_qualified_games": 0,
+    "not_yet_reviewed_in_supplements": 54,
+    "population": 69
+  },
+  "cumulative_reviewed_ids": [
+    "401866471",
+    "401866470",
+    "401856879",
+    "401862837",
+    "401862838",
+    "401862839",
+    "401856762",
+    "401858536",
+    "401866472",
+    "401866473",
+    "401869930",
+    "401856759",
+    "401864549",
+    "401856756",
+    "401858544"
+  ],
+  "division_classification_independently_certified": false,
+  "evaluator_integration": false,
+  "modeldata_import": false,
+  "next3": [
+    {
+      "away_team": "West Virginia",
+      "game_id": "401856880",
+      "home_team": "Utah"
+    },
+    {
+      "away_team": "Auburn",
+      "game_id": "401856757",
+      "home_team": "Alabama"
+    },
+    {
+      "away_team": "LSU",
+      "game_id": "401856758",
+      "home_team": "Arkansas"
+    }
+  ],
+  "outcome_file_sha256": "a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3",
+  "prior_reviews": [
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch1/review.json",
+      "sha256": "a802932eb8d5fb5c44cd8dc4237b972e6376da01fc062735ae10fd3b37e43bfc"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch2/review.json",
+      "sha256": "147309a30889245fef0fcae071d50044400e5503aebf870c69ef8d8d091366da"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch3/review.json",
+      "sha256": "6c70f4a78e0a1a8f7da0106a6320764780ca184a0245f166a3edbdaaf7d8541a"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch4/review.json",
+      "sha256": "9a0bf0978db77aa87e9af4e4b12f4275569d7bd67dc5e4cc620d24aa17cdf138"
+    }
+  ],
+  "provider_numeric_ids_independently_reverified": false,
+  "reviewed_on_America_Chicago": "2026-12-14",
+  "roster_archive_sha256": "5f93116453d6a00c736a375c593bb85c03256424ba68908ab8b51b5f1be9437e",
+  "rows": [
+    {
+      "away_points": 38,
+      "away_team": "North Dakota State",
+      "corroborating_source_url": "https://sjsuspartans.com/news/2026/11/27/spartans-fourth-quarter-rally-falls-short-against-north-dakota-state-presented-by-cefcu",
+      "feature_observation_authenticated": false,
+      "game_id": "401864549",
+      "home_points": 31,
+      "home_team": "San Jos\u00e9 State",
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Friday afternoon in SJSU recap; no exact kickoff asserted",
+      "official_clock_timezone_basis": "No exact UTC assigned",
+      "official_game_date": "2026-11-27",
+      "primary_source_url": "https://stats.gobison.com/custompages/fb/2026/ndsu12.htm",
+      "quote_as_of_utc": null,
+      "retained_away_division": "fbs",
+      "retained_date_CT": "2026-11-27",
+      "retained_home_division": "fbs",
+      "retained_start_time_tbd": false,
+      "retained_start_utc": "2026-11-27T20:30:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONCORDANT",
+      "roster_date_matches_primary": true,
+      "score_fields_match": true,
+      "source_name_note": "NDSU stats uses San Jose State; retained name uses San Jos\u00e9 State; same institution confirmed by opponent/date/venue/recap",
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    },
+    {
+      "away_points": 16,
+      "away_team": "Texas",
+      "corroborating_source_url": "https://12thman.com/news/2026/11/27/aggies-vs-texas",
+      "feature_observation_authenticated": false,
+      "game_id": "401856756",
+      "home_points": 6,
+      "home_team": "Texas A&M",
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Texas game center 6:30 p.m. CT",
+      "official_clock_timezone_basis": "CT explicitly labelled; scheduled display on final game center, not original pregame capture",
+      "official_game_date": "2026-11-27",
+      "primary_source_url": "https://texaslonghorns.com/game-center/22505",
+      "quote_as_of_utc": null,
+      "retained_away_division": "fbs",
+      "retained_date_CT": "2026-11-27",
+      "retained_home_division": "fbs",
+      "retained_start_time_tbd": false,
+      "retained_start_utc": "2026-11-28T00:30:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONCORDANT",
+      "roster_date_matches_primary": true,
+      "schedule_evidence_is_pregame_capture": false,
+      "scheduled_kickoff_utc_from_explicit_zone": "2026-11-28T00:30:00Z",
+      "score_fields_match": true,
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    },
+    {
+      "away_points": 5,
+      "away_team": "Minnesota",
+      "corroborating_source_url": "https://uwbadgers.com/news/2026/11/28/football-badgers-claim-the-axe-beat-minnesota-28-5",
+      "feature_observation_authenticated": false,
+      "game_id": "401858544",
+      "home_points": 28,
+      "home_team": "Wisconsin",
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Wisconsin game center 6:30 p.m. CT",
+      "official_clock_timezone_basis": "CT explicitly labelled; article URL date is not substituted for game date",
+      "official_game_date": "2026-11-27",
+      "primary_source_url": "https://uwbadgers.com/game-center/17152",
+      "quote_as_of_utc": null,
+      "retained_away_division": "fbs",
+      "retained_date_CT": "2026-11-27",
+      "retained_home_division": "fbs",
+      "retained_start_time_tbd": false,
+      "retained_start_utc": "2026-11-28T00:30:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONCORDANT",
+      "roster_date_matches_primary": true,
+      "schedule_evidence_is_pregame_capture": false,
+      "scheduled_kickoff_utc_from_explicit_zone": "2026-11-28T00:30:00Z",
+      "score_fields_match": true,
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    }
+  ],
+  "schema": "WEEK13_PRIMARY_REVIEW_SUPPLEMENT_V1_NOT_EVALUATOR_LEDGER",
+  "selection": "Next3 retained start_date/game_id rows excluding prior12; exact IDs queued in prior GitHub PLAN_B",
+  "source_checkpoint": "098b3c9c4ea146bb1381eb35a931d3f72bbfd640",
+  "state": "RETROSPECTIVE_SOURCE_REVIEW_ONLY"
+}

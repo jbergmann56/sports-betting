@@ -505,4 +505,13 @@ Two original hashes,planned membership/excluded priorIDs,exact name/orientation/
 
 Two hashes,planned membership/excluded prior9,exact name/orientation/score/date,cumulative12-ID/count,Toledo scheduled conversion and next3 checks pass. Documentation/evidence only,no timing-qualified/performance/prospective admissions,model/probability/tier/eligibility/sizing,cash P&L or modeldata import. All broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
 
-- [ ] Week13 primary outcome batch5:review next3 retained rows401864549 North Dakota State@San José State,401856756 Texas@Texas A&M,401858544 Minnesota@Wisconsin against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior12,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch5:review next3 retained rows401864549 North Dakota State@San José State,401856756 Texas@Texas A&M,401858544 Minnesota@Wisconsin against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior12,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch5 — 2026-12-14
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH5_20261214.md) agree with all three recovered scores and non-TBD Central dates. Cumulative supplement coverage15/69:15 score matches,zero score conflicts,11 date-concordant/four date-conflicting rows;54 not yet reviewed there. Texas/Wisconsin explicit6:30PM CT displays agree with retained scheduled UTC,without certifying pregame capture. Source division labels remain provenance,not a new classification/domain authority. Originals/prior conflicts unchanged.
+
+Two hashes,planned membership/excluded prior12,exact identity/orientation/score/date,cumulative15-ID/count,two scheduled conversions,classification preservation and next3 checks pass. Documentation/evidence only,no timing-qualified/performance/prospective admissions,model/probability/tier/eligibility/sizing,cash P&L or modeldata import. All broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
+
+- [ ] Week13 primary outcome batch6:review next3 retained rows401856880 West Virginia@Utah,401856757 Auburn@Alabama,401856758 LSU@Arkansas against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior15,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
