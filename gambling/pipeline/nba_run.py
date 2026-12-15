@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.pipeline import run_archive
-from gambling.pipeline.common import CENTRAL, PipelineError, capture_slates, git_commit
+from gambling.pipeline.common import CENTRAL, PipelineError, capture_slates, git_commit, priced_games
 from gambling.pipeline.nba import run_nba_daily, runtime_environment
 from gambling.pipeline.nba_v1 import off_board_removed, previous_positive_view, write_sheet_outputs
 
@@ -67,6 +67,11 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
     run_dir.mkdir(parents=True, exist_ok=False)
     slates, rows, removed, problems, current_to = {}, [], [], {}, set()
     for slate in sorted(dates):
+        if board is None and not priced_games(Path(quotes_csv), "NBA", slate):
+            # a future date can be listed before Bovada posts its lines; the frozen scorer needs at least one fully
+            # priced game, so the date is reported as not scored instead of stopping the whole run (2026-12-15)
+            problems[slate] = "NO_PRICED_GAME: no game on this date has all six main-market sides offered pregame"
+            continue
         sdir = run_dir / "slates" / slate
         prev = previous_for_slate(out_root, slate, run_id)
         try:
