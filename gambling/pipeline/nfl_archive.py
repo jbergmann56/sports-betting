@@ -15,6 +15,7 @@ NFL bet status is not linked per contract, so no ticket list is part of an NFL r
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import tempfile
 from datetime import datetime, timezone
@@ -92,6 +93,51 @@ def rescore(run_dir: Path, m: dict, work: Path) -> dict:
             for cut in m["releases"]["runs"]}
 
 
+def _sha(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _sibling_rows(run_dir: Path, names: tuple) -> Optional[list[dict]]:
+    """The previous run's recorded file (sibling folder named in inputs/context/previous_run.json), if present."""
+    ctx = run_dir / "inputs" / "context" / "previous_run.json"
+    d = json.loads(ctx.read_text(encoding="utf-8")) if ctx.is_file() else {}
+    ref = d.get("run_dir") or d.get("run_id")       # original context, or the model-only view's run id
+    if not ref:
+        return None
+    prev = run_dir.parent / str(ref).replace("\\", "/").rstrip("/").split("/")[-1]
+    for n in names:
+        if (prev / n).is_file():
+            return _rows(prev / n)
+    raise FileNotFoundError(f"previous run {prev.name} has none of {names}")
+
+
+def rebuild_v1_model_only(run_dir: Path, m: dict, fresh_core: list[dict]) -> list[dict]:
+    """The 93 model-only fields of the NFL v1 record rebuilt from the fresh core rows through the pipeline's own v1
+    writer (nfelo baseline from the stored nfelo file, signal status from the previous run's record, no account
+    context). PR #79 verification: database-only proof must cover the v1 record, not only the core sheet."""
+    from gambling.models.nfl import nfelo as nf
+    from gambling.modeldata.nfl_exchange import MODEL_ONLY_V1_COLUMNS
+    from gambling.pipeline.nfl import (CHALLENGER, CHALLENGER_SLATE, CHAMPION, CHAMPION_SLATE, _nfelo_baseline)
+    from gambling.pipeline.nfl_v1 import _chrono, build_v1
+    from gambling.scoring.sheet import mark_new_vs_previous
+    run_dir = Path(run_dir)
+    quotes = live.coded(from_capture_csv(run_dir / "inputs" / "board_capture.csv", sport="NFL"))
+    nfelo = None
+    if (run_dir / "inputs" / "nfelo_games.csv").is_file():
+        src = run_dir / "inputs" / "nfelo_source.json"
+        nfelo = nf.load(run_dir / "inputs" / "nfelo_games.csv", src if src.is_file() else None)
+    raw = sorted((run_dir / "inputs").glob("board_raw.*"))
+    board = dict(m["inputs"]["board"], raw_sha256=_sha(raw[0]) if raw else None)
+    core = mark_new_vs_previous([dict(r) for r in fresh_core], _sibling_rows(run_dir, ("betsheet.csv",)))
+    prev_v1 = _sibling_rows(run_dir, ("betsheet_v1.csv", "betsheet_v1_model_only.csv"))
+    built = sorted(build_v1(core, board=board, run_id=m["run_id"], week=m["week"],
+                            slate_boundary=m["inputs"]["schedule"].get("slate_boundary"),
+                            pairs={CHAMPION_SLATE: CHAMPION, CHALLENGER_SLATE: CHALLENGER},
+                            slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=None, retro=None,
+                            baseline=_nfelo_baseline(nfelo, quotes, m["week"]), previous=prev_v1), key=_chrono)
+    return [{k: r.get(k) for k in MODEL_ONLY_V1_COLUMNS} for r in built]
+
+
 def _sheet_values(run_dir: Path, m: dict, results: dict, authority=None) -> list[dict]:
     """The model values of every bet-sheet row, rebuilt from fresh scorer output through the pipeline's own adapter."""
     from gambling.pipeline.nfl import RUN_MAPPINGS, SHEET_RELEASES
@@ -147,10 +193,23 @@ def reproduce_nfl_run(run_dir: Path) -> dict:
             _keyed(_rows(run_dir / "betsheet.csv")), _keyed(_sheet_values(run_dir, m, results)))
         recorded = _rows(run_dir / "betsheet.csv")
         authority, report["authority_source"] = nfl_semantic.archived_authority(run_dir, recorded)
-        report["semantic"] = nfl_semantic.compare_semantic(
-            recorded, _sheet_values(run_dir, m, results, authority)) if authority is not None else \
+        fresh_core = _sheet_values(run_dir, m, results, authority) if authority is not None else None
+        report["semantic"] = nfl_semantic.compare_semantic(recorded, fresh_core) if fresh_core is not None else \
             {"status": "BLOCKED", "reason": report["authority_source"]}
+        v1_name = next((n for n in ("betsheet_v1.csv", "betsheet_v1_model_only.csv") if (run_dir / n).is_file()), None)
+        if fresh_core is None or v1_name is None:
+            report["v1_model_only"] = {"status": "NOT_CHECKED", "reason": "no authority" if v1_name else "no v1 record"}
+        else:
+            from gambling.modeldata.nfl_exchange import MODEL_ONLY_V1_COLUMNS
+            try:
+                report["v1_model_only"] = nfl_semantic.compare_semantic(
+                    [{k: r.get(k) for k in MODEL_ONLY_V1_COLUMNS} for r in _rows(run_dir / v1_name)],
+                    rebuild_v1_model_only(run_dir, m, fresh_core), fields=MODEL_ONLY_V1_COLUMNS)
+            except (FileNotFoundError, ValueError, KeyError) as exc:
+                report["v1_model_only"] = {"status": "BLOCKED", "reason": f"{type(exc).__name__}: {exc}"}
     report["views"] = nfl_semantic.view_conservation(run_dir)
+    if (run_dir / "betsheet.csv").is_file():
+        report["previous"] = nfl_semantic.previous_run_check(run_dir, _rows(run_dir / "betsheet.csv"))
     report["checks"] = checks
     # runs made before this archive have no stored features; the scorer sheets and the bet sheet must always match
     ok = all(v in ("IDENTICAL", "WITHIN_1E-9") or (v == "NOT_STORED" and k.endswith(tuple(SCORER_FILES)))

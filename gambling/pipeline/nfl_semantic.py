@@ -30,7 +30,11 @@ from gambling.scoring.sheet import Authority
 NUMERIC = ("line", "american_odds", "break_even", "p_win", "p_loss", "p_push", "p_win_given_decisive",
            "derived_p_win", "derived_p_loss", "derived_p_push", "derived_p_win_given_decisive", "ev", "full_kelly",
            "adjusted_kelly", "legacy_ev", "legacy_full_kelly")
-EXCLUDED = {"new_vs_previous": "depends on the previous run; see inputs/context/previous_run.json"}
+BOOLEAN = ("release_scoring_authority", "release_wager_authorized")
+# model_signal is the REV2-CAL margin (a number) for these releases and a categorical rule ("relative_pos") for the
+# W8 challenger releases, which must match exactly (PR #79 verification: typed, not "anything numeric-looking")
+NUMERIC_SIGNAL_RELEASES = ("NFL_REV2_CAL_SLATE_20261208", "NFL_REV2_CAL_20261024")
+EXCLUDED = {"new_vs_previous": "depends on the previous run; checked by previous_run_check"}
 TOL = 1e-9
 KEY = ("quote_id", "model_release_id")
 
@@ -39,49 +43,56 @@ def _blank(v) -> bool:
     return v is None or (isinstance(v, str) and v.strip() in ("", "None"))
 
 
-def _norm(v) -> str:
+def _norm(v, field: str = "") -> str:
     if _blank(v):
         return ""
     if isinstance(v, bool):
-        return "True" if v else "False"
+        return "TRUE" if v else "FALSE"
     s = str(v)
-    return {"true": "True", "false": "False"}.get(s.lower(), s)
+    if field in BOOLEAN:                 # only boolean fields are case-insensitive (TRUE/True round trips)
+        return {"true": "TRUE", "false": "FALSE", "1": "TRUE", "0": "FALSE"}.get(s.lower(), s)
+    return s
 
 
-def _finite(s: str) -> bool:
+def _finite_number(s: str) -> Optional[float]:
     try:
-        return math.isfinite(float(s))
+        x = float(s)
     except ValueError:
-        return False
+        return None
+    return x if math.isfinite(x) else None
 
 
 def _num_equal(a: str, b: str) -> bool:
-    if a == b:
-        return True
-    try:
-        x, y = float(a), float(b)
-    except ValueError:
-        return False
-    if math.isnan(x) or math.isnan(y) or math.isinf(x) or math.isinf(y):
-        return False                     # NaN/inf never "agree" by tolerance
-    return abs(x - y) <= TOL
+    """Blank equals blank; otherwise both must be finite numbers within TOL. NaN/inf never pass, even if identical."""
+    if a == "" or b == "":
+        return a == b
+    x, y = _finite_number(a), _finite_number(b)
+    return x is not None and y is not None and abs(x - y) <= TOL
+
+
+def _numeric_field(field: str, release: str) -> bool:
+    return field in NUMERIC or (field == "model_signal" and release in NUMERIC_SIGNAL_RELEASES)
 
 
 def compare_semantic(recorded: Iterable[dict], fresh: Iterable[dict], fields: Optional[Iterable[str]] = None) -> dict:
-    """{status, rows, fields_compared, missing_rows, extra_rows, duplicate_rows, mismatches{field: n}, examples}."""
+    """{status, rows, fields_compared, missing_rows, extra_rows, duplicate_rows, invalid_keys, mismatches{field: n},
+    examples}. A blank quote id or release id is an invalid key and fails the comparison."""
     recorded, fresh = list(recorded), list(fresh)
 
     def index(rows):
-        out, dup = {}, []
+        out, dup, bad = {}, [], 0
         for r in rows:
             k = tuple(_norm(r.get(f)) for f in KEY)
+            if any(v == "" for v in k):
+                bad += 1
+                continue
             if k in out:
                 dup.append(k)
             out[k] = r
-        return out, dup
+        return out, dup, bad
 
-    a, dup_a = index(recorded)
-    b, dup_b = index(fresh)
+    a, dup_a, bad_a = index(recorded)
+    b, dup_b, bad_b = index(fresh)
     cols = list(fields) if fields is not None else [k for k in dict.fromkeys(
         [k for r in recorded for k in r] + [k for r in fresh for k in r]) if k not in EXCLUDED]
     missing, extra = sorted(set(a) - set(b)), sorted(set(b) - set(a))
@@ -89,16 +100,38 @@ def compare_semantic(recorded: Iterable[dict], fresh: Iterable[dict], fields: Op
     examples: list = []
     for k in sorted(set(a) & set(b)):
         for f in cols:
-            x, y = _norm(a[k].get(f)), _norm(b[k].get(f))
-            ok = _num_equal(x, y) if (f in NUMERIC or (_finite(x) and _finite(y))) else x == y
+            x, y = _norm(a[k].get(f), f), _norm(b[k].get(f), f)
+            ok = _num_equal(x, y) if _numeric_field(f, k[1]) else x == y
             if not ok:
                 mism[f] = mism.get(f, 0) + 1
                 if len(examples) < 5:
                     examples.append({"quote_id": k[0], "release": k[1], "field": f, "recorded": x, "fresh": y})
-    status = "EXACT" if not (missing or extra or dup_a or dup_b or mism) else "DIFFERENT"
+    status = "EXACT" if not (missing or extra or dup_a or dup_b or mism or bad_a or bad_b) else "DIFFERENT"
     return {"status": status, "rows": len(recorded), "fields_compared": len(cols), "missing_rows": len(missing),
-            "extra_rows": len(extra), "duplicate_rows": len(dup_a) + len(dup_b), "mismatches": mism,
-            "examples": examples}
+            "extra_rows": len(extra), "duplicate_rows": len(dup_a) + len(dup_b), "invalid_keys": bad_a + bad_b,
+            "mismatches": mism, "examples": examples}
+
+
+def previous_run_check(run_dir: Path, recorded: list[dict]) -> dict:
+    """Recompute ``new_vs_previous`` from the previous run's own recorded sheet (sibling folder named in the run's
+    archived ``inputs/context/previous_run.json``) and compare it with what the run recorded."""
+    from gambling.scoring.sheet import mark_new_vs_previous
+    run_dir = Path(run_dir)
+    ctx = run_dir / "inputs" / "context" / "previous_run.json"
+    if not ctx.is_file():
+        return {"status": "NO_PREVIOUS_RUN_CONTEXT"}
+    d = json.loads(ctx.read_text(encoding="utf-8"))
+    ref = d.get("run_dir") or d.get("run_id")       # original context, or the model-only view's run id
+    prev_rows = None
+    if ref:
+        prev = run_dir.parent / str(ref).replace("\\", "/").rstrip("/").split("/")[-1]
+        if not (prev / "betsheet.csv").is_file():
+            return {"status": "PREVIOUS_RUN_NOT_AVAILABLE", "previous_run": prev.name}
+        prev_rows = _csv(prev / "betsheet.csv")
+    fresh = mark_new_vs_previous([{k: v for k, v in r.items()} for r in recorded], prev_rows)
+    bad = sum(1 for a, b in zip(recorded, fresh) if _norm(a.get("new_vs_previous")) != _norm(b["new_vs_previous"]))
+    return {"status": "EXACT" if not bad else "DIFFERENT", "mismatches": bad,
+            "previous_run": None if prev_rows is None else prev.name}
 
 
 def archived_authority(run_dir: Path, recorded_rows: list[dict]) -> tuple[Optional[Authority], str]:
@@ -131,38 +164,62 @@ def _csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+VIEWS = ("betsheet_v1.json", "betsheet_v1.xlsx", "betsheet_v1_positive_ev.csv")
+
+
+def _same_cell(a, b) -> bool:
+    """Representation equality between two views written from the same rows (text vs typed cells)."""
+    x, y = ("" if _blank(a) else str(a)), ("" if _blank(b) else str(b))
+    if x == y or x.lower() == y.lower() and x.lower() in ("true", "false"):
+        return True
+    fx, fy = _finite_number(x), _finite_number(y)
+    return fx is not None and fy is not None and abs(fx - fy) <= 1e-12
+
+
+def _view_diff(base: list[dict], other: list[dict], cols: list[str]) -> dict:
+    def idx(rows):
+        return {(str(r.get("quote_id")), str(r.get("model_release_id"))): r for r in rows}
+    a, b = idx(base), idx(other)
+    cells = sum(1 for k in set(a) & set(b) for c_ in cols if not _same_cell(a[k].get(c_), b[k].get(c_)))
+    return {"rows": len(other), "missing": len(set(a) - set(b)), "extra": len(set(b) - set(a)),
+            "duplicates": len(other) - len(b), "cell_differences": cells}
+
+
 def view_conservation(run_dir: Path) -> dict:
-    """betsheet_v1 CSV, JSON and XLSX hold the same rows; the positive-EV file is the filter of the full record."""
+    """betsheet_v1 CSV, JSON and XLSX hold the same rows and cells, and the positive-EV file is exactly the filter of
+    the full record (rows and cells). A missing view fails (PR #79 verification); so does any extra/missing row."""
     from gambling.betsheets import contract as c
     run_dir = Path(run_dir)
     v1 = run_dir / "betsheet_v1.csv"
     if not v1.is_file():
         return {"status": "NOT_STORED"}
     rows = _csv(v1)
-    keys = sorted((r.get("quote_id"), r.get("model_release_id")) for r in rows)
-    out: dict = {"csv_rows": len(rows)}
+    cols = list(rows[0]) if rows else []
+    out: dict = {"csv_rows": len(rows), "missing_views": [v for v in VIEWS if not (run_dir / v).is_file()]}
     js = run_dir / "betsheet_v1.json"
     if js.is_file():
         data = json.loads(js.read_text(encoding="utf-8"))
-        jrows = data.get("rows", data) if isinstance(data, dict) else data
-        out["json_rows"] = len(jrows)
-        out["json_keys_match"] = sorted((str(r.get("quote_id")), str(r.get("model_release_id"))) for r in jrows) == \
-            sorted((str(a), str(b)) for a, b in keys)
+        out["json"] = _view_diff(rows, data.get("rows", data) if isinstance(data, dict) else data, cols)
     xl = run_dir / "betsheet_v1.xlsx"
     if xl.is_file():
         try:
             import openpyxl
             ws = openpyxl.load_workbook(xl, read_only=True)["All Rows"]
-            out["xlsx_rows"] = sum(1 for _ in ws.iter_rows(min_row=2, values_only=True))
-        except Exception as exc:          # noqa: BLE001 - reported, not fatal
-            out["xlsx_rows"] = f"UNREADABLE: {type(exc).__name__}"
+            it = ws.iter_rows(values_only=True)
+            head = [str(h) for h in next(it)]
+            out["xlsx"] = _view_diff(rows, [dict(zip(head, r)) for r in it], cols)
+            out["xlsx"]["header_matches"] = head == cols
+        except Exception as exc:          # noqa: BLE001 - reported as a failure
+            out["xlsx"] = {"error": f"UNREADABLE: {type(exc).__name__}"}
     pos = run_dir / "betsheet_v1_positive_ev.csv"
     if pos.is_file():
-        want = sorted((r.get("quote_id"), r.get("model_release_id")) for r in c.positive_ev_view(rows))
-        have = sorted((r.get("quote_id"), r.get("model_release_id")) for r in _csv(pos))
-        out["positive_ev_is_filter_of_record"] = want == have
-    ok = out.get("json_rows", len(rows)) == len(rows) and out.get("json_keys_match", True) and \
-        out.get("xlsx_rows", len(rows)) == len(rows) and out.get("positive_ev_is_filter_of_record", True)
+        out["positive_ev"] = _view_diff(c.positive_ev_view(rows), _csv(pos), cols)
+        out["positive_ev"]["expected_rows"] = len(c.positive_ev_view(rows))
+
+    def clean(d):
+        return d is not None and "error" not in d and not (d["missing"] or d["extra"] or d["duplicates"]
+                                                             or d["cell_differences"]) and d.get("header_matches", True)
+    ok = not out["missing_views"] and all(clean(out.get(k)) for k in ("json", "xlsx", "positive_ev"))
     out["status"] = "CONSERVED" if ok else "NOT_CONSERVED"
     return out
 
@@ -179,8 +236,12 @@ def certification(report: dict, run_dir: Path) -> dict:
     sem = report.get("semantic") or {}
     if sem.get("status") != "EXACT":
         reasons.append(f"semantic {sem.get('status')}")
-    if (report.get("views") or {}).get("status") not in ("CONSERVED", None):
-        reasons.append("view conservation")
+    if (report.get("views") or {}).get("status") != "CONSERVED":
+        reasons.append(f"view conservation {(report.get('views') or {}).get('status')}")
+    if (report.get("v1_model_only") or {}).get("status") != "EXACT":
+        reasons.append(f"v1 model-only {(report.get('v1_model_only') or {}).get('status')}")
+    if (report.get("previous") or {}).get("status") not in ("EXACT", "NO_PREVIOUS_RUN_CONTEXT"):
+        reasons.append(f"new_vs_previous {(report.get('previous') or {}).get('status')}")
     if str(report.get("authority_source", "")).startswith("AMBIGUOUS"):
         reasons.append("authority ambiguous")
     seal_kind = "BACKFILLED_SEAL" if (Path(run_dir) / "backfill.json").is_file() else "ORIGINAL_SEAL"

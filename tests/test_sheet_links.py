@@ -163,6 +163,24 @@ class StrictSealGate(unittest.TestCase):
             self.assertEqual(evidence_status(other), "ARTIFACT_NOT_SEALED")
 
 
+class ExplicitChronology(unittest.TestCase):
+    """PR #79 verification: no run-start fallback; scoring at or after kickoff is not pre-bet evidence."""
+
+    def test_missing_score_time_is_not_replaced_by_run_start(self):
+        [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", score_as_of_utc="")], FIRST)
+        self.assertEqual(lk["reason_code"], "CHRONOLOGY_UNVERIFIED")
+
+    def test_missing_kickoff_is_unverified(self):
+        [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", start_time_utc="")], FIRST)
+        self.assertEqual(lk["reason_code"], "CHRONOLOGY_UNVERIFIED")
+
+    def test_scored_after_kickoff_is_not_linked(self):
+        late = row("A", "2026-12-09T14:00:00+00:00", start_time_utc="2026-12-09T13:00:00+00:00")
+        [lk] = classify(ticket(), [late], FIRST)
+        self.assertEqual(lk["reason_code"], "CHRONOLOGY_UNVERIFIED")
+        self.assertIn("kickoff", lk["reason"])
+
+
 class Expectations(unittest.TestCase):
     """PR #73 G2: unconditional and decisive-outcome probabilities stay apart; unknown push is never zero."""
 
@@ -183,6 +201,18 @@ class Expectations(unittest.TestCase):
         e = expectation({"p_win": str(0.55 * 0.92), "p_push": "0.08"}, "ORIGINAL_MODEL", "NBA", "Spread", -110)
         self.assertAlmostEqual(e["ev_placed"], 0.046, places=9)                       # 4.60 % (research example)
         self.assertAlmostEqual(e["p_win_decisive_scored"], 0.55)
+
+    def test_malformed_probabilities_fail_closed(self):
+        cases = ({"p_win": "0.7", "p_push": "0.4"}, {"p_win": "1.2", "p_push": "0"}, {"p_win": "nan", "p_push": "0"},
+                 {"p_win": "0.5", "p_push": "0.1", "p_win_given_decisive": "0.7"},
+                 {"p_win": "0.5", "p_push": "0", "probability_basis": "CONDITIONAL_DECISIVE"},
+                 {"p_win": "", "p_win_given_decisive": "0.5", "probability_basis": "UNCONDITIONAL"},
+                 {"p_win": "0.5", "p_push": "0", "probability_basis": "MADE_UP"})
+        for r in cases:
+            e = expectation(r, "ORIGINAL_MODEL", "NBA", "Spread", -110)
+            self.assertTrue(e["expectation_status"].startswith("INVALID_PROBABILITY"), r)
+            self.assertIsNone(e["ev_placed"], r)
+            self.assertIsNone(e["ev_conditional_placed"], r)
 
     def test_unknown_push_and_nfl_moneyline_are_null(self):
         self.assertIsNone(ev_at_price(0.5, None, -110))

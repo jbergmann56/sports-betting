@@ -57,7 +57,8 @@ WITHHELD = {"betsheet_v1.csv": "account columns (cash, exposure, bet status); ex
             "inputs/context/accounts_tickets.csv": "account data", "inputs/context/lookback.json": "account cash",
             "inputs/context/lookback_tickets.csv": "account cash",
             "inputs/context/previous_positive_ev.csv": "account columns",
-            "inputs/context/previous_run.json": "private path", "master_betsheet_pos_ev.csv": "account columns",
+            "inputs/context/previous_run.json": "private path; exported with the previous run id only",
+            "master_betsheet_pos_ev.csv": "account columns",
             "master_betsheet_pos_ev.html": "account columns", "master_betsheet_pos_ev.xlsx": "account columns",
             "betsheet.xlsx": "workbook (not scanned); betsheet.csv carries the same rows",
             "backfill.json": "may embed account context", "run_archive.json": "indexes withheld private files; "
@@ -99,29 +100,41 @@ def model_manifest(manifest: dict, archive_sha256: str, files: dict) -> dict:
     return m
 
 
-# model-authority fields that contain an account-like word but carry the registry decision, not account data
-AUTHORITY_TERMS = ("wager_authorized", "wagering_authorized", "not_wager_authorized")
+# exact model-authority names that contain an account-like word but carry the registry decision (PR #79
+# verification: an exact allowlist, so "cash_wager_authorized" is still refused)
+AUTHORITY_NAMES = frozenset(("release_wager_authorized", "wager_authorized", "wagering_authorized",
+                             "release_scoring_authority", "scoring_authority",
+                             "qualified_not_wager_authorized"))     # a sheet status used as a count key
+# account values that never belong anywhere in the view's bodies (cells, JSON values, raw board text)
+BODY_TOKENS = ("bovada_reference", "cash_pnl", "cash_stake", "cash_n_bets", "cash_retro", "open_exposure",
+               "risk_cents", "net_pnl_cents", "payout_cents", "actual_cash", "account_balance", "ticket_id")
 
 
 def _deny(name: str) -> bool:
     n = name.lower()
-    return not any(t in n for t in AUTHORITY_TERMS) and any(t in n for t in DENY_TOKENS)
+    return n not in AUTHORITY_NAMES and any(t in n for t in DENY_TOKENS)
 
 
-def _json_keys(obj, out: list) -> None:
+def _walk(obj, keys: list, values: list, skip=("model_only_view",)) -> None:
     if isinstance(obj, dict):
         for k, v in obj.items():
-            out.append(str(k))
-            _json_keys(v, out)
+            if k in skip:               # the view's own declaration of what it removed
+                continue
+            keys.append(str(k))
+            _walk(v, keys, values, skip)
     elif isinstance(obj, list):
         for v in obj:
-            _json_keys(v, out)
+            _walk(v, keys, values, skip)
+    elif isinstance(obj, str):
+        values.append(obj)
 
 
 def guard(files: dict[str, bytes]) -> list[str]:
     """Problems that make the view unsafe to share; empty means safe. Fail-closed: a known contract file must have
-    exactly its allowlisted header; any other CSV header or JSON key with an account word is refused, as is any
-    private machine path; workbooks and databases are never part of the view."""
+    exactly its allowlisted header; any other CSV header or JSON key with an account word (outside an exact
+    authority allowlist) is refused; every body (CSV cells, raw text, JSON values) is scanned for account values and
+    private machine paths; workbooks, pages and databases are never part of the view."""
+    from gambling.sync.exchange import PRIVATE_PATH
     problems = []
     for name, data in files.items():
         low = name.lower()
@@ -133,9 +146,20 @@ def guard(files: dict[str, bytes]) -> list[str]:
         except UnicodeDecodeError:
             problems.append(f"{name}: not UTF-8 text")
             continue
-        if any(p in text for p in (":\\Users\\", "\\Users\\", "/Users/", "/home/", ":\\Github\\")):
-            problems.append(f"{name}: private machine path")
-        if low.endswith(".csv"):
+        body = text
+        if low.endswith(".json"):
+            try:
+                keys: list = []
+                values: list = []
+                _walk(json.loads(text), keys, values)
+            except ValueError:
+                problems.append(f"{name}: unparseable JSON")
+                continue
+            bad = sorted({k for k in keys if _deny(k)})
+            if bad:
+                problems.append(f"{name}: account-like JSON key(s) {bad[:3]}")
+            body = "\n".join(keys + values)
+        elif low.endswith(".csv"):
             header = next(csv.reader(io.StringIO(text.split("\n", 1)[0])), [])
             if name == "betsheet_v1_model_only.csv" and tuple(header) != MODEL_ONLY_V1_COLUMNS:
                 problems.append(f"{name}: header is not the model-only allowlist")
@@ -144,16 +168,11 @@ def guard(files: dict[str, bytes]) -> list[str]:
             bad = [h for h in header if _deny(h) or h in ACCOUNT_V1_FIELDS]
             if bad:
                 problems.append(f"{name}: account-like column(s) {bad[:3]}")
-        elif low.endswith(".json"):
-            try:
-                keys: list = []
-                _json_keys(json.loads(text), keys)
-            except ValueError:
-                problems.append(f"{name}: unparseable JSON")
-                continue
-            bad = sorted({k for k in keys if _deny(k)})
-            if bad:
-                problems.append(f"{name}: account-like JSON key(s) {bad[:3]}")
+        if PRIVATE_PATH.search(body):
+            problems.append(f"{name}: private machine path")
+        found = sorted({t for t in BODY_TOKENS if t in body.lower()})
+        if found:
+            problems.append(f"{name}: account value marker(s) {found[:3]}")
     return problems
 
 
@@ -176,8 +195,14 @@ def build_view(run_dir: Path) -> dict:
             if name == "inputs/nfelo_source.json":      # provenance record: keep url, commit, hash; drop local path
                 data = json.dumps(_strip_paths(json.loads(data)), indent=2, sort_keys=True).encode("utf-8")
             files[name], roles[name] = data, role
-        elif name in REQUIRED:
-            raise ModelDataError(f"{run_dir.name}: required file missing: {name}")
+        elif name in REQUIRED or name in (manifest.get("model_inputs") or {}):
+            raise ModelDataError(f"{run_dir.name}: required file missing: {name}")      # recorded, so required
+    prev = run_dir / "inputs" / "context" / "previous_run.json"
+    if prev.is_file():          # the previous run by name only (the original holds a private path)
+        ref = json.loads(prev.read_text(encoding="utf-8")).get("run_dir")
+        files["inputs/context/previous_run.json"] = json.dumps(
+            {"run_id": ref.replace("\\", "/").rstrip("/").split("/")[-1] if ref else None}, sort_keys=True).encode()
+        roles["inputs/context/previous_run.json"] = "INPUT"
     raw = sorted((run_dir / "inputs").glob("board_raw.*"))
     if raw:
         files[f"inputs/{raw[0].name}"], roles[f"inputs/{raw[0].name}"] = raw[0].read_bytes(), "INPUT"
@@ -253,22 +278,39 @@ def pin_model_only_run(store, run_dir: Path) -> dict:
 
 
 def prove_model_only_run(store, run_id: str) -> dict:
-    """Materialize the pinned view from the store alone and reproduce the run's model output from it."""
+    """Materialize the pinned view from the store alone and reproduce the run's model output from it: scorer sheets,
+    stored features and model inputs (all required), the 53-field core sheet, the 93-field v1 model-only record and
+    ``new_vs_previous`` against the previous run's pinned view (PR #79 verification)."""
     from gambling.pipeline.nfl_archive import reproduce_nfl_run
     with tempfile.TemporaryDirectory() as d:
-        work = Path(d) / "run"
-        store.materialize_run(run_id, work)
-        m = json.loads((work / "manifest_model_only.json").read_text(encoding="utf-8"))
+        tmp = Path(d) / "materialized"
+        store.materialize_run(run_id, tmp)
+        m = json.loads((tmp / "manifest_model_only.json").read_text(encoding="utf-8"))
+        work = Path(d) / str(m["model_only_view"]["derived_from_run"])
+        tmp.rename(work)
         bad = [n for n, f in m["model_only_view"]["files"].items()
                if not (work / n).is_file() or digest((work / n).read_bytes()) != f["sha256"]]
+        prev_file = work / "inputs" / "context" / "previous_run.json"
+        prev_id = json.loads(prev_file.read_text(encoding="utf-8")).get("run_id") if prev_file.is_file() else None
+        prev_pinned = None
+        if prev_id:
+            prev_pinned = f"NFL_LIVE_MO_{prev_id}_{m['slate_date']}"
+            if store.fetchone("SELECT run_id FROM md_model_runs WHERE run_id=?", (prev_pinned,)):
+                store.materialize_run(prev_pinned, Path(d) / prev_id)
+            else:
+                prev_pinned = f"NOT_PINNED: {prev_pinned}"
         (work / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
-        (work / "betsheet_v1.csv").write_bytes((work / "betsheet_v1_model_only.csv").read_bytes())
         rep = reproduce_nfl_run(work)
-    result = ("REPRODUCED_FROM_STORE" if not bad and rep.get("result") == "REPRODUCED"
-              and (rep.get("semantic") or {}).get("status") == "EXACT" else "NOT_REPRODUCED_FROM_STORE")
-    return {"run_id": run_id, "result": result, "pinned_hashes_verified": not bad, "hash_failures": bad,
+    not_stored = sorted(k for k, v in (rep.get("checks") or {}).items() if v == "NOT_STORED")
+    ok = (not bad and not not_stored and rep.get("result") == "REPRODUCED"
+          and (rep.get("semantic") or {}).get("status") == "EXACT"
+          and (rep.get("v1_model_only") or {}).get("status") == "EXACT"
+          and (rep.get("previous") or {}).get("status") in ("EXACT", "NO_PREVIOUS_RUN_CONTEXT"))
+    return {"run_id": run_id, "result": "REPRODUCED_FROM_STORE" if ok else "NOT_REPRODUCED_FROM_STORE",
+            "pinned_hashes_verified": not bad, "hash_failures": bad, "not_stored": not_stored,
             "inputs": rep.get("inputs"), "checks": rep.get("checks"), "semantic": rep.get("semantic"),
-            "authority_source": rep.get("authority_source"),
+            "v1_model_only": rep.get("v1_model_only"), "previous": rep.get("previous"),
+            "previous_view": prev_pinned, "authority_source": rep.get("authority_source"),
             "note": "database-only reproduction of the model output; the private archive seal is certified separately "
                     "on the operator's machine (reproduce on the original folder)"}
 

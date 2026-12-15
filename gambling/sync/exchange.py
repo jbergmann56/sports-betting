@@ -321,41 +321,162 @@ def write_catalog(store, dest: Path) -> int:
     return len(rows)
 
 
+PRIVATE_PATH = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]|\\\\[^\\\s\"]+\\|/Users/|/home/|/mnt/|/sessions/")
+ACCOUNT_VALUE_KEYS = ("actual_cash_pnl", "cash_pnl", "cash_stake", "cash_n_bets", "cash_pnl_per_bet",
+                      "cash_retro_pnl", "cash_retro_stake", "open_exposure_count", "open_exposure_risk",
+                      "bovada_reference", "risk_cents", "net_pnl_cents", "payout_cents", "placed_utc")
+# operational columns that hold a private local path or the run manifest: rewritten in the outbox COPY only
+PATH_COLUMNS = (("history_imports", "source_path"), ("fetch_runs", "capture_dir"), ("pipeline_runs", "run_dir"))
+MANIFEST_DROP = ("accounts", "authority_source", "previous_run", "archive_context")
+
+
+def _basename(v):
+    return v if v is None else str(v).replace("\\", "/").rstrip("/").split("/")[-1]
+
+
+def _clean_manifest(text: str) -> str:
+    def strip(o):
+        if isinstance(o, dict):
+            return {k: strip(v) for k, v in o.items() if k not in MANIFEST_DROP and k != "path"}
+        if isinstance(o, list):
+            return [strip(v) for v in o]
+        return _basename(o) if isinstance(o, str) and PRIVATE_PATH.search(o) else o
+    return json.dumps(strip(json.loads(text)), sort_keys=True)
+
+
+def redact_operational(snapshot: Path) -> dict:
+    """In the outbox COPY only: drop the accounts block and private paths from recorded run manifests, and reduce
+    local paths to their final name (PR #79 verification: the whole database is shared, not only model-data pins).
+    Append-only update triggers are lifted for these tables in the copy and restored with their original SQL."""
+    counts = {}
+    with closing(sqlite3.connect(str(snapshot))) as con:
+        tables = {t for t, _ in PATH_COLUMNS} | {"pipeline_runs"}
+        present = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        trig = {n: sql for n, t, sql in con.execute(
+            "SELECT name, tbl_name, sql FROM sqlite_master WHERE type='trigger'") if t in tables & present
+                and "UPDATE" in (sql or "").upper().split(" ON ")[0]}
+        try:
+            con.execute("BEGIN")
+            for name in trig:
+                con.execute(f"DROP TRIGGER {name}")
+            for table, col in PATH_COLUMNS:
+                if table not in present:
+                    continue
+                rows = con.execute(f'SELECT rowid, "{col}" FROM "{table}" WHERE "{col}" IS NOT NULL').fetchall()
+                changed = [(_basename(v), rid) for rid, v in rows if PRIVATE_PATH.search(str(v))]
+                con.executemany(f'UPDATE "{table}" SET "{col}" = ? WHERE rowid = ?', changed)
+                counts[f"{table}.{col}"] = len(changed)
+            if "pipeline_runs" in present:
+                rows = con.execute("SELECT rowid, manifest_json FROM pipeline_runs").fetchall()
+                changed = [(_clean_manifest(m), rid) for rid, m in rows if m and _clean_manifest(m) != m]
+                con.executemany("UPDATE pipeline_runs SET manifest_json = ? WHERE rowid = ?", changed)
+                counts["pipeline_runs.manifest_json"] = len(changed)
+            for sql in trig.values():
+                con.execute(sql)
+            con.execute("COMMIT")
+        except Exception:
+            con.execute("ROLLBACK")
+            raise
+    return counts
+
+
+def scan_database(con) -> list[str]:
+    """Whole-database check of a copy about to be shared: private paths and filled account values in every text
+    column (JSON parsed where it is JSON), plus account-bearing NFL model-data pins. Empty means shareable."""
+    from gambling.modeldata.nfl_exchange import inventory_store
+    from gambling.modeldata.store import Store
+    problems = []
+    tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+    for t in tables:
+        cols = [c[1] for c in con.execute(f'PRAGMA table_info("{t}")') if (c[2] or "TEXT").upper() in ("TEXT", "")]
+        for col in cols:
+            paths = values = 0
+            for (v,) in con.execute(f'SELECT "{col}" FROM "{t}" WHERE "{col}" IS NOT NULL'):
+                if not isinstance(v, str):
+                    continue
+                if PRIVATE_PATH.search(v):
+                    paths += 1
+                if v[:1] in "{[" and any(k in v for k in ACCOUNT_VALUE_KEYS + ('"accounts"',)):
+                    try:
+                        o = json.loads(v)
+                    except ValueError:
+                        continue
+                    if _filled_account(o):
+                        values += 1
+            if paths:
+                problems.append(f"{t}.{col}: {paths} values with a private path")
+            if values:
+                problems.append(f"{t}.{col}: {values} JSON values with account data")
+    inv = inventory_store(Store(con))
+    if inv["affected_runs"]:
+        problems.append(f"{inv['affected_pins']} account-bearing model-data pins")
+    return problems
+
+
+def _filled_account(o) -> bool:
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "accounts" and v:
+                return True
+            if k in ACCOUNT_VALUE_KEYS and v not in (None, "", "None"):
+                return True
+            if _filled_account(v):
+                return True
+    elif isinstance(o, list):
+        return any(_filled_account(v) for v in o)
+    return False
+
+
 def push(exchange: Path, db: Path) -> dict:
-    """Consistent snapshot of gambling.sqlite + catalog into outbox/<UTC>/ (never overwritten)."""
+    """Shareable snapshot of gambling.sqlite + catalog into outbox/<UTC>/ (never overwritten).
+
+    The copy is built and redacted in a private local folder first; only a copy that passes the whole-database scan,
+    integrity and source re-read is published to the (synced) outbox, manifest last. The source database is never
+    changed. Owner decision 2026-12-14 option (a) for account-bearing pins; PR #79 verification for the rest."""
+    import shutil
+    import tempfile
+
     from gambling.modeldata.store import Store
 
     db = Path(db)
     if not db.is_file():
         raise ExchangeError(f"{db} does not exist")
-    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
-        _refuse_accounts(con)
-        store = Store(con)
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-        out = layout(exchange)["outbox"] / stamp
-        if out.exists():
-            raise ExchangeError(f"{out} exists; outbox snapshots are never overwritten")
-        out.mkdir(parents=True)
-        snap = store.snapshot(out / "gambling.sqlite")
-        redacted = redact_account_pins(out / "gambling.sqlite")
-        if redacted:            # the copy changed: hash it again
-            snap["sha256"] = _sha_file(out / "gambling.sqlite")
-            snap["bytes"] = (out / "gambling.sqlite").stat().st_size
-            Path(str(out / "gambling.sqlite") + ".sha256").write_text(f"{snap['sha256']}  gambling.sqlite\n",
-                                                                         encoding="utf-8")
-        with closing(sqlite3.connect(str(out / "gambling.sqlite"))) as snap_con:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    out = layout(exchange)["outbox"] / stamp
+    if out.exists():
+        raise ExchangeError(f"{out} exists; outbox snapshots are never overwritten")
+    with tempfile.TemporaryDirectory(prefix="outbox_private_") as tmp:
+        work = Path(tmp) / "gambling.sqlite"
+        with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
+            _refuse_accounts(con)
+            migrations = Store(con).snapshot(work)["migrations"]
+        redacted = redact_account_pins(work)
+        operational = redact_operational(work)
+        with closing(sqlite3.connect(str(work))) as snap_con:
+            snap_con.execute("VACUUM")
             integrity = snap_con.execute("PRAGMA integrity_check").fetchone()[0]
-            catalog_rows = write_catalog(Store(snap_con), out / "catalog.csv")
+            problems = scan_database(snap_con)
+            if integrity != "ok" or problems:
+                raise ExchangeError(f"snapshot not shared: integrity {integrity}; {problems[:5]}")
+            catalog_rows = write_catalog(Store(snap_con), Path(tmp) / "catalog.csv")
             versions = snap_con.execute("SELECT COUNT(*) FROM md_dataset_versions").fetchone()[0]
             runs = snap_con.execute("SELECT COUNT(*) FROM md_model_runs").fetchone()[0]
-    manifest = {"tool": TOOL, "created_utc": _utc(), "source_database": str(db),
-                "snapshot": {"file": "gambling.sqlite", "sha256": snap["sha256"], "bytes": snap["bytes"],
-                             "migrations": snap["migrations"], "integrity_check": integrity},
+        sha = _sha_file(work)
+        out.mkdir(parents=True)
+        shutil.copyfile(work, out / "gambling.sqlite")
+        shutil.copyfile(Path(tmp) / "catalog.csv", out / "catalog.csv")
+    if _sha_file(out / "gambling.sqlite") != sha:
+        raise ExchangeError("published snapshot differs from the validated copy")
+    Path(str(out / "gambling.sqlite") + ".sha256").write_text(f"{sha}  gambling.sqlite\n", encoding="utf-8")
+    manifest = {"tool": TOOL, "created_utc": _utc(), "source_database": db.name,
+                "snapshot": {"file": "gambling.sqlite", "sha256": sha, "bytes": (out / "gambling.sqlite").stat().st_size,
+                             "migrations": migrations, "integrity_check": integrity},
                 "catalog": {"file": "catalog.csv", "sha256": _sha_file(out / "catalog.csv"), "rows": catalog_rows},
                 "dataset_versions": versions, "model_runs": runs, "contains_account_data": False,
-                "redacted_account_pins": redacted,
-                "redaction_note": "account-bearing model-data pins are removed from this copy only; the source "
-                                  "database is unchanged (owner decision 2026-12-14, option a)" if redacted else None}
+                "whole_database_scan": "PASS",
+                "redacted_account_pins": redacted, "redacted_operational": operational,
+                "redaction_note": "this copy only; the source database is unchanged (owner decision 2026-12-14, "
+                                  "option a; PR #79 verification)"}
     (out / "OUTBOX_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return {"path": str(out), **manifest}
 
@@ -384,9 +505,7 @@ def verify_outbox(snapshot_dir: Path) -> dict:
                 bad.append(f"{digest[:12]}: {exc}")
         if bad:
             problems.append(f"{len(bad)} sources do not re-read: {bad[:3]}")
-        from gambling.modeldata.nfl_exchange import inventory_store
-        if inventory_store(store)["affected_runs"]:
-            problems.append("account-bearing model-data pins in the snapshot")
+        problems += scan_database(con)
     with (d / "catalog.csv").open(encoding="utf-8", newline="") as fh:
         listed = {r["sha256"] for r in csv.DictReader(fh)}
     if listed != stored:

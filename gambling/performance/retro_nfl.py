@@ -167,7 +167,8 @@ def evaluate(accounts_db: Path, games_csv: Path, captures: Optional[Path] = None
     results, cache = [], {}
     for t in tickets:
         g = locate_game(games, t)
-        base = dict(ticket=t["bovada_reference"], placed_utc=t["placed_utc"], market=t["market"],
+        base = dict(ticket=t["bovada_reference"], placed_utc=t["placed_utc"], settled_utc=t.get("settled_utc"),
+                    market=t["market"],
                     selection=t["selection"], price=t["price_american"], stake=t["risk_cents"] / 100,
                     pnl=t["net_pnl_cents"] / 100, result=t["result"], away=t["away"], home=t["home"])
         if g is None:
@@ -272,6 +273,25 @@ def summarize(res: dict) -> dict:
                                           for lab in ("slate_champion", "stale_champion")})
 
 
+def common_tickets(res: dict) -> list[dict]:
+    """The retrospective tickets in the shared consumer schema of ``gambling.betsheets.v1_common._retro``
+    (PR #79 verification): one row per ticket and view it qualifies, with the canonical registry release id,
+    ``retro_tier``, ``retro_status`` and the settlement time; legacy label and probability basis kept as lineage."""
+    out = []
+    for r in res.get("tickets", []):
+        if r.get("status") != "DETERMINED":
+            continue
+        for lab, (release, basis) in VIEWS.items():
+            if not r.get(f"{lab}_qualifies"):
+                continue
+            out.append(dict(ticket=r["ticket"], release_id=release, attribution_basis=basis, legacy_label=lab,
+                            market=r["market"], retro_tier=r[f"{lab}_tier"],
+                            retro_status=f"{basis.upper()}_RETRO_QUALIFIED_POSITIVE_EV",
+                            probability_basis=r.get(f"{lab}_probability_basis"), placed_utc=r.get("placed_utc"),
+                            settled_utc=r.get("settled_utc"), stake=r["stake"], pnl=r["pnl"], result=r.get("result")))
+    return out
+
+
 def write_report(res: dict, summary: dict, out_dir: Path, accounts_db: Path) -> None:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=False)
@@ -287,6 +307,9 @@ def write_report(res: dict, summary: dict, out_dir: Path, accounts_db: Path) -> 
         w.writerows(res["out_of_scope"])
     (out_dir / "segments.json").write_text(json.dumps(
         dict(summary, accounts_run_id=res["run_id"], accounts_db=str(accounts_db)), indent=1, default=str), encoding="utf-8")
+    (out_dir / "retro_tickets_common.json").write_text(json.dumps(
+        dict(class_=CLASS, accounts_run_id=res["run_id"], report=out_dir.name, tickets=common_tickets(res)),
+        indent=1, default=str), encoding="utf-8")
     (out_dir / "README.md").write_text(
         f"# Retrospective NFL attribution ({CLASS})\n\nNot pre-bet evidence. Settled pregame single NFL tickets re-scored "
         "by the slate-cutoff champion at the price taken; stale champion shown beside it. Moneyline tickets need a "

@@ -30,6 +30,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -184,10 +185,15 @@ def _contract_match(t: dict, leg: dict, r: dict, line: Optional[float]) -> bool:
 
 
 def _chronology(r: dict, placed: datetime) -> str:
-    """VERIFIED (quote <= score <= placement), AFTER_PLACEMENT, or UNVERIFIED (a time missing or out of order)."""
-    q, sc = _t(r.get("quote_as_of_utc")), _t(r.get("score_as_of_utc")) or _t(r.get("_started"))
-    if q is None or sc is None or q > sc:
+    """VERIFIED (quote <= score <= kickoff and score <= placement), AFTER_KICKOFF, AFTER_PLACEMENT, or UNVERIFIED.
+
+    Every time must be explicit on the row (PR #79 verification): a missing score time is never replaced by the run's
+    start, and a row scored or quoted at or after the game's start is not pre-bet evidence for a pregame ticket."""
+    q, sc, ko = _t(r.get("quote_as_of_utc")), _t(r.get("score_as_of_utc")), _t(r.get("start_time_utc"))
+    if q is None or sc is None or ko is None or q > sc:
         return "UNVERIFIED"
+    if sc >= ko or q >= ko:
+        return "AFTER_KICKOFF"
     return "VERIFIED" if sc <= placed and q <= placed else "AFTER_PLACEMENT"
 
 
@@ -195,6 +201,29 @@ def _probabilities(r: dict, basis: str) -> tuple[Optional[float], Optional[float
     if basis == "RESEARCH_BROAD_V3":
         return _num(r.get("research_p_win")), _num(r.get("research_p_push"))
     return _num(r.get("p_win")), _num(r.get("p_push"))
+
+
+BASES = ("UNCONDITIONAL", "CONDITIONAL_DECISIVE")
+
+
+def _probability_problem(pw, pp, pd, declared) -> Optional[str]:
+    """Why a row's probabilities cannot be used (PR #79 verification), or None. Checks range, the simplex
+    (P(win) + P(push) <= 1), agreement of P(win | decisive) with P(win) / (1 - P(push)), and the declared basis."""
+    for name, v in (("p_win", pw), ("p_push", pp), ("p_win_given_decisive", pd)):
+        if v is not None and not (math.isfinite(v) and 0.0 <= v <= 1.0):
+            return f"{name} out of range"
+    if declared is not None and declared not in BASES:
+        return f"unknown probability_basis {declared}"
+    if declared == "CONDITIONAL_DECISIVE" and pw is not None:
+        return "conditional basis with an unconditional p_win"
+    if declared == "UNCONDITIONAL" and pw is None:
+        return "unconditional basis without p_win"
+    if pw is not None and pp is not None:
+        if pw + pp > 1 + 1e-9:
+            return "p_win + p_push > 1"
+        if pd is not None and pp < 1 and abs(pd - pw / (1 - pp)) > 1e-6:
+            return "p_win_given_decisive disagrees with p_win / (1 - p_push)"
+    return None
 
 
 def expectation(r: dict, basis: str, sport: str, market: str, price: Optional[float]) -> dict:
@@ -210,6 +239,10 @@ def expectation(r: dict, basis: str, sport: str, market: str, price: Optional[fl
     pd = _num(r.get("research_p_win_given_decisive" if basis == "RESEARCH_BROAD_V3" else "p_win_given_decisive"))
     declared = (r.get("probability_basis") if basis == "ORIGINAL_MODEL" else None) or None
     b = american_profit(price)
+    problem = _probability_problem(pw, pp, pd, declared)
+    if problem:                       # fail closed: a malformed row gives no expectation of either kind
+        out["expectation_status"] = f"INVALID_PROBABILITY: {problem}"
+        return out
     if pw is not None:
         out.update(probability_basis=declared or "UNCONDITIONAL", p_win_scored=pw, p_push_scored=pp)
         if pd is None and pp is not None and pp < 1:
@@ -296,13 +329,17 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
     if not cands:
         invalid = [r for r, ch in timed if ch == "VERIFIED"]
         if invalid:
-            last = max(invalid, key=lambda r: _t(r.get("score_as_of_utc")) or _t(r["_started"]))
+            last = max(invalid, key=lambda r: _t(r["score_as_of_utc"]))
             found = sorted({r["_seal"] for r in invalid})
             return _no_link({**base, "archive_status": last["_seal"], "run_key": last["_run_key"]}, "NOT_ON_SHEET",
                             "SEAL_BROKEN", f"matching run evidence not INTACT ({', '.join(found)}); no strict link")
         if any(ch == "UNVERIFIED" for _, ch in timed):
             return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
-                            "this contract and line was scored, but quote or score time is missing or out of order")
+                            "this contract and line was scored, but a quote, score or kickoff time is missing or out "
+                            "of order")
+        if any(ch == "AFTER_KICKOFF" for _, ch in timed) and not any(ch == "AFTER_PLACEMENT" for _, ch in timed):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
+                            "this contract and line was scored only at or after kickoff; not pre-bet evidence")
         if same:
             return _no_link(base, "NOT_ON_SHEET", "SCORED_AFTER_PLACEMENT",
                             "this contract and line was scored only after placement")
@@ -311,8 +348,8 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
                             "game on a recorded sheet, but not this side and line")
         return _no_link(base, "NOT_ON_SHEET", "MISSING_EVENT",
                         "no recorded run covered this game (gap in the run archive)")
-    latest = max(_t(r.get("score_as_of_utc")) or _t(r["_started"]) for r in cands)          # D1
-    run_rows = [r for r in cands if (_t(r.get("score_as_of_utc")) or _t(r["_started"])) == latest]
+    latest = max(_t(r["score_as_of_utc"]) for r in cands)          # D1
+    run_rows = [r for r in cands if _t(r["score_as_of_utc"]) == latest]
     links = []
     for r in run_rows:
         price = _num(r.get("american_odds"))
@@ -320,7 +357,7 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
                       row_source=r.get("_source", "SEALED_FILE"),
                       quote_id=r.get("quote_id"), release_role=r.get("release_role"), line_scored=_num(r.get("line")),
                       price_scored=price, quote_as_of_utc=r.get("quote_as_of_utc"),
-                      score_as_of_utc=r.get("score_as_of_utc") or r.get("_started"), chronology="VERIFIED",
+                      score_as_of_utc=r["score_as_of_utc"], chronology="VERIFIED",
                       attribution_basis=ATTRIBUTION_BASIS)
         sig = _signal(r)
         if sig:

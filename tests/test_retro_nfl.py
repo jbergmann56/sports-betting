@@ -100,6 +100,20 @@ class RetroNflTests(unittest.TestCase):
         self.assertEqual((a["n"], a["prob_bets"], a["prob_pnl"], a["expected_pnl"], a["pushes"]), (2, 1, 90.91, 5.0, 1))
         self.assertEqual((a["decisive_bets"], a["decisive_wins"], a["sum_p_win_decisive"]), (1, 1, 0.55))
 
+    def test_common_consumer_schema(self):
+        """PR #79 verification: v1_common._retro reads the NFL retro tickets."""
+        from gambling.betsheets.v1_common import _retro
+        t = dict(status="DETERMINED", ticket="T1", market="Spread", stake=100.0, pnl=90.91, result="WIN",
+                 settled_utc="2026-12-08T04:00:00+00:00", placed_utc="2026-12-07T17:00:00+00:00",
+                 slate_champion_qualifies=True, slate_champion_tier="A",
+                 slate_champion_probability_basis="UNCONDITIONAL_NO_PUSH")
+        common = rn.common_tickets(dict(run_id=1, tickets=[t]))
+        self.assertEqual([(c["release_id"], c["retro_tier"]) for c in common], [("NFL_REV2_CAL_SLATE_20261208", "A")])
+        row = dict(model_release_id="NFL_REV2_CAL_SLATE_20261208", market="Spread", original_tier="A",
+                   model_status="SCORED", quote_as_of_utc="2026-12-10T14:00:00+00:00")
+        out = _retro(row, dict(tickets=common, accounts_run_id=1, report="r"))
+        self.assertEqual((out["cash_retro_n_bets"], out["cash_retro_pnl"]), (1, 90.91))
+
     def test_ticket_side_probability_never_complemented(self):
         t = dict(market="Spread", direction="Home", selection="MIN -3", price_american=-110.0)
         game = dict(home_team="MIN", away_team="ATL")

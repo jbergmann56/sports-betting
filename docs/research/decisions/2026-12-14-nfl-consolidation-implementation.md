@@ -33,3 +33,22 @@ Date: 2026-12-14 CT. Owner: Claude Code (operational). Implements the PR #73 dec
 ## Tests
 
 Full suite on Python 3.13: see the PR. New: `tests/test_nfl_semantic.py` (13 research mutations detected on the real Nov 10 fixture, NaN, inventory), `tests/test_nfl_exchange.py`, acceptance matrix and expectation tests in `tests/test_sheet_links.py`, matched-cohort example (+85.91) in `tests/test_weekly_report.py`, retro semantics in `tests/test_retro_nfl.py`, outbox refusal in `tests/test_sync_exchange.py`.
+
+## Response to the PR #79 independent verification (2026-12-15)
+
+ChatGPT's verification of head 7086874 (`docs/research/decisions/2026-12-15-nfl-consolidation-verification.md`, research branch, commit b8e8084) found these defects; each is corrected and tested on this branch:
+
+| Finding | Correction | Test |
+|---|---|---|
+| Missing score time fell back to run start; after-kickoff scoring admitted | Quote, score and kickoff must all be on the row; quote ≤ score < kickoff and score ≤ placement; otherwise `CHRONOLOGY_UNVERIFIED` | `ExplicitChronology` in `tests/test_sheet_links.py` |
+| Malformed probability simplex/basis gave AVAILABLE | `INVALID_PROBABILITY` (range, NaN, P(win)+P(push)>1, P(win\|decisive) disagreeing with P(win)/(1−P(push)), unknown or contradictory basis); no expectation of either kind | `test_malformed_probabilities_fail_closed` |
+| Retro ticket schema incompatible with the common consumer | `retro_nfl.common_tickets` + `retro_tickets_common.json` in the shared schema; `v1_common._retro` reads it | `test_common_consumer_schema` |
+| Semantic comparator accepted identical NaN/inf, blank keys, numeric categorical identity changes; global boolean folding | Typed: NaN/inf never pass; blank keys fail; tolerance only on numeric contract fields and on `model_signal` for REV2-CAL releases (W8 rules exact); case folding only on the two boolean authority fields | `test_blank_keys_and_typed_fields`, NaN test |
+| View conservation was count/key-only and accepted missing views; no `new_vs_previous` check | Every view required; JSON, XLSX and positive-EV compared cell by cell; `previous_run_check` recomputes `new_vs_previous` from the previous run's record; both required for certification | certification test |
+| Dual-run accepted both-null challenger p | Scored challenger keys need a probability on both sides | `test_both_null_challenger_p_fails` |
+| `pipeline_runs` keeps the full manifest and run path; push copied the whole DB but scanned only NFL pins; `source_database` path; unredacted snapshot created in the synced outbox | Push builds and redacts in a private temp folder (pins; run manifests without accounts/paths; local paths reduced to names), VACUUMs, scans the whole DB (all text columns, JSON values, NFL pins), publishes only a passing copy, manifest last; `source_database` is the file name; `verify_outbox` repeats the scan | `tests/test_sync_exchange.py` (3 new) |
+| Guard accepted account data in raw board text, JSON values, unrecognized paths, authority-substring keys | Body scan of every file (cells, raw text, JSON values) for account value markers and any drive/UNC/home path; exact authority-name allowlist | `test_guard_cases_from_the_pr79_verification` |
+| C16 did not check the v1 record; missing feature files accepted | `rebuild_v1_model_only` (93 fields through the pipeline's v1 writer); recorded features required in the view and in the store proof; `new_vs_previous` proven against the previous run's pinned view | `tests/test_nfl_exchange.py` |
+| CI documentation gate | `docs/architecture.md` entry | CI |
+
+Re-run on the actual Week 14 runs (2026-12-15): 12/12 CERTIFIED with core EXACT, v1 model-only EXACT (93 fields), `new_vs_previous` EXACT, views CONSERVED; 12/12 `REPRODUCED_FROM_STORE` (core, v1 and previous EXACT, no feature file missing) on a fresh live-DB copy; hardened `push` rehearsal: 22 pins and 99 operational values redacted (history_imports 1, fetch_runs 35, pipeline_runs run_dir 31 and manifest 32), whole-database scan PASS, `verify_outbox` ok, source hash unchanged. New exports `NFL_W14_model_only_exports_20261215.zip` (SHA-256 `f6c1d4921bc60d9bf4f73f090eb4f4f41a902531a7c0dfbc6aff3dd4c5ffec84`, 224 files, guard PASS) with fresh core and v1 rebuilds per run; PR #73 comparator on CORE_54 and NFL_V1_MODEL_ONLY: run 1 full parity, runs 2–12 differ only in REV2-CAL `model_signal` text (float noise ≤3.6e-14). Receipt: `docs/research/nfl/2026-12-15-nfl-consolidation-model-only-receipt.json`.

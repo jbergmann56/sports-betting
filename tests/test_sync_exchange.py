@@ -207,6 +207,44 @@ class ExchangeTests(unittest.TestCase):
         finally:
             con.close()
 
+    def test_scan_blocks_paths_and_account_values_and_nothing_is_published(self):
+        con = sqlite3.connect(str(self.db))
+        con.execute("CREATE TABLE side_notes (note TEXT)")
+        con.execute("INSERT INTO side_notes VALUES (?)", (json.dumps({"x": {"cash_pnl": 12.5}}),))
+        con.commit()
+        self.assertTrue(any("account data" in p for p in ex.scan_database(con)))
+        con.execute("DELETE FROM side_notes")
+        con.execute("INSERT INTO side_notes VALUES (?)", (json.dumps({"actual_cash_pnl": ""}),))   # blank is fine
+        con.commit()
+        self.assertEqual(ex.scan_database(con), [])
+        con.execute("INSERT INTO side_notes VALUES ('D:\\private\\x.csv')")
+        con.commit()
+        con.close()
+        with self.assertRaises(ex.ExchangeError):
+            ex.push(self.exchange, self.db)
+        self.assertEqual(list((self.exchange / "outbox").iterdir()), [])        # validated privately first
+        self.assertFalse(ex._filled_account({"actual_cash_pnl": None}))
+        self.assertIsNotNone(ex.PRIVATE_PATH.search("C:/Users/x"))
+        self.assertIsNone(ex.PRIVATE_PATH.search("https://raw.githubusercontent.com/x"))
+
+    def test_operational_paths_are_reduced_in_the_copy(self):
+        snap = self.root / "copy.sqlite"
+        con = sqlite3.connect(str(snap))
+        con.execute("CREATE TABLE fetch_runs (capture_dir TEXT)")
+        con.execute("CREATE TRIGGER fetch_runs_no_update BEFORE UPDATE ON fetch_runs BEGIN SELECT RAISE(ABORT, 'x'); END")
+        con.execute("INSERT INTO fetch_runs VALUES ('C:\\Github\\Sports-Betting\\data\\captures\\20261213T1')")
+        con.commit()
+        con.close()
+        self.assertEqual(ex.redact_operational(snap), {"fetch_runs.capture_dir": 1})
+        con = sqlite3.connect(str(snap))
+        self.assertEqual(con.execute("SELECT capture_dir FROM fetch_runs").fetchone()[0], "20261213T1")
+        with self.assertRaises(sqlite3.DatabaseError):
+            con.execute("UPDATE fetch_runs SET capture_dir='y'")               # trigger restored
+        con.close()
+        self.assertEqual(json.loads(ex._clean_manifest(json.dumps(
+            {"accounts": {"run_id": 6}, "run_id": "R", "inputs": {"schedule": {"path": "C:\\x", "sha256": "a"}}}))),
+            {"inputs": {"schedule": {"sha256": "a"}}, "run_id": "R"})
+
     def test_package_verify_needs_no_database(self):
         d = self.package("claude-verify-only", "claude")
         self.assertTrue(ex.verify_package(d)["ok"])

@@ -63,9 +63,28 @@ class SemanticParity(unittest.TestCase):
         nan[self.target]["ev"] = "nan"
         self.assertEqual(nfl_semantic.compare_semantic(self.rows, nan)["mismatches"], {"ev": 1})
         both = copy.deepcopy(self.rows)
-        both[self.target]["ev"] = "nan"
-        self.assertEqual(nfl_semantic.compare_semantic(both, copy.deepcopy(both))["status"], "EXACT")  # same text
-        self.assertFalse(nfl_semantic._num_equal("nan", "0.1"))
+        both[self.target]["ev"] = "inf"
+        self.assertEqual(nfl_semantic.compare_semantic(both, copy.deepcopy(both))["mismatches"], {"ev": 1})  # never ok
+        self.assertFalse(nfl_semantic._num_equal("nan", "nan"))
+
+    def test_blank_keys_and_typed_fields(self):
+        blank = copy.deepcopy(self.rows)
+        blank[0]["quote_id"] = ""
+        r = nfl_semantic.compare_semantic(blank, copy.deepcopy(blank))
+        self.assertEqual((r["status"], r["invalid_keys"]), ("DIFFERENT", 2))
+        fresh = copy.deepcopy(self.rows)
+        fresh[self.target]["original_tier"] = "1"
+        rec = copy.deepcopy(self.rows)
+        rec[self.target]["original_tier"] = "1.0"            # numeric-looking categorical: exact, no tolerance
+        self.assertEqual(nfl_semantic.compare_semantic(rec, fresh)["mismatches"], {"original_tier": 1})
+        fresh = copy.deepcopy(self.rows)
+        fresh[self.target]["status"] = fresh[self.target]["status"].lower()   # case matters off boolean fields
+        self.assertEqual(nfl_semantic.compare_semantic(self.rows, fresh)["mismatches"], {"status": 1})
+        ch = next(i for i, r in enumerate(self.rows) if r["model_signal"] and not r["model_signal"][0].isdigit()
+                  and not r["model_signal"].startswith("-"))
+        fresh = copy.deepcopy(self.rows)
+        fresh[ch]["model_signal"] = fresh[ch]["model_signal"].upper()
+        self.assertEqual(nfl_semantic.compare_semantic(self.rows, fresh)["mismatches"], {"model_signal": 1})
 
     def test_boolean_spelling_and_numeric_signal(self):
         fresh = copy.deepcopy(self.rows)
@@ -108,11 +127,14 @@ class SemanticParity(unittest.TestCase):
 
     def test_certification_needs_intact_and_exact(self):
         good = {"archive": "INTACT", "inputs": {"status": "HASHES_MATCH"}, "result": "REPRODUCED",
-                "semantic": {"status": "EXACT"}, "views": {"status": "CONSERVED"}, "authority_source": "ARCHIVED_CONTEXT"}
+                "semantic": {"status": "EXACT"}, "views": {"status": "CONSERVED"}, "authority_source": "ARCHIVED_CONTEXT",
+                "previous": {"status": "EXACT"}, "v1_model_only": {"status": "EXACT"}}
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(nfl_semantic.certification(good, Path(d))["status"], "CERTIFIED")
             for k, v in (("archive", "MODIFIED"), ("archive", "UNSEALED"), ("semantic", {"status": "DIFFERENT"}),
-                         ("result", "NOT_REPRODUCED")):
+                         ("result", "NOT_REPRODUCED"), ("views", {"status": "NOT_STORED"}),
+                         ("previous", {"status": "DIFFERENT"}), ("previous", {"status": "PREVIOUS_RUN_NOT_AVAILABLE"}),
+                         ("v1_model_only", {"status": "NOT_CHECKED"})):
                 self.assertEqual(nfl_semantic.certification(dict(good, **{k: v}), Path(d))["status"], "NOT_CERTIFIED")
             (Path(d) / "backfill.json").write_text("{}", encoding="utf-8")
             self.assertEqual(nfl_semantic.certification(good, Path(d))["seal"], "BACKFILLED_SEAL")
@@ -138,6 +160,11 @@ class DualRunInventory(unittest.TestCase):
         got = ours_from_v1([self.v1(p_win="nan")], "C", "X")
         self.assertEqual(compare(exp, got)["mismatches"][0]["verdict"], "DIFF: p invalid")
         self.assertTrue(math.isnan(got["CHAMPION|ATL@MIN|Spread"]["p"]))
+
+    def test_both_null_challenger_p_fails(self):
+        exp = {"CHALLENGER|ATL@MIN|Spread": dict(selection="ATL +3", tier=None, p=None)}
+        got = {"CHALLENGER|ATL@MIN|Spread": dict(selection="ATL +3", tier=None, p=None)}
+        self.assertEqual(compare(exp, got)["mismatches"][0]["verdict"], "DIFF: challenger p missing")
 
 
 if __name__ == "__main__":

@@ -55,6 +55,20 @@ class ModelOnlyExchange(unittest.TestCase):
         self.assertTrue(ex.guard({"m.json": json.dumps({"accounts": {"run_id": 6}}).encode()}))
         self.assertTrue(ex.guard({"m.json": json.dumps({"p": "C:\\\\Users\\\\me"}).encode()}))
 
+    def test_guard_cases_from_the_pr79_verification(self):
+        self.assertTrue(ex.guard({"inputs/board_raw.csv": b"event,price\n1,-110 bovada_reference=123\n"}))
+        self.assertTrue(ex.guard({"m.json": json.dumps({"note": "D:/private/accounts.csv"}).encode()}))
+        self.assertTrue(ex.guard({"m.json": json.dumps({"note": "\\\\nas\\share\\x"}).encode()}))
+        self.assertTrue(ex.guard({"m.json": json.dumps({"cash_wager_authorized": True}).encode()}))
+        self.assertTrue(ex.guard({"m.json": json.dumps({"v": {"x": "cash_pnl 12.5"}}).encode()}))
+        self.assertEqual(ex.guard({"m.json": json.dumps({"release_wager_authorized": True,
+                                                          "url": "https://raw.githubusercontent.com/a"}).encode()}), [])
+
+    def test_previous_run_reference_is_the_id_only(self):
+        v = ex.build_view(self.run_dir)
+        if "inputs/context/previous_run.json" in v["files"]:
+            self.assertEqual(set(json.loads(v["files"]["inputs/context/previous_run.json"])), {"run_id"})
+
     def test_only_intact_runs_are_exported(self):
         broken = self.root / "broken"
         shutil.copytree(self.run_dir, broken)

@@ -82,7 +82,9 @@ def compare(expected: dict, got: dict) -> dict:
             rows.append(dict(key=k, verdict="MISSING_IN_APP", chatgpt=w, app=None))
             continue
         bad = [f for f in ("selection", "tier") if g[f] != w[f]]
-        if (w["p"] is None) != (g["p"] is None):
+        if k.startswith("CHALLENGER|") and (w["p"] is None or g["p"] is None):
+            bad.append("challenger p missing")          # a scored challenger always carries a probability
+        elif (w["p"] is None) != (g["p"] is None):
             bad.append("p")
         elif w["p"] is not None:
             if not (_valid_p(w["p"]) and _valid_p(g["p"])):
