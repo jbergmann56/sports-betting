@@ -456,8 +456,10 @@ def push(exchange: Path, db: Path) -> dict:
             snap_con.execute("VACUUM")
             integrity = snap_con.execute("PRAGMA integrity_check").fetchone()[0]
             problems = scan_database(snap_con)
-            if integrity != "ok" or problems:
-                raise ExchangeError(f"snapshot not shared: integrity {integrity}; {problems[:5]}")
+            if integrity != "ok":
+                raise ExchangeError(f"snapshot not shared: integrity {integrity}")
+            # personal app (owner, 2026-12-15): leftover account data or paths are reported, not blocking
+            warnings = problems
             catalog_rows = write_catalog(Store(snap_con), Path(tmp) / "catalog.csv")
             versions = snap_con.execute("SELECT COUNT(*) FROM md_dataset_versions").fetchone()[0]
             runs = snap_con.execute("SELECT COUNT(*) FROM md_model_runs").fetchone()[0]
@@ -473,7 +475,8 @@ def push(exchange: Path, db: Path) -> dict:
                              "migrations": migrations, "integrity_check": integrity},
                 "catalog": {"file": "catalog.csv", "sha256": _sha_file(out / "catalog.csv"), "rows": catalog_rows},
                 "dataset_versions": versions, "model_runs": runs, "contains_account_data": False,
-                "whole_database_scan": "PASS",
+                "whole_database_scan": "PASS" if not warnings else "WARNINGS",
+                "scan_warnings": warnings,
                 "redacted_account_pins": redacted, "redacted_operational": operational,
                 "redaction_note": "this copy only; the source database is unchanged (owner decision 2026-12-14, "
                                   "option a; PR #79 verification)"}
@@ -505,12 +508,13 @@ def verify_outbox(snapshot_dir: Path) -> dict:
                 bad.append(f"{digest[:12]}: {exc}")
         if bad:
             problems.append(f"{len(bad)} sources do not re-read: {bad[:3]}")
-        problems += scan_database(con)
+        warnings = scan_database(con)          # reported, not a failure (personal app, 2026-12-15)
     with (d / "catalog.csv").open(encoding="utf-8", newline="") as fh:
         listed = {r["sha256"] for r in csv.DictReader(fh)}
     if listed != stored:
         problems.append("catalog and snapshot list different sources")
-    return {"path": str(d), "ok": not problems, "problems": problems, "sources": len(stored)}
+    return {"path": str(d), "ok": not problems, "problems": problems, "sources": len(stored),
+            "privacy_warnings": warnings}
 
 
 def latest_outbox(exchange: Path) -> Optional[Path]:

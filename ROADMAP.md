@@ -922,4 +922,5 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] C17 model-only exports + PR #73 comparator run (receipt `docs/research/nfl/2026-12-14-nfl-consolidation-model-only-receipt.json`).
 - [x] Owner decision (2026-12-14, option a): live store keeps the 22 account-bearing NFL pins; `sync push` redacts them from the outbox copy (rehearsed on a live-DB copy: 22 pins, 11 runs, verify ok).
 - [x] PR #79 independent verification findings corrected (explicit chronology, probability validation, common retro schema, typed semantics, full view conservation, new_vs_previous and v1 rebuild, whole-database outbox scan with private staging, tightened guard).
+- [x] Scope change 2026-12-15 (personal app): privacy scans report instead of block; no further security work; only rule kept: no account data committed to the public repo.
 - [ ] C18 real 2026-12-15 import with linker /3; C19 watch week to 2026-12-17; C20 cutover packet.

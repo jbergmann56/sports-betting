@@ -7,7 +7,7 @@ Status: DRAFT_PENDING_C18_C19. Prepared 2026-12-14 CT by Claude Code. This recor
 | # | Criterion | State 2026-12-14 |
 |---|---|---|
 | 1 | Strict INTACT attribution, matched cohorts, conditional/unconditional semantics, canonical look-back keys (C15) | Implemented (PR for branch `feature/nfl-consolidation-c15-c23`) |
-| 2 | Model-only exchange; no account data in the shared store's new pins; outbox blocked while old pins carry account fields (C23) | Implemented; owner chose option (a) 2026-12-14: outbox copy redacted, live store unchanged |
+| 2 | Model-only exchange (C23) | Implemented; **not a gate** since 2026-12-15 (personal app): privacy scans report, they do not block |
 | 3 | Database-only reproduction of live runs (C16) | 12/12 Week 14 runs REPRODUCED_FROM_STORE on a live-DB copy |
 | 4 | Independent cross-assistant parity (C17) | Exports and receipt delivered; ChatGPT's independent verification pending |
 | 5 | Real weekly import reconciles; ten hand checks; one primary link per ticket; idempotent (C18) | Dry run on the Dec 8 import balanced; real 2026-12-15 import pending |

@@ -207,7 +207,7 @@ class ExchangeTests(unittest.TestCase):
         finally:
             con.close()
 
-    def test_scan_blocks_paths_and_account_values_and_nothing_is_published(self):
+    def test_scan_reports_paths_and_account_values(self):
         con = sqlite3.connect(str(self.db))
         con.execute("CREATE TABLE side_notes (note TEXT)")
         con.execute("INSERT INTO side_notes VALUES (?)", (json.dumps({"x": {"cash_pnl": 12.5}}),))
@@ -220,9 +220,9 @@ class ExchangeTests(unittest.TestCase):
         con.execute("INSERT INTO side_notes VALUES ('D:\\private\\x.csv')")
         con.commit()
         con.close()
-        with self.assertRaises(ex.ExchangeError):
-            ex.push(self.exchange, self.db)
-        self.assertEqual(list((self.exchange / "outbox").iterdir()), [])        # validated privately first
+        pushed = ex.push(self.exchange, self.db)       # personal app: published, with the leftover reported
+        self.assertEqual(pushed["whole_database_scan"], "WARNINGS")
+        self.assertTrue(any("private path" in w for w in pushed["scan_warnings"]))
         self.assertFalse(ex._filled_account({"actual_cash_pnl": None}))
         self.assertIsNotNone(ex.PRIVATE_PATH.search("C:/Users/x"))
         self.assertIsNone(ex.PRIVATE_PATH.search("https://raw.githubusercontent.com/x"))

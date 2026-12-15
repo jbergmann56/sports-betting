@@ -52,3 +52,11 @@ ChatGPT's verification of head 7086874 (`docs/research/decisions/2026-12-15-nfl-
 | CI documentation gate | `docs/architecture.md` entry | CI |
 
 Re-run on the actual Week 14 runs (2026-12-15): 12/12 CERTIFIED with core EXACT, v1 model-only EXACT (93 fields), `new_vs_previous` EXACT, views CONSERVED; 12/12 `REPRODUCED_FROM_STORE` (core, v1 and previous EXACT, no feature file missing) on a fresh live-DB copy; hardened `push` rehearsal: 22 pins and 99 operational values redacted (history_imports 1, fetch_runs 35, pipeline_runs run_dir 31 and manifest 32), whole-database scan PASS, `verify_outbox` ok, source hash unchanged. New exports `NFL_W14_model_only_exports_20261215.zip` (SHA-256 `f6c1d4921bc60d9bf4f73f090eb4f4f41a902531a7c0dfbc6aff3dd4c5ffec84`, 224 files, guard PASS) with fresh core and v1 rebuilds per run; PR #73 comparator on CORE_54 and NFL_V1_MODEL_ONLY: run 1 full parity, runs 2–12 differ only in REV2-CAL `model_signal` text (float noise ≤3.6e-14). Receipt: `docs/research/nfl/2026-12-15-nfl-consolidation-model-only-receipt.json`.
+
+## Scope change (owner, 2026-12-15): personal app
+
+Berg: "this is a personal app, so security isn't a critical concern." From this date:
+- Privacy/security work (C23) is complete as built and is not a cutover gate. The outbox scan **reports** leftover account data or paths (`whole_database_scan: WARNINGS`, `scan_warnings`, `verify_outbox.privacy_warnings`) instead of refusing the package; redaction of the known items stays on because it costs nothing.
+- One rule stays because the GitHub repository is public: account exports, ledgers and private reconciliation output are never committed.
+- The analytical corrections stay gates, because they change the numbers Berg reads: strict pre-bet attribution, matched expected-vs-actual P&L, conditional vs unconditional probabilities, canonical look-back keys, semantic and database-only reproduction.
+- ChatGPT's re-verification is asked for the analytical items only.
