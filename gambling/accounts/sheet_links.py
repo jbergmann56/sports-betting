@@ -123,9 +123,23 @@ def _local_run_dir(run_dir: str, data_dir: Path) -> Path:
     if p.is_dir():
         return p
     parts = str(run_dir).replace("\\", "/").split("/")
-    if "daily" in parts:
-        return Path(data_dir).joinpath(*parts[parts.index("daily"):])
-    return p
+    if "daily" not in parts:
+        return p
+    tail = parts[parts.index("daily"):]
+    mapped = Path(data_dir).joinpath(*tail)
+    if mapped.is_dir():
+        return mapped
+    # the folder was moved after it was recorded (2026-12-14: daily/NBA/runs/<date>/<run> became
+    # daily/NBA/<date>/<run>): find the same run id under the sport's folder, keeping any slates/<date> tail
+    if len(tail) >= 3:
+        sport_dir = Path(data_dir) / tail[0] / tail[1]
+        run_id = next((t for t in reversed(tail) if len(t) == 16 and t.endswith("Z") and t[8] == "T"), None)
+        if run_id and sport_dir.is_dir():
+            rest = tail[tail.index(run_id) + 1:]
+            hits = sorted(d for d in sport_dir.rglob(run_id) if d.is_dir() and (d.joinpath(*rest)).is_dir())
+            if len(hits) == 1:
+                return hits[0].joinpath(*rest)
+    return mapped
 
 
 def evidence_status(run_dir: Path) -> str:

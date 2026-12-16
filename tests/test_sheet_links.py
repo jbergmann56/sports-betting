@@ -163,6 +163,19 @@ class StrictSealGate(unittest.TestCase):
             self.assertEqual(evidence_status(other), "ARTIFACT_NOT_SEALED")
 
 
+class MovedRunFolders(unittest.TestCase):
+    def test_moved_folder_is_found_by_run_id(self):
+        import tempfile
+        from pathlib import Path
+        from gambling.accounts.sheet_links import _local_run_dir
+        with tempfile.TemporaryDirectory() as d:
+            moved = Path(d) / "daily/NBA/2026-12-10/20261210T135832Z/slates/2026-12-10"
+            moved.mkdir(parents=True)
+            rec = "C:\\Github\\Sports-Betting\\data\\daily\\NBA\\runs\\2026-12-10\\20261210T135832Z\\slates\\2026-12-10"
+            self.assertEqual(_local_run_dir(rec, Path(d)), moved)
+            self.assertFalse(_local_run_dir(rec.replace("135832Z", "999999Z"), Path(d)).is_dir())
+
+
 class ExplicitChronology(unittest.TestCase):
     """PR #79 verification: no run-start fallback; scoring at or after kickoff is not pre-bet evidence."""
 
