@@ -462,4 +462,13 @@ Two hashes,planned membership/excluded prior12,exact identity/orientation/score/
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative18-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. All broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers remain unchanged.
 
-- [ ] Week13 primary outcome batch7:review next3 retained rows401856760 Georgia Tech@Georgia,401856761 Louisville@Kentucky,401856763 Oklahoma@Missouri against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior18,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch7:review next3 retained rows401856760 Georgia Tech@Georgia,401856761 Louisville@Kentucky,401856763 Oklahoma@Missouri against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior18,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch7 — 2026-12-15
+
+[Next3 official final/date reviews](WEEK13_PRIMARY_BATCH7_20261215.md) corroborate all three saved scores and identify three TBD Central-date conflicts:Georgia Tech@Georgia,Louisville@Kentucky and Oklahoma@Missouri officialNov28 versus retainedNov27CT. Cumulative supplement coverage21/69:21 score matches,zero score conflicts,12 date-concordant/nine conflicting rows;48 not yet reviewed. Oklahoma's explicit scheduled3:15PM CT converts to Nov28 21:15UTC; no authenticated pregame capture follows.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative21-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
+
+- [ ] Week13 primary outcome batch8:review next3 retained rows401856764 South Carolina@Clemson,401856765 Tennessee@Vanderbilt,401856873 Arizona State@Arizona against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior21,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
