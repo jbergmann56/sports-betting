@@ -913,3 +913,6 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Refresh the recovered Dec. 5 research board with the reconciled Dec. 1 settled-cash export. Verified 1,224 contracts, 90 positive signals, and five workbook tabs; Excel round-trip and JSON/CSV row parity passed. Added an interactive in-chat display for all 90 signals. Frozen replay and archival quote-timing limits remain explicit.
 - [ ] Remaining Plan B gates: B5-B7 historical attribution coverage, B14 fresh feature-input certification, and B15 generalized fresh-date adapter certification. B18 display and B19 workbook generation are complete for the recovered Dec. 5 archive. Plan B stands at 34/39 provisionally complete (87.2%). See the input-recovery report and `docs/research/implementations/2026-12-07-ncaabb-plan-b-cash-export.md` for gate-by-gate status.
 - [x] Adopt detailed reporting for every scheduled model-work run across all sports; policy and both assistant entry points updated. NBA/NHL automation prompts updated; NHL remains paused.
+
+## NBA morning run: unpriced future date (2026-12-15)
+- [x] A date whose games are all `NOT_OFFERED` is reported as `NO_PRICED_GAME` instead of stopping the run (`gambling.pipeline.common.priced_games`, `nba_run.run_nba_board`; test `test_unpriced_future_date_is_reported_not_fatal`).

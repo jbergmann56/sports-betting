@@ -71,6 +71,19 @@ def capture_slates(quotes_csv: Path, sport: str, on_or_after: str) -> list[str]:
     return sorted(d for d in dates if d >= on_or_after)
 
 
+def priced_games(quotes_csv: Path, sport: str, slate: str, sides: int = 6) -> int:
+    """Pregame games of ``sport`` on ``slate`` (Central) with every main-market side OFFERED_PREGAME at a price."""
+    by_game: dict = {}
+    with open(quotes_csv, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["sport"] != sport or not r.get("start_utc") or central_date(r["start_utc"]) != slate \
+                    or str(r.get("live", "")).lower() in ("1", "true"):
+                continue
+            ok = r.get("quote_status") == "OFFERED_PREGAME" and r.get("odds_american") not in (None, "")
+            by_game.setdefault(r["event_id"], []).append(ok)
+    return sum(1 for v in by_game.values() if len(v) >= sides and all(v))
+
+
 def central_date(start_utc: str) -> str:
     return datetime.fromisoformat(start_utc.replace("Z", "+00:00")).astimezone(CENTRAL).date().isoformat()
 
