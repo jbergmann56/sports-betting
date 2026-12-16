@@ -42,3 +42,7 @@ Do not use the Odds API. Do not include account data, wagers, balances or creden
 CODEOWNERS is not used: research jobs commit under the owner's own GitHub account, so an owner review cannot distinguish them from the owner's work, and GitHub does not allow approving one's own pull request.
 
 Existing research branches opened before 2026-12-07 may fail the guard; they are research evidence and are not merged into runtime code in any case.
+
+## Run reporting
+
+Apply the [all-sport model analysis reporting requirements](../engineering-policy.md#model-analysis-reporting--all-sports-and-runs) to every research run, including overnight, failed, blocked and unchanged runs. Show the analysis in the run report. Identify synthetic test results separately from retrospective diagnostics, independent validation, prospective evidence and reconciled cash results. Preserve private account and wagering data.
