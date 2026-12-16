@@ -9,10 +9,12 @@ from pathlib import Path
 
 from gambling.modeldata import nfl_exchange as ex
 from gambling.modeldata.store import ModelDataError, open_store
+from tests.test_nba_adapter import MODEL_ENV
 
 FIX = Path(__file__).parent / "fixtures" / "chatgpt_nfl_authority_v1"
 
 
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
 class ModelOnlyExchange(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

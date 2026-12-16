@@ -60,3 +60,7 @@ Berg: "this is a personal app, so security isn't a critical concern." From this 
 - One rule stays because the GitHub repository is public: account exports, ledgers and private reconciliation output are never committed.
 - The analytical corrections stay gates, because they change the numbers Berg reads: strict pre-bet attribution, matched expected-vs-actual P&L, conditional vs unconditional probabilities, canonical look-back keys, semantic and database-only reproduction.
 - ChatGPT's re-verification is asked for the analytical items only.
+
+## CI correction (2026-12-15)
+
+`tests/test_nfl_exchange.py` runs the frozen NFL scorer, which needs numpy; the offline CI job does not install it, so the head `eb27f2e` failed. The class now uses the repository's `MODEL_ENV` skip and runs in the `modeldata` CI job, which has the pinned model environment. Test and CI wiring only; no runtime code changed. `main` (PRs #76, #77, #81) was merged in the same push.

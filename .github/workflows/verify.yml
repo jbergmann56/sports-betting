@@ -60,4 +60,4 @@ jobs:
       - name: Install pinned model environment
         run: python -m pip install -r requirements-models.txt pyarrow
       - name: Model-data tests and golden-from-database proof
-        run: python -m unittest tests.test_modeldata -v
+        run: python -m unittest tests.test_modeldata tests.test_nfl_exchange -v
