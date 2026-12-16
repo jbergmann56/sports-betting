@@ -514,4 +514,13 @@ Two hashes,planned membership/excluded prior9,exact name/orientation/score/date,
 
 Two hashes,planned membership/excluded prior12,exact identity/orientation/score/date,cumulative15-ID/count,two scheduled conversions,classification preservation and next3 checks pass. Documentation/evidence only,no timing-qualified/performance/prospective admissions,model/probability/tier/eligibility/sizing,cash P&L or modeldata import. All broad statuses and receipt/native-ledger/provider/forecast-chronology blockers unchanged.
 
-- [ ] Week13 primary outcome batch6:review next3 retained rows401856880 West Virginia@Utah,401856757 Auburn@Alabama,401856758 LSU@Arkansas against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior15,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch6:review next3 retained rows401856880 West Virginia@Utah,401856757 Auburn@Alabama,401856758 LSU@Arkansas against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior15,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch6 — 2026-12-15
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH6_20261215.md) corroborate all three recovered scores. Utah's Nov27 date agrees; Auburn@Alabama and LSU@Arkansas official Nov28 dates conflict with retained TBD Nov27 Central dates. Cumulative supplement coverage18/69:18 score matches,zero score conflicts,12 date-concordant/six conflicting rows;51 not yet reviewed here. Alabama's explicit scheduled6:30PM CT converts to Nov29 00:30UTC; unlabelled actual kickoff is kept separate. No original clocks or prior conflicts repaired.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative18-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. All broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers remain unchanged.
+
+- [ ] Week13 primary outcome batch7:review next3 retained rows401856760 Georgia Tech@Georgia,401856761 Louisville@Kentucky,401856763 Oklahoma@Missouri against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior18,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
