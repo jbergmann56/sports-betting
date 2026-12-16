@@ -1,0 +1,81 @@
+{
+  "observations": 59,
+  "unique_games": 28,
+  "repeat_observations_removed": 31,
+  "verified_unique_source_pins": 47,
+  "runs": [
+    {
+      "run_id": "NBA_LIVE_20261208T155541Z_2026-12-08",
+      "games": 2,
+      "missing_capture": 2,
+      "matched_games": 0,
+      "recorded_order_pass": 0,
+      "attempt_metadata_games": 0,
+      "attempt_body_hash_present_games": 0,
+      "forecast_timestamp_pass": 0,
+      "forecast_pregame_pass": 0,
+      "history_prior_games": 2
+    },
+    {
+      "run_id": "NBA_LIVE_20261209T181311Z_2026-12-10",
+      "games": 4,
+      "missing_capture": 0,
+      "matched_games": 4,
+      "recorded_order_pass": 4,
+      "attempt_metadata_games": 4,
+      "attempt_body_hash_present_games": 4,
+      "forecast_timestamp_pass": 4,
+      "forecast_pregame_pass": 4,
+      "history_prior_games": 4
+    },
+    {
+      "run_id": "NBA_LIVE_20261209T181326Z_2026-12-11",
+      "games": 1,
+      "missing_capture": 0,
+      "matched_games": 1,
+      "recorded_order_pass": 1,
+      "attempt_metadata_games": 1,
+      "attempt_body_hash_present_games": 1,
+      "forecast_timestamp_pass": 1,
+      "forecast_pregame_pass": 1,
+      "history_prior_games": 1
+    },
+    {
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "games": 8,
+      "missing_capture": 0,
+      "matched_games": 8,
+      "recorded_order_pass": 8,
+      "attempt_metadata_games": 8,
+      "attempt_body_hash_present_games": 8,
+      "forecast_timestamp_pass": 0,
+      "forecast_pregame_pass": 8,
+      "history_prior_games": 8
+    },
+    {
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "games": 8,
+      "missing_capture": 0,
+      "matched_games": 8,
+      "recorded_order_pass": 8,
+      "attempt_metadata_games": 8,
+      "attempt_body_hash_present_games": 8,
+      "forecast_timestamp_pass": 0,
+      "forecast_pregame_pass": 8,
+      "history_prior_games": 8
+    },
+    {
+      "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+      "games": 5,
+      "missing_capture": 0,
+      "matched_games": 5,
+      "recorded_order_pass": 5,
+      "attempt_metadata_games": 5,
+      "attempt_body_hash_present_games": 5,
+      "forecast_timestamp_pass": 0,
+      "forecast_pregame_pass": 5,
+      "history_prior_games": 5
+    }
+  ],
+  "certified_oos": false
+}
