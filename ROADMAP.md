@@ -541,4 +541,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative24-ID/counts,two scheduled conversions and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
 
-- [ ] Week13 primary outcome batch9:review next3 retained rows401856874 Baylor@Houston,401856875 UCF@Colorado,401856876 Cincinnati@BYU against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior24,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch9:review next3 retained rows401856874 Baylor@Houston,401856875 UCF@Colorado,401856876 Cincinnati@BYU against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior24,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch9 — 2026-12-16
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH9_20261216.md) corroborate all3 saved scores and identify3 TBD Central-date conflicts:Baylor@Houston,UCF@Colorado,Cincinnati@BYU officialNov28 versus retainedNov27CT. Cumulative supplement coverage27/69:27 score matches,zero score conflicts,12 date-concordant/15 conflicting rows;42 not yet reviewed. Houston recap publication/BYU PDF storage path dates are kept separate from explicit event dates;selected kickoff displays do not authenticate zoned actual kickoff or pregame capture.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative27-ID/counts and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
+
+- [ ] Week13 primary outcome batch10:review next3 retained rows401856877 Kansas@Oklahoma State,401856878 Kansas State@Iowa State,401858311 Boston College@Miami against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior27,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
