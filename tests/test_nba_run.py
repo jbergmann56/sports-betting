@@ -69,6 +69,31 @@ class OneSheetPerRun(unittest.TestCase):
             run_nba_board(r4.CAPTURE_20261112, self.root, None, now=NOW + timedelta(days=3),
                           authority=registry_authority())
 
+    def test_unpriced_future_date_is_reported_not_fatal(self):
+        """2026-12-15: a later date listed with NOT_OFFERED markets stopped the whole morning run."""
+        import csv
+        from gambling.pipeline.common import priced_games
+        with open(r4.CAPTURE_20261112, newline="", encoding="utf-8") as f:
+            rd = csv.DictReader(f)
+            fields, rows = rd.fieldnames, list(rd)
+        nba = next(r for r in rows if r["sport"] == "NBA")
+        later = dict(nba, event_id="99999999", description="Chicago Bulls @ San Antonio Spurs",
+                     start_utc="2026-11-16T01:00:00Z", line="", odds_american="", odds_decimal="",
+                     quote_status="NOT_OFFERED", status_detail="no main full-game market posted")
+        extra = [dict(later, market=m, side=s_) for m, sides in (("Moneyline", ("Away", "Home")),
+                 ("Spread", ("Away", "Home")), ("Total", ("Over", "Under"))) for s_ in sides]
+        with tempfile.TemporaryDirectory() as d:
+            cap = Path(d) / "quotes.csv"
+            with open(cap, "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+                w.writeheader()
+                w.writerows(rows + extra)
+            self.assertEqual(priced_games(cap, "NBA", "2026-11-15"), 0)
+            run = run_nba_board(cap, Path(d) / "out", None, now=NOW, authority=registry_authority())
+            self.assertIn("2026-11-15", run["dates_not_scored"])
+            self.assertTrue(run["dates_not_scored"]["2026-11-15"].startswith("NO_PRICED_GAME"))
+            self.assertTrue(run["dates"])
+
     def test_pasted_board_needs_a_date(self):
         with self.assertRaises(PipelineError):
             run_nba_board(r4.CAPTURE_20261112, self.root, None, board={"games": []}, now=NOW)

@@ -924,3 +924,6 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] PR #79 independent verification findings corrected (explicit chronology, probability validation, common retro schema, typed semantics, full view conservation, new_vs_previous and v1 rebuild, whole-database outbox scan with private staging, tightened guard).
 - [x] Scope change 2026-12-15 (personal app): privacy scans report instead of block; no further security work; only rule kept: no account data committed to the public repo.
 - [ ] C18 real 2026-12-15 import with linker /3; C19 watch week to 2026-12-17; C20 cutover packet.
+
+## NBA morning run: unpriced future date (2026-12-15)
+- [x] A date whose games are all `NOT_OFFERED` is reported as `NO_PRICED_GAME` instead of stopping the run (`gambling.pipeline.common.priced_games`, `nba_run.run_nba_board`; test `test_unpriced_future_date_is_reported_not_fatal`).
