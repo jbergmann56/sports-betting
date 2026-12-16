@@ -532,4 +532,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative21-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
 
-- [ ] Week13 primary outcome batch8:review next3 retained rows401856764 South Carolina@Clemson,401856765 Tennessee@Vanderbilt,401856873 Arizona State@Arizona against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior21,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch8:review next3 retained rows401856764 South Carolina@Clemson,401856765 Tennessee@Vanderbilt,401856873 Arizona State@Arizona against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior21,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch8 — 2026-12-16
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH8_20261216.md) corroborate all3 saved scores and identify3 TBD Central-date conflicts:South Carolina@Clemson,Tennessee@Vanderbilt,Arizona State@Arizona officialNov28 versus retainedNov27CT. Cumulative supplement coverage24/69:24 score matches,zero score conflicts,12 date-concordant/12 conflicting rows;45 not yet reviewed. Explicit Tennessee7PM ET and Arizona7PM MST scheduled displays convert to Nov29 00:00/02:00UTC without authenticating original pregame capture.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative24-ID/counts,two scheduled conversions and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
+
+- [ ] Week13 primary outcome batch9:review next3 retained rows401856874 Baylor@Houston,401856875 UCF@Colorado,401856876 Cincinnati@BYU against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior24,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
