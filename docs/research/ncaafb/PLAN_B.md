@@ -498,4 +498,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative30-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
 
-- [ ] Week13 primary outcome batch11:review next3 retained rows401858312 Duke@Wake Forest,401858313 NC State@North Carolina,401858314 Notre Dame@Syracuse against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior30,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch11:review next3 retained rows401858312 Duke@Wake Forest,401858313 NC State@North Carolina,401858314 Notre Dame@Syracuse against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior30,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch11 — 2026-12-16
+
+[Next3 official final/date reviews](WEEK13_PRIMARY_BATCH11_20261216.md) corroborate all3 saved scores and identify3 TBD Central-date conflicts:Duke@Wake Forest,NC State@North Carolina,Notre Dame@Syracuse officialNov28 versus retainedNov27CT. Cumulative supplement coverage33/69:33 score matches,zero score conflicts,12 date-concordant/21 conflicting rows;36 not yet reviewed. Selected clock displays lack explicit zones;no pregame capture or UTC kickoff is authenticated. Other season-record inconsistencies are not certified by this outcome/date review.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative33-ID/counts and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
+
+- [ ] Week13 primary outcome batch12:review next3 retained rows401858315 Pittsburgh@California,401858316 SMU@Stanford,401858317 Virginia@Virginia Tech against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior33,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
