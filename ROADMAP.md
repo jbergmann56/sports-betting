@@ -568,4 +568,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative33-ID/counts and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
 
-- [ ] Week13 primary outcome batch12:review next3 retained rows401858315 Pittsburgh@California,401858316 SMU@Stanford,401858317 Virginia@Virginia Tech against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior33,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch12:review next3 retained rows401858315 Pittsburgh@California,401858316 SMU@Stanford,401858317 Virginia@Virginia Tech against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior33,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch12 — 2026-12-16
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH12_20261216.md) corroborate all3 saved scores and identify3 TBD Central-date conflicts:Pittsburgh@California,SMU@Stanford,Virginia@Virginia Tech officialNov28 versus retainedNov27CT. Cumulative supplement coverage36/69:36 score matches,zero score conflicts,12 date-concordant/24 conflicting rows;33 not yet reviewed. Explicit Cal4:30PM PT and SMU2:30PM CT schedules convert to Nov29 00:30/Nov28 20:30UTC;current postgame displays do not authenticate original pregame capture.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative36-ID/counts,two scheduled conversions and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
+
+- [ ] Week13 primary outcome batch13:review next3 retained rows401858537 Illinois@Northwestern,401858538 Purdue@Indiana,401858539 Penn State@Maryland against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior36,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
