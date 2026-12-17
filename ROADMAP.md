@@ -595,4 +595,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative42-ID/counts and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
 
-- [ ] Week13 primary outcome batch15:review next3 retained rows401861969 UConn@Wyoming,401862840 Tulsa@UTSA,401862841 Army@Rice against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior42,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch15:review next3 retained rows401861969 UConn@Wyoming,401862840 Tulsa@UTSA,401862841 Army@Rice against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior42,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch15 — 2026-12-17
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH15_20261217.md) corroborate all3 saved scores. Tulsa@UTSA officialNov27 agrees with retained TBD Nov27CT; UConn@Wyoming and Army@Rice officialNov28 conflict with retainedNov27CT. Cumulative supplement coverage45/69:45 score matches,zero score conflicts,13 date-concordant/32 conflicting rows;24 not yet reviewed. Army's explicit scheduled2PM ET converts to Nov28 19:00UTC; current postgame displays do not authenticate original pregame capture. Tulsa recap's December5 championship clock is not assigned to this game.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative45-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged. Standing all-model detailed run reporting remains present in docs/handoff/MODEL_ANALYSIS_REPORTING.md.
+
+- [ ] Week13 primary outcome batch16:review next3 retained rows401862842 Navy@Charlotte,401862843 UAB@North Texas,401864550 UTEP@Northern Illinois against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior45,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
