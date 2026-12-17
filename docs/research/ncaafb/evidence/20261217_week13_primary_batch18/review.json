@@ -1,0 +1,263 @@
+{
+  "batch": 18,
+  "counts": {
+    "batch_primary_final_score_matches": 3,
+    "batch_reviewed": 3,
+    "batch_roster_CT_date_concordant": 1,
+    "batch_roster_CT_date_conflicts": 2,
+    "batch_source_score_conflicts": 0,
+    "cumulative_primary_final_score_matches": 54,
+    "cumulative_reviewed": 54,
+    "cumulative_roster_CT_date_concordant": 14,
+    "cumulative_roster_CT_date_conflicts": 40,
+    "cumulative_source_score_conflicts": 0,
+    "new_performance_games": 0,
+    "new_prospective_games": 0,
+    "new_timing_qualified_games": 0,
+    "not_yet_reviewed_in_supplements": 15,
+    "population": 69
+  },
+  "cumulative_reviewed_ids": [
+    "401866471",
+    "401866470",
+    "401856879",
+    "401862837",
+    "401862838",
+    "401862839",
+    "401856762",
+    "401858536",
+    "401866472",
+    "401866473",
+    "401869930",
+    "401856759",
+    "401864549",
+    "401856756",
+    "401858544",
+    "401856880",
+    "401856757",
+    "401856758",
+    "401856760",
+    "401856761",
+    "401856763",
+    "401856764",
+    "401856765",
+    "401856873",
+    "401856874",
+    "401856875",
+    "401856876",
+    "401856877",
+    "401856878",
+    "401858311",
+    "401858312",
+    "401858313",
+    "401858314",
+    "401858315",
+    "401858316",
+    "401858317",
+    "401858537",
+    "401858538",
+    "401858539",
+    "401858541",
+    "401858542",
+    "401858543",
+    "401861969",
+    "401862840",
+    "401862841",
+    "401862842",
+    "401862843",
+    "401864550",
+    "401869947",
+    "401869954",
+    "401869959",
+    "401871102",
+    "401871103",
+    "401858540"
+  ],
+  "division_classification_independently_certified": false,
+  "evaluator_integration": false,
+  "modeldata_import": false,
+  "next3": [
+    {
+      "away_team": "Central Michigan",
+      "game_id": "401866474",
+      "home_team": "Ball State"
+    },
+    {
+      "away_team": "Massachusetts",
+      "game_id": "401866475",
+      "home_team": "Bowling Green"
+    },
+    {
+      "away_team": "Kennesaw State",
+      "game_id": "401870804",
+      "home_team": "Western Kentucky"
+    }
+  ],
+  "outcome_file_sha256": "a3d0d31574f4df54d8024b9b016f2f53e2f56e799248f17cf7c16c9d4d8fc9b3",
+  "prior_reviews": [
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch1/review.json",
+      "sha256": "a802932eb8d5fb5c44cd8dc4237b972e6376da01fc062735ae10fd3b37e43bfc"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch2/review.json",
+      "sha256": "147309a30889245fef0fcae071d50044400e5503aebf870c69ef8d8d091366da"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch3/review.json",
+      "sha256": "6c70f4a78e0a1a8f7da0106a6320764780ca184a0245f166a3edbdaaf7d8541a"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch4/review.json",
+      "sha256": "9a0bf0978db77aa87e9af4e4b12f4275569d7bd67dc5e4cc620d24aa17cdf138"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261214_week13_primary_batch5/review.json",
+      "sha256": "0d612518a0d3eb0d89bdf89c9a5240afe3f0c3d5ce037936b67a067db5344821"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261215_week13_primary_batch6/review.json",
+      "sha256": "f726c5aaddaf85333ec658c1e2f3b31bb1d80494711f157af2941fffe27fd517"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261215_week13_primary_batch7/review.json",
+      "sha256": "681ee29e3678bb62df4b8d4a98ca3003f03926177fd05a397fe64cc1bcc34595"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261216_week13_primary_batch8/review.json",
+      "sha256": "56929ded73ad756a112d91c3892bde15385b17e91650a7981294954794902859"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261216_week13_primary_batch9/review.json",
+      "sha256": "3f2c6906814db4602893716b882912bc5d3976826b3fde10c1cfdc578f5d844c"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261216_week13_primary_batch10/review.json",
+      "sha256": "4ffd600d5cb74dc07d86cc7efe56da6323238140c1280331a5b0b34be85fdbf7"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261216_week13_primary_batch11/review.json",
+      "sha256": "7a890ead0b561bb4312ec8d9d3fa1397489373ed76f053c1a7faf7712533b411"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261216_week13_primary_batch12/review.json",
+      "sha256": "f32794bacf7e12e5b0adac3c30ffc76606f1873e6295581eabfb0bb26ebb0349"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261217_week13_primary_batch13/review.json",
+      "sha256": "cc954a06fbd5efed99c1d311c885e6d182b0e6721bd43cbdb0d0874cf154b497"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261217_week13_primary_batch14/review.json",
+      "sha256": "0e7bc112f21f2ee36e6ce12534f320db3ac20f5ea837684b748d9feaa3005e04"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261217_week13_primary_batch15/review.json",
+      "sha256": "d0244a2f7ff3a996b0340d0810ad9e2f0303f05305346ea2e98457f4e388811d"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261217_week13_primary_batch16/review.json",
+      "sha256": "f24825e1809ffcf3d65784b0f6a96af53f2d8b1b0707be8b66aecaec125a1c03"
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261217_week13_primary_batch17/review.json",
+      "sha256": "77089868255b774dd92e2922c8af45af1cdba7ff308bc23f81e613f1b393b877"
+    }
+  ],
+  "provider_numeric_ids_independently_reverified": false,
+  "reviewed_on_America_Chicago": "2026-12-17",
+  "roster_archive_sha256": "5f93116453d6a00c736a375c593bb85c03256424ba68908ab8b51b5f1be9437e",
+  "roster_member_sha256": "70bf24aa20bba17e95c1821f0af1a04943374a1e13588d70a47e333d697c0f4d",
+  "rows": [
+    {
+      "away_points": 27,
+      "away_team": "Marshall",
+      "corroborating_source_url": "https://herdzone.com/news/2026/11/28/marshall-football-runs-past-ulm-27-17",
+      "feature_observation_authenticated": false,
+      "game_id": "401871102",
+      "home_points": 17,
+      "home_team": "UL Monroe",
+      "independent_historical_capture_authenticated": false,
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Scheduled 1PM ET / noon CT; no actual clock certified",
+      "official_clock_timezone_basis": "Explicit zones apply only to scheduled time",
+      "official_game_date": "2026-11-28",
+      "primary_source_url": "https://herdzone.com/game-center/11551",
+      "quote_as_of_utc": null,
+      "retained_away_division": "fbs",
+      "retained_date_CT": "2026-11-27",
+      "retained_home_division": "fbs",
+      "retained_start_time_tbd": true,
+      "retained_start_utc": "2026-11-28T05:00:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONFLICT",
+      "roster_date_matches_primary": false,
+      "schedule_evidence_is_pregame_capture": false,
+      "scheduled_kickoff_utc_from_explicit_zone": "2026-11-28T18:00:00Z",
+      "scheduled_source_url": "https://herdzone.com/news/2026/11/26/marshall-football-travels-to-ulm-for-saturdays-1-pm-season-finale",
+      "score_fields_match": true,
+      "source_publication_date_claim": "2026-11-26",
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    },
+    {
+      "away_points": 27,
+      "away_team": "Southern Miss",
+      "corroborating_source_kind": "OFFICIAL_SCHOOL_HOSTED_AP_SYNDICATION_NOT_INDEPENDENT_PRIMARY",
+      "corroborating_source_url": "https://southernmiss.com/news/2026/11/28/football-southern-miss-forces-five-turnovers-to-defeat-odu-27-10-in-season-finale",
+      "feature_observation_authenticated": false,
+      "game_id": "401871103",
+      "home_points": 10,
+      "home_team": "Old Dominion",
+      "independent_historical_capture_authenticated": false,
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Southern Miss preview schedules noon CT; no actual clock certified",
+      "official_clock_timezone_basis": "Explicit CT applies only to scheduled time; corroborating Southern Miss recap is AP-syndicated",
+      "official_game_date": "2026-11-28",
+      "primary_source_url": "https://odusports.com/news/2026/11/28/odu-football-falls-to-southern-miss-in-home-finale",
+      "quote_as_of_utc": null,
+      "retained_away_division": "fbs",
+      "retained_date_CT": "2026-11-27",
+      "retained_home_division": "fbs",
+      "retained_start_time_tbd": true,
+      "retained_start_utc": "2026-11-28T05:00:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONFLICT",
+      "roster_date_matches_primary": false,
+      "schedule_evidence_is_pregame_capture": false,
+      "scheduled_kickoff_utc_from_explicit_zone": "2026-11-28T18:00:00Z",
+      "scheduled_source_url": "https://southernmiss.com/news/2026/11/27/golden-eagles-complete-football-season-saturday-at-old-dominion",
+      "score_fields_match": true,
+      "source_publication_date_claim": "2026-11-27",
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    },
+    {
+      "away_points": 0,
+      "away_team": "Michigan",
+      "corroborating_source_url": "https://mgoblue.com/news/2026/11/28/football-michigan-shut-out-in-122nd-playing-of-the-game",
+      "feature_observation_authenticated": false,
+      "game_id": "401858540",
+      "home_points": 45,
+      "home_team": "Ohio State",
+      "kickoff_utc_verified": null,
+      "official_clock_display": "Noon schedule without explicit timezone in selected pages",
+      "official_clock_timezone_basis": "No zoned actual kickoff or pregame capture certified",
+      "official_game_date": "2026-11-28",
+      "primary_source_url": "https://ohiostatebuckeyes.com/game-center/22225",
+      "quote_as_of_utc": null,
+      "retained_away_division": "fbs",
+      "retained_date_CT": "2026-11-28",
+      "retained_home_division": "fbs",
+      "retained_start_time_tbd": false,
+      "retained_start_utc": "2026-11-28T17:00:00.000Z",
+      "review_status": "PRIMARY_FINAL_CORROBORATED_ROSTER_DATE_CONCORDANT",
+      "roster_date_matches_primary": true,
+      "score_fields_match": true,
+      "source_score_label": "Final",
+      "training_chronology_authenticated": false
+    }
+  ],
+  "schema": "WEEK13_PRIMARY_REVIEW_SUPPLEMENT_V1_NOT_EVALUATOR_LEDGER",
+  "selection": "Next3 retained start_date/game_id rows excluding prior51; exact IDs queued in prior GitHub PLAN_B",
+  "source_checkpoint": "b227176d8d95142a894062a111b6eb265e7d7348",
+  "state": "RETROSPECTIVE_SOURCE_REVIEW_ONLY"
+}
