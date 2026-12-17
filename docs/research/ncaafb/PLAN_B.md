@@ -525,4 +525,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative39-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
 
-- [ ] Week13 primary outcome batch14:review next3 retained rows401858541 Washington@Oregon,401858542 Michigan State@Rutgers,401858543 USC@UCLA against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior39,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch14:review next3 retained rows401858541 Washington@Oregon,401858542 Michigan State@Rutgers,401858543 USC@UCLA against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior39,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch14 — 2026-12-17
+
+[Next3 official final/date reviews](WEEK13_PRIMARY_BATCH14_20261217.md) corroborate all3 saved scores,including Washington@Oregon33–27 after2OT,and identify3 TBD Central-date conflicts:officialNov28 versus retainedNov27CT. Cumulative supplement coverage42/69:42 score matches,zero score conflicts,12 date-concordant/30 conflicting rows;27 not yet reviewed. Selected clock displays lack explicit zones;postgame event evidence does not authenticate original pregame capture.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative42-ID/counts and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
+
+- [ ] Week13 primary outcome batch15:review next3 retained rows401861969 UConn@Wyoming,401862840 Tulsa@UTSA,401862841 Army@Rice against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior42,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
