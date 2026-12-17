@@ -577,4 +577,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative36-ID/counts,two scheduled conversions and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
 
-- [ ] Week13 primary outcome batch13:review next3 retained rows401858537 Illinois@Northwestern,401858538 Purdue@Indiana,401858539 Penn State@Maryland against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior36,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch13:review next3 retained rows401858537 Illinois@Northwestern,401858538 Purdue@Indiana,401858539 Penn State@Maryland against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior36,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+
+## Week13 primary batch13 — 2026-12-17
+
+[Next3 official final/date reviews](docs/research/ncaafb/WEEK13_PRIMARY_BATCH13_20261217.md) corroborate all3 saved scores and identify3 TBD Central-date conflicts:Illinois@Northwestern,Purdue@Indiana,Penn State@Maryland officialNov28 versus retainedNov27CT. Cumulative supplement coverage39/69:39 score matches,zero score conflicts,12 date-concordant/27 conflicting rows;30 not yet reviewed. Illinois' explicit scheduled11:30AM CT converts to Nov28 17:30UTC;current postgame displays do not authenticate original pregame capture.
+
+Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative39-ID/counts,scheduled conversion and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged.
+
+- [ ] Week13 primary outcome batch14:review next3 retained rows401858541 Washington@Oregon,401858542 Michigan State@Rutgers,401858543 USC@UCLA against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior39,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
