@@ -1,0 +1,221 @@
+{
+  "records": [
+    {
+      "week": 12,
+      "game": "401856868",
+      "selection": "UNDER",
+      "market": "TOTAL",
+      "line": 70.5,
+      "model_id": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "model": 0.5454545454545454,
+      "conditional_only": null,
+      "market_decisive": 0.5043297540699688,
+      "outcome": 1,
+      "eligibility": "LEAN"
+    },
+    {
+      "week": 12,
+      "game": "401871079",
+      "selection": "AWAY",
+      "market": "MONEYLINE",
+      "line": null,
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model": 0.23562622831714417,
+      "conditional_only": null,
+      "market_decisive": 0.21809369951534735,
+      "outcome": -1,
+      "eligibility": "BLOCKED"
+    },
+    {
+      "week": 12,
+      "game": "401862833",
+      "selection": "UNDER",
+      "market": "TOTAL",
+      "line": 64.5,
+      "model_id": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "model": 0.5454545454545454,
+      "conditional_only": null,
+      "market_decisive": 0.4956702459300312,
+      "outcome": 1,
+      "eligibility": "LEAN"
+    },
+    {
+      "week": 12,
+      "game": "401869946",
+      "selection": "AWAY",
+      "market": "MONEYLINE",
+      "line": null,
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model": 0.24312730216044756,
+      "conditional_only": null,
+      "market_decisive": 0.22520107238605896,
+      "outcome": -1,
+      "eligibility": "BLOCKED"
+    },
+    {
+      "week": 12,
+      "game": "401858304",
+      "selection": "AWAY",
+      "market": "MONEYLINE",
+      "line": null,
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model": 0.25768501214596196,
+      "conditional_only": null,
+      "market_decisive": 0.23902439024390243,
+      "outcome": 1,
+      "eligibility": "BLOCKED"
+    },
+    {
+      "week": 12,
+      "game": "401869953",
+      "selection": "HOME",
+      "market": "MONEYLINE",
+      "line": null,
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model": 0.278783533040643,
+      "conditional_only": null,
+      "market_decisive": 0.2591283863368669,
+      "outcome": -1,
+      "eligibility": "BLOCKED"
+    },
+    {
+      "week": 12,
+      "game": "401860919",
+      "selection": "AWAY",
+      "market": "MONEYLINE",
+      "line": null,
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model": 0.2715403602751484,
+      "conditional_only": null,
+      "market_decisive": 0.2522172949002217,
+      "outcome": -1,
+      "eligibility": "BLOCKED"
+    },
+    {
+      "week": 13,
+      "game": "401866472",
+      "selection": "HOME",
+      "market": "MONEYLINE",
+      "line": null,
+      "model_id": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "model": 0.2962788950823177,
+      "conditional_only": null,
+      "market_decisive": 0.27586206896551724,
+      "outcome": -1,
+      "eligibility": "BLOCKED"
+    },
+    {
+      "week": 13,
+      "game": "401862838",
+      "selection": "UNDER",
+      "market": "TOTAL",
+      "line": "66",
+      "model_id": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "model": null,
+      "conditional_only": 0.5454545454545454,
+      "market_decisive": 0.4956702459300312,
+      "outcome": 0,
+      "eligibility": "BLOCKED"
+    },
+    {
+      "week": 12,
+      "game": "401856869",
+      "market": "SPREAD",
+      "selection": "AWAY",
+      "line": 2.5,
+      "conditional_decisive": {
+        "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": 0.4987879548238005,
+        "FROZEN-CONTINUOUS-v1-20261023": 0.5404567919446884
+      },
+      "market_decisive": 0.5,
+      "shadow_decisive": 0.531402216276746,
+      "outcome": -1,
+      "full_vector_comparison": true
+    },
+    {
+      "week": 12,
+      "game": "401856754",
+      "market": "SPREAD",
+      "selection": "HOME",
+      "line": 1.0,
+      "conditional_decisive": {
+        "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": 0.4987879548238005,
+        "FROZEN-CONTINUOUS-v1-20261023": 0.5464190034222138
+      },
+      "market_decisive": 0.5108342361863489,
+      "shadow_decisive": 0.5439483093656623,
+      "outcome": 1,
+      "full_vector_comparison": false
+    },
+    {
+      "week": 13,
+      "game": "401856758",
+      "market": "SPREAD",
+      "selection": "HOME",
+      "line": 14.5,
+      "conditional_decisive": {
+        "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": 0.5844035053238725,
+        "FROZEN-CONTINUOUS-v1-20261023": 0.5937355852549543
+      },
+      "market_decisive": 0.5108342361863489,
+      "shadow_decisive": 0.5534213493370812,
+      "outcome": -1,
+      "full_vector_comparison": true
+    }
+  ],
+  "diagnostics": {
+    "MONEYLINE": {
+      "n": 6,
+      "wins": 1,
+      "market_decisive": {
+        "mean": 0.24492115205798579,
+        "brier": 0.14737087149367598,
+        "log_loss": 0.47428432413598337
+      },
+      "model": {
+        "mean": 0.2638402218369438,
+        "brier": 0.15081629249061682,
+        "log_loss": 0.4830480133344806
+      }
+    },
+    "TOTAL": {
+      "n": 2,
+      "wins": 2,
+      "market_decisive": {
+        "mean": 0.5,
+        "brier": 0.2500187467703064,
+        "log_loss": 0.693184675506394
+      },
+      "model": {
+        "mean": 0.5454545454545454,
+        "brier": 0.20661157024793392,
+        "log_loss": 0.6061358035703156
+      }
+    },
+    "SPREAD": {
+      "n": 3,
+      "wins": 1,
+      "market_decisive": {
+        "mean": 0.5072228241242326,
+        "brier": 0.2500782537824944,
+        "log_loss": 0.6933037248783659
+      },
+      "shadow_decisive": {
+        "mean": 0.5429239583264965,
+        "brier": 0.2655488832987836,
+        "log_loss": 0.7243504278521331
+      },
+      "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": {
+        "mean": 0.5273264716571578,
+        "brier": 0.2805101317139493,
+        "log_loss": 0.7547802305043687
+      },
+      "FROZEN-CONTINUOUS-v1-20261023": {
+        "mean": 0.5602037935406189,
+        "brier": 0.28345040320456166,
+        "log_loss": 0.760880854789364
+      }
+    }
+  },
+  "outcome_key": "1 win, 0 push, -1 loss. No wagers inferred."
+}

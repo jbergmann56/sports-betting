@@ -1,0 +1,256 @@
+{
+  "beta": 0.3930206998877582,
+  "input_sha256": "8a414740a10765fc44a6862bf9d7d2eb864d575b434ca7684569e993e74fefba",
+  "games": [
+    {
+      "game_id": "401856879",
+      "raw_slope_difference": -1.2356958493646348,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401862840",
+      "raw_slope_difference": 2.8760585252546713,
+      "max_absolute_error": 3.3306690738754696e-16
+    },
+    {
+      "game_id": "401856762",
+      "raw_slope_difference": -0.9503629354141956,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401866472",
+      "raw_slope_difference": 0.7896583607532754,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401858536",
+      "raw_slope_difference": -0.7552577683813819,
+      "max_absolute_error": 1.6653345369377348e-16
+    },
+    {
+      "game_id": "401866473",
+      "raw_slope_difference": 1.1277682252318462,
+      "max_absolute_error": 1.249000902703301e-16
+    },
+    {
+      "game_id": "401869930",
+      "raw_slope_difference": -0.44402827001972156,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401864549",
+      "raw_slope_difference": -0.046918084236343915,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401856759",
+      "raw_slope_difference": 0.2492635720910148,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401862838",
+      "raw_slope_difference": -0.6829059533943604,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401864546",
+      "raw_slope_difference": 2.356713664787499,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401858544",
+      "raw_slope_difference": -0.429059590483702,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401856756",
+      "raw_slope_difference": 1.9904549127387279,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401856880",
+      "raw_slope_difference": -0.4914790081022037,
+      "max_absolute_error": 3.3306690738754696e-16
+    },
+    {
+      "game_id": "401866474",
+      "raw_slope_difference": 0.5645542327311821,
+      "max_absolute_error": 3.3306690738754696e-16
+    },
+    {
+      "game_id": "401861969",
+      "raw_slope_difference": 0.3584527403118918,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "game_id": "401858314",
+      "raw_slope_difference": 0.27081538591405285,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401856761",
+      "raw_slope_difference": 2.8281654640107634,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401858313",
+      "raw_slope_difference": 1.5531395503796688,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401858311",
+      "raw_slope_difference": 1.5610757450026536,
+      "max_absolute_error": 6.661338147750939e-16
+    },
+    {
+      "game_id": "401869954",
+      "raw_slope_difference": -0.4763978015164553,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401858540",
+      "raw_slope_difference": 0.2683682700580241,
+      "max_absolute_error": 5.551115123125783e-16
+    },
+    {
+      "game_id": "401862842",
+      "raw_slope_difference": 0.7250890659786796,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401858537",
+      "raw_slope_difference": 1.7568980926312951,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "game_id": "401856758",
+      "raw_slope_difference": -4.288708806962081,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "game_id": "401862837",
+      "raw_slope_difference": 1.7318187739940925,
+      "max_absolute_error": 1.6653345369377348e-16
+    },
+    {
+      "game_id": "401871102",
+      "raw_slope_difference": -0.979909971878766,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401870804",
+      "raw_slope_difference": -0.31743594816317744,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401871103",
+      "raw_slope_difference": -1.8995477381431618,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401871063",
+      "raw_slope_difference": -2.2275351938511494,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401871082",
+      "raw_slope_difference": -0.3038321151614234,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401871083",
+      "raw_slope_difference": -1.5570367814611883,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401869947",
+      "raw_slope_difference": -0.05482631979436636,
+      "max_absolute_error": 1.6653345369377348e-16
+    },
+    {
+      "game_id": "401856875",
+      "raw_slope_difference": -0.9273014304088378,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401869959",
+      "raw_slope_difference": 0.036144567585248755,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "game_id": "401862841",
+      "raw_slope_difference": -0.5060809397600876,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401856878",
+      "raw_slope_difference": -0.6173834389490129,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401869939",
+      "raw_slope_difference": -0.19415130219350774,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401856764",
+      "raw_slope_difference": -1.1678995116718054,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401858317",
+      "raw_slope_difference": 2.488539195310147,
+      "max_absolute_error": 3.3306690738754696e-16
+    },
+    {
+      "game_id": "401858543",
+      "raw_slope_difference": 0.1699312979167944,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401858539",
+      "raw_slope_difference": -1.9931916739195215,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401856760",
+      "raw_slope_difference": -0.7503106424107824,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "game_id": "401866475",
+      "raw_slope_difference": -0.78953104207317,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "game_id": "401858316",
+      "raw_slope_difference": -2.8828324423467073,
+      "max_absolute_error": 5.551115123125783e-16
+    },
+    {
+      "game_id": "401871062",
+      "raw_slope_difference": -1.2874007886006527,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "game_id": "401856876",
+      "raw_slope_difference": -1.328424142776197,
+      "max_absolute_error": 7.216449660063518e-16
+    },
+    {
+      "game_id": "401862839",
+      "raw_slope_difference": 0.11164550612391588,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "game_id": "401858312",
+      "raw_slope_difference": -0.2719874887511158,
+      "max_absolute_error": 4.996003610813204e-16
+    },
+    {
+      "game_id": "401864550",
+      "raw_slope_difference": -1.2986618762656734,
+      "max_absolute_error": 2.220446049250313e-16
+    }
+  ]
+}

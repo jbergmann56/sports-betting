@@ -640,4 +640,12 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 
 Original/member/prior hashes,planned exclusion/order,exact identities/scores,Central dates,cumulative57-ID/counts,scheduled conversions/equality and next3 checks pass. Documentation/evidence only;zero timing-qualified/performance/prospective admissions or model/operational/import changes. Broad statuses and independent forecast-chronology/outcome-receipt/native-ledger/provider/Challenger2 blockers unchanged. Standing all-model detailed run reporting remains present in docs/handoff/MODEL_ANALYSIS_REPORTING.md.
 
-- [ ] Week13 primary outcome batch20:review next3 retained rows401871063 Liberty@Missouri State,401871082 Sam Houston@Florida International,401871083 New Mexico State@Middle Tennessee against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior57,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+- [x] Week13 primary outcome batch20:review next3 retained rows401871063 Liberty@Missouri State,401871082 Sam Houston@Florida International,401871083 New Mexico State@Middle Tennessee against official date/orientation/final sources;append cumulative IDs/conflicts excluding prior57,retain original clocks/source classification provenance and independent forecast-timing gates. No fixed61 repetition,evaluator-ledger replacement or model fitting.
+
+## December 18, 2026 — Week 13 completed and first paired two-week diagnostic
+
+[Evidence and methods](docs/research/ncaafb/TWO_WEEK_REVIEW_20261218.md). Batches 20–23 completed together, excluding the first 57. All 69 scores match official sources. 41 schedule dates conflict (40 TBD), but all 50 quoted board dates match. Week 12 plus Week 13 now have 130 reviewed finals. No new timing-qualified games.
+
+Shadow V3 versus the paired key-aware market on 111 games has three-way log gain +0.00296 (95% within-week game bootstrap −0.00267 to +0.00853). Week 13 reversed Week 12. Positive research sides went 9–6. No promotion or operational change. B1–B5 and B8 remain partial, B6 and B7 pending. Ten focused tests and deterministic replay passed. The overnight task now follows the live branch.
+
+- [ ] At the next run check for new prospective pregame evidence and delivery status. All 50 Week 13 Shadow vectors reproduced from raw slopes and paired prices. If no packet clears timing review, audit whole-line and key-number push support in the original 142-game historical holdout, separating observed rates from any model calibration. Do not repeat finals or ledger work.
