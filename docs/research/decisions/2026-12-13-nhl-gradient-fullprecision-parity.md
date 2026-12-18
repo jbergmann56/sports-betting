@@ -83,3 +83,9 @@ Resampling the training and evaluation seasons gives the following percentile in
 | 2025 | GradientResidual | -.000440 | [-.001858, +.001392] |
 
 For each series and evaluation year, initialize Python random.Random with the evaluation season end. For each of 5,000 draws, independently sample sorted ISO week blocks with replacement within each season, training first, preserving the original number of weeks. Let s be the game-weighted training mean of target minus probability, and e its counterpart in the evaluation sample. The paired Brier difference is s squared minus 2 times s times e. Every draw passed a bound check against the full evaluation probability range, so clipping had no effect. Use the same percentile ranks as above. All four intervals include zero once the correction is re-estimated. These intervals still condition on the archived base forecasts and observed seasons. Independent prospective evidence is required for a release decision.
+
+### Recorded chronology across outcome tracks
+
+Group the pinned prediction CSV by season_end and game_id after selecting ML_outcome, PL_outcome and OU_outcome. All 4,198 groups had exactly one row per track. The three rows agreed on date, feature_cutoff_exclusive, both team history dates, base fitting season, base calibration season and challenger fitting season. Each exclusive cutoff equaled the game date. Each recorded fitting and calibration season preceded the scored season.
+
+Across the 1,400, 1,400 and 1,398 games respectively there were exactly 32 blank team-history dates per season (96 of 8,396 team-game observations overall). Every populated team-history date preceded the exclusive cutoff. The blanks remain missing. These checks establish internal consistency of the recorded cutoffs. Independent historical feature availability and quote timestamps require source-level evidence.
