@@ -143,3 +143,9 @@ The private NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip contains upload/NHL_DB_Gamble91.xl
 ### Cell reconciliation on the mapped games
 
 Reading NHL_Results in cached-value mode reproduced every complete pair in the mapped cohort. Moneylines use R:S (338/338), puck lines use Q for the signed away handicap and O:P for the two prices (312/312), and totals use T for the line and U for the slash-delimited over/under prices (360/360). Normalize parentheses around signed American prices, Unicode minus and even-money tokens according to the archived parser. Match the physical game ID on each normalized source row and apply its recorded reversal flag before comparing. All 360 mapped games have a zero reversal flag, so the reversed-orientation case has no test coverage here. Across 1,010 comparisons there were zero numeric mismatches. This closes the cell-level transcription check for this cohort. The underlying snapshots still carry unknown capture times.
+
+### Game matching for recovered quotes
+
+Compare the recovery index against all FINAL or OFF regular-season and playoff games in the pinned modern_nhl_schedule.json for season ends 2023 through 2025. Both sets have 4,198 unique physical game IDs and identical membership. Every ordered away/home abbreviation pair and parsed UTC start instant agrees. These are two representations in the same archive.
+
+League date plus ordered away/home abbreviations uniquely identifies all 4,198 games within this cohort. Ordered teams alone leave 4,156 games in repeated matchups. The UTC start instant alone leaves 2,471 games sharing a start. A recovered record with a verified league date and both teams can therefore be matched to a candidate game before checking the bookmaker event ID, full response, market-side ID and pregame capture time.
