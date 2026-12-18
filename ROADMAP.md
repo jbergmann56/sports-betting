@@ -928,3 +928,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Fingerprint private NHL HTML snapshots and audit capture/side metadata and selected companion evidence. [392-file inventory](docs/research/reproduction/nhl-2026-12-04/private_nhl_html_inventory.csv).
 - [x] Compare the private Bovada pages with both historical workbooks at the individual market-field level, preserving ambiguous rows and source versions. [Comparison ledger](docs/research/reproduction/nhl-2026-12-04/private_nhl_workbook_comparison.csv).
 - [x] Consolidate verified NHL historical coverage, model results and remaining research gates in the [Plan A package](docs/research/decisions/nhl-plan-a-research-package-v2.md).
+- [x] Compare signed Day-0 and PuckCast home-win calibration on three matched December slates. [Research report](docs/research/decisions/2026-12-18-2133-nhl-day0-puckcast-home-calibration.md).

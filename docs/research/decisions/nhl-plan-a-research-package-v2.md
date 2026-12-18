@@ -320,3 +320,4 @@ Run the [comparison driver](../reproduction/nhl-2026-12-04/private_nhl_workbook_
 ### Package reconciliation at base 792139c
 
 Recounted the selected board ledger by season and reconciled the opening index with the archived model and source audits below it. All 22 NHL research tests passed with `python -m unittest discover -s scripts/research -p "test_nhl*.py" -q`. This reporting pass used no evaluation outcomes and generated no new model estimates. The earlier full-suite exceptions remain recorded. The next required input for frozen replay is the original segment rule payload with independently verifiable freeze identity.
+- [December 18 paired home-win calibration and slate sensitivity](2026-12-18-2133-nhl-day0-puckcast-home-calibration.md)
