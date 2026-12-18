@@ -57,3 +57,16 @@ Each OU outcome row was unique by game ID within season. All 4,198 binary target
 The observed frequency declined in each season. Both models overpredicted it in the last two seasons. GradientResidual tracked the season averages more closely than Anchor in those seasons, while its game-level Brier scores were worse in both. Each interval includes zero.
 
 Reproduction uses the prediction CSV hash above. Filter OU_outcome, check target against final total, then group probability minus target by ISO year and week of the saved date. Sample the sorted week blocks with replacement at their original count (37, 38, 37) using Python random.Random seeded with the season end. In each of 5,000 draws divide summed errors by sampled game count. Take sorted draws 125 and 4,875 (one-based). These exploratory intervals condition on archived predictions and carry no adjustment for multiple comparisons. Market-relative calibration still requires historical prices.
+
+## Prior-season calibration sensitivity
+
+For each forecast series independently, add the immediately preceding season's mean observed-minus-forecast error to each probability and clip to [0, 1]. Test the adjustment on all games in the following season. Each training season contains 1,400 physical games. This retrospective specification follows inspection of the season averages. The test seasons have already informed research.
+
+| Test season end | Forecast | Adjustment (percentage points) | Games | Original Brier | Adjusted Brier | 95% paired interval for adjusted minus original |
+|---|---|---:|---:|---:|---:|---|
+| 2024 | Anchor | -0.218 | 1400 | .248326 | .248193 | [-.000232, -.000031] |
+| 2024 | GradientResidual | +0.915 | 1400 | .249588 | .250037 | [+.000020, +.000865] |
+| 2025 | Anchor | -3.172 | 1398 | .247455 | .246240 | [-.003262, +.000875] |
+| 2025 | GradientResidual | -1.994 | 1398 | .248894 | .248454 | [-.001716, +.000874] |
+
+Use the same input member, target, ISO week grouping, bootstrap seed, draw count and percentile ranks as the preceding section, with paired squared-error differences as the resampled variable. Intervals condition on the estimated adjustment. They exclude training uncertainty and carry no multiplicity correction. The direction reverses for GradientResidual across seasons. The base anchor improves descriptively in both seasons, with the larger estimated gain in 2025 also carrying greater uncertainty. Retain as an exploratory calibration result.
