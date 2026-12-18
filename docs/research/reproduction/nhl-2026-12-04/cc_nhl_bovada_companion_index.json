@@ -1,0 +1,1196 @@
+[
+  {
+    "day": "20211027",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20211027&to=20211027",
+    "captures": [
+      "20211027125606"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:25.857912+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20220125",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20220125&to=20220125",
+    "captures": [
+      "20220125134752"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:30.591074+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20220127",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20220127&to=20220127",
+    "captures": [
+      "20220127225735"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:32.365147+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20220129",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20220129&to=20220129",
+    "captures": [
+      "20220129004135"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:26.030616+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20220517",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20220517&to=20220517",
+    "captures": [
+      "20220517135542"
+    ],
+    "source": "daily_query",
+    "digest": "98c60e6bb58f9c54a62c0f94eadd7b4c1ad89dd1a6b70654d6833e18a93498e2",
+    "retrieved": "2026-12-18T21:10:26.468002+00:00",
+    "same_day_records": [
+      [
+        "20220517213752",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1%2C227%2C2100&marketFilterId=def&eventsLimitByPath=6&preMatchOnly=true&lang=en",
+        "200",
+        "OUFECPR4EFM2ZKD5IJ4TND7W354EKCF5"
+      ]
+    ]
+  },
+  {
+    "day": "20220519",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20220519&to=20220519",
+    "captures": [
+      "20220519075855"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:26.859762+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20220521",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20220521&to=20220521",
+    "captures": [
+      "20220521064831"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:27.471939+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20220523",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20220523&to=20220523",
+    "captures": [
+      "20220523072216",
+      "20220523083321"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:27.459273+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20221128",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20221128&to=20221128",
+    "captures": [
+      "20221128224843"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:28.294717+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230206",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230206&to=20230206",
+    "captures": [
+      "20230206213444"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:28.356923+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230207",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230207&to=20230207",
+    "captures": [
+      "20230207115121",
+      "20230207121842"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:29.167492+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230325",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230325&to=20230325",
+    "captures": [
+      "20230325131249"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:29.629787+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230326",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230326&to=20230326",
+    "captures": [
+      "20230326014904"
+    ],
+    "source": "daily_query",
+    "digest": "1c004ab21a2ff4c78ef4cdc46eba4380e90c6bcb4b7d893f27ed2df032f09d6d",
+    "retrieved": "2026-12-18T21:10:29.808482+00:00",
+    "same_day_records": [
+      [
+        "20230326045615",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=50&eventsOffset=50&lang=en",
+        "200",
+        "ESUTJ7AC4GI7YTUBIXOG2WXLBFRYZ5UB"
+      ],
+      [
+        "20230326045550",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball?marketFilterId=rank&liveOnly=true&eventsLimit=50&lang=en",
+        "200",
+        "S7IXBYKVB3XEV7AK6BS3PDG2GAVJOZ2M"
+      ],
+      [
+        "20230326045522",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball?marketFilterId=rank&preMatchOnly=true&eventsLimit=50&lang=en",
+        "200",
+        "D2JJH3JMEZOBFWVZG6JZ4YUAXBYCNGXH"
+      ],
+      [
+        "20230326045619",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=160",
+        "200",
+        "YXQEL2OSU32NLS774JCFJW3GXX7AA5BY"
+      ]
+    ]
+  },
+  {
+    "day": "20230328",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230328&to=20230328",
+    "captures": [
+      "20230328114119"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:30.993276+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230331",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230331&to=20230331",
+    "captures": [
+      "20230331003334"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:35.542046+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230602",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230602&to=20230602",
+    "captures": [
+      "20230602105600"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:31.353229+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230924",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230924&to=20230924",
+    "captures": [
+      "20230924144807"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:31.566954+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20230929",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20230929&to=20230929",
+    "captures": [
+      "20230929095607"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:32.163277+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20231003",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20231003&to=20231003",
+    "captures": [
+      "20231003104039"
+    ],
+    "source": "daily_query",
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "retrieved": "2026-12-18T21:10:37.818878+00:00",
+    "same_day_records": []
+  },
+  {
+    "day": "20231128",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20231128&to=20231128",
+    "captures": [],
+    "source": "daily_query",
+    "digest": "2d0dff3b955842668be2a6f470b82635ec0b8f213357c39de7fb8eceeec646ac",
+    "retrieved": "2026-12-18T21:10:38.167069+00:00",
+    "same_day_records": [
+      [
+        "20231128232430",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball/charleston-southern-the-citadel-202311281900?lang=en",
+        "200",
+        "UB36BZPU6GTGA7Y6DK5AJ6PKLMVQ4NZK"
+      ],
+      [
+        "20231128231139",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231128231140",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "UKVOEAJ7S5TK64T43RJSGIBA4NQ7N5HH"
+      ],
+      [
+        "20231128233738",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231128233738",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "B7BSR3EAT5GC2PZBT5JEQ3ITIYXX2J6M"
+      ],
+      [
+        "20231128232753",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231128232753",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "33BJX72UKFJXHKMIXSACZ47BRXIK5JSH"
+      ],
+      [
+        "20231128233737",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=123",
+        "200",
+        "A7JSY3BK2LLFVYLX4SGLCRZUMP7W5NOM"
+      ],
+      [
+        "20231128232753",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=141",
+        "200",
+        "W3YGMHAP7HYWPRHSBME3X5YHVMNL6SV6"
+      ],
+      [
+        "20231128231140",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=160",
+        "200",
+        "GWFYP5R7HWWYTM2VFMJ6UMRMUD2YEBTS"
+      ],
+      [
+        "20231128003930",
+        "https://www.bovada.lv/services/sports/event/v2/nav/A/description/volleyball?lang=en",
+        "200",
+        "B7UIQXHD3C6UVYYXJNZYWNH2QAY2FELU"
+      ]
+    ]
+  },
+  {
+    "day": "20231204",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20231204&to=20231204",
+    "captures": [
+      "20231204194425"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231201&to=20231231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "2d4903d5a7c561c91c6ca686c925a9988c714f5053169ed6d7981e791f186929",
+    "retrieved": "2026-12-18T20:29:09.005232+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20231204195835",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231204195835",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "JRZN7WDROAS6XAXD7TUXLL5BSWV5B3FM"
+      ],
+      [
+        "20231204144823",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/entertainment/video-game-specials?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231204144823",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/entertainment/video-game-specials?marketFilterId=rank&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231204144823",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/entertainment/video-game-specials?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "UCQD7HFOFCEKPXTTU5C7HLT6PFMCLZOX"
+      ],
+      [
+        "20231204144823",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/entertainment/video-game-specials?marketFilterId=rank&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "ZMREJ4HEG4PJDCOIEQB7CKVACETHMGDB"
+      ],
+      [
+        "20231204195835",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=160",
+        "200",
+        "CXQG6GUFZTJ6LR4WYKEPBMHB4Z4FHCBS"
+      ]
+    ]
+  },
+  {
+    "day": "20231211",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20231211&to=20231211",
+    "captures": [
+      "20231211151413"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231201&to=20231231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "2d4903d5a7c561c91c6ca686c925a9988c714f5053169ed6d7981e791f186929",
+    "retrieved": "2026-12-18T20:29:09.005232+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20231211213126",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/americas/brazil/nbb?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231211213126",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/americas/brazil/nbb?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "GREPIBTR2HAXQO2JM26PFXHBEELJTLBH"
+      ],
+      [
+        "20231211224747",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231211224747",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "35OP4UCIOA2MGT2LXANMLITZUS57CTLY"
+      ],
+      [
+        "20231211182840",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/europe/israel/super-league?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "NGOU5NWICSLFSHVYE7IVDOXN4DCA7SH2"
+      ],
+      [
+        "20231211182840",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/europe/israel/super-league?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "LCOSAT5LZV3463UBDFJ4S6QITTNH7CBE"
+      ],
+      [
+        "20231211064525",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/europe/kazakhstan/pro-hockey-league?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20231211064525",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/europe/kazakhstan/pro-hockey-league?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "XPNKI33S2BSARFHONDJ7USHBABJHNEEB"
+      ],
+      [
+        "20231211224747",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=160",
+        "200",
+        "33ZMTWE43LNQQ7SREB5P7AK4WCCNZ6SS"
+      ]
+    ]
+  },
+  {
+    "day": "20240224",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240224&to=20240224",
+    "captures": [
+      "20240224155931",
+      "20240224170319"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240101&to=20240331&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "4e42c478d2378566c5d0c0e7580648efae0a6a020fbf6570773ee03c4bb2151b",
+    "retrieved": "2026-12-18T20:28:57.315272+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20240225",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240225&to=20240225",
+    "captures": [
+      "20240225005820"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240101&to=20240331&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "4e42c478d2378566c5d0c0e7580648efae0a6a020fbf6570773ee03c4bb2151b",
+    "retrieved": "2026-12-18T20:28:57.315272+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20240418",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240418&to=20240418",
+    "captures": [
+      "20240418224944"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240401&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "74e2f12425ec2d84c0b54ab342ac0a416f407cee2e279af1de4e06bc790a47bc",
+    "retrieved": "2026-12-18T20:28:57.925956+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20240424",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240424&to=20240424",
+    "captures": [
+      "20240424070252"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240401&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "74e2f12425ec2d84c0b54ab342ac0a416f407cee2e279af1de4e06bc790a47bc",
+    "retrieved": "2026-12-18T20:28:57.925956+00:00",
+    "direct_error": "failed",
+    "same_day_records": [
+      [
+        "20240424230751",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball/mlb?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "G74EXQ5TPUGFVAY5NJKP7IVKXC47KH2I"
+      ],
+      [
+        "20240424231605",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball?marketFilterId=def&liveOnly=true&eventsLimit=50&lang=en",
+        "200",
+        "NQEUCUC6KDA2WPKVEDZK5C6PAFQW7MJP"
+      ],
+      [
+        "20240424231605",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball?marketFilterId=def&preMatchOnly=true&eventsLimit=50&lang=en",
+        "200",
+        "SRSFOZ53HUJRAMRL5U3FTXMGGWQO3HHO"
+      ],
+      [
+        "20240424230750",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=143",
+        "200",
+        "HUCYPQG6DWKGAFA3QJ7YZJWBKVI6RV5Z"
+      ]
+    ]
+  },
+  {
+    "day": "20240519",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240519&to=20240519",
+    "captures": [
+      "20240519085538"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240401&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "74e2f12425ec2d84c0b54ab342ac0a416f407cee2e279af1de4e06bc790a47bc",
+    "retrieved": "2026-12-18T20:28:57.925956+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20240522",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240522&to=20240522",
+    "captures": [
+      "20240522153458"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240401&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "74e2f12425ec2d84c0b54ab342ac0a416f407cee2e279af1de4e06bc790a47bc",
+    "retrieved": "2026-12-18T20:28:57.925956+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20240522164043",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball/mlb?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "TIETO5YJVXKXKZ4BCWFQFXUOKI2K6K7F"
+      ],
+      [
+        "20240522164043",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball/mlb?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "RJNR25452V5MFXBJCT3CGKNR3MMSQUYV"
+      ],
+      [
+        "20240522164043",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=143",
+        "200",
+        "3TO3N3GP43AVWPHSVDA4J3FLHBAKOFHG"
+      ]
+    ]
+  },
+  {
+    "day": "20240524",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240524&to=20240524",
+    "captures": [
+      "20240524092641"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240401&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "74e2f12425ec2d84c0b54ab342ac0a416f407cee2e279af1de4e06bc790a47bc",
+    "retrieved": "2026-12-18T20:28:57.925956+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20240620",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240620&to=20240620",
+    "captures": [
+      "20240620225706"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240401&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "74e2f12425ec2d84c0b54ab342ac0a416f407cee2e279af1de4e06bc790a47bc",
+    "retrieved": "2026-12-18T20:28:57.925956+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20240621",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20240621&to=20240621",
+    "captures": [
+      "20240621003136",
+      "20240621015258",
+      "20240621021311"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240401&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "74e2f12425ec2d84c0b54ab342ac0a416f407cee2e279af1de4e06bc790a47bc",
+    "retrieved": "2026-12-18T20:28:57.925956+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20241106",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20241106&to=20241106",
+    "captures": [
+      "20241106082027",
+      "20241106121035"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241101&to=20241130&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "57c7cd8865f7b8a5542c635ab3c81a4c1437b19df17fb1ad9448d8e59cb6d384",
+    "retrieved": "2026-12-18T20:29:10.034545+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20241106054529",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/politics/us-politics/us-presidential-election-2024/2024-election-core?marketFilterId=rank&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241106054527",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/politics/us-politics/us-presidential-election-2024/2024-election-core?marketFilterId=rank&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "B74LRMGHEJEHDQI3MBQZWNEYEEDBHBRO"
+      ]
+    ]
+  },
+  {
+    "day": "20241108",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20241108&to=20241108",
+    "captures": [
+      "20241108142602"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241101&to=20241130&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "57c7cd8865f7b8a5542c635ab3c81a4c1437b19df17fb1ad9448d8e59cb6d384",
+    "retrieved": "2026-12-18T20:29:10.034545+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20241108064816",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,1201,237,22888,226,238,22881,6000,215,1900,22889,5000,1200,1500,22877,22878,22886,22884,22883,1250,3300,2700,3700,7000&marketFilterId=def&liveOnly=true&lang=en",
+        "200",
+        "DQTEMQC3G3SZQ6XTEROPBIKAFAG7ZCXY"
+      ]
+    ]
+  },
+  {
+    "day": "20241204",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20241204&to=20241204",
+    "captures": [
+      "20241204175822"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241201&to=20241231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "3bc039a627768bd2596892d458b9eca05156c8f4ef772e93c90cab3875295903",
+    "retrieved": "2026-12-18T20:29:10.512285+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20241204221450",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241204221450",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "KLN7RJTIFFW5GGOPAGD5DJL3D3JW65DR"
+      ],
+      [
+        "20241204195940",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241204195940",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "QDCVK57SLUVKQ5ZLUX3D6O2SOGJ77CKQ"
+      ],
+      [
+        "20241204195940",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=123",
+        "200",
+        "KHVQWMW6AU3VJLJPDQHAWM7DTAVTCES4"
+      ],
+      [
+        "20241204221450",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=160",
+        "200",
+        "FFCCNKD5I5TMRWC5RJXIKBOK26GOXGJV"
+      ]
+    ]
+  },
+  {
+    "day": "20241210",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20241210&to=20241210",
+    "captures": [
+      "20241210201007"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241201&to=20241231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "3bc039a627768bd2596892d458b9eca05156c8f4ef772e93c90cab3875295903",
+    "retrieved": "2026-12-18T20:29:10.512285+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20241210211829",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241210211829",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "YYNKGSTTOYZDWSNH5KMSPWW2B7BK4L4N"
+      ],
+      [
+        "20241210171330",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/euroleague?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241210171330",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/euroleague?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "NM7PFOYVVPLWK575ETXGF6JM5G347TXN"
+      ],
+      [
+        "20241210173410",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/international-club/fiba-champions-league?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3E6BYHCLVHCRYAUTL65AR4LWX3YZS5J6"
+      ],
+      [
+        "20241210173410",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/international-club/fiba-champions-league?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "CJ2TYS7OL4AZRTJEZALWMJPAJK37UJ77"
+      ],
+      [
+        "20241210212427",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241210212432",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "UBZPPAFRJ6DD6IZHAPEHQLTY5MWCQU3W"
+      ]
+    ]
+  },
+  {
+    "day": "20241211",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20241211&to=20241211",
+    "captures": [
+      "20241211212726"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241201&to=20241231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "3bc039a627768bd2596892d458b9eca05156c8f4ef772e93c90cab3875295903",
+    "retrieved": "2026-12-18T20:29:10.512285+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20241211064154",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/asia/china/cba?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241211064154",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/asia/china/cba?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "CDE6NM3NVL72BAQ5FJ225AF7GB5TAM3Z"
+      ],
+      [
+        "20241211082526",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/asia/japan/b-league?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241211082526",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/asia/japan/b-league?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "EG4Y7GETRHNICRZU6QQS2RGAVOJFUCOD"
+      ],
+      [
+        "20241211210629",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241211210629",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "W6WPQWQU36G32MU74GLRYYVJ7PJKVGB2"
+      ],
+      [
+        "20241211173718",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/international-club/euro-cup?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3CAGUYUM4ZCVXJ232ST4DCV43VJOTOIG"
+      ],
+      [
+        "20241211173718",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/international-club/euro-cup?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "32G6SMAOVGBNFCS43JUJG3UCZYBFRRRO"
+      ],
+      [
+        "20241211174658",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/international-club/fiba-europe-cup?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "SPEHHB5HIHAGQMB422NFH526KRL5T6OX"
+      ],
+      [
+        "20241211174658",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/international-club/fiba-europe-cup?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "YRCJBGH6CZDXZ7OVTPEE77CO2MYC4RZ4"
+      ],
+      [
+        "20241211174418",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241211174419",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "RLGZORQO2W5OHIZMATH7AAGGFNZP3LF7"
+      ],
+      [
+        "20241211220145",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/united-states/ahl?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241211220145",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/united-states/ahl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "ZLCNHLPZAXWCQV5GGT4JFGPNMRSCA643"
+      ]
+    ]
+  },
+  {
+    "day": "20241213",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20241213&to=20241213",
+    "captures": [
+      "20241213085626"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241201&to=20241231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "3bc039a627768bd2596892d458b9eca05156c8f4ef772e93c90cab3875295903",
+    "retrieved": "2026-12-18T20:29:10.512285+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20241213193126",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/americas/argentina/la-liga-argentina?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241213193220",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/americas/argentina/la-liga-argentina?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "GT5XFGZP546F2OY6VCCQK3FPHX7CJI4Z"
+      ],
+      [
+        "20241213194721",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241213194721",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/college-basketball?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "SLJRQUQCFCSS5SDVN2I7GEQBWA3L4M5M"
+      ],
+      [
+        "20241213200057",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241213200633",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "7VTNZMMP5BJ35U6O7EREAL6O2M3J73BZ"
+      ],
+      [
+        "20241213230030",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/united-states/ahl?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+      ],
+      [
+        "20241213230030",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/united-states/ahl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "THJOAN4FI3EY4MFV7BE3EJYREPD426CB"
+      ],
+      [
+        "20241213223713",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=123",
+        "200",
+        "CAFSX6SL63S5EJ5JA4AZQ4XQAGXD6MAH"
+      ],
+      [
+        "20241213221251",
+        "https://www.bovada.lv/services/sports/event/player-props-gateway/api/schedule?sb=bovada&leagueId=160",
+        "200",
+        "CAFSX6SL63S5EJ5JA4AZQ4XQAGXD6MAH"
+      ]
+    ]
+  },
+  {
+    "day": "20250117",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250117&to=20250117",
+    "captures": [
+      "20250117004020"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250101&to=20250331&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "8fdc502d441e3acc2ee13170436d5c4ad6ebfd8971d6094246680a26f3879dea",
+    "retrieved": "2026-12-18T20:28:58.650395+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250315",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250315&to=20250315",
+    "captures": [
+      "20250315162500"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250101&to=20250331&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "8fdc502d441e3acc2ee13170436d5c4ad6ebfd8971d6094246680a26f3879dea",
+    "retrieved": "2026-12-18T20:28:58.650395+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250316",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250316&to=20250316",
+    "captures": [
+      "20250316002911"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250101&to=20250331&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "8fdc502d441e3acc2ee13170436d5c4ad6ebfd8971d6094246680a26f3879dea",
+    "retrieved": "2026-12-18T20:28:58.650395+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250328",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250328&to=20250328",
+    "captures": [
+      "20250328100419"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250101&to=20250331&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "8fdc502d441e3acc2ee13170436d5c4ad6ebfd8971d6094246680a26f3879dea",
+    "retrieved": "2026-12-18T20:28:58.650395+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250417",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250417&to=20250417",
+    "captures": [
+      "20250417135213"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250419",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250419&to=20250419",
+    "captures": [
+      "20250419013547",
+      "20250419113325"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": [
+      [
+        "20250419000811",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball/mlb-futures?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "S7IXBYKVB3XEV7AK6BS3PDG2GAVJOZ2M"
+      ],
+      [
+        "20250419000810",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball/mlb-futures?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "S7IXBYKVB3XEV7AK6BS3PDG2GAVJOZ2M"
+      ],
+      [
+        "20250419000825",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/baseball/mlb-futures?marketFilterId=rank&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "YFNYSKSYWWT6MAMCLVODWDEDWZPMDHHY"
+      ]
+    ]
+  },
+  {
+    "day": "20250420",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250420&to=20250420",
+    "captures": [
+      "20250420213801"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250422",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250422&to=20250422",
+    "captures": [
+      "20250422094236"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250425",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250425&to=20250425",
+    "captures": [
+      "20250425063828"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250430",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250430&to=20250430",
+    "captures": [
+      "20250430130820"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250512",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250512&to=20250512",
+    "captures": [
+      "20250512173134"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250514",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250514&to=20250514",
+    "captures": [
+      "20250514141849"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250515",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250515&to=20250515",
+    "captures": [
+      "20250515083628"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250516",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250516&to=20250516",
+    "captures": [
+      "20250516104124"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250517",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250517&to=20250517",
+    "captures": [
+      "20250517052838"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250524",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250524&to=20250524",
+    "captures": [
+      "20250524091709",
+      "20250524153440",
+      "20250524184205"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250613",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250613&to=20250613",
+    "captures": [
+      "20250613101925"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  },
+  {
+    "day": "20250616",
+    "direct_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000&from=20250616&to=20250616",
+    "captures": [
+      "20250616024157"
+    ],
+    "source": "pinned_uncapped_window",
+    "window_query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250401&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "digest": "d1ad3568b6d78937909a30ccf0f305340821d4c359c2556d0503de820b33782a",
+    "retrieved": "2026-12-18T20:28:58.706304+00:00",
+    "direct_error": "connection refused",
+    "same_day_records": []
+  }
+]
