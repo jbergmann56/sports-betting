@@ -1,0 +1,67 @@
+[
+  {
+    "capture_utc": "20231202201459",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "cdx_digest": "VHDHY6LOSTAG2ZDCSVQRM2A7OXVP224K",
+    "requested_utc": "2026-12-18T20:29:56.216631+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20231202201459id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f",
+    "group_count": 7,
+    "nhl_group_event_count": 4
+  },
+  {
+    "capture_utc": "20241007181130",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&preMatchOnly=true&eventsLimitByPath=10&lang=en",
+    "cdx_digest": "O56O6K52VQ5JJATUMVU7O5KATGNIRZI4",
+    "requested_utc": "2026-12-18T20:29:56.217631+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20241007181130id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&preMatchOnly=true&eventsLimitByPath=10&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+    "group_count": 59,
+    "nhl_group_event_count": 10
+  },
+  {
+    "capture_utc": "20241002162329",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "cdx_digest": "SBFRT4PB22JACVRLHBAALWYLAKYNSRGK",
+    "requested_utc": "2026-12-18T20:30:04.299205+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20241002162329id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+    "group_count": 7,
+    "nhl_group_event_count": 4
+  },
+  {
+    "capture_utc": "20241009134022",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/",
+    "cdx_digest": "DFUDG4CAGYHQHPZZHM4LCIBZSFCN4TOM",
+    "requested_utc": "2026-12-18T20:30:04.884258+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20241009134022id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+    "group_count": 565,
+    "nhl_group_event_count": 19
+  },
+  {
+    "capture_utc": "20241009181116",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&lang=en",
+    "cdx_digest": "QILWMFTUQHNUHPALK3XET6DB4YGCR2MX",
+    "requested_utc": "2026-12-18T20:30:09.858202+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20241009181116id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+    "group_count": 373,
+    "nhl_group_event_count": 20
+  }
+]

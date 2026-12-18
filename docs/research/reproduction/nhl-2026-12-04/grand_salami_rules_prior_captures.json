@@ -1,0 +1,248 @@
+[
+  {
+    "capture_utc": "20211130172747",
+    "original_url": "https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "cdx_digest": "MNJX3XUNE7F2GPVV3HPWXMTTVUYP47XR",
+    "replay_url": "https://web.archive.org/web/20211130172747id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "requested_utc": "2026-12-18T20:37:03.559328+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20211130172747id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "slate_dates": [
+      "2022-05-17"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "c9fcaf1d3cdd4981d4178238384bef04122e85af4f2d02d712be39e773639d9b",
+    "has_all_games_goals_definition": false,
+    "mentions_55_minutes": true,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": true
+  },
+  {
+    "capture_utc": "20230324180856",
+    "original_url": "https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "cdx_digest": "DDHL6GT6FVBZDCORH7EDLAOBZEXEXZYM",
+    "replay_url": "https://web.archive.org/web/20230324180856id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "requested_utc": "2026-12-18T20:37:03.559328+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20230324180856id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "slate_dates": [
+      "2023-11-28",
+      "2023-12-07",
+      "2024-01-11",
+      "2024-01-16"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "d113a4e87ec2fe0ed77a5bd62e9936dba6c0bc51ce1a28c6de0e1b049be89462",
+    "has_all_games_goals_definition": false,
+    "mentions_55_minutes": true,
+    "mentions_overtime_counts": true,
+    "mentions_one_shootout_goal": true
+  },
+  {
+    "capture_utc": "20240416222722",
+    "original_url": "https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "cdx_digest": "SKPL5KUZWVXLNCCVSIASCDIIQI42KE5I",
+    "replay_url": "https://web.archive.org/web/20240416222722id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "requested_utc": "2026-12-18T20:37:03.559328+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20240416222722id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "slate_dates": [
+      "2024-04-25"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "07bfb4dc95c735012bfae8a5240e5b443084c11cc01d24696cf07281ce7d6d4b",
+    "has_all_games_goals_definition": false,
+    "mentions_55_minutes": true,
+    "mentions_overtime_counts": true,
+    "mentions_one_shootout_goal": true
+  },
+  {
+    "capture_utc": "20240808160721",
+    "original_url": "https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "cdx_digest": "BPORGWR3I47VTJ43AV6YAPQMGBFGYAOO",
+    "replay_url": "https://web.archive.org/web/20240808160721id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "requested_utc": "2026-12-18T20:37:09.434092+00:00",
+    "http_status": "503",
+    "effective_url": "https://web.archive.org/web/20240808160721id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "slate_dates": [
+      "2024-10-09"
+    ],
+    "status": "unresolved"
+  },
+  {
+    "capture_utc": "20241106102242",
+    "original_url": "https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "cdx_digest": "ARM3AZZJPMBQ6CX25TWBGX27IXYZZXH2",
+    "replay_url": "https://web.archive.org/web/20241106102242id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "requested_utc": "2026-12-18T20:37:09.547554+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20241106102242id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "slate_dates": [
+      "2024-12-12",
+      "2024-12-27",
+      "2025-01-16"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "7a6e1be560c719fce5ce87a1bf8f80090d312917757a88339a3f7546dbeab7b0",
+    "has_all_games_goals_definition": false,
+    "mentions_55_minutes": true,
+    "mentions_overtime_counts": true,
+    "mentions_one_shootout_goal": true
+  },
+  {
+    "capture_utc": "20220516050314",
+    "original_url": "https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "cdx_digest": "25Y7SX7A5NBWEHNRFDH3AF7CDG4JYLGU",
+    "replay_url": "https://web.archive.org/web/20220516050314id_/https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "requested_utc": "2026-12-18T20:37:10.146290+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20220516050314id_/https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "slate_dates": [
+      "2022-05-17"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "a41066996b54599a42f64208afba0ab96e692ad7e7520096898434812ce4d30f",
+    "has_all_games_goals_definition": false,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": false
+  },
+  {
+    "capture_utc": "20231114223203",
+    "original_url": "https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "cdx_digest": "KWYOBSC6SG5KBJMPHFTPOKTVPL4K33YR",
+    "replay_url": "https://web.archive.org/web/20231114223203id_/https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "requested_utc": "2026-12-18T20:37:14.670023+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20231114223203id_/https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "slate_dates": [
+      "2023-11-28",
+      "2023-12-07",
+      "2024-01-11",
+      "2024-01-16",
+      "2024-04-25"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "b6757ca2eece73e955b87a652262dc7d9c2dea35a21c5bbec240032a69d7c2f9",
+    "has_all_games_goals_definition": true,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": true,
+    "mentions_one_shootout_goal": true
+  },
+  {
+    "capture_utc": "20240912020539",
+    "original_url": "https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "cdx_digest": "YOTDQYVW5NZU2Z7RZILT4S6MU4HU4CPJ",
+    "replay_url": "https://web.archive.org/web/20240912020539id_/https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "requested_utc": "2026-12-18T20:37:15.462699+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20240912020539id_/https://www.bovada.lv/help/sports-faq/general-betting-rules",
+    "slate_dates": [
+      "2024-10-09",
+      "2024-12-12",
+      "2024-12-27",
+      "2025-01-16"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "e2ea908a6e7f4c49cea2c6d406e6a9e99f2b228a0f8bad69cb4351d3b9d3a4e5",
+    "has_all_games_goals_definition": false,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": false
+  },
+  {
+    "capture_utc": "20220516043219",
+    "original_url": "https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "cdx_digest": "5DSHAGHEL2UMPCL2CQH7TVDH64HDZPN3",
+    "replay_url": "https://web.archive.org/web/20220516043219id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "requested_utc": "2026-12-18T20:37:17.362715+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20220516043219id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "slate_dates": [
+      "2022-05-17"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "3674ff4d4d2891bb7f63ecc7db9a63d4f2b8fd9a470b18c4cca7165d8c83a5cb",
+    "has_all_games_goals_definition": true,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": false
+  },
+  {
+    "capture_utc": "20230601182317",
+    "original_url": "https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "cdx_digest": "UUHRB33H4WZW2S2EG4V5KKCD6OJ2XGIY",
+    "replay_url": "https://web.archive.org/web/20230601182317id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "requested_utc": "2026-12-18T20:37:20.412161+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20230601182317id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "slate_dates": [
+      "2023-11-28"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "ebdbf02646a975d4dfdc8c3b5a1af9d0e9f6539d81007722020a193f2939ef2f",
+    "has_all_games_goals_definition": true,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": false
+  },
+  {
+    "capture_utc": "20231206101123",
+    "original_url": "https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "cdx_digest": "QT3EH2TWBLQ4BLDC7ZJRTORIJDDQUUG4",
+    "replay_url": "https://web.archive.org/web/20231206101123id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "requested_utc": "2026-12-18T20:37:21.181068+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20231206101123id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "slate_dates": [
+      "2023-12-07",
+      "2024-01-11",
+      "2024-01-16",
+      "2024-04-25"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "f5322a3c50675c09b1cab8ef1b21b07767ebefc683ffd837947a195bdcff4de2",
+    "has_all_games_goals_definition": true,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": false
+  },
+  {
+    "capture_utc": "20240806101114",
+    "original_url": "https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "cdx_digest": "LGFCQSM2W642FOARUBOA6XIK2WED6W55",
+    "replay_url": "https://web.archive.org/web/20240806101114id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "requested_utc": "2026-12-18T20:37:23.572757+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20240806101114id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "slate_dates": [
+      "2024-10-09"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "ba915b626722c0b4b84993cb38753370b2193e3a03e00dc5358920d407fcb196",
+    "has_all_games_goals_definition": true,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": false
+  },
+  {
+    "capture_utc": "20241206100725",
+    "original_url": "https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "cdx_digest": "QJYU6QFE5AEZ3RIN57CMWJASR72PUHY5",
+    "replay_url": "https://web.archive.org/web/20241206100725id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "requested_utc": "2026-12-18T20:37:26.114089+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20241206100725id_/https://www.bovada.lv/help/sports-faq/full-sports-glossary",
+    "slate_dates": [
+      "2024-12-12",
+      "2024-12-27",
+      "2025-01-16"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "7608c77109ad669203f4b1fa6d8908febed67d7e34476492955ecfe607c1d741",
+    "has_all_games_goals_definition": true,
+    "mentions_55_minutes": false,
+    "mentions_overtime_counts": false,
+    "mentions_one_shootout_goal": false
+  }
+]
