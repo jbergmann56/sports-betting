@@ -920,3 +920,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Trace the single-sided 2020–21 totals export to its upstream conversion and map 941 secondary-source counterpart prices with explicit provenance limits. [Research evidence](docs/research/reproduction/nhl-2026-12-04/season_end_2021_secondary_totals.csv).
 - [x] Recover both SBRO publisher workbooks and pin the original Excel cells for the 1,009 pre-2023 gap games. [Publisher row map](docs/research/reproduction/nhl-2026-12-04/sbro_publisher_gap.csv).
 - [x] Locate Bovada rendered price boards in 30 Common Crawl indexes and screen 603 coupon observations against nominal event time. [Timing ledger](docs/research/reproduction/nhl-2026-12-04/cc_nhl_rendered_coupon_timing.csv).
+- [x] Match archived rendered Bovada game coupons to league starts and audit side identifiers. [400-observation audit](docs/research/reproduction/nhl-2026-12-04/cc_nhl_schedule_audit.csv).
