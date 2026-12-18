@@ -113,3 +113,15 @@ This inventory uses verbal leads from the earlier NHL research chat. The source 
 | 2025 | 314 | 1 / 60 | 5 / 37 | 40 |
 
 Counts are team perspectives before the required +1.5 or -1.5 selection. Families may overlap. The 2024 inventory locates the specific candidates whose signed lines and prices require recovery without opening their outcomes. Quote eligibility also requires the original Bovada evidence. The original registry remains necessary to verify these definitions before a frozen replay.
+
+### Full-schedule market recovery index
+
+[Download the 4,198-game recovery index](../reproduction/nhl-2026-12-04/historical_market_recovery_index.csv). Use the physical NHL game ID, league date, scheduled UTC start and ordered team abbreviations to locate candidate source responses. Each flag indicates nonempty fields in the pinned prediction ledger only. ML requires ml_away and ml_home. PL requires pl_away plus both side prices. OU requires total_line plus both side prices. Book identity, timestamps, response bytes, quote IDs and eligibility need separate verification.
+
+| Season | Unique games | Archive ML pairs | Archive PL line and pairs | Archive OU line and pairs |
+|---|---:|---:|---:|---:|
+| 2022–23 | 1,400 | 301 | 300 | 301 |
+| 2023–24 | 1,400 | 0 | 0 | 0 |
+| 2024–25 | 1,398 | 37 | 12 | 59 |
+
+For reproduction select ML_outcome as the single row per game in the pinned CSV, sort by start_time_utc and game_id, and project only the six identity fields and the three presence flags. Unique game IDs and complete identity fields were verified before export. LF-encoded CSV SHA-256 is 604a13e8975fc72729fded2796e6bb439f95ecf2be4606d22f7d0dd3da3a0861. Other archived datasets can have different field coverage.
