@@ -101,3 +101,15 @@ All 96 blank dates coincide with first appearances. All 8,300 subsequent appeara
 Using the same hash-pinned schedule and prediction ledger, reset each team's score history at season start. Traverse the final regular-season and playoff games in UTC start order. Match each physical game ID and both team abbreviations. Before adding the current score, average goals for and against separately across the most recent five and ten team games, using all available prior games for short histories. Compare against the four corresponding saved fields per team on the ML outcome row.
 
 All 33,200 populated comparisons matched within 1e-8 (11,072, 11,072 and 11,056 by season end). The maximum absolute difference was 4.45e-10 or less. All 384 opener fields were blank as expected. This verifies the numerical inputs for recent net-goal form across the three seasons. Which thresholds and sides qualified under the original registry, and at what prices, still require the frozen rule and quote evidence.
+
+### Early puck-line rule inputs and missing line coverage
+
+This inventory uses verbal leads from the earlier NHL research chat. The source is the pinned outcome ledger above. Select one PL_outcome row per physical game with game_type R and phase Weeks 1-7. Inspect both team perspectives. Count a rest match when recorded selected-team B2B is zero and opponent B2B is one. For the form lead use the selected team model_srs in [-1,0] and selected minus opponent last-10 net goals per game >= 1.5. These field and endpoint choices are provisional. Both checks require populated inputs. Count a line as present wherever the physical game's pl_away field is populated, irrespective of sign or provenance.
+
+| Season end | Games | Rest matches with any line / matches | Form matches with any line / matches | Unknown team perspectives in each check |
+|---|---:|---:|---:|---:|
+| 2023 | 338 | 54 / 59 | 38 / 44 | 38 |
+| 2024 | 326 | 0 / 41 | 0 / 38 | 38 |
+| 2025 | 314 | 1 / 60 | 5 / 37 | 40 |
+
+Counts are team perspectives before the required +1.5 or -1.5 selection. Families may overlap. The 2024 inventory locates the specific candidates whose signed lines and prices require recovery without opening their outcomes. Quote eligibility also requires the original Bovada evidence. The original registry remains necessary to verify these definitions before a frozen replay.
