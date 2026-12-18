@@ -61,6 +61,19 @@ per-market parsing with explicit states, event-page recovery, append-only raw
 captures with checksums, `Date − Age` snapshot times, `fetch --replay`, golden
 tests against archived NFL/NBA payloads and fault-injection tests.
 
+Added 2026-12-17: all-stale fallback. On 12/16 and 12/17 every NFL ladder URL
+was stale (CDN `Age` 3,542 s, then 99,016 s with newest event `lastModified`
+2026-12-16 14:52 UTC), so no NFL sheet was produced. When every regular variant
+is `STALE`, the fetcher now makes one more request whose `eventsLimit` is a
+run-specific value (1000 + start-minute mod 9000), a URL the edge has not
+cached. The value is stored as `config.cache_key` in `manifest.json` so replay
+asks for the same URL; older captures replay unchanged. The 900 s freshness
+rule is unchanged: if this request is also stale the sport still `FAILED`.
+Tests: `test_all_stale_variants_get_one_cache_key_request` and three others in
+`tests/test_bovada.py`; full suite 1,353 OK (69 skipped). Not yet confirmed
+against Bovada (the development machine cannot reach it): confirm with the
+next live `fetch --sports NFL`.
+
 Also done: package cleanup into importable modules (`config`, `odds`,
 `timeutil`, `history`, `db`, thin `cli`), and the persistent rolling SQLite
 history — hashed numbered migrations, one-time verified import of the frozen
