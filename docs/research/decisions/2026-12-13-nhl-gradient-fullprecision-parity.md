@@ -70,3 +70,16 @@ For each forecast series independently, add the immediately preceding season's m
 | 2025 | GradientResidual | -1.994 | 1398 | .248894 | .248454 | [-.001716, +.000874] |
 
 Use the same input member, target, ISO week grouping, bootstrap seed, draw count and percentile ranks as the preceding section, with paired squared-error differences as the resampled variable. Intervals condition on the estimated adjustment. They exclude training uncertainty and carry no multiplicity correction. The direction reverses for GradientResidual across seasons. The base anchor improves descriptively in both seasons, with the larger estimated gain in 2025 also carrying greater uncertainty. Retain as an exploratory calibration result.
+
+### Uncertainty in the estimated correction
+
+Resampling the training and evaluation seasons gives the following percentile intervals for the change in Brier score. Each estimate compares the corrected forecast with its own original probability on the same games.
+
+| Evaluation season end | Forecast | Paired difference | Two-season week-bootstrap 95% interval |
+|---|---|---:|---|
+| 2024 | Anchor | -.000133 | [-.001342, +.001789] |
+| 2024 | GradientResidual | +.000449 | [-.000470, +.002560] |
+| 2025 | Anchor | -.001215 | [-.003364, +.001219] |
+| 2025 | GradientResidual | -.000440 | [-.001858, +.001392] |
+
+For each series and evaluation year, initialize Python random.Random with the evaluation season end. For each of 5,000 draws, independently sample sorted ISO week blocks with replacement within each season, training first, preserving the original number of weeks. Let s be the game-weighted training mean of target minus probability, and e its counterpart in the evaluation sample. The paired Brier difference is s squared minus 2 times s times e. Every draw passed a bound check against the full evaluation probability range, so clipping had no effect. Use the same percentile ranks as above. All four intervals include zero once the correction is re-estimated. These intervals still condition on the archived base forecasts and observed seasons. Independent prospective evidence is required for a release decision.
