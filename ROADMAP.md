@@ -922,3 +922,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Locate Bovada rendered price boards in 30 Common Crawl indexes and screen 603 coupon observations against nominal event time. [Timing ledger](docs/research/reproduction/nhl-2026-12-04/cc_nhl_rendered_coupon_timing.csv).
 - [x] Match archived rendered Bovada game coupons to league starts and audit side identifiers. [400-observation audit](docs/research/reproduction/nhl-2026-12-04/cc_nhl_schedule_audit.csv).
 - [x] Verify all 63 archived companion requests and check the Bovada event index on all 54 rendered-board dates. [Same-day evidence](docs/research/reproduction/nhl-2026-12-04/cc_nhl_bovada_companion_index.json).
+- [x] Reconcile the 78-date manual NHL Grand Salami research handoff to exact game IDs, final goals, V14 inputs and independently captured direct lines. [Date-level comparison](docs/research/reproduction/nhl-2026-12-04/gs_manual_handoff_audit.csv).
