@@ -43,3 +43,17 @@ The only interval excluding zero is the adverse 2023 OU comparison. No favorable
 Retain current NHL probability authority. The exact historical v0.1 segment registry and provenance-complete 2022–25 Bovada ML/PL/OU quote cohorts are still absent. The later registries and market ledgers cannot replace them. Therefore the unchanged v0.1 replay, market-relative segment discovery, calibrated value tiers, and Kelly certification remain unverified. Continue independent source audits; if original artifacts are recovered, pin their hashes and run the unchanged registry before any candidate selection.
 
 **Verification:** archive SHA gate; all nine finite prediction arrays matched at `1e-8`; no repository scorer or frozen evidence changed. The source-dependent replay is reproducible only with the named private archive and local prior script. This decision record is documentation; no production tests are implicated.
+
+## Season-level calibration for seven or more goals
+
+Each OU outcome row was unique by game ID within season. All 4,198 binary targets matched the indicator that the final total was at least seven. Values below are percentages. The gap equals mean GradientResidual probability minus observed frequency, in percentage points.
+
+| Season end | Games | Observed | Anchor | GradientResidual | Gap | 95% week interval for gap |
+|---|---:|---:|---:|---:|---:|---|
+| 2023 | 1,400 | 48.29 | 48.50 | 47.37 | -0.91 | [-3.27, +1.36] |
+| 2024 | 1,400 | 45.21 | 48.39 | 47.21 | +1.99 | [-0.35, +4.27] |
+| 2025 | 1,398 | 42.85 | 46.35 | 44.95 | +2.10 | [-1.20, +5.29] |
+
+The observed frequency declined in each season. Both models overpredicted it in the last two seasons. GradientResidual tracked the season averages more closely than Anchor in those seasons, while its game-level Brier scores were worse in both. Each interval includes zero.
+
+Reproduction uses the prediction CSV hash above. Filter OU_outcome, check target against final total, then group probability minus target by ISO year and week of the saved date. Sample the sorted week blocks with replacement at their original count (37, 38, 37) using Python random.Random seeded with the season end. In each of 5,000 draws divide summed errors by sampled game count. Take sorted draws 125 and 4,875 (one-based). These exploratory intervals condition on archived predictions and carry no adjustment for multiple comparisons. Market-relative calibration still requires historical prices.
