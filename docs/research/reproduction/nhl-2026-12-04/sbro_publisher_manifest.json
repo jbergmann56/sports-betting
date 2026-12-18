@@ -1,0 +1,29 @@
+[
+  {
+    "file": "nhl_odds_2021-22.xlsx",
+    "source_url": "https://sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhl%20odds%202021-22.xlsx",
+    "capture": "20220813023257",
+    "replay_url": "https://web.archive.org/web/20220813023257id_/https://sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhl%20odds%202021-22.xlsx",
+    "retrieved_at": "2026-12-18T20:59:57.362867+00:00",
+    "cdx_digest": "4RKUDCAQH3YE73L7UWU2RKCUFQGHLLCP",
+    "sha256": "aef968ed766cb2d26499c1d88f953ef70ec731cc76109d65c289263147d7aea3"
+  },
+  {
+    "file": "nhl_odds_2021.xlsx",
+    "source_url": "https://sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhl%20odds%202021.xlsx",
+    "capture": "20220813024250",
+    "replay_url": "https://web.archive.org/web/20220813024250id_/https://sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhl%20odds%202021.xlsx",
+    "retrieved_at": "2026-12-18T20:59:59.670190+00:00",
+    "cdx_digest": "M4RYS5NTGWGFI4J4RPKN5SSQLPWEE3E7",
+    "sha256": "2e36e524201674c3f6293a1ec8781798756c4e0d9839c553cb457ec95d241e83"
+  },
+  {
+    "file": "nhloddsarchives.htm",
+    "source_url": "https://www.sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhloddsarchives.htm",
+    "capture": "20211014002410",
+    "replay_url": "https://web.archive.org/web/20211014002410id_/https://www.sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhloddsarchives.htm",
+    "retrieved_at": "2026-12-18T20:59:57.627434+00:00",
+    "cdx_digest": "DDPD2OA5PR6S5Y5Q6U3SCXHY3OLHWVHS",
+    "sha256": "1499e508fdb61ae2ef973e02e6cf43e0ed262dde3edaa1965218791a17628eb0"
+  }
+]
