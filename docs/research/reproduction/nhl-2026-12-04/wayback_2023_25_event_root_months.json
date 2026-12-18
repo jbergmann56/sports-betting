@@ -1,0 +1,168 @@
+[
+  {
+    "start": "20231001",
+    "end": "20231031",
+    "path": "www.bovada.lv/services/sports/event/",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231001&to=20231031&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "requested_utc": "2026-12-18T20:29:08.572219+00:00",
+    "http_status": "200",
+    "curl_exit": 0,
+    "sha256": "a1f460de084c7cb58f22256c06e063de5dbe2ec0a5cfcd3a8a6b9af77d5950c0",
+    "status": "complete",
+    "indexed_row_count": 11,
+    "homepage_records": []
+  },
+  {
+    "start": "20231101",
+    "end": "20231130",
+    "path": "www.bovada.lv/services/sports/event/",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231101&to=20231130&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "requested_utc": "2026-12-18T20:29:08.572219+00:00",
+    "http_status": "200",
+    "curl_exit": 0,
+    "sha256": "e30ff2a1f2af56149b9fbed7ddb98ef648296b2e986661c627d023536e9a4921",
+    "status": "complete",
+    "indexed_row_count": 34,
+    "homepage_records": []
+  },
+  {
+    "start": "20231201",
+    "end": "20231231",
+    "path": "www.bovada.lv/services/sports/event/",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231201&to=20231231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "requested_utc": "2026-12-18T20:29:09.005232+00:00",
+    "http_status": "200",
+    "curl_exit": 0,
+    "sha256": "2d4903d5a7c561c91c6ca686c925a9988c714f5053169ed6d7981e791f186929",
+    "status": "complete",
+    "indexed_row_count": 214,
+    "homepage_records": [
+      [
+        "20231202083509",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&liveOnly=true&eventsLimitByPath=3&lang=en",
+        "200",
+        "32CHRUHRXW52QYF7UAHZPQCWQMJQU47N"
+      ],
+      [
+        "20231202201459",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&liveOnly=true&eventsLimitByPath=3&lang=en",
+        "200",
+        "KFWLDVXEHMH7CI4I6EVSCC2HPDWQ24AJ"
+      ],
+      [
+        "20231202083509",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+        "200",
+        "A42D6F4BPIHMSXEK2LUHUVEHNOFC4XJ5"
+      ],
+      [
+        "20231202201459",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+        "200",
+        "VHDHY6LOSTAG2ZDCSVQRM2A7OXVP224K"
+      ],
+      [
+        "20231205075418",
+        "https://www.bovada.lv/services/sports/event/v2/events/A/description/?selectedPaths=1,226,240,237,239,227,1201,2100,6000,5000,22884,1200,215,22878,238,22886,22881,22877,22885,22888,22889,1100,1600,2700,2900,3100,1206,1203,7000&marketFilterId=def&liveOnly=true&lang=en",
+        "200",
+        "6I5MVBIWLXMAQA3TVXKNX2K6WRY5D5HF"
+      ]
+    ]
+  },
+  {
+    "start": "20241001",
+    "end": "20241031",
+    "path": "www.bovada.lv/services/sports/event/",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241001&to=20241031&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "requested_utc": "2026-12-18T20:29:09.507870+00:00",
+    "http_status": "200",
+    "curl_exit": 0,
+    "sha256": "c26d1853fd5c264755f589293e0850d97fc3b19c39cb2521e11586bb39864955",
+    "status": "complete",
+    "indexed_row_count": 30,
+    "homepage_records": [
+      [
+        "20241009134022",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/",
+        "200",
+        "DFUDG4CAGYHQHPZZHM4LCIBZSFCN4TOM"
+      ],
+      [
+        "20241007181130",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&preMatchOnly=true&eventsLimitByPath=10&lang=en",
+        "200",
+        "O56O6K52VQ5JJATUMVU7O5KATGNIRZI4"
+      ],
+      [
+        "20241009141148",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&liveOnly=true&eventsLimitByPath=2500&lang=en",
+        "200",
+        "W7VTCHFTY2XSQMOILOSHEZ4MXRJKT7AW"
+      ],
+      [
+        "20241009181059",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&liveOnly=true&eventsLimitByPath=25000&lang=en",
+        "200",
+        "V7ZTQOYWQBIR5SXZM4V4ILOR3Q2D2QML"
+      ],
+      [
+        "20241002162328",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&liveOnly=true&eventsLimitByPath=3&lang=en",
+        "200",
+        "VJHOXJ7LGDGIGH4M4EWZ6DPQDP2APEHZ"
+      ],
+      [
+        "20241002162329",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+        "200",
+        "SBFRT4PB22JACVRLHBAALWYLAKYNSRGK"
+      ],
+      [
+        "20241009181116",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&lang=en",
+        "200",
+        "QILWMFTUQHNUHPALK3XET6DB4YGCR2MX"
+      ]
+    ]
+  },
+  {
+    "start": "20241101",
+    "end": "20241130",
+    "path": "www.bovada.lv/services/sports/event/",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241101&to=20241130&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "requested_utc": "2026-12-18T20:29:10.034545+00:00",
+    "http_status": "200",
+    "curl_exit": 0,
+    "sha256": "57c7cd8865f7b8a5542c635ab3c81a4c1437b19df17fb1ad9448d8e59cb6d384",
+    "status": "complete",
+    "indexed_row_count": 112,
+    "homepage_records": [
+      [
+        "20241108064816",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,1201,237,22888,226,238,22881,6000,215,1900,22889,5000,1200,1500,22877,22878,22886,22884,22883,1250,3300,2700,3700,7000&marketFilterId=def&liveOnly=true&lang=en",
+        "200",
+        "DQTEMQC3G3SZQ6XTEROPBIKAFAG7ZCXY"
+      ]
+    ]
+  },
+  {
+    "start": "20241201",
+    "end": "20241231",
+    "path": "www.bovada.lv/services/sports/event/",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241201&to=20241231&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=250",
+    "requested_utc": "2026-12-18T20:29:10.512285+00:00",
+    "http_status": "200",
+    "curl_exit": 0,
+    "sha256": "3bc039a627768bd2596892d458b9eca05156c8f4ef772e93c90cab3875295903",
+    "status": "complete",
+    "indexed_row_count": 187,
+    "homepage_records": [
+      [
+        "20241208234614",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,237,1201,22888,238,226,22881,6000,215,1900,1206,22889,5000,1200,1500,22877,22878,22886,22884,22883,2700,3700,7000&marketFilterId=def&liveOnly=true&lang=en",
+        "200",
+        "4KCSYMZAQFEUH2X2AII3FSU42UNWYMLF"
+      ]
+    ]
+  }
+]

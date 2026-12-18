@@ -1,0 +1,22 @@
+[
+  {
+    "capture_utc": "20241009134022",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/",
+    "cdx_digest": "DFUDG4CAGYHQHPZZHM4LCIBZSFCN4TOM",
+    "requested_utc": "2026-12-18T20:29:41.318432+00:00",
+    "http_status": "000",
+    "effective_url": "https://web.archive.org/web/20241009134022id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/",
+    "curl_exit": 7,
+    "status": "unresolved"
+  },
+  {
+    "capture_utc": "20241009181116",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&lang=en",
+    "cdx_digest": "QILWMFTUQHNUHPALK3XET6DB4YGCR2MX",
+    "requested_utc": "2026-12-18T20:29:41.319474+00:00",
+    "http_status": "000",
+    "effective_url": "https://web.archive.org/web/20241009181116id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&lang=en",
+    "curl_exit": 7,
+    "status": "unresolved"
+  }
+]
