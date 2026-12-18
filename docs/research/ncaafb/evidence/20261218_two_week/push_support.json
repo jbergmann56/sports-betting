@@ -1,0 +1,138 @@
+{
+  "counts": {
+    "FORWARD_2026_WEEK11/2026": {
+      "games": 67,
+      "key_lines": 7,
+      "key_pushes": 1,
+      "other_lines": 20,
+      "other_pushes": 1,
+      "pushes": 2,
+      "whole": 27
+    },
+    "HOLDOUT_2024/2024": {
+      "games": 142,
+      "key_lines": 22,
+      "key_pushes": 2,
+      "other_lines": 44,
+      "other_pushes": 0,
+      "pushes": 2,
+      "whole": 66
+    },
+    "TRAIN_2018_2022/2018": {
+      "games": 133,
+      "key_lines": 18,
+      "key_pushes": 1,
+      "other_lines": 58,
+      "other_pushes": 3,
+      "pushes": 4,
+      "whole": 76
+    },
+    "TRAIN_2018_2022/2020": {
+      "games": 48,
+      "key_lines": 5,
+      "key_pushes": 0,
+      "other_lines": 20,
+      "other_pushes": 0,
+      "pushes": 0,
+      "whole": 25
+    },
+    "TRAIN_2018_2022/2021": {
+      "games": 297,
+      "key_lines": 36,
+      "key_pushes": 3,
+      "other_lines": 121,
+      "other_pushes": 2,
+      "pushes": 5,
+      "whole": 157
+    },
+    "TRAIN_2018_2022/2022": {
+      "games": 284,
+      "key_lines": 23,
+      "key_pushes": 0,
+      "other_lines": 124,
+      "other_pushes": 2,
+      "pushes": 2,
+      "whole": 147
+    },
+    "holdout_week_10": {
+      "games": 45,
+      "key_lines": 6,
+      "key_pushes": 1,
+      "other_lines": 13,
+      "other_pushes": 0,
+      "pushes": 1,
+      "whole": 19
+    },
+    "holdout_week_11": {
+      "games": 48,
+      "key_lines": 9,
+      "key_pushes": 1,
+      "other_lines": 16,
+      "other_pushes": 0,
+      "pushes": 1,
+      "whole": 25
+    },
+    "holdout_week_12": {
+      "games": 49,
+      "key_lines": 7,
+      "key_pushes": 0,
+      "other_lines": 15,
+      "other_pushes": 0,
+      "pushes": 0,
+      "whole": 22
+    },
+    "week_12": {
+      "games": 61,
+      "key_lines": 9,
+      "key_pushes": 2,
+      "other_lines": 26,
+      "other_pushes": 2,
+      "pushes": 4,
+      "whole": 35
+    },
+    "week_13": {
+      "games": 50,
+      "key_lines": 10,
+      "key_pushes": 1,
+      "other_lines": 17,
+      "other_pushes": 0,
+      "pushes": 1,
+      "whole": 27
+    },
+    "weeks12_13": {
+      "games": 111,
+      "key_lines": 19,
+      "key_pushes": 3,
+      "other_lines": 43,
+      "other_pushes": 2,
+      "pushes": 5,
+      "whole": 62
+    }
+  },
+  "holdout_nonempty": {
+    "quote_utc": 0,
+    "score_utc": 0,
+    "start_utc": 0
+  },
+  "shadow_weeks12_13": {
+    "all_whole": {
+      "expected": 2.1789436597862553,
+      "independent_tail": 0.0656468625492002,
+      "observed": 5,
+      "whole": 62
+    },
+    "key": {
+      "expected": 1.2273233692706893,
+      "independent_tail": 0.12058730453186045,
+      "observed": 3,
+      "whole": 19
+    },
+    "other": {
+      "expected": 0.9516202905155657,
+      "independent_tail": 0.24623365046453788,
+      "observed": 2,
+      "whole": 43
+    }
+  },
+  "source_sha256": "3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30"
+}

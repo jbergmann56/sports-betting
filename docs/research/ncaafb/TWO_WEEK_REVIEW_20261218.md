@@ -81,4 +81,20 @@ From [the evidence directory](evidence/20261218_two_week/) run `python3 -m unitt
 
 The nine Dec 17 22:00 through Dec 18 06:00 Central scheduled attempts recorded no_update after 0.377–2.191 seconds each. The Dec 17 06:00 successful run took 180.2 seconds. There is no diagnostic trace establishing the cause. Removed the stale checkpoint from the existing task and verified that the revised live-branch instructions and unchanged hourly schedule are active. Delivery still needs a scheduled observation.
 
-**Next.** Check for a newly archived pregame packet and verify overnight delivery. With no new packet, audit season-by-season support for a push-calibration diagnostic in the original 142-game historical holdout. Check integer-line counts, key numbers, forecasts and outcomes before drawing any calibration conclusion.
+## Whole-number spreads
+
+Follow-up at parent `a8c32bf3d87583b8af4fba58901b5f43df737ab7`. Does the excess push count generalize outside Week 12, especially at absolute spreads 3 and 7? Read NCAAFB_SLOPE_SIGNAL_FORWARD_VALIDATION_ROWS.csv with its original SHA-256 `3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30`. Preserve the 762 training, 142 historical holdout and 67 Week 11 rows as distinct cohorts. No refitting. No data outside the saved cohorts. Count pushes when away margin plus spread equals zero. Exclude half lines from the rate. Historical rows contain margins and lines, with no saved full push vectors for this comparison.
+
+| Sample | Games | Pushes / whole | At ±3 or ±7 | Other whole |
+|---|---:|---:|---:|---:|
+| Training, 2018 and 2020–22 | 762 | 11/405 | 4/82 | 7/323 |
+| Holdout, 2024 weeks 10–12 | 142 | 2/66 | 2/22 | 0/44 |
+| 2026 Week 11 (retrospective for V3) | 67 | 2/27 | 1/7 | 1/20 |
+| 2026 Week 12 | 61 | 4/35 | 2/9 | 2/26 |
+| 2026 Week 13 | 50 | 1/27 | 1/10 | 0/17 |
+
+The 2024 holdout has pushes by week of 1/19, 1/25 and 0/22. All 142 rows lack quote_utc, score_utc and start_utc. Its label is a historical split, with no verified prospective or as-of evidence. In the two-week paired sample 3/19 key lines pushed (15.8%, nominal Wilson 95% 5.5–37.6%) vs 2/43 others (4.7%, 1.3–15.5%). Shadow expected 1.227 and 0.952 respectively. Convolving each game's Bernoulli mass under independence gives a 6.56% chance of at least five pushes overall, 12.06% for at least three on key lines and 24.62% for at least two elsewhere. These are exploratory, post-selection sensitivities. The cohorts, weeks and team effects are not interchangeable. The results do not establish a stable push calibration error or justify changing the key multipliers.
+
+Run `python3 push_support.py /path/to/NCAAFB_SLOPE_SIGNAL_FORWARD_VALIDATION_ROWS.csv` in the evidence directory. [Counts and sensitivity results](evidence/20261218_two_week/push_support.json). An independent SQLite aggregation agreed for every historical year. The suite above now passes 12 tests including sign handling and the exact tail on a synthetic pair.
+
+**Next.** Check the next scheduled report and screen new pregame evidence. If none is admissible, follow up the separate Dec 18 postseason research receipt and archived prediction ledger on the bowl branch. Verify whether any original timestamped forecasts, paired benchmarks and outcome-only records can be joined within their own release domain. Keep these separate from regular-season V3. If inputs remain unavailable, report exact missing paths and preserve the frozen release.
