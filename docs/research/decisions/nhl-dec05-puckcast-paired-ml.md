@@ -1,8 +1,8 @@
 # December 5 PuckCast and Day-0 moneyline comparison
 
-The archived provisional PuckCast export, Day-0 moneyline output, and later results ledger matched on all 12 December 5, 2026 home/away matchups. Using one home-win probability and one final result per physical game, mean squared probability error (Brier) was 0.191352 for PuckCast and 0.174888 for NHL-ML-DAY0-V1-2026-10-25. Day-0 minus PuckCast was -0.016464.
+The archived provisional PuckCast export, Day-0 moneyline output, and later results ledger matched on all 12 December 5, 2026 home/away matchups. Using one home-win probability and one final result per physical game, mean squared probability error (Brier) was 0.191352 for PuckCast and 0.167903 for NHL-ML-DAY0-V1-2026-10-25. Day-0 minus PuckCast was -0.023448.
 
-The snapshot directory is NHL-Dec05/Snapshot-20261205-1009 under the local Gambling outputs. Select the home team from Chat-Betsheet/NHL_BETSHEET_2026-12-05_1009CT_PUCKCAST.csv (p_win), and from final05/native/run/scored/day0_all.csv (market ML, model_p_win). Match date and ordered team pair to NHL_BETSHEET_2026-12-17/run/scoring/native/run/asof/results.csv. All 12 final-score rows cite the December 5 NHL score endpoint. Use the indicator that home goals exceed away goals.
+The snapshot directory is NHL-Dec05/Snapshot-20261205-1009 under the local Gambling outputs. Select the home team from Chat-Betsheet/NHL_BETSHEET_2026-12-05_1009CT_PUCKCAST.csv (p_win), and from final05/native/run/scored/day0_all.csv (market ML, exact model NHL-ML-DAY0-V1-2026-10-25, model_p_win). Match date and ordered team pair to NHL_BETSHEET_2026-12-17/run/scoring/native/run/asof/results.csv. All 12 final-score rows cite the December 5 NHL score endpoint. Use the indicator that home goals exceed away goals.
 
 | Artifact | SHA-256 |
 |---|---|
@@ -15,6 +15,19 @@ The HTML digest matched the local capture receipt and the source digest on each 
 
 ### Independent page check
 
-The saved HTML contains both rounded percentages in the game cards and the publisher's embedded todaysPredictions array. Comparing the 24 exported sides with the card accessibility labels found 22 exact matches. The CBJ and VAN export probabilities each fall 0.001 below the card label. The export is therefore a distinct precision convention. Reading homeWinProb directly from the embedded December 5 records and matching date and ordered teams uniquely to the final scores gives PuckCast Brier 0.191298287 across 12 games. Day-0 minus this source-based score is -0.016410693. Use the embedded result for the publisher comparison and retain the prior figure for export replay.
+The saved HTML contains both rounded percentages in the game cards and the publisher's embedded todaysPredictions array. Comparing the 24 exported sides with the card accessibility labels found 22 exact matches. The CBJ and VAN export probabilities each fall 0.001 below the card label. The export is therefore a distinct precision convention. Reading homeWinProb directly from the embedded December 5 records and matching date and ordered teams uniquely to the final scores gives PuckCast Brier 0.191298287 across 12 games. Day-0 minus this source-based score is -0.023394863. Use the embedded result for the publisher comparison and retain the prior figure for export replay.
 
 The native daily receipt records a start at 16:09:55 UTC and lists output digests for the combined scores and audit. It supplies neither a completion timestamp nor a direct digest for day0_all.csv. Pregame completion for that exact forecast file remains unverified.
+
+### Corrected model identity and three-slate comparison
+
+The earlier Dec 5 Day-0 figure of 0.174888 was misattributed. The score file contains both Day-0 and NHL ML V3. Keying by matchup before filtering the model allowed a later row to overwrite the intended forecast. Filtering by the exact model identifier first gives 12 unique home forecasts on Dec 5. The figures above incorporate that correction.
+
+| December date | Unique matched games | Day-0 Brier | Embedded PuckCast Brier |
+|---|---:|---:|---:|
+| 3 | 12 | .238307 | .246634 |
+| 4 | 4 | .182884 | .195474 |
+| 5 | 12 | .167903 | .191298 |
+| Game-weighted | 28 | .200216 | .215610 |
+
+For Dec 3 and 4 use NHL-Dec03-04/puckcast-decDD.html and finalDD/native/run/scored/day0_all.csv. HTML and score-file SHA-256 pairs are 60d3cfd63d75547028b0afde6802afc9b804b715d3a56d48539b7c6e30e216b6 / 7ae1a13869147df1fc6461f01830ba41ab157ed78b9840c62bab87bc6e4edbc6 and d31837933cb5ad3d46bab8b4d0a9332ce5c0232c03656a23a1e1aa36bb93ce41 / 3891c46a3735fd984d99876911e7222b3f28920651080186e112bc89232d62f8 respectively. Read homeWinProb on the matching gameDate. All 28 dated team pairs matched the results ledger and exact model. Three consecutive slates in one calendar week provide descriptive evidence only.
