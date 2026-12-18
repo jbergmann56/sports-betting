@@ -63,3 +63,10 @@ The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksu
 2026-12-09 attribution: the NBA look-back (`retro_nba`) also groups settled tickets by broad V3 EV bucket for research rows. This is reporting only; no release, tier rule or registry role changed.
 
 2026-12-09 look-back calibration columns (observed vs predicted) added to `retro_nba` segments. Reporting only; no release, tier rule or registry role changed.
+
+2026-12-18 NCAAFB. [R1 research](research/decisions/2026-12-18-ncaafb-bowls.md)
+evaluates separate outcome-only candidates. No release promotion, registry
+mutation, published-forecast certification or postseason betting authorization
+is granted. R13, all prior forecasts, stakes and recorded authorizations remain
+unchanged. The 2026 playoff extension uses the same retrospective research
+scope. Reviewed account links affect reporting only.

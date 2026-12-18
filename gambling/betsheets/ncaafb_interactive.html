@@ -22,13 +22,14 @@ td.status { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
 </head>
 <body>
 <h1>NCAAFB research betsheet</h1>
+<p id="coverage" hidden></p>
 <p>Research only. Conditional EV excludes pushes; conditional Full Kelly is a single-bet diagnostic.</p>
 <form id="filters">
   <button type="reset">Reset</button>
 </form>
 <p id="count" aria-live="polite"></p>
 <div class="scroll"><table aria-label="NCAAFB model records"><thead><tr>
-<th>Time CT</th><th>Bet</th><th>Model</th><th>Segment</th><th>Tier</th><th>EV</th><th>Certified SP+ EV</th><th>SP+ ML EV (retrospective, unverified)</th>
+<th>Time CT</th><th>Bet</th><th>Model</th><th>Segment</th><th>Tier</th><th id="score" hidden>Score</th><th>EV</th><th>Certified SP+ EV</th><th>SP+ ML EV (retrospective, unverified)</th>
 <th>Champion EV</th><th>Champion Conditional EV</th><th>Challenger EV</th><th>Challenger Conditional EV</th>
 <th>Shadow V3 EV</th><th>Shadow V3 Conditional EV</th><th>Shared ML EV</th><th>Shared ML Conditional EV</th><th>Shared PFPA EV</th><th>Shared PFPA Conditional EV</th>
 <th>Full Kelly</th><th>Adj. Kelly</th><th>Cash P&amp;L</th><th>$/Bet</th><th>Paper P&amp;L</th><th>Status</th>
@@ -36,6 +37,15 @@ td.status { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
 <script id="betsheet" type="application/json">__BETSHEET__</script>
 <script>
 const sheet = JSON.parse(document.querySelector('#betsheet').textContent);
+if (sheet.coverage) {
+  const c = sheet.coverage;
+  const info = document.querySelector('#coverage');
+  info.hidden = document.querySelector('#score').hidden = false;
+  info.textContent = [c.mode, c.selection_utc, c.scheduled_games + ' confirmed games',
+    (c.SCORED_EV || 0) + ' EV rows', (c.SCORED_CONDITIONAL_EV || 0) + ' conditional EV rows',
+    (c.EVALUATED_NO_PROBABILITY || 0) + ' passes without probability',
+    (c.UNSCORED || 0) + ' unscored rows'].join(' · ');
+}
 const form = document.querySelector('#filters');
 const records = document.querySelector('#records');
 const count = document.querySelector('#count');
@@ -83,6 +93,7 @@ function tableRow(row) {
   cell(row.Model);
   cell(row.Segment, null, meta.segment_null_reason);
   cell(row.Tier);
+  if (sheet.coverage) cell(meta.numeric_score_status, null, meta.status_reason);
   cell(row.EV, percent, meta.ev_null_reason || meta.status, true);
   cell(meta.baseline_ev, percent, meta.baseline_status, true);
   cell(meta.published_spplus_ml_ev_research, percent, meta.published_spplus_ml_ev_status, true);

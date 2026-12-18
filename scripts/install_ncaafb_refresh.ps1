@@ -1,0 +1,33 @@
+# Install a new, immutable runtime from the current commit. Keep all earlier deployments.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+if ((Get-TimeZone).Id -ne 'Central Standard Time') { throw 'Expected Central time on this host' }
+$commit = (git -C $root rev-parse HEAD).Trim()
+if ($commit -notmatch '^[0-9a-f]{40}$') { throw 'Invalid Git revision' }
+$runtime = Join-Path $root ".local_archive\ncaafb-scheduled\$commit"
+$model = '.local_archive\NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip'
+$source = Join-Path $root $model
+if ((Get-FileHash -LiteralPath $source).Hash -ne '01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247') {
+    throw 'Incorrect R13 archive'
+}
+if (!(Test-Path -LiteralPath (Join-Path $root '.venv\Scripts\python.exe'))) { throw 'Missing environment' }
+if (Test-Path -LiteralPath $runtime) { throw "Already deployed $commit" }
+New-Item -ItemType Directory -Path "$runtime\.local_archive" -Force | Out-Null
+git -C $root archive --format=zip "--output=$runtime\app.zip" $commit -- gambling scripts/morning_ncaafb.ps1
+if ($LASTEXITCODE -ne 0) { throw 'Archive creation failed' }
+Expand-Archive -LiteralPath "$runtime\app.zip" -DestinationPath $runtime
+Copy-Item -LiteralPath $source -Destination (Join-Path $runtime $model)
+$runner = Join-Path $runtime 'scripts\morning_ncaafb.ps1'
+if (!(Test-Path -LiteralPath $runner)) { throw 'Missing runner' }
+$task = 'Gambling NCAAFB morning'
+$prior = Get-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
+if ($prior -and $prior.Description -notlike 'Read-only NCAAFB research through January 27, 2027.*') {
+    throw 'Task name belongs to an unrelated job'
+}
+$action = New-ScheduledTaskAction -Execute (Get-Command powershell.exe).Source -WorkingDirectory $runtime -Argument (
+    '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "' + $runner + '" -Repository "' + $root + '"')
+$trigger = New-ScheduledTaskTrigger -Daily -At '07:00'
+$trigger.EndBoundary = '2027-01-27T23:59:59'
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+$principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
+Register-ScheduledTask -TaskName $task -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description "Read-only NCAAFB research through January 27, 2027. $commit" -Force

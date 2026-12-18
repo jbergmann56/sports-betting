@@ -83,6 +83,12 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
     translated = []
     for row, versions in zip(rows, comparison_columns(rows), strict=True):
         record = translate(row)
+        if row.get("numeric_score_status"):
+            if row["market"] == "Total":
+                record["Bet"] = row["matchup"] + " " + record["Bet"]
+            if row["odds"]:
+                record["Bet"] += f" ({numeric(row['odds']):+g})"
+            record["Score"] = row["numeric_score_status"]
         record["Baseline EV"] = numeric(row.get("baseline_ev"))
         record["published_spplus_ml_ev_research"] = numeric(row.get("published_spplus_ml_ev_research"))
         for version, label in MODELS.items():
@@ -92,6 +98,12 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
         translated.append(record)
     chat = project(translated, "NCAAFB")
     columns, records = excel_rows(translated, "NCAAFB")
+    if "Score" in columns:
+        columns.remove("Score")
+        columns.insert(columns.index("Tier") + 1, "Score")
+        if "published_spplus_ml_ev_research" in columns:
+            columns.remove("published_spplus_ml_ev_research")
+            columns.insert(columns.index("EV") + 1, "published_spplus_ml_ev_research")
     return chat, {"columns": columns, "rows": records}, {
         "ledger_sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),
         "input_records": len(rows), "export_records": len(records),
@@ -105,7 +117,14 @@ def build_daily(archive, *, standardized_xlsx=False, published_spplus=None,
     receipt = run(archive, **options)
     chat, export, presentation = render_ledger(output / "all.csv", published_spplus=published_spplus,
                                               spplus_aliases=spplus_aliases)
+    write_views(output, chat, export, presentation, standardized_xlsx)
+    return {"scoring": receipt, "presentation": presentation}
+
+
+def write_views(output, chat, export, presentation, standardized_xlsx):
     interactive = project(export["rows"], "NCAAFB", positive_only=False)
+    if "scope" in presentation:
+        interactive["coverage"] = {k: v for k, v in presentation.items() if k != "numerical_coverage"}
     for name, data in (("chat_display.json", chat), ("all_records_display.json", interactive),
                        ("complete_export.json", export),
                        ("presentation_receipt.json", presentation)):
@@ -121,7 +140,6 @@ def build_daily(archive, *, standardized_xlsx=False, published_spplus=None,
     if standardized_xlsx:
         from .ncaafb_workbook import write_workbook
         write_workbook(chat, export, presentation, output / "standardized_betsheet.xlsx")
-    return {"scoring": receipt, "presentation": presentation}
 
 
 def build_from_paste(archive, text, *, day, output, standardized_xlsx=False, **options):
