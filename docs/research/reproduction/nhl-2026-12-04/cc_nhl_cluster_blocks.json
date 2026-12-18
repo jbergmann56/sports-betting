@@ -1,0 +1,554 @@
+[
+  {
+    "collection": "CC-MAIN-2021-04",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-04/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00218.gz",
+        "offset": 88670278,
+        "length": 203506,
+        "sha256": "568d25e22f6bc060be6f3c11e7b4eaa99075d907c82b6b0e4b0f0d64606e9fa8"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:26.933915+00:00",
+    "total_domain_rows": 1057
+  },
+  {
+    "collection": "CC-MAIN-2021-10",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-10/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00217.gz",
+        "offset": 145627787,
+        "length": 189655,
+        "sha256": "2f47a77768cd485c8618445faec301406479d9f19c3aa0c10d7189981977569c"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:26.523905+00:00",
+    "total_domain_rows": 634
+  },
+  {
+    "collection": "CC-MAIN-2021-17",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-17/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00216.gz",
+        "offset": 566586915,
+        "length": 206985,
+        "sha256": "985c8221a013bf2931d76890cb4abc6d4d0bb8076e05e48df0bda0f29a61d1e9"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:09.046979+00:00",
+    "total_domain_rows": 1125
+  },
+  {
+    "collection": "CC-MAIN-2021-21",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-21/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00216.gz",
+        "offset": 771088904,
+        "length": 202619,
+        "sha256": "86abd79e97970cd0509aeb524de114577bc1b767420c9a97f95f31eb0de16426"
+      },
+      {
+        "file": "cdx-00216.gz",
+        "offset": 771291523,
+        "length": 198474,
+        "sha256": "3682ff3fd876b951a2644d5a2f52d817cdf19fbf3b0548ddd097f47ed6508855"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:26.206280+00:00",
+    "total_domain_rows": 1103
+  },
+  {
+    "collection": "CC-MAIN-2021-25",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-25/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00219.gz",
+        "offset": 543956,
+        "length": 208580,
+        "sha256": "6b73163a953f3dc8fa4911c64fdedf2100dd32a89477805555aec951980fcd84"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:26.098898+00:00",
+    "total_domain_rows": 1144
+  },
+  {
+    "collection": "CC-MAIN-2021-43",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-43/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00218.gz",
+        "offset": 699263971,
+        "length": 218102,
+        "sha256": "c52a7b6ca16427b29d8b53884a077e608364375347b84ad8809204310fb3ac18"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:26.372684+00:00",
+    "total_domain_rows": 2008
+  },
+  {
+    "collection": "CC-MAIN-2021-49",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-49/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00217.gz",
+        "offset": 444959092,
+        "length": 222959,
+        "sha256": "ce66615f7594d65963bb9b93b6bb998421ee3b95f24dd323e91585df31c413b5"
+      },
+      {
+        "file": "cdx-00217.gz",
+        "offset": 445182051,
+        "length": 194687,
+        "sha256": "1c58a49fc0bd15e6896c60e3ce7e602f60a97aaae05e0775cd1260b73a9d3a30"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:25.370920+00:00",
+    "total_domain_rows": 1756
+  },
+  {
+    "collection": "CC-MAIN-2022-05",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2022-05/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00217.gz",
+        "offset": 685511429,
+        "length": 196617,
+        "sha256": "b4015f95e6c35a0bc6e3ad872b69154e4114c2a6b6626be2a50ce494354f11fa"
+      },
+      {
+        "file": "cdx-00217.gz",
+        "offset": 685708046,
+        "length": 199716,
+        "sha256": "b6a9885924570fc35ed15e95c702484c690710faf1ce212583ab95126e8863da"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:09.196911+00:00",
+    "total_domain_rows": 2285
+  },
+  {
+    "collection": "CC-MAIN-2022-21",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2022-21/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00218.gz",
+        "offset": 97613313,
+        "length": 204819,
+        "sha256": "12a9dfcdf28e2dba49549c08434886ef67d4286b9e5276921f886dc5ef878131"
+      },
+      {
+        "file": "cdx-00218.gz",
+        "offset": 97818132,
+        "length": 205834,
+        "sha256": "8380dc345d2fc23f58562d9963f4f1f9458b52a84f4e92ff236acbb9813a7118"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:25.034794+00:00",
+    "total_domain_rows": 2084
+  },
+  {
+    "collection": "CC-MAIN-2022-27",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2022-27/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00220.gz",
+        "offset": 433703850,
+        "length": 210243,
+        "sha256": "0bcb81345599bfc3acb54887e55e994d16ed449e314f05e33b63025b00da72a1"
+      },
+      {
+        "file": "cdx-00220.gz",
+        "offset": 433914093,
+        "length": 203443,
+        "sha256": "f85e63f14fa228e09648dfc1a0334e8ff81a2bae5b23996db580137a2c173c6f"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:24.855884+00:00",
+    "total_domain_rows": 1603
+  },
+  {
+    "collection": "CC-MAIN-2022-40",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2022-40/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00222.gz",
+        "offset": 635257024,
+        "length": 194558,
+        "sha256": "0ea0808d764ca2369d767ba0d4be18d0252788312e94dc6c8668932240323264"
+      },
+      {
+        "file": "cdx-00222.gz",
+        "offset": 635451582,
+        "length": 197915,
+        "sha256": "0ff0c8015b77d6a52829682ce01a5ba3041c03ed44c598b8a5fa561fe26c6a7a"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:24.643958+00:00",
+    "total_domain_rows": 1138
+  },
+  {
+    "collection": "CC-MAIN-2022-49",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2022-49/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00224.gz",
+        "offset": 728400835,
+        "length": 198702,
+        "sha256": "de39453efcf17f25af2e12d0924e75c1db97b0ff66698ded5fa3b902079a09bc"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:24.685749+00:00",
+    "total_domain_rows": 1634
+  },
+  {
+    "collection": "CC-MAIN-2023-06",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2023-06/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00225.gz",
+        "offset": 147930105,
+        "length": 203344,
+        "sha256": "a9f39c4b1f768a8b523bc658ba64827d92c02cf8fa5f0c531cca370285224613"
+      },
+      {
+        "file": "cdx-00225.gz",
+        "offset": 148133449,
+        "length": 201345,
+        "sha256": "aa8d5567545a43cf45c13600b271d8ee1975bd55879d75ae3290ddfda1fb4003"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:09.243567+00:00",
+    "total_domain_rows": 1792
+  },
+  {
+    "collection": "CC-MAIN-2023-14",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2023-14/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00223.gz",
+        "offset": 555998277,
+        "length": 194836,
+        "sha256": "a18cddd245a38ce3296bca4a59155d543fafe6945252e26951c4fe0dbbfdd479"
+      },
+      {
+        "file": "cdx-00223.gz",
+        "offset": 556193113,
+        "length": 207278,
+        "sha256": "ebae54f6c06cf610f1342df302e857e3579384e9c41faecf5c45e10f61497044"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:23.797321+00:00",
+    "total_domain_rows": 2444
+  },
+  {
+    "collection": "CC-MAIN-2023-23",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2023-23/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00225.gz",
+        "offset": 640483976,
+        "length": 207938,
+        "sha256": "38703a923b7ce795d5198d091e75ce4a63b3f516950da6b487f4b1388211797d"
+      },
+      {
+        "file": "cdx-00225.gz",
+        "offset": 640691914,
+        "length": 202471,
+        "sha256": "8639b4383d24a1cc255c1f62bb05182594527e3021b13ca8b74df14c3eb831ec"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:23.682116+00:00",
+    "total_domain_rows": 2613
+  },
+  {
+    "collection": "CC-MAIN-2023-40",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2023-40/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00224.gz",
+        "offset": 494863204,
+        "length": 204898,
+        "sha256": "ade8948a272cf7fb085f4ca4fa8f7237347cc213cc0319bbf4c3d7f27e0581ef"
+      },
+      {
+        "file": "cdx-00224.gz",
+        "offset": 495068102,
+        "length": 171404,
+        "sha256": "8252832d9bf3245fdc7dae71cb41161a541ae1f1cfee5f37276eb7292c42be5d"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:23.350821+00:00",
+    "total_domain_rows": 2679
+  },
+  {
+    "collection": "CC-MAIN-2023-50",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2023-50/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00218.gz",
+        "offset": 727157137,
+        "length": 196751,
+        "sha256": "789c09015f3e2528715fa93753d368f6aecdb52a753b4e30f0a625e3d47c1a17"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:23.218014+00:00",
+    "total_domain_rows": 1195
+  },
+  {
+    "collection": "CC-MAIN-2024-10",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2024-10/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00219.gz",
+        "offset": 562125401,
+        "length": 203604,
+        "sha256": "6ba45468989bed909b31aad499d7b0f89421d50740823652f1c53b4e9a436acd"
+      },
+      {
+        "file": "cdx-00219.gz",
+        "offset": 562329005,
+        "length": 192019,
+        "sha256": "d49560f866c194af7915adc4560539c704c9c96b82d114322581c31ff3544bd0"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:09.186146+00:00",
+    "total_domain_rows": 2226
+  },
+  {
+    "collection": "CC-MAIN-2024-18",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2024-18/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00221.gz",
+        "offset": 629770071,
+        "length": 207237,
+        "sha256": "258d185312ff365c77ee22c177f263c47c5c37589df346d3d2a65e3a0abe3a0f"
+      },
+      {
+        "file": "cdx-00221.gz",
+        "offset": 629977308,
+        "length": 199269,
+        "sha256": "d02bb7a1a5d5db3c5f57152bab8b83d40f68f641a0621d8240862646536bfbf8"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:23.178518+00:00",
+    "total_domain_rows": 1941
+  },
+  {
+    "collection": "CC-MAIN-2024-22",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2024-22/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00220.gz",
+        "offset": 336272864,
+        "length": 207224,
+        "sha256": "f03a039eac4bab2e97b0b87995f90113a982d7b4ac5822db684e30c13290655f"
+      },
+      {
+        "file": "cdx-00220.gz",
+        "offset": 336480088,
+        "length": 203256,
+        "sha256": "29d50d87c52bbb9845238c38ca1783b5d88e15fb86a19bac82a342e6de3f7636"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:22.194547+00:00",
+    "total_domain_rows": 1755
+  },
+  {
+    "collection": "CC-MAIN-2024-26",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2024-26/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00220.gz",
+        "offset": 226378961,
+        "length": 195530,
+        "sha256": "4f1d2c4e63ede4794756a8ced6084ab66d1eb081bf5aacab024f25fe2624587b"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:22.198339+00:00",
+    "total_domain_rows": 1532
+  },
+  {
+    "collection": "CC-MAIN-2024-42",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2024-42/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00217.gz",
+        "offset": 475376224,
+        "length": 212546,
+        "sha256": "29786910c6ec347e629b67a5ac78201e1527e03565d3d298767c779257c087f6"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:21.838494+00:00",
+    "total_domain_rows": 1971
+  },
+  {
+    "collection": "CC-MAIN-2024-46",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2024-46/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00217.gz",
+        "offset": 833963215,
+        "length": 209503,
+        "sha256": "19efc3a2c78d7a28f6a281d8c71855b4d215594247c4cde25e3364e702281cad"
+      },
+      {
+        "file": "cdx-00217.gz",
+        "offset": 834172718,
+        "length": 212010,
+        "sha256": "3716bf7c9f29cca3344d6ce534e8b930ad34f1e1652e2632c433329a0b139f3d"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:21.705852+00:00",
+    "total_domain_rows": 2774
+  },
+  {
+    "collection": "CC-MAIN-2024-51",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2024-51/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00217.gz",
+        "offset": 533599638,
+        "length": 214526,
+        "sha256": "846ec097006ddb1ecb04c56b3d4e2ebece743eb9c57c8cb26e704b890d8241e8"
+      },
+      {
+        "file": "cdx-00217.gz",
+        "offset": 533814164,
+        "length": 211343,
+        "sha256": "c5f69a23f2e6e62839454b58b44105cf683bc2b025a010b1ea9bc4244c72a01a"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:21.590327+00:00",
+    "total_domain_rows": 2482
+  },
+  {
+    "collection": "CC-MAIN-2025-05",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2025-05/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00219.gz",
+        "offset": 370060921,
+        "length": 222032,
+        "sha256": "e69b5df32df18bbcbefc90377e64951aa1d08a147b89eb6aaaa916ac628c637d"
+      },
+      {
+        "file": "cdx-00219.gz",
+        "offset": 370282953,
+        "length": 202519,
+        "sha256": "1e5001c570ecb3d0d99a1c61dca359de53c536f5b0b92c36b0c8d90fb65c1878"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:20.219500+00:00",
+    "total_domain_rows": 1555
+  },
+  {
+    "collection": "CC-MAIN-2025-08",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2025-08/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00220.gz",
+        "offset": 534726849,
+        "length": 209118,
+        "sha256": "db815b1a9faabce298858b2a2d612c0fab734a17ef5be2f60bf352ea6baf58ee"
+      },
+      {
+        "file": "cdx-00220.gz",
+        "offset": 534935967,
+        "length": 199793,
+        "sha256": "fb115d3517b2750e2375fe10fff3a4607eecbbd344a067892c4e19c13a148ecf"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:09.212610+00:00",
+    "total_domain_rows": 1293
+  },
+  {
+    "collection": "CC-MAIN-2025-13",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2025-13/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00219.gz",
+        "offset": 78539840,
+        "length": 216461,
+        "sha256": "4df1a06e3ffe62075d91531f52b388a95b89919ec042eab9d7bee31c02551f29"
+      },
+      {
+        "file": "cdx-00219.gz",
+        "offset": 78756301,
+        "length": 217461,
+        "sha256": "ebeb00285f9a1059bde506994c2f109c5953a8e525d9548ddc4520d9cafdd210"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:20.200999+00:00",
+    "total_domain_rows": 2332
+  },
+  {
+    "collection": "CC-MAIN-2025-18",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2025-18/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00218.gz",
+        "offset": 669986953,
+        "length": 225426,
+        "sha256": "bda2c05dd12c5420cae714a44eb4fa20fff5a2ccb45cc8922c136382cb743080"
+      },
+      {
+        "file": "cdx-00218.gz",
+        "offset": 670212379,
+        "length": 212661,
+        "sha256": "52aebf23b7795c4f28d763d9beca911a3db0fc508d3e96c10b4f2178e0f76ce3"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:20.371699+00:00",
+    "total_domain_rows": 3454
+  },
+  {
+    "collection": "CC-MAIN-2025-21",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2025-21/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00220.gz",
+        "offset": 165695898,
+        "length": 226628,
+        "sha256": "d19790867058849e680b0c9ee9c5a81185d9ec4a9bf0b2e2365575f45cf96bc1"
+      },
+      {
+        "file": "cdx-00220.gz",
+        "offset": 165922526,
+        "length": 209978,
+        "sha256": "3999ce19196dc7edac1cd773c200e670a973c63b383b38b2c1a7338d1ab43102"
+      },
+      {
+        "file": "cdx-00220.gz",
+        "offset": 166132504,
+        "length": 204647,
+        "sha256": "fa1bacb9cc0f438d7b5679a9838864ff017e43787d9eeeda90dfc50f9a729b64"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:20.390567+00:00",
+    "total_domain_rows": 3855
+  },
+  {
+    "collection": "CC-MAIN-2025-26",
+    "base": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2025-26/indexes/",
+    "blocks": [
+      {
+        "file": "cdx-00218.gz",
+        "offset": 240738212,
+        "length": 221979,
+        "sha256": "ff7678383e040270b6eaf783cbb5c315122a90822093ed0719b419a883f1858c"
+      },
+      {
+        "file": "cdx-00218.gz",
+        "offset": 240960191,
+        "length": 207545,
+        "sha256": "78ab6bb2a072a5d68d710937b85a810995fea00f57ba55fc28ec8f57ab1442fe"
+      }
+    ],
+    "completed_utc": "2026-12-18T21:03:20.430218+00:00",
+    "total_domain_rows": 2740
+  }
+]
