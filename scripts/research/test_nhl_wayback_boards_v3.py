@@ -48,3 +48,27 @@ class ExpandedMarketBoardsTests(unittest.TestCase):
             self.assertEqual(int(row["seconds_since_end_minute"]), gap)
             self.assertGreaterEqual(gap, 60)
             self.assertEqual(row["timing"], "AFTER_END_MINUTE")
+
+    def test_older_gap_observation_preserves_book_and_workbook_identity(self):
+        folder = Path(__file__).resolve().parents[2] / "docs/research/reproduction/nhl-2026-12-04"
+        with (folder / "wayback_pre2023_multisport_side_observations.csv").open(newline="") as source:
+            sides = list(csv.DictReader(source))
+        gap = json.loads((folder / "pre2023_gap_observed_under_2021020191.json").read_text())
+        self.assertIsNone(gap["original_under"])
+        self.assertEqual((gap["original_market_source"], gap["observed_book"]), ("Workbook", "Bovada"))
+        totals = {r["side"]: r for r in sides if r["game_id"] == gap["game_id"] and r["market"] == "Total"}
+        self.assertEqual(totals["U"], gap["observed_under"])
+        self.assertEqual(totals["U"]["american"], "-120")
+        self.assertEqual(totals["O"]["american"], "EVEN")
+        self.assertEqual({r["handicap"] for r in totals.values()}, {gap["original_total"]})
+        self.assertEqual({r["capture_utc"] for r in totals.values()}, {"20211110004840"})
+        manifests = json.loads((folder / "wayback_pre2023_gap_multisport_manifest.json").read_text())
+        verified = {(r["capture_utc"], r["url"], r["sha256"]) for r in manifests if r["status"] == "digest_verified"}
+        games = {r["game_id"] for r in sides}
+        self.assertEqual(len(games), 20)
+        self.assertCountEqual([(r["game_id"], r["market"], r["side"]) for r in sides],
+                              [(g, m, s) for g in games for m in ("Moneyline", "Puck Line", "Total")
+                               for s in ("OU" if m == "Total" else "AH")])
+        for r in sides:
+            self.assertGreater(int(r["seconds_before_league_start"]), 0)
+            self.assertIn((r["capture_utc"], r["original_url"], r["response_sha256"]), verified)
