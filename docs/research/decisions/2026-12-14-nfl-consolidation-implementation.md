@@ -64,3 +64,11 @@ Berg: "this is a personal app, so security isn't a critical concern." From this 
 ## CI correction (2026-12-15)
 
 `tests/test_nfl_exchange.py` runs the frozen NFL scorer, which needs numpy; the offline CI job does not install it, so the head `eb27f2e` failed. The class now uses the repository's `MODEL_ENV` skip and runs in the `modeldata` CI job, which has the pinned model environment. Test and CI wiring only; no runtime code changed. `main` (PRs #76, #77, #81) was merged in the same push.
+
+## C18, C19 and C5 closed (2026-12-17)
+
+- C18: the 2026-12-15 import, DQ run 7, link run 1 and a balanced weekly report ran on the live accounts database.
+- C19: the watch week closed with two documented capture failures (stale Bovada CDN on 12/16 and 12/17 morning), accepted by the owner; every run that completed is CERTIFIED.
+- C5: three Week 15 slates, no unexplained material difference.
+
+Evidence: `2026-12-17-nfl-consolidation-cutover.md` and `docs/research/nfl/2026-12-17-nfl-watch-week-receipt.json`.

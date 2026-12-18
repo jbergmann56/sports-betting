@@ -1,6 +1,6 @@
 # NFL consolidation cutover (C20) — DRAFT, not for approval yet
 
-Status: DRAFT_PENDING_C18_C19. Prepared 2026-12-14 CT by Claude Code. This record asks for no change to any model release, tier, calibration or sizing. It would close the ChatGPT-to-repo NFL consolidation: the repo becomes the only NFL bet-sheet, attribution and model-data workflow, with ChatGPT verifying from model-only exports.
+Status: SUPERSEDED 2026-12-17 by `2026-12-17-nfl-consolidation-cutover.md` (kept as history). Was DRAFT_PENDING_C18_C19. Prepared 2026-12-14 CT by Claude Code. This record asks for no change to any model release, tier, calibration or sizing. It would close the ChatGPT-to-repo NFL consolidation: the repo becomes the only NFL bet-sheet, attribution and model-data workflow, with ChatGPT verifying from model-only exports.
 
 ## Criteria and state
 
