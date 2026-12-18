@@ -125,3 +125,7 @@ Counts are team perspectives before the required +1.5 or -1.5 selection. Familie
 | 2024–25 | 1,398 | 37 | 12 | 59 |
 
 For reproduction select ML_outcome as the single row per game in the pinned CSV, sort by start_time_utc and game_id, and project only the six identity fields and the three presence flags. Unique game IDs and complete identity fields were verified before export. LF-encoded CSV SHA-256 is 604a13e8975fc72729fded2796e6bb439f95ecf2be4606d22f7d0dd3da3a0861. Other archived datasets can have different field coverage.
+
+### Date coverage of the overlap sample
+
+Grouping the published recovery index by league date and the three market-presence flags yields 301 distinct games with any pair in 2022–23. All fall between October 11 and November 27, 2022 inclusive (119 October games, 182 November games). Of these, 300 have all three markets and one has ML and OU only. In 2023–24 all 1,400 games lack paired fields. In 2024–25 exactly 59 games have any market pair, all between October 8 and 23, 2024. Twelve have all three markets, 25 have ML and OU, and 22 have OU alone. The ML and PL overlap starts October 14. In total 360 distinct games can support a field comparison, including 312 with all three markets. Agreement on these games could test an archive's early-season mapping. Later regular-season and playoff pricing require separate evidence. These counts use presence indicators and exclude outcomes.
