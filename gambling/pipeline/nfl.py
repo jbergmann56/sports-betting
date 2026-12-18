@@ -19,6 +19,11 @@ Two entry points share one core (migration step F2):
 * :func:`run_nfl_week` scores a whole NFL week from any supported board (capture CSV, pasted pipe table, ChatGPT long
   quotes CSV, ``board.json``; see :mod:`gambling.pipeline.nfl_board`). It keeps per-game freshness and start-time
   provenance, excludes games already started at quote time (UNSCORED, with the reason) and writes one run folder.
+  Exclusions (Phase 1, 2026-12-18), first applicable code is the sheet reason: ``MISSING_PREGAME_RECEIPT`` (a manual
+  board side with no quote time, only ``--received-at``), ``KICKOFF_UNKNOWN``, ``STARTED_AT_QUOTE_TIME``,
+  ``KICKOFF_NOT_INDEPENDENTLY_VERIFIED``. The manifest lists each code separately (``excluded_started`` is started
+  games only). If every game is excluded the run is BLOCKED with per-reason counts and an audit-only ``blocked.json``
+  (inputs kept and hashed; no sheet, record or pin).
 * :func:`run_nfl_daily` is a thin wrapper: the games of one capture that start on a Central date.
 """
 from __future__ import annotations
@@ -39,7 +44,7 @@ from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, central_
                                       new_run_dir, runtime_environment, sha, write_slate_capture)
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
 
-PIPELINE_ID = "gambling.pipeline.nfl/3"
+PIPELINE_ID = "gambling.pipeline.nfl/4"
 SHEET_RELEASES = (CHAMPION_SLATE, CHALLENGER_SLATE, CHAMPION, CHALLENGER)
 # feature cutoff -> what each column group of that run's frozen sheet is recorded as
 RUN_MAPPINGS = {
@@ -50,6 +55,31 @@ UNVERIFIED_KICKOFF_REASON = ("KICKOFF_NOT_INDEPENDENTLY_VERIFIED: the only start
                              "capture start time is needed to cross-check it (shared-contract.md), so the game is not scored")
 STARTED_REASON = ("STARTED_AT_QUOTE_TIME: the quote was read at or after the game's earliest known start; "
                   "pregame scoring only")
+MISSING_RECEIPT_REASON = ("MISSING_PREGAME_RECEIPT: no quote time for at least one side of the manual board (only a "
+                          "received/processing time); historical or unverified, audit-only, not scored")
+UNKNOWN_KICKOFF_REASON = ("KICKOFF_UNKNOWN: no start time on the board or in the schedule; pregame status cannot be "
+                          "checked and a start time is never invented")
+# exclusion code -> sheet reason, in precedence order (the first applicable one is the row's status reason)
+EXCLUSION_REASONS = {
+    nfl_board.MISSING_RECEIPT: MISSING_RECEIPT_REASON,
+    "KICKOFF_UNKNOWN": UNKNOWN_KICKOFF_REASON,
+    nfl_board.STARTED: STARTED_REASON,
+    "KICKOFF_NOT_INDEPENDENTLY_VERIFIED": UNVERIFIED_KICKOFF_REASON,
+}
+
+
+def exclusion_codes(g: dict) -> list[str]:
+    """Every reason a game cannot be scored, in precedence order (empty: eligible)."""
+    codes = []
+    if g.get("receipt_status") == nfl_board.MISSING_RECEIPT:
+        codes.append(nfl_board.MISSING_RECEIPT)
+    if g["start_source"] == nfl_board.START_UNKNOWN:
+        codes.append("KICKOFF_UNKNOWN")
+    if g["started"] is True:
+        codes.append(nfl_board.STARTED)
+    elif g["start_source"] == nfl_board.START_SCHEDULE:
+        codes.append("KICKOFF_NOT_INDEPENDENTLY_VERIFIED")
+    return codes
 
 
 def _read_schedule(games_csv: Path) -> list[dict]:
@@ -65,13 +95,19 @@ def _read_schedule(games_csv: Path) -> list[dict]:
 def run_nfl_week(week: Optional[int], board: Path, out_root: Path, scoring_db: Optional[Path], games_csv: Path,
                  as_of_utc: Optional[str] = None, authority: Optional[Authority] = None,
                  now: Optional[datetime] = None, _raw_override: Optional[Path] = None,
-                 accounts_db: Optional[Path] = None, nfelo: Optional[dict] = None) -> dict:
+                 accounts_db: Optional[Path] = None, nfelo: Optional[dict] = None,
+                 received_at_utc: Optional[str] = None) -> dict:
     """Score a whole NFL week from one board file. ``week`` may be None for a capture (derived from the schedule);
-    a pasted board needs it. ``as_of_utc`` is the user-asserted read time of a pasted board."""
+    a pasted board needs it. ``as_of_utc`` is the user-asserted read time of a pasted board (a quote time);
+    ``received_at_utc`` is when a manual board was received/processed (recorded separately, never a quote time)."""
     started = now or datetime.now(timezone.utc)
     games = _read_schedule(games_csv)
     board = Path(board)
-    loaded = nfl_board.load_board(board, games=games, week=week, as_of_utc=as_of_utc)
+    loaded = nfl_board.load_board(board, games=games, week=week, as_of_utc=as_of_utc,
+                                  received_at_utc=received_at_utc)
+    if loaded["received_at_utc"] and datetime.fromisoformat(loaded["received_at_utc"]) > started:
+        raise PipelineError(f"conflicting times: --received-at {loaded['received_at_utc']} is after this run started "
+                            f"({started.isoformat()}); a board cannot be received after it is processed")
     return _run(started, loaded, games, Path(games_csv), out_root, scoring_db, authority, now,
                 f"{live.SEASON}-W{loaded['week']:02d}", Path(_raw_override or board), accounts_db, nfelo)
 
@@ -112,9 +148,23 @@ def _previous_run(out_root: Path, label: str, run_id: str) -> Optional[dict]:
                      and (p / "betsheet_v1.csv").is_file()) if base.is_dir() else []
     if not earlier:
         return None
-    out = {"run_dir": earlier[-1]}
+    from gambling.pipeline.run_archive import verify
+    for candidate in reversed(earlier):
+        if verify(candidate)["status"] != "INTACT" or not (candidate / "manifest.json").is_file():
+            continue
+        manifest = candidate / "manifest.json"
+        if manifest.exists():
+            previous = json.loads(manifest.read_text(encoding="utf-8"))
+            board = previous.get("inputs", {}).get("board", {})
+            # Old manual runs can contain processing times presented as quote times.
+            if board.get("source_kind") == "USER_PASTED" and "received_at_basis" not in board:
+                continue
+        break
+    else:
+        return None
+    out = {"run_dir": candidate}
     for key, name in (("rows", "betsheet.csv"), ("v1_rows", "betsheet_v1.csv")):
-        with open(earlier[-1] / name, newline="", encoding="utf-8") as f:
+        with open(candidate / name, newline="", encoding="utf-8") as f:
             out[key] = list(csv.DictReader(f))
     return out
 
@@ -135,10 +185,49 @@ def _nfelo_baseline(nfelo: Optional[dict], quotes, week: int) -> Optional[dict]:
         retrieved, start = src.get("retrieved_utc"), q.start_utc
         if res.get("p_win") is not None and not retrieved:
             res = dict(status="RETRIEVAL_TIME_UNKNOWN")
+        elif res.get("p_win") is not None and not start:
+            res = dict(status="KICKOFF_UNKNOWN")
         elif res.get("p_win") is not None and retrieved >= start.replace("Z", "+00:00"):
             res = dict(status="NFELO_RETRIEVED_AFTER_KICKOFF")
         out[q.quote_id] = dict(source=label, **res)
     return out
+
+
+def _board_record(loaded: dict, codes: dict, excluded: dict, by_code: dict, counts: dict) -> dict:
+    """The manifest's board provenance and exclusions. ``excluded_started`` lists only games started at quote time;
+    every other exclusion has its own list, and ``excluded_reasons`` holds the sheet reason of every excluded game."""
+    return {
+        "source_kind": loaded["source_kind"], "format": loaded["format"],
+        "user_asserted_as_of_utc": loaded["as_of_utc"],
+        "received_at_utc": loaded.get("received_at_utc"), "received_at_basis": loaded.get("received_at_basis"),
+        "capture_layout_provenance_gaps": loaded.get("capture_layout_provenance_gaps") or [],
+        "games": {eid: {k: v for k, v in g.items() if k not in ("away", "home")}
+                  for eid, g in loaded["per_game"].items()},
+        "excluded_started": by_code[nfl_board.STARTED],
+        "excluded_missing_receipt": by_code[nfl_board.MISSING_RECEIPT],
+        "excluded_kickoff_unknown": by_code["KICKOFF_UNKNOWN"],
+        "excluded_kickoff_unverified": by_code["KICKOFF_NOT_INDEPENDENTLY_VERIFIED"],
+        "excluded_reasons": dict(sorted(excluded.items())),
+        "excluded_reason_codes": dict(sorted(codes.items())),
+        "exclusion_counts": counts,
+        "out_of_week_events": loaded["out_of_week_events"],
+    }
+
+
+def _write_blocked(run_dir: Path, run_id: str, started: datetime, loaded: dict, codes: dict, excluded: dict,
+                   counts: dict, skipped: list, message: str) -> None:
+    """Audit-only record of a week where no game could be scored: every game, its times and why it was excluded.
+    No sheet, scorer output or manifest is written (nothing is recorded or pinned); the inputs stay beside it."""
+    by_code = {code: sorted(eid for eid, c in codes.items() if code in c) for code in EXCLUSION_REASONS}
+    inputs = run_dir / "inputs"
+    record = {
+        "pipeline": PIPELINE_ID, "status": "BLOCKED", "sport": "NFL", "week": loaded["week"], "run_id": run_id,
+        "started_utc": started.isoformat(), "message": message,
+        "board": _board_record(loaded, codes, excluded, by_code, counts) | {"raw_sha256": loaded["raw_sha256"]},
+        "skipped_events": skipped,
+        "audit_files": {p.name: sha(p) for p in sorted(inputs.iterdir()) if p.is_file()},
+    }
+    (run_dir / "blocked.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, out_root: Path,
@@ -159,16 +248,20 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
     except live.NflInputError as exc:
         raise PipelineError(str(exc)) from exc
     per_game = loaded["per_game"]
-    excluded = {eid: STARTED_REASON for eid, g in per_game.items() if g["started"]}
-    excluded.update({eid: UNVERIFIED_KICKOFF_REASON for eid, g in per_game.items()
-                     if not g["started"] and g["start_source"] == nfl_board.START_SCHEDULE})
+    codes = {eid: c for eid, g in per_game.items() if (c := exclusion_codes(g))}
+    excluded = {eid: EXCLUSION_REASONS[c[0]] for eid, c in codes.items()}
+    by_code = {code: sorted(eid for eid, c in codes.items() if code in c) for code in EXCLUSION_REASONS}
+    counts = {code: len(v) for code, v in by_code.items() if v}
     pre = [q for q in quotes if q.event_id not in excluded]
     board, skipped = live.board_rows(pre)
-    if not board:
-        raise PipelineError("no NFL game on the board is pregame with six offered sides: "
-                            f"{len(excluded)} started at quote time, {len(skipped)} incomplete")
-    live.write_board(board, inputs / "board.json")
     (inputs / "games_snapshot.csv").write_bytes(Path(games_csv).read_bytes())
+    if not board:
+        detail = ", ".join(f"{k}: {n}" for k, n in counts.items()) or "none"
+        msg = (f"no NFL game on the board is pregame with six offered sides: {len(per_game)} games, "
+               f"{len(excluded)} excluded ({detail}), {len(skipped)} incomplete")
+        _write_blocked(run_dir, run_id, started, loaded, codes, excluded, counts, skipped, msg)
+        raise PipelineError(f"{msg}; audit-only record kept in {run_dir / 'blocked.json'}")
+    live.write_board(board, inputs / "board.json")
     score_time = started.isoformat()
     on_board = {(r[0], r[1]) for r in board}
     board_quotes = [q for q in pre if (q.away, q.home) in on_board and q.event_id not in skipped]
@@ -214,15 +307,11 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
             "capture_quotes_csv": {"path": str(raw_path), "sha256": sha(raw_path),
                                    "quote_as_of_utc_min": as_of[0] if as_of else None,
                                    "quote_as_of_utc_max": as_of[-1] if as_of else None},
-            "board": {"source_kind": loaded["source_kind"], "format": loaded["format"],
-                      "user_asserted_as_of_utc": loaded["as_of_utc"],
-                      "freshness_counts": dict(sorted(fresh.items())),
-                      "games": {eid: {k: v for k, v in g.items() if k not in ("away", "home")}
-                                for eid, g in per_game.items()},
-                      "start_time_conflicts": conflicts,
-                      "excluded_started": sorted(excluded), "excluded_reasons": dict(sorted(excluded.items())), "out_of_week_events": loaded["out_of_week_events"]},
+            "board": _board_record(loaded, codes, excluded, by_code, counts) | {
+                "freshness_counts": dict(sorted(fresh.items())), "start_time_conflicts": conflicts},
             "board_json": {"sha256": sha(inputs / "board.json"), "games": len(board), "skipped_events": skipped,
-                           "excluded_started_events": sorted(excluded)},
+                           "excluded_started_events": by_code[nfl_board.STARTED],
+                           "excluded_events": sorted(excluded)},
             "schedule": {"path": str(games_csv), "sha256": sha(inputs / "games_snapshot.csv"),
                          "source": live.NFLVERSE_GAMES_URL, "week": week, "slate_boundary": wi["cutoff"],
                          "prior_week_final": f"{wi['prev_complete']}/{wi['prev_games']}"},
@@ -231,13 +320,18 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
                     "games_quoted": len({q.event_id for q in quotes})},
     }
     from gambling.pipeline.nfl_v1 import write_v1
+    from gambling.pipeline.nfl_view import linked_accounts
     from gambling.pipeline.nba_fullmarket import actual_attributable
-    actual = None
+    actual = links = None
     if accounts_db and Path(accounts_db).is_file():
         as_of_min = as_of[0] if as_of else None
         actual = actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
                                      settled_through_utc=as_of_min, sport="NFL")
-        manifest["accounts"] = {"run_id": actual["run_id"], "attribution_status": actual["attribution_status"],
+        links = linked_accounts(accounts_db, as_of_min)
+        if links and links["accounts_run_id"] != actual["run_id"]:
+            links = {}
+        manifest["accounts"] = {"link_run_id": links.get("link_run_id"), "run_id": actual["run_id"],
+                                "attribution_status": actual["attribution_status"],
                                 "nfl_placements_through": actual["coverage_last_placed_utc"],
                                 "exposure": actual.get("exposure")}
     baseline = _nfelo_baseline(nfelo, quotes, week)
@@ -248,7 +342,7 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
         run_dir, rows, board=board_info, run_id=run_id, week=week, slate_boundary=wi["cutoff"],
         pairs={CHAMPION_SLATE: CHAMPION, CHALLENGER_SLATE: CHALLENGER},
         slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual, baseline=baseline,
-        previous=previous["v1_rows"] if previous else None)
+        previous=previous["v1_rows"] if previous else None, links=links)
     manifest["previous_run"] = str(previous["run_dir"]) if previous else None
     from gambling.pipeline import nfl_archive, run_archive
     manifest["model_inputs"] = nfl_archive.store_features(

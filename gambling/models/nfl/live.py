@@ -12,9 +12,9 @@ Three pieces, each validated against the archived Nov 10 board:
   converts to exactly the archived ``board.json`` rows.
 * **Week driver:** the frozen ``score.py`` hard-codes Week 10 (feature week, calibration phase week,
   results cut-off ``gameday < '2026-11-12'``, prior-week completeness ``== 15``). The driver is that
-  same file with ONLY those literals replaced by named parameters (``WEEK_REPLACEMENTS``); every
+  same file with the week literals replaced by named parameters (``WEEK_REPLACEMENTS``); every
   replacement must match exactly once. For Week 10 and cut-off 2026-11-12 the generated text is
-  byte-identical to the frozen file. The model files (``model/src``, configs) are used unchanged.
+  byte-identical for legacy replays. Version 4 also audits the source of the final snapshot. The model files (``model/src``, configs) are used unchanged.
   Status: UNVALIDATED_GENERALIZED_WRAPPER until dual-run/validation (CLAUDE.md rule 10).
 """
 from __future__ import annotations
@@ -108,6 +108,43 @@ def driver_text(week: int, cutoff: str, prev_games: int, zip_path: Path = FROZEN
         text = text.replace(old, _SLATE_FEATURE_CALL.format(week=week))
     elif feature_cutoff != CUTOFF_FROZEN:
         raise ValueError(f"unknown feature cutoff {feature_cutoff!r}")
+    return text
+
+
+def _reporting_driver(text: str, week: int, cutoff: str, feature_cutoff: str) -> str:
+    """Audit the latest ratings snapshot without changing the frozen feature or scoring calls.
+
+    reconstruction.snapshot uses the next week's first day or the frozen ASOF fallback.
+    For the last snapshot its input is precisely the completed frame before that boundary.
+    The four-week slope also uses an older endpoint, so retain both the nominal and actual week.
+    """
+    audit = f"""from reconstruction import ASOF
+slate_start = raw.loc[(raw.season == {SEASON}) & (raw.week == {week}), 'gameday'].min()
+if slate_start != {cutoff!r}:
+    raise ValueError("scorer cutoff disagrees with the schedule")
+boundary = {"ASOF" if feature_cutoff == CUTOFF_FROZEN else "slate_start"}
+last_snapshot = completed[completed.gameday < boundary]
+if last_snapshot.empty or not (completed.week.lt({week}) & completed.gameday.lt({cutoff!r})).all():
+    raise ValueError("empty or invalid prior-game inputs")
+actual_week = int(last_snapshot.week.max())
+if {feature_cutoff == CUTOFF_SLATE} and actual_week != {week - 1}:
+    raise ValueError("slate snapshot missing the previous week")
+"""
+    edits = (
+        ("features=team_features(", audit + "features=team_features("),
+        ("feature_cutoff_week=9", "feature_cutoff_week=actual_week"),
+        ("Bovada API full-game main quote snapshot; raw payload provenance in ../snapshot/feed_metadata.json",
+         "Scorer board.json (weekly runs record source and timing in manifest.json)"),
+        ("week9_complete=ncomplete,week9_scheduled=len(week9)",
+         f"prior_week={week - 1},prior_week_complete=ncomplete,prior_week_scheduled=len(week9),"
+         "feature_cutoff_week=actual_week,feature_boundary=boundary,"
+         "feature_games=len(last_snapshot),last_feature_day=last_snapshot.gameday.max()"),
+        ("side.feature_cutoff_week.lt(side.week).all().item()", f"bool(completed.week.lt({week}).all())"),
+    )
+    for old, new in edits:
+        if text.count(old) != 1:
+            raise NflInputError(f"unexpected frozen reporting literal: {old}")
+        text = text.replace(old, new)
     return text
 
 
@@ -211,7 +248,8 @@ def write_board(rows: list[list], path: Path) -> None:
 
 # ------------------------------------------------------------------ run
 def run_week_scorer(workdir: Path, board_json: Path, games_csv: Path, week: int, cutoff: str, prev_games: int,
-                    zip_path: Path = FROZEN_ZIP, feature_cutoff: str = CUTOFF_FROZEN) -> dict:
+                    zip_path: Path = FROZEN_ZIP, feature_cutoff: str = CUTOFF_FROZEN,
+                    *, legacy_replay: bool = False) -> dict:
     """Run the week driver with the frozen model files; return rows, metadata and the driver hash."""
     workdir = Path(workdir)
     scoring = workdir / "scoring"
@@ -225,6 +263,8 @@ def run_week_scorer(workdir: Path, board_json: Path, games_csv: Path, week: int,
     if _sha(cfg) != PINNED_MEMBERS["scoring/model/data/champion_config_preserved.json"]:
         raise NflInputError("frozen champion config hash mismatch")
     text = driver_text(week, cutoff, prev_games, zip_path, feature_cutoff)
+    if not legacy_replay:
+        text = _reporting_driver(text, week, cutoff, feature_cutoff)
     (scoring / "score.py").write_bytes(text.encode("utf-8"))
     (scoring / "board.json").write_bytes(Path(board_json).read_bytes())
     (scoring / "games_snapshot.csv").write_bytes(Path(games_csv).read_bytes())

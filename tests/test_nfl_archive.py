@@ -125,6 +125,15 @@ class SealedWeekRun(unittest.TestCase):
         self.assertEqual((r["result"], r["archive"]), ("NOT_REPRODUCED", "MODIFIED"))
         self.assertTrue(r["checks"]["bet_sheet_values"].startswith("DIFFERENT"))
 
+    def test_changed_contract_or_conditional_basis_is_detected(self):
+        run = self.copy(self.first, "changed-fields")
+        edit_csv(run / "betsheet_v1.csv", "contract_id", lambda _: "changed")
+        edit_csv(run / "betsheet.csv", "ev_basis", lambda _: "invalid")
+        report = nfl_archive.reproduce_nfl_run(run)
+        self.assertEqual(report["result"], "NOT_REPRODUCED")
+        for field in ("contract_ids", "bet_sheet_values"):
+            self.assertTrue(report["checks"][field].startswith("DIFFERENT"))
+
     def test_changed_input_stops_before_scoring(self):
         run = self.copy(self.first, "input")
         with open(run / "inputs" / "games_snapshot.csv", "ab") as f:

@@ -221,7 +221,7 @@ class WeekRunnerTests(unittest.TestCase):
     def test_week_run_reproduces_chatgpt_week_12_champion_rows(self):
         m = run_nfl_week(12, FIX / "w12_quotes.csv", self.root / "a", None, FIX / "history.csv",
                          as_of_utc="2026-11-28T14:00:00Z", now=self.NOW)
-        self.assertEqual(m["pipeline"], "gambling.pipeline.nfl/3")
+        self.assertEqual(m["pipeline"], "gambling.pipeline.nfl/4")
         self.assertEqual((m["week"], m["slate_date"]), (12, "2026-W12"))
         self.assertEqual(_mismatches(self.exp, _ours(self._sheet(m))), [])
         b = m["inputs"]["board"]

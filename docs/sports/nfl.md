@@ -4,12 +4,32 @@
 **Working scope:** NFL calibrated champion/segments and challengers  
 **Current certification:** frozen-replay adapter `gambling/models/nfl/rev2_legacy.py` (2026-11-25) reproduces the archived Nov 10 board exactly. The daily pipeline below adds the schedule source, the capture converter and a week driver.
 
+## Authoritative NFL weekly review settings · December 18, 2026
+
+For the v4 candidate use `betsheet_interactive.html` as the default review view, positive EV across all releases in ascending Central time. Include the model, tier, market, signal, bet status and movement filters with an all-row option. Retain CSV and workbook ledgers. The unit of reconciliation is one quote side per release. An eligible 16-game main-market board has 96 sides and 384 rows. A shorter later feed never replaces an earlier board. Use an audit-only record when timing is missing.
+
+The [Phase 5 verification record](../research/implementations/2026-12-18-nfl-phase5.md) governs the test evidence. Require a clean scheduled week on the reviewed runtime before certification. Keep the existing freshness limit and frozen authority. The local candidate is not deployed.
+
+## Phase 4 interactive review · December 18, 2026
+
+Each weekly candidate run writes `betsheet_interactive.html` alongside the existing exports. The view starts in Central chronological order with all positive model rows. Use All rows to examine excluded, removed or nonpositive rows and the reasons for missing values. The same-week predecessor must be sealed and intact. Skip legacy manual boards without separate receipt provenance. Display movement by event, market, side and release regardless of rotating price IDs.
+
+The latest passed accounts import must agree with the latest link run. Verified original prebet links to intact NFL sheets identify exact, different-price or non-signal bets. Without a supporting link the status stays unknown. Segment cash uses settled signal tickets by release, market and original tier through the earliest quote timestamp. Count each ticket once per segment. Keep original sheet history separate. See the [validation record](../research/implementations/2026-12-18-nfl-phase4.md).
+
+## Week reporting v4 · December 18, 2026
+
+The [Phase 3 candidate](../research/implementations/2026-12-18-nfl-phase3-reporting.md) keeps the REV2-CAL and W8 model files, tiers and registry roles. The November 10 frozen adapter and sealed pipeline versions 1–3 retain their original scoring basis.
+
+- New regular-season two-way moneylines can tie. The binary output belongs in `p_win_given_decisive` with unknown push probability. Leave unconditional win, loss and push blank. The other side gets only a derived conditional complement. Display EV conditional on a decisive result and Full Kelly as a single-contract diagnostic. A positive champion action with unknown tie probability keeps its original action and release flags but cannot qualify the row for production. The existing spread and total rules continue unchanged.
+- The v4 scoring wrapper verifies the first date of the target week against the schedule and checks prior-game inputs before writing model inputs. It records the latest rating snapshot's contributing week, exclusive date boundary, game count and last contributing date. The stale shadow retains its frozen October 27 fallback. Its last snapshot can end in Week 7 even though the four-snapshot slope includes a later game in another snapshot. `through_week` in the original team features remains a nominal target.
+- New exports populate the shared contract ID and report positive model rows separately from distinct priced sides. See the [shared contract](../betsheets/shared-contract.md). The unverified Dec 16 board remains audit-only. Quote receipt, original tier, model decision, current eligibility and actual settlement are distinct.
+
 ## Daily pipeline (2026-11-28, `UNVALIDATED_GENERALIZED_WRAPPER`)
 
 `python -m gambling nfl-schedule` then `python -m gambling daily NFL --date D [--capture …]` (`gambling/pipeline/nfl.py`, `gambling/models/nfl/live.py`).
 - **Schedule/results source (resolved):** the frozen `games_snapshot.csv` is the nflverse `games.csv` (`https://github.com/nflverse/nfldata/raw/master/data/games.csv`). Same 46 columns; all 7,239 frozen rows agree on teams, dates, weeks and scores with the nflverse file of 2026-11-28 (the frozen copy writes scores as `17.0`). `nfl-schedule` downloads it to `data/nfl/nflverse_games.csv` and keeps a timestamped copy in `data/nfl/archive/`.
 - **Board converter:** capture quotes → `board.json` rows with nflverse team codes. The archived Nov 10 raw payload converts to exactly the archived `board.json` (same 12 rows, same order, same 2 skipped events).
-- **Week driver:** the frozen `score.py` hard-codes Week 10. The driver is that file with only its Week-10 literals replaced (`WEEK_REPLACEMENTS`: feature week, calibration week, cut-off = first gameday of the week, prior-week completeness); for Week 10 the generated text is byte-identical to the frozen file. Model files are the frozen ones. The REV2 calibration itself distinguishes only weeks 1–7 and 8+.
+- **Week driver** uses the frozen Week 10 template with the scoring week, calibration week, first gameday and prior-week completeness parameterized. Legacy Week 10 fallback replay preserves the original bytes. Version 4 adds the reporting checks above. The REV2 calibration still distinguishes weeks 1–7 and 8+.
 - **Guards:** all board games must be one regular-season week; the run is BLOCKED unless every game of the prior week is final in the schedule file. Events without six offered pregame sides are UNSCORED rows.
 - **Validation:** daily runs for Nov 12, 15 and 16 on the Nov 10 capture reproduce all 36 archived Week-10 rows (within 1e-12; the archived numbers differ from any re-execution by ≤ 3.6e-14), with the frozen snapshot and with the current nflverse file alike (`tests/test_pipeline_nfl.py`).
 - **Not yet:** dual-run/validation (M3/M4); playoffs (`game_type` other than REG) are out of scope of the frozen release.
@@ -17,11 +37,21 @@
 ## Week-based board intake (2026-12-08, migration step F2)
 
 `python -m gambling daily NFL --week W [--capture … | --board FILE --as-of UTC]` (`gambling/pipeline/nfl_board.py`, `run_nfl_week` in `gambling/pipeline/nfl.py`). `--date D` still works and is a thin wrapper that scores the games of one Central date.
-- **Boards:** a Bovada capture `quotes.csv` (`gambling fetch`); a pasted pipe table (`| Game | Away spread | Home spread | Away ML | Home ML | Total | [Tip] |`, team codes or full names); ChatGPT's long quotes CSV (`CHAMPION` rows carry the board; per-row observed times are used); or `board.json` rows. A pasted board needs `--week` and `--as-of` (or per-row observed times). No time or price is ever invented.
+- **Boards:** a Bovada capture `quotes.csv` (`gambling fetch`), a pasted pipe table (`| Game | Away spread | Home spread | Away ML | Home ML | Total | [Tip] |`, team codes or full names), ChatGPT's long quotes CSV (`CHAMPION` rows carry the board), or `board.json` rows. For manual input use `--week` and follow the timing rules below.
 - **Start times:** the board's own time is kept. The nflverse `gameday` + `gametime` (Eastern) is joined as a named second source (`start_source`: `BOVADA_CAPTURE`, `BOARD` or `NFLVERSE_SCHEDULE_ET`). A disagreement over 60 s is recorded as a start-time conflict with both times; the board's time is never overwritten. The earlier of the two decides whether a game had started.
 - **Freshness (per game):** `CAPTURE_TIMESTAMPED`, `USER_ASSERTED_PREGAME`, `HISTORICAL_OR_UNVERIFIED`.
 - **Started games:** a game whose quote time is at or after its earliest known start is excluded from scoring and carried on the sheet as UNSCORED (`STARTED_AT_QUOTE_TIME`), for every release.
 - **Evidence:** ChatGPT's Week 11, Nov 17, Nov 18 and Week 12 boards load to exactly the `board.json` of the parity fixture; the week run reproduces ChatGPT's Week 12 champion rows (`tests/test_nfl_board.py`). The Week 12 board has three start-time conflicts between ChatGPT's tips and the nflverse schedule, which the intake reports.
+
+### Manual timing and blocked boards (December 18, 2026)
+
+Use `--as-of` only for the time the user says they read the lines. Each observed side in a long CSV keeps its own timestamp. Use `--received-at` for when a board reached the operator or was processed. Include a UTC offset. A quote time later than receipt, a receipt later than the run, or conflicting file and command quote times block intake.
+
+With only receipt time, run `python -m gambling daily NFL --week 15 --board board.md --received-at 2026-12-16T16:10:46Z --no-record --no-accounts`. Missing observation times stay blank and their games receive `MISSING_PREGAME_RECEIPT`. A game can have multiple reasons. Only known starts at or before a known quote time count in `excluded_started`. If no games can be scored, the command returns a blocked result with `blocked.json` and hashed inputs. It creates no model scores. For a partially eligible board see the manifest's `inputs.board.excluded_reason_codes` and the all-rows sheet.
+
+Use the original board or the original feed CSV as input. The intake names each normalized row's `start_utc_source` and refuses generated manual capture files, missing feed timestamps, missing offered price IDs, and inconsistent start times within a game. A prior generated file may contain a schedule fallback or a manually assigned time. Its contents cannot establish independent evidence. Stored replay still uses the original archived inputs.
+
+See the [Week 15 evidence review](../research/implementations/2026-12-18-nfl-week15-timing.md) for the original paste and the two independent kickoff checks.
 
 ## Frozen-replay adapter (2026-11-25)
 
@@ -115,7 +145,7 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 
 - `morning NFL`, `daily NFL --week auto`, `scripts/morning_nfl.bat`: see `docs/operations/morning-routine.md`.
 - **Kickoff verification (shared-contract.md).** A game whose only start time is the schedule's (the board or capture gave none) is not scored: UNSCORED with `KICKOFF_NOT_INDEPENDENTLY_VERIFIED`, listed in `manifest.inputs.board.excluded_reasons`. Known gap: a pasted matchup that does not resolve to exactly one scheduled game still stops the whole run instead of staying in the audit as `BLOCKED` rows.
-- **Three separate fields.** `nfl_qualification` (Production-qualified, Challenger, Research, Shadow, Pass, Not evaluated; from the scorer's own status and the registry role), `nfl_bet_status` (always `UNKNOWN: ...` until per-contract ledger links exist for NFL; it never says NOT_BET), `nfl_signal_status` (against the previous run of the same week).
+- **Three separate fields.** `nfl_qualification` (Production-qualified, Challenger, Research, Shadow, Pass, Not evaluated; from the scorer's own status and the registry role), `nfl_bet_status` (verified ticket link where available, otherwise unknown), `nfl_signal_status` (against the previous run of the same week).
 - **Short sheet.** `master_betsheet_pos_ev.{html,xlsx,csv}`; nfelo and stale-champion columns stand where Dunks & Threes stands for NBA. Sizing is unchanged.
 
 ## F9: model-data import and run pins (2026-12-09)
@@ -134,7 +164,7 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 - `morning NFL` downloads nfelo on every run. A blank published value reads `NFELO_VALUE_UNAVAILABLE`.
 - A recorded run also pins the stored nfelo file in the model-data store.
 - **Layout.** NFL keeps `data/daily/NFL/<season>-W<week>/<run id>/`. A week is one slate, so a run is already one sheet; there is no separate `slates/` level.
-- **Not done.** NFL bet status is still `UNKNOWN` per contract, so no ticket list is archived. There is no NFL look-back report in the run. Certification needs a week of clean scheduled runs.
+- **Remaining limits.** NFL status stays unknown without verified links. No raw ticket list is archived. There is no NFL look-back report in the run. Certification needs a week of clean scheduled runs.
 - No model, tier, probability, role or sizing changed.
 
 ## One entry point for the standalone tools (2026-12-10)

@@ -1,5 +1,28 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL Phase 1 — Week 15 input integrity, December 18, 2026
+
+- [x] Verify the sealed Dec 16 board against the original 96 typed sides. Corroborate all 16 starts, including SF at LAC, against two independently captured boards and the schedule.
+- [x] Separate receipt time from manual read time. Keep missing quote times unscored, preserve each observed side time, reject time conflicts and distinguish kickoff issues from games already started.
+- [x] Record the [Week 15 timing correction and verification](docs/research/implementations/2026-12-18-nfl-week15-timing.md). The paste has no verified quote receipt. The separate Dec 17 evening capture keeps its own prices.
+- [x] Phase 2 verified scorer replay and isolated the moneyline, cutoff and contract identity defects. The independent validation is in commit `8d0c2ef`.
+
+## NFL Phase 3 — reporting corrections, December 18, 2026
+
+- [x] Prepare the [version 4 reporting candidate](docs/research/implementations/2026-12-18-nfl-phase3-reporting.md) with conditional moneyline reporting, actual snapshot cutoffs, priced contract IDs and filtered counts.
+- [x] Check historical replay and new weekly output separately. Preserve the Phase 1 timing exclusions.
+- [ ] Application owner review and integration remain separate from deployment. Keep NFL-B05 open for authenticated tie evidence. No change to certification, model authority or account linkage.
+
+## NFL Phase 4 — betsheet functionality, December 18, 2026
+
+- [x] Add [interactive NFL review](docs/research/implementations/2026-12-18-nfl-phase4.md) with positive/all rows, role, model, tier, market, status and movement filters.
+- [x] Validate nfelo comparisons, prior-run movement, linked ticket status and settled segment cash on saved inputs.
+## NFL Phase 5 — testing and certification, December 18, 2026
+
+- [x] Rebuild the complete Week 15 feed, independently audit the manual prices and verify all 96 sides across four releases. See [test evidence](docs/research/implementations/2026-12-18-nfl-phase5.md).
+- [x] Run regression and frozen replays. Document weekly defaults, checks and remaining limits.
+- [ ] Complete seven clean scheduled days on the reviewed version. The Dec 12–18 window failed. Keep certification, owner approval and deployment separate.
+
 # Current Plan B status — 2026-12-01
 
 The NHL Plan B implementation is operational for frozen V11 scoring from manual pasted sportsbook lines. Full archived replay, partial-slate conservation/recovery, delivery publication, official NHL schedule capture, staged historical-results refresh, and PuckCast provenance validation are implemented and covered by passing CI. The daily historical-refresh wrapper is `gambling.betsheets.nhl.run_with_history`; it stages a read-only historical update before invoking the unchanged scorer and records hashes in `workflow_inputs.json`.
