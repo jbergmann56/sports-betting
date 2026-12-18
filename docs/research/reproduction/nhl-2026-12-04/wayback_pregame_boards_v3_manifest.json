@@ -1,0 +1,29 @@
+{
+  "version": "archive-boards-v3",
+  "base": "a289c25917450a388c3df4582870c7b65fa9538b",
+  "selection": "Keep the v2 sample and append every unique 2022-23 game from the eight indexed preMatchOnly multi-sport homepage coupons with verified raw bytes, complete pairs and capture strictly before both starts. The year sets are disjoint and no additional game had more than one eligible observation.",
+  "parts": [
+    {
+      "file": "wayback_pregame_boards_v1.csv",
+      "sha256_lf": "d57fdd006430a74282a62d6a385b8aa437b1dfb0273950ca4e504345c6fe4e74",
+      "sides": 702,
+      "games": 117
+    },
+    {
+      "file": "wayback_jan16_verified_sides.csv",
+      "sha256_lf": "69f929aa58ce8f9841253854688d6387076576fa91d861a7d266caa15c45f1d1",
+      "sides": 90,
+      "games": 15
+    },
+    {
+      "file": "wayback_multisport_2022_23_sides.csv",
+      "sha256_lf": "2fadf78f74b81f71fbfddf5cb476da58ac1ac112e26a22999cc63479a6b2685f",
+      "sides": 126,
+      "games": 21
+    }
+  ],
+  "physical_games": 153,
+  "market_pairs": 459,
+  "sides": 918,
+  "role": "Research quote sample. Original v0.1 rule identity and forecast timing remain separate requirements."
+}
