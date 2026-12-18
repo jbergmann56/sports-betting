@@ -12,3 +12,9 @@ The snapshot directory is NHL-Dec05/Snapshot-20261205-1009 under the local Gambl
 | Dated PuckCast HTML | 10d84ef9be604320859c980473760868ff1b8d21f129e5d1005a5a7f3d974ce6 |
 
 The HTML digest matched the local capture receipt and the source digest on each selected PuckCast row. The capture at 13:13:52 UTC preceded every scheduled start. Independent verification of Day-0 run completion time and a fresh parse of the HTML probabilities remain open. The comparison is retrospective. One calendar date supplies one time block, insufficient for week-cluster uncertainty. No model or segment selection was performed.
+
+### Independent page check
+
+The saved HTML contains both rounded percentages in the game cards and the publisher's embedded todaysPredictions array. Comparing the 24 exported sides with the card accessibility labels found 22 exact matches. The CBJ and VAN export probabilities each fall 0.001 below the card label. The export is therefore a distinct precision convention. Reading homeWinProb directly from the embedded December 5 records and matching date and ordered teams uniquely to the final scores gives PuckCast Brier 0.191298287 across 12 games. Day-0 minus this source-based score is -0.016410693. Use the embedded result for the publisher comparison and retain the prior figure for export replay.
+
+The native daily receipt records a start at 16:09:55 UTC and lists output digests for the combined scores and audit. It supplies neither a completion timestamp nor a direct digest for day0_all.csv. Pregame completion for that exact forecast file remains unverified.
