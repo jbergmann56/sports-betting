@@ -72,3 +72,24 @@ From base e6924b8, the [v2 sample manifest](../reproduction/nhl-2026-12-04/wayba
 For the 15 additional boards, sorted the full same-season schedule separately for each team and verified the [30 preceding-game records](../reproduction/nhl-2026-12-04/wayback_jan16_previous_game_end_times.csv) against 17 distinct NHL Final reports retrieved at 19:55:50–19:55:52 UTC. All saved report bodies matched the listed SHA-256 digests. All 30 prior games had ended, with capture times 66,868 to 243,868 seconds after the beginning of the listed end minute. Combined with v1, 128 of 132 games clear this physical-completion check for both teams. Four games require earlier inputs for a forecast using the previous final. Actual forecast completion and feature availability at capture still require independent timestamped evidence.
 
 The NHL Bet Model conversation explicitly describes freezing v0.1 before scoring and names two prospective composite challengers. The attached Pasted markdown(5).md (SHA-256 1109b91416451111410bf0d94e66ee9974db15da548a6cee575449512f9ab942) is an architecture blueprint. These records provide context but do not authenticate the full frozen registry. Next seek the original rule export or an identifiable frozen source revision, and dated pregame score records. No outcome comparison, holdout reveal, uncertainty estimate, research tier, or authorization change was made. The two timing regression tests passed with python -m unittest discover -s scripts/research -p test_nhl_wayback_previous_game_timing.py -v.
+
+### December 18, 2026, 20:01 UTC | Historical exposure and usable calendar blocks
+
+Base 28a160a. Read all 24 available turns of the [original NHL conversation](https://chatgpt.com/c/6ac4f9bb-3918-83ea-8b87-5916eaaf1d5f) across three pages, including the oldest turn. One attached methodology blueprint was listed. The thread identifies the intended sequencing and some rule definitions. It supplies no identifiable complete v0.1 release, frozen dispatch order, or linked executable export. The decision remains to hold the registry replay until its identity can be verified.
+
+| Source turn | Evidence affecting future validation |
+|---|---|
+| bed1d873-9395-4320-aba0-d2de4f5f27cc | Weeks 1–7, rested +1.5 selected team facing a back-to-back opponent, and the hot-net10/SRS −1.5 branch were discussed. Later seasons' outcomes had already been examined for these rules. The playoff home −1.5 assessment also used later outcomes and a proxy. |
+| bbb213eb-e8fa-4b5d-8814-948778fbe315 | The author identifies 2023–24 outcome inspection as informing the SRS/hot-form side restriction. Price-based results on this season can support an assessment of that refinement, but an independent confirmation requires later evidence. |
+| 51b1153f-a551-40e3-8db5-4719fff55322 | The author explicitly acknowledges prior exposure to some 2024–25 outcomes. Record any future validation on the v2 sample as a price evaluation conditional on earlier outcome exposure. Independent prospective evidence requires a dated freeze and later observations. |
+| 030d5ea8-5aef-4a26-9798-1d8f5c395890 | The project discovery rule covers both sides of each market, economically relevant interactions and adverse regimes, with game/time dependence, multiplicity and a separate segment registry. |
+
+Computed the number of distinct ISO calendar weeks from scheduled league starts in UTC. Joined both hash-pinned v2 quote parts to the full schedule by physical game ID, without using scores or outcomes. Each game contributes once regardless of the number of sides or markets.
+
+| Season | Scheduled games in index | Games with selected quotes | UTC game weeks | Games by week |
+|---|---:|---:|---:|---|
+| 2022–23 | 1,400 | 0 | 0 | None |
+| 2023–24 | 1,400 | 72 | 7 | 2023 W48 (10), W49 (14). 2024 W01 (10), W02 (13), W03 (21), W20 (3), W24 (1) |
+| 2024–25 | 1,398 | 60 | 4 | 2024 W46 (6), W50 (24), W52 (15). 2025 W03 (15) |
+
+The largest 2024–25 week contributes 24 of 60 games (40%). A later segment may span fewer than four blocks. For future comparisons, report the number of qualifying blocks per segment and leave-one-week-out sensitivity. The present data do not establish stable calendar-block uncertainty for a season-wide promotion. The unidentified frozen router and absent 2022–23 archive quotes also prevent the proposed unchanged replay and overlap comparison. No model scores, profitability estimates or tier assignments were calculated. Next source-recovery target is other NHL betsheet conversations and their original file attachments.
