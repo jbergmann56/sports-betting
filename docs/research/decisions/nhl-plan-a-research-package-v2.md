@@ -107,3 +107,18 @@ Joined the V3 table to all 132 v2 games by exact league ID, checking the team ab
 No holdout outcome comparisons, calibration estimates, cluster tests, tier assignments or changes in authorization were made. The frozen v0.1 replay remains gated on original definitions and freeze evidence. Next investigate the absent V3 game ID and remaining historical quote sources. Verification used python -m unittest discover -s scripts/research -p test_nhl_wayback_previous_game_timing.py -v and the v2 bookmaker verifier.
 
 An ordered-team cross-check across all seasons in both V3 population and forecast members found Chicago at Buffalo only in season-end 2022, 2023 and 2025. The 2024 row is absent upstream in the V3 population as well. There is no same-season alternate ID for this ordered matchup in either member.
+
+### December 18, 2026, 20:13 UTC | October recovery sources and moneyline price comparability
+
+Base 0663ca2. In [NHL Betsheet OLD2](https://chatgpt.com/c/6ac7cf6c-09fc-83e9-a8eb-aa21009499ae), turn bbb21352-7ffa-4fac-9615-fa69f1aba63b describes testing an importer with a synthetic fixture and obtaining zero new strictly verified records. Turn a3e2d34b-e17f-4fe1-aa26-3e6825fb1c2c identifies seven home puck lines from dated public discussions and explicitly leaves sportsbook and capture time unresolved. All seven date/ordered-team combinations match the historical schedule. No game overlaps the 132 archived boards. Turn 0239941b-f14c-4d51-a478-df69e42fe298 describes 3,933 moneyline and 312 puck-line paired records in a prior analysis. Those figures are historical claims in the chat; they cannot establish observed Bovada quote provenance. The October 24 leads examined here added zero qualifying quotes.
+
+Compared both V3 moneyline prices with both archived Bovada prices on exact physical game IDs, without scoring outcomes or loading model probabilities into the comparison. [All 132 comparisons](../reproduction/nhl-2026-12-04/wayback_v2_v3_ml_price_comparison.csv) include source observation IDs and the difference in normalized home implied probability. Convert each side's American odds to its implied probability, then divide the home value by the sum of both sides. Treat EVEN as +100. The reported difference is V3 source minus Bovada, in percentage points. No matching tolerance was used for side prices.
+
+| Season | V3 rows / archived boards | Both sides equal | One equal | Neither equal | Median absolute probability difference | Maximum absolute difference |
+|---|---:|---:|---:|---:|---:|---:|
+| 2023–24 | 71 / 72 | 3 | 10 | 58 | 0.7062 pp | 2.4624 pp |
+| 2024–25 | 60 / 60 | 4 | 11 | 45 | 0.5729 pp | 8.5363 pp |
+
+All 131 V3 observations name other sportsbooks (six distinct books). V3 labels 129 snapshots historical latest pregame consistent and two opening fallback. The archive captures use their own times. This paired comparison cannot separate bookmaker differences from timing differences. Even the seven identical price pairs have different recorded bookmaker identities. No estimate of model probability quality, profitability, uncertainty or tiers follows from this exercise. The qualifying historical sample remains 132 games, with zero in 2022–23. Frozen v0.1 replay remains pending.
+
+Reproduced the 132 comparison records from the SHA-256-verified V3 member with python scripts/research/verify_nhl_wayback_v3_ml_prices.py and the original archive path. Rechecked the underlying 792 sides with verify_nhl_wayback_boards_v2.py. Next examine whether additional historical Bovada endpoints were indexed in 2022–23 beyond the coupon URL variants already searched.
