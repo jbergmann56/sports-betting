@@ -930,3 +930,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Consolidate verified NHL historical coverage, model results and remaining research gates in the [Plan A package](docs/research/decisions/nhl-plan-a-research-package-v2.md).
 - [x] Compare signed Day-0 and PuckCast home-win calibration on three matched December slates. [Research report](docs/research/decisions/2026-12-18-2133-nhl-day0-puckcast-home-calibration.md).
 - [x] Score the three matched Day-0 puck-line and totals slates with explicit push outcomes. [Results](docs/research/decisions/2026-12-18-2236-nhl-day0-pl-ou.md).
+- [x] Test the direction of the December Day-0 puck-line finding on a later archived board. [Second-week comparison](docs/research/decisions/2026-12-18-2331-nhl-day0-pl-second-week.md).
