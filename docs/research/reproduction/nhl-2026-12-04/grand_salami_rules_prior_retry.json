@@ -1,0 +1,20 @@
+[
+  {
+    "capture_utc": "20240808160721",
+    "original_url": "https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "cdx_digest": "BPORGWR3I47VTJ43AV6YAPQMGBFGYAOO",
+    "replay_url": "https://web.archive.org/web/20240808160721id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "requested_utc": "2026-12-18T20:37:58.522778+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20240808160721id_/https://www.bovada.lv/help/common-faq/hockey-betting-rules",
+    "slate_dates": [
+      "2024-10-09"
+    ],
+    "status": "digest_verified",
+    "response_sha256": "c9b653e18437a295e0b79b52435fbe2db4b0b5fbc935ee4f81b50e40f4cef125",
+    "has_all_games_goals_definition": false,
+    "mentions_55_minutes": true,
+    "mentions_overtime_counts": true,
+    "mentions_one_shootout_goal": true
+  }
+]
