@@ -22,3 +22,7 @@ This index covers research evidence through commit 840e8db. The original package
 ## Conditions for historical segment validation
 
 Verify the original v0.1 rule payload and its freeze identity. For each eligible market side, preserve the full bookmaker response, source URL, individual retrieval time, bookmaker event ID, side quote ID and pregame cutoff. Reconcile overlapping 2022–23 quotes against the workbook. Score the frozen registry first on 2023–24. Lock the Champion-independent candidate family and calibration before using 2024–25 prices. Record previous exposure to outcomes. Group comparisons by physical game and calendar block, control multiplicity across the candidate family, and assign A/B+/B/Lean/Pass research tiers only where the evidence permits. Historical profitability and cash attribution have separate evidence requirements.
+
+### Public archive lookup
+
+Wayback CDX returned HTTP 200 and an empty JSON list for the URL prefix www.bovada.lv/services/sports/event/v2/events/A/description/hockey/nhl with from=2022, to=2025, filter=statuscode:200, output=json and limit=5. This excludes hits returned by that particular endpoint-prefix query only. The analogous Common Crawl CC-MAIN-2024-10 index request returned HTTP 502, leaving its coverage unresolved. The [Owls Insight catalog](https://owlsinsight.com/historical-data/datasets) lists its raw Bovada series beginning in October 2026. These checks recovered zero eligible historical market sides.
