@@ -3,6 +3,7 @@ import hashlib
 import json
 import unittest
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 
@@ -31,3 +32,19 @@ class ExpandedMarketBoardsTests(unittest.TestCase):
         self.assertEqual(len(games), manifest["physical_games"])
         self.assertEqual(len(market_sides), manifest["sides"])
         self.assertEqual(len(market_sides) // 2, manifest["market_pairs"])
+
+    def test_previous_games_ended_before_2022_23_captures(self):
+        folder = Path(__file__).resolve().parents[2] / "docs/research/reproduction/nhl-2026-12-04"
+        with (folder / "wayback_multisport_2022_23_sides.csv").open(newline="") as source:
+            captures = {r["game_id"]: r["capture_utc"] for r in csv.DictReader(source)}
+        with (folder / "wayback_2022_23_previous_game_end_times.csv").open(newline="") as source:
+            audit = list(csv.DictReader(source))
+        expected = [(game, side) for game in captures for side in ("away", "home")]
+        self.assertCountEqual([(r["game_id"], r["side"]) for r in audit], expected)
+        for row in audit:
+            capture = datetime.fromisoformat(row["capture_utc"])
+            self.assertEqual(capture.strftime("%Y%m%d%H%M%S"), captures[row["game_id"]])
+            gap = (capture - datetime.fromisoformat(row["end_minute_utc"])).total_seconds()
+            self.assertEqual(int(row["seconds_since_end_minute"]), gap)
+            self.assertGreaterEqual(gap, 60)
+            self.assertEqual(row["timing"], "AFTER_END_MINUTE")
