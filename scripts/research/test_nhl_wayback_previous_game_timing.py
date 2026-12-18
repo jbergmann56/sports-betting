@@ -53,3 +53,26 @@ class PreviousGameTimingTests(unittest.TestCase):
             self.assertEqual(seconds, int(r["seconds_since_end_minute"]))
             self.assertGreaterEqual(seconds, 60)
             self.assertEqual(r["timing"], "AFTER_END_MINUTE")
+
+    def test_v3_feature_dates_cover_each_selected_team_once(self):
+        folder = Path(__file__).resolve().parents[2] / "docs/research/reproduction/nhl-2026-12-04"
+
+        def read(filename):
+            with (folder / filename).open(newline="", encoding="utf-8") as source:
+                return list(csv.DictReader(source))
+
+        timing = read("wayback_v1_previous_game_end_times.csv") + read("wayback_jan16_previous_game_end_times.csv")
+        reference = {(r["game_id"], r["side"]): r for r in timing}
+        audit = read("wayback_v2_v3_feature_date_audit.csv")
+        self.assertCountEqual([(r["game_id"], r["side"]) for r in audit], reference.keys())
+        for row in audit:
+            original = reference[row["game_id"], row["side"]]
+            for field in ("team", "previous_game_id", "capture_utc"):
+                self.assertEqual(row[field], original[field])
+            self.assertEqual(row["previous_game_end_status"], original["timing"])
+            if row["game_id"] == "2023020691":
+                self.assertEqual(row["history_date_status"], "FORECAST_ROW_ABSENT")
+                self.assertEqual(row["v3_history_through"], "")
+            else:
+                self.assertEqual(row["v3_history_through"], row["previous_schedule_date"])
+                self.assertEqual(row["history_date_status"], "MATCHES_PREVIOUS_DATE")
