@@ -21,6 +21,7 @@
 
 - [x] Rebuild the complete Week 15 feed, independently audit the manual prices and verify all 96 sides across four releases. See [test evidence](docs/research/implementations/2026-12-18-nfl-phase5.md).
 - [x] Run regression and frozen replays. Document weekly defaults, checks and remaining limits.
+- [x] Reject archive substitutions by checking each logged run time and sealed identity.
 - [ ] Complete seven clean scheduled days on the reviewed version. The Dec 12–18 window failed. Keep certification, owner approval and deployment separate.
 
 # Current Plan B status — 2026-12-01

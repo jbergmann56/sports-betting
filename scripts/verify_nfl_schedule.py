@@ -23,6 +23,8 @@ def inspect_log(log, end):
     """Do not substitute a rerun for a failed attempt. The stamps precede the NBA wait."""
     start = end - timedelta(days=6)
     expected = {slot: [] for i in range(7) for slot in slots(start + timedelta(days=i))}
+    boundaries = list(expected) + slots(end + timedelta(days=1))[:1]
+    next_slot = dict(zip(boundaries, boundaries[1:]))
     issues = []
     for block in re.split(r"(?m)^==== ", log)[1:]:
         head = re.match(r"\w+ (\d+/\d+/\d+)\s+(\d+:\d+:\d+)", block)
@@ -31,6 +33,8 @@ def inspect_log(log, end):
         stamp = datetime.strptime(" ".join(head.groups()), "%m/%d/%Y %H:%M:%S")
         if not start <= stamp.date() <= end:
             continue
+        if not block.splitlines()[0].rstrip().endswith(" NFL scheduled ===="):
+            issues.append(f"{stamp} manual or unmarked launch")
         slot = stamp.replace(second=0)
         status = re.findall(r"(?m)^exit (\d+)", block)
         runs = re.findall(r"(?m)^NFL (\d{4}-W\d+) run (\d{8}T\d{6}Z)", block)
@@ -41,6 +45,11 @@ def inspect_log(log, end):
             issues.append(f"{stamp} off schedule, check Task Scheduler history")
             continue
         week, run = runs[0]
+        # All triggers in this December-January registration fall in Central standard time.
+        run_ct = datetime.strptime(run, "%Y%m%dT%H%M%SZ") - timedelta(hours=6)
+        if not stamp <= run_ct < next_slot[slot]:
+            issues.append(f"{stamp} run {run} outside scheduled interval")
+            continue
         if f"recorded NFL:{week}:{run}:" not in block or f"pinned NFL_LIVE_{run}_{week}:" not in block:
             issues.append(f"{stamp} missing ledger or pin confirmation")
         expected[slot].append((week, run))
@@ -62,6 +71,8 @@ def check(data, end):
             folder = data / "daily/NFL" / week / run
             result = verify_saved(folder, data)
             verified.append(result)
+            if result["run"] != f"NFL:{week}:{run}":
+                issues.append(f"{run} archive identity differs from scheduled log")
             if result["source"] != "PUBLIC_FEED_CAPTURE":
                 issues.append(f"{run} source was not a captured feed")
             if result["pipeline"] != "gambling.pipeline.nfl/4" or not (folder / "betsheet_interactive.html").is_file():
