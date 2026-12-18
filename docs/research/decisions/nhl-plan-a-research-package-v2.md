@@ -1,0 +1,24 @@
+# NHL Plan A research package v2
+
+This index covers research evidence through commit 840e8db. The original package remains archived. The decision is to retain the registered NHL probability authorities. The next market-validation milestone is an unchanged replay of the original frozen v0.1 segment definitions against verified pregame Bovada quotes.
+
+| Research question | Verified result | Limit or next evidence |
+|---|---|---|
+| Can the later outcome models be reproduced? | Full-precision GradientResidual replay matched 12,594/12,594 archived ML, PL and OU outcome probabilities. | These forecasts belong to the later archive. |
+| Can the three historical seasons be matched to future quotes? | All 4,198 unique games match the archived schedule by ID, teams and UTC start. All 1,010 complete market pairs across 360 games match their original workbook cells. | Every workbook pair has unknown capture time. The 2023–24 ledger has zero complete pairs. |
+| Does prior-season totals bias support a calibration change? | All four paired Brier intervals include zero after resampling both training and evaluation weeks. | Prospective testing remains open. |
+| How did Day-0 compare with PuckCast? | Brier 0.200216 versus 0.215610 on 28 matched games across December 3–5, 2026. | One calendar week. Exact Day-0 pregame completion is unverified. MomentumNHL comparison remains open. |
+| Is Grand Salami or Adjusted Kelly ready for a release decision? | Separate studies document scoring dependence, the V13 sizing objective and historical binary Full Kelly. | Aggregate market validation, approved joint solver identity, calibrated uncertainty and portfolio validation remain open. |
+
+## Evidence
+
+- [Replay, calibration, schedule and workbook verification](2026-12-13-nhl-gradient-fullprecision-parity.md)
+- [Game recovery index](../reproduction/nhl-2026-12-04/historical_market_recovery_index.csv) and [original worksheet row map](../reproduction/nhl-2026-12-04/historical_market_workbook_row_map.csv)
+- [SQLite snapshot coverage and registry identity](2026-12-14-nhl-private-sqlite-source-exclusion.md)
+- [Corrected external baseline comparison](nhl-dec05-puckcast-paired-ml.md)
+- [Grand Salami dependence](2026-12-07-nhl-grand-salami-slate-dependence.md) and [Adjusted Kelly recovery](2026-12-06-nhl-adjusted-kelly-method-recovery.md)
+- [Original chronology and segment validation design](2026-11-28-nhl-history-and-segment-readiness.md)
+
+## Conditions for historical segment validation
+
+Verify the original v0.1 rule payload and its freeze identity. For each eligible market side, preserve the full bookmaker response, source URL, individual retrieval time, bookmaker event ID, side quote ID and pregame cutoff. Reconcile overlapping 2022–23 quotes against the workbook. Score the frozen registry first on 2023–24. Lock the Champion-independent candidate family and calibration before using 2024–25 prices. Record previous exposure to outcomes. Group comparisons by physical game and calendar block, control multiplicity across the candidate family, and assign A/B+/B/Lean/Pass research tiers only where the evidence permits. Historical profitability and cash attribution have separate evidence requirements.
