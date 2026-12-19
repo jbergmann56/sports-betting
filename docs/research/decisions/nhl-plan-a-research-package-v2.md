@@ -352,3 +352,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Pregame NYI–VGK 6.0 totals grade](2026-12-19-nhl-nyi-vgk-pregame-grade.md)
 - [Season-forward ordered Grand Salami totals scores](2026-12-19-nhl-gs-ordered-totals.md)
 - [Grand Salami push calibration at integer constituent totals](2026-12-19-nhl-gs-integer-push.md)
+- [Direct Grand Salami push eligibility and log-loss cost](2026-12-19-nhl-gs-direct-push-cost.md)
