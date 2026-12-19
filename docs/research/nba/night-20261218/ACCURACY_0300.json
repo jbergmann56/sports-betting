@@ -1,0 +1,58 @@
+{
+  "database_sha256": "15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d",
+  "unique_verified_forecast_pins": 37,
+  "candidate_games": 28,
+  "paired_observations": 59,
+  "included_games": 28,
+  "excluded": {},
+  "by_date": {
+    "2026-12-08": 2,
+    "2026-12-10": 12,
+    "2026-12-11": 1,
+    "2026-12-12": 8,
+    "2026-12-13": 5
+  },
+  "outcome_observed_min": "2026-12-09T13:53:09.419022+00:00",
+  "outcome_observed_max": "2026-12-14T13:00:02.298788+00:00",
+  "outcome_sources": {
+    "espn": 28
+  },
+  "metrics": {
+    "R3": {
+      "margin_mae": 13.583006873659565,
+      "margin_bias": -0.7337569254965944,
+      "total_mae": 14.621056341837539,
+      "total_bias": -0.4528951973355443,
+      "brier": 0.27222617092325974,
+      "logloss": 0.7558297416030877,
+      "margin_rmse": 16.89874559503911,
+      "total_rmse": 18.643262966126954
+    },
+    "R4": {
+      "margin_mae": 13.631843319656257,
+      "margin_bias": -0.4857890352332142,
+      "total_mae": 14.621056341837539,
+      "total_bias": -0.4528951973355443,
+      "brier": 0.27261847122309485,
+      "logloss": 0.7545174722880891,
+      "margin_rmse": 16.891659311242698,
+      "total_rmse": 18.643262966126954
+    }
+  },
+  "r3_margin_error_wins_ties_losses": [
+    15,
+    0,
+    13
+  ],
+  "validation_class": "retained_retrospective_uncertified_oos",
+  "r3_minus_r4": {
+    "margin_mae": -0.04883644599669168,
+    "margin_bias": -0.24796789026338023,
+    "total_mae": 0.0,
+    "total_bias": 0.0,
+    "brier": -0.0003923002998351133,
+    "logloss": 0.0013122693149986153,
+    "margin_rmse": 0.007086283796411408,
+    "total_rmse": 0.0
+  }
+}
