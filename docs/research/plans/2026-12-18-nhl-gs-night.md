@@ -176,3 +176,34 @@ Mean Over 42.42% vs 48.71%, actual 30/68 (44.12%). Under 38, pushes zero on four
 **Verification.** From the private directory containing the six files named in [fixed_threshold.json](../reproduction/nhl-gs-2026-12-18/fixed_threshold.json), run `python /path/to/scripts/research/nhl_gs_fixed_threshold_20261219.py` twice (Python 3.12.16, SciPy 1.17.0, openpyxl 3.1.5). Outputs identical. SHA-256 b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9. Independent Poisson recurrence agreed on both metrics for both arms within 2.23e-16. [Source pins](../nhl-grand-salami-source-index.json) include the script and all inputs.
 
 P2 stays descriptive. P3 and P4 require complete timed same-book contracts and issued forecasts. P5 retain research only. Next trace repeated extension rows to source blocks, literal or formula cells and cached values before any separate eligibility decision. Keep conflicts quarantined. Prioritize verified P0/P1 evidence if it arrives. No changes to V11 or operational systems.
+
+## December 19, 05:00 CST | Night of December 18, P2 source test
+
+Last verified record 03:00 (9b5c6b3). No 04:00 GS record verified here. Continue the same plan. After initial cell inspection, test whether repeated cached totals survive a literal-cell and complete-slate check. Freeze the 1,205 post-control V13 regular games. Compare raw and cached C/L/M/U cells. Split physical blocks at gaps, date changes, aggregate headers or a repeated matchup within a block. Require exact full scheduled team pairs and numeric lines 2–12. Check sensitivity by enumerating every contiguous schedule-length window, including overlaps. Distinguish line-vector agreement from sum agreement. Keep every conflict excluded even if one block matches. No outcomes, date shifts, line imputation or price inference. Report coverage, conflict locations, aggregate-header adjacency and hashes.
+
+### 05:00 results | P0–P5, December 19 CST, night of December 18
+
+P0/P1 remain blocked. Saved-title checks for modeldata, NHL_V15_DAY0_RESEARCH_20261106, NHL_20261106 and NHL_GS found no new NHL receipt with independent readback, exact issued ledger with feature manifest, or spread quote timestamp. This leaves private archive contents unresolved.
+
+**P2.** After October 23, 2024, V13 has 1,205 regular games on 160 dates through April 17, 2025. All have inferred lines with no original source. Read only first-sheet dates, teams and totals for this comparison. Extension C/L/M/U values matched their literal forms. Numeric lines 2–12 yielded 839 exact date and ordered-team matches across 411 games on 56 dates October 24–December 19, 2024. Multiplicity 0/1/2/3/4 corresponds to 794/4/395/3/9 games. Repetition cannot establish quote independence, bookmaker, capture time or intended revision.
+
+Of 116 physical blocks, 110 cover exact schedules (408 games on 55 distinct dates). Two dates have a single complete block, 50 have identical repeated line vectors and three have different sums. All 384 overlapping full windows yield the same 55 dates and three ambiguous sums (one single, 51 agreeing). Eight of nine GS headers immediately precede a complete same-date block. Counts are structural, with zero new admissions.
+
+| Date in 2024 | Literal U rows | Finding |
+|---|---|---|
+| Nov 7 | 2872/2875/2954/2957 and 2874/2877/2956/2959 | Both game conflicts have 6 in full windows and 5.5 only outside. Source identity unresolved. |
+| Nov 15 | 3015/3020 | Complete sums 31 and 30.5 |
+| Nov 20 | 3081/3086 | Complete sums 30 and 29.5 at manual 31.5 |
+| Nov 24 | 3145/3146 | Single-game sums 6.5 and 5.5 |
+
+**P3/P4 sensitivity added after structural inspection.** Only Nov 20 intersects the previously inspected 78 dates, 581 games, April 2, 2021–December 17, 2024. V13 finals via NHL API/SportsDataverse. Test whether this ambiguity reverses the 03:00 decision. Retain first ten warmup dates, then compare independent Poisson means at a common manual threshold. Adjust the raw constituent sum by the expanding prior manual-minus-sum average rounded half-up to 0.5. Rebuild subsequent history after either edit. No later rounded shifts changed. Equality is a push. No certified issue or quote cutoff. Research formulas only, outside frozen V11 scoring. All scenarios use 31 observed ISO weeks and 20,000 paired resamples, seed 20261218. Positive changes favor the raw control.
+
+| Scenario | Dates/games | Brier raw → adjusted | Change [nominal 95%] | Log loss raw → adjusted | Change [nominal 95%] |
+|---|---|---|---|---|---|
+| Original 30 | 68/509 | .495389 → .497908 | +.002519 [−.032708,+.038395] | .692075 → .694551 | +.002476 [−.033394,+.039203] |
+| Alternate 29.5 | 68/509 | .494644 → .496996 | +.002352 [−.032761,+.038159] | .691270 → .693622 | +.002352 [−.033432,+.039007] |
+| Omit date | 67/504 | .498442 → .499229 | +.000788 [−.034289,+.036751] | .695237 → .695928 | +.000691 [−.034916,+.037388] |
+
+No scenario meets the two negative upper bounds required for support. Overlapping retrospective sensitivities cannot validate calibration or prove equivalence. Original mean Over 42.42% raw and 48.71% adjusted vs 44.12% observed. No fresh independent calibration, EV, return, CLV, sizing or actual cash evidence. Quarantine all five conflicts and keep the original dataset unchanged.
+
+**P5.** From the private input directory run python3 /path/to/scripts/research/nhl_gs_extension_blocks.py twice. [Output](../reproduction/nhl-gs-2026-12-18/extension_blocks.json) byte-identical. [Script](../../../scripts/research/nhl_gs_extension_blocks.py) and [source pins](../nhl-grand-salami-source-index.json). XML check confirmed all 14 conflicting cells literal. Independent Poisson recurrence reproduced 12 score means within 1.12e-16. No operational edits. Next prioritize new P0/P1 evidence. Otherwise test leave-one-season-out influence of the dominant 55-date season on the same fixed predictions without refitting or selecting a new model. Preserve the 728 proxy and 536 clone populations separately and keep prospective validation open.

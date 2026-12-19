@@ -484,5 +484,22 @@
     "manual_dates_scored_descriptive": 68,
     "new_prospective": 0,
     "decision": "Retain market-sum control for research. No authorization change."
+  },
+  "gs_20261219_0500": {
+    "night_ct": "2026-12-18",
+    "parent": "9b5c6b300af1ea6bb2fd0797b7aea2806944bd24",
+    "sha256": {
+      "scripts/research/nhl_gs_extension_blocks.py": "076e813a3ec28678babfe4e7d7f1cbe9ec3ad3c7dbf513a88abab6da4468e925",
+      "docs/research/reproduction/nhl-gs-2026-12-18/extension_blocks.json": "f91f23aa9ec595e1bdbd9ad19eebbb69d91b4d6d6c8eb7fdc9d435f90435df9c"
+    },
+    "inputs": {
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "NHL_DB_Gamble_Excel.xlsx": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "complete_dates": 55,
+    "conflicting_sums": 3,
+    "new_eligible": 0,
+    "decision": "Research only. Quarantine all five game conflicts."
   }
 }

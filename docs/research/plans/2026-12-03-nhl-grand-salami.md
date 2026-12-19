@@ -424,3 +424,7 @@ Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME`
 ## December 19, 03:00 CT | December 18 night, P3 and P4
 
 [Hourly evidence](2026-12-18-nhl-gs-night.md) and [paired scores](../reproduction/nhl-gs-2026-12-18/fixed_threshold.json). The 02:00 comparison found nine settlement changes on 78 dates when the proxy replaced the recorded line. At 03:00 we held the recorded line fixed after ten warmup dates. Applying the A2 adjustment to the Poisson mean raised Brier by 0.002519 and log loss by 0.002476 on 68 dates. Both week intervals cross zero. Keep the control and require verified direct quotes. All 1,205 subsequent V13 regular games fail observed-line eligibility. Audit extension workbook row provenance separately. P0 and P1 remain open. No prospective additions, price inference or release change.
+
+## December 19, 05:00 CST | December 18 night, P2–P5
+
+[Workbook and sensitivity checkpoint](2026-12-18-nhl-gs-night.md) and [results](../reproduction/nhl-gs-2026-12-18/extension_blocks.json). Three of 55 complete extension dates have conflicting schedule-valid sums. Using the alternate November 20 sum or excluding that date leaves both adjusted-minus-control loss differences positive with intervals spanning zero. No new eligible dates. Retain research only. P0/P1 remain blocked. Next assess season influence on locked predictions if original evidence remains absent.
