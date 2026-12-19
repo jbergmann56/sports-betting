@@ -1,0 +1,127 @@
+{
+  "bowl_branch_sha": "1e9556d8b29542268d952e6496f3be157db31992",
+  "prior_plan_sha": "775e2f66399a997bc8eab7f20c8c664180ddee15",
+  "opening_plan_sha": "1171b1033d502135e4dbd76493752b25dea02a3f",
+  "drive_folder": "https://drive.google.com/drive/folders/1kNqPYGyFAaxna0g1HjNdhnmuLIYeYQnr",
+  "validation_files": [
+    {
+      "name": "independent_check.json",
+      "id": "1wXIEWyNUxiXcFVbgSmBid_rcpitWejbR",
+      "bytes": "626"
+    },
+    {
+      "name": "research_receipt.json",
+      "id": "1-wWGfz2vPR7DRnjeKpFIl5_o0UOBbPHm",
+      "bytes": "19037"
+    },
+    {
+      "name": "holdout.csv",
+      "id": "1WHMScy3qt4VCXIbNbk6uz4dzYjbzTSnD",
+      "bytes": "37242"
+    },
+    {
+      "name": "schedule_2025.csv",
+      "id": "1313I9dy8NoYHJFV6KSpnwjwkG1My8g2g",
+      "bytes": "73003"
+    },
+    {
+      "name": "schedule_2024.csv",
+      "id": "1H5dGbwh2HUyDlF9_aDWKmpTnDqKOhZ7d",
+      "bytes": "72083"
+    },
+    {
+      "name": "schedule_2023.csv",
+      "id": "1oJ2rlagN3mMAfjZYlm8WEhLRSZO43Q4o",
+      "bytes": "72144"
+    },
+    {
+      "name": "parameters.json",
+      "id": "1MpIlOhZG6AhmoynIpjKb4qbljk1E2SIn",
+      "bytes": "477"
+    },
+    {
+      "name": "training.csv",
+      "id": "1jr7I2Z8AZykEJkEC6hg8S_WKTtYM21_D",
+      "bytes": "39121"
+    },
+    {
+      "name": "schedule_2022.csv",
+      "id": "1js24n_HiTX7oVZYLm7o3eJPih2vhCaiH",
+      "bytes": "70711"
+    },
+    {
+      "name": "schedule_2021.csv",
+      "id": "1z_fCRdHd2r1hpAwz_FAv5dKZw2ZI_nl5",
+      "bytes": "70170"
+    },
+    {
+      "name": "schedule_2019.csv",
+      "id": "1OFMRgQY4j-FP9AIaPG3jWla-qKNDm0BN",
+      "bytes": "70435"
+    },
+    {
+      "name": "schedule_2018.csv",
+      "id": "1bnCHaOHW4xevLmcEvADr7lBqoDQtBUXf",
+      "bytes": "70335"
+    },
+    {
+      "name": "schedule_2017.csv",
+      "id": "1P2TZbPGXh85tYfpGlY2XrQ-iNrPUBUuy",
+      "bytes": "70674"
+    },
+    {
+      "name": "schedule_2016.csv",
+      "id": "1eM3_gPDy_3qJ54KwY7dTDjIjur_Ips7l",
+      "bytes": "69231"
+    },
+    {
+      "name": "schedule_2015.csv",
+      "id": "141LuuaIlOtU1J3Rup7PpCla_wRaK5FdC",
+      "bytes": "69682"
+    }
+  ],
+  "source_files": [
+    {
+      "name": "2025_post.json.receipt",
+      "id": "1pmx-oBZVF9XPb2VHaAmBVI8R_CmFUMmV",
+      "bytes": "270"
+    },
+    {
+      "name": "2025_post.json.gz",
+      "id": "1YNgo03zNFL1LVkK0mTgu5AWNZpdhBqWT",
+      "bytes": "60200"
+    },
+    {
+      "name": "2024_post.json.receipt",
+      "id": "1xfkS-y9qdvBe67XhUdIYIndrDZg9J8Ik",
+      "bytes": "270"
+    },
+    {
+      "name": "2024_post.json.gz",
+      "id": "1WTZpWZ4ITzq1epAywVEPNWfaHoaN-7xb",
+      "bytes": "65023"
+    },
+    {
+      "name": "2023_post.json.receipt",
+      "id": "1VeM0spF1CfgbFmhh895OJFEZwvtsgmzn",
+      "bytes": "270"
+    },
+    {
+      "name": "2023_post.json.gz",
+      "id": "1L_mM4OZTbxpmKe4LSM6kzboUhKcs37o0",
+      "bytes": "56768"
+    }
+  ],
+  "scope": "Original parameter/holdout/training/schedules plus three held-out ESPN observations. No new remote scoreboard refresh.",
+  "tests": {
+    "original_verifier": "119 outcomes and saved independent check exactly reproduced",
+    "focused_unit_tests": 3,
+    "corruption_scenarios": 4,
+    "byte_identical_replay": true
+  },
+  "limitations": [
+    "Full 160-response feature reconstruction not rerun",
+    "No independently pregame captured postseason quotes or forecasts",
+    "No price-based calibration, return, Kelly or cash metrics"
+  ]
+}

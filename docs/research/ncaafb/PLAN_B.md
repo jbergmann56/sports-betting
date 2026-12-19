@@ -588,4 +588,13 @@ Original/member/prior hashes,planned exclusion/order,exact identities/scores,Cen
 Shadow V3 versus the paired key-aware market on 111 games has three-way log gain +0.00296 (95% within-week game bootstrap −0.00267 to +0.00853). Week 13 reversed Week 12. Positive research sides went 9–6. No promotion or operational change. B1–B5 and B8 remain partial, B6 and B7 pending. Ten focused tests and deterministic replay passed. The overnight task now follows the live branch.
 
 - [x] All 50 Week 13 Shadow vectors reproduced from raw slopes and paired prices. The [historical push support audit](TWO_WEEK_REVIEW_20261218.md#whole-number-spreads) found two pushes in 66 whole lines in the original 142-game holdout, both at 3 or 7. Zero holdout quote, scoring or start clocks. Twelve focused tests now pass.
-- [ ] Check the next scheduled report and screen new pregame evidence. If none is admissible, follow up the separate Dec 18 postseason research receipt and archived prediction ledger on the bowl branch. Verify whether any original timestamped forecasts, paired benchmarks and outcome-only records can be joined within their own release domain. Keep these separate from regular-season V3. If inputs remain unavailable, report exact missing paths and preserve the frozen release.
+- [x] Check the next scheduled report and screen new pregame evidence. If none is admissible, follow up the separate Dec 18 postseason research receipt and archived prediction ledger on the bowl branch. Verify whether any original timestamped forecasts, paired benchmarks and outcome-only records can be joined within their own release domain. Keep these separate from regular-season V3. If inputs remain unavailable, report exact missing paths and preserve the frozen release.
+
+
+## Night beginning December 18 — opening checkpoint
+
+[Nightly plan](NIGHT_20261218.md) recorded before analysis. [Postseason recovery and reproduced audit](POSTSEASON_RECOVERY_20261218.md) completes N18-1 and N18-2a. Original Drive receipt/parameters/training/holdout/schedules match declared hashes. All119 test predictions and outcomes match, with zero maximum error. Three tests/four rejection scenarios pass. Candidate margin MAE13.1868 vs13.5321, total14.0693 vs13.8962, win Brier.243390 vs.244856. Expected55.64 away wins vs46 actual. Descriptive high-probability band has6/16 wins vs10.61 expected. No prospective games or operational change. All broad B1–B5/B8 statuses remain Partial, B6/B7 Pending.
+
+- [x] N18-1 Recover original postseason receipt, held-out predictions and pinned outputs.
+- [x] N18-2a Reproduce119 predictions/outcomes and season calibration diagnostics.
+- [ ] N18-2b Recover .local_archive/NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip (01d618…247) plus source response/receipt pairs and independently reproduce the archived feature inputs without fitting. If unavailable, advance declared season calibration uncertainty. Keep N18-3 pregame screening open.
