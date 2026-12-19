@@ -960,3 +960,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Decompose integer-line totals log loss into push and conditional direction. [Run report](docs/research/decisions/2026-12-19-nhl-integer-total-log-loss.md).
 - [x] Verify remote pre-start timestamp and grade NYI–VGK 6.0 against the official final. [Report](docs/research/decisions/2026-12-19-nhl-nyi-vgk-pregame-grade.md).
 - [x] Compare Grand Salami integer split and Poisson using paired ordered totals scores across four seasons. [Run report](docs/research/decisions/2026-12-19-nhl-gs-ordered-totals.md).
+- [x] Audit Grand Salami push calibration across four season-forward integer-line cohorts. [Run report](docs/research/decisions/2026-12-19-nhl-gs-integer-push.md).
