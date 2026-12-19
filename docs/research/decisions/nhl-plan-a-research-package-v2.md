@@ -365,3 +365,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [December 20 day-ahead PuckCast enrollment](2026-12-19-nhl-dec20-preliminary-ml.md)
 - [December 19 external forecasts, first official final](2026-12-19-nhl-external-first-final.md)
 - [December 19 paired publisher forecasts through the second final](2026-12-19-nhl-external-second-final.md)
+- [Sensitivity of publisher rankings to unresolved games](2026-12-19-nhl-external-unresolved-score-range.md)
