@@ -45,7 +45,8 @@ def verify_cash(raw, primary, tickets):
             check(t[field] == link[field] and (t[field] or "") == row[field], "identity "+field)
         check(t[RISK] == link[RISK] == cents(row["stake_usd"]) and
               t[PNL] == link[PNL] == cents(row["pnl_usd"]), "cash disagreement")
-        check(all(link[k] == row[k] for k in ("attribution_class","reason_code")), "classification")
+        check(all((link[k] or "") == (row[k] or "") for k in
+                  ("attribution_class","reason_code","release_id","segment")), "classification")
         if t["ticket_status"] == "SETTLED":
             check(t[PNL] is not None and t[RISK] is not None and t["settled_utc"], "missing cash")
     return sha256("\n".join(sorted(a)).encode()).hexdigest()
@@ -82,8 +83,12 @@ def summarize(rows):
         check(r["archive_status"] == sl.ADMISSIBLE_SEAL and r["chronology"] == "VERIFIED"
               and r["attribution_basis"] == sl.ATTRIBUTION_BASIS and r["row_source"] == "SEALED_FILE",
               "unverified attribution")
-        groups[kind,r["release_id"],r["release_role"],r["market"],r["tier"],r["segment"]].append(r)
-    keys = ("kind","release","role","market","tier","segment")
+        basis = r["signal_basis"]
+        source = basis.removeprefix("NOT_SIGNAL:")
+        check(source in ("ORIGINAL_MODEL", "RESEARCH_BROAD_V3"), "unknown signal basis")
+        role, tier = ("RESEARCH", None) if source == "RESEARCH_BROAD_V3" else (r["release_role"], r["tier"])
+        groups[kind,r["release_id"],role,r["market"],tier,r["segment"],basis].append(r)
+    keys = ("kind","release","role","market","tier","segment","signal_basis")
     return dict(all_settled=stats(primary), primary_signals=stats(signals),
                 other=stats([r for r in primary if r["attribution_class"] not in sl.SIGNAL_CLASSES]),
                 primary_reasons=dict(Counter(r["reason_code"] for r in primary)),
@@ -120,7 +125,12 @@ def evaluate(data, package):
     before = digest(account)
     m = json.loads((package/"MANIFEST.json").read_text())
     rec = m["reconciliation"]
-    check(rec["balanced"] and all(rec["checks"].values()), "weekly gates")
+    required = {"tickets.csv","ticket_sheet_links.csv","segment_pnl.csv","lookback_pnl.csv","unattributed.csv"}
+    check(required <= m["files"].keys(), "missing package files")
+    gates = {"ticket_ids_match","one_primary_link_per_ticket","stake_matches","settled_pnl_matches",
+             "import_passed_dq_gates"}
+    check(rec["balanced"] is True and gates <= rec["checks"].keys()
+          and all(v is True for v in rec["checks"].values()), "weekly gates")
     for name, metadata in m["files"].items():
         check(digest(package/name) == metadata["sha256"], "package hash")
     with (package/"tickets.csv").open(encoding="utf-8-sig", newline="") as f:
@@ -208,12 +218,12 @@ def render(report):
         options.append(f'<option value="w{i}">{label}</option>')
         main = table([("All settled",w["all_settled"]),("Primary signals",w["primary_signals"]),
                       ("Other tickets",w["other"])])
-        views = table([(" · ".join(str(r[k] or "—") for k in ("kind","release","role","market","tier","segment")),r)
+        views = table([(" · ".join(str(r[k] or "—") for k in ("kind","release","role","market","tier","segment","signal_basis")),r)
                        for r in w["nonadditive_views"]])
         reasons = " · ".join(f"{k} {v}" for k,v in sorted(w["primary_reasons"].items()))
         hidden = " hidden" if i else ""
         sections.append(f'<section id="w{i}"{hidden}><h2>Unique tickets</h2>{main}<p>{escape(reasons)}</p>'
-                        '<h2>Release views</h2><p>Kind · Release · Role · Market · Tier · Segment. '
+                        '<h2>Release views</h2><p>Kind · Release · Role · Market · Tier · Segment · Signal basis. '
                         'A ticket can appear in several views. Do not add across releases.</p>'+views+'</section>')
     stamps = [datetime.fromisoformat(e["to_utc"]).astimezone(CT) for e in report["exports"]]
     return """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">

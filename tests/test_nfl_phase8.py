@@ -10,7 +10,7 @@ def ticket(ref="A", **kwargs):
                result="WIN", placed_utc="2026-12-12T12:00:00Z", settled_utc="2026-12-14T05:59:00Z",
                chronology="VERIFIED", archive_status="INTACT", row_source="SEALED_FILE",
                attribution_basis="original_prebet", is_primary=1, release_id="release1", release_role="CHAMPION",
-               market="Spread", tier="A", segment="A", attribution_class="SHEET_SIGNAL_EXACT",
+               market="Spread", signal_basis="ORIGINAL_MODEL", tier="A", segment="A", attribution_class="SHEET_SIGNAL_EXACT",
                reason_code="SIGNAL_EXACT", expectation_status="AVAILABLE", ev_placed=.025)
     return {**row, **kwargs}
 
@@ -66,3 +66,65 @@ class Phase8(TestCase):
         self.assertEqual(r["other"]["bets"],1)
         self.assertEqual(r["nonadditive_views"][0]["kind"],"against_model")
         self.assertEqual(r["primary_signals"]["bets"],0)
+
+    def test_attribution_identity(self):
+        t = ticket()
+        for field in ("release_id", "segment"):
+            with self.assertRaisesRegex(ValueError, "classification"):
+                p.verify_cash([t],[t],[dict(t,stake_usd="2",pnl_usd="1.8",**{field:"changed"})])
+        empty = ticket(segment=None,release_id=None)
+        p.verify_cash([empty],[empty],[dict(empty,stake_usd="2",pnl_usd="1.8",segment="",release_id="")])
+
+    def test_research_role(self):
+        for prefix in ("","NOT_SIGNAL:"):
+            r = ticket(signal_basis=prefix+"RESEARCH_BROAD_V3",segment="EV_2_5")
+            if prefix:
+                r.update(attribution_class="SHEET_SCORED_NOT_SIGNAL",reason_code="AGAINST_MODEL_RESEARCH_EV")
+            v = p.summarize([r])["nonadditive_views"][0]
+            self.assertEqual(v["role"], "RESEARCH")
+            self.assertIsNone(v["tier"])
+            self.assertEqual(v["signal_basis"],r["signal_basis"])
+
+    def test_future_package(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from contextlib import closing
+        import sqlite3
+        import json
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"accounts").mkdir()
+            with closing(sqlite3.connect(root/"accounts/accounts.sqlite")) as db:
+                db.executescript("""
+                    CREATE TABLE link_runs(link_run_id,accounts_run_id,linker);
+                    CREATE TABLE dq_runs(run_id,status,gates_json);
+                    INSERT INTO dq_runs VALUES (1,'PASSED','{"test":{"pass":true}}');
+                    CREATE TABLE export_runs(stem,unique_ids);
+                    INSERT INTO export_runs VALUES ('a',1),('b',1);
+                    CREATE TABLE coverage_windows(stem,from_utc,to_utc,covers,status);
+                    INSERT INTO coverage_windows VALUES ('a','2026-12-01T00:00:00Z','2026-12-03T00:00:00Z',1,'COMPLETE'),
+                      ('b','2026-12-04T00:00:00Z','2026-12-05T00:00:00Z',1,'COMPLETE');
+                    CREATE TABLE export_files(stem,file_name,sha256,content);
+                """)
+                db.execute("insert into link_runs values(1,1,?)",(p.sl.LINKER,))
+                for k in ("a","b"):
+                    db.execute("insert into export_files values(?,?,?,?)",(k,k+".json",p.sha256(b"[]").hexdigest(),b"[]"))
+                db.commit()
+            checks = dict.fromkeys(("ticket_ids_match","one_primary_link_per_ticket","stake_matches",
+                                    "settled_pnl_matches","import_passed_dq_gates"), True)
+            m = dict(accounts_run_id=1,link_run_id=2,linker=p.sl.LINKER,
+                     reconciliation=dict(balanced=True,checks=checks),files={})
+            def run(reason):
+                (root/"MANIFEST.json").write_text(json.dumps(m))
+                with patch.object(p.sl,"load_tickets",return_value=(1,[])):
+                    with self.assertRaisesRegex(ValueError,reason):
+                        p.evaluate(root,root)
+            run("missing package")
+            for name in ("tickets","segment_pnl","lookback_pnl","ticket_sheet_links","unattributed"):
+                f = root/(name+".csv")
+                f.write_bytes(b"")
+                m["files"][f.name] = dict(sha256=p.digest(f))
+            run("stale links")
+            m["link_run_id"] = 1
+            run("coverage gap")
