@@ -402,5 +402,22 @@
     "coverage_only": "NHL_20261215_DAY0_PARTIAL_RESEARCH.json",
     "coverage_sha256": "a4fcceb14572011cc0e44c72e795f8bcf1db0bdf33cefafa949c2fae580f0d78",
     "paired_dates_added": 0
+  },
+  "plan_a_20261219_0000": {
+    "protocol": "088b486b8445a6e4ec3160881a77d0b034aa083d",
+    "research_code_and_aggregate_outputs_sha256": {
+      "scripts/research/v15_snapshot_replay.py": "f0d5dcfea3d69d2789a86f0239a83016a35134f3f5b58ee9bc5f6a48e09b31d4",
+      "scripts/research/check_v15_snapshot.py": "888c6081f4ac3a9e5c35b3030c23b9b8628437c6835342e8d799b6e99d6f1a94",
+      "docs/research/reproduction/nhl-gs-2026-12-18/replay.json": "01967119d8d4009d2212a1397190f9046802c9ff24b52b7ba3b9b2766c9c9d8c",
+      "scripts/research/plan_a_overlap.py": "e2c7e42f6d84f1b881a7a24c74f15a640d34a6c4ee0cc896bf0e96ea103f82be",
+      "docs/research/reproduction/nhl-gs-2026-12-18/overlap.json": "238728077bfb7794bb23497b62f56dac0b429bdf3d87f3e808ba2f4763287883"
+    },
+    "input_manifest": "See replay.json and overlap.json for private archive and member SHA-256 values.",
+    "v15_snapshot_rows": 32,
+    "distinct_games": 21,
+    "gs_total_dates": 3,
+    "verified_prospective_dates_added": 0,
+    "exact_historical_ledger": false,
+    "shadow_solver_certified": false
   }
 }
