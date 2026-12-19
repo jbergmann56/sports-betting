@@ -23,7 +23,7 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 
 | ID | Research task | Status |
 | --- | --- | --- |
-| MOD-01 | R3 versus R4 comparative backtesting | In progress — retrospective frozen diagnostic complete; chronological OOS and profitability pending |
+| MOD-01 | R3 versus R4 comparative backtesting | In progress — original paired inputs recovered; chronological eligibility audit and profitability pending |
 | MOD-02 | V3 broad-market profitability analysis | Pending |
 | MOD-03 | Spread segment profitability research | Pending |
 | MOD-04 | Moneyline segment profitability research | Pending |
@@ -96,3 +96,9 @@ Begin with source reconciliation and FEAT-01 evidence, collect contemporaneous e
 
 Each completed task records exact versions/hashes, exclusions, code commit, chronological fit/test boundaries, uncertainty and decision under `docs/research/decisions/`. Operational integration follows [the research-to-development protocol](../../handoff/RESEARCH_TO_DEVELOPMENT.md), with regression evidence, review and a separate authority decision. No production probability, tier, calibration or sizing change is authorized by this plan.
 
+
+## Original paired-input recovery — December 15, 2026
+
+The [source recovery checkpoint](SOURCE_RECOVERY_20261215.md) and [safe inventory](SOURCE_RECOVERY_20261215.json) supersede the broad missing-file description in earlier run reports. Original frozen R3/R4 forecasts, features, histories and quote evidence were recovered from saved archives and the Google Drive model-data backup. The inspected groups contain 56 distinct candidate games across November 22–23 and December 8, 10–14; this is an inventory count, not an admitted OOS sample. All 34 V4.14 release pins, 125 selected modeldata pins and six December 14 model/input hashes passed integrity checks.
+
+Next MOD-01 gate: admit a private model-only cohort with predetermined capture selection, release/feature/history/quote chronology and explicit exclusions; begin with the 28 paired games in December 8–13 modeldata pins. Training/selection provenance and authenticity/availability checks remain open. Do not reuse the 2019–2025 checkpoint as untouched holdout, treat repeated captures as independent games or relabel V3 Broad probabilities as pure frozen structural outputs. No user file-location action is currently needed. No release or Plan A change is authorized. All other formal task statuses above remain unchanged.
