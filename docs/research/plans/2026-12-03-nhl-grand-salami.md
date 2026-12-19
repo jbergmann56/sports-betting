@@ -408,3 +408,7 @@ Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME`
 ## December 18, 2026 CT | P2 workbook schedule audit
 
 [Opening plan and dated checkpoints](2026-12-18-nhl-gs-night.md). Reproduced 78 descriptive dates. Of 29 repeated dates, 23 have exactly one matching block but only seven of those agree across all stored totals. Keep duplicates excluded. No verified direct-price additions, operational readback or new V15 ledger. See the source index for hashes.
+
+## December 18, 23:00 CT | P2.4–P2.7
+
+[Workbook and chronology checkpoint](2026-12-18-nhl-gs-night.md). Seven dates covering 51 games survive stricter duplicate checks for sensitivity only. Keep the 78-date baseline and all pricing gates unchanged. Eighty-five dates yield a descriptive manual minus sum MAE difference of −0.018 with a nominal weekly interval spanning zero.
