@@ -1,0 +1,82 @@
+{
+  "schema": "NFL_PLAN_B_OVERNIGHT_RUN_CLOSE_V1",
+  "run_date_ct": "2026-12-18",
+  "close_slot_ct": "2026-12-19T06:00:00-06:00",
+  "night_start_date_ct": "2026-12-18",
+  "branch": "research/nfl-plan-b-20261129",
+  "report_path": "docs/research/nfl/2026-12-18-overnight-run-0600.md",
+  "opening_plan_path": "docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
+  "plan_item_ids": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14"
+  ],
+  "plan_changed": false,
+  "hourly_runs": {
+    "22:00": "completed_opening_blocked_after_verification",
+    "23:00": "completed_unchanged_blocked",
+    "00:00": "completed_unchanged_blocked",
+    "01:00": "completed_unchanged_blocked",
+    "02:00": "completed_unchanged_blocked",
+    "03:00": "completed_unchanged_blocked",
+    "04:00": "completed_unchanged_blocked",
+    "05:00": "completed_unchanged_blocked",
+    "06:00": "completed_close"
+  },
+  "failed_or_unverified_runs": [],
+  "objective": "Trace zero/near-zero joint probabilities to immutable prior support versus frozen V1 projection constraints without changing outputs.",
+  "hypothesis": "Zero prior support remains zero under V1 positive-support projection; positive prior support can reach zero/near-zero at the projection boundary.",
+  "evidence": {
+    "final_branch_head": "b262525c42dd21a6115e908c5223e15b9d04ee92",
+    "private_export_available": false,
+    "missing": [
+      "per-game prior/projected vectors",
+      "settlement-cell IDs",
+      "original quote receipts",
+      "feature cutoffs"
+    ],
+    "population": {
+      "games": 974,
+      "branch_game_cases": 2922,
+      "pair_cases": 8766,
+      "new_rows_admitted": 0
+    }
+  },
+  "results": {
+    "new_model_metrics": 0,
+    "row_level_attribution_computed": false,
+    "models_refitted": 0,
+    "prospective_games_added": 0,
+    "actual_cash_pnl_computed": false,
+    "outputs_changed": false,
+    "smoothing_constant_selected": false,
+    "candidate_fit_performed": false
+  },
+  "verification": {
+    "local_nfl_research_tests": 58,
+    "local_repository_tests": 128,
+    "local_gambling_audit_integrity": "ok",
+    "local_gambling_audit_foreign_key_errors": 0,
+    "github_actions_run_id": 47481655737,
+    "github_actions_conclusion": "success",
+    "docs_only_followup_commits": true
+  },
+  "decision": "Remain blocked on B06 row-level attribution; preserve frozen outputs and do not add synthetic guards or tune smoothing.",
+  "next_action": "Run research/nfl/evaluate_tail_support_attribution.py on an authenticated private export; otherwise carry forward the blocker.",
+  "evidence_links": [
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/2026-12-18-overnight-run-0600.md",
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/SOURCE_INDEX.json"
+  ]
+}
