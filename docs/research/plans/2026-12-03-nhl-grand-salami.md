@@ -416,3 +416,7 @@ Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME`
 ## December 19, 00:00 CT | December 18 night
 
 [Midnight checkpoint](2026-12-18-nhl-gs-night.md). Thirty-two V15 game snapshots (21 distinct games) and six GS total sides reproduced. No new verified prospective pairs. On ten integer totals the mean Day-0 push probability was 9.14% vs 16.95% Week 8 and 15.65% V15. Audit the push calculation before interpreting calibration. October 29 posterior shadow source and outputs are linked to the frozen research ledger, but approval, optimizer identity and independent validation remain unresolved.
+
+## December 19, 01:00 CT | December 18 night, A3.7 / P3
+
+[Push mechanism and threshold audit](2026-12-18-nhl-gs-night.md). Day-0 fits mixed-line segment rates for 5 and 7 then applies them only to integers. Six of 144 season-forward integer forecasts differed, insufficient to authorize a replacement. All 198 archived totals-side refund arithmetic checks passed. The V15 aggregate uses summed means. Replacing the recorded aggregate threshold with a constituent sum changes whether a tie is possible on 30/78 dates. Preserve the primary cohort and all release gates. Next assess partial pooling for sparse integer lines on separate chronological evidence.
