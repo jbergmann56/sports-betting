@@ -363,3 +363,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [December 19 pregame external total-goal projections](2026-12-19-nhl-external-goal-projections.md)
 - [December 19 external forecast grading check](2026-12-19-nhl-external-grading-check.md)
 - [December 20 day-ahead PuckCast enrollment](2026-12-19-nhl-dec20-preliminary-ml.md)
+- [December 19 external forecasts, first official final](2026-12-19-nhl-external-first-final.md)
