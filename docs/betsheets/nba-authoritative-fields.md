@@ -74,3 +74,14 @@ An unavailable value is shown as a dash. The reason for each unavailable column 
    - Exports keep every row.
 
 **One sheet per run (2026-12-09).** A run scores every game on the board into one folder named for the run time (`data/daily/NBA/runs/<run date>/<run id>/`). Every row keeps its game date.
+
+## Partial boards and chat output — December 18, 2026
+
+For missing pipe-table cells use a blank, hyphen or em dash. JSON accepts null.
+Do not guess which team owns a single unlabeled price. Retain absent sides in the ledger.
+A pair needs both offers, the same event and snapshot, a known future tip and
+matching total lines or opposing spreads. Live, ambiguous and split-identity games remain excluded.
+Use the frozen R4 structural inputs and V3 broad layer for paired partial markets only.
+Native R4/R3 stay unscored or blocked. Partial research has no adjusted Kelly.
+The archive stores partial_research.csv and reproduction checks it as well as native forecasts.
+American Odds follows Selection. See [inline delivery](nba-inline-layout.md).

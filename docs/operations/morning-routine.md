@@ -166,3 +166,20 @@ Each NFL run folder is sealed like an NBA one. `archive verify` and `reproduce` 
 
 ### A listed date with no prices (fixed 2026-12-15)
 Bovada can list a later game before posting its lines (all six main-market sides `NOT_OFFERED`). The NBA frozen scorer needs at least one fully priced game, and such a date used to stop the whole `morning NBA` run (12/14 and 12/15, "Quotes must have twelve fields per game"), so that run's sheet was not recorded. Now a date without a fully priced game is listed under `dates_not_scored` with `NO_PRICED_GAME` and the other dates are scored, sealed and recorded as usual.
+
+## NBA verification dashboard — December 18, 2026
+
+After recording the morning exit, the batch runs
+`python -m gambling.pipeline.nba_certification --backup "G:\My Drive\Analytics\Gambling\run_archive"`.
+For historical checks add `--through YYYY-MM-DD`. Use `--data PATH` to select another data root.
+Open `data/reports/nba-certification/latest.html`. Each check also writes a dated report.
+The optional mirror is read only and used only for absent folders. A local seal failure stays visible.
+
+The seven-day window uses Central dates in morning.log, including late starts. Direct daily CLI runs
+cannot fill gaps. Each day requires at least one batch attempt and all attempts must pass. Check exit,
+NBA capture receipt and quote hashes, combined ledger hash and row counts, intact archives and
+both native releases' feature and forecast replays. Disclose future NO_PRICED_GAME dates without
+failing an otherwise clean run. A research-only day without both native replays cannot certify.
+These checks address operational reliability. They do not establish complete game coverage or model validity.
+A short streak does not change the morning exit code. Dashboard generation errors are logged in
+data/logs/nba-certification.log. Review seven clean days manually before signing off.

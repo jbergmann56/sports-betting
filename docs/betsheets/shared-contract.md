@@ -266,3 +266,10 @@ totals. Locked and unlocked cash are separated from bonus wallet changes.
 Model P&L fields require reviewed source links. Repeated segment aggregates
 on a sheet must never be added together. Keep workbooks, JSON, logs, CSV
 and analysis reports private.
+
+## NBA market coverage and presentation — 2026-12-18
+
+NBA inserts American Odds after Selection on the short sheet. Render the
+[NBA inline view](nba-inline-layout.md) in chat from the same master rows.
+The full native model still requires six sides. A partial market pair can only
+populate the research fields. It carries no native tier or adjusted sizing.

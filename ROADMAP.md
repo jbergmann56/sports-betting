@@ -937,3 +937,25 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 - [x] Investigate ML restrictions and spread thresholds. Integrate published SP+ as an unverified comparison. Evaluate outcome-only margin, win and total candidates on 119 held-out games. [Keep the existing authority](docs/research/decisions/2026-12-18-ncaafb-bowls.md).
 - [x] Grade eligible pregame research records, aggregate calibration and paper performance, and read verified account cash separately with an explicit reviewed-link gate. No history or account writes.
 - [ ] Collect future finals and extend reviewed pre-bet links when evidence exists. Historical market validation requires authentic pregame Bovada prices for the seasons being tested.
+
+## NBA betsheet priorities — December 18, 2026
+
+Implementation branch, pending integration and scheduled verification. See the
+[NBA delivery contract](docs/betsheets/nba-inline-layout.md).
+
+### High priority
+
+- [x] Evaluate paired pregame markets on incomplete boards with frozen V3 research only. Keep incomplete native inputs unscored and retain all missing sides.
+- [x] Include signed American odds alongside each selection in the short sheet, inline view, CSV and Excel.
+- [x] Generate a standardized chronological interactive NBA chat view with filters, counts, comparison EV, Kelly, cash and evidence.
+- [x] Generate a rolling seven-day dashboard from morning log attempts, capture receipts, sheet counts, seals and frozen replays.
+- [ ] Operational review after seven consecutive clean days. Verify the integrated batch, rerun the checks and resolve any discrepancies before certification.
+- [ ] Separate data issue: resolve split Clippers identity through a reviewed historical reconciliation. Preserve original release inputs.
+
+### Medium priority — planned
+
+- [ ] Closing-line value. Match original pregame quotes to the final verified pre-tip Bovada quote by event, market, side and line. Report price changes and line moves separately with explicit missing closing evidence.
+- [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
+- [ ] Intraday refresh. Archive each fresh pull independently and compare prices, lines, EV and signal changes to the prior snapshot. Preserve the original pre-bet record and flag stale or absent prices.
+
+[Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)
