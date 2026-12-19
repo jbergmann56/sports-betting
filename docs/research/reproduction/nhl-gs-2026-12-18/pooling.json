@@ -1,0 +1,370 @@
+{
+  "evaluation": {
+    "coverage": [
+      "2022-10-11",
+      "2024-10-23"
+    ],
+    "dates": 45,
+    "line_counts": {
+      "6": 138,
+      "7": 6
+    },
+    "n": 144,
+    "primary_supports_challenger": false,
+    "scores": {
+      "integer_only": {
+        "all": {
+          "challenger_brier": 0.10991805869509834,
+          "date_bootstrap_95": [
+            -0.021408171880812867,
+            0.0023316217700080693
+          ],
+          "dates": 45,
+          "frozen_brier": 0.11806914839869354,
+          "mean_challenger_probability": 0.11592830478700043,
+          "mean_frozen_probability": 0.10317873881477821,
+          "n": 144,
+          "paired_delta": -0.008151089703595196,
+          "pushes": 19
+        },
+        "by_line": {
+          "6": {
+            "challenger_brier": 0.10261981003932966,
+            "date_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "dates": 44,
+            "frozen_brier": 0.10261981003932966,
+            "mean_challenger_probability": 0.1064759122415077,
+            "mean_frozen_probability": 0.1064759122415077,
+            "n": 138,
+            "paired_delta": 0.0,
+            "pushes": 16
+          },
+          "7": {
+            "challenger_brier": 0.2777777777777778,
+            "date_bootstrap_95": [
+              -0.3996192084418402,
+              0.008366902669270843
+            ],
+            "dates": 6,
+            "frozen_brier": 0.4734039306640625,
+            "mean_challenger_probability": 0.3333333333333333,
+            "mean_frozen_probability": 0.02734375,
+            "n": 6,
+            "paired_delta": -0.1956261528862847,
+            "pushes": 3
+          }
+        }
+      },
+      "pool_100": {
+        "all": {
+          "challenger_brier": 0.11371104622932521,
+          "date_bootstrap_95": [
+            -0.010352980422301062,
+            0.00043085015270312395
+          ],
+          "dates": 45,
+          "frozen_brier": 0.11806914839869354,
+          "mean_challenger_probability": 0.11006075407033823,
+          "mean_frozen_probability": 0.10317873881477821,
+          "n": 144,
+          "paired_delta": -0.0043581021693683275,
+          "pushes": 19
+        },
+        "by_line": {
+          "6": {
+            "challenger_brier": 0.10259085481664863,
+            "date_bootstrap_95": [
+              -0.00023665774430390858,
+              0.00015938911214337262
+            ],
+            "dates": 44,
+            "frozen_brier": 0.10261981003932966,
+            "mean_challenger_probability": 0.10813523067112421,
+            "mean_frozen_probability": 0.1064759122415077,
+            "n": 138,
+            "paired_delta": -2.8955222681023574e-05,
+            "pushes": 16
+          },
+          "7": {
+            "challenger_brier": 0.36947544872088633,
+            "date_bootstrap_95": [
+              -0.1885978434446833,
+              -0.019259120441669046
+            ],
+            "dates": 6,
+            "frozen_brier": 0.4734039306640625,
+            "mean_challenger_probability": 0.15434779225226067,
+            "mean_frozen_probability": 0.02734375,
+            "n": 6,
+            "paired_delta": -0.10392848194317617,
+            "pushes": 3
+          }
+        }
+      },
+      "pool_25": {
+        "all": {
+          "challenger_brier": 0.11212188965007999,
+          "date_bootstrap_95": [
+            -0.014601170242238884,
+            0.0009224531916640983
+          ],
+          "dates": 45,
+          "frozen_brier": 0.11806914839869354,
+          "mean_challenger_probability": 0.11147576579145536,
+          "mean_frozen_probability": 0.10317873881477821,
+          "n": 144,
+          "paired_delta": -0.005947258748613543,
+          "pushes": 19
+        },
+        "by_line": {
+          "6": {
+            "challenger_brier": 0.10261128513502853,
+            "date_bootstrap_95": [
+              -6.758500566922247e-05,
+              4.4869885091771935e-05
+            ],
+            "dates": 44,
+            "frozen_brier": 0.10261981003932966,
+            "mean_challenger_probability": 0.1069472823422834,
+            "mean_frozen_probability": 0.1064759122415077,
+            "n": 138,
+            "paired_delta": -8.524904301129843e-06,
+            "pushes": 16
+          },
+          "7": {
+            "challenger_brier": 0.33086579349626366,
+            "date_bootstrap_95": [
+              -0.2680628939160726,
+              -0.017013380419525142
+            ],
+            "dates": 6,
+            "frozen_brier": 0.4734039306640625,
+            "mean_challenger_probability": 0.21563088512241055,
+            "mean_frozen_probability": 0.02734375,
+            "n": 6,
+            "paired_delta": -0.14253813716779884,
+            "pushes": 3
+          }
+        }
+      },
+      "pool_50": {
+        "all": {
+          "challenger_brier": 0.11299011745093368,
+          "date_bootstrap_95": [
+            -0.012256050416995144,
+            0.0006317165308906232
+          ],
+          "dates": 45,
+          "frozen_brier": 0.11806914839869354,
+          "mean_challenger_probability": 0.11043765952213531,
+          "mean_frozen_probability": 0.10317873881477821,
+          "n": 144,
+          "paired_delta": -0.005079030947759855,
+          "pushes": 19
+        },
+        "by_line": {
+          "6": {
+            "challenger_brier": 0.10260371047422054,
+            "date_bootstrap_95": [
+              -0.00012907012370732738,
+              8.609709973665055e-05
+            ],
+            "dates": 44,
+            "frozen_brier": 0.10261981003932966,
+            "mean_challenger_probability": 0.10737766711234342,
+            "mean_frozen_probability": 0.1064759122415077,
+            "n": 138,
+            "paired_delta": -1.6099565109117808e-05,
+            "pushes": 16
+          },
+          "7": {
+            "challenger_brier": 0.35187747791533586,
+            "date_bootstrap_95": [
+              -0.2238422760469592,
+              -0.019210629450494048
+            ],
+            "dates": 6,
+            "frozen_brier": 0.4734039306640625,
+            "mean_challenger_probability": 0.18081748494734887,
+            "mean_frozen_probability": 0.02734375,
+            "n": 6,
+            "paired_delta": -0.12152645274872664,
+            "pushes": 3
+          }
+        }
+      }
+    }
+  },
+  "evidence_class": {
+    "actual_cash": false,
+    "grand_salami": "retrospective descriptive paired target-change audit",
+    "out_of_sample": false,
+    "prospective": false,
+    "push": "retrospective exploratory completed-season chronology"
+  },
+  "grand_salami": {
+    "coverage": [
+      "2021-04-02",
+      "2024-12-17"
+    ],
+    "disagreement_dates": [
+      {
+        "actual": 64.0,
+        "date": "2021-04-17",
+        "recorded_result": "Under",
+        "recorded_threshold": 64.5,
+        "sum_result": "Over",
+        "sum_threshold": 63.0
+      },
+      {
+        "actual": 30.0,
+        "date": "2021-05-12",
+        "recorded_result": "Over",
+        "recorded_threshold": 29.5,
+        "sum_result": "Under",
+        "sum_threshold": 31.0
+      },
+      {
+        "actual": 63.0,
+        "date": "2021-11-11",
+        "recorded_result": "Under",
+        "recorded_threshold": 64.5,
+        "sum_result": "Over",
+        "sum_threshold": 62.0
+      },
+      {
+        "actual": 42.0,
+        "date": "2021-12-10",
+        "recorded_result": "Under",
+        "recorded_threshold": 42.5,
+        "sum_result": "Push",
+        "sum_threshold": 42.0
+      },
+      {
+        "actual": 36.0,
+        "date": "2021-12-29",
+        "recorded_result": "Under",
+        "recorded_threshold": 36.5,
+        "sum_result": "Over",
+        "sum_threshold": 35.5
+      },
+      {
+        "actual": 66.0,
+        "date": "2022-02-01",
+        "recorded_result": "Under",
+        "recorded_threshold": 66.5,
+        "sum_result": "Over",
+        "sum_threshold": 64.5
+      },
+      {
+        "actual": 42.0,
+        "date": "2022-02-08",
+        "recorded_result": "Under",
+        "recorded_threshold": 43.5,
+        "sum_result": "Over",
+        "sum_threshold": 41.5
+      },
+      {
+        "actual": 48.0,
+        "date": "2022-02-24",
+        "recorded_result": "Under",
+        "recorded_threshold": 48.5,
+        "sum_result": "Push",
+        "sum_threshold": 48.0
+      },
+      {
+        "actual": 38.0,
+        "date": "2024-10-30",
+        "recorded_result": "Under",
+        "recorded_threshold": 38.5,
+        "sum_result": "Over",
+        "sum_threshold": 37.0
+      }
+    ],
+    "games": 581,
+    "n": 78,
+    "settlement_disagreements": 9,
+    "threshold_type_changes": 30,
+    "threshold_type_strata": {
+      "recorded_half__sum_half": {
+        "Over_to_Over": 20,
+        "Under_to_Over": 3,
+        "Under_to_Under": 24,
+        "n": 47
+      },
+      "recorded_half__sum_integer": {
+        "Over_to_Over": 14,
+        "Over_to_Under": 1,
+        "Under_to_Over": 3,
+        "Under_to_Push": 2,
+        "Under_to_Under": 7,
+        "n": 27
+      },
+      "recorded_integer__sum_half": {
+        "Over_to_Over": 1,
+        "Under_to_Under": 2,
+        "n": 3
+      },
+      "recorded_integer__sum_integer": {
+        "Under_to_Under": 1,
+        "n": 1
+      }
+    },
+    "transition_matrix_recorded_rows_sum_columns": {
+      "Over": {
+        "Over": 35,
+        "Push": 0,
+        "Under": 1
+      },
+      "Push": {
+        "Over": 0,
+        "Push": 0,
+        "Under": 0
+      },
+      "Under": {
+        "Over": 6,
+        "Push": 2,
+        "Under": 34
+      }
+    }
+  },
+  "history": {
+    "coverage": [
+      "2021-10-12",
+      "2024-10-23"
+    ],
+    "exclusions": {
+      "invalid_day0_line": 1,
+      "missing_or_conflicting_workbook_identity": 19
+    },
+    "season_counts": {
+      "2022": 1257,
+      "2023": 300,
+      "2025": 58
+    },
+    "strict_n": 1615
+  },
+  "inputs": {
+    "controls": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15",
+    "matched": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923",
+    "v13": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+    "workbook": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159"
+  },
+  "protocol": {
+    "bootstrap_draws": 10000,
+    "cluster": "date",
+    "comparison": "frozen mixed-bin Day-0 push frequency",
+    "metric": "paired binary-push Brier score",
+    "pool_target": "all prior completed-season integer 5/6/7 totals",
+    "primary_equivalent_prior_games": 50,
+    "seed": 20261218,
+    "sensitivity_equivalent_prior_games": [
+      25,
+      100
+    ],
+    "support_rule": "wholly negative 95% delta interval and negative point delta for each observed integer line"
+  }
+}

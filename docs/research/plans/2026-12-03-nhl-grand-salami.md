@@ -1,6 +1,6 @@
 # NHL Grand Salami research plan
 
-**Updated:** 2026-12-05 (America/Chicago)  
+**Updated:** 2026-12-19 (America/Chicago)  
 **Status:** research only; no release or wager authorization.  
 **Source index:** [commit-pinned GitHub and private-source register](../nhl-grand-salami-source-index.json).  
 **Existing detailed evidence:** [recovery and matched comparison](https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/docs/sports/nhl-grand-salami-recovery.md).
@@ -404,3 +404,27 @@ Filter `exports/market_quotes.csv` to `sport=NHL`, then count market labels and 
 | Exact declared Nov 6 source CSV members | 0 | Three indexed V15 values still lack source-byte readback |
 
 Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME` statuses. Those labels are archive metadata, not independent quote-timestamp certification. No new calibration, Brier/log loss, EV, ROI or uncertainty estimate follows from this inventory. Keep exact issued historical V15 ledger, qualifying paired GS slate and operational SQLite readback gates false. Next obtain the original November 6 score CSV and feature manifest from an approved private source, or a complete same-book prospective direct-GS/constituent slate. The Oct 25 original spread scoring checkpoint remains recovered within its prior quote-time limits. No model, V11 scoring, account data, tier, stake or wager changed.
+
+## December 18, 2026 CT | P2 workbook schedule audit
+
+[Opening plan and dated checkpoints](2026-12-18-nhl-gs-night.md). Reproduced 78 descriptive dates. Of 29 repeated dates, 23 have exactly one matching block but only seven of those agree across all stored totals. Keep duplicates excluded. No verified direct-price additions, operational readback or new V15 ledger. See the source index for hashes.
+
+## December 18, 23:00 CT | P2.4–P2.7
+
+[Workbook and chronology checkpoint](2026-12-18-nhl-gs-night.md). Seven dates covering 51 games survive stricter duplicate checks for sensitivity only. Keep the 78-date baseline and all pricing gates unchanged. Eighty-five dates yield a descriptive manual minus sum MAE difference of −0.018 with a nominal weekly interval spanning zero.
+
+## December 19, 00:00 CT | December 18 night
+
+[Midnight checkpoint](2026-12-18-nhl-gs-night.md). Thirty-two V15 game snapshots (21 distinct games) and six GS total sides reproduced. No new verified prospective pairs. On ten integer totals the mean Day-0 push probability was 9.14% vs 16.95% Week 8 and 15.65% V15. Audit the push calculation before interpreting calibration. October 29 posterior shadow source and outputs are linked to the frozen research ledger, but approval, optimizer identity and independent validation remain unresolved.
+
+## December 19, 01:00 CT | December 18 night, A3.7 / P3
+
+[Push mechanism and threshold audit](2026-12-18-nhl-gs-night.md). Day-0 fits mixed-line segment rates for 5 and 7 then applies them only to integers. Six of 144 season-forward integer forecasts differed, insufficient to authorize a replacement. All 198 archived totals-side refund arithmetic checks passed. The V15 aggregate uses summed means. Replacing the recorded aggregate threshold with a constituent sum changes whether a tie is possible on 30/78 dates. Preserve the primary cohort and all release gates. Next assess partial pooling for sparse integer lines on separate chronological evidence.
+
+## December 19, 03:00 CT | December 18 night, P3 and P4
+
+[Hourly evidence](2026-12-18-nhl-gs-night.md) and [paired scores](../reproduction/nhl-gs-2026-12-18/fixed_threshold.json). The 02:00 comparison found nine settlement changes on 78 dates when the proxy replaced the recorded line. At 03:00 we held the recorded line fixed after ten warmup dates. Applying the A2 adjustment to the Poisson mean raised Brier by 0.002519 and log loss by 0.002476 on 68 dates. Both week intervals cross zero. Keep the control and require verified direct quotes. All 1,205 subsequent V13 regular games fail observed-line eligibility. Audit extension workbook row provenance separately. P0 and P1 remain open. No prospective additions, price inference or release change.
+
+## December 19, 05:00 CST | December 18 night, P2–P5
+
+[Workbook and sensitivity checkpoint](2026-12-18-nhl-gs-night.md) and [results](../reproduction/nhl-gs-2026-12-18/extension_blocks.json). Three of 55 complete extension dates have conflicting schedule-valid sums. Using the alternate November 20 sum or excluding that date leaves both adjusted-minus-control loss differences positive with intervals spanning zero. No new eligible dates. Retain research only. P0/P1 remain blocked. Next assess season influence on locked predictions if original evidence remains absent.

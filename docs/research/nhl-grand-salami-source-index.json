@@ -359,5 +359,166 @@
     "declared_nov6_v15_source_csv_archive_members": 0,
     "exact_historical_v15_issued_ledger_recovered": false,
     "prospective_paired_gs_cohort_recovered_from_export": false
+  },
+  "manual_block_audit_20261218": {
+    "night_ct": "2026-12-18",
+    "opening_commit": "08b87f8273f512001cb574f831569e2b2313f0c2",
+    "script_commit": "da0d673f3b0801663948c94d751a091f1cf1e3fa",
+    "script": "scripts/research/nhl_gs_duplicate_audit_20261218.py",
+    "script_sha256": "af895058e3b5ec17235e90c45862aaa175d502c4a6aa2032e63ae48736cdb441",
+    "stdout_sha256": "8ba8cf29ac198ea7e68b174a03d8d343d0af0e2e6f9f6540f92449b04b712d5d",
+    "private_archive": "NHL_Grand_Salami_Recovery_2026-12-18.zip",
+    "archive_sha256": "fe490092eb63a56fc94d89f0a13bf11e4b72111667e9a217896e5c0820d06999",
+    "input_sha256": {
+      "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+      "NHL_DB_Gamble_Excel.xlsx": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "manual_rows.csv": "fbd1c3d57a5d11b03b230a4ca19c952a5d982ebab34c861c5436bab5e7a29ac5",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "manual_rows": 159,
+    "dates": 121,
+    "baseline_dates": 78,
+    "baseline_games": 581,
+    "repeated_dates": 29,
+    "repeated_rows": 67,
+    "zero_valid": 5,
+    "one_valid": 23,
+    "multiple_valid": 1,
+    "one_valid_same_total_dates": 7,
+    "one_valid_same_total_games": 56,
+    "paired_dates_added": 0,
+    "classification": "schedule diagnostic only",
+    "report": "docs/research/plans/2026-12-18-nhl-gs-night.md"
+  },
+  "plan_a_20261218_2300": {
+    "protocol": "a0a59ac84d5bfb59c2b31e8a4bf5cf8148e79297",
+    "script": "scripts/research/nhl_gs_block_review_20261218.py",
+    "script_commit": "c1c2ddb9aac2a1e1d14072e91518e9b8ca3b6e45",
+    "script_sha256": "7627dbfe64eba05ec6ca2f2de11422e52d8f6b7c818b6dd63a8484570a63cbf7",
+    "result": "docs/research/reproduction/nhl-gs-2026-12-18/a2_block_review.json",
+    "result_sha256": "b2f8ff29302ab8f89d915efc7f7d6ccd36d05bbf7a4c52571093764df970fbd1",
+    "input_pins": "manual_block_audit_20261218.input_sha256",
+    "coverage_only": "NHL_20261215_DAY0_PARTIAL_RESEARCH.json",
+    "coverage_sha256": "a4fcceb14572011cc0e44c72e795f8bcf1db0bdf33cefafa949c2fae580f0d78",
+    "paired_dates_added": 0
+  },
+  "plan_a_20261219_0000": {
+    "protocol": "088b486b8445a6e4ec3160881a77d0b034aa083d",
+    "research_code_and_aggregate_outputs_sha256": {
+      "scripts/research/v15_snapshot_replay.py": "f0d5dcfea3d69d2789a86f0239a83016a35134f3f5b58ee9bc5f6a48e09b31d4",
+      "scripts/research/check_v15_snapshot.py": "888c6081f4ac3a9e5c35b3030c23b9b8628437c6835342e8d799b6e99d6f1a94",
+      "docs/research/reproduction/nhl-gs-2026-12-18/replay.json": "01967119d8d4009d2212a1397190f9046802c9ff24b52b7ba3b9b2766c9c9d8c",
+      "scripts/research/plan_a_overlap.py": "e2c7e42f6d84f1b881a7a24c74f15a640d34a6c4ee0cc896bf0e96ea103f82be",
+      "docs/research/reproduction/nhl-gs-2026-12-18/overlap.json": "238728077bfb7794bb23497b62f56dac0b429bdf3d87f3e808ba2f4763287883"
+    },
+    "input_manifest": "See replay.json and overlap.json for private archive and member SHA-256 values.",
+    "v15_snapshot_rows": 32,
+    "distinct_games": 21,
+    "gs_total_dates": 3,
+    "verified_prospective_dates_added": 0,
+    "exact_historical_ledger": false,
+    "shadow_solver_certified": false
+  },
+  "plan_a_20261219_0100": {
+    "protocol": "389b1badcb7fd44f04bf4e122626046aed0f6c75",
+    "sha256": {
+      "scripts/research/nhl_gs_push_check.py": "e912b35666b9b5b3ed20c87c1d386c80885381c8abb96e05d123e5f1db046b92",
+      "scripts/research/nhl_push_audit.py": "ab58b1da8d0ff9458a32c44e1367381aea08cddafe71804b1968d56851965f31",
+      "docs/research/reproduction/nhl-gs-2026-12-18/gs_push.json": "1fe2b0200f003ba24751afedfad2dfc115de49c95160bc92a2cac95139f0d01a",
+      "docs/research/reproduction/nhl-gs-2026-12-18/push.json": "ef63a02e016da3fe053fa41c5695e88b0e2ceb8f2397eb8085e485696b5f4a57"
+    },
+    "controls_commit": "796e0365b0314ff096a4317833bcb4c54d2fffd0",
+    "controls_path": "tests/golden/fixtures/NHL_DAY0_20261112/inputs/OBSERVED_PRICE_ALL_CONTROLS.csv",
+    "controls_git_blob": "e8ab91fbcbd5aee92b444934dedc133d0780adff",
+    "input_pins": "See push.json and gs_push.json for SHA-256 source, model, archive and member pins. The replay.json pin links the midnight feature and issue evidence.",
+    "strict_workbook": 1615,
+    "season_forward_integers": 144,
+    "nonidentical_predictions": 6,
+    "gs_push_eligibility_disagreement": 30,
+    "verified_prospective_pairs_added": 0
+  },
+  "plan_a_20261219_0200": {
+    "protocol_commit": "678295ce4cb09fa488207acc85dcfc94f89df501",
+    "sha256": {
+      "scripts/research/nhl_push_pooling_audit.py": "9af27a4e93cde611f4ffa6cc28f7ac59d255b4dc6f52033c2d49cc29d3417fe8",
+      "docs/research/reproduction/nhl-gs-2026-12-18/pooling.json": "01feb6475f51d009a2ae03e28b767219b8da9368a576cd6cdccb19149fb3a6cc"
+    },
+    "input_pins": {
+      "controls": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15",
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "strict_workbook": 1615,
+    "season_forward_integers": 144,
+    "primary_equivalent_prior_games": 50,
+    "primary_brier_delta": -0.005079030947759855,
+    "primary_interval": [
+      -0.012256050416995144,
+      0.0006317165308906232
+    ],
+    "grand_salami_dates": 78,
+    "grand_salami_settlement_disagreements": 9,
+    "verified_prospective_pairs_added": 0,
+    "release_change_supported": false
+  },
+  "gs_20261219_0300": {
+    "night_ct": "2026-12-18",
+    "protocol": "f1e2bed0cd1caafc52ce9b9804a83b6bd3154ece",
+    "script_commit": "b32169454101641a9d833a5164daeb08e7b2b1b8",
+    "result_commit": "5cc04ac53045aff20ba7fe063340ba83d0628ea6",
+    "sha256": {
+      "scripts/research/nhl_gs_fixed_threshold_20261219.py": "d86006c4fb6fd00dfeaad098268ac81e2cde2d6d6e507036dfb34aa53a880341",
+      "docs/research/reproduction/nhl-gs-2026-12-18/fixed_threshold.json": "b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9"
+    },
+    "inputs": {
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+      "NHL_DB_Gamble_Excel.xlsx": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+      "OBSERVED_PRICE_ALL_CONTROLS.csv": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15",
+      "manual_rows.csv": "fbd1c3d57a5d11b03b230a4ca19c952a5d982ebab34c861c5436bab5e7a29ac5",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "eligible_post_control": 0,
+    "manual_dates_scored_descriptive": 68,
+    "new_prospective": 0,
+    "decision": "Retain market-sum control for research. No authorization change."
+  },
+  "gs_20261219_0500": {
+    "night_ct": "2026-12-18",
+    "parent": "9b5c6b300af1ea6bb2fd0797b7aea2806944bd24",
+    "sha256": {
+      "scripts/research/nhl_gs_extension_blocks.py": "076e813a3ec28678babfe4e7d7f1cbe9ec3ad3c7dbf513a88abab6da4468e925",
+      "docs/research/reproduction/nhl-gs-2026-12-18/extension_blocks.json": "f91f23aa9ec595e1bdbd9ad19eebbb69d91b4d6d6c8eb7fdc9d435f90435df9c"
+    },
+    "inputs": {
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "NHL_DB_Gamble_Excel.xlsx": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "complete_dates": 55,
+    "conflicting_sums": 3,
+    "new_eligible": 0,
+    "decision": "Research only. Quarantine all five game conflicts."
+  },
+  "gs_20261219_0600": {
+    "night_ct": "2026-12-18",
+    "parent": "29307979292e06ab2c61fe156977e3ba4f383c10",
+    "sha256": {
+      "scripts/research/nhl_gs_season_influence.py": "579dc739312cee489b3fa04f961f25045ee21028e45e08f326948c5eee40b73d",
+      "docs/research/reproduction/nhl-gs-2026-12-18/season_influence.json": "94636b0e3c92ddc74ac7f3d799255c45ddbac08261a3e1f948d8bc4e5d62e0ee"
+    },
+    "input": {
+      "docs/research/reproduction/nhl-gs-2026-12-18/fixed_threshold.json": "b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9"
+    },
+    "dates": 68,
+    "games": 509,
+    "iso_weeks": 31,
+    "leave_one_season_out_brier_range": [-0.0036360473139696605, 0.02960307797774864],
+    "leave_one_season_out_log_loss_range": [-0.004055110407683801, 0.030413058949586073],
+    "stable_direction": false,
+    "new_prospective": 0,
+    "decision": "No support. Preserve the raw market-sum research control and all frozen releases."
   }
 }

@@ -1,0 +1,192 @@
+{
+  "archives": {
+    "NHL_POST_DEC05_RUN_EVIDENCE_2026-12-06_to_10.zip": "af27aaf8e37191e5322386473f5496abcf6cc5f9e30401864bd37bc4d7b68f5f",
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1",
+    "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba",
+    "NHL_RUN_EVIDENCE_2026-12-13.zip": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3"
+  },
+  "arithmetic": {
+    "gs_sides": 6,
+    "max_push_error": 1.942890293094024e-16,
+    "sides": 192
+  },
+  "authority": "9a07e822a91341d8a4f48825e48bba278ca67a7af401f8a69953f88c35ef879a",
+  "control_join_n": 1634,
+  "coverage": [
+    "2021-10-12",
+    "2024-10-23"
+  ],
+  "inputs": {
+    "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+    "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+    "OBSERVED_PRICE_ALL_CONTROLS.csv": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15",
+    "replay.json": "01967119d8d4009d2212a1397190f9046802c9ff24b52b7ba3b9b2766c9c9d8c"
+  },
+  "latest": {
+    "5.5": {
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "6.0": {
+      "mean": [
+        0.10906298003072197,
+        0.17003825673988074,
+        0.15985737079989826
+      ],
+      "n": 8
+    },
+    "6.5": {
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n": 9
+    },
+    "7.0": {
+      "mean": [
+        0.020964360587002098,
+        0.16750395695611536,
+        0.1432796053772304
+      ],
+      "n": 2
+    }
+  },
+  "members": {
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip/2026-12-11/run/scored/all_scored.csv": "4b9cd6ad6f95cafe1f9a536bfefef539c2abae7d9884f5787ef7547057602764",
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip/2026-12-11/run/scored/base_forecasts.csv": "80b945c5e7d433b2cad750babad161f8865ca420e1781c0233a2ee22e09dfa8e",
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip/2026-12-11/run/scored/v15_all.csv": "0f9619b296d8287e8369356bdce3bd8350d213fe500e3d2e8beb7cc42ad87f4b",
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip/2026-12-12/run/scored/all_scored.csv": "ef8faca563800b7b8cacdb7621ca2913b7961b431971e075184fc0d7a92a7a3c",
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip/2026-12-12/run/scored/base_forecasts.csv": "9f22d024af48e52dcfb7208469259646560ea5b8f1d4f8b8085825f0589f261c",
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip/2026-12-12/run/scored/v15_all.csv": "4a8d8ed8d9c189caee3a4c259eab3411cba5f1379b888f7ad0e48c161564dfa6",
+    "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip/2026-12-12/run/scored/all_scored.csv": "97356393a287d982e5c5b8bda543dbb7fbc06cf933b41cdc708fa340f55e3b06",
+    "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip/2026-12-12/run/scored/base_forecasts.csv": "28a611b40a7093957bf0f8fa7325b4e8e4cf1f60b7e220e009b2401e85a83f45",
+    "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip/2026-12-12/run/scored/v15_all.csv": "ae822eab75481b0918c811a1b7f4319758dac3f438a86e9d08ebd220800ed89d",
+    "NHL_RUN_EVIDENCE_2026-12-13.zip/2026-12-13/run/scored/all_scored.csv": "cd1d36304b32fc2004bc986ee914decd554b8f276dbdc50ace73fa4da282daa8",
+    "NHL_RUN_EVIDENCE_2026-12-13.zip/2026-12-13/run/scored/base_forecasts.csv": "ff54a7cab7a63bb8e76b0519b5ef544bc736c9a3a4f5414f2e15be97ae5b9188",
+    "NHL_RUN_EVIDENCE_2026-12-13.zip/2026-12-13/run/scored/v15_all.csv": "c3860e2f2009450eae950e8cda2b8f918f2070c0e7524acfb65eb90862d114fb"
+  },
+  "model_files": {
+    "models/FROZEN_DAY0_SEGMENT_PARAMETERS.json": "32461fb1adf0e3dfa8ede4e2109522f6b00465bd7f2c94b8bc2a181c28e42437",
+    "models/FROZEN_day0_production.py": "ae1f9c5bf3b26deb5b421a235c14bbb28a259429edfa198db422f05265107579",
+    "models/segment_nhl.py": "daff0ce38266d27d0567b1f452c1cda53743c6739acc18e4bf21470206e28657",
+    "pipeline/grand_salami.py": "8565cc913c7a4fb5dc7894b30cf175ad1d7a874dd6dd75259a82ffea3afcf398",
+    "pipeline/score.py": "efe1f509b2a5f69f5baffffb8550348a67d5aaf571356993e9df7a3096ed8263",
+    "pipeline/structural.py": "3f7e8aa3eb32685eab33231ef3293c2c020a08c40b8a7afa1d91ef2b3ef8c01e"
+  },
+  "season_forward": {
+    "6.0": {
+      "date_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "dates": 44,
+      "end": "2024-10-23",
+      "means": [
+        0.1064759122415077,
+        0.1064759122415077,
+        0.10261981003932966,
+        0.10261981003932966
+      ],
+      "n": 138,
+      "paired_delta": 0.0,
+      "pushes": 16,
+      "start": "2022-10-11"
+    },
+    "7.0": {
+      "date_bootstrap": [
+        -0.3996192084418402,
+        0.008366902669270843
+      ],
+      "dates": 6,
+      "end": "2022-11-12",
+      "means": [
+        0.02734375,
+        0.3333333333333333,
+        0.4734039306640625,
+        0.2777777777777778
+      ],
+      "n": 6,
+      "paired_delta": -0.19562615288628468,
+      "pushes": 3,
+      "start": "2022-10-15"
+    },
+    "all": {
+      "date_bootstrap": [
+        -0.021408171880812867,
+        0.0023316217700080693
+      ],
+      "dates": 45,
+      "end": "2024-10-23",
+      "means": [
+        0.10317873881477821,
+        0.11592830478700043,
+        0.11806914839869354,
+        0.10991805869509834
+      ],
+      "n": 144,
+      "paired_delta": -0.008151089703595195,
+      "pushes": 19,
+      "start": "2022-10-11"
+    }
+  },
+  "strict_season_counts": {
+    "2022": 1257,
+    "2023": 300,
+    "2025": 58
+  },
+  "strict_workbook_n": 1615,
+  "training": {
+    "high_ge6.5": {
+      "dates": 25,
+      "frozen_n": 477,
+      "frozen_pushes": 10,
+      "frozen_rate": 0.020964360587002098,
+      "integer_n": 27,
+      "integer_rate": 0.37037037037037035,
+      "nominal_wilson": [
+        0.21532512960965605,
+        0.5577076558789762
+      ],
+      "pushes": 10,
+      "usable": 467
+    },
+    "low_le5.5": {
+      "dates": 4,
+      "frozen_n": 507,
+      "frozen_pushes": 1,
+      "frozen_rate": 0.0019723865877712033,
+      "integer_n": 4,
+      "integer_rate": 0.25,
+      "nominal_wilson": [
+        0.0455872608097006,
+        0.699358157417598
+      ],
+      "pushes": 1,
+      "usable": 504
+    },
+    "six": {
+      "dates": 205,
+      "frozen_n": 651,
+      "frozen_pushes": 71,
+      "frozen_rate": 0.10906298003072197,
+      "integer_n": 644,
+      "integer_rate": 0.10869565217391304,
+      "nominal_wilson": [
+        0.08693583593068505,
+        0.13509604681195023
+      ],
+      "pushes": 70,
+      "usable": 644
+    }
+  },
+  "versions": {
+    "Day-0 Champion": "NHL-OU-DAY0-V1-2026-10-25",
+    "V15 Conditional Count": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "Week 8 Structural": "Legacy SegmentChampion (research)"
+  }
+}
