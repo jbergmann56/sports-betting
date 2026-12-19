@@ -41,12 +41,24 @@ def verify(cache, ledger):
                         for side in market["outcomes"]:
                             price = side.get("price") or {}
                             key = tuple(map(str, (event["id"], market["id"], side["id"], price.get("id"))))
-                            quotes[key].append((event, market, side, price))
+                            quotes[key].append((event, display, market, side, price))
         for r in rows:
             key = tuple(r[k] for k in ("book_event_id","market_id","outcome_id","price_id"))
             [match] = quotes[key]
-            event, market, side, price = match
-            if (event["live"] or str(event["startTime"]) != r["book_start_ms"]
+            event, display, market, side, price = match
+            period = market.get("period") or {}
+            if (event.get("type") != "GAMEEVENT" or event.get("sport") != "HCKY"
+                    or event.get("status") != "U" or event.get("live") is not False
+                    or display.get("description") != "Game Lines"
+                    or market.get("status") != "O" or side.get("status") != "O"
+                    or period.get("description") != "Game" or period.get("main") is not True
+                    or period.get("live") is not False):
+                raise ValueError(f"Unexpected event, period or open status for {key}")
+            if r["side"] in ("A", "H"):
+                competitors = [c for c in event["competitors"] if c["id"] == side.get("competitorId")]
+                if len(competitors) != 1 or competitors[0].get("home") is not (r["side"] == "H"):
+                    raise ValueError(f"Competitor orientation mismatch for {key}")
+            if (str(event["startTime"]) != r["book_start_ms"]
                     or market["description"] != r["market"] or side["type"] != r["side"]
                     or str(price["american"]) != r["american"]
                     or str(price.get("handicap", "")) != r["handicap"]):

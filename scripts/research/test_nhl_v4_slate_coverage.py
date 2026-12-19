@@ -75,9 +75,12 @@ class SlateCoverageTests(unittest.TestCase):
         raw = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(raw)
         price = {"id": "4", "american": "+100"}
-        side = {"id": "3", "type": "A", "price": price}
-        market = {"id": "2", "description": "Moneyline", "outcomes": [side]}
-        event = {"id": "1", "live": False, "startTime": 111, "displayGroups": [{"markets": [market]}]}
+        side = {"id": "3", "type": "A", "price": price, "status": "O", "competitorId": "away"}
+        market = {"id": "2", "description": "Moneyline", "outcomes": [side], "status": "O",
+                  "period": {"description": "Game", "main": True, "live": False}}
+        event = {"id": "1", "live": False, "type": "GAMEEVENT", "sport": "HCKY", "status": "U",
+                 "competitors": [{"id": "away", "home": False}], "startTime": 111,
+                 "displayGroups": [{"description": "Game Lines", "markets": [market]}]}
         body = json.dumps([{"events": [event]}]).encode()
         row = dict(response_sha256=hashlib.sha256(body).hexdigest(), book_event_id="1", market_id="2",
                    outcome_id="3", price_id="4", book_start_ms="111", market="Moneyline",
@@ -88,3 +91,15 @@ class SlateCoverageTests(unittest.TestCase):
             self.assertEqual(raw.verify(path, [row]), (1, 0, 1))
             with self.assertRaises(ValueError):
                 raw.verify(path, [dict(row, american="+105")])
+
+            for target, field, invalid in [(market, "status", "S"), (side, "status", "S"),
+                                           (market["period"], "main", False),
+                                           (event["competitors"][0], "home", True)]:
+                with self.subTest(field=field, invalid=invalid):
+                    original = target[field]
+                    target[field] = invalid
+                    body = json.dumps([{"events": [event]}]).encode()
+                    (path / "response").write_bytes(body)
+                    with self.assertRaises(ValueError):
+                        raw.verify(path, [dict(row, response_sha256=hashlib.sha256(body).hexdigest())])
+                    target[field] = original

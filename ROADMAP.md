@@ -952,3 +952,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify membership and market coverage of the retrospective 2025 Day-0 research fold against the historical Bovada cohort. [Fold audit](docs/research/decisions/2026-12-19-nhl-day0-2025-fold-coverage.md).
 - [x] Publish the consolidated three-season historical NHL market-side reconstruction with individual quote provenance. [Ledger](docs/research/reproduction/nhl-2026-12-04/wayback_v4_selected_sides.csv).
 - [x] Reconcile all 1,218 selected historical NHL side records to the 33 retained bookmaker response bodies. [Offline parity audit](docs/research/decisions/2026-12-19-nhl-v4-raw-body-parity.md).
+- [x] Verify raw NHL main-period/open flags and team orientation for the selected three-season quote ledger. [Evidence](docs/research/decisions/2026-12-19-nhl-raw-market-eligibility.md).
