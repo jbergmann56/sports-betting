@@ -953,3 +953,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Publish the consolidated three-season historical NHL market-side reconstruction with individual quote provenance. [Ledger](docs/research/reproduction/nhl-2026-12-04/wayback_v4_selected_sides.csv).
 - [x] Reconcile all 1,218 selected historical NHL side records to the 33 retained bookmaker response bodies. [Offline parity audit](docs/research/decisions/2026-12-19-nhl-v4-raw-body-parity.md).
 - [x] Verify raw NHL main-period/open flags and team orientation for the selected three-season quote ledger. [Evidence](docs/research/decisions/2026-12-19-nhl-raw-market-eligibility.md).
+- [x] Verify all earlier NHL quote sides against retained responses, both team schedules and the pre-2023 gap evidence. [Audit](docs/research/decisions/2026-12-19-nhl-pre2023-raw-schedule-parity.md).
