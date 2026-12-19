@@ -182,3 +182,8 @@ This adds routing only: no scorer, release role, tier, probability, sizing or wa
 ### December 18 consolidation review
 
 [Independent Week 14 verification](../research/decisions/2026-12-18-nfl-consolidation-verification.md) closes the model comparison for PR #79. This preserves the V4 conditional moneyline policy, contract checks, archived exclusions and pre-V4 historical scoring. Scheduled V4 operation remains a separate Claude Code verification task.
+
+
+### Phase 7 research decision · December 18, 2026
+
+The [bankroll study](../research/nfl/2026-12-18-phase7.md) reproduced both original optimizer defects and verified the keyed research correction. Keep release Adjusted Kelly unavailable and the quarter-Kelly comparison explicitly uncalibrated. Independent uncertainty, dependence and open-exposure validation remain outstanding. No Phase 5, Phase 6 or deployed v4 changes.
