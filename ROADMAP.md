@@ -954,3 +954,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile all 1,218 selected historical NHL side records to the 33 retained bookmaker response bodies. [Offline parity audit](docs/research/decisions/2026-12-19-nhl-v4-raw-body-parity.md).
 - [x] Verify raw NHL main-period/open flags and team orientation for the selected three-season quote ledger. [Evidence](docs/research/decisions/2026-12-19-nhl-raw-market-eligibility.md).
 - [x] Verify all earlier NHL quote sides against retained responses, both team schedules and the pre-2023 gap evidence. [Audit](docs/research/decisions/2026-12-19-nhl-pre2023-raw-schedule-parity.md).
+- [x] Reconcile the [Plan A package summary](docs/research/decisions/nhl-plan-a-research-package-v2.md) with verified quote coverage, training overlap and paired model results through ba5470f.
