@@ -932,3 +932,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Score the three matched Day-0 puck-line and totals slates with explicit push outcomes. [Results](docs/research/decisions/2026-12-18-2236-nhl-day0-pl-ou.md).
 - [x] Test the direction of the December Day-0 puck-line finding on a later archived board. [Second-week comparison](docs/research/decisions/2026-12-18-2331-nhl-day0-pl-second-week.md).
 - [x] Compare V15 and Day-0 totals on 15 matched December games and decompose the log-loss difference. [Dated report](docs/research/decisions/2026-12-19-0036-nhl-v15-december-totals.md).
+- [x] Evaluate Day-0 and V15 push forecasts across two archived weeks, separating integer and half-goal totals. [Paired audit](docs/research/decisions/2026-12-19-0137-nhl-push-calibration.md).
