@@ -72,6 +72,8 @@ Research branches (`research/*`, `codex/*`) may change only `docs/research/` and
 
 Create temporary checkouts under `<parent>/.worktrees/Sports-Betting/<topic>` beside the main checkout. On this Windows machine use `C:\Github\.worktrees\Sports-Betting\<topic>`. Use `git worktree move` for existing checkouts after checking for active jobs and path dependencies. Once merged, verify the checkout is idle, clean and free of unique local data before removing it with `git worktree remove`. Preserve branch refs. Follow the [worktree checks](branch-strategy.md#worktree-checks).
 
+The [Windows cleanup task](operations/worktree-cleanup.md) may retire a merged temporary checkout only after one hour of unchanged observations and a verified recovery test. Keep unmerged work, unique local evidence and active checkouts in place for review. Lock any long-lived checkout with `git worktree lock`.
+
 ## Model analysis reporting — all sports and runs
 
 For every model research run, including scheduled overnight runs and runs with no new result, show the substantive analysis in the user-facing report. A link or progress label alone does not satisfy this requirement. Include, as applicable:
