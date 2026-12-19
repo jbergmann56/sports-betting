@@ -1029,3 +1029,9 @@ Implementation branch, pending integration and scheduled verification. See the
 
 - [x] Install the [local Windows cleanup task](docs/operations/worktree-cleanup.md). Check origin/main every 15 minutes and verify a standalone recovery before retiring idle merged temporary checkouts. Preserve branch references and leave unresolved work in place.
 - Verification on Windows with Python 3.12.7 passed all 12 tests using python -B -m unittest discover -s tests -p test_worktree_cleanup.py -v. The first scheduled run returned 0, observed the merged NBA checkout and protected the initial NFL checkout, locked deployment, active research and primary repository. Removal and recovery tested on disposable repositories. No scoring or accounting changes.
+
+## NBA intraday and identity follow-up — December 18, 2026
+
+- [x] Intraday implementation for noon and 5 PM CT with fresh Bovada snapshots, sealed movements and separate task logs. Verify the first two automatic executions after deployment.
+- [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
+- [ ] Independent candidate validation and approved versioned release before changing the production block. The 7 AM certification and Plan B research jobs remain separate.
