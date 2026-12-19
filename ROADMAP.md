@@ -942,3 +942,7 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 
 ## NBA morning run: unpriced future date (2026-12-15)
 - [x] A date whose games are all `NOT_OFFERED` is reported as `NO_PRICED_GAME` instead of stopping the run (`gambling.pipeline.common.priced_games`, `nba_run.run_nba_board`; test `test_unpriced_future_date_is_reported_not_fatal`).
+
+## Temporary worktrees (December 18, 2026, local)
+
+- [x] Adopt the [worktree checks](docs/branch-strategy.md#worktree-checks). Verified three merged tips against fetched `origin/main` at `895bb76` with `git merge-base --is-ancestor` and removed their checkouts. Moved NFL phases 1 and 2 under `.worktrees/Sports-Betting/`. Verified all five branch tips and matching SHA-256 hashes for the history database copies. No model or accounting changes.

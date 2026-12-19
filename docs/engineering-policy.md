@@ -68,6 +68,10 @@ Research branches (`research/*`, `codex/*`) may change only `docs/research/` and
 
 `main` = validated integration/production authority. The branches `sport/nfl`, `sport/ncaafb`, `sport/nba`, `sport/nhl`, `sport/ncaabb`, and `ui/streamlit` isolate ongoing work; shared work uses short-lived `feature/core-*` branches. All promotions require PR review, CI, regression evidence, and explicit model-authorization records. Follow `docs/branch-strategy.md`.
 
+### Temporary worktrees
+
+Create temporary checkouts under `<parent>/.worktrees/Sports-Betting/<topic>` beside the main checkout. On this Windows machine use `C:\Github\.worktrees\Sports-Betting\<topic>`. Use `git worktree move` for existing checkouts after checking for active jobs and path dependencies. Once merged, verify the checkout is idle, clean and free of unique local data before removing it with `git worktree remove`. Preserve branch refs. Follow the [worktree checks](branch-strategy.md#worktree-checks).
+
 ## Model analysis reporting — all sports and runs
 
 For every model research run, including scheduled overnight runs and runs with no new result, show the substantive analysis in the user-facing report. A link or progress label alone does not satisfy this requirement. Include, as applicable:
