@@ -140,3 +140,5 @@ Recovered NHL runs (2026-12-11): `nhl_runs.pin_recovered` adds a bundle importer
 NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` composes existing pieces (SQLite backup-API copy, `nhl_runs`, `gate.run_gate`, `sync.reconcile`) on a copy; no new table, no write to the live file.
 
 NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
+
+Registry migration 0016 (2026-12-15): one appended `model_release_status` row confirms the NCAABB V4 champion role as `USER_CONFIRMED`; the earlier `INFERRED` row is unchanged and `release_status_history` still resolves earlier quote times to it.
