@@ -964,3 +964,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Quantify the V14 push-mass log-loss cost on direct half-goal Grand Salami totals. [Run report](docs/research/decisions/2026-12-19-nhl-gs-direct-push-cost.md).
 - [x] Compare frozen December puck-line forecasts with earlier-window cover rates by signed line. [Run report](docs/research/decisions/2026-12-19-nhl-pl-earlier-cover-baseline.md).
 - [x] Test prior-season scoring-rate carryover on Grand Salami Poisson totals. [Run report](docs/research/decisions/2026-12-19-nhl-gs-prior-season-rate.md).
+- [x] Check season-forward Grand Salami scoring-rate shifts within constituent source classes. [Run report](docs/research/decisions/2026-12-19-nhl-gs-rate-source-composition.md).

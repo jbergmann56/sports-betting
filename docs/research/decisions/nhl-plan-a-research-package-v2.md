@@ -355,3 +355,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Direct Grand Salami push eligibility and log-loss cost](2026-12-19-nhl-gs-direct-push-cost.md)
 - [Earlier cover-rate benchmark for later December puck lines](2026-12-19-nhl-pl-earlier-cover-baseline.md)
 - [Grand Salami prior-season rate carryover](2026-12-19-nhl-gs-prior-season-rate.md)
+- [Grand Salami scoring rates by source and season](2026-12-19-nhl-gs-rate-source-composition.md)
