@@ -970,3 +970,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Enroll all nine December 19 PuckCast moneyline forecasts before first start. [Run report](docs/research/decisions/2026-12-19-nhl-puckcast-nine-pregame.md).
 - [x] Enroll paired MomentumNHL forecasts for the nine December 19 PuckCast games. [Run report](docs/research/decisions/2026-12-19-nhl-momentum-pregame-paired.md).
 - [x] Freeze December 19 paired external total-goal projections before first puck drop. [Run report](docs/research/decisions/2026-12-19-nhl-external-goal-projections.md).
+- [x] Verify final-only grading and missing projection handling for the prospective December 19 cohort. [Report](docs/research/decisions/2026-12-19-nhl-external-grading-check.md).

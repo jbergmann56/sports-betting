@@ -361,3 +361,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [December 19 pregame PuckCast moneyline cohort](2026-12-19-nhl-puckcast-nine-pregame.md)
 - [December 19 paired MomentumNHL and PuckCast cohort](2026-12-19-nhl-momentum-pregame-paired.md)
 - [December 19 pregame external total-goal projections](2026-12-19-nhl-external-goal-projections.md)
+- [December 19 external forecast grading check](2026-12-19-nhl-external-grading-check.md)
