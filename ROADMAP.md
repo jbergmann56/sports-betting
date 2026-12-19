@@ -943,3 +943,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconstruct November 14 external totals from the archived goal means and evaluate the paired Day-0/V15 outcomes. [Report](docs/research/decisions/2026-12-19-nhl-nov14-derived-totals.md).
 - [x] Verify publication chronology and 13 printed pregame probabilities on the November 17 NHL slate. [Evidence](docs/research/decisions/2026-12-19-nhl-nov17-forecast-clock.md).
 - [x] Check public November PuckCast capture availability and target-season historical odds provenance. [Source eligibility](docs/research/decisions/2026-12-19-nhl-public-archive-eligibility.md).
+- [x] Check the November 6.5-goal calibration hypothesis on later paired December forecasts. [Results](docs/research/decisions/2026-12-19-nhl-65-goal-followup.md).

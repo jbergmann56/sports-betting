@@ -11,6 +11,7 @@ assert digest(ledger) == "e8b78ac5d1c762f8ed2b0319031d69c322ae7e152f59ca3bb369ac
 results = rows(ledger)
 games = []
 paired_scores = []
+line_65 = []
 for folder, manifest_sha, count in [
     ("NHL-Dec03-04/final03","3217c71dcec11be845fc267e2536a192c6c1f52b71138a2af48474db06caf111",12),
     ("NHL-Dec03-04/final04","72c467bf08cdde61b892ca0b7b7bdaa7d182bf0f207a7c4775518730f45a730d",4),
@@ -46,6 +47,8 @@ for folder, manifest_sha, count in [
         [r] = [r for r in results if (r["date"],r["away"],r["home"])==(day,away,home)]
         assert r["source"] == "https://api-web.nhle.com/v1/score/"+day and (2*line).is_integer()
         total = int(r["home_goals"]) + int(r["away_goals"])
+        if line == 6.5:
+            line_65.append((day, total > line, p[0], v15[key][0]))
         push = total == line
         games.append((game_id, day, line, p[2], v15[key][2], push))
         outcome = 2 if push else int(total < line)
@@ -75,3 +78,9 @@ for label, start, end in [
         print(label, model, "games / Brier / log loss / nonpush games / conditional log loss",
               len(subset), statistics.mean(r[2] for r in subset),
               statistics.mean(r[3] for r in subset), len(directional), statistics.mean(directional))
+
+    line_group = [r for r in line_65 if start <= r[0] <= end]
+    print(label, "6.5 goals: games / Overs / mean Day-0 and V15 Over / binary Briers",
+          len(line_group), sum(r[1] for r in line_group),
+          [statistics.mean(r[i] for r in line_group) for i in (2, 3)],
+          [statistics.mean((r[i]-r[1])**2 for r in line_group) for i in (2, 3)])
