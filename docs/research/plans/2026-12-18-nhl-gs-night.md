@@ -207,3 +207,46 @@ Of 116 physical blocks, 110 cover exact schedules (408 games on 55 distinct date
 No scenario meets the two negative upper bounds required for support. Overlapping retrospective sensitivities cannot validate calibration or prove equivalence. Original mean Over 42.42% raw and 48.71% adjusted vs 44.12% observed. No fresh independent calibration, EV, return, CLV, sizing or actual cash evidence. Quarantine all five conflicts and keep the original dataset unchanged.
 
 **P5.** From the private input directory run python3 /path/to/scripts/research/nhl_gs_extension_blocks.py twice. [Output](../reproduction/nhl-gs-2026-12-18/extension_blocks.json) byte-identical. [Script](../../../scripts/research/nhl_gs_extension_blocks.py) and [source pins](../nhl-grand-salami-source-index.json). XML check confirmed all 14 conflicting cells literal. Independent Poisson recurrence reproduced 12 score means within 1.12e-16. No operational edits. Next prioritize new P0/P1 evidence. Otherwise test leave-one-season-out influence of the dominant 55-date season on the same fixed predictions without refitting or selecting a new model. Preserve the 728 proxy and 536 clone populations separately and keep prospective validation open.
+
+## December 19, 06:00 CST | Overnight close, night of December 18
+
+### Closing protocol, recorded before scoring
+
+Continue P0–P5 without changing priorities. No new P0 receipt/readback or P1 exact issued-ledger evidence is available, so execute the 05:00 next action using only the hash-pinned 03:00 aggregate. Remove one season-end block at a time from the already-fixed paired Brier and log-loss changes. Reconstruct the remaining mean by exact sample-size weighting; do not refit, retune, change forecasts or inspect another model. Stability requires the challenger-minus-raw direction to agree for both metrics under every omission. Preserve the existing 31-week nominal intervals; no new interval may be inferred from aggregate-only season records. Expected deliverables: deterministic script/result, source-index pins, this reconciliation, branch commit and CI. Frozen V11, releases, registry, prices, tiers, Kelly, account data, wagers and ROADMAP remain untouched.
+
+### 06:00 final analysis
+
+**Objective and hypothesis.** Test whether the retrospective expanding-premium conclusion is seasonally stable. Baseline is the raw constituent game-line sum used as an independent-Poisson mean at the recorded manual threshold. Challenger adds the expanding prior manual-minus-sum premium rounded half-up to 0.5. Negative challenger-minus-baseline values favor the adjustment. The hypothesis required consistent negative Brier and log-loss changes across all leave-one-season-out views.
+
+**Sources, population and chronology.** Input is [fixed_threshold.json](../reproduction/nhl-gs-2026-12-18/fixed_threshold.json), SHA-256 `b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9`. It is the verified 03:00 result from six private inputs pinned there, covering 68 evaluation dates, 509 V13 regular games and 31 ISO weeks from May 7, 2021 through December 17, 2024, after ten earlier warmup dates. Season-end counts are 3/55/5/5 for 2021/2022/2023/2025. Outcomes are V13 NHL API via SportsDataverse. Forecast and quote issue times remain uncertified. The 728 proxy and 536 clone populations remain separate and unused. No row, game, price or outcome was added at close.
+
+**Method and result.** Exact weighted subtraction reproduced the committed overall changes to less than `1e-15`; two complete reruns were byte-identical. Positive values favor the raw baseline.
+
+| Omitted season end | Dates omitted / remaining | Brier change | Log-loss change | Direction |
+|---:|---:|---:|---:|---|
+| none | 0 / 68 | +0.002519 | +0.002476 | raw better |
+| 2021 | 3 / 65 | +0.008067 | +0.008303 | raw better |
+| 2022 | 55 / 13 | +0.029603 | +0.030413 | raw better |
+| 2023 | 5 / 63 | -0.003636 | -0.004055 | adjusted better |
+| 2025 | 5 / 63 | -0.002639 | -0.002771 | adjusted better |
+
+The leave-one-season-out range is `[-0.003636,+0.029603]` for Brier and `[-0.004055,+0.030413]` for log loss. Direction changes under two of four omissions. The previously verified overall week intervals also include zero: Brier `[-0.032708,+0.038395]`, log loss `[-0.033394,+0.039203]`. The hypothesis and seasonal-persistence gate fail. This is retrospective influence analysis on previously inspected outcomes, not out-of-sample or prospective validation. It does not prove equivalence and provides no calibration, price, EV, ROI, CLV, sizing or actual cash evidence.
+
+**Verification and decision.** [Result](../reproduction/nhl-gs-2026-12-18/season_influence.json) SHA-256 `94636b0e3c92ddc74ac7f3d799255c45ddbac08261a3e1f948d8bc4e5d62e0ee`; [script](../../../scripts/research/nhl_gs_season_influence.py) SHA-256 `579dc739312cee489b3fa04f961f25045ee21028e45e08f326948c5eee40b73d`. JSON parsed, pinned-input assertion passed, exact overall reconstruction passed and two stdout runs matched the committed result byte for byte. Decision: retain the raw market-sum Poisson as a research control, preserve every frozen release and make no authority or operational change.
+
+### Opening-plan reconciliation and full current plan
+
+| ID | Opening priority | Verified overnight result | Close status / next action |
+|---|---|---|---|
+| P0 | Require operational receipt plus independent shared-SQLite readback; no import | No qualifying pair found or claimed | **BLOCKED.** Obtain actual receipt and independent readback; never infer synchronization. |
+| P1 | Recover exact `NHL_V15_DAY0_RESEARCH_20261106.csv`, manifest and original spread timing | Four Dec 11–13 versions replayed numerically on 32 observations / 21 distinct games; exact Nov 6 issued ledger and spread quote timing not recovered | **PARTIAL/BLOCKED.** Recover original bytes, issue time, release and event parity. |
+| P2 | Audit recovery blocks before outcomes; preserve 78-date baseline | 159 manual records classified; 78-date/581-game baseline reproduced; repeated-block, formula, extension and literal-cell audits completed; five game conflicts quarantined; zero new eligible dates | **DESCRIPTIVE COMPLETE; PRICING BLOCKED.** Keep conflicts excluded and baseline unchanged. |
+| P3 | Compare only eligible forecasts with legal pushes and paired uncertainty | Exact V15 snapshot/GS replay; push mechanism, partial pool, settlement-target, fixed-threshold, source-conflict and season-influence diagnostics completed. No eligible direct matched price/forecast cohort | **RETROSPECTIVE DIAGNOSTICS COMPLETE; VALIDATION BLOCKED.** Need same-book timed quotes, issued forecasts, complete slate and official IDs. |
+| P4 | Retain preregistered sensitivities and prospective protocol | A2 grid, 25/50/100 pool sensitivity, ambiguity scenarios and season influence completed. Prospective qualifying slates remain 0 | **OPEN.** Next evidence-bearing priority is a prospectively frozen, provenance-complete slate; do not tune old outcomes. |
+| P5 | Publish hashes, exclusions and decision checkpoint only | Plan, source index, deterministic results and scripts updated; no model or wager authorization changed | **COMPLETE FOR THIS NIGHT; PLAN REMAINS ACTIVE.** Verify GitHub readback and CI. |
+
+Plan A cross-link remains unchanged: A1/A2 complete; A3 partial and externally gated; A4 original approved solver unresolved; A5 exact frozen v0.1 registry and eligible prices blocked. P0/P1 take priority if evidence arrives. Otherwise the next safe task is read-only recovery of the exact November 6 issued V15 ledger or original spread quote checkpoint; if still absent, prepare the prospective paired-slate manifest without importing data. Do not promote models, change frozen V11 scoring, import account data, place wagers or claim operational modeldata synchronization without the required receipt and independent readback.
+
+### Run integrity
+
+The 22:00 opening was verified at `08b87f8`; 23:00, 00:00, 01:00, 02:00, 03:00, 05:00 and this 06:00 close have committed checkpoints. No verified 04:00 Grand Salami checkpoint exists; it is explicitly missing and no work is double-counted in its place. The private source bytes were not required or reread at 06:00 because the close used the hash-pinned aggregate and exact algebra only. No blocker requires an authorization change; user input is needed only to supply approved access to the actual shared SQLite/archive evidence or a provenance-complete prospective slate.

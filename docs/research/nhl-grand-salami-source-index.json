@@ -501,5 +501,24 @@
     "conflicting_sums": 3,
     "new_eligible": 0,
     "decision": "Research only. Quarantine all five game conflicts."
+  },
+  "gs_20261219_0600": {
+    "night_ct": "2026-12-18",
+    "parent": "29307979292e06ab2c61fe156977e3ba4f383c10",
+    "sha256": {
+      "scripts/research/nhl_gs_season_influence.py": "579dc739312cee489b3fa04f961f25045ee21028e45e08f326948c5eee40b73d",
+      "docs/research/reproduction/nhl-gs-2026-12-18/season_influence.json": "94636b0e3c92ddc74ac7f3d799255c45ddbac08261a3e1f948d8bc4e5d62e0ee"
+    },
+    "input": {
+      "docs/research/reproduction/nhl-gs-2026-12-18/fixed_threshold.json": "b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9"
+    },
+    "dates": 68,
+    "games": 509,
+    "iso_weeks": 31,
+    "leave_one_season_out_brier_range": [-0.0036360473139696605, 0.02960307797774864],
+    "leave_one_season_out_log_loss_range": [-0.004055110407683801, 0.030413058949586073],
+    "stable_direction": false,
+    "new_prospective": 0,
+    "decision": "No support. Preserve the raw market-sum research control and all frozen releases."
   }
 }
