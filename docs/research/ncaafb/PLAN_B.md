@@ -605,4 +605,12 @@ Shadow V3 versus the paired key-aware market on 111 games has three-way log gain
 [Full evidence](POSTSEASON_FEATURE_PARITY_20261218.md). Exact model-only R13 archive recovered and hash verified. All160 original source response/receipt pairs validated. Ten regenerated schedules are field-identical to saved Windows CSVs (CRLF/LF byte distinction retained). All393 inputs match:274 training/119 holdout, maximum feature error1.60e−13. No candidate fitting or new evaluation games. Four focused tests pass, full result JSON byte-identical on replay. Independent historical capture remains unresolved. B1–B5/B8 Partial, B6/B7 Pending.
 
 - [x] N18-2b Recover and validate exact source-to-feature chain.
-- [ ] N18-2c Quantify the original win calibration gap by held-out season, with uncertainty and leave-one-season-out sensitivity. Preserve all119 games and original bins, no optimized thresholds or refit. Keep N18-3 pregame screening open.
+- [x] N18-2c Quantify the original win calibration gap by held-out season, with uncertainty and leave-one-season-out sensitivity. Preserve all119 games and original bins, no optimized thresholds or refit. Keep N18-3 pregame screening open.
+
+
+## December19 midnight — N18-2c calibration uncertainty
+
+Continuing the night beginning December18. [Evidence and methods](POSTSEASON_CALIBRATION_UNCERTAINTY_20261219.md). On119 original held-out games, overprediction remains+8.10pp, with within-season paired bootstrap95%[−.64,+16.69]pp. All three seasons have positive point gaps. Leaving out2025 reverses Brier gain to−.006515 over80 games. The original high band has1/6,3/7,2/3 wins by season. No refit or prospective admission. Five tests and deterministic replay passed. Broad statuses unchanged.
+
+- [x] N18-2c Season calibration uncertainty, preserved bins and leave-one-season-out sensitivity.
+- [ ] N18-2d Audit neutral-site and homeAway metadata and matchup composition for the same119 original postseason events, establishing classification coverage before segmented calibration. Preserve unknowns, outcomes and fixed bins. No threshold optimization or refit. Continue N18-3 pregame screening.

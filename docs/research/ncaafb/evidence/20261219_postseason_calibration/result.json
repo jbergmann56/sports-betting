@@ -1,0 +1,368 @@
+{
+  "source_hashes": {
+    "holdout.csv": "e8575ace5a7895e7ce473e756d065d04dcfdabb6e343180c9730ebd453d06c3a",
+    "parameters.json": "c24438cbf5e3bc4e5eee7f15e53016cc8a5abf42dd551a53fb2dd0f54766981e"
+  },
+  "all": {
+    "n": 119,
+    "wins": 46,
+    "expected": 55.6365835560361,
+    "mean_probability": 0.46753431559694203,
+    "observed_rate": 0.3865546218487395,
+    "overprediction": 0.08097969374820256,
+    "observed_wilson95": [
+      0.3039161498148256,
+      0.47628834906359774
+    ],
+    "within_season_residual_bootstrap95": [
+      -0.00643496507796945,
+      0.16687985483730622
+    ],
+    "baseline_brier": 0.24485619278346976,
+    "candidate_brier": 0.24338963098532124,
+    "brier_gain": 0.001466561798148394,
+    "independent_forecast_count": {
+      "expected": 55.636583556036086,
+      "sd": 5.277421533554846,
+      "central95_count": [
+        45,
+        66
+      ],
+      "lower_tail": 0.04116014296906871,
+      "upper_tail": 0.9731492874144578,
+      "mass_sum": 0.9999999999999993
+    }
+  },
+  "seasons": {
+    "2023": {
+      "n": 41,
+      "wins": 17,
+      "expected": 19.34177240696546,
+      "mean_probability": 0.47175054651135273,
+      "observed_rate": 0.4146341463414634,
+      "overprediction": 0.05711640016988936,
+      "observed_wilson95": [
+        0.27756549454252133,
+        0.5663289686596986
+      ],
+      "within_season_residual_bootstrap95": [
+        -0.09981573806852528,
+        0.21353472066734955
+      ],
+      "baseline_brier": 0.24629091301302486,
+      "candidate_brier": 0.2606224964836147,
+      "brier_gain": -0.014331583470589798,
+      "independent_forecast_count": {
+        "expected": 19.34177240696546,
+        "sd": 3.0962258909792535,
+        "central95_count": [
+          13,
+          25
+        ],
+        "lower_tail": 0.2766183198382539,
+        "upper_tail": 0.8206249692960744,
+        "mass_sum": 0.9999999999999999
+      }
+    },
+    "2024": {
+      "n": 39,
+      "wins": 17,
+      "expected": 18.418759087030047,
+      "mean_probability": 0.47227587402641147,
+      "observed_rate": 0.4358974358974359,
+      "overprediction": 0.0363784381289755,
+      "observed_wilson95": [
+        0.2930475387568963,
+        0.5902430835133052
+      ],
+      "within_season_residual_bootstrap95": [
+        -0.12134726014174328,
+        0.18743918613511215
+      ],
+      "baseline_brier": 0.24737735846478978,
+      "candidate_brier": 0.245674686604266,
+      "brier_gain": 0.0017026718605238748,
+      "independent_forecast_count": {
+        "expected": 18.418759087030047,
+        "sd": 3.0183249800328737,
+        "central95_count": [
+          13,
+          24
+        ],
+        "lower_tail": 0.38152316173609757,
+        "upper_tail": 0.7368694381042958,
+        "mass_sum": 1.0000000000000002
+      }
+    },
+    "2025": {
+      "n": 39,
+      "wins": 12,
+      "expected": 17.876052062040596,
+      "mean_probability": 0.45836030928309224,
+      "observed_rate": 0.3076923076923077,
+      "overprediction": 0.15066800159078442,
+      "observed_wilson95": [
+        0.18565932306911137,
+        0.4642125437414931
+      ],
+      "within_season_residual_bootstrap95": [
+        0.0067148881598521155,
+        0.2877609342725941
+      ],
+      "baseline_brier": 0.2408267314762066,
+      "candidate_brier": 0.22298797317586286,
+      "brier_gain": 0.017838758300343836,
+      "independent_forecast_count": {
+        "expected": 17.876052062040593,
+        "sd": 3.025603673610883,
+        "central95_count": [
+          12,
+          24
+        ],
+        "lower_tail": 0.03639777188586556,
+        "upper_tail": 0.9837098875475773,
+        "mass_sum": 1.0
+      }
+    }
+  },
+  "leave_out": {
+    "2023": {
+      "n": 78,
+      "wins": 29,
+      "expected": 36.29481114907063,
+      "mean_probability": 0.4653180916547517,
+      "observed_rate": 0.3717948717948718,
+      "overprediction": 0.09352321985987996,
+      "observed_wilson95": [
+        0.27293561722602966,
+        0.48268946218735354
+      ],
+      "within_season_residual_bootstrap95": [
+        -0.0128433997165918,
+        0.19612004611289252
+      ],
+      "baseline_brier": 0.24410204497049845,
+      "candidate_brier": 0.23433132989006444,
+      "brier_gain": 0.009770715080433857,
+      "independent_forecast_count": {
+        "expected": 36.29481114907064,
+        "sd": 4.273706035147728,
+        "central95_count": [
+          28,
+          45
+        ],
+        "lower_tail": 0.05519281440640883,
+        "upper_tail": 0.9666913161280802,
+        "mass_sum": 0.9999999999999999
+      }
+    },
+    "2024": {
+      "n": 80,
+      "wins": 29,
+      "expected": 37.217824469006054,
+      "mean_probability": 0.4652228058625757,
+      "observed_rate": 0.3625,
+      "overprediction": 0.10272280586257572,
+      "observed_wilson95": [
+        0.2657079306444915,
+        0.4718920549777783
+      ],
+      "within_season_residual_bootstrap95": [
+        -0.004328053865971009,
+        0.205746632744142
+      ],
+      "baseline_brier": 0.24362712451382604,
+      "candidate_brier": 0.24227566637108566,
+      "brier_gain": 0.0013514581427403478,
+      "independent_forecast_count": {
+        "expected": 37.217824469006054,
+        "sd": 4.329075231240263,
+        "central95_count": [
+          29,
+          46
+        ],
+        "lower_tail": 0.03657042773183064,
+        "upper_tail": 0.978680035723021,
+        "mass_sum": 0.9999999999999993
+      }
+    },
+    "2025": {
+      "n": 80,
+      "wins": 34,
+      "expected": 37.76053149399551,
+      "mean_probability": 0.4720066436749438,
+      "observed_rate": 0.425,
+      "overprediction": 0.047006643674943865,
+      "observed_wilson95": [
+        0.3225656178960177,
+        0.5343071015343113
+      ],
+      "within_season_residual_bootstrap95": [
+        -0.06341775497591264,
+        0.15734622050512842
+      ],
+      "baseline_brier": 0.24682055517076035,
+      "candidate_brier": 0.2533354391674322,
+      "brier_gain": -0.006514883996671883,
+      "independent_forecast_count": {
+        "expected": 37.7605314939955,
+        "sd": 4.3239912642211396,
+        "central95_count": [
+          29,
+          46
+        ],
+        "lower_tail": 0.22566211432717304,
+        "upper_tail": 0.8378339044839679,
+        "mass_sum": 0.9999999999999999
+      }
+    }
+  },
+  "bins": {
+    "0.0-0.4": {
+      "n": 35,
+      "wins": 11,
+      "expected": 11.112435139361748,
+      "mean_probability": 0.3174981468389071,
+      "observed_rate": 0.3142857142857143,
+      "overprediction": 0.00321243255319286,
+      "observed_wilson95": [
+        0.18550844674265818,
+        0.4797976361206918
+      ],
+      "within_season_residual_bootstrap95": [
+        -0.13733816134285404,
+        0.13862973886055724
+      ],
+      "baseline_brier": 0.24116362086419094,
+      "candidate_brier": 0.19392526319443348,
+      "brier_gain": 0.0472383576697575,
+      "independent_forecast_count": {
+        "expected": 11.112435139361748,
+        "sd": 2.730934126880291,
+        "central95_count": [
+          6,
+          17
+        ],
+        "lower_tail": 0.5646961149540368,
+        "upper_tail": 0.5804244498100415,
+        "mass_sum": 0.9999999999999999
+      },
+      "by_season": {
+        "2023": {
+          "n": 12,
+          "wins": 6,
+          "expected": 3.8412716646740757
+        },
+        "2024": {
+          "n": 12,
+          "wins": 3,
+          "expected": 4.004184058625131
+        },
+        "2025": {
+          "n": 11,
+          "wins": 2,
+          "expected": 3.266979416062543
+        }
+      }
+    },
+    "0.4-0.6": {
+      "n": 68,
+      "wins": 29,
+      "expected": 33.91589848861698,
+      "mean_probability": 0.4987632130678968,
+      "observed_rate": 0.4264705882352941,
+      "overprediction": 0.07229262483260265,
+      "observed_wilson95": [
+        0.3159724314773308,
+        0.5448321768344444
+      ],
+      "within_season_residual_bootstrap95": [
+        -0.04357167373517527,
+        0.1830522831112793
+      ],
+      "baseline_brier": 0.24689569471562944,
+      "candidate_brier": 0.24850684993073394,
+      "brier_gain": -0.00161115521510455,
+      "independent_forecast_count": {
+        "expected": 33.91589848861698,
+        "sd": 4.1035932300269415,
+        "central95_count": [
+          26,
+          42
+        ],
+        "lower_tail": 0.14087910855334695,
+        "upper_tail": 0.9067699778952744,
+        "mass_sum": 1.0000000000000002
+      },
+      "by_season": {
+        "2023": {
+          "n": 23,
+          "wins": 10,
+          "expected": 11.525631021527508
+        },
+        "2024": {
+          "n": 20,
+          "wins": 11,
+          "expected": 9.711539106193765
+        },
+        "2025": {
+          "n": 25,
+          "wins": 8,
+          "expected": 12.67872836089571
+        }
+      }
+    },
+    "0.6-1.0": {
+      "n": 16,
+      "wins": 6,
+      "expected": 10.608249928057372,
+      "mean_probability": 0.6630156205035858,
+      "observed_rate": 0.375,
+      "overprediction": 0.2880156205035857,
+      "observed_wilson95": [
+        0.18481232558863633,
+        0.6135895945449727
+      ],
+      "within_season_residual_bootstrap95": [
+        0.040511879056164296,
+        0.49205422271993565
+      ],
+      "baseline_brier": 0.24426581064521286,
+      "candidate_brier": 0.32984475500988436,
+      "brier_gain": -0.0855789443646715,
+      "independent_forecast_count": {
+        "expected": 10.60824992805737,
+        "sd": 1.8851258419389467,
+        "central95_count": [
+          7,
+          14
+        ],
+        "lower_tail": 0.01699314351628399,
+        "upper_tail": 0.9956677746454927,
+        "mass_sum": 1.0
+      },
+      "by_season": {
+        "2023": {
+          "n": 6,
+          "wins": 1,
+          "expected": 3.9748697207638797
+        },
+        "2024": {
+          "n": 7,
+          "wins": 3,
+          "expected": 4.70303592221115
+        },
+        "2025": {
+          "n": 3,
+          "wins": 2,
+          "expected": 1.9303442850823411
+        }
+      }
+    }
+  },
+  "probability_bins_preserved": true,
+  "model_fits": 0,
+  "new_games": 0,
+  "prospective_admissions": 0,
+  "method": "20000 paired game bootstrap draws within seasons, seed20261219. Wilson proportions and conditional independent Poisson-binomial count intervals. Exploratory."
+}
