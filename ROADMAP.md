@@ -940,3 +940,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check native SQLite forecasts for the three December 1 PuckCast games and identify the private snapshot registry. [Source audit](docs/research/decisions/2026-12-19-nhl-dec01-sqlite-forecast-coverage.md).
 - [x] Trace the SQLite registry citation and independently reconcile 25 November external-benchmark game outcomes. [Source report](docs/research/decisions/2026-12-19-nhl-migration-chat-november-baselines.md).
 - [x] Recover both November four-model packages and independently reproduce the 25 paired external moneyline comparisons. [Report](docs/research/decisions/2026-12-19-nhl-november-external-paired-ml.md).
+- [x] Reconstruct November 14 external totals from the archived goal means and evaluate the paired Day-0/V15 outcomes. [Report](docs/research/decisions/2026-12-19-nhl-nov14-derived-totals.md).

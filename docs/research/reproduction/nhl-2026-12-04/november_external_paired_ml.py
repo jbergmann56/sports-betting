@@ -41,3 +41,44 @@ for date, model, count in [("2026-11-14","MomentumNHL (pure unblended)",14),
     omitted = [(sum(deltas)-d)/(count-1) for d in deltas]
     print(date,model,count,[round(statistics.mean(vals),6) for vals in zip(*losses)],
           "leave-one-game log-loss difference",round(min(omitted),6),round(max(omitted),6))
+
+# Reproduce November 14's totals transformation from the archived publisher mean.
+momentum = "MomentumNHL (pure unblended)"
+totals = {model: [] for model in (momentum, "Day-0 Champion", "V15 Challenger")}
+max_error = 0.0
+for final in (r for r in results if r["date"] == "2026-11-14"):
+    game = final["away"] + "@" + final["home"]
+    goals = int(final["away_goals"]) + int(final["home_goals"])
+    def same_game(row):
+        return row["date"] == final["date"] and row["game"] == game
+    [ext] = [r for r in published if same_game(r) and r["model"] == momentum]
+    mean = float(ext["expected_goals"])
+    reference_line = None
+    for model, scores in totals.items():
+        [row] = [r for r in forecasts if same_game(r) and r["model"] == model]
+        line = float(row["market_total_line"])
+        if reference_line is None:
+            reference_line = line
+        assert line == reference_line
+        probs = [float(row[key]) for key in ("p_over", "p_under", "p_push")]
+        assert all(0 <= v <= 1 for v in probs) and abs(sum(probs)-1) < 1e-9
+        if model == momentum:
+            def mass(k):
+                return math.exp(-mean) * mean**k / math.factorial(k)
+            under = sum(mass(k) for k in range(math.ceil(line)))
+            push = mass(int(line)) if line.is_integer() else 0.0
+            reconstructed = [1-under-push, under, push]
+            max_error = max(max_error, *(abs(a-b) for a,b in zip(reconstructed,probs)))
+            assert max_error < 1e-12
+        outcome = 2 if goals == line else int(goals < line)
+        scores.append((game, outcome, sum((p-(i == outcome))**2 for i,p in enumerate(probs)),
+                       -math.log(probs[outcome])))
+print("maximum Poisson probability difference", max_error)
+for model, scores in totals.items():
+    assert len({r[0] for r in scores}) == len(scores) == 14
+    print(model, "over/under/push", [sum(r[1] == i for r in scores) for i in range(3)],
+          "Brier/log loss", [statistics.mean(r[i] for r in scores) for i in (2, 3)])
+    if model != momentum:
+        diffs = [a[3]-b[3] for a,b in zip(totals[momentum],scores)]
+        omitted = [(sum(diffs)-d)/(len(diffs)-1) for d in diffs]
+        print("derived minus comparator log loss, omitted-game range", min(omitted), max(omitted))
