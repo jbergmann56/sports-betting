@@ -192,3 +192,8 @@ The [bankroll study](../research/nfl/2026-12-18-phase7.md) reproduced both origi
 ### Phase 8 · December 18, 2026
 
 The [private rolling report](../research/nfl/2026-12-18-phase8.md) uses the reconciled account package and verified original pre-bet links. Count primary tickets once. Keep release views separate and compare expectation with actual P&L only on identical tickets with unconditional EV. The research report does not alter the operational display.
+
+
+### Phase 9 · December 19, 2026
+
+The [release and segment evaluation](../research/decisions/2026-12-19-nfl-phase9.md) retains December REV2-CAL as champion, December W8 as challenger and both October releases as shadows. The independent comparison remains open. No change to the production application, role registry, tier thresholds, calibration or sizing.

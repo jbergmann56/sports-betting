@@ -28,7 +28,7 @@
 
 ## NFL Phases 6–10 — approved December 18, 2026
 
-This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phase 8 research followed on December 18. Phases 9–10 are planned.
+This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phase 8 research followed on December 18. Phase 9 evaluation followed on December 19. Phase 10 is planned.
 
 ### NFL Phase 6 — Probability calibration and model refinement
 
@@ -60,8 +60,11 @@ Exit requires a reproducible report, verified prospective evidence and defensibl
 
 ### NFL Phase 9 — Champion and challenger evaluation
 
-- [ ] Compare REV2-CAL, W8 Full Slope and shadows prospectively. Validate promotion, restriction and retirement proposals on an independent holdout.
-- [ ] Submit formal release and segment recommendations for a separate authorization decision.
+**In progress.** [December 19 release and segment decision](docs/research/decisions/2026-12-19-nfl-phase9.md). Keep all four roles unchanged. No matched December champion/challenger forecast in the 18-run audit.
+
+- [x] Freeze original first forecasts and all six pair comparisons. Evaluate available results separately from independent validation.
+- [ ] Compare REV2-CAL, W8 Full Slope and shadows prospectively. Validate promotion, restriction and retirement proposals on an independent holdout. Weeks 16–18 are reserved for the next observation window.
+- [x] Submit formal release and segment recommendations for a separate authorization decision. No new permissions requested.
 
 ### NFL Phase 10 — Operational maturity
 
