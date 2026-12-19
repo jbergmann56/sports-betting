@@ -1,0 +1,195 @@
+{
+  "forecast_folder": "https://drive.google.com/drive/folders/1en9QOaMPdi9kZdpkDNAGytJ_pJJpqFBZ",
+  "capture_folder": "https://drive.google.com/drive/folders/1pkYYVVwlFeOwboeLALch_XArEtlu49bj",
+  "paper_origin_folder": "https://drive.google.com/drive/folders/1mR3A8sJsg-mzgFDFbTOf1G9qxcH6Ssii",
+  "forecast_file_metadata": [
+    {
+      "name": "run_receipt.json",
+      "id": "11Yj8EssjCqpu7ia7L70hl2pWZiffZ3tP",
+      "created": "2026-12-18T20:01:05.219Z",
+      "modified": "2026-12-18T20:01:05.220Z"
+    },
+    {
+      "name": "all.csv",
+      "id": "1eIz1wHPrhf6uQSUIWbL755VK5SFNCZ2y",
+      "created": "2026-12-18T20:01:02.958Z",
+      "modified": "2026-12-18T20:01:02.968Z"
+    },
+    {
+      "name": "features.csv",
+      "id": "1eA45BusmhjwAm_Pzzx6G7DLZlV33We6u",
+      "created": "2026-12-18T20:01:00.618Z",
+      "modified": "2026-12-18T20:01:00.619Z"
+    }
+  ],
+  "paper_origin_files": [
+    {
+      "name": "coverage_audit.md",
+      "id": "15XPoWrG23g1YAx8__KOi9Ms90U1HyH4W",
+      "size": "3784"
+    },
+    {
+      "name": "analysis_report.md",
+      "id": "10nGu5ZhbHMK56t69LkVUQl5PloEfjMAq",
+      "size": "5463"
+    },
+    {
+      "name": "run_receipt.json",
+      "id": "1lpL0mVB_UZ8pCVsFRxxGexukJ6bSg-5K",
+      "size": "1638"
+    },
+    {
+      "name": "ncaafb_postseason_research_betsheet.xlsx",
+      "id": "1AqQyFd9-cTWetFRIpUfPK6hVrenPZe62",
+      "size": "67087"
+    },
+    {
+      "name": "positive_ev.csv",
+      "id": "1Z4pT0TFctn7Y71xVHQmOm7wjkN6Nlv3k",
+      "size": "685"
+    },
+    {
+      "name": "all_model_rows.csv",
+      "id": "1iuDlXQm2uo2ycSMzW4KRBd8ucOtFbDKM",
+      "size": "242228"
+    },
+    {
+      "name": "features.csv",
+      "id": "1EIpkmybbhbQb55-dH3Uacli39A67lSrx",
+      "size": "9325"
+    },
+    {
+      "name": "model_compatibility_schedule.csv",
+      "id": "1svrNC4Wiv5XMThNV9P2vLqp4lG4uF3-P",
+      "size": "203214"
+    }
+  ],
+  "downloaded": [
+    {
+      "name": "run_receipt.json",
+      "id": "11Yj8EssjCqpu7ia7L70hl2pWZiffZ3tP",
+      "bytes": 4546,
+      "sha256": "41d4cd9a0b8c07e5ba209bfee39c979ac69a75bd73cffb417a50c37bab4c72da"
+    },
+    {
+      "name": "all.csv",
+      "id": "1eIz1wHPrhf6uQSUIWbL755VK5SFNCZ2y",
+      "bytes": 404689,
+      "sha256": "e6238e24747a1b17c169425f19b0ee98784582061ddb6e1e1e0e743ec3117563"
+    },
+    {
+      "name": "paper_settlements.csv",
+      "id": "1jQpyag1gPVKRvd7Lzp7AqYD70BdTjjpY",
+      "bytes": 2256,
+      "sha256": "ba1cde566cd58969a7008ef58d36a393a8baadc68ebdc8fd4962a41e77f38ee1"
+    },
+    {
+      "name": "frozen_output.json",
+      "id": "1JLepkiRoj_7eTvZEVGp_-vVDnjJ-PcR3",
+      "bytes": 400948,
+      "sha256": "a55564c8d102740eb4e14a1390036e451fde3ae6ffb1ddc6c8463dcc4334c195"
+    },
+    {
+      "name": "features.csv",
+      "id": "1eA45BusmhjwAm_Pzzx6G7DLZlV33We6u",
+      "bytes": 4328,
+      "sha256": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849"
+    },
+    {
+      "name": "event_audit.json",
+      "id": "1KakPA_Q4LGpZBWj_HcGRIKK-t3FF5Sa6",
+      "bytes": 11513,
+      "sha256": "186d80fbc3f42944666ba9c9b87ec1da144667a72a2ec87e48d041feb96d43ea"
+    },
+    {
+      "name": "board_input.json",
+      "id": "1Ih6o-MCvkQ6l8viV2Ue5ojqytxXz6t-K",
+      "bytes": 23632,
+      "sha256": "69e6d3f3b235dc4886a863aac4f1c4945cd8f0a0cfe167c9846c7d1a282fe6e3"
+    },
+    {
+      "name": "cohort.csv",
+      "id": "1jZpD23AeOQYKh7k_wWNm9RVa5giqPJrs",
+      "bytes": 3635,
+      "sha256": "d3837a34833f297911d9319e9a8943426bbb3faf03a82a90a155977f38746c43"
+    },
+    {
+      "name": "spplus_source.json",
+      "id": "1dIGFWM33USLmwRnMvkvlQAL4wPD38frG",
+      "bytes": 293,
+      "sha256": "dc530c66ac67ab4ff1c7b8ec027685bbd63429cd2f8a24c9eb2c450643f8192c"
+    },
+    {
+      "name": "postseason.json",
+      "id": "1n1mtwsDFn47HzDMriUBuPvMZNEXnMvxy",
+      "bytes": 10879,
+      "sha256": "86e4a41ade89fd34a3cf768746494330ed87844e21c0159d5125f96ddf87079e"
+    },
+    {
+      "name": "sources.json",
+      "id": "1BpQ52i63fF-Gd5tNyoZI4mY_SQ3D7tlG",
+      "bytes": 1253,
+      "sha256": "6115a90d0e0902905eff183dfb8b1f6d715464b4eac16108ca8b049d677e257b"
+    },
+    {
+      "name": "capture/quotes.csv",
+      "id": "1wrV2_QsCe8naqWBXx5wJqW68D9Dwcbka",
+      "bytes": 61384,
+      "sha256": "fa290c2dc9e5101269adc10c9de4fd885dead071b9163367920a749da070c559"
+    },
+    {
+      "name": "capture/board.json",
+      "id": "182NMVO78HkEX566mWygf5ENm1Yy3rL7s",
+      "bytes": 152057,
+      "sha256": "a965d1ee5d27717af5b06912e27eef413bbdeccbc40d64228d4e71acd6ed9596"
+    },
+    {
+      "name": "capture/manifest.json",
+      "id": "1lEXl1ToGaSV-JKJlNo79eajunUlPU34-",
+      "bytes": 1273,
+      "sha256": "4759185ea9b5ea770b336fadc34659f460c00a4f6dfaf19d22b1b690cb0b9d14"
+    },
+    {
+      "name": "capture/0001_NCAAFB_coupon_prematch.meta.json",
+      "id": "1nLIfHvtFyWEfMJ1eSxziGwmNYtv09Jml",
+      "bytes": 1405,
+      "sha256": "0c9ed7b8a64d5ba2b3775e65efeb1a376c22dad77771ffd35222e1dde6bb59b5"
+    },
+    {
+      "name": "capture/0001_NCAAFB_coupon_prematch.body",
+      "id": "1Cq2kEew6eoG-wV90CeVrEesuWV9CQAU2",
+      "bytes": 113744,
+      "sha256": "546a7954c2e32dd47955a6d65b1467d1170e16289c8cf958ed92c23c8487a9b4"
+    },
+    {
+      "name": "forecast/model_input.csv",
+      "id": "1whHZRJFaE92lzldQP2K9-WsCWNmXBOAM",
+      "bytes": 88301,
+      "sha256": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681"
+    },
+    {
+      "name": "forecast/espn_bowls.json",
+      "id": "1oZV_dlJ6cLZ-N7XWjlJwia_kwh-h_IcA",
+      "bytes": 779443,
+      "sha256": "8d4beb68e8fe256b1aa6e6c6fef72bbb70810f30b6223892dc934b674c227871"
+    },
+    {
+      "name": "forecast/espn_15.json",
+      "id": "1gnIZWc0WUe8GNGEGm1KEhMxg5bed_ZWU",
+      "bytes": 22062,
+      "sha256": "59ca1b53897e8706e7532a250221497061bd5dc82dc68286d6cb4cb9ad97502f"
+    },
+    {
+      "name": "forecast/espn_14.json",
+      "id": "1hZjf9nziZTWoWAro-WrnNn_-tXZE6YGf",
+      "bytes": 156670,
+      "sha256": "e7314f12c8e6da1caf524b008040a3657692ddd0cb68a50e6f510704cb6233cc"
+    },
+    {
+      "name": "forecast/espn_13.json",
+      "id": "1Vei2MBfko-HYH8tdD2YDxta5VyDtngIL",
+      "bytes": 1156832,
+      "sha256": "48f8492012f74a7663bacffbf44bd5daa2d8d599230067946147533ccf2d5f3e"
+    }
+  ]
+}

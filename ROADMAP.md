@@ -707,3 +707,11 @@ Same December18 night. [Full evidence](docs/research/ncaafb/POSTSEASON_POINT_RES
 
 - [x] N18-2g Site/season margin and total residuals against original baselines.
 - [ ] N18-3a Recover original2026 postseason forecast/receipt archives, particularly20261218T200049Z_e77ffa13 documented by the adjacent refresh handoff. Inspect original identities, quote/feature/forecast clocks and outcome-only coverage. No live line refresh, reconstructed historical forecasts or automatic admission. Record exact missing artifacts. Same December18 night plan.
+
+
+## December19,05:00 Central — N18-3a archived2026 forecast receipts
+
+Same December18 night. [Full evidence](docs/research/ncaafb/POSTSEASON_2026_RECEIPT_RECOVERY_20261219.md). Recovered original run20261218T200049Z_e77ffa13 and linked raw capture. Fifteen selected forecast file hashes, native response hash and250 unique quote IDs reconcile to418 offered model rows. Preserve420 rows:71 vectors (70 Shadow/1 OU) over35 confirmed games,276 no-probability and73 unscored rows. Recorded scoring precedes all35 starts; feature receipt remains retrospective, no new validated prospective/performance admission. Six paper rows represent opposite sides of3 games. Dec15 origin folder located. Five tests/exact replay passed. Broad statuses unchanged.
+
+- [x] N18-3a Recover original2026 forecast/capture and audit identity, clock and coverage lineage.
+- [ ] N18-3b Authenticate Dec15 v4 original receipt and six linked paper sides, preserving exact forecast/quote clocks, lines/prices and physical-game deduplication. Report missing native capture/dependency evidence. No actual cash inference. Close with a once-counted reconciliation of the December18 night plan.
