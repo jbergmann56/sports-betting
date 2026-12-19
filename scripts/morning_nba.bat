@@ -17,4 +17,6 @@ if exist "G:\My Drive\Analytics\Gambling" (
   ".venv\Scripts\python.exe" -m gambling db backup --dest "G:\My Drive\Analytics\Gambling\db_backups" --keep 14 >> "data\logs\morning.log" 2>&1
 )
 echo exit %RC% >> "data\logs\morning.log"
+".venv\Scripts\python.exe" -m gambling.pipeline.nba_certification --backup "G:\My Drive\Analytics\Gambling\run_archive" >> "data\logs\nba-certification.log" 2>&1
+if errorlevel 1 exit /b 1
 exit /b %RC%
