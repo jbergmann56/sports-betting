@@ -146,3 +146,8 @@ See [partial-market evidence rules](../betsheets/nba-authoritative-fields.md) an
 [inline layout](../betsheets/nba-inline-layout.md). The morning batch generates a
 [seven-day verification report](../operations/morning-routine.md). The registered
 R4 champion, R3 challenger, V3 research layer and release permissions are unchanged.
+
+### Scheduled certification
+
+The [morning dashboard](../operations/morning-routine.md) retains manual test outcomes separately.
+Only eligible daily attempts count toward seven clean days. The change leaves release roles, historical rows and cash untouched.

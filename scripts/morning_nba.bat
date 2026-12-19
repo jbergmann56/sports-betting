@@ -7,6 +7,11 @@ setlocal
 cd /d "%~dp0.."
 if not exist "data\logs" mkdir "data\logs"
 echo ==== %DATE% %TIME% ==== >> "data\logs\morning.log"
+if /i "%~1"=="daily" (
+  echo [nba-origin] daily>> "data\logs\morning.log"
+) else (
+  echo [nba-origin] manual>> "data\logs\morning.log"
+)
 ".venv\Scripts\python.exe" -m gambling morning NBA >> "data\logs\morning.log" 2>&1
 set RC=%ERRORLEVEL%
 rem Off-PC copy of the run archive (adds/updates only, never deletes); skipped when G: is not available.

@@ -11,16 +11,38 @@ from .nba import reproduce_nba_run
 from .run_archive import verify
 
 
-def attempts(log):
+def classified_attempts(log, annotations):
+    """One post-07:00 slot for the daily task (no retries). Preserve every attempt."""
+    occupied = set()
     for block in re.split(r"(?m)^==== ", log)[1:]:
-        stamp = re.search(r"\b\d{2}/\d{2}/\d{4}\b", block.splitlines()[0])
+        header, _, body = block.partition("\n")
+        stamp = re.search(r"\b\d{2}/\d{2}/\d{4}\b", header)
         if not stamp:
             continue
         day = datetime.strptime(stamp[0], "%m/%d/%Y").date()
         code = re.search(r"(?m)^exit (\d+)", block)
         run = re.search(r"NBA run (\d{8}T\d{6}Z):", block)
         capture = re.search(r'"run_id":\s*"(\d{8}T\d{6}Z_\w+)"', block)
-        yield day, code[1] if code else "incomplete", run[1] if run else "", capture[1] if capture else ""
+        start = header.split("====")[0].strip()
+        clock = re.search(r"\b(\d{1,2}):\d{2}", start)
+        marker = re.fullmatch(r"\[nba-origin\] (daily|manual)", body.partition("\n")[0].strip())
+        cid = capture[1] if capture else ""
+        origin = marker[1] if marker else "legacy"
+        note = annotations.get((start, cid)) if origin == "legacy" else None
+        if note or origin == "manual":
+            label = "Manual"
+        elif origin == "daily" and (not clock or int(clock[1]) < 7 or day in occupied):
+            label = "Extra"
+        else:
+            label = "Daily" if origin == "daily" else "Legacy"
+            occupied.add(day)
+        attempt = day, code[1] if code else "incomplete", run[1] if run else "", cid
+        yield attempt, label, start, note or ""
+
+
+def attempts(log):
+    for attempt, *_ in classified_attempts(log, {}):
+        yield attempt
 
 
 def inspect(data, day, code, run, capture, backup=None):
@@ -85,12 +107,31 @@ def inspect(data, day, code, run, capture, backup=None):
 
 def dashboard(data, today, backup=None):
     log = (data / "logs" / "morning.log").read_text(encoding="utf-8", errors="replace")
-    runs = list(attempts(log))
+    path = data / "logs" / "nba-manual-attempts.jsonl"
+    annotations = {}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            if line.strip():
+                entry = json.loads(line)
+                if entry["start"] and entry["capture"] and entry["reason"]:
+                    annotations[entry["start"], entry["capture"]] = entry["reason"]
+    runs = list(classified_attempts(log, annotations))
     rows, streak = [], 0
     for i in range(7):
         day = today - timedelta(days=i)
-        daily = [inspect(data, *r, backup=backup) for r in runs if r[0] == day]
-        rows.extend(daily or [inspect(data, day, "missing", "", "")])
+        daily = []
+        for attempt, label, start, note in runs:
+            if attempt[0] != day:
+                continue
+            row = inspect(data, *attempt, backup=backup)
+            row.update(Attempt=label, Start=start, CaptureID=attempt[3])
+            if note:
+                row["Detail"] = " ".join(filter(None, [note, row.get("Detail")]))
+            rows.append(row)
+            if label in ("Daily", "Legacy"):
+                daily.append(row)
+        if not daily:
+            rows.append(dict(inspect(data, day, "missing", "", ""), Attempt="Missing", Start="", CaptureID=""))
         if i == streak and daily and all(r["Result"] == "CLEAN" for r in daily):
             streak += 1
     return rows, streak
@@ -107,14 +148,19 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(CENTRAL)
     title = f"NBA morning verification · {streak}/7 consecutive clean days"
-    body = "".join("<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in row.values()) + "</tr>" for row in rows)
-    head = "".join(f"<th>{k}</th>" for k in rows[0])
+    columns = ("Start", "Attempt", "Result", "Exit", "Capture", "Scoring", "Archive", "Replay",
+               "Source", "Run", "CaptureID", "Detail")
+    for row in rows:
+        row["Start"] = row["Start"] or row["Date"]
+    body = "".join("<tr>" + "".join(f"<td>{escape(str(row[k]))}</td>" for k in columns) + "</tr>" for row in rows)
+    head = "".join(f"<th>{k}</th>" for k in columns)
     page = f"""<!doctype html><meta charset=utf-8><title>{title}</title>
 <style>body{{font:15px system-ui;color:#17334b;margin:3vw}}table{{border-collapse:collapse}}
 td,th{{text-align:left;padding:10px;border-bottom:1px solid #ccd9dc}}th{{background:#e3f3ef}}</style>
 <h1>{title}</h1><p>Through {args.through} CT · Checked {stamp.isoformat(timespec='seconds')}</p>
 <table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>
-<p>Morning batch log only. Every attempt must pass. Missing days break the streak.
+<p>Daily and unmarked legacy attempts count. Manual and extra launches are audit only.
+A missing or failed scheduled morning breaks the streak.
 Replay checks both releases' forecasts and features. Seven days trigger review only.</p>"""
     report = directory / f"{stamp:%Y%m%dT%H%M%S%f}.html"
     report.write_text(page, encoding="utf-8")

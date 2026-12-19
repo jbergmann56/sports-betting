@@ -959,3 +959,8 @@ Implementation branch, pending integration and scheduled verification. See the
 - [ ] Intraday refresh. Archive each fresh pull independently and compare prices, lines, EV and signal changes to the prior snapshot. Preserve the original pre-bet record and flag stale or absent prices.
 
 [Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)
+
+## NBA certification — December 18, 2026
+
+- [x] Keep manual tests and extra task launches in the dashboard audit table outside the scheduled streak. Preserve the morning log and replay gates. A manual pass never fills a missed or failed morning.
+- Verification: python -m unittest tests.test_nba_priorities tests.test_cli_morning (15 passed). Includes delayed start, explicit manual, extra launch, missing day, failed scheduled run and exact legacy annotation matching.
