@@ -359,5 +359,36 @@
     "declared_nov6_v15_source_csv_archive_members": 0,
     "exact_historical_v15_issued_ledger_recovered": false,
     "prospective_paired_gs_cohort_recovered_from_export": false
+  },
+  "manual_block_audit_20261218": {
+    "night_ct": "2026-12-18",
+    "opening_commit": "08b87f8273f512001cb574f831569e2b2313f0c2",
+    "script_commit": "da0d673f3b0801663948c94d751a091f1cf1e3fa",
+    "script": "scripts/research/nhl_gs_duplicate_audit_20261218.py",
+    "script_sha256": "af895058e3b5ec17235e90c45862aaa175d502c4a6aa2032e63ae48736cdb441",
+    "stdout_sha256": "8ba8cf29ac198ea7e68b174a03d8d343d0af0e2e6f9f6540f92449b04b712d5d",
+    "private_archive": "NHL_Grand_Salami_Recovery_2026-12-18.zip",
+    "archive_sha256": "fe490092eb63a56fc94d89f0a13bf11e4b72111667e9a217896e5c0820d06999",
+    "input_sha256": {
+      "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+      "NHL_DB_Gamble_Excel.xlsx": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "manual_rows.csv": "fbd1c3d57a5d11b03b230a4ca19c952a5d982ebab34c861c5436bab5e7a29ac5",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "manual_rows": 159,
+    "dates": 121,
+    "baseline_dates": 78,
+    "baseline_games": 581,
+    "repeated_dates": 29,
+    "repeated_rows": 67,
+    "zero_valid": 5,
+    "one_valid": 23,
+    "multiple_valid": 1,
+    "one_valid_same_total_dates": 7,
+    "one_valid_same_total_games": 56,
+    "paired_dates_added": 0,
+    "classification": "schedule diagnostic only",
+    "report": "docs/research/plans/2026-12-18-nhl-gs-night.md"
   }
 }
