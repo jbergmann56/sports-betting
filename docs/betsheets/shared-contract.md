@@ -256,3 +256,12 @@ NBA inserts American Odds after Selection on the short sheet. Render the
 [NBA inline view](nba-inline-layout.md) in chat from the same master rows.
 The full native model still requires six sides. A partial market pair can only
 populate the research fields. It carries no native tier or adjusted sizing.
+
+### Intraday NBA comparisons (December 18, 2026)
+
+The noon and 5 PM refresh uses the same sheet writer with a prior sealed public-feed
+snapshot per slate. Match event, market, side and model release, requiring team agreement.
+Changes show the source timestamps, quote IDs, line and price separately. EV deltas are
+percentage points only within the same basis. The movement file retains both model views
+and must not be counted as unique opportunities. Missing evidence means unknown.
+The [morning certification](../operations/morning-routine.md) has its own log.
