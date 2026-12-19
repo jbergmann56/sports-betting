@@ -36,3 +36,28 @@ Continue P2, baseline unchanged. Initial inspection of repeated headers suggests
 ### Plan A linkage | A2 predeclared sensitivities
 
 PR #30 at 8148635d5225db641566ada1e15fa2e9f35aae52 and its Plan A decision, carried through #55. The separate private 22:00 Plan A patch (SHA-256 ff3e84a8b7acae2a31a3b8e6dd0ee64ac92bca60b158beb512d9c0e650d57069) records A1 on 78 dates. Use that unchanged cohort for A2. Before running comparisons fix 5/10/20 prior-date warmups, half-point round-half-up versus continuous expanding mean, original-only versus extension and prior slate-size bins 1–3, 4–6, 7–9, 10–12, 13+. Compare paired line and goal MAE against the raw constituent sum. Primary 10-date half-point model. Require lower line error and a wholly negative paired 95% goal-error interval with seasonal persistence for outcome support. Use 20,000 week resamples, seed 20261218, nominal exploratory intervals. Never select a winning specification from the grid. Duplicate sensitivity stays separate. No operational work.
+
+### 23:00 results | A2, P2.4–P2.7 and A3 eligibility
+
+The primary retrospective series uses 78 unique dates and 581 games April 2, 2021 to December 17, 2024. The first ten dates are warmup. The evaluation spans May 7, 2021 through December 17, 2024 (68 dates, 509 games, 31 observed weeks). Release context NHL-OU-DAY0-AUTH-V5-2026-10-08, NHL-GS-DAY0-AUTH-V1-2026-10-12, NHL-MODEL-AUTHORITY-V14-2026-10-12. These are descriptive line adjustments, without replay of production scoring. Earlier dates only for expanding mean of manual minus summed game lines. Quote and feature issue times unknown. Use V13 regular finals only after selection. Negative MAE changes favor adjustment.
+
+| Prior dates | Rounding | Dates | Line MAE change | Goal MAE change | Goal 95% interval |
+|---|---|---:|---:|---:|---|
+| 5 | half | 73 | -0.534 | -0.014 | -0.296 to 0.283 |
+| 5 | none | 73 | -0.501 | 0.003 | -0.296 to 0.313 |
+| 10 | half | 68 | -0.529 | 0.029 | -0.247 to 0.323 |
+| 10 | none | 68 | -0.497 | 0.050 | -0.239 to 0.357 |
+| 20 | half | 58 | -0.569 | 0.103 | -0.190 to 0.385 |
+| 20 | none | 58 | -0.535 | 0.125 | -0.184 to 0.418 |
+
+Primary line MAE 1.191 to 0.662, goal MAE 4.779 to 4.809. Removing five extension dates leaves line and goal changes −0.492 and +0.016 on 63 dates. Goal differences by season end 2021/22/23/25 are −0.333/−0.018/+0.600/+0.200 (3/55/5/5 dates). All five size bins improved line reconstruction, only three improved goal error. Unadjusted exploratory intervals, overlapping windows, sparse and selected observations. No reliable goal gain.
+
+P2.4–6 reviewed 67 headers on 29 dates. All 63 original block fingerprints agreed across copies. Of seven agreeing dates, six verified. May 5, 2021 contained 12 contiguous game rows for nine matchups, so exclude. The identical October 25, 2024 pair counts once. Five formula-confirmed additions (38 games) alone have +1.400 premium and +0.600 manual vs raw goal MAE difference. All 16 conflicting and five no-valid-block dates remain excluded. 38 headers precede later dates, 32 of those match later schedules. No reassignment.
+
+P2.7 manual vs raw on 78 dates is −0.038 MAE. Secondary 85 dates, April 1, 2021 through December 17, 2024, 632 games and 38 weeks yield +1.112 premium [0.917,1.298] and −0.018 MAE [−0.323,0.283]. Seven added dates alone give +0.214 MAE. No baseline change.
+
+A3 December 15 partial file coverage only. Group allContracts by Market and Model and count non-null P(win). Each of ML/PL/OU has 22 legacy Day-0 probabilities, 0/22 Week 8 and 0/22 V15. Four GS rows unscored. No verified PuckCast capture time, matched MomentumNHL issue or official outcome pairing here. Zero qualifying comparisons. No Brier, log loss, calibration, price, EV, ROI, cash or sizing conclusions.
+
+Run `python scripts/research/nhl_gs_block_review_20261218.py` with absolute script path from the private input directory. Python 3.12.16/openpyxl 3.1.5, seven archive digests passed, five inputs pinned, prior-only perturbation assertions passed across 68 dates and two outputs byte-identical. [Results](../reproduction/nhl-gs-2026-12-18/a2_block_review.json) use arrays [raw, adjusted, change] and CI order [line, goal]. [Source hashes](../nhl-grand-salami-source-index.json) include the coverage-only file. No changes to ROADMAP or scoring.
+
+A1 complete per patch and primary replication. A2 complete for specified grid. A3 next check other archived pregame issue manifests and official results by market. If blocked, A4 seek the original approved joint posterior draw procedure and non-null reference solution. A5 requires the exact frozen v0.1 registry and eligible quote evidence. P1 exact issued V15 and spread timing remain open. P2.8/P3–4 await timed matched quotes and frozen forecasts. P5 research only.
