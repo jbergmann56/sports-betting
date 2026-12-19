@@ -412,3 +412,7 @@ Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME`
 ## December 18, 23:00 CT | P2.4–P2.7
 
 [Workbook and chronology checkpoint](2026-12-18-nhl-gs-night.md). Seven dates covering 51 games survive stricter duplicate checks for sensitivity only. Keep the 78-date baseline and all pricing gates unchanged. Eighty-five dates yield a descriptive manual minus sum MAE difference of −0.018 with a nominal weekly interval spanning zero.
+
+## December 19, 00:00 CT | December 18 night
+
+[Midnight checkpoint](2026-12-18-nhl-gs-night.md). Thirty-two V15 game snapshots (21 distinct games) and six GS total sides reproduced. No new verified prospective pairs. On ten integer totals the mean Day-0 push probability was 9.14% vs 16.95% Week 8 and 15.65% V15. Audit the push calculation before interpreting calibration. October 29 posterior shadow source and outputs are linked to the frozen research ledger, but approval, optimizer identity and independent validation remain unresolved.
