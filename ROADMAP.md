@@ -938,3 +938,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify Week 8 PL and OU sides, push handling and paired outcome scores on 43 games. [Results](docs/research/decisions/2026-12-19-nhl-week8-pl-ou.md).
 - [x] Verify pregame availability of three PuckCast ML forecasts against GitHub artifact creation and NHL starts. [Report](docs/research/decisions/2026-12-19-nhl-puckcast-dec01-ci.md).
 - [x] Check native SQLite forecasts for the three December 1 PuckCast games and identify the private snapshot registry. [Source audit](docs/research/decisions/2026-12-19-nhl-dec01-sqlite-forecast-coverage.md).
+- [x] Trace the SQLite registry citation and independently reconcile 25 November external-benchmark game outcomes. [Source report](docs/research/decisions/2026-12-19-nhl-migration-chat-november-baselines.md).
