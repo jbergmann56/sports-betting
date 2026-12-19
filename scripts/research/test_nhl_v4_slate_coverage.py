@@ -39,3 +39,18 @@ class SlateCoverageTests(unittest.TestCase):
             reader = csv.reader(stream)
             next(reader)
             self.assertEqual(list(reader), [list(r) for r in found])
+
+    def test_weekly_phase_ledger_reproduces_selection(self):
+        from unittest.mock import patch
+        with patch.dict("sys.modules", {"wayback_v4_slate_coverage": audit}):
+            spec = importlib.util.spec_from_file_location("weekly", ROOT / "wayback_weekly_coverage.py")
+            weekly = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(weekly)
+        selected = {r["game_id"] for r in audit.read("wayback_pregame_boards_v4_selection.csv")}
+        calculated = list(weekly.coverage(audit.read("historical_market_recovery_index.csv"), selected))
+        self.assertEqual(sum(r[3] for r in calculated), 4198)
+        self.assertEqual(sum(r[4] for r in calculated if r[1] == "regular"), 190)
+        with (ROOT / "wayback_weekly_coverage.csv").open(newline="") as stream:
+            reader = csv.reader(stream)
+            next(reader)
+            self.assertEqual(list(reader), [list(map(str, r)) for r in calculated])
