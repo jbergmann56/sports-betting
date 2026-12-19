@@ -336,3 +336,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [November 17 pregame display and package timing](2026-12-19-nhl-nov17-forecast-clock.md)
 - [Public archive eligibility for external forecasts and historical Bovada prices](2026-12-19-nhl-public-archive-eligibility.md)
 - [November 6.5-goal hypothesis on later December slates](2026-12-19-nhl-65-goal-followup.md)
+- [Prospective 6.5-goal protocol and separate December 18 pregame snapshot](2026-12-19-nhl-prospective-totals-cohort.md)
