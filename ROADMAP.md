@@ -988,3 +988,8 @@ Implementation branch, pending integration and scheduled verification. See the
 
 - [x] Keep manual tests and extra task launches in the dashboard audit table outside the scheduled streak. Preserve the morning log and replay gates. A manual pass never fills a missed or failed morning.
 - Verification: python -m unittest tests.test_nba_priorities tests.test_cli_morning (15 passed). Includes delayed start, explicit manual, extra launch, missing day, failed scheduled run and exact legacy annotation matching.
+
+## Worktree maintenance (December 18, 2026)
+
+- [x] Install the [local Windows cleanup task](docs/operations/worktree-cleanup.md). Check origin/main every 15 minutes and verify a standalone recovery before retiring idle merged temporary checkouts. Preserve branch references and leave unresolved work in place.
+- Verification on Windows with Python 3.12.7 passed all 12 tests using python -B -m unittest discover -s tests -p test_worktree_cleanup.py -v. The first scheduled run returned 0, observed the merged NBA checkout and protected the initial NFL checkout, locked deployment, active research and primary repository. Removal and recovery tested on disposable repositories. No scoring or accounting changes.
