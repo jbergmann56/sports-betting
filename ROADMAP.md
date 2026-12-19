@@ -962,3 +962,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Compare Grand Salami integer split and Poisson using paired ordered totals scores across four seasons. [Run report](docs/research/decisions/2026-12-19-nhl-gs-ordered-totals.md).
 - [x] Audit Grand Salami push calibration across four season-forward integer-line cohorts. [Run report](docs/research/decisions/2026-12-19-nhl-gs-integer-push.md).
 - [x] Quantify the V14 push-mass log-loss cost on direct half-goal Grand Salami totals. [Run report](docs/research/decisions/2026-12-19-nhl-gs-direct-push-cost.md).
+- [x] Compare frozen December puck-line forecasts with earlier-window cover rates by signed line. [Run report](docs/research/decisions/2026-12-19-nhl-pl-earlier-cover-baseline.md).
