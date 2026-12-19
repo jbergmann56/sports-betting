@@ -1,5 +1,6 @@
 from pathlib import Path
 import csv, hashlib, json, math, statistics, sys
+from week8_contracts import paired_contracts
 root = Path(sys.argv[1])
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -10,6 +11,7 @@ ledger = root/"NHL_BETSHEET_2026-12-18/run/scoring/native/run/asof/results.csv"
 assert digest(ledger) == "e8b78ac5d1c762f8ed2b0319031d69c322ae7e152f59ca3bb369acd06307e1eb"
 results = rows(ledger)
 scores = []
+contract_scores = []
 for folder, manifest_sha, count in [
     ("NHL-Dec03-04/final03","3217c71dcec11be845fc267e2536a192c6c1f52b71138a2af48474db06caf111",12),
     ("NHL-Dec03-04/final04","72c467bf08cdde61b892ca0b7b7bdaa7d182bf0f207a7c4775518730f45a730d",4),
@@ -30,6 +32,7 @@ for folder, manifest_sha, count in [
     display = [r for r in forecasts("all_scored_with_pnl.csv") if r["model"] == "Week 8 Structural"]
     day0 = forecasts("day0_all.csv")
     assert len(display) == len(week8) == 6*count
+    contract_scores.extend(paired_contracts(week8, display, day0, results, date))
     for r in week8:
         assert r["date"] == date and r["feature_asof"] < date and r["feature_asof"]
         assert r["model_package_sha256"] == "88002c603be3a74feb3b0f3e3d5b1fa891a0a45b7c369ee72a8ddb347c19f3e0"
@@ -54,3 +57,12 @@ for window in ("early","later","all"):
     for i in (3,4):
         print(statistics.mean((r[i]-r[2])**2 for r in group),
               statistics.mean(-math.log(r[i] if r[2] else 1-r[i]) for r in group))
+
+for market in ("PL", "OU"):
+    contracts = [r for r in contract_scores if r[2] == market]
+    assert len(contracts) == len({r[1] for r in contracts}) == 43
+    for window in ("early", "later", "all"):
+        group = [r for r in contracts if window == "all" or (r[0] < "2026-12-10") == (window == "early")]
+        counts = [sum(r[3] == outcome for r in group) for outcome in range(3)]
+        print(market, window, counts, "Week 8 and Day-0 Brier/log loss",
+              [round(statistics.mean(r[i] for r in group), 6) for i in range(4, 8)])
