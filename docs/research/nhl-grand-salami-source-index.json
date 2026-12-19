@@ -437,5 +437,30 @@
     "nonidentical_predictions": 6,
     "gs_push_eligibility_disagreement": 30,
     "verified_prospective_pairs_added": 0
+  },
+  "plan_a_20261219_0200": {
+    "protocol_commit": "678295ce4cb09fa488207acc85dcfc94f89df501",
+    "sha256": {
+      "scripts/research/nhl_push_pooling_audit.py": "9af27a4e93cde611f4ffa6cc28f7ac59d255b4dc6f52033c2d49cc29d3417fe8",
+      "docs/research/reproduction/nhl-gs-2026-12-18/pooling.json": "01feb6475f51d009a2ae03e28b767219b8da9368a576cd6cdccb19149fb3a6cc"
+    },
+    "input_pins": {
+      "controls": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15",
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "strict_workbook": 1615,
+    "season_forward_integers": 144,
+    "primary_equivalent_prior_games": 50,
+    "primary_brier_delta": -0.005079030947759855,
+    "primary_interval": [
+      -0.012256050416995144,
+      0.0006317165308906232
+    ],
+    "grand_salami_dates": 78,
+    "grand_salami_settlement_disagreements": 9,
+    "verified_prospective_pairs_added": 0,
+    "release_change_supported": false
   }
 }
