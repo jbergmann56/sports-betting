@@ -18,11 +18,51 @@ class NFLChecks(unittest.TestCase):
         self.rows = [dict(q, model_release_id=rid, model_status="EVALUATED", status="PASS", release_role="SHADOW")
                      for q, rid in product(self.q, SHEET_RELEASES)]
 
+    def test_overlay_refresh_without_mutating_snapshot(self):
+        import json
+        import tempfile
+        from scripts.verify_nfl_run import write_overlay
+        from gambling.pipeline.nfl_view import render
+        from tests.test_nfl_phase4 import board
+        rows = board()
+        r = rows[0]
+        identity = ("NFL:2026-W15:R", r["quote_id"], r["model_release_id"], r["market"], r["side"],
+                    None, float(r["american_odds"]))
+        links = dict(link_run_id=2, accounts_run_id=3, statuses={identity: "BET · exact"}, cash={})
+        saved = dict(run=identity[0], pipeline="gambling.pipeline.nfl/4")
+        with tempfile.TemporaryDirectory() as temp, patch("scripts.verify_nfl_run.verify_saved", return_value=saved), \
+                patch("scripts.verify_nfl_run.read", return_value=rows), \
+                patch("gambling.pipeline.nfl_view.linked_accounts", return_value=links):
+            folder = Path(temp) / "daily"
+            folder.mkdir()
+            source = folder / "betsheet_interactive.html"
+            original = render(rows, None)
+            source.write_text(original, encoding="utf-8")
+            output = Path(temp) / "review.html"
+            write_overlay(folder, Path(temp), output)
+            payload, _ = json.JSONDecoder().raw_decode(output.read_text(encoding="utf-8").split("const data=", 1)[1])
+            self.assertEqual(sum(x["Bet status"] == "BET · exact" for x in payload["rows"]), 1)
+            self.assertEqual(source.read_text(encoding="utf-8"), original)
+            with self.assertRaises(ValueError):
+                write_overlay(folder, Path(temp), source)
+            with self.assertRaises(FileExistsError):
+                write_overlay(folder, Path(temp), output)
+
     def test_exact_release_population(self):
         self.assertEqual(check_rows(self.q, self.rows, 1)["rows"], 24)
         self.rows[-1] = self.rows[0]
         with self.assertRaises(ValueError):
             check_rows(self.q, self.rows)
+
+    def test_false_production(self):
+        r = next(r for r in self.rows if r["market"] == "Moneyline")
+        r.update(status="PRODUCTION_QUALIFIED", action_class="QUALIFIED", release_scoring_authority="True",
+                 model_status="SCORED", quote_status="OFFERED_PREGAME")
+        for role, permitted, status in (("SHADOW", True, "SCORED"), ("CHALLENGER", True, "SCORED"),
+                                        ("CHAMPION", False, "SCORED"), ("CHAMPION", True, "CONDITIONAL_SCORED")):
+            r.update(release_role=role, release_wager_authorized=str(permitted), model_status=status)
+            with self.subTest(role=role), self.assertRaisesRegex(ValueError, "unauthorized"):
+                check_rows(self.q, self.rows)
 
     def test_changed_price(self):
         self.rows[0]["american_odds"] = -115
@@ -66,4 +106,7 @@ class NFLChecks(unittest.TestCase):
             self.assertEqual(report["status"], "REVIEW_REQUIRED")
             self.assertIn("identity", report["issues"][0])
             result["run"] = "NFL:" + ":".join(pair)
-            self.assertEqual(check(Path("."), date(2026, 12, 18))["status"], "READY_FOR_OWNER_REVIEW")
+            result.update(commit="a"*40, dirty=[])
+            for sha in (None, "b"*40):
+                self.assertEqual(check(Path("."), date(2026, 12, 18), sha)["status"], "REVIEW_REQUIRED")
+            self.assertEqual(check(Path("."), date(2026, 12, 18), "a"*40)["status"], "READY_FOR_OWNER_REVIEW")

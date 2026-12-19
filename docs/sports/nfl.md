@@ -8,7 +8,9 @@
 
 For the v4 candidate use `betsheet_interactive.html` as the default review view, positive EV across all releases in ascending Central time. Include the model, tier, market, signal, bet status and movement filters with an all-row option. Retain CSV and workbook ledgers. The unit of reconciliation is one quote side per release. An eligible 16-game main-market board has 96 sides and 384 rows. A shorter later feed never replaces an earlier board. Use an audit-only record when timing is missing.
 
-The [Phase 5 verification record](../research/implementations/2026-12-18-nfl-phase5.md) governs the test evidence. Require a clean scheduled week on the reviewed runtime before certification. Keep the existing freshness limit and frozen authority. The local candidate is not deployed.
+The [Phase 5 verification record](../research/implementations/2026-12-18-nfl-phase5.md) governs the test evidence. Require a clean scheduled week on the reviewed runtime before certification. Keep the existing freshness limit and frozen authority. Deployment was approved on Dec 18 for scheduled evaluation. Verify the installed commit separately. No model promotion or certification follows from deployment.
+
+Use `python -m scripts.verify_nfl_schedule --data <private-data> --through YYYY-MM-DD --commit <deployed-full-SHA>` after the last Central slot. Require seven complete days on one clean revision. For later reconciled tickets, use `python -m scripts.verify_nfl_run <sealed-v4-folder> --data <private-data> --overlay <new-private-file.html>`. This read-only retrospective view refreshes ticket status and settled segment cash from verified links. It preserves the original model fields and prior movement. Keep the new file outside the archive.
 
 ## Phase 4 interactive review · December 18, 2026
 

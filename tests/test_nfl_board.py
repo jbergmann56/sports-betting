@@ -237,7 +237,7 @@ class WeekRunnerTests(unittest.TestCase):
 
     def test_started_games_are_excluded_and_unscored_with_the_reason(self):
         m = run_nfl_week(12, FIX / "w12_quotes.csv", self.root / "b", None, FIX / "history.csv",
-                         as_of_utc="2026-11-29T19:00:00Z", now=self.NOW.replace(minute=5))
+                         as_of_utc="2026-11-29T19:00:00Z", now=self.NOW.replace(day=29, hour=19, minute=5))
         b = m["inputs"]["board"]
         names = {eid: b["games"][eid]["description"] for eid in b["excluded_started"]}
         self.assertIn("Tennessee Titans @ Jacksonville Jaguars", names.values())
@@ -278,7 +278,7 @@ class WeekRunnerTests(unittest.TestCase):
     def test_every_game_started_is_an_error_not_an_empty_sheet(self):
         with self.assertRaisesRegex(PipelineError, "no NFL game on the board is pregame"):
             run_nfl_week(12, FIX / "w12_quotes.csv", self.root / "c", None, FIX / "history.csv",
-                         as_of_utc="2026-12-05T00:00:00Z", now=self.NOW.replace(minute=6))
+                         as_of_utc="2026-12-05T00:00:00Z", now=self.NOW.replace(month=12, day=5, minute=6))
 
 
 if __name__ == "__main__":

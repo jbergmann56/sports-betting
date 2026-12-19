@@ -1,5 +1,7 @@
 # Shared bet-sheet output contract
 
+For NFL v4, [retrospective ticket views](../sports/nfl.md) live outside the sealed run and retain its original authority and signal history.
+
 Each sport owns its implementation under `gambling/betsheets/<sport>/` and its spec under `docs/sports/<sport>.md`. The consolidated display uses the same fixed row schema across sports but may add genuinely sport-specific diagnostic fields.
 
 For NCAAFB, the interactive all-record view shows side-by-side Champion,

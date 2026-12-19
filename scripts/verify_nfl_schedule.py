@@ -62,7 +62,7 @@ def inspect_log(log, end):
     return completed, issues
 
 
-def check(data, end):
+def check(data, end, commit=None):
     log = (data / "logs/morning_nfl.log").read_text(encoding="utf-8", errors="replace")
     runs, issues = inspect_log(log, end)
     verified = []
@@ -73,6 +73,9 @@ def check(data, end):
             verified.append(result)
             if result["run"] != f"NFL:{week}:{run}":
                 issues.append(f"{run} archive identity differs from scheduled log")
+            if (not commit or not re.fullmatch("[0-9a-f]{40}", commit)
+                    or result.get("commit") != commit or result.get("dirty") != []):
+                issues.append(f"{run} missing, different or dirty reviewed revision")
             if result["source"] != "PUBLIC_FEED_CAPTURE":
                 issues.append(f"{run} source was not a captured feed")
             if result["pipeline"] != "gambling.pipeline.nfl/4" or not (folder / "betsheet_interactive.html").is_file():
@@ -85,7 +88,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--through", type=date.fromisoformat, required=True)
+    parser.add_argument("--commit", help="Full deployed Git SHA, required for readiness")
     args = parser.parse_args()
-    report = check(args.data, args.through)
+    report = check(args.data, args.through, args.commit)
     print(json.dumps(report, indent=2))
     raise SystemExit(int(bool(report["issues"])))

@@ -23,6 +23,12 @@ class ManualTimingTests(unittest.TestCase):
         self.paste.write_text(TABLE, encoding="utf-8")
         self.games = live.read_games(FIX / "history.csv")
 
+    def test_no_future_read_even_without_receipt(self):
+        from datetime import datetime
+        with self.assertRaisesRegex(PipelineError, "quote after run start"):
+            run_nfl_week(12, self.paste, self.root, None, FIX / "history.csv",
+                         as_of_utc="2026-11-28T14:00:01Z", now=datetime.fromisoformat("2026-11-28T14:00:00Z"))
+
     def test_received_only_keeps_evidence_and_does_not_call_scorer(self):
         with patch.object(live, "run_week_scorer") as scorer:
             with self.assertRaisesRegex(PipelineError, "MISSING_PREGAME_RECEIPT"):

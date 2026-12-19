@@ -148,7 +148,7 @@ def reproduce_nfl_run(run_dir: Path) -> dict:
                     run_dir / feature_name(kind, cut), _rows(Path(tmp) / cut.lower() / "scoring" / src))
         fields = SHEET_VALUES
         if not _legacy(m):
-            fields += ("p_loss", "p_push", "p_win_given_decisive", "probability_basis", "ev_basis",
+            fields += ("model_status", "action_class", "model_action", "p_loss", "p_push", "p_win_given_decisive", "probability_basis", "ev_basis",
                        "push_probability_status", "full_kelly_basis", "adjusted_kelly",
                        "derived_probability_basis", "derived_p_win_given_decisive")
         fresh = _sheet_values(run_dir, m, results)

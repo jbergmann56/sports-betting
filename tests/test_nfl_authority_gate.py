@@ -85,7 +85,7 @@ class AuthorityGate(unittest.TestCase):
         from datetime import datetime, timezone
         from gambling.pipeline.nfl import run_nfl_week
         m = run_nfl_week(12, FIX / "w12_quotes.csv", self.root / "out", None, FIX / "history.csv",
-                         as_of_utc="2026-11-29T19:00:00Z", now=datetime(2026, 11, 28, 14, 0, tzinfo=timezone.utc))
+                         as_of_utc="2026-11-29T19:00:00Z", now=datetime(2026, 11, 29, 19, 1, tzinfo=timezone.utc))
         r = na.pin_daily_run(self.store, Path(m["run_dir"]))
         self.assertEqual((r["new_pins"], r["existing_pins"]), (6, 0))
         self.assertEqual(na.pin_daily_run(self.store, Path(m["run_dir"])), dict(r, new_pins=0, existing_pins=6))

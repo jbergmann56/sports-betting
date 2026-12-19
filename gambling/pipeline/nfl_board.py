@@ -503,6 +503,8 @@ def load_board(path: Path, *, games: list[dict], week: Optional[int] = None, as_
         known = [t for t in (board_start, sched_start) if t]
         earliest = min(known, key=_inst) if known else None
         started = _inst(q_max) >= _inst(earliest) if q_max and earliest else None
+        if earliest and any(t and _inst(t) >= _inst(earliest) for t in times):
+            started = True
         if kind == PUBLIC_FEED_CAPTURE:
             fresh = FRESH_CAPTURE
         elif started is False:

@@ -7,6 +7,9 @@ import sqlite3
 from collections import Counter
 from contextlib import closing
 from itertools import product
+from datetime import datetime, timezone
+from gambling.scoring.sheet import Authority
+from gambling.pipeline.nfl_v1 import qualification
 from pathlib import Path
 
 from gambling.core.quotes import SIDES
@@ -51,8 +54,15 @@ def check_rows(quotes, rows, games=None):
     require(len(lookup) == len(quotes), "duplicate quote ID")
     for r in rows:
         q = lookup[r["quote_id"]]
+        if r["status"] == "PRODUCTION_QUALIFIED":
+            require(r["release_role"] == "CHAMPION" and str(r.get("release_scoring_authority")).lower() == "true"
+                    and str(r.get("release_wager_authorized")).lower() == "true" and r.get("action_class") == "QUALIFIED"
+                    and r["model_status"] == "SCORED" and r.get("quote_status") == "OFFERED_PREGAME"
+                    and r.get("probability_basis") != "CONDITIONAL_DECISIVE", ("unauthorized", key(r)))
         for field in ("event_id", "market", "side", "quote_as_of_utc"):
             require(q[field] == r[field], (key(r), field))
+        if "quote_status" in q:
+            require(q["quote_status"] == r["quote_status"], ("offer status", key(r)))
         for field in ("line", "american_odds"):
             require(number(q[field]) == number(r[field]), (key(r), field))
         if r["model_status"] in ("BLOCKED", "UNSCORED"):
@@ -62,13 +72,49 @@ def check_rows(quotes, rows, games=None):
                 roles=Counter(r["release_role"] for r in rows), statuses=Counter(r["status"] for r in rows))
 
 
+def verify_authority(rows, v1, authority, started):
+    """Use the registry history effective at each quote, never the latest role."""
+    by_key = {key(r): r for r in v1}
+    for r in rows:
+        stamp = r["quote_as_of_utc"]
+        if stamp:
+            require(datetime.fromisoformat(stamp.replace("Z", "+00:00")) <= started, "future quote")
+        if r["market"] == "Moneyline":
+            require(r["status"] != "PRODUCTION_QUALIFIED", "v4 lacks an unconditional tie model")
+        a = authority.at(r["model_release_id"], stamp) if stamp else None
+        flags = (a.role, str(a.scoring_authority), str(a.wagering_authorized)) if a else ("", "", "")
+        require(flags == (r["release_role"], r["release_scoring_authority"].capitalize(), r["release_wager_authorized"].capitalize()),
+                ("registry mismatch", key(r)))
+        if r["quote_status"] != "OFFERED_PREGAME" or not r["american_odds"]:
+            expected = "QUOTE_NOT_OFFERED"
+        elif r["model_status"] in ("UNSCORED", "BLOCKED", "NOT_EVALUATED_BY_MODEL"):
+            expected = r["model_status"]
+        elif r["action_class"] == "QUALIFIED":
+            allowed = (a and a.role == "CHAMPION" and a.scoring_authority and a.wagering_authorized
+                       and r["market"] != "Moneyline" and r["model_status"] == "SCORED")
+            expected = "PRODUCTION_QUALIFIED" if allowed else "QUALIFIED_NOT_WAGER_AUTHORIZED"
+        else:
+            expected = r["action_class"] or "EVALUATED_NO_ACTION"
+        require(r["status"] == expected, ("classification", key(r)))
+        view = by_key[key(r)]
+        for field in ("status", "action_class", "model_status", "release_role", "release_scoring_authority",
+                      "release_wager_authorized", "original_tier", "model_action", "ev", "full_kelly", "adjusted_kelly"):
+            if field in ("release_scoring_authority", "release_wager_authorized"):
+                require(r[field].lower() == view[field].lower(), (key(r), field))
+            elif field in ("ev", "full_kelly", "adjusted_kelly"):
+                require(number(r[field]) == number(view[field]), (key(r), field))
+            else:
+                require(r[field] == view[field], (key(r), field))
+        require(view["nfl_qualification"] == qualification(r), ("qualification", key(r)))
+
+
 def verify_saved(folder, data, games=None):
     from gambling.core.quotes import from_capture_csv
     inputs = folder / "inputs"
     require(verify(folder)["status"] == "INTACT", "archive seal")
     m = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     quotes = [dict(event_id=q.event_id, market=q.market, side=q.side, quote_id=q.quote_id,
-                   line=q.line, american_odds=q.american_odds, quote_as_of_utc=q.quote_as_of_utc)
+                   line=q.line, american_odds=q.american_odds, quote_status=q.quote_status, quote_as_of_utc=q.quote_as_of_utc)
               for q in from_capture_csv(inputs / "board_capture.csv", sport="NFL")]
     rows = read(folder / "betsheet.csv")
     result = check_rows(quotes, rows, games)
@@ -80,6 +126,8 @@ def verify_saved(folder, data, games=None):
     pin = f"NFL_LIVE_{m['run_id']}_{m['slate_date']}"
     with closing(sqlite3.connect((data.resolve() / "gambling.sqlite").as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
+        if m["pipeline"] == "gambling.pipeline.nfl/4":
+            verify_authority(rows, v1, Authority.from_connection(db), datetime.fromisoformat(m["started_utc"]))
         stored = db.execute("SELECT betsheet_sha256,capture_sha256 FROM pipeline_runs WHERE run_key=?",
                             (run_key,)).fetchone()
         require(stored == (digest(folder / "betsheet.csv"), m["inputs"]["capture_quotes_csv"]["sha256"]),
@@ -94,7 +142,40 @@ def verify_saved(folder, data, games=None):
     replay = reproduce_nfl_run(folder)
     require(replay["result"] == "REPRODUCED", replay)
     return dict(**result, run=run_key, pipeline=m["pipeline"], pins=pins, sha256=stored[0],
+                commit=m.get("code_commit"), dirty=m.get("code_uncommitted_changes"),
                 source=m["inputs"]["board"]["source_kind"], replay=replay["result"])
+
+
+def write_overlay(folder, data, output):
+    """Refresh only ticket and cash columns of an immutable v4 snapshot."""
+    from gambling.pipeline import nfl_view
+    folder, output = folder.resolve(), output.resolve()
+    require(not output.is_relative_to(folder) and not output.is_relative_to((data / "daily").resolve()),
+            "overlay destination must be outside archives")
+    report = verify_saved(folder, data)
+    require(report["pipeline"] == "gambling.pipeline.nfl/4", "overlay requires v4")
+    cutoff = datetime.now(timezone.utc).isoformat()
+    accounts = nfl_view.linked_accounts(data / "accounts/accounts.sqlite", cutoff)
+    require(accounts, "no reconciled link run")
+    html = (folder / "betsheet_interactive.html").read_text(encoding="utf-8")
+    payload, _ = json.JSONDecoder().raw_decode(html.split("const data=", 1)[1])
+    source = read(folder / "betsheet_v1.csv")
+    lookup = {(r["contract_id"], r["model_release_id"]): r for r in source}
+    require(len(lookup) == len(payload["rows"]) == len(source), "overlay population")
+    for row in payload["rows"]:
+        r = lookup.pop((row["Contract"], row["Model"]))
+        require(report["run"] == f"NFL:2026-W{int(r['nfl_week']):02d}:{r['run_id']}"
+                and payload["run"] == r["run_id"], "overlay run identity")
+        nfl_view.apply_links(r, accounts)
+        row.update({"Bet status": r["nfl_bet_status"], "Bets": r["cash_n_bets"],
+                    "Segment P&L / bet": r["cash_pnl_per_bet"]})
+    payload["links"] = (f"{accounts['link_run_id']} | retrospective | import "
+                        f"{accounts['accounts_run_id']} | checked {cutoff}")
+    template = Path(nfl_view.__file__).with_name("nfl_view.html").read_text(encoding="utf-8")
+    with output.open("x", encoding="utf-8") as f:
+        f.write(template.replace("__PAYLOAD__", json.dumps(payload, allow_nan=False).replace("<", "\\u003c")))
+    return dict(**report, overlay=str(output), sha256_overlay=digest(output), checked=cutoff,
+                link_run_id=accounts["link_run_id"], accounts_run_id=accounts["accounts_run_id"])
 
 
 if __name__ == "__main__":
@@ -102,5 +183,9 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--games", type=int)
+    parser.add_argument("--overlay", type=Path, help="New retrospective HTML outside the archive")
     args = parser.parse_args()
-    print(json.dumps(verify_saved(args.folder, args.data, args.games), indent=2))
+    if args.overlay and args.games is not None:
+        parser.error("use --games separately from --overlay")
+    print(json.dumps(write_overlay(args.folder, args.data, args.overlay) if args.overlay else
+                     verify_saved(args.folder, args.data, args.games), indent=2))

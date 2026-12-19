@@ -233,6 +233,10 @@ def _write_blocked(run_dir: Path, run_id: str, started: datetime, loaded: dict, 
 def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, out_root: Path,
          scoring_db: Optional[Path], authority: Optional[Authority], now: Optional[datetime], label: str,
          raw_path: Path, accounts_db: Optional[Path] = None, nfelo: Optional[dict] = None) -> dict:
+    for row in loaded["rows"]:
+        observed = row["snapshot_as_of_utc"]
+        if observed and datetime.fromisoformat(observed.replace("Z", "+00:00")) > started:
+            raise PipelineError(f"quote after run start: {observed} > {started.isoformat()}")
     week = loaded["week"]
     wi = live.week_inputs(games, week)
     if wi["prev_complete"] != wi["prev_games"]:
@@ -287,7 +291,8 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
     previous = _previous_run(out_root, label, run_id)
     rows = mark_new_vs_previous(assemble(quotes, scores, authority, releases=list(SHEET_RELEASES)),
                                 previous["rows"] if previous else None)
-    as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc})
+    as_of = sorted({q.quote_as_of_utc for q in quotes if q.quote_as_of_utc},
+                   key=lambda t: datetime.fromisoformat(t.replace('Z', '+00:00')))
     fresh = {}
     for g in per_game.values():
         fresh[g["freshness"]] = fresh.get(g["freshness"], 0) + 1

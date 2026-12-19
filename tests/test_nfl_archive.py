@@ -86,7 +86,7 @@ class SealedWeekRun(unittest.TestCase):
             "nfelo_away_cover_prob_close\n2026_12_CAR_TB,0.6,-3.0,0.5,0.5\n", encoding="utf-8")
         kw = dict(as_of_utc="2026-11-29T19:00:00Z", nfelo=nfelo.load(src / "nfelo_games.csv"))
         cls.first, cls.second = (run_nfl_week(12, FIX / "w12_quotes.csv", cls.root, None, FIX / "history.csv",
-                                              now=datetime(2026, 11, 28, h, 0, tzinfo=timezone.utc), **kw)
+                                              now=datetime(2026, 11, 29, 19, h, tzinfo=timezone.utc), **kw)
                                  for h in (14, 15))
 
     @classmethod
