@@ -973,3 +973,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify final-only grading and missing projection handling for the prospective December 19 cohort. [Report](docs/research/decisions/2026-12-19-nhl-external-grading-check.md).
 - [x] Enroll nine day-ahead PuckCast forecasts for the December 20 horizon comparison. [Report](docs/research/decisions/2026-12-19-nhl-dec20-preliminary-ml.md).
 - [x] Grade the first final from the paired December 19 publisher cohort. [Report](docs/research/decisions/2026-12-19-nhl-external-first-final.md).
+- [x] Grade the Florida final and reconcile the two completed paired publisher games. [Report](docs/research/decisions/2026-12-19-nhl-external-second-final.md).
