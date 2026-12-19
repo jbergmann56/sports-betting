@@ -950,3 +950,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Measure calendar-block and season-phase coverage of the three-season NHL quote cohort. [Coverage limits](docs/research/decisions/2026-12-19-nhl-weekly-quote-coverage.md).
 - [x] Identify the recovered November comparator and quantify physical-game overlap with its archived training controls. [Release and overlap audit](docs/research/decisions/2026-12-19-nhl-november-rollout-training-overlap.md).
 - [x] Verify membership and market coverage of the retrospective 2025 Day-0 research fold against the historical Bovada cohort. [Fold audit](docs/research/decisions/2026-12-19-nhl-day0-2025-fold-coverage.md).
+- [x] Publish the consolidated three-season historical NHL market-side reconstruction with individual quote provenance. [Ledger](docs/research/reproduction/nhl-2026-12-04/wayback_v4_selected_sides.csv).

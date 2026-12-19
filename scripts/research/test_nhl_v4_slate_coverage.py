@@ -54,3 +54,15 @@ class SlateCoverageTests(unittest.TestCase):
             reader = csv.reader(stream)
             next(reader)
             self.assertEqual(list(reader), [list(map(str, r)) for r in calculated])
+
+    def test_selected_sides_preserve_source_fields_and_schedule(self):
+        from unittest.mock import patch
+        with patch.dict("sys.modules", {"wayback_v4_slate_coverage": audit}):
+            spec = importlib.util.spec_from_file_location("sides", ROOT / "wayback_v4_selected_sides.py")
+            sides = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(sides)
+        rows = sorted(sides.materialize(), key=lambda r: (r["league_start_utc"], r["game_id"],
+                                                          sides.EXPECTED.index((r["market"], r["side"]))))
+        self.assertEqual(rows, audit.read("wayback_v4_selected_sides.csv"))
+        self.assertEqual(len(rows), 1218)
+        self.assertEqual(len({(r["game_id"], r["market"], r["side"]) for r in rows}), 1218)
