@@ -346,3 +346,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Offline parity against all selected raw bookmaker response bodies](2026-12-19-nhl-v4-raw-body-parity.md)
 - [Raw market eligibility and team-side orientation](2026-12-19-nhl-raw-market-eligibility.md)
 - [Pre-2023 raw quote and official schedule verification](2026-12-19-nhl-pre2023-raw-schedule-parity.md)
+- [Week 8 and Day-0 moneyline favorite agreement](2026-12-19-nhl-ml-favorite-agreement.md)

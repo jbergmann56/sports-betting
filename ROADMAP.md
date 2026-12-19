@@ -955,3 +955,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify raw NHL main-period/open flags and team orientation for the selected three-season quote ledger. [Evidence](docs/research/decisions/2026-12-19-nhl-raw-market-eligibility.md).
 - [x] Verify all earlier NHL quote sides against retained responses, both team schedules and the pre-2023 gap evidence. [Audit](docs/research/decisions/2026-12-19-nhl-pre2023-raw-schedule-parity.md).
 - [x] Reconcile the [Plan A package summary](docs/research/decisions/nhl-plan-a-research-package-v2.md) with verified quote coverage, training overlap and paired model results through ba5470f.
+- [x] Attribute the December paired moneyline Brier difference to favorite agreement. [Analysis](docs/research/decisions/2026-12-19-nhl-ml-favorite-agreement.md).
