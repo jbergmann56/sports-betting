@@ -341,3 +341,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Earlier complete observations for the first-start cutoff](2026-12-19-nhl-first-start-alternates.md)
 - [Calendar-week coverage available for historical replay](2026-12-19-nhl-weekly-quote-coverage.md)
 - [November comparator identity and historical training-game overlap](2026-12-19-nhl-november-rollout-training-overlap.md)
+- [Earlier Day-0 fold membership and 2024–25 coverage by market](2026-12-19-nhl-day0-2025-fold-coverage.md)
