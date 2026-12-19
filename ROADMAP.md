@@ -691,3 +691,11 @@ Continuing December18 night. [Full evidence](docs/research/ncaafb/POSTSEASON_TRA
 
 - [x] N18-2e Observed training/holdout site composition and baseline standardization.
 - [ ] N18-2f Quantify uncertainty/season sensitivity for fixed neutral-site win discrimination and compare with archived SRS ordering as an outcome-only benchmark. No tuning or refit. Continue N18-3 pregame screening.
+
+
+## December19,03:00 Central — N18-2f neutral discrimination
+
+Same December18 night. [Full evidence](docs/research/ncaafb/POSTSEASON_NEUTRAL_DISCRIMINATION_20261219.md). On108 neutral held-out games (43 wins/65 losses), fixed candidate AUC.543470 [.432916,.651887], SRS.541682, paired gain+.001789 [−.003220,+.007156]. Candidate improves10 and worsens5 of2795 dependent win/loss comparisons. Omitting2025 reverses point gain. Six focused tests, independent U-statistic check and exact replay pass. No new forecasts or prospective admission. Broad statuses unchanged.
+
+- [x] N18-2f Neutral-site rank uncertainty and season sensitivity against archived SRS.
+- [ ] N18-2g Audit original119-game held-out margin and total residuals by source site and season, paired against SRS/PFPA with uncertainty. No refit, new probabilities or model changes. Continue N18-3 pregame screening.
