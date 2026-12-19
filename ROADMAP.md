@@ -659,3 +659,11 @@ Shadow V3 versus the paired key-aware market on 111 games has three-way log gain
 - [x] N18-1 Recover original postseason receipt, held-out predictions and pinned outputs.
 - [x] N18-2a Reproduce119 predictions/outcomes and season calibration diagnostics.
 - [ ] N18-2b Recover .local_archive/NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip (01d618…247) plus source response/receipt pairs and independently reproduce the archived feature inputs without fitting. If unavailable, advance declared season calibration uncertainty. Keep N18-3 pregame screening open.
+
+
+## December 18, 23:00 Central — N18-2b source and feature parity
+
+[Full evidence](docs/research/ncaafb/POSTSEASON_FEATURE_PARITY_20261218.md). Exact model-only R13 archive recovered and hash verified. All160 original source response/receipt pairs validated. Ten regenerated schedules are field-identical to saved Windows CSVs (CRLF/LF byte distinction retained). All393 inputs match:274 training/119 holdout, maximum feature error1.60e−13. No candidate fitting or new evaluation games. Four focused tests pass, full result JSON byte-identical on replay. Independent historical capture remains unresolved. B1–B5/B8 Partial, B6/B7 Pending.
+
+- [x] N18-2b Recover and validate exact source-to-feature chain.
+- [ ] N18-2c Quantify the original win calibration gap by held-out season, with uncertainty and leave-one-season-out sensitivity. Preserve all119 games and original bins, no optimized thresholds or refit. Keep N18-3 pregame screening open.
