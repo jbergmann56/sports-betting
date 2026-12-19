@@ -82,3 +82,15 @@ for model, scores in totals.items():
         diffs = [a[3]-b[3] for a,b in zip(totals[momentum],scores)]
         omitted = [(sum(diffs)-d)/(len(diffs)-1) for d in diffs]
         print("derived minus comparator log loss, omitted-game range", min(omitted), max(omitted))
+
+display = csv_rows(Path(__file__).with_name("nov17_pregame_display.csv").read_bytes())
+for printed in display:
+    [row] = [r for r in forecasts if (r["date"], r["game"], r["model"]) ==
+             ("2026-11-17", printed["game"], printed["model"])]
+    if printed["side"] == "away":
+        probability = 1 - float(row["p_home"])
+    else:
+        assert float(printed["line"]) == float(row["market_total_line"])
+        probability = float(row["p_" + printed["side"]])
+    assert f"{100 * probability:.2f}" == printed["display_percent"], printed
+print("Pregame displayed probabilities matched:", len(display))

@@ -941,3 +941,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Trace the SQLite registry citation and independently reconcile 25 November external-benchmark game outcomes. [Source report](docs/research/decisions/2026-12-19-nhl-migration-chat-november-baselines.md).
 - [x] Recover both November four-model packages and independently reproduce the 25 paired external moneyline comparisons. [Report](docs/research/decisions/2026-12-19-nhl-november-external-paired-ml.md).
 - [x] Reconstruct November 14 external totals from the archived goal means and evaluate the paired Day-0/V15 outcomes. [Report](docs/research/decisions/2026-12-19-nhl-nov14-derived-totals.md).
+- [x] Verify publication chronology and 13 printed pregame probabilities on the November 17 NHL slate. [Evidence](docs/research/decisions/2026-12-19-nhl-nov17-forecast-clock.md).

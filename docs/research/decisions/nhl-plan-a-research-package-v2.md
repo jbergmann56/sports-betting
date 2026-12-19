@@ -333,3 +333,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Migration chat and November MomentumNHL/PuckCast outcome reconciliation](2026-12-19-nhl-migration-chat-november-baselines.md)
 - [Recovered November external moneyline benchmarks](2026-12-19-nhl-november-external-paired-ml.md)
 - [November 14 derived totals reconstruction and paired scores](2026-12-19-nhl-nov14-derived-totals.md)
+- [November 17 pregame display and package timing](2026-12-19-nhl-nov17-forecast-clock.md)
