@@ -596,12 +596,12 @@
   },
   "latest_overnight_run": {
     "run_date_ct": "2026-12-18",
-    "run_slot_ct": "2026-12-19T05:00:00-06:00",
+    "run_slot_ct": "2026-12-19T06:00:00-06:00",
     "night_start_date_ct": "2026-12-18",
-    "report_path": "docs/research/nfl/2026-12-18-overnight-run-0500.md",
-    "receipt_path": "docs/research/nfl/2026-12-18-overnight-run-0500.json",
+    "report_path": "docs/research/nfl/2026-12-18-overnight-run-0600.md",
+    "receipt_path": "docs/research/nfl/2026-12-18-overnight-run-0600.json",
     "plan_path": "docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
-    "status": "UNCHANGED_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
+    "status": "CLOSED_UNCHANGED_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
     "private_export_available": false,
     "row_level_attribution_computed": false,
     "new_retrospective_games": 0,
@@ -610,7 +610,8 @@
     "models_refitted": 0,
     "prospective_games_added": 0,
     "actual_cash_pnl_computed": false,
-    "next_action": "At 06:00 reconcile the unchanged night against the opening plan; then carry forward the row-level runner blocker.",
-    "commit": "6541ff6c83a2fbbb475fbc024bd9b45c844414d7"
+    "failed_or_unverified_runs": 0,
+    "next_action": "Run the provenance-checked row-level tail runner on an authenticated private export; otherwise carry forward the blocker and do not repeat completed aggregate audits.",
+    "commit": "2cf18c43675dffb6432500f846d732ca574be75f"
   }
 }
