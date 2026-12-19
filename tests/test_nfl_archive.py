@@ -86,7 +86,7 @@ class SealedWeekRun(unittest.TestCase):
             "nfelo_away_cover_prob_close\n2026_12_CAR_TB,0.6,-3.0,0.5,0.5\n", encoding="utf-8")
         kw = dict(as_of_utc="2026-11-29T19:00:00Z", nfelo=nfelo.load(src / "nfelo_games.csv"))
         cls.first, cls.second = (run_nfl_week(12, FIX / "w12_quotes.csv", cls.root, None, FIX / "history.csv",
-                                              now=datetime(2026, 11, 28, h, 0, tzinfo=timezone.utc), **kw)
+                                              now=datetime(2026, 11, 29, 19, h, tzinfo=timezone.utc), **kw)
                                  for h in (14, 15))
 
     @classmethod
@@ -124,6 +124,15 @@ class SealedWeekRun(unittest.TestCase):
         r = nfl_archive.reproduce_nfl_run(run)
         self.assertEqual((r["result"], r["archive"]), ("NOT_REPRODUCED", "MODIFIED"))
         self.assertTrue(r["checks"]["bet_sheet_values"].startswith("DIFFERENT"))
+
+    def test_changed_contract_or_conditional_basis_is_detected(self):
+        run = self.copy(self.first, "changed-fields")
+        edit_csv(run / "betsheet_v1.csv", "contract_id", lambda _: "changed")
+        edit_csv(run / "betsheet.csv", "ev_basis", lambda _: "invalid")
+        report = nfl_archive.reproduce_nfl_run(run)
+        self.assertEqual(report["result"], "NOT_REPRODUCED")
+        for field in ("contract_ids", "bet_sheet_values"):
+            self.assertTrue(report["checks"][field].startswith("DIFFERENT"))
 
     def test_changed_input_stops_before_scoring(self):
         run = self.copy(self.first, "input")

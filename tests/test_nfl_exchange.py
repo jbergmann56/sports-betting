@@ -22,7 +22,7 @@ class ModelOnlyExchange(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.root = Path(cls.tmp.name)
         m = run_nfl_week(12, FIX / "w12_quotes.csv", cls.root / "out", None, FIX / "history.csv",
-                         as_of_utc="2026-11-29T19:00:00Z", now=datetime(2026, 11, 28, 14, 0, tzinfo=timezone.utc))
+                         as_of_utc="2026-11-29T19:00:00Z", now=datetime(2026, 11, 29, 19, 14, tzinfo=timezone.utc))
         cls.run_dir = Path(m["run_dir"])
 
     @classmethod
@@ -84,6 +84,8 @@ class ModelOnlyExchange(unittest.TestCase):
         proof = ex.prove_model_only_run(self.store, r["run_id"])
         self.assertEqual(proof["result"], "REPRODUCED_FROM_STORE", json.dumps(proof, indent=1, default=str)[:2000])
         self.assertEqual(proof["semantic"]["status"], "EXACT")
+        self.assertEqual(proof["checks"]["contract_ids"], "IDENTICAL")
+        self.assertEqual(proof["v1_model_only"]["status"], "EXACT")
         inv = ex.inventory_store(self.store)
         self.assertEqual(inv["affected_runs"], [])
 

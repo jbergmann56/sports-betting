@@ -43,7 +43,7 @@ class NflV1Tests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.root = Path(cls.tmp.name)
         cls.m = run_nfl_week(12, FIX / "w12_quotes.csv", cls.root / "a", None, FIX / "history.csv",
-                             as_of_utc="2026-11-29T19:00:00Z", now=NOW)
+                             as_of_utc="2026-11-29T19:00:00Z", now=NOW.replace(day=29, hour=19, minute=1))
         cls.rd = Path(cls.m["run_dir"])
         with open(cls.rd / "betsheet_v1.csv", newline="", encoding="utf-8") as f:
             cls.rows = list(csv.DictReader(f))

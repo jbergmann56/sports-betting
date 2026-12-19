@@ -63,6 +63,8 @@ Read the ownership amendment in `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEG
 
 These are mandatory project rules for all contributors and assistants. Read [docs/engineering-policy.md](docs/engineering-policy.md) before any repository change. It is the canonical shared contract; this entry point is not an independent policy fork. Sport specifications and implementation settings must conform to it. Record approved rule changes there and keep both assistant entry points consistent. Chat memory, imports, positive EV, and branch names do not change frozen model authorization.
 
+Follow the [temporary worktree policy](docs/engineering-policy.md#temporary-worktrees) when creating, relocating or retiring a checkout.
+
 ## Scheduled model-work reports
 
 Follow the required per-run analysis reporting setting in docs/engineering-policy.md. Applies to all sports, including blocked/unchanged runs; preserve task scope and pause status.

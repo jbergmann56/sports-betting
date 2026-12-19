@@ -204,11 +204,13 @@ def view_conservation(run_dir: Path) -> dict:
     if xl.is_file():
         try:
             import openpyxl
-            ws = openpyxl.load_workbook(xl, read_only=True)["All Rows"]
-            it = ws.iter_rows(values_only=True)
-            head = [str(h) for h in next(it)]
-            out["xlsx"] = _view_diff(rows, [dict(zip(head, r)) for r in it], cols)
-            out["xlsx"]["header_matches"] = head == cols
+            from contextlib import closing
+            with closing(openpyxl.load_workbook(xl, read_only=True)) as workbook:
+                ws = workbook["All Rows"]
+                it = ws.iter_rows(values_only=True)
+                head = [str(h) for h in next(it)]
+                out["xlsx"] = _view_diff(rows, [dict(zip(head, r)) for r in it], cols)
+                out["xlsx"]["header_matches"] = head == cols
         except Exception as exc:          # noqa: BLE001 - reported as a failure
             out["xlsx"] = {"error": f"UNREADABLE: {type(exc).__name__}"}
     pos = run_dir / "betsheet_v1_positive_ev.csv"

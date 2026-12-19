@@ -1,5 +1,31 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL Phase 1 — Week 15 input integrity, December 18, 2026
+
+- [x] Verify the sealed Dec 16 board against the original 96 typed sides. Corroborate all 16 starts, including SF at LAC, against two independently captured boards and the schedule.
+- [x] Separate receipt time from manual read time. Keep missing quote times unscored, preserve each observed side time, reject time conflicts and distinguish kickoff issues from games already started.
+- [x] Record the [Week 15 timing correction and verification](docs/research/implementations/2026-12-18-nfl-week15-timing.md). The paste has no verified quote receipt. The separate Dec 17 evening capture keeps its own prices.
+- [x] Phase 2 verified scorer replay and isolated the moneyline, cutoff and contract identity defects. The independent validation is in commit `8d0c2ef`.
+
+## NFL Phase 3 — reporting corrections, December 18, 2026
+
+- [x] Prepare the [version 4 reporting candidate](docs/research/implementations/2026-12-18-nfl-phase3-reporting.md) with conditional moneyline reporting, actual snapshot cutoffs, priced contract IDs and filtered counts.
+- [x] Check historical replay and new weekly output separately. Preserve the Phase 1 timing exclusions.
+- [ ] Application owner review and integration remain separate from deployment. Keep NFL-B05 open for authenticated tie evidence. No change to certification, model authority or account linkage.
+
+## NFL Phase 4 — betsheet functionality, December 18, 2026
+
+- [x] Add [interactive NFL review](docs/research/implementations/2026-12-18-nfl-phase4.md) with positive/all rows, role, model, tier, market, status and movement filters.
+- [x] Validate nfelo comparisons, prior-run movement, linked ticket status and settled segment cash on saved inputs.
+## NFL Phase 5 — testing and certification, December 18, 2026
+
+- [x] Rebuild the complete Week 15 feed, independently audit the manual prices and verify all 96 sides across four releases. See [test evidence](docs/research/implementations/2026-12-18-nfl-phase5.md).
+- [x] Run regression and frozen replays. Document weekly defaults, checks and remaining limits.
+- [x] Reject archive substitutions by checking each logged run time and sealed identity.
+- [x] Address review findings on future quotes, registry checks, revision identity and later reconciled ticket views.
+- [x] Verify authorized integer spreads and totals independently of the conditional moneyline gate.
+- [ ] Complete seven clean scheduled days on the reviewed version. The Dec 12–18 window failed. Keep certification, owner approval and deployment separate.
+
 # Current Plan B status — 2026-12-01
 
 The NHL Plan B implementation is operational for frozen V11 scoring from manual pasted sportsbook lines. Full archived replay, partial-slate conservation/recovery, delivery publication, official NHL schedule capture, staged historical-results refresh, and PuckCast provenance validation are implemented and covered by passing CI. The daily historical-refresh wrapper is `gambling.betsheets.nhl.run_with_history`; it stages a read-only historical update before invoking the unchanged scorer and records hashes in `workflow_inputs.json`.
@@ -926,7 +952,12 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] PR #79 CI (2026-12-15): `tests/test_nfl_exchange.py` runs the frozen scorer, so it is skipped where the model environment is absent and runs in the `modeldata` CI job.
 - [x] C18 real 2026-12-15 import with linker /3 (DQ run 7 PASSED, link run 1, weekly report balanced).
 - [x] C19 watch week closed 2026-12-17: every completed run CERTIFIED; two stale-capture failures documented (owner accepted). C5 met on three Week 15 slates.
-- [ ] C20: owner decision on `docs/research/decisions/2026-12-17-nfl-consolidation-cutover.md`; C17 parity pending with ChatGPT.
+- [x] C20 repository consolidation authorized for integration via PR #79. [Independent C15/C17 verification](docs/research/decisions/2026-12-18-nfl-consolidation-verification.md) completed December 18. SQLite trailing-comment compatibility fixed without editing migrations. This workstream closes on merge.
+- [ ] Separate operational follow-up for Claude Code: verify the deployed V4 commit and scheduled week. No change in release authority.
 
 ## NBA morning run: unpriced future date (2026-12-15)
 - [x] A date whose games are all `NOT_OFFERED` is reported as `NO_PRICED_GAME` instead of stopping the run (`gambling.pipeline.common.priced_games`, `nba_run.run_nba_board`; test `test_unpriced_future_date_is_reported_not_fatal`).
+
+## Temporary worktrees (December 18, 2026, local)
+
+- [x] Adopt the [worktree checks](docs/branch-strategy.md#worktree-checks). Verified three merged tips against fetched `origin/main` at `895bb76` with `git merge-base --is-ancestor` and removed their checkouts. Moved NFL phases 1 and 2 under `.worktrees/Sports-Betting/`. Verified all five branch tips and matching SHA-256 hashes for the history database copies. No model or accounting changes.

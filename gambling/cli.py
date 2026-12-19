@@ -325,6 +325,9 @@ def cmd_daily(args, paths: Paths) -> int:
             raise PipelineError("--date is required for NHL and NFL (NFL may use --week instead)")
         if args.sport == "NBA" and getattr(args, "board", None) and not args.date:
             raise PipelineError("a pasted board needs its game date (--date)")
+        if getattr(args, "received_at", None) and not (args.sport == "NFL" and getattr(args, "board", None)
+                                                        and not args.date):
+            raise PipelineError("--received-at is for an NFL pasted board scored by week (--board with --week)")
         if nfl_week_mode and args.week == "auto":
             from datetime import datetime as _dt
             from zoneinfo import ZoneInfo
@@ -349,7 +352,8 @@ def cmd_daily(args, paths: Paths) -> int:
                     capture = capture / "quotes.csv"
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
             m = run_nfl_week(args.week, capture, paths.data_dir, db, games, as_of_utc=args.as_of,
-                             accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths))
+                             accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths),
+                             received_at_utc=getattr(args, "received_at", None))
         elif getattr(args, "board", None):
             if args.sport != "NBA":
                 raise PipelineError("--board is implemented for NBA, and for NFL with --week")
@@ -399,6 +403,11 @@ def cmd_daily(args, paths: Paths) -> int:
         print(f"  history through {h['last_date']} (+{h['espn_rows_added']} ESPN finals)")
     print(f"  {m['outputs']['rows']} rows: {m['outputs']['sheet_status']}")
     print(f"  written to {m['run_dir']}")
+    nb_ = (m.get("inputs") or {}).get("board") or {}
+    if args.sport == "NFL" and nb_.get("exclusion_counts"):
+        print(f"  excluded games (UNSCORED, audit rows kept): {nb_['exclusion_counts']}")
+    if args.sport == "NFL" and nb_.get("received_at_utc"):
+        print(f"  board received {nb_['received_at_utc']} ({nb_['received_at_basis']})")
     v1 = m.get("outputs", {}).get("v1")
     if v1:
         b = (m.get("inputs") or {}).get("board") or {}
@@ -785,7 +794,11 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--board", help="NBA, or NFL with --week: pasted board (.json rows, .txt/.md pipe table, NFL: "
                        "ChatGPT long quotes .csv) or a capture quotes.csv, instead of --capture")
     daily.add_argument("--as-of", help="--board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z "
-                       "(required for a pasted board unless the file carries observed times)")
+                       "(a quote time; required for a pasted board unless the file carries observed times, or for "
+                       "NFL --received-at is given). Must agree with any per-row/capture time in the file")
+    daily.add_argument("--received-at", help="NFL --board with --week: UTC time the manual board was received/"
+                       "processed. Recorded separately, never used as a quote time: sides without a quote time stay "
+                       "null and their games are excluded as MISSING_PREGAME_RECEIPT (audit-only). Not for a capture")
     daily.add_argument("--accounts-db", help="NBA and NFL: accounts SQLite for cash P&L and open exposure "
                        "(default <data>/accounts/accounts.sqlite when present)")
     daily.add_argument("--nfelo", help="NFL: nfelo comparison baseline, a folder written by --fetch-nfelo (or its "

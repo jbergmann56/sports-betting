@@ -107,7 +107,8 @@ def _statements(sql: str) -> list[str]:
             continue
         buffer.append(line)
         candidate = "\n".join(buffer)
-        if sqlite3.complete_statement(candidate):
+        # split() removed the newline that terminates a trailing SQL line comment.
+        if sqlite3.complete_statement(candidate + "\n"):
             statements.append(candidate.strip())
             buffer = []
     if "".join(buffer).strip():

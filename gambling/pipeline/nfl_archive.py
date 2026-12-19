@@ -84,12 +84,24 @@ def _input_mismatches(run_dir: Path, m: dict) -> list[str]:
     return [n for n, h in want.items() if not (inputs / n).is_file() or sha(inputs / n) != h]
 
 
+def _legacy(m: dict) -> bool:
+    """Only pre-v4 archives use the original moneyline basis and Week 10 labels."""
+    from gambling.pipeline.nfl import PIPELINE_ID
+    version = m["pipeline"]
+    if version == PIPELINE_ID:
+        return False
+    if version in ("gambling.pipeline.nfl/1", "gambling.pipeline.nfl/2", "gambling.pipeline.nfl/3"):
+        return True
+    raise ValueError(f"unsupported NFL pipeline version: {version}")
+
+
 def rescore(run_dir: Path, m: dict, work: Path) -> dict:
     """Run the frozen week scorer on the stored inputs, once per recorded feature cutoff, inside ``work``."""
     inputs = Path(run_dir) / "inputs"
     wi = live.week_inputs(live.read_games(inputs / "games_snapshot.csv"), m["week"])
     return {cut: live.run_week_scorer(Path(work) / cut.lower(), inputs / "board.json", inputs / "games_snapshot.csv",
-                                      m["week"], wi["cutoff"], wi["prev_games"], feature_cutoff=cut)
+                                      m["week"], wi["cutoff"], wi["prev_games"], feature_cutoff=cut,
+                                      legacy_replay=_legacy(m))
             for cut in m["releases"]["runs"]}
 
 
@@ -135,6 +147,12 @@ def rebuild_v1_model_only(run_dir: Path, m: dict, fresh_core: list[dict]) -> lis
                             pairs={CHAMPION_SLATE: CHAMPION, CHALLENGER_SLATE: CHALLENGER},
                             slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=None, retro=None,
                             baseline=_nfelo_baseline(nfelo, quotes, m["week"]), previous=prev_v1), key=_chrono)
+    if _legacy(m):
+        # v1-v3 left contract_id empty and did not classify research-only EV as a qualification.
+        for row in built:
+            row["contract_id"] = None
+            if row["status"] == "RESEARCH_POSITIVE_EV":
+                row["nfl_qualification"] = "Pass"
     return [{k: r.get(k) for k in MODEL_ONLY_V1_COLUMNS} for r in built]
 
 
@@ -148,7 +166,8 @@ def _sheet_values(run_dir: Path, m: dict, results: dict, authority=None) -> list
     scores = []
     for cut, res in results.items():
         scores += adapt_dual_sheet(res["rows"], scored, m["started_utc"],
-                                   res["metadata"].get("adjusted_reason") or "", mapping=RUN_MAPPINGS[cut])
+                                   res["metadata"].get("adjusted_reason") or "", mapping=RUN_MAPPINGS[cut],
+                                   legacy_replay=_legacy(m))
     from gambling.pipeline.nfl import STARTED_REASON
     reasons = m["inputs"]["board"].get("excluded_reasons") or \
         {e: STARTED_REASON for e in m["inputs"]["board"].get("excluded_started") or ()}
@@ -161,8 +180,8 @@ def _sheet_values(run_dir: Path, m: dict, results: dict, authority=None) -> list
     return assemble(quotes, scores, authority, releases=list(SHEET_RELEASES))
 
 
-def _keyed(rows: list[dict]) -> list[dict]:
-    return sorted(({k: "" if r.get(k) is None else r[k] for k in SHEET_VALUES} for r in rows),
+def _keyed(rows: list[dict], fields=SHEET_VALUES) -> list[dict]:
+    return sorted(({k: "" if r.get(k) is None else r[k] for k in fields} for r in rows),
                   key=lambda r: (str(r["quote_id"]), str(r["model_release_id"])))
 
 
@@ -189,8 +208,23 @@ def reproduce_nfl_run(run_dir: Path) -> dict:
             for kind, src in SCORER_FILES.items():
                 checks[f"{cut}_{kind}"] = run_archive.compare_rows(
                     run_dir / feature_name(kind, cut), _rows(Path(tmp) / cut.lower() / "scoring" / src))
+        fields = SHEET_VALUES
+        if not _legacy(m):
+            fields += ("model_status", "action_class", "model_action", "p_loss", "p_push", "p_win_given_decisive", "probability_basis", "ev_basis",
+                       "push_probability_status", "full_kelly_basis", "adjusted_kelly",
+                       "derived_probability_basis", "derived_p_win_given_decisive")
+        fresh = _sheet_values(run_dir, m, results)
         checks["bet_sheet_values"] = run_archive.compare_rows(
-            _keyed(_rows(run_dir / "betsheet.csv")), _keyed(_sheet_values(run_dir, m, results)))
+            _keyed(_rows(run_dir / "betsheet.csv"), fields), _keyed(fresh, fields))
+        if not _legacy(m):
+            from gambling.pipeline.nfl_v1 import contract_id
+            keys = ("quote_id", "model_release_id", "contract_id")
+            expected = [dict(r, contract_id=contract_id(r)) for r in fresh]
+            v1 = run_dir / "betsheet_v1.csv"
+            if not v1.is_file():
+                v1 = run_dir / "betsheet_v1_model_only.csv"
+            checks["contract_ids"] = (run_archive.compare_rows(_keyed(_rows(v1), keys), _keyed(expected, keys))
+                                      if v1.is_file() else "NOT_STORED")
         recorded = _rows(run_dir / "betsheet.csv")
         authority, report["authority_source"] = nfl_semantic.archived_authority(run_dir, recorded)
         fresh_core = _sheet_values(run_dir, m, results, authority) if authority is not None else None

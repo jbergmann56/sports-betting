@@ -6,7 +6,9 @@ rem See docs/operations/morning-routine.md. Log: data\logs\morning_nfl.log (outs
 setlocal
 cd /d "%~dp0.."
 if not exist "data\logs" mkdir "data\logs"
-echo ==== %DATE% %TIME% NFL ==== >> "data\logs\morning_nfl.log"
+set "NFL_MODE=manual"
+if /i "%~1"=="scheduled" set "NFL_MODE=scheduled"
+echo ==== %DATE% %TIME% NFL %NFL_MODE% ==== >> "data\logs\morning_nfl.log"
 if /i "%~1"=="scheduled" powershell -NoProfile -Command "Start-Sleep 60; $n=0; while (((Get-ScheduledTask -TaskName 'Gambling NBA morning' -ErrorAction SilentlyContinue).State -eq 'Running') -and ($n -lt 60)) { Start-Sleep 30; $n++ }"
 ".venv\Scripts\python.exe" -m gambling morning NFL >> "data\logs\morning_nfl.log" 2>&1
 set RC=%ERRORLEVEL%

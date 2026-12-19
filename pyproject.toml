@@ -26,6 +26,7 @@ environments = ["python_version >= '3.12' and python_version < '3.14'"]
 include = ["gambling*"]
 
 [tool.setuptools.package-data]
+"gambling.pipeline" = ["nfl_view.html"]
 "gambling.db" = ["migrations/*.sql"]
 "gambling.betsheets.nhl" = ["v11_runtime_pins.json"]
 "gambling.betsheets" = ["chat_display_contract.json", "ncaafb_interactive.html"]
