@@ -1,0 +1,59 @@
+{
+  "schema": "NFL_PLAN_B_OVERNIGHT_RUN_CHECKPOINT_V1",
+  "run_date_ct": "2026-12-18",
+  "run_slot_ct": "2026-12-19T01:00:00-06:00",
+  "night_start_date_ct": "2026-12-18",
+  "branch": "research/nfl-plan-b-20261129",
+  "report_path": "docs/research/nfl/2026-12-18-overnight-run-0100.md",
+  "plan_path": "docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
+  "plan_item_ids": [
+    "B06",
+    "B07",
+    "B09",
+    "B01",
+    "B13"
+  ],
+  "plan_changed": false,
+  "objective": "Trace zero/near-zero joint probabilities to immutable prior support versus frozen V1 projection constraints without changing outputs.",
+  "hypothesis": "Zero prior support remains zero under V1 positive-support projection; positive prior support can reach zero/near-zero at the projection boundary.",
+  "evidence": {
+    "current_branch_head": "a0755cb7da8ddc465ee539a38049a870e25bc7ca",
+    "latest_verified_checkpoint": "docs/research/nfl/2026-12-18-overnight-run-0000.json",
+    "private_export_available": false,
+    "missing": [
+      "per-game prior/projected vectors",
+      "settlement-cell IDs",
+      "original quote receipts",
+      "feature cutoffs"
+    ]
+  },
+  "population": {
+    "games": 974,
+    "branch_game_cases": 2922,
+    "pair_cases": 8766,
+    "new_rows_admitted": 0
+  },
+  "results": {
+    "row_level_attribution_computed": false,
+    "new_model_metrics": 0,
+    "outputs_changed": false,
+    "models_refitted": 0,
+    "prospective_games_added": 0,
+    "actual_cash_pnl_computed": false,
+    "repeated_completed_audits": 0
+  },
+  "verification": {
+    "tests_rerun": false,
+    "reason": "No code changed since opening; latest verified opening pass remains 58 NFL research tests, 128 repository tests and audit integrity OK.",
+    "latest_nfl_research_tests": 58,
+    "latest_repository_tests": 128,
+    "latest_audit_integrity": "ok"
+  },
+  "status": "UNCHANGED_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
+  "decision": "Preserve blocker; do not add synthetic guards, tune smoothing or repeat completed aggregate audits.",
+  "next_action": "Run research/nfl/evaluate_tail_support_attribution.py on authenticated private export; otherwise remain blocked.",
+  "evidence_links": [
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/2026-12-18-overnight-run-0100.md",
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/SOURCE_INDEX.json"
+  ]
+}
