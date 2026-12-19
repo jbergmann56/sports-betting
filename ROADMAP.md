@@ -28,7 +28,7 @@
 
 ## NFL Phases 6–10 — approved December 18, 2026
 
-This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phases 7–10 are planned.
+This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phases 8–10 are planned.
 
 ### NFL Phase 6 — Probability calibration and model refinement
 
@@ -43,8 +43,12 @@ Exit requires a reproducible report, verified prospective evidence and defensibl
 
 ### NFL Phase 7 — Adjusted Kelly and bankroll methodology
 
-- [ ] Reproduce and correct optimizer input identity defects. Validate uncertainty adjustment without double shrinkage.
-- [ ] Assess correlated selections and open exposure. Backtest growth, drawdowns and loss risk against single-contract baselines. Decide whether joint Kelly is supportable.
+**Research decision recorded.** [Phase 7 evidence and reproducibility](docs/research/nfl/2026-12-18-phase7.md). Withhold joint sizing. Independent validation remains open.
+
+- [x] Reproduce the original exposure and duplicate identity defects and verify the separate keyed correction on physical scenarios.
+- [x] Verify single application of predictive uncertainty in controlled scenarios and test prior-season uncertainty sensitivity.
+- [ ] Validate predictive uncertainty independently on new forecasts and authenticate actual scenario-aligned open exposure.
+- [x] Assess correlation and synthetic open exposure. Backtest growth, drawdowns and loss risk against single-contract baselines. Joint Kelly is unsupported on current evidence.
 - [ ] Replace the quarter-Kelly display comparison only after independent validation and separate approval.
 
 ### NFL Phase 8 — Actual profitability and attribution
