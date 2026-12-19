@@ -10,3 +10,21 @@ Continue [the approved plan](2026-12-03-nhl-grand-salami.md) from #39 at 64fdbce
 3. If eligible compare paired three-outcome Brier/log loss, calibration and clustered uncertainty versus market-sum Poisson under legal pushes. Require reproducible chronological improvement and protocol gates. No claims on proxy-only results.
 4. Retain preregistered train-only sensitivity and prospective manual quote protocol. No tuning to observed finals.
 5. Deliver verified counts, evidence hashes, exclusions, source index and dated decision checkpoint. Research only. Preserve V11, authorizations and private data. No operational changes.
+
+## 22:00 checkpoint | P0–P5
+
+P0/P1 remain blocked. Library title searches for modeldata, NHL_V15 (16 results), NHL_20261106 and the exact source name and Drive filename checks for modeldata, NHL_V15, 20261106 and NHL_GS did not locate a relevant receipt/readback pair or November 6 original plus pregame manifest. This does not rule out files inside other private archives. No operational readback claimed.
+
+P2 descriptive audit completed. Reproduced 159 records on 121 dates (2021-03-30 through 2024-12-17) from the original 150 and nine extension entries. All 159 block classifications agreed. Verified the baseline game IDs and sums on 78 unique regular dates (581 games, 2021-04-02 to 2024-12-17). Fourteen other singleton dates failed. The 67 repeated entries span 2021-04-01 to 2024-11-27.
+
+| Valid blocks per date | Dates | Rows | Valid rows | Dates with different stored totals |
+|---|---:|---:|---:|---:|
+| 0 | 5 | 13 | 0 | 4 |
+| 1 | 23 | 52 | 23 | 16 |
+| 2 | 1 | 2 | 2 | 0 |
+
+Of the 23 dates (187 games), seven (56 games) have agreeing totals. The two valid blocks on the last date have identical team-line pairs and total (four games). The schedule isolates a block on 79.3% of repeated dates, but cannot identify the intended quote. These are deterministic counts within the workbooks, without a sampling or generalization claim. No finals used in selection. Zero dates added to either baseline or prospective scoring.
+
+P3/P4 pending. This history predates the prospective protocol. There is no verified issue or capture cutoff, frozen forecast, same-book price pair or coverage contract from this recovery. New Brier, log loss, calibration, EV, ROI, Kelly and cash results unavailable. P5 retain research only. Next audit formula references and source-copy identity on seven agreeing dates and the double match separately, without changing eligibility. Accept original V15 evidence or complete prospective quotes first if available.
+
+Verification: unpack the private archive, run `sha256sum -c SHA256SUMS` (7/7), compare the standalone matched CSV (identical), place both original workbooks and V13 CSV alongside the extracts. Run `python ../../../scripts/research/nhl_gs_duplicate_audit_20261218.py` with script path adjusted to checkout, Python 3.12.16/openpyxl 3.1.5. Two runs produced identical stdout via cmp. See [inputs and output hashes](../nhl-grand-salami-source-index.json) and [script](../../../scripts/research/nhl_gs_duplicate_audit_20261218.py). No runtime edits or runtime suite. The all-sport report requirement already appears in docs/engineering-policy.md.
