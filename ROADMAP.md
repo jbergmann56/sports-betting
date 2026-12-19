@@ -675,3 +675,11 @@ Continuing the night beginning December18. [Evidence and methods](docs/research/
 
 - [x] N18-2c Season calibration uncertainty, preserved bins and leave-one-season-out sensitivity.
 - [ ] N18-2d Audit neutral-site and homeAway metadata and matchup composition for the same119 original postseason events, establishing classification coverage before segmented calibration. Preserve unknowns, outcomes and fixed bins. No threshold optimization or refit. Continue N18-3 pregame screening.
+
+
+## December19,01:00 Central — N18-2d site/orientation composition
+
+Continuing the December18 night plan. [Full evidence](docs/research/ncaafb/POSTSEASON_SITE_COMPOSITION_20261219.md). All119 source/schedule homeAway and neutral flags agree.108 neutral games have candidate/base Brier.251525/.245449;11 non-neutral games.163520/.239040. The non-neutral stratum carries the pooled Brier point gain. All16 high-probability forecasts are source-neutral. Two source-site/venue correspondences retained as review cases; no labels corrected. Six tests and exact replay pass, zero new prospective admissions. Broad statuses unchanged.
+
+- [x] N18-2d Site metadata/orientation coverage and descriptive segment calibration.
+- [ ] N18-2e Audit site and nominal orientation composition in274 original training games against119 holdout games, using fixed source metadata and parameters to assess baseline population shift. No refit or chronological calibration claim. Continue N18-3 pregame screening.
