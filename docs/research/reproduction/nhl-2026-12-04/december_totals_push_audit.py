@@ -1,5 +1,5 @@
 from pathlib import Path
-import csv, hashlib, json, statistics, sys
+import csv, hashlib, json, math, statistics, sys
 root = Path(sys.argv[1])
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -10,6 +10,7 @@ ledger = root/"NHL_BETSHEET_2026-12-18/run/scoring/native/run/asof/results.csv"
 assert digest(ledger) == "e8b78ac5d1c762f8ed2b0319031d69c322ae7e152f59ca3bb369acd06307e1eb"
 results = rows(ledger)
 games = []
+paired_scores = []
 for folder, manifest_sha, count in [
     ("NHL-Dec03-04/final03","3217c71dcec11be845fc267e2536a192c6c1f52b71138a2af48474db06caf111",12),
     ("NHL-Dec03-04/final04","72c467bf08cdde61b892ca0b7b7bdaa7d182bf0f207a7c4775518730f45a730d",4),
@@ -35,7 +36,7 @@ for folder, manifest_sha, count in [
             assert key not in selected
             probs = [float(r[k]) for k in ("model_p_win","model_p_loss","model_p_push")]
             assert all(0<=p<=1 for p in probs) and abs(sum(probs)-1)<1e-8
-            selected[key] = probs[2]
+            selected[key] = probs
         models.append(selected)
     day0,v15 = models
     assert day0.keys()==v15.keys() and len(day0)==count
@@ -44,8 +45,15 @@ for folder, manifest_sha, count in [
         away,home = matchup.split(" @ ")
         [r] = [r for r in results if (r["date"],r["away"],r["home"])==(day,away,home)]
         assert r["source"] == "https://api-web.nhle.com/v1/score/"+day and (2*line).is_integer()
-        push = int(r["home_goals"])+int(r["away_goals"])==line
-        games.append((game_id,day,line,p,v15[key],push))
+        total = int(r["home_goals"]) + int(r["away_goals"])
+        push = total == line
+        games.append((game_id, day, line, p[2], v15[key][2], push))
+        outcome = 2 if push else int(total < line)
+        for version, vector in (("Day-0", p), ("V15", v15[key])):
+            brier = sum((prob - int(i == outcome)) ** 2 for i, prob in enumerate(vector))
+            loss = -math.log(vector[outcome])
+            directional = None if push else -math.log(vector[outcome] / (1 - vector[2]))
+            paired_scores.append((day, version, brier, loss, directional))
 assert len(set(g[0] for g in games)) == len(games) == 43
 for week in ("early","later","all"):
     for integer in (True,False):
@@ -55,3 +63,15 @@ for week in ("early","later","all"):
         for i in (3,4):
             print("mean / binary Brier / positive count",statistics.mean(g[i] for g in group),
                   statistics.mean((g[i]-g[5])**2 for g in group),sum(g[i]>0 for g in group))
+
+for label, start, end in [
+    ("Dec 3-5", "2026-12-03", "2026-12-05"),
+    ("Dec 15-16", "2026-12-15", "2026-12-16"),
+    ("Both weeks", "2026-12-03", "2026-12-16"),
+]:
+    for model in ("Day-0", "V15"):
+        subset = [r for r in paired_scores if start <= r[0] <= end and r[1] == model]
+        directional = [r[4] for r in subset if r[4] is not None]
+        print(label, model, "games / Brier / log loss / nonpush games / conditional log loss",
+              len(subset), statistics.mean(r[2] for r in subset),
+              statistics.mean(r[3] for r in subset), len(directional), statistics.mean(directional))
