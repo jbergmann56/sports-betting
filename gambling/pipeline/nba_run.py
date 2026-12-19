@@ -52,7 +52,7 @@ def previous_for_slate(out_root: Path, slate: str, before_run_id: str) -> Option
 
 def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], *,
                   dates: Optional[list[str]] = None, board: Optional[dict] = None,
-                  now: Optional[datetime] = None, **daily_kwargs) -> dict:
+                  now: Optional[datetime] = None, previous_lookup=previous_for_slate, **daily_kwargs) -> dict:
     """Score every date of the board into one run folder; return the run manifest (with ``run_dir``)."""
     started = now or datetime.now(timezone.utc)
     run_id = started.strftime("%Y%m%dT%H%M%SZ")
@@ -73,7 +73,7 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
             problems[slate] = "NO_PRICED_GAME: no paired pregame market on this date"
             continue
         sdir = run_dir / "slates" / slate
-        prev = previous_for_slate(out_root, slate, run_id)
+        prev = previous_lookup(out_root, slate, run_id)
         try:
             m = run_nba_daily(slate, quotes_csv, out_root, scoring_db, board=board, now=started,
                               run_dir=sdir, previous_dir=prev, **daily_kwargs)

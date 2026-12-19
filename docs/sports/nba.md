@@ -151,3 +151,11 @@ R4 champion, R3 challenger, V3 research layer and release permissions are unchan
 
 The [morning dashboard](../operations/morning-routine.md) retains manual test outcomes separately.
 Only eligible daily attempts count toward seven clean days. The change leaves release roles, historical rows and cash untouched.
+
+## Clippers candidate and intraday snapshots (December 18, 2026)
+
+The [identity study](../reconciliation/2026-12-18-nba-clippers-intraday.md) normalizes
+the two spellings only in a new derived CSV. Game keys are intentionally preserved
+for the frozen release correction joins. Replay is research only, with no EV, sizing,
+authorization, ledger or release change. The production split-identity guard remains in place.
+Run the separate [intraday workflow](../operations/morning-routine.md) at noon and 5 PM CT.

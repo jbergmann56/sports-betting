@@ -190,3 +190,25 @@ failing an otherwise clean run. A research-only day without both native replays 
 These checks address operational reliability. They do not establish complete game coverage or model validity.
 A short streak does not change the morning exit code. Dashboard generation errors are logged in
 data/logs/nba-certification.log. Review seven clean days manually before signing off.
+
+## NBA intraday refresh (2026-12-18)
+
+Register from the operational checkout with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install_nba_intraday.ps1`.
+The separate **Gambling NBA intraday** task runs daily at noon and 5 PM Central time in the
+signed-in Windows session. It requests wake, skips missed slots and ignores overlapping
+launches of itself. The 7 AM job, certification log and independent research schedules stay separate.
+
+Run `python -m gambling.pipeline.nba_intraday` for a fresh manual pull. Every run writes
+its own Bovada raw capture and a sealed `data/reports/nba-intraday/<UTC>/report.json`.
+The scheduled log is `data/logs/nba-intraday.log`. Inspect the report status before relying on
+a sheet. NO_PREGAME and NO_PRICES are explicit empty outcomes. Failed capture, identity
+or freshness checks never select an older feed. An ingest can succeed even if later stages
+fail. Check the report for the capture and sheet IDs before retrying.
+
+The standard daily run, ledger, pinning and account joins use that capture. The baseline
+is the previous sealed local public-feed slate. Pasted boards are skipped. Changes are in
+`changes.csv` alongside the report. Preserve the original signed odds, lines, quote IDs,
+quote times, EV and basis for both observations. No prior price, suspended, stale and off-board
+states are separate. A changed line is a different contract. Its displayed EV difference
+describes the two offers, not closing-line value. The morning archive copy includes prior
+daily runs and captures; keep the local comparison reports separately.

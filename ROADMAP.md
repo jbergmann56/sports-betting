@@ -964,3 +964,9 @@ Implementation branch, pending integration and scheduled verification. See the
 
 - [x] Keep manual tests and extra task launches in the dashboard audit table outside the scheduled streak. Preserve the morning log and replay gates. A manual pass never fills a missed or failed morning.
 - Verification: python -m unittest tests.test_nba_priorities tests.test_cli_morning (15 passed). Includes delayed start, explicit manual, extra launch, missing day, failed scheduled run and exact legacy annotation matching.
+
+## NBA intraday and identity follow-up — December 18, 2026
+
+- [x] Intraday implementation for noon and 5 PM CT with fresh Bovada snapshots, sealed movements and separate task logs. Verify the first two automatic executions after deployment.
+- [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
+- [ ] Independent candidate validation and approved versioned release before changing the production block. The 7 AM certification and Plan B research jobs remain separate.
