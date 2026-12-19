@@ -1,0 +1,23 @@
+{
+  "candidate": "NBA_R4_V27_LAC_20261218_RC1",
+  "authorization": false,
+  "parent": "NBA_R4_V27_20261030",
+  "release_hash": "72aba7903aebc4d8595bcb4fb782f44505cf8b05d5cb2439f93d6b88fa8e558a",
+  "checks": {
+    "matching_finals": 16,
+    "espn_id_12": 15,
+    "id_unavailable": 1
+  },
+  "history": {
+    "2026-12-10": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+    "2026-12-13": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+    "2026-12-16": "fa0dfee537d2fc33f149ea14ab4605d8bc2a78055e9bc24706229d235a6b49ac",
+    "2026-12-18": "11a4de8b78cca31b88341be4c0cbc1a59a640649156b6e4c63f9b6ce7f524d75"
+  },
+  "finals_sha256": "ed79e561e484f6f60619e4f30234f873d5d8345d5501a1b84aeb6fc5878bc682",
+  "adapter_sha256": "19825ab3d3057235887046e569f5ba3720684fcb8672c4121b932322e63cc9d1",
+  "script_sha256": "fe6dcaf81a033937031edafc1e427b6218d858a941f7f5ec42ff89bb3737fac0",
+  "started": "2026-12-19T04:10:14.075075+00:00",
+  "ended": "2026-12-19T04:11:28.945883+00:00",
+  "ledger_sha256": "6945ef39ab4672a4520d26428d915720d36aedd4dd30efbe65ecf2780ab58cd3"
+}
