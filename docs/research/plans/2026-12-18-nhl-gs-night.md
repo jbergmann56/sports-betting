@@ -157,3 +157,22 @@ The nine changes are six Under-to-Over, two Under-to-Push and one Over-to-Under.
 Continue the 02:00 test with no refit. Screen V13 regular games after 2024-10-23 outside all OU controls for observed unchanged Day-0 totals, literal workbook team/date/line identity and integer 5/6/7. Compare the prior fixed pool of strength 50 trained on the strict 1,615 with frozen full segment frequencies only when eligible. Report missing coverage. Check solver provenance if blocked.
 
 P3 extension following the nine settlement disagreements. Hold the manual threshold fixed on the same 68 dates after ten warmup dates. Test whether the previously fixed A2 expanding half-point premium, used only as a change to the Poisson mean, improves three-way Brier and natural log loss versus raw game-line sum as mean. Verify regular IDs, goals and line sums first. Equality only at integer thresholds. Resample observed ISO weeks together 20,000 times with seed 20261218. Require both paired upper 95% limits below zero and seasonal consistency for further support. Previously inspected history, descriptive only. No direct price or release inference.
+
+### 03:00 results | December 19 CT, night of December 18
+
+P0/P1 continue blocked. Targeted saved-title checks for modeldata, NHL_V15_DAY0_RESEARCH_20261106, NHL_20261106 and portfolio_kelly.py produced no qualifying NHL source. Default-branch searches for portfolio_kelly and the named V15 CSV returned no hits. Nested archives remain possible. No SQLite receipt/readback, original issue manifest, solver identity or October 25 quote timestamp established.
+
+**Post-control screen.** OU controls end October 23, 2024. All 1,205 later V13 regular games through April 17, 2025 are disjoint by ID but marked inferred_model with blank source and original line. Zero eligible 5/6/7 games. No independent score for the 02:00 50-game pool against NHL-OU-DAY0-V1-2026-10-25. Supplemental inventory only, no outcomes used for matching. Gamble91 has zero later same-date away/home matches with numeric totals 2–12. The extension has four single matches, 407 repeated and 794 missing. Of 402 agreeing repeats, 72/208/121/1 have totals 5.5/6/6.5/7. Five conflict. Cached values do not establish original quote identity or time. Do not backfill.
+
+**P3/P4.** All 78 unique matched regular dates (581 games, April 2, 2021 through December 17, 2024) reconciled to V13 schedule IDs and workbook line sums. Exclude repeated headers and incomplete slates. Warm up ten dates. On 68 dates (509 games, 31 observed ISO weeks, May 7, 2021 through December 17, 2024) verify final goals from V13 NHL API via SportsDataverse. Use recorded manual threshold in both arms. Shift the summed game lines by the expanding mean of earlier manual-minus-sum differences rounded half-up to 0.5. No forecast issue or quote cutoff certified. This descriptive Poisson comparison reuses inspected data.
+
+| Metric | Raw | Adjusted | Change | Paired week 95% |
+|---|---:|---:|---:|---|
+| Three-class Brier sum | .495389 | .497908 | +.002519 | −.032708 to +.038395 |
+| Natural log loss | .692075 | .694551 | +.002476 | −.033394 to +.039203 |
+
+Mean Over 42.42% vs 48.71%, actual 30/68 (44.12%). Under 38, pushes zero on four integer lines. Brier changes by season ending 2021/22/23/25 are −.117681/−.003883/+.080073/+.067504 (3/55/5/5 dates). Both metrics fail the support rule. Nominal intervals with 20,000 week resamples, seed 20261218, conditional on fixed forecasts. Sparse seasons and previously inspected outcomes limit inference. No new validated or prospective comparisons, price, EV, ROI, cash or sizing evidence.
+
+**Verification.** From the private directory containing the six files named in [fixed_threshold.json](../reproduction/nhl-gs-2026-12-18/fixed_threshold.json), run `python /path/to/scripts/research/nhl_gs_fixed_threshold_20261219.py` twice (Python 3.12.16, SciPy 1.17.0, openpyxl 3.1.5). Outputs identical. SHA-256 b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9. Independent Poisson recurrence agreed on both metrics for both arms within 2.23e-16. [Source pins](../nhl-grand-salami-source-index.json) include the script and all inputs.
+
+P2 stays descriptive. P3 and P4 require complete timed same-book contracts and issued forecasts. P5 retain research only. Next trace repeated extension rows to source blocks, literal or formula cells and cached values before any separate eligibility decision. Keep conflicts quarantined. Prioritize verified P0/P1 evidence if it arrives. No changes to V11 or operational systems.
