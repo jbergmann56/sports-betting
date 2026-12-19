@@ -1,0 +1,13 @@
+# Public source eligibility for November forecasts and historical slates
+
+Research base 23983ba4657283ca7372b7ea8b780dd2784d1841, PR #80. Two public-source checks address independent capture of the November 17 PuckCast forecast and potential expansion of historical Bovada ML/PL/OU coverage.
+
+## November forecast
+
+Queried the Internet Archive CDX endpoint for the exact predictions page cited in the original package, both bare and www hostnames. The range covered November 17 and 18, 2026 UTC, including all 11 official scheduled starts. Parameters were url=puckcast.ai/predictions or www.puckcast.ai/predictions, from=20261117, to=20261118, output=json, fl=timestamp,original,statuscode,digest. Both requests returned HTTP 200 and empty arrays, response SHA-256 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570. This establishes zero indexed captures for those exact requests. Other paths or independently archived publisher outputs remain possible. The [publisher ledger](https://puckcast.ai/results/ledger) describes its live grading convention. The [partner API version history](https://puckapi.com/models/partner) dates its documented launch to November 24, after the target slate. Neither page supplies a contemporaneous November 17 capture in this audit.
+
+## Historical market coverage
+
+The [provider's December 17 coverage table](https://puckapi.com/data/historical-odds) lists 1,400, 1,400 and 1,398 games for the three target seasons, totaling 4,198. These are counts of games carrying provider data. They do not establish a raw Bovada response for any particular game. The provider describes opening/closing historical lines and dates its intraday movement history to September 2026. The documented return fields include a game ID, bookmaker, snapshot type, line and price. They do not establish the originating Bovada event ID, market-side identifier, individual retrieval timestamp, source URL and complete original response required here. The public MCP repository README inspected in this run had Git blob ID c3a6ebfb7522eea323ad759ff460641c7a85652d. No odds endpoint was called or account credits spent.
+
+Zero additions to either eligible cohort. The three-season verified subset remains 203 games / 1,218 sides. The November head-to-head remains retrospective. No model fitting, fresh holdout, P&L, uncertainty estimate or tier decision applies to a provenance audit. All 24 NHL research tests passed. Earlier wider-suite exceptions remain recorded. A productive next modeling step using the existing verified-outcome November data is to check the earlier study's specific 6.5-goal calibration hypothesis against later December forecasts with the already-examined dates explicitly disclosed.
