@@ -328,3 +328,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Full Day-0 and V15 totals performance across both December weeks](2026-12-19-nhl-two-week-totals.md)
 - [Week 8 Structural identity and paired moneyline comparison](2026-12-19-nhl-week8-paired-ml.md)
 - [Week 8 paired puck-line and totals scores](2026-12-19-nhl-week8-pl-ou.md)
+- [December 1 PuckCast pregame artifact and three eligible outcomes](2026-12-19-nhl-puckcast-dec01-ci.md)

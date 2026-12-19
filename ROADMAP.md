@@ -936,3 +936,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Evaluate full three-outcome totals forecasts across 43 matched December games. [Two-week comparison](docs/research/decisions/2026-12-19-nhl-two-week-totals.md).
 - [x] Verify Week 8 home ML output identity and compare 43 games with Day-0. [Research report](docs/research/decisions/2026-12-19-nhl-week8-paired-ml.md).
 - [x] Verify Week 8 PL and OU sides, push handling and paired outcome scores on 43 games. [Results](docs/research/decisions/2026-12-19-nhl-week8-pl-ou.md).
+- [x] Verify pregame availability of three PuckCast ML forecasts against GitHub artifact creation and NHL starts. [Report](docs/research/decisions/2026-12-19-nhl-puckcast-dec01-ci.md).
