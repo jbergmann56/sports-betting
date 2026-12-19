@@ -343,3 +343,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [November comparator identity and historical training-game overlap](2026-12-19-nhl-november-rollout-training-overlap.md)
 - [Earlier Day-0 fold membership and 2024–25 coverage by market](2026-12-19-nhl-day0-2025-fold-coverage.md)
 - [Consolidated 1,218-side historical market ledger and reproduction](2026-12-19-nhl-selected-market-side-ledger.md)
+- [Offline parity against all selected raw bookmaker response bodies](2026-12-19-nhl-v4-raw-body-parity.md)

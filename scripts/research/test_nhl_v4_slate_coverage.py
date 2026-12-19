@@ -66,3 +66,25 @@ class SlateCoverageTests(unittest.TestCase):
         self.assertEqual(rows, audit.read("wayback_v4_selected_sides.csv"))
         self.assertEqual(len(rows), 1218)
         self.assertEqual(len({(r["game_id"], r["market"], r["side"]) for r in rows}), 1218)
+
+    def test_raw_replay_rejects_changed_price_even_with_matching_ids(self):
+        import hashlib
+        import json
+        import tempfile
+        spec = importlib.util.spec_from_file_location("raw", ROOT / "wayback_v4_verify_raw.py")
+        raw = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(raw)
+        price = {"id": "4", "american": "+100"}
+        side = {"id": "3", "type": "A", "price": price}
+        market = {"id": "2", "description": "Moneyline", "outcomes": [side]}
+        event = {"id": "1", "live": False, "startTime": 111, "displayGroups": [{"markets": [market]}]}
+        body = json.dumps([{"events": [event]}]).encode()
+        row = dict(response_sha256=hashlib.sha256(body).hexdigest(), book_event_id="1", market_id="2",
+                   outcome_id="3", price_id="4", book_start_ms="111", market="Moneyline",
+                   side="A", american="+100", handicap="")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / "response").write_bytes(body)
+            self.assertEqual(raw.verify(path, [row]), (1, 0, 1))
+            with self.assertRaises(ValueError):
+                raw.verify(path, [dict(row, american="+105")])
