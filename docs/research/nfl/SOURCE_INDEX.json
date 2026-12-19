@@ -596,10 +596,10 @@
   },
   "latest_overnight_run": {
     "run_date_ct": "2026-12-18",
-    "run_slot_ct": "2026-12-19T00:00:00-06:00",
+    "run_slot_ct": "2026-12-19T01:00:00-06:00",
     "night_start_date_ct": "2026-12-18",
-    "report_path": "docs/research/nfl/2026-12-18-overnight-run-0000.md",
-    "receipt_path": "docs/research/nfl/2026-12-18-overnight-run-0000.json",
+    "report_path": "docs/research/nfl/2026-12-18-overnight-run-0100.md",
+    "receipt_path": "docs/research/nfl/2026-12-18-overnight-run-0100.json",
     "plan_path": "docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
     "status": "UNCHANGED_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
     "private_export_available": false,
@@ -611,6 +611,6 @@
     "prospective_games_added": 0,
     "actual_cash_pnl_computed": false,
     "next_action": "Run the provenance-checked row-level tail runner on an authenticated private export; otherwise preserve the blocker and do not repeat completed aggregate audits.",
-    "commit": "cf235b8b9d582fb8a40b40a8a8710ce3501d4174"
+    "commit": "dfe6f45c5c345508f3051270f543a19c9b0d4e2f"
   }
 }
