@@ -946,3 +946,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check the November 6.5-goal calibration hypothesis on later paired December forecasts. [Results](docs/research/decisions/2026-12-19-nhl-65-goal-followup.md).
 - [x] Predeclare an eight-week 6.5-goal calibration study and record a separate pre-start totals snapshot. [Prospective protocol](docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md).
 - [x] Quantify complete historical NHL slates and first-start capture coverage across 678 league dates. [Date-level audit](docs/research/decisions/2026-12-19-nhl-v4-slate-coverage.md).
+- [x] Find complete alternate Bovada boards captured before the first game on each league date. [Provenance audit](docs/research/decisions/2026-12-19-nhl-first-start-alternates.md).

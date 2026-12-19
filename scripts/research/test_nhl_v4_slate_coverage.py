@@ -25,3 +25,17 @@ class SlateCoverageTests(unittest.TestCase):
                          capture_utc=f"202401020{hour-1}0000") for hour in (1, 3)]
         [row] = audit.summarize(schedule, selected)
         self.assertEqual(row, ("S", "2024-01-01", 2, 2, 1, 2, 1, 0))
+
+    def test_alternate_sources_precede_slate_and_restore_two_boards(self):
+        from unittest.mock import patch
+        with patch.dict("sys.modules", {"wayback_v4_slate_coverage": audit}):
+            spec = importlib.util.spec_from_file_location("alternate", ROOT / "wayback_first_start_alternates.py")
+            alternate = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(alternate)
+        found = list(alternate.alternatives())
+        self.assertEqual({r[2] for r in found}, {"2023020358", "2023020359"})
+        self.assertTrue(all(r[5] < r[3] <= r[4] for r in found))
+        with (ROOT / "wayback_first_start_alternates.csv").open(newline="") as stream:
+            reader = csv.reader(stream)
+            next(reader)
+            self.assertEqual(list(reader), [list(r) for r in found])

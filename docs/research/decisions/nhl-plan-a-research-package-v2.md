@@ -338,3 +338,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [November 6.5-goal hypothesis on later December slates](2026-12-19-nhl-65-goal-followup.md)
 - [Prospective 6.5-goal protocol and separate December 18 pregame snapshot](2026-12-19-nhl-prospective-totals-cohort.md)
 - [Daily-slate completeness across all three historical seasons](2026-12-19-nhl-v4-slate-coverage.md)
+- [Earlier complete observations for the first-start cutoff](2026-12-19-nhl-first-start-alternates.md)
