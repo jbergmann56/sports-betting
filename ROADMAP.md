@@ -957,3 +957,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile the [Plan A package summary](docs/research/decisions/nhl-plan-a-research-package-v2.md) with verified quote coverage, training overlap and paired model results through ba5470f.
 - [x] Attribute the December paired moneyline Brier difference to favorite agreement. [Analysis](docs/research/decisions/2026-12-19-nhl-ml-favorite-agreement.md).
 - [x] Check date and week sensitivity of paired NHL moneyline Brier scores. [Results](docs/research/decisions/2026-12-19-nhl-ml-date-sensitivity.md).
+- [x] Decompose integer-line totals log loss into push and conditional direction. [Run report](docs/research/decisions/2026-12-19-nhl-integer-total-log-loss.md).
