@@ -1,0 +1,116 @@
+{
+  "origin_folder": "https://drive.google.com/drive/folders/1mR3A8sJsg-mzgFDFbTOf1G9qxcH6Ssii",
+  "capture_folder": "https://drive.google.com/drive/folders/1GRl4dDSMcOapjOyoTFbOW7EWKISUbzr2",
+  "file_metadata": [
+    {
+      "name": "run_receipt.json",
+      "id": "1lpL0mVB_UZ8pCVsFRxxGexukJ6bSg-5K",
+      "created": "2026-12-15T22:45:05.218Z",
+      "modified": "2026-12-15T22:45:05.218Z"
+    },
+    {
+      "name": "all_model_rows.csv",
+      "id": "1iuDlXQm2uo2ycSMzW4KRBd8ucOtFbDKM",
+      "created": "2026-12-15T22:45:04.754Z",
+      "modified": "2026-12-15T22:45:04.763Z"
+    }
+  ],
+  "origin_files": [
+    {
+      "name": "coverage_audit.md",
+      "id": "15XPoWrG23g1YAx8__KOi9Ms90U1HyH4W",
+      "bytes": 3784,
+      "sha256": "a9fe92321ebb35aff4c567ef6c0c446ef18cd16f4e3e2464e0028a7f4656c775"
+    },
+    {
+      "name": "analysis_report.md",
+      "id": "10nGu5ZhbHMK56t69LkVUQl5PloEfjMAq",
+      "bytes": 5463,
+      "sha256": "9d8b31d9947920b198e1ec655340008b97d7991e9aa81520b07d66310c8f2616"
+    },
+    {
+      "name": "run_receipt.json",
+      "id": "1lpL0mVB_UZ8pCVsFRxxGexukJ6bSg-5K",
+      "bytes": 1638,
+      "sha256": "2549dd996bcd9d69fa8676aff7b1dab505b103fa156605bd256bfd558b1f57a9"
+    },
+    {
+      "name": "all_model_rows.csv",
+      "id": "1iuDlXQm2uo2ycSMzW4KRBd8ucOtFbDKM",
+      "bytes": 242228,
+      "sha256": "9ff4d137c2f0b0cb5bd3b49c70a1dab63000712cd44becec4a5d315f0bc551c3"
+    },
+    {
+      "name": "features.csv",
+      "id": "1EIpkmybbhbQb55-dH3Uacli39A67lSrx",
+      "bytes": 9325,
+      "sha256": "ad36c3bb248a68737550b2a353af2669ef07d3019ba6136215690edfa704416d"
+    },
+    {
+      "name": "model_compatibility_schedule.csv",
+      "id": "1svrNC4Wiv5XMThNV9P2vLqp4lG4uF3-P",
+      "bytes": 203214,
+      "sha256": "ba61e2e376501a95657176250b0b93d4dea3e5c46d0ad6f9aabb9f0288fc556b"
+    }
+  ],
+  "capture_files": [
+    {
+      "name": "quotes.csv",
+      "id": "1N3YQX4Z0EVI-oJjRL9w3dMKx0mRV5z79",
+      "bytes": 68388,
+      "sha256": "262bcb1861752a4c2e94dcbc565217d4275e08d2cc750e68c08f30d997d8a5b7"
+    },
+    {
+      "name": "manifest.json",
+      "id": "1Fp3ukpx8UndLNV3wvIOr3w4M9t6fpzXm",
+      "bytes": 1238,
+      "sha256": "e0371105d8545fdddd4a4f4f94911c4699fc4657bcef54ad31cbd089322e2eb2"
+    },
+    {
+      "name": "0001_NCAAFB_coupon_prematch.meta.json",
+      "id": "1yFBzbKRtCzFXH2aR4ar9ubLIq91qe9iG",
+      "bytes": 1455,
+      "sha256": "270246a44807c6442b334c17057624890b813e9ee4a752e7d40be8780e6355c4"
+    },
+    {
+      "name": "0001_NCAAFB_coupon_prematch.body",
+      "id": "1Sc3n4uyRS5nI9kD2M3q2V5ZMMxz-hCKH",
+      "bytes": 130059,
+      "sha256": "b68811d2556d697c229ba6c73b4bf2984840fe42330027cfb086d68e6fbadc8b"
+    }
+  ],
+  "earlier_night_runs": [
+    {
+      "scheduled_for": "2026-12-19T11:00:00Z",
+      "status": "completed"
+    },
+    {
+      "scheduled_for": "2026-12-19T10:00:00Z",
+      "status": "completed"
+    },
+    {
+      "scheduled_for": "2026-12-19T09:00:00Z",
+      "status": "completed"
+    },
+    {
+      "scheduled_for": "2026-12-19T08:00:00Z",
+      "status": "completed"
+    },
+    {
+      "scheduled_for": "2026-12-19T07:00:00Z",
+      "status": "completed"
+    },
+    {
+      "scheduled_for": "2026-12-19T06:00:00Z",
+      "status": "completed"
+    },
+    {
+      "scheduled_for": "2026-12-19T05:00:00Z",
+      "status": "completed"
+    },
+    {
+      "scheduled_for": "2026-12-19T04:00:00Z",
+      "status": "completed"
+    }
+  ]
+}
