@@ -940,6 +940,21 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [ ] Remaining Plan B gates: B5-B7 historical attribution coverage, B14 fresh feature-input certification, and B15 generalized fresh-date adapter certification. B18 display and B19 workbook generation are complete for the recovered Dec. 5 archive. Plan B stands at 34/39 provisionally complete (87.2%). See the input-recovery report and `docs/research/implementations/2026-12-07-ncaabb-plan-b-cash-export.md` for gate-by-gate status.
 - [x] Adopt detailed reporting for every scheduled model-work run across all sports; policy and both assistant entry points updated. NBA/NHL automation prompts updated; NHL remains paused.
 
+## NFL consolidation (PR #73 implementation, 2026-12-14)
+
+- [x] C15 strict INTACT seal gate (linker /3), unconditional vs decisive probabilities, matched expectation cohorts (weekly report /3), canonical NFL look-back keys, full-contract semantic reproduction with archived authority, dual-run inventory hardening.
+- [x] C23 model-only exchange view of sealed NFL runs; daily NFL pins use it; store inventory; `sync push` redacts account-bearing pins from the outbox copy.
+- [x] C16 database-only reproduction of all 12 Week 14 runs on a live-DB copy (REPRODUCED_FROM_STORE, semantic EXACT).
+- [x] C17 model-only exports + PR #73 comparator run (receipt `docs/research/nfl/2026-12-14-nfl-consolidation-model-only-receipt.json`).
+- [x] Owner decision (2026-12-14, option a): live store keeps the 22 account-bearing NFL pins; `sync push` redacts them from the outbox copy (rehearsed on a live-DB copy: 22 pins, 11 runs, verify ok).
+- [x] PR #79 independent verification findings corrected (explicit chronology, probability validation, common retro schema, typed semantics, full view conservation, new_vs_previous and v1 rebuild, whole-database outbox scan with private staging, tightened guard).
+- [x] Scope change 2026-12-15 (personal app): privacy scans report instead of block; no further security work; only rule kept: no account data committed to the public repo.
+- [x] PR #79 CI (2026-12-15): `tests/test_nfl_exchange.py` runs the frozen scorer, so it is skipped where the model environment is absent and runs in the `modeldata` CI job.
+- [x] C18 real 2026-12-15 import with linker /3 (DQ run 7 PASSED, link run 1, weekly report balanced).
+- [x] C19 watch week closed 2026-12-17: every completed run CERTIFIED; two stale-capture failures documented (owner accepted). C5 met on three Week 15 slates.
+- [x] C20 repository consolidation authorized for integration via PR #79. [Independent C15/C17 verification](docs/research/decisions/2026-12-18-nfl-consolidation-verification.md) completed December 18. SQLite trailing-comment compatibility fixed without editing migrations. This workstream closes on merge.
+- [ ] Separate operational follow-up for Claude Code: verify the deployed V4 commit and scheduled week. No change in release authority.
+
 ## NBA morning run: unpriced future date (2026-12-15)
 - [x] A date whose games are all `NOT_OFFERED` is reported as `NO_PRICED_GAME` instead of stopping the run (`gambling.pipeline.common.priced_games`, `nba_run.run_nba_board`; test `test_unpriced_future_date_is_reported_not_fatal`).
 

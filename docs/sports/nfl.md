@@ -173,3 +173,10 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 
 `python -m gambling nfl <tool> ...` forwards its arguments unchanged to the existing module entry points (`gambling/betsheets/nfl/commands.py`); the `python -m gambling.betsheets.nfl.<module>` forms keep working. Tools: `authority-replay`, `external-replay`, `manual-run`, `preflight`, `nfelo-ingest`, `archive`, `refresh`, `attribution`, `cash-reference`, `phase-y-export`, `feature-cutoff`. `refresh` and `attribution` are script-style modules without a `main()`; they run under their `__main__` guard. The pipeline commands (`daily NFL`, `morning NFL`, `nfl-schedule`, `reproduce`, `archive` at top level) are separate and unchanged; `nfl archive` here is the content-addressed run archive tool, not the sealed run folder.
 This adds routing only: no scorer, release role, tier, probability, sizing or wagering authority changes, and no database writes beyond what each tool already did. Tests: `tests/test_nfl_cli_group.py`.
+
+## Consolidation (PR #73 implementation, 2026-12-14)
+`reproduce` on an NFL run now also compares the whole core contract (`gambling.pipeline.nfl_semantic`; authority from the run's archived `registry_roles.json`) and the CSV/JSON/XLSX views, and reports `certification` (INTACT seal + input hashes + scorer + exact semantics; backfilled seals labelled). Daily NFL pins are the model-only view (`gambling.modeldata.nfl_exchange`, run id `NFL_LIVE_MO_<run>_<week>`), never the raw `betsheet_v1.csv` / `manifest.json`. The retrospective look-back uses canonical release ids. Evidence: `docs/research/decisions/2026-12-14-nfl-consolidation-implementation.md`.
+
+### December 18 consolidation review
+
+[Independent Week 14 verification](../research/decisions/2026-12-18-nfl-consolidation-verification.md) closes the model comparison for PR #79. This preserves the V4 conditional moneyline policy, contract checks, archived exclusions and pre-V4 historical scoring. Scheduled V4 operation remains a separate Claude Code verification task.

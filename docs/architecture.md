@@ -140,3 +140,18 @@ Recovered NHL runs (2026-12-11): `nhl_runs.pin_recovered` adds a bundle importer
 NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` composes existing pieces (SQLite backup-API copy, `nhl_runs`, `gate.run_gate`, `sync.reconcile`) on a copy; no new table, no write to the live file.
 
 NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
+
+## NFL consolidation: attribution, semantic reproduction and model-only exchange (2026-12-14/15)
+
+- `gambling/accounts/sheet_links.py` (linker /3): original pre-bet links need an INTACT run folder whose `betsheet_v1.csv` is sealed, and explicit quote, score and kickoff times with quote ≤ score < kickoff and score ≤ placement (no run-start fallback). Unconditional and decisive-outcome probabilities are separate fields (accounts migration 0006); malformed probabilities (range, simplex, basis, conditional disagreement) give no expectation.
+- `gambling/accounts/weekly_report.py` (/3): expected vs realized P&L only on the expectation-covered tickets; uncovered and decisive cohorts apart.
+- `gambling/performance/retro_nfl.py`: canonical release ids and aggregation levels; `common_tickets` emits the shared consumer schema read by `gambling.betsheets.v1_common._retro`.
+- `gambling/pipeline/nfl_semantic.py` + `nfl_archive.py`: typed 53-field core comparison (numeric fields within 1e-9 and never NaN/inf; `model_signal` numeric only for REV2-CAL releases, exact for the W8 challenger; case-insensitive only on boolean authority fields; blank keys fail), `new_vs_previous` against the previous run's record, 93-field v1 model-only rebuild through the pipeline's own v1 writer, full CSV/JSON/XLSX/positive-EV cell conservation, and `certification`.
+- `gambling/modeldata/nfl_exchange.py`: the model-only view of a sealed run (allowlisted files, 93-field v1 projection, manifest without accounts or paths, previous run by id only, recorded features required, fail-closed guard over headers, keys and bodies); daily NFL pins use it; `prove_model_only_run` reproduces core, v1 and `new_vs_previous` from the store alone.
+- `gambling/sync/exchange.py` `push`: the snapshot is built and redacted in a private local folder (account-bearing model-data pins removed, run manifests stripped of the accounts block and paths, local paths reduced to names), VACUUMed, scanned whole (every text column, JSON values, NFL pins) and only then copied to the outbox, manifest last; `verify_outbox` repeats the whole-database scan. Since 2026-12-15 (personal app) scan findings are reported as warnings, not failures. The source database is never changed (owner decision 2026-12-14, option a).
+
+### Migration statement boundaries and NFL replay (2026-12-18)
+
+The migration reader restores the line terminator for SQLite's completeness check so that trailing SQL comments end before the next statement. Execution still uses the original statement and the migration files and checksums are unchanged. Tests cover consecutive commented statements, an embedded trigger and missing terminators.
+
+The NFL archive replay dispatches by stored pipeline version. Versions 1–3 preserve the original scoring basis and blank contract ID. Version 4 requires the priced contract identifier in both the full and model-only record. Replays use the archived release context and compare the preceding sheet separately.

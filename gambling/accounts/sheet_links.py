@@ -13,13 +13,24 @@ Inputs:
 * recorded sheet runs (``pipeline_runs`` in gambling.sqlite) and each run folder's ``betsheet_v1.csv``, which falls
   back to the recorded ``pipeline_sheet_rows``.
 
-A run folder whose seal is broken is not used. Output: an append-only link run in the accounts database.
+Strict pre-bet evidence (attribution spec section 3 rule 7; PR #73 consolidation gate, linker /3): a row is admissible
+only when its run folder verifies INTACT and the scored sheet it was read from (``betsheet_v1.csv``) is one of the
+sealed files. MODIFIED, UNSEALED, FOLDER_MISSING and ARTIFACT_NOT_SEALED runs never give an ``original_prebet`` link;
+the ticket keeps reason ``SEAL_BROKEN`` with the run's evidence status in ``archive_status`` and the reason text.
+The recorded database rows are read only for those runs, so the reason can name what was found.
+
+Probabilities (PR #73 G2): ``p_win_scored`` / ``p_push_scored`` / ``ev_placed`` are unconditional (all settlements).
+A row whose model output is conditional on a decisive result (integer line, push probability unknown) carries
+``p_win_decisive_scored`` and ``ev_conditional_placed`` instead; its unconditional expectation stays NULL with
+``expectation_status``. An NFL moneyline's expectation stays NULL until the tie-refund settlement rule is verified.
+Output: an append-only link run in the accounts database.
 """
 from __future__ import annotations
 
 import csv
 import hashlib
 import json
+import math
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -28,7 +39,9 @@ from typing import Optional
 
 from gambling.betsheets import contract as c
 
-LINKER = "gambling.accounts.sheet_links/2"
+LINKER = "gambling.accounts.sheet_links/3"
+ADMISSIBLE_SEAL = "INTACT"
+SEALED_SHEET = "betsheet_v1.csv"
 SPORTS = ("NBA", "NFL")
 SIGNAL_CLASSES = ("SHEET_SIGNAL_EXACT", "SHEET_SIGNAL_PRICE_DIFF")
 # research EV buckets (agreed with ChatGPT 2026-12-09): lower bound inclusive, upper bound exclusive
@@ -75,9 +88,9 @@ def american_profit(price: Optional[float]) -> Optional[float]:
 def ev_at_price(p_win: Optional[float], p_push: Optional[float], price: Optional[float]) -> Optional[float]:
     """Push-aware EV per unit staked at an American price: P(win) * profit - P(loss)."""
     b = american_profit(price)
-    if p_win is None or b is None:
+    if p_win is None or p_push is None or b is None:      # an unknown push probability is never read as zero
         return None
-    p_loss = 1 - p_win - (p_push or 0)
+    p_loss = 1 - p_win - p_push
     return p_win * b - p_loss
 
 
@@ -110,23 +123,50 @@ def _local_run_dir(run_dir: str, data_dir: Path) -> Path:
     if p.is_dir():
         return p
     parts = str(run_dir).replace("\\", "/").split("/")
-    if "daily" in parts:
-        return Path(data_dir).joinpath(*parts[parts.index("daily"):])
-    return p
+    if "daily" not in parts:
+        return p
+    tail = parts[parts.index("daily"):]
+    mapped = Path(data_dir).joinpath(*tail)
+    if mapped.is_dir():
+        return mapped
+    # the folder was moved after it was recorded (2026-12-14: daily/NBA/runs/<date>/<run> became
+    # daily/NBA/<date>/<run>): find the same run id under the sport's folder, keeping any slates/<date> tail
+    if len(tail) >= 3:
+        sport_dir = Path(data_dir) / tail[0] / tail[1]
+        run_id = next((t for t in reversed(tail) if len(t) == 16 and t.endswith("Z") and t[8] == "T"), None)
+        if run_id and sport_dir.is_dir():
+            rest = tail[tail.index(run_id) + 1:]
+            hits = sorted(d for d in sport_dir.rglob(run_id) if d.is_dir() and (d.joinpath(*rest)).is_dir())
+            if len(hits) == 1:
+                return hits[0].joinpath(*rest)
+    return mapped
+
+
+def evidence_status(run_dir: Path) -> str:
+    """INTACT only when the folder verifies and the scored sheet is one of its sealed files; else the failure."""
+    from gambling.pipeline import run_archive
+    run_dir = Path(run_dir)
+    if not run_dir.is_dir():
+        return "FOLDER_MISSING"
+    status = run_archive.verify(run_dir)["status"]
+    if status != "INTACT":
+        return status
+    index = json.loads((run_dir / run_archive.ARCHIVE_INDEX).read_text(encoding="utf-8"))
+    return "INTACT" if any(f["path"] == SEALED_SHEET for f in index.get("files", [])) else "ARTIFACT_NOT_SEALED"
 
 
 def load_sheet_rows(scoring_db: Path, data_dir: Path, sports=SPORTS) -> tuple[list[dict], dict]:
-    """Every recorded run row of ``sports`` with its run key, folder and seal status."""
-    from gambling.pipeline import run_archive
+    """Every recorded run row of ``sports`` with its run key, folder, evidence status and row source."""
     rows, seals = [], {}
     with closing(sqlite3.connect(Path(scoring_db).resolve().as_uri() + "?mode=ro", uri=True)) as con:
         runs = con.execute(f"SELECT run_key, sport, run_dir, started_utc FROM pipeline_runs WHERE sport IN "
                            f"({','.join('?' * len(sports))})", sports).fetchall()
         for run_key, sport, run_dir, started in runs:
             local = _local_run_dir(run_dir, data_dir)
-            seal = run_archive.verify(local)["status"] if local.is_dir() else "FOLDER_MISSING"
+            seal = evidence_status(local)
             seals[run_key] = seal
-            v1 = local / "betsheet_v1.csv"
+            v1 = local / SEALED_SHEET
+            source = "SEALED_FILE" if seal == ADMISSIBLE_SEAL else "RECORDED_ROWS"
             if v1.is_file():
                 with open(v1, newline="", encoding="utf-8") as f:
                     rs = list(csv.DictReader(f))
@@ -137,7 +177,7 @@ def load_sheet_rows(scoring_db: Path, data_dir: Path, sports=SPORTS) -> tuple[li
                 "SELECT row_no, quote_id, model_release_id FROM pipeline_sheet_rows WHERE run_key=?", (run_key,))}
             for r in rs:
                 r.setdefault("sport", sport)
-                rows.append({**r, "_run_key": run_key, "_run_dir": str(local), "_seal": seal,
+                rows.append({**r, "_run_key": run_key, "_run_dir": str(local), "_seal": seal, "_source": source,
                              "_started": started, "_row_no": nos.get((r.get("quote_id"), r.get("model_release_id")))})
     return rows, seals
 
@@ -159,10 +199,15 @@ def _contract_match(t: dict, leg: dict, r: dict, line: Optional[float]) -> bool:
 
 
 def _chronology(r: dict, placed: datetime) -> str:
-    """VERIFIED (quote <= score <= placement), AFTER_PLACEMENT, or UNVERIFIED (a time missing or out of order)."""
-    q, sc = _t(r.get("quote_as_of_utc")), _t(r.get("score_as_of_utc")) or _t(r.get("_started"))
-    if q is None or sc is None or q > sc:
+    """VERIFIED (quote <= score <= kickoff and score <= placement), AFTER_KICKOFF, AFTER_PLACEMENT, or UNVERIFIED.
+
+    Every time must be explicit on the row (PR #79 verification): a missing score time is never replaced by the run's
+    start, and a row scored or quoted at or after the game's start is not pre-bet evidence for a pregame ticket."""
+    q, sc, ko = _t(r.get("quote_as_of_utc")), _t(r.get("score_as_of_utc")), _t(r.get("start_time_utc"))
+    if q is None or sc is None or ko is None or q > sc:
         return "UNVERIFIED"
+    if sc >= ko or q >= ko:
+        return "AFTER_KICKOFF"
     return "VERIFIED" if sc <= placed and q <= placed else "AFTER_PLACEMENT"
 
 
@@ -170,6 +215,66 @@ def _probabilities(r: dict, basis: str) -> tuple[Optional[float], Optional[float
     if basis == "RESEARCH_BROAD_V3":
         return _num(r.get("research_p_win")), _num(r.get("research_p_push"))
     return _num(r.get("p_win")), _num(r.get("p_push"))
+
+
+BASES = ("UNCONDITIONAL", "CONDITIONAL_DECISIVE")
+
+
+def _probability_problem(pw, pp, pd, declared) -> Optional[str]:
+    """Why a row's probabilities cannot be used (PR #79 verification), or None. Checks range, the simplex
+    (P(win) + P(push) <= 1), agreement of P(win | decisive) with P(win) / (1 - P(push)), and the declared basis."""
+    for name, v in (("p_win", pw), ("p_push", pp), ("p_win_given_decisive", pd)):
+        if v is not None and not (math.isfinite(v) and 0.0 <= v <= 1.0):
+            return f"{name} out of range"
+    if declared is not None and declared not in BASES:
+        return f"unknown probability_basis {declared}"
+    if declared == "CONDITIONAL_DECISIVE" and pw is not None:
+        return "conditional basis with an unconditional p_win"
+    if declared == "UNCONDITIONAL" and pw is None:
+        return "unconditional basis without p_win"
+    if pw is not None and pp is not None:
+        if pw + pp > 1 + 1e-9:
+            return "p_win + p_push > 1"
+        if pd is not None and pp < 1 and abs(pd - pw / (1 - pp)) > 1e-6:
+            return "p_win_given_decisive disagrees with p_win / (1 - p_push)"
+    return None
+
+
+def expectation(r: dict, basis: str, sport: str, market: str, price: Optional[float]) -> dict:
+    """Unconditional and decisive-outcome views of one credited row at the ticket's price (PR #73 G2).
+
+    Unconditional: P(win), P(push) and push-aware EV, compared with all settlements. Conditional: P(win | decisive)
+    and EV given a decisive result, compared with wins and losses only. Never converted into each other."""
+    out = dict(probability_basis=None, p_win_scored=None, p_push_scored=None, ev_placed=None,
+               p_win_decisive_scored=None, ev_conditional_placed=None, expectation_status="NO_MODEL_PROBABILITY")
+    if basis == "NOT_EVALUATED":
+        return out
+    pw, pp = _probabilities(r, basis)
+    pd = _num(r.get("research_p_win_given_decisive" if basis == "RESEARCH_BROAD_V3" else "p_win_given_decisive"))
+    declared = (r.get("probability_basis") if basis == "ORIGINAL_MODEL" else None) or None
+    b = american_profit(price)
+    problem = _probability_problem(pw, pp, pd, declared)
+    if problem:                       # fail closed: a malformed row gives no expectation of either kind
+        out["expectation_status"] = f"INVALID_PROBABILITY: {problem}"
+        return out
+    if pw is not None:
+        out.update(probability_basis=declared or "UNCONDITIONAL", p_win_scored=pw, p_push_scored=pp)
+        if pd is None and pp is not None and pp < 1:
+            pd = pw / (1 - pp)
+        if pp is None:
+            out["expectation_status"] = "PUSH_PROBABILITY_UNKNOWN"
+        elif sport == "NFL" and market == "Moneyline":
+            out["expectation_status"] = "NFL_MONEYLINE_TIE_RULE_UNVERIFIED"
+        else:
+            out["ev_placed"] = ev_at_price(pw, pp, price)
+            out["expectation_status"] = "AVAILABLE" if out["ev_placed"] is not None else "NO_PRICE"
+    elif pd is not None:
+        out.update(probability_basis=declared or "CONDITIONAL_DECISIVE",
+                   expectation_status="CONDITIONAL_ONLY_PUSH_PROBABILITY_UNKNOWN")
+    if pd is not None:
+        out["p_win_decisive_scored"] = pd
+        out["ev_conditional_placed"] = pd * b - (1 - pd) if b is not None else None
+    return out
 
 
 def _signal(r: dict) -> Optional[tuple[str, str, str]]:
@@ -225,19 +330,30 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
     if t["market"] not in MODEL_MARKETS:
         return _no_link(base, "NOT_ON_SHEET", "UNSUPPORTED_MARKET", f"market {t['market']}")
     placed = _t(t["placed_utc"])
+    if placed is None:               # placement outside the export's coverage: no chronology, never a strict link
+        return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
+                        f"placement time not in the export ({t['ticket_status']})")
     first = first_run_utc.get(t["sport"])
     if first is None or placed < first:
         return _no_link(base, "PRE_ARCHIVE", "PRE_ARCHIVE", "placed before the first recorded sheet run")
     line = base["line_placed"]
     same = [r for r in rows if r.get("sport") == t["sport"] and _contract_match(t, leg, r, line)]
     timed = [(r, _chronology(r, placed)) for r in same]
-    cands = [r for r, ch in timed if ch == "VERIFIED" and r["_seal"] != "MODIFIED"]
+    cands = [r for r, ch in timed if ch == "VERIFIED" and r["_seal"] == ADMISSIBLE_SEAL]
     if not cands:
-        if any(ch == "VERIFIED" for _, ch in timed):
-            return _no_link(base, "NOT_ON_SHEET", "SEAL_BROKEN", "seal broken on the only matching run")
+        invalid = [r for r, ch in timed if ch == "VERIFIED"]
+        if invalid:
+            last = max(invalid, key=lambda r: _t(r["score_as_of_utc"]))
+            found = sorted({r["_seal"] for r in invalid})
+            return _no_link({**base, "archive_status": last["_seal"], "run_key": last["_run_key"]}, "NOT_ON_SHEET",
+                            "SEAL_BROKEN", f"matching run evidence not INTACT ({', '.join(found)}); no strict link")
         if any(ch == "UNVERIFIED" for _, ch in timed):
             return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
-                            "this contract and line was scored, but quote or score time is missing or out of order")
+                            "this contract and line was scored, but a quote, score or kickoff time is missing or out "
+                            "of order")
+        if any(ch == "AFTER_KICKOFF" for _, ch in timed) and not any(ch == "AFTER_PLACEMENT" for _, ch in timed):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
+                            "this contract and line was scored only at or after kickoff; not pre-bet evidence")
         if same:
             return _no_link(base, "NOT_ON_SHEET", "SCORED_AFTER_PLACEMENT",
                             "this contract and line was scored only after placement")
@@ -246,15 +362,16 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
                             "game on a recorded sheet, but not this side and line")
         return _no_link(base, "NOT_ON_SHEET", "MISSING_EVENT",
                         "no recorded run covered this game (gap in the run archive)")
-    latest = max(_t(r.get("score_as_of_utc")) or _t(r["_started"]) for r in cands)          # D1
-    run_rows = [r for r in cands if (_t(r.get("score_as_of_utc")) or _t(r["_started"])) == latest]
+    latest = max(_t(r["score_as_of_utc"]) for r in cands)          # D1
+    run_rows = [r for r in cands if _t(r["score_as_of_utc"]) == latest]
     links = []
     for r in run_rows:
         price = _num(r.get("american_odds"))
         common = dict(run_key=r["_run_key"], run_dir=r["_run_dir"], archive_status=r["_seal"], row_no=r.get("_row_no"),
+                      row_source=r.get("_source", "SEALED_FILE"),
                       quote_id=r.get("quote_id"), release_role=r.get("release_role"), line_scored=_num(r.get("line")),
                       price_scored=price, quote_as_of_utc=r.get("quote_as_of_utc"),
-                      score_as_of_utc=r.get("score_as_of_utc") or r.get("_started"), chronology="VERIFIED",
+                      score_as_of_utc=r["score_as_of_utc"], chronology="VERIFIED",
                       attribution_basis=ATTRIBUTION_BASIS)
         sig = _signal(r)
         if sig:
@@ -270,11 +387,10 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
             reason = ("on the sheet, model did not evaluate this side" if code == "MISSING_PROBABILITY"
                       else "on the sheet without a positive-EV signal (against model, D4)")
             ev_scored = _num(r.get("research_ev" if basis == "RESEARCH_BROAD_V3" else "ev"))
-        pw, pp = _probabilities(r, basis) if basis != "NOT_EVALUATED" else (None, None)
         links.append({**base, **common, "attribution_class": cls, "reason_code": code, "reason": reason,
                       "release_id": rel, "signal_basis": basis if sig else f"NOT_SIGNAL:{basis}", "segment": seg,
-                      "ev_scored": ev_scored, "p_win_scored": pw, "p_push_scored": pp,
-                      "ev_placed": ev_at_price(pw, pp, t["price_american"])})
+                      "ev_scored": ev_scored,
+                      **expectation(r, basis, t["sport"], t["market"], t["price_american"])})
     # one link per release view (D3): research rows repeat the same V3 view under R4 and R3; keep one
     uniq, seen = [], set()
     for lk in links:
@@ -294,7 +410,8 @@ COLUMNS = ("link_run_id", "bovada_reference", "link_no", "is_primary", "attribut
            "ticket_status", "result", "risk_cents", "net_pnl_cents", "line_placed", "price_placed", "run_key",
            "row_no", "quote_id", "run_dir", "archive_status", "chronology", "release_id", "release_role",
            "signal_basis", "segment", "line_scored", "price_scored", "ev_scored", "p_win_scored", "p_push_scored",
-           "ev_placed", "quote_as_of_utc", "score_as_of_utc")
+           "ev_placed", "quote_as_of_utc", "score_as_of_utc", "probability_basis", "p_win_decisive_scored",
+           "ev_conditional_placed", "expectation_status", "row_source")
 REASON_CODES = ("SIGNAL_EXACT", "SIGNAL_PRICE_DIFF", "AGAINST_MODEL_EV", "AGAINST_MODEL_PASS",
                 "AGAINST_MODEL_RESEARCH_EV", "MISSING_PROBABILITY", "MULTI_LEG", "UNSUPPORTED_SPORT", "LIVE_BET",
                 "NON_FULL_GAME", "UNSUPPORTED_MARKET", "PRE_ARCHIVE", "SEAL_BROKEN", "CHRONOLOGY_UNVERIFIED",
@@ -336,6 +453,7 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
     return {"status": "LINKED", "link_run_id": lrid, "accounts_run_id": rid, "tickets": len(tickets),
             "links": len(out), "counts": counts, "runs": len(seals),
             "runs_with_broken_seal": sorted(k for k, v in seals.items() if v == "MODIFIED"),
+            "runs_by_evidence_status": {st: sum(1 for v in seals.values() if v == st) for st in sorted(set(seals.values()))},
             # recorded rows only (no research layer): attribution of research signals is incomplete for these runs
             "runs_without_folder": sorted(k for k, v in seals.items() if v == "FOLDER_MISSING")}
 

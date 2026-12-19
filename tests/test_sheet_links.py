@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import datetime, timezone
 
-from gambling.accounts.sheet_links import classify, ev_at_price, ev_bucket, research_segment
+from gambling.accounts.sheet_links import classify, ev_at_price, ev_bucket, evidence_status, expectation, research_segment
 
 FIRST = {"NBA": datetime(2026, 11, 28, tzinfo=timezone.utc)}
 
@@ -84,6 +84,11 @@ class Classify(unittest.TestCase):
         self.assertEqual(classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", quote_as_of_utc="")],
                                   FIRST)[0]["reason_code"], "CHRONOLOGY_UNVERIFIED")
 
+    def test_missing_placement_time_is_unverified_not_a_crash(self):
+        [lk] = classify(ticket(placed_utc=None, ticket_status="PLACEMENT_NOT_COVERED"),
+                        [row("A", "2026-12-09T14:00:00+00:00")], FIRST)
+        self.assertEqual((lk["attribution_class"], lk["reason_code"]), ("NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED"))
+
     def test_broken_seal_is_not_used(self):
         [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", _seal="MODIFIED")], FIRST)
         self.assertEqual((lk["attribution_class"], lk["reason_code"]), ("NOT_ON_SHEET", "SEAL_BROKEN"))
@@ -111,6 +116,125 @@ class Classify(unittest.TestCase):
                 research_ev="")
         [lk] = classify(ticket(), [r], FIRST)
         self.assertEqual((lk["attribution_class"], lk["reason_code"]), ("SHEET_SCORED_NOT_SIGNAL", "MISSING_PROBABILITY"))
+
+
+class StrictSealGate(unittest.TestCase):
+    """PR #73 acceptance matrix: only INTACT sealed evidence gives an original pre-bet link."""
+    S = "2026-12-09T14:00:00+00:00"
+
+    def test_only_intact_links(self):
+        for seal in ("MODIFIED", "UNSEALED", "FOLDER_MISSING", "ARTIFACT_NOT_SEALED"):
+            [lk] = classify(ticket(), [row("A", self.S, _seal=seal)], FIRST)
+            self.assertEqual((lk["attribution_class"], lk["reason_code"], lk["archive_status"]),
+                             ("NOT_ON_SHEET", "SEAL_BROKEN", seal), seal)
+            self.assertIn(seal, lk["reason"])
+        [lk] = classify(ticket(), [row("A", self.S)], FIRST)
+        self.assertEqual(lk["attribution_class"], "SHEET_SIGNAL_EXACT")
+
+    def test_earlier_intact_beats_later_invalid(self):
+        rows = [row("A", self.S), row("B", "2026-12-09T18:00:00+00:00", _seal="UNSEALED")]
+        [lk] = classify(ticket(), rows, FIRST)
+        self.assertEqual((lk["run_dir"], lk["archive_status"]), ("A", "INTACT"))
+
+    def test_after_placement_and_mismatch_still_no_link(self):
+        self.assertEqual(classify(ticket(), [row("A", "2026-12-09T21:00:00+00:00")], FIRST)[0]["reason_code"],
+                         "SCORED_AFTER_PLACEMENT")
+        self.assertEqual(classify(ticket(direction="Home"), [row("A", self.S)], FIRST)[0]["reason_code"],
+                         "MISMATCHED_LINE_OR_SIDE")
+
+    def test_evidence_status_of_folders(self):
+        import tempfile
+        from pathlib import Path
+        from gambling.pipeline import run_archive
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            self.assertEqual(evidence_status(d / "nope"), "FOLDER_MISSING")
+            (d / "betsheet_v1.csv").write_text("a\n1\n", encoding="utf-8")
+            self.assertEqual(evidence_status(d), "UNSEALED")
+            (d / run_archive.ARCHIVE_INDEX).write_text(json.dumps({"files": []}), encoding="utf-8")
+            self.assertEqual(evidence_status(d), "MODIFIED")             # the sheet is an unlisted (added) file
+            other = d / "other"
+            other.mkdir()
+            (other / "manifest.json").write_text("{}", encoding="utf-8")
+            import hashlib
+            sha = hashlib.sha256(b"{}").hexdigest()
+            (other / run_archive.ARCHIVE_INDEX).write_text(json.dumps({"files": [{"path": "manifest.json",
+                                                                                  "sha256": sha}]}), encoding="utf-8")
+            self.assertEqual(evidence_status(other), "ARTIFACT_NOT_SEALED")
+
+
+class MovedRunFolders(unittest.TestCase):
+    def test_moved_folder_is_found_by_run_id(self):
+        import tempfile
+        from pathlib import Path
+        from gambling.accounts.sheet_links import _local_run_dir
+        with tempfile.TemporaryDirectory() as d:
+            moved = Path(d) / "daily/NBA/2026-12-10/20261210T135832Z/slates/2026-12-10"
+            moved.mkdir(parents=True)
+            rec = "C:\\Github\\Sports-Betting\\data\\daily\\NBA\\runs\\2026-12-10\\20261210T135832Z\\slates\\2026-12-10"
+            self.assertEqual(_local_run_dir(rec, Path(d)), moved)
+            self.assertFalse(_local_run_dir(rec.replace("135832Z", "999999Z"), Path(d)).is_dir())
+
+
+class ExplicitChronology(unittest.TestCase):
+    """PR #79 verification: no run-start fallback; scoring at or after kickoff is not pre-bet evidence."""
+
+    def test_missing_score_time_is_not_replaced_by_run_start(self):
+        [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", score_as_of_utc="")], FIRST)
+        self.assertEqual(lk["reason_code"], "CHRONOLOGY_UNVERIFIED")
+
+    def test_missing_kickoff_is_unverified(self):
+        [lk] = classify(ticket(), [row("A", "2026-12-09T14:00:00+00:00", start_time_utc="")], FIRST)
+        self.assertEqual(lk["reason_code"], "CHRONOLOGY_UNVERIFIED")
+
+    def test_scored_after_kickoff_is_not_linked(self):
+        late = row("A", "2026-12-09T14:00:00+00:00", start_time_utc="2026-12-09T13:00:00+00:00")
+        [lk] = classify(ticket(), [late], FIRST)
+        self.assertEqual(lk["reason_code"], "CHRONOLOGY_UNVERIFIED")
+        self.assertIn("kickoff", lk["reason"])
+
+
+class Expectations(unittest.TestCase):
+    """PR #73 G2: unconditional and decisive-outcome probabilities stay apart; unknown push is never zero."""
+
+    def test_unconditional_half_point(self):
+        e = expectation({"p_win": "0.55", "p_push": "0", "probability_basis": "UNCONDITIONAL"}, "ORIGINAL_MODEL",
+                        "NFL", "Spread", -110)
+        self.assertEqual(e["expectation_status"], "AVAILABLE")
+        self.assertAlmostEqual(e["ev_placed"], 0.55 * 100 / 110 - 0.45)
+
+    def test_conditional_integer_line_has_no_cash_expectation(self):
+        e = expectation({"p_win": "", "p_push": "", "p_win_given_decisive": "0.55",
+                         "probability_basis": "CONDITIONAL_DECISIVE"}, "ORIGINAL_MODEL", "NFL", "Spread", -110)
+        self.assertIsNone(e["ev_placed"])
+        self.assertEqual(e["expectation_status"], "CONDITIONAL_ONLY_PUSH_PROBABILITY_UNKNOWN")
+        self.assertAlmostEqual(e["ev_conditional_placed"], 0.55 * 100 / 110 - 0.45)     # 5.00 % conditional
+
+    def test_known_push_gives_unconditional_ev(self):
+        e = expectation({"p_win": str(0.55 * 0.92), "p_push": "0.08"}, "ORIGINAL_MODEL", "NBA", "Spread", -110)
+        self.assertAlmostEqual(e["ev_placed"], 0.046, places=9)                       # 4.60 % (research example)
+        self.assertAlmostEqual(e["p_win_decisive_scored"], 0.55)
+
+    def test_malformed_probabilities_fail_closed(self):
+        cases = ({"p_win": "0.7", "p_push": "0.4"}, {"p_win": "1.2", "p_push": "0"}, {"p_win": "nan", "p_push": "0"},
+                 {"p_win": "0.5", "p_push": "0.1", "p_win_given_decisive": "0.7"},
+                 {"p_win": "0.5", "p_push": "0", "probability_basis": "CONDITIONAL_DECISIVE"},
+                 {"p_win": "", "p_win_given_decisive": "0.5", "probability_basis": "UNCONDITIONAL"},
+                 {"p_win": "0.5", "p_push": "0", "probability_basis": "MADE_UP"})
+        for r in cases:
+            e = expectation(r, "ORIGINAL_MODEL", "NBA", "Spread", -110)
+            self.assertTrue(e["expectation_status"].startswith("INVALID_PROBABILITY"), r)
+            self.assertIsNone(e["ev_placed"], r)
+            self.assertIsNone(e["ev_conditional_placed"], r)
+
+    def test_unknown_push_and_nfl_moneyline_are_null(self):
+        self.assertIsNone(ev_at_price(0.5, None, -110))
+        e = expectation({"p_win": "0.6", "p_push": ""}, "ORIGINAL_MODEL", "NBA", "Spread", -110)
+        self.assertEqual((e["ev_placed"], e["expectation_status"]), (None, "PUSH_PROBABILITY_UNKNOWN"))
+        e = expectation({"p_win": "0.6", "p_push": "0"}, "ORIGINAL_MODEL", "NFL", "Moneyline", -150)
+        self.assertEqual((e["ev_placed"], e["expectation_status"]), (None, "NFL_MONEYLINE_TIE_RULE_UNVERIFIED"))
+        self.assertEqual(expectation({}, "NOT_EVALUATED", "NBA", "Spread", -110)["expectation_status"],
+                         "NO_MODEL_PROBABILITY")
 
 
 if __name__ == "__main__":

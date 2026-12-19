@@ -26,6 +26,8 @@ A settled ticket gets exactly one class:
 
 Every link also carries a `reason_code`: `SIGNAL_EXACT`, `SIGNAL_PRICE_DIFF`, `AGAINST_MODEL_EV`, `AGAINST_MODEL_PASS`, `AGAINST_MODEL_RESEARCH_EV`, `MISSING_PROBABILITY`, `MULTI_LEG`, `UNSUPPORTED_SPORT`, `LIVE_BET`, `NON_FULL_GAME`, `UNSUPPORTED_MARKET`, `PRE_ARCHIVE`, `SEAL_BROKEN`, `CHRONOLOGY_UNVERIFIED` (quote or score time missing or out of order), `SCORED_AFTER_PLACEMENT`, `MISMATCHED_LINE_OR_SIDE` (game on a sheet, not this side and line), `MISSING_EVENT` (no recorded run covered the game).
 
+Linker `/3` (2026-12-14, PR #73 seal gate): `SEAL_BROKEN` covers every non-INTACT evidence status; the link row's `archive_status` says which (`MODIFIED`, `UNSEALED`, `FOLDER_MISSING`, `ARTIFACT_NOT_SEALED` when the scored `betsheet_v1.csv` is not a sealed file). Recorded database rows never establish seal evidence. Links also carry `probability_basis`, `p_win_decisive_scored`, `ev_conditional_placed`, `expectation_status` and `row_source` (accounts migration 0006): unconditional expectation (`ev_placed`) is NULL when the push probability is unknown, for conditional rows, and for NFL moneylines until the tie-refund rule is verified. The weekly report compares expected and realized P&L only on the expectation-covered tickets (`prob_*`, `residual_pnl_usd`) and lists `uncovered_*` apart.
+
 Actual (classes 1–2) and look-back are never added together. A ticket without a match is never $0 for a segment; it is simply not in that segment.
 
 ## 3. Linker rules
