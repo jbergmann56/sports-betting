@@ -1,0 +1,113 @@
+{
+  "adjusted": [
+    0.49790792543114065,
+    0.6945507740127446,
+    0.4870844798225742,
+    0.5093446239180949,
+    0.0035708962593309864
+  ],
+  "counts": [
+    30,
+    38,
+    0
+  ],
+  "coverage": [
+    "2021-05-07",
+    "2024-12-17"
+  ],
+  "dates": 68,
+  "delta": [
+    0.002518993851637341,
+    0.002475808739656138
+  ],
+  "eligible": 0,
+  "games": 509,
+  "inferred": 1205,
+  "inputs": {
+    "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+    "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+    "NHL_DB_Gamble_Excel.xlsx": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+    "OBSERVED_PRICE_ALL_CONTROLS.csv": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15",
+    "manual_rows.csv": "fbd1c3d57a5d11b03b230a4ca19c952a5d982ebab34c861c5436bab5e7a29ac5",
+    "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+  },
+  "integer_lines": 4,
+  "intervals": [
+    [
+      -0.032708336898418476,
+      0.03839525661932134
+    ],
+    [
+      -0.03339435296592294,
+      0.039202558314382484
+    ]
+  ],
+  "inventory": {
+    "extension": {
+      "missing": 794,
+      "multiple": 407,
+      "repeated_agree": {
+        "5.5": 72,
+        "6": 208,
+        "6.5": 121,
+        "7": 1
+      },
+      "repeated_conflict": 5,
+      "single": 4,
+      "single_cached_lines": {
+        "6": 1,
+        "6.5": 3
+      }
+    },
+    "original": {
+      "missing": 1205,
+      "multiple": 0,
+      "repeated_agree": {},
+      "repeated_conflict": 0,
+      "single": 0,
+      "single_cached_lines": {}
+    }
+  },
+  "later_regular": 1205,
+  "order": [
+    "Brier",
+    "log_loss",
+    "Over",
+    "Under",
+    "Push"
+  ],
+  "range": [
+    "2024-10-24",
+    "2025-04-17"
+  ],
+  "raw": [
+    0.4953889315795033,
+    0.6920749652730884,
+    0.4241534714194463,
+    0.5723002817174684,
+    0.0035462468630853153
+  ],
+  "season_n_delta": {
+    "2021": [
+      3,
+      -0.11768103187518171,
+      -0.1237903027269056
+    ],
+    "2022": [
+      55,
+      -0.003882698759988956,
+      -0.004127541309963657
+    ],
+    "2023": [
+      5,
+      0.08007251253828568,
+      0.08476538999613945
+    ],
+    "2025": [
+      5,
+      0.06750410932896982,
+      0.0685827449089277
+    ]
+  },
+  "weeks": 31
+}
