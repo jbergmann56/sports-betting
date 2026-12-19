@@ -359,3 +359,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Grand Salami current-season weekly scoring rates](2026-12-19-nhl-gs-current-season-weekly-rate.md)
 - [Weekly Grand Salami adjustment by season phase](2026-12-19-nhl-gs-weekly-opening-loss.md)
 - [December 19 pregame PuckCast moneyline cohort](2026-12-19-nhl-puckcast-nine-pregame.md)
+- [December 19 paired MomentumNHL and PuckCast cohort](2026-12-19-nhl-momentum-pregame-paired.md)

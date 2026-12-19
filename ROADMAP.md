@@ -968,3 +968,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Test expanding current-season weekly rates against the Grand Salami Poisson benchmark. [Run report](docs/research/decisions/2026-12-19-nhl-gs-current-season-weekly-rate.md).
 - [x] Attribute weekly Grand Salami scoring-rate errors to opening and later weeks. [Run report](docs/research/decisions/2026-12-19-nhl-gs-weekly-opening-loss.md).
 - [x] Enroll all nine December 19 PuckCast moneyline forecasts before first start. [Run report](docs/research/decisions/2026-12-19-nhl-puckcast-nine-pregame.md).
+- [x] Enroll paired MomentumNHL forecasts for the nine December 19 PuckCast games. [Run report](docs/research/decisions/2026-12-19-nhl-momentum-pregame-paired.md).
