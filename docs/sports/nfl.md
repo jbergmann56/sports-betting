@@ -187,3 +187,8 @@ This adds routing only: no scorer, release role, tier, probability, sizing or wa
 ### Phase 7 research decision · December 18, 2026
 
 The [bankroll study](../research/nfl/2026-12-18-phase7.md) reproduced both original optimizer defects and verified the keyed research correction. Keep release Adjusted Kelly unavailable and the quarter-Kelly comparison explicitly uncalibrated. Independent uncertainty, dependence and open-exposure validation remain outstanding. No Phase 5, Phase 6 or deployed v4 changes.
+
+
+### Phase 8 · December 18, 2026
+
+The [private rolling report](../research/nfl/2026-12-18-phase8.md) uses the reconciled account package and verified original pre-bet links. Count primary tickets once. Keep release views separate and compare expectation with actual P&L only on identical tickets with unconditional EV. The research report does not alter the operational display.
