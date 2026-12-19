@@ -967,3 +967,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check season-forward Grand Salami scoring-rate shifts within constituent source classes. [Run report](docs/research/decisions/2026-12-19-nhl-gs-rate-source-composition.md).
 - [x] Test expanding current-season weekly rates against the Grand Salami Poisson benchmark. [Run report](docs/research/decisions/2026-12-19-nhl-gs-current-season-weekly-rate.md).
 - [x] Attribute weekly Grand Salami scoring-rate errors to opening and later weeks. [Run report](docs/research/decisions/2026-12-19-nhl-gs-weekly-opening-loss.md).
+- [x] Enroll all nine December 19 PuckCast moneyline forecasts before first start. [Run report](docs/research/decisions/2026-12-19-nhl-puckcast-nine-pregame.md).
