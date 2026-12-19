@@ -37,7 +37,7 @@ This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN
 - [ ] Validate prospective out-of-sample performance of the frozen champion and challenger on matched pregame contracts. Keep the original October protocol distinct from December slate releases.
 - [x] Assess available calibration by market and segment. Compare prior-only calibration with unchanged predictions, two-sided market prices and nfelo on eligible observations. Recheck on prospective data before changing calibration.
 - [ ] Resolve regular-season moneyline ties and validate integer spread and total push probabilities separately. Preserve conditional results and unknowns where evidence is missing.
-- [x] Evaluate coherent joint scores and outcomes, investigate inactive and underperforming segments and record uncertainty, holdout coverage and a retain or refine decision. Three unseen joint outcomes block adoption.
+- [x] Evaluate coherent joint scores and outcomes, investigate inactive and underperforming segments and record uncertainty, holdout coverage and a retain or refine decision. The experimental score mixture covers all three historical misses. Both research variants are frozen for 15 Week 15 games pending independent results. Neither is authorized.
 
 Exit requires a reproducible report, verified prospective evidence and defensible decisions for each market. No improvement is an acceptable result. Missing evidence stays open.
 

@@ -86,3 +86,31 @@ class Phase6Methods(unittest.TestCase):
         self.assertNotIn("interval", d["delta_brier"])
         with self.assertRaises(ValueError):
             self.m.losses([1], [1.2])
+
+    def test_recombined_scores(self):
+        from scripts.research.nfl_phase6_support import predict, index
+        train = pd.DataFrame(dict(home_score=[17, 24], away_score=[24, 17],
+                                  spread_line=[3, 3], total_line=[34, 34]))
+        paired, mixed = predict(train, 3, 34)
+        tie_push = index(0, 34, 3, 34)
+        self.assertEqual(tie_push, 10)
+        self.assertEqual(paired[tie_push], 0)
+        self.assertAlmostEqual(mixed[tie_push], .0025)
+        self.assertAlmostEqual(mixed.sum(), 1)
+        self.assertTrue((mixed >= .99*paired).all())
+        self.assertEqual(mixed.reshape(3, 3, 3)[0, 2].sum(), 0)
+        self.assertEqual(predict(train, 3.5, 34.5)[1].reshape(3, 3, 3)[:, 1].sum(), 0)
+        train.loc[0, "away_score"] = np.nan
+        with self.assertRaises(ValueError):
+            predict(train, 3, 34)
+
+    def test_support_excludes_test_season(self):
+        from scripts.research.nfl_phase6_support import review
+        games = pd.DataFrame(dict(season=[2019, 2020, 2020], week=[9]*3,
+                                  home_score=[21, 21, 17], away_score=[14, 14, 17],
+                                  spread_line=[3]*3, total_line=[34]*3, game_id=["a","b","c"],
+                                  result=[7, 7, 0], total=[35, 35, 34]))
+        result = review(games, [2020])
+        self.assertEqual(result["remaining"], 1)
+        self.assertIsNone(result["mean_unfloored_loss"])
+        self.assertEqual(result["misses"], [dict(game="c", revised=0.)])
