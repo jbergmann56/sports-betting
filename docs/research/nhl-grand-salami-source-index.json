@@ -462,5 +462,27 @@
     "grand_salami_settlement_disagreements": 9,
     "verified_prospective_pairs_added": 0,
     "release_change_supported": false
+  },
+  "gs_20261219_0300": {
+    "night_ct": "2026-12-18",
+    "protocol": "f1e2bed0cd1caafc52ce9b9804a83b6bd3154ece",
+    "script_commit": "b32169454101641a9d833a5164daeb08e7b2b1b8",
+    "result_commit": "5cc04ac53045aff20ba7fe063340ba83d0628ea6",
+    "sha256": {
+      "scripts/research/nhl_gs_fixed_threshold_20261219.py": "d86006c4fb6fd00dfeaad098268ac81e2cde2d6d6e507036dfb34aa53a880341",
+      "docs/research/reproduction/nhl-gs-2026-12-18/fixed_threshold.json": "b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9"
+    },
+    "inputs": {
+      "NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12",
+      "NHL_DB_Gamble91.xlsx": "4a3373161a80740f350b020ad3bf970b63025d9fa4e7e05452a94da161696159",
+      "NHL_DB_Gamble_Excel.xlsx": "45bc1d96c10951493c0f2c221720e2009a1f801dd62720d18882c69313760526",
+      "OBSERVED_PRICE_ALL_CONTROLS.csv": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15",
+      "manual_rows.csv": "fbd1c3d57a5d11b03b230a4ca19c952a5d982ebab34c861c5436bab5e7a29ac5",
+      "matched_dates.csv": "33b86b7ced7a279e000a1efd4f5f56a3fcfcb8c2ee4dbe9c6735b3d0ded10923"
+    },
+    "eligible_post_control": 0,
+    "manual_dates_scored_descriptive": 68,
+    "new_prospective": 0,
+    "decision": "Retain market-sum control for research. No authorization change."
   }
 }
