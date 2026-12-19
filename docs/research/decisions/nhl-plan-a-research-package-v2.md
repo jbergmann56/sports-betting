@@ -326,3 +326,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Paired V15 versus Day-0 totals on December 15–16](2026-12-19-0036-nhl-v15-december-totals.md)
 - [Integer-line push calibration and half-goal checks across five slates](2026-12-19-0137-nhl-push-calibration.md)
 - [Full Day-0 and V15 totals performance across both December weeks](2026-12-19-nhl-two-week-totals.md)
+- [Week 8 Structural identity and paired moneyline comparison](2026-12-19-nhl-week8-paired-ml.md)

@@ -934,3 +934,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Compare V15 and Day-0 totals on 15 matched December games and decompose the log-loss difference. [Dated report](docs/research/decisions/2026-12-19-0036-nhl-v15-december-totals.md).
 - [x] Evaluate Day-0 and V15 push forecasts across two archived weeks, separating integer and half-goal totals. [Paired audit](docs/research/decisions/2026-12-19-0137-nhl-push-calibration.md).
 - [x] Evaluate full three-outcome totals forecasts across 43 matched December games. [Two-week comparison](docs/research/decisions/2026-12-19-nhl-two-week-totals.md).
+- [x] Verify Week 8 home ML output identity and compare 43 games with Day-0. [Research report](docs/research/decisions/2026-12-19-nhl-week8-paired-ml.md).
