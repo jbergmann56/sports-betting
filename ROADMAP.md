@@ -946,3 +946,25 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 ## Temporary worktrees (December 18, 2026, local)
 
 - [x] Adopt the [worktree checks](docs/branch-strategy.md#worktree-checks). Verified three merged tips against fetched `origin/main` at `895bb76` with `git merge-base --is-ancestor` and removed their checkouts. Moved NFL phases 1 and 2 under `.worktrees/Sports-Betting/`. Verified all five branch tips and matching SHA-256 hashes for the history database copies. No model or accounting changes.
+
+## NBA betsheet priorities — December 18, 2026
+
+Implementation branch, pending integration and scheduled verification. See the
+[NBA delivery contract](docs/betsheets/nba-inline-layout.md).
+
+### High priority
+
+- [x] Evaluate paired pregame markets on incomplete boards with frozen V3 research only. Keep incomplete native inputs unscored and retain all missing sides.
+- [x] Include signed American odds alongside each selection in the short sheet, inline view, CSV and Excel.
+- [x] Generate a standardized chronological interactive NBA chat view with filters, counts, comparison EV, Kelly, cash and evidence.
+- [x] Generate a rolling seven-day dashboard from morning log attempts, capture receipts, sheet counts, seals and frozen replays.
+- [ ] Operational review after seven consecutive clean days. Verify the integrated batch, rerun the checks and resolve any discrepancies before certification.
+- [ ] Separate data issue: resolve split Clippers identity through a reviewed historical reconciliation. Preserve original release inputs.
+
+### Medium priority — planned
+
+- [ ] Closing-line value. Match original pregame quotes to the final verified pre-tip Bovada quote by event, market, side and line. Report price changes and line moves separately with explicit missing closing evidence.
+- [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
+- [ ] Intraday refresh. Archive each fresh pull independently and compare prices, lines, EV and signal changes to the prior snapshot. Preserve the original pre-bet record and flag stale or absent prices.
+
+[Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)

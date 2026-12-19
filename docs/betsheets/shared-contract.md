@@ -249,3 +249,10 @@ NHL archived V11 runs are pinned as research runs, never as live runs, and never
 Recovered NHL runs (2026-12-11) are pinned with model-only score ledgers: account P&L columns are dropped before storage and only their names are recorded. Recovered runs are labelled RECOVERED_NOT_ORIGINAL and are never replay evidence.
 
 The NHL overnight rehearsal (2026-12-13) never runs at the same time as a bet-sheet task (it waits for the NBA and NFL tasks) and never writes the live database.
+
+## NBA market coverage and presentation — 2026-12-18
+
+NBA inserts American Odds after Selection on the short sheet. Render the
+[NBA inline view](nba-inline-layout.md) in chat from the same master rows.
+The full native model still requires six sides. A partial market pair can only
+populate the research fields. It carries no native tier or adjusted sizing.

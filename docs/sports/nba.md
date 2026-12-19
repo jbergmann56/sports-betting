@@ -139,3 +139,10 @@ Look-back (2026-12-09, ChatGPT review): research buckets are `EV_NEGATIVE`, `EV_
 
 Each sealed per-slate run folder (`run_archive.json` INTACT) is pinned in the model-data store by `gambling/modeldata/nba_runs.py`: one LIVE run `NBA_LIVE_<run id>_<slate>` in `md_model_runs` against the releases it used (R4 champion, R3 challenger, V3 when `fullmarket.csv` exists), and every file in `md_run_inputs` (history, scorer quotes, board, features and sheet context as `INPUT`; forecasts and sheets as `EXPECTED_OUTPUT`; manifest and seal as `MANIFEST`). `daily NBA` and `morning NBA` pin each slate after recording it; a pin failure is reported and does not stop the run. Idempotent; a modified or unsealed folder is refused; conflicting bytes for a pinned path are an error.
 `python -m gambling.modeldata.nba_runs --db <copy> pin data/daily/NBA` pins existing runs; `... prove [run_id ...]` rebuilds each run from the store alone and reproduces it with the frozen scorers (forecasts and model inputs must match what the run recorded), appending the result to `md_run_results`. Pre-seal runs must go through `archive backfill` first. The Nov 12 and Nov 28 goldens are proved from pins only after their run folders are pinned this way. No release role, tier, probability or sizing changes.
+
+## December 18 NBA delivery
+
+See [partial-market evidence rules](../betsheets/nba-authoritative-fields.md) and
+[inline layout](../betsheets/nba-inline-layout.md). The morning batch generates a
+[seven-day verification report](../operations/morning-routine.md). The registered
+R4 champion, R3 challenger, V3 research layer and release permissions are unchanged.
