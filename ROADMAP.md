@@ -683,3 +683,11 @@ Continuing the December18 night plan. [Full evidence](docs/research/ncaafb/POSTS
 
 - [x] N18-2d Site metadata/orientation coverage and descriptive segment calibration.
 - [ ] N18-2e Audit site and nominal orientation composition in274 original training games against119 holdout games, using fixed source metadata and parameters to assess baseline population shift. No refit or chronological calibration claim. Continue N18-3 pregame screening.
+
+
+## December19,02:00 Central — N18-2e training/holdout composition
+
+Continuing December18 night. [Full evidence](docs/research/ncaafb/POSTSEASON_TRAIN_HOLDOUT_COMPOSITION_20261219.md). All393 source/schedule site and orientation matches verified. Neutral share falls96.35% to90.76%. Training-rate standardization reference47.01% vs47.45% training/38.66% observed holdout. Mix contribution−.432pp, within-site−8.358pp; both conditional intervals include zero. Non-neutral mean away SRS difference changes−2.18 to−9.37. Fixed holdout AUC.5435 neutral/.9167 non-neutral (11 games/3 wins), descriptive. No new training predictions or fit. Six tests/exact replay passed. Broad statuses unchanged.
+
+- [x] N18-2e Observed training/holdout site composition and baseline standardization.
+- [ ] N18-2f Quantify uncertainty/season sensitivity for fixed neutral-site win discrimination and compare with archived SRS ordering as an outcome-only benchmark. No tuning or refit. Continue N18-3 pregame screening.

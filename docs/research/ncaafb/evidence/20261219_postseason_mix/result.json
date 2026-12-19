@@ -1,0 +1,4195 @@
+{
+  "discrimination": {
+    "ALL": {
+      "n": 119,
+      "wins": 46,
+      "auc": 0.5753424657534246
+    },
+    "NEUTRAL": {
+      "n": 108,
+      "wins": 43,
+      "auc": 0.5434704830053667
+    },
+    "NON_NEUTRAL": {
+      "n": 11,
+      "wins": 3,
+      "auc": 0.9166666666666666
+    }
+  },
+  "composition": {
+    "TRAIN": {
+      "NEUTRAL": {
+        "n": 264,
+        "wins": 126,
+        "rate": 0.4772727272727273,
+        "share": 0.9635036496350365,
+        "positive_srs": 114,
+        "mean_srs": -0.6159853566325669
+      },
+      "NON_NEUTRAL": {
+        "n": 10,
+        "wins": 4,
+        "rate": 0.4,
+        "share": 0.0364963503649635,
+        "positive_srs": 4,
+        "mean_srs": -2.181468865735765
+      }
+    },
+    "HOLDOUT": {
+      "NEUTRAL": {
+        "n": 108,
+        "wins": 43,
+        "rate": 0.39814814814814814,
+        "share": 0.907563025210084,
+        "positive_srs": 44,
+        "mean_srs": -1.6664690345859203
+      },
+      "NON_NEUTRAL": {
+        "n": 11,
+        "wins": 3,
+        "rate": 0.2727272727272727,
+        "share": 0.09243697478991597,
+        "positive_srs": 1,
+        "mean_srs": -9.369488903948353
+      }
+    }
+  },
+  "decomposition": {
+    "train_rate": 0.4744525547445255,
+    "test_rate": 0.3865546218487395,
+    "standardized_reference": 0.4701298701298701,
+    "mix_change": -0.004322684614655403,
+    "within_change": -0.08357524828113061,
+    "total_change": -0.08789793289578601,
+    "conditional_intervals": {
+      "mix": [
+        -0.01792642737254163,
+        0.010467677449214619
+      ],
+      "within": [
+        -0.1847994652406417,
+        0.020933919022154177
+      ],
+      "total": [
+        -0.18941299147396184,
+        0.016600472305709876
+      ]
+    }
+  },
+  "by_year": {
+    "2015": {
+      "NEUTRAL": [
+        40,
+        16
+      ],
+      "NON_NEUTRAL": [
+        0,
+        0
+      ]
+    },
+    "2016": {
+      "NEUTRAL": [
+        37,
+        16
+      ],
+      "NON_NEUTRAL": [
+        3,
+        1
+      ]
+    },
+    "2017": {
+      "NEUTRAL": [
+        35,
+        20
+      ],
+      "NON_NEUTRAL": [
+        4,
+        2
+      ]
+    },
+    "2018": {
+      "NEUTRAL": [
+        37,
+        14
+      ],
+      "NON_NEUTRAL": [
+        1,
+        1
+      ]
+    },
+    "2019": {
+      "NEUTRAL": [
+        37,
+        21
+      ],
+      "NON_NEUTRAL": [
+        2,
+        0
+      ]
+    },
+    "2021": {
+      "NEUTRAL": [
+        37,
+        17
+      ],
+      "NON_NEUTRAL": [
+        0,
+        0
+      ]
+    },
+    "2022": {
+      "NEUTRAL": [
+        41,
+        22
+      ],
+      "NON_NEUTRAL": [
+        0,
+        0
+      ]
+    },
+    "2023": {
+      "NEUTRAL": [
+        40,
+        17
+      ],
+      "NON_NEUTRAL": [
+        1,
+        0
+      ]
+    },
+    "2024": {
+      "NEUTRAL": [
+        34,
+        16
+      ],
+      "NON_NEUTRAL": [
+        5,
+        1
+      ]
+    },
+    "2025": {
+      "NEUTRAL": [
+        34,
+        10
+      ],
+      "NON_NEUTRAL": [
+        5,
+        2
+      ]
+    }
+  },
+  "source_hashes": {
+    "training.csv": "d31aaf3a0cfa0be64e1d07a96807348543c4ba0c5e6227407fbaf38ae4bfd1cd",
+    "holdout.csv": "e8575ace5a7895e7ce473e756d065d04dcfdabb6e343180c9730ebd453d06c3a",
+    "parameters.json": "c24438cbf5e3bc4e5eee7f15e53016cc8a5abf42dd551a53fb2dd0f54766981e"
+  },
+  "sources": [
+    {
+      "year": 2015,
+      "raw_sha256": "a14ab190b04cef96cc22266544c7ca7e8c594ec1b18b53fad673afc74b55042b",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2015&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:53:56.299486+00:00",
+      "sha256": "a14ab190b04cef96cc22266544c7ca7e8c594ec1b18b53fad673afc74b55042b"
+    },
+    {
+      "year": 2016,
+      "raw_sha256": "31366ecf89b74c7aee5c3007c4ad25425533a7d6cc480b689d63bd9a0a27f5bd",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2016&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:54:05.855448+00:00",
+      "sha256": "31366ecf89b74c7aee5c3007c4ad25425533a7d6cc480b689d63bd9a0a27f5bd"
+    },
+    {
+      "year": 2017,
+      "raw_sha256": "db64c87b534e56de2f3c5e3ef87f7fd35a52c8c6ff304dab06ccd7719b456859",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2017&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:54:15.824872+00:00",
+      "sha256": "db64c87b534e56de2f3c5e3ef87f7fd35a52c8c6ff304dab06ccd7719b456859"
+    },
+    {
+      "year": 2018,
+      "raw_sha256": "24e0822b6c70dcf60602d125f3f15caffc377918aef911b4886fc93e8438a63e",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:54:28.686697+00:00",
+      "sha256": "24e0822b6c70dcf60602d125f3f15caffc377918aef911b4886fc93e8438a63e"
+    },
+    {
+      "year": 2019,
+      "raw_sha256": "037bac3f20a443016a689412135696bdfd8fb3debcc30dd14aacc85f365ad583",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2019&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:54:38.529288+00:00",
+      "sha256": "037bac3f20a443016a689412135696bdfd8fb3debcc30dd14aacc85f365ad583"
+    },
+    {
+      "year": 2021,
+      "raw_sha256": "ef6feb567fb7fdbd0ffc36316ad90dfca86499d1f956c6f2ae15b2f8fb662b2b",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2021&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:54:48.037963+00:00",
+      "sha256": "ef6feb567fb7fdbd0ffc36316ad90dfca86499d1f956c6f2ae15b2f8fb662b2b"
+    },
+    {
+      "year": 2022,
+      "raw_sha256": "e621bfe60cf878950da4779e1f073c34ee74037cd90b015c42b6f24816cd5ac2",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2022&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:54:57.184222+00:00",
+      "sha256": "e621bfe60cf878950da4779e1f073c34ee74037cd90b015c42b6f24816cd5ac2"
+    },
+    {
+      "year": 2023,
+      "raw_sha256": "2655c80d1d4df7d30452c37339ddb4b7b0986ff1652d15188c351ef142a3c4ab",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2023&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:55:06.412898+00:00",
+      "sha256": "2655c80d1d4df7d30452c37339ddb4b7b0986ff1652d15188c351ef142a3c4ab"
+    },
+    {
+      "year": 2024,
+      "raw_sha256": "2711e7ab773755aeb29cec93925b4972e7684586b103464e4d866841f11dccb7",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2024&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:55:16.016097+00:00",
+      "sha256": "2711e7ab773755aeb29cec93925b4972e7684586b103464e4d866841f11dccb7"
+    },
+    {
+      "year": 2025,
+      "raw_sha256": "7ff9851851327af004a3679ba3bacf187b8be7349702b36c7e3631bb7b3cf898",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2025&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-18T19:55:25.849236+00:00",
+      "sha256": "7ff9851851327af004a3679ba3bacf187b8be7349702b36c7e3631bb7b3cf898"
+    }
+  ],
+  "rows": [
+    {
+      "id": "400852668",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 1,
+      "srs": 10.798747389261884,
+      "slope": -0.5224564702735766
+    },
+    {
+      "id": "400852684",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -2.387920457529198,
+      "slope": 0.7355374499129015
+    },
+    {
+      "id": "400852685",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -9.170425326639961,
+      "slope": 1.1967515285167147
+    },
+    {
+      "id": "400852683",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.7597709868079736,
+      "slope": -2.1400277892532173
+    },
+    {
+      "id": "400852686",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.5957940080954529,
+      "slope": 1.74720350524743
+    },
+    {
+      "id": "400852687",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.6886676059355281,
+      "slope": 0.4001095614039244
+    },
+    {
+      "id": "400852708",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -6.146768399435976,
+      "slope": 0.7901057750201079
+    },
+    {
+      "id": "400852709",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.1076841902459442,
+      "slope": 0.43498719458126445
+    },
+    {
+      "id": "400852710",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 4.486429524198035,
+      "slope": 0.8188055394523819
+    },
+    {
+      "id": "400852711",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -15.206060604930649,
+      "slope": -2.1234062952608688
+    },
+    {
+      "id": "400852713",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.027998303858332,
+      "slope": 0.05799496077197125
+    },
+    {
+      "id": "400852714",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.9803395932625278,
+      "slope": -0.5619437839094337
+    },
+    {
+      "id": "400852715",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.7480183462809435,
+      "slope": -0.2858980499392015
+    },
+    {
+      "id": "400852716",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.403298425952027,
+      "slope": 1.0834347180356936
+    },
+    {
+      "id": "400852717",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 13.076600011025132,
+      "slope": 0.133775733883722
+    },
+    {
+      "id": "400852718",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -2.4930288782760464,
+      "slope": 0.31749243991196463
+    },
+    {
+      "id": "400852719",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -15.225171957067182,
+      "slope": 0.01715031898313893
+    },
+    {
+      "id": "400852720",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 4.093537818881424,
+      "slope": -0.42378505324627047
+    },
+    {
+      "id": "400852721",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.9663110757743283,
+      "slope": 1.110927663551383
+    },
+    {
+      "id": "400852722",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.953190087595523,
+      "slope": -0.698686198447794
+    },
+    {
+      "id": "400852723",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 8.790911072270799,
+      "slope": 0.7534907027352403
+    },
+    {
+      "id": "400852724",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.63257920638409,
+      "slope": 1.7038879365976896
+    },
+    {
+      "id": "400852725",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.5475763196355032,
+      "slope": 0.28056385330306344
+    },
+    {
+      "id": "400852726",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 3.0713050106124076,
+      "slope": 0.7134298764227459
+    },
+    {
+      "id": "400852727",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -9.087308031234393,
+      "slope": -0.853444885592992
+    },
+    {
+      "id": "400852728",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.7084558393043814,
+      "slope": 0.27996608325778355
+    },
+    {
+      "id": "400852729",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 1.0474312073311225,
+      "slope": -0.23681949070959582
+    },
+    {
+      "id": "400852730",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 4.02192454968837,
+      "slope": -0.1423972694889887
+    },
+    {
+      "id": "400852731",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -3.944240608711917,
+      "slope": -0.08684066339813834
+    },
+    {
+      "id": "400852733",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 6.486782322247162,
+      "slope": 0.6520539298252451
+    },
+    {
+      "id": "400852732",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.722534259024027,
+      "slope": 0.40453980901732217
+    },
+    {
+      "id": "400852734",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -10.876079158627832,
+      "slope": -0.16166492346414377
+    },
+    {
+      "id": "400852735",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 3.9230902671927197,
+      "slope": -0.08833174796025389
+    },
+    {
+      "id": "400852736",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -2.2551463519388335,
+      "slope": -0.7573103927501358
+    },
+    {
+      "id": "400852737",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 3.830256922644999,
+      "slope": 0.6959608668077993
+    },
+    {
+      "id": "400852738",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.003006173530213374,
+      "slope": -1.4937921597966066
+    },
+    {
+      "id": "400852739",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.273296842405156,
+      "slope": -0.7501132387670104
+    },
+    {
+      "id": "400852740",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -9.250908077998902,
+      "slope": -0.037305669543130915
+    },
+    {
+      "id": "400852741",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.045714392890453,
+      "slope": -0.1534617323906673
+    },
+    {
+      "id": "400852742",
+      "year": 2015,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 10.294848692337103,
+      "slope": -0.8131393760724337
+    },
+    {
+      "id": "400876038",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.522039664908924,
+      "slope": -0.6470572023096701
+    },
+    {
+      "id": "400876039",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 7.849461376153084,
+      "slope": 0.9650078774335505
+    },
+    {
+      "id": "400876040",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.014772694359534,
+      "slope": 0.6951692062260397
+    },
+    {
+      "id": "400903611",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -11.042071431923901,
+      "slope": -0.4563517394006934
+    },
+    {
+      "id": "400876041",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 0.39187456660911835,
+      "slope": -0.2745684183831769
+    },
+    {
+      "id": "400876042",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -16.42613073212724,
+      "slope": 0.28298986679018917
+    },
+    {
+      "id": "400876043",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.3138371321970421,
+      "slope": -0.8055323589878218
+    },
+    {
+      "id": "400876044",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 11.53411495485036,
+      "slope": 0.718873344457595
+    },
+    {
+      "id": "400876045",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -11.273203842353865,
+      "slope": -0.13286816746909236
+    },
+    {
+      "id": "400876046",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.249608805897923,
+      "slope": -0.2542947622981897
+    },
+    {
+      "id": "400876047",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -4.4952860041938365,
+      "slope": -0.16120132292915046
+    },
+    {
+      "id": "400876048",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.731427585341143,
+      "slope": 0.7464403657489278
+    },
+    {
+      "id": "400876049",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": 4.025853242173644,
+      "slope": 0.10035709089524972
+    },
+    {
+      "id": "400876090",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -12.7869709451437,
+      "slope": -1.2033831998732676
+    },
+    {
+      "id": "400876091",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 7.509041460603688,
+      "slope": -0.46632499704808444
+    },
+    {
+      "id": "400876092",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 0.5084694877612268,
+      "slope": 0.07907117948485992
+    },
+    {
+      "id": "400876093",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 13.270531091102814,
+      "slope": 1.6671935604379167
+    },
+    {
+      "id": "400876094",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 13.25537678263291,
+      "slope": 1.2727894479018427
+    },
+    {
+      "id": "400876095",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -12.01227198503318,
+      "slope": 1.1333380750073778
+    },
+    {
+      "id": "400876096",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 8.7474697353886,
+      "slope": 0.06454945251879718
+    },
+    {
+      "id": "400876097",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.7047500640935684,
+      "slope": -0.08839608113085762
+    },
+    {
+      "id": "400876098",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.7404556460943397,
+      "slope": 0.26180158342362847
+    },
+    {
+      "id": "400903226",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -9.088598161404207,
+      "slope": -0.6306104987029484
+    },
+    {
+      "id": "400876099",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.785345562261691,
+      "slope": -0.6418910258364714
+    },
+    {
+      "id": "400876100",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 13.960569522149763,
+      "slope": 0.6164563163831707
+    },
+    {
+      "id": "400876101",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -12.049977600188086,
+      "slope": -0.9431804089088396
+    },
+    {
+      "id": "400876102",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -12.822368982389374,
+      "slope": 0.9069683398286326
+    },
+    {
+      "id": "400876103",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.3348087179425017,
+      "slope": 0.39473845688584186
+    },
+    {
+      "id": "400878692",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.745551697612193,
+      "slope": -0.04556487667540765
+    },
+    {
+      "id": "400876104",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.23077826914922817,
+      "slope": -0.5320262789528485
+    },
+    {
+      "id": "400928102",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -11.004825994553585,
+      "slope": -0.9011637821515555
+    },
+    {
+      "id": "400876105",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 20.241344582849678,
+      "slope": -0.3130062501861108
+    },
+    {
+      "id": "400876106",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.5132822652950289,
+      "slope": 1.1285272149116736
+    },
+    {
+      "id": "400876113",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.020459367050932,
+      "slope": -0.9544545575343588
+    },
+    {
+      "id": "400876107",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.735712562660069,
+      "slope": 0.8990225821824951
+    },
+    {
+      "id": "400876108",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 12.340982591867423,
+      "slope": -0.6383688531180155
+    },
+    {
+      "id": "400876109",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -6.316491426130339,
+      "slope": -1.321342959889898
+    },
+    {
+      "id": "400876110",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.712927314842972,
+      "slope": -0.05112032864340321
+    },
+    {
+      "id": "400876111",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.6145236627055048,
+      "slope": -0.9043338392522642
+    },
+    {
+      "id": "400876112",
+      "year": 2016,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.261137667935479,
+      "slope": -0.08082007212739056
+    },
+    {
+      "id": "400953322",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 9.440058051019918,
+      "slope": 1.1597718848263532
+    },
+    {
+      "id": "400953409",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.4754358888673913,
+      "slope": 0.7116203411908317
+    },
+    {
+      "id": "400953323",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.705103896216217,
+      "slope": -1.531464107290268
+    },
+    {
+      "id": "400953324",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.0552231402515773,
+      "slope": 0.11119863658078383
+    },
+    {
+      "id": "400953325",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -9.117904714349487,
+      "slope": 1.2034014999719898
+    },
+    {
+      "id": "400953386",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -15.922033235441713,
+      "slope": -0.11853859491977622
+    },
+    {
+      "id": "400954523",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -13.18220554067413,
+      "slope": 0.6387152719402505
+    },
+    {
+      "id": "400953387",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 8.537867069243504,
+      "slope": -0.9442289596172647
+    },
+    {
+      "id": "400953388",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -16.68427463337686,
+      "slope": 0.4653280757499041
+    },
+    {
+      "id": "400953389",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.4925782869178015,
+      "slope": 1.1089082639236163
+    },
+    {
+      "id": "400953390",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.45110481782899825,
+      "slope": 0.18425643845030898
+    },
+    {
+      "id": "400953391",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 5.540223276158796,
+      "slope": -0.07776776615693407
+    },
+    {
+      "id": "400953392",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -8.641134323316736,
+      "slope": 0.9640170667024992
+    },
+    {
+      "id": "400953393",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.0230826966135709,
+      "slope": 0.29093305439803596
+    },
+    {
+      "id": "400953395",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.5381609299503207,
+      "slope": 0.9531960363375864
+    },
+    {
+      "id": "400953394",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 6.5042418474816985,
+      "slope": 0.62346210165443
+    },
+    {
+      "id": "400953396",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.315204427919857,
+      "slope": 0.09686680448514168
+    },
+    {
+      "id": "400953397",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -21.04201426112335,
+      "slope": -0.22051600834858437
+    },
+    {
+      "id": "400953398",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 4.864617906737495,
+      "slope": 0.09124488405130726
+    },
+    {
+      "id": "400959398",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.546278346641538,
+      "slope": -0.15440937444930256
+    },
+    {
+      "id": "400953399",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 6.227630921059651,
+      "slope": -0.18088394621821938
+    },
+    {
+      "id": "400953400",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.007226960286615,
+      "slope": 0.5051264850731152
+    },
+    {
+      "id": "400953416",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.9766222536964477,
+      "slope": -0.2565188621033826
+    },
+    {
+      "id": "400953401",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -5.066154486076009,
+      "slope": 1.3816804104551412
+    },
+    {
+      "id": "400959397",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -2.270754331492242,
+      "slope": -0.76405970775693
+    },
+    {
+      "id": "400953402",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 10.074311198175025,
+      "slope": 0.42627871273363244
+    },
+    {
+      "id": "400953417",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 8.519477342568981,
+      "slope": -0.5052219639404719
+    },
+    {
+      "id": "400953403",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -16.470726041397505,
+      "slope": -0.7500378240989776
+    },
+    {
+      "id": "400966332",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -9.746285437180688,
+      "slope": 0.05238142109882099
+    },
+    {
+      "id": "400953404",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -16.024605911401792,
+      "slope": 0.017776788487987014
+    },
+    {
+      "id": "400953405",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.025254759109705,
+      "slope": 1.2423978487906426
+    },
+    {
+      "id": "400953406",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.1165977858572198,
+      "slope": -0.8336911013696724
+    },
+    {
+      "id": "400953407",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -9.341935384199758,
+      "slope": -0.2763739434066722
+    },
+    {
+      "id": "400953408",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.5169905360285405,
+      "slope": 1.844985929559666
+    },
+    {
+      "id": "400953410",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 8.993925739120094,
+      "slope": 0.00291190508957051
+    },
+    {
+      "id": "400953411",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -6.307965808915515,
+      "slope": -0.03373740077539794
+    },
+    {
+      "id": "400953414",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 11.683206819422079,
+      "slope": -0.9493860654948776
+    },
+    {
+      "id": "400953412",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.919565684718755,
+      "slope": 0.16692259564811063
+    },
+    {
+      "id": "400953413",
+      "year": 2017,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.3340516266951319,
+      "slope": -1.3330440689918484
+    },
+    {
+      "id": "401035253",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.6020279358168157,
+      "slope": -0.5062522775460181
+    },
+    {
+      "id": "401032054",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 15.310096617099259,
+      "slope": 0.6511334142602194
+    },
+    {
+      "id": "401032055",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.462640612460056,
+      "slope": 0.08956720875551999
+    },
+    {
+      "id": "401032056",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 0.13038853340083367,
+      "slope": 0.542497678207895
+    },
+    {
+      "id": "401032057",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.421482949534409,
+      "slope": 0.6021132033268122
+    },
+    {
+      "id": "401032058",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.6523579481536812,
+      "slope": -0.3479862120974912
+    },
+    {
+      "id": "401032059",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -10.50021310380627,
+      "slope": -0.4053746159931597
+    },
+    {
+      "id": "401032060",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 1,
+      "srs": 3.737492122229763,
+      "slope": -0.13592355813785256
+    },
+    {
+      "id": "401032061",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -4.223767322534842,
+      "slope": -0.5973765155211536
+    },
+    {
+      "id": "401032062",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -11.81471118156862,
+      "slope": 0.12993899697482655
+    },
+    {
+      "id": "401032063",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 3.996100555792429,
+      "slope": -1.6024190581837692
+    },
+    {
+      "id": "401032064",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.001600743912109,
+      "slope": -0.24999781066781634
+    },
+    {
+      "id": "401032065",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 6.888198301295618,
+      "slope": -0.07431948424821942
+    },
+    {
+      "id": "401032066",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "AWAY_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.9070339703156485,
+      "slope": 1.1746732955185935
+    },
+    {
+      "id": "401032068",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.9343780789657323,
+      "slope": 0.6794894777389626
+    },
+    {
+      "id": "401032069",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.608340529133133,
+      "slope": 0.040531037208295956
+    },
+    {
+      "id": "401032070",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 7.441543489475039,
+      "slope": 1.770351527549753
+    },
+    {
+      "id": "401032071",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.2147943466911713,
+      "slope": 1.2165301098844146
+    },
+    {
+      "id": "401032072",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -11.870070203415002,
+      "slope": -0.17419159503926435
+    },
+    {
+      "id": "401032073",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.35844924746109,
+      "slope": 0.0006275558157636148
+    },
+    {
+      "id": "401032074",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 12.501205348435791,
+      "slope": -1.262699878169427
+    },
+    {
+      "id": "401032075",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.4650104610351207,
+      "slope": -0.011695335244737148
+    },
+    {
+      "id": "401032076",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -4.317415431050986,
+      "slope": 1.22993731389501
+    },
+    {
+      "id": "401032077",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 10.118170026076275,
+      "slope": 0.3067334194778487
+    },
+    {
+      "id": "401035252",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.9311501227426211,
+      "slope": 0.8252368666699093
+    },
+    {
+      "id": "401032079",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -15.255033188704157,
+      "slope": -0.22898066920397042
+    },
+    {
+      "id": "401032078",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -17.23900563446996,
+      "slope": -0.12653534640940264
+    },
+    {
+      "id": "401032080",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 15.017345250063162,
+      "slope": -0.45276034567450274
+    },
+    {
+      "id": "401035251",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.574611130397843,
+      "slope": 0.346318931106617
+    },
+    {
+      "id": "401035254",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 1.0048237882474709,
+      "slope": -1.3307874868443146
+    },
+    {
+      "id": "401032081",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 13.334699069192588,
+      "slope": 0.7926796018039575
+    },
+    {
+      "id": "401035250",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -8.402399647677505,
+      "slope": -0.4853961478668938
+    },
+    {
+      "id": "401032082",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.483103154158545,
+      "slope": 0.9589581091446188
+    },
+    {
+      "id": "401032083",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 5.982401640714674,
+      "slope": 1.1108056613593278
+    },
+    {
+      "id": "401032084",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 3.1426376599775523,
+      "slope": 0.13271566908058824
+    },
+    {
+      "id": "401032088",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.841468946534242,
+      "slope": 0.12753825951416214
+    },
+    {
+      "id": "401032085",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.074128095544308,
+      "slope": -0.0593246124950646
+    },
+    {
+      "id": "401032086",
+      "year": 2018,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -17.682336163763964,
+      "slope": -0.5117242550600313
+    },
+    {
+      "id": "401135260",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 6.3161654438141355,
+      "slope": -0.7588740173215908
+    },
+    {
+      "id": "401135261",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.936172142636819,
+      "slope": -0.9992682635505834
+    },
+    {
+      "id": "401135263",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.286228637766618,
+      "slope": 0.14558331454927198
+    },
+    {
+      "id": "401147693",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -10.126462053650306,
+      "slope": -0.5755016388570515
+    },
+    {
+      "id": "401135264",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.2047971990621793,
+      "slope": -0.3132552121535727
+    },
+    {
+      "id": "401135265",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.533963166159248,
+      "slope": 1.2250374672651554
+    },
+    {
+      "id": "401135266",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.8471536483882005,
+      "slope": 0.864350298836082
+    },
+    {
+      "id": "401135267",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 21.64758053520323,
+      "slope": 0.749166401400218
+    },
+    {
+      "id": "401135268",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 19.168762905349592,
+      "slope": 0.17138758307380159
+    },
+    {
+      "id": "401135269",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NON_NEUTRAL",
+      "venue_match": "UNKNOWN",
+      "win": 0,
+      "srs": -1.5134538520234821,
+      "slope": -1.815276491183344
+    },
+    {
+      "id": "401135270",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -6.953324557607544,
+      "slope": 0.8334058856708256
+    },
+    {
+      "id": "401135271",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 10.862991908108866,
+      "slope": -1.961378771311571
+    },
+    {
+      "id": "401135272",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 7.210298047085438,
+      "slope": -0.13665202589706793
+    },
+    {
+      "id": "401135273",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 7.7640642790369245,
+      "slope": -0.11897945534663057
+    },
+    {
+      "id": "401135274",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 1.7435639771042943,
+      "slope": -0.23778830706911763
+    },
+    {
+      "id": "401136253",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.8432655492561985,
+      "slope": 0.5068222150366662
+    },
+    {
+      "id": "401135275",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.1314908302284667,
+      "slope": 0.6738221214736949
+    },
+    {
+      "id": "401135276",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 0.3142605374250955,
+      "slope": 1.0669371736361426
+    },
+    {
+      "id": "401135277",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.514032134222081,
+      "slope": 1.6849681219545267
+    },
+    {
+      "id": "401135278",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.910497850955622,
+      "slope": -1.1515249399088623
+    },
+    {
+      "id": "401135279",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -10.261413372229988,
+      "slope": 0.643392366729526
+    },
+    {
+      "id": "401135280",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 4.419089846416415,
+      "slope": 1.121978971313747
+    },
+    {
+      "id": "401135281",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 8.353389033149686,
+      "slope": 0.9831280839126113
+    },
+    {
+      "id": "401136254",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 4.187700496028626,
+      "slope": 0.855754693478217
+    },
+    {
+      "id": "401135282",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 18.1965650032746,
+      "slope": 0.4715413652013662
+    },
+    {
+      "id": "401135283",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.3850911218864219,
+      "slope": -0.8322487971848522
+    },
+    {
+      "id": "401136255",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.627959967281812,
+      "slope": -0.5205110835608424
+    },
+    {
+      "id": "401135284",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.29218879589348035,
+      "slope": -0.4027350631902369
+    },
+    {
+      "id": "401147695",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 11.378541754646342,
+      "slope": 0.7834119980206417
+    },
+    {
+      "id": "401135285",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 8.74442892915426,
+      "slope": -1.0241094710772696
+    },
+    {
+      "id": "401135286",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.19351333853469,
+      "slope": -0.19935176022181694
+    },
+    {
+      "id": "401135287",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -9.832977843923626,
+      "slope": -0.9521839478486054
+    },
+    {
+      "id": "401135288",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.0726295360188765,
+      "slope": -0.5207153578098094
+    },
+    {
+      "id": "401135289",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.237545201651926,
+      "slope": -1.7768280022566312
+    },
+    {
+      "id": "401135290",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -11.64381925383194,
+      "slope": 0.706062618036791
+    },
+    {
+      "id": "401135291",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 4.406291094853401,
+      "slope": -0.55767425606327
+    },
+    {
+      "id": "401135292",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 14.39712728862581,
+      "slope": 0.16992298831299135
+    },
+    {
+      "id": "401135293",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -10.68213204113161,
+      "slope": -0.6197057634168968
+    },
+    {
+      "id": "401135294",
+      "year": 2019,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 19.038973015978936,
+      "slope": 1.4757733770516732
+    },
+    {
+      "id": "401331164",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -8.419804397106377,
+      "slope": 0.16036554170203488
+    },
+    {
+      "id": "401331165",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -13.224205090009676,
+      "slope": 0.22215117488764075
+    },
+    {
+      "id": "401331166",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.302818758226911,
+      "slope": 1.1144917837651513
+    },
+    {
+      "id": "401331167",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -17.311859740014384,
+      "slope": -0.677262892537041
+    },
+    {
+      "id": "401331168",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -9.290227238642283,
+      "slope": -0.39733414042726184
+    },
+    {
+      "id": "401331169",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -9.00995363333321,
+      "slope": -0.044862772057942035
+    },
+    {
+      "id": "401331170",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -4.717648716686906,
+      "slope": 1.519191564768266
+    },
+    {
+      "id": "401331171",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.72877634322872,
+      "slope": 0.5859300869067254
+    },
+    {
+      "id": "401331172",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.941963027362405,
+      "slope": -0.1392562546481572
+    },
+    {
+      "id": "401331213",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -10.301253156663257,
+      "slope": 0.4848111182178702
+    },
+    {
+      "id": "401331214",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.0303446892521837,
+      "slope": -0.2177039595168172
+    },
+    {
+      "id": "401331215",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.240517273681531,
+      "slope": -0.03316660506626387
+    },
+    {
+      "id": "401391158",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.812182150537177,
+      "slope": 1.0598805128243938
+    },
+    {
+      "id": "401331216",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -11.071185974609284,
+      "slope": -0.5335162821476765
+    },
+    {
+      "id": "401331218",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.3268428408788413,
+      "slope": 0.23216097488221818
+    },
+    {
+      "id": "401331219",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -14.982613997025718,
+      "slope": -0.3767565074641346
+    },
+    {
+      "id": "401331221",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -3.89008032803358,
+      "slope": -0.6094453677760479
+    },
+    {
+      "id": "401331222",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.0628516048580217,
+      "slope": 1.537579001273215
+    },
+    {
+      "id": "401331223",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 9.524183736754736,
+      "slope": -0.33741397757382735
+    },
+    {
+      "id": "401331224",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.675577350341774,
+      "slope": -0.5719955636306422
+    },
+    {
+      "id": "401331226",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -6.908480039614762,
+      "slope": 0.5659081586313282
+    },
+    {
+      "id": "401331227",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -3.36802481162392,
+      "slope": -0.007319350241794004
+    },
+    {
+      "id": "401331228",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.7634207667004933,
+      "slope": -0.5398439463998258
+    },
+    {
+      "id": "401331229",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 7.583042004663193,
+      "slope": 0.8475920952484363
+    },
+    {
+      "id": "401331230",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.4084064282788553,
+      "slope": -0.22407066300478462
+    },
+    {
+      "id": "401331231",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 3.6611413432943625,
+      "slope": 0.8890070791138207
+    },
+    {
+      "id": "401331232",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.652620265130988,
+      "slope": -0.8666627679280208
+    },
+    {
+      "id": "401331233",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 16.18698921816631,
+      "slope": 0.4157288135683338
+    },
+    {
+      "id": "401331654",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 12.925325389905687,
+      "slope": 0.5228548623391256
+    },
+    {
+      "id": "401331235",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -9.419929177566058,
+      "slope": -0.6305515830293672
+    },
+    {
+      "id": "401331234",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 9.42589727824624,
+      "slope": -1.6778978427347595
+    },
+    {
+      "id": "401331236",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 3.0007954108989523,
+      "slope": -0.2911087596131033
+    },
+    {
+      "id": "401331237",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.719191563656608,
+      "slope": -1.495841850265844
+    },
+    {
+      "id": "401331238",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.227903460503029,
+      "slope": -0.8759511956229566
+    },
+    {
+      "id": "401331239",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.485819705893931,
+      "slope": 1.1097152190032467
+    },
+    {
+      "id": "401331240",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.8640481195740009,
+      "slope": -0.2133946251792615
+    },
+    {
+      "id": "401331241",
+      "year": 2021,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.5879235369087787,
+      "slope": 0.6158721692287795
+    },
+    {
+      "id": "401441993",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.927448448686022,
+      "slope": 0.18930682908303656
+    },
+    {
+      "id": "401441994",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.385190588779853,
+      "slope": -0.8555193496412576
+    },
+    {
+      "id": "401441995",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -5.444993474491201,
+      "slope": 0.22506237747065364
+    },
+    {
+      "id": "401441999",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.3314702014247466,
+      "slope": -0.05999670254130007
+    },
+    {
+      "id": "401442038",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 7.708607925679672,
+      "slope": -1.4940894669062632
+    },
+    {
+      "id": "401442041",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.702055170652642,
+      "slope": 0.4256121276713699
+    },
+    {
+      "id": "401441997",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 5.04960516846337,
+      "slope": -0.01960506343574689
+    },
+    {
+      "id": "401442001",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -9.256848557124083,
+      "slope": -0.34222083090187144
+    },
+    {
+      "id": "401442003",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 14.512514805944399,
+      "slope": -0.2617026758878434
+    },
+    {
+      "id": "401442004",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -8.382459802808368,
+      "slope": 0.5354275009740376
+    },
+    {
+      "id": "401442006",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.0019554366987257765,
+      "slope": -1.2698707818538688
+    },
+    {
+      "id": "401442039",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.687508556613139,
+      "slope": 0.17963226090555243
+    },
+    {
+      "id": "401442040",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 11.889016853886572,
+      "slope": -0.18515662632937038
+    },
+    {
+      "id": "401442042",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.420989905406813,
+      "slope": 1.1611942174829264
+    },
+    {
+      "id": "401442007",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.6498377219811822,
+      "slope": -0.8586645012468453
+    },
+    {
+      "id": "401442009",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -5.019439165192869,
+      "slope": -0.3778387954402369
+    },
+    {
+      "id": "401442037",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -4.685209955645631,
+      "slope": 2.3565305883260503
+    },
+    {
+      "id": "401441998",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.036205787772090936,
+      "slope": 1.1557642396143644
+    },
+    {
+      "id": "401442000",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 15.100315760482935,
+      "slope": -0.23324208871199154
+    },
+    {
+      "id": "401442002",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.029956047167528,
+      "slope": -0.8293357770925276
+    },
+    {
+      "id": "401442005",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.324834449049705,
+      "slope": 0.42958394360632696
+    },
+    {
+      "id": "401442008",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 3.2458200012592844,
+      "slope": -0.87717984475759
+    },
+    {
+      "id": "401442030",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.7012101437418234,
+      "slope": 0.049047903904690326
+    },
+    {
+      "id": "401470891",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 11.484038282408848,
+      "slope": 0.8220250812101597
+    },
+    {
+      "id": "401442031",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.802212906277088,
+      "slope": -0.08111447610166315
+    },
+    {
+      "id": "401442032",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.853293225569447,
+      "slope": -0.6706930943091924
+    },
+    {
+      "id": "401442033",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.361148295446473,
+      "slope": 0.29334436320125795
+    },
+    {
+      "id": "401442034",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 12.692914164158157,
+      "slope": -0.8980230380959402
+    },
+    {
+      "id": "401442035",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 4.122823620854874,
+      "slope": 0.41104021450361755
+    },
+    {
+      "id": "401443542",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.363889126495984,
+      "slope": 0.40071517554652497
+    },
+    {
+      "id": "401442036",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.650804498835388,
+      "slope": -0.8670571867085226
+    },
+    {
+      "id": "401443543",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 7.364748748077581,
+      "slope": 0.00038406020612757885
+    },
+    {
+      "id": "401442019",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 14.290197964429716,
+      "slope": 0.8595349935295917
+    },
+    {
+      "id": "401442017",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 0.16324120303421452,
+      "slope": -0.981325218582001
+    },
+    {
+      "id": "401442018",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.2296389138177055,
+      "slope": -0.3848262554949365
+    },
+    {
+      "id": "401442016",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -3.981680291832248,
+      "slope": -0.10561563918228956
+    },
+    {
+      "id": "401442015",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -5.260942004425971,
+      "slope": -0.6295809024616639
+    },
+    {
+      "id": "401442011",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.4367413247851992,
+      "slope": -0.8075607648141435
+    },
+    {
+      "id": "401442012",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 9.907488324965119,
+      "slope": -1.102595032149348
+    },
+    {
+      "id": "401442013",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -3.8723154477326567,
+      "slope": 0.5351905342930934
+    },
+    {
+      "id": "401442014",
+      "year": 2022,
+      "split": "TRAIN",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.095888564695766,
+      "slope": -0.988470746723398
+    },
+    {
+      "id": "401551733",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.4763656174611084,
+      "slope": -0.35024085469069755
+    },
+    {
+      "id": "401551751",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 4.424937146137761,
+      "slope": -0.43075773918444576
+    },
+    {
+      "id": "401551731",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -2.8856775292321983,
+      "slope": 0.09358317018063257
+    },
+    {
+      "id": "401551732",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.6125516775788498,
+      "slope": 0.7008929992109691
+    },
+    {
+      "id": "401551752",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.249912851743229,
+      "slope": -1.9516697521973807
+    },
+    {
+      "id": "401551753",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.7336572103977463,
+      "slope": 1.584244439286263
+    },
+    {
+      "id": "401551469",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.766349126073818,
+      "slope": 0.13681815929447366
+    },
+    {
+      "id": "401551735",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.847776886979731,
+      "slope": -0.36795536744562524
+    },
+    {
+      "id": "401551737",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -10.896367418534227,
+      "slope": 0.9238829891462976
+    },
+    {
+      "id": "401551754",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -5.49275382046023,
+      "slope": 0.2329806644791832
+    },
+    {
+      "id": "401551739",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.5241828201210517,
+      "slope": 0.6091219049902122
+    },
+    {
+      "id": "401551741",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.2147964005957483,
+      "slope": -0.0036946522896666445
+    },
+    {
+      "id": "401551742",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 8.977928065329097,
+      "slope": 0.8322230962375993
+    },
+    {
+      "id": "401551743",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.2729067177730453,
+      "slope": 0.05756918454321677
+    },
+    {
+      "id": "401551755",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -24.277419198420695,
+      "slope": 0.8990649734888763
+    },
+    {
+      "id": "401551744",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 10.738032801001465,
+      "slope": -0.25227439311199584
+    },
+    {
+      "id": "401551746",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -7.8488632496728,
+      "slope": -1.2445591617450593
+    },
+    {
+      "id": "401551756",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.6060119675509963,
+      "slope": 0.7100906955367732
+    },
+    {
+      "id": "401551748",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -2.7142361689261136,
+      "slope": 0.1725000784088273
+    },
+    {
+      "id": "401551757",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 11.133690191894132,
+      "slope": 1.6499196114073882
+    },
+    {
+      "id": "401551758",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.02210315110155,
+      "slope": 0.5995981151273055
+    },
+    {
+      "id": "401551761",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 1.5268102347978996,
+      "slope": -0.26101368078058623
+    },
+    {
+      "id": "401581109",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.5215586913408838,
+      "slope": -0.30074789844862226
+    },
+    {
+      "id": "401551749",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 8.208738322305575,
+      "slope": 0.4812551453432874
+    },
+    {
+      "id": "401551750",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 17.588698988961735,
+      "slope": 0.9422112517645269
+    },
+    {
+      "id": "401551762",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -7.03832264921264,
+      "slope": -0.6595426202450521
+    },
+    {
+      "id": "401551764",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -14.677698183462761,
+      "slope": 1.0621135051323967
+    },
+    {
+      "id": "401551765",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -8.58214138833823,
+      "slope": 0.05027568995737647
+    },
+    {
+      "id": "401551766",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.178978846648025,
+      "slope": -0.39764991366880326
+    },
+    {
+      "id": "401551798",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -5.706511700672756,
+      "slope": -0.32379738709145583
+    },
+    {
+      "id": "401551767",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": 10.55519023514949,
+      "slope": 0.5800601856727285
+    },
+    {
+      "id": "401551768",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -11.27809275530753,
+      "slope": 0.639255318628637
+    },
+    {
+      "id": "401551769",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -15.019306300604775,
+      "slope": -0.294595951746923
+    },
+    {
+      "id": "401551770",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.4323777125837047,
+      "slope": -0.0463459166624178
+    },
+    {
+      "id": "401551773",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.1168157649834747,
+      "slope": -0.30188722193645035
+    },
+    {
+      "id": "401554566",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.8296479989651857,
+      "slope": -0.8625026683916959
+    },
+    {
+      "id": "401551778",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -16.851233168480526,
+      "slope": -0.08417951788397317
+    },
+    {
+      "id": "401551780",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.882919533276268,
+      "slope": -0.07405776748624912
+    },
+    {
+      "id": "401551782",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -22.62905253180989,
+      "slope": 0.09627960326885177
+    },
+    {
+      "id": "401551786",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.540935669487848,
+      "slope": 0.2602867060104238
+    },
+    {
+      "id": "401551788",
+      "year": 2023,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 4.0633962677327595,
+      "slope": 1.247609438979604
+    },
+    {
+      "id": "401677077",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 10.427458411807883,
+      "slope": 0.25723451997144503
+    },
+    {
+      "id": "401677080",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.4848366075356587,
+      "slope": 2.1430803380912034
+    },
+    {
+      "id": "401677079",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -15.472477131133854,
+      "slope": -0.06417876299032677
+    },
+    {
+      "id": "401677081",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.835014071285337,
+      "slope": -0.8324925479371711
+    },
+    {
+      "id": "401677082",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 6.300307690621542,
+      "slope": 0.8876575209812394
+    },
+    {
+      "id": "401677083",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 4.523235043856463,
+      "slope": 0.4044785528052375
+    },
+    {
+      "id": "401677084",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.299649988424152,
+      "slope": -1.978448946729878
+    },
+    {
+      "id": "401677179",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -6.720810849380207,
+      "slope": -0.5445350152618132
+    },
+    {
+      "id": "401677178",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.080540983031362,
+      "slope": 1.3862561795841744
+    },
+    {
+      "id": "401677176",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -12.949706507711468,
+      "slope": 0.6804507343737708
+    },
+    {
+      "id": "401677177",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -7.279205961112854,
+      "slope": 0.50306443172339
+    },
+    {
+      "id": "401677085",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 1,
+      "srs": -5.926018121696719,
+      "slope": 0.40913437518236206
+    },
+    {
+      "id": "401677086",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 0.34626882531786585,
+      "slope": -1.006152561387949
+    },
+    {
+      "id": "401677087",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 0.2780559210792237,
+      "slope": -0.9517035780530102
+    },
+    {
+      "id": "401677180",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 12.088641374355051,
+      "slope": -0.0805445645569578
+    },
+    {
+      "id": "401677088",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.36430544574153,
+      "slope": 0.487373903135602
+    },
+    {
+      "id": "401677089",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -11.395965085808406,
+      "slope": 0.7941251012601876
+    },
+    {
+      "id": "401677090",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 9.789595691816391,
+      "slope": -0.06024272988850052
+    },
+    {
+      "id": "401677091",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.47251248196479523,
+      "slope": 0.855306909214415
+    },
+    {
+      "id": "401677092",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.70404042418272,
+      "slope": 1.1665113340937732
+    },
+    {
+      "id": "401729867",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 7.113977928621645,
+      "slope": 1.759402118529825
+    },
+    {
+      "id": "401677093",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.8464184966410748,
+      "slope": 0.07889510450895684
+    },
+    {
+      "id": "401677094",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -7.550760813729287,
+      "slope": 1.1195326463619533
+    },
+    {
+      "id": "401677095",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -2.70978896350036,
+      "slope": 0.2875005888178074
+    },
+    {
+      "id": "401677096",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -8.909095204247743,
+      "slope": -1.519555974110213
+    },
+    {
+      "id": "401677097",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -6.30955915699597,
+      "slope": -0.39316373734151855
+    },
+    {
+      "id": "401677188",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 3.2501846370520084,
+      "slope": -0.30187266754113584
+    },
+    {
+      "id": "401677098",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -9.007813109725223,
+      "slope": -0.5970953696410155
+    },
+    {
+      "id": "401677099",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -3.752087914361251,
+      "slope": -0.5993990364037237
+    },
+    {
+      "id": "401677100",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -20.080770701469746,
+      "slope": 0.9301183873441875
+    },
+    {
+      "id": "401677101",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 1.699721793256927,
+      "slope": -0.9255139856847368
+    },
+    {
+      "id": "401677102",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 15.855489990907937,
+      "slope": -3.6402532711319866
+    },
+    {
+      "id": "401677190",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 13.595994566200968,
+      "slope": 2.0437207437782705
+    },
+    {
+      "id": "401677103",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 15.541024234126724,
+      "slope": -0.8031566912461588
+    },
+    {
+      "id": "401677104",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.9662944235474953,
+      "slope": 1.0803065843214292
+    },
+    {
+      "id": "401677105",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -19.81209800542562,
+      "slope": 1.688922889188863
+    },
+    {
+      "id": "401677106",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -14.380089085515506,
+      "slope": 0.3651594590082744
+    },
+    {
+      "id": "401677107",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.954851156199842,
+      "slope": 0.43209488143957625
+    },
+    {
+      "id": "401677108",
+      "year": 2024,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.3567826526177598,
+      "slope": 0.23394579288555628
+    },
+    {
+      "id": "401778302",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -12.405680770923336,
+      "slope": 0.5322440488289033
+    },
+    {
+      "id": "401778303",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.810096776040586,
+      "slope": 0.6204850163968747
+    },
+    {
+      "id": "401778304",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -12.687081742051099,
+      "slope": -0.7181778760939417
+    },
+    {
+      "id": "401778305",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 1.583039741839512,
+      "slope": -1.0433396143647742
+    },
+    {
+      "id": "401838053",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 0.8315950483515007,
+      "slope": 0.22256032352963934
+    },
+    {
+      "id": "401778306",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.07484495906016786,
+      "slope": -0.3982467375135512
+    },
+    {
+      "id": "401778307",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.5546291698275345,
+      "slope": -1.5597969863772847
+    },
+    {
+      "id": "401779840",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.8578252980969481,
+      "slope": -0.38385543258594623
+    },
+    {
+      "id": "401779841",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 1,
+      "srs": 1.7256536223306647,
+      "slope": 1.425658227600381
+    },
+    {
+      "id": "401779842",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -18.044673813408835,
+      "slope": 1.0265391215107271
+    },
+    {
+      "id": "401779843",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "HOME_TEAM_VENUE",
+      "win": 0,
+      "srs": -21.61162226404712,
+      "slope": -0.21103511562440258
+    },
+    {
+      "id": "401778308",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 5.152631471093715,
+      "slope": -0.26933763528269683
+    },
+    {
+      "id": "401778309",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -5.926057254791573,
+      "slope": -0.9545472790363831
+    },
+    {
+      "id": "401778310",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 2.266343957233868,
+      "slope": 1.5134895785265448
+    },
+    {
+      "id": "401778311",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 6.186155192366989,
+      "slope": 1.5705033345288326
+    },
+    {
+      "id": "401778312",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NON_NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -4.042208568856344,
+      "slope": 0.9597217132081255
+    },
+    {
+      "id": "401778313",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -18.52217152007929,
+      "slope": -0.08798348356250826
+    },
+    {
+      "id": "401778314",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.029666222758871985,
+      "slope": -0.13336770398155018
+    },
+    {
+      "id": "401778315",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -12.361992951014116,
+      "slope": 0.5475256157254066
+    },
+    {
+      "id": "401778316",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 5.554073528698851,
+      "slope": -0.023337374478735018
+    },
+    {
+      "id": "401778317",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 9.430364930847064,
+      "slope": -0.15406466571410993
+    },
+    {
+      "id": "401778318",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -1.594954342273506,
+      "slope": -0.02051695967007161
+    },
+    {
+      "id": "401778319",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -12.640034645384407,
+      "slope": 0.6645661910894682
+    },
+    {
+      "id": "401778320",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -3.791223907425924,
+      "slope": 0.006051352291609413
+    },
+    {
+      "id": "401778321",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": 8.374543346360706,
+      "slope": 0.46122752131912836
+    },
+    {
+      "id": "401778322",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -4.678246903839554,
+      "slope": 0.2571414691588913
+    },
+    {
+      "id": "401778323",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 3.9168416877956673,
+      "slope": -0.8963481589962079
+    },
+    {
+      "id": "401778324",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.16176798040427798,
+      "slope": -0.41283710016021186
+    },
+    {
+      "id": "401778325",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -13.462178602682332,
+      "slope": -1.4237313533278393
+    },
+    {
+      "id": "401778326",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -0.2583921925199384,
+      "slope": -0.19257544124845904
+    },
+    {
+      "id": "401778327",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 11.987887951275184,
+      "slope": -1.0556686201987735
+    },
+    {
+      "id": "401778328",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -0.037878040827902026,
+      "slope": -0.3472888882142435
+    },
+    {
+      "id": "401778329",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.3341375597351046,
+      "slope": -0.9535013678300208
+    },
+    {
+      "id": "401778330",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 1.6799340547703334,
+      "slope": 0.18808361907292478
+    },
+    {
+      "id": "401778331",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -17.689815785995084,
+      "slope": 0.053347554199445923
+    },
+    {
+      "id": "401778332",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": -13.865286450111249,
+      "slope": -0.575639297245818
+    },
+    {
+      "id": "401778333",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -7.337206542907622,
+      "slope": 1.908613736355822
+    },
+    {
+      "id": "401778334",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 1,
+      "srs": -1.592956912112789,
+      "slope": 1.0977100431871374
+    },
+    {
+      "id": "401831583",
+      "year": 2025,
+      "split": "HOLDOUT",
+      "site": "NEUTRAL",
+      "venue_match": "NEITHER_TEAM_VENUE",
+      "win": 0,
+      "srs": 2.434435458181218,
+      "slope": 0.3571759971981038
+    }
+  ],
+  "classification_matches": 393,
+  "candidate_probabilities_created": 0,
+  "model_fits": 0,
+  "prospective_admissions": 0,
+  "method": "20000 outcome bootstrap samples within split/year/site cells, seed20261221. Conditional descriptive standardization only."
+}
