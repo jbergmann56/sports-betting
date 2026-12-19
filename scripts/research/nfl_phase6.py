@@ -195,11 +195,50 @@ def first_forecasts(items):
     return list(chosen.values())
 
 
+def december_coverage(runs):
+    """Check original score overlap before deduplication. No prospective admission."""
+    counts = Counter()
+    for rows in runs:
+        groups = {}
+        for r in rows:
+            role = r["release_role"]
+            if role not in ID:
+                continue
+            require(r["model_release_id"] == ID[role], "December release")
+            if r["quote_status"] != "OFFERED_PREGAME":
+                continue
+            pair = groups.setdefault((r["event_id"], r["market"]), {})
+            pair.setdefault(role, [])
+            if r["p_win"] or r["p_win_given_decisive"]:
+                require(not pair[role], "duplicate selection")
+                pair[role].append(r)
+        for (_, market), pair in groups.items():
+            require(set(pair) == set(ID), "missing role")
+            a, b = pair["CHAMPION"], pair["CHALLENGER"]
+            if a and b:
+                x, y = a[0], b[0]
+                keys = ("away", "home", "side", "quote_id", "line", "american_odds",
+                        "quote_as_of_utc", "score_as_of_utc", "start_time_utc")
+                if x["side"] != y["side"]:
+                    label = "opposite_sides"
+                elif all(x[k] == y[k] for k in keys):
+                    label = "same_contract"
+                else:
+                    label = "different_contract"
+            else:
+                label = "champion_only" if a else "challenger_only" if b else "neither"
+            counts[market+"/"+label] += 1
+    return dict(game_market_runs=sum(counts.values()), counts=dict(counts),
+                same_contract=sum(n for k,n in counts.items() if k.endswith("/same_contract")),
+                prospective_admission=False)
+
+
 def current(db, data, schedule, freeze=None):
     """Restricted observational diagnostic, never prospective cohort admission."""
     from gambling.pipeline.run_archive import verify
     games = {r.game_id: r for r in schedule[schedule.season == 2026].itertuples()}
     counts, candidates, sources, boards = Counter(), [], {}, {}
+    public_runs = []
     sql = """SELECT run_key, run_id, slate_date, betsheet_sha256, capture_sha256 FROM pipeline_runs
              WHERE sport='NFL' AND slate_date in ('2026-W14','2026-W15') AND run_id<=? ORDER BY run_id"""
     for key, run, week, sheet_hash, capture_hash in db.execute(sql, (LAST,)):
@@ -222,6 +261,7 @@ def current(db, data, schedule, freeze=None):
         if m["inputs"]["board"]["source_kind"] != "PUBLIC_FEED_CAPTURE":
             counts["manual"] += len(stored)
             continue
+        public_runs.append(stored)
         cap = Path(m["inputs"]["capture_quotes_csv"]["path"])
         require(digest(cap) == capture_hash == digest(root/"inputs/board_raw.csv"), "capture")
         raw = {("BOVADA:"+r["price_id"]):r for r in load_csv(cap) if r["price_id"]}
@@ -324,6 +364,7 @@ def current(db, data, schedule, freeze=None):
     shared = set.intersection(*[{identity(r) for r in candidates if r["role"]==role} for role in ID])
     require(len(sources) == 17 and LAST in sources and counts["ledger"] == 5136, "source census")
     return dict(sources=sources, cohort_sha256=cohort_sha, counts=dict(counts),
+                december_coverage=december_coverage(public_runs),
                 shared_same_quote=len(shared), shared_sides=len(shared_sides),
                 first_board_refunds=refund_check,
                 vs_market=describe(picked, "market_p"), segments=dict(Counter(r["role"]+"/"+r["market"]+"/"+r["tier"]

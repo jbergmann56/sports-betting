@@ -670,6 +670,22 @@
       "selected_games": 16,
       "shadow": 2376
     },
+    "december_coverage": {
+      "counts": {
+        "Moneyline/challenger_only": 5,
+        "Moneyline/champion_only": 9,
+        "Moneyline/neither": 171,
+        "Spread/challenger_only": 47,
+        "Spread/champion_only": 14,
+        "Spread/neither": 123,
+        "Spread/opposite_sides": 1,
+        "Total/champion_only": 14,
+        "Total/neither": 171
+      },
+      "game_market_runs": 555,
+      "prospective_admission": false,
+      "same_contract": 0
+    },
     "first_board_refunds": {
       "Moneyline": {
         "eligible": 16,

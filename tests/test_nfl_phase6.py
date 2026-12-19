@@ -114,3 +114,23 @@ class Phase6Methods(unittest.TestCase):
         self.assertEqual(result["remaining"], 1)
         self.assertIsNone(result["mean_unfloored_loss"])
         self.assertEqual(result["misses"], [dict(game="c", revised=0.)])
+
+    def test_december_coverage(self):
+        m = self.m
+        a = dict(event_id="E", market="Spread", quote_status="OFFERED_PREGAME",
+                 away="A", home="B", side="Home", line="-3", american_odds="-110",
+                 quote_id="Q", quote_as_of_utc="2026-12-18T17:00:00Z",
+                 score_as_of_utc="2026-12-18T17:01:00Z", start_time_utc="2026-12-18T18:00:00Z",
+                 release_role="CHAMPION", model_release_id=m.ID["CHAMPION"],
+                 p_win="", p_win_given_decisive=".51")
+        b = dict(a, release_role="CHALLENGER", model_release_id=m.ID["CHALLENGER"])
+        result = m.december_coverage([[a,b],[a,dict(b, side="Away", line="3", quote_id="X")],
+                                     [a,dict(b, american_odds="-115")],
+                                     [a,dict(b, p_win_given_decisive="", derived_p_win_given_decisive=".49")]])
+        self.assertEqual(result["same_contract"], 1)
+        self.assertFalse(result["prospective_admission"])
+        self.assertEqual(result["counts"], {"Spread/same_contract":1, "Spread/opposite_sides":1,
+                                            "Spread/different_contract":1, "Spread/champion_only":1})
+        for rows in ([a], [a,b,b], [a,dict(b,model_release_id="NFL_W8_FULL_SLOPE_20261026")]):
+            with self.assertRaises(ValueError):
+                m.december_coverage([rows])

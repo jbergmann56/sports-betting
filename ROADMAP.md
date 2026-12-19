@@ -32,7 +32,7 @@ This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN
 
 ### NFL Phase 6 — Probability calibration and model refinement
 
-**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md). Retain both models. Eleven of 22 locked observations await finals. The current releases have no qualifying head-to-head pair.
+**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md). Retain both models. Eleven of 22 locked observations await finals. The current releases have no qualifying head-to-head pair across 555 game-market observations. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
 
 - [ ] Validate prospective out-of-sample performance of the frozen champion and challenger on matched pregame contracts. Keep the original October protocol distinct from December slate releases.
 - [x] Assess available calibration by market and segment. Compare prior-only calibration with unchanged predictions, two-sided market prices and nfelo on eligible observations. Recheck on prospective data before changing calibration.
