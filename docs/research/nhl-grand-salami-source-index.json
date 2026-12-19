@@ -419,5 +419,23 @@
     "verified_prospective_dates_added": 0,
     "exact_historical_ledger": false,
     "shadow_solver_certified": false
+  },
+  "plan_a_20261219_0100": {
+    "protocol": "389b1badcb7fd44f04bf4e122626046aed0f6c75",
+    "sha256": {
+      "scripts/research/nhl_gs_push_check.py": "e912b35666b9b5b3ed20c87c1d386c80885381c8abb96e05d123e5f1db046b92",
+      "scripts/research/nhl_push_audit.py": "ab58b1da8d0ff9458a32c44e1367381aea08cddafe71804b1968d56851965f31",
+      "docs/research/reproduction/nhl-gs-2026-12-18/gs_push.json": "1fe2b0200f003ba24751afedfad2dfc115de49c95160bc92a2cac95139f0d01a",
+      "docs/research/reproduction/nhl-gs-2026-12-18/push.json": "ef63a02e016da3fe053fa41c5695e88b0e2ceb8f2397eb8085e485696b5f4a57"
+    },
+    "controls_commit": "796e0365b0314ff096a4317833bcb4c54d2fffd0",
+    "controls_path": "tests/golden/fixtures/NHL_DAY0_20261112/inputs/OBSERVED_PRICE_ALL_CONTROLS.csv",
+    "controls_git_blob": "e8ab91fbcbd5aee92b444934dedc133d0780adff",
+    "input_pins": "See push.json and gs_push.json for SHA-256 source, model, archive and member pins. The replay.json pin links the midnight feature and issue evidence.",
+    "strict_workbook": 1615,
+    "season_forward_integers": 144,
+    "nonidentical_predictions": 6,
+    "gs_push_eligibility_disagreement": 30,
+    "verified_prospective_pairs_added": 0
   }
 }
