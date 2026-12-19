@@ -40,6 +40,15 @@ def number(x):
     return None if x in ("", None) else float(x)
 
 
+def eligible_basis(r):
+    if r["model_status"] == "SCORED":
+        return r.get("probability_basis") != "CONDITIONAL_DECISIVE"
+    line = number(r["line"])
+    return (r["model_status"] == "CONDITIONAL_SCORED" and r["market"] in ("Spread", "Total")
+            and r.get("probability_basis") == "CONDITIONAL_DECISIVE"
+            and line is not None and line.is_integer())
+
+
 def check_rows(quotes, rows, games=None):
     """Check prices and the Cartesian product, including excluded model rows."""
     sides = {(market, side) for market, choices in SIDES.items() for side in choices}
@@ -57,8 +66,7 @@ def check_rows(quotes, rows, games=None):
         if r["status"] == "PRODUCTION_QUALIFIED":
             require(r["release_role"] == "CHAMPION" and str(r.get("release_scoring_authority")).lower() == "true"
                     and str(r.get("release_wager_authorized")).lower() == "true" and r.get("action_class") == "QUALIFIED"
-                    and r["model_status"] == "SCORED" and r.get("quote_status") == "OFFERED_PREGAME"
-                    and r.get("probability_basis") != "CONDITIONAL_DECISIVE", ("unauthorized", key(r)))
+                    and eligible_basis(r) and r.get("quote_status") == "OFFERED_PREGAME", ("unauthorized", key(r)))
         for field in ("event_id", "market", "side", "quote_as_of_utc"):
             require(q[field] == r[field], (key(r), field))
         if "quote_status" in q:
@@ -91,7 +99,7 @@ def verify_authority(rows, v1, authority, started):
             expected = r["model_status"]
         elif r["action_class"] == "QUALIFIED":
             allowed = (a and a.role == "CHAMPION" and a.scoring_authority and a.wagering_authorized
-                       and r["market"] != "Moneyline" and r["model_status"] == "SCORED")
+                       and r["market"] != "Moneyline" and eligible_basis(r))
             expected = "PRODUCTION_QUALIFIED" if allowed else "QUALIFIED_NOT_WAGER_AUTHORIZED"
         else:
             expected = r["action_class"] or "EVALUATED_NO_ACTION"

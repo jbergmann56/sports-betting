@@ -54,6 +54,29 @@ class NFLChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_rows(self.q, self.rows)
 
+    def test_authorized_conditional_integer_lines(self):
+        from datetime import datetime
+        from gambling.scoring.sheet import Authority
+        from scripts.verify_nfl_run import verify_authority
+        for market, line in (("Spread", 3), ("Total", 44)):
+            rows = [dict(x) for x in self.rows]
+            quotes = [dict(x) for x in self.q]
+            r = next(x for x in rows if x["market"] == market)
+            for x in quotes + rows:
+                if x["quote_id"] == r["quote_id"]:
+                    x["line"] = str(line)
+            r.update(status="PRODUCTION_QUALIFIED", model_status="CONDITIONAL_SCORED",
+                     probability_basis="CONDITIONAL_DECISIVE", action_class="QUALIFIED",
+                     quote_status="OFFERED_PREGAME", release_role="CHAMPION", release_scoring_authority="TRUE",
+                     release_wager_authorized="TRUE", original_tier="A", model_action="BET",
+                     ev="0.05", full_kelly="0.055", adjusted_kelly="")
+            history = Authority([dict(release_id=r["model_release_id"], effective_from_utc="2026-12-01",
+                                      role="CHAMPION", scoring_authority=True, wagering_authorized=True)])
+            with self.subTest(market=market):
+                check_rows(quotes, rows)
+                verify_authority([r], [dict(r, nfl_qualification="Production-qualified")], history,
+                                 datetime.fromisoformat("2026-12-18T13:00:00Z"))
+
     def test_false_production(self):
         r = next(r for r in self.rows if r["market"] == "Moneyline")
         r.update(status="PRODUCTION_QUALIFIED", action_class="QUALIFIED", release_scoring_authority="True",

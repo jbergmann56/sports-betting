@@ -23,6 +23,7 @@
 - [x] Run regression and frozen replays. Document weekly defaults, checks and remaining limits.
 - [x] Reject archive substitutions by checking each logged run time and sealed identity.
 - [x] Address review findings on future quotes, registry checks, revision identity and later reconciled ticket views.
+- [x] Verify authorized integer spreads and totals independently of the conditional moneyline gate.
 - [ ] Complete seven clean scheduled days on the reviewed version. The Dec 12–18 window failed. Keep certification, owner approval and deployment separate.
 
 # Current Plan B status — 2026-12-01
