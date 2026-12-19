@@ -975,3 +975,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Grade the first final from the paired December 19 publisher cohort. [Report](docs/research/decisions/2026-12-19-nhl-external-first-final.md).
 - [x] Grade the Florida final and reconcile the two completed paired publisher games. [Report](docs/research/decisions/2026-12-19-nhl-external-second-final.md).
 - [x] Bound the paired nine-game publisher score differences conditional on the first two finals. [Report](docs/research/decisions/2026-12-19-nhl-external-unresolved-score-range.md).
+- [x] Verify ML/PL probability nesting on 43 paired Day-0 and Week 8 games. [Report](docs/research/decisions/2026-12-19-nhl-ml-pl-nesting.md).
