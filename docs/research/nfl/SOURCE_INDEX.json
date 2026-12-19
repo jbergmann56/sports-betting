@@ -553,7 +553,7 @@
       "source_bytes_unchanged": true
     }
   },
-  "next_action": "Trace zero/near-zero observed joint probabilities to immutable prior score support versus V1 projection constraints. Keep all forecasts fixed; define any tail-support candidate and training/validation boundary before tuning. B01/B13 still require the private current modeldata snapshot and original quote/feature receipts; real exposure and cross-game validation remain open.",
+  "next_action": "Run the provenance-checked row-level tail runner on an authenticated private export; if unavailable, preserve the blocker and do not repeat completed aggregate audits.",
   "reporting": {
     "detail_level": "COMPREHENSIVE",
     "scope": "ALL_MODEL_ANALYSIS_AND_IMPROVEMENTS",
@@ -593,5 +593,25 @@
     },
     "branch_head": "5c3b6e32a0e3b16433e2736b4a18ed46dff305c9",
     "final_verification_workflow_run_id": 47481557685
+  },
+  "latest_overnight_run": {
+    "run_date_ct": "2026-12-18",
+    "opening_slot_ct": "2026-12-18T22:00:00-06:00",
+    "report_path": "docs/research/nfl/2026-12-18-overnight-run-2200.md",
+    "receipt_path": "docs/research/nfl/2026-12-18-overnight-run-2200.json",
+    "plan_path": "docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
+    "status": "BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
+    "private_export_available": false,
+    "row_level_attribution_computed": false,
+    "new_retrospective_games": 0,
+    "local_nfl_research_tests": 58,
+    "local_repository_tests": 128,
+    "local_gambling_audit_integrity": "ok",
+    "outputs_changed": false,
+    "models_refitted": 0,
+    "prospective_games_added": 0,
+    "actual_cash_pnl_computed": false,
+    "next_action": "Run the provenance-checked row-level runner on the authenticated private export; otherwise remain blocked without synthetic smoothing.",
+    "commit": "b3e6dacf3fdf5794a1e6957c1fe3a8cd433f8a17"
   }
 }
