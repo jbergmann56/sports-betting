@@ -331,3 +331,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [December 1 PuckCast pregame artifact and three eligible outcomes](2026-12-19-nhl-puckcast-dec01-ci.md)
 - [December 1 SQLite forecast coverage and private registry identity](2026-12-19-nhl-dec01-sqlite-forecast-coverage.md)
 - [Migration chat and November MomentumNHL/PuckCast outcome reconciliation](2026-12-19-nhl-migration-chat-november-baselines.md)
+- [Recovered November external moneyline benchmarks](2026-12-19-nhl-november-external-paired-ml.md)
