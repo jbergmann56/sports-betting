@@ -1,6 +1,6 @@
 # NHL Grand Salami research plan
 
-**Updated:** 2026-12-05 (America/Chicago)  
+**Updated:** 2026-12-18 (America/Chicago)  
 **Status:** research only; no release or wager authorization.  
 **Source index:** [commit-pinned GitHub and private-source register](../nhl-grand-salami-source-index.json).  
 **Existing detailed evidence:** [recovery and matched comparison](https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/docs/sports/nhl-grand-salami-recovery.md).
@@ -404,3 +404,7 @@ Filter `exports/market_quotes.csv` to `sport=NHL`, then count market labels and 
 | Exact declared Nov 6 source CSV members | 0 | Three indexed V15 values still lack source-byte readback |
 
 Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME` statuses. Those labels are archive metadata, not independent quote-timestamp certification. No new calibration, Brier/log loss, EV, ROI or uncertainty estimate follows from this inventory. Keep exact issued historical V15 ledger, qualifying paired GS slate and operational SQLite readback gates false. Next obtain the original November 6 score CSV and feature manifest from an approved private source, or a complete same-book prospective direct-GS/constituent slate. The Oct 25 original spread scoring checkpoint remains recovered within its prior quote-time limits. No model, V11 scoring, account data, tier, stake or wager changed.
+
+## December 18, 2026 CT | P2 workbook schedule audit
+
+[Opening plan and dated checkpoints](2026-12-18-nhl-gs-night.md). Reproduced 78 descriptive dates. Of 29 repeated dates, 23 have exactly one matching block but only seven of those agree across all stored totals. Keep duplicates excluded. No verified direct-price additions, operational readback or new V15 ledger. See the source index for hashes.
