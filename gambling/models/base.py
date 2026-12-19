@@ -152,7 +152,7 @@ def binary_probability_row(*, release_id: str, quote_id: str, p_win: float, push
                            **kwargs: Any) -> ScoreRow:
     """Build a row from a release that models a binary win/loss probability.
 
-    If a push is impossible for the quoted line (half-point spread/total, two-way
+    If a push is impossible for the quoted line (half-point spread/total, tie-free
     moneyline) the probability is unconditional with P(push)=0 explicit.
     Otherwise the release's number is, by construction, P(win | decisive) and the
     push probability is UNKNOWN (research decision 4, PR #4). The model's number
@@ -167,7 +167,7 @@ def binary_probability_row(*, release_id: str, quote_id: str, p_win: float, push
 
 
 def push_possible(market: str, line: Optional[float]) -> bool:
-    """True when the quoted line can push (integer spread/total). Two-way moneyline never pushes."""
+    """Default for spreads/totals. Sport adapters must also handle refundable moneyline ties."""
     if market.lower() in ("moneyline", "ml"):
         return False
     if line is None:

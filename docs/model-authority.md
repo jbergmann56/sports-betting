@@ -1,5 +1,9 @@
 # Model authority registry and migration controls
 
+## NFL weekly reporting candidate · December 18, 2026
+
+Pipeline v4 distinguishes the recorded release authorization from qualification of an individual moneyline. The binary REV2 and W8 releases provide no tie probability. For new outputs the NFL adapter reports decisive-outcome values and withholds production qualification when the tie probability is unknown. Frozen historical actions and recorded authorizations stay intact. No model, coefficient, release role, calibration, migration or deployment changed. NFL-B05 still requires verified tie evidence. See the [Phase 3 review](research/implementations/2026-12-18-nfl-phase3-reporting.md).
+
 ## Current repository evidence
 
 The existing SQLite migration files `0004_model_registry.sql` and `0005_seed_model_registry.sql` register **18 historical releases**, map **29 legacy aliases**, and attribute the **10,173 archived score rows**. The `model_predictions` view deduplicates 858 shared NCAAFB component observations without altering the original `model_scores` rows. These are results documented in the current branch; a fresh automated audit is required when promoting to `main`.

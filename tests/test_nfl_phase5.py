@@ -1,0 +1,135 @@
+"""Offline checks for NFL reconciliation and scheduled evidence."""
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from unittest.mock import patch
+from itertools import product
+
+from gambling.core.quotes import SIDES
+from gambling.pipeline.nfl import SHEET_RELEASES
+from scripts.verify_nfl_run import check_rows
+from scripts.verify_nfl_schedule import check, inspect_log, slots
+
+
+class NFLChecks(unittest.TestCase):
+    def setUp(self):
+        self.q = [dict(event_id="1", market=m, side=s, quote_id=m+s, line=None, american_odds=-110,
+                       quote_as_of_utc="2026-12-18T12:00:00Z") for m in SIDES for s in SIDES[m]]
+        self.rows = [dict(q, model_release_id=rid, model_status="EVALUATED", status="PASS", release_role="SHADOW")
+                     for q, rid in product(self.q, SHEET_RELEASES)]
+
+    def test_overlay_refresh_without_mutating_snapshot(self):
+        import json
+        import tempfile
+        from scripts.verify_nfl_run import write_overlay
+        from gambling.pipeline.nfl_view import render
+        from tests.test_nfl_phase4 import board
+        rows = board()
+        r = rows[0]
+        identity = ("NFL:2026-W15:R", r["quote_id"], r["model_release_id"], r["market"], r["side"],
+                    None, float(r["american_odds"]))
+        links = dict(link_run_id=2, accounts_run_id=3, statuses={identity: "BET · exact"}, cash={})
+        saved = dict(run=identity[0], pipeline="gambling.pipeline.nfl/4")
+        with tempfile.TemporaryDirectory() as temp, patch("scripts.verify_nfl_run.verify_saved", return_value=saved), \
+                patch("scripts.verify_nfl_run.read", return_value=rows), \
+                patch("gambling.pipeline.nfl_view.linked_accounts", return_value=links):
+            folder = Path(temp) / "daily"
+            folder.mkdir()
+            source = folder / "betsheet_interactive.html"
+            original = render(rows, None)
+            source.write_text(original, encoding="utf-8")
+            output = Path(temp) / "review.html"
+            write_overlay(folder, Path(temp), output)
+            payload, _ = json.JSONDecoder().raw_decode(output.read_text(encoding="utf-8").split("const data=", 1)[1])
+            self.assertEqual(sum(x["Bet status"] == "BET · exact" for x in payload["rows"]), 1)
+            self.assertEqual(source.read_text(encoding="utf-8"), original)
+            with self.assertRaises(ValueError):
+                write_overlay(folder, Path(temp), source)
+            with self.assertRaises(FileExistsError):
+                write_overlay(folder, Path(temp), output)
+
+    def test_exact_release_population(self):
+        self.assertEqual(check_rows(self.q, self.rows, 1)["rows"], 24)
+        self.rows[-1] = self.rows[0]
+        with self.assertRaises(ValueError):
+            check_rows(self.q, self.rows)
+
+    def test_authorized_conditional_integer_lines(self):
+        from datetime import datetime
+        from gambling.scoring.sheet import Authority
+        from scripts.verify_nfl_run import verify_authority
+        for market, line in (("Spread", 3), ("Total", 44)):
+            rows = [dict(x) for x in self.rows]
+            quotes = [dict(x) for x in self.q]
+            r = next(x for x in rows if x["market"] == market)
+            for x in quotes + rows:
+                if x["quote_id"] == r["quote_id"]:
+                    x["line"] = str(line)
+            r.update(status="PRODUCTION_QUALIFIED", model_status="CONDITIONAL_SCORED",
+                     probability_basis="CONDITIONAL_DECISIVE", action_class="QUALIFIED",
+                     quote_status="OFFERED_PREGAME", release_role="CHAMPION", release_scoring_authority="TRUE",
+                     release_wager_authorized="TRUE", original_tier="A", model_action="BET",
+                     ev="0.05", full_kelly="0.055", adjusted_kelly="")
+            history = Authority([dict(release_id=r["model_release_id"], effective_from_utc="2026-12-01",
+                                      role="CHAMPION", scoring_authority=True, wagering_authorized=True)])
+            with self.subTest(market=market):
+                check_rows(quotes, rows)
+                verify_authority([r], [dict(r, nfl_qualification="Production-qualified")], history,
+                                 datetime.fromisoformat("2026-12-18T13:00:00Z"))
+
+    def test_false_production(self):
+        r = next(r for r in self.rows if r["market"] == "Moneyline")
+        r.update(status="PRODUCTION_QUALIFIED", action_class="QUALIFIED", release_scoring_authority="True",
+                 model_status="SCORED", quote_status="OFFERED_PREGAME")
+        for role, permitted, status in (("SHADOW", True, "SCORED"), ("CHALLENGER", True, "SCORED"),
+                                        ("CHAMPION", False, "SCORED"), ("CHAMPION", True, "CONDITIONAL_SCORED")):
+            r.update(release_role=role, release_wager_authorized=str(permitted), model_status=status)
+            with self.subTest(role=role), self.assertRaisesRegex(ValueError, "unauthorized"):
+                check_rows(self.q, self.rows)
+
+    def test_changed_price(self):
+        self.rows[0]["american_odds"] = -115
+        with self.assertRaises(ValueError):
+            check_rows(self.q, self.rows)
+
+    def test_special_days(self):
+        self.assertEqual(len(slots(date(2026, 12, 19))), 3)
+        self.assertEqual(len(slots(date(2026, 12, 25))), 4)
+
+    def test_scheduled_proof_requires_every_slot(self):
+        end = date(2026, 12, 24)
+        records = []
+        for i in range(7):
+            for slot in slots(end - timedelta(days=i)):
+                stamp = (slot + timedelta(hours=6, minutes=1)).strftime("%Y%m%dT%H%M%SZ")
+                records.append(f"==== {slot:%a %m/%d/%Y %H:%M:%S}.00 NFL scheduled ====\n"
+                               f"NFL 2026-W15 run {stamp} (test)\n"
+                               f"recorded NFL:2026-W15:{stamp}: 24 sheet rows\n"
+                               f"pinned NFL_LIVE_{stamp}_2026-W15: 7 pins\nexit 0\n")
+        full = "".join(records)
+        runs, issues = inspect_log(full, end)
+        self.assertFalse(issues)
+        self.assertEqual(len(runs), 14)
+        for bad in (full + records[0], "".join(records[1:]), full.replace("exit 0", "exit 2", 1),
+                    full.replace("pinned", "absent", 1),
+                    full.replace(" NFL scheduled ", " NFL manual ", 1),
+                    full.replace(" NFL scheduled ", " NFL ", 1),
+                    full.replace("20261218T133100Z", "20261217T133100Z"),
+                    full.replace("20261218T133100Z", "20261219T133100Z")):
+            self.assertTrue(inspect_log(bad, end)[1])
+
+    def test_archive_must_match_logged_identity(self):
+        pair = ("2026-W15", "20261218T133100Z")
+        result = dict(run="NFL:2026-W15:20261217T133100Z", source="PUBLIC_FEED_CAPTURE",
+                      pipeline="gambling.pipeline.nfl/4")
+        with patch.object(Path, "read_text", return_value=""), patch.object(Path, "is_file", return_value=True), \
+                patch("scripts.verify_nfl_schedule.inspect_log", side_effect=lambda *_: ([pair], [])), \
+                patch("scripts.verify_nfl_schedule.verify_saved", return_value=result):
+            report = check(Path("."), date(2026, 12, 18))
+            self.assertEqual(report["status"], "REVIEW_REQUIRED")
+            self.assertIn("identity", report["issues"][0])
+            result["run"] = "NFL:" + ":".join(pair)
+            result.update(commit="a"*40, dirty=[])
+            for sha in (None, "b"*40):
+                self.assertEqual(check(Path("."), date(2026, 12, 18), sha)["status"], "REVIEW_REQUIRED")
+            self.assertEqual(check(Path("."), date(2026, 12, 18), "a"*40)["status"], "READY_FOR_OWNER_REVIEW")

@@ -1,5 +1,7 @@
 # Shared bet-sheet output contract
 
+For NFL v4, [retrospective ticket views](../sports/nfl.md) live outside the sealed run and retain its original authority and signal history.
+
 Each sport owns its implementation under `gambling/betsheets/<sport>/` and its spec under `docs/sports/<sport>.md`. The consolidated display uses the same fixed row schema across sports but may add genuinely sport-specific diagnostic fields.
 
 For NCAAFB, the interactive all-record view shows side-by-side Champion,
@@ -31,6 +33,8 @@ Default chronological order is scheduled start (Central Time) then sport/event/m
 For the NFL manual workflow, the interactive positive-EV view also carries the board status and numerical EV coverage by model role. An empty positive view can represent a blocked or partly scored board.
 
 For manually pasted NFL odds, a matchup/date/time that does not resolve to exactly one scheduled event remains in the all-contract audit with blank official event identity and kickoff, plus `BLOCKED` status and a reason. It must not be dropped or attached to a nearby/different scheduled event. A schedule match without independent kickoff verification is also blocked from scoring.
+
+For NFL, a chat receipt or processing time is separate from the time the lines were read. A receipt alone leaves the quote time blank, freshness `HISTORICAL_OR_UNVERIFIED`, and scoring blocked with `MISSING_PREGAME_RECEIPT`. A user-supplied read time describes a manual observation only. A different capture can corroborate the kickoff without supplying a time, price or bookmaker quote ID for that observation. Preserve previously sealed runs and document corrections separately.
 
 The NCAAFB daily renderer also emits an interactive all-record view. It opens on every row and offers a positive-EV filter; the separate chat summary remains positive-EV only. Both views use the same scored ledger and retain missing-value reasons.
 
@@ -218,6 +222,17 @@ The NBA daily sheet follows `docs/betsheets/nba-authoritative-fields.md` (adopte
 ### Bet-sheet standard (2026-12-09)
 
 The NBA sheet is the standard for every sport's migration: `docs/betsheets/betsheet-standard.md` (one sheet per run, short-sheet columns, research once under its layer, Adjusted Kelly with basis, three statuses, archive and reproduction, weekly account P&L).
+
+### NFL interactive candidate · December 18, 2026
+
+Use the [NFL weekly review](../sports/nfl.md) for comparisons. Keep the short sheet and all-row V1 export. The additional interactive HTML exposes model probability and basis, odds, segment cash per bet and sample size, prior line, price and EV, nfelo values and availability, qualification, signal and bet status. Positive EV is the default. Filtered counts use contract IDs within the current capture. No display operation changes eligibility or the stored rows.
+
+### NFL week pipeline v4 · December 18, 2026
+
+- Each NFL V1 row, including excluded rows, gets a stable `contract_id`. The NFL prefix and SHA-256 identify the bookmaker, event, market, side, selection-oriented line and American price. Numeric formatting differences do not change the ID. Release ID, bookmaker quote ID and quote timestamp remain separate. Compare releases by contract within a capture. Track price movement across runs by event, market, side and release.
+- The manifest records both `positive_ev_rows` and `positive_ev_contracts`. Removed rows stay visible but are excluded from active counts and mean EV. The HTML summary uses the filtered model rows and separate conditional and unconditional means. The default order follows the V1 chronological order.
+- The standard first 24 short-sheet columns keep their order. The appended fields include Odds, Contract ID, Full Kelly Basis, Release Adjusted Kelly and nfelo EV Basis. The standard Adjusted Kelly display may show the explicitly uncalibrated quarter-Kelly shadow. Release Adjusted Kelly and V1 `adjusted_kelly` remain empty when unavailable. A conditional EV has no assumed tie rate. The external binary moneyline estimate is provisional and carries no scoring authority.
+- Challenger and shadow positive actions retain their roles. A champion moneyline with unknown tie probability and a qualifying frozen action receives `QUALIFIED_NOT_WAGER_AUTHORIZED`, displayed as Research. Original authority and action fields stay intact. See the [NFL reporting specification](../sports/nfl.md).
 
 ### NFL short sheet and run archive (2026-12-10)
 

@@ -1,5 +1,11 @@
 # Repository architecture — V1 target
 
+## NFL weekly reporting candidate · December 18, 2026
+
+The NFL adapter supplies the sport-specific tie assumption to shared binary pricing. The shared sheet preserves the release flags and action while withholding production qualification for a conditional NFL moneyline. Other sports retain their existing qualification paths. The v4 weekly run uses a checked prior-game snapshot, stores the interactive view before sealing, and records the view hash and applicable account link run. The archive reader selects the original driver and probability basis for versions 1–3. No schema change is required.
+
+The [NFL weekly specification](sports/nfl.md) describes the quote-time gate and projections. The interactive renderer reads the same model rows as the CSV and workbook, the preceding intact sheet, and verified ticket links in a read-only account transaction. It neither creates links nor writes to the accounts ledger. The [verification tools](research/implementations/2026-12-18-nfl-phase5.md) consume archived inputs and the existing registry. Scheduled evidence remains separate from retrospective replay.
+
 NHL completed-output publication uses `gambling/betsheets/nhl/publication.py`: Windows no-replace rename, POSIX hard link, always from staging on the destination filesystem. Existing outputs are never overwritten. This applies to workbook, display JSON and staged NHL state snapshots, with no schema, scoring or account-data changes.
 
 ## Source-of-truth hierarchy
