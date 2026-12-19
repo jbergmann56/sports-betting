@@ -350,3 +350,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Paired moneyline Brier by slate date](2026-12-19-nhl-ml-date-sensitivity.md)
 - [Week 8 and Day-0 integer-line push and direction scores](2026-12-19-nhl-integer-total-log-loss.md)
 - [Pregame NYI–VGK 6.0 totals grade](2026-12-19-nhl-nyi-vgk-pregame-grade.md)
+- [Season-forward ordered Grand Salami totals scores](2026-12-19-nhl-gs-ordered-totals.md)
