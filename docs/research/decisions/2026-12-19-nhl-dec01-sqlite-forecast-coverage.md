@@ -1,0 +1,15 @@
+# December 1 native forecast and registry identity audit
+
+Base aac2ab8f66069bb20a4f1f99502cd88ef97e5735 on PR #80. Could the three independently timed PuckCast games be paired from the source SQLite evidence, or could its registry field establish the original segment definitions?
+
+| Source | Coverage and result |
+|---|---|
+| Bundled rolling authoritative ZIP, SHA-256 a6ab7b0a36a0bedf6c55a769396034208b1fc98fe83edf4e6ced00b81effa9e1 | Its NHL exports contain 60 event rows and 558 model-score rows. The latest NHL start date is November 12. Zero event rows match the three target IDs or December 2 UTC starts. |
+| Private Gambling/bovada_history.sqlite, SHA-256 6b01eebfde94bfe1051fe21b29edd9f20344e904e91cea684c9d578742c6982a | 30,287 score rows across sports. The latest start is December 1 at 01:15 UTC. The 12 December 1 UTC rows all use that time, before the three target starts on December 2 UTC. No score payload matched a target ID outside those 12 rows. None of six capture or registry payloads contains a target ID. |
+| Private Gambling/outputs, recursively selecting nhl.sqlite | 30 paths, 16 distinct database file digests. Fifteen distinct copies contain all three official IDs in games. Zero forecast snapshots in the queried copies matched either date or any of the three IDs in forecast_json. Result availability did not supply a pregame probability. |
+
+The private history has six snapshots but only one recorded registry hash, 756b35ca50ae1f26d993eb57f374445c4f97f035f693e0f6b3a9f48bcf417e84. Its revision is 2026-11-17.audit.1, schema 1, status chat_evidence_only. Its models list describes sport-level roles and versions. The NHL Day-0 entry cites migration chat 6adfd6ea-a168-83ea-97ca-49b504cbeaa4 and explicitly leaves market-specific identities pending. This registry does not authenticate the frozen v0.1 segment rules.
+
+Reproduce by selecting sport NHL in exports/events.csv and exports/model_scores.csv from the bundled ZIP. In read-only SQLite connections inspect scores.start and scores.payload in the private history and group snapshots by registry_hash. In each digest-distinct nhl.sqlite under outputs search snapshots.date for December 1 or 2 and search snapshots.forecast_json for 2026020442, 2026020443 or 2026020444. Count distinct matching games.official_id separately. The [PuckCast audit](2026-12-19-nhl-puckcast-dec01-ci.md) records exact dates, ordered teams, official starts and outcome evidence. No private account records are included in this report.
+
+No additional native forecast qualified. The paired external comparison remains 28 games, and the separate three-game PuckCast cohort remains publisher-only. No new score, uncertainty interval, candidate selection, holdout result, tier or authority decision follows. All 24 NHL research tests passed. Previously reported wider-suite exceptions remain open. An eligible next lead is the migration chat cited directly in the registry payload, checking its actual attachments and authority references before inferring any freeze identity.

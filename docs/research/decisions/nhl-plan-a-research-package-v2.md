@@ -329,3 +329,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Week 8 Structural identity and paired moneyline comparison](2026-12-19-nhl-week8-paired-ml.md)
 - [Week 8 paired puck-line and totals scores](2026-12-19-nhl-week8-pl-ou.md)
 - [December 1 PuckCast pregame artifact and three eligible outcomes](2026-12-19-nhl-puckcast-dec01-ci.md)
+- [December 1 SQLite forecast coverage and private registry identity](2026-12-19-nhl-dec01-sqlite-forecast-coverage.md)
