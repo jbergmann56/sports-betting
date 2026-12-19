@@ -1,0 +1,88 @@
+"""Phase 6 offline tests with synthetic scores. Private databases are never required."""
+from pathlib import Path
+from types import SimpleNamespace
+import json
+import unittest
+
+try:
+    import numpy as np
+    import pandas as pd
+except ImportError:
+    pd = None
+
+
+class Phase6Evidence(unittest.TestCase):
+    def test_snapshot_accounting(self):
+        path = Path(__file__).resolve().parents[1]/"docs/research/nfl/2026-12-18-phase6.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(record["scope"], "RESEARCH_ONLY")
+        live = record["observed"]
+        counts = live["counts"]
+        self.assertEqual(counts["ledger"], sum(counts[k] for k in
+                                               ("manual", "shadow", "no_probability", "numerical")))
+        self.assertEqual(len(live["sources"]), 17)
+        self.assertEqual(live["shared_same_quote"], 0)
+        self.assertEqual(live["shared_sides"], 1)
+        self.assertEqual(sum(x["selected"] for x in live["vs_market"].values()), 22)
+        self.assertEqual(sum(x.get("n", 0) for x in live["vs_market"].values()), 11)
+        self.assertEqual(len(record["historical"]["rules"]), 77)
+        self.assertEqual(record["joint"]["zero_support"], 3)
+        self.assertEqual(record["season_2026"]["refunds"]["Total"]["status"], "NO_ELIGIBLE_LINES")
+
+
+@unittest.skipIf(pd is None, "requires pandas and numpy")
+class Phase6Methods(unittest.TestCase):
+    def setUp(self):
+        from scripts.research import nfl_phase6
+        self.m = nfl_phase6
+
+    def test_refunds_and_outcomes(self):
+        game = SimpleNamespace(total=44, result=2)
+        for market, side, line, expected in [
+            ("Total", "Over", 44, 0), ("Total", "Under", 44.5, 1), ("Spread", "Home", -2, 0),
+            ("Spread", "Away", 1.5, -1), ("Moneyline", "Away", None, -1)]:
+            self.assertEqual(self.m.score_result(dict(market=market, side=side, line=line), game), expected)
+        self.assertEqual(self.m.score_result(dict(market="Moneyline", side="Home"),
+                                             SimpleNamespace(result=0, total=20)), 0)
+        self.assertIsNone(self.m.score_result({}, SimpleNamespace(result=np.nan, total=np.nan)))
+        with self.assertRaises(ValueError):
+            self.m.score_result(dict(market="Spread", side="Over"), game)
+
+    def test_pregame_freeze(self):
+        a = dict(game="G", market="Spread", role="CHAMPION", time="2026-12-19T10:00:00-06:00")
+        b = dict(a, time="2026-12-19T15:30:00Z")
+        c = dict(a, role="CHALLENGER")
+        self.assertEqual(self.m.first_forecasts([a, c, b]), [b, c])
+        with self.assertRaises(ValueError):
+            self.m.instant("2026-12-19T02:00:00")
+
+    def test_prior_only(self):
+        df = pd.DataFrame(dict(season=[2019, 2020, 2021]))
+        self.assertEqual(self.m.earlier(df, 2020).season.tolist(), [2019])
+        with self.assertRaises(ValueError):
+            self.m.earlier(df, 2018)
+
+    def test_prices(self):
+        self.assertAlmostEqual(self.m.normalized(-110, -110), .5)
+        self.assertAlmostEqual(self.m.normalized(200, -200), 1/3)
+        with self.assertRaises(ValueError):
+            self.m.normalized(0, -110)
+
+    def test_match_and_half_lines(self):
+        df = pd.DataFrame([dict(season=y, week=9, spread_line=3.5, total_line=40.5,
+                                total=40, result=4, game_id=str(y)) for y in (2019, 2020)])
+        joint, rates = self.m.joint_and_refunds(df, [2020])
+        self.assertEqual(joint["mean_logloss"], 0)
+        self.assertEqual(rates["Spread"]["n"], 0)
+        self.assertEqual(rates["Total"]["n"], 0)
+        self.assertEqual(rates["ML"]["n"], 1)
+        df.loc[1, "total_line"] = 40.25
+        with self.assertRaises(ValueError):
+            self.m.joint_and_refunds(df, [2020])
+
+    def test_paired_blocks(self):
+        d = self.m.compare([1, 0], [.7, .3], [.5, .5], ["week", "week"])
+        self.assertAlmostEqual(d["delta_brier"]["mean"], -.16)
+        self.assertNotIn("interval", d["delta_brier"])
+        with self.assertRaises(ValueError):
+            self.m.losses([1], [1.2])

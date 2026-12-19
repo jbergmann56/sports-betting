@@ -1,5 +1,7 @@
 # NFL — model and bet-sheet authority
 
+The [approved Phase 6–10 roadmap](../../ROADMAP.md#nfl-phases-610--approved-december-18-2026) governs follow-up work. Phase 6 is research-only. Phase 5 continues on the deployed v4 revision without a reset. Retain the December slate roles, original quote-time decisions and all existing moneyline and sizing restrictions.
+
 **Archived source:** `legacy_models/nfl/`  
 **Working scope:** NFL calibrated champion/segments and challengers  
 **Current certification:** frozen-replay adapter `gambling/models/nfl/rev2_legacy.py` (2026-11-25) reproduces the archived Nov 10 board exactly. The daily pipeline below adds the schedule source, the capture converter and a week driver.

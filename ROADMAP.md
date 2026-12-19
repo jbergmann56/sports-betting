@@ -11,7 +11,7 @@
 
 - [x] Prepare the [version 4 reporting candidate](docs/research/implementations/2026-12-18-nfl-phase3-reporting.md) with conditional moneyline reporting, actual snapshot cutoffs, priced contract IDs and filtered counts.
 - [x] Check historical replay and new weekly output separately. Preserve the Phase 1 timing exclusions.
-- [ ] Application owner review and integration remain separate from deployment. Keep NFL-B05 open for authenticated tie evidence. No change to certification, model authority or account linkage.
+- [x] V4 review, integration and deployment recorded under Phase 5. NFL-B05 remains open under Phase 6 for authenticated tie evidence. Calibrated Adjusted Kelly and broader cash coverage carry forward to Phases 7 and 8.
 
 ## NFL Phase 4 — betsheet functionality, December 18, 2026
 
@@ -25,6 +25,42 @@
 - [x] Address review findings on future quotes, registry checks, revision identity and later reconciled ticket views.
 - [x] Verify authorized integer spreads and totals independently of the conditional moneyline gate.
 - [ ] Complete seven clean scheduled days on the reviewed version. The Dec 12–18 window failed. Keep certification, owner approval and deployment separate.
+
+## NFL Phases 6–10 — approved December 18, 2026
+
+This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phases 7–10 are planned.
+
+### NFL Phase 6 — Probability calibration and model refinement
+
+**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md). Retain both models. Eleven of 22 locked observations await finals. The current releases have no qualifying head-to-head pair.
+
+- [ ] Validate prospective out-of-sample performance of the frozen champion and challenger on matched pregame contracts. Keep the original October protocol distinct from December slate releases.
+- [x] Assess available calibration by market and segment. Compare prior-only calibration with unchanged predictions, two-sided market prices and nfelo on eligible observations. Recheck on prospective data before changing calibration.
+- [ ] Resolve regular-season moneyline ties and validate integer spread and total push probabilities separately. Preserve conditional results and unknowns where evidence is missing.
+- [x] Evaluate coherent joint scores and outcomes, investigate inactive and underperforming segments and record uncertainty, holdout coverage and a retain or refine decision. Three unseen joint outcomes block adoption.
+
+Exit requires a reproducible report, verified prospective evidence and defensible decisions for each market. No improvement is an acceptable result. Missing evidence stays open.
+
+### NFL Phase 7 — Adjusted Kelly and bankroll methodology
+
+- [ ] Reproduce and correct optimizer input identity defects. Validate uncertainty adjustment without double shrinkage.
+- [ ] Assess correlated selections and open exposure. Backtest growth, drawdowns and loss risk against single-contract baselines. Decide whether joint Kelly is supportable.
+- [ ] Replace the quarter-Kelly display comparison only after independent validation and separate approval.
+
+### NFL Phase 8 — Actual profitability and attribution
+
+- [ ] Complete Bovada reconciliation and extend verified original ticket links. Report unmatched coverage.
+- [ ] Add rolling look-backs by release, market, tier and segment with sample sizes, wins, ROI and P&L per bet. Compare expected and realized performance on matched records only.
+
+### NFL Phase 9 — Champion and challenger evaluation
+
+- [ ] Compare REV2-CAL, W8 Full Slope and shadows prospectively. Validate promotion, restriction and retirement proposals on an independent holdout.
+- [ ] Submit formal release and segment recommendations for a separate authorization decision.
+
+### NFL Phase 10 — Operational maturity
+
+- [ ] Integrate approved changes through the application owner. Automate calibration, performance, drift and data-quality monitoring.
+- [ ] Test rollback, set recertification intervals and complete operational acceptance with documented release and data identities.
 
 # Current Plan B status — 2026-12-01
 
