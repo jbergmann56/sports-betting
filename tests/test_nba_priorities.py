@@ -53,3 +53,38 @@ class MorningChecks(unittest.TestCase):
                 self.assertEqual(cert.dashboard(data, date(2026, 12, 18))[1], 1)
                 log.write_text("".join(block.format(i, 0) for i in range(12, 19)))
                 self.assertEqual(cert.dashboard(data, date(2026, 12, 18))[1], 7)
+
+    def test_audit_attempts_and_late_daily_run(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            (data / "logs").mkdir()
+            log = data / "logs" / "morning.log"
+            def block(time, kind, code):
+                return (f"==== Fri 12/18/2026 {time} ==== \n[nba-origin] {kind}\n"
+                        f'  "run_id": "20261218T130305Z_4c3c45",\nexit {code}\n')
+
+            def check(data, day, code, *args, **kwargs):
+                return {"Result": "CLEAN" if code == "0" else "BLOCKED"}
+
+            with patch.object(cert, "inspect", check):
+                def verify(content, expected):
+                    log.write_text(content)
+                    rows, streak = cert.dashboard(data, date(2026, 12, 18))
+                    self.assertEqual(streak, expected)
+                    return rows
+
+                late = block("12:17:18.15", "daily", 0)
+                manual = block("20:32:54.50", "manual", 1)
+                rows = verify(late + manual + block("21:00:00", "daily", 1), 1)
+                self.assertEqual([r["Attempt"] for r in rows[:3]], ["Daily", "Manual", "Extra"])
+                self.assertEqual(rows[1]["Result"], "BLOCKED")
+                verify(block("12:17:18", "daily", 1) + block("20:00:00", "manual", 0), 0)
+                verify(block("11:00:00", "manual", 0), 0)
+                verify(block("06:00:00", "daily", 0), 0)
+                verify(block("06:00:00", "daily", 1) + late, 1)
+                legacy = manual.replace("[nba-origin] manual\n", "")
+                verify(late + legacy, 0)
+                (data / "logs" / "nba-manual-attempts.jsonl").write_text(
+                    '{"start":"Fri 12/18/2026 20:32:54.50","capture":"20261218T130305Z_4c3c45","reason":"test"}\n')
+                verify(late + legacy, 1)
+                verify(late + legacy.replace("4c3c45", "444444"), 0)

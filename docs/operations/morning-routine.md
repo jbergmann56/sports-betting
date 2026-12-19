@@ -34,7 +34,7 @@ Outputs: one folder per run, `data\daily\NBA\runs\<run date>\<run time>\`. The p
 Register the task once, in PowerShell. Run it as yourself, not as Administrator, so it runs under your account:
 
 ```
-$a = New-ScheduledTaskAction -Execute "C:\Github\Sports-Betting\scripts\morning_nba.bat"
+$a = New-ScheduledTaskAction -Execute "C:\Github\Sports-Betting\scripts\morning_nba.bat" -Argument "daily"
 $t = New-ScheduledTaskTrigger -Daily -At 7:00AM
 $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 Register-ScheduledTask -TaskName "Gambling NBA morning" -Action $a -Trigger $t -Settings $s -Force
@@ -45,7 +45,7 @@ Register-ScheduledTask -TaskName "Gambling NBA morning" -Action $a -Trigger $t -
 
 Commands:
 - Check it: `Get-ScheduledTaskInfo "Gambling NBA morning"` (LastRunTime, NextRunTime, LastTaskResult).
-- Run it now: `Start-ScheduledTask "Gambling NBA morning"`.
+- Run a manual test with `scripts\morning_nba.bat` (no argument). This writes a manual marker. Reserve the scheduled task for the trigger.
 
 Lines move and some games post late, so run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
 
@@ -176,7 +176,14 @@ Open `data/reports/nba-certification/latest.html`. Each check also writes a date
 The optional mirror is read only and used only for absent folders. A local seal failure stays visible.
 
 The seven-day window uses Central dates in morning.log, including late starts. Direct daily CLI runs
-cannot fill gaps. Each day requires at least one batch attempt and all attempts must pass. Check exit,
+cannot fill gaps. Run the registration above when upgrading. The one daily trigger passes
+`daily` to the batch. Its first launch at or after 07:00 CT counts, including delayed wake.
+Earlier and extra launches are audit only. Direct batch tests without that argument are manual.
+Task Scheduler Run and Start-ScheduledTask reuse the daily argument and cannot distinguish a manual
+start from a delayed trigger in an unfilled slot. Use the no-argument batch for testing.
+Legacy unmarked runs count unless identified by an exact start and capture ID in the append-only
+`data/logs/nba-manual-attempts.jsonl` (one JSON object per line with start, capture, reason).
+Never edit morning.log. A missing daily run or any failed counted attempt breaks the streak. Check exit,
 NBA capture receipt and quote hashes, combined ledger hash and row counts, intact archives and
 both native releases' feature and forecast replays. Disclose future NO_PRICED_GAME dates without
 failing an otherwise clean run. A research-only day without both native replays cannot certify.
