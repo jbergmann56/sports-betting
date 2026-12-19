@@ -965,3 +965,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Compare frozen December puck-line forecasts with earlier-window cover rates by signed line. [Run report](docs/research/decisions/2026-12-19-nhl-pl-earlier-cover-baseline.md).
 - [x] Test prior-season scoring-rate carryover on Grand Salami Poisson totals. [Run report](docs/research/decisions/2026-12-19-nhl-gs-prior-season-rate.md).
 - [x] Check season-forward Grand Salami scoring-rate shifts within constituent source classes. [Run report](docs/research/decisions/2026-12-19-nhl-gs-rate-source-composition.md).
+- [x] Test expanding current-season weekly rates against the Grand Salami Poisson benchmark. [Run report](docs/research/decisions/2026-12-19-nhl-gs-current-season-weekly-rate.md).

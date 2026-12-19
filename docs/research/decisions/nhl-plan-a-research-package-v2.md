@@ -356,3 +356,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Earlier cover-rate benchmark for later December puck lines](2026-12-19-nhl-pl-earlier-cover-baseline.md)
 - [Grand Salami prior-season rate carryover](2026-12-19-nhl-gs-prior-season-rate.md)
 - [Grand Salami scoring rates by source and season](2026-12-19-nhl-gs-rate-source-composition.md)
+- [Grand Salami current-season weekly scoring rates](2026-12-19-nhl-gs-current-season-weekly-rate.md)
