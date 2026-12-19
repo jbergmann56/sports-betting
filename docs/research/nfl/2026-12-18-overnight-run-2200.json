@@ -1,0 +1,102 @@
+{
+  "schema": "NFL_PLAN_B_OVERNIGHT_RUN_CHECKPOINT_V1",
+  "run_date_ct": "2026-12-18",
+  "opening_slot_ct": "2026-12-18T22:00:00-06:00",
+  "branch": "research/nfl-plan-b-20261129",
+  "report_path": "docs/research/nfl/2026-12-18-overnight-run-2200.md",
+  "plan_path": "docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
+  "objective": "Trace zero/near-zero joint probabilities to immutable prior support versus frozen V1 projection constraints without changing outputs; preserve prior-only fit/validation boundary.",
+  "hypothesis": "Zero prior support remains zero under V1 positive-support projection; positive prior support can become zero/near-zero at the projection boundary.",
+  "plan_item_ids": [
+    "B06",
+    "B07",
+    "B09",
+    "B01",
+    "B13"
+  ],
+  "first_action": "Verify branch head, SOURCE_INDEX, tail runner receipt, checks, and run current-head tests.",
+  "evidence": {
+    "current_branch_head": "4c6a2303c8b6c6f9519e35e3dfcb02fe5c501f84",
+    "prior_verified_commit": "bdec6117b796e6df4cfa651043094e3ad08fbc0c",
+    "prior_github_workflow_run": 47481655737,
+    "source_index": "docs/research/nfl/SOURCE_INDEX.json",
+    "latest_checkpoint": "docs/research/nfl/2026-12-05-tail-attribution-runner.md",
+    "runner_receipt": "docs/research/nfl/2026-12-05-tail-attribution-runner.json",
+    "private_export_available": false,
+    "missing": [
+      "per-game prior/projected vectors",
+      "settlement-cell IDs",
+      "original quote receipts",
+      "feature cutoffs"
+    ]
+  },
+  "population": {
+    "games": 974,
+    "branch_game_cases": 2922,
+    "pair_cases": 8766,
+    "seasons": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "new_rows_admitted": 0
+  },
+  "results": {
+    "row_level_attribution_computed": false,
+    "new_model_metrics": 0,
+    "carried_forward_floor_rows": {
+      "calibration_spread_moneyline": 34,
+      "market_spread_total": 9,
+      "market_moneyline_total": 3,
+      "market_only_spread_total": 9
+    },
+    "carried_forward_joint_zero_rows": {
+      "calibration_spread_moneyline": 1,
+      "market_spread_total": 4,
+      "market_moneyline_total": 2,
+      "market_only_spread_total": 5
+    },
+    "smoothing_constant_selected": false,
+    "candidate_fit_performed": false,
+    "outputs_changed": false,
+    "models_refitted": 0,
+    "prospective_games_added": 0,
+    "actual_cash_pnl_computed": false
+  },
+  "verification": {
+    "local_nfl_research_tests": {
+      "passed": 58
+    },
+    "local_repository_tests": {
+      "passed": 128
+    },
+    "local_gambling_audit": {
+      "integrity": "ok",
+      "foreign_key_errors": 0
+    },
+    "github_actions_prior_head": {
+      "run_id": 47481655737,
+      "conclusion": "success"
+    },
+    "new_docs_commit_ci": "no workflow run exposed for closed draft PR; local tests run after checkout"
+  },
+  "decision": "Remain blocked on row-level attribution; preserve frozen outputs and do not add synthetic smoothing guards or tune on inspected outcomes.",
+  "next_action": "Run research/nfl/evaluate_tail_support_attribution.py on an authenticated private export; otherwise record unchanged blocker and do not repeat completed aggregate audit.",
+  "restrictions_preserved": [
+    "No Plan A change",
+    "No operational scorer/probability/tier/Kelly change",
+    "No model promotion",
+    "No actual account access",
+    "No actual allocation",
+    "No actual cash P&L change"
+  ],
+  "evidence_links": [
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/2026-12-04-scenario-dependence-review.md",
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/2026-12-05-tail-support-boundary.md",
+    "https://github.com/jbergmann56/sports-betting/blob/research/nfl-plan-b-20261129/docs/research/nfl/2026-12-05-tail-attribution-runner.md",
+    "https://github.com/jbergmann56/sports-betting/actions/runs/47481655737"
+  ]
+}
