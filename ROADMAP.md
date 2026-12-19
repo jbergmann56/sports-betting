@@ -28,7 +28,7 @@
 
 ## NFL Phases 6–10 — approved December 18, 2026
 
-This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phases 8–10 are planned.
+This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phase 8 research followed on December 18. Phases 9–10 are planned.
 
 ### NFL Phase 6 — Probability calibration and model refinement
 
@@ -53,8 +53,10 @@ Exit requires a reproducible report, verified prospective evidence and defensibl
 
 ### NFL Phase 8 — Actual profitability and attribution
 
-- [ ] Complete Bovada reconciliation and extend verified original ticket links. Report unmatched coverage.
-- [ ] Add rolling look-backs by release, market, tier and segment with sample sizes, wins, ROI and P&L per bet. Compare expected and realized performance on matched records only.
+**Completed for the reconciled December 15 export.** [Scope, exclusions and reproduction](docs/research/nfl/2026-12-18-phase8.md). Recheck future packages as they become available.
+
+- [x] Reconcile the standing Bovada package and replay every NFL ticket against sealed runs. Report unmatched coverage. No additional original links qualified.
+- [x] Add rolling look-backs by release, market, tier and segment with sample sizes, wins, ROI and P&L per bet. Compare expected and realized performance on matched records only.
 
 ### NFL Phase 9 — Champion and challenger evaluation
 
