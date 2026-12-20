@@ -981,3 +981,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify common publisher totals samples across all partial completion orders by subset. [Report](docs/research/decisions/2026-12-20-nhl-external-paired-denominators.md).
 - [x] Grade five new December 19 finals and verify the nine-game ML ranking under either remaining winner. [Report](docs/research/decisions/2026-12-20-nhl-external-eight-finals.md).
 - [x] Compare pregame publisher moneylines to their projected goals under independent Poisson scoring. [Report](docs/research/decisions/2026-12-20-nhl-publisher-goals-ml-consistency.md).
+- [x] Score the aggregate home-away SRS challenger at fixed spread thresholds across four seasons. [Run report](docs/research/decisions/2026-12-20-nhl-gs-aggregate-spread-srs.md).

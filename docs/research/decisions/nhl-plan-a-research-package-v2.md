@@ -372,3 +372,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Paired forecast sample verification during rolling settlement](2026-12-20-nhl-external-paired-denominators.md)
 - [December 19 publisher cohort through eight finals](2026-12-20-nhl-external-eight-finals.md)
 - [Publisher goal projections and moneyline consistency](2026-12-20-nhl-publisher-goals-ml-consistency.md)
+- [Season-forward aggregate spread outcome scores](2026-12-20-nhl-gs-aggregate-spread-srs.md)
