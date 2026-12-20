@@ -1,5 +1,8 @@
 """Original-quote pairing and missing data boundaries, using synthetic forecasts."""
+import csv
 import json
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -74,3 +77,63 @@ class Pairing(unittest.TestCase):
         self.assertIsNone(self.m.original(r,{},{},""))
         with self.assertRaisesRegex(ValueError,"authority"):
             self.m.original(dict(r,release_wager_authorized="TRUE"),{},{},"")
+
+
+@unittest.skipIf(pd is None, "requires pandas")
+class BookEvidence(unittest.TestCase):
+    def setUp(self):
+        from scripts.research import nfl_phase9 as m
+        self.m = m
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.cap = Path(tmp.name)/"quotes.csv"
+        self.body = self.cap.with_name("1.body")
+        self.meta = self.cap.with_name("1.meta.json")
+        self.quote = dict(source_attempt_id="a", event_id="e", market_id="m", outcome_id="o",
+                          price_id="p", market="Spread", side="Away", selection="Seattle",
+                          line="3.0", odds_american="-105", odds_decimal="1.95",
+                          quote_status="OFFERED_PREGAME", start_utc="2027-01-01T00:00:00+00:00")
+        with self.cap.open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=self.quote)
+            writer.writeheader()
+            writer.writerow(self.quote)
+        price = dict(id="p", american="-105", handicap="3", decimal="1.95")
+        outcome = dict(id="o", type="A", description="Seattle", status="O", price=price)
+        market = dict(id="m", key="2W-HCAP", status="O", period=dict(main=True), outcomes=[outcome])
+        event = dict(id="e", startTime=1798761600000, displayGroups=[dict(markets=[market])])
+        self.body.write_bytes(json.dumps([dict(events=[event])]).encode())
+        self.receipt = dict(attempt_id="a", body_file=self.body.name, body_sha256=m.digest(self.body),
+                            url="https://example.org/feed", outcome="OK", cdn_age_seconds=30,
+                            snapshot_as_of_utc="2026-12-19T13:00:00Z", received_utc="2026-12-19T13:00:30Z")
+        self.meta.write_bytes(m.encode(self.receipt))
+        pin = m.fingerprint({"run": {"a": [m.digest(self.meta), m.digest(self.body)]}})
+        with patch.object(m, "BOOK_EVIDENCE", pin):
+            self.check_capture()
+        self.pin = pin
+
+    def check_capture(self):
+        _, _, evidence = self.m.bookmaker_inputs(self.cap)
+        self.m.verify_evidence({"run": evidence})
+
+    def test_repointed_response_with_matching_checksum(self):
+        self.meta.write_bytes(self.m.encode(dict(self.receipt, body_file=self.cap.name,
+                                                 body_sha256=self.m.digest(self.cap))))
+        with self.assertRaisesRegex(ValueError, "raw response path"):
+            self.m.bookmaker_inputs(self.cap)
+
+    def test_metadata_and_rehashed_body_drift(self):
+        with patch.object(self.m, "BOOK_EVIDENCE", self.pin):
+            for key, value in (("url", "https://example.org/other"), ("cdn_age_seconds", 31),
+                               ("received_utc", "2026-12-19T13:00:31Z")):
+                self.meta.write_bytes(self.m.encode({**self.receipt, key: value}))
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, "evidence changed"):
+                    self.check_capture()
+            self.body.write_bytes(self.body.read_bytes() + b" ")
+            self.meta.write_bytes(self.m.encode(dict(self.receipt, body_sha256=self.m.digest(self.body))))
+            with self.assertRaisesRegex(ValueError, "evidence changed"):
+                self.check_capture()
+
+    def test_offer_mismatch_independent_of_pin(self):
+        for key in self.quote.keys() - {"source_attempt_id"}:
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "raw offer mismatch"):
+                self.m.verify_offers(self.body.read_bytes(), self.receipt, [{**self.quote, key: "other"}])

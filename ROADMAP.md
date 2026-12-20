@@ -62,6 +62,7 @@ Exit requires a reproducible report, verified prospective evidence and defensibl
 
 **In progress.** [December 19 release and segment decision](docs/research/decisions/2026-12-19-nfl-phase9.md). Keep all four roles unchanged. No matched December champion/challenger forecast in the 18-run audit.
 
+- [x] PR #100 pinned 20 bookmaker responses and their metadata separately and verified priced offers against raw feeds. Original report reproduced byte for byte. No retrospective admission.
 - [x] Freeze original first forecasts and all six pair comparisons. Evaluate available results separately from independent validation.
 - [ ] Compare REV2-CAL, W8 Full Slope and shadows prospectively. Validate promotion, restriction and retirement proposals on an independent holdout. Weeks 16–18 are reserved for the next observation window.
 - [x] Submit formal release and segment recommendations for a separate authorization decision. No new permissions requested.

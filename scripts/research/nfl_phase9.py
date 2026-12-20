@@ -9,6 +9,7 @@ from pathlib import Path
 import sqlite3
 from types import SimpleNamespace
 
+from gambling.bovada.parse import parse_feed
 from gambling.pipeline.run_archive import verify
 from gambling.results import espn
 from scripts.research.nfl_phase6 import ID, digest, instant, load_csv, normalized, require, score_result
@@ -80,9 +81,64 @@ def freeze(rows):
     return dict(first=list(singles.values()), pairs=list(matches.values()), repeated=dict(counts))
 
 
+# Supplemental review pin, separate from the original pre-result LOCK.
+BOOK_EVIDENCE = "a359b9df54c0101d46f70991745c60f68e5cb1fe6bb32b6269580f3322f855c0"
+
+
+def verify_evidence(inventory):
+    require(fingerprint(inventory) == BOOK_EVIDENCE, "bookmaker evidence changed")
+
+
+def verify_offers(body, receipt, quotes):
+    events = parse_feed(json.loads(body), "NFL", instant(receipt["snapshot_as_of_utc"]))
+    fields = ("market_id", "outcome_id", "price_id", "market", "side", "selection",
+              "line", "odds_american", "odds_decimal", "quote_status")
+    offers = {}
+    for event in events:
+        for offer in event.quotes:
+            if not offer.price_id:
+                continue
+            require(offer.price_id not in offers, "ambiguous raw price")
+            offers[offer.price_id] = (event.event_id, event.start_utc, *(
+                "" if value is None else str(value)
+                for value in (getattr(offer, k) for k in fields)))
+    for q in quotes:
+        expected = (q["event_id"], q["start_utc"], *(q[k] for k in fields))
+        require(offers.get(q["price_id"]) == expected, "raw offer mismatch")
+
+
+def bookmaker_inputs(cap):
+    groups = defaultdict(list)
+    raw, meta, evidence = {}, {}, {}
+    for q in load_csv(cap):
+        if q["price_id"]:
+            key = "BOVADA:" + q["price_id"]
+            require(key not in raw, "duplicate capture price")
+            raw[key] = q
+            groups[q["source_attempt_id"]].append(q)
+    for path in cap.parent.glob("*.meta.json"):
+        metadata = path.read_bytes()
+        a = json.loads(metadata)
+        attempt = a["attempt_id"]
+        if attempt not in groups:
+            continue
+        require(attempt not in meta, "duplicate attempt")
+        name = a["body_file"]
+        require(Path(name).name == name and name.endswith(".body"), "raw response path")
+        body = (cap.parent/name).read_bytes()
+        body_hash = sha256(body).hexdigest()
+        require(a["url"] and a["outcome"] == "OK" and 0 <= a["cdn_age_seconds"] <= 900
+                and body_hash == a["body_sha256"], "raw response")
+        verify_offers(body, a, groups[attempt])
+        meta[attempt] = a
+        evidence[attempt] = [sha256(metadata).hexdigest(), body_hash]
+    require(meta.keys() == groups.keys(), "missing attempt")
+    return raw, meta, evidence
+
+
 def collect(db, data):
     rows, sources, counts = [], {}, Counter()
-    registry = {}
+    registry, evidence = {}, {}
     for rel,role in ROLES.items():
         status = db.execute("""SELECT role,scoring_authority,wagering_authorized FROM model_release_status
             WHERE release_id=? AND effective_from_utc<=? ORDER BY effective_from_utc DESC LIMIT 1""",
@@ -114,18 +170,14 @@ def collect(db, data):
             continue
         cap = Path(m["inputs"]["capture_quotes_csv"]["path"])
         require(digest(cap)==ch==digest(root/"inputs/board_raw.csv"),"capture")
-        raw = {"BOVADA:"+r["price_id"]:r for r in load_csv(cap) if r["price_id"]}
-        meta = {r["attempt_id"]:r for r in (json.loads(p.read_bytes()) for p in cap.parent.glob("*.meta.json"))}
-        for attempt in {q["source_attempt_id"] for q in raw.values()}:
-            a = meta[attempt]
-            require(a["url"] and a["outcome"]=="OK" and a["cdn_age_seconds"]<=900
-                    and digest(cap.parent/a["body_file"])==a["body_sha256"], "raw response")
+        raw, meta, evidence[run] = bookmaker_inputs(cap)
         for row in sheet:
             record = original(row,raw,meta,m["finished_utc"])
             if record is None:
                 counts["no_original"] += 1
                 continue
             rows.append(dict(record,run=run,game=f"2026_{week[-2:]}_{row['away']}_{row['home']}"))
+    verify_evidence(evidence)
     require(len(sources)==18 and LAST in sources, "run census")
     counts["numerical"] = len(rows)
     return dict(sources=sources,registry=registry,counts=dict(counts),selection=freeze(rows))
