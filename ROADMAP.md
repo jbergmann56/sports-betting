@@ -34,7 +34,7 @@
 
 ## NFL Phases 6–10 — approved December 18, 2026
 
-This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phase 8 research followed on December 18. Phase 9 evaluation followed on December 19. Phase 10 is planned.
+This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phase 8 research followed on December 18. Phase 9 evaluation followed on December 19. Phase 10 monitoring began December 19.
 
 ### NFL Phase 6 — Probability calibration and model refinement
 
@@ -88,6 +88,38 @@ and the application-owner acceptance checklist. Seven-day certification and oper
 
 - [ ] Integrate approved changes through the application owner. Automate calibration, performance, drift and data-quality monitoring.
 - [ ] Test rollback, set recertification intervals and complete operational acceptance with documented release and data identities.
+
+## NFL betsheet Phases 11–15
+
+Approved December 19, 2026. Apply the [permanent all-sport work split](docs/engineering-policy.md#betsheet-and-modeling-sessions). Phases 5–10 continue independently. Phases 5, 8 and 10 cover operations and accounting. The research in 6, 7 and 9 remains with modeling. Their betsheet deliverables are approved calibration integration, faithful Kelly display and release parity respectively. Pending research never expands production permissions. See the [separate NFL modeling backlog](docs/handoff/NFL_MODELING_BACKLOG.md).
+
+### NFL Phase 11 — Betsheet completeness and usability
+
+- [x] Verify the common eight-column NHL-style chat view, persistent board-specific filters and sorting, Central chronology, positive EV default and all rows.
+- [x] Distinguish release roles and permissions, Full and Adjusted Kelly, original segment sample and P&L per bet in details, prior values, missing data and blocked reasons.
+- [x] Verify desktop and mobile interaction and parity with the full HTML, CSV, JSON and Excel records.
+
+[December 19 Phase 11 verification](docs/betsheets/nfl-inline-layout.md#phase-11-verification) covers the private v4 projection. Review and integration remain separate.
+
+### NFL Phase 12 — Odds history and line movement
+
+- [ ] Track observed opening, prior, current and closing prices with timestamps, line and total changes, prior/current EV and differences. Distinguish newly positive and lost edges.
+- [ ] Expand chronological price history, identify stale or missing quotes and report closing-line value on comparable contracts. Predictive analysis stays with modeling.
+
+### NFL Phase 13 — Profitability and performance dashboard
+
+- [ ] Extend Phase 8 with settled wins, losses, pushes, net P&L, P&L per bet, ROI and matched expected versus realized results.
+- [ ] Show 7, 30, 60, 90, 180 and 365 days, season and lifetime by release, market, tier and segment. Report counts, insufficient coverage, unmatched tickets and original attribution.
+
+### NFL Phase 14 — Wager tracking and exposure reporting
+
+- [ ] Identify linked placements, pending, settled, unmatched and duplicate records. Reconcile voids, refunds and corrections. Compare accepted, current and closing prices.
+- [ ] Report authenticated open exposure by game, market and model, overlaps and opposing positions. Preserve approved Kelly method versions. Read-only accounting with no stake management.
+
+### NFL Phase 15 — Operational automation and season rollover
+
+- [ ] Verify approved releases, regression parity and recertification annually. Handle weekly, regular-season, postseason and new-season schedule transitions.
+- [ ] Detect missing games and markets, notify and recover failed runs, retrieve dated boards and preserve season-end reports and immutable archives. Model selection and training remain separate.
 
 # Current Plan B status — 2026-12-01
 

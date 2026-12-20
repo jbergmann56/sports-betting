@@ -1,5 +1,7 @@
 # Gambling Python — Codex working rules
 
+Follow the permanent [betsheet and modeling session boundaries](docs/engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
 You are working on a historical sports-model research system, not an automated
 wagering bot. Prioritize provenance, determinism, explicit missing-data states,
 and accurate champion/challenger boundaries.

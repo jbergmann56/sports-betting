@@ -4,18 +4,27 @@
 #sports-board .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(133px,100%),1fr));gap:7px 10px;align-items:end}
 #sports-board .filters label{min-width:0}
 #sports-board .summary{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#sports-board .grid{overflow-x:auto}
+#sports-board .grid{overflow-x:auto;min-width:0}
 #sports-board table{width:100%;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
 #sports-board th,#sports-board td{padding:10px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--border);white-space:nowrap}
 #sports-board th{font-size:12px;background:var(--secondary);color:var(--secondary-foreground);font-weight:500}
 #sports-board tr.record td:first-child,#sports-board th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--border)}
-#sports-board tr.record td:first-child{background:var(--background)}
+#sports-board tr.record td:first-child{background:var(--background,Canvas)}
 #sports-board td:nth-child(n+4),#sports-board th:nth-child(n+4){text-align:right}
 #sports-board small{display:block;font-size:12px;color:var(--muted-foreground);margin-top:3px}
 #sports-board .plus{color:color-mix(in srgb,var(--green) 72%,var(--foreground));font-weight:600}
 #sports-board .more{white-space:normal;line-height:1.65;max-width:0;overflow-wrap:anywhere}
-#sports-board .more div{max-width:620px}
 #sports-board .pick{font-weight:500}
+#sports-board .filters select{width:100%;min-width:0;max-width:100%}
+#sports-board .grid{container-type:inline-size}
+#sports-board .more div{max-width:min(620px,95cqw)}
+#sports-board .grid button{white-space:normal;overflow-wrap:anywhere}
+@container (max-width:540px){
+  #sports-board th,#sports-board td{padding:8px 5px}
+  #sports-board tr.record td:first-child,#sports-board th:first-child{max-width:40cqw;white-space:normal}
+  #sports-board tr.record td:first-child button{max-width:38cqw;min-height:40px}
+  #sports-board tr.record td:nth-child(3) small{max-width:155px;white-space:normal;overflow-wrap:anywhere}
+}
 </style>
 <header><h3 data-title></h3><div class="text-small text-muted" data-sub></div></header>
 <div class="filters"></div>
@@ -66,7 +75,9 @@ function draw(){
     toggle.type="button";toggle.onclick=()=>{expanded.has(r)?expanded.delete(r):expanded.add(r);show()};show()
     add(first,"small",r.time)
     add(cell(r.bet,"pick"),"small",r.market+" · "+signed(r.odds))
-    add(cell(r.model),"small",r.tier||"—")
+    const model=cell(r.model)
+    add(model,"small",r.tier||"—")
+    if(data.showRole)add(model,"small",r.role+" · "+r.status)
     cell(ev(r.ev),r.ev>0?"plus":"")
     cell(ev(r.external))
     add(cell(pct(r.full)),"small","Adj. "+pct(r.adjusted)+(r.diagnostic?"*":""))
