@@ -1,0 +1,31 @@
+{
+  "candidate_games": 28,
+  "features_per_model_game": 18,
+  "checks": 1008,
+  "passed": 1008,
+  "tolerance": 1e-10,
+  "verified_unique_source_pins": 16,
+  "minimum_prior_current_season_games": 21,
+  "groups": [
+    {
+      "model": "r3",
+      "checks": 504,
+      "passed": 504,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "model": "r4",
+      "checks": 504,
+      "passed": 504,
+      "max_absolute_difference": 0.0
+    }
+  ],
+  "validation_class": "PINNED_HISTORY_TO_TOTAL_FEATURE_CONSISTENCY",
+  "scope_exclusions": [
+    "Elo",
+    "margin/EWMA features",
+    "season-opening fallback",
+    "historical data authenticity",
+    "exact training/selection provenance"
+  ]
+}
