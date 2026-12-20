@@ -112,8 +112,12 @@ PR #108 recheck covered receipt drift and revised kickoff chronology. All 82 foc
 
 ### NFL Phase 13 — Profitability and performance dashboard
 
-- [ ] Extend Phase 8 with settled wins, losses, pushes, net P&L, P&L per bet, ROI and matched expected versus realized results.
-- [ ] Show 7, 30, 60, 90, 180 and 365 days, season and lifetime by release, market, tier and segment. Report counts, insufficient coverage, unmatched tickets and original attribution.
+- [x] Extend Phase 8 with settled wins, losses, pushes, net P&L, P&L per bet, ROI and matched expected versus realized results.
+- [x] Show 7, 30, 60, 90, 180 and 365 days, season and lifetime by release, market, tier and segment. Report counts, insufficient coverage, unmatched tickets and original attribution.
+
+[December 19 Phase 13 dashboard verification](docs/betsheets/nfl-performance.md) reconciled eight private settlement views against the December 15 package. The 90-, 180-, 365-day, season and lifetime figures cover only the available portion. Model attribution and comparable expected returns remain limited. Reporting is complete for this package. Future exports require the same reconciliation. No scoring, certification, authorization or schedule changes.
+
+PR #110 review follow-up on December 20. Broad research signals and against-model links use their own sealed research status and never inherit production permission. The new regression failed before the fix. The same two test commands passed 71 and 47 checks after the correction. All eight private reporting windows reproduced unchanged.
 
 ### NFL Phase 14 — Wager tracking and exposure reporting
 
