@@ -93,3 +93,54 @@ print(json.dumps(dict(pins=pins,history=hist,start=start,mu=mu,control=control,o
 ```
 
 **Remaining.** A3 next verify Dec 19 official game IDs and final status, archived forecast identity and external issuance before scoring. A1/A2 prior chronology and robustness complete, dependence pending. A4/A5 saved title checks for portfolio_kelly.py, NHL_KELLY and NHL_V0.1 yielded no matches. Embedded files remain possible. Original solver, approval, reference solution, registry and eligible prices remain open. Plan active. No operational changes.
+
+## December 20, 01:00 CST | December 19 night | A3 and A1/A2
+
+Continue the 22:00 plan unchanged. The [eight-final expansion](2026-12-19-nhl-plan-a-expansion.md) and [prior Week 8 decision](2026-12-19-nhl-week8-champion.md) are verified at [db1e120](https://github.com/jbergmann56/sports-betting/commit/db1e120b04586bd340448b2277dde3134de32a07). Separate 23:00 and 00:00 Plan A run labels were not verified. The 79-game addendum already includes the first 29. Count one newly finalized game, seven model scores and no new date.
+
+**Question.** Do the Week 8 improvements over the historical Day-0 baseline persist after resolving the outstanding game, including on conditional totals direction? Compare each market independently. V15 applies only to totals. Keep the prospective Week 8+ selection separate from retrospective labels. No new promotion or production change.
+
+**Evidence.** [Official NHL Gamecenter](https://www.nhl.com/gamecenter/sjs-vs-van/2026/12/19/2026020575) showed SJS 2, VAN 1 FINAL. The [result and pins](../results/2026-12-20-nhl-plan-a-80.json) hash the transcribed outcome, not the NHL page. The nine-game December 19 run began at 15:47:44 UTC, before 17:00 UTC first scheduled start. History stops December 18. Quote observation time is missing. The seven previously ungraded probability triples match the pinned archive (away ML win, away −1.5 loss, Over 6.5 loss). Both sides are represented by one probability vector per model and market.
+
+Use the prior 79-game primary aggregate and leave-date-out statistics, without re-estimating prior forecasts. Each original reference and release digest is in the pinned addendum results and the prior decision. Use December 2–8, 11–13 and 19 in CT with counts 3, 12, 4, 12, 6, 3, 10, 4, 13, 4, 9. Retain December 4 morning, December 6 original, December 7 updated and December 12 updated. Exclude contaminated same-day or incomplete histories, duplicate versions, partial or untimed exports, live results and the broader 121-game sensitivity. Preserve BUF 3 SEA 5 for evaluation only. Prior blocks inherit their existing receipt checks. This checkpoint verifies the archive and aggregate hashes and reads December 19 forecasts directly.
+
+Day-0 uses NHL-{ML,PL,OU}-DAY0-V1-2026-10-25. Structural uses the Legacy SegmentChampion (research) track of NHL_V11_BETSHEET_AUTHORITY_20261128. V15 uses NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22. Mean summed three-state Brier and natural log loss are weighted equally by game. Lower is better.
+
+| Model | Brier | Log loss | Δ Brier [95%] | Δ log loss [95%] |
+|---|---:|---:|---|---|
+| ML Day-0 Champion | 0.423962 | 0.614027 | baseline | baseline |
+| ML Week 8 Structural | 0.415617 | 0.604739 | -0.008345 [-0.018204, 0.004073] | -0.009288 [-0.020097, 0.004299] |
+| OU Day-0 Champion | 0.558334 | 0.869081 | baseline | baseline |
+| OU V15 Conditional Count | 0.558469 | 0.848865 | 0.000136 [-0.016804, 0.017516] | -0.020216 [-0.083742, 0.014329] |
+| OU Week 8 Structural | 0.555394 | 0.846096 | -0.002939 [-0.021100, 0.015124] | -0.022985 [-0.088380, 0.020702] |
+| PL Day-0 Champion | 0.483333 | 0.676167 | baseline | baseline |
+| PL Week 8 Structural | 0.476511 | 0.669400 | -0.006822 [-0.014101, 0.001557] | -0.006766 [-0.014619, 0.002293] |
+
+Date sums equal 79 times the prior delta minus the omitted-date mean times the remaining count. Check reaggregation, then add the new difference only to December 19. All eight deltas reconcile to prior endpoint scenarios within 1e-11. Resample 11 paired dates with replacement 10,000 times, seed 20261219, weighting by sampled game counts. Nominal percentile ranges all span zero. No multiplicity-adjusted selection, independent holdout or season persistence claim. Leaving any one date out preserves Week 8 ML and PL directions. Omitting December 8 reverses Week 8 OU Brier to +.003188. Omitting December 13 reverses V15 OU log difference to +.002303.
+
+**Totals attribution.** Combined log loss equals push-status loss plus 74/80 times conditional side loss. The new half-line has zero push mass. Week 8 conditional loss moved from .686919 to .690136 while Day-0 moved from .687361 to .688936. The Week 8 advantage is concentrated in push prediction. Removing both 7.0 contracts is an exploratory sensitivity, without changing the full sample.
+
+| Model | Push status, 80 | Side, 74 | Brier without 7, 78 | Log loss without 7, 78 |
+|---|---:|---:|---:|---:|
+| OU Day-0 Champion | 0.231815 | 0.688936 | 0.548556 | 0.833467 |
+| OU V15 Conditional Count | 0.208240 | 0.692567 | 0.554276 | 0.838202 |
+| OU Week 8 Structural | 0.207720 | 0.690136 | 0.548897 | 0.833005 |
+
+Push counts at 5.5, 6, 6.5 and 7 are 0/7, 5/36, 0/35 and 1/2. Full reliability curves and slope require original row-level predictions. No new external comparison without a separate matched issuance check.
+
+**A1/A2.** The nine December 19 finals sum to 57. On the archived GS 53.5 line, V15-INDEPENDENT-POISSON vs summed lines has means 56.1524 vs 55.5, P(Over) .630936 vs .597755 and Brier/log .272416/.460550 vs .323602/.514574. One retrospective date, already in the separate GS record. Same-book times and complete pre-outcome certification remain absent. No pricing or dependence claim.
+
+**A4/A5 and decision.** Keep open. Require original approved joint posterior solver, approval and non-null portfolio plus dependence and growth/drawdown validation. Require frozen v0.1 and eligible historical prices before replay and tier discovery. No calibrated EV, ROI, cash P&L, Kelly, tier or authorization inference. Next A3 recover the full frozen row-level panel to compare push reliability at 6 and 7 and conditional direction across dates. Preserve future independent slates, pregame cutoffs and the protected holdout.
+
+**Reproduction.** Place the two input ZIPs named in the result in a private directory. With PRIVATE pointing there, from repository root use Python 3.12.16.
+
+```sh
+PYTHONPATH=scripts/research python -c 'from nhl_plan_a_80_20261220 import analyze,json; import os; print(json.dumps(analyze(os.environ["PRIVATE"],"docs/research/results"),indent=2,sort_keys=True,allow_nan=False))'
+PYTHONPATH=scripts/research python -m unittest test_nhl_plan_a_80_20261220 -v
+```
+
+Five synthetic tests passed. Two outputs matched byte for byte on staged identical JSON inputs. SHA-256 pins follow.
+
+- [Analysis](../../../scripts/research/nhl_plan_a_80_20261220.py) e52900fbd068a3531174560405ff4689a165e96bd72fa2c179be06f1a378a494
+- [Tests](../../../scripts/research/test_nhl_plan_a_80_20261220.py) 26d4f9cf0402f8ea9da32996f3edd21a67898722d0421e9f03e11bc83dac928b
+- [Output](../results/2026-12-20-nhl-plan-a-80.json) ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c
