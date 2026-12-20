@@ -1,0 +1,166 @@
+{
+  "database_sha256": "15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d",
+  "unique_verified_forecast_pins": 37,
+  "candidate_games": 28,
+  "paired_observations": 59,
+  "included_games": 28,
+  "excluded": {},
+  "by_date": {
+    "2026-12-08": 2,
+    "2026-12-10": 12,
+    "2026-12-11": 1,
+    "2026-12-12": 8,
+    "2026-12-13": 5
+  },
+  "outcome_observed_min": "2026-12-09T13:53:09.419022+00:00",
+  "outcome_observed_max": "2026-12-14T13:00:02.298788+00:00",
+  "outcome_sources": {
+    "espn": 28
+  },
+  "metrics": {
+    "R3": {
+      "margin_mae": 13.583006873659565,
+      "margin_bias": -0.7337569254965944,
+      "total_mae": 14.621056341837539,
+      "total_bias": -0.4528951973355443,
+      "brier": 0.27222617092325974,
+      "logloss": 0.7558297416030877,
+      "margin_rmse": 16.89874559503911,
+      "total_rmse": 18.643262966126954
+    },
+    "R4": {
+      "margin_mae": 13.631843319656257,
+      "margin_bias": -0.4857890352332142,
+      "total_mae": 14.621056341837539,
+      "total_bias": -0.4528951973355443,
+      "brier": 0.27261847122309485,
+      "logloss": 0.7545174722880891,
+      "margin_rmse": 16.891659311242698,
+      "total_rmse": 18.643262966126954
+    }
+  },
+  "r3_margin_error_wins_ties_losses": [
+    15,
+    0,
+    13
+  ],
+  "validation_class": "retained_retrospective_uncertified_oos",
+  "r3_minus_r4": {
+    "margin_mae": -0.04883644599669168,
+    "margin_bias": -0.24796789026338023,
+    "total_mae": 0.0,
+    "total_bias": 0.0,
+    "brier": -0.0003923002998351133,
+    "logloss": 0.0013122693149986153,
+    "margin_rmse": 0.007086283796411408,
+    "total_rmse": 0.0
+  },
+  "moneyline_diagnostics": {
+    "R3": {
+      "n": 28,
+      "home_wins": 12,
+      "mean_home_probability": 0.48727834321010693,
+      "home_win_fraction": 0.42857142857142855,
+      "winner_accuracy": 0.6071428571428571,
+      "mean_winner_confidence": 0.6250416898814417,
+      "minimum_probability": 0.1467041209550491,
+      "maximum_probability": 0.8365056125493179,
+      "auc": 0.5364583333333334,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.2,
+          "n": 1,
+          "mean_probability": 0.1467041209550491,
+          "home_win_fraction": 1,
+          "gap": -0.853295879044951
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 7,
+          "mean_probability": 0.3225521880559557,
+          "home_win_fraction": 0.2857142857142857,
+          "gap": 0.036837902341670004
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 13,
+          "mean_probability": 0.489662467074453,
+          "home_win_fraction": 0.38461538461538464,
+          "gap": 0.10504708245906835
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 5,
+          "mean_probability": 0.6442960621130941,
+          "home_win_fraction": 0.6,
+          "gap": 0.044296062113094115
+        },
+        {
+          "lower": 0.8,
+          "upper": 1.0,
+          "n": 2,
+          "mean_probability": 0.8260658950014479,
+          "home_win_fraction": 0.5,
+          "gap": 0.3260658950014479
+        }
+      ]
+    },
+    "R4": {
+      "n": 28,
+      "home_wins": 12,
+      "mean_home_probability": 0.4939917433962465,
+      "home_win_fraction": 0.42857142857142855,
+      "winner_accuracy": 0.6071428571428571,
+      "mean_winner_confidence": 0.6213903107975949,
+      "minimum_probability": 0.1563042739235484,
+      "maximum_probability": 0.8296601555038118,
+      "auc": 0.53125,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.2,
+          "n": 1,
+          "mean_probability": 0.1563042739235484,
+          "home_win_fraction": 1,
+          "gap": -0.8436957260764516
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 7,
+          "mean_probability": 0.33380792489924305,
+          "home_win_fraction": 0.2857142857142857,
+          "gap": 0.04809363918495735
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 13,
+          "mean_probability": 0.49819397911512364,
+          "home_win_fraction": 0.38461538461538464,
+          "gap": 0.113578594499739
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 5,
+          "mean_probability": 0.6434273452235505,
+          "home_win_fraction": 0.6,
+          "gap": 0.04342734522355052
+        },
+        {
+          "lower": 0.8,
+          "upper": 1.0,
+          "n": 2,
+          "mean_probability": 0.8225753061311464,
+          "home_win_fraction": 0.5,
+          "gap": 0.3225753061311464
+        }
+      ]
+    }
+  }
+}
