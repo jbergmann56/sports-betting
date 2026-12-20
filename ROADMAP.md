@@ -992,3 +992,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Complete the official-time audit for all 84 members of the eight regular-season Grand Salami boards. [Report](docs/research/decisions/2026-12-20-nhl-gs-member-completion-final.md).
 - [x] Measure within-slate cross-game errors in aggregate home-away margins across four seasons. [Report](docs/research/decisions/2026-12-20-nhl-gs-margin-residual-dependence.md).
 - [x] Check season-forward coverage and width of aggregate margin prediction intervals. [Report](docs/research/decisions/2026-12-20-nhl-gs-margin-interval-coverage.md).
+- [x] Grade the first December 20 game against both PuckCast horizons and the fixed external benchmarks. [Report](docs/research/decisions/2026-12-20-nhl-ott-chi-prospective-grade.md).
