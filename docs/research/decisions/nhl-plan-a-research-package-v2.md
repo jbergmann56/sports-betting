@@ -374,3 +374,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Publisher goal projections and moneyline consistency](2026-12-20-nhl-publisher-goals-ml-consistency.md)
 - [Season-forward aggregate spread outcome scores](2026-12-20-nhl-gs-aggregate-spread-srs.md)
 - [Completed prospective December 19 external comparison](2026-12-20-nhl-dec19-external-final.md)
+- [Aggregate spread probabilities at directly archived handicaps](2026-12-20-nhl-gs-direct-spread-probabilities.md)

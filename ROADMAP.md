@@ -983,3 +983,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Compare pregame publisher moneylines to their projected goals under independent Poisson scoring. [Report](docs/research/decisions/2026-12-20-nhl-publisher-goals-ml-consistency.md).
 - [x] Score the aggregate home-away SRS challenger at fixed spread thresholds across four seasons. [Run report](docs/research/decisions/2026-12-20-nhl-gs-aggregate-spread-srs.md).
 - [x] Complete the prospective December 19 external ML and total-goal comparison. [Report](docs/research/decisions/2026-12-20-nhl-dec19-external-final.md).
+- [x] Compare aggregate spread model probabilities at eight directly archived bookmaker handicaps. [Report](docs/research/decisions/2026-12-20-nhl-gs-direct-spread-probabilities.md).
