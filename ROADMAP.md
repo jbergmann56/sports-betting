@@ -32,12 +32,16 @@ This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN
 
 ### NFL Phase 6 — Probability calibration and model refinement
 
-**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md). Retain both models. Eleven of 22 locked observations await finals. The current releases have no qualifying head-to-head pair across 555 game-market observations. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
+The [market eligibility audit](docs/research/nfl/2026-12-19-phase6.md#full-game-rules-and-market-eligibility) verified 67 full-game selections against raw responses. Published tie and push treatment is documented. Historical terms and rare-event probability validation remain open.
+
+The December 19 grader now tracks the remaining 11 original forecasts by release role, market and tier. It keeps unresolved and disputed games separate from decisive outcomes and statistical refunds. The paired evidence and validation gates remain open.
+
+**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md) and [December 19 provisional grade](docs/research/nfl/2026-12-19-phase6.md). Retain both models. Eleven of 22 locked observations await finals. One of 15 joint trial games has a provisional grade. The current releases have no qualifying head-to-head pair across 765 repeated game-market observations. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
 
 - [ ] Validate prospective out-of-sample performance of the frozen champion and challenger on matched pregame contracts. Keep the original October protocol distinct from December slate releases.
 - [x] Assess available calibration by market and segment. Compare prior-only calibration with unchanged predictions, two-sided market prices and nfelo on eligible observations. Recheck on prospective data before changing calibration.
 - [ ] Resolve regular-season moneyline ties and validate integer spread and total push probabilities separately. Preserve conditional results and unknowns where evidence is missing.
-- [x] Evaluate coherent joint scores and outcomes, investigate inactive and underperforming segments and record uncertainty, holdout coverage and a retain or refine decision. The experimental score mixture covers all three historical misses. Both research variants are frozen for 15 Week 15 games pending independent results. Neither is authorized.
+- [x] Evaluate coherent joint scores and outcomes, investigate inactive and underperforming segments and record uncertainty, holdout coverage and a retain or refine decision. The experimental score mixture covers all three historical misses. Both research variants are frozen for 15 Week 15 games. Pregame event identities are pinned and the [offline grader](docs/research/nfl/2026-12-18-phase6.md#week-15-result-verification) awaits independent results. Neither is authorized.
 
 Exit requires a reproducible report, verified prospective evidence and defensible decisions for each market. No improvement is an acceptable result. Missing evidence stays open.
 
