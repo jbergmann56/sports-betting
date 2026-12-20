@@ -8,7 +8,7 @@ from unittest.mock import patch
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
-from scripts.nfl_history import Tick, annotate, describe, load_offers, transition
+from scripts.nfl_history import Tick, annotate, describe, load_offers, transition, verify_receipt
 
 
 class PriceHistory(unittest.TestCase):
@@ -97,3 +97,23 @@ class PriceHistory(unittest.TestCase):
                            dict(body_file="../book.body")):
                 with self.assertRaises(ValueError):
                     load_offers(root, dict(meta, **change))
+
+    def test_kickoff_revision_only_after_receipt(self):
+        revised = self.start - timedelta(minutes=30)
+        self.ticks[0] = replace(self.close, kickoff=revised, stamp=revised-timedelta(minutes=6),
+                                receipt=revised-timedelta(minutes=5))
+        self.assertIn("pending", self.view(revised-timedelta(minutes=7)))
+        self.assertIn("CLV +11.82%", self.view(revised))
+
+    def test_sqlite_receipt_drift(self):
+        receipt = dict(attempt_id="B:1", run_id="B", snapshot_as_of_utc="2026-12-19T14:00:00Z",
+                       received_utc="2026-12-19T14:01:01Z", cdn_age_seconds=60, variant="league")
+        q = dict(source_attempt_id="B:1", snapshot_as_of_utc=receipt["snapshot_as_of_utc"],
+                 cdn_age_seconds="60", source_variant="league")
+        with sqlite3.connect(":memory:") as db:
+            db.row_factory = sqlite3.Row
+            db.execute("CREATE TABLE fetch_attempts(attempt_id,received_utc)")
+            db.execute("INSERT INTO fetch_attempts VALUES (?,?)", ("B:1",receipt["received_utc"]))
+            verify_receipt(db, receipt, q, False)
+            with self.assertRaisesRegex(ValueError, "SQLite receipt"):
+                verify_receipt(db, dict(receipt,received_utc="2026-12-19T14:02:00Z"), q, False)

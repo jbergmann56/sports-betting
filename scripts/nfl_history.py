@@ -90,11 +90,14 @@ def describe(ticks, scores, current, asof, cutoff):
         ev = scores.get(t, EMPTY)[0]
         value = "—" if ev is None else f"{ev:+.2%}"
         lines.append(f"{t.label()} · EV {value} · {t.attempt} / {t.quote}")
-    if not cutoff or cutoff < kickoff:
+    if not cutoff:
         return lines + ["Close pending · CLV unavailable"]
     # This retrospective overlay never supplies pregame history, features or scores.
-    later = [t for t in ticks if t.receipt <= cutoff and t.stamp > current.stamp]
-    earliest = min([kickoff] + [t.kickoff for t in later])
+    known = [t for t in ticks if t.receipt <= cutoff]
+    earliest = min([kickoff] + [t.kickoff for t in known])
+    if cutoff < earliest:
+        return lines + ["Close pending · CLV unavailable"]
+    later = [t for t in known if t.stamp > current.stamp]
     if earliest <= asof:
         return lines + ["CLV unavailable · earlier kickoff"]
     candidates = [t for t in later if earliest-FRESH <= t.stamp <= t.receipt < earliest]
@@ -167,6 +170,25 @@ def capture_history(db, data, events, until):
     return ticks
 
 
+def verify_receipt(db, receipt, quote, external):
+    aid = quote["source_attempt_id"]
+    batch = aid.split(":")[0]
+    require(receipt["attempt_id"] == aid and receipt["run_id"] == batch
+            and receipt["snapshot_as_of_utc"] == quote["snapshot_as_of_utc"]
+            and receipt["cdn_age_seconds"] == int(quote["cdn_age_seconds"])
+            and receipt["variant"] == quote["source_variant"], "capture receipt identity")
+    saved = db.execute("SELECT * FROM fetch_attempts WHERE attempt_id=?", (aid,)).fetchone()
+    if saved is not None:
+        require(all(receipt.get(k) == saved[k] for k in saved.keys()), "SQLite receipt mismatch")
+    else:
+        # Matched private copies have a pinned capture CSV but no ingested fetch.
+        require(external and not db.execute("SELECT 1 FROM capture_batches WHERE batch_id=?", (batch,)).fetchone(),
+                "missing SQLite receipt")
+        require(utc(receipt["requested_utc"]) <= utc(receipt["received_utc"])
+                and utc(receipt["server_date_utc"]) - timedelta(seconds=receipt["cdn_age_seconds"])
+                == utc(receipt["snapshot_as_of_utc"]), "external receipt timing")
+
+
 def load_runs(db, data, meta, ticks):
     scores = defaultdict(dict)
     current_prices = {}
@@ -209,6 +231,7 @@ def load_runs(db, data, meta, ticks):
                 if not matches:
                     raise FileNotFoundError("missing NFL price receipt")
                 require(len(matches) == 1, "duplicate receipt")
+                verify_receipt(db, matches[0], q, cap.parent.name != batch)
                 attempts[aid] = load_offers(source, matches[0])
             if not attempts[aid]:
                 continue
