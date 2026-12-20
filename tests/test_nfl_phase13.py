@@ -91,3 +91,19 @@ class PerformanceTests(unittest.TestCase):
             self.views([ticket(is_primary=0)])
         with self.assertRaises(ValueError):
             self.views([ticket(settled_utc="2026-12-12T01:00:00")])
+
+    def test_research_never_inherits_release_permission(self):
+        for prefix in ("", "NOT_SIGNAL:"):
+            row = ticket(signal_basis=prefix+"RESEARCH_BROAD_V3",
+                         release_authorized=True, original_status="PRODUCTION_QUALIFIED",
+                         research_authorization="RESEARCH_ONLY_NOT_AUTHORIZED")
+            if prefix:
+                row.update(attribution_class="SHEET_SCORED_NOT_SIGNAL", reason_code="AGAINST_MODEL_RESEARCH_EV")
+            def auth():
+                return self.views([row])["Lifetime"]["cohorts"][0]["authorization"][0]
+            self.assertEqual(auth(), dict(status="RESEARCH_ONLY_NOT_AUTHORIZED", release_permission="False"))
+            row.pop("research_authorization")
+            self.assertEqual(auth(), dict(status="RESEARCH_AUTHORIZATION_MISSING", release_permission="False"))
+            row["research_authorization"] = "True"
+            with self.assertRaises(ValueError):
+                auth()

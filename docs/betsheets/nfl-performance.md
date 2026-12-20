@@ -22,6 +22,8 @@ The second command needs Node, Playwright and Chromium. Set CHROME_PATH to use a
 - Model views use the original pre-bet evidence and the sealed tier. They carry release, role, market, tier, segment, signal basis, row status and release permission. The same ticket can appear under more than one release. Never add across model views. Breakdown filters apply to the table only. The dashboard distinguishes research, against-model results and missing attribution. Fewer than ten tickets gets a descriptive small-sample flag. This display convention has no modeling or authorization effect.
 - Only aggregated metrics leave the reconciliation step. The private JSON retains source hashes, account and link versions, the schedule pin, gate counts and cutoff information. No ticket IDs appear in either report. Use fresh output directories on each rerun.
 
+PR #110 review follow-up on December 20. Broad research signals and against-model links use their own sealed research status and never inherit production permission. The new regression failed before the fix. The same two test commands passed 71 and 47 checks after the correction. All eight private reporting windows reproduced unchanged.
+
 ## December 19, 2026 verification
 
 Reviewed Phase 12 merge e2567699cf46a831556c36bbd4dc692d1796e0f3. Integration base 0e1032a83cbeee3cdd3a4186cc8581c84aa15277. The report reads the original registered records including deployed NFL v4. No new release or schema change.

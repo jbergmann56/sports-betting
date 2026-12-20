@@ -11,6 +11,7 @@ import sqlite3
 from zoneinfo import ZoneInfo
 
 from gambling.accounts import sheet_links as sl
+from gambling.betsheets.contract import RESEARCH_AUTHORIZATION
 
 CT = ZoneInfo("America/Chicago")
 REF = "bovada_reference"
@@ -95,6 +96,11 @@ def summarize(rows, *, include_authorization=False):
         if include_authorization:
             permissions = set()
             for member in members:
+                if view["signal_basis"].removeprefix("NOT_SIGNAL:") == "RESEARCH_BROAD_V3":
+                    auth = member.get("research_authorization")
+                    check(auth in (None, "", RESEARCH_AUTHORIZATION), "invalid research permission")
+                    permissions.add((auth or "RESEARCH_AUTHORIZATION_MISSING", "False"))
+                    continue
                 flag = member.get("release_authorized")
                 permissions.add((member.get("original_status") or "Unknown",
                                  "Unknown" if flag in ("", None) else str(flag)))
@@ -189,6 +195,7 @@ def reconcile(data, package):
             original = originals.get((x["run_key"],x["row_no"]), {})
             verified.append(dict(x, tier=original.get("original_tier"),
                                  original_status=original.get("status"),
+                                 research_authorization=original.get("research_authorization"),
                                  release_authorized=original.get("release_wager_authorized")))
     check(len(verified) == sum(t["sport"]=="NFL" for t in recorded), "NFL link coverage")
     check(before == digest(account), "account changed")
