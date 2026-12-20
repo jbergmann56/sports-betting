@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from gambling.results import espn
-from scripts.research.nfl_phase6 import digest, instant, require, score_result
+from scripts.research.nfl_phase6 import compare, digest, instant, require, score_result
 
 LOCK = "19178557bc467da0a8c1e293b8014788693274f4c566c08fe6cc353e39634429"
 MARKETS = ("Moneyline", "Spread", "Total")
@@ -98,6 +98,44 @@ def summarize(grades):
     return result
 
 
+def calibration(cohort, audit):
+    """Only the locked remaining games. Score original lines independently of the joint trial."""
+    groups = {}
+    for row in cohort:
+        if row["game"] in audit:
+            key = "/".join(row[k] for k in ("role", "market", "tier"))
+            groups.setdefault(key, []).append(row)
+
+    def comparison(decisive, reference):
+        pairs = [(r,y) for r,y in decisive if r.get(reference) is not None]
+        if not pairs:
+            return None
+        return compare([y > 0 for _,y in pairs], [r["p"] for r,_ in pairs],
+                       [r[reference] for r,_ in pairs], [r["game"][:7] for r,_ in pairs])
+
+    result = {}
+    for key, rows in groups.items():
+        pending = blocked = refunds = 0
+        decisive = []
+        for row in rows:
+            evidence = audit[row["game"]]
+            if evidence["status"] == "PENDING":
+                pending += 1
+            elif evidence["status"] != "PROVISIONAL":
+                blocked += 1
+            else:
+                y = score_result(row, outcome(*evidence["home_away"]))
+                require(y in (-1, 0, 1), "unresolved result")
+                if y == 0:
+                    refunds += 1
+                else:
+                    decisive.append((row, y))
+        result[key] = dict(selected=len(rows), pending=pending, blocked=blocked, refunds=refunds,
+                           decisive=len(decisive), market=comparison(decisive, "market_p"),
+                           nfelo=comparison(decisive, "nfelo"))
+    return result
+
+
 def evaluate(root, fetch=False):
     folder = root/"pregame-event-lock"
     index = folder/"week15-events.json"
@@ -149,7 +187,12 @@ def evaluate(root, fetch=False):
             original.append(dict(game=key, role=row["role"], market=row["market"], quote=row["quote"],
                                  result=y, decisive_brier=(row["p"]-int(y>0))**2 if y else None,
                                  market_brier=(row["market_p"]-int(y>0))**2 if y else None))
+    diagnostics = calibration(cohort, audit)
+    require(sum(g["selected"] for g in diagnostics.values()) == 11 and
+            sum(g["decisive"] + g["refunds"] for g in diagnostics.values()) == len(original),
+            "calibration population")
     return dict(scope="WEEK15_REMAINING_RESEARCH_ONLY", event_lock=LOCK, audit=audit, joint=summarize(grades),
+                calibration=diagnostics,
                 original=original, unresolved_forecasts=11-len(original), prospective_admission=False,
                 production_authority=False)
 
