@@ -269,3 +269,5 @@ and must not be counted as unique opportunities. Missing evidence means unknown.
 The [morning certification](../operations/morning-routine.md) has its own log.
 
 For [NBA chat delivery](nba-inline-layout.md), keep the shared eight columns across single and combined dates. Exclude started games from active intraday rows and preserve the original snapshot and event exclusions for audit.
+
+NBA [closing-line observations](../operations/nba-clv.md) are an audit supplement. Keep their probability changes and point moves out of model EV, the eight-column display, authorization and cash.
