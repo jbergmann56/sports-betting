@@ -991,3 +991,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Publish the first NHL regulation-completion audit for 84 aggregate slate members (56 verified, 28 pending). [Report](docs/research/decisions/2026-12-20-nhl-gs-member-completion.md).
 - [x] Complete the official-time audit for all 84 members of the eight regular-season Grand Salami boards. [Report](docs/research/decisions/2026-12-20-nhl-gs-member-completion-final.md).
 - [x] Measure within-slate cross-game errors in aggregate home-away margins across four seasons. [Report](docs/research/decisions/2026-12-20-nhl-gs-margin-residual-dependence.md).
+- [x] Check season-forward coverage and width of aggregate margin prediction intervals. [Report](docs/research/decisions/2026-12-20-nhl-gs-margin-interval-coverage.md).

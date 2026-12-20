@@ -382,3 +382,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Official-time verification for historical aggregate slate members](2026-12-20-nhl-gs-member-completion.md)
 - [Completed eight-board playing-time audit](2026-12-20-nhl-gs-member-completion-final.md)
 - [Aggregate margin variance and within-slate residual dependence](2026-12-20-nhl-gs-margin-residual-dependence.md)
+- [Aggregate margin prediction interval coverage](2026-12-20-nhl-gs-margin-interval-coverage.md)
