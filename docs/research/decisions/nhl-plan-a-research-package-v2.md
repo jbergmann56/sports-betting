@@ -388,3 +388,9 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Historical quote-to-forecast coverage in Gambling SQLite exports](2026-12-20-nhl-historical-sqlite-forecast-overlap.md)
 - [Historical V3 moneyline prediction and captured price overlap](2026-12-20-nhl-historical-v3-ml-price-overlap.md)
 - [Historical puck-line and totals contract coverage](2026-12-20-nhl-historical-pl-ou-contract-overlap.md)
+
+### December 20 — GitHub release and Actions registry recovery check
+
+PR #80 base 78e15e4. Fetched both remotes. The GitHub releases API returned zero releases. None of the 99 listed Actions artifacts had a registry or segment name: 67 NBA runtime, 23 NHL schedule, seven PuckCast certification, one NHL results, one NHL reproducibility. The reproducibility ZIP (artifact 15725750373) contains receipt.json, audit.log, replay.log, python_version.txt and tests.log. Its workflow at c1c90c2 collected a November 11 replay and environment evidence. GitHub issue/PR search for the exact PL_EARLY_COMPOSITE_v0.1 identifier returned no items. These are name and workflow checks except for the reproducibility ZIP, whose member list was read directly.
+
+The original chat records a failed workbook export. The known prospective workbook is a later release. With the independent historical quote and model-coverage audits recorded above, no identified source supplies both the complete original rules and their pre-evaluation freeze identity. Replay, discovery, market-relative performance and tier assignment remain blocked on that evidence. No holdout was opened. Reproduce with the repository releases and actions/artifacts REST endpoints, using per_page=100; archive listings can change with retention. Ten registry audit tests passed with python -m unittest discover -s tests -p "test_nhl*registry*audit.py" -q.
