@@ -69,7 +69,7 @@ def stats(rows):
                 matched_actual_usd=sum(t[PNL] for t in matched)/100 if matched else None)
 
 
-def summarize(rows):
+def summarize(rows, *, include_authorization=False):
     primary = [r for r in rows if r["is_primary"]]
     signals = [r for r in primary if r["attribution_class"] in sl.SIGNAL_CLASSES]
     groups = defaultdict(list)
@@ -89,10 +89,21 @@ def summarize(rows):
         role, tier = ("RESEARCH", None) if source == "RESEARCH_BROAD_V3" else (r["release_role"], r["tier"])
         groups[kind,r["release_id"],role,r["market"],tier,r["segment"],basis].append(r)
     keys = ("kind","release","role","market","tier","segment","signal_basis")
+    views = []
+    for key, members in sorted(groups.items()):
+        view = dict(zip(keys,key), **stats(members))
+        if include_authorization:
+            permissions = set()
+            for member in members:
+                flag = member.get("release_authorized")
+                permissions.add((member.get("original_status") or "Unknown",
+                                 "Unknown" if flag in ("", None) else str(flag)))
+            view["authorization"] = [dict(status=s, release_permission=f) for s,f in sorted(permissions)]
+        views.append(view)
     return dict(all_settled=stats(primary), primary_signals=stats(signals),
                 other=stats([r for r in primary if r["attribution_class"] not in sl.SIGNAL_CLASSES]),
                 primary_reasons=dict(Counter(r["reason_code"] for r in primary)),
-                nonadditive_views=[dict(zip(keys,k), **stats(v)) for k,v in sorted(groups.items())])
+                nonadditive_views=views)
 
 
 def rolling(rows, start, cutoff):
@@ -120,7 +131,8 @@ def rolling(rows, start, cutoff):
     return windows
 
 
-def evaluate(data, package):
+def reconcile(data, package):
+    """Return validated private rows for reporting in memory only."""
     account = data/"accounts/accounts.sqlite"
     before = digest(account)
     m = json.loads((package/"MANIFEST.json").read_text())
@@ -162,7 +174,7 @@ def evaluate(data, package):
     check(verify_cash(raw,primary,tickets) == rec["ticket_ids_sha256"] and len(raw)==m["tickets"], "cash IDs")
     rows, seals = sl.load_sheet_rows(data/"gambling.sqlite", data, ("NFL",))
     first = {"NFL":min(sl._t(r["_started"]) for r in rows)}
-    tiers = {(r["_run_key"], r["_row_no"]):r.get("original_tier") for r in rows}
+    originals = {(r["_run_key"], r["_row_no"]):r for r in rows}
     nfl = [r for r in raw if r["sport"]=="NFL"]
     verified = []
     for ticket in nfl:
@@ -173,15 +185,23 @@ def evaluate(data, package):
             check(x["link_no"]==i and x["is_primary"]==int(i==1), "link rank")
             check(all(x.get(k)==y.get(k) for k in sl.COLUMNS[4:] if k!="run_dir"), "link drift")
             if x["release_id"]:
-                check(x["row_no"] is not None and (x["run_key"],x["row_no"]) in tiers, "missing scored row")
-            verified.append(dict(x,tier=tiers.get((x["run_key"],x["row_no"]))))
+                check(x["row_no"] is not None and (x["run_key"],x["row_no"]) in originals, "missing scored row")
+            original = originals.get((x["run_key"],x["row_no"]), {})
+            verified.append(dict(x, tier=original.get("original_tier"),
+                                 original_status=original.get("status"),
+                                 release_authorized=original.get("release_wager_authorized")))
     check(len(verified) == sum(t["sport"]=="NFL" for t in recorded), "NFL link coverage")
     check(before == digest(account), "account changed")
-    return dict(scope="PRIVATE_NFL_ORIGINAL_PREBET", account_sha256=before, accounts_run=rid,
+    evidence = dict(scope="PRIVATE_NFL_ORIGINAL_PREBET", account_sha256=before, accounts_run=rid,
                 link_run=run["link_run_id"], manifest_sha256=digest(package/"MANIFEST.json"),
                 exports=exports, gates=len(gates), tickets_checked=len(raw), seals=dict(Counter(seals.values())),
-                nfl_status=dict(Counter(t["ticket_status"] for t in nfl)), links_checked=len(verified),
-                windows=rolling(verified,datetime.fromisoformat(exports[0]["from_utc"]),through))
+                nfl_status=dict(Counter(t["ticket_status"] for t in nfl)), links_checked=len(verified))
+    return evidence, verified, datetime.fromisoformat(exports[0]["from_utc"]), through
+
+
+def evaluate(data, package):
+    evidence, verified, start, through = reconcile(data, package)
+    return dict(evidence, windows=rolling(verified, start, through))
 
 
 def render(report):

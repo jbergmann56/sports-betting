@@ -2,6 +2,8 @@
 
 Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session. See the [NFL betsheet roadmap](../../ROADMAP.md#nfl-betsheet-phases-1115).
 
+[Phase 13 settlement reporting](../betsheets/nfl-performance.md) uses the Phase 8 account and link checks. Preserve partial coverage, primary cash, original release permissions and separate overlapping model views. Retain unknown expectations and unmatched tickets.
+
 [Phase 12 price history](../betsheets/nfl-inline-layout.md#phase-12-price-history) uses read-only public Bovada observations and original release EV. Opening means first observed. Compare only verified pregame quotes. Retrospective CLV stays outside scoring and wager attribution.
 
 The [Phase 10 operating procedure](../operations/nfl-phase10.md) covers scheduled evidence,
