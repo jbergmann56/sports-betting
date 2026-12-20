@@ -1,5 +1,7 @@
 # NBA interactive chat sheet — December 18, 2026
 
+The [shared eight-column betsheet](all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 Render the sealed run's `nba_inline.html` inline where interactive HTML is supported.
 In text-only clients show the chronological table and evidence caveats with the interactive file.
 Verify the visible count and signed prices against the positive ledger. Retain all-row CSV and Excel.

@@ -1,5 +1,7 @@
 # NCAAFB — model and bet-sheet authority
 
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 **Archived source:** `legacy_models/ncaafb/authority.json; legacy_models/ncaafb/score_both.py`  
 **Working scope:** NCAAFB point-in-time SRS and market-specific authority  
 **Current certification:** frozen-replay adapter `gambling/models/ncaafb/w8plus_legacy.py` reproduces the archived Nov 2 (Week 10) output exactly (golden `NCAAFB_20261102`). It covers that archived board only; new weeks need the live inputs listed below.

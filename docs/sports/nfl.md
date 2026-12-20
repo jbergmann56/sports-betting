@@ -1,6 +1,6 @@
 # NFL — model and bet-sheet authority
 
-Use the [NFL in-chat layout](../betsheets/nfl-inline-layout.md) on every new or refreshed sheet. Keep release authority and ticket attribution unchanged.
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
 
 The [approved Phase 6–10 roadmap](../../ROADMAP.md#nfl-phases-610--approved-december-18-2026) governs follow-up work. Phase 6 is research-only. Phase 5 continues on the deployed v4 revision without a reset. Retain the December slate roles, original quote-time decisions and all existing moneyline and sizing restrictions.
 

@@ -12,18 +12,28 @@ ROOT = Path(__file__).resolve().parents[1]
 class InlineLayout(unittest.TestCase):
     def test_entry_points(self):
         for path in ("AGENTS.md", "CLAUDE.md", "docs/engineering-policy.md",
-                     "docs/sports/nfl.md", "docs/betsheets/shared-contract.md"):
-            self.assertIn("nfl-inline-layout.md", (ROOT / path).read_text(encoding="utf8"))
-        spec = ROOT / "docs/betsheets/nfl-inline-layout.md"
-        self.assertIn("nfl-inline.html", spec.read_text(encoding="utf8"))
+                     "docs/betsheets/shared-contract.md",
+                     *(f"docs/sports/{sport}.md" for sport in ("nfl", "nhl", "nba", "ncaabb", "ncaafb"))):
+            self.assertIn("all-sports-inline.md", (ROOT / path).read_text(encoding="utf8"))
+        spec = ROOT / "docs/betsheets/all-sports-inline.md"
+        self.assertIn("all-sports-inline.html", spec.read_text(encoding="utf8"))
 
     def test_review_contract(self):
-        template = (ROOT / "docs/betsheets/nfl-inline.html").read_text(encoding="utf8")
-        for key in ("__WEEK__", "__BOARD__", "__QUALIFIED__", "__PAYLOAD__"):
-            self.assertEqual(template.count(key), 1)
+        template = (ROOT / "docs/betsheets/all-sports-inline.html").read_text(encoding="utf8")
+        self.assertEqual(template.count("__PAYLOAD__"), 1)
+        header = template.split("<thead>")[1].split("</thead>")[0]
+        self.assertEqual(header.count("<th "), 8)
+        names = ("Matchup · CT", "Bet", "Model / Tier", "Model EV", "External EV",
+                 "Full Kelly", "4W Bets/P&amp;L", "YTD Bets/P&amp;L")
+        positions = [header.index(">" + name + "<") for name in names]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("position:sticky", template)
+        self.assertIn("aria-expanded", template)
+        self.assertIn('Status:"status"', template)
+        self.assertIn('Role:"role"', template)
         self.assertIn('["Positive EV","All rows"]', template)
-        self.assertIn('["Kickoff","EV"', template)
-        self.assertIn("Number(r.EV)>0", template)
+        self.assertIn('"Start time":"utc"', template)
+        self.assertIn("r.ev>0", template)
         payload, _ = json.JSONDecoder().raw_decode(render(board(), None).split("const data=", 1)[1])
         rows = payload["rows"]
         self.assertEqual(len(rows), 4)
@@ -32,7 +42,6 @@ class InlineLayout(unittest.TestCase):
         self.assertEqual(len({r["Contract"] for r in positives}), 1)
         for field in ("Role", "Model", "Market", "Tier", "Signal", "Movement",
                       "Bet status", "Qualification", "Scoring", "Full Kelly",
-                      "Adjusted Kelly", "Segment P&L / bet", "nfelo EV"):
-            self.assertIn(json.dumps(field), template)
+                      "Adjusted Kelly", "nfelo EV", "Prior odds", "Prior EV"):
             self.assertTrue(all(field in r for r in rows))
         self.assertTrue(all(r["Segment P&L / bet"] is None for r in rows))

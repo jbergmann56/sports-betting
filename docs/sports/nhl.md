@@ -1,5 +1,7 @@
 # NHL — model and bet-sheet authority
 
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 # Current Plan B status — 2026-12-01
 
 The frozen V11 NHL betsheet path is operational for manual pasted Bovada/Grand Salami input. Archived full and partial replays, blocked-row conservation, publication safety, official NHL schedule capture, staged historical-results refresh, and PuckCast provenance validation are implemented without changing model authority or authorization. `run_with_history.py` stages the historical database update before invoking the unchanged `run_paste` scorer and records input hashes.

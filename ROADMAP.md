@@ -1,9 +1,9 @@
 # Migration roadmap — reproducibility before automation
 
-## NFL in-chat default · December 19, 2026
+## All-sports in-chat default · December 19, 2026
 
-- [x] Record the [interactive NFL layout](docs/betsheets/nfl-inline-layout.md) for every request. Keep the full v4 ledger, Central kickoff order, research roles, Kelly labels and verified settlement boundaries.
-- [x] `python -m unittest tests.test_nfl_inline_layout tests.test_nfl_phase4` passed 7 tests. A browser check of the populated template passed positive and all-row counts, role filtering, EV sorting, Kelly visibility and reset. No scoring, account, deployment or certification change.
+- [x] Adopt the final [eight-column NHL chat design](docs/betsheets/all-sports-inline.md) across sports. Preserve Central order, release identity, evidence and full exports.
+- [x] Browser checks on the NFL v4 projection passed eight headers, positive and all-row counts, role filtering, prior EV expansion, rolling cash and EV sorting, and reset. No scoring, account, deployment or certification change.
 
 ## NFL Phase 1 — Week 15 input integrity, December 18, 2026
 

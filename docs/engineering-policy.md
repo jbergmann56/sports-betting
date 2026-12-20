@@ -88,7 +88,7 @@ If no analysis could be completed, state what was checked, why it was blocked, a
 
 ## Authoritative project settings
 
-For every NFL betsheet request, apply the [NFL in-chat layout](betsheets/nfl-inline-layout.md) approved December 19, 2026. Show the interactive positive-EV table in Central kickoff order, with all releases and an all-row option. Verify against the complete export.
+Every sport uses the [shared eight-column in-chat betsheet](betsheets/all-sports-inline.md) for new boards, pasted lines and refreshes. The final December 19 Create NHL Betsheet decision supersedes all earlier display instructions, including sport-specific exceptions. Preserve full exports, evidence and authorization.
 
 The user reaffirmed these rules as mandatory project settings on 2026-11-29. They apply to all contributors and assistants throughout this repository. `AGENTS.md` and `CLAUDE.md` are entry points to this canonical contract. Sport specifications and implementation settings must conform to it. Record approved rule changes here and keep both entry points consistent; chat memory and informal summaries cannot silently override this contract or frozen model authorization.
 
