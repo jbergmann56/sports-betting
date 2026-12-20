@@ -694,4 +694,11 @@ Same night beginning December19. [Original forecast/native audit](DEC19_FORECAST
 Safe frozen-to-ledger reconciliation identifies140 explicit enrichment fields across50 pending-opponent rows (50 odds/40 lines/50 statuses), all still unscored with blank probabilities; remaining safe fields agree. Six focused tests and byte-identical replay pass. No probability recomputation, fitting, outcomes, cash inference, modeldata or authority changes. Broad statuses unchanged.
 
 - [x] N19-3c Original Dec19 forecast/support/native quote/clock lineage.
-- [ ] N19-3d Inspect pinned R13 probability definitions and archived feature-to-forecast mappings; independently reproduce69 supported Dec19 vectors without fitting, gate expansion, missing-value substitution or scorer entry-point side effects. Preserve321 remaining rows and original authorization; report exact missing dependencies. N19-4 closing reconciliation remains pending.
+- [x] N19-3d Inspect pinned R13 probability definitions and archived feature-to-forecast mappings; independently reproduce69 supported Dec19 vectors without fitting, gate expansion, missing-value substitution or scorer entry-point side effects. Preserve321 remaining rows and original authorization; report exact missing dependencies. N19-4 closing reconciliation remains pending.
+
+
+## December20,01:00 Central — N19-3d supported probability replay
+Same December19 night. [Replay evidence](DEC19_PROBABILITY_REPLAY_20261220.md) independently reproduces69 saved vectors/207 cells:68 Shadow vectors over34 physical games max error2.22e-16;1 legacy half-point Under vector exact. All321 missing-probability rows untouched. Original R13 archive/source and three frozen dependency hashes verified.32 whole-line Shadow vectors retain push probabilities. Six focused tests and byte-identical replay pass. Scratch originals recovered from saved Library/Drive after maintenance. No fitting, expanded gates, new performance/prospective admission or operational changes. Broad statuses unchanged.
+
+- [x] N19-3d Reproduce69 supported Dec19 vectors from pinned original probability definitions.
+- [ ] N19-3e Quantify fixed-Dec19-quote Shadow probability sensitivity to Dec15 versus Dec19 raw slope inputs for the same34 supported games. Recover original Dec15 features, retain frozen parameters/quotes/forecasts, and label counterfactual retrospective source sensitivity. No outcomes, recalibration, refit, gate expansion or prospective replacement. N19-4 overnight reconciliation remains pending.

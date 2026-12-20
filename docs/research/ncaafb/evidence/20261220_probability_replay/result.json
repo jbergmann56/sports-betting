@@ -1,0 +1,61 @@
+{
+  "analysis": "N19-3d Dec19 supported-vector replay",
+  "archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "by_model": {
+    "EXISTING-OU-RESEARCH-UNCHANGED": {
+      "max_absolute_error": 0.0,
+      "max_p_win": 0.5454545454545454,
+      "min_p_win": 0.5454545454545454,
+      "vectors": 1
+    },
+    "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": {
+      "max_absolute_error": 2.220446049250313e-16,
+      "max_p_win": 0.5167061287623269,
+      "min_p_win": 0.4464683825858574,
+      "vectors": 68
+    }
+  },
+  "dependency_sha256": {
+    "output_sha256": "d6313cff7d1fa3663ebaa07e32864f9165b7fbe09c2a9c5bb33bf11d17dd607c",
+    "source_historical_features_sha256": "3e9f0027c5e4e5a11aa1d373c07eef0df7712888dad63847ecf67bbf95f1ad30",
+    "source_params_sha256": "aee4ca9e0623199ce0f823e179a31e3f27e2d4cce12dfc8e724c243b5bc784f3"
+  },
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "frozen_parameters": {
+    "beta": 0.3930206998877582,
+    "key_3_multiplier": 3.091,
+    "key_7_multiplier": 2.853,
+    "sigma": 15.803
+  },
+  "ledger_rows": 390,
+  "limitations": [
+    "Supported saved vectors only; no missing probability filled.",
+    "Original source dependency hashes do not establish independent historical training/cutoff chronology.",
+    "Postseason extrapolation and retrospective feature receipt persist; no outcomes joined or performance metrics computed.",
+    "Scalar OU rule is legacy empirical54/99, not a new probability calibration."
+  ],
+  "new_performance_games": 0,
+  "numeric_probability_cells": 207,
+  "original_input_sha256": {
+    "all.csv": "e0af286c31794ace55669742bb07c80b5b89caa06ed0bb68281f6d7d4342ec8d",
+    "features.csv": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849",
+    "run_receipt.json": "4573a271ad460d7cae3596f8cd8730bacb7632f9ab026fc03c158f658db2f0b2"
+  },
+  "ou_probability": 0.5454545454545454,
+  "physical_games": 34,
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "quote_as_of": "2026-12-19T12:59:52+00:00",
+  "replayed_vectors": 69,
+  "run": "20261219T130003Z_c48912d6",
+  "score_utc": "2026-12-19T13:00:14.116281+00:00",
+  "shadow_positive_push_vectors": 32,
+  "shadow_whole_line_vectors": 32,
+  "source_observed": "2026-12-19T13:00:03.825338+00:00",
+  "source_sha256": {
+    "src/sports_platform/models/ncaafb_shadow.py": "564dcc972cf9ee0f5d1fcc8e004bf0d269cb1e9a7859e19c4df12788598ca0fe",
+    "tools/score_all.py": "c9ad7ae5dd8c2aec4b9b7b377bfdfc0cf6695e4e6e6273caa8714d2ee9fa4547"
+  },
+  "target_feature_rows": 48,
+  "untouched_missing_rows": 321
+}
