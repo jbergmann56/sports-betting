@@ -943,7 +943,7 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 
 Deployed. The 7 AM Central job has 4/7 clean mornings through December 19.
-The next operational check is the blocked 5 PM refresh. See the
+The next operational check is the first automatic refresh after the tip-time fix. See the
 [NBA delivery contract](docs/betsheets/nba-inline-layout.md).
 
 ### High priority
@@ -973,7 +973,8 @@ The next operational check is the blocked 5 PM refresh. See the
 ## NBA intraday and identity follow-up — December 19, 2026
 
 - [x] December 18 manual refresh passed. All 24 rows had no previous price for that slate.
-- [ ] December 19 noon refresh succeeded. The 5 PM refresh blocked capture `20261219T230002Z_6fa864` on the ID, freshness or pregame guard. Diagnose before counting a clean cycle. Manual sheets remain separate.
+- [x] December 19 noon refresh succeeded. The 5 PM capture `20261219T230002Z_6fa864` still offered Portland at Charlotte after tip. The isolated replay excluded those six sides, preserved 18 upcoming prices and recorded 36 model rows and 25 pins on a copy.
+- [ ] Verify the next automatic refresh against the cutoff, excluded events and sealed comparison. Keep manual sheets separate.
 - [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
 - [x] Retrospective RC1 comparison covered 15 Clippers games (3 morning pins and 12 reconstructions) and 116 controls. The owner approved [prospective shadow evaluation](https://github.com/jbergmann56/sports-betting/blob/3890447222847c51dfa6e4ab11584abf899b83b5/docs/research/decisions/2026-12-18-nba-lac-shadow.md).
 - [ ] Collect 30 pregame pairs at the daily 8:10 AM Central check. **0/30** through December 19. The first check at 8:13 AM found no Clippers game on the scheduled board and no confirmed misses. Never backfill.

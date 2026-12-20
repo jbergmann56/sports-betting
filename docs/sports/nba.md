@@ -1,5 +1,7 @@
 # NBA — model and bet-sheet authority
 
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 **Archived source:** `legacy_models/nba_r4/`  
 **Working scope:** NBA V27/R4 production candidate, earlier R3 research challenger  
 **Current certification:** frozen-replay adapter `gambling/models/nba/r4_legacy.py` reproduces the archived Nov 12 R4 output exactly (golden `NBA_R4_20261112`). It covers that archived board; live use needs the items below.

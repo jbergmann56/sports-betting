@@ -61,11 +61,11 @@ Read the ownership amendment in `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEG
 
 ## Authoritative project settings
 
+For every sport and every betsheet request, apply the [shared eight-column inline table](docs/betsheets/all-sports-inline.md) under the [project policy](docs/engineering-policy.md). This supersedes earlier sport-specific chat layouts.
+
 These are mandatory project rules for all contributors and assistants. Read [docs/engineering-policy.md](docs/engineering-policy.md) before any repository change. It is the canonical shared contract; this entry point is not an independent policy fork. Sport specifications and implementation settings must conform to it. Record approved rule changes there and keep both assistant entry points consistent. Chat memory, imports, positive EV, and branch names do not change frozen model authorization.
 
 Follow the [temporary worktree policy](docs/engineering-policy.md#temporary-worktrees) when creating, relocating or retiring a checkout.
-
-For every NBA betsheet, follow the [NBA in-chat default](docs/engineering-policy.md#nba-chat-bet-sheet-layout-approved-december-19-2026) and show the [positive-EV table](docs/betsheets/nba-inline-layout.md) directly in chat alongside the interactive view and complete exports.
 
 ## Scheduled model-work reports
 
