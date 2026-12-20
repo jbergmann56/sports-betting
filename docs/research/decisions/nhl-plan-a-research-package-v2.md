@@ -395,3 +395,4 @@ PR #80 base 78e15e4. Fetched both remotes. The GitHub releases API returned zero
 
 The original chat records a failed workbook export. The known prospective workbook is a later release. With the independent historical quote and model-coverage audits recorded above, no identified source supplies both the complete original rules and their pre-evaluation freeze identity. Replay, discovery, market-relative performance and tier assignment remain blocked on that evidence. No holdout was opened. Reproduce with the repository releases and actions/artifacts REST endpoints, using per_page=100; archive listings can change with retention. Ten registry audit tests passed with python -m unittest discover -s tests -p "test_nhl*registry*audit.py" -q.
 - [Ordered totals scoring on four paired dates](2026-12-20-nhl-ordered-totals-score.md)
+- [Prospective ordered totals protocol, December 21 through January 17](2026-12-20-nhl-prospective-ordered-totals.md)
