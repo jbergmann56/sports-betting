@@ -10,3 +10,11 @@
 
 The next research question is how well these probabilities calibrate on future paired quotes.
 There is no production promotion, schedule change, stake authorization or change to Plan B.
+
+## Phase 7 · December 19, 2026
+
+- [x] [Lock a distinct calibration and the evaluation rules](../decisions/2026-12-19-ncaafb-phase7.md).
+- [x] Run three time-ordered tests and compare against 370 archived sides in 62 games.
+- [x] Seal 204 paired forecasts and test duplicate, correction, identity and timing controls.
+- [ ] Observe final results from December 21 to January 2. The first review had 0 of 34 finals.
+- [ ] Reassess after final reconciliation. No promotion or authorization follows automatically.
