@@ -1,0 +1,9 @@
+# 1 AM protocol for night beginning December 19
+
+Continue N19-04 under the opening plan, no scope change. Baseline1be4ce175cf5ac84353264abb547904cb698d558. Exact fit/selection evidence and remaining bridge provenance remain unresolved, so this independent analysis is limited to retained retrospective diagnostics. Existing outcomes have already been examined. This protocol fixes a new descriptive diagnostic before computing it and does not create a new holdout.
+
+Hypothesis the previously observed ML loss exceeding a 50/50 control is accompanied by poor discrimination and/or overconfident forecasts. Reuse the identical earliest-recorded paired28game cohort,59pairedobservations,31repetitions removed. Fixed dates Dec8,10,11,12,13 and same final-record criteria as prior accuracy protocol. No exclusions, smoothing, threshold search or refit chosen from results.
+
+Report per frozen model mean home-win probability,observed home-win fraction,forecast winner accuracy with p>0.5 defining home prediction,mean predicted winner confidence,max probability range,and empirical ROC AUC using all positive/negative outcome pairs with half credit for ties. AUC unavailable if either outcome class absent. Reliability bins fixed to [0,.2),[.2,.4),[.4,.6),[.6,.8),[.8,1]. Per bin report count,mean forecast,observed home fraction,gap. Empty bins remain unavailable. These bins are descriptive and small counts prohibit reliable calibration conclusions. Do not use bin observations to recalibrate.
+
+Verify fullcohort Brier/logloss equal prior published values before interpreting. Synthetic orientation/tie tests for AUC and bin boundary tests. No formal significance,confidenceinterval,productioncalibration,EV,returns,Kelly,prospective or actual cash claims. Preserve frozen R3/R4/V3,raw/account privacy,PlanA. Deliver script,safeaggregate and checkpoint toPR60draft.
