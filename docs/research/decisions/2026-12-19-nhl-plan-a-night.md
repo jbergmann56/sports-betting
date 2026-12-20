@@ -250,3 +250,39 @@ b12203666bd4446a9f706824b6a5d449f05fbc1533419fe124efe1abf7f330c7  scripts/resear
 de5c8bb9b7e99a426f03a1669ad49ca26703e31ffee452eceec009d873e58647  scripts/research/test_nhl_plan_a_vintage_20261220.py
 e39891247dd6b68f185ea882bd0bdffce11e32f4951af38e6c19bb4dd2434bc5  docs/research/results/2026-12-20-nhl-plan-a-vintage.json
 ```
+
+## December 20, 06:00 CST | December 19 night | A3 close
+
+Continue the 22:00 plan from e78a8adc13f400dc1b44cd63920d14d5fe711f36. No new independent archive with verified finals identified. [Analysis](../../../scripts/research/nhl_plan_a_close_20261220.py), [tests](../../../scripts/research/test_nhl_plan_a_close_20261220.py), [results with input hashes, releases and chronology](../results/2026-12-20-nhl-plan-a-close.json).
+
+Hypothesis: Week 8's extra push mass more than offsets its higher conditional Over forecast relative to historical Day-0. Use all 36 regular-season 6.0 games on 11 dates (19 Over, 5 push, 12 Under), excluding 44 other lines from the locked 80. Keep the 02:00 exclusions, game-day-exclusive histories and forecast versions. December 2–8, 11–13 and 19 CT. No certified quote times. Panel e286e801199c2029ac9dc101a3405eea091581bd3823721194224d9c6ed43758. Frozen NHL-OU-DAY0-V1-2026-10-25, Legacy SegmentChampion (research) and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22. No model fit.
+
+For push probability u and conditional Over q, the forecast vector is ((1−u)q, u, (1−u)(1−q)). Average the two orders of changing u and q from baseline to challenger for each game. Apply to raw Over, summed three-state Brier and natural log loss. Mixed vectors serve only to allocate the difference. Equal game weights, paired whole date resampling (10,000, seed 20261219, ranks 250 and 9750). The additional error attribution extends the planned probability calculation.
+
+| Challenger and quantity | Push contribution | Direction contribution | Total difference [nominal 95%] |
+|---|---:|---:|---:|
+| Week 8 Over, pp | −3.254 | +1.718 | −1.536 [−1.574,−1.508] |
+| V15 Over, pp | −2.650 | −1.995 | −4.646 [−5.006,−4.285] |
+| Week 8 Brier | +.000514 | −.004222 | −.003708 [−.016323,+.011991] |
+| Week 8 log loss | −.000723 | −.004846 | −.005569 [−.036143,+.033638] |
+| V15 Brier | −.000457 | +.001467 | +.001011 [−.015600,+.022012] |
+| V15 log loss | −.002777 | +.001615 | −.001162 [−.031924,+.039841] |
+
+Day-0, Week 8 and V15 Brier/log respectively .604036/.995992, .600328/.990422, .605046/.994830. Week 8 direction improved mean Brier while the push contribution slightly worsened it. Week 8 total Brier delta ranges −.005758 to +.000878 on single-date omission. All four total loss intervals cross zero. Forecast differences alone carry no validation or pricing conclusion. No independent holdout, multiplicity correction or prospective claim.
+
+22 tests passed (6 new and 16 prior). Two outputs matched byte for byte. Independently verified each direct loss using the original probability triples and both push log contributions via binary push loss. Use the 02:00 private source layout with PYTHONPATH=scripts/research and nhl_plan_a_close_20261220.analyze(private, "docs/research/results"), sorted JSON, indent 2, final newline.
+
+```
+ebb79432f43c99c87fbe28b8341b58f8e42cf9ed96827e71a34e47e2baf4d904  scripts/research/nhl_plan_a_close_20261220.py
+65a50e379b1a4bd9b354d97aaadc3debc588378aa00c9f19e3f8cc37d439100d  scripts/research/test_nhl_plan_a_close_20261220.py
+f8d4bf1ccb06463ebf992507d7c7b2c692aaabe32e30955f959cb785146fe689  docs/research/results/2026-12-20-nhl-plan-a-close.json
+```
+
+## Overnight summary
+
+1. A3 pooled sensitivity complete. On 21 games switching 71 matched December 12 forecasts kept all four comparisons' directions. Week 8 ML and V15 OU cleared the descriptive dual-loss screen, but removing the sole push reversed the V15 log advantage.
+2. A3 calibration advanced. The 21 games are inside the 29, 79 and final 80-game panel. Only SJS at VAN added to 79 at 01:00. All eight overall loss intervals span zero. Two 7.0 games dominated Week 8 push log improvement. At 6.5 Week 8 moved all 35 forecasts by +5.103 pp. At 6.0 the close isolates the raw reversal. Independent dates, external matching and train-only recency evaluation remain open.
+3. A1/A2 manual chronology and robustness remain complete. One Dec 19 aggregate already counted elsewhere adds no prospective or dependence evidence.
+4. A4 blocked on exact approved joint solver, approval and a non-null reference solution, then dependence and out-of-sample growth and drawdown validation.
+5. A5 blocked on frozen v0.1 replay and eligible historical prices. Preserve holdout. No tier, return, sizing, cash or authorization inference.
+6. Research documentation and evidence updated. Verified Plan A slots 22:00, 01:00, 02:00, 04:00, 05:00 and 06:00. The 23:18 CST decision exists. Separate 23:00, 00:00 and 03:00 Plan A checkpoints remain unverified. No duplicate credit. No change to releases, application, operations or roadmap. Plan A stays active. Next lock a disjoint pregame cohort and measure push and direction by line against official finals before tuning or changing any role.
