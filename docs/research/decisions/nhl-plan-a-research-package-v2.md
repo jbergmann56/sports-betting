@@ -400,3 +400,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Second prospective final, Philadelphia at Boston](2026-12-20-nhl-phi-bos-prospective-grade.md)
 - [Joint margin forecast replication on 30 additional games](2026-12-20-nhl-joint-margin-replication.md)
 - [Outright and conditional margin log loss](2026-12-20-nhl-conditional-margin-logloss.md)
+- [First prospective native totals slate, December 21](2026-12-20-nhl-dec21-native-totals-schedule.md)
