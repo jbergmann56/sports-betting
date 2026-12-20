@@ -121,8 +121,10 @@ PR #110 review follow-up on December 20. Broad research signals and against-mode
 
 ### NFL Phase 14 — Wager tracking and exposure reporting
 
-- [ ] Identify linked placements, pending, settled, unmatched and duplicate records. Reconcile voids, refunds and corrections. Compare accepted, current and closing prices.
-- [ ] Report authenticated open exposure by game, market and model, overlaps and opposing positions. Preserve approved Kelly method versions. Read-only accounting with no stake management.
+- [x] Identify linked placements, pending, settled, unmatched and duplicate records. Reconcile voids, refunds and corrections. Compare accepted, current and closing prices.
+- [x] Report authenticated open exposure by game, market and model, overlaps and opposing positions. Preserve approved Kelly method versions. Read-only accounting with no stake management.
+
+[December 20 verification](docs/betsheets/nfl-positions.md) covers the private ledger, wallet replay and exposure snapshots. The current board is beyond account coverage. Current exposure stays unknown pending a reconciled export. Same-line closing calculations, opposing sides and reversals required synthetic tests. No changes to models, permissions, stakes or ongoing schedules.
 
 ### NFL Phase 15 — Operational automation and season rollover
 
