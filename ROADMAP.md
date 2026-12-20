@@ -958,8 +958,9 @@ The next operational check is the first automatic refresh after the tip-time fix
 ### Medium priority
 
 - [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
-- [ ] Verify the first live pre-tip capture, input hashes and post-tip comparison. Report missing closes and distinct events before assessing coverage.
-- [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
+- [ ] PR #104 merged. The independent collector is active. Verify December 20 pre-tip captures, input hashes and post-tip comparisons. Report missing closes and distinct events before assessing coverage.
+- [x] [Kelly calibration pilot #107](https://github.com/jbergmann56/sports-betting/pull/107) evaluated 55 games and 165 paired markets from Dec 8–18. Only six V3 signals qualified, five in development and one later. The development quarter-Kelly gain reversed without Dec 10. Keep the one-quarter display uncalibrated. Five synthetic checks and a repeat of the aggregate analysis passed.
+- [ ] Proposed next Kelly review after 30 distinct new signal dates from December 20. Separate development from later validation, compare against zero and the current shadow, and test open exposure and dependence independently before any separate sizing approval.
 - [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
 [Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)
