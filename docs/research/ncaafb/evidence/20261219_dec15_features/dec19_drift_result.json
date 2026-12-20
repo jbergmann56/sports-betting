@@ -1,0 +1,91 @@
+{
+  "added_games": [
+    {
+      "away": "boisestate",
+      "away_points": 49,
+      "game_id": "401860926",
+      "home": "coloradostate",
+      "home_points": 28,
+      "source_file": "espn_13.json",
+      "source_observed": "2026-12-19T13:00:03.394355+00:00",
+      "start": "2026-11-28T23:00Z"
+    },
+    {
+      "away": "oregonstate",
+      "away_points": 38,
+      "game_id": "401860927",
+      "home": "fresnostate",
+      "home_points": 10,
+      "source_file": "espn_13.json",
+      "source_observed": "2026-12-19T13:00:03.394355+00:00",
+      "start": "2026-11-29T03:00Z"
+    },
+    {
+      "away": "texasstate",
+      "away_points": 31,
+      "game_id": "401860928",
+      "home": "utahstate",
+      "home_points": 37,
+      "source_file": "espn_13.json",
+      "source_observed": "2026-12-19T13:00:03.394355+00:00",
+      "start": "2026-11-29T02:30Z"
+    },
+    {
+      "away": "sandiegostate",
+      "away_points": 14,
+      "game_id": "401860929",
+      "home": "washingtonstate",
+      "home_points": 20,
+      "source_file": "espn_13.json",
+      "source_observed": "2026-12-19T13:00:03.394355+00:00",
+      "start": "2026-11-28T23:30Z"
+    }
+  ],
+  "analysis": "N19-3b fixed-code attribution of Dec19 archived feature drift",
+  "deletion_expanding_sample_sd": 2.2833940535629194,
+  "deletion_feature_rows": 431,
+  "four_game_deletion_errors_vs_dec15": {
+    "pfpa": 7.105427357601002e-15,
+    "slope_diff": 5.850875339774575e-14,
+    "z": 2.5701663020072374e-14
+  },
+  "interpretation": "The four added prior games suffice to reproduce all observed target-feature changes under unchanged R13 feature code. Retained start changes remain before cutoff and do not affect this nominal-week computation.",
+  "limitations": [
+    "Deletion is a retrospective input sensitivity, not a recommended dataset or historical freeze.",
+    "Provider IDs and finals corroborated only against the original later-captured ESPN response here; prior canonical identity authority remains separate.",
+    "No probability scorer, new calibration, outcomes evaluation or prospective timing certification."
+  ],
+  "new_expanding_sample_sd": 2.276085039127052,
+  "new_feature_receipt": {
+    "cutoff": "2026-12-15T22:18:26+00:00",
+    "retrospective": true,
+    "rows": 435,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze",
+    "source_observed": "2026-12-19T13:00:03.825338+00:00",
+    "source_sha256": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681",
+    "week": 16
+  },
+  "new_performance_games": 0,
+  "new_schedule_rows": 823,
+  "new_target_feature_errors": {
+    "pfpa": 7.105427357601002e-15,
+    "slope_diff": 5.729444696456198e-14,
+    "z": 2.526451270412622e-14
+  },
+  "original_schedule_rows": 819,
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "raw_source_files_verified": 4,
+  "removed_ids": [],
+  "retained_nonclock_changes": {},
+  "retained_start_instant_changes": 44,
+  "retained_start_string_changes": 65,
+  "sha256": {
+    "espn_13.json": "aa903e554f306ab7a2ecabe6ba1c5436ee4c69f959e7e7d8a072323ba5041195",
+    "espn_14.json": "e7314f12c8e6da1caf524b008040a3657692ddd0cb68a50e6f510704cb6233cc",
+    "espn_15.json": "59ca1b53897e8706e7532a250221497061bd5dc82dc68286d6cb4cb9ad97502f",
+    "espn_bowls.json": "cfedfec73e563bb713ece93548cd56d548c4e64ba52e0ba06f9e700ef1353205",
+    "model_input.csv": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681"
+  },
+  "target_rows": 48
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "run_receipt.json",
+    "drive_id": "1ixHJLCsQ17-ptvYKKpoJyq9zrAKX0v7c",
+    "bytes": 4734,
+    "sha256": "4573a271ad460d7cae3596f8cd8730bacb7632f9ab026fc03c158f658db2f0b2"
+  },
+  {
+    "name": "features.csv",
+    "drive_id": "1VI-DIVdFbJFjkNLN0u48ZBP4EIBSAmox",
+    "bytes": 4328,
+    "sha256": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849"
+  },
+  {
+    "name": "board_input.json",
+    "drive_id": "1rJQ7Id1qzRKD6lRwc6L8epbaFq0ywOJW",
+    "bytes": 21283,
+    "sha256": "bebb01ef34a0ab2c9cb954a744c6fd5939063e14f5af1bb10bc973fbf10c8564"
+  },
+  {
+    "name": "cohort.csv",
+    "drive_id": "1adlYozrAODEWPhEKUYoM8ZZDmptBs9JY",
+    "bytes": 3617,
+    "sha256": "f97a47d7e9f4a7da192f2445eadca81e1ff73dc0f418e5e396a4175dc8b5b314"
+  },
+  {
+    "name": "postseason.json",
+    "drive_id": "1p4tIFRzXDI82Ac5bgkrTwXP0bacCdYgJ",
+    "bytes": 10865,
+    "sha256": "b3daa03ac564f55cd540189787f3b5a53a65306d56934397cd8a9fb0e4813b41"
+  },
+  {
+    "name": "sources.json",
+    "drive_id": "1hq8mhupThUkEAzafKcfvGyqWExej0rZn",
+    "bytes": 1253,
+    "sha256": "cf43fcd57d9f7abd9a51e6f1447112cec772d59903b48253a4d444de791c5d5d"
+  },
+  {
+    "name": "model_input.csv",
+    "drive_id": "13qDFDmQC0LDPn95fuJeEEEIy5m-J8kDK",
+    "bytes": 88301,
+    "sha256": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681"
+  },
+  {
+    "name": "espn_bowls.json",
+    "drive_id": "1hQrC7KY5NoX1gGPnXifboY0mo_MG6dPm",
+    "bytes": 789466,
+    "sha256": "cfedfec73e563bb713ece93548cd56d548c4e64ba52e0ba06f9e700ef1353205"
+  },
+  {
+    "name": "espn_15.json",
+    "drive_id": "13MWGnztTwNc2u5uMNuobUu1SWXMw1kW6",
+    "bytes": 22062,
+    "sha256": "59ca1b53897e8706e7532a250221497061bd5dc82dc68286d6cb4cb9ad97502f"
+  },
+  {
+    "name": "espn_14.json",
+    "drive_id": "1EmmUD7IXeQpRYlfY2dexzKMWA2FuGp9A",
+    "bytes": 156670,
+    "sha256": "e7314f12c8e6da1caf524b008040a3657692ddd0cb68a50e6f510704cb6233cc"
+  },
+  {
+    "name": "espn_13.json",
+    "drive_id": "1OqcKgKLumhrwHvTi6ki7IpCsk1t83nvy",
+    "bytes": 1156832,
+    "sha256": "aa903e554f306ab7a2ecabe6ba1c5436ee4c69f959e7e7d8a072323ba5041195"
+  }
+]

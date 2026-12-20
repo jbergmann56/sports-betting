@@ -1,0 +1,62 @@
+{
+  "analysis": "N19-3 preliminary Dec19 archive screen",
+  "baseline_features_sha256": "ad36c3bb248a68737550b2a353af2669ef07d3019ba6136215690edfa704416d",
+  "board_rows": 39,
+  "capture": "20261219T130007Z_7bc66d",
+  "cohort_rows": 48,
+  "cohort_statuses": {
+    "CONFIRMED": 35,
+    "EXCLUDED_STARTED_OR_SPECIAL": 6,
+    "PENDING_PLAYOFF_OPPONENT": 6,
+    "SCHEDULE_UNRESOLVED": 1
+  },
+  "declared_feature_basis": "Retrospective regular season extrapolation to postseason",
+  "declared_model_rows_unverified": 390,
+  "declared_scope": "R13_2026_BOWL_RESEARCH_V1",
+  "feature_changes_against_dec15": {
+    "pfpa": {
+      "max_absolute_change": 0.8712121212121176,
+      "mean_signed_change": -0.014851641414141378,
+      "rows_changed_above_1e_10": 6
+    },
+    "slope_diff": {
+      "max_absolute_change": 0.6404829920634316,
+      "mean_signed_change": -0.01981722164253637,
+      "rows_changed_above_1e_10": 48
+    },
+    "z": {
+      "max_absolute_change": 0.2813779948075428,
+      "mean_signed_change": -0.008681499975847743,
+      "rows_changed_above_1e_10": 48
+    }
+  },
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "feature_rows": 48,
+  "forecast_rows_or_native_quote_bytes_audited_this_screen": false,
+  "limitations": [
+    "Six-file receipt/coverage screen only; saved model rows and native quotes await audit.",
+    "Source observations follow declared feature cutoff; archive creation and scheduled starts do not authenticate earlier input possession.",
+    "Feature differences are descriptive source/implementation drift; cause remains unverified."
+  ],
+  "manifest": {
+    "board_input.json": "bebb01ef34a0ab2c9cb954a744c6fd5939063e14f5af1bb10bc973fbf10c8564",
+    "cohort.csv": "f97a47d7e9f4a7da192f2445eadca81e1ff73dc0f418e5e396a4175dc8b5b314",
+    "features.csv": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849",
+    "postseason.json": "b3daa03ac564f55cd540189787f3b5a53a65306d56934397cd8a9fb0e4813b41",
+    "run_receipt.json": "4573a271ad460d7cae3596f8cd8730bacb7632f9ab026fc03c158f658db2f0b2",
+    "sources.json": "cf43fcd57d9f7abd9a51e6f1447112cec772d59903b48253a4d444de791c5d5d"
+  },
+  "new_performance_games": 0,
+  "next_task": "Recover original model_input.csv, four raw source responses, all.csv/frozen_output.json and linked native capture; reconcile changed feature values and exact forecast/quote/start chronology without fitting or outcomes.",
+  "postseason_source_entries": 47,
+  "prospective_admissions": 0,
+  "quote_as_of": "2026-12-19T12:59:52+00:00",
+  "raw_source_bytes_verified_this_screen": false,
+  "run": "20261219T130003Z_c48912d6",
+  "score_utc": "2026-12-19T13:00:14.116281+00:00",
+  "selection_utc": "2026-12-19T13:00:09.917052+00:00",
+  "source_observed": "2026-12-19T13:00:03.825338+00:00",
+  "source_receipts": 4,
+  "source_receipts_after_feature_cutoff": 4,
+  "verified_files": 6
+}

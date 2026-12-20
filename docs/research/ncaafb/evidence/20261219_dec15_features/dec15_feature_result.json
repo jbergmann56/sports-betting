@@ -1,0 +1,71 @@
+{
+  "analysis": "N19-2b Dec15 original target feature parity",
+  "archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "compared_numeric_cells": 144,
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "expanding_sample_sd": 2.2833940535629194,
+  "feature_receipt": {
+    "cutoff": "2026-12-15T22:18:26+00:00",
+    "retrospective": true,
+    "rows": 431,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze",
+    "source_observed": "2026-12-15T22:45:02.786839+00:00",
+    "source_sha256": "ba61e2e376501a95657176250b0b93d4dea3e5c46d0ad6f9aabb9f0288fc556b",
+    "week": 16
+  },
+  "feature_rows_by_week": {
+    "10": 62,
+    "11": 67,
+    "12": 66,
+    "13": 65,
+    "14": 10,
+    "15": 1,
+    "16": 48,
+    "8": 56,
+    "9": 56
+  },
+  "inputs": {
+    "features.csv": "ad36c3bb248a68737550b2a353af2669ef07d3019ba6136215690edfa704416d",
+    "model_compatibility_schedule.csv": "ba61e2e376501a95657176250b0b93d4dea3e5c46d0ad6f9aabb9f0288fc556b",
+    "run_receipt.json": "2549dd996bcd9d69fa8676aff7b1dab505b103fa156605bd256bfd558b1f57a9"
+  },
+  "limitations": [
+    "Postseason compatibility extrapolation; original feature domain is regular FBS.",
+    "Numerical replay does not authenticate earlier possession of source inputs.",
+    "No probability scoring, release training chronology certification or outcomes evaluation."
+  ],
+  "maximum_absolute_error": {
+    "pfpa": 7.105427357601002e-15,
+    "slope_diff": 5.96189764223709e-14,
+    "z": 2.6229018956769323e-14
+  },
+  "members": {
+    "src/sports_platform/contracts.py": "0d3a4efaa53d204713e588830dec704aeccbd327d9c6234c5f22bf8a3d330565",
+    "src/sports_platform/models/cfb_features.py": "855ca8bb81c1d119b26d59bfda02564b6d2226ecbd09db22ace5abe4955a5ab4"
+  },
+  "new_performance_games": 0,
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "schedule_rows": 819,
+  "strict_timing_mode_rejected": true,
+  "target_ranges": {
+    "pfpa": {
+      "max": 63.804545454545455,
+      "min": 40.86363636363636
+    },
+    "slope_diff": {
+      "max": 2.476520892528298,
+      "min": -1.535806389458809
+    },
+    "z": {
+      "max": 1.0845788481685985,
+      "min": -0.6725980507229562
+    }
+  },
+  "target_rows": 48,
+  "tolerance": 1e-10,
+  "unknown_target_scores": 48
+}
