@@ -208,3 +208,10 @@ The second output under `data/daily/NCAAFB/phase6_20261219_verified` has receipt
 `03804f0ae0dc08335a9c24dd9e028ee104aa3f4acd2aebee0ab81f480890f257`.
 All five ledgers matched the first run except the new research scoring clock.
 Both copies of model.json have the same pinned hash.
+
+The research checkout ran `python -B -m unittest discover -s tests -v`.
+Of 1,483 tests, 1,410 passed, 70 skipped and three existing parlay fixture
+hash checks failed under Windows newline conversion. Checked every differing
+parlay file for CRLF-only differences. All five tests in test_parlay_research_v3.py
+passed in isolation using exact Git blob bytes. No original fixtures were edited.
+The full working-tree suite therefore remains red. The research path guard passed.
