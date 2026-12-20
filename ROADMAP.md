@@ -32,6 +32,8 @@ This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN
 
 ### NFL Phase 6 — Probability calibration and model refinement
 
+The [market eligibility audit](docs/research/nfl/2026-12-19-phase6.md#full-game-rules-and-market-eligibility) verified 67 full-game selections against raw responses. Published tie and push treatment is documented. Historical terms and rare-event probability validation remain open.
+
 The December 19 grader now tracks the remaining 11 original forecasts by release role, market and tier. It keeps unresolved and disputed games separate from decisive outcomes and statistical refunds. The paired evidence and validation gates remain open.
 
 **In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md) and [December 19 provisional grade](docs/research/nfl/2026-12-19-phase6.md). Retain both models. Eleven of 22 locked observations await finals. One of 15 joint trial games has a provisional grade. The current releases have no qualifying head-to-head pair across 765 repeated game-market observations. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
