@@ -428,3 +428,10 @@ Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME`
 ## December 19, 05:00 CST | December 18 night, P2–P5
 
 [Workbook and sensitivity checkpoint](2026-12-18-nhl-gs-night.md) and [results](../reproduction/nhl-gs-2026-12-18/extension_blocks.json). Three of 55 complete extension dates have conflicting schedule-valid sums. Using the alternate November 20 sum or excluding that date leaves both adjusted-minus-control loss differences positive with intervals spanning zero. No new eligible dates. Retain research only. P0/P1 remain blocked. Next assess season influence on locked predictions if original evidence remains absent.
+
+
+## Run status — December 19, 2026 at 23:00 CST
+
+**Priority 2 archived-capture audit: complete for December 11–13; primary cohort remains empty.** Four saved run versions were hash-verified. Latest per date covers 3 dates and 21 games with 6 direct GS-total sides and 42 constituent-total sides. All runs began pregame and use strictly prior history, but 0 direct and 0 constituent original quote timestamps are present, official coverage is uncertified, stable official IDs are absent, direct quotes are unauthenticated and the settlement rule is not recorded. Zero dates satisfy the same-book five-minute primary protocol. The inclusive 300-second boundary passed four unit tests and rejects missing, stale and at-puck captures. No outcome metric or model comparison was computed.
+
+The operational SQLite gate and exact original issued V15 ledger remain blocked. The original spread checkpoint retains its documented quote-timing limitation. Next use the registered descriptive fallback to reconcile the three archived GS lines against pinned official results, latest version per date only. Preserve zero prospective admissions and all frozen authorities.

@@ -1,0 +1,32 @@
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from nhl_gs_paired_cohort_audit_20261219 import within_window
+
+
+class PairedCohortWindow(unittest.TestCase):
+    def setUp(self):
+        self.base = datetime(2026, 12, 20, tzinfo=timezone.utc)
+        self.puck = (self.base + timedelta(minutes=10)).isoformat()
+
+    def test_inclusive_boundary(self):
+        self.assertTrue(within_window([
+            self.base.isoformat(),
+            (self.base + timedelta(minutes=5)).isoformat(),
+        ], self.puck))
+
+    def test_stale(self):
+        self.assertFalse(within_window([
+            self.base.isoformat(),
+            (self.base + timedelta(minutes=5, seconds=1)).isoformat(),
+        ], self.puck))
+
+    def test_first_puck_is_too_late(self):
+        self.assertFalse(within_window([self.base.isoformat(), self.puck], self.puck))
+
+    def test_missing(self):
+        self.assertFalse(within_window([self.base.isoformat(), None], self.puck))
+
+
+if __name__ == "__main__":
+    unittest.main()

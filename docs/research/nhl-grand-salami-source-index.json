@@ -515,10 +515,41 @@
     "dates": 68,
     "games": 509,
     "iso_weeks": 31,
-    "leave_one_season_out_brier_range": [-0.0036360473139696605, 0.02960307797774864],
-    "leave_one_season_out_log_loss_range": [-0.004055110407683801, 0.030413058949586073],
+    "leave_one_season_out_brier_range": [
+      -0.0036360473139696605,
+      0.02960307797774864
+    ],
+    "leave_one_season_out_log_loss_range": [
+      -0.004055110407683801,
+      0.030413058949586073
+    ],
     "stable_direction": false,
     "new_prospective": 0,
     "decision": "No support. Preserve the raw market-sum research control and all frozen releases."
+  },
+  "gs_20261219_2300": {
+    "night_ct": "2026-12-19",
+    "parent": "490699e8b34e76b5d0ef741d7bf702105be2f42e",
+    "protocol": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+    "sha256": {
+      "scripts/research/nhl_gs_paired_cohort_audit_20261219.py": "61d3a4b7626da65e93c1525c5a643f8f887d9cb609468778d52c493940c73778",
+      "scripts/research/test_nhl_gs_paired_cohort_audit_20261219.py": "172f5c7bd847619c7365dc3440d2cfdb0a0c62a7b938a310a386ba33b7145317",
+      "docs/research/reproduction/nhl-gs-2026-12-19/paired_cohort_audit.json": "66fbd1a4e5ccf7bc1fe03abb751585b9113a4ca0b0c5115f35494267ecc3fbcf"
+    },
+    "inputs": {
+      "NHL_RUN_EVIDENCE_2026-12-11_12.zip": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1",
+      "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba",
+      "NHL_RUN_EVIDENCE_2026-12-13.zip": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3"
+    },
+    "run_versions": 4,
+    "latest_dates": 3,
+    "latest_games": 21,
+    "direct_total_sides": 6,
+    "constituent_total_sides": 42,
+    "original_quote_times_present": 0,
+    "official_ids_present": 0,
+    "eligible_primary_dates": 0,
+    "prospective_rows_added": 0,
+    "decision": "Retrospective capture-readiness only; execute descriptive official-outcome reconciliation next."
   }
 }

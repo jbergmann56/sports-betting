@@ -37,3 +37,10 @@ At registration: **0** prospectively captured qualifying slates, **0** paired di
 ## 6. Next action
 
 Capture the next eligible full regular-season slate prospectively with original timestamps, direct and constituent same-book quotes, market rules, immutable raw-response digests and a pre-outcome score manifest. Audit the coverage ledger even if capture fails. After the first outcome, validate settlement and input cutoffs before computing the pre-specified paired metrics. Keep operational SQLite synchronization and exact V15/original spread recovery as separate blocked gates.
+
+
+## Archived-capture audit — December 19, 2026 at 23:00 CST
+
+The December 11–13 archives were audited without viewing them as qualifying prospective rows. Four run versions were retained; the latest per date covers 3 dates, 21 games, 6 direct-total sides and 42 constituent-total sides. All runs began before first puck and their model features use strictly prior team history. However, none has an original direct or constituent quote timestamp, certified official membership, stable official game IDs, independently authenticated same-book identity or an explicit settlement-rule field. The primary cohort therefore remains at 0 dates.
+
+The executable boundary contract treats exactly five minutes as eligible only when every original capture exists and is strictly before first puck. Tests accept spans of 4:59 and 5:00 and reject 5:01, missing time and a capture at puck time. This is a retrospective readiness audit, not outcome validation. See `scripts/research/nhl_gs_paired_cohort_audit_20261219.py` and `docs/research/reproduction/nhl-gs-2026-12-19/paired_cohort_audit.json`.
