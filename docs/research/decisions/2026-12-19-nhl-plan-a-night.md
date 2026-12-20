@@ -144,3 +144,55 @@ Five synthetic tests passed. Two outputs matched byte for byte on staged identic
 - [Analysis](../../../scripts/research/nhl_plan_a_80_20261220.py) e52900fbd068a3531174560405ff4689a165e96bd72fa2c179be06f1a378a494
 - [Tests](../../../scripts/research/test_nhl_plan_a_80_20261220.py) 26d4f9cf0402f8ea9da32996f3edd21a67898722d0421e9f03e11bc83dac928b
 - [Output](../results/2026-12-20-nhl-plan-a-80.json) ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c
+
+## December 20, 02:00 CST | December 19 night | A3 push calibration
+
+**Decision.** Keep Plan A active. No change to the opening priorities or existing Week 8 selection. Two 7.0 contracts account for 98.65% of Week 8 and 94.70% of V15 push-status log-loss improvements over Day-0. Neither supports changing probabilities, tiers or sizing. This is a retrospective reliability diagnostic with no additional games.
+
+**Hypothesis.** If the apparent totals gains generalize across integer lines, scores for predicting a push should also improve at 6.0, where 36 of 38 integer totals occur. Assess direction separately among decisions. Use the historical Day-0 baseline, the Week 8 Structural track and V15 for totals only. Retain the [existing authority decision and release hashes](2026-12-19-nhl-week8-champion.md).
+
+**Panel recovered and verified.** Rebuilt 560 paired canonical probability vectors from 1,120 side rows for the [01:00 sample](../results/2026-12-20-nhl-plan-a-80.json) without using account fields, stores or external forecasts. Every pair has a consistent line, opposite side, common push mass and unit total probability within 1e-10. Seven market-model means for each of Brier and log loss agree within 3.34e-16. Paired identity is date, ordered teams and market contract. The SHA-256 of sorted normalized keys, lines, probability triples and outcomes is e286e801199c2029ac9dc101a3405eea091581bd3823721194224d9c6ed43758. The [output](../results/2026-12-20-nhl-plan-a-reliability.json) provides exact archive, outcome, member and release pins and per-date chronology. Only aggregate scores and fingerprints are published.
+
+December 2–8, 11–13 and 19, 2026 CT have 3, 12, 4, 12, 6, 3, 10, 4, 13, 4 and 9 matched regular-season games respectively. All archived starts precede first recorded game. December 2–5 retain the locked addendum's native receipt checks. December 6–8 retain its missing-history and same-day tests. December 11–13 and 19 recheck game-day-exclusive features. Original bookmaker timestamps and independent issuance remain unverified. No price claims.
+
+Sources are the four pinned JSON exports for Dec 2–5, the Dec 6–10 recovery archive, four later run archives, the pinned 79-game package with season.json and results.json, the market-calibration and expansion-input outcomes and the final in the 01:00 record. Use Dec 4 morning, Dec 5 updated, Dec 6 original, Dec 7 updated, Dec 8 with GS and Dec 12 updated. Initial population check stopped on 81 schedule outcomes. Reinstating the locked exclusion for Dec 7 COL at NYI (five missing prior results) leaves 80. Preserve BUF 3 SEA 5 on Dec 6 for evaluation only. Exclude prior duplicates, incomplete histories, unverified exports, unsupported V15 sides and the broader sensitivity population.
+
+**Method.** One event per matched game and market. For integer totals, score push status on all such contracts. For decisions, score away ML, away PL or Over conditional on no push using p(win)/(1−p(push)). Expected counts sum probabilities. Binary Brier uses one squared event error, unlike the earlier summed three-state score. Log loss uses natural logarithms. Lower scores are better. Directional means are descriptive and do not establish calibration slopes.
+
+| Event | Model | Events / n | Dates | Expected | Mean probability | Binary Brier | Log loss |
+|---|---|---:|---:|---:|---:|---:|---:|
+| push_integer | Day-0 Champion | 6/38 | 11 | 3.968196 | 0.104426 | 0.139382 | 0.488031 |
+| push_integer | Week 8 Structural | 6/38 | 11 | 6.422647 | 0.169017 | 0.133281 | 0.437304 |
+| push_integer | V15 Conditional Count | 6/38 | 11 | 6.046118 | 0.159108 | 0.133536 | 0.438401 |
+| push_6.0 | Day-0 Champion | 5/36 | 11 | 3.926267 | 0.109063 | 0.120488 | 0.407197 |
+| push_6.0 | Week 8 Structural | 5/36 | 11 | 6.087640 | 0.169101 | 0.120543 | 0.406473 |
+| push_6.0 | V15 Conditional Count | 5/36 | 11 | 5.759559 | 0.159988 | 0.119979 | 0.404420 |
+| push_7.0 | Day-0 Champion | 1/2 | 2 | 0.041929 | 0.020964 | 0.479475 | 1.943059 |
+| push_7.0 | Week 8 Structural | 1/2 | 2 | 0.335008 | 0.167504 | 0.362561 | 0.992260 |
+| push_7.0 | V15 Conditional Count | 1/2 | 2 | 0.286559 | 0.143280 | 0.377558 | 1.050060 |
+| ML_direction | Day-0 Champion | 39/80 | 11 | 37.264050 | 0.465801 | 0.211981 | 0.614027 |
+| ML_direction | Week 8 Structural | 39/80 | 11 | 37.916989 | 0.473962 | 0.207808 | 0.604739 |
+| PL_direction | Day-0 Champion | 46/80 | 11 | 41.737954 | 0.521724 | 0.241666 | 0.676167 |
+| PL_direction | Week 8 Structural | 46/80 | 11 | 41.663768 | 0.520797 | 0.238255 | 0.669400 |
+| OU_direction | Day-0 Champion | 40/74 | 11 | 38.170005 | 0.515811 | 0.247892 | 0.688936 |
+| OU_direction | Week 8 Structural | 40/74 | 11 | 40.809639 | 0.551482 | 0.248465 | 0.690136 |
+| OU_direction | V15 Conditional Count | 40/74 | 11 | 35.722666 | 0.482739 | 0.249748 | 0.692567 |
+| direction_6.0 | Day-0 Champion | 19/31 | 11 | 16.524036 | 0.533033 | 0.245307 | 0.683762 |
+| direction_6.0 | Week 8 Structural | 19/31 | 11 | 17.143373 | 0.553012 | 0.242501 | 0.678134 |
+| direction_6.0 | V15 Conditional Count | 19/31 | 11 | 15.815150 | 0.510166 | 0.246246 | 0.685637 |
+| direction_6.5 | Day-0 Champion | 18/35 | 11 | 17.441961 | 0.498342 | 0.250412 | 0.693980 |
+| direction_6.5 | Week 8 Structural | 18/35 | 11 | 19.228030 | 0.549372 | 0.251389 | 0.696046 |
+| direction_6.5 | V15 Conditional Count | 18/35 | 11 | 15.510183 | 0.443148 | 0.254340 | 0.701867 |
+
+For Week 8 the mean push gain per game is .024095 and the directional contribution is −.001110, giving .022985 combined. V15 has .023574 and −.003359, giving .020216 before rounding. Divide the summed 7.0 push log-loss gain by the total integer-line gain to measure concentration. At 7.0 ANA at BUF finished Under while ANA at TOR pushed. With only two dates the result is unstable. At 6.0 Week 8 minus Day-0 Brier is +.000055 and log loss is −.000723. Lower log loss here survives only six of eleven date omissions.
+
+Resample entire paired dates with replacement 10,000 times, seed 20261219, weighting games equally within the pooled draw. For groups with over two dates use ranks 250 and 9750. Week 8 minus Day-0 6.0 push log-loss nominal 95% range is [−.029243, +.037060]. Conditional OU direction log loss is +.001200 [−.015396, +.015694]. No independent holdout, season persistence, multiplicity-adjusted selection, price, return or cash inference. A1/A2 stay separate. A4 lacks the verified approved solver and reference portfolio. A5 lacks v0.1 and eligible prices.
+
+**Verification.** [Analysis](../../../scripts/research/nhl_plan_a_reliability_20261220.py) SHA-256 4e626ea08c6f771d28b3a085336ef2fae477d173147d2b6bb5bf854143f2bcc5. [Tests](../../../scripts/research/test_nhl_plan_a_reliability_20261220.py) d6da2da4fd6480495de4f97875891ecc6649cb5fe415314549748fe0fa784e31. Output daaa517903f0a58a63d753f7df7d45810d4b21998349779a0376516e9c71fa50. Two runs matched byte for byte. Six synthetic reliability tests and five prior tests passed. Use Python 3.12 with PRIVATE pointing to the ten pinned private sources in a single directory and repository root as working directory.
+
+```sh
+PYTHONPATH=scripts/research python -c 'from nhl_plan_a_reliability_20261220 import analyze,json; import os; print(json.dumps(analyze(os.environ["PRIVATE"],"docs/research/results"),sort_keys=True,indent=2,allow_nan=False))'
+PYTHONPATH=scripts/research python -m unittest -v test_nhl_plan_a_reliability_20261220 test_nhl_plan_a_80_20261220
+```
+
+**Next A3.** Keep the 80-game panel locked. Check for independent pregame Week 8+ slates and verified finals. If none, quantify how within-game forecast differences affect conditional side loss at 6.0 and 6.5 using date-blocked paired contrasts, including a predeclared separation of mean bias from discrimination. No tuning, betting-tier selection or recalibration.
