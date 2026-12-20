@@ -124,6 +124,31 @@ def write_changes(run, out):
                 signals=Counter(r["signal"] for r in changes))
 
 
+def pregame_input(quotes, out, now, report):
+    """Drop entire tipped/live events, even if a cached response still offers them."""
+    rows = read(quotes)
+    excluded = {}
+    for row in rows:
+        event = row["event_id"]
+        if not event or not row["start_utc"]:
+            raise PipelineError("Missing NBA event ID or start time")
+        if row["live"].lower() in ("1", "true"):
+            excluded[event] = "LIVE"
+        elif datetime.fromisoformat(row["start_utc"]) <= now:
+            excluded.setdefault(event, "STARTED")
+    report.update(cutoff_utc=now.isoformat(), excluded_events=excluded, excluded_rows=0)
+    if not excluded:
+        return quotes
+    kept = [r for r in rows if r["event_id"] not in excluded]
+    path = out / "pregame.csv"
+    with path.open("x", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(kept)
+    report.update(excluded_rows=len(rows) - len(kept), pregame_sha256=sha(path))
+    return path
+
+
 def refresh(paths):
     start = datetime.now(timezone.utc)
     out = paths.data_dir / "reports" / "nba-intraday" / start.strftime("%Y%m%dT%H%M%S%fZ")
@@ -139,6 +164,7 @@ def refresh(paths):
         if cli.main(["ingest", str(cap)], paths):
             raise PipelineError("Ingest failed")
         now = datetime.now(timezone.utc)
+        quotes = pregame_input(quotes, out, now, result)
         dates = capture_slates(quotes, "NBA", now.astimezone(CENTRAL).date().isoformat())
         if not dates:
             result.update(status="NO_PREGAME", reason="No upcoming NBA games on this feed")
@@ -149,10 +175,10 @@ def refresh(paths):
                 continue
             offers += 1
             timestamp = datetime.fromisoformat(r["snapshot_as_of_utc"])
-            if not (r["event_id"] and r["price_id"] and r["market_id"] and r["outcome_id"]
-                    and 0 <= (now - timestamp).total_seconds() <= capture.config.max_age_seconds
-                    and now < datetime.fromisoformat(r["start_utc"])):
-                raise PipelineError("Missing IDs, stale or non-pregame price")
+            if not (r["price_id"] and r["market_id"] and r["outcome_id"]):
+                raise PipelineError(f"Missing quote IDs for NBA event {r['event_id']}")
+            if not 0 <= (now - timestamp).total_seconds() <= capture.config.max_age_seconds:
+                raise PipelineError(f"Stale or future price for NBA event {r['event_id']}")
         if not offers:
             result.update(status="NO_PRICES", reason="No main markets offered pregame")
             return 0

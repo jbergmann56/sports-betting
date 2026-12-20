@@ -1051,3 +1051,9 @@ Implementation branch, pending integration and scheduled verification. See the
 - [x] Intraday implementation for noon and 5 PM CT with fresh Bovada snapshots, sealed movements and separate task logs. Verify the first two automatic executions after deployment.
 - [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
 - [ ] Independent candidate validation and approved versioned release before changing the production block. The 7 AM certification and Plan B research jobs remain separate.
+
+### NBA inline and intraday verification — December 19, 2026
+
+- [x] Carry the NBA evidence and multi-date rules into the permanent [eight-column chat layout](docs/betsheets/nba-inline-layout.md). Keep the full exports.
+- [x] Reproduce the 5 PM tip boundary and isolate started or live events before scoring. The [isolated replay](docs/operations/morning-routine.md#nba-intraday-refresh-2026-12-18) preserved 18 upcoming quotes and recorded 36 model rows on a database copy.
+- [ ] Check the next automatic refresh against its raw capture and exclusion report. The historical blocked attempt remains unchanged.
