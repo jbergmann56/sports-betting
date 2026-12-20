@@ -1025,9 +1025,12 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 
 - [x] Adopt the [worktree checks](docs/branch-strategy.md#worktree-checks). Verified three merged tips against fetched `origin/main` at `895bb76` with `git merge-base --is-ancestor` and removed their checkouts. Moved NFL phases 1 and 2 under `.worktrees/Sports-Betting/`. Verified all five branch tips and matching SHA-256 hashes for the history database copies. No model or accounting changes.
 
-## NBA betsheet priorities — December 18, 2026
+## NBA betsheet priorities — December 19, 2026
 
-Implementation branch, pending integration and scheduled verification. See the
+- [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
+
+Deployed. The 7 AM Central job has 4/7 clean mornings through December 19.
+The next operational check is the first automatic refresh after the tip-time fix. See the
 [NBA delivery contract](docs/betsheets/nba-inline-layout.md).
 
 ### High priority
@@ -1036,14 +1039,15 @@ Implementation branch, pending integration and scheduled verification. See the
 - [x] Include signed American odds alongside each selection in the short sheet, inline view, CSV and Excel.
 - [x] Generate a standardized chronological interactive NBA chat view with filters, counts, comparison EV, Kelly, cash and evidence.
 - [x] Generate a rolling seven-day dashboard from morning log attempts, capture receipts, sheet counts, seals and frozen replays.
-- [ ] Operational review after seven consecutive clean days. Verify the integrated batch, rerun the checks and resolve any discrepancies before certification.
-- [ ] Separate data issue: resolve split Clippers identity through a reviewed historical reconciliation. Preserve original release inputs.
+- [ ] Review after seven consecutive clean mornings, December 22 at the earliest. Recheck capture receipts, archives, sheet counts and frozen replays before certification.
+- [x] Reconcile the two Clippers names in research and preserve the frozen evidence. The production block remains active pending the separate RC1 evaluation below.
 
-### Medium priority — planned
+### Medium priority
 
-- [ ] Closing-line value. Match original pregame quotes to the final verified pre-tip Bovada quote by event, market, side and line. Report price changes and line moves separately with explicit missing closing evidence.
+- [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
+- [ ] Verify the first live pre-tip capture, input hashes and post-tip comparison. Report missing closes and distinct events before assessing coverage.
 - [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
-- [ ] Intraday refresh. Archive each fresh pull independently and compare prices, lines, EV and signal changes to the prior snapshot. Preserve the original pre-bet record and flag stale or absent prices.
+- [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
 [Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)
 
@@ -1059,9 +1063,9 @@ Implementation branch, pending integration and scheduled verification. See the
 
 ## NBA intraday and identity follow-up — December 18, 2026
 
-- [x] Intraday implementation for noon and 5 PM CT with fresh Bovada snapshots, sealed movements and separate task logs. Verify the first two automatic executions after deployment.
+- [x] Intraday implementation for noon and 5 PM CT with fresh Bovada snapshots, sealed movements and separate task logs. Noon passed. The 5 PM boundary fix merged in #103. Both December 20 checks are scheduled.
 - [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
-- [ ] Independent candidate validation and approved versioned release before changing the production block. The 7 AM certification and Plan B research jobs remain separate.
+- [ ] RC1 prospective shadow evaluation approved and active. December 19 had no Clippers matchup on the morning board, 0/30 pairs and no confirmed misses. Keep R4 unchanged pending finals, evaluation and separate approval.
 
 ### NBA inline and intraday verification — December 19, 2026
 

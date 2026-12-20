@@ -165,3 +165,7 @@ Run the separate [intraday workflow](../operations/morning-routine.md) at noon a
 Use the [eight-column NBA chat view](../betsheets/nba-inline-layout.md) for pasted and captured boards.
 Intraday comparisons use only upcoming events at the scoring cutoff. An excluded event can appear
 as off board in the comparison without any new forecast. See the [refresh audit](../operations/morning-routine.md#nba-intraday-refresh-2026-12-18).
+
+### Closing-line observations
+
+The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
