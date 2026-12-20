@@ -977,3 +977,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Bound the paired nine-game publisher score differences conditional on the first two finals. [Report](docs/research/decisions/2026-12-19-nhl-external-unresolved-score-range.md).
 - [x] Verify ML/PL probability nesting on 43 paired Day-0 and Week 8 games. [Report](docs/research/decisions/2026-12-19-nhl-ml-pl-nesting.md).
 - [x] Grade the Edmonton final against frozen publisher forecasts. [Report](docs/research/decisions/2026-12-20-nhl-external-third-final.md).
+- [x] Score the three-outcome winning margin implied by paired frozen ML and PL forecasts. [Report](docs/research/decisions/2026-12-20-nhl-three-margin-scores.md).
