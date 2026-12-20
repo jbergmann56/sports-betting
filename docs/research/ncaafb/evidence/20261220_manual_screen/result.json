@@ -1,0 +1,52 @@
+{
+  "analysis": "N19-3h newly located manual export screen",
+  "condition_games": {
+    "If played": 5,
+    "Listed": 35
+  },
+  "condition_rows": {
+    "If played": 50,
+    "Listed": 350
+  },
+  "ev_rows": 81,
+  "explicit_time_identity_fields_present": [],
+  "limitations": [
+    "Manual prices with unverified observation time; Library timestamps do not authenticate pregame possession.",
+    "Conditional-matchup rows are separate coverage and not confirmed physical-game admissions.",
+    "No cash/wager/account/sizing fields inspected or exported; selected CSV/JSON only, XLSX/HTML not audited here.",
+    "Parity is export consistency; probability mathematics, feature lineage and outcomes await independent checks."
+  ],
+  "missing_win_rows": 319,
+  "models": {
+    "EXISTING-OU-RESEARCH-UNCHANGED": 80,
+    "EXISTING-W8PLUS-ML-UNCHANGED": 80,
+    "FROZEN-CONTINUOUS-v1-20261023": 80,
+    "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": 80,
+    "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": 80
+  },
+  "new_performance_games": 0,
+  "physical_matchup_labels": 40,
+  "populated_by_model": {
+    "EXISTING-OU-RESEARCH-UNCHANGED": 1,
+    "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": 80
+  },
+  "populated_win_rows": 81,
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "quote_source_labels": [
+    "Manual Bovada \u2022 time unverified"
+  ],
+  "release_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "rows": 400,
+  "safe_fields_compared": 7600,
+  "scored_condition_rows": {
+    "If played": 10,
+    "Listed": 71
+  },
+  "sha256": {
+    "NCAAFB_Betsheet_2026-12-19.csv": "e00d8826fafc255244efffe922a3fb1a7d4a206b41882813ecbfb43c14e6d939",
+    "NCAAFB_Betsheet_2026-12-19.json": "eee274f0eb307e9170758996b6e820f5e7e52a3deb1febfb531cd1f305fd4873"
+  },
+  "start_ct_max": "2027-01-02 18:30",
+  "start_ct_min": "2026-12-19 11:00"
+}

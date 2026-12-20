@@ -1,0 +1,98 @@
+{
+  "screen_utc": "2026-12-20T11:04:19Z",
+  "night": "2026-12-19",
+  "scope": "N19-3h bounded connected-source metadata screen and newly located export inspection",
+  "queries": [
+    {
+      "source": "Drive daily root",
+      "folder_id": "1SZk8SBfj3OB-SzwR3L951sm5m1Sd-RNk",
+      "direct_children": 4,
+      "dec20_folder_seen": false
+    },
+    {
+      "source": "Drive Dec19 daily",
+      "folder_id": "1MhOKt1hq3iDlW7ZuOo_XkrDGcQBLtYWy",
+      "direct_children": 1,
+      "latest_run": "20261219T130003Z_c48912d6"
+    },
+    {
+      "source": "Drive raw source input folder",
+      "folder_id": "1MAmgDoD0AiRBwAEdYxSH48_uxk_RO2iE",
+      "direct_children": 40,
+      "newest_modified_utc": "2026-12-15T22:53:31.953Z"
+    },
+    {
+      "source": "Drive native archive parent",
+      "folder_id": "1DbslnOMz7dYd3s00mVLL1vplg6MZlcdD",
+      "direct_children": 59,
+      "newest_name": "20261219T130319Z_5dec35",
+      "newest_modified_utc": "2026-12-19T13:03:21.037Z"
+    },
+    {
+      "source": "Drive search",
+      "q": "trashed = false and (name contains 'NCAAFB' or name contains 'ncaafb') and modifiedTime > '2026-12-20T04:00:00Z'",
+      "matches": 0
+    },
+    {
+      "source": "Drive search",
+      "q": "trashed = false and (name contains 'NCAAFB' or name contains 'ncaafb') and (name contains 'receipt' or name contains 'training' or name contains 'TIMING' or name contains 'CHRONOLOGY')",
+      "matches": 0
+    },
+    {
+      "source": "Drive broadened search",
+      "q": "trashed = false and (name contains 'SLOPE_SIGNAL' or name contains 'cfb_features' or name contains 'NCAAFB_TRAIN' or name contains 'NCAAFB_FEATURE')",
+      "matches": 0
+    },
+    {
+      "source": "Library",
+      "queries": [
+        "NCAAFB"
+      ],
+      "title_only": true,
+      "modified_after": "2026-12-20T04:00:00Z",
+      "matches": 0,
+      "zero_result_warning": true
+    },
+    {
+      "source": "Library",
+      "queries": [
+        "NCAAFB training receipt",
+        "NCAAFB timing"
+      ],
+      "title_only": true,
+      "matches": 0
+    },
+    {
+      "source": "Library retry",
+      "queries": [
+        "NCAAFB",
+        "CFB receipt"
+      ],
+      "title_only": true,
+      "top_k": 100,
+      "returned": 100,
+      "at_result_cap": true,
+      "universal_absence_not_established": true
+    }
+  ],
+  "selected_originals": [
+    {
+      "name": "NCAAFB_Betsheet_2026-12-19.json",
+      "library_file_id": "libfile_1fbb15f804488191ba6334ef7f384eb0",
+      "modified_utc": "2026-12-19T16:32:25.023550Z",
+      "sha256": "eee274f0eb307e9170758996b6e820f5e7e52a3deb1febfb531cd1f305fd4873"
+    },
+    {
+      "name": "NCAAFB_Betsheet_2026-12-19.csv",
+      "library_file_id": "libfile_90f4a34f5d6c81918ec20c50d522705f",
+      "modified_utc": "2026-12-19T16:32:23.974154Z",
+      "sha256": "e00d8826fafc255244efffe922a3fb1a7d4a206b41882813ecbfb43c14e6d939"
+    }
+  ],
+  "limitations": [
+    "Metadata screen is bounded; title/name queries do not prove absence across all source contents.",
+    "Located exports precede this night's opening; newly located research evidence is not newly captured Dec20 evidence.",
+    "Library modification times are not quote or historical feature observation receipts.",
+    "Associated XLSX/HTML and private account/paper/parlay fields were not examined."
+  ]
+}
