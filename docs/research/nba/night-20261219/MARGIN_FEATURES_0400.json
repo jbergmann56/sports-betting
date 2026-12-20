@@ -1,0 +1,34 @@
+{
+  "correction_master_sha256": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a",
+  "feature_mismatches": {
+    "r3": {},
+    "r4": {}
+  },
+  "candidate_games": 28,
+  "features_per_model_game": 11,
+  "checks": 616,
+  "passed": 616,
+  "tolerance": 1e-10,
+  "verified_unique_source_pins": 16,
+  "minimum_prior_current_season_games": 21,
+  "groups": [
+    {
+      "model": "r3",
+      "checks": 308,
+      "passed": 308,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "model": "r4",
+      "checks": 308,
+      "passed": 308,
+      "max_absolute_difference": 0.0
+    }
+  ],
+  "validation_class": "PINNED_HISTORY_TO_MARGIN_ML_FEATURE_CONSISTENCY",
+  "scope_exclusions": [
+    "season-opening output population",
+    "historical data authenticity",
+    "exact training/selection provenance"
+  ]
+}
