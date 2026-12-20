@@ -1,6 +1,10 @@
 # Shared bet-sheet output contract
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
 The [shared eight-column betsheet](all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules. Each inline table saves and resets its filters independently by root ID.
+
+For the [NFL Phase 11 projection](nfl-inline-layout.md), keep eight columns. Show role and status under the model, original segment count and P&L per bet in expanded details, and only evidence-backed amounts in the two cash windows.
 
 For NFL v4, [retrospective ticket views](../sports/nfl.md) live outside the sealed run and retain its original authority and signal history.
 

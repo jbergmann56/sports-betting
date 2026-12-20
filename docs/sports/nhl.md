@@ -1,5 +1,7 @@
 # NHL — model and bet-sheet authority
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
 The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
 
 # Current Plan B status — 2026-12-01

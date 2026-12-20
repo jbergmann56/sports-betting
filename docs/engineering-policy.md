@@ -88,6 +88,16 @@ If no analysis could be completed, state what was checked, why it was blocked, a
 
 ## Authoritative project settings
 
+## Betsheet and modeling sessions
+
+Permanent user decision, December 19, 2026. Applies to NFL, NHL, NBA, NCAABB, NCAAFB and future sports. Route work by purpose even when a single roadmap includes both kinds of work.
+
+- **Betsheet sessions** validate source receipts and lines, integrate approved frozen releases, verify scoring parity, display original authority and diagnostic values, and maintain filters, exports, observed movement, linked settlement reports, exposure records, monitoring, rollback and season transitions. Report observed outcomes and benchmark comparisons without changing the predictive rule.
+- **Modeling sessions** own feature engineering, training, probability calibration, push and tie estimation, predictive analysis of market movements, segment optimization, uncertainty, dependence, Kelly methodology, holdouts and model selection recommendations. Keep experiments, evaluation and proposed changes in the sport's separate modeling work session. Never tune a model or select a release in a betsheet task.
+- **Handoff** follows the [research protocol](handoff/RESEARCH_TO_DEVELOPMENT.md). Share immutable evidence and parity fixtures. Record the decision, release and data hashes, permitted markets, original roles, restrictions and explicit authorization. The application owner verifies integration, replay, rollback and deployed identity separately. Keep unsupported fields unavailable and research rows visibly separate. A merge, successful run or profitable segment grants no new permission.
+
+Keep existing scoped automations and paused states intact. For mixed work, record research dependencies separately and continue independent betsheet tasks. This separation preserves operational ownership and all historical evidence.
+
 Every sport uses the [shared eight-column in-chat betsheet](betsheets/all-sports-inline.md) for new boards, pasted lines and refreshes. The final December 19 Create NHL Betsheet decision supersedes all earlier display instructions, including sport-specific exceptions. Preserve full exports, evidence and authorization.
 
 The user reaffirmed these rules as mandatory project settings on 2026-11-29. They apply to all contributors and assistants throughout this repository. `AGENTS.md` and `CLAUDE.md` are entry points to this canonical contract. Sport specifications and implementation settings must conform to it. Record approved rule changes here and keep both entry points consistent; chat memory and informal summaries cannot silently override this contract or frozen model authorization.
