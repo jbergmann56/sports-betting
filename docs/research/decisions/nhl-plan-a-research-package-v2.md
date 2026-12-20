@@ -370,3 +370,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [December 19 publisher forecasts through the third final](2026-12-20-nhl-external-third-final.md)
 - [Three-outcome winning margins from ML and PL forecasts](2026-12-20-nhl-three-margin-scores.md)
 - [Paired forecast sample verification during rolling settlement](2026-12-20-nhl-external-paired-denominators.md)
+- [December 19 publisher cohort through eight finals](2026-12-20-nhl-external-eight-finals.md)

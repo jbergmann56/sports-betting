@@ -979,3 +979,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Grade the Edmonton final against frozen publisher forecasts. [Report](docs/research/decisions/2026-12-20-nhl-external-third-final.md).
 - [x] Score the three-outcome winning margin implied by paired frozen ML and PL forecasts. [Report](docs/research/decisions/2026-12-20-nhl-three-margin-scores.md).
 - [x] Verify common publisher totals samples across all partial completion orders by subset. [Report](docs/research/decisions/2026-12-20-nhl-external-paired-denominators.md).
+- [x] Grade five new December 19 finals and verify the nine-game ML ranking under either remaining winner. [Report](docs/research/decisions/2026-12-20-nhl-external-eight-finals.md).
