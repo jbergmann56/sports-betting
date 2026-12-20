@@ -60,6 +60,7 @@ def project(rows, sport, *, positive_only=True, filters=None, sort=None):
         r["_metadata"] = {k: source.get(
             k, source.get(EXPORT_COLUMN_ALIASES.get(k, ""))) for k in (
             "model_version", "segment", "production", "status", "cash_coverage",
+            "numeric_score_status", "matchup_status",
             "feature_source", "quote_source",
             "ev_null_reason", "segment_null_reason", "status_reason", "full_kelly_basis", "full_kelly_null_reason", "adjusted_kelly_null_reason", "cash_attribution_status", "baseline_status", "baseline_id",
             "baseline_forecast_id", "baseline_source_url", "baseline_observed_utc",

@@ -51,6 +51,17 @@ def cmd_parlays(args, paths: Paths) -> int:
 
 # -- capture -----------------------------------------------------------------
 
+def cmd_ncaafb_refresh(args, paths: Paths) -> int:
+    import subprocess
+    from .betsheets.ncaafb.bowls import refresh
+    try:
+        _emit(refresh(paths, args.replay))
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+        print(f"NCAAFB refresh failed: {exc}", file=sys.stderr)
+        return EXIT_CHECK_FAILED
+    return EXIT_OK
+
+
 def cmd_fetch(args, paths: Paths) -> int:
     from .bovada import FetchConfig, fetch_board, replay_run
     from .bovada.endpoints import LEAGUES
@@ -706,6 +717,10 @@ def build_parser() -> argparse.ArgumentParser:
     parlay.add_argument("--date", default="2026-11-11")
     parlay.add_argument("--limit", type=int, default=8)
     parlay.set_defaults(handler=cmd_parlays)
+
+    bowls = commands.add_parser("ncaafb-refresh", help="Refresh the 2026 R13 postseason research sheet")
+    bowls.add_argument("--replay", type=Path, metavar="RUN_DIR", help="Replay archived inputs offline")
+    bowls.set_defaults(handler=cmd_ncaafb_refresh)
 
     grab = commands.add_parser("fetch", help="Capture Bovada main-market odds to files (read-only)")
     grab.add_argument("--sports", help="Comma list of NFL,NCAAFB,NBA,NCAABB,NHL (default: all)")

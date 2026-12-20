@@ -271,3 +271,35 @@ The [morning certification](../operations/morning-routine.md) has its own log.
 For [NBA chat delivery](nba-inline-layout.md), keep the shared eight columns across single and combined dates. Exclude started games from active intraday rows and preserve the original snapshot and event exclusions for audit.
 
 NBA [closing-line observations](../operations/nba-clv.md) are an audit supplement. Keep their probability changes and point moves out of model EV, the eight-column display, authorization and cash.
+
+### NCAAFB 2026 postseason research
+
+The [postseason refresh](../sports/ncaafb.md#december-2026-postseason-research-refresh)
+shows kickoff in Central time, matchup on totals, signed price and a separate
+Score column. Game coverage counts unique offered sides and model rows separately.
+`SCORED_EV` includes zero and negative EV. `SCORED_CONDITIONAL_EV` excludes
+pushes and remains outside the unconditional positive view.
+`EVALUATED_NO_PROBABILITY` means a rule was checked and passed without a
+forecast. `UNSCORED` preserves the blocking reason. Missing SP+ and
+unreconciled cash fields stay blank. The positive view confers no authorization.
+
+The SP+ unverified tab is a comparison restricted to confirmed moneylines.
+The Changes tab compares the most recent prior completed live refresh with
+the current one by bookmaker event, market, side and model. A new or removed
+event has a separate change label. Market moves in the summary count each
+side once even when multiple models share its line. The positive view always
+uses the internal model's unconditional EV.
+
+Paper results select the last eligible pregame observation per ESPN game,
+side, market and model. Score and quote must predate kickoff. Conditional
+predictions use decisive games in a separate segment. Paper performance
+counts physical games separately, shows win Brier, flat units and ROI,
+and reports the mean single-contract return times the supplied Kelly fraction.
+A missing adjustment remains blank. Neither flat units nor the Kelly
+diagnostics describe actual wagers.
+
+The Account only tab gives reconciled pregame main-market singleton ticket
+totals. Locked and unlocked cash are separated from bonus wallet changes.
+Model P&L fields require reviewed source links. Repeated segment aggregates
+on a sheet must never be added together. Keep workbooks, JSON, logs, CSV
+and analysis reports private.
