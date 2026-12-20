@@ -1,0 +1,4342 @@
+{
+  "analysis": "N19-3f sixteen-subset source attribution",
+  "archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "counterfactual_game_vectors": 544,
+  "current_saved_max_error": 6.106226635438361e-16,
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "feature_endpoint_max_errors": {
+    "0": 5.850875339774575e-14,
+    "15": 5.729444696456198e-14
+  },
+  "fixed_parameters": {
+    "beta": 0.3930206998877582,
+    "key3": 3.091,
+    "key7": 2.853,
+    "sigma": 15.803
+  },
+  "games": [
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0016436575583552344,
+          "home_win_shapley_pp": -0.0016538072436474613,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 1.014968529650569e-05,
+          "raw_slope_shapley": 0.0018488103303823482
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.010430033967437356,
+          "home_win_shapley_pp": -0.010494439262829594,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 6.440529539813536e-05,
+          "raw_slope_shapley": 0.011731855517793894
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.001070439462652617,
+          "home_win_shapley_pp": 0.001077049413439335,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -6.609950786139648e-06,
+          "raw_slope_shapley": -0.001204046053643789
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.00029883569480730154,
+          "home_win_shapley_pp": -0.0003006811295502842,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 1.8454347488807324e-06,
+          "raw_slope_shapley": 0.0003361349276695587
+        }
+      ],
+      "event_id": "34480196",
+      "joint_minus_sum_singletons_pp": -2.438965129858417e-05,
+      "matchup": "Delaware @ Miami Ohio",
+      "total_away_change_pp": 0.011302087757947277
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.07283937403599987,
+          "home_win_shapley_pp": 0.07283937403599894,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.07146808499008361
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.01198267581863921,
+          "home_win_shapley_pp": -0.011982675818650312,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.011757084660759693
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.03087575520616207,
+          "home_win_shapley_pp": -0.03087575520616115,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.030294493488198952
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.004425898805354711,
+          "home_win_shapley_pp": 0.00442589880534916,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.004342582337078621
+        }
+      ],
+      "event_id": "34646007",
+      "joint_minus_sum_singletons_pp": 0.0006021814989320973,
+      "matchup": "Boise State (#12) @ Texas (#5)",
+      "total_away_change_pp": -0.03440684181655329
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0015769926018575444,
+          "home_win_shapley_pp": 0.0015769926018510683,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0017457228883778484
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.010198620940928455,
+          "home_win_shapley_pp": 0.01019862094092568,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.011289822087698732
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.01222778909904613,
+          "home_win_shapley_pp": -0.012227789099036879,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.013536101029026163
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.0003990031487701347,
+          "home_win_shapley_pp": -0.0003990031487701346,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0004416944730718982
+        }
+      ],
+      "event_id": "34646199",
+      "joint_minus_sum_singletons_pp": -1.3221232086912948e-05,
+      "matchup": "Iowa  (#11) @ Tennessee (#6)",
+      "total_away_change_pp": 0.0008511787050302644
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.001601472267035812,
+          "home_win_shapley_pp": -0.0016014722670302608,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0017059948012785966
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.0844249284755442,
+          "home_win_shapley_pp": -0.08442492847554883,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0899351253525364
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.009050890096040654,
+          "home_win_shapley_pp": -0.009050890096043429,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.009641618871731938
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.002652453091743038,
+          "home_win_shapley_pp": -0.0026524530917356364,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0028255682299215728
+        }
+      ],
+      "event_id": "34646200",
+      "joint_minus_sum_singletons_pp": -0.00015158696508033032,
+      "matchup": "Texas Tech (#10) @ Miami Florida (#7)",
+      "total_away_change_pp": 0.09772974393036371
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.000367844832866356,
+          "home_win_shapley_pp": 0.0003678448328649682,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0004112342692754548
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.0113470746497669,
+          "home_win_shapley_pp": 0.011347074649774764,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.012685527893098326
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.008280427084106829,
+          "home_win_shapley_pp": 0.008280427084116544,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.009257151497735965
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.00015533215888217467,
+          "home_win_shapley_pp": 0.0001553321588826373,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.00017365449531014931
+        }
+      ],
+      "event_id": "34649807",
+      "joint_minus_sum_singletons_pp": 2.3765526341312793e-05,
+      "matchup": "Army @ Virginia Tech",
+      "total_away_change_pp": -0.020150678725622262
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.00041813806964478373,
+          "home_win_shapley_pp": 0.00041921452521252267,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": -1.076455568664129e-06,
+          "raw_slope_shapley": -0.0004687350079874789
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.004515947473294571,
+          "home_win_shapley_pp": 0.0045275734685235975,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -1.1625995239202453e-05,
+          "raw_slope_shapley": -0.005062401350282593
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.0022475020733908613,
+          "home_win_shapley_pp": -0.0022532880998372513,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 5.7860264392195484e-06,
+          "raw_slope_shapley": 0.0025194618739645125
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -5.068663096278551e-05,
+          "home_win_shapley_pp": 5.081711198830681e-05,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": -1.304810197388928e-07,
+          "raw_slope_shapley": -5.681997709922059e-05
+        }
+      ],
+      "event_id": "34649811",
+      "joint_minus_sum_singletons_pp": 3.7176272726924253e-06,
+      "matchup": "UL Lafayette @ Jacksonville State",
+      "total_away_change_pp": -0.00273727010051128
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.00869777693012913,
+          "home_win_shapley_pp": -0.008750303455012468,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 5.252652488125601e-05,
+          "raw_slope_shapley": 0.009744136228650956
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.09265538878907437,
+          "home_win_shapley_pp": -0.09321486740505822,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0005594786159799267,
+          "raw_slope_shapley": 0.10380193860593225
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.0025904292901413974,
+          "home_win_shapley_pp": -0.0026060738026000467,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 1.5644512456105174e-05,
+          "raw_slope_shapley": 0.002902063282926017
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.002575264434382292,
+          "home_win_shapley_pp": -0.002590823234938551,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 1.555880055232698e-05,
+          "raw_slope_shapley": 0.0028850763446557253
+        }
+      ],
+      "event_id": "34650603",
+      "joint_minus_sum_singletons_pp": -0.00018763229396312475,
+      "matchup": "Houston (#18) @ Oregon (#17)",
+      "total_away_change_pp": 0.10651885944372719
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0018351315396010017,
+          "home_win_shapley_pp": -0.0018307728851428098,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": -4.358654457035463e-06,
+          "raw_slope_shapley": 0.0020488025942800555
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.02145666249487634,
+          "home_win_shapley_pp": -0.021405697094989407,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -5.0965399888552865e-05,
+          "raw_slope_shapley": 0.023954936844680842
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.009906253494098663,
+          "home_win_shapley_pp": 0.009882723694741117,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 2.35297993529208e-05,
+          "raw_slope_shapley": -0.01105967370344804
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.0005462815404417658,
+          "home_win_shapley_pp": -0.0005449842528454374,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": -1.2972875967909303e-06,
+          "raw_slope_shapley": 0.0006098872574576303
+        }
+      ],
+      "event_id": "34650612",
+      "joint_minus_sum_singletons_pp": -2.7961268050935573e-05,
+      "matchup": "Oklahoma (#14) @ Wisconsin (#25)",
+      "total_away_change_pp": 0.013931822080820444
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0003076345565668677,
+          "home_win_shapley_pp": 0.00030763455655391514,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.000326410734903008
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.00467740090643968,
+          "home_win_shapley_pp": 0.004677400906432279,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.004962881480491084
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.003221065218453334,
+          "home_win_shapley_pp": -0.0032210652184699873,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.003417659783857385
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.00016225231226074666,
+          "home_win_shapley_pp": 0.00016225231225889628,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.00017215522947372497
+        }
+      ],
+      "event_id": "34650827",
+      "joint_minus_sum_singletons_pp": 5.471942610135727e-06,
+      "matchup": "Louisville @ Auburn (#23)",
+      "total_away_change_pp": -0.0019262225568139613
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.005054950212051342,
+          "home_win_shapley_pp": -0.005054950212047641,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0052524690925257
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.002412896541623133,
+          "home_win_shapley_pp": 0.0024128965416148063,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.002507179560301933
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.03627859509199767,
+          "home_win_shapley_pp": 0.03627859509199768,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.03769615229134303
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.00022808966549103804,
+          "home_win_shapley_pp": -0.00022808966549751433,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.00023700215818697742
+        }
+      ],
+      "event_id": "34651217",
+      "joint_minus_sum_singletons_pp": 5.537636316166328e-06,
+      "matchup": "UTSA @ Air Force",
+      "total_away_change_pp": -0.03340845175607843
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0026089850688017684,
+          "home_win_shapley_pp": -0.002608985068808245,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0029167643294823924
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.014435192174365915,
+          "home_win_shapley_pp": -0.014435192174361289,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.016138096827095057
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.012923266473244266,
+          "home_win_shapley_pp": 0.012923266473228537,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0144478108789782
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 4.26806721178415e-05,
+          "home_win_shapley_pp": -4.268067212246744e-05,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 4.771566174552321e-05
+        }
+      ],
+      "event_id": "34651611",
+      "joint_minus_sum_singletons_pp": -9.081692031731592e-06,
+      "matchup": "Florida (#19) @ Nebraska",
+      "total_away_change_pp": 0.004163591442041259
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.009204431344469095,
+          "home_win_shapley_pp": 0.009228539570026634,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": -2.4108225564276282e-05,
+          "raw_slope_shapley": -0.009231617746371653
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.03357927109885842,
+          "home_win_shapley_pp": 0.03366716108623805,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -8.788998738214551e-05,
+          "raw_slope_shapley": -0.03367851446008498
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.2901480118844298,
+          "home_win_shapley_pp": -0.290907726389944,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0007597145055131781,
+          "raw_slope_shapley": 0.2910040417759554
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0021159300419200853,
+          "home_win_shapley_pp": 0.0021214696267757294,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": -5.539584844339631e-06,
+          "raw_slope_shapley": -0.0021221815955615037
+        }
+      ],
+      "event_id": "34651802",
+      "joint_minus_sum_singletons_pp": -0.00020763169711335294,
+      "matchup": "Western Michigan @ Texas State",
+      "total_away_change_pp": 0.2452483793991822
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0018183630752718893,
+          "home_win_shapley_pp": 0.0018153213345024437,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 3.041740770717838e-06,
+          "raw_slope_shapley": -0.0020333737109736742
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.01733884981234418,
+          "home_win_shapley_pp": 0.017309847318539483,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 2.900249380736094e-05,
+          "raw_slope_shapley": -0.01938906595779374
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.009186344550316434,
+          "home_win_shapley_pp": -0.009170978453539962,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -1.5366096774970438e-05,
+          "raw_slope_shapley": 0.010272575401111352
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0001458355516908057,
+          "home_win_shapley_pp": 0.00014559150053281936,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 2.4405116365311397e-07,
+          "raw_slope_shapley": -0.00016307972545431294
+        }
+      ],
+      "event_id": "34651803",
+      "joint_minus_sum_singletons_pp": 1.314980458966275e-05,
+      "matchup": "Penn State @ Kentucky (#24)",
+      "total_away_change_pp": -0.010116703888990441
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0014117188549179573,
+          "home_win_shapley_pp": -0.0014263585963532794,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 1.4639741439774479e-05,
+          "raw_slope_shapley": 0.001529731265097381
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.022044352792920104,
+          "home_win_shapley_pp": -0.022272944941822043,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.00022859214891390633,
+          "raw_slope_shapley": 0.02388714684084097
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.014758391158748347,
+          "home_win_shapley_pp": -0.014911430838545256,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.000153039679788985,
+          "raw_slope_shapley": 0.015992116647580726
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.0026953514192282198,
+          "home_win_shapley_pp": -0.0027233031656248574,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 2.795174639785153e-05,
+          "raw_slope_shapley": 0.002920668834133365
+        }
+      ],
+      "event_id": "34651997",
+      "joint_minus_sum_singletons_pp": -0.00012694526996259725,
+      "matchup": "Iowa State @ LSU",
+      "total_away_change_pp": 0.040909814225814634
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0005882505271087578,
+          "home_win_shapley_pp": 0.0005882505271156968,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.000638053551546669
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.002726087367348658,
+          "home_win_shapley_pp": 0.002726087367351896,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.002956886003365693
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.0004928933945334372,
+          "home_win_shapley_pp": 0.0004928933945385258,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0005346232077998586
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0007867514216858273,
+          "home_win_shapley_pp": 0.0007867514216983174,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.000853360112757893
+        }
+      ],
+      "event_id": "34652210",
+      "joint_minus_sum_singletons_pp": 3.1507751685477814e-05,
+      "matchup": "Appalachian State @ Middle Tennessee State",
+      "total_away_change_pp": -0.004593982710676681
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.002943256042077051,
+          "home_win_shapley_pp": 0.0029663101998672614,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": -2.305415778208637e-05,
+          "raw_slope_shapley": -0.003019101701065304
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.028986898118100547,
+          "home_win_shapley_pp": 0.029213953651432978,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -0.0002270555333245353,
+          "raw_slope_shapley": -0.02973386970545836
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.004552530774173946,
+          "home_win_shapley_pp": 0.00458819070599803,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -3.5659931833769094e-05,
+          "raw_slope_shapley": -0.004669846428128066
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.004093185499666011,
+          "home_win_shapley_pp": 0.004125246602607047,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": -3.206110293279528e-05,
+          "raw_slope_shapley": -0.004198663957710624
+        }
+      ],
+      "event_id": "34652212",
+      "joint_minus_sum_singletons_pp": 0.00017243990202420179,
+      "matchup": "Toledo @ Georgia Southern",
+      "total_away_change_pp": -0.04057587043401756
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.001556557956808776,
+          "home_win_shapley_pp": 0.0015556752258038173,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 8.827309997544441e-07,
+          "raw_slope_shapley": -0.0017402535379121933
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.005483914416860858,
+          "home_win_shapley_pp": -0.00548080424391667,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -3.1101729443030095e-06,
+          "raw_slope_shapley": 0.006131092707669252
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.0023490351351208396,
+          "home_win_shapley_pp": -0.002347702896359864,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -1.332238767567939e-06,
+          "raw_slope_shapley": 0.0026262540083897556
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0005085498501649262,
+          "home_win_shapley_pp": 0.0005082614940315107,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 2.883561356128069e-07,
+          "raw_slope_shapley": -0.0005685658762219029
+        }
+      ],
+      "event_id": "34652232",
+      "joint_minus_sum_singletons_pp": 2.126520528000775e-05,
+      "matchup": "Liberty @ New Mexico",
+      "total_away_change_pp": 0.0057678417450079955
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0021325127228475718,
+          "home_win_shapley_pp": -0.002132512722847572,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.002384008674062692
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.011188660460594486,
+          "home_win_shapley_pp": -0.011188660460600963,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.012508184947198579
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.0032328397037271568,
+          "home_win_shapley_pp": 0.003232839703716054,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.003614101733302977
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.00019259228173177748,
+          "home_win_shapley_pp": -0.00019259228174195453,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0002153054739518906
+        }
+      ],
+      "event_id": "34652239",
+      "joint_minus_sum_singletons_pp": -2.174234419172194e-05,
+      "matchup": "Virginia @ Northwestern",
+      "total_away_change_pp": 0.01028092576144668
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.004276115658139365,
+          "home_win_shapley_pp": -0.004276115658141677,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.004438529437610805
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.04245960999145435,
+          "home_win_shapley_pp": -0.042459609991455746,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.04407229624764342
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.02466799473346317,
+          "home_win_shapley_pp": 0.024667994733460853,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.02560492729828556
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0016627113382068162,
+          "home_win_shapley_pp": 0.0016627113382183811,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0017258637070409755
+        }
+      ],
+      "event_id": "34652404",
+      "joint_minus_sum_singletons_pp": 3.966672581512398e-05,
+      "matchup": "Arizona State @ Washington (#22)",
+      "total_away_change_pp": 0.020405019577923733
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.007326440441047613,
+          "home_win_shapley_pp": -0.00732644044103975,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.008191276095834957
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.0030505719094825463,
+          "home_win_shapley_pp": -0.0030505719094793085,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0034106708919236736
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.008624670874769296,
+          "home_win_shapley_pp": -0.008624670874751253,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.009642753642230792
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0004857149434702353,
+          "home_win_shapley_pp": 0.0004857149434743987,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0005430502110077654
+        }
+      ],
+      "event_id": "34652809",
+      "joint_minus_sum_singletons_pp": -4.539387806756778e-05,
+      "matchup": "Wyoming @ Tulane",
+      "total_away_change_pp": 0.01851596828182922
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0006669003492179582,
+          "home_win_shapley_pp": -0.000664867423929664,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": -2.0329252981241925e-06,
+          "raw_slope_shapley": 0.0007355896095609312
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.017763981041019523,
+          "home_win_shapley_pp": -0.017709830010355365,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -5.415103064773663e-05,
+          "raw_slope_shapley": 0.019593630093803393
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.0022564372097397256,
+          "home_win_shapley_pp": -0.0022495588214927844,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -6.878388246362813e-06,
+          "raw_slope_shapley": 0.0024888451595140187
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -5.0584415812090125e-05,
+          "home_win_shapley_pp": 5.0430201240421926e-05,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 1.5421456970217867e-07,
+          "raw_slope_shapley": -5.5794467229024196e-05
+        }
+      ],
+      "event_id": "34652822",
+      "joint_minus_sum_singletons_pp": -1.4137193876662124e-05,
+      "matchup": "Marshall @ Central Michigan",
+      "total_away_change_pp": 0.020636734184165118
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.008676868586723435,
+          "home_win_shapley_pp": 0.008669510757531678,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 7.357829184528411e-06,
+          "raw_slope_shapley": -0.009700414931924917
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.022904282812847194,
+          "home_win_shapley_pp": -0.0228848862812242,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -1.9396531623742937e-05,
+          "raw_slope_shapley": 0.025606142126634913
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.004973462466884478,
+          "home_win_shapley_pp": -0.004969251551451004,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -4.210915432375598e-06,
+          "raw_slope_shapley": 0.005560147522001161
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.04084784554111847,
+          "home_win_shapley_pp": 0.040813248521006276,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 3.459702012358762e-05,
+          "raw_slope_shapley": -0.045666377905868825
+        }
+      ],
+      "event_id": "34653206",
+      "joint_minus_sum_singletons_pp": 0.001367590227818738,
+      "matchup": "San Diego State @ UNLV",
+      "total_away_change_pp": -0.021646968848110237
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0008822577539868703,
+          "home_win_shapley_pp": 0.0008765989716131665,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 5.658782365666285e-06,
+          "raw_slope_shapley": -0.0009625697786600865
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.0005237612630604183,
+          "home_win_shapley_pp": -0.0005204019978846675,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -3.359265168233668e-06,
+          "raw_slope_shapley": 0.000571439393752815
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.0037632434779499846,
+          "home_win_shapley_pp": -0.0037391064839922827,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -2.413699396024612e-05,
+          "raw_slope_shapley": 0.004105812203079262
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.004701380123217635,
+          "home_win_shapley_pp": 0.004671226135039471,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 3.0153988169086265e-05,
+          "raw_slope_shapley": -0.005129347657604495
+        }
+      ],
+      "event_id": "34653408",
+      "joint_minus_sum_singletons_pp": 0.00015369397685649488,
+      "matchup": "James Madison @ Pittsburgh",
+      "total_away_change_pp": -0.001296633136194103
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.002432062947608134,
+          "home_win_shapley_pp": 0.0024320629476085967,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.002637252629895633
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.012497138369483204,
+          "home_win_shapley_pp": 0.01249713836947349,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.013551503733141308
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.001861744049284908,
+          "home_win_shapley_pp": -0.0018617440492844453,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0020188167087073676
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0006582413098814761,
+          "home_win_shapley_pp": 0.0006582413098736122,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0007137762440665255
+        }
+      ],
+      "event_id": "34653410",
+      "joint_minus_sum_singletons_pp": 4.130742956576228e-05,
+      "matchup": "Illinois @ North Carolina",
+      "total_away_change_pp": -0.013725698577687906
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0009823216254515692,
+          "home_win_shapley_pp": 0.0009823216254543448,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0009812245632745318
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.013766369536070503,
+          "home_win_shapley_pp": 0.013766369536070504,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.013750994044754373
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.0021385515996952265,
+          "home_win_shapley_pp": 0.0021385515996859743,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.002136163153772741
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0005333624400620056,
+          "home_win_shapley_pp": 0.0005333624400573795,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0005327668570924333
+        }
+      ],
+      "event_id": "34653805",
+      "joint_minus_sum_singletons_pp": 3.330870258499985e-05,
+      "matchup": "East Carolina @ South Carolina",
+      "total_away_change_pp": -0.017420605201279304
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.003222287357294388,
+          "home_win_shapley_pp": 0.0032222873572999395,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0033193890390168395
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.009422025093954362,
+          "home_win_shapley_pp": 0.009422025093949737,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.009705951741850415
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.002234846870928046,
+          "home_win_shapley_pp": -0.002234846870936373,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0023021925848771526
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0009276798826877523,
+          "home_win_shapley_pp": 0.0009276798826785004,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0009556350960527014
+        }
+      ],
+      "event_id": "34653816",
+      "joint_minus_sum_singletons_pp": 5.3284737788761305e-05,
+      "matchup": "Ohio @ North Dakota State",
+      "total_away_change_pp": -0.011337145463008458
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0015595187897195681,
+          "home_win_shapley_pp": -0.0015571682001789635,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": -2.350589545114616e-06,
+          "raw_slope_shapley": 0.0017439608663420252
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.02863866220036889,
+          "home_win_shapley_pp": -0.028595483583482295,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -4.317861688092616e-05,
+          "raw_slope_shapley": 0.03202571258514232
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.00991813284539067,
+          "home_win_shapley_pp": -0.0099031799601329,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -1.4952885256496373e-05,
+          "raw_slope_shapley": 0.011091135617137598
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.0017408410270610315,
+          "home_win_shapley_pp": -0.0017382179709775811,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": -2.6230560844914264e-06,
+          "raw_slope_shapley": 0.0019467279520474859
+        }
+      ],
+      "event_id": "34654007",
+      "joint_minus_sum_singletons_pp": -9.307207799458261e-05,
+      "matchup": "Baylor @ Missouri",
+      "total_away_change_pp": 0.04185715486254016
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0019459108621726802,
+          "home_win_shapley_pp": 0.0019453307287313943,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 5.801334495835846e-07,
+          "raw_slope_shapley": -0.002175730432535726
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.05775724679144972,
+          "home_win_shapley_pp": 0.05774003692791084,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 1.7209863550192668e-05,
+          "raw_slope_shapley": -0.0645785965942387
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.012309867276341183,
+          "home_win_shapley_pp": -0.012306199263435735,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -3.6680128954735365e-06,
+          "raw_slope_shapley": 0.01376371131539636
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.00019733018434044586,
+          "home_win_shapley_pp": 0.00019727116708639914,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 5.901725673556254e-08,
+          "raw_slope_shapley": -0.0002206355561842436
+        }
+      ],
+      "event_id": "34654008",
+      "joint_minus_sum_singletons_pp": 3.0135235762340784e-05,
+      "matchup": "USC (#12) @ Ole Miss (#21)",
+      "total_away_change_pp": -0.047590620561621666
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.006407188454132795,
+          "home_win_shapley_pp": 0.00640718845413372,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.006782077940709923
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.011040172749178973,
+          "home_win_shapley_pp": 0.01104017274916417,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.011686141667887479
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.01070750595327426,
+          "home_win_shapley_pp": 0.01070750595327056,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.011334010407903172
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.00032853882032298404,
+          "home_win_shapley_pp": 0.0003285388203183581,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0003477616390086721
+        }
+      ],
+      "event_id": "34654011",
+      "joint_minus_sum_singletons_pp": 7.405345385791406e-05,
+      "matchup": "Memphis @ Louisiana Tech",
+      "total_away_change_pp": -0.028483405976909015
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0024209208966248967,
+          "home_win_shapley_pp": -0.002420920896622121,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0026673301276454358
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.011488184149486639,
+          "home_win_shapley_pp": -0.011488184149478314,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.012657490208030604
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.0030984083643659233,
+          "home_win_shapley_pp": 0.0030984083643714744,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.003413774881472283
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.003419536548648905,
+          "home_win_shapley_pp": -0.003419536548648905,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.003767588110258661
+        }
+      ],
+      "event_id": "34654201",
+      "joint_minus_sum_singletons_pp": -0.00012886300759795688,
+      "matchup": "SMU @ UCLA (#15)",
+      "total_away_change_pp": 0.014230233230394518
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.0035184633998527892,
+          "home_win_shapley_pp": 0.0035441607778038025,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": -2.5697377952516955e-05,
+          "raw_slope_shapley": -0.003943555547055439
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.040085501447368235,
+          "home_win_shapley_pp": 0.04037828622825978,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": -0.00029278478088934823,
+          "raw_slope_shapley": -0.04492853751836938
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.0011000975846382302,
+          "home_win_shapley_pp": 0.0011081320689878178,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": -8.0344843379071e-06,
+          "raw_slope_shapley": -0.001233008621017555
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.002026298250647207,
+          "home_win_shapley_pp": 0.0020410959281504564,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": -1.4797677503133877e-05,
+          "raw_slope_shapley": -0.002271109994344725
+        }
+      ],
+      "event_id": "34654202",
+      "joint_minus_sum_singletons_pp": 0.0001102782526185564,
+      "matchup": "Minnesota @ Central Florida",
+      "total_away_change_pp": -0.04673036068250647
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.002295553292329851,
+          "home_win_shapley_pp": 0.002295553292345579,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.0025238117369823045
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.03299047690244287,
+          "home_win_shapley_pp": 0.032990476902441015,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.036270870395367055
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.009066338509879554,
+          "home_win_shapley_pp": 0.009066338509877703,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.009967846901350236
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.006864532497708834,
+          "home_win_shapley_pp": 0.00686453249771346,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": -0.007547106691127348
+        }
+      ],
+      "event_id": "34654798",
+      "joint_minus_sum_singletons_pp": 0.0002663629249444188,
+      "matchup": "Duke @ Arizona (#16)",
+      "total_away_change_pp": -0.05121690120236111
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": -0.00045021401839558567,
+          "home_win_shapley_pp": 0.00045004415987620616,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 1.6985852461260759e-07,
+          "raw_slope_shapley": -0.0005033747347232252
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": -0.569582385725593,
+          "home_win_shapley_pp": 0.569380166213522,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.00020221951207985306,
+          "raw_slope_shapley": -0.6368345718132271
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": -0.0019330388730319041,
+          "home_win_shapley_pp": 0.001932317778520487,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 7.210945013267263e-07,
+          "raw_slope_shapley": -0.002161293502825632
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": -0.0008798567966890787,
+          "home_win_shapley_pp": 0.0008795308321776774,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 3.259645002124297e-07,
+          "raw_slope_shapley": -0.0009837520126752934
+        }
+      ],
+      "event_id": "34655198",
+      "joint_minus_sum_singletons_pp": 0.0002986760542444955,
+      "matchup": "Stanford @ Oregon State",
+      "total_away_change_pp": -0.5728454954137097
+    },
+    {
+      "contributions": [
+        {
+          "added_id": "401860926",
+          "away_win_shapley_pp": 0.0006506162612847828,
+          "home_win_shapley_pp": -0.0006506162612764562,
+          "label": "Boise State at Colorado State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0007275889525195737
+        },
+        {
+          "added_id": "401860927",
+          "away_win_shapley_pp": 0.03140026738509827,
+          "home_win_shapley_pp": -0.03140026738508902,
+          "label": "Oregon State at Fresno State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.035115153957525805
+        },
+        {
+          "added_id": "401860928",
+          "away_win_shapley_pp": 0.005957535834964315,
+          "home_win_shapley_pp": -0.005957535834967091,
+          "label": "Texas State at Utah State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.006662357086883554
+        },
+        {
+          "added_id": "401860929",
+          "away_win_shapley_pp": 0.002419986489213266,
+          "home_win_shapley_pp": -0.0024199864892169663,
+          "label": "San Diego State at Washington State",
+          "push_shapley_pp": 0.0,
+          "raw_slope_shapley": 0.0027062888265393845
+        }
+      ],
+      "event_id": "34661031",
+      "joint_minus_sum_singletons_pp": -0.00010580398204229624,
+      "matchup": "Oklahoma State @ Clemson",
+      "total_away_change_pp": 0.04042840597056063
+    }
+  ],
+  "input_sha256": {
+    "all.csv": "e0af286c31794ace55669742bb07c80b5b89caa06ed0bb68281f6d7d4342ec8d",
+    "dec15_features.csv": "ad36c3bb248a68737550b2a353af2669ef07d3019ba6136215690edfa704416d",
+    "features.csv": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849",
+    "model_input.csv": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681",
+    "run_receipt.json": "4573a271ad460d7cae3596f8cd8730bacb7632f9ab026fc03c158f658db2f0b2"
+  },
+  "limitations": [
+    "Deterministic source-inclusion attribution, not causal outcome inference or a new forecast.",
+    "All16 subsets reuse34 games;544 vectors are not544 independent validation games.",
+    "No new training, calibration, live quotes, outcomes, wagers or operational changes.",
+    "Historical feature/training chronology and postseason extrapolation remain unresolved."
+  ],
+  "max_joint_minus_sum_singletons_pp": 0.001367590227818738,
+  "max_shapley_efficiency_error": 8.673617379884035e-19,
+  "max_slope_efficiency_error": 5.551115123125783e-17,
+  "mean_abs_joint_minus_sum_singletons_pp": 0.0001324957991255211,
+  "missing_probability_rows_preserved": 321,
+  "model_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "new_performance_games": 0,
+  "overall_max_absolute_change_pp": 0.5728454954137097,
+  "overall_mean_absolute_change_pp": 0.048617282872101375,
+  "physical_games": 34,
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "quote_as_of": "2026-12-19T12:59:52+00:00",
+  "score_utc": "2026-12-19T13:00:14.116281+00:00",
+  "source_observed": "2026-12-19T13:00:03.825338+00:00",
+  "source_sha256": {
+    "src/sports_platform/contracts.py": "0d3a4efaa53d204713e588830dec704aeccbd327d9c6234c5f22bf8a3d330565",
+    "src/sports_platform/models/cfb_features.py": "855ca8bb81c1d119b26d59bfda02564b6d2226ecbd09db22ace5abe4955a5ab4",
+    "src/sports_platform/models/ncaafb_shadow.py": "564dcc972cf9ee0f5d1fcc8e004bf0d269cb1e9a7859e19c4df12788598ca0fe"
+  },
+  "source_summary": [
+    {
+      "added_id": "401860926",
+      "label": "Boise State at Colorado State",
+      "max_absolute_shapley_pp": 0.07283937403599987,
+      "mean_absolute_shapley_pp": 0.0048329614379527385,
+      "mean_signed_shapley_pp": -0.002369036876201326
+    },
+    {
+      "added_id": "401860927",
+      "label": "Oregon State at Fresno State",
+      "max_absolute_shapley_pp": 0.569582385725593,
+      "mean_absolute_shapley_pp": 0.03809574981374636,
+      "mean_signed_shapley_pp": -0.012664506864150434
+    },
+    {
+      "added_id": "401860928",
+      "label": "Texas State at Utah State",
+      "max_absolute_shapley_pp": 0.2901480118844298,
+      "mean_absolute_shapley_pp": 0.016411892226911334,
+      "mean_signed_shapley_pp": 0.00879723451532999
+    },
+    {
+      "added_id": "401860929",
+      "label": "San Diego State at Washington State",
+      "max_absolute_shapley_pp": 0.04084784554111847,
+      "mean_absolute_shapley_pp": 0.002641747495011462,
+      "mean_signed_shapley_pp": -0.0016293406706798968
+    }
+  ],
+  "subset_counts": [
+    {
+      "feature_rows": 431,
+      "included": [],
+      "mask": 0,
+      "schedule_rows": 819
+    },
+    {
+      "feature_rows": 432,
+      "included": [
+        "401860926"
+      ],
+      "mask": 1,
+      "schedule_rows": 820
+    },
+    {
+      "feature_rows": 432,
+      "included": [
+        "401860927"
+      ],
+      "mask": 2,
+      "schedule_rows": 820
+    },
+    {
+      "feature_rows": 433,
+      "included": [
+        "401860926",
+        "401860927"
+      ],
+      "mask": 3,
+      "schedule_rows": 821
+    },
+    {
+      "feature_rows": 432,
+      "included": [
+        "401860928"
+      ],
+      "mask": 4,
+      "schedule_rows": 820
+    },
+    {
+      "feature_rows": 433,
+      "included": [
+        "401860926",
+        "401860928"
+      ],
+      "mask": 5,
+      "schedule_rows": 821
+    },
+    {
+      "feature_rows": 433,
+      "included": [
+        "401860927",
+        "401860928"
+      ],
+      "mask": 6,
+      "schedule_rows": 821
+    },
+    {
+      "feature_rows": 434,
+      "included": [
+        "401860926",
+        "401860927",
+        "401860928"
+      ],
+      "mask": 7,
+      "schedule_rows": 822
+    },
+    {
+      "feature_rows": 432,
+      "included": [
+        "401860929"
+      ],
+      "mask": 8,
+      "schedule_rows": 820
+    },
+    {
+      "feature_rows": 433,
+      "included": [
+        "401860926",
+        "401860929"
+      ],
+      "mask": 9,
+      "schedule_rows": 821
+    },
+    {
+      "feature_rows": 433,
+      "included": [
+        "401860927",
+        "401860929"
+      ],
+      "mask": 10,
+      "schedule_rows": 821
+    },
+    {
+      "feature_rows": 434,
+      "included": [
+        "401860926",
+        "401860927",
+        "401860929"
+      ],
+      "mask": 11,
+      "schedule_rows": 822
+    },
+    {
+      "feature_rows": 433,
+      "included": [
+        "401860928",
+        "401860929"
+      ],
+      "mask": 12,
+      "schedule_rows": 821
+    },
+    {
+      "feature_rows": 434,
+      "included": [
+        "401860926",
+        "401860928",
+        "401860929"
+      ],
+      "mask": 13,
+      "schedule_rows": 822
+    },
+    {
+      "feature_rows": 434,
+      "included": [
+        "401860927",
+        "401860928",
+        "401860929"
+      ],
+      "mask": 14,
+      "schedule_rows": 822
+    },
+    {
+      "feature_rows": 435,
+      "included": [
+        "401860926",
+        "401860927",
+        "401860928",
+        "401860929"
+      ],
+      "mask": 15,
+      "schedule_rows": 823
+    }
+  ],
+  "subset_game_values": [
+    [
+      [
+        0.4463553617082784,
+        0.06579568551720974,
+        0.4878489527745119
+      ],
+      [
+        0.49432917929733244,
+        0.0,
+        0.5056708207026678
+      ],
+      [
+        0.49696631841994393,
+        0.0,
+        0.5030336815800559
+      ],
+      [
+        0.5157288313230233,
+        0.0,
+        0.4842711686769767
+      ],
+      [
+        0.49197126743431235,
+        0.0,
+        0.5080287325656875
+      ],
+      [
+        0.45451576302981256,
+        0.06583144467085539,
+        0.4796527922993323
+      ],
+      [
+        0.45966109381036957,
+        0.06579446696355885,
+        0.47454443922607165
+      ],
+      [
+        0.46565038603478137,
+        0.06583264579346572,
+        0.4685169681717529
+      ],
+      [
+        0.5012673333668143,
+        0.0,
+        0.49873266663318594
+      ],
+      [
+        0.5011839180145004,
+        0.0,
+        0.4988160819854996
+      ],
+      [
+        0.5162606666134741,
+        0.0,
+        0.483739333386526
+      ],
+      [
+        0.48899597844964776,
+        0.02235328698305923,
+        0.4886507345672929
+      ],
+      [
+        0.4776836463163446,
+        0.06583563587663854,
+        0.45648071780701677
+      ],
+      [
+        0.4729303553558694,
+        0.06138821738633947,
+        0.465681427257791
+      ],
+      [
+        0.5131750856628204,
+        0.0,
+        0.4868249143371794
+      ],
+      [
+        0.46349634647623883,
+        0.021766967916821964,
+        0.5147366856069392
+      ],
+      [
+        0.4615806612996526,
+        0.06583854721496878,
+        0.47258079148537857
+      ],
+      [
+        0.49073179383860366,
+        0.0,
+        0.5092682061613965
+      ],
+      [
+        0.4956444043934719,
+        0.0,
+        0.5043555956065281
+      ],
+      [
+        0.5052814855893472,
+        0.0,
+        0.4947185144106526
+      ],
+      [
+        0.4868331647353991,
+        0.021315191308804996,
+        0.4918516439557958
+      ],
+      [
+        0.48500780900189017,
+        0.021263003653103334,
+        0.49372918734500637
+      ],
+      [
+        0.5162189823679376,
+        0.021260056651612586,
+        0.4625209609804499
+      ],
+      [
+        0.4843280896771775,
+        0.0,
+        0.5156719103228226
+      ],
+      [
+        0.5064091312555283,
+        0.0,
+        0.4935908687444719
+      ],
+      [
+        0.5047278809671317,
+        0.0,
+        0.49527211903286833
+      ],
+      [
+        0.4770489916809483,
+        0.06583662290194037,
+        0.45711438541711125
+      ],
+      [
+        0.4969874510207931,
+        0.021244341373173523,
+        0.48176820760603317
+      ],
+      [
+        0.5121461771650822,
+        0.0,
+        0.48785382283491796
+      ],
+      [
+        0.5079569484801245,
+        0.0,
+        0.49204305151987543
+      ],
+      [
+        0.4575796267935818,
+        0.06578044328094712,
+        0.47663992992547105
+      ],
+      [
+        0.4956051871217356,
+        0.0,
+        0.5043948128782644
+      ],
+      [
+        0.4894980736461341,
+        0.02124268794259207,
+        0.4892592384112738
+      ],
+      [
+        0.49924921383457843,
+        0.0,
+        0.5007507861654215
+      ]
+    ],
+    [
+      [
+        0.44637187974517156,
+        0.06579578787224574,
+        0.4878323323825829
+      ],
+      [
+        0.4935979739784103,
+        0.0,
+        0.5064020260215897
+      ],
+      [
+        0.4969505074543758,
+        0.0,
+        0.503049492545624
+      ],
+      [
+        0.5157451174875654,
+        0.0,
+        0.48425488251243465
+      ],
+      [
+        0.4919675694588464,
+        0.0,
+        0.5080324305411534
+      ],
+      [
+        0.45451155904448937,
+        0.06583143386959114,
+        0.47965700708591946
+      ],
+      [
+        0.4597485779241567,
+        0.06579501422389984,
+        0.47445640785194343
+      ],
+      [
+        0.46566885793808316,
+        0.06583260240819593,
+        0.46849853965372085
+      ],
+      [
+        0.5012642292695078,
+        0.0,
+        0.4987357707304921
+      ],
+      [
+        0.5012346957308613,
+        0.0,
+        0.49876530426913873
+      ],
+      [
+        0.5162868664354688,
+        0.0,
+        0.48371313356453116
+      ],
+      [
+        0.4889031168055595,
+        0.022353027710380828,
+        0.48874385548405935
+      ],
+      [
+        0.47766537466970815,
+        0.06583566677309678,
+        0.4564989585571952
+      ],
+      [
+        0.4729447093048174,
+        0.06138836737211846,
+        0.46566692332306414
+      ],
+      [
+        0.5131691252237284,
+        0.0,
+        0.4868308747762713
+      ],
+      [
+        0.46346650693832975,
+        0.02176673493795499,
+        0.5147667581237151
+      ],
+      [
+        0.46156500643930254,
+        0.06583855584093978,
+        0.47259643771975757
+      ],
+      [
+        0.490753211688097,
+        0.0,
+        0.5092467883119031
+      ],
+      [
+        0.4956872297840123,
+        0.0,
+        0.5043127702159876
+      ],
+      [
+        0.5053549491376081,
+        0.0,
+        0.49464505086239163
+      ],
+      [
+        0.4868398564879013,
+        0.021315171003201853,
+        0.49184497250889664
+      ],
+      [
+        0.4849177709757129,
+        0.021263080772058067,
+        0.4938191482522289
+      ],
+      [
+        0.5162097827149649,
+        0.021260115659905373,
+        0.4625301016251296
+      ],
+      [
+        0.48430363253560355,
+        0.0,
+        0.5156963674643965
+      ],
+      [
+        0.5063992329359109,
+        0.0,
+        0.49360076706408906
+      ],
+      [
+        0.5046954770415539,
+        0.0,
+        0.49530452295844624
+      ],
+      [
+        0.4770647660087544,
+        0.06583660051943083,
+        0.4570986334718147
+      ],
+      [
+        0.49696787633858525,
+        0.0212443478363399,
+        0.4817877758250749
+      ],
+      [
+        0.5120818723867397,
+        0.0,
+        0.4879181276132603
+      ],
+      [
+        0.5079815006722187,
+        0.0,
+        0.4920184993277813
+      ],
+      [
+        0.4575441610418991,
+        0.06578018764768372,
+        0.4766756513104172
+      ],
+      [
+        0.49558164889991274,
+        0.0,
+        0.5044183511000875
+      ],
+      [
+        0.4894932755819113,
+        0.021242691583038837,
+        0.4892640328350499
+      ],
+      [
+        0.4992559245898232,
+        0.0,
+        0.500744075410177
+      ]
+    ],
+    [
+      [
+        0.44645973584243526,
+        0.06579633022974025,
+        0.48774393392782445
+      ],
+      [
+        0.494447257904515,
+        0.0,
+        0.505552742095485
+      ],
+      [
+        0.4968643784082378,
+        0.0,
+        0.503135621591762
+      ],
+      [
+        0.5165735563328935,
+        0.0,
+        0.4834264436671064
+      ],
+      [
+        0.4918576960740415,
+        0.0,
+        0.5081423039259588
+      ],
+      [
+        0.4544705956719323,
+        0.06583132821253956,
+        0.4796980761155281
+      ],
+      [
+        0.46058823209518385,
+        0.06580009385429976,
+        0.4736116740505165
+      ],
+      [
+        0.4658650143963871,
+        0.06583213244916805,
+        0.4683028531544448
+      ],
+      [
+        0.5012205527130825,
+        0.0,
+        0.4987794472869176
+      ],
+      [
+        0.5011596724458115,
+        0.0,
+        0.49884032755418856
+      ],
+      [
+        0.5164050282858016,
+        0.0,
+        0.48359497171419846
+      ],
+      [
+        0.4886616355046601,
+        0.022352347982347965,
+        0.48898601651299206
+      ],
+      [
+        0.47751022851362457,
+        0.06583592319322473,
+        0.45665384829315053
+      ],
+      [
+        0.47315115023812,
+        0.061390515327616184,
+        0.4654583344342639
+      ],
+      [
+        0.5131477528499226,
+        0.0,
+        0.4868522471500773
+      ],
+      [
+        0.4632060601704408,
+        0.021764696358338883,
+        0.5150292434712204
+      ],
+      [
+        0.46163546233991093,
+        0.06583851616841446,
+        0.4725260214916747
+      ],
+      [
+        0.49084374619682924,
+        0.0,
+        0.5091562538031706
+      ],
+      [
+        0.49606891880861353,
+        0.0,
+        0.5039310811913862
+      ],
+      [
+        0.5053121917516711,
+        0.0,
+        0.4946878082483287
+      ],
+      [
+        0.4870108734901522,
+        0.02131464994450515,
+        0.4916744765653428
+      ],
+      [
+        0.4852342147746799,
+        0.021262804666393714,
+        0.49350298055892655
+      ],
+      [
+        0.5162239348159496,
+        0.02126002488086775,
+        0.4625160403031829
+      ],
+      [
+        0.4842030051321318,
+        0.0,
+        0.5157969948678682
+      ],
+      [
+        0.5062713653351344,
+        0.0,
+        0.49372863466486555
+      ],
+      [
+        0.504633522900655,
+        0.0,
+        0.4953664770993451
+      ],
+      [
+        0.4773356541521617,
+        0.06583619904828622,
+        0.45682814679955225
+      ],
+      [
+        0.4964097720175872,
+        0.021244509360592093,
+        0.4823457186218208
+      ],
+      [
+        0.5120355067823184,
+        0.0,
+        0.4879644932176816
+      ],
+      [
+        0.5080721010051293,
+        0.0,
+        0.4919278989948707
+      ],
+      [
+        0.4571784622914229,
+        0.0657775191116551,
+        0.47704401859692197
+      ],
+      [
+        0.4952746655667643,
+        0.0,
+        0.5047253344332358
+      ],
+      [
+        0.4838008503224394,
+        0.021244723769080702,
+        0.49495442590848004
+      ],
+      [
+        0.4995634959434506,
+        0.0,
+        0.5004365040565494
+      ]
+    ],
+    [
+      [
+        0.44647617140756796,
+        0.06579643130770892,
+        0.48772739728472303
+      ],
+      [
+        0.49371939288885697,
+        0.0,
+        0.506280607111143
+      ],
+      [
+        0.496848646865442,
+        0.0,
+        0.5031513531345579
+      ],
+      [
+        0.516589700497099,
+        0.0,
+        0.483410299502901
+      ],
+      [
+        0.49185402438878306,
+        0.0,
+        0.5081459756112167
+      ],
+      [
+        0.4544664144132404,
+        0.06583131738594573,
+        0.4797022682008139
+      ],
+      [
+        0.4606752590664239,
+        0.06580060243444685,
+        0.47352413849912944
+      ],
+      [
+        0.4658833876414426,
+        0.06583208756454793,
+        0.4682845247940094
+      ],
+      [
+        0.501217466231738,
+        0.0,
+        0.498782533768262
+      ],
+      [
+        0.5012102202932441,
+        0.0,
+        0.4987897797067558
+      ],
+      [
+        0.5164310979837969,
+        0.0,
+        0.4835689020162032
+      ],
+      [
+        0.4885692193406038,
+        0.022352085743088453,
+        0.48907869491630773
+      ],
+      [
+        0.4774920531703264,
+        0.06583595253911709,
+        0.45667199429055627
+      ],
+      [
+        0.47316542225056407,
+        0.061390663190184526,
+        0.46544391455925155
+      ],
+      [
+        0.5131418213040287,
+        0.0,
+        0.4868581786959712
+      ],
+      [
+        0.46317637678521606,
+        0.02176446344031041,
+        0.5150591597744737
+      ],
+      [
+        0.4616198734637299,
+        0.06583852513469048,
+        0.47254160140157975
+      ],
+      [
+        0.4908650580838166,
+        0.0,
+        0.5091349419161834
+      ],
+      [
+        0.49611151419971306,
+        0.0,
+        0.5038884858002869
+      ],
+      [
+        0.5053853197736999,
+        0.0,
+        0.4946146802263003
+      ],
+      [
+        0.4870175208695382,
+        0.021314629608696276,
+        0.4916678495217657
+      ],
+      [
+        0.4851445417985896,
+        0.021262884346534495,
+        0.4935925738548758
+      ],
+      [
+        0.5162147738564037,
+        0.021260083647235875,
+        0.4625251424963604
+      ],
+      [
+        0.48417866832088036,
+        0.0,
+        0.5158213316791197
+      ],
+      [
+        0.5062615226434486,
+        0.0,
+        0.49373847735655163
+      ],
+      [
+        0.5046012721834642,
+        0.0,
+        0.49539872781653566
+      ],
+      [
+        0.4773513354552668,
+        0.06583617481805636,
+        0.4568124897266768
+      ],
+      [
+        0.4963903309496214,
+        0.021244514194814455,
+        0.4823651548555642
+      ],
+      [
+        0.5119715057528376,
+        0.0,
+        0.48802849424716255
+      ],
+      [
+        0.5080965341047989,
+        0.0,
+        0.4919034658952012
+      ],
+      [
+        0.457143190270047,
+        0.06577725858370939,
+        0.4770795511462435
+      ],
+      [
+        0.49525125824606964,
+        0.0,
+        0.5047487417539304
+      ],
+      [
+        0.4837965113891572,
+        0.02124472357417881,
+        0.49495876503666403
+      ],
+      [
+        0.49957015252755055,
+        0.0,
+        0.5004298474724497
+      ]
+    ],
+    [
+      [
+        0.44634465018837505,
+        0.06579561907746372,
+        0.4878597307341612
+      ],
+      [
+        0.4946391052225189,
+        0.0,
+        0.5053608947774813
+      ],
+      [
+        0.49708869273864653,
+        0.0,
+        0.5029113072613537
+      ],
+      [
+        0.5158195847982743,
+        0.0,
+        0.48418041520172567
+      ],
+      [
+        0.4918883948432419,
+        0.0,
+        0.5081116051567582
+      ],
+      [
+        0.45453825084203914,
+        0.06583150231552735,
+        0.4796302468424334
+      ],
+      [
+        0.4596870918863451,
+        0.06579462995055788,
+        0.47451827816309705
+      ],
+      [
+        0.46555128375649457,
+        0.06583287599830344,
+        0.468615840245202
+      ],
+      [
+        0.5012995574854214,
+        0.0,
+        0.4987004425145786
+      ],
+      [
+        0.5008208258044958,
+        0.0,
+        0.49917917419550417
+      ],
+      [
+        0.5161313352353678,
+        0.0,
+        0.48386866476463214
+      ],
+      [
+        0.49189926007544754,
+        0.022360799899488602,
+        0.48573994002506393
+      ],
+      [
+        0.47777556599246035,
+        0.06583547821474339,
+        0.4563889557927963
+      ],
+      [
+        0.47307812005352906,
+        0.06138975742975091,
+        0.46553212251672
+      ],
+      [
+        0.5131701367223832,
+        0.0,
+        0.48682986327761674
+      ],
+      [
+        0.4634506810363419,
+        0.021766611325094398,
+        0.5147827076385636
+      ],
+      [
+        0.46160418406616943,
+        0.06583853405066542,
+        0.47255728188316504
+      ],
+      [
+        0.4906994351822373,
+        0.0,
+        0.5093005648177625
+      ],
+      [
+        0.49539751075107413,
+        0.0,
+        0.5046024892489258
+      ],
+      [
+        0.5053676688566927,
+        0.0,
+        0.49463233114330746
+      ],
+      [
+        0.48685575836384826,
+        0.02131512272512072,
+        0.49182911891103104
+      ],
+      [
+        0.48505661803507905,
+        0.0212629613681398,
+        0.49368042059678113
+      ],
+      [
+        0.516256523724878,
+        0.021259815733707436,
+        0.4624836605414146
+      ],
+      [
+        0.48434671844994465,
+        0.0,
+        0.5156532815500554
+      ],
+      [
+        0.5063877117617607,
+        0.0,
+        0.4936122882382394
+      ],
+      [
+        0.5047502519095642,
+        0.0,
+        0.4952497480904358
+      ],
+      [
+        0.4771483025473613,
+        0.06583648016057,
+        0.4570152172920688
+      ],
+      [
+        0.4971105677406936,
+        0.0212442994828765,
+        0.4816451327764301
+      ],
+      [
+        0.5120391025100308,
+        0.0,
+        0.4879608974899692
+      ],
+      [
+        0.5079260177454595,
+        0.0,
+        0.4920739822545405
+      ],
+      [
+        0.45756855535783003,
+        0.06578036353929488,
+        0.47665108110287524
+      ],
+      [
+        0.4955142645425157,
+        0.0,
+        0.5044857354574843
+      ],
+      [
+        0.4894778614833592,
+        0.021242703256257735,
+        0.4892794352603829
+      ],
+      [
+        0.4993089313663454,
+        0.0,
+        0.5006910686336545
+      ]
+    ],
+    [
+      [
+        0.44636121512204824,
+        0.06579572180219347,
+        0.48784306307575825
+      ],
+      [
+        0.4939057957580174,
+        0.0,
+        0.5060942042419827
+      ],
+      [
+        0.49707286251644145,
+        0.0,
+        0.5029271374835587
+      ],
+      [
+        0.5158359395408959,
+        0.0,
+        0.48416406045910415
+      ],
+      [
+        0.49188466646312895,
+        0.0,
+        0.5081153335368708
+      ],
+      [
+        0.45453403928920433,
+        0.06583149153680723,
+        0.4796344691739884
+      ],
+      [
+        0.45977484396196705,
+        0.06579517786861763,
+        0.47442997816941535
+      ],
+      [
+        0.46556978745913996,
+        0.06583283334348668,
+        0.4685973791973735
+      ],
+      [
+        0.5012964514943589,
+        0.0,
+        0.4987035485056412
+      ],
+      [
+        0.5008716779640257,
+        0.0,
+        0.4991283220359743
+      ],
+      [
+        0.5161575839848221,
+        0.0,
+        0.4838424160151774
+      ],
+      [
+        0.49180680794965165,
+        0.022360578380102768,
+        0.4858326136702455
+      ],
+      [
+        0.47775726066722446,
+        0.06583550990899653,
+        0.4564072294237788
+      ],
+      [
+        0.4730925498637257,
+        0.06138990735049755,
+        0.4655175427857765
+      ],
+      [
+        0.5131641576081828,
+        0.0,
+        0.48683584239181754
+      ],
+      [
+        0.4634207435899577,
+        0.02176637739775228,
+        0.51481287901229
+      ],
+      [
+        0.46158848814332337,
+        0.0658385428618132,
+        0.47257296899486345
+      ],
+      [
+        0.49072090962099846,
+        0.0,
+        0.5092790903790014
+      ],
+      [
+        0.49544040979306886,
+        0.0,
+        0.5045595902069312
+      ],
+      [
+        0.5054413708144783,
+        0.0,
+        0.4945586291855217
+      ],
+      [
+        0.486862475675518,
+        0.021315102320764872,
+        0.49182242200371695
+      ],
+      [
+        0.4849663410532519,
+        0.02126303931348007,
+        0.49377061963326785
+      ],
+      [
+        0.5162473070718536,
+        0.021259874898603273,
+        0.4624928180295431
+      ],
+      [
+        0.48432219268890925,
+        0.0,
+        0.515677807311091
+      ],
+      [
+        0.5063777788007408,
+        0.0,
+        0.4936222211992592
+      ],
+      [
+        0.504717756974967,
+        0.0,
+        0.49528224302503304
+      ],
+      [
+        0.477164146280675,
+        0.06583645698624337,
+        0.45699939673308165
+      ],
+      [
+        0.49709096251025675,
+        0.02124430629672745,
+        0.4816647311930157
+      ],
+      [
+        0.5119745812035824,
+        0.0,
+        0.4880254187964177
+      ],
+      [
+        0.5079506349784023,
+        0.0,
+        0.4920493650215976
+      ],
+      [
+        0.4575329817752524,
+        0.06578010695281411,
+        0.4766869112719335
+      ],
+      [
+        0.4954906355158738,
+        0.0,
+        0.5045093644841263
+      ],
+      [
+        0.48947304459410806,
+        0.02124270689725804,
+        0.4892842485086338
+      ],
+      [
+        0.49931567530638715,
+        0.0,
+        0.5006843246936129
+      ]
+    ],
+    [
+      [
+        0.4464490069300587,
+        0.06579626418232853,
+        0.48775472888761273
+      ],
+      [
+        0.49475673259310654,
+        0.0,
+        0.5052432674068935
+      ],
+      [
+        0.49698662207045985,
+        0.0,
+        0.5030133779295403
+      ],
+      [
+        0.5166639143992038,
+        0.0,
+        0.48333608560079633
+      ],
+      [
+        0.4917749670966328,
+        0.0,
+        0.5082250329033672
+      ],
+      [
+        0.45449306669640044,
+        0.06583138626430532,
+        0.47967554703929416
+      ],
+      [
+        0.4606139231753804,
+        0.06580024434114523,
+        0.4735858324834744
+      ],
+      [
+        0.4657659727252963,
+        0.06583237184854901,
+        0.4684016554261545
+      ],
+      [
+        0.5012527483754249,
+        0.0,
+        0.4987472516245752
+      ],
+      [
+        0.5007970680616298,
+        0.0,
+        0.49920293193837023
+      ],
+      [
+        0.5162758260450567,
+        0.0,
+        0.4837241739549432
+      ],
+      [
+        0.49156127399241467,
+        0.022359984409783,
+        0.48607874159780234
+      ],
+      [
+        0.4776020768844498,
+        0.06583577266965131,
+        0.4565621504458987
+      ],
+      [
+        0.4732986517959312,
+        0.0613920395389321,
+        0.46530930866513676
+      ],
+      [
+        0.5131428186492125,
+        0.0,
+        0.48685718135078726
+      ],
+      [
+        0.46316054241781174,
+        0.0217643391435701,
+        0.5150751184386179
+      ],
+      [
+        0.46165893796920676,
+        0.0658385024638604,
+        0.472502559566933
+      ],
+      [
+        0.49081139716491723,
+        0.0,
+        0.5091886028350826
+      ],
+      [
+        0.49582224585003326,
+        0.0,
+        0.5041777541499666
+      ],
+      [
+        0.5053982514885641,
+        0.0,
+        0.49460174851143596
+      ],
+      [
+        0.48703338509503624,
+        0.021314581051589027,
+        0.49165203385337497
+      ],
+      [
+        0.4852828920136285,
+        0.02126276093733823,
+        0.4934543470490333
+      ],
+      [
+        0.5162614248638856,
+        0.021259784266837733,
+        0.4624787908692765
+      ],
+      [
+        0.4842216466930644,
+        0.0,
+        0.5157783533069357
+      ],
+      [
+        0.5062500148263314,
+        0.0,
+        0.49374998517366864
+      ],
+      [
+        0.5046558927256753,
+        0.0,
+        0.4953441072743246
+      ],
+      [
+        0.47743474948322234,
+        0.06583604410913843,
+        0.45672920640763914
+      ],
+      [
+        0.49653289330053096,
+        0.021244477506570394,
+        0.4822226291928986
+      ],
+      [
+        0.5119286088746803,
+        0.0,
+        0.4880713911253197
+      ],
+      [
+        0.5080411777934171,
+        0.0,
+        0.49195882220658305
+      ],
+      [
+        0.45716752580981096,
+        0.06577743839125953,
+        0.4770550357989295
+      ],
+      [
+        0.49518395818708383,
+        0.0,
+        0.504816041812916
+      ],
+      [
+        0.48378236817084447,
+        0.021244722920423037,
+        0.4949729089087326
+      ],
+      [
+        0.49962303948940023,
+        0.0,
+        0.5003769605105999
+      ]
+    ],
+    [
+      [
+        0.4464654893301667,
+        0.06579636562715159,
+        0.4877381450426816
+      ],
+      [
+        0.49402676511355165,
+        0.0,
+        0.5059732348864484
+      ],
+      [
+        0.4969708712274831,
+        0.0,
+        0.503029128772517
+      ],
+      [
+        0.5166801267468699,
+        0.0,
+        0.48331987325313003
+      ],
+      [
+        0.49177126512679875,
+        0.0,
+        0.5082287348732014
+      ],
+      [
+        0.45448887787436354,
+        0.0658313754598587,
+        0.4796797466657777
+      ],
+      [
+        0.4607012176013933,
+        0.06580075348345714,
+        0.4734980289151496
+      ],
+      [
+        0.4657843777572779,
+        0.06583232768648796,
+        0.46838329455623423
+      ],
+      [
+        0.5012496599925367,
+        0.0,
+        0.49875034000746304
+      ],
+      [
+        0.5008476905328343,
+        0.0,
+        0.49915230946716554
+      ],
+      [
+        0.5163019446800134,
+        0.0,
+        0.48369805531998655
+      ],
+      [
+        0.4914692642652792,
+        0.022359759711177086,
+        0.4861709760235435
+      ],
+      [
+        0.4775838678764879,
+        0.0658358028063304,
+        0.45658032931718173
+      ],
+      [
+        0.4733129994288247,
+        0.06139218733364484,
+        0.4652948132375304
+      ],
+      [
+        0.5131368684561558,
+        0.0,
+        0.4868631315438441
+      ],
+      [
+        0.4631307613311817,
+        0.021764105276431217,
+        0.5151051333923871
+      ],
+      [
+        0.4616433080331248,
+        0.06583851161528843,
+        0.47251818035158666
+      ],
+      [
+        0.49083276558204486,
+        0.0,
+        0.5091672344179555
+      ],
+      [
+        0.495864914892322,
+        0.0,
+        0.5041350851076778
+      ],
+      [
+        0.5054716176388089,
+        0.0,
+        0.49452838236119123
+      ],
+      [
+        0.4870400579427887,
+        0.02131456061689071,
+        0.49164538144032055
+      ],
+      [
+        0.4851929801864364,
+        0.021262841447191212,
+        0.49354417836637215
+      ],
+      [
+        0.5162522468901667,
+        0.02125984318964666,
+        0.46248790992018696
+      ],
+      [
+        0.4841972413446827,
+        0.0,
+        0.5158027586553172
+      ],
+      [
+        0.5062401375794364,
+        0.0,
+        0.4937598624205637
+      ],
+      [
+        0.504623551087658,
+        0.0,
+        0.495376448912342
+      ],
+      [
+        0.47745049997307587,
+        0.06583601908432996,
+        0.456713480942594
+      ],
+      [
+        0.49651342178785474,
+        0.0212444826866744,
+        0.4822420955254711
+      ],
+      [
+        0.5118643916194113,
+        0.0,
+        0.4881356083805886
+      ],
+      [
+        0.5080656758639881,
+        0.0,
+        0.49193432413601207
+      ],
+      [
+        0.45713214618552966,
+        0.06577717689559535,
+        0.47709067691887497
+      ],
+      [
+        0.4951604603061561,
+        0.0,
+        0.5048395396938439
+      ],
+      [
+        0.48377801213791166,
+        0.021244722713381424,
+        0.49497726514870705
+      ],
+      [
+        0.49962972909243364,
+        0.0,
+        0.5003702709075665
+      ]
+    ],
+    [
+      [
+        0.44635844583122414,
+        0.06579570463742283,
+        0.4878458495313531
+      ],
+      [
+        0.4942822898507307,
+        0.0,
+        0.5057177101492691
+      ],
+      [
+        0.4969703390778868,
+        0.0,
+        0.5030296609221132
+      ],
+      [
+        0.5157558799823144,
+        0.0,
+        0.4842441200176856
+      ],
+      [
+        0.49196966491859995,
+        0.0,
+        0.5080303350813999
+      ],
+      [
+        0.45451523668351157,
+        0.06583144331894739,
+        0.4796533199975412
+      ],
+      [
+        0.45968753825316955,
+        0.06579463274629667,
+        0.4745178290005338
+      ],
+      [
+        0.46565598588164936,
+        0.06583263265683732,
+        0.4685113814615132
+      ],
+      [
+        0.5012656770542512,
+        0.0,
+        0.4987343229457489
+      ],
+      [
+        0.5011863381829088,
+        0.0,
+        0.498813661817091
+      ],
+      [
+        0.516261163228599,
+        0.0,
+        0.48373883677140084
+      ],
+      [
+        0.4889744615238869,
+        0.022353227011777468,
+        0.4886723114643358
+      ],
+      [
+        0.47768211755264944,
+        0.06583563846733902,
+        0.4564822439800113
+      ],
+      [
+        0.47295780942196897,
+        0.0613885041841702,
+        0.4656536863938607
+      ],
+      [
+        0.5131670729506239,
+        0.0,
+        0.48683292704937603
+      ],
+      [
+        0.46345465465648245,
+        0.021766642365389357,
+        0.5147787029781282
+      ],
+      [
+        0.4615754581186247,
+        0.0658385500939508,
+        0.4725859917874246
+      ],
+      [
+        0.4907338089683075,
+        0.0,
+        0.5092661910316927
+      ],
+      [
+        0.49562761175870873,
+        0.0,
+        0.5043723882412913
+      ],
+      [
+        0.5052767462330157,
+        0.0,
+        0.4947232537669844
+      ],
+      [
+        0.4868326793134751,
+        0.021315192781537047,
+        0.49185212790498795
+      ],
+      [
+        0.48459248663132953,
+        0.021263349828331515,
+        0.4941441635403389
+      ],
+      [
+        0.5161711849448275,
+        0.02126036310638555,
+        0.46256845194878693
+      ],
+      [
+        0.48432133253095744,
+        0.0,
+        0.5156786674690425
+      ],
+      [
+        0.5064036758502687,
+        0.0,
+        0.4935963241497312
+      ],
+      [
+        0.5047183677147458,
+        0.0,
+        0.4952816322852543
+      ],
+      [
+        0.477066746284921,
+        0.06583659770183369,
+        0.4570966560132451
+      ],
+      [
+        0.49698538042833257,
+        0.021244342059399086,
+        0.48177027751226836
+      ],
+      [
+        0.512142652386932,
+        0.0,
+        0.48785734761306804
+      ],
+      [
+        0.5079917654600704,
+        0.0,
+        0.4920082345399296
+      ],
+      [
+        0.4575589220938238,
+        0.06578029411168283,
+        0.47666078379449334
+      ],
+      [
+        0.4955353368364767,
+        0.0,
+        0.5044646631635233
+      ],
+      [
+        0.48948886548214704,
+        0.021242694926262535,
+        0.48926843959159033
+      ],
+      [
+        0.4992738455382205,
+        0.0,
+        0.5007261544617796
+      ]
+    ],
+    [
+      [
+        0.446374835275301,
+        0.0657958061735144,
+        0.4878293585511845
+      ],
+      [
+        0.49355552197494124,
+        0.0,
+        0.5064444780250591
+      ],
+      [
+        0.4969545510838349,
+        0.0,
+        0.503045448916165
+      ],
+      [
+        0.5157716943852181,
+        0.0,
+        0.48422830561478203
+      ],
+      [
+        0.49196601055877964,
+        0.0,
+        0.5080339894412205
+      ],
+      [
+        0.45451106307847994,
+        0.06583143259479324,
+        0.4796575043267268
+      ],
+      [
+        0.4597741918234959,
+        0.06579517380932333,
+        0.4744306343671807
+      ],
+      [
+        0.4656742820155297,
+        0.06583258964011642,
+        0.46849312834435386
+      ],
+      [
+        0.5012626129986898,
+        0.0,
+        0.49873738700131043
+      ],
+      [
+        0.5012368115549914,
+        0.0,
+        0.4987631884450087
+      ],
+      [
+        0.5162872224582331,
+        0.0,
+        0.4837127775417667
+      ],
+      [
+        0.4888823862284069,
+        0.022352969669397774,
+        0.4887646441021956
+      ],
+      [
+        0.47766396067370365,
+        0.06583566915796574,
+        0.4565003701683306
+      ],
+      [
+        0.4729716943710012,
+        0.06138864911733048,
+        0.46563965651166844
+      ],
+      [
+        0.5131612586758681,
+        0.0,
+        0.4868387413241318
+      ],
+      [
+        0.4634255735590851,
+        0.021766415146661187,
+        0.5148080112942538
+      ],
+      [
+        0.4615599579154352,
+        0.06583855859969344,
+        0.4726014834848714
+      ],
+      [
+        0.49075508919502103,
+        0.0,
+        0.5092449108049789
+      ],
+      [
+        0.4956704620980286,
+        0.0,
+        0.5043295379019714
+      ],
+      [
+        0.5053499037512545,
+        0.0,
+        0.4946500962487455
+      ],
+      [
+        0.486839343735128,
+        0.021315172559331384,
+        0.4918454837055405
+      ],
+      [
+        0.48450887099250056,
+        0.021263416572067744,
+        0.4942277124354316
+      ],
+      [
+        0.5161627188228933,
+        0.021260417354462383,
+        0.46257686382264435
+      ],
+      [
+        0.4842970985298321,
+        0.0,
+        0.515702901470168
+      ],
+      [
+        0.506393907638022,
+        0.0,
+        0.49360609236197805
+      ],
+      [
+        0.5046862660272787,
+        0.0,
+        0.495313733972721
+      ],
+      [
+        0.4770821843941008,
+        0.06583657567679495,
+        0.45708123992910404
+      ],
+      [
+        0.49696593564765557,
+        0.02124434847417071,
+        0.4817897158781737
+      ],
+      [
+        0.5120787307772914,
+        0.0,
+        0.4879212692227086
+      ],
+      [
+        0.5080156836329786,
+        0.0,
+        0.4919843163670216
+      ],
+      [
+        0.4575239356791618,
+        0.06578004161504891,
+        0.47669602270578915
+      ],
+      [
+        0.49551292666291225,
+        0.0,
+        0.5044870733370876
+      ],
+      [
+        0.4894842246298642,
+        0.021242698441455536,
+        0.48927307692868033
+      ],
+      [
+        0.4992801670349124,
+        0.0,
+        0.5007198329650874
+      ]
+    ],
+    [
+      [
+        0.4464627712049975,
+        0.06579634890616469,
+        0.4877408798888378
+      ],
+      [
+        0.49440101185543717,
+        0.0,
+        0.5055989881445628
+      ],
+      [
+        0.4968683584584852,
+        0.0,
+        0.5031316415415149
+      ],
+      [
+        0.5166001876485594,
+        0.0,
+        0.4833998123514407
+      ],
+      [
+        0.4918561253794001,
+        0.0,
+        0.5081438746206
+      ],
+      [
+        0.45447007941644746,
+        0.06583132687621135,
+        0.4796985937073411
+      ],
+      [
+        0.4606142654283021,
+        0.06580024634393176,
+        0.4735854882277661
+      ],
+      [
+        0.46587052752876157,
+        0.06583211899651487,
+        0.46829735347472373
+      ],
+      [
+        0.501218920782679,
+        0.0,
+        0.498781079217321
+      ],
+      [
+        0.5011620657177979,
+        0.0,
+        0.498837934282202
+      ],
+      [
+        0.5164055050902293,
+        0.0,
+        0.4835944949097709
+      ],
+      [
+        0.48864042053620294,
+        0.022352287885930102,
+        0.4890072915778669
+      ],
+      [
+        0.47750873440746383,
+        0.06583592561109543,
+        0.456655339981441
+      ],
+      [
+        0.4731782442826456,
+        0.06139079596064222,
+        0.4654309597567123
+      ],
+      [
+        0.5131398410760087,
+        0.0,
+        0.4868601589239912
+      ],
+      [
+        0.46316490291712364,
+        0.021764373376015216,
+        0.515070723706861
+      ],
+      [
+        0.46163031737874244,
+        0.06583851913948743,
+        0.47253116348177016
+      ],
+      [
+        0.4908457249607067,
+        0.0,
+        0.5091542750392931
+      ],
+      [
+        0.4960522973987407,
+        0.0,
+        0.5039477026012594
+      ],
+      [
+        0.5053075073146145,
+        0.0,
+        0.4946924926853853
+      ],
+      [
+        0.48701037602542774,
+        0.021314651466112087,
+        0.49167497250846
+      ],
+      [
+        0.4848239562285062,
+        0.021263159905996257,
+        0.49391288386549753
+      ],
+      [
+        0.5161767229375458,
+        0.021260327615449322,
+        0.46256294944700516
+      ],
+      [
+        0.4841963427836635,
+        0.0,
+        0.5158036572163364
+      ],
+      [
+        0.5062659906917465,
+        0.0,
+        0.49373400930825373
+      ],
+      [
+        0.5046241352176257,
+        0.0,
+        0.4953758647823744
+      ],
+      [
+        0.47735316359856533,
+        0.06583617198622063,
+        0.4568106644152139
+      ],
+      [
+        0.49640777794227986,
+        0.02124450985889468,
+        0.4823477121988255
+      ],
+      [
+        0.5120320422649154,
+        0.0,
+        0.48796795773508456
+      ],
+      [
+        0.5081064852869166,
+        0.0,
+        0.49189351471308335
+      ],
+      [
+        0.4571580510411843,
+        0.06577736841652397,
+        0.4770645805422917
+      ],
+      [
+        0.495205707640122,
+        0.0,
+        0.5047942923598779
+      ],
+      [
+        0.48379225988671554,
+        0.021244723380626152,
+        0.4949630167326582
+      ],
+      [
+        0.49958779499088357,
+        0.0,
+        0.5004122050091163
+      ]
+    ],
+    [
+      [
+        0.44647907972794565,
+        0.06579644918117998,
+        0.48772447109087436
+      ],
+      [
+        0.49367752812536714,
+        0.0,
+        0.506322471874633
+      ],
+      [
+        0.4968526488320252,
+        0.0,
+        0.503147351167975
+      ],
+      [
+        0.5166158644058619,
+        0.0,
+        0.48338413559413823
+      ],
+      [
+        0.4918524967099885,
+        0.0,
+        0.5081475032900115
+      ],
+      [
+        0.4544659281170992,
+        0.06583131612626889,
+        0.47970275575663196
+      ],
+      [
+        0.46070047123167085,
+        0.06580074914461512,
+        0.47349877962371417
+      ],
+      [
+        0.4658887270032318,
+        0.06583207449304779,
+        0.4682791985037206
+      ],
+      [
+        0.501215873941993,
+        0.0,
+        0.49878412605800715
+      ],
+      [
+        0.501212313073579,
+        0.0,
+        0.4987876869264207
+      ],
+      [
+        0.5164314363418513,
+        0.0,
+        0.4835685636581488
+      ],
+      [
+        0.4885487821477776,
+        0.02235202759345644,
+        0.48909919025876586
+      ],
+      [
+        0.47749067214849195,
+        0.06583595476296628,
+        0.4566733730885419
+      ],
+      [
+        0.47319205037120426,
+        0.06139093884695229,
+        0.4654170107818436
+      ],
+      [
+        0.5131340547398597,
+        0.0,
+        0.4868659452601405
+      ],
+      [
+        0.46313597283505675,
+        0.021764146210326275,
+        0.5150998809546172
+      ],
+      [
+        0.4616148818402872,
+        0.06583852798309651,
+        0.47254659017661627
+      ],
+      [
+        0.4908669010706324,
+        0.0,
+        0.5091330989293676
+      ],
+      [
+        0.4960949204597115,
+        0.0,
+        0.5039050795402885
+      ],
+      [
+        0.5053803343065254,
+        0.0,
+        0.4946196656934745
+      ],
+      [
+        0.48701699684939453,
+        0.021314631212014077,
+        0.49166837193859136
+      ],
+      [
+        0.48474067527288267,
+        0.021263229111443325,
+        0.4939960956156741
+      ],
+      [
+        0.5161682920498322,
+        0.021260381644197076,
+        0.46257132630597064
+      ],
+      [
+        0.48417222673713395,
+        0.0,
+        0.5158277732628661
+      ],
+      [
+        0.5062562768143692,
+        0.0,
+        0.49374372318563103
+      ],
+      [
+        0.504592183707737,
+        0.0,
+        0.4954078162922631
+      ],
+      [
+        0.47736851136658187,
+        0.06583614815412454,
+        0.45679534047929377
+      ],
+      [
+        0.4963884642868215,
+        0.02124451465617261,
+        0.4823670210570061
+      ],
+      [
+        0.5119684192745266,
+        0.0,
+        0.4880315807254733
+      ],
+      [
+        0.5081302884227298,
+        0.0,
+        0.4918697115772702
+      ],
+      [
+        0.45712325386191427,
+        0.06577711108366283,
+        0.4770996350544228
+      ],
+      [
+        0.4951834218925219,
+        0.0,
+        0.5048165781074783
+      ],
+      [
+        0.4837880677256005,
+        0.021244723187276285,
+        0.49496720908712327
+      ],
+      [
+        0.4995940648251817,
+        0.0,
+        0.5004059351748185
+      ]
+    ],
+    [
+      [
+        0.4463477188026713,
+        0.06579563811622502,
+        0.48785664308110355
+      ],
+      [
+        0.49459244728428753,
+        0.0,
+        0.5054075527157126
+      ],
+      [
+        0.4970926706315846,
+        0.0,
+        0.5029073293684155
+      ],
+      [
+        0.5158464710810234,
+        0.0,
+        0.48415352891897645
+      ],
+      [
+        0.4918868159835283,
+        0.0,
+        0.5081131840164718
+      ],
+      [
+        0.45453772330321096,
+        0.0658315009658165,
+        0.47963077573097257
+      ],
+      [
+        0.4597133864690825,
+        0.06579479449104579,
+        0.4744918190398719
+      ],
+      [
+        0.4655568705951266,
+        0.06583286313534419,
+        0.4686102662695294
+      ],
+      [
+        0.5012979045631313,
+        0.0,
+        0.4987020954368686
+      ],
+      [
+        0.5008232959898679,
+        0.0,
+        0.4991767040101321
+      ],
+      [
+        0.5161318509367455,
+        0.0,
+        0.48386814906325426
+      ],
+      [
+        0.49187737079870913,
+        0.022360747557160773,
+        0.48576188164412987
+      ],
+      [
+        0.4777740299238303,
+        0.06583548087999894,
+        0.456390489196171
+      ],
+      [
+        0.4731053998238373,
+        0.06139004078665959,
+        0.46550455938950297
+      ],
+      [
+        0.5131621679119037,
+        0.0,
+        0.4868378320880963
+      ],
+      [
+        0.46340921947688435,
+        0.021766287317694782,
+        0.514824493205421
+      ],
+      [
+        0.4615990043736344,
+        0.06583853697036672,
+        0.47256245865599894
+      ],
+      [
+        0.49070144428972157,
+        0.0,
+        0.5092985557102784
+      ],
+      [
+        0.4953808504058019,
+        0.0,
+        0.5046191495941981
+      ],
+      [
+        0.5053629398710914,
+        0.0,
+        0.49463706012890846
+      ],
+      [
+        0.4868552706693229,
+        0.0213151242062855,
+        0.4918296051243916
+      ],
+      [
+        0.48464350994156297,
+        0.021263308614563794,
+        0.49409318144387343
+      ],
+      [
+        0.5162089758174507,
+        0.021260120834941786,
+        0.46253090334760744
+      ],
+      [
+        0.48433999477889383,
+        0.0,
+        0.5156600052211063
+      ],
+      [
+        0.5063822901138052,
+        0.0,
+        0.49361770988619474
+      ],
+      [
+        0.5047407862173013,
+        0.0,
+        0.49525921378269844
+      ],
+      [
+        0.4771659440605352,
+        0.06583645434968009,
+        0.45699760158978486
+      ],
+      [
+        0.4971084872341311,
+        0.02124430020853499,
+        0.48164721255733406
+      ],
+      [
+        0.5120356181156587,
+        0.0,
+        0.4879643818843415
+      ],
+      [
+        0.5079606558191463,
+        0.0,
+        0.49203934418085393
+      ],
+      [
+        0.45754796477342025,
+        0.06578021509134116,
+        0.47667182013523846
+      ],
+      [
+        0.49544480743318325,
+        0.0,
+        0.5045551925668167
+      ],
+      [
+        0.4894687065162662,
+        0.021242710173534397,
+        0.4892885833101992
+      ],
+      [
+        0.49933341975645074,
+        0.0,
+        0.5006665802435492
+      ]
+    ],
+    [
+      [
+        0.4463641555230261,
+        0.06579574002379855,
+        0.48784010445317516
+      ],
+      [
+        0.4938635540399835,
+        0.0,
+        0.5061364459600166
+      ],
+      [
+        0.49707686289076625,
+        0.0,
+        0.5029231371092338
+      ],
+      [
+        0.5158623535509655,
+        0.0,
+        0.4841376464490347
+      ],
+      [
+        0.4918831310285208,
+        0.0,
+        0.5081168689714793
+      ],
+      [
+        0.4545335420520292,
+        0.06583149026369813,
+        0.4796349676842729
+      ],
+      [
+        0.45980030968737984,
+        0.06579533623460888,
+        0.4744043540780115
+      ],
+      [
+        0.4655751987214239,
+        0.06583282084100561,
+        0.46859198043757044
+      ],
+      [
+        0.5012948386318643,
+        0.0,
+        0.49870516136813564
+      ],
+      [
+        0.5008738447869577,
+        0.0,
+        0.4991261552130423
+      ],
+      [
+        0.5161579597090861,
+        0.0,
+        0.48384204029091404
+      ],
+      [
+        0.49178570663071175,
+        0.02236052765698017,
+        0.48585376571230815
+      ],
+      [
+        0.4777558389939037,
+        0.06583551236433867,
+        0.45640864864175745
+      ],
+      [
+        0.4731193601295934,
+        0.06139018567757862,
+        0.465490454192828
+      ],
+      [
+        0.5131563351165591,
+        0.0,
+        0.48684366488344094
+      ],
+      [
+        0.46338004130722227,
+        0.021766059162054766,
+        0.5148538995307228
+      ],
+      [
+        0.4615834628983338,
+        0.06583854565986985,
+        0.4725779914417964
+      ],
+      [
+        0.49072278164719635,
+        0.0,
+        0.5092772183528036
+      ],
+      [
+        0.49542377607529486,
+        0.0,
+        0.5045762239247049
+      ],
+      [
+        0.5054363383718348,
+        0.0,
+        0.4945636616281653
+      ],
+      [
+        0.4868619609358226,
+        0.021315103884549543,
+        0.49182293517962755
+      ],
+      [
+        0.4845596709182451,
+        0.021263376140426424,
+        0.49417695294132874
+      ],
+      [
+        0.5162004945596731,
+        0.021260175224063697,
+        0.4625393302162632
+      ],
+      [
+        0.48431569171025457,
+        0.0,
+        0.5156843082897455
+      ],
+      [
+        0.5063724871361588,
+        0.0,
+        0.4936275128638414
+      ],
+      [
+        0.504708592962185,
+        0.0,
+        0.4952914070378151
+      ],
+      [
+        0.47718145144704394,
+        0.06583643154796626,
+        0.4569821170049898
+      ],
+      [
+        0.49708901155950547,
+        0.02124430697181818,
+        0.4816666814686763
+      ],
+      [
+        0.5119714778999472,
+        0.0,
+        0.4880285221000529
+      ],
+      [
+        0.5079846382040675,
+        0.0,
+        0.4920153617959324
+      ],
+      [
+        0.45751287029266835,
+        0.06577996164295863,
+        0.476707168064373
+      ],
+      [
+        0.4954223085371147,
+        0.0,
+        0.5045776914628854
+      ],
+      [
+        0.4894640470530068,
+        0.02124271368957816,
+        0.48929323925741497
+      ],
+      [
+        0.499339773683581,
+        0.0,
+        0.5006602263164189
+      ]
+    ],
+    [
+      [
+        0.4464520268491814,
+        0.06579628277821441,
+        0.48775169037260424
+      ],
+      [
+        0.49471071825172547,
+        0.0,
+        0.5052892817482746
+      ],
+      [
+        0.4969905596223978,
+        0.0,
+        0.5030094403776023
+      ],
+      [
+        0.5166903843310681,
+        0.0,
+        0.48330961566893194
+      ],
+      [
+        0.49177341979175654,
+        0.0,
+        0.5082265802082433
+      ],
+      [
+        0.45449254926989496,
+        0.06583138493010149,
+        0.47967606580000355
+      ],
+      [
+        0.46063980746301125,
+        0.06580039566337391,
+        0.4735597968736148
+      ],
+      [
+        0.4657714728020841,
+        0.06583235866694015,
+        0.46839616853097565
+      ],
+      [
+        0.5012511198652657,
+        0.0,
+        0.4987488801347342
+      ],
+      [
+        0.500799510539192,
+        0.0,
+        0.49920048946080775
+      ],
+      [
+        0.5162763217258048,
+        0.0,
+        0.48372367827419516
+      ],
+      [
+        0.49153969256369995,
+        0.022359931809052217,
+        0.4861003756272477
+      ],
+      [
+        0.4776005755723824,
+        0.06583577515990958,
+        0.4565636492677081
+      ],
+      [
+        0.4733255722925059,
+        0.061392316778431974,
+        0.46528211092906213
+      ],
+      [
+        0.5131349506645725,
+        0.0,
+        0.48686504933542746
+      ],
+      [
+        0.4631196147198842,
+        0.021764017712818676,
+        0.515116367567297
+      ],
+      [
+        0.4616538165243402,
+        0.06583850547435625,
+        0.4725076780013035
+      ],
+      [
+        0.4908133699157943,
+        0.0,
+        0.5091866300842057
+      ],
+      [
+        0.49580575620185485,
+        0.0,
+        0.5041942437981453
+      ],
+      [
+        0.505393577583102,
+        0.0,
+        0.494606422416898
+      ],
+      [
+        0.48703288549941676,
+        0.02131458258128333,
+        0.49165253191929986
+      ],
+      [
+        0.48487484356307414,
+        0.021263117136373192,
+        0.4938620393005527
+      ],
+      [
+        0.5162144620758575,
+        0.021260085647064605,
+        0.46252545227707786
+      ],
+      [
+        0.48421501772207676,
+        0.0,
+        0.5157849822779232
+      ],
+      [
+        0.5062446737599592,
+        0.0,
+        0.4937553262400408
+      ],
+      [
+        0.5046465525004564,
+        0.0,
+        0.49535344749954324
+      ],
+      [
+        0.47745214640245015,
+        0.06583601646213041,
+        0.45671183713541946
+      ],
+      [
+        0.49653088926017597,
+        0.021244478042185547,
+        0.4822246326976385
+      ],
+      [
+        0.5119251843961563,
+        0.0,
+        0.4880748156038435
+      ],
+      [
+        0.5080753835342663,
+        0.0,
+        0.4919246164657337
+      ],
+      [
+        0.45714722820342857,
+        0.0657772884369389,
+        0.4770754833596327
+      ],
+      [
+        0.49511539233774987,
+        0.0,
+        0.5048846076622501
+      ],
+      [
+        0.48377382774446887,
+        0.021244722511975143,
+        0.49498144974355585
+      ],
+      [
+        0.4996471957941759,
+        0.0,
+        0.5003528042058242
+      ]
+    ],
+    [
+      [
+        0.44646838258585786,
+        0.06579638342185631,
+        0.487735233992286
+      ],
+      [
+        0.4939851108791669,
+        0.0,
+        0.5060148891208331
+      ],
+      [
+        0.49697483020699423,
+        0.0,
+        0.5030251697930056
+      ],
+      [
+        0.5167061287623269,
+        0.0,
+        0.48329387123767314
+      ],
+      [
+        0.49176976064705613,
+        0.0,
+        0.5082302393529439
+      ],
+      [
+        0.45448839032880745,
+        0.0658313742018015,
+        0.47968023546939115
+      ],
+      [
+        0.46072628240480684,
+        0.06580089904809755,
+        0.47347281854709555
+      ],
+      [
+        0.4657897042555896,
+        0.06583231487803982,
+        0.46837798086637056
+      ],
+      [
+        0.5012480711412461,
+        0.0,
+        0.4987519288587537
+      ],
+      [
+        0.5008498334969396,
+        0.0,
+        0.49915016650306027
+      ],
+      [
+        0.5163023025278946,
+        0.0,
+        0.4836976974721054
+      ],
+      [
+        0.4914484622436396,
+        0.022359708750136455,
+        0.4861918290062239
+      ],
+      [
+        0.4775824792774547,
+        0.06583580509852821,
+        0.4565817156240171
+      ],
+      [
+        0.47333945349812756,
+        0.061392459619504874,
+        0.46526808688236754
+      ],
+      [
+        0.5131291458357137,
+        0.0,
+        0.48687085416428644
+      ],
+      [
+        0.46309058777189865,
+        0.021763789609563232,
+        0.5151456226185382
+      ],
+      [
+        0.46163833971710266,
+        0.06583851450172301,
+        0.47252314578117416
+      ],
+      [
+        0.4908346030962181,
+        0.0,
+        0.5091653969037817
+      ],
+      [
+        0.49584845458925114,
+        0.0,
+        0.5041515454107489
+      ],
+      [
+        0.5054666452721654,
+        0.0,
+        0.49453335472783466
+      ],
+      [
+        0.48703953207724077,
+        0.02131456222750877,
+        0.4916459056952504
+      ],
+      [
+        0.48479133931340906,
+        0.021263187127125854,
+        0.493945473559465
+      ],
+      [
+        0.5162060160365757,
+        0.02126013981672665,
+        0.4625338441466977
+      ],
+      [
+        0.4841908326914006,
+        0.0,
+        0.5158091673085993
+      ],
+      [
+        0.5062349252035155,
+        0.0,
+        0.49376507479648457
+      ],
+      [
+        0.5046145095125016,
+        0.0,
+        0.49538549048749825
+      ],
+      [
+        0.4774675632295737,
+        0.0658359918504627,
+        0.45669644491996353
+      ],
+      [
+        0.4965115448151769,
+        0.021244483183187134,
+        0.4822439720016361
+      ],
+      [
+        0.5118613431053131,
+        0.0,
+        0.48813865689468683
+      ],
+      [
+        0.5080992508124285,
+        0.0,
+        0.49190074918757165
+      ],
+      [
+        0.4571123231867567,
+        0.06577703013774029,
+        0.47711064667550307
+      ],
+      [
+        0.495093018109712,
+        0.0,
+        0.5049069818902882
+      ],
+      [
+        0.483769618691997,
+        0.02124472230688813,
+        0.49498565900111474
+      ],
+      [
+        0.49965349789428404,
+        0.0,
+        0.500346502105716
+      ]
+    ]
+  ],
+  "supported_sides": 68
+}
