@@ -1,0 +1,135 @@
+{
+  "night": "2026-12-19",
+  "closing_date": "2026-12-20",
+  "opening_plan_commit": "ec1553c53fff51c39872204395bd75b07e3aabcd",
+  "prior_checkpoints": [
+    {
+      "slot": "22:00",
+      "sha": "9dfc4db06146a8d17320f15c37694acaf2fa2062",
+      "tests": 5,
+      "items": [
+        "N19-1",
+        "N19-2a"
+      ],
+      "verified_sha": "9dfc4db06146a8d17320f15c37694acaf2fa2062",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    },
+    {
+      "slot": "23:00",
+      "sha": "807a8d53909d616bafe8c6050d7d84940eb0cdaf",
+      "tests": 12,
+      "items": [
+        "N19-2b",
+        "N19-3a",
+        "N19-3b"
+      ],
+      "verified_sha": "807a8d53909d616bafe8c6050d7d84940eb0cdaf",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    },
+    {
+      "slot": "00:00",
+      "sha": "429f881d056be9a05dadf79a3ea73dbddfdb08e4",
+      "tests": 6,
+      "items": [
+        "N19-3c"
+      ],
+      "verified_sha": "429f881d056be9a05dadf79a3ea73dbddfdb08e4",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    },
+    {
+      "slot": "01:00",
+      "sha": "d930273b1b9d41e321dccbacf48e70635569263a",
+      "tests": 6,
+      "items": [
+        "N19-3d"
+      ],
+      "verified_sha": "d930273b1b9d41e321dccbacf48e70635569263a",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    },
+    {
+      "slot": "02:00",
+      "sha": "c0269e7cabe287c904ebc92ee660033691cedc51",
+      "tests": 6,
+      "items": [
+        "N19-3e"
+      ],
+      "verified_sha": "c0269e7cabe287c904ebc92ee660033691cedc51",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    },
+    {
+      "slot": "03:00",
+      "sha": "048bdda464474886efd0910f5fcde93ec5b9c812",
+      "tests": 6,
+      "items": [
+        "N19-3f"
+      ],
+      "verified_sha": "048bdda464474886efd0910f5fcde93ec5b9c812",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    },
+    {
+      "slot": "04:00",
+      "sha": "dd1c0f7ff855a73dd72cce0c449fa23719f3d4e2",
+      "tests": 6,
+      "items": [
+        "N19-3g"
+      ],
+      "verified_sha": "dd1c0f7ff855a73dd72cce0c449fa23719f3d4e2",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    },
+    {
+      "slot": "05:00",
+      "sha": "c189b271b10d6be3612b0dc6e91d09f14a5d0da1",
+      "tests": 5,
+      "items": [
+        "N19-3h"
+      ],
+      "verified_sha": "c189b271b10d6be3612b0dc6e91d09f14a5d0da1",
+      "verification": "Commit retrieved and SHA matched; parent metadata is not exposed by this connector."
+    }
+  ],
+  "closing_checkpoint": {
+    "slot": "06:00",
+    "items": [
+      "N19-3i",
+      "N19-4"
+    ],
+    "tests": 5,
+    "commit": "This closing publication; SHA reported after exact GitHub readback."
+  },
+  "total_checkpoints": 9,
+  "recorded_focused_test_methods": 57,
+  "full_application_suite_claim": false,
+  "missed_or_failed_prior_checkpoints_identified": 0,
+  "parent_metadata_limit": "Connector exposes commit SHAs/content, not Git parent lists; no separate ancestry-API verification claimed.",
+  "once_counted_populations": {
+    "dec15_feature_targets": 48,
+    "dec19_native_supported_games": 34,
+    "dec19_native_vectors": 69,
+    "manual_listed_labels": 35,
+    "manual_conditional_labels": 5,
+    "manual_populated_rows": 81,
+    "subset_runs": 16,
+    "subset_vectors": 544,
+    "subset_vectors_are_independent_games": false,
+    "populations_are_overlapping_not_additive": true,
+    "new_outcome_evaluation_games": 0,
+    "new_prospective_admissions": 0
+  },
+  "completed_opening_priorities": [
+    "N19-1 original recovery",
+    "N19-2 feature/source/phase parity",
+    "N19-3 new archive screen and supported source/model diagnostics",
+    "N19-4 documentation/evidence/tests/synchronization and closing reconciliation"
+  ],
+  "broad_status": {
+    "B1": "Partial",
+    "B2": "Partial",
+    "B3": "Partial",
+    "B4": "Partial",
+    "B5": "Partial",
+    "B6": "Pending",
+    "B7": "Pending",
+    "B8": "Partial"
+  },
+  "next_task": "Recover related manual XLSX/HTML and original writer/input receipts; verify the manual export's stored feature/matchup lineage and any explicit observation/cutoff evidence without treating metadata or starts as capture times."
+}

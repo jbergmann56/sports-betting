@@ -1,0 +1,60 @@
+{
+  "analysis": "N19-3i manual stored-probability/EV replay",
+  "archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "by_model": {
+    "EXISTING-OU-RESEARCH-UNCHANGED": {
+      "max_ev_error": 0.0,
+      "max_probability_error": 0.0,
+      "rows": 1
+    },
+    "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": {
+      "max_ev_error": 0.0,
+      "max_probability_error": 0.0,
+      "rows": 80
+    }
+  },
+  "compared_win_push_ev_cells": 243,
+  "condition_replayed_rows": {
+    "If played": 10,
+    "Listed": 71
+  },
+  "definition_sha256": {
+    "src/sports_platform/models/ncaafb_shadow.py": "564dcc972cf9ee0f5d1fcc8e004bf0d269cb1e9a7859e19c4df12788598ca0fe",
+    "tools/score_all.py": "c9ad7ae5dd8c2aec4b9b7b377bfdfc0cf6695e4e6e6273caa8714d2ee9fa4547"
+  },
+  "explicit_feature_cutoff_utc": null,
+  "explicit_quote_as_of_utc": null,
+  "explicit_score_utc": null,
+  "fixed_parameters": {
+    "beta": 0.3930206998877582,
+    "key3": 3.091,
+    "key7": 2.853,
+    "sigma": 15.803
+  },
+  "input_sha256": {
+    "NCAAFB_Betsheet_2026-12-19.csv": "e00d8826fafc255244efffe922a3fb1a7d4a206b41882813ecbfb43c14e6d939",
+    "NCAAFB_Betsheet_2026-12-19.json": "eee274f0eb307e9170758996b6e820f5e7e52a3deb1febfb531cd1f305fd4873"
+  },
+  "limitations": [
+    "Replay conditional on self-contained stored slopes/prices; feature derivation and observation times not independently authenticated.",
+    "10 If played Shadow vectors remain conditional matchup scenarios; no confirmed-game admission.",
+    "No loss-field backfill,missing-probability substitution,source-time copying,authority or sizing changes.",
+    "No outcomes or account/cash/parlay fields examined; no validation or realized P&L metric calculated."
+  ],
+  "manual_rows": 400,
+  "missing_probability_rows_preserved": 319,
+  "new_performance_games": 0,
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "quote_source": "Manual Bovada; observation time unverified",
+  "replayed_rows": 81,
+  "shadow_condition_rows": {
+    "If played": 10,
+    "Listed": 70
+  },
+  "shadow_matchup_labels": 40,
+  "shadow_whole_line_pairs": 20,
+  "totals_line": 61.5,
+  "totals_pfpa": 56.496212121212125,
+  "totals_probability": 0.5454545454545454
+}
