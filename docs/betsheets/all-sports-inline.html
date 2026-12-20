@@ -74,14 +74,32 @@ function draw(){
     for(const line of r.details)add(panel,"div",line)
   }
 }
-function save(){window.openai?.setWidgetState?.({modelContent:{filters:Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value]))},privateContent:null})?.catch(()=>{})}
-function restore(state){
-  for(const [k,c] of Object.entries(controls))c.selectedIndex=Math.max(0,[...c.options].findIndex(o=>o.value===state?.modelContent?.filters?.[k]))
-  expanded.clear();draw()
+// Share pending writes across roots even before the host echoes widgetState.
+const shared=window[Symbol.for("betsheets.inline.state")]??={state:window.openai?.widgetState??{}}
+function save(){
+  const filters=Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value]))
+  const state=shared.state,priv=state.privateContent
+  shared.state={...state,privateContent:{...priv,inlineBoards:{...priv?.inlineBoards,[root.id]:filters}}}
+  window.openai?.setWidgetState?.(shared.state)?.catch(()=>{})
 }
-get("[data-reset]").onclick=()=>{restore(null);save()}
-window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals&&"widgetState" in e.detail.globals)restore(e.detail.globals.widgetState)})
-restore(window.openai?.widgetState)
+function restore(filters,force=false){
+  let changed=false
+  for(const [k,c] of Object.entries(controls)){
+    const index=Math.max(0,[...c.options].findIndex(o=>o.value===filters?.[k]))
+    if(c.selectedIndex!==index){c.selectedIndex=index;changed=true}
+  }
+  if(force||changed){expanded.clear();draw()}
+}
+get("[data-reset]").onclick=()=>{restore(null,true);save()}
+window.addEventListener("openai:set_globals",e=>{
+  const state=e.detail?.globals?.widgetState
+  if(!state)return
+  const prev=shared.state.privateContent,priv=state.privateContent
+  const boards=priv?.inlineBoards
+  shared.state={...shared.state,...state,privateContent:{...prev,...priv,inlineBoards:{...prev?.inlineBoards,...boards}}}
+  if(Object.hasOwn(boards??{},root.id))restore(boards[root.id])
+})
+restore(shared.state.privateContent?.inlineBoards?.[root.id],true)
 })()
 </script>
 </section>

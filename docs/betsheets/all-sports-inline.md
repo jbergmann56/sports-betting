@@ -1,6 +1,6 @@
 # Default in-chat betsheet for all sports
 
-The owner's final [Create NHL Betsheet decision](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) on December 19, 2026 supersedes prior chat layouts across sports. Use this for every new board, pasted slate, refresh and restatement in this project, unless the user specifies a different view. Give each sport its own table. Keep sport-specific scoring, market eligibility, evidence gates, exports and authorization unchanged.
+The owner's final Create NHL Betsheet decision on December 19, 2026 supersedes prior chat layouts across sports. Use this for every new board, pasted slate, refresh and restatement in this project, unless the user specifies a different view. Give each sport its own table. Keep sport-specific scoring, market eligibility, evidence gates, exports and authorization unchanged.
 
 ## Eight visible columns
 
@@ -19,6 +19,6 @@ Use settled, reconciled original pre-bet links by release, market and segment. D
 
 ## Delivery and checks
 
-Populate a private copy of [the shared template](all-sports-inline.html) from verified exports. Use a unique root and matching selectors per table. Replace __PAYLOAD__ with compact JSON, escaping less-than characters. Include title, subtitle, benchmark, note and rows. Supply utc, time, game, contract, bet, market, odds, model, tier, ev, external, full, adjusted, diagnostic, role, status, signal, movement, betStatus, four, year and details. Use fractional rates, numeric American odds, a list of text lines for details and either null or a bets and pnl object for each cash window. Keep private boards outside Git.
+Populate a private copy of [the shared template](all-sports-inline.html) from verified exports. Use a stable, unique root ID and matching selectors per table. Save filters and sort order under `privateContent.inlineBoards[root.id]`. Preserve other widget data. Ignore legacy unscoped filters and updates with missing or unchanged settings for this board so expanded rows stay open. Reset only the selected board. Replace __PAYLOAD__ with compact JSON, escaping less-than characters. Include title, subtitle, benchmark, note and rows. Supply utc, time, game, contract, bet, market, odds, model, tier, ev, external, full, adjusted, diagnostic, role, status, signal, movement, betStatus, four, year and details. Use fractional rates, numeric American odds, a list of text lines for details and either null or a bets and pnl object for each cash window. Keep private boards outside Git.
 
 Check chronological order, eight headers, values, distinct contracts, role and status filters, row expansion, cash coverage and reset against the ledger. Deliver directly in chat with full exports available separately. Where interactive display is unavailable, disclose the limitation and show the same eight columns in chat.

@@ -1,5 +1,7 @@
 """Guard the in-chat presentation against drift from the v4 review payload."""
 import json
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -17,6 +19,10 @@ class InlineLayout(unittest.TestCase):
             self.assertIn("all-sports-inline.md", (ROOT / path).read_text(encoding="utf8"))
         spec = ROOT / "docs/betsheets/all-sports-inline.md"
         self.assertIn("all-sports-inline.html", spec.read_text(encoding="utf8"))
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required for widget behavior")
+    def test_two_board_state(self):
+        subprocess.run(["node", "tests/inline_boards.cjs"], cwd=ROOT, check=True)
 
     def test_review_contract(self):
         template = (ROOT / "docs/betsheets/all-sports-inline.html").read_text(encoding="utf8")
