@@ -378,3 +378,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [December 20 game-day and day-ahead horizon pairing](2026-12-20-nhl-pregame-horizon-pair.md)
 - [December 20 prospective total-goal enrollment](2026-12-20-nhl-dec20-external-goal-enrollment.md)
 - [Direct aggregate moneylines conditional on a decisive slate](2026-12-20-nhl-gs-direct-conditional-ml.md)
+- [Dated settlement-rule evidence for Grand Salami boards](2026-12-20-nhl-gs-historical-settlement-sources.md)
