@@ -595,13 +595,13 @@
     "final_verification_workflow_run_id": 47481557685
   },
   "latest_overnight_run": {
-    "run_date_ct": "2026-12-18",
-    "run_slot_ct": "2026-12-19T06:00:00-06:00",
-    "night_start_date_ct": "2026-12-18",
-    "report_path": "docs/research/nfl/2026-12-18-overnight-run-0600.md",
-    "receipt_path": "docs/research/nfl/2026-12-18-overnight-run-0600.json",
-    "plan_path": "docs/research/nfl/2026-12-18-overnight-run-2200-plan.md",
-    "status": "CLOSED_UNCHANGED_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
+    "run_date_ct": "2026-12-19",
+    "run_slot_ct": "2026-12-19T22:00:00-06:00",
+    "night_start_date_ct": "2026-12-19",
+    "report_path": "docs/research/nfl/2026-12-19-overnight-run-2200.md",
+    "receipt_path": "docs/research/nfl/2026-12-19-overnight-run-2200.json",
+    "plan_path": "docs/research/nfl/2026-12-19-overnight-run-2200-plan.md",
+    "status": "OPENING_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
     "private_export_available": false,
     "row_level_attribution_computed": false,
     "new_retrospective_games": 0,
@@ -611,7 +611,7 @@
     "prospective_games_added": 0,
     "actual_cash_pnl_computed": false,
     "failed_or_unverified_runs": 0,
-    "next_action": "Run the provenance-checked row-level tail runner on an authenticated private export; otherwise carry forward the blocker and do not repeat completed aggregate audits.",
-    "commit": "2cf18c43675dffb6432500f846d732ca574be75f"
+    "next_action": "Run the provenance-checked row-level tail runner on an authenticated private export; otherwise preserve the blocker and do not repeat completed aggregate audits.",
+    "commit": "0caff67e5e2de25da3aacf33fceb53eb0fb9776f"
   }
 }
