@@ -380,3 +380,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Direct aggregate moneylines conditional on a decisive slate](2026-12-20-nhl-gs-direct-conditional-ml.md)
 - [Dated settlement-rule evidence for Grand Salami boards](2026-12-20-nhl-gs-historical-settlement-sources.md)
 - [Official-time verification for historical aggregate slate members](2026-12-20-nhl-gs-member-completion.md)
+- [Completed eight-board playing-time audit](2026-12-20-nhl-gs-member-completion-final.md)
