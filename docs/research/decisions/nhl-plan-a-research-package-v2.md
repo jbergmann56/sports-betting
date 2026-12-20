@@ -387,3 +387,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Two-sided historical price readiness and resumed registry check](2026-12-20-nhl-historical-paired-price-readiness.md)
 - [Historical quote-to-forecast coverage in Gambling SQLite exports](2026-12-20-nhl-historical-sqlite-forecast-overlap.md)
 - [Historical V3 moneyline prediction and captured price overlap](2026-12-20-nhl-historical-v3-ml-price-overlap.md)
+- [Historical puck-line and totals contract coverage](2026-12-20-nhl-historical-pl-ou-contract-overlap.md)
