@@ -988,3 +988,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Enroll December 20 publisher goal projections and a prior-slate benchmark before first start. [Report](docs/research/decisions/2026-12-20-nhl-dec20-external-goal-enrollment.md).
 - [x] Compare conditional aggregate moneyline probabilities on eight direct pregame boards. [Report](docs/research/decisions/2026-12-20-nhl-gs-direct-conditional-ml.md).
 - [x] Match historical Bovada glossary and hockey rules to eight archived aggregate boards. [Report](docs/research/decisions/2026-12-20-nhl-gs-historical-settlement-sources.md).
+- [x] Publish the first NHL regulation-completion audit for 84 aggregate slate members (56 verified, 28 pending). [Report](docs/research/decisions/2026-12-20-nhl-gs-member-completion.md).
