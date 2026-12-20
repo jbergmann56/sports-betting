@@ -1,0 +1,87 @@
+{
+  "date": "2026-10-25",
+  "checked": "2026-12-20",
+  "sources": "NHL official summary transcriptions and saved file metadata. Raw NHL response bytes unavailable. File creation cannot authenticate sportsbook quotes.",
+  "games": [
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020180.HTM",
+      "id": 2026020180,
+      "away": "FLORIDA PANTHERS",
+      "home": "CHICAGO BLACKHAWKS",
+      "away_goals": 3,
+      "home_goals": 2,
+      "start_local": "2:16 CDT",
+      "status": "Final"
+    },
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020181.HTM",
+      "id": 2026020181,
+      "away": "NEW YORK ISLANDERS",
+      "home": "DALLAS STARS",
+      "away_goals": 3,
+      "home_goals": 6,
+      "start_local": "5:08 CDT",
+      "status": "Final"
+    },
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020182.HTM",
+      "id": 2026020182,
+      "away": "MONTRÉAL CANADIENS",
+      "home": "WINNIPEG JETS",
+      "away_goals": 2,
+      "home_goals": 1,
+      "start_local": "6:22 CDT",
+      "status": "Final"
+    },
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020183.HTM",
+      "id": 2026020183,
+      "away": "COLORADO AVALANCHE",
+      "home": "NASHVILLE PREDATORS",
+      "away_goals": 2,
+      "home_goals": 6,
+      "start_local": "7:09 CDT",
+      "status": "Final"
+    },
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020184.HTM",
+      "id": 2026020184,
+      "away": "MINNESOTA WILD",
+      "home": "VANCOUVER CANUCKS",
+      "away_goals": 4,
+      "home_goals": 2,
+      "start_local": "7:08 PDT",
+      "status": "Final"
+    }
+  ],
+  "meta": [
+    {
+      "name": "NHL_GS_SPREAD_PRODUCTION_AUTHORITY_2026-10-25(1).md",
+      "created_at": "2026-10-25T21:06:12.763950Z",
+      "modified_at": "2026-10-25T21:06:12.763950Z",
+      "size_bytes": 3196,
+      "sha256": "0bb792b772c2be83bcc03104fc90df42ede041231b3d2bce4e26cc04e25b2fb0"
+    },
+    {
+      "name": "NHL_GS_SPREAD_PRODUCTION_AUTHORITY_2026-10-25.md",
+      "created_at": "2026-10-25T21:05:52.179072Z",
+      "modified_at": "2026-10-25T21:05:52.179072Z",
+      "size_bytes": 3196,
+      "sha256": "0bb792b772c2be83bcc03104fc90df42ede041231b3d2bce4e26cc04e25b2fb0"
+    },
+    {
+      "name": "NHL_GS_SPREAD_DAY0_TRACKING_V2.zip",
+      "created_at": "2026-10-25T18:23:07.468029Z",
+      "modified_at": "2026-10-25T18:23:07.468029Z",
+      "size_bytes": 4700,
+      "sha256": "f8ae7fe03d6afbf2c682dafe4762bfd4d81a06e631bbe8a3f0c1a6d383fc647e"
+    },
+    {
+      "name": "NHL_GS_SPREAD_DAY0_2026_10_25.zip",
+      "created_at": "2026-10-25T18:01:36.441699Z",
+      "modified_at": "2026-10-25T18:01:36.441699Z",
+      "size_bytes": 10735,
+      "sha256": "7aa985c4b3fdf9387978665529b6cc46469ac0452ad15c22e3aa680768898541"
+    }
+  ]
+}

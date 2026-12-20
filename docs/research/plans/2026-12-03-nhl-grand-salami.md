@@ -444,3 +444,6 @@ On the registered Dec 11–13 fallback (3 dates, 21 games), V15-minus-market-sum
 
 The Oct 25 spread checkpoint's exact artifact/ledger provenance is recovered, but its pregame price timing and settlement coverage remain unverified and the ledger is still PENDING. P0 operational receipt/readback and the exact issued V15 ledger remain blocked. Preserve all releases, V11 scoring, accounts, tiers, sizing, wagering and operational behavior. Next priority: a complete eligible same-book capture; then independent Oct 25 verification and P0/P1 evidence recovery.
 
+## December 20, 05:00 CST | December 19 night | P1
+
+[October 25 spread chronology and official outcome reconciliation](2026-12-19-nhl-gs-night.md) matches all five frozen games (14 away, 17 home). Source and tracker saved before scheduled play. Zero of five book coverage flags verified. Keep settlement PENDING and quote timing open. No new prospective rows. P0 and exact V15 blocked. Next require original book receipt or test P2 manifest completeness independently.

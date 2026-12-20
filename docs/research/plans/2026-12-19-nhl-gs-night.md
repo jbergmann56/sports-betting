@@ -66,3 +66,25 @@ The primary score is lower on only 1/3 dates. Omitting Dec 13 reverses the prima
 
 **Validation.** Fourteen unit tests passed. Two in-memory reruns of each result were byte-identical. P0 remains blocked: no authorized shared-store synchronization receipt plus independent SQLite readback. Next capture a complete eligible same-book slate, verify the Oct 25 checkpoint before settlement, and continue P0/P1 recovery.
 
+## December 20, 05:00 CST | December 19 night | P1 spread chronology and finals
+
+No priority changes. Resume 28360afd0ab3c29a74ea29386fc8c3827830f396. The midnight audit is on [the original plan branch](https://github.com/jbergmann56/sports-betting/commit/05a41c83ca98eb00365b0818a24747f318e5d87b). The 22:00 opening here controls. No separate 04:00 GS checkpoint verified.
+
+**P1 question.** Can independent records establish when the October 25 frozen forecast was saved, match the five registered games to official outcomes and verify book settlement eligibility? Compare the original package against the unchanged V2 tracker. Require exact source digest, same frozen result and probabilities, same five oriented matchups, official final status and independent quote and coverage proof before grading. No refit, substitutions or backfill.
+
+[Source transcriptions](../results/2026-12-20-nhl-gs-oct25-inputs.json) and [results with member hashes](../results/2026-12-20-nhl-gs-oct25.json). NHL official HTML summaries GS020180–184 dated October 25, 2026, checked December 20. The API endpoint was unavailable. The pinned digest covers transcribed facts, not raw NHL HTML. Florida at Chicago 3–2, NY Islanders at Dallas 3–6, Montreal at Winnipeg 2–1, Colorado at Nashville 2–6, Minnesota at Vancouver 4–2. All five registered games match, no exclusions. Away 14, home 17, margin −3 by both sums and game differences. This describes one historical slate.
+
+**Chronology.** GS_SPREAD_DAY0_V1_RESEARCH, Home +2.5 probability 0.5817543778571932, preserved under NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25. Paired manual moneyline features, original V13 seasons ending 2023–24 training (2,621 games, 360 dates). Feature and quote collection times unverified. Saved metadata places source and tracker creation 58.39 and 36.88 minutes before the first scheduled start (14:00 CDT), 74.39 and 52.88 minutes before reported play (14:16). Two byte-identical authority notes count once, earliest saved 109.20 minutes after play began. Creation timestamps alone cannot prove market observation, approval timing, immutable pregame issuance or book coverage.
+
+**Decision.** The controls still mark all five games UNKNOWN for Bovada eligibility. Exact market timestamp, side IDs and official-time terms remain absent. Preserve PENDING. Zero graded or prospective additions. No Brier, log loss, calibration, EV, ROI, sizing or cash inference from this reconciliation. No change to V11, authority or operations. P0/P1 title checks found no shared operational receipt with independent readback or exact NHL_V15_DAY0_RESEARCH_20261106.csv and issuance evidence. P2 remains 0/4 in the December audit. October predates the protocol. P3/P4 totals fallback unchanged. P5 evidence only.
+
+**Verification.** Six tests passed and two executions were identical. From repository root with the four files named in the input manifest under a private directory, use PYTHONPATH=scripts/research and call nhl_gs_oct25_20261220.analyze(folder, "docs/research/results/2026-12-20-nhl-gs-oct25-inputs.json"). Serialize with sorted keys and indent 2 plus final newline.
+
+```
+64da5b1b60d23448a101916f3ca0fb5f7c2ad305de7b31a5ca90f2d93ad4ac43  scripts/research/nhl_gs_oct25_20261220.py
+2fdc6076a514783da1a91b4d2fa508c8d5c1c36d963f9867006f58ecc8323634  scripts/research/test_nhl_gs_oct25_20261220.py
+a1baf23bc3dec68995ae8f83d392dd8840d34ce472bec2e43016f030f64e573b  docs/research/results/2026-12-20-nhl-gs-oct25-inputs.json
+7862c78f2c9d18526cc3e1e5c5848808a16139f07f66efe1c491a4968bd0c305  docs/research/results/2026-12-20-nhl-gs-oct25.json
+```
+
+Next seek the original timestamped book event and game scope. If still absent, test P2 pre-outcome manifest completeness against synthetic missing or mismatched evidence, keeping every archive excluded.

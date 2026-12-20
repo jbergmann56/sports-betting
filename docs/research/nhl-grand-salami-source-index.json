@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-20T03:00:00-06:00",
+  "reviewed_on": "2026-12-20T05:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -608,5 +608,27 @@
       "settlement_verified": false
     },
     "decision": "No stable advantage; preserve research-only status and every frozen/operational boundary."
+  },
+  "gs_20261220_0500": {
+    "night_ct": "2026-12-19",
+    "parent": "28360afd0ab3c29a74ea29386fc8c3827830f396",
+    "items": [
+      "P0",
+      "P1",
+      "P2",
+      "P5"
+    ],
+    "sha256": {
+      "scripts/research/nhl_gs_oct25_20261220.py": "64da5b1b60d23448a101916f3ca0fb5f7c2ad305de7b31a5ca90f2d93ad4ac43",
+      "scripts/research/test_nhl_gs_oct25_20261220.py": "2fdc6076a514783da1a91b4d2fa508c8d5c1c36d963f9867006f58ecc8323634",
+      "docs/research/results/2026-12-20-nhl-gs-oct25-inputs.json": "a1baf23bc3dec68995ae8f83d392dd8840d34ce472bec2e43016f030f64e573b",
+      "docs/research/results/2026-12-20-nhl-gs-oct25.json": "7862c78f2c9d18526cc3e1e5c5848808a16139f07f66efe1c491a4968bd0c305"
+    },
+    "matched_finals": 5,
+    "book_coverage_confirmed": 0,
+    "quote_time_verified": false,
+    "prospective_added": 0,
+    "tests": 6,
+    "decision": "Keep October 25 PENDING. File chronology and NHL outcomes only."
   }
 }
