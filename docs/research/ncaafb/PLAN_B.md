@@ -685,4 +685,13 @@ Twelve focused tests and three byte-identical JSON replays pass. An initial inco
 - [x] N19-2b Original48 Dec15 target feature/receipt parity.
 - [x] N19-3a Discover and screen saved Dec19 pregame packet.
 - [x] N19-3b Attribute feature drift to4 added prior games under fixed R13 code; preserve later-capture limitations.
-- [ ] N19-3c Recover original Dec19 all.csv,frozen_output.json,event_audit.json and native capture20261219T130007Z_7bc66d. Audit forecast/support/quote IDs and exact feature/quote/score/start chronology, retaining48 cohort/39 board/34 receipt-scheduled/35 confirmed denominator distinctions. No live lines, inferred probabilities, retrospective replacement forecasts or canonical-ID overwrites. N19-4 overnight reconciliation remains pending.
+- [x] N19-3c Recover original Dec19 all.csv,frozen_output.json,event_audit.json and native capture20261219T130007Z_7bc66d. Audit forecast/support/quote IDs and exact feature/quote/score/start chronology, retaining48 cohort/39 board/34 receipt-scheduled/35 confirmed denominator distinctions. No live lines, inferred probabilities, retrospective replacement forecasts or canonical-ID overwrites. N19-4 overnight reconciliation remains pending.
+
+
+## December20 midnight — N19-3c native quote/forecast audit
+Same night beginning December19. [Original forecast/native audit](DEC19_FORECAST_NATIVE_20261220.md) verifies390 rows against234 native quotes/39 offered events, original raw body and receipt hashes.69 vectors (68 Shadow/1 OU) cover34 confirmed listed games;268 rows have no probability,53 remain unscored.35 confirmed cohort games include unlisted BYU–Georgia. All390 recorded quote/receipt/score/start chains pass;34 confirmed starts match retained ESPN starts. Retrospective feature cutoff persists, zero new performance/prospective admission.
+
+Safe frozen-to-ledger reconciliation identifies140 explicit enrichment fields across50 pending-opponent rows (50 odds/40 lines/50 statuses), all still unscored with blank probabilities; remaining safe fields agree. Six focused tests and byte-identical replay pass. No probability recomputation, fitting, outcomes, cash inference, modeldata or authority changes. Broad statuses unchanged.
+
+- [x] N19-3c Original Dec19 forecast/support/native quote/clock lineage.
+- [ ] N19-3d Inspect pinned R13 probability definitions and archived feature-to-forecast mappings; independently reproduce69 supported Dec19 vectors without fitting, gate expansion, missing-value substitution or scorer entry-point side effects. Preserve321 remaining rows and original authorization; report exact missing dependencies. N19-4 closing reconciliation remains pending.

@@ -1,0 +1,76 @@
+{
+  "cohort_rows": 48,
+  "confirmed_clock_row_matches": 340,
+  "confirmed_cohort": 35,
+  "confirmed_listed_games": 34,
+  "confirmed_unlisted": [
+    {
+      "matchup": "BYU (#8) @ Georgia (#1)",
+      "reference_id": "34935995"
+    }
+  ],
+  "feature_receipt": {
+    "cutoff": "2026-12-15T22:18:26+00:00",
+    "retrospective": true,
+    "rows": 435,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze",
+    "source_observed": "2026-12-19T13:00:03.825338+00:00",
+    "source_sha256": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681",
+    "week": 16
+  },
+  "forecast_rows": 390,
+  "limitations": [
+    "Source capture follows retained feature cutoff; numerical parity and scheduled clocks do not prove earlier source possession.",
+    "Native feed observations do not prove executable prices.",
+    "Research postseason extrapolation; model probability mathematics and outcomes were not recomputed here.",
+    "No cash/paper account or settlement fields examined or exported."
+  ],
+  "matched_quote_fields": 3120,
+  "model_rows": {
+    "EXISTING-OU-RESEARCH-UNCHANGED": 78,
+    "EXISTING-W8PLUS-ML-UNCHANGED": 78,
+    "FROZEN-CONTINUOUS-v1-20261023": 78,
+    "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": 78,
+    "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": 78
+  },
+  "native_capture": "20261219T130007Z_7bc66d",
+  "native_events": 39,
+  "native_quotes": 234,
+  "native_verified_pending_quote_enrichments": {
+    "line": 40,
+    "odds": 50,
+    "pending_status": 50
+  },
+  "new_performance_games": 0,
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "quote_as_of": "2026-12-19T12:59:52+00:00",
+  "received_utc": "2026-12-19T13:00:08.667782+00:00",
+  "run": "20261219T130003Z_c48912d6",
+  "safe_frozen_fields_compared": 9360,
+  "scope": "R13_2026_BOWL_RESEARCH_V1",
+  "score_utc": "2026-12-19T13:00:14.116281+00:00",
+  "source_files_sha256": {
+    "all.csv": "e0af286c31794ace55669742bb07c80b5b89caa06ed0bb68281f6d7d4342ec8d",
+    "cohort.csv": "f97a47d7e9f4a7da192f2445eadca81e1ff73dc0f418e5e396a4175dc8b5b314",
+    "event_audit.json": "825171d969287e105234efef40e8de97bb5e021c93cecdda2ca5919bca377196",
+    "frozen_output.json": "59612006351646ebc393e662dcf685b5656e49dab5e8baa01d10443db887f30a",
+    "native/0002_NCAAFB_coupon_prematch_nolimit.body": "4e6eb745f71b2c941c84beac95c57aba835be491b58a4ec5fddb640f26e65fc3",
+    "native/0002_NCAAFB_coupon_prematch_nolimit.meta.json": "8cc84a94fe375a1aac10e7d9ee1c2f3335bbc3f60f230d3c73d132a8f6d9d89d",
+    "native/manifest.json": "a8169c6383b64e41e58bc639f17ef9aa3c005c0b9f39953ae7392443386b8398",
+    "native/quotes.csv": "3bc8932d4396bdd32a5eedeafea76695aaf5c3be7d671141622671e97bda38f4"
+  },
+  "start_max": "2027-01-03T00:30:00+00:00",
+  "start_min": "2026-12-19T17:00:00+00:00",
+  "status_counts": {
+    "EVALUATED_NO_PROBABILITY": 268,
+    "SCORED_EV": 69,
+    "UNSCORED": 53
+  },
+  "supported_by_model": {
+    "EXISTING-OU-RESEARCH-UNCHANGED": 1,
+    "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": 68
+  },
+  "supported_games": 34,
+  "unique_forecast_quotes": 234
+}
