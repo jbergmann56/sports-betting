@@ -1,5 +1,6 @@
 """The daily projection is disposable. R13 and the fixed validation cohort are independent."""
 import json
+from importlib.util import find_spec
 from io import BytesIO
 import os
 import shutil
@@ -10,28 +11,38 @@ from pathlib import Path
 from unittest.mock import patch
 
 from gambling import cli
-from gambling.betsheets.ncaafb import morning_phases as daily
 from gambling.config import Paths
 
 
+HAS_MODELS = bool(find_spec("numpy") and find_spec("scipy"))
+if HAS_MODELS:
+    from gambling.betsheets.ncaafb import morning_phases as daily
+
+
+class MorningCommand(unittest.TestCase):
+    def test_plain_and_results_only(self):
+        with patch("gambling.betsheets.ncaafb.bowls.refresh") as refresh, patch.object(cli, "_emit") as emit:
+            for phases, result in ((False, {"output": "sealed"}), (True, {"status": "RESULTS_ONLY"})):
+                args = Namespace(replay=None, include_phases=phases)
+                refresh.return_value = result
+                self.assertEqual(cli.cmd_ncaafb_refresh(args, None), cli.EXIT_OK)
+                emit.assert_called_with(result)
+                self.assertNotIn("daily_betsheet", result)
+
+
+@unittest.skipUnless(HAS_MODELS, "requires the pinned model environment")
 class DailyComparison(unittest.TestCase):
-    def test_opt_in_and_results_only(self):
+    def test_opt_in_and_replay_guard(self):
         with patch("gambling.betsheets.ncaafb.bowls.refresh") as refresh, \
                 patch.object(daily, "publish_daily") as publish, patch.object(cli, "_emit"):
-            args = Namespace(replay=None, include_phases=False)
-            refresh.return_value = {"output": "sealed"}
-            self.assertEqual(cli.cmd_ncaafb_refresh(args, None), cli.EXIT_OK)
-            args.include_phases = True
-            refresh.return_value = {"status": "RESULTS_ONLY"}
-            self.assertEqual(cli.cmd_ncaafb_refresh(args, None), cli.EXIT_OK)
-            publish.assert_not_called()
+            args = Namespace(replay=None, include_phases=True)
             refresh.return_value = {"output": "sealed"}
             self.assertEqual(cli.cmd_ncaafb_refresh(args, None), cli.EXIT_OK)
             publish.assert_called_once_with(None, Path("sealed"))
             args.replay = "sealed"
             with patch("sys.stderr"):
                 self.assertEqual(cli.cmd_ncaafb_refresh(args, None), cli.EXIT_CHECK_FAILED)
-            self.assertEqual(refresh.call_count, 3)
+            refresh.assert_called_once_with(None, None)
 
     def test_changes_match_current_quote_by_model(self):
         old = dict(event_id="42", market="Spread", side="Away", model_version=daily.p7.VERSION,

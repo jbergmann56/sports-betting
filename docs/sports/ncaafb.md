@@ -170,3 +170,7 @@ changing the existing task. The prior task definition is saved privately in
 the new installation as `previous-task.xml`. Restore that definition from
 Task Scheduler to roll back. Leave the independent Phase 7 validator on its
 locked revision and original 34 games. Daily changes do not expand that cohort.
+
+Run the morning integration tests with the model dependencies installed
+and `NCAAFB_DATA` set to the private data root for the locked-board replay.
+The basic command and results-only tests also run without model libraries.

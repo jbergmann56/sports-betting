@@ -1137,3 +1137,8 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 - [x] Archived run 20261220T034301Z_f480a9cb reproduced 350 original rows
   and both sets of 204 priced forecasts. Twelve new rows remained unscored.
   The sealed 34-game commitment stays independent of all new daily quotes.
+- [x] Integration check against e256769. The same commands above passed 253
+  NCAAFB and 34 research/display tests plus the original replay.
+  `python -S -m unittest tests.test_ncaafb_morning_phases` passed the core
+  command test and skipped five model tests without NumPy and SciPy.
+  Offline browser checks on the merged template passed for the 770-row view.
