@@ -596,12 +596,12 @@
   },
   "latest_overnight_run": {
     "run_date_ct": "2026-12-19",
-    "run_slot_ct": "2026-12-19T22:00:00-06:00",
+    "run_slot_ct": "2026-12-19T23:00:00-06:00",
     "night_start_date_ct": "2026-12-19",
-    "report_path": "docs/research/nfl/2026-12-19-overnight-run-2200.md",
-    "receipt_path": "docs/research/nfl/2026-12-19-overnight-run-2200.json",
+    "report_path": "docs/research/nfl/2026-12-19-overnight-run-2300.md",
+    "receipt_path": "docs/research/nfl/2026-12-19-overnight-run-2300.json",
     "plan_path": "docs/research/nfl/2026-12-19-overnight-run-2200-plan.md",
-    "status": "OPENING_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
+    "status": "UNCHANGED_BLOCKED_ROW_LEVEL_EXPORT_UNAVAILABLE",
     "private_export_available": false,
     "row_level_attribution_computed": false,
     "new_retrospective_games": 0,
@@ -612,6 +612,6 @@
     "actual_cash_pnl_computed": false,
     "failed_or_unverified_runs": 0,
     "next_action": "Run the provenance-checked row-level tail runner on an authenticated private export; otherwise preserve the blocker and do not repeat completed aggregate audits.",
-    "commit": "0caff67e5e2de25da3aacf33fceb53eb0fb9776f"
+    "commit": "8157b633037911483f0b420f73db8d8c3c646bb1"
   }
 }
