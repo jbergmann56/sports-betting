@@ -6,6 +6,8 @@ The [shared eight-column betsheet](all-sports-inline.md) takes precedence over a
 
 For the [NFL Phase 11 projection](nfl-inline-layout.md), keep eight columns. Show role and status under the model, original segment count and P&L per bet in expanded details, and only evidence-backed amounts in the two cash windows.
 
+The [NFL history overlay](nfl-inline-layout.md#phase-12-price-history) adds transition labels and expandable evidence without adding columns, changing existing filters or updating sealed exports. Other sports retain their own evidence rules.
+
 For NFL v4, [retrospective ticket views](../sports/nfl.md) live outside the sealed run and retain its original authority and signal history.
 
 Each sport owns its implementation under `gambling/betsheets/<sport>/` and its spec under `docs/sports/<sport>.md`. The consolidated display uses the same fixed row schema across sports but may add genuinely sport-specific diagnostic fields.

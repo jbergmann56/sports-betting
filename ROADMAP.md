@@ -103,8 +103,12 @@ Approved December 19, 2026. Apply the [permanent all-sport work split](docs/engi
 
 ### NFL Phase 12 — Odds history and line movement
 
-- [ ] Track observed opening, prior, current and closing prices with timestamps, line and total changes, prior/current EV and differences. Distinguish newly positive and lost edges.
-- [ ] Expand chronological price history, identify stale or missing quotes and report closing-line value on comparable contracts. Predictive analysis stays with modeling.
+- [x] Track observed opening, prior, current and closing prices with timestamps, line and total changes, prior/current EV and differences. Distinguish newly positive and lost edges.
+- [x] Expand chronological price history, identify stale or missing quotes and report closing-line value on comparable contracts. Predictive analysis stays with modeling.
+
+[Phase 12 verified December 19](docs/betsheets/nfl-inline-layout.md#phase-12-price-history). The private projection keeps historical prices, original EV and optional retrospective comparisons separate. Both replayed boards have no qualifying close yet. A synthetic test verifies comparable closing arithmetic. Review and merge are separate from deployment.
+
+PR #108 recheck covered receipt drift and revised kickoff chronology. All 82 focused checks passed. Both private replays remained byte-identical.
 
 ### NFL Phase 13 — Profitability and performance dashboard
 

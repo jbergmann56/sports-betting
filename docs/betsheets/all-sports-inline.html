@@ -25,6 +25,10 @@
   #sports-board tr.record td:first-child button{max-width:38cqw;min-height:40px}
   #sports-board tr.record td:nth-child(3) small{max-width:155px;white-space:normal;overflow-wrap:anywhere}
 }
+#sports-board .history{margin-top:8px;border-top:1px solid var(--border);padding-top:6px;font-variant-numeric:tabular-nums}
+#sports-board .history summary{font-weight:600;cursor:pointer}
+#sports-board .history .tick{padding:4px 0;border-bottom:1px solid var(--border)}
+#sports-board .history .tick small{margin-top:0}
 </style>
 <header><h3 data-title></h3><div class="text-small text-muted" data-sub></div></header>
 <div class="filters"></div>
@@ -71,18 +75,37 @@ function draw(){
     const row=add(body,"tr","","record"),cell=(v,cls)=>add(row,"td",v,cls)
     const first=cell(""),toggle=add(first,"button","","btn btn-ghost"),detail=add(body,"tr","")
     const panel=add(detail,"td","","more");panel.colSpan=8
-    const show=()=>{detail.hidden=!expanded.has(r);toggle.textContent=(detail.hidden?"▸ ":"▾ ")+r.game;toggle.setAttribute("aria-expanded",String(!detail.hidden))}
+    const show=()=>{detail.hidden=!expanded.has(r);if(!detail.hidden&&!panel.filled)fillPanel();toggle.textContent=(detail.hidden?"▸ ":"▾ ")+r.game;toggle.setAttribute("aria-expanded",String(!detail.hidden))}
     toggle.type="button";toggle.onclick=()=>{expanded.has(r)?expanded.delete(r):expanded.add(r);show()};show()
     add(first,"small",r.time)
     add(cell(r.bet,"pick"),"small",r.market+" · "+signed(r.odds))
     const model=cell(r.model)
     add(model,"small",r.tier||"—")
     if(data.showRole)add(model,"small",r.role+" · "+r.status)
-    cell(ev(r.ev),r.ev>0?"plus":"")
+    const modelEV=cell(ev(r.ev),r.ev>0?"plus":"")
+    if(r.edge)add(modelEV,"small",r.edge)
     cell(ev(r.external))
     add(cell(pct(r.full)),"small","Adj. "+pct(r.adjusted)+(r.diagnostic?"*":""))
     cell(cash(r.four));cell(cash(r.year))
-    for(const line of r.details)add(panel,"div",line)
+    function fillPanel(){
+      panel.filled=true
+      for(const line of r.details)add(panel,"div",line)
+      if(r.history){
+        const history=add(panel,"div","","history")
+        const {summary,ticks,close}=r.history
+        for(const line of summary)add(history,"div",line)
+        if(close)add(history,"div",close)
+        if(ticks.length){
+          const list=add(history,"details","")
+          add(list,"summary","Price history · "+ticks.length+" observations")
+          for(const line of ticks){
+            const parts=line.split(" · ")
+            const ids=parts.pop()
+            add(add(list,"div",parts.join(" · "),"tick"),"small",ids)
+          }
+        }
+      }
+    }
   }
 }
 // Share pending writes across roots even before the host echoes widgetState.

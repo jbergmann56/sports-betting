@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from gambling.pipeline.nfl_v1 import adjusted_kelly
+from scripts.nfl_history import annotate, utc
 from scripts.verify_nfl_run import require, verify_saved
 
 CT = ZoneInfo("America/Chicago")
@@ -96,7 +97,7 @@ def project(records, review, four=None, year=None):
         rows.append(dict(
             utc=start.astimezone(timezone.utc).isoformat() if start else None,
             time=start.strftime("%a %m/%d · %I:%M %p").replace("· 0", "· ") if start else "Start unavailable",
-            game=v["Matchup"], contract=v["Contract"], bet=v["Bet"], market=v["Market"], odds=v["Odds"],
+            game=v["Matchup"], release=release, contract=v["Contract"], bet=v["Bet"], market=v["Market"], odds=v["Odds"],
             model=model.replace("_", " "), tier=v["Tier"], ev=v["EV"], external=v["nfelo EV"],
             full=v["Full Kelly"], adjusted=v["Adjusted Kelly"], diagnostic="Uncalibrated" in v["Kelly basis"],
             role=v["Role"].title(), status=r["status"].replace("_", " ").title().replace(" Ev", " EV"),
@@ -145,6 +146,7 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("--phase8", type=Path)
     parser.add_argument("--sha256")
+    parser.add_argument("--closing-as-of", type=utc, help="Separate retrospective overlay with offset")
     args = parser.parse_args()
     folder = args.folder
     require(not args.output.resolve().is_relative_to(folder.resolve()), "output inside sealed archive")
@@ -173,6 +175,7 @@ def main():
     cutoff = (meta.get("accounts") or {}).get("exposure", {}).get("coverage_to")
     if cutoff:
         note += f" Segment sample through {instant(cutoff):%Y-%m-%d %H:%M} CT."
+    note += annotate(args.data, meta, ledger["rows"], rows, args.closing_as_of)
     page = render(view["run"], view["week"], rows, note)
     with args.output.open("x", encoding="utf8") as f:
         f.write(page)
