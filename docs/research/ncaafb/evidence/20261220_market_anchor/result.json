@@ -1,0 +1,1225 @@
+{
+  "analysis": "N19-3g market-anchor versus original slope contribution",
+  "anchor_definition": "Same frozen key-aware distribution and paired-price anchor with zero raw-slope shift; not an independent market model.",
+  "archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+  "by_line_type": {
+    "HALF": {
+      "absolute_current_slope_contribution_pp": {
+        "max": 0.9586165045103456,
+        "mean": 0.5053782183874141,
+        "median": 0.507725934457931,
+        "min": 0.028475544255135432
+      },
+      "absolute_old_slope_contribution_pp": {
+        "max": 0.9566902819534984,
+        "mean": 0.4989977302792742,
+        "median": 0.4987567686032701,
+        "min": 0.03981268971808838
+      },
+      "absolute_source_change_pp": {
+        "max": 0.09772974393037481,
+        "mean": 0.02351527782704088,
+        "median": 0.01796828674153761,
+        "min": 0.0008511787050247133
+      },
+      "games": 18,
+      "max_abs_current_push_contribution_pp": 0.0,
+      "mean_current_total_variation_pp": 0.5053782183874146,
+      "near_zero_current_states": 0,
+      "old_current_contribution_sign_reversals": 0,
+      "source_change_exceeds_current_contribution": 0,
+      "source_to_current_magnitude_ratio": {
+        "max": 0.39813621686645534,
+        "mean": 0.08086211877593165,
+        "median": 0.037847570935972484,
+        "min": 0.0010899877938629983
+      }
+    },
+    "WHOLE": {
+      "absolute_current_slope_contribution_pp": {
+        "max": 2.2653792243204576,
+        "mean": 0.6064813472341724,
+        "median": 0.4808109598803789,
+        "min": 0.02648141810394633
+      },
+      "absolute_old_slope_contribution_pp": {
+        "max": 2.2666758574566845,
+        "mean": 0.580787612622008,
+        "median": 0.4345746539614753,
+        "min": 0.0119462454742425
+      },
+      "absolute_source_change_pp": {
+        "max": 0.5728454954136708,
+        "mean": 0.0768570385478104,
+        "median": 0.031111419641052795,
+        "min": 0.0012966331362274097
+      },
+      "games": 16,
+      "max_abs_current_push_contribution_pp": 0.01098669885134032,
+      "mean_current_total_variation_pp": 0.6082229602277752,
+      "near_zero_current_states": 0,
+      "old_current_contribution_sign_reversals": 2,
+      "source_change_exceeds_current_contribution": 3,
+      "source_to_current_magnitude_ratio": {
+        "max": 1.580623616843163,
+        "mean": 0.357814773174425,
+        "median": 0.10702155575284117,
+        "min": 0.0005723691302132246
+      }
+    }
+  },
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "fixed_parameters": {
+    "beta": 0.3930206998877582,
+    "key3": 3.091,
+    "key7": 2.853,
+    "sigma": 15.803
+  },
+  "input_sha256": {
+    "all.csv": "e0af286c31794ace55669742bb07c80b5b89caa06ed0bb68281f6d7d4342ec8d",
+    "dec15_features.csv": "ad36c3bb248a68737550b2a353af2669ef07d3019ba6136215690edfa704416d",
+    "features.csv": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849",
+    "run_receipt.json": "4573a271ad460d7cae3596f8cd8730bacb7632f9ab026fc03c158f658db2f0b2"
+  },
+  "limitations": [
+    "Fixed34-game counterfactual decomposition; no independent benchmark or outcomes evaluation.",
+    "Observed source-change ratio is not a calibrated uncertainty interval or an eligibility criterion.",
+    "Retrospective feature cutoff and postseason extrapolation remain unresolved.",
+    "No missing probabilities,quotes or training records reconstructed;original forecasts unchanged."
+  ],
+  "max_current_saved_error": 2.220446049250313e-16,
+  "max_decisive_anchor_error": 3.852473895449293e-14,
+  "missing_probability_rows_preserved": 321,
+  "model_id": "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119",
+  "near_zero_probability_guard": 1e-12,
+  "new_performance_games": 0,
+  "overall": {
+    "absolute_current_slope_contribution_pp": {
+      "max": 2.2653792243204576,
+      "mean": 0.552956161374124,
+      "median": 0.507725934457931,
+      "min": 0.02648141810394633
+    },
+    "absolute_old_slope_contribution_pp": {
+      "max": 2.2666758574566845,
+      "mean": 0.5374870866758548,
+      "median": 0.48661346365734826,
+      "min": 0.0119462454742425
+    },
+    "absolute_source_change_pp": {
+      "max": 0.5728454954136708,
+      "mean": 0.04861728287210889,
+      "median": 0.0202778491517841,
+      "min": 0.0008511787050247133
+    },
+    "games": 34,
+    "max_abs_current_push_contribution_pp": 0.01098669885134032,
+    "mean_current_total_variation_pp": 0.553775743959349,
+    "near_zero_current_states": 0,
+    "old_current_contribution_sign_reversals": 2,
+    "source_change_exceeds_current_contribution": 3,
+    "source_to_current_magnitude_ratio": {
+      "max": 1.580623616843163,
+      "mean": 0.2111927796693403,
+      "median": 0.0656098889602094,
+      "min": 0.0005723691302132246
+    }
+  },
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "quote_as_of": "2026-12-19T12:59:52+00:00",
+  "rows": [
+    {
+      "anchor_decisive_away_probability": 0.48481627695110846,
+      "anchor_vector": [
+        0.4529024098690445,
+        0.0658267236462533,
+        0.48127086648470196
+      ],
+      "away_line": -3.0,
+      "away_odds": -103.0,
+      "current_push_contribution_pp": -0.003034022439712958,
+      "current_slope_contribution_pp": -0.6434027283187094,
+      "current_total_variation_pp": 0.6464367507584334,
+      "current_vector": [
+        0.4464683825858574,
+        0.06579638342185617,
+        0.4877352339922864
+      ],
+      "event_id": "34480196",
+      "home_odds": -117.0,
+      "line_type": "WHOLE",
+      "matchup": "Delaware @ Miami Ohio",
+      "old_slope_contribution_pp": -0.6547048160766067,
+      "old_vector": [
+        0.44635536170827844,
+        0.06579568551720977,
+        0.487848952774512
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.011302087757897317,
+      "source_to_current_ratio": 0.017566117239557043,
+      "source_total_variation_pp": 0.011371878222549148
+    },
+    {
+      "anchor_decisive_away_probability": 0.4956702459300312,
+      "anchor_vector": [
+        0.4956702459300311,
+        0.0,
+        0.5043297540699688
+      ],
+      "away_line": 17.5,
+      "away_odds": -108.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.1685135050864206,
+      "current_total_variation_pp": 0.16851350508641505,
+      "current_vector": [
+        0.4939851108791669,
+        0.0,
+        0.5060148891208329
+      ],
+      "event_id": "34646007",
+      "home_odds": -112.0,
+      "line_type": "HALF",
+      "matchup": "Boise State (#12) @ Texas (#5)",
+      "old_slope_contribution_pp": -0.1341066632698229,
+      "old_vector": [
+        0.4943291792973329,
+        0.0,
+        0.5056708207026673
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.0344068418165977,
+      "source_to_current_ratio": 0.2041785422417774,
+      "source_total_variation_pp": 0.03440684181657827
+    },
+    {
+      "anchor_decisive_away_probability": 0.4891657638136511,
+      "anchor_vector": [
+        0.4891657638136168,
+        0.0,
+        0.5108342361863831
+      ],
+      "away_line": 3.5,
+      "away_odds": -105.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.7809066393377417,
+      "current_total_variation_pp": 0.7809066393377417,
+      "current_vector": [
+        0.49697483020699423,
+        0.0,
+        0.5030251697930057
+      ],
+      "event_id": "34646199",
+      "home_odds": -115.0,
+      "line_type": "HALF",
+      "matchup": "Iowa  (#11) @ Tennessee (#6)",
+      "old_slope_contribution_pp": 0.780055460632717,
+      "old_vector": [
+        0.496966318419944,
+        0.0,
+        0.5030336815800558
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.0008511787050247133,
+      "source_to_current_ratio": 0.0010899877938629983,
+      "source_total_variation_pp": 0.0008511787050163866
+    },
+    {
+      "anchor_decisive_away_probability": 0.5108342361863488,
+      "anchor_vector": [
+        0.5108342361863493,
+        0.0,
+        0.48916576381365084
+      ],
+      "away_line": 7.5,
+      "away_odds": -115.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.5871892575977644,
+      "current_total_variation_pp": 0.5871892575977672,
+      "current_vector": [
+        0.5167061287623269,
+        0.0,
+        0.48329387123767314
+      ],
+      "event_id": "34646200",
+      "home_odds": -105.0,
+      "line_type": "HALF",
+      "matchup": "Texas Tech (#10) @ Miami Florida (#7)",
+      "old_slope_contribution_pp": 0.4894595136673896,
+      "old_vector": [
+        0.5157288313230232,
+        0.0,
+        0.4842711686769767
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.09772974393037481,
+      "source_to_current_ratio": 0.1664365324566641,
+      "source_total_variation_pp": 0.09772974393036649
+    },
+    {
+      "anchor_decisive_away_probability": 0.48481627695110846,
+      "anchor_vector": [
+        0.4848162769511085,
+        0.0,
+        0.5151837230488914
+      ],
+      "away_line": 2.5,
+      "away_odds": -103.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.6953483695947782,
+      "current_total_variation_pp": 0.695348369594781,
+      "current_vector": [
+        0.4917697606470563,
+        0.0,
+        0.5082302393529435
+      ],
+      "event_id": "34649807",
+      "home_odds": -117.0,
+      "line_type": "HALF",
+      "matchup": "Army @ Virginia Tech",
+      "old_slope_contribution_pp": 0.715499048320406,
+      "old_vector": [
+        0.4919712674343126,
+        0.0,
+        0.5080287325656874
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.020150678725627813,
+      "source_to_current_ratio": 0.02897925645151198,
+      "source_total_variation_pp": 0.020150678725622262
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.46708558566568853,
+        0.0658288286686045,
+        0.4670855856657069
+      ],
+      "away_line": -3.0,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.00025455331970070105,
+      "current_slope_contribution_pp": -1.2597195336881473,
+      "current_total_variation_pp": 1.2597195336881555,
+      "current_vector": [
+        0.45448839032880706,
+        0.0658313742018015,
+        0.47968023546939154
+      ],
+      "event_id": "34649811",
+      "home_odds": -110.0,
+      "line_type": "WHOLE",
+      "matchup": "UL Lafayette @ Jacksonville State",
+      "old_slope_contribution_pp": -1.2569822635876138,
+      "old_vector": [
+        0.4545157630298124,
+        0.0658314446708553,
+        0.47965279229933233
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.0027372701005334843,
+      "source_to_current_ratio": 0.00217292026306795,
+      "source_total_variation_pp": 0.002744317005917013
+    },
+    {
+      "anchor_decisive_away_probability": 0.48481627695110846,
+      "anchor_vector": [
+        0.4529433499377348,
+        0.06574227914502957,
+        0.4813143709172356
+      ],
+      "away_line": 3.0,
+      "away_odds": -103.0,
+      "current_push_contribution_pp": 0.0058619903067977375,
+      "current_slope_contribution_pp": 0.7782932467071901,
+      "current_total_variation_pp": 0.7841552370139914,
+      "current_vector": [
+        0.4607262824048067,
+        0.06580089904809755,
+        0.47347281854709566
+      ],
+      "event_id": "34650603",
+      "home_odds": -117.0,
+      "line_type": "WHOLE",
+      "matchup": "Houston (#18) @ Oregon (#17)",
+      "old_slope_contribution_pp": 0.6717743872634685,
+      "old_vector": [
+        0.45966109381036946,
+        0.06579446696355887,
+        0.4745444392260718
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.10651885944372164,
+      "source_to_current_ratio": 0.1368621144978227,
+      "source_total_variation_pp": 0.10716206789760235
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.46708558566568853,
+        0.0658288286686045,
+        0.4670855856657069
+      ],
+      "away_line": -3.0,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.0003486209435465959,
+      "current_slope_contribution_pp": -0.1295881410099231,
+      "current_total_variation_pp": 0.1295881410099231,
+      "current_vector": [
+        0.4657897042555893,
+        0.06583231487803996,
+        0.46837798086637067
+      ],
+      "event_id": "34650612",
+      "home_odds": -110.0,
+      "line_type": "WHOLE",
+      "matchup": "Oklahoma (#14) @ Wisconsin (#25)",
+      "old_slope_contribution_pp": -0.1435199630907491,
+      "old_vector": [
+        0.46565038603478104,
+        0.06583264579346579,
+        0.46851696817175303
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.013931822080825995,
+      "source_to_current_ratio": 0.1075084646808783,
+      "source_total_variation_pp": 0.013931822080822526
+    },
+    {
+      "anchor_decisive_away_probability": 0.5108342361863488,
+      "anchor_vector": [
+        0.5108342361863493,
+        0.0,
+        0.48916576381365084
+      ],
+      "away_line": 7.5,
+      "away_odds": -115.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.9586165045103456,
+      "current_total_variation_pp": 0.958616504510329,
+      "current_vector": [
+        0.5012480711412458,
+        0.0,
+        0.49875192885875397
+      ],
+      "event_id": "34650827",
+      "home_odds": -105.0,
+      "line_type": "HALF",
+      "matchup": "Louisville @ Auburn (#23)",
+      "old_slope_contribution_pp": -0.9566902819534984,
+      "old_vector": [
+        0.5012673333668143,
+        0.0,
+        0.4987326666331858
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.001926222556847268,
+      "source_to_current_ratio": 0.0020093776268030857,
+      "source_total_variation_pp": 0.0019262225568333902
+    },
+    {
+      "anchor_decisive_away_probability": 0.4956702459300312,
+      "anchor_vector": [
+        0.49567024593003095,
+        0.0,
+        0.5043297540699693
+      ],
+      "away_line": 9.5,
+      "away_odds": -108.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.5179587566908617,
+      "current_total_variation_pp": 0.5179587566908755,
+      "current_vector": [
+        0.5008498334969396,
+        0.0,
+        0.4991501665030604
+      ],
+      "event_id": "34651217",
+      "home_odds": -112.0,
+      "line_type": "HALF",
+      "matchup": "UTSA @ Air Force",
+      "old_slope_contribution_pp": 0.5513672084469623,
+      "old_vector": [
+        0.5011839180145006,
+        0.0,
+        0.4988160819854995
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.03340845175610063,
+      "source_to_current_ratio": 0.064500216136012,
+      "source_total_variation_pp": 0.03340845175609508
+    },
+    {
+      "anchor_decisive_away_probability": 0.5108342361863488,
+      "anchor_vector": [
+        0.5108342361863487,
+        0.0,
+        0.4891657638136512
+      ],
+      "away_line": -2.5,
+      "away_odds": -115.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.5468066341545841,
+      "current_total_variation_pp": 0.5468066341545813,
+      "current_vector": [
+        0.5163023025278946,
+        0.0,
+        0.4836976974721054
+      ],
+      "event_id": "34651611",
+      "home_odds": -105.0,
+      "line_type": "HALF",
+      "matchup": "Florida (#19) @ Nebraska",
+      "old_slope_contribution_pp": 0.5426430427125095,
+      "old_vector": [
+        0.5162606666134738,
+        0.0,
+        0.4837393333865263
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.004163591442074566,
+      "source_to_current_ratio": 0.007614376238342244,
+      "source_total_variation_pp": 0.004163591442082892
+    },
+    {
+      "anchor_decisive_away_probability": 0.5043297540699688,
+      "anchor_vector": [
+        0.49305119467303005,
+        0.022363462210800475,
+        0.48458534311616946
+      ],
+      "away_line": 14.0,
+      "away_odds": -112.0,
+      "current_push_contribution_pp": -0.0003753460664005642,
+      "current_slope_contribution_pp": -0.16027324293910739,
+      "current_total_variation_pp": 0.16064858900549667,
+      "current_vector": [
+        0.491448462243639,
+        0.02235970875013647,
+        0.4861918290062243
+      ],
+      "event_id": "34651802",
+      "home_odds": -108.0,
+      "line_type": "WHOLE",
+      "matchup": "Western Michigan @ Texas State",
+      "old_slope_contribution_pp": -0.4055216223382452,
+      "old_vector": [
+        0.4889959784496476,
+        0.022353286983059138,
+        0.4886507345672931
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.2452483793991378,
+      "source_to_current_ratio": 1.530189162593503,
+      "source_total_variation_pp": 0.24589055610687338
+    },
+    {
+      "anchor_decisive_away_probability": 0.5108342361863488,
+      "anchor_vector": [
+        0.4772027490485345,
+        0.06583640005981443,
+        0.45696085089165095
+      ],
+      "away_line": 3.0,
+      "away_odds": -115.0,
+      "current_push_contribution_pp": -5.949612862377052e-05,
+      "current_slope_contribution_pp": 0.037973022892018315,
+      "current_total_variation_pp": 0.037973022892012764,
+      "current_vector": [
+        0.4775824792774547,
+        0.0658358050985282,
+        0.4565817156240171
+      ],
+      "event_id": "34651803",
+      "home_odds": -105.0,
+      "line_type": "WHOLE",
+      "matchup": "Penn State @ Kentucky (#24)",
+      "old_slope_contribution_pp": 0.04808972678100876,
+      "old_vector": [
+        0.4776836463163446,
+        0.0658356358766384,
+        0.45648071780701677
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.010116703888990441,
+      "source_to_current_ratio": 0.2664181863466263,
+      "source_total_variation_pp": 0.010116703889002238
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.46932603361554875,
+        0.061347932768902436,
+        0.4693260336155488
+      ],
+      "away_line": 7.0,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.0044526850602355506,
+      "current_slope_contribution_pp": 0.4013419882579028,
+      "current_total_variation_pp": 0.40579467331813834,
+      "current_vector": [
+        0.4733394534981278,
+        0.06139245961950479,
+        0.4652680868823674
+      ],
+      "event_id": "34651997",
+      "home_odds": -110.0,
+      "line_type": "WHOLE",
+      "matchup": "Iowa State @ LSU",
+      "old_slope_contribution_pp": 0.3604321740320271,
+      "old_vector": [
+        0.472930355355869,
+        0.06138821738633984,
+        0.4656814272577911
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.040909814225875696,
+      "source_to_current_ratio": 0.10193255483547116,
+      "source_total_variation_pp": 0.041334037542369376
+    },
+    {
+      "anchor_decisive_away_probability": 0.5151837230488916,
+      "anchor_vector": [
+        0.5151837230488915,
+        0.0,
+        0.4848162769511087
+      ],
+      "away_line": -6.5,
+      "away_odds": -117.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.20545772131778106,
+      "current_total_variation_pp": 0.20545772131777273,
+      "current_vector": [
+        0.5131291458357137,
+        0.0,
+        0.4868708541642863
+      ],
+      "event_id": "34652210",
+      "home_odds": -103.0,
+      "line_type": "HALF",
+      "matchup": "Appalachian State @ Middle Tennessee State",
+      "old_slope_contribution_pp": -0.20086373860705997,
+      "old_vector": [
+        0.5131750856628209,
+        0.0,
+        0.48682491433717895
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.0045939827107210895,
+      "source_to_current_ratio": 0.02235974720860252,
+      "source_total_variation_pp": 0.004593982710729416
+    },
+    {
+      "anchor_decisive_away_probability": 0.4891657638136511,
+      "anchor_vector": [
+        0.4784683196781756,
+        0.02186875069112756,
+        0.49966292963069703
+      ],
+      "away_line": 11.0,
+      "away_odds": -105.0,
+      "current_push_contribution_pp": -0.010496108156433578,
+      "current_slope_contribution_pp": -1.5377731906276615,
+      "current_total_variation_pp": 1.5482692987840918,
+      "current_vector": [
+        0.463090587771899,
+        0.021763789609563225,
+        0.5151456226185379
+      ],
+      "event_id": "34652212",
+      "home_odds": -115.0,
+      "line_type": "WHOLE",
+      "matchup": "Toledo @ Georgia Southern",
+      "old_slope_contribution_pp": -1.4971973201936495,
+      "old_vector": [
+        0.4634963464762391,
+        0.02176696791682205,
+        0.514736685606939
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.04057587043401201,
+      "source_to_current_ratio": 0.02638612162138843,
+      "source_total_variation_pp": 0.04089370115989439
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.46708558566568853,
+        0.0658288286686045,
+        0.4670855856657069
+      ],
+      "away_line": -3.0,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.0009685833118402987,
+      "current_slope_contribution_pp": -0.5447245948585644,
+      "current_total_variation_pp": 0.5447245948585595,
+      "current_vector": [
+        0.4616383397171029,
+        0.0658385145017229,
+        0.47252314578117405
+      ],
+      "event_id": "34652232",
+      "home_odds": -110.0,
+      "line_type": "WHOLE",
+      "matchup": "Liberty @ New Mexico",
+      "old_slope_contribution_pp": -0.5504924366036279,
+      "old_vector": [
+        0.46158066129965225,
+        0.0658385472149687,
+        0.47258079148537907
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.005767841745063507,
+      "source_to_current_ratio": 0.010588546578406478,
+      "source_total_variation_pp": 0.005767841745073221
+    },
+    {
+      "anchor_decisive_away_probability": 0.4891657638136511,
+      "anchor_vector": [
+        0.4891657638136512,
+        0.0,
+        0.5108342361863486
+      ],
+      "away_line": 2.5,
+      "away_odds": -105.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.1668839282567003,
+      "current_total_variation_pp": 0.16688392825669474,
+      "current_vector": [
+        0.4908346030962182,
+        0.0,
+        0.5091653969037817
+      ],
+      "event_id": "34652239",
+      "home_odds": -115.0,
+      "line_type": "HALF",
+      "matchup": "Virginia @ Northwestern",
+      "old_slope_contribution_pp": 0.1566030024952425,
+      "old_vector": [
+        0.4907317938386036,
+        0.0,
+        0.5092682061613962
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.010280925761457782,
+      "source_to_current_ratio": 0.061605247844140495,
+      "source_total_variation_pp": 0.010280925761455006
+    },
+    {
+      "anchor_decisive_away_probability": 0.5043297540699688,
+      "anchor_vector": [
+        0.5043297540699462,
+        0.0,
+        0.49567024593005365
+      ],
+      "away_line": 9.5,
+      "away_odds": -112.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.8481299480695148,
+      "current_total_variation_pp": 0.8481299480695259,
+      "current_vector": [
+        0.49584845458925103,
+        0.0,
+        0.504151545410749
+      ],
+      "event_id": "34652404",
+      "home_odds": -108.0,
+      "line_type": "HALF",
+      "matchup": "Arizona State @ Washington (#22)",
+      "old_slope_contribution_pp": -0.8685349676474552,
+      "old_vector": [
+        0.4956444043934716,
+        0.0,
+        0.5043555956065284
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.020405019577940386,
+      "source_to_current_ratio": 0.024058836295529493,
+      "source_total_variation_pp": 0.020405019577940386
+    },
+    {
+      "anchor_decisive_away_probability": 0.5043297540699688,
+      "anchor_vector": [
+        0.5043297540699769,
+        0.0,
+        0.4956702459300231
+      ],
+      "away_line": -2.5,
+      "away_odds": -112.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.11368912021882949,
+      "current_total_variation_pp": 0.11368912021883226,
+      "current_vector": [
+        0.5054666452721652,
+        0.0,
+        0.4945333547278348
+      ],
+      "event_id": "34652809",
+      "home_odds": -108.0,
+      "line_type": "HALF",
+      "matchup": "Wyoming @ Tulane",
+      "old_slope_contribution_pp": 0.09517315193703357,
+      "old_vector": [
+        0.5052814855893473,
+        0.0,
+        0.4947185144106526
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.018515968281795914,
+      "source_to_current_ratio": 0.16286490955472493,
+      "source_total_variation_pp": 0.018515968281790363
+    },
+    {
+      "anchor_decisive_away_probability": 0.4956702459300312,
+      "anchor_vector": [
+        0.48510244073660647,
+        0.02132023311908931,
+        0.49357732614430405
+      ],
+      "away_line": -4.0,
+      "away_odds": -108.0,
+      "current_push_contribution_pp": -0.0005670891580631526,
+      "current_slope_contribution_pp": 0.19370913406344115,
+      "current_total_variation_pp": 0.19370913406343993,
+      "current_vector": [
+        0.4870395320772409,
+        0.021314562227508677,
+        0.4916459056952503
+      ],
+      "event_id": "34652822",
+      "home_odds": -112.0,
+      "line_type": "WHOLE",
+      "matchup": "Marshall @ Central Michigan",
+      "old_slope_contribution_pp": 0.17307239987925382,
+      "old_vector": [
+        0.486833164735399,
+        0.021315191308804996,
+        0.4918516439557958
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.020636734184187322,
+      "source_to_current_ratio": 0.10653464682480404,
+      "source_total_variation_pp": 0.020636734184183853
+    },
+    {
+      "anchor_decisive_away_probability": 0.4956702459300312,
+      "anchor_vector": [
+        0.4851308608408047,
+        0.02126289640294332,
+        0.49360624275625214
+      ],
+      "away_line": 2.0,
+      "away_odds": -108.0,
+      "current_push_contribution_pp": 2.907241824917639e-05,
+      "current_slope_contribution_pp": -0.03395215273953589,
+      "current_total_variation_pp": 0.03395215273953242,
+      "current_vector": [
+        0.48479133931340934,
+        0.021263187127125813,
+        0.49394547355946494
+      ],
+      "event_id": "34653206",
+      "home_odds": -112.0,
+      "line_type": "WHOLE",
+      "matchup": "San Diego State @ UNLV",
+      "old_slope_contribution_pp": -0.012305183891442306,
+      "old_vector": [
+        0.4850078090018903,
+        0.021263003653103324,
+        0.49372918734500637
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.021646968848093584,
+      "source_to_current_ratio": 0.637572792928873,
+      "source_total_variation_pp": 0.02164696884809983
+    },
+    {
+      "anchor_decisive_away_probability": 0.5043297540699688,
+      "anchor_vector": [
+        0.4935522237933709,
+        0.021370006805240094,
+        0.485077769401389
+      ],
+      "away_line": -5.0,
+      "away_odds": -112.0,
+      "current_push_contribution_pp": -0.01098669885134032,
+      "current_slope_contribution_pp": 2.2653792243204576,
+      "current_total_variation_pp": 2.2653792243204633,
+      "current_vector": [
+        0.5162060160365755,
+        0.02126013981672669,
+        0.46253384414669774
+      ],
+      "event_id": "34653408",
+      "home_odds": -108.0,
+      "line_type": "WHOLE",
+      "matchup": "James Madison @ Pittsburgh",
+      "old_slope_contribution_pp": 2.2666758574566845,
+      "old_vector": [
+        0.5162189823679377,
+        0.021260056651612635,
+        0.4625209609804497
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.0012966331362274097,
+      "source_to_current_ratio": 0.0005723691302132246,
+      "source_total_variation_pp": 0.0012966331362182157
+    },
+    {
+      "anchor_decisive_away_probability": 0.4891657638136511,
+      "anchor_vector": [
+        0.489165763813651,
+        0.0,
+        0.510834236186349
+      ],
+      "away_line": 6.5,
+      "away_odds": -105.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.49749311222500037,
+      "current_total_variation_pp": 0.4974931122249948,
+      "current_vector": [
+        0.484190832691401,
+        0.0,
+        0.5158091673085989
+      ],
+      "event_id": "34653410",
+      "home_odds": -115.0,
+      "line_type": "HALF",
+      "matchup": "Illinois @ North Carolina",
+      "old_slope_contribution_pp": -0.4837674136473069,
+      "old_vector": [
+        0.48432808967717794,
+        0.0,
+        0.515671910322822
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.013725698577693457,
+      "source_to_current_ratio": 0.027589725848276184,
+      "source_total_variation_pp": 0.013725698577693457
+    },
+    {
+      "anchor_decisive_away_probability": 0.5108342361863488,
+      "anchor_vector": [
+        0.5108342361863487,
+        0.0,
+        0.4891657638136511
+      ],
+      "away_line": 14.5,
+      "away_odds": -115.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.45993109828330603,
+      "current_total_variation_pp": 0.4599310982833116,
+      "current_vector": [
+        0.5062349252035157,
+        0.0,
+        0.4937650747964843
+      ],
+      "event_id": "34653805",
+      "home_odds": -105.0,
+      "line_type": "HALF",
+      "matchup": "East Carolina @ South Carolina",
+      "old_slope_contribution_pp": -0.4425104930820267,
+      "old_vector": [
+        0.5064091312555284,
+        0.0,
+        0.4935908687444718
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.017420605201279304,
+      "source_to_current_ratio": 0.037876554262805354,
+      "source_total_variation_pp": 0.017420605201265427
+    },
+    {
+      "anchor_decisive_away_probability": 0.5043297540699688,
+      "anchor_vector": [
+        0.5043297540699507,
+        0.0,
+        0.4956702459300492
+      ],
+      "away_line": 10.5,
+      "away_odds": -112.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.028475544255135432,
+      "current_total_variation_pp": 0.028475544255127105,
+      "current_vector": [
+        0.5046145095125021,
+        0.0,
+        0.495385490487498
+      ],
+      "event_id": "34653816",
+      "home_odds": -108.0,
+      "line_type": "HALF",
+      "matchup": "Ohio @ North Dakota State",
+      "old_slope_contribution_pp": 0.03981268971808838,
+      "old_vector": [
+        0.5047278809671316,
+        0.0,
+        0.49527211903286855
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.011337145462952947,
+      "source_to_current_ratio": 0.39813621686645534,
+      "source_total_variation_pp": 0.011337145462950171
+    },
+    {
+      "anchor_decisive_away_probability": 0.5108342361863488,
+      "anchor_vector": [
+        0.4772027490485345,
+        0.06583640005981443,
+        0.45696085089165095
+      ],
+      "away_line": 3.0,
+      "away_odds": -115.0,
+      "current_push_contribution_pp": -4.0820935173768724e-05,
+      "current_slope_contribution_pp": 0.02648141810394633,
+      "current_total_variation_pp": 0.026481418103944943,
+      "current_vector": [
+        0.47746756322957395,
+        0.0658359918504627,
+        0.45669644491996325
+      ],
+      "event_id": "34654007",
+      "home_odds": -105.0,
+      "line_type": "WHOLE",
+      "matchup": "Baylor @ Missouri",
+      "old_slope_contribution_pp": -0.015375736758649339,
+      "old_vector": [
+        0.477048991680948,
+        0.06583662290194035,
+        0.45711438541711147
+      ],
+      "sign_reversal": true,
+      "source_change_pp": 0.04185715486259567,
+      "source_to_current_ratio": 1.580623616843163,
+      "source_total_variation_pp": 0.041857154862591506
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.4893786111913916,
+        0.021242777617216956,
+        0.4893786111913914
+      ],
+      "away_line": -1.0,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.0001705565970174655,
+      "current_slope_contribution_pp": 0.7132933623785309,
+      "current_total_variation_pp": 0.7134639189755402,
+      "current_vector": [
+        0.4965115448151769,
+        0.02124448318318713,
+        0.4822439720016361
+      ],
+      "event_id": "34654008",
+      "home_odds": -110.0,
+      "line_type": "WHOLE",
+      "matchup": "USC (#12) @ Ole Miss (#21)",
+      "old_slope_contribution_pp": 0.7608839829401526,
+      "old_vector": [
+        0.4969874510207931,
+        0.021244341373173617,
+        0.4817682076060331
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.047590620561621666,
+      "source_to_current_ratio": 0.0667195617844068,
+      "source_total_variation_pp": 0.04759062056163572
+    },
+    {
+      "anchor_decisive_away_probability": 0.5043297540699688,
+      "anchor_vector": [
+        0.5043297540699689,
+        0.0,
+        0.4956702459300312
+      ],
+      "away_line": -7.5,
+      "away_odds": -112.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.7531589035344233,
+      "current_total_variation_pp": 0.7531589035344344,
+      "current_vector": [
+        0.5118613431053132,
+        0.0,
+        0.4881386568946867
+      ],
+      "event_id": "34654011",
+      "home_odds": -108.0,
+      "line_type": "HALF",
+      "matchup": "Memphis @ Louisiana Tech",
+      "old_slope_contribution_pp": 0.7816423095113434,
+      "old_vector": [
+        0.5121461771650824,
+        0.0,
+        0.48785382283491785
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.028483405976920118,
+      "source_to_current_ratio": 0.037818587609139614,
+      "source_total_variation_pp": 0.028483405976903464
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.5,
+        0.0,
+        0.49999999999999983
+      ],
+      "away_line": 4.5,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": 0.8099250812428571,
+      "current_total_variation_pp": 0.8099250812428516,
+      "current_vector": [
+        0.5080992508124286,
+        0.0,
+        0.4919007491875714
+      ],
+      "event_id": "34654201",
+      "home_odds": -110.0,
+      "line_type": "HALF",
+      "matchup": "SMU @ UCLA (#15)",
+      "old_slope_contribution_pp": 0.7956948480124626,
+      "old_vector": [
+        0.5079569484801246,
+        0.0,
+        0.49204305151987515
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.014230233230394518,
+      "source_to_current_ratio": 0.01756981424572968,
+      "source_total_variation_pp": 0.014230233230386191
+    },
+    {
+      "anchor_decisive_away_probability": 0.48481627695110846,
+      "anchor_vector": [
+        0.4529433499377348,
+        0.06574227914502957,
+        0.4813143709172356
+      ],
+      "away_line": 3.0,
+      "away_odds": -103.0,
+      "current_push_contribution_pp": 0.003475099271071924,
+      "current_slope_contribution_pp": 0.41689732490219344,
+      "current_total_variation_pp": 0.4203724241732598,
+      "current_vector": [
+        0.4571123231867567,
+        0.06577703013774029,
+        0.47711064667550307
+      ],
+      "event_id": "34654202",
+      "home_odds": -117.0,
+      "line_type": "WHOLE",
+      "matchup": "Minnesota @ Central Florida",
+      "old_slope_contribution_pp": 0.46362768558470546,
+      "old_vector": [
+        0.45757962679358183,
+        0.06578044328094722,
+        0.47663992992547094
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.04673036068251202,
+      "source_to_current_ratio": 0.11209081443128768,
+      "source_total_variation_pp": 0.0470716750032088
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.5,
+        0.0,
+        0.49999999999999983
+      ],
+      "away_line": 4.5,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.49069818902882645,
+      "current_total_variation_pp": 0.4906981890288348,
+      "current_vector": [
+        0.49509301810971174,
+        0.0,
+        0.5049069818902883
+      ],
+      "event_id": "34654798",
+      "home_odds": -110.0,
+      "line_type": "HALF",
+      "matchup": "Duke @ Arizona (#16)",
+      "old_slope_contribution_pp": -0.4394812878264598,
+      "old_vector": [
+        0.4956051871217354,
+        0.0,
+        0.5043948128782645
+      ],
+      "sign_reversal": false,
+      "source_change_pp": -0.05121690120236666,
+      "source_to_current_ratio": 0.10437556597413462,
+      "source_total_variation_pp": 0.05121690120237221
+    },
+    {
+      "anchor_decisive_away_probability": 0.5,
+      "anchor_vector": [
+        0.4893786111913914,
+        0.021242777617217008,
+        0.48937861119139175
+      ],
+      "away_line": 1.0,
+      "away_odds": -110.0,
+      "current_push_contribution_pp": 0.00019446896711294848,
+      "current_slope_contribution_pp": -0.5608992499394283,
+      "current_total_variation_pp": 0.56089924993942,
+      "current_vector": [
+        0.48376961869199714,
+        0.021244722306888137,
+        0.49498565900111474
+      ],
+      "event_id": "34655198",
+      "home_odds": -110.0,
+      "line_type": "WHOLE",
+      "matchup": "Stanford @ Oregon State",
+      "old_slope_contribution_pp": 0.0119462454742425,
+      "old_vector": [
+        0.48949807364613385,
+        0.021242687942592122,
+        0.48925923841127406
+      ],
+      "sign_reversal": true,
+      "source_change_pp": -0.5728454954136708,
+      "source_to_current_ratio": 1.0212983801913313,
+      "source_total_variation_pp": 0.5728454954136705
+    },
+    {
+      "anchor_decisive_away_probability": 0.5043297540699688,
+      "anchor_vector": [
+        0.50432975406997,
+        0.0,
+        0.49567024593002995
+      ],
+      "away_line": 2.5,
+      "away_odds": -112.0,
+      "current_push_contribution_pp": 0.0,
+      "current_slope_contribution_pp": -0.46762561756858445,
+      "current_total_variation_pp": 0.4676256175685928,
+      "current_vector": [
+        0.4996534978942842,
+        0.0,
+        0.500346502105716
+      ],
+      "event_id": "34661031",
+      "home_odds": -108.0,
+      "line_type": "HALF",
+      "matchup": "Oklahoma State @ Clemson",
+      "old_slope_contribution_pp": -0.5080540235391506,
+      "old_vector": [
+        0.49924921383457854,
+        0.0,
+        0.5007507861654213
+      ],
+      "sign_reversal": false,
+      "source_change_pp": 0.040428405970566184,
+      "source_to_current_ratio": 0.08645464331225768,
+      "source_total_variation_pp": 0.040428405970552306
+    }
+  ],
+  "score_utc": "2026-12-19T13:00:14.116281+00:00",
+  "shadow_source_sha256": "564dcc972cf9ee0f5d1fcc8e004bf0d269cb1e9a7859e19c4df12788598ca0fe",
+  "source_observed": "2026-12-19T13:00:03.825338+00:00",
+  "totals_rows_outside_experiment": 1
+}
