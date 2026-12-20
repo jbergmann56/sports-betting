@@ -367,3 +367,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [December 19 paired publisher forecasts through the second final](2026-12-19-nhl-external-second-final.md)
 - [Sensitivity of publisher rankings to unresolved games](2026-12-19-nhl-external-unresolved-score-range.md)
 - [Same-game ML/PL nesting and implied one-goal probability](2026-12-19-nhl-ml-pl-nesting.md)
+- [December 19 publisher forecasts through the third final](2026-12-20-nhl-external-third-final.md)
