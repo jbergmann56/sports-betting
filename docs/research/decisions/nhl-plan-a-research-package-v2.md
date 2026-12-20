@@ -398,3 +398,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Prospective ordered totals protocol, December 21 through January 17](2026-12-20-nhl-prospective-ordered-totals.md)
 - [Same-game Week 8 versus Day-0 moneyline and puck-line improvements](2026-12-20-nhl-ml-pl-paired-improvements.md)
 - [Second prospective final, Philadelphia at Boston](2026-12-20-nhl-phi-bos-prospective-grade.md)
+- [Joint margin forecast replication on 30 additional games](2026-12-20-nhl-joint-margin-replication.md)
