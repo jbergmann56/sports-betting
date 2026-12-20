@@ -376,3 +376,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Completed prospective December 19 external comparison](2026-12-20-nhl-dec19-external-final.md)
 - [Aggregate spread probabilities at directly archived handicaps](2026-12-20-nhl-gs-direct-spread-probabilities.md)
 - [December 20 game-day and day-ahead horizon pairing](2026-12-20-nhl-pregame-horizon-pair.md)
+- [December 20 prospective total-goal enrollment](2026-12-20-nhl-dec20-external-goal-enrollment.md)
