@@ -74,3 +74,10 @@ mutation, published-forecast certification or postseason betting authorization
 is granted. R13, all prior forecasts, stakes and recorded authorizations remain
 unchanged. The 2026 playoff extension uses the same retrospective research
 scope. Reviewed account links affect reporting only.
+
+2026-12-19 NCAAFB morning comparison. The frozen R13 release and all original
+eligibility decisions remain unchanged. `NCAAFB_JOINT_ANALOG_P6_20261219_V1`
+and `NCAAFB_P7_JOINT_TILT_20261219_V1` are research only. Their full Kelly
+is diagnostic and scored rows have zero adjusted allocation. No promotion,
+refit, change to original authorization or replacement of the December 19
+forward commitment is part of this integration.

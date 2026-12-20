@@ -1,0 +1,76 @@
+"""Standalone copy of the shared eight-column view for the daily NCAAFB archive."""
+import json
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from ..chat_display import numeric
+from ..ncaafb_display_adapter import MODELS
+from .bowl_inputs import stamp
+
+CENTRAL = ZoneInfo("America/Chicago")
+TEMPLATE = Path(__file__).resolve().parents[3] / "docs/betsheets/all-sports-inline.html"
+HEADER = """<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NCAAFB daily research</title>
+<style>
+:root{--border:#d6e1e8;--background:white;--secondary:#eff5f8;--secondary-foreground:#25465b;
+--green:#008665;--foreground:#132c3a;--muted-foreground:#516875}
+body{margin:2vw auto;padding:0 2vw;max-width:1480px;color:var(--foreground);font:15px/1.45 system-ui}
+h3{font-size:24px;margin:0 0 4px}.text-muted{color:var(--muted-foreground)}.text-small{font-size:13px}
+select,button{background:white;border:1px solid var(--border);border-radius:6px;padding:7px;
+cursor:pointer;color:var(--secondary-foreground);font:inherit}
+select{display:block;width:100%;margin-top:4px}td button{border:0;padding:0;font-weight:600}
+.grid{max-height:68vh;border:1px solid var(--border);border-radius:8px}
+thead{position:sticky;top:0;z-index:2}.more{background:#f6f9fc}
+</style><body>
+"""
+
+
+def board_row(r, prior, phases):
+    line = numeric(r["line"])
+    pick = r["selection"]
+    if line is not None:
+        pick += f" {line:+g}" if r["market"] == "Spread" else f" {line:g}"
+    version = r["model_version"]
+    label = (MODELS | phases)[version]
+    role = "Research" if version in phases else label.split()[0]
+    probs = [numeric(r.get(k)) for k in ("p_win", "p_push", "p_loss")]
+    probability = " / ".join("—" if x is None else f"{x:.2%}" for x in probs)
+    details = [f"{version} · {r.get('segment') or r['tier']} · {r['numeric_score_status']}",
+               f"Win / push / loss  {probability} · {r['status_reason']}",
+               f"Bovada event {r['event_id']} · quote {r['quote_id']} · {r['quote_as_of_utc']} · {r['quote_status']}"]
+    if prior.get("previous_utc"):
+        def previous(key, fmt):
+            x = numeric(prior[key])
+            return "—" if x is None else format(x, fmt)
+        details.append(f"{prior['change']} {prior['signal']} · previous line {previous('old_line', 'g')} "
+                       f"at {previous('old_odds', '+g')} · EV {previous('old_ev', '+.2%')} · {prior['previous_utc']}")
+    external = None
+    if r["market"] == "Moneyline" and r.get("published_spplus_ml_ev_status") == "RETROSPECTIVE_UNVERIFIED":
+        external = numeric(r.get("published_spplus_ml_ev_research"))
+        details.append("SP+ is retrospective. Publication time is unverified.")
+    return dict(utc=r["start_utc"], time=stamp(r["start_utc"]).astimezone(CENTRAL).strftime("%b %d · %I:%M %p"),
+                game=r["matchup"], contract="|".join((r["event_id"], r["market"], r["side"])),
+                bet=pick, market=r["market"], odds=numeric(r["odds"]), model=label, tier=r["tier"],
+                role=role, status=r["numeric_score_status"], signal=prior.get("signal") or "No signal",
+                movement=prior.get("change", "No prior comparison"), betStatus="No verified link",
+                ev=numeric(r["ev"]), external=external, full=numeric(r["full_kelly"]),
+                adjusted=numeric(r["adjusted_kelly"]), diagnostic=version in phases and numeric(r["ev"]) is not None,
+                four=None, year=None, details=details)
+
+
+def write_board(dest, rows, changes, summary, phases):
+    history = {(c["event_id"], c["market"], c["side"], c["model"]): c for c in changes}
+    board = [board_row(r, history.get((r["event_id"], r["market"], r["side"], r["model_version"]), {}), phases)
+             for r in rows]
+    when = stamp(summary["selection_utc"]).astimezone(CENTRAL).strftime("%b %d, %Y · %I:%M %p CT")
+    data = dict(title="NCAAFB · Daily research", benchmark="SP+", rows=board,
+                subtitle=f"{when} · {summary['listed_events']} games · {summary['contracts']} market sides · "
+                         "Original models, Phase 6 and Phase 7",
+                note="Research only. * Phase 6 and Phase 7 show diagnostic Full Kelly with zero allocation. "
+                     "SP+ is retrospective moneyline evidence with unverified timing. "
+                     "Dashes indicate unavailable data, including unverified cash history.")
+    template = TEMPLATE.read_text(encoding="utf-8").replace("sports-board", "ncaafb-daily")
+    payload = json.dumps(data, allow_nan=False).replace("<", "\\u003c")
+    (dest / "betsheet.html").write_text(HEADER + template.replace("__PAYLOAD__", payload) +
+                                        "</body></html>", encoding="utf-8")

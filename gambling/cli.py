@@ -55,7 +55,18 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
     import subprocess
     from .betsheets.ncaafb.bowls import refresh
     try:
-        _emit(refresh(paths, args.replay))
+        phases = getattr(args, "include_phases", False)
+        if phases and args.replay:
+            raise ValueError("Phase comparisons require a fresh run, not a replay")
+        result = refresh(paths, args.replay)
+        if phases and result.get("status") != "RESULTS_ONLY":
+            try:
+                from .betsheets.ncaafb.morning_phases import publish_daily
+                result["daily_betsheet"] = publish_daily(paths, Path(result["output"]))
+            except Exception as exc:
+                print(f"Original R13 output preserved at {result['output']}", file=sys.stderr)
+                raise ValueError(f"Combined betsheet blocked: {exc}") from exc
+        _emit(result)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         print(f"NCAAFB refresh failed: {exc}", file=sys.stderr)
         return EXIT_CHECK_FAILED
@@ -720,6 +731,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     bowls = commands.add_parser("ncaafb-refresh", help="Refresh the 2026 R13 postseason research sheet")
     bowls.add_argument("--replay", type=Path, metavar="RUN_DIR", help="Replay archived inputs offline")
+    bowls.add_argument("--include-phases", action="store_true",
+                       help="Add the frozen Phase 6 and Phase 7 research comparison to the morning sheet")
     bowls.set_defaults(handler=cmd_ncaafb_refresh)
 
     grab = commands.add_parser("fetch", help="Capture Bovada main-market odds to files (read-only)")

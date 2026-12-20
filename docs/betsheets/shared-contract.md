@@ -303,3 +303,20 @@ totals. Locked and unlocked cash are separated from bonus wallet changes.
 Model P&L fields require reviewed source links. Repeated segment aggregates
 on a sheet must never be added together. Keep workbooks, JSON, logs, CSV
 and analysis reports private.
+
+### NCAAFB morning comparison
+
+The combined daily ledger preserves all ten R13 records per listing and adds
+one row per phase per side for spread, moneyline and total. The resulting
+22 rows describe six contracts per game. Each comparison column requires
+the same quote identity and price. An original pass remains a pass even if
+one of the research releases scores the contract. Unsupported inputs remain
+unscored. Positive EV counts signals separately from distinct market sides.
+
+The shared eight-column view opens on Positive EV and includes All rows,
+model filters and expandable probability, status and quote details.
+The combined workbook includes full and adjusted Kelly and separate Phase 6
+and Phase 7 EV columns. Movement for each phase uses only its own previous
+daily ledger. Parent paper and account reports retain their original scope.
+No cash data is transferred to a new model. The nested receipt pins the
+parent, releases, implementation and output hashes.

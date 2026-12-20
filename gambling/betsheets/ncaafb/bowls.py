@@ -240,14 +240,14 @@ def run_frozen(members, out, observed):
     return json.loads((out / "frozen_output.json").read_bytes())["rows"]
 
 
-def game_coverage(rows):
+def game_coverage(rows, *, expected_rows=10):
     """Count side/model rows separately from unique priced contracts."""
     groups = defaultdict(list)
     for row in rows:
         groups[row["event_id"]].append(row)
     for group in groups.values():
         r = group[0]
-        if len(group) != 10:
+        if len(group) != expected_rows:
             raise ValueError("Incomplete model coverage for event " + r["event_id"])
         counts = Counter(x["numeric_score_status"] for x in group)
         offers = {(x["market"], x["side"]) for x in group if x["quote_status"] == "OFFERED_PREGAME"}
@@ -342,6 +342,9 @@ def refresh(paths, replay=None):
         )
         summary = dict(
             status="RESULTS_ONLY",
+            # The 8 a.m. review still needs the sealed final scoreboard on an empty slate.
+            mode="REPLAY" if replay else "RESEARCH_REFRESH",
+            score_utc=datetime.now(timezone.utc).isoformat(),
             scope=SCOPE,
             production="NO",
             capture=cap.run_id,

@@ -142,3 +142,29 @@ source year are left unmatched. No price is inferred from the projected margin.
 For the [outcome-only research evaluation](../research/decisions/2026-12-18-ncaafb-bowls.md),
 use the separate scripts in `scripts/research`. They do not refit any deployed
 model. R13 spread, moneyline and total decision rules are unchanged.
+
+## Daily Phase 6 and Phase 7 comparison
+
+The 7 a.m. Central task runs `python -m gambling ncaafb-refresh --include-phases`.
+Use the dated run's `daily_betsheet/betsheet.html` or
+`daily_betsheet/standardized_betsheet.xlsx`. The parent workbook is the
+original R13 report. A plain refresh or offline replay keeps the original
+workflow. A replay cannot publish fresh comparisons. When no pregame games
+remain, the results-only receipt still identifies the source and score clock
+for the 8 a.m. review.
+
+The new view reads the run's verified market, schedule and feature snapshots.
+The two pinned private inputs under `data/daily/NCAAFB` are
+`phase6_20261219_verified/model.json` and
+`phase7_20261219/commitment/calibration.json` (2026 parameters).
+The morning job never rewrites these files or reads the forward predictions
+to generate today's prices. It seals R13 first. If a comparison fails, inspect
+the scheduled log and the intact parent report. Never substitute yesterday's rows.
+
+To install from a committed checkout, run
+`powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/install_ncaafb_refresh.ps1 -Repository C:\Github\Sports-Betting`.
+The installer checks the private R13 archive and both research inputs before
+changing the existing task. The prior task definition is saved privately in
+the new installation as `previous-task.xml`. Restore that definition from
+Task Scheduler to roll back. Leave the independent Phase 7 validator on its
+locked revision and original 34 games. Daily changes do not expand that cohort.

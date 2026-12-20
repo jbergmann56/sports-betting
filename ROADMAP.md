@@ -1089,3 +1089,15 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 - [x] Investigate ML restrictions and spread thresholds. Integrate published SP+ as an unverified comparison. Evaluate outcome-only margin, win and total candidates on 119 held-out games. [Keep the existing authority](docs/research/decisions/2026-12-18-ncaafb-bowls.md).
 - [x] Grade eligible pregame research records, aggregate calibration and paper performance, and read verified account cash separately with an explicit reviewed-link gate. No history or account writes.
 - [ ] Collect future finals and extend reviewed pre-bet links when evidence exists. Historical market validation requires authentic pregame Bovada prices for the seasons being tested.
+
+### NCAAFB morning comparisons · 2026-12-19
+
+- [x] Integrate the existing 7 a.m. refresh (8d0260f) with main (3d47738)
+  and publish both frozen phases separately from R13 and the 8 a.m. review.
+- [x] With NCAAFB_DATA pointing to the private data root,
+  `python -m unittest discover -s tests -p "test_ncaafb*.py"` passed 252 tests.
+  `python -m unittest scripts.research.test_ncaafb_p6 scripts.research.test_ncaafb_p7 tests.test_chat_display`
+  passed 34 tests. `python -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution` passed.
+- [x] Archived run 20261220T034301Z_f480a9cb reproduced 350 original rows
+  and both sets of 204 priced forecasts. Twelve new rows remained unscored.
+  The sealed 34-game commitment stays independent of all new daily quotes.

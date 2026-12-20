@@ -49,7 +49,7 @@ def write_workbook(chat, export, receipt, path):
                 cell = ws.cell(i, j, value)
                 if isinstance(value, str):
                     cell.data_type = "s"
-                if column in ("EV", "Full Kelly", "Adj. Kelly", "baseline_ev",
+                if column in ("EV", "p_win", "p_loss", "p_push", "Full Kelly", "Adj. Kelly", "baseline_ev",
                               "published_spplus_ml_ev_research","SP+ win","mean_p","win_rate",
                               "mean_ev","flat_roi","mean_full_kelly_return","mean_adj_kelly_return",
                               "old_ev","ev") or column.endswith(" EV"):
