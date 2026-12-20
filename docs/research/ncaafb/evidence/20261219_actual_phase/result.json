@@ -1,0 +1,1133 @@
+{
+  "actual_sha256": "456f8dfae41886df54a564dcc1119ef291bd20af220daf17e7f0f8c1393ea580",
+  "compatibility_sha256": "ba61e2e376501a95657176250b0b93d4dea3e5c46d0ad6f9aabb9f0288fc556b",
+  "source_receipts_sha256": "93235136dbd8957bc7cb6697cae4e2cbc4385be0a02254f92d0faecd4f828adf",
+  "rows": 819,
+  "phases": {
+    "regular": 761,
+    "championship": 10,
+    "postseason": 48
+  },
+  "targets": 48,
+  "changed_fields": {
+    "season_type": 58
+  },
+  "source_responses": 35,
+  "source_events": 76,
+  "matched_score_fields": 152,
+  "clocks": [
+    {
+      "game_id": "401866470",
+      "week": "13",
+      "source_file": "espn_20261124.json",
+      "retained_start": "2026-11-25T00:00:00.000Z",
+      "source_start": "2026-11-25T00:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401866471",
+      "week": "13",
+      "source_file": "espn_20261124.json",
+      "retained_start": "2026-11-24T05:00:00.000Z",
+      "source_start": "2026-11-25T00:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856879",
+      "week": "13",
+      "source_file": "espn_20261126.json",
+      "retained_start": "2026-11-27T01:00:00.000Z",
+      "source_start": "2026-11-27T01:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856880",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-28T02:00:00.000Z",
+      "source_start": "2026-11-28T02:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856756",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-28T00:30:00.000Z",
+      "source_start": "2026-11-28T00:30Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858536",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T17:00:00.000Z",
+      "source_start": "2026-11-27T17:08Z",
+      "retained_tbd": false,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856759",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T20:30:00.000Z",
+      "source_start": "2026-11-27T20:30Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856762",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T17:00:00.000Z",
+      "source_start": "2026-11-27T17:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862840",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-27T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401866472",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T17:00:00.000Z",
+      "source_start": "2026-11-27T17:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401866473",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T17:00:00.000Z",
+      "source_start": "2026-11-27T17:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869930",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T20:00:00.000Z",
+      "source_start": "2026-11-27T20:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862838",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T05:00:00.000Z",
+      "source_start": "2026-11-27T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401864549",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-27T20:30:00.000Z",
+      "source_start": "2026-11-27T20:30Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401864546",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-28T21:30:00.000Z",
+      "source_start": "2026-11-27T21:30Z",
+      "retained_tbd": false,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858544",
+      "week": "13",
+      "source_file": "espn_20261127.json",
+      "retained_start": "2026-11-28T00:30:00.000Z",
+      "source_start": "2026-11-28T00:30Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856760",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858314",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856765",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-29T00:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856757",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-29T00:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858311",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858312",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858543",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856876",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858541",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-29T00:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858538",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-29T00:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856873",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-29T02:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856763",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T21:15Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856874",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-29T02:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856761",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858540",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T17:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858313",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401861969",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862842",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401866474",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T17:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869954",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858537",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856758",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T17:45Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862837",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-27T05:00:00.000Z",
+      "source_start": "2026-11-28T18:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401870804",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T18:00:00.000Z",
+      "source_start": "2026-11-28T18:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401871102",
+      "week": "13",
+      "source_file": "espn_20261128.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T18:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869533",
+      "week": "14",
+      "source_file": "espn_20261204.json",
+      "retained_start": "2026-12-05T01:00Z",
+      "source_start": "2026-12-05T01:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869535",
+      "week": "14",
+      "source_file": "espn_20261204.json",
+      "retained_start": "2026-12-04T23:00Z",
+      "source_start": "2026-12-04T23:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869546",
+      "week": "14",
+      "source_file": "espn_20261204.json",
+      "retained_start": "2026-12-05T00:00Z",
+      "source_start": "2026-12-05T00:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869542",
+      "week": "14",
+      "source_file": "espn_20261204.json",
+      "retained_start": "2026-12-05T01:00Z",
+      "source_start": "2026-12-05T01:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401874049",
+      "week": "14",
+      "source_file": "espn_20261204.json",
+      "retained_start": "2026-12-05T02:00Z",
+      "source_start": "2026-12-05T02:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869545",
+      "week": "14",
+      "source_file": "espn_20261205.json",
+      "retained_start": "2026-12-05T21:00Z",
+      "source_start": "2026-12-05T21:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858318",
+      "week": "14",
+      "source_file": "espn_20261205.json",
+      "retained_start": "2026-12-05T17:00Z",
+      "source_start": "2026-12-05T17:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869534",
+      "week": "14",
+      "source_file": "espn_20261205.json",
+      "retained_start": "2026-12-06T01:00Z",
+      "source_start": "2026-12-06T01:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869536",
+      "week": "14",
+      "source_file": "espn_20261205.json",
+      "retained_start": "2026-12-05T17:00Z",
+      "source_start": "2026-12-05T17:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869532",
+      "week": "14",
+      "source_file": "espn_20261205.json",
+      "retained_start": "2026-12-06T01:00Z",
+      "source_start": "2026-12-06T01:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862844",
+      "week": "15",
+      "source_file": "espn_20261212.json",
+      "retained_start": "2026-12-12T20:00Z",
+      "source_start": "2026-12-12T20:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856764",
+      "week": "13",
+      "source_file": "espn_event_401856764.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:10Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856875",
+      "week": "13",
+      "source_file": "espn_event_401856875.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856877",
+      "week": "13",
+      "source_file": "espn_event_401856877.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T23:15Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401856878",
+      "week": "13",
+      "source_file": "espn_event_401856878.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858315",
+      "week": "13",
+      "source_file": "espn_event_401858315.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-29T00:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858316",
+      "week": "13",
+      "source_file": "espn_event_401858316.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858317",
+      "week": "13",
+      "source_file": "espn_event_401858317.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858539",
+      "week": "13",
+      "source_file": "espn_event_401858539.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401858542",
+      "week": "13",
+      "source_file": "espn_event_401858542.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T21:15Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862839",
+      "week": "13",
+      "source_file": "espn_event_401862839.json",
+      "retained_start": "2026-11-27T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862841",
+      "week": "13",
+      "source_file": "espn_event_401862841.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401862843",
+      "week": "13",
+      "source_file": "espn_event_401862843.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T21:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401864547",
+      "week": "13",
+      "source_file": "espn_event_401864547.json",
+      "retained_start": "2026-11-29T04:00:00.000Z",
+      "source_start": "2026-11-29T04:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401864548",
+      "week": "13",
+      "source_file": "espn_event_401864548.json",
+      "retained_start": "2026-11-29T02:00:00.000Z",
+      "source_start": "2026-11-29T02:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401864550",
+      "week": "13",
+      "source_file": "espn_event_401864550.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401866475",
+      "week": "13",
+      "source_file": "espn_event_401866475.json",
+      "retained_start": "2026-11-28T17:00:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": false,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869939",
+      "week": "13",
+      "source_file": "espn_event_401869939.json",
+      "retained_start": "2026-11-28T20:00:00.000Z",
+      "source_start": "2026-11-28T20:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869947",
+      "week": "13",
+      "source_file": "espn_event_401869947.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401869959",
+      "week": "13",
+      "source_file": "espn_event_401869959.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401871062",
+      "week": "13",
+      "source_file": "espn_event_401871062.json",
+      "retained_start": "2026-11-28T20:30:00.000Z",
+      "source_start": "2026-11-28T20:30Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401871063",
+      "week": "13",
+      "source_file": "espn_event_401871063.json",
+      "retained_start": "2026-11-28T19:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401871082",
+      "week": "13",
+      "source_file": "espn_event_401871082.json",
+      "retained_start": "2026-11-28T19:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401871083",
+      "week": "13",
+      "source_file": "espn_event_401871083.json",
+      "retained_start": "2026-11-28T19:00:00.000Z",
+      "source_start": "2026-11-28T19:00Z",
+      "retained_tbd": false,
+      "exact_start_agrees": true,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    },
+    {
+      "game_id": "401871103",
+      "week": "13",
+      "source_file": "espn_event_401871103.json",
+      "retained_start": "2026-11-28T05:00:00.000Z",
+      "source_start": "2026-11-28T18:00Z",
+      "retained_tbd": true,
+      "exact_start_agrees": false,
+      "retained_before_cutoff": true,
+      "source_before_cutoff": true
+    }
+  ],
+  "clock_counts": {
+    "NON_TBD/AGREES": 32,
+    "TBD/DIFFERS": 41,
+    "NON_TBD/DIFFERS": 3
+  },
+  "source_observed_first": "2026-12-15T22:34:12.144036+00:00",
+  "source_observed_last": "2026-12-15T22:34:12.604583+00:00",
+  "sources": [
+    {
+      "name": "espn_20261124.json",
+      "day": "20261124",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261124&limit=1000&groups=80",
+      "sha256": "233b88058dceebc5b39427bae012f7efda77337247def051cb2defb1b9f2cfd7",
+      "events": 2,
+      "retrieved_utc": "2026-12-15T22:34:12.144036+00:00"
+    },
+    {
+      "name": "espn_20261125.json",
+      "day": "20261125",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261125&limit=1000&groups=80",
+      "sha256": "ec29f220f271b8a173ca8c7cb75cce436983a793c1becb296e13f3b725781125",
+      "events": 0,
+      "retrieved_utc": "2026-12-15T22:34:12.145035+00:00"
+    },
+    {
+      "name": "espn_20261126.json",
+      "day": "20261126",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261126&limit=1000&groups=80",
+      "sha256": "7d67538f4d1f0365c9db1099383cd4d61bf8497e85ba2b4e501fa9b02f26c4c5",
+      "events": 1,
+      "retrieved_utc": "2026-12-15T22:34:12.156692+00:00"
+    },
+    {
+      "name": "espn_20261127.json",
+      "day": "20261127",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261127&limit=1000&groups=80",
+      "sha256": "96bca64e29d0205904d9af124a60b3cab8ba2a80d1e3a126040d99a43de7b17e",
+      "events": 13,
+      "retrieved_utc": "2026-12-15T22:34:12.169160+00:00"
+    },
+    {
+      "name": "espn_20261128.json",
+      "day": "20261128",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261128&limit=1000&groups=80",
+      "sha256": "b95decb46a811c36ba295257df48ebb02b48c223a2bc2abaee0b9279aee2e681",
+      "events": 25,
+      "retrieved_utc": "2026-12-15T22:34:12.184459+00:00"
+    },
+    {
+      "name": "espn_20261129.json",
+      "day": "20261129",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261129&limit=1000&groups=80",
+      "sha256": "ec29f220f271b8a173ca8c7cb75cce436983a793c1becb296e13f3b725781125",
+      "events": 0,
+      "retrieved_utc": "2026-12-15T22:34:12.185456+00:00"
+    },
+    {
+      "name": "espn_20261204.json",
+      "day": "20261204",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&limit=1000&groups=80",
+      "sha256": "59c63968a534e4f1086f9c4a2f310fad298291b42feafd817b1173605576eb8b",
+      "events": 5,
+      "retrieved_utc": "2026-12-15T22:34:12.187363+00:00"
+    },
+    {
+      "name": "espn_20261205.json",
+      "day": "20261205",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&limit=1000&groups=80",
+      "sha256": "c2cebb3bfb57a3912187ff1ceabe6e54b7d9ac6a04664769320090b5c2a47701",
+      "events": 5,
+      "retrieved_utc": "2026-12-15T22:34:12.188360+00:00"
+    },
+    {
+      "name": "espn_20261206.json",
+      "day": "20261206",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261206&limit=1000&groups=80",
+      "sha256": "ec29f220f271b8a173ca8c7cb75cce436983a793c1becb296e13f3b725781125",
+      "events": 0,
+      "retrieved_utc": "2026-12-15T22:34:12.189366+00:00"
+    },
+    {
+      "name": "espn_20261212.json",
+      "day": "20261212",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261212&limit=1000&groups=80",
+      "sha256": "c7e5e2fe7435c217bb2f80cd5d1b0319677b8fb47d81865a5f5ba6c952013a48",
+      "events": 1,
+      "retrieved_utc": "2026-12-15T22:34:12.189366+00:00"
+    },
+    {
+      "name": "espn_20261213.json",
+      "day": "20261213",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261213&limit=1000&groups=80",
+      "sha256": "ec29f220f271b8a173ca8c7cb75cce436983a793c1becb296e13f3b725781125",
+      "events": 0,
+      "retrieved_utc": "2026-12-15T22:34:12.189366+00:00"
+    },
+    {
+      "name": "espn_event_401856764.json",
+      "event_id": "401856764",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401856764",
+      "sha256": "81a3f9be63f7e9985dc1618e91bb1fe2aceb79e6621296eef827076f2fb57d63",
+      "retrieved_utc": "2026-12-15T22:34:12.208183+00:00"
+    },
+    {
+      "name": "espn_event_401856875.json",
+      "event_id": "401856875",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401856875",
+      "sha256": "c2f7c87cfba7586c8a48b66c3bafa8400682e5b8a315702449b0a7fd0a73f98d",
+      "retrieved_utc": "2026-12-15T22:34:12.224522+00:00"
+    },
+    {
+      "name": "espn_event_401856877.json",
+      "event_id": "401856877",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401856877",
+      "sha256": "53d2aa506fc48d6f8877d34427a1f89758f200a41b95d965a4c59bc37469260e",
+      "retrieved_utc": "2026-12-15T22:34:12.240739+00:00"
+    },
+    {
+      "name": "espn_event_401856878.json",
+      "event_id": "401856878",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401856878",
+      "sha256": "416f7c99654ec805512f4effa113dc3afda9766c1066ed60eb3dc4a55008b491",
+      "retrieved_utc": "2026-12-15T22:34:12.258962+00:00"
+    },
+    {
+      "name": "espn_event_401858315.json",
+      "event_id": "401858315",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858315",
+      "sha256": "159fa3a8ed8836725effb166bc1d01e85775084e7ebc5e63665489f39ba205d1",
+      "retrieved_utc": "2026-12-15T22:34:12.276581+00:00"
+    },
+    {
+      "name": "espn_event_401858316.json",
+      "event_id": "401858316",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858316",
+      "sha256": "dea0bd0082d8cd88e7c5a373b451faed865ef22a4a2506fac28bd1b562369097",
+      "retrieved_utc": "2026-12-15T22:34:12.294114+00:00"
+    },
+    {
+      "name": "espn_event_401858317.json",
+      "event_id": "401858317",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858317",
+      "sha256": "3214294197263fd71b05a3aeee7fda52a8515abd82e679f155bca76390d3092b",
+      "retrieved_utc": "2026-12-15T22:34:12.310316+00:00"
+    },
+    {
+      "name": "espn_event_401858539.json",
+      "event_id": "401858539",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858539",
+      "sha256": "bbb7d916aa9e049918d4a5cd282d2fc6172168424b9cf4aa97562e1db4558e82",
+      "retrieved_utc": "2026-12-15T22:34:12.326685+00:00"
+    },
+    {
+      "name": "espn_event_401858542.json",
+      "event_id": "401858542",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858542",
+      "sha256": "8b9aa19a74c4cec656bcf324294fa4e2822235c231fa741a5fb3cc10b911b1bd",
+      "retrieved_utc": "2026-12-15T22:34:12.343389+00:00"
+    },
+    {
+      "name": "espn_event_401862839.json",
+      "event_id": "401862839",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401862839",
+      "sha256": "f2544d373f7d5277839ba223c565180397cdae741deecf05d69a792a4639a0d6",
+      "retrieved_utc": "2026-12-15T22:34:12.359637+00:00"
+    },
+    {
+      "name": "espn_event_401862841.json",
+      "event_id": "401862841",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401862841",
+      "sha256": "e6048cf34ab261ccda9cb777c81c3ef477040f69d8483204554270872a8ee12e",
+      "retrieved_utc": "2026-12-15T22:34:12.396390+00:00"
+    },
+    {
+      "name": "espn_event_401862843.json",
+      "event_id": "401862843",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401862843",
+      "sha256": "27be5cc18c29dca147a20bdf255a89989622a4b04d807018353457e5e12dce27",
+      "retrieved_utc": "2026-12-15T22:34:12.411921+00:00"
+    },
+    {
+      "name": "espn_event_401864547.json",
+      "event_id": "401864547",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401864547",
+      "sha256": "735a2a0ae283dbe1cb8c008d3b2c106b4e92d830c1752ac40b4ae32efa49a4a4",
+      "retrieved_utc": "2026-12-15T22:34:12.423423+00:00"
+    },
+    {
+      "name": "espn_event_401864548.json",
+      "event_id": "401864548",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401864548",
+      "sha256": "8df8e801458017c13bb448da93b66ec05d80bd00662841d32bdc4a114924d3fc",
+      "retrieved_utc": "2026-12-15T22:34:12.442035+00:00"
+    },
+    {
+      "name": "espn_event_401864550.json",
+      "event_id": "401864550",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401864550",
+      "sha256": "497749c61b93d06443fe250e7d892dad5f2ba4a97b7dfe57b0136bd28b191605",
+      "retrieved_utc": "2026-12-15T22:34:12.457882+00:00"
+    },
+    {
+      "name": "espn_event_401866475.json",
+      "event_id": "401866475",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401866475",
+      "sha256": "90e25f1dc535b597b21cec91e1831bbf4227dfb4e36951999a26404b6866faba",
+      "retrieved_utc": "2026-12-15T22:34:12.475016+00:00"
+    },
+    {
+      "name": "espn_event_401869939.json",
+      "event_id": "401869939",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869939",
+      "sha256": "4158efb041ca3e693fdafec4b3a9cb32f3074a0037b733a2a1b4ceaa38edc346",
+      "retrieved_utc": "2026-12-15T22:34:12.489534+00:00"
+    },
+    {
+      "name": "espn_event_401869947.json",
+      "event_id": "401869947",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869947",
+      "sha256": "83727c6df47a3b9e1d971411416cb21ed092d8f119717c794f5c79ac77545261",
+      "retrieved_utc": "2026-12-15T22:34:12.507121+00:00"
+    },
+    {
+      "name": "espn_event_401869959.json",
+      "event_id": "401869959",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869959",
+      "sha256": "d2fa371a46f13d2c95f4d63bb7941f0db17b707814adde7abde26e0540f98a51",
+      "retrieved_utc": "2026-12-15T22:34:12.519171+00:00"
+    },
+    {
+      "name": "espn_event_401871062.json",
+      "event_id": "401871062",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401871062",
+      "sha256": "bf919103581e9ca1886bbdeb68249b9fb8ffc31d74f9935f2d5c178722f54292",
+      "retrieved_utc": "2026-12-15T22:34:12.539196+00:00"
+    },
+    {
+      "name": "espn_event_401871063.json",
+      "event_id": "401871063",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401871063",
+      "sha256": "431dbee46c992447c31db3ddfa7391c8b33d133bbf7fcb62a9126d79c27f3f1c",
+      "retrieved_utc": "2026-12-15T22:34:12.553813+00:00"
+    },
+    {
+      "name": "espn_event_401871082.json",
+      "event_id": "401871082",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401871082",
+      "sha256": "6e488c3f96348201d27bacfdf73c1ba8b55cc2a671d8ba332890dbc97f2de05d",
+      "retrieved_utc": "2026-12-15T22:34:12.570948+00:00"
+    },
+    {
+      "name": "espn_event_401871083.json",
+      "event_id": "401871083",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401871083",
+      "sha256": "1ab456d69bc3c14bb815ad87a940fb0a751a993fb1df656775eb776e722d2ec4",
+      "retrieved_utc": "2026-12-15T22:34:12.587898+00:00"
+    },
+    {
+      "name": "espn_event_401871103.json",
+      "event_id": "401871103",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401871103",
+      "sha256": "9636abea8c70684f9714441d84697078489703012da585ba4ed16c2a595e96c0",
+      "retrieved_utc": "2026-12-15T22:34:12.604583+00:00"
+    }
+  ],
+  "feature_receipt": {
+    "rows": 431,
+    "week": 16,
+    "source_sha256": "ba61e2e376501a95657176250b0b93d4dea3e5c46d0ad6f9aabb9f0288fc556b",
+    "cutoff": "2026-12-15T22:18:26+00:00",
+    "source_observed": "2026-12-15T22:45:02.786839+00:00",
+    "retrospective": true,
+    "scope": "RETROSPECTIVE ONLY; later capture, not a pregame freeze"
+  },
+  "model_fits": 0,
+  "new_performance_games": 0,
+  "prospective_admissions": 0
+}

@@ -726,3 +726,12 @@ Opening priorities reconciled: original sources recovered,393 feature inputs rep
 - [x] N18-3b Authenticate original Dec15 v4 receipt and six paper-side links.
 - [x] Close the December18 night plan with once-counted results, evidence and blockers.
 - [ ] Recover Dec15 actual-phase schedule SHA256456f8dfae41886df54a564dcc1119ef291bd20af220daf17e7f0f8c1393ea580 and raw final-source receipts; check independent timing for preserved forecast inputs. Continue new pregame evidence screening without line retrieval or retrospective forecast replacement.
+
+
+## Night beginning December19 — opening source-lineage checkpoint
+
+[Night plan](docs/research/ncaafb/NIGHT_20261219.md) recorded before analysis. [Exact Dec15 schedule/source audit](docs/research/ncaafb/DEC15_ACTUAL_PHASE_LINEAGE_20261219.md) recovers hash456f8d…580 and35 receipt-matching raw responses.819 identities preserved. Compatibility alters only58 season_type cells, preserving every actual phase separately.76 prior-event sources match152 saved score fields; all48 targets retain blank scores. Raw observations are15m46s after declared cutoff.44 retained/source starts differ, all still before cutoff. Five focused tests and byte-identical replay pass. No new model/performance/prospective admission.
+
+- [x] N19-1 Recover exact actual-phase schedule and original raw source receipts.
+- [x] N19-2a Reconcile original phase/input/source fields and retained clocks.
+- [ ] N19-2b Independently reproduce48 Dec15 target feature rows from exact compatibility input and R13 archive, checking raw slope/PFPA/Z and feature receipt counts without fitting. Keep prior historical393-row replay closed. Continue N19-3 new pregame evidence screening.
