@@ -116,7 +116,23 @@ def verify_authority(rows, v1, authority, started):
         require(view["nfl_qualification"] == qualification(r), ("qualification", key(r)))
 
 
-def verify_saved(folder, data, games=None):
+def verify_pins(folder, pins):
+    expected = {"betsheet_v1.csv", "manifest.json", "inputs/board.json", "inputs/board_capture.csv",
+                "inputs/board_raw.csv", "inputs/games_snapshot.csv", "inputs/nfelo_games.csv"}
+    require(Counter(name for name, _ in pins) == Counter(expected), "incomplete scheduled input pins")
+    for name, checksum in pins:
+        require(digest(folder / name) == checksum, "scheduled pin hash mismatch " + name)
+
+
+def verify_certification(replay, has_previous):
+    require(replay["certification"]["status"] == "CERTIFIED" and
+            replay["semantic"]["status"] == replay["v1_model_only"]["status"] == "EXACT" and
+            replay["views"]["status"] == "CONSERVED" and
+            replay["previous"]["status"] == ("EXACT" if has_previous else "NO_PREVIOUS_RUN_CONTEXT"),
+            "scheduled semantic replay not certified")
+
+
+def verify_saved(folder, data, games=None, *, strict_scheduled=False):
     from gambling.core.quotes import from_capture_csv
     inputs = folder / "inputs"
     require(verify(folder)["status"] == "INTACT", "archive seal")
@@ -147,8 +163,13 @@ def verify_saved(folder, data, games=None):
                 == set(SHEET_RELEASES), "model release pins")
         pins = db.execute("SELECT count(*) FROM md_run_inputs WHERE run_id=?", (pin,)).fetchone()[0]
         require(pins > 0, "missing input pins")
+        if strict_scheduled:
+            verify_pins(folder, db.execute("SELECT stage_path,source_sha256 FROM md_run_inputs WHERE run_id=?",
+                                           (pin,)).fetchall())
     replay = reproduce_nfl_run(folder)
     require(replay["result"] == "REPRODUCED", replay)
+    if strict_scheduled:
+        verify_certification(replay, bool(m.get("previous_run")))
     return dict(**result, run=run_key, pipeline=m["pipeline"], pins=pins, sha256=stored[0],
                 commit=m.get("code_commit"), dirty=m.get("code_uncommitted_changes"),
                 source=m["inputs"]["board"]["source_kind"], replay=replay["result"])

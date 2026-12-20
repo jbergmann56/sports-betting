@@ -113,6 +113,26 @@ The second report passed all three scheduled boards with the strengthened checks
 
 ## Acceptance handoff
 
+### Independent review follow-up · December 19
+
+The Phase 10 monitor opts into strict scheduled verification. Reproduction alone is insufficient.
+Require semantic certification, exact model-only and core records, conserved views and a verified
+predecessor when one is recorded. Check the seven deployed input paths and each file digest
+against SQLite. A missing nfelo pin triggers review under this deployment profile.
+Derive the active week from the archived schedule and Central day. Require each upcoming
+game and all six offered sides. Already-started events can be absent or retained for audit.
+Use the earlier of the scheduled and captured starts for the scoring cutoff. A missing market
+or scheduling exception requires review, never a fabricated quote. Performance remains scoped
+to the frozen Week 15 trial even while later weeks receive operational checks.
+
+The same test command above passed 55 tests, including negative cases for incomplete pins,
+changed bytes, semantic failures, schedule coverage, wrong week and cutoff differences.
+All three December 19 runs passed the strict replay. Private report
+`monitor-20261220T041542Z.json` SHA-256
+`fa8e196fc0db209e908965e844f4de948e9745b13ca32c000365f79d8661c674`.
+
+### Owner decision
+
 Application owner to verify the approved runtime, automation and rollback evidence, record the
 Phase 5 certificate, document the agreed recertification interval and integration receipt for any
 approved changes, and explicitly record operational acceptance with release, data and review

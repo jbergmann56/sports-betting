@@ -52,12 +52,67 @@ class Monitoring(unittest.TestCase):
                  start_utc=(now+timedelta(hours=1)).isoformat())
         meta = dict(outcome="OK", url="example", attempt_id="a", received_utc=now.isoformat(),
                     snapshot_as_of_utc=now.isoformat(), cdn_age_seconds=0)
-        self.assertEqual(self.m.receipt(q, meta, now), 0)
+        kickoff = now + timedelta(hours=1)
+        self.assertEqual(self.m.receipt(q, meta, now, kickoff), 0)
         for when in (now+timedelta(seconds=901), now-timedelta(seconds=1)):
             with self.assertRaises(ValueError):
-                self.m.receipt(q, meta, when)
+                self.m.receipt(q, meta, when, kickoff)
         with self.assertRaises(ValueError):
-            self.m.receipt(dict(q, price_id=""), meta, now)
+            self.m.receipt(dict(q, price_id=""), meta, now, kickoff)
+        later = dict(q, start_utc=(now + timedelta(seconds=30)).isoformat())
+        self.assert_review(lambda: self.m.receipt(later, meta, now, now), "unverified offer")
+
+    def assert_review(self, check, message):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(self.m, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime(2026, 12, 20, 1, tzinfo=timezone.utc)
+            root = Path(tmp)
+            (root/"logs").mkdir()
+            (root/"logs/morning_nfl.log").write_text(self.log)
+            with patch.object(self.m, "verify_board", side_effect=lambda *_: check()), \
+                    patch.object(self.m, "evaluate", return_value=dict(event_lock="lock", audit={},
+                        joint={"paired":{"unsupported":0}, "mixed":{"unsupported":0}},
+                        calibration={}, unresolved_forecasts=0)), patch.object(self.m, "result_gaps", return_value=[]):
+                report = self.m.monitor(root, self.day, root)
+            self.assertEqual(report["status"], "REVIEW_REQUIRED")
+            self.assertEqual(len(report["issues"]), 3)
+            for issue in report["issues"]:
+                self.assertIn(message, issue)
+
+    def test_wrong_week_and_missing_pregame(self):
+        now = datetime(2026, 12, 19, 15, tzinfo=timezone.utc)
+        game = dict(season="2026", game_type="REG", week="15", gameday="2026-12-19",
+                    gametime="17:00", away_team="SEA", home_team="PHI")
+        quotes = [dict(description="Seattle Seahawks @ Philadelphia Eagles", event_id="1",
+                       quote_status="OFFERED_PREGAME")]
+        scope = self.m.scheduled_scope
+        self.assertEqual(len(scope([game], quotes, self.day, "2026-W15", now)), 1)
+        self.assert_review(lambda: scope([game], quotes, self.day, "2026-W18", now), "week differs")
+        self.assert_review(lambda: scope([game], [], self.day, "2026-W15", now), "missing scheduled games")
+
+    def test_partial_and_damaged_pins(self):
+        from scripts.verify_nfl_run import verify_pins, digest
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"inputs").mkdir()
+            pins = []
+            for name in ("betsheet_v1.csv", "manifest.json", "inputs/board.json", "inputs/board_capture.csv",
+                         "inputs/board_raw.csv", "inputs/games_snapshot.csv", "inputs/nfelo_games.csv"):
+                (root/name).write_text(name)
+                pins.append((name, digest(root/name)))
+            verify_pins(root, pins)
+            self.assert_review(lambda: verify_pins(root, pins[:1]), "incomplete scheduled input pins")
+            (root/"inputs/board.json").write_text("modified")
+            self.assert_review(lambda: verify_pins(root, pins), "pin hash mismatch")
+
+    def test_semantic_failures_despite_reproduction(self):
+        from scripts.verify_nfl_run import verify_certification
+        replay = dict(result="REPRODUCED", certification=dict(status="CERTIFIED"),
+                      semantic=dict(status="EXACT"), v1_model_only=dict(status="EXACT"),
+                      views=dict(status="CONSERVED"), previous=dict(status="EXACT"))
+        verify_certification(replay, True)
+        for field in ("certification", "semantic", "v1_model_only", "views", "previous"):
+            changed = {**replay, field: {"status":"NOT_CERTIFIED"}}
+            self.assert_review(lambda: verify_certification(changed, True), "not certified")
 
     def test_missing_grade_is_never_imputed(self):
         with tempfile.TemporaryDirectory() as tmp:

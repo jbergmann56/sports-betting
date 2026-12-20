@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
+from gambling.models.nfl.live import auto_week
+from gambling.pipeline.nfl_board import schedule_games, schedule_start_utc, team_code
 from scripts.research.nfl_phase6 import instant
 from scripts.research.nfl_phase6_grades import evaluate
 from scripts.verify_nfl_run import digest, read, require, verify_saved
@@ -52,7 +54,7 @@ def drift(before, after):
                 changed=sum(d > 1e-9 for d in differences))
 
 
-def receipt(q, meta, start):
+def receipt(q, meta, start, schedule_start):
     require(meta["outcome"] == "OK" and meta["url"] and meta["attempt_id"] == q["source_attempt_id"],
             "source identity")
     captured, received = instant(q["snapshot_as_of_utc"]), instant(meta["received_utc"])
@@ -61,17 +63,40 @@ def receipt(q, meta, start):
     require(0 <= int(q["cdn_age_seconds"]) == int(meta["cdn_age_seconds"]) <= 900
             and (start - captured).total_seconds() <= 900, "stale quote")
     if q["quote_status"] == "OFFERED_PREGAME":
-        require(q["market_id"] and q["price_id"] and q["outcome_id"] and start < instant(q["start_utc"]),
+        require(q["market_id"] and q["price_id"] and q["outcome_id"] and
+                start < min(instant(q["start_utc"]), schedule_start),
                 "unverified offer")
     return (start - captured).total_seconds()
 
 
-def verify_board(folder, data):
-    run = verify_saved(folder, data, None)
+def scheduled_scope(games, quotes, day, week, started):
+    expected_week = auto_week(games, day)
+    require(week == f"2026-W{expected_week:02d}", "week differs from archived schedule")
+    schedule = schedule_games(games, expected_week)
+    starts = {pair: instant(schedule_start_utc(game)) for pair, game in schedule.items()}
+    events, pairs = {}, {}
+    for q in quotes:
+        pair = tuple(team_code(team) for team in q["description"].split(" @ "))
+        eid = q["event_id"]
+        require(pair in starts and pairs.setdefault(pair, eid) == eid and events.setdefault(eid, pair) == pair,
+                "scheduled event identity")
+        if starts[pair] > started:
+            require(q["quote_status"] == "OFFERED_PREGAME", "scheduled pregame offer unavailable")
+    missing = {pair for pair, kickoff in starts.items() if kickoff > started} - pairs.keys()
+    require(not missing, f"missing scheduled games {sorted(missing)}")
+    return {eid: starts[pair] for eid, pair in events.items()}
+
+
+def verify_board(folder, data, day):
+    manifest = json.loads((folder/"manifest.json").read_bytes())
+    started = instant(manifest["started_utc"])
+    require(started.astimezone(CENTRAL).date() == day, "wrong scheduled date")
+    quotes = read(folder/"inputs/board_capture.csv")
+    starts = scheduled_scope(read(folder/"inputs/games_snapshot.csv"), quotes, day, folder.parent.name, started)
+    run = verify_saved(folder, data, len(starts), strict_scheduled=True)
     require(run["commit"] == DEPLOYED and run["dirty"] == [] and run["pipeline"] == "gambling.pipeline.nfl/4"
             and run["source"] == "PUBLIC_FEED_CAPTURE" and run["run"] == f"NFL:{folder.parent.name}:{folder.name}",
             "unexpected scheduled identity")
-    manifest = json.loads((folder/"manifest.json").read_bytes())
     board = manifest["inputs"]["board"]
     require(not board["start_time_conflicts"] and not board["capture_layout_provenance_gaps"],
             "board provenance or kickoff conflict")
@@ -81,12 +106,12 @@ def verify_board(folder, data):
     require(digest(folder/"inputs/games_snapshot.csv") == manifest["inputs"]["schedule"]["sha256"], "schedule hash")
     metadata = {m["attempt_id"]: m for m in (json.loads(p.read_bytes()) for p in raw.parent.glob("*.meta.json"))}
     used, ages = {}, []
-    for q in read(folder/"inputs/board_capture.csv"):
+    for q in quotes:
         m = metadata[q["source_attempt_id"]]
         if m["attempt_id"] not in used:
             require(digest(raw.parent/m["body_file"]) == m["body_sha256"], "raw response hash")
             used[m["attempt_id"]] = m["body_sha256"]
-        ages.append(receipt(q, m, instant(manifest["started_utc"])))
+        ages.append(receipt(q, m, started, starts[q["event_id"]]))
     html = folder/"betsheet_interactive.html"
     view = json.JSONDecoder().raw_decode(html.read_text(encoding="utf8").split("const data=", 1)[1])[0]
     ledger = read(folder/"betsheet_v1.csv")
@@ -100,7 +125,7 @@ def verify_board(folder, data):
             Counter((r["contract_id"], r["model_release_id"]) for r in ledger), "view identities")
     forecasts, excluded = inventory(ledger)
     run.update(max_age_seconds=max(ages), responses=used, capture=src["sha256"], view=digest(html),
-               duration_seconds=(instant(manifest["finished_utc"])-instant(manifest["started_utc"])).total_seconds(),
+               semantic_replay="CERTIFIED", duration_seconds=(instant(manifest["finished_utc"])-started).total_seconds(),
                schedule=manifest["inputs"]["schedule"]["sha256"], manifest=digest(folder/"manifest.json"),
                forecast_counts=dict(Counter(k[5]+"/"+k[1] for k in forecasts)), exclusions=excluded)
     return run, forecasts
@@ -132,13 +157,13 @@ def monitor(data, day, phase6):
     if runs and day > date(2026, 12, 19):
         try:
             week, run = launches(log, day - timedelta(days=1))[-1]
-            prior, previous = verify_board(data/"daily/NFL"/week/run, data)
+            prior, previous = verify_board(data/"daily/NFL"/week/run, data, day - timedelta(days=1))
             result["baseline"] = dict(run=prior["run"], sha256=prior["sha256"])
         except Exception as exc:
             result["issues"].append("missing previous scheduled baseline "+repr(exc))
     for week, run in runs:
         try:
-            report, values = verify_board(data/"daily/NFL"/week/run, data)
+            report, values = verify_board(data/"daily/NFL"/week/run, data, day)
             if previous is not None:
                 report["drift"] = drift(previous, values)
                 if report["drift"]["changed"]:
@@ -154,6 +179,7 @@ def monitor(data, day, phase6):
             previous = None
     try:
         trial = evaluate(phase6)
+        result["performance_scope"] = "LOCKED_WEEK15_REMAINING_ONLY"
         result["performance"] = {k:trial[k] for k in ("event_lock","joint","calibration","unresolved_forecasts")}
         result["results"] = {k:dict(status=v["status"], receipts=v["receipts"]) for k,v in trial["audit"].items()}
         for game in result_gaps(phase6, trial, now):
