@@ -1108,3 +1108,37 @@ The next operational check is the first automatic refresh after the tip-time fix
 - [x] Carry the NBA evidence and multi-date rules into the permanent [eight-column chat layout](docs/betsheets/nba-inline-layout.md). Keep the full exports.
 - [x] Reproduce the 5 PM tip boundary and isolate started or live events before scoring. The [isolated replay](docs/operations/morning-routine.md#nba-intraday-refresh-2026-12-18) preserved 18 upcoming quotes and recorded 36 model rows on a database copy.
 - [ ] Check the next automatic refresh against its raw capture and exclusion report. The historical blocked attempt remains unchanged.
+
+## NCAAFB postseason research refresh (December 18, 2026, local)
+
+- [x] Verified all four missing Week 13 results. Repeating the original 480-row experiment changed 96 Shadow EVs and zero tiers.
+- [x] Added [the 2026 refresh command](docs/sports/ncaafb.md#december-2026-postseason-research-refresh), fresh market and scoreboard archives, game coverage, and a fail-closed playoff opponent check. Original model authority is unchanged.
+- [x] Ran `python -m gambling ncaafb-refresh` and `--replay data/daily/NCAAFB/2026-12-18/20261218T193002Z_ce5bd187`. Input and frozen output hashes matched. The run yielded 35 confirmed games, seven pending listings and one positive row. Verified both HTML views and reopened the workbook. Local evidence is in that run's analysis_report.md and run_receipt.json.
+- [x] Ran `python -m unittest discover -s tests -p "test_ncaafb*.py"` (237 passed) and `python -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution` (passed).
+- [x] Recheck opponents on every pull and extend the research calculation to confirmed semifinal and title games.
+
+The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z_4f427476`. It includes four bowl finals and excludes the live game. Replay `20261218T194154Z_52552656` matched and the positive set was unchanged. The wider suite ran 1,355 tests with 70 skips, three Windows temp database cleanup errors and three parlay hash failures from local line endings. All nine checked parlay assets matched their Git HEAD digests. See the final run's analysis_report.md for details.
+
+### NCAAFB phases 3–5, December 18, 2026
+
+- [x] Implement a pinned Windows morning job, archive separate source clocks, track changed prices, lines and new positives and support offline replay. See [deployment and test evidence](docs/research/implementations/2026-12-18-ncaafb-refresh.md).
+- [x] Investigate ML restrictions and spread thresholds. Integrate published SP+ as an unverified comparison. Evaluate outcome-only margin, win and total candidates on 119 held-out games. [Keep the existing authority](docs/research/decisions/2026-12-18-ncaafb-bowls.md).
+- [x] Grade eligible pregame research records, aggregate calibration and paper performance, and read verified account cash separately with an explicit reviewed-link gate. No history or account writes.
+- [ ] Collect future finals and extend reviewed pre-bet links when evidence exists. Historical market validation requires authentic pregame Bovada prices for the seasons being tested.
+
+### NCAAFB morning comparisons · 2026-12-19
+
+- [x] Integrate the existing 7 a.m. refresh (8d0260f) with main (3d47738)
+  and publish both frozen phases separately from R13 and the 8 a.m. review.
+- [x] With NCAAFB_DATA pointing to the private data root,
+  `python -m unittest discover -s tests -p "test_ncaafb*.py"` passed 252 tests.
+  `python -m unittest scripts.research.test_ncaafb_p6 scripts.research.test_ncaafb_p7 tests.test_chat_display`
+  passed 34 tests. `python -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution` passed.
+- [x] Archived run 20261220T034301Z_f480a9cb reproduced 350 original rows
+  and both sets of 204 priced forecasts. Twelve new rows remained unscored.
+  The sealed 34-game commitment stays independent of all new daily quotes.
+- [x] Integration check against e256769. The same commands above passed 253
+  NCAAFB and 34 research/display tests plus the original replay.
+  `python -S -m unittest tests.test_ncaafb_morning_phases` passed the core
+  command test and skipped five model tests without NumPy and SciPy.
+  Offline browser checks on the merged template passed for the 770-row view.
