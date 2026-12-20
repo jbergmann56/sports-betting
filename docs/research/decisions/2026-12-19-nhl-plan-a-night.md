@@ -196,3 +196,30 @@ PYTHONPATH=scripts/research python -m unittest -v test_nhl_plan_a_reliability_20
 ```
 
 **Next A3.** Keep the 80-game panel locked. Check for independent pregame Week 8+ slates and verified finals. If none, quantify how within-game forecast differences affect conditional side loss at 6.0 and 6.5 using date-blocked paired contrasts, including a predeclared separation of mean bias from discrimination. No tuning, betting-tier selection or recalibration.
+
+## December 20, 04:00 CST | December 19 night | A3 conditional totals
+
+Continue the 22:00 plan from 22720951e181dbfd6953a57abe45a1223ba2af3f. No separate 03:00 Plan A checkpoint verified. No independent additional pregame slate paired with verified finals identified in the saved evidence. Keep the 80 games fixed. Test whether Week 8 or V15 improves conditional Over predictions against historical Day-0 through a better mean or better game separation. Additional diagnostic after observing matching moments checks changes of order including ties. No refit.
+
+[Results and all input hashes](../results/2026-12-20-nhl-plan-a-direction.json) reproduce panel e286e801199c2029ac9dc101a3405eea091581bd3823721194224d9c6ed43758. Dec 2–8, 11–13 and 19, 2026. Prior exclusions including COL at NYI Dec 7 stand. Exclude six pushes and eight other decided lines. Retain matched Over and Under from the locked pregame runs. Original quote times unavailable. Dec 2–5 rely on recovered receipts, Dec 6–8 on prior history checks, Dec 11–13 and 19 on explicit slate-exclusive history. Preserve historical NHL-OU-DAY0-V1-2026-10-25, Legacy SegmentChampion (research), NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22.
+
+Binary Over probability conditional on no push equals Over probability divided by one minus push probability. Decompose challenger minus Day-0 Brier as change in squared mean error plus change in forecast variance minus twice the change in forecast/outcome covariance. Outcome variance cancels. Use population moments, equal games and paired whole-date draws (10,000, seed 20261219, ranks 250 and 9750). Treat differences below 1e-12 in magnitude as numerical ties.
+
+| Line and model | Overs / games | Delta squared bias | Delta variance | Delta −2 covariance | Delta Brier [nominal 95%] | Delta log | Changed order or tie |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 6 Week 8 | 19/31 | −.002792 | +.000002 | −.000016 | −.002807 [−.008650,+.002690] | −.005628 | 11/465 |
+| 6 V15 | 19/31 | +.004176 | −.000108 | −.003130 | +.000939 [−.007361,+.010792] | +.001875 | 194/465 |
+| 6.5 Week 8 | 18/35 | +.000977 | 0 | 0 | +.000977 [−.010678,+.014187] | +.002066 | 0/595 |
+| 6.5 V15 | 18/35 | +.004806 | −.000212 | −.000666 | +.003928 [−.012607,+.017291] | +.007887 | 186/595 |
+
+Week 8 raises every 6.5 probability by 5.10305 percentage points. The entire Brier difference there comes from mean bias. At 6.0 the squared bias reduction accounts for 99.49% of its gain and both losses improve under all 11 date omissions. V15's centered advantage at 6.0 survives 11 omissions but its mean error more than offsets it. All total loss intervals include zero. Pair counts are dependent. Retrospective only, no independent validation, multiplicity adjustment, pricing, sizing, cash or promotion inference.
+
+Five synthetic tests passed, 12 prior scores reconciled, four Brier and bias contrasts independently checked by difference of squares, two JSON runs identical. Reproduce with the 02:00 input layout and PYTHONPATH=scripts/research, calling nhl_plan_a_direction_20261220.analyze(private, results). SHA-256 below.
+
+```
+493ff0edd429ddb3b314c8c4a86febc84b60369cfe4ecc3a205bad91accb0f64  scripts/research/nhl_plan_a_direction_20261220.py
+2875403b748ce5795c9a96af3f4a0750ecdc59fe028bcf8538a4f3bcce67d698  scripts/research/test_nhl_plan_a_direction_20261220.py
+71351a48280ad3ec322b6a37188e2a869fb152918fb21a958637c208e70290c0  docs/research/results/2026-12-20-nhl-plan-a-direction.json
+```
+
+A1/A2 still require verified new matched GS chronology. A4 needs approved solver and non-null portfolio. A5 needs frozen v0.1 and eligible historical prices. Next A3 seek independent verified dates. If absent test whether the Week 8 shifts persist across earlier vs later locked forecast vintages on identical contracts, separating 6.0 push normalization from raw Over changes. No tuning or new sample claim.
