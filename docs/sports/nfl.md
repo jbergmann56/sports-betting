@@ -1,5 +1,7 @@
 # NFL — model and bet-sheet authority
 
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules. Each inline table saves and resets its filters independently by root ID.
+
 The [approved Phase 6–10 roadmap](../../ROADMAP.md#nfl-phases-610--approved-december-18-2026) governs follow-up work. Phase 6 is research-only. Phase 5 continues on the deployed v4 revision without a reset. Retain the December slate roles, original quote-time decisions and all existing moneyline and sizing restrictions.
 
 **Archived source:** `legacy_models/nfl/`  

@@ -1,5 +1,7 @@
 # NCAABB — model and bet-sheet authority
 
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 **Archived source:** `legacy_models/ncaabb_v4/; legacy_models/ncaabb_v5/`  
 **Working scope:** NCAABB V4 frozen release and V5 shadow research  
 **Current certification:** frozen-replay adapter `gambling/models/ncaabb/v4_legacy.py` reproduces the archived Nov 1 V4 output exactly (golden `NCAABB_V4_20261101`). It covers that archived board; live use needs the items below.

@@ -1,5 +1,11 @@
 # Migration roadmap — reproducibility before automation
 
+## All-sports in-chat default · December 19, 2026
+
+- [x] Adopt the final [eight-column NHL chat design](docs/betsheets/all-sports-inline.md) across sports. Preserve Central order, release identity, evidence and full exports.
+- [x] PR #101 isolates private filters by board. On head 7dc6d0a, `node tests/inline_boards.cjs` reproduced the second table showing two rows instead of one. After the fix it passed, including delayed saves, restore, reset and expansion. `python -B -m unittest tests.test_nfl_inline_layout tests.test_nfl_phase4` passed all 8 tests. Display only. No model release or data snapshot used, and no historical scores, EV, tiers, authorization or real P&L changed.
+- [x] Browser checks on the NFL v4 projection passed eight headers, positive and all-row counts, role filtering, prior EV expansion, rolling cash and EV sorting, and reset. No scoring, account, deployment or certification change.
+
 ## NFL Phase 1 — Week 15 input integrity, December 18, 2026
 
 - [x] Verify the sealed Dec 16 board against the original 96 typed sides. Corroborate all 16 starts, including SF at LAC, against two independently captured boards and the schedule.
