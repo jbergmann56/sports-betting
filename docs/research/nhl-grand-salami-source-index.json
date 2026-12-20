@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-04",
+  "reviewed_on": "2026-12-20T03:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -551,5 +551,62 @@
     "eligible_primary_dates": 0,
     "prospective_rows_added": 0,
     "decision": "Retrospective capture-readiness only; execute descriptive official-outcome reconciliation next."
+  },
+  "gs_20261220_0300": {
+    "night_ct": "2026-12-19",
+    "checkpoint_ct": "2026-12-20T03:00:00-06:00",
+    "parent": "e133196febece34877020e20d4029ed1a5fed73b",
+    "protocol": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+    "classification": "retrospective descriptive diagnostic; no authority change",
+    "sha256": {
+      "scripts/research/nhl_gs_paired_cohort_audit_20261219.py": "7b46e8ac05cb4309c6dc32906fbc16257c6f1d008cdbaba6ca07e2ec39f8fb68",
+      "scripts/research/test_nhl_gs_paired_cohort_audit_20261219.py": "6b0b2f5245d4a4bcc09cb09b525d7ed8b20204e77b1e6f9b7d6afe249a66fcc0",
+      "scripts/research/nhl_gs_fallback_20261220.py": "c1f4443cd7ee7f48c158581630da944330ec4174781c5c7632c4c77eed273717",
+      "scripts/research/test_nhl_gs_fallback_20261220.py": "62c99a9776f20385b9164c9ae05320106a3f908590b6f4e11f19235890e16ba1",
+      "docs/research/results/2026-12-20-nhl-gs-paired-cohort-readiness.json": "de24f97d9cc847b9ffa4c0dd0e563cc50a1f549a7e6cf8b20be0a0a0f7f4ee3f",
+      "docs/research/results/2026-12-20-nhl-gs-fallback.json": "634c54d0dcd0d99236329060aa6ac1a59cc4951de206ffa533be8c20718019eb",
+      "docs/research/decisions/2026-12-20-nhl-gs-fallback.md": "7c6ab0739834ae79475b4cc34d503153af730014526def230499a94729773b74"
+    },
+    "primary": {
+      "dates": 3,
+      "games": 21,
+      "brier_difference": -0.004382313071485122,
+      "brier_interval": [
+        -0.06332743645011896,
+        0.039252971480950305
+      ],
+      "log_loss_difference": -0.004223041821273939,
+      "log_loss_interval": [
+        -0.06357872585504754,
+        0.039872087963407465
+      ],
+      "lower_v15_dates": 1
+    },
+    "sensitivity": {
+      "dates": 4,
+      "games": 30,
+      "brier_difference": -0.016083143209832382,
+      "brier_interval": [
+        -0.05725653503749656,
+        0.025090248617831795
+      ],
+      "log_loss_difference": -0.016673157452138238,
+      "log_loss_interval": [
+        -0.058801115099889334,
+        0.02545480019561286
+      ],
+      "lower_v15_dates": 2
+    },
+    "paired_eligible_dates": 0,
+    "prospective_rows_added": 0,
+    "tests": 14,
+    "spread_checkpoint": {
+      "model": "GS_SPREAD_DAY0_V1_RESEARCH",
+      "slate_date": "2026-10-25",
+      "status": "PENDING",
+      "timing_verified": false,
+      "settlement_verified": false
+    },
+    "decision": "No stable advantage; preserve research-only status and every frozen/operational boundary."
   }
 }

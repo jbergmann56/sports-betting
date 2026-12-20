@@ -6,12 +6,13 @@ does not read account ledgers, import data, score outcomes, or change a release.
 
 from __future__ import annotations
 
-import argparse
 import csv
 from datetime import datetime, timedelta
 import hashlib
 import io
 import json
+import math
+import os
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -23,6 +24,8 @@ PINS = {
         "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba",
     "NHL_RUN_EVIDENCE_2026-12-13.zip":
         "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3",
+    "NHL_Run_Evidence_2026-12-19.zip":
+        "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
 }
 
 
@@ -38,18 +41,56 @@ def within_window(captures: list[str | None], first_puck: str) -> bool:
     """Protocol window: every time exists, is pre-puck, and spans <= 5 min."""
     if not captures or any(value is None for value in captures):
         return False
-    times = [timestamp(value) for value in captures if value is not None]
-    puck = timestamp(first_puck)
+    try:
+        times = [timestamp(value) for value in captures if value is not None]
+        puck = timestamp(first_puck)
+    except (AttributeError, TypeError, ValueError):
+        return False
+    if puck.tzinfo is None or any(value.tzinfo is None for value in times):
+        return False
     return max(times) < puck and max(times) - min(times) <= timedelta(minutes=5)
+
+
+def readiness(
+    reasons: list[str], captures: list[str | None], first_puck: str
+) -> dict:
+    """Apply the timing gate to eligibility and retain every blocking reason."""
+    blocked = list(reasons)
+    window_verified = within_window(captures, first_puck)
+    if not window_verified:
+        blocked.append("five_minute_prepuck_window_unverified")
+    return {
+        "five_minute_window_verified": window_verified,
+        "eligible": not blocked,
+        "blocked_reasons": blocked,
+    }
 
 
 def read_csv(data: bytes) -> list[dict[str, str]]:
     return list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
 
 
-def audit_run(z: ZipFile, archive: str, root: str) -> dict:
+def probability_score(p_over: float, actual_over: bool) -> list[float]:
+    """Return three-way Brier and log loss for a half-goal total."""
+    probability = p_over if actual_over else 1 - p_over
+    brier = 2 * (1 - probability) ** 2
+    return [brier, -math.log(probability)]
+
+
+def poisson_over(mean: float, line: float) -> float:
+    """Over probability for the half-integer line used by the saved GS row."""
+    assert line % 1 == 0.5
+    cutoff = math.floor(line)
+    under = math.fsum(math.exp(-mean) * mean ** k / math.factorial(k)
+                      for k in range(cutoff + 1))
+    return 1 - under
+
+
+def audit_run(z: ZipFile, archive: str, prefix: str) -> dict:
+    date = prefix.split("/")[0]
+
     def raw(name: str) -> bytes:
-        return z.read(f"{root}/{name}")
+        return z.read(f"{prefix}/{name}")
 
     receipt_raw = raw("daily_receipt.json")
     intake_raw = raw("intake/receipt.json")
@@ -66,11 +107,11 @@ def audit_run(z: ZipFile, archive: str, root: str) -> dict:
     score_audit = json.loads(score_audit_raw)
     scored = read_csv(scored_raw)
     assert receipt["intake"] == intake
-    assert receipt["date"] == intake["date_ct"] == root
+    assert receipt["date"] == intake["date_ct"] == date
     assert len(board) == intake["accepted_games"] == len(features)
-    assert all(row["feature_cutoff_exclusive"] == root for row in features)
+    assert all(row["feature_cutoff_exclusive"] == date for row in features)
     assert all(
-        row[f"{team}_history_through"] < root
+        row[f"{team}_history_through"] < date
         for row in features for team in ("away", "home")
     )
     assert all(row["game_type"] == "R" for row in features)
@@ -79,7 +120,7 @@ def audit_run(z: ZipFile, archive: str, root: str) -> dict:
     assert lead > 0
 
     names = set(z.namelist())
-    spec_name = f"{root}/run/scored/gs_spec.json"
+    spec_name = f"{prefix}/run/scored/gs_spec.json"
     spec = json.loads(z.read(spec_name)) if spec_name in names else None
     audit = json.loads(raw("run/scored/gs_audit.json"))
     totals = [] if spec is None else [
@@ -112,9 +153,9 @@ def audit_run(z: ZipFile, archive: str, root: str) -> dict:
     if spec is not None and spec.get("source") != "Bovada authenticated capture":
         reasons.append("same_book_identity_not_independently_verified")
 
-    return {
+    result = {
         "archive": archive,
-        "date": root,
+        "date": date,
         "run_started_utc": receipt["started_utc"],
         "first_puck_utc": first_puck,
         "run_lead_minutes": lead,
@@ -141,17 +182,43 @@ def audit_run(z: ZipFile, archive: str, root: str) -> dict:
         "direct_quote_times_present": sum(value is not None for value in direct_times),
         "feature_history_strictly_prior": True,
         "run_started_before_first_puck": True,
-        "five_minute_window_verified": within_window(direct_times + constituent_times, first_puck),
-        "eligible": not reasons,
-        "blocked_reasons": reasons,
+        **readiness(reasons, direct_times + constituent_times, first_puck),
     }
+
+    if date == "2026-12-19":
+        over, = [row for row in scored
+                 if row["market"] == "GS Total" and row["selection"] == "Over"]
+        v15_probability = float(over["p_win"])
+        v15_mean = float(audit["expected_goals"])
+        market_sum_mean = sum(
+            float(row["line"])
+            for row in scored
+            if row["market"] == "OU"
+            and row["selection"] == "Over"
+            and row["model"] == "V15 Conditional Count"
+        )
+        assert market_sum_mean == 55.5
+        assert float(over["line"]) == 53.5 and float(over["p_push"]) == 0
+        control_probability = poisson_over(market_sum_mean, 53.5)
+        result["descriptive_settlement"] = {
+            "official_goals": 57,
+            "outcome": "Over",
+            "direct_line": 53.5,
+            "v15_independent_poisson_mean": v15_mean,
+            "v15_over_probability": v15_probability,
+            "v15_brier_log": probability_score(v15_probability, True),
+            "market_sum_poisson_mean": market_sum_mean,
+            "market_sum_over_probability": control_probability,
+            "market_sum_brier_log": probability_score(control_probability, True),
+            "eligible_price_comparison": False,
+            "evidence_class": "retrospective descriptive diagnostic",
+        }
+    return result
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("archives", nargs="+", type=Path)
-    args = parser.parse_args()
-    files = {path.name: path for path in args.archives}
+    source = Path(os.environ.get("NHL_GS_PRIVATE", "."))
+    files = {name: source / name for name in PINS}
     assert files.keys() == PINS.keys()
     runs = []
     for name in PINS:
@@ -159,18 +226,18 @@ def main() -> None:
         assert digest(data) == PINS[name]
         with ZipFile(io.BytesIO(data)) as z:
             roots = sorted({
-                item.split("/")[0]
+                item.rsplit("/daily_receipt.json", 1)[0]
                 for item in z.namelist()
                 if item.endswith("/daily_receipt.json")
             })
             runs.extend(audit_run(z, name, root) for root in roots)
-    assert len(runs) == 4
+    assert len(runs) == 5
     latest = {}
     for run in runs:
         previous = latest.get(run["date"])
         if previous is None or timestamp(run["run_started_utc"]) > timestamp(previous["run_started_utc"]):
             latest[run["date"]] = run
-    assert sorted(latest) == ["2026-12-11", "2026-12-12", "2026-12-13"]
+    assert sorted(latest) == ["2026-12-11", "2026-12-12", "2026-12-13", "2026-12-19"]
 
     base = datetime.fromisoformat("2026-12-20T00:00:00+00:00")
     puck = (base + timedelta(minutes=10)).isoformat()
@@ -211,7 +278,8 @@ def main() -> None:
         },
         "synthetic_boundary_tests": boundary,
         "evidence_class": "retrospective capture-readiness audit; not prospective validation",
-        "decision": "No December 11-13 date qualifies for the primary paired cohort.",
+        "decision": "No December 11-19 date qualifies for the primary paired cohort.",
+        "december_19_settlement": latest["2026-12-19"]["descriptive_settlement"],
         "next_action": "Capture a future complete slate with official IDs, authenticated same-book direct and constituent quotes, explicit rules, and original per-quote times within five minutes before first puck.",
     }
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))

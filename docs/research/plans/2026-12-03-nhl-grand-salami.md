@@ -435,3 +435,12 @@ Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME`
 **Priority 2 archived-capture audit: complete for December 11–13; primary cohort remains empty.** Four saved run versions were hash-verified. Latest per date covers 3 dates and 21 games with 6 direct GS-total sides and 42 constituent-total sides. All runs began pregame and use strictly prior history, but 0 direct and 0 constituent original quote timestamps are present, official coverage is uncertified, stable official IDs are absent, direct quotes are unauthenticated and the settlement rule is not recorded. Zero dates satisfy the same-book five-minute primary protocol. The inclusive 300-second boundary passed four unit tests and rejects missing, stale and at-puck captures. No outcome metric or model comparison was computed.
 
 The operational SQLite gate and exact original issued V15 ledger remain blocked. The original spread checkpoint retains its documented quote-timing limitation. Next use the registered descriptive fallback to reconcile the three archived GS lines against pinned official results, latest version per date only. Preserve zero prospective admissions and all frozen authorities.
+
+## Run status — December 20, 2026 at 03:00 CST
+
+**P2 corrected; P3/P4 descriptive fallback complete; no gate passed.** The five-minute readiness flag now controls eligibility and malformed, naive, missing, stale, or at-puck times fail closed. The archive inventory expands to four latest dates and 30 games but remains 0/4 eligible with zero prospective additions.
+
+On the registered Dec 11–13 fallback (3 dates, 21 games), V15-minus-market-sum is -0.004382 Brier and -0.004223 log loss; paired date-bootstrap intervals are [-0.063327,+0.039253] and [-0.063579,+0.039872]. V15 is lower on 1/3 dates and the Brier sign reverses when Dec 13 is omitted. Adding Dec 19 (4 dates, 30 games) changes the differences to -0.016083 and -0.016673, but both intervals still include zero. This is retrospective descriptive evidence only.
+
+The Oct 25 spread checkpoint's exact artifact/ledger provenance is recovered, but its pregame price timing and settlement coverage remain unverified and the ledger is still PENDING. P0 operational receipt/readback and the exact issued V15 ledger remain blocked. Preserve all releases, V11 scoring, accounts, tiers, sizing, wagering and operational behavior. Next priority: a complete eligible same-book capture; then independent Oct 25 verification and P0/P1 evidence recovery.
+
