@@ -986,3 +986,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Compare aggregate spread model probabilities at eight directly archived bookmaker handicaps. [Report](docs/research/decisions/2026-12-20-nhl-gs-direct-spread-probabilities.md).
 - [x] Freeze the full December 20 game-day PuckCast and MomentumNHL forecasts before the first start. [Report](docs/research/decisions/2026-12-20-nhl-pregame-horizon-pair.md).
 - [x] Enroll December 20 publisher goal projections and a prior-slate benchmark before first start. [Report](docs/research/decisions/2026-12-20-nhl-dec20-external-goal-enrollment.md).
+- [x] Compare conditional aggregate moneyline probabilities on eight direct pregame boards. [Report](docs/research/decisions/2026-12-20-nhl-gs-direct-conditional-ml.md).
