@@ -612,6 +612,6 @@
     "actual_cash_pnl_computed": false,
     "failed_or_unverified_runs": 0,
     "next_action": "Run the provenance-checked row-level tail runner on an authenticated private export; otherwise preserve the blocker and do not repeat completed aggregate audits.",
-    "commit": "148b0c99c01c8c9a0105c0da491ede1b299b890b"
+    "commit": "f44112740aa2f2b7c69b9e004dd6e157ec7fe5a3"
   }
 }
