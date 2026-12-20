@@ -161,3 +161,7 @@ the two spellings only in a new derived CSV. Game keys are intentionally preserv
 for the frozen release correction joins. Replay is research only, with no EV, sizing,
 authorization, ledger or release change. The production split-identity guard remains in place.
 Run the separate [intraday workflow](../operations/morning-routine.md) at noon and 5 PM CT.
+
+Use the [eight-column NBA chat view](../betsheets/nba-inline-layout.md) for pasted and captured boards.
+Intraday comparisons use only upcoming events at the scoring cutoff. An excluded event can appear
+as off board in the comparison without any new forecast. See the [refresh audit](../operations/morning-routine.md#nba-intraday-refresh-2026-12-18).

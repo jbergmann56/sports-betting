@@ -267,3 +267,5 @@ Changes show the source timestamps, quote IDs, line and price separately. EV del
 percentage points only within the same basis. The movement file retains both model views
 and must not be counted as unique opportunities. Missing evidence means unknown.
 The [morning certification](../operations/morning-routine.md) has its own log.
+
+For [NBA chat delivery](nba-inline-layout.md), keep the shared eight columns across single and combined dates. Exclude started games from active intraday rows and preserve the original snapshot and event exclusions for audit.

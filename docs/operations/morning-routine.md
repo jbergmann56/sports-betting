@@ -212,3 +212,18 @@ quote times, EV and basis for both observations. No prior price, suspended, stal
 states are separate. A changed line is a different contract. Its displayed EV difference
 describes the two offers, not closing-line value. The morning archive copy includes prior
 daily runs and captures; keep the local comparison reports separately.
+
+At the intraday cutoff, a cached pregame label can survive the scheduled tip.
+Exclude every side of an event if any row is live or its start is at or before the cutoff.
+The original capture is ingested unchanged. If exclusions occur, compare the report's
+`quotes_sha256` with the raw capture and `pregame_sha256` with the sealed sibling
+`pregame.csv`. Check `cutoff_utc`, `excluded_events` and `excluded_rows` before
+interpreting off-board changes. With no upcoming events, expect NO_PREGAME.
+Stale or future observations and missing quote IDs on offered upcoming sides still block.
+
+On December 19, capture `20261219T230002Z_6fa864` included Portland at Charlotte
+with a 23:00 UTC tip and a 22:57:11 UTC quote. The refresh finished at 23:00:04 UTC.
+An isolated replay at that cutoff using the noon baseline excluded the six started sides.
+All 18 remaining observations matched the source, with 36 ledger rows, 25 pins and
+intact sheet and comparison seals. The replay used a database copy and did not replace
+the failed run.
