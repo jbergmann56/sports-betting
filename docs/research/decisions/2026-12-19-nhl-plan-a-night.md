@@ -223,3 +223,30 @@ Five synthetic tests passed, 12 prior scores reconciled, four Brier and bias con
 ```
 
 A1/A2 still require verified new matched GS chronology. A4 needs approved solver and non-null portfolio. A5 needs frozen v0.1 and eligible historical prices. Next A3 seek independent verified dates. If absent test whether the Week 8 shifts persist across earlier vs later locked forecast vintages on identical contracts, separating 6.0 push normalization from raw Over changes. No tuning or new sample claim.
+
+## December 20, 05:00 CST | December 19 night | A3 matched forecast revisions
+
+Continue the opening plan from d7d348aa6c477180d463c6d29ea857304b7eccb1. No new independent run archive paired with finals found. Test whether Week 8's conditional Over gap relative to archived Day-0 persists across two Dec 12 forecasts. Same line and game required, unchanged within 1e-12 for numerical equality. V15 is a second comparison. Added sensitivity includes all 6.0 forecasts regardless of eventual push to check outcome selection, with no directional grades on pushes.
+
+[Output, hashes and chronology](../results/2026-12-20-nhl-plan-a-vintage.json). Locked panel e286e801199c2029ac9dc101a3405eea091581bd3823721194224d9c6ed43758. Frozen NHL-OU-DAY0-V1-2026-10-25, Legacy SegmentChampion (research), NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22. Early Dec 11 19:30:57 UTC and updated Dec 12 17:42:23 UTC, first recorded game Dec 12 18:00 UTC. Both feature cutoffs exclude Dec 12 with history through Dec 10 and 11 respectively. No authenticated per-quote timing. Of 13 later games, exclude FLA at DET and VAN at LAK added, PIT at TBL and EDM at OTT changed lines, ANA at BUF and STL at DAL outside 6.0/6.5. Seven matching totals, two at 6.0 (both Over), five at 6.5 (two Over). These are a subset of the existing panel.
+
+Challenger minus Day-0, percentage points. Conditional Over equals raw Over divided by one minus push. Adjustment is the difference in each model's conditional minus raw Over probability.
+
+| Line, model | Early raw | Early adjustment | Early conditional | Later raw | Later adjustment | Later conditional | Max absolute change in conditional gap |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 6 Week 8 | −1.5354 | +3.5957 | +2.0604 | −1.5916 | +3.6520 | +2.0604 | 0 |
+| 6 V15 | −5.3328 | +2.2416 | −3.0912 | −5.9131 | +2.1818 | −3.7313 | 1.9926 |
+| 6.5 Week 8 | +5.1031 | 0 | +5.1031 | +5.1031 | 0 | +5.1031 | 0 |
+| 6.5 V15 | −4.5301 | 0 | −4.5301 | −4.1675 | 0 | −4.1675 | 1.0642 |
+
+Across Dec 2–8, 11–13 and 19, 31 decided 6.0 games show Week 8 raw −1.5413 plus adjustment +3.5391 giving +1.9979. V15 −4.6329 plus +2.3462 gives −2.2867. Week 8 reverses sign on 31/31, V15 on 3/31. Including the five push games for forecast comparison gives Week 8 reversal on 36/36 (−1.5358 raw, +1.9958 conditional). All 35 at 6.5 have zero push probability. Mean gaps are +5.1031 and −5.5194. Preserve conditional direction and three-way settlement as separate estimands.
+
+One date of paired revisions cannot support date-block uncertainty or validation. No additional games, external comparison, pricing inference, changes to scoring, roles, tiers, Kelly, cash, application or roadmap. A1/A2, A4 and A5 retain their prior gates. Next A3 quantify how much of each model's raw 6.0 difference is attributable to its push probability versus direction by a symmetric two-factor decomposition, preserving original forecasts and date clustering. Prioritize verified independent observations if available.
+
+16 tests passed (five new), all 39 late model-game tuples matched, Over divided by Over plus Under independently reproduced eight revision and four inclusive means. Two outputs identical. With the 02:00 source layout and PYTHONPATH=scripts/research, call nhl_plan_a_vintage_20261220.analyze(private, results), JSON sorted with indent 2 and final newline.
+
+```
+b12203666bd4446a9f706824b6a5d449f05fbc1533419fe124efe1abf7f330c7  scripts/research/nhl_plan_a_vintage_20261220.py
+de5c8bb9b7e99a426f03a1669ad49ca26703e31ffee452eceec009d873e58647  scripts/research/test_nhl_plan_a_vintage_20261220.py
+e39891247dd6b68f185ea882bd0bdffce11e32f4951af38e6c19bb4dd2434bc5  docs/research/results/2026-12-20-nhl-plan-a-vintage.json
+```
