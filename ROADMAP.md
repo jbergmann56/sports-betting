@@ -993,3 +993,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Measure within-slate cross-game errors in aggregate home-away margins across four seasons. [Report](docs/research/decisions/2026-12-20-nhl-gs-margin-residual-dependence.md).
 - [x] Check season-forward coverage and width of aggregate margin prediction intervals. [Report](docs/research/decisions/2026-12-20-nhl-gs-margin-interval-coverage.md).
 - [x] Grade the first December 20 game against both PuckCast horizons and the fixed external benchmarks. [Report](docs/research/decisions/2026-12-20-nhl-ott-chi-prospective-grade.md).
+- [x] Verify 609 historical two-sided NHL market pairs for market-relative calibration inputs. [Report](docs/research/decisions/2026-12-20-nhl-historical-paired-price-readiness.md).

@@ -384,3 +384,4 @@ Recounted the selected board ledger by season and reconciled the opening index w
 - [Aggregate margin variance and within-slate residual dependence](2026-12-20-nhl-gs-margin-residual-dependence.md)
 - [Aggregate margin prediction interval coverage](2026-12-20-nhl-gs-margin-interval-coverage.md)
 - [First December 20 prospective grade, Ottawa at Chicago](2026-12-20-nhl-ott-chi-prospective-grade.md)
+- [Two-sided historical price readiness and resumed registry check](2026-12-20-nhl-historical-paired-price-readiness.md)
