@@ -161,3 +161,7 @@ the two spellings only in a new derived CSV. Game keys are intentionally preserv
 for the frozen release correction joins. Replay is research only, with no EV, sizing,
 authorization, ledger or release change. The production split-identity guard remains in place.
 Run the separate [intraday workflow](../operations/morning-routine.md) at noon and 5 PM CT.
+
+### Closing-line observations
+
+The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.

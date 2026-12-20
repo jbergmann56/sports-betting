@@ -284,3 +284,5 @@ Changes show the source timestamps, quote IDs, line and price separately. EV del
 percentage points only within the same basis. The movement file retains both model views
 and must not be counted as unique opportunities. Missing evidence means unknown.
 The [morning certification](../operations/morning-routine.md) has its own log.
+
+NBA [closing-line observations](../operations/nba-clv.md) are an audit supplement. Keep their probability changes and point moves out of model EV, the eight-column display, authorization and cash.

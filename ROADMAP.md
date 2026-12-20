@@ -957,7 +957,8 @@ The next operational check is the first automatic refresh after the tip-time fix
 
 ### Medium priority
 
-- [ ] Closing-line value. Match original pregame quotes to the final verified pre-tip Bovada quote by event, market, side and line. Report price changes and line moves separately with explicit missing closing evidence.
+- [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
+- [ ] Verify the first live pre-tip capture, input hashes and post-tip comparison. Report missing closes and distinct events before assessing coverage.
 - [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
 - [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
@@ -974,7 +975,7 @@ The next operational check is the first automatic refresh after the tip-time fix
 
 - [x] December 18 manual refresh passed. All 24 rows had no previous price for that slate.
 - [x] December 19 noon refresh succeeded. The 5 PM capture `20261219T230002Z_6fa864` still offered Portland at Charlotte after tip. The isolated replay excluded those six sides, preserved 18 upcoming prices and recorded 36 model rows and 25 pins on a copy.
-- [ ] Verify the next automatic refresh against the cutoff, excluded events and sealed comparison. Keep manual sheets separate.
+- [ ] Verify the December 20 noon and 5 PM automatic refreshes after PR #103 against the cutoff, excluded events and sealed comparison. Keep manual sheets separate.
 - [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
 - [x] Retrospective RC1 comparison covered 15 Clippers games (3 morning pins and 12 reconstructions) and 116 controls. The owner approved [prospective shadow evaluation](https://github.com/jbergmann56/sports-betting/blob/3890447222847c51dfa6e4ab11584abf899b83b5/docs/research/decisions/2026-12-18-nba-lac-shadow.md).
 - [ ] Collect 30 pregame pairs at the daily 8:10 AM Central check. **0/30** through December 19. The first check at 8:13 AM found no Clippers game on the scheduled board and no confirmed misses. Never backfill.
