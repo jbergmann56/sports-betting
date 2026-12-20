@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-19",
+  "archive": "NHL_Run_Evidence_2026-12-19.zip",
+  "archive_sha256": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+  "external_commit": "12d5c8661edc844d51e94488046bdea213ad7edd",
+  "external_sources": [
+    "momentum_dec19_pregame_ml.csv",
+    "dec19_pregame_projected_goals.csv"
+  ],
+  "official_url": "https://api-web.nhle.com/v1/score/2026-12-19",
+  "official_source": "PR 80, 906b27242fde91d392e8b8a37bb4d38ff9dfe079, docs/research/decisions/2026-12-20-nhl-external-eight-finals.md",
+  "reported_sha256": "9f1f5f338ee40ca085abe709f7f4d4c5883ba33a5c5889301af2a4b8103b16c8",
+  "official_cutoff_utc": "2026-12-20T03:08:00Z",
+  "slate": [
+    {
+      "id": 2026020567,
+      "game": "BOS @ NJD",
+      "start_utc": "2026-12-19T17:00:00Z",
+      "status": "FINAL",
+      "goals": [
+        2,
+        5
+      ],
+      "momentum": [
+        0.622,
+        6.640000000000001
+      ],
+      "puckcast": [
+        0.6289,
+        5.6
+      ]
+    },
+    {
+      "id": 2026020568,
+      "game": "CGY @ FLA",
+      "start_utc": "2026-12-19T18:00:00Z",
+      "status": "FINAL",
+      "goals": [
+        1,
+        4
+      ],
+      "momentum": [
+        0.649,
+        6.34
+      ],
+      "puckcast": [
+        0.663,
+        6.1
+      ]
+    },
+    {
+      "id": 2026020569,
+      "game": "UTA @ EDM",
+      "start_utc": "2026-12-19T20:30:00Z",
+      "status": "FINAL",
+      "goals": [
+        2,
+        3
+      ],
+      "momentum": [
+        0.586,
+        6.26
+      ],
+      "puckcast": [
+        0.5571,
+        6.300000000000001
+      ]
+    },
+    {
+      "id": 2026020570,
+      "game": "TBL @ TOR",
+      "start_utc": "2026-12-20T00:00:00Z",
+      "status": "FINAL",
+      "goals": [
+        5,
+        1
+      ],
+      "momentum": [
+        0.398,
+        6.28
+      ],
+      "puckcast": [
+        0.342,
+        5.9
+      ]
+    },
+    {
+      "id": 2026020571,
+      "game": "STL @ WSH",
+      "start_utc": "2026-12-20T00:00:00Z",
+      "status": "FINAL",
+      "goals": [
+        5,
+        2
+      ],
+      "momentum": [
+        0.549,
+        6.62
+      ],
+      "puckcast": [
+        0.6137,
+        null
+      ]
+    },
+    {
+      "id": 2026020572,
+      "game": "LAK @ CBJ",
+      "start_utc": "2026-12-20T00:00:00Z",
+      "status": "FINAL",
+      "goals": [
+        5,
+        6
+      ],
+      "momentum": [
+        0.486,
+        5.6
+      ],
+      "puckcast": [
+        0.4594,
+        5.7
+      ]
+    },
+    {
+      "id": 2026020573,
+      "game": "MTL @ MIN",
+      "start_utc": "2026-12-20T00:00:00Z",
+      "status": "FINAL",
+      "goals": [
+        4,
+        3
+      ],
+      "momentum": [
+        0.622,
+        6.02
+      ],
+      "puckcast": [
+        0.62,
+        5.2
+      ]
+    },
+    {
+      "id": 2026020574,
+      "game": "DAL @ WPG",
+      "start_utc": "2026-12-20T00:00:00Z",
+      "status": "FINAL",
+      "goals": [
+        2,
+        4
+      ],
+      "momentum": [
+        0.499,
+        5.87
+      ],
+      "puckcast": [
+        0.4338,
+        5.699999999999999
+      ]
+    },
+    {
+      "id": 2026020575,
+      "game": "SJS @ VAN",
+      "start_utc": "2026-12-20T03:00:00Z",
+      "status": "PENDING",
+      "goals": null,
+      "momentum": [
+        0.431,
+        6.62
+      ],
+      "puckcast": [
+        0.4184,
+        6.7
+      ]
+    }
+  ]
+}
