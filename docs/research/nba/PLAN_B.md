@@ -63,7 +63,7 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 | SIZE-06 | Existing wager exposure optimization | Pending |
 | SIZE-07 | Fractional Kelly evaluation | Fixed grid tested on six signals |
 | SIZE-08 | Portfolio drawdown analysis | Pending |
-| SIZE-09 | Out-of-sample sizing validation | Prospective validation pending |
+| SIZE-09 | Out-of-sample sizing validation | [Approved forward collection](../decisions/2026-12-19-nba-kelly-forward.md) from Dec 20 · 15 development and 15 validation dates |
 
 ## Scope of established feature evidence
 
@@ -97,4 +97,3 @@ Fractional Kelly is a research comparison, not permission to change frozen sizin
 Begin with source reconciliation and FEAT-01 evidence, collect contemporaneous external projections, compare internal models on identical authoritative chronology and authentic price cohorts, then evaluate sizing with its own uncertainty/exposure evidence. Threshold selection stays within chronological development; previously examined periods are not untouched holdouts.
 
 Each completed task records exact versions/hashes, exclusions, code commit, chronological fit/test boundaries, uncertainty and decision under `docs/research/decisions/`. Operational integration follows [the research-to-development protocol](../../handoff/RESEARCH_TO_DEVELOPMENT.md), with regression evidence, review and a separate authority decision. No production probability, tier, calibration or sizing change is authorized by this plan.
-
