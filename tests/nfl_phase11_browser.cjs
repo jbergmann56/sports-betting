@@ -36,6 +36,17 @@ async function run() {
       const detail = page.locator('.more').first()
       assert.match(await detail.innerText(), /Prior EV/)
       assert.match(await detail.innerText(), /Segment P&L per bet/)
+      if (positive[0].history) {
+        const summary = detail.locator('summary')
+        assert.match(await detail.innerText(), /Opening observed|Stale|Missing|Blocked/)
+        if (await summary.count()) {
+          await summary.click()
+          const entries = detail.locator('.tick')
+          assert.equal(await entries.count(), positive[0].history.ticks.length)
+          assert.match(await entries.first().innerText(), /EV/)
+          assert.ok(await detail.evaluate(e => e.scrollWidth <= e.clientWidth + 1))
+        }
+      }
       await filters.first().selectOption('All rows')
       assert.equal(await rows.count(), all.length)
       const times = await rows.locator('td:first-child small').allTextContents()
@@ -48,12 +59,15 @@ async function run() {
         await filters.nth(i+1).selectOption('All')
       }
       await filters.last().selectOption('4W P&L')
+      const cash = await rows.locator('td:nth-child(7)').allTextContents()
+      const values = cash.map(x=>x==='—' ? -Infinity : Number(x.split(' / ')[1].replace(/[$,]/g,'')))
+      assert.deepEqual(values, all.map(r=>r.four?.pnl??-Infinity).sort((a,b)=>b-a))
       if (all.some(r=>r.four)) {
         await rows.first().locator('button').click()
         assert.match(await detail.innerText(), /Segment P&L per bet .*n=\d+/)
       }
       await filters.last().selectOption('Model EV')
-      assert.equal(await rows.first().locator('td').nth(3).innerText(),
+      assert.equal((await rows.first().locator('td').nth(3).innerText()).split('\n')[0],
         '+'+(Math.max(...positive.map(r=>r.ev))*100).toFixed(2)+'%')
       await page.locator('[data-reset]').click()
       assert.equal(await rows.count(), positive.length)
