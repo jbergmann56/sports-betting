@@ -79,6 +79,13 @@ Exit requires a reproducible report, verified prospective evidence and defensibl
 
 ### NFL Phase 10 — Operational maturity
 
+December 19 review tightened scheduled evidence checks for complete input pins, full semantic
+replay, scheduled event coverage and earliest kickoff. All three scheduled runs passed again.
+
+**In progress, December 19.** The [monitoring and recovery record](docs/operations/nfl-phase10.md)
+documents the read-only checks, all three scheduled replays, isolated v3 fallback and v4 restoration,
+and the application-owner acceptance checklist. Seven-day certification and operational sign-off remain open.
+
 - [ ] Integrate approved changes through the application owner. Automate calibration, performance, drift and data-quality monitoring.
 - [ ] Test rollback, set recertification intervals and complete operational acceptance with documented release and data identities.
 
