@@ -1,4 +1,8 @@
-# NBA interactive chat sheet — December 18, 2026
+# NBA interactive chat sheet — standing default from December 19, 2026
+
+Apply automatically to every NBA sheet, refresh and pasted board. Use the [authoritative fields](nba-authoritative-fields.md). Start with the dates, Central read time, evidence status, game count, positive model rows and distinct contracts. In text chat, show all active rows in a chronological table. Exact release IDs and shared evidence or cutoff notes may appear immediately below it. When no signals qualify, explicitly report zero and distinguish blocked or missing inputs. Never count multiple releases on one selection as independent contracts.
+
+For multiple dates, retain separate sealed inputs and combine only the requested games in the display. Identify any recovered tip time and its source. Never fill a missing pasted price from another snapshot. Keep pasted prices provisional. Preserve removed rows in the original master, outside the active table.
 
 Render the sealed run's `nba_inline.html` inline where interactive HTML is supported.
 In text-only clients show the chronological table and evidence caveats with the interactive file.

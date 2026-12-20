@@ -65,6 +65,8 @@ These are mandatory project rules for all contributors and assistants. Read [doc
 
 Follow the [temporary worktree policy](docs/engineering-policy.md#temporary-worktrees) when creating, relocating or retiring a checkout.
 
+For every NBA betsheet, follow the [NBA in-chat default](docs/engineering-policy.md#nba-chat-bet-sheet-layout-approved-december-19-2026) and show the [positive-EV table](docs/betsheets/nba-inline-layout.md) directly in chat alongside the interactive view and complete exports.
+
 ## Scheduled model-work reports
 
 Follow the required per-run analysis reporting setting in docs/engineering-policy.md. Applies to all sports, including blocked/unchanged runs; preserve task scope and pause status.

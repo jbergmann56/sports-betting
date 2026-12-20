@@ -938,9 +938,12 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 - [x] Grade eligible pregame research records, aggregate calibration and paper performance, and read verified account cash separately with an explicit reviewed-link gate. No history or account writes.
 - [ ] Collect future finals and extend reviewed pre-bet links when evidence exists. Historical market validation requires authentic pregame Bovada prices for the seasons being tested.
 
-## NBA betsheet priorities — December 18, 2026
+## NBA betsheet priorities — December 19, 2026
 
-Implementation branch, pending integration and scheduled verification. See the
+- [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
+
+Deployed. The 7 AM Central job has 4/7 clean mornings through December 19.
+The next operational check is the blocked 5 PM refresh. See the
 [NBA delivery contract](docs/betsheets/nba-inline-layout.md).
 
 ### High priority
@@ -949,24 +952,30 @@ Implementation branch, pending integration and scheduled verification. See the
 - [x] Include signed American odds alongside each selection in the short sheet, inline view, CSV and Excel.
 - [x] Generate a standardized chronological interactive NBA chat view with filters, counts, comparison EV, Kelly, cash and evidence.
 - [x] Generate a rolling seven-day dashboard from morning log attempts, capture receipts, sheet counts, seals and frozen replays.
-- [ ] Operational review after seven consecutive clean days. Verify the integrated batch, rerun the checks and resolve any discrepancies before certification.
-- [ ] Separate data issue: resolve split Clippers identity through a reviewed historical reconciliation. Preserve original release inputs.
+- [ ] Review after seven consecutive clean mornings, December 22 at the earliest. Recheck capture receipts, archives, sheet counts and frozen replays before certification.
+- [x] Reconcile the two Clippers names in research and preserve the frozen evidence. The production block remains active pending the separate RC1 evaluation below.
 
-### Medium priority — planned
+### Medium priority
 
 - [ ] Closing-line value. Match original pregame quotes to the final verified pre-tip Bovada quote by event, market, side and line. Report price changes and line moves separately with explicit missing closing evidence.
 - [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
-- [ ] Intraday refresh. Archive each fresh pull independently and compare prices, lines, EV and signal changes to the prior snapshot. Preserve the original pre-bet record and flag stale or absent prices.
+- [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
 [Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)
 
-## NBA certification — December 18, 2026
+## NBA certification — December 19, 2026
+
+- [x] December 16–19 were clean. December 19 scheduled run `20261219T130321Z` exited 0 with 48 rows, an intact archive and a reproduced replay. The December 18 evening manual failure remains visible and excluded.
 
 - [x] Keep manual tests and extra task launches in the dashboard audit table outside the scheduled streak. Preserve the morning log and replay gates. A manual pass never fills a missed or failed morning.
 - Verification: python -m unittest tests.test_nba_priorities tests.test_cli_morning (15 passed). Includes delayed start, explicit manual, extra launch, missing day, failed scheduled run and exact legacy annotation matching.
 
-## NBA intraday and identity follow-up — December 18, 2026
+## NBA intraday and identity follow-up — December 19, 2026
 
-- [x] Intraday implementation for noon and 5 PM CT with fresh Bovada snapshots, sealed movements and separate task logs. Verify the first two automatic executions after deployment.
+- [x] December 18 manual refresh passed. All 24 rows had no previous price for that slate.
+- [ ] December 19 noon refresh succeeded. The 5 PM refresh blocked capture `20261219T230002Z_6fa864` on the ID, freshness or pregame guard. Diagnose before counting a clean cycle. Manual sheets remain separate.
 - [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
-- [ ] Independent candidate validation and approved versioned release before changing the production block. The 7 AM certification and Plan B research jobs remain separate.
+- [x] Retrospective RC1 comparison covered 15 Clippers games (3 morning pins and 12 reconstructions) and 116 controls. The owner approved [prospective shadow evaluation](https://github.com/jbergmann56/sports-betting/blob/3890447222847c51dfa6e4ab11584abf899b83b5/docs/research/decisions/2026-12-18-nba-lac-shadow.md).
+- [ ] Collect 30 pregame pairs at the daily 8:10 AM Central check. **0/30** through December 19. The first check at 8:13 AM found no Clippers game on the scheduled board and no confirmed misses. Never backfill.
+- [ ] After 30 matched finals, review paired Brier loss with weekly uncertainty, margin and total errors, and log loss. Keep R4 and its split guard unchanged unless separately approved.
+- [ ] Continue [Plan B research](https://github.com/jbergmann56/sports-betting/pull/60) independently of certification and [RC1](https://github.com/jbergmann56/sports-betting/pull/96).
