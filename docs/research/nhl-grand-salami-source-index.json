@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-04",
+  "reviewed_on": "2026-12-20",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -176,7 +176,11 @@
     "recency_sensitivity_protocol_registered": true,
     "recency_sensitivity_implementation_verified": true,
     "recency_sensitivity_prospective_scored_slates": 0,
-    "recency_sensitivity_protocol_path": "docs/research/plans/2026-12-05-nhl-grand-salami-recency-sensitivity.md"
+    "recency_sensitivity_protocol_path": "docs/research/plans/2026-12-05-nhl-grand-salami-recency-sensitivity.md",
+    "prospective_paired_cohort_saved_dates_audited": 4,
+    "prospective_paired_cohort_saved_games_audited": 30,
+    "prospective_paired_cohort_eligible_slates_audited_through_2026_12_19": 0,
+    "paired_cohort_readiness_checkpoint_path": "docs/research/decisions/2026-12-20-nhl-gs-paired-cohort-readiness.md"
   },
   "guardrails": [
     "Original V14 totals is an audit replay only: positive half-line push probability is not a legal settlement distribution",
@@ -359,5 +363,37 @@
     "declared_nov6_v15_source_csv_archive_members": 0,
     "exact_historical_v15_issued_ledger_recovered": false,
     "prospective_paired_gs_cohort_recovered_from_export": false
+  },
+  "paired_cohort_readiness_audit_2026_12_20": {
+    "night_start_date_ct": "2026-12-19",
+    "checkpoint_ct": "2026-12-20T00:00:00-06:00",
+    "dates_audited": 4,
+    "games_audited": 30,
+    "direct_total_sides": 8,
+    "constituent_total_sides": 60,
+    "direct_original_quote_times_present": 0,
+    "constituent_original_quote_times_present": 0,
+    "eligible_primary_dates": 0,
+    "prospective_rows_added": 0,
+    "december_19_goals": 57,
+    "december_19_direct_total": 53.5,
+    "december_19_v15_over_probability": 0.6309363492318213,
+    "december_19_v15_brier_log": [
+      0.27241595663667234,
+      0.4605502943786605
+    ],
+    "december_19_market_sum_over_probability": 0.5977553044094014,
+    "december_19_market_sum_brier_log": [
+      0.32360159026154667,
+      0.5145737987233918
+    ],
+    "evidence_class": "retrospective capture-readiness audit; not prospective validation",
+    "result_path": "docs/research/results/2026-12-20-nhl-gs-paired-cohort-readiness.json",
+    "decision_path": "docs/research/decisions/2026-12-20-nhl-gs-paired-cohort-readiness.md",
+    "script_sha256": "5b80723dc62d292eed37b9c0ec73acf0ae91413b0db2b5bdeb0b88fa9fd5e837",
+    "test_sha256": "3fb29051307fa63cac4be0a3b5dd6647a979580eaae2a9c5cdcb389cd73e4c1c",
+    "result_sha256": "51fe3c7a2bf3efc5a2aa6e4b5e5b794e3732d84e5b3f84d0c70325282de80a97",
+    "tests_passed": 6,
+    "operational_scoring_changed": false
   }
 }

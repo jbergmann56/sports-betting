@@ -17,3 +17,5 @@ A discussion is never evidence that a model was promoted. The model registry and
 - [Source index](nhl-grand-salami-source-index.json): pinned GitHub commits/blobs, private source digests and actual-store synchronization status.
 
 The NHL code and detailed recovery evidence are pinned to `sport/nhl`; shared modeldata work is on open PRs #21 and #22. These references do not imply integration on `main` or an authorized model release.
+
+- [December 20 paired-cohort readiness checkpoint](decisions/2026-12-20-nhl-gs-paired-cohort-readiness.md): four saved dates audited, zero qualifying prospective rows; December 19 settlement is descriptive only.

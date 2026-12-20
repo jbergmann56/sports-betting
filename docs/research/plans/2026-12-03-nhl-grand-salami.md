@@ -404,3 +404,12 @@ Filter `exports/market_quotes.csv` to `sport=NHL`, then count market labels and 
 | Exact declared Nov 6 source CSV members | 0 | Three indexed V15 values still lack source-byte readback |
 
 Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME` statuses. Those labels are archive metadata, not independent quote-timestamp certification. No new calibration, Brier/log loss, EV, ROI or uncertainty estimate follows from this inventory. Keep exact issued historical V15 ledger, qualifying paired GS slate and operational SQLite readback gates false. Next obtain the original November 6 score CSV and feature manifest from an approved private source, or a complete same-book prospective direct-GS/constituent slate. The Oct 25 original spread scoring checkpoint remains recovered within its prior quote-time limits. No model, V11 scoring, account data, tier, stake or wager changed.
+
+
+## Run status — 2026-12-20 paired-cohort readiness and December 19 settlement
+
+**Priority 2 data gate: still BLOCKED; 0 eligible prospective rows.** The [readiness checkpoint](../decisions/2026-12-20-nhl-gs-paired-cohort-readiness.md) audits the latest saved runs on December 11, 12, 13 and 19: 4 dates, 30 games, 8 direct Grand Salami total sides and 60 constituent total sides. Every direct and constituent side has a missing original quote timestamp. December 19 also lacks certified official IDs, authenticated same-book identity and an explicit settlement rule. No date enters the preregistered five-minute primary cohort.
+
+The December 19 nine-game slate is settled descriptively at 57 goals, Over 53.5. The frozen saved V15 independent-Poisson probability (.630936) scores Brier .272416 and log loss .460550; the sum-of-lines Poisson control (.597755) scores .323602 and .514574. This is one retrospective diagnostic with unverified quote timing, not prospective validation, calibrated price EV or a promotion result. Six boundary/probability tests pass. Frozen V11 scoring, roles, tiers, accounts, staking and the operational roadmap are unchanged.
+
+Next: count only a future pre-outcome manifest with official slate IDs, authenticated same-book direct and constituent quotes, explicit rules, and original per-quote timestamps within five minutes. Continue the exact historical issued-V15 ledger search independently; do not substitute the clone or this saved slate.
