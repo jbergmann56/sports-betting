@@ -1,5 +1,7 @@
 # NFL — model and bet-sheet authority
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session. See the [NFL betsheet roadmap](../../ROADMAP.md#nfl-betsheet-phases-1115).
+
 The [Phase 10 operating procedure](../operations/nfl-phase10.md) covers scheduled evidence,
 calibration and forecast drift, rollback rehearsal and owner acceptance. Preserve Phase 5
 certification independence and all existing approval boundaries.
