@@ -998,3 +998,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile the recovered Washington–Toronto totals pair to official actual start. [Report](docs/research/decisions/2026-12-21-nhl-wsh-tor-start.md).
 - [x] Measure December 21 moneyline probability agreement across both native models and both publishers. [Report](docs/research/decisions/2026-12-21-nhl-ml-pregame-agreement.md).
 - [x] Quantify home-win calibration on two matched native and external moneyline slates. [Report](docs/research/decisions/2026-12-21-nhl-matched-home-ml-calibration.md).
+- [x] Reconcile the first December 21 final and grade paired moneyline and puck-line forecasts. [Report](docs/research/decisions/2026-12-21-nhl-first-final-ml-pl.md).
