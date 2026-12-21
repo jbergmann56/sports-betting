@@ -1,4 +1,4 @@
-"""The game outlook cannot turn into new prices, wager rows or validation records."""
+"""Only sealed win forecasts can price pregame moneylines, with zero allocation."""
 import json
 import os
 import shutil
@@ -51,6 +51,36 @@ class MorningOutlook(unittest.TestCase):
         self.assertIn("A &lt;3 @ B", html)
         self.assertIn("Away win 45.00%", html)
         self.assertIn("Away margin -1.25 pts", html)
+
+    def test_moneyline_only_and_quote_boundaries(self):
+        with patch.object(w8, "study", return_value=(self.info, {"2": self.frozen})):
+            game, = self.run_view()[0]
+        ref = dict(self.row, period="Full Game", market="Moneyline", side="Away", selection="A <3",
+                   line="", odds="+150", quote_id="q", status_reason="Original ML eligibility not met",
+                   cash_pnl="9", ev="1", p_win="1", adjusted_kelly="1")
+        q = dict(live="0", physical_game="1", quote_status="OFFERED_PREGAME", event_id="1",
+                 price_id="q", market_id="m", outcome_id="o", quote_source="Bovada",
+                 start_utc=self.start, snapshot_as_of_utc="2026-12-21T12:00:00Z",
+                 received_utc="2026-12-21T12:00:01Z")
+        def row(ref=ref, q=q, game=game):
+            return daily.challenger_row(ref, q, game, self.receipt["selection_utc"], "2026-12-21T13:01:00Z")
+        away = row()
+        self.assertEqual((away["p_win"], away["p_push"], away["p_loss"]), (.45, 0, .55))
+        self.assertAlmostEqual(away["ev"], .125)
+        self.assertAlmostEqual(away["full_kelly"], .125 / 1.5)
+        self.assertEqual((away["adjusted_kelly"], away["cash_pnl"], away["production"]), (0, "", "NO"))
+        home = row(dict(ref, side="Home", selection="B", odds="-200"))
+        self.assertAlmostEqual(home["ev"], -.175)
+        self.assertEqual(home["p_win"], .55)
+        for blocked in (row(q=dict(q, live="1")), row(q=dict(q, price_id="")),
+                        row(q=dict(q, snapshot_as_of_utc="2026-12-19T00:00:00Z")),
+                        row(q=dict(q, received_utc="2026-12-21T13:00:01Z")),
+                        row(game=dict(game, **{"Source status": "BLOCKED_REPEAT_POSTSEASON"})),
+                        row(dict(ref, odds="nan")), row(dict(ref, selection="B")),
+                        row(dict(ref, market="Spread")), row(dict(ref, market="Total")),
+                        row(dict(ref, status_reason="MISSING_OR_INCONSISTENT_PAIR"))):
+            self.assertEqual(blocked["numeric_score_status"], "UNSCORED")
+            self.assertEqual((blocked["ev"], blocked["p_win"], blocked["adjusted_kelly"]), ("", "", ""))
 
     def test_blocked_fixtures(self):
         def check(expected):

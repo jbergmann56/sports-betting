@@ -186,8 +186,19 @@ The basic command and results-only tests also run without model libraries.
 The same `--include-phases` command also reads the [December 20 study](../research/decisions/2026-12-20-ncaafb-postseason-challenger.md)
 from `postseason_w8_active_20261220_v1`. The installer verifies the receipt,
 parameters, 31 forecasts and four exclusions before switching the morning task.
-The exact release is `NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220`. This is a
-read-only forecast comparison. No fit, new quote pricing or grading runs here.
+The exact release is `NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220`. The study stays read-only.
+The combined output prices its two full-game moneyline sides using the
+verified away win probability, its home complement, zero push and the
+shared American-odds pricing function. Only quotes timestamped at or after
+the study seal and received by pregame selection qualify. Retain the exact
+release and quote IDs. Exclude live, unverified, inconsistent and unsupported
+offers. This comparison does not fit, calibrate, settle or authorize anything.
+
+Choose **Postseason challenger** in the Model filter for the research-only
+moneylines. The full workbook compares EV for the same quote across releases.
+Full Kelly is diagnostic and adjusted Kelly is zero. No spread or total
+probability distribution exists in this release. Projected margin remains
+context. Any such model would require a separate research decision.
 
 Match confirmed pregame listings by Bovada event, ESPN game, ordered team IDs,
 matchup and exact kickoff. Only selections at or after the study seal can

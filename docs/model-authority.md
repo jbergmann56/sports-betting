@@ -81,3 +81,12 @@ and `NCAAFB_P7_JOINT_TILT_20261219_V1` are research only. Their full Kelly
 is diagnostic and scored rows have zero adjusted allocation. No promotion,
 refit, change to original authorization or replacement of the December 19
 forward commitment is part of this integration.
+
+2026-12-21 NCAAFB postseason pricing. The combined view may compare
+`NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220` against eligible Bovada pregame
+moneylines for research only. Receipt SHA-256
+`9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17`.
+Use sealed win probabilities without refitting or shrinkage. Full Kelly
+is diagnostic, adjusted Kelly zero. No spread, total, cash attribution,
+allocation or model promotion. The original releases and both forward
+validation cohorts remain unchanged.
