@@ -39,7 +39,7 @@ from typing import Optional
 
 from gambling.betsheets import contract as c
 
-LINKER = "gambling.accounts.sheet_links/4"
+LINKER = "gambling.accounts.sheet_links/5"
 ADMISSIBLE_SEAL = "INTACT"
 SEALED_SHEET = "betsheet_v1.csv"
 SPORTS = ("NBA", "NFL")
@@ -366,6 +366,25 @@ def _no_link(base: dict, cls: str, code: str, reason: str) -> list[dict]:
     return [{**base, "attribution_class": cls, "reason_code": code, "reason": reason}]
 
 
+# Retrospective timing evidence only. The game book reports minutes, so use
+# the beginning of the documented minute as an exclusive lower bound on tip.
+# No model, capture, CLV or scheduling path consumes these adjudications.
+_REVIEWED_NBA_STARTS = {
+    ("34624998", "San Antonio Spurs", "Memphis Grizzlies",
+     _t("2026-12-09T02:30:00Z"), _t("2026-12-09T02:45:00Z")): (
+         _t("2026-12-09T02:48:00Z"), "0022601230",
+         "https://statsdmz.nba.com/pdfs/20261208/20261208_SASMEM_book.pdf#page=9"),
+}
+
+
+def _timing_review(ticket, leg, row):
+    if (ticket["away"], ticket["home"]) != (row.get("away"), row.get("home")):
+        return None
+    key = (str(leg.get("event_id")), ticket["away"], ticket["home"],
+           _t(row.get("start_time_utc")), _t(leg.get("event_date")))
+    return _REVIEWED_NBA_STARTS.get(key)
+
+
 def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
     """The link rows for one ticket (first is primary). Every ticket gets a reason_code."""
     base = dict(bovada_reference=t["bovada_reference"], sport=t["sport"], market=t["market"], side=t["direction"],
@@ -396,12 +415,14 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
     same = [r for r in rows if r.get("sport") == t["sport"] and _contract_match(t, leg, r, line)]
     timed = [(r, _chronology(r, placed)) for r in same]
     if same and t["sport"] == "NBA":
-        # A later reschedule must never silently rescue a ticket from an earlier cutoff.
         event_time = _t(leg.get("event_date"))
-        if not event_time or placed >= event_time or any(
-                ch == "VERIFIED" and placed >= _t(r["start_time_utc"]) for r, ch in timed):
-            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
-                            "TIP_UNVERIFIED: placement must precede both ticket and sheet start times")
+        for r, ch in timed:
+            if ch != "VERIFIED":
+                continue
+            review = _timing_review(t, leg, r)
+            if not event_time or placed >= (review[0] if review else min(event_time, _t(r["start_time_utc"]))):
+                return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
+                                "TIP_UNVERIFIED: placement must precede the verified pregame cutoff")
     cands = [r for r, ch in timed if ch == "VERIFIED" and r["_seal"] == ADMISSIBLE_SEAL]
     if not cands:
         invalid = [r for r, ch in timed if ch == "VERIFIED"]
@@ -467,6 +488,10 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
             evidence = (f"receipt_sha256={r['_receipt_sha']} ticket_start={leg['event_date']} "
                         f"sheet_start={r['start_time_utc']} original_release={r['model_release_id']} "
                         f"original_wager_authorized={r['release_wager_authorized']}")
+            review = _timing_review(t, leg, r)
+            if review:
+                cutoff, game_id, url = review
+                evidence += f" reviewed_tip_bound={cutoff.isoformat()} nba_game={game_id} source={url}"
             reason = f"{reason} | {evidence}" if reason else evidence
         links.append({**base, **common, "attribution_class": cls, "reason_code": code, "reason": reason,
                       "release_id": rel, "signal_basis": basis if sig else f"NOT_SIGNAL:{basis}", "segment": seg,

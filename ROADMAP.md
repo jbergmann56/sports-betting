@@ -1071,7 +1071,8 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 ## NBA betsheet priorities — December 21, 2026
 
 - [x] [P0 attribution copy replay](docs/reconciliation/2026-12-21-nba-p0-verification.md) verified placement gates, sealed receipts, prior-version protection and cash conservation.
-- [ ] Review exclusions and complete release checks before publishing a new link version. P1 remains separate for 4W and YTD windows and delivery parity.
+- [x] Independently checked the official game book against the original placement records and captured outcome IDs. Linker /5 preserves the original model views on replay.
+- [ ] P1 covers 4W and YTD windows and delivery parity.
 
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 

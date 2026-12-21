@@ -134,6 +134,6 @@ Two deviations to confirm with ChatGPT:
 - `retrospective_shadow` is added for the NFL look-back's former champion (`stale_champion`), now a SHADOW release; labelling it a challenger would be wrong.
 - `derived_complement` is accepted in the vocabulary but nothing produces it yet: no report derives the opposite side's probability from the selected side's.
 
-## NBA pregame evidence · linker /4
+## NBA pregame evidence · linker /5
 
-Require exact event ID, game period, market, side and line, a sealed scored artifact, original authorization, and an authenticated offered Bovada price received by score time. Placement must precede both recorded start times. Exclude ties between latest runs and duplicated release rows. Preserve detailed exclusion reasons and raw cash. [Evidence checks and release gates](../reconciliation/2026-12-21-nba-p0-verification.md).
+Require exact event ID, game period, market, side and line, a sealed scored artifact, original authorization, and an authenticated offered Bovada price received by score time. Placement must precede both recorded starts unless a separately reviewed official start bound applies to that exact event, matchup and pair of clocks. Exclude ties between latest runs and duplicated release rows. Preserve detailed exclusion reasons and raw cash. [Evidence checks and release gates](../reconciliation/2026-12-21-nba-p0-verification.md).

@@ -32,6 +32,25 @@ def row(run, scored, **kw):
 
 
 class Classify(unittest.TestCase):
+    def test_reviewed_start_is_event_specific_and_does_not_bypass_evidence(self):
+        teams = dict(away="San Antonio Spurs", home="Memphis Grizzlies")
+        def resolve(at="02:47:59", event=34624998, start="02:30", name="Memphis Grizzlies", **kw):
+            leg = dict(event_id=event, event_date="2026-12-09T02:45:00Z", period="Game")
+            t = ticket(**teams, placed_utc=f"2026-12-09T{at}Z", legs_json=json.dumps([leg]))
+            r = row("A", "2026-12-08T23:00:00Z", event_id=str(event),
+                    start_time_utc=f"2026-12-09T{start}:00Z", away=teams["away"], home=name, **kw)
+            return classify(t, [r], FIRST)[0]
+        verified = resolve()
+        self.assertEqual(verified["attribution_class"], "SHEET_SIGNAL_EXACT")
+        self.assertIn("0022601230", verified["reason"])
+        self.assertIn("02:48", verified["reason"])
+        for change in (dict(at="02:48:00"), dict(at="02:49:00"), dict(event=999),
+                       dict(start="02:00"), dict(name="other"), dict(_seal="MODIFIED"),
+                       dict(_receipt_sha=None), dict(score_as_of_utc="2026-12-09T02:46:00Z")):
+            with self.subTest(change=change):
+                self.assertEqual(resolve(**change)["attribution_class"], "NOT_ON_SHEET")
+
+
     def test_placement_requires_both_pregame_clocks_and_a_receipt(self):
         r = row("A", "2026-12-09T14:00:00Z")
         for fields, changes, marker in [

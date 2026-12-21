@@ -174,4 +174,4 @@ The [closing-line tracker](../operations/nba-clv.md) retains original public-fee
 
 ## P0 cash attribution · December 21, 2026
 
-[Linker /4](../reconciliation/2026-12-21-nba-p0-verification.md) verifies pregame receipt integrity and both placement deadlines before crediting a release. Copy replay only. Production R4, R3, V3 and scheduled research remain unchanged.
+[Linker /5](../reconciliation/2026-12-21-nba-p0-verification.md) verifies pregame receipt integrity and both placement deadlines before crediting a release. A documented official start bound can resolve conflicting schedules for historical accounting only. Production R4, R3, V3 and scheduled research remain unchanged.
