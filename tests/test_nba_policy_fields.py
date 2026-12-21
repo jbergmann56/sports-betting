@@ -145,6 +145,11 @@ if __name__ == "__main__":
 class LinkedCash(unittest.TestCase):
     """Actual cash from ticket_sheet_links (attribution spec): signal links settled by the row's quote time."""
 
+    def test_old_link_run_blocks_cash_even_with_legacy_totals(self):
+        from gambling.pipeline.nba_v1 import _cash
+        actual = dict(run_id=6, sheet_links=dict(blocked="RELINK_REQUIRED"), attribution_status="STRICT_PREBET_LINKS")
+        self.assertEqual(_cash(r(original_tier="B"), actual), {"cash_coverage": "BLOCKED: RELINK_REQUIRED"})
+
     def test_segment_sum_and_cutoff(self):
         from gambling.pipeline.nba_v1 import _cash
         seg = dict(release_id="NBA_R4_V27_20261030", market="Spread", segment="B")

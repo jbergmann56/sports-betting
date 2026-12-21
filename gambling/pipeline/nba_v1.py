@@ -72,6 +72,8 @@ def row_segment(row: dict) -> Optional[tuple]:
 def _linked_cash(row: dict, actual: dict, links: dict, ledger_to) -> dict:
     """Actual cash of settled tickets linked (exact or price-difference) to this row's release, market and segment,
     settled before this row's quote time."""
+    if links.get("blocked"):
+        return dict(cash_coverage="BLOCKED: " + links["blocked"])
     key = row_segment(row)
     src = (f"ticket links (link run {links.get('link_run_id')}, accounts import {links.get('accounts_run_id')}, "
            f"export through {ledger_to})")
