@@ -343,6 +343,10 @@ and a reason. The nested receipt records the study hash and coverage.
 The 22 price records per game, eight visible columns, movement, EV, Kelly,
 authorization, cash and positive-signal counts are unchanged.
 
+## NBA linked cash · candidate /5
+
+An outdated link run blocks linked NBA cash until relinked. Keep values blank and show the coverage reason. Preserve settlement separately. See [NBA attribution verification](../reconciliation/2026-12-21-nba-p0-verification.md).
+
 ### Primary NCAAFB output · December 21, 2026
 
 Fresh morning runs publish the combined interactive board, workbook, positive

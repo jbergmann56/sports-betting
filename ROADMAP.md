@@ -1068,12 +1068,17 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 
 - [x] Adopt the [worktree checks](docs/branch-strategy.md#worktree-checks). Verified three merged tips against fetched `origin/main` at `895bb76` with `git merge-base --is-ancestor` and removed their checkouts. Moved NFL phases 1 and 2 under `.worktrees/Sports-Betting/`. Verified all five branch tips and matching SHA-256 hashes for the history database copies. No model or accounting changes.
 
-## NBA betsheet priorities — December 19, 2026
+## NBA betsheet priorities — December 21, 2026
+
+- [x] [P0 attribution copy replay](docs/reconciliation/2026-12-21-nba-p0-verification.md) verified placement gates, sealed receipts, prior-version protection and cash conservation.
+- [x] Independently checked the official game book against the original placement records and captured outcome IDs. Linker /5 preserves the original model views on replay.
+- [x] Verify atomic publication by injecting a ticket insert failure and checking the prior link version remains intact.
+- [ ] P1 covers 4W and YTD windows and delivery parity.
 
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 
-Deployed. The 7 AM Central job has 4/7 clean mornings through December 19.
-The next operational check is the first automatic refresh after the tip-time fix. See the
+The 7 AM Central job recorded 6/7 clean mornings through December 21. All 35 original files verified intact on recheck. RC1 has 2/30 pairs and Kelly has 0/30 qualifying dates.
+Both December 20 refreshes passed. The next check is the live closing-feed audit. See the
 [NBA delivery contract](docs/betsheets/nba-inline-layout.md).
 
 ### High priority
