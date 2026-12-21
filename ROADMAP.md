@@ -940,6 +940,9 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 
 ## NBA betsheet priorities — December 19, 2026
 
+- [x] [R3 shadow total consistency](docs/reconciliation/2026-12-20-nba-r3-shadow-total.md) · Reproduced the native probability mismatch, separated the V3 research row and replayed both December 21 inputs with R4 parity.
+- [ ] December 21 after 7 AM CT · Verify the scheduled run, sealed exports, R3 coverage, input pins and certification dashboard. Preserve the audit trail if blocked.
+
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 
 Deployed. The 7 AM Central job has 4/7 clean mornings through December 19.

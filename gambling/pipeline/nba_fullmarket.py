@@ -417,7 +417,9 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                 if partial:
                     tier_check = "NOT_REPLAYED"
                 bases = [("BROAD_V3", r["broad_p_win"], r["broad_p_push"], r["broad_p_loss"])]
-                if r.get("tier_score"):
+                # V3 can compute a B-tier score even when frozen R3 demotes
+                # the total to Shadow. Only the broad research basis exists then.
+                if r.get("tier_score") and not (model == "R3" and m == "Total" and tier == "Shadow"):
                     t = r["tier_score"]
                     bases.insert(0, ("ORIGINAL_TIER", t["p_win"], t["p_push"], t["p_loss"]))
                 for basis, pw, pp, pl in bases:
