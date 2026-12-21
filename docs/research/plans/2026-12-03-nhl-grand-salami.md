@@ -447,3 +447,13 @@ The Oct 25 spread checkpoint's exact artifact/ledger provenance is recovered, bu
 ## December 20, 05:00 CST | December 19 night | P1
 
 [October 25 spread chronology and official outcome reconciliation](2026-12-19-nhl-gs-night.md) matches all five frozen games (14 away, 17 home). Source and tracker saved before scheduled play. Zero of five book coverage flags verified. Keep settlement PENDING and quote timing open. No new prospective rows. P0 and exact V15 blocked. Next require original book receipt or test P2 manifest completeness independently.
+
+
+## Standing user-facing reporting standard
+
+At every run, including blocked, failed and unchanged runs, present the substantive analysis in the run report. Include the objective and hypothesis; exact sources, hashes, date range, population, sample sizes, coverage and inclusion/exclusion; model/release identity, feature cutoff, quote timing and provenance; method, assumptions and baseline; quantitative findings and useful comparisons; uncertainty, calibration, limitations and missing evidence; evidence class and decision impact; changes, tests and commit/PR links; and the full current plan, blockers and next task. Mark unavailable metrics explicitly. Distinguish descriptive, retrospective, synthetic, out-of-sample, prospective and actual cash evidence. Never invent a result or expose private wagering/account data.
+
+
+## December 20, 22:00 CST | December 20 night | P2
+
+[Opening plan and checkpoint](2026-12-20-nhl-gs-night.md). The December 20 artifact was preserved 14,674 seconds before its first represented start and contains 8 games, 144 model-side rows and 112 supported probability rows. It fails the prospective paired protocol because the official schedule has 9 games, the export has 0 direct GS sides, 0 original quote timestamps, 0 stable numeric official IDs and no direct-GS settlement contract. Zero dates were admitted and no outcome metric was computed. Two synthetic audit tests pass. Account and row-level private fields were excluded. P0, P1, P3, P4 and every release boundary remain unchanged.

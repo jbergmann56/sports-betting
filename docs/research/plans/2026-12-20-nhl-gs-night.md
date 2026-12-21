@@ -105,3 +105,45 @@ Publish a decision record only after the preceding evidence gates. Promotion req
 ## Hourly reporting contract
 
 Every run will show the objective, hypothesis, exact source and hash, coverage, inclusion/exclusion, model and cutoff identity, method, baseline, numerical result, uncertainty, evidence class, change since the prior checkpoint, tests, links, full plan status, blockers and exact next task. Unavailable metrics are marked unavailable. The 06:00 report reconciles every item and counts verified work once.
+
+
+## 22:00 CST checkpoint | P2 readiness
+
+### Objective and hypothesis
+
+Test whether the saved December 20 artifact can enter the registered same-book prospective Grand Salami cohort. It must contain the complete official slate, direct Grand Salami and constituent quotes, original observation times, stable official game IDs, a settlement rule and a pre-outcome freeze. The baseline is zero eligible dates.
+
+### Sources, population, chronology and exclusions
+
+- Source: `NHL_Betsheet_2026-12-20_Updated.json`, 208,470 bytes, SHA-256 `1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927`.
+- Library preservation time: 2026-12-20 13:55:25.918674 UTC. Earliest represented start: 18:00 UTC, a 14,674-second lead.
+- The document declares 8 games, 144 model-market-side rows and 112 supported probability rows. It contains 48 ML, 48 PL and 48 individual OU rows. Each of Day-0, Week 8 and V15 has 48 rows, with unsupported V15 non-total rows retained.
+- NHL's official December 20 schedule lists 9 games. OTT at CHI is absent from the artifact.
+- Excluded from output and analysis: all account, cash, wager, balance, stake and row-level quote values. No outcomes were joined and no model was graded.
+
+### Method and result
+
+The aggregate-only audit verifies the source hash, preservation lead, schedule count, market inventory, release labels, direct-GS presence, quote-time presence, official-ID shape and settlement-rule presence. It applies the registered inclusive 300-second window only when source timestamps exist.
+
+| Gate | Result |
+|---|---|
+| Preserved before first represented start | Pass, 14,674 seconds |
+| Complete official slate | Fail, 8/9 games |
+| Direct Grand Salami sides | Fail, 0 |
+| Original quote timestamps | Fail, 0 |
+| Stable numeric NHL game IDs | Fail, 0/8 |
+| Direct-GS settlement rule | Fail, absent |
+| Same-book five-minute window | Not assessable |
+| Dates admitted | 0 |
+
+The result is `FAIL_CLOSED`. Two synthetic unit tests pass, including a private-field redaction case and a complete-shape positive control. Script SHA-256 is `f795490161d0e61a11237e719d5d5cdc789732b8a88605c7410ff5533631a527`. Test SHA-256 is `bff05030dffe3da32bbc2da15d575e263675adc2f26f205206ce3824bec0de75`. Result SHA-256 is `c674060246ee42df699f205f467ed93d3a6177da8e431dbc35ec4dd27881fc84`.
+
+### Uncertainty, evidence class and decision impact
+
+This is a capture-readiness diagnostic. No Brier score, log loss, calibration, EV, ROI, CLV, Kelly or cash metric is available. File preservation before play does not establish original quote timing. The missing official game and direct GS market independently prevent cohort admission. P3 and P4 are unchanged. Frozen V11 scoring and all authorities remain unchanged.
+
+### Status and next action
+
+- Completed: P2 aggregate readiness for the December 20 candidate.
+- Blocked: P0 actual operational receipt/readback, P1 exact issued V15 ledger and original October 25 book receipt, P2 complete timestamped same-book capture.
+- Next: search for a December 20 direct GS receipt or immutable manifest that was preserved pre-outcome. If none exists, resume P1 original-receipt and exact-ledger recovery without repeating prior artifact audits.

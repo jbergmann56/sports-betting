@@ -630,5 +630,43 @@
     "prospective_added": 0,
     "tests": 6,
     "decision": "Keep October 25 PENDING. File chronology and NHL outcomes only."
+  },
+  "gs_20261220_2200": {
+    "night_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-20T22:00:00-06:00",
+    "opening_commit": "858eda4528d659c755f6a3d3cdd6a7e62e993e8d",
+    "item": "P2",
+    "classification": "capture-readiness only; no model grading",
+    "source": {
+      "name": "NHL_Betsheet_2026-12-20_Updated.json",
+      "bytes": 208470,
+      "sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927",
+      "preserved_at_utc": "2026-12-20T13:55:25.918674Z"
+    },
+    "sha256": {
+      "scripts/research/nhl_gs_dec20_readiness.py": "f795490161d0e61a11237e719d5d5cdc789732b8a88605c7410ff5533631a527",
+      "scripts/research/test_nhl_gs_dec20_readiness.py": "bff05030dffe3da32bbc2da15d575e263675adc2f26f205206ce3824bec0de75",
+      "docs/research/results/2026-12-20-nhl-gs-readiness.json": "c674060246ee42df699f205f467ed93d3a6177da8e431dbc35ec4dd27881fc84"
+    },
+    "population": {
+      "document_games": 8,
+      "official_schedule_games": 9,
+      "rows": 144,
+      "supported_probability_rows": 112,
+      "direct_grand_salami_rows": 0
+    },
+    "original_quote_times_present": 0,
+    "stable_numeric_official_ids_present": 0,
+    "preserved_lead_seconds": 14674.081326,
+    "eligible_dates_added": 0,
+    "failures": [
+      "incomplete_official_schedule",
+      "missing_direct_grand_salami_quote",
+      "missing_original_quote_times",
+      "missing_stable_official_game_ids",
+      "missing_direct_gs_settlement_rule"
+    ],
+    "tests": 2,
+    "decision": "FAIL_CLOSED. Preserve every model and operational boundary."
   }
 }
