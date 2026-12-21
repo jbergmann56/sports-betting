@@ -416,3 +416,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Seven-day versus expanding season scoring average](2026-12-21-nhl-expanding-season-benchmark.md)
 - [Prior-season scoring in the opening four weeks](2026-12-21-nhl-opening-prior-season.md)
 - [December 20 native and external moneylines on eight identical games](2026-12-21-nhl-dec20-native-external-ml.md)
+- [Four-way moneyline comparison on 17 matched games](2026-12-21-nhl-two-date-native-external-ml.md)
