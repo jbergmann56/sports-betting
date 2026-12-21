@@ -1,0 +1,110 @@
+{
+  "repository": "jbergmann56/sports-betting",
+  "branch_page_scanned": 100,
+  "branch_inventory_complete": false,
+  "branch_page_continuation": "MTAw",
+  "code_sources": [
+    {
+      "layout": "recovered_code/ncaafb_p7.py",
+      "repository_path": "scripts/research/ncaafb_p7.py",
+      "ref": "dd6a9b423d7f824dbeef861bf25457bd3dd7574e"
+    },
+    {
+      "layout": "recovered_code/ncaafb_p7_forward.py",
+      "repository_path": "scripts/research/ncaafb_p7_forward.py",
+      "ref": "dd6a9b423d7f824dbeef861bf25457bd3dd7574e"
+    },
+    {
+      "layout": "recovered_code/ncaafb_p7_prices.py",
+      "repository_path": "scripts/research/ncaafb_p7_prices.py",
+      "ref": "dd6a9b423d7f824dbeef861bf25457bd3dd7574e"
+    },
+    {
+      "layout": "p6_branch_code/ncaafb_p6.py",
+      "repository_path": "scripts/research/ncaafb_p6.py",
+      "ref": "7dabb0272f330e7fff002ee0e3e5b16df661a35b"
+    },
+    {
+      "layout": "p6_branch_code/ncaafb_p6_check.py",
+      "repository_path": "scripts/research/ncaafb_p6_check.py",
+      "ref": "7dabb0272f330e7fff002ee0e3e5b16df661a35b"
+    },
+    {
+      "layout": "p6_branch_code/ncaafb_p6_report.py",
+      "repository_path": "scripts/research/ncaafb_p6_report.py",
+      "ref": "7dabb0272f330e7fff002ee0e3e5b16df661a35b"
+    },
+    {
+      "layout": "p6_branch_code/ncaafb_p6_inputs.json",
+      "repository_path": "scripts/research/ncaafb_p6_inputs.json",
+      "ref": "7dabb0272f330e7fff002ee0e3e5b16df661a35b"
+    }
+  ],
+  "historical_input_folder": "1TOunn88yC7YV99w9NCrPUpSHz7ocUk5w",
+  "historical_inputs": [
+    {
+      "name": "holdout.csv",
+      "id": "1WHMScy3qt4VCXIbNbk6uz4dzYjbzTSnD"
+    },
+    {
+      "name": "schedule_2025.csv",
+      "id": "1313I9dy8NoYHJFV6KSpnwjwkG1My8g2g"
+    },
+    {
+      "name": "schedule_2024.csv",
+      "id": "1H5dGbwh2HUyDlF9_aDWKmpTnDqKOhZ7d"
+    },
+    {
+      "name": "schedule_2023.csv",
+      "id": "1oJ2rlagN3mMAfjZYlm8WEhLRSZO43Q4o"
+    },
+    {
+      "name": "training.csv",
+      "id": "1jr7I2Z8AZykEJkEC6hg8S_WKTtYM21_D"
+    },
+    {
+      "name": "schedule_2022.csv",
+      "id": "1js24n_HiTX7oVZYLm7o3eJPih2vhCaiH"
+    },
+    {
+      "name": "schedule_2021.csv",
+      "id": "1z_fCRdHd2r1hpAwz_FAv5dKZw2ZI_nl5"
+    },
+    {
+      "name": "schedule_2019.csv",
+      "id": "1OFMRgQY4j-FP9AIaPG3jWla-qKNDm0BN"
+    },
+    {
+      "name": "schedule_2018.csv",
+      "id": "1bnCHaOHW4xevLmcEvADr7lBqoDQtBUXf"
+    },
+    {
+      "name": "schedule_2017.csv",
+      "id": "1P2TZbPGXh85tYfpGlY2XrQ-iNrPUBUuy"
+    },
+    {
+      "name": "schedule_2016.csv",
+      "id": "1eM3_gPDy_3qJ54KwY7dTDjIjur_Ips7l"
+    },
+    {
+      "name": "schedule_2015.csv",
+      "id": "141LuuaIlOtU1J3Rup7PpCla_wRaK5FdC"
+    }
+  ],
+  "training_ledgers": [
+    {
+      "name": "p6_validation.csv",
+      "drive_file_id": "1OQOjaSN2z2dICOugLVqKLv39Lo1727cc"
+    },
+    {
+      "name": "p7_season_tests.csv",
+      "drive_file_id": "1vPgt-39PiDiCPAVv8aQn1zuGQzwXuOE5"
+    }
+  ],
+  "reuse_external_sources": [
+    "new_sources/phase7/lock.json",
+    "new_sources/phase7/calibration.json",
+    "dependencies/p6verified_receipt.json"
+  ],
+  "notes": "Retrieve Git text as original LF bytes in the stated layout. CRLF forms are derived comparison representations, not asserted original downloads; no source modules executed. Source files remain on their original branches."
+}

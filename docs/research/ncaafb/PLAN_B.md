@@ -811,3 +811,15 @@ Same December20 night,parent9db0777781152f45787c591ef1a570c8d9634884. [Full nest
 - [ ] N20-1b/N20-2b manual writer/reference receipt andN20-3b2 exact source/training construction remain unresolved.
 - [ ] N20-4 Continue checkpoints/sync and6AM once-counted close.
 - [ ] NEXT N20-3b6 Inspect connected development branch inventory/source-package pointers for exact hash-named P6/P7 source/training originals,beyond prior default-branch-only searches. No branch mutations orapplication changes. If no source lead emerges,advance integer-lattice/push-support structural checks on fixed stored vectors;no new fitted implementation,joint-feasibility certification oraccuracy claim. Independent timing/Texas–Wake Forest crosswalk remain open.
+
+## December21,04:00 Central — N20-3b6 branch sources and training populations
+
+Same December20 night,parent9078fb9d39d1306706a5ef7c18e67d668a87f471. [Full source recovery](P7_BRANCH_SOURCE_RECOVERY_20261221.md). First100-branch page reveals P6/P7/matched development branches. P7 source3texts andP6 manifest correspond exactly to runtime hashes underexplicitCRLF-only representation;retrievedLF hashes differ. P6 core/check/report do not match pins underLF/CRLF/BOM variants;do not substitute.12 historical source CSV hashes match manifest. Authenticated P6/P7 ledgers reconcile415/858/1306 earlier-year training counts;2024/25 event sets agree(443/448). No full tuple-digest,feature construction orhistorical timing certification;source modules not executed.
+
+6 focused tests,6 module syntax parses andbyte-identical replay pass. No old branch test/performance claims adopted,no full-suite/CI-pass claim.0 new outcome/prospective evidence. BroadB1–B5/B8 Partial,B6/B7 Pending;no authority changes.
+
+- [x] N20-3b6 Branch source/package discovery,P7 text-representation proof,12 pinned input recovery andtraining-population mapping.
+- [ ] N20-3b2 remains Partial:exact P6 runtime bytes andordered training-tuple hashes unresolved.
+- [ ] N20-1b/N20-2b manual writer/reference-population receipt remains unresolved.
+- [ ] N20-4 Continue checkpoints/sync and6AM once-counted close.
+- [ ] NEXT N20-3b7 Advance approved fixed34 P7 integer-lattice/push-support checks(half-point zero push,integer-score identities,no-tie ML). No source/model repair ornew probabilities. Continue exact P6 runtime recovery onlyfromnew original archive/worktree leads. Independent timing/Texas–Wake Forest crosswalk remain open.

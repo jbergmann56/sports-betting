@@ -1,0 +1,183 @@
+{
+  "analysis": "N20-3b6 branch source recovery and population audit",
+  "exact_p6_runtime_bytes_resolved": false,
+  "folds": {
+    "2024": {
+      "authenticated_prior_event_count": 415,
+      "declared_games": 415,
+      "declared_years": [
+        2023
+      ],
+      "training_tuple_digest_reproduced": false
+    },
+    "2025": {
+      "authenticated_prior_event_count": 858,
+      "declared_games": 858,
+      "declared_years": [
+        2023,
+        2024
+      ],
+      "training_tuple_digest_reproduced": false
+    },
+    "2026": {
+      "authenticated_prior_event_count": 1306,
+      "declared_games": 1306,
+      "declared_years": [
+        2023,
+        2024,
+        2025
+      ],
+      "training_tuple_digest_reproduced": false
+    }
+  },
+  "historical_feature_chronology_certified": false,
+  "historical_inputs": {
+    "holdout.csv": {
+      "rows": 119,
+      "sha256": "e8575ace5a7895e7ce473e756d065d04dcfdabb6e343180c9730ebd453d06c3a"
+    },
+    "schedule_2015.csv": {
+      "rows": 764,
+      "sha256": "1ef21791eaefda5d2bcbdccacb405b1e4b16ecf256966c0aea2c4cd6e63d35cb"
+    },
+    "schedule_2016.csv": {
+      "rows": 759,
+      "sha256": "faaae8dc7dbfba53329bebbcfa23fdfd24f9399e29e547564db88d3f83f6674f"
+    },
+    "schedule_2017.csv": {
+      "rows": 775,
+      "sha256": "c6f79365f6e2be04c1097f8c48b69e31c4018ae33ac809ce9a185f20c28b3357"
+    },
+    "schedule_2018.csv": {
+      "rows": 771,
+      "sha256": "249a4e82ad7c688cab5fd2acbbcce510d22111815f35f641e559aec771997b81"
+    },
+    "schedule_2019.csv": {
+      "rows": 772,
+      "sha256": "b90646717fabf7842d70aa7a20d52afce7bcb5e751c984129e3c7711b3aa37ef"
+    },
+    "schedule_2021.csv": {
+      "rows": 769,
+      "sha256": "7b50ab0cb39b0094093ffd68ec1d4e905f938c38d582ffa0a2a1ba2ba4fe8c06"
+    },
+    "schedule_2022.csv": {
+      "rows": 775,
+      "sha256": "316abd06b03f81cb5028dd6982641732af49fddec7d88bbe73643c78455ae3c6"
+    },
+    "schedule_2023.csv": {
+      "rows": 791,
+      "sha256": "57360036bfd51a6ed58f50de5d7090b2ef8c8a58c945de59510019e77c72c395"
+    },
+    "schedule_2024.csv": {
+      "rows": 790,
+      "sha256": "2404e4e13a4f2b9ea01a3b1d44cb47dcbc4ac56ea8ff7182961caf3784badd2b"
+    },
+    "schedule_2025.csv": {
+      "rows": 800,
+      "sha256": "0d192023808fac49f593ea4e45288035f87466aac2d654020ba7e76188ffe9d3"
+    },
+    "training.csv": {
+      "rows": 274,
+      "sha256": "d31aaf3a0cfa0be64e1d07a96807348543c4ba0c5e6227407fbaf38ae4bfd1cd"
+    }
+  },
+  "models_fit": 0,
+  "new_outcome_games": 0,
+  "overlapping_year_event_sets_equal": {
+    "2024": true,
+    "2025": true
+  },
+  "p6_unique_events_by_year": {
+    "2023": 415,
+    "2024": 443,
+    "2025": 448
+  },
+  "p6_validation_rows": 3918,
+  "p7_season_rows": 3834,
+  "p7_unique_events_by_year": {
+    "2024": 443,
+    "2025": 448,
+    "2026": 387
+  },
+  "prospective_admissions": 0,
+  "source_modules_executed": false,
+  "source_representations": {
+    "ncaafb_p6.py": {
+      "any_checked_representation_matches": false,
+      "bom_crlf_sha256": "beccad5138925a054ba1fa7f195445bc9d63c36f28bbef8e95eeccb808741407",
+      "bom_lf_sha256": "2e6102dbed2c1b44f80313af1e2b2b88ed07a0177d624c28189859aa0144cab0",
+      "crlf_representation_matches": false,
+      "crlf_sha256": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+      "expected_sha256": "37fe1feb9b15569f01e3159ea5cfd0d3576f2b4ca903e5612d3eb741b590a34c",
+      "lf_sha256": "24654ff6ec83300ba6b028b5dcad8f8fa47b491862b1cedb31949367a5f0787e",
+      "retrieved_matches": false,
+      "retrieved_sha256": "24654ff6ec83300ba6b028b5dcad8f8fa47b491862b1cedb31949367a5f0787e"
+    },
+    "ncaafb_p6_check.py": {
+      "any_checked_representation_matches": false,
+      "bom_crlf_sha256": "b74be2b355be1d3e51307fe670a8f83b4bec0f5681dbcb02de51f55882a7deae",
+      "bom_lf_sha256": "c95eca444fcf53a9a56ba533ed14b6e28ee078800204b3f7ba5294ed233aef9e",
+      "crlf_representation_matches": false,
+      "crlf_sha256": "81d6affc532cd4b654345ed2b148310840cc33661bcd35a609dda3fa39fd651e",
+      "expected_sha256": "79eca9784ae3f51728d796f5f9de7eead09514b249fb64abe34062d64d86ff37",
+      "lf_sha256": "b8d652903a823b408d06875207f1aed84eb0856255fa03c5dcaabcdbdfcd94d6",
+      "retrieved_matches": false,
+      "retrieved_sha256": "b8d652903a823b408d06875207f1aed84eb0856255fa03c5dcaabcdbdfcd94d6"
+    },
+    "ncaafb_p6_inputs.json": {
+      "any_checked_representation_matches": true,
+      "bom_crlf_sha256": "ded8f430f0abeb29df9d04b43ed9c7b590296a96c1a6e5aaf947ecf3018f3c01",
+      "bom_lf_sha256": "f2c503763b451346b085c0f0eb34e1181c4107328b3c1642985c439aaf94a717",
+      "crlf_representation_matches": true,
+      "crlf_sha256": "1fe624ac1f185258d33ece38ddd7dc628d5f5e2f58ea3089c9d31824fb2c0217",
+      "expected_sha256": "1fe624ac1f185258d33ece38ddd7dc628d5f5e2f58ea3089c9d31824fb2c0217",
+      "lf_sha256": "6f1a3827d9cf78d66a0b0942c75411f055773733fae5ecd56e40d3293bc04662",
+      "retrieved_matches": false,
+      "retrieved_sha256": "6f1a3827d9cf78d66a0b0942c75411f055773733fae5ecd56e40d3293bc04662"
+    },
+    "ncaafb_p6_report.py": {
+      "any_checked_representation_matches": false,
+      "bom_crlf_sha256": "b752cc5ca51f9ccdcfa01402ab449bb82b78c8441315a19d32b79dabb9909a95",
+      "bom_lf_sha256": "62e9bd275496e4b8c834f849cb86594d871f79eec4c7a6ce4eef23df5ec293dc",
+      "crlf_representation_matches": false,
+      "crlf_sha256": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+      "expected_sha256": "07c4412a51b04d796907192d6a6271199145493df2c769d4511214f0d3ba2020",
+      "lf_sha256": "a9ce6b7ffe20017e6d5dcbbc37196efdc7c7cc0513fd2584a90989d8716dc169",
+      "retrieved_matches": false,
+      "retrieved_sha256": "a9ce6b7ffe20017e6d5dcbbc37196efdc7c7cc0513fd2584a90989d8716dc169"
+    },
+    "ncaafb_p7.py": {
+      "any_checked_representation_matches": true,
+      "bom_crlf_sha256": "fe844e1709b7ad16ce0acced89d448a18455699631d09da93cec3cacc47d7dbe",
+      "bom_lf_sha256": "df4411b85701eaad744ded09e3788da7f167ed352b50fad6b02af7a6c44915ec",
+      "crlf_representation_matches": true,
+      "crlf_sha256": "64f5f57e99d5095074f19fdc9fa87ff0c7d98e8f9330bfbe4c2dbf2d19ecdbb9",
+      "expected_sha256": "64f5f57e99d5095074f19fdc9fa87ff0c7d98e8f9330bfbe4c2dbf2d19ecdbb9",
+      "lf_sha256": "74637cb2e7155b87b7db1da87929c6981a09331385a8bf17a42967b7818c5a80",
+      "retrieved_matches": false,
+      "retrieved_sha256": "74637cb2e7155b87b7db1da87929c6981a09331385a8bf17a42967b7818c5a80"
+    },
+    "ncaafb_p7_forward.py": {
+      "any_checked_representation_matches": true,
+      "bom_crlf_sha256": "9a01fdb07ccd328dede1917b6a534a0a6cd5161deba585c31cb04a632cdf4461",
+      "bom_lf_sha256": "065bc7352fe1ff655be6a8182d6300518c4454983308b3e6ea2a869765e3aa2a",
+      "crlf_representation_matches": true,
+      "crlf_sha256": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a",
+      "expected_sha256": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a",
+      "lf_sha256": "b6574a40c4cdc2879ba8fde0ca641c4e5a29ba7d236ef06efef2e226c51bea45",
+      "retrieved_matches": false,
+      "retrieved_sha256": "b6574a40c4cdc2879ba8fde0ca641c4e5a29ba7d236ef06efef2e226c51bea45"
+    },
+    "ncaafb_p7_prices.py": {
+      "any_checked_representation_matches": true,
+      "bom_crlf_sha256": "ec3f29112ddcf07851bd74123427d6d4a23798e6f76539ba620a1435b64bda8b",
+      "bom_lf_sha256": "f3f7029331ef1dcaf8ddffc394c6de9854a4ef4fcaf9b81085cab02995ff760f",
+      "crlf_representation_matches": true,
+      "crlf_sha256": "15649cf796677d0ff1a01a0f1fdfcde23568b5c50aab886306d7644805598a55",
+      "expected_sha256": "15649cf796677d0ff1a01a0f1fdfcde23568b5c50aab886306d7644805598a55",
+      "lf_sha256": "536a6d79e9c3d3766492b1c2e5b19c4ef3f6fc45aec5fd3b20658b5fe1dfd872",
+      "retrieved_matches": false,
+      "retrieved_sha256": "536a6d79e9c3d3766492b1c2e5b19c4ef3f6fc45aec5fd3b20658b5fe1dfd872"
+    }
+  }
+}
