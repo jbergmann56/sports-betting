@@ -359,3 +359,21 @@ The [inputs](../results/2026-12-20-nhl-gs-oct25-inputs.json) and [prior result](
 This bounds outcome sensitivity for one date. Subsets overlap and have no probability weights. The book may void incomplete slates. Confirmed book coverage stays 0/5 and settlement PENDING. No new forecast, calibration, proper score, return, sizing or prospective observation. No gate or authority changes. P0 receipt/readback and P1 issued V15 remain missing. P2 has zero eligible dates. P3–P5 unchanged.
 
 Three tests passed with `python -m unittest discover -s scripts/research -p test_nhl_gs_coverage_20261221.py -v`. A separate bitmask enumeration confirmed the three reversals and the result reproduced exactly. Artifact hashes in source index gs_20261221_0400. Next recover the dated book coverage and void terms or, absent fresh P1 evidence, test P2 identity and time checks against the registered protocol.
+
+## 05:00 CST checkpoint | P2 prospective manifest gate
+
+**Objective and hypothesis.** Verify that the registered paired-cohort intake rejects incomplete identity, slate coverage, book, side-pair, rule, capture-time and feature-cutoff evidence, while retaining concurrent blockers. The real-data baseline remains zero admitted prospective dates.
+
+**Eligible data and method.** Synthetic protocol validation only: one complete three-game control plus 12 single/compound mutations. No real quote, outcome, model probability, account row or wager was used. The existing inclusive 300-second timing test was not repeated as a new empirical result; this adds complete-manifest and multi-gate reason-retention checks.
+
+| Check | Result |
+|---|---:|
+| Synthetic manifests | 13 |
+| Complete controls admitted | 1/1 |
+| Mutants rejected | 12/12 |
+| Mutants retaining all expected blockers | 12/12 |
+| Real prices / outcomes / prospective dates added | 0 / 0 / 0 |
+
+**Decision and limitations.** P2 intake controls advance, but the prospective cohort remains empty. The compound manifest retained incomplete official membership, book mismatch and invalid feature cutoff together. This is deterministic synthetic validation, not calibration, out-of-sample performance or cash evidence. Missing real evidence is unchanged: complete stable official IDs, authenticated same-book direct and constituent pairs, original per-quote times inside the registered window, explicit settlement terms, and an immutable pre-outcome feature/score manifest. No release, V11 score, tier, Kelly, stake, wager, account, production or operational-sync conclusion.
+
+Four focused tests pass and normalized JSON exactly matches the generator. See [decision](../decisions/2026-12-21-nhl-gs-protocol-manifest-gate.md), [result](../results/2026-12-21-nhl-gs-protocol-manifest-gate.json) and the source index. Next: obtain a real complete paired capture; if unavailable, continue P1 receipt/V15 recovery without repeating completed audits.

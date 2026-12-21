@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T04:00:00-06:00",
+  "reviewed_on": "2026-12-21T05:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -952,5 +952,29 @@
     "prospective_added": 0,
     "tests": 3,
     "next_action": "Verify book scope and void rules if recovered. Otherwise test P2 timing and identity controls against the registered protocol."
+  },
+  "gs_20261221_0500": {
+    "night_start_date_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-21T05:00:00-06:00",
+    "items": [
+      "P2"
+    ],
+    "parent_head": "a4bc16c2f67dc0edfeb0bf7ff4d9d16e85a4b886",
+    "classification": "synthetic paired-cohort manifest validation; no market or outcome evidence",
+    "sha256": {
+      "scripts/research/nhl_gs_protocol_manifest_gate_20261221.py": "d618ba3c5ccdb271f5c86af219e453a9d98a3b14918488bfeab0675d84955f30",
+      "scripts/research/test_nhl_gs_protocol_manifest_gate_20261221.py": "76f511d58ce87d45c85febaed8d6c3f1b0860dec19b036d10508f80f5f9b0c44",
+      "docs/research/results/2026-12-21-nhl-gs-protocol-manifest-gate.json": "f4c398f039da2a76a3839be4b6783c154955ce2639267d1f9203bbb7a6bafcda",
+      "docs/research/decisions/2026-12-21-nhl-gs-protocol-manifest-gate.md": "07901742d72ac2ff99dfa4e8b164be786262992524552943819a9321881096de"
+    },
+    "synthetic_cases": 13,
+    "eligible_controls": 1,
+    "mutants_rejected": 12,
+    "mutants_with_all_expected_blockers_retained": 12,
+    "prospective_added": 0,
+    "real_prices_used": 0,
+    "outcomes_used": 0,
+    "tests": 4,
+    "next_action": "Obtain a complete authenticated same-book direct/constituent capture with stable official IDs, original per-quote times, rules and a pre-outcome manifest; otherwise resume P1 original evidence recovery."
   }
 }

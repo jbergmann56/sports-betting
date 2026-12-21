@@ -461,3 +461,7 @@ At every run, including blocked, failed and unchanged runs, present the substant
 ## December 21, 04:00 CST | December 20 night | P1
 
 [October 25 sensitivity](2026-12-20-nhl-gs-night.md) found zero reversals in five single omissions at fixed Home +2.5. Three of 31 nonempty subsets reverse the full-slate classification. No book rules or eligible prices inferred. Settlement remains PENDING. [Result and input hashes](../results/2026-12-21-nhl-gs-coverage.json).
+
+## December 21, 05:00 CST | December 20 night | P2
+
+[Prospective manifest gate](../decisions/2026-12-21-nhl-gs-protocol-manifest-gate.md): one complete three-game synthetic control passed; 12/12 corrupted manifests failed closed and retained every expected identity, coverage, book, rule, chronology or feature-cutoff blocker. Zero real prices, outcomes or prospective dates were added. The real cohort remains empty, P0/P1 stay blocked, and no model, V11 scoring, tier, Kelly, wager, account or operational behavior changed. Next require an authenticated complete paired capture or new original P1 evidence.

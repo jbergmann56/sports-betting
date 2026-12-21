@@ -1,0 +1,188 @@
+{
+  "analysis_id": "nhl-gs-protocol-manifest-gate-20261221",
+  "authority_effect": "none",
+  "baseline": "one internally complete three-game synthetic manifest",
+  "checkpoint": "2026-12-21 05:00 CST",
+  "classification": "synthetic protocol validation; no market or outcome evidence",
+  "decision": "The manifest gate fails closed and retains concurrent identity, coverage, book, rule, capture, and feature-cutoff blockers. The real prospective cohort remains empty.",
+  "explicitly_not_supported": [
+    "model calibration or comparison",
+    "EV, ROI, CLV, Kelly or stake",
+    "model promotion or production change",
+    "cash-P&L inference"
+  ],
+  "matrix": [
+    {
+      "blocked_reasons": [],
+      "case": "eligible_control",
+      "eligible": true,
+      "expected_blockers": [],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "official_slate_membership_incomplete_or_extra"
+      ],
+      "case": "missing_official_game",
+      "eligible": false,
+      "expected_blockers": [
+        "official_slate_membership_incomplete_or_extra"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "stable_official_game_ids_invalid_or_duplicate",
+        "official_slate_membership_incomplete_or_extra",
+        "constituent_total_pairs_incomplete"
+      ],
+      "case": "duplicate_official_id",
+      "eligible": false,
+      "expected_blockers": [
+        "stable_official_game_ids_invalid_or_duplicate",
+        "official_slate_membership_incomplete_or_extra",
+        "constituent_total_pairs_incomplete"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "captured_game_ids_duplicate",
+        "official_slate_membership_incomplete_or_extra"
+      ],
+      "case": "duplicate_captured_id",
+      "eligible": false,
+      "expected_blockers": [
+        "captured_game_ids_duplicate",
+        "official_slate_membership_incomplete_or_extra"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "direct_gs_side_pair_incomplete"
+      ],
+      "case": "missing_direct_under",
+      "eligible": false,
+      "expected_blockers": [
+        "direct_gs_side_pair_incomplete"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "direct_gs_settlement_rule_missing"
+      ],
+      "case": "missing_rule",
+      "eligible": false,
+      "expected_blockers": [
+        "direct_gs_settlement_rule_missing"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "constituent_total_pairs_incomplete"
+      ],
+      "case": "missing_constituent_pair",
+      "eligible": false,
+      "expected_blockers": [
+        "constituent_total_pairs_incomplete"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "same_book_identity_unverified_or_mismatched"
+      ],
+      "case": "mixed_book",
+      "eligible": false,
+      "expected_blockers": [
+        "same_book_identity_unverified_or_mismatched"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "original_capture_time_missing_or_invalid",
+        "five_minute_capture_window_unverified"
+      ],
+      "case": "missing_original_time",
+      "eligible": false,
+      "expected_blockers": [
+        "original_capture_time_missing_or_invalid",
+        "five_minute_capture_window_unverified"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "quote_capture_not_strictly_prepuck",
+        "five_minute_capture_window_unverified"
+      ],
+      "case": "capture_at_first_puck",
+      "eligible": false,
+      "expected_blockers": [
+        "quote_capture_not_strictly_prepuck",
+        "five_minute_capture_window_unverified"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "five_minute_capture_window_unverified"
+      ],
+      "case": "stale_constituent_capture",
+      "eligible": false,
+      "expected_blockers": [
+        "five_minute_capture_window_unverified"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "feature_cutoff_not_strictly_prepuck"
+      ],
+      "case": "feature_cutoff_at_puck",
+      "eligible": false,
+      "expected_blockers": [
+        "feature_cutoff_not_strictly_prepuck"
+      ],
+      "expected_blockers_retained": true
+    },
+    {
+      "blocked_reasons": [
+        "official_slate_membership_incomplete_or_extra",
+        "same_book_identity_unverified_or_mismatched",
+        "feature_cutoff_not_strictly_prepuck"
+      ],
+      "case": "compound_identity_book_and_cutoff_failure",
+      "eligible": false,
+      "expected_blockers": [
+        "official_slate_membership_incomplete_or_extra",
+        "same_book_identity_unverified_or_mismatched",
+        "feature_cutoff_not_strictly_prepuck"
+      ],
+      "expected_blockers_retained": true
+    }
+  ],
+  "missing_evidence": [
+    "complete official future slate with stable game IDs",
+    "authenticated same-book direct GS and constituent quote pairs",
+    "original per-quote timestamps within the registered window",
+    "explicit direct-market settlement rule",
+    "immutable pre-outcome feature and score manifest"
+  ],
+  "night": "2026-12-20 CT",
+  "protocol": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+  "summary": {
+    "cases": 13,
+    "eligible_controls": 1,
+    "mutants": 12,
+    "mutants_rejected": 12,
+    "mutants_with_all_expected_blockers_retained": 12,
+    "outcomes_used": 0,
+    "prospective_dates_added": 0,
+    "real_prices_used": 0
+  }
+}
