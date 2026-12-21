@@ -1,4 +1,4 @@
-"""The daily projection is disposable. R13 and the fixed validation cohort are independent."""
+"""The combined sheet is primary. R13 and the fixed validation cohort are independent."""
 import json
 from importlib.util import find_spec
 from io import BytesIO
@@ -32,17 +32,23 @@ class MorningCommand(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MODELS, "requires the pinned model environment")
 class DailyComparison(unittest.TestCase):
-    def test_opt_in_and_replay_guard(self):
+    def test_explicit_combined_and_replay_guard(self):
         with patch("gambling.betsheets.ncaafb.bowls.refresh") as refresh, \
-                patch.object(daily, "publish_daily") as publish, patch.object(cli, "_emit"):
+                patch.object(daily, "publish_daily") as publish, patch.object(cli, "_emit") as emit, \
+                patch.object(daily.morning_report, "publish_primary", return_value={"report": "summary"}) as primary:
             args = Namespace(replay=None, include_phases=True)
-            refresh.return_value = {"output": "sealed"}
+            refresh.return_value = {"output": "sealed", "positive_rows": 0}
+            publish.return_value = dict(positive_rows=170, positive_contracts=90, model_rows=770,
+                                        capture="test", selection_utc="2026-12-21T13:00:00Z")
             self.assertEqual(cli.cmd_ncaafb_refresh(args, None), cli.EXIT_OK)
             publish.assert_called_once_with(None, Path("sealed"))
+            primary.assert_called_once_with(Path("sealed"), Path("sealed"))
+            self.assertEqual(emit.call_args.args[0]["positive_rows"], 170)
+            self.assertEqual(emit.call_args.args[0]["original_reference"]["positive_rows"], 0)
             args.replay = "sealed"
             with patch("sys.stderr"):
                 self.assertEqual(cli.cmd_ncaafb_refresh(args, None), cli.EXIT_CHECK_FAILED)
-            refresh.assert_called_once_with(None, None)
+            refresh.assert_called_once_with(None, None, combined=True)
 
     def test_changes_match_current_quote_by_model(self):
         old = dict(event_id="42", market="Spread", side="Away", model_version=daily.p7.VERSION,

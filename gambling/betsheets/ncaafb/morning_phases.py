@@ -11,12 +11,12 @@ from scripts.research import ncaafb_p7 as p7
 from scripts.research.ncaafb_p7_prices import forecast
 
 from ..ncaafb_daily import render_ledger, write_views
-from . import morning_challenger as challenger
+from . import morning_challenger as challenger, morning_report
 from .bowl_inputs import save, stamp
 from .bowl_tracking import movements
 from .bowls import game_coverage, write_csv
 
-PHASES = {p6.VERSION: "Phase 6", p7.VERSION: "Phase 7"}
+PHASES = morning_report.PHASES
 CALIBRATION_SHA = "a3b8ad757f73fd8412a58d61a0f6799bc7c2d4625e791ef8e9c083a1f6ce8a76"
 # Only quote, schedule and external comparison evidence may transfer to a new signal.
 SHARED = (
@@ -94,7 +94,7 @@ def daily_changes(root, run, selection, added):
 
 
 def publish_daily(paths, run):
-    """Publish a complete secondary projection. A failure leaves the original receipt usable."""
+    """Publish the combined morning sheet. A failure leaves the original receipt usable."""
     from .morning_view import write_board
 
     target = run / "daily_betsheet"
@@ -134,6 +134,7 @@ def publish_daily(paths, run):
         summary[label] = dict(release=version, scored=sum(r["ev"] != "" for r in group),
                               positive=sum((r["ev"] or 0) > 0 for r in group))
     forecasts, summary[challenger.TITLE] = challenger.projections(root, run, loaded)
+    summary["positive_ev_summary"] = morning_report.positive_summary(rows, PHASES)
     with TemporaryDirectory(dir=run) as staging:
         dest = Path(staging) / "daily_betsheet"
         dest.mkdir()
@@ -147,7 +148,10 @@ def publish_daily(paths, run):
         if chat["eligible_records"] != len(positive) or len(export["rows"]) != len(rows):
             raise ValueError("Presentation parity failed")
         export["game_coverage"] = coverage
-        reports = json.loads((run / "complete_export.json").read_bytes())["reports"]
+        # Earlier sealed runs stored R13 views directly beside the ledger.
+        original = "original_r13/complete_export.json"
+        export_path = original if original in receipt["files"] else "complete_export.json"
+        reports = json.loads((run / export_path).read_bytes())["reports"]
         reports["Changes"] = [r for r in changes if r["change"] != "UNCHANGED" or r["signal"]]
         export["reports"] = {challenger.TITLE: forecasts, **reports}
         write_views(dest, chat, export, summary | presentation, True)
@@ -161,7 +165,7 @@ def publish_daily(paths, run):
         save(dest / "receipt.json", dict(summary, parent_sha256=parent,
              implementation={f.name: p6.sha(f) for f in (
                  Path(__file__), Path(challenger.__file__), Path(__file__).with_name("morning_view.py"),
-                 Path(p6.__file__),
+                 Path(morning_report.__file__), Path(p6.__file__),
                  Path(report.__file__), Path(p7.__file__), Path(p7.__file__).with_name("ncaafb_p7_prices.py"))},
              phase6_sha256=p6.MODEL_SHA, phase7_sha256=CALIBRATION_SHA,
              feature_cutoff=receipt["feature_cutoff"], published_utc=published,

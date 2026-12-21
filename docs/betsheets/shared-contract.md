@@ -342,3 +342,21 @@ and the projected away minus home score. Blocked games have blank numbers
 and a reason. The nested receipt records the study hash and coverage.
 The 22 price records per game, eight visible columns, movement, EV, Kelly,
 authorization, cash and positive-signal counts are unchanged.
+
+### Primary NCAAFB output · December 21, 2026
+
+Fresh morning runs publish the combined interactive board, workbook, positive
+CSV, coverage, display exports and analysis report at the top of the run.
+Use `primary_receipt.json` to confirm publication and verify the files.
+The eight-column board retains its Positive EV default. Count strictly
+positive unconditional EV rows by model and market. Deduplicate by event,
+market and side for distinct selections, and by event for games. Report
+the intersection of Phase 6 and Phase 7 selections separately. Exclude the
+outcome-only challenger, conditional estimates and missing EV from these counts.
+
+The original ledger `all.csv` and `run_receipt.json` stay at the root for
+tracking and grading. Their scope is R13 only. The sealed R13 reference views
+live in `original_r13/`. The combined ledger is `daily_betsheet/all.csv`.
+The nested receipt pins its parent and the primary receipt pins both.
+Prior outputs, model eligibility, EV, Kelly, account data and score history
+remain unchanged. A separate historical export must use a fresh directory.
