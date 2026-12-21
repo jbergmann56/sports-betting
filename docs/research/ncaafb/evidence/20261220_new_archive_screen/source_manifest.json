@@ -1,0 +1,80 @@
+{
+  "checkpoint": "2026-12-20T23:10:00-06:00",
+  "night": "2026-12-20",
+  "parent": "698a6a2984942dce27684f264d61e74ce0b03de1",
+  "source": "Saved original Drive artifacts, not live-line retrieval",
+  "layout": "Place files under new_sources with the relative paths below; originals remain external and immutable.",
+  "files": [
+    {
+      "path": "dec20/run_receipt.json",
+      "drive_file_id": "1JUuev5gmlkbQWVLvN4UsKx7bJXbLZ5H2",
+      "sha256": "c271a381e05e53c5535b91696cf144b85a12c0c20def488cf4c3e67128209525"
+    },
+    {
+      "path": "dec20/all.csv",
+      "drive_file_id": "1FpqV62N1DqbZRFMU5n6Eu732i2YIde9k",
+      "sha256": "74ae7360ee772133f99d7d7381cee7b3c61cbd616a63251a87e84b3a42489595"
+    },
+    {
+      "path": "dec20/features.csv",
+      "drive_file_id": "1UotMRS5Jo0sLWcx6poGGHcxjvmaYZfns",
+      "sha256": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849"
+    },
+    {
+      "path": "dec20/cohort.csv",
+      "drive_file_id": "129i2uHLs74NbZHogluwYyZ1fLQogB3-v",
+      "sha256": "a8adcd11c0b3d0a34d6beab84731b44a45ac898a0c6234d1079d14117f21ec8c"
+    },
+    {
+      "path": "dec20/sources.json",
+      "drive_file_id": "1LCwqUxIcdYew6iqAE3Cb4LaV6hai6-gJ",
+      "sha256": "5030c4d43d3ea1bb69c52cc77ca3e47cc227592b5a0a9826fc6316efd8e8ff22"
+    },
+    {
+      "path": "phase7/lock.json",
+      "drive_file_id": "1DaGabTDtC3g8j2z2WozeSlbL0iy-vWyh",
+      "sha256": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b"
+    },
+    {
+      "path": "phase7/forward.csv",
+      "drive_file_id": "18-Ys_FKOqICCRxDODPqr09Xc8Afm25Q-",
+      "sha256": "4b8bf279c2e85e02ceea1aa51446713b9fbc862c5d50c75f98c8eafdd9b8b9c9"
+    },
+    {
+      "path": "phase7/calibration.json",
+      "drive_file_id": "1eDv7n58O0Ljb-smLi8A0OSgC6nKSwbPV",
+      "sha256": "a3b8ad757f73fd8412a58d61a0f6799bc7c2d4625e791ef8e9c083a1f6ce8a76"
+    },
+    {
+      "path": "phase7/review.json",
+      "drive_file_id": "1SbqaxniYiS34B3g2bfaE1dkxMLX2hAkw",
+      "sha256": "6caed8e0339d9e7b3864119c97d57417a0837c6b0041692931f50f1deacc1d52"
+    },
+    {
+      "path": "phase7/games.csv",
+      "drive_file_id": "1cIWKj3gIpg-WeE6SmqDMaUxUF8fdUX5B",
+      "sha256": "81c2bd545ec84d5e21feb09d3b98b4b633f9385a7849b238bb83d51529e4110f"
+    },
+    {
+      "path": "phase7/week11_receipt.json",
+      "drive_file_id": "1bciV0jm8xqrnBkmsNGfWRxXdnRe__MVp",
+      "sha256": "9457632cb36eb024e7f405d38f3f8928411bca0bd7c2e2a947f9062fd30c5dbc"
+    }
+  ],
+  "next_dependencies": {
+    "phase7_root": "12OZGfa_5f1koDo3RU1QdEwHzTf0hBYGs",
+    "phase6_verified_folder": "1bJqjJk5GO9O_v7_3XKuGIA_j43xLtY0g",
+    "phase6_model_file": "1g_UOe09eUNUMomS73IHnEznQXMt-nRdJ",
+    "phase6_receipt_file": "1c-EeJ5aQQM6ZQEGx_LM9Iruexi6jjeBJ",
+    "week11_body": "1pHET4wlktf1_EviuZWG4xeLCKAqW3DyO",
+    "p7_code_hashes": {
+      "ncaafb_p7.py": "64f5f57e99d5095074f19fdc9fa87ff0c7d98e8f9330bfbe4c2dbf2d19ecdbb9",
+      "ncaafb_p7_forward.py": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a",
+      "ncaafb_p7_prices.py": "15649cf796677d0ff1a01a0f1fdfcde23568b5c50aab886306d7644805598a55"
+    },
+    "phase6_model_sha256": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461",
+    "phase6_receipt_sha256_referenced_by_lock": "03804f0ae0dc08335a9c24dd9e028ee104aa3f4acd2aebee0ab81f480890f257",
+    "native_capture": "20261220T034307Z_5c3efd",
+    "warning": "Dependencies named only; exact dependency verification remains pending. phase6_verified receipt is not assumed to match the lock reference."
+  }
+}

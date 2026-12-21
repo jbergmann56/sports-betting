@@ -1,0 +1,141 @@
+{
+  "analysis": "N20-3a Dec20 daily/Phase7 commitment screen",
+  "commitment": {
+    "base_release_labels": [
+      "NCAAFB_JOINT_ANALOG_P6_20261219_V1"
+    ],
+    "candidate_release": "NCAAFB_P7_JOINT_TILT_20261219_V1",
+    "candidate_score_utc": [
+      "2026-12-20T04:48:28.347240+00:00"
+    ],
+    "capture_labels": [
+      "20261220T034307Z_5c3efd"
+    ],
+    "contracts": 204,
+    "declared_train_metadata": {
+      "2024": {
+        "games": 415,
+        "train_years": [
+          2023
+        ],
+        "training_sha256": "e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891"
+      },
+      "2025": {
+        "games": 858,
+        "train_years": [
+          2023,
+          2024
+        ],
+        "training_sha256": "5a052a21bae1aceb09a2186ce48d67a600b4bdb39710b67e80706e9760a04eb0"
+      },
+      "2026": {
+        "games": 1306,
+        "train_years": [
+          2023,
+          2024,
+          2025
+        ],
+        "training_sha256": "ab9c031e866ab7d98588aa6ae6c620c8b76719c4d99cb1f79b454a9c46200943"
+      }
+    },
+    "events": 34,
+    "feature_cutoffs": [
+      "2026-12-15T22:18:26+00:00"
+    ],
+    "markets": {
+      "Moneyline": 68,
+      "Spread": 68,
+      "Total": 68
+    },
+    "model_math_replayed": false,
+    "native_capture_bytes_verified": false,
+    "production": "NO",
+    "quote_as_of": [
+      "2026-12-20T03:41:49+00:00"
+    ],
+    "recorded_prestart_chains": 204,
+    "review_checked": "2026-12-20T04:52:33.890181+00:00",
+    "review_states": {
+      "PENDING": 34
+    },
+    "sealed": "2026-12-20T04:48:29.002828+00:00",
+    "stored_raw_and_calibrated_vectors_checked": 408,
+    "training_bytes_verified": false
+  },
+  "commitment_only_event_ids": [
+    {
+      "event_id": "34935595",
+      "label": "Texas (#5) @ Wake Forest (#4)"
+    }
+  ],
+  "daily": {
+    "archive_sha256": "01d61849512f9422078c7c451f17718b9da5c34fdf58d428da5479ea097fe247",
+    "capture": "20261220T130010Z_3a589b",
+    "cohort_states": {
+      "CONFIRMED": 35,
+      "EXCLUDED_STARTED_OR_SPECIAL": 9,
+      "SCHEDULE_UNRESOLVED": 4
+    },
+    "events": 35,
+    "feature_cutoff": "2026-12-15T22:18:26+00:00",
+    "feature_rows": 48,
+    "features_identical_to_prior_dec19": true,
+    "matchup_status": {
+      "CONFIRMED": 350
+    },
+    "populated_by_model": {
+      "EXISTING-OU-RESEARCH-UNCHANGED": 1,
+      "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": 70
+    },
+    "quote_as_of": "2026-12-20T13:00:04+00:00",
+    "rows": 350,
+    "run": "20261220T130003Z_fc027a38",
+    "scope": "R13_2026_BOWL_RESEARCH_V1",
+    "score_utc": "2026-12-20T13:00:16.959955+00:00",
+    "source_observed": "2026-12-20T13:00:04.836242+00:00",
+    "status_counts": {
+      "EVALUATED_NO_PROBABILITY": 276,
+      "SCORED_EV": 71,
+      "UNSCORED": 3
+    }
+  },
+  "daily_only_event_ids": [
+    {
+      "event_id": "34683635",
+      "label": "Miami Florida (#7) @ Utah (#2)"
+    },
+    {
+      "event_id": "35178426",
+      "label": "Texas (#5) @ Wake Forest (#4)"
+    }
+  ],
+  "limitations": [
+    "Recorded seal/pre-start chain is not independent temporal attestation; original raw capture/training/model dependencies await audit.",
+    "Phase6/7 are separate unreviewed research release identities; no reported performance claims adopted or repeated.",
+    "Matching labels with changed event IDs are not merged;provider crosswalk remains unverified.",
+    "Daily inputs retain retrospective feature cutoff; no new prospective validation or actual cash evidence."
+  ],
+  "new_performance_games": 0,
+  "payload_sha256": {
+    "dec20/all.csv": "74ae7360ee772133f99d7d7381cee7b3c61cbd616a63251a87e84b3a42489595",
+    "dec20/cohort.csv": "a8adcd11c0b3d0a34d6beab84731b44a45ac898a0c6234d1079d14117f21ec8c",
+    "dec20/features.csv": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849",
+    "dec20/sources.json": "5030c4d43d3ea1bb69c52cc77ca3e47cc227592b5a0a9826fc6316efd8e8ff22",
+    "phase7/calibration.json": "a3b8ad757f73fd8412a58d61a0f6799bc7c2d4625e791ef8e9c083a1f6ce8a76",
+    "phase7/forward.csv": "4b8bf279c2e85e02ceea1aa51446713b9fbc862c5d50c75f98c8eafdd9b8b9c9",
+    "phase7/games.csv": "81c2bd545ec84d5e21feb09d3b98b4b633f9385a7849b238bb83d51529e4110f"
+  },
+  "pinned_receipts": {
+    "dec20/run_receipt.json": "c271a381e05e53c5535b91696cf144b85a12c0c20def488cf4c3e67128209525",
+    "phase7/lock.json": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b",
+    "phase7/review.json": "6caed8e0339d9e7b3864119c97d57417a0837c6b0041692931f50f1deacc1d52",
+    "phase7/week11_receipt.json": "9457632cb36eb024e7f405d38f3f8928411bca0bd7c2e2a947f9062fd30c5dbc"
+  },
+  "probability_model_fits": 0,
+  "prospective_admissions": 0,
+  "week11_observation": {
+    "observed": "2026-12-20T04:43:13.776573+00:00",
+    "sha256": "5c210586eea4c2883e9b9c380df9f2743c7670a95e65b0fbbd38368491f8358d",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=2&week=11&groups=80&limit=500"
+  }
+}
