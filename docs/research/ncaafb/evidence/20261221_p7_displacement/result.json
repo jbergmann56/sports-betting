@@ -1,0 +1,102 @@
+{
+  "analysis": "N20-3b4 stored raw/calibrated displacement",
+  "candidate": "NCAAFB_P7_JOINT_TILT_20261219_V1",
+  "candidate_score_times": [
+    "2026-12-20T04:48:28.347240+00:00"
+  ],
+  "contract_rows": 204,
+  "event_ids": 34,
+  "feature_cutoffs": [
+    "2026-12-15T22:18:26+00:00"
+  ],
+  "forward_sha256": "4b8bf279c2e85e02ceea1aa51446713b9fbc862c5d50c75f98c8eafdd9b8b9c9",
+  "interpretation": "Retrospective same-quote stored-vector displacement, not accuracy/calibration benefit. Market observations share 34 games.",
+  "lock_sha256": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b",
+  "markets": {
+    "Moneyline": {
+      "canonical_side": "Away",
+      "games": 34,
+      "largest_abs_win_shift": {
+        "cal_win_pp": 25.055609545806888,
+        "delta_push_pp": 0.0,
+        "delta_win_pp": -2.0689793414410573,
+        "event_id": "34655198",
+        "matchup": "Stanford @ Oregon State",
+        "raw_win_pp": 27.124588887247945,
+        "total_variation_pp": 2.068979341441052
+      },
+      "max_abs_push_change_pp": 0.0,
+      "max_abs_win_change_pp": 2.0689793414410573,
+      "max_total_variation_pp": 2.068979341441052,
+      "mean_abs_win_change_pp": 0.8021369576654651,
+      "mean_cal_win_pp": 41.75658973335196,
+      "mean_raw_win_pp": 42.29615283346704,
+      "mean_signed_win_change_pp": -0.5395631001150796,
+      "mean_total_variation_pp": 0.8021369576654658,
+      "median_abs_win_change_pp": 0.617705837757937,
+      "stored_sides": 68,
+      "win_change_above_0_1pp": 32,
+      "win_change_above_1pp": 12,
+      "win_change_above_5pp": 0
+    },
+    "Spread": {
+      "canonical_side": "Away",
+      "games": 34,
+      "largest_abs_win_shift": {
+        "cal_win_pp": 27.54817048472329,
+        "delta_push_pp": 0.05970989809531129,
+        "delta_win_pp": -2.0376670420167886,
+        "event_id": "34655198",
+        "matchup": "Stanford @ Oregon State",
+        "raw_win_pp": 29.58583752674008,
+        "total_variation_pp": 2.037667042016786
+      },
+      "max_abs_push_change_pp": 0.2442238664316171,
+      "max_abs_win_change_pp": 2.0376670420167886,
+      "max_total_variation_pp": 2.037667042016786,
+      "mean_abs_win_change_pp": 0.6419757328804891,
+      "mean_cal_win_pp": 47.97428822424069,
+      "mean_raw_win_pp": 48.35715940785508,
+      "mean_signed_win_change_pp": -0.3828711836143903,
+      "mean_total_variation_pp": 0.6586326231567162,
+      "median_abs_win_change_pp": 0.47883759935731796,
+      "stored_sides": 68,
+      "win_change_above_0_1pp": 28,
+      "win_change_above_1pp": 7,
+      "win_change_above_5pp": 0
+    },
+    "Total": {
+      "canonical_side": "Over",
+      "games": 34,
+      "largest_abs_win_shift": {
+        "cal_win_pp": 63.920363897965025,
+        "delta_push_pp": 0.0,
+        "delta_win_pp": -4.748652687758392,
+        "event_id": "34650612",
+        "matchup": "Oklahoma (#14) @ Wisconsin (#25)",
+        "raw_win_pp": 68.66901658572343,
+        "total_variation_pp": 4.748652687758398
+      },
+      "max_abs_push_change_pp": 0.23920057286512253,
+      "max_abs_win_change_pp": 4.748652687758392,
+      "max_total_variation_pp": 4.748652687758398,
+      "mean_abs_win_change_pp": 2.3865359381818876,
+      "mean_cal_win_pp": 53.34023694574764,
+      "mean_raw_win_pp": 55.64688120658039,
+      "mean_signed_win_change_pp": -2.306644260832747,
+      "mean_total_variation_pp": 2.392457445981605,
+      "median_abs_win_change_pp": 2.3893059541782558,
+      "stored_sides": 68,
+      "win_change_above_0_1pp": 34,
+      "win_change_above_1pp": 29,
+      "win_change_above_5pp": 0
+    }
+  },
+  "max_opposite_side_error": 0,
+  "model_fits": 0,
+  "new_outcome_games": 0,
+  "prospective_admissions": 0,
+  "quote_times": [
+    "2026-12-20T03:41:49+00:00"
+  ]
+}

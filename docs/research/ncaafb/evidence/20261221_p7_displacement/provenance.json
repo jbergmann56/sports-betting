@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "name": "legacy.txt",
+      "drive_file_id": "1-JumbfJlrJphRNcr1Y6VGTVyFtdAJZfl",
+      "sha256": "9474e9f9d7a4d8e95d57175decf47ae26d0d381535881d95d76351b6f372d463"
+    },
+    {
+      "name": "golden.txt",
+      "drive_file_id": "1yjeYhEtFA0zyfUSqhM95SlE8Kylja13i",
+      "sha256": "a3e06df5d29f39f56622c5ee377cd6002fa88fab405f744d6696b9dc35463237"
+    },
+    {
+      "name": "evaluation.json",
+      "drive_file_id": "1suaIaVFv6wXxJemdPenKJsKvIUEbx7pn",
+      "sha256": "f3884c7aacf722fdabc842642b7e7b80c6553ccd08182b19d8b8b1aff21d92ab"
+    }
+  ],
+  "evaluation_lock_binding": true,
+  "source_hash_tokens_found": {
+    "legacy.txt": 0,
+    "golden.txt": 0,
+    "evaluation.json": 0
+  },
+  "golden_fixture_ids": [
+    "NCAAFB_20261102"
+  ],
+  "golden_output_records": 9,
+  "legacy_declared_tests": 227,
+  "evaluation_summary_records": {
+    "november": 3,
+    "bowls": 3,
+    "years": 9,
+    "phase": 6,
+    "pooled": 3
+  },
+  "reported_test_or_performance_claims_adopted": false
+}
