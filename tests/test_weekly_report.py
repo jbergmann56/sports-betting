@@ -152,6 +152,22 @@ class WeeklyPackage(unittest.TestCase):
             con.commit()
         self.assertFalse(load_sheet_rows(self.scoring, self.data)[0][0]["_receipt_sha"])
 
+    def test_incomplete_link_batch_is_never_published(self):
+        from contextlib import closing
+        link_tickets(self.acct, self.scoring, self.data)
+        with closing(sqlite3.connect(self.acct)) as con:
+            con.execute("""CREATE TRIGGER fail_link BEFORE INSERT ON ticket_sheet_links
+                           WHEN NEW.bovada_reference='S2'
+                           BEGIN SELECT RAISE(ABORT,'injected failure'); END""")
+            con.commit()
+        self.body.write_bytes(b"changed receipt")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "injected failure"):
+            link_tickets(self.acct, self.scoring, self.data)
+        with closing(sqlite3.connect(self.acct)) as con:
+            self.assertEqual(con.execute("SELECT count(*) FROM link_runs").fetchone()[0], 1)
+            self.assertEqual(con.execute("SELECT count(*) FROM ticket_sheet_links WHERE link_run_id<>1").fetchone()[0], 0)
+        self.assertEqual(len(signal_links(self.acct)["links"]), 1)
+
     def test_shared_history_revision_preserves_nba_and_still_detects_changes(self):
         from unittest.mock import patch
         from gambling.accounts.sheet_links import current_linker, LINKER

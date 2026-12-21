@@ -569,6 +569,12 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
         counts[links[0]["attribution_class"]] = counts.get(links[0]["attribution_class"], 0) + 1
     sha = hashlib.sha256(Path(scoring_db).read_bytes()).hexdigest()
     with closing(open_accounts_db(accounts_db, scoring_db)) as con:
+        # The connection uses manual transactions. Publish the run and every
+        # ticket together. Closing rolls back on error or an unchanged replay.
+        con.execute("BEGIN IMMEDIATE")
+        latest = con.execute("SELECT run_id FROM latest_passed_run").fetchone()
+        if latest is None or latest[0] != rid:
+            raise RuntimeError("Account import changed while linking. Retry with the latest snapshot.")
         prev = con.execute("SELECT accounts_run_id, scoring_db_sha256, counts_json, linker, sports, link_run_id FROM link_runs "
                            "ORDER BY link_run_id DESC LIMIT 1").fetchone()
         # External seals and raw receipt files may change while the scoring DB is unchanged.
