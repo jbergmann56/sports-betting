@@ -415,3 +415,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [How prior-slate size affects recent scoring benchmarks](2026-12-21-nhl-prior-slate-size.md)
 - [Seven-day versus expanding season scoring average](2026-12-21-nhl-expanding-season-benchmark.md)
 - [Prior-season scoring in the opening four weeks](2026-12-21-nhl-opening-prior-season.md)
+- [December 20 native and external moneylines on eight identical games](2026-12-21-nhl-dec20-native-external-ml.md)
