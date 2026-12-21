@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-25",
+  "pins": {
+    "2026-12-20-nhl-gs-oct25-inputs.json": "a1baf23bc3dec68995ae8f83d392dd8840d34ce472bec2e43016f030f64e573b",
+    "2026-12-20-nhl-gs-oct25.json": "7862c78f2c9d18526cc3e1e5c5848808a16139f07f66efe1c491a4968bd0c305"
+  },
+  "model": "GS_SPREAD_DAY0_V1_RESEARCH",
+  "classification": "retrospective fixed threshold stress test",
+  "threshold_away_minus_home": 2.5,
+  "rows": [
+    {
+      "games": 1,
+      "scenarios": 5,
+      "min_margin": -4,
+      "max_margin": 2,
+      "away_above": 0
+    },
+    {
+      "games": 2,
+      "scenarios": 10,
+      "min_margin": -7,
+      "max_margin": 3,
+      "away_above": 2
+    },
+    {
+      "games": 3,
+      "scenarios": 10,
+      "min_margin": -6,
+      "max_margin": 4,
+      "away_above": 1
+    },
+    {
+      "games": 4,
+      "scenarios": 5,
+      "min_margin": -5,
+      "max_margin": 1,
+      "away_above": 0
+    },
+    {
+      "games": 5,
+      "scenarios": 1,
+      "min_margin": -3,
+      "max_margin": -3,
+      "away_above": 0
+    }
+  ],
+  "settlement": "PENDING",
+  "prospective_added": 0
+}

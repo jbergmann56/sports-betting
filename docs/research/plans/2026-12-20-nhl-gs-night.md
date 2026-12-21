@@ -349,3 +349,13 @@ This verifies committed artifact bytes only. It does not rehash private archives
 - Blocked: P0 operational receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 eligible timestamped same-book capture.
 - Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision.
 - Next: continue P1 only with immutable new exact-ledger or original-receipt evidence; otherwise advance another independent safe gate without repeating the archive, current-main, PR-scope, index-consistency or byte-rehash audits.
+
+## 04:00 CST December 21 | P1 October 25 coverage sensitivity
+
+The December 20 plan remains fixed. At parent af74c351fbf0d56176177f8fcda85d97e73f0b12, test whether a missing game could reverse the October 25 Home +2.5 threshold classification. Use the original five-game spread checkpoint GS_SPREAD_DAY0_V1_RESEARCH (authority note NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25), trained on 2,621 paired ML games in seasons ending 2023 and 2024. No refit. The source and tracker predate the 14:00 CDT schedule. Original feature snapshot time, book IDs, quote time and settlement rules remain unverified.
+
+The [inputs](../results/2026-12-20-nhl-gs-oct25-inputs.json) and [prior result](../results/2026-12-20-nhl-gs-oct25.json) are SHA-256 pinned in the [sensitivity result](../results/2026-12-21-nhl-gs-coverage.json). Rechecked NHL final reports 2026020180–184 using the five linked URLs. All 31 goals were in periods 1–3. Away minus home margins were +1, −3, +1, −4, +2. Full baseline 14−17 = −3. Enumerate every nonempty subset at the unchanged threshold, excluding outside games, prices and account data. Away exceeds +2.5 in 0/5 singles, 2/10 pairs, 1/10 triples, 0/5 four-game sets and 0/1 full slate. The only reversals combine MIN–VAN with FLA–CHI, MTL–WPG or both. The maximum four-game margin is +1. Any set containing NYI–DAL or COL–NSH stays below the threshold.
+
+This bounds outcome sensitivity for one date. Subsets overlap and have no probability weights. The book may void incomplete slates. Confirmed book coverage stays 0/5 and settlement PENDING. No new forecast, calibration, proper score, return, sizing or prospective observation. No gate or authority changes. P0 receipt/readback and P1 issued V15 remain missing. P2 has zero eligible dates. P3–P5 unchanged.
+
+Three tests passed with `python -m unittest discover -s scripts/research -p test_nhl_gs_coverage_20261221.py -v`. A separate bitmask enumeration confirmed the three reversals and the result reproduced exactly. Artifact hashes in source index gs_20261221_0400. Next recover the dated book coverage and void terms or, absent fresh P1 evidence, test P2 identity and time checks against the registered protocol.

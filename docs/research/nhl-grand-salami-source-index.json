@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T03:00:00-06:00",
+  "reviewed_on": "2026-12-21T04:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -908,5 +908,49 @@
     "tests": 4,
     "decision": "INDEX_REFERENCED_BYTES_VERIFIED_VERSIONED_HISTORY_PRESERVED",
     "next_action": "Continue P1 only with immutable new exact issued V15 ledger or original spread receipt evidence."
+  },
+  "gs_20261221_0400": {
+    "night_start_date_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-21T04:00:00-06:00",
+    "items": [
+      "P1"
+    ],
+    "parent_head": "af74c351fbf0d56176177f8fcda85d97e73f0b12",
+    "classification": "historical outcome sensitivity, fixed threshold, no contract inference",
+    "sha256": {
+      "scripts/research/nhl_gs_coverage_20261221.py": "1460d354bfb682cdd65cbb3e6da1efa773b55ef6597705842a7e48205de3fce3",
+      "scripts/research/test_nhl_gs_coverage_20261221.py": "8c1024fbed6cd3b7ebd32e139529cbab1f412613df0cb6fb108f4fa3c5b0c44f",
+      "docs/research/results/2026-12-21-nhl-gs-coverage.json": "f46f040d686287afaa6be26dba47e6ecabdf2a1dbb6b1fe1ee38c50ece1cc5a7"
+    },
+    "scenarios": 31,
+    "single_omission_reversals": 0,
+    "reversals_ids_and_margin": [
+      [
+        [
+          2026020180,
+          2026020184
+        ],
+        3
+      ],
+      [
+        [
+          2026020182,
+          2026020184
+        ],
+        3
+      ],
+      [
+        [
+          2026020180,
+          2026020182,
+          2026020184
+        ],
+        4
+      ]
+    ],
+    "settlement": "PENDING",
+    "prospective_added": 0,
+    "tests": 3,
+    "next_action": "Verify book scope and void rules if recovered. Otherwise test P2 timing and identity controls against the registered protocol."
   }
 }

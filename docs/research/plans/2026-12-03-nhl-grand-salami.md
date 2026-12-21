@@ -457,3 +457,7 @@ At every run, including blocked, failed and unchanged runs, present the substant
 ## December 20, 22:00 CST | December 20 night | P2
 
 [Opening plan and checkpoint](2026-12-20-nhl-gs-night.md). The December 20 artifact was preserved 14,674 seconds before its first represented start and contains 8 games, 144 model-side rows and 112 supported probability rows. It fails the prospective paired protocol because the official schedule has 9 games, the export has 0 direct GS sides, 0 original quote timestamps, 0 stable numeric official IDs and no direct-GS settlement contract. Zero dates were admitted and no outcome metric was computed. Two synthetic audit tests pass. Account and row-level private fields were excluded. P0, P1, P3, P4 and every release boundary remain unchanged.
+
+## December 21, 04:00 CST | December 20 night | P1
+
+[October 25 sensitivity](2026-12-20-nhl-gs-night.md) found zero reversals in five single omissions at fixed Home +2.5. Three of 31 nonempty subsets reverse the full-slate classification. No book rules or eligible prices inferred. Settlement remains PENDING. [Result and input hashes](../results/2026-12-21-nhl-gs-coverage.json).
