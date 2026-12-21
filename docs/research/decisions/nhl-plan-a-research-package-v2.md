@@ -419,3 +419,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Four-way moneyline comparison on 17 matched games](2026-12-21-nhl-two-date-native-external-ml.md)
 - [December 20 totals, push status and conditional direction](2026-12-21-nhl-dec20-push-direction.md)
 - [December 21 game-day PuckCast enrollment and horizon comparison](2026-12-21-nhl-gameday-puckcast-enrollment.md)
+- [December 20 ordered totals replication](2026-12-21-nhl-dec20-ordered-totals-replication.md)
