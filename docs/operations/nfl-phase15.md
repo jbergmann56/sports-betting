@@ -57,3 +57,12 @@ for December 19, December 20 and interim closeout respectively follow.
     6cf2bfcf508e8027b716e4eb3c063bc8693d8259a98d264ddfa7c15d036d6b26
 
 The command python -m unittest discover -s tests -p test_nfl_phase15.py passed nine tests.
+
+## Review follow-up
+
+The registry resolves equal effective times by descending status ID. Every dated
+launch header must parse as a scheduled timestamp. An invalid or manual header
+opens an incident even when every expected slot is present. Two regression tests
+reproduced these failures at 26105ee. After correction, python -m unittest discover
+-s tests -p test_nfl_phase15.py passed all eleven tests. No historical score,
+EV, tier, authorization or actual P&L was changed.

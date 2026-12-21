@@ -128,7 +128,7 @@ PR #110 review follow-up on December 20. Broad research signals and against-mode
 
 ### NFL Phase 15 — Operational automation and season rollover
 
-- [x] Rehearse [daily operations and isolated recovery](docs/operations/nfl-phase15.md). Check releases and replay parity, week selection, game and market gaps, missed launches, dated retrieval and season packaging. Six boards verified across December 19–20. The late Sunday launch remains an incident.
+- [x] Rehearse [daily operations and isolated recovery](docs/operations/nfl-phase15.md). Check releases and replay parity, week selection, game and market gaps, missed launches, dated retrieval and season packaging. Six boards verified across December 19–20. The late Sunday launch remains an incident. Regression checks cover same-time retirements and malformed extra launches.
 - [ ] Verify live weekly transitions and incident notifications through January 11, reconcile gaps and retain the final package on immutable storage.
 - [ ] Require owner acceptance, regression parity and annual recertification before any new-season launch. Postseason requires separate approval. Model selection and training remain separate.
 

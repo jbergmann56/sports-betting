@@ -37,7 +37,7 @@ def registry(data, now):
         for release, role in ROLES.items():
             row = db.execute("SELECT role,scoring_authority,wagering_authorized FROM model_release_status "
                              "WHERE release_id=? AND julianday(effective_from_utc)<=julianday(?) "
-                             "ORDER BY julianday(effective_from_utc) DESC LIMIT 1", (release, now)).fetchone()
+                             "ORDER BY julianday(effective_from_utc) DESC, status_id DESC LIMIT 1", (release, now)).fetchone()
             require(row == role, f"release drift {release}")
         rows = db.execute("SELECT release_id,artifact_role,sha256 FROM model_release_artifacts "
                           "WHERE release_id IN (?,?,?,?) ORDER BY 1,2,3", tuple(ROLES)).fetchall()
@@ -46,10 +46,25 @@ def registry(data, now):
 
 
 def launches(log, day):
-    blocks = [b for b in re.split(r"(?m)^==== ", log)[1:] if day.strftime("%m/%d/%Y") in b.splitlines()[0]]
-    issues, valid = [], []
-    for slot in slots(day):
-        matches = [b for b in blocks if re.match(r"\w+ \S+\s+0?" + slot.strftime("%H:%M").lstrip("0") + ":", b)]
+    blocks, issues, valid = [], [], []
+    launches_by_slot = {slot: [] for slot in slots(day)}
+    for block in re.split(r"(?m)^==== ", log)[1:]:
+        header = block.partition("\n")[0].strip()
+        if day.strftime("%m/%d/%Y") not in header:
+            continue
+        match = re.fullmatch(r"\w+ (\d+/\d+/\d+)\s+(\d{1,2}:\d{2}:\d{2})(?:\.\d+)? NFL scheduled ====", header)
+        try:
+            if not match:
+                raise ValueError
+            stamp = datetime.strptime(" ".join(match.groups()), "%m/%d/%Y %H:%M:%S")
+        except ValueError:
+            issues.append(f"{day} malformed or unmarked launch {header}")
+            continue
+        blocks.append(block)
+        slot = stamp.replace(second=0)
+        if slot in launches_by_slot:
+            launches_by_slot[slot].append(block)
+    for slot, matches in launches_by_slot.items():
         if len(matches) != 1:
             issues.append(f"{slot} expected one launch, found {len(matches)}")
             continue

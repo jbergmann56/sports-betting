@@ -1,5 +1,6 @@
 from datetime import date, datetime, timezone
 import json
+import sqlite3
 from pathlib import Path
 import tempfile
 import unittest
@@ -89,3 +90,30 @@ class Operations(unittest.TestCase):
     def test_missing_registry_blocks(self):
         self.assertEqual(ops.audit(self.root / "none", DAY, self.root / "audit"), 1)
         self.assertFalse((self.root / "none/gambling.sqlite").exists())
+
+    def test_same_instant_retirement_wins(self):
+        db = sqlite3.connect(self.root / "gambling.sqlite")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE model_release_status(status_id INTEGER PRIMARY KEY, release_id, role, "
+                   "scoring_authority, wagering_authorized, effective_from_utc)")
+        now = "2026-12-20T00:00:00Z"
+        champion = next(iter(ops.ROLES))
+        db.executemany("INSERT INTO model_release_status VALUES (NULL,?,?,?,?,?)",
+                       [(key, *role, now) for key, role in ops.ROLES.items()] +
+                       [(champion, "RETIRED", 0, 0, now)])
+        db.commit()
+        with self.assertRaisesRegex(ValueError, "release drift " + champion):
+            ops.registry(self.root, now)
+
+    def test_extra_malformed_launch(self):
+        monday = date(2026, 12, 21)
+        morning = BLOCK.replace("Sun 12/20", "Mon 12/21").replace("20261220", "20261221")
+        evening = morning.replace("7:30", "18:15").replace("20261221T133108Z", "20261222T001606Z")
+        good, errors = ops.launches(morning + evening, monday)
+        self.assertEqual(len(good), 2)
+        self.assertEqual(errors, [])
+        for stamp, label in (("15:12", "manual"), ("25:12:00", "scheduled"), ("15:12:00", "manual")):
+            extra = f"==== Mon 12/21/2026 {stamp} NFL {label} ====\nexit 1\n"
+            runs, errors = ops.launches(morning + extra + evening, monday)
+            self.assertEqual(runs, good)
+            self.assertTrue(errors, stamp)
