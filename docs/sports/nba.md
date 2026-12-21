@@ -175,3 +175,7 @@ The [closing-line tracker](../operations/nba-clv.md) retains original public-fee
 ## P0 cash attribution · December 21, 2026
 
 [Linker /5](../reconciliation/2026-12-21-nba-p0-verification.md) verifies pregame receipt integrity and both placement deadlines before crediting a release. A documented official start bound can resolve conflicting schedules for historical accounting only. Production R4, R3, V3 and scheduled research remain unchanged.
+
+## NBA cash windows · December 21, 2026
+
+Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.

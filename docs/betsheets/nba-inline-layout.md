@@ -9,3 +9,7 @@ For multiple dates, retain separate sealed inputs and combine only the requested
 Populate the [shared template](all-sports-inline.html) from the sealed ledger. Keep all eight columns in text-only clients. The daily run's legacy export remains available separately. Verify the visible count, distinct contracts and signed prices against the positive ledger. Retain all-row CSV and Excel.
 
 Default to positive signals across eligible roles in Central time. Show a broad V3 signal once per contract. Use Dunks & Threes for comparable external EV. Put Adjusted Kelly beneath Full Kelly and keep diagnostic labels. Use only verified pre-bet ticket links for 4W and YTD counts and net cash. Show a dash for unsupported values. Include release ID, original tier, qualification, signal changes, cash cutoff, evidence and permissions in the details or accompanying notes. Positive EV alone grants no authorization.
+
+## NBA cash windows · December 21, 2026
+
+Read `nba_cash_4w_bets`, `nba_cash_4w_pnl`, `nba_cash_ytd_bets` and `nba_cash_ytd_pnl` from the V1 ledger for the selected release, market and original segment. Keep counts paired with dollars. Show the coverage status, period boundaries and cutoff in the expanded row. Preserve a verified zero. If either input is unavailable, show a dash. Never total repeated display rows. See [window rules](../reconciliation/2026-12-21-nba-cash-windows.md).

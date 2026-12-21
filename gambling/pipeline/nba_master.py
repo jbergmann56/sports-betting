@@ -23,20 +23,23 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.pipeline.nba_board import TEAM_ABBR
+from gambling.accounts.cash_windows import FIELDS, HEADERS
 
 NAME = "master_betsheet_pos_ev"
 COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "American Odds", "Market", "Model", "Model Role", "Segment/Tier", "EV Basis",
            "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "P&L Current To", "Full Kelly",
            "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
-           "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
-NOTE = ("Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
+           *HEADERS, "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
+NOTE = ("4W covers the last four complete Monday–Sunday weeks in Central time. YTD starts January 1. "
+        "Only reconciled original tickets count. Repeated cohorts overlap. A dash means unavailable. "
+        "Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
         "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, as of P&L Current To: the cutoff of the last weekly P&L summary (Tuesday Bovada export). "
         "Look-back columns are retrospective research: settled tickets the current release would qualify today, not "
         "the result of following these picks, and never added to actual cash.")
 MISSING = "—"
 SIGNED_PCT, PCT = ("EV", "D&T EV"), ("Full Kelly", "Adjusted Kelly")
-MONEY = ("Actual Cash P&L", "Cash P&L per Bet", "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)")
-COUNT = ("Historical Bet Count", "Look-back Bet Count (research)")
+MONEY = ("4W P&L ($)", "YTD P&L ($)", "Actual Cash P&L", "Cash P&L per Bet", "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)")
+COUNT = ("4W bets", "YTD bets", "Historical Bet Count", "Look-back Bet Count (research)")
 
 _ABBR: dict[str, str] = {}
 for _code, _team in TEAM_ABBR.items():
@@ -56,6 +59,8 @@ def _team(name: str) -> str:
 
 
 def _selection(r: dict) -> str:
+    if not r.get("selection"):
+        return r.get("side") or MISSING
     line = _num(r.get("line"))
     if r["market"] == "Total":
         return f"{r['selection']} {line:g}" if line is not None else r["selection"]
@@ -110,6 +115,20 @@ def _current_to(v) -> Optional[str]:
     return t.strftime("%m/%d/%Y %I:%M %p CT")
 
 
+def _windows(r, off_board):
+    values = {}
+    for k, name in zip(FIELDS, HEADERS):
+        value = r.get("nba_cash_" + k)
+        if off_board:
+            value = "OFF_BOARD" if k.endswith("_status") else None
+        if k.endswith(("_bets", "_pnl", "_id")):
+            value = _num(value)
+            if value is not None and not k.endswith("_pnl"):
+                value = int(value)
+        values[name] = value if value != "" else None
+    return values
+
+
 def _row(r: dict, *, off_board: bool = False) -> dict:
     native = r.get("ev_signal_basis") == "ORIGINAL_MODEL" or (
         r.get("ev_signal_basis") is None and _num(r.get("ev")) is not None)
@@ -121,6 +140,7 @@ def _row(r: dict, *, off_board: bool = False) -> dict:
     partial = r.get("status_reason") == "PARTIAL_BOARD_RESEARCH_ONLY"
     frozen = ", ".join(r.get("_frozen_tiers") or [f"{tier}"])
     return {
+        **_windows(r, off_board),
         "Date": date, "Game Time CT": time, "Matchup": f"{_team(r['away'])} @ {_team(r['home'])}",
         "American Odds": _num(r.get("american_odds")),
         "Selection": _selection(r) + (" (off board)" if off_board else ""), "Market": r["market"],
@@ -193,6 +213,7 @@ def unavailable_reasons(rows: list[dict], v1_rows: list[dict]) -> list[str]:
     out = []
     checks = [("D&T EV", "nba_dunks_threes_status"),
               ("Actual Cash P&L", "cash_coverage"),
+              ("4W P&L ($)", "nba_cash_4w_status"), ("YTD P&L ($)", "nba_cash_ytd_status"),
               ("Look-back Cash P&L (research)", "cash_retro_basis")]
     for col, src in checks:
         if any(r[col] is None for r in rows):
@@ -219,6 +240,65 @@ def _text(col: str, v) -> str:
     return str(v)
 
 
+def _pair(row, label):
+    n, pnl = row[label + " bets"], row[label + " P&L ($)"]
+    if row[label + " coverage"] == "VERIFIED" and n is not None and pnl is not None:
+        return dict(bets=n, pnl=pnl)
+    return None
+
+
+def write_inline(path, positive, all_rows):
+    """Eight-column private delivery, with the same money and tier as the short sheet."""
+    import hashlib
+    template = Path(__file__).resolve().parents[2] / "docs/betsheets/all-sports-inline.html"
+    rows = []
+    active = _merge_research(positive)
+    others = [dict(r, ev_signal_basis="ORIGINAL_MODEL") for r in all_rows or [] if (_num(r.get("ev")) or 0) <= 0
+              and (_num(r.get("research_ev")) or 0) <= 0]
+    for r in active + others:
+        v = _row(r)
+        external = v["D&T EV"]
+        details = [
+            f"{v['Model']} · {v['EV Basis']} · {r.get('ev_basis') or MISSING}",
+            f"{v['Qualification']} · original tier {r.get('original_tier')} · {v['Evidence']}",
+            f"{r.get('model_status')} · {r.get('status_reason') or MISSING} · {v['Adjusted Kelly Basis']}",
+            f"Quote {r.get('quote_id')} · {r.get('quote_as_of_utc')} · {r.get('quote_status')}",
+            f"Prior signal line {r.get('nba_prior_line') or MISSING} · odds {r.get('nba_prior_odds') or MISSING} "
+            f"· EV {_text('EV', _num(r.get('nba_prior_ev')))} · {r.get('nba_prior_basis') or MISSING}",
+            f"{r.get('new_vs_previous')} · {v['Signal Status']} · {v['Bet Status']}",
+            f"4W {v['4W start CT'] or MISSING} to {v['4W end CT'] or MISSING} CT · {v['4W coverage'] or MISSING}",
+            f"YTD from {v['YTD start CT'] or MISSING} CT · {v['YTD coverage'] or MISSING}",
+            f"Cash through {_current_to(v['Cash cutoff UTC']) or MISSING} · {v['Cash cohort'] or MISSING} "
+            f"· import {v['Cash import']} · link run {v['Cash link run']}",
+            r.get("nba_dunks_threes_status") or MISSING,
+        ]
+        rows.append(dict(utc=r.get("start_time_utc"), time=f"{v['Date']} {v['Game Time CT']} CT",
+                         game=v["Matchup"], contract=v["_contract"], bet=v["Selection"], market=v["Market"],
+                         odds=v["American Odds"], model=v["Model"].split()[0], tier=v["Segment/Tier"],
+                         ev=v["EV"], external=external, full=v["Full Kelly"], adjusted=v["Adjusted Kelly"],
+                         diagnostic=v["Adjusted Kelly"] is not None, role=v["Model Role"], status=v["Qualification"],
+                         signal=v["Signal Status"], movement=r.get("new_vs_previous"), betStatus=v["Bet Status"],
+                         four=_pair(v, "4W"), year=_pair(v, "YTD"), details=details,
+                         comparison="Positive D&T only" if external and external > 0 else "Other / unavailable"))
+    rows.sort(key=lambda r: (r["utc"] or "~", r["game"]))
+    dates = sorted({r["time"].split()[0] for r in rows})
+    meta = dict(title="NBA · " + " / ".join(dates), subtitle="Central time · American odds · original signals",
+                benchmark="Dunks & Threes", rows=rows, showRole=True, comparisonFilter=True,
+                note="* Diagnostic Kelly. " + NOTE)
+    payload = json.dumps(meta, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    identity = "|".join(sorted({str(r.get("run_id") or r.get("start_time_utc")) for r in all_rows or positive}))
+    root = "nba-" + hashlib.sha256(identity.encode()).hexdigest()[:16]
+    markup = template.read_text(encoding="utf-8").replace("sports-board", root)
+    style = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA betsheet</title><style>body{font:14px system-ui;margin:20px;--background:#fff;--border:#dde3ee;
+--secondary:#eef3fa;--foreground:#172638;--secondary-foreground:#172638;--muted-foreground:#556476;
+--green:#04734d;color:var(--foreground)}button,select{font:inherit;padding:5px;cursor:pointer}
+button{background:white;color:#164787;border:1px solid var(--border);border-radius:5px}
+select{margin-top:4px}h3{font-size:22px;margin:0 0 5px}small{display:block}</style>"""
+    path.write_text(style + markup.replace("__PAYLOAD__", payload), encoding="utf-8")
+    return path
+
+
 def write_master(run_dir: Path, positive: list[dict], *, removed: Optional[list[dict]] = None,
                  all_rows: Optional[list[dict]] = None, pnl_current_to: Optional[str] = None) -> list[Path]:
     """Write ``master_betsheet_pos_ev.csv``, ``.html`` and, when openpyxl is installed, ``.xlsx``."""
@@ -230,8 +310,7 @@ def write_master(run_dir: Path, positive: list[dict], *, removed: Optional[list[
         w.writerow(COLUMNS)
         w.writerows([_text(c, r[c]) for c in COLUMNS] for r in rows)
     paths = [path, write_html(Path(run_dir) / f"{NAME}.html", rows, notes)]
-    paths.append(write_html(Path(run_dir) / "nba_inline.html",
-                            [r for r in rows if r["Signal Status"] != "REMOVED"], notes, compact=True))
+    paths.append(write_inline(Path(run_dir) / "nba_inline.html", positive, all_rows))
     try:
         from openpyxl import Workbook
         from openpyxl.styles import Font
@@ -277,7 +356,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}.bar{display:flex;gap:14
 <div class="bar"><label>Model <select id="role"></select></label><label>Qualification <select id="qual"></select></label>
 <label>Tier <select id="tier"></select></label><label>Market <select id="market"></select></label>
 <label>Sort by <select id="sort"><option>Game Time CT</option><option>EV</option><option>Actual Cash P&amp;L</option>
-<option>Cash P&amp;L per Bet</option></select></label>
+<option>4W P&amp;L ($)</option><option>YTD P&amp;L ($)</option><option>Cash P&amp;L per Bet</option></select></label>
 <label><input type="checkbox" id="new"> New signals only</label>
 <label><input type="checkbox" id="baseline"> Positive D&amp;T only</label>
 <label><input type="checkbox" id="detail"> Show details</label>
@@ -298,7 +377,7 @@ for(const [id,key] of Object.entries(filters)){
 function val(r,c){return c==="Game Time CT"?r._start:r[c];}
 function draw(){
  const columns=(el("detail").checked?Object.keys(ROWS[0]||{}).filter(c=>!c.startsWith("_")):COLS)
-    .filter(c=>el("cash").checked||!/(P&L|Bet Count)/.test(c));
+    .filter(c=>el("cash").checked||!/(P&L|Bet Count|^4W |^YTD |^Cash )/.test(c));
  const v=ROWS.filter(r=>Object.entries(filters).every(([id,c])=>!el(id).value||r[c]===el(id).value)
    &&(!el("new").checked||r["Signal Status"]==="NEW")&&(!el("baseline").checked||r["D&T EV"]>0));
  el("head").replaceChildren();

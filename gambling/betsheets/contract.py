@@ -21,6 +21,7 @@ import re
 from typing import Iterable, Mapping, Optional, Sequence
 
 from gambling.scoring.sheet import COLUMNS as CORE_COLUMNS
+from gambling.accounts.cash_windows import FIELDS as CASH_FIELDS
 
 CONTRACT = "betsheet_run_v1"
 RUNTIME_NOT_EVALUATED_REASON = "side not evaluated by frozen rule"
@@ -58,6 +59,8 @@ NBA_EXTENSION_COLUMNS = [
     "nba_structural_home_win_p", "nba_runtime_scored_utc", "nba_runtime_reason",
     # NBA betsheet authoritative fields (2026-12-08): three separate statuses, never conflated
     "nba_qualification", "nba_bet_status", "nba_signal_status",
+    *("nba_cash_" + f for f in CASH_FIELDS),
+    "nba_prior_line", "nba_prior_odds", "nba_prior_ev", "nba_prior_basis",
 ]
 QUALIFICATIONS = ("Production-qualified", "Challenger", "Research", "Shadow", "Pass", "Not evaluated")
 SIGNAL_STATUSES = ("NEW", "EXISTING", "CHANGED", "REMOVED", "NOT_A_SIGNAL", "NO_PREVIOUS_SHEET")
