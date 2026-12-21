@@ -1,0 +1,113 @@
+{
+  "checked_utc": "2026-12-21T12:00:52Z",
+  "night": "2026-12-20",
+  "daily_root": {
+    "folder_id": "1SZk8SBfj3OB-SzwR3L951sm5m1Sd-RNk",
+    "entries": [
+      {
+        "id": "1y9I-BBGJ5zYDlU-vf7ounLPsPjR2LMG2",
+        "name": "2026-12-20",
+        "modified": "2026-12-20T13:00:03.396Z"
+      },
+      {
+        "id": "12OZGfa_5f1koDo3RU1QdEwHzTf0hBYGs",
+        "name": "phase7_20261219",
+        "modified": "2026-12-20T04:52:33.889Z"
+      },
+      {
+        "id": "1EjKIbX-TRLDBKiAIejngjzfRWLUuugLE",
+        "name": "phase7_sources_20261219",
+        "modified": "2026-12-20T04:43:13.798Z"
+      },
+      {
+        "id": "1bJqjJk5GO9O_v7_3XKuGIA_j43xLtY0g",
+        "name": "phase6_20261219_verified",
+        "modified": "2026-12-20T04:25:56.955Z"
+      },
+      {
+        "id": "1PrAq4BQYOHwHvCBjnLxdkg63RXnNxvdI",
+        "name": "phase6_20261219_paired.json",
+        "modified": "2026-12-20T04:21:44.885Z"
+      },
+      {
+        "id": "1AdcBAMSt4mJal6Gtzu37dANi4e-bRfNm",
+        "name": "phase6_20261219",
+        "modified": "2026-12-20T04:19:53.708Z"
+      },
+      {
+        "id": "1MhOKt1hq3iDlW7ZuOo_XkrDGcQBLtYWy",
+        "name": "2026-12-19",
+        "modified": "2026-12-19T13:00:03.122Z"
+      },
+      {
+        "id": "1kNqPYGyFAaxna0g1HjNdhnmuLIYeYQnr",
+        "name": "research_20261218",
+        "modified": "2026-12-19T02:36:30.397Z"
+      },
+      {
+        "id": "1HizwF4Lvy62fhku0D7nHMqZY5vUxUKrn",
+        "name": "2026-12-18",
+        "modified": "2026-12-19T02:36:23.954Z"
+      },
+      {
+        "id": "1uy_o8K6dNiQYXX_mWj4XG0HsJy9Scv3B",
+        "name": "2026-12-15",
+        "modified": "2026-12-15T22:53:09.002Z"
+      }
+    ],
+    "next_page_token": null
+  },
+  "p7_root": {
+    "folder_id": "12OZGfa_5f1koDo3RU1QdEwHzTf0hBYGs",
+    "entries": [
+      {
+        "id": "1_1Byh7eHwbjmXhOQPFftCs1ZCetmuVmg",
+        "name": "review_20261220T045207Z",
+        "modified": "2026-12-20T04:53:19.972Z"
+      },
+      {
+        "id": "1-JumbfJlrJphRNcr1Y6VGTVyFtdAJZfl",
+        "name": "legacy.txt",
+        "modified": "2026-12-20T04:49:36.031Z"
+      },
+      {
+        "id": "1yjeYhEtFA0zyfUSqhM95SlE8Kylja13i",
+        "name": "golden.txt",
+        "modified": "2026-12-20T04:49:30.588Z"
+      },
+      {
+        "id": "1kvFi9gBlI3gPxn003HjHTIYGSu9NEQat",
+        "name": "initial_review",
+        "modified": "2026-12-20T04:48:29.265Z"
+      },
+      {
+        "id": "1ZmNQ-6VNmGP5VhGVNRQt25KytSLFgTIA",
+        "name": "commitment",
+        "modified": "2026-12-20T04:48:29.125Z"
+      }
+    ],
+    "next_page_token": null
+  },
+  "recent_drive": {
+    "modified_after_utc": "2026-12-21T09:55:00Z",
+    "name_terms": [
+      "NCAAFB",
+      "ncaafb",
+      "phase7"
+    ],
+    "matches": 0,
+    "initial_query_error": "Invalid filter syntax; corrected query succeeded",
+    "scope": "Connector-indexed file types and exact name/time bounds; not all source artifacts"
+  },
+  "recent_library": {
+    "modified_after_utc": "2026-12-21T09:55:00Z",
+    "queries": [
+      "Exact P6 core runtime hash",
+      "NCAAFB receipt"
+    ],
+    "results": [],
+    "next_cursor": null,
+    "error": false
+  },
+  "finding": "No new qualifying original evidence located within these bounds; no files fetched or outcome analyses run."
+}

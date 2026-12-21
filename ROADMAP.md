@@ -892,3 +892,14 @@ Same December 20 night,parent5c57e7af1af060e62156027dad0f256c7ac3e7e3. [Full int
 - [x] N20-3b7 Fixed34 integer-score/push-support diagnostic.
 - [ ] N20-3b2 exact P6 runtime/full training tuples andN20-1b/N20-2b manual writer/reference population remain unresolved.
 - [ ] NEXT N20-4 at6AM:screen only newly saved original source/timing evidence;then once-counted December20 night reconciliation of opening plan,verified commits/results/tests/limits. Flag missing/failed/unverified runs andcarry exact blockers forward. No repeated completed analysis,overlap-as-sample-growth ornew probabilities. Independent timing/Texas–Wake Forest crosswalk remain open.
+
+## December21,06:00 Central — December20 overnight close
+
+[Closing analysis and once-counted reconciliation](docs/research/ncaafb/OVERNIGHT_CLOSE_20261221.md). Opening plan7d0021f andeight prior research commits/reports/test sources/aggregates retrieved andSHA-matched.47 focused methods recorded once;not rerun atclose. Closing numerical/document assertions pass. Daily/P7 roots show10/5 unchanged named entries;bounded new-source Drive/Library screens return0 after a corrected Drive filter. One read retry andone local packet-size issue resolved;no missing/failed/unverified prior checkpoint remains. No full-suite/CI-pass orparent-list ancestry claim.
+
+Opening priorities:related400-row formats and40-label slope/PFPA lineage complete;40 Z differences/normalizer receipt unresolved. Daily350 rows/210nativequotes andP7 204contracts/34IDs authenticated;P7 sourceCRLF correspondence,12 inputs and415/858/1306 prior-population counts verified. Three P6 runtime modules andfull training tuples remain unresolved. StoredP7 mean absoluteML/Spread/Total changes0.802137/0.641976/2.386536pp;29/34 totals exceed1pp. Nesting/integer-push checks findno contradictions butdo not prove calibration/fulljoint validity. Zero new outcome/prospective/cash evidence ormodel fits. BroadB1–B5/B8 Partial,B6/B7 Pending.
+
+- [x] N20-4 December20 night checkpoint/test/evidence synchronization and6AM reconciliation.
+- [x] Nine run records including this close;count8 earlier research checkpoint test totals once.
+- [ ] Carry forward N20-1b/N20-2b original manual writer/reference population/timing receipt,andN20-3b2 exact P6 runtime bytes/full training tuples.
+- [ ] NEXT:recover a new original manual writer/reference-vector receipt ormatching P6 runtime archive;verify pins before replay. Inspect newly saved sealed scoreboard/source receipts when available,retaining pending/unverified states. No probability imputation,promotion,new model fit,operational change orrepeated completed analysis. Independent timing andTexas–Wake Forest provider crosswalk remain open.
