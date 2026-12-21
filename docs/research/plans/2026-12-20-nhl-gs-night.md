@@ -216,3 +216,50 @@ This is a research-record consistency audit, not probability or model grading. P
 - Blocked: P0 operational-store receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 eligible timestamped same-book capture.
 - Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision.
 - Next: resume P1 exact-ledger/original-receipt recovery only when immutable new evidence is available; otherwise advance a different independent blocker/provenance check without repeating completed searches.
+
+
+## 01:00 CST checkpoint | P1 current-main evidence boundary
+
+### Objective, hypothesis and baseline
+
+Determine whether the newly advanced `main` tree contains an exact issued V15 historical forecast ledger, an original Grand Salami spread checkpoint receipt, or an operational modeldata synchronization receipt with independent readback. The hypothesis was that the newly visible GS/V15-named files were research documentation, clone/reproduction code, tests or a blocked implementation receipt rather than the missing primary evidence. Baseline remained P0 false, exact issued historical V15 forecasts unavailable, the recovered October 25 spread artifact quote-ineligible, and zero eligible prospective paired dates.
+
+### Sources, population, chronology and method
+
+The read-only audit pinned current `main` commit `1c3f89b141a2367a383e0f66af3eea3edea7163e` and compared its complete recursive tree (1,368 entries; not truncated) with the prior indexed `main` commit `734d44c7dd7b53d16e43cccc682628e4361a6f34` (240 entries). A predeclared filename filter found all 25 current-main Grand Salami/V15 candidates and zero at the earlier snapshot. Other sports, generic account-ledger files, private archives, runtime SQLite and account data were excluded.
+
+Four boundary-defining files were inspected directly by Git blob SHA: the matched V15 scorer `873910d0add2ac06029c128f1c020b679e4db4a4`, recovery record `3a0a36b637d1e4742f51928b2491ccb778b667f9`, omitted-spread test `8c92827b4425a399c558d38dcc8abdc208c7e545`, and V15 implementation receipt `8fd00cc96aebe0f0657dbee3317037f4fdd81e71`. Classification is by immutable tree path/blob, explicit identity/provenance language and receipt state. This is a repository-provenance audit, not a forecast reconstruction or model comparison.
+
+| Candidate class | Files |
+|---|---:|
+| Research decisions / plans / index / recovery document | 7 |
+| Research reproduction code | 3 |
+| Explicit V15 prior-season clone code | 1 |
+| Runtime capture parser code | 1 |
+| Synthetic or validation tests | 12 |
+| Blocked implementation receipt | 1 |
+| **Total** | **25** |
+
+### Numerical findings and interpretation
+
+| Evidence gate | Result | Reason |
+|---|---:|---|
+| Exact issued V15 historical forecast rows | 0 | The scorer explicitly identifies a prior-season clone and requires private pinned inputs; its 2,680-record assertion is clone evaluation coverage, not issued forecasts. |
+| Original spread checkpoint receipts | 0 | The recovery record says the independent original spread checkpoint remains missing; the spread test uses a synthetic 2026-11-29 fixture. |
+| Operational sync receipts with independent readback | 0 | The lone V15 receipt is `BLOCKED`, parity `NOT_RUN`, artifacts missing and “no role change.” |
+| Unsupported positive admission claims | 0 | Fail-closed validator passed. |
+
+No new calibration, Brier, log-loss, EV, ROI, CLV, Kelly, tier, prospective or cash-P&L metric is available from this provenance task. The most important finding is negative but decision-relevant: current `main` does not close P0 or P1 and the clone must not be relabeled as frozen V15.
+
+### Validation, uncertainty and decision impact
+
+Four unit tests pass: committed manifest acceptance, rejection of a positive ledger claim, duplicate-candidate rejection and rejection of an unverified receipt state. Script SHA-256 is `0796498859b588831a816fa994e4fcc1c7a581d059b20f5534f51fff5f9ed533`; test SHA-256 is `08eb9dd2109c62e71753cd49348b5fa137fac94498e49787775c3257d4f8ad0c`; result SHA-256 is `ed87966014cdb75f1fdbf3822c8cfa912623165229dda5e44ebe0846420400bc`.
+
+This classification covers the complete pinned tree under the stated filename boundary, plus a broader NHL ledger/spread/checkpoint/V15 path check. It does not inspect private archive bytes, prove the absence of obliquely named external artifacts, or authenticate any market quote. Evidence class is retrospective repository provenance only. Decision: `CURRENT_MAIN_BOUNDARY_AUDITED_NO_GATE_CHANGE`. No model, frozen V11 scoring, authorization, runtime behavior or operational roadmap changed.
+
+### Status and next action
+
+- Completed: delta-only current-main GS/V15 boundary audit; 25 candidates pinned and classified; false-positive clone, fixture and blocked-receipt interpretations rejected.
+- Blocked: P0 operational-store receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 eligible timestamped same-book capture.
+- Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision.
+- Next: resume P1 only when an immutable exact issued V15 ledger or original spread receipt candidate is available; otherwise advance another independent safe gate without repeating completed archive or repository searches.

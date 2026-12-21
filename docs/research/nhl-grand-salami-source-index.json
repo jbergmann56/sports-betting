@@ -1,8 +1,8 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T00:00:00-06:00",
+  "reviewed_on": "2026-12-21T01:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
-  "main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
+  "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
   "authority": {
     "code_and_specifications": "GitHub commit-pinned sources below; main remains validated integration branch",
@@ -777,5 +777,46 @@
     "tests": 3,
     "decision": "INDEX_METADATA_REPAIRED_NO_EVIDENCE_GATE_CHANGE",
     "next_action": "Resume P1 exact issued V15-ledger or original October 25 book-receipt recovery only with immutable new evidence."
+  },
+  "gs_20261221_0100": {
+    "night_start_date_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-21T01:00:00-06:00",
+    "items": [
+      "P0",
+      "P1"
+    ],
+    "classification": "retrospective repository-provenance boundary; no model grading",
+    "source": {
+      "pr_parent_head": "f7d473e4fb422756b945ffccaf55a65f0ec82a12",
+      "previous_main_head": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
+      "main_head": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
+      "previous_tree_entries": 240,
+      "current_tree_entries": 1368,
+      "recursive_tree_truncated": false,
+      "filename_candidate_count": 25
+    },
+    "findings": {
+      "exact_issued_v15_forecast_rows": 0,
+      "original_spread_checkpoint_receipts": 0,
+      "operational_sync_receipts_with_independent_readback": 0,
+      "unsupported_positive_admission_claims": 0,
+      "blocked_implementation_receipts": 1,
+      "explicit_prior_season_clone_files": 1,
+      "synthetic_spread_fixtures": 1
+    },
+    "key_blob_shas": {
+      "gambling/models/nhl/gs_v15_matched.py": "873910d0add2ac06029c128f1c020b679e4db4a4",
+      "docs/sports/nhl-grand-salami-recovery.md": "3a0a36b637d1e4742f51928b2491ccb778b667f9",
+      "tests/test_nhl_gs_omitted_spread.py": "8c92827b4425a399c558d38dcc8abdc208c7e545",
+      "docs/research/implementations/receipts/2026-12-07-NHL-NHL_V15_CONDITIONAL_COUNT-10d7b9cc.json": "8fd00cc96aebe0f0657dbee3317037f4fdd81e71"
+    },
+    "sha256": {
+      "scripts/research/nhl_gs_main_boundary_20261221.py": "0796498859b588831a816fa994e4fcc1c7a581d059b20f5534f51fff5f9ed533",
+      "scripts/research/test_nhl_gs_main_boundary_20261221.py": "08eb9dd2109c62e71753cd49348b5fa137fac94498e49787775c3257d4f8ad0c",
+      "docs/research/results/2026-12-21-nhl-gs-main-boundary.json": "ed87966014cdb75f1fdbf3822c8cfa912623165229dda5e44ebe0846420400bc"
+    },
+    "tests": 4,
+    "decision": "CURRENT_MAIN_BOUNDARY_AUDITED_NO_GATE_CHANGE",
+    "next_action": "Resume P1 only with immutable exact issued V15 ledger or original spread receipt evidence."
   }
 }

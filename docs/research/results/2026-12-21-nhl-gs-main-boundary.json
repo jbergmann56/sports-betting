@@ -1,0 +1,107 @@
+{
+  "schema": "nhl_gs_main_boundary_v1",
+  "night_start_date_ct": "2026-12-20",
+  "checkpoint_ct": "2026-12-21T01:00:00-06:00",
+  "scope": "read-only current-main provenance boundary; research records only",
+  "source": {
+    "pr": 94,
+    "pr_parent_head": "f7d473e4fb422756b945ffccaf55a65f0ec82a12",
+    "previous_main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
+    "main_head": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
+    "previous_tree_entries": 240,
+    "current_tree_entries": 1368,
+    "recursive_tree_truncated": false,
+    "filename_filter": "grand[-_ ]salami|gs_v15|nhl_gs|v15_(market|prospective)|NHL_V15_CONDITIONAL_COUNT",
+    "previous_filename_candidate_count": 0,
+    "filename_candidate_count": 25
+  },
+  "population_and_exclusions": {
+    "included": "all 25 current-main blobs matching the predeclared GS/V15 filename filter",
+    "excluded": "other sports and generic account-ledger/checkpoint files; private archives; runtime SQLite; account data",
+    "row_level_forecasts_or_quotes": 0,
+    "historical_issued_v15_forecast_rows": 0,
+    "original_spread_checkpoint_receipts": 0,
+    "operational_sync_receipts_with_independent_readback": 0
+  },
+  "classification_counts": {
+    "implementation_receipt": 1,
+    "recovery_document": 1,
+    "research_clone_code": 1,
+    "research_code": 3,
+    "research_decision": 2,
+    "research_index": 1,
+    "research_plan": 3,
+    "runtime_capture_code": 1,
+    "synthetic_or_validation_test": 12
+  },
+  "candidates": [
+    {"path": "docs/research/decisions/2026-11-29-nhl-grand-salami-market-sum-proxy.md", "blob_sha": "40fb6649568bc8e22d82fbb21193ec62875a0589", "category": "research_decision"},
+    {"path": "docs/research/decisions/2026-12-07-nhl-grand-salami-slate-dependence.md", "blob_sha": "71bbb6dff33e277bfb75662401f1a0ba360f25a3", "category": "research_decision"},
+    {"path": "docs/research/implementations/receipts/2026-12-07-NHL-NHL_V15_CONDITIONAL_COUNT-10d7b9cc.json", "blob_sha": "8fd00cc96aebe0f0657dbee3317037f4fdd81e71", "category": "implementation_receipt"},
+    {"path": "docs/research/nhl-grand-salami-source-index.json", "blob_sha": "b1e269de0d3d2665856499d865c9e1d861afc5b0", "category": "research_index"},
+    {"path": "docs/research/plans/2026-12-03-nhl-grand-salami.md", "blob_sha": "c0932385138e769f166bd1d9362d5b707bdfea72", "category": "research_plan"},
+    {"path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md", "blob_sha": "a7cbb617d10f2730a7619aae0ff7e140e5f5f7d4", "category": "research_plan"},
+    {"path": "docs/research/plans/2026-12-05-nhl-grand-salami-recency-sensitivity.md", "blob_sha": "f43e6d888079050647d42374488a0932b8e221b5", "category": "research_plan"},
+    {"path": "docs/research/reproduction/nhl-2026-12-04/v15_market_coverage_audit.py", "blob_sha": "d230dc821d78742e7be27b5f8a44757676814672", "category": "research_code"},
+    {"path": "docs/research/reproduction/nhl-2026-12-04/v15_prospective_audit.py", "blob_sha": "ce698a5b6ff9ea448b8f8573db90869e68c8a7c6", "category": "research_code"},
+    {"path": "docs/research/reproduction/nhl_gs_recency_r1.py", "blob_sha": "fafd0343d918b0baf9477d28abc94e18a5f42a2b", "category": "research_code"},
+    {"path": "docs/sports/nhl-grand-salami-recovery.md", "blob_sha": "3a0a36b637d1e4742f51928b2491ccb778b667f9", "category": "recovery_document"},
+    {"path": "gambling/betsheets/nhl/capture_grand_salami.py", "blob_sha": "ad707e156bc43aa0f91c9d68419603e4d22a0f69", "category": "runtime_capture_code"},
+    {"path": "gambling/models/nhl/gs_v15_matched.py", "blob_sha": "873910d0add2ac06029c128f1c020b679e4db4a4", "category": "research_clone_code"},
+    {"path": "tests/test_nhl_grand_salami_capture.py", "blob_sha": "42c57e36fc18aa6d0c7f92b49119fa2cc10464ac", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_home_away_research.py", "blob_sha": "63c3ebafdad0860474a665bac4186cda98d6ed85", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_lattice.py", "blob_sha": "57a5d2fd3a6789e737de218a8f3e50845ea3823a", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_lattice_research.py", "blob_sha": "963a0d4b80b66bea4c29e111defaff2c85974443", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_omitted_spread.py", "blob_sha": "8c92827b4425a399c558d38dcc8abdc208c7e545", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_quote_authority_audit.py", "blob_sha": "1ac8a60195cfbdaa1b4abddcb3b8ced8529612ec", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_recency_r1.py", "blob_sha": "b8b3d15e9c754936c3f30b1957602743e090ed55", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_research.py", "blob_sha": "247e1c6f0fdf973243314857d85e6cced1cacbaf", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_slate_dependence.py", "blob_sha": "9d40369dc8ab603e2f96b837c64533ede164d91e", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_gs_v14_replay.py", "blob_sha": "4b8ca98044dd3bc64d8a74900388668d157c03d2", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_v15_market_coverage_audit.py", "blob_sha": "20dd6a9ca059a5adebfd4eb6818022b5ee12bc65", "category": "synthetic_or_validation_test"},
+    {"path": "tests/test_nhl_v15_prospective_audit.py", "blob_sha": "961b3ed744b87cac9492d6e03f3487c1bea212d0", "category": "synthetic_or_validation_test"}
+  ],
+  "key_inspections": [
+    {
+      "path": "gambling/models/nhl/gs_v15_matched.py",
+      "blob_sha": "873910d0add2ac06029c128f1c020b679e4db4a4",
+      "identity": "prior-season clone; not frozen V15",
+      "coverage_assertion": "2680 evaluation records; 3 excluded dates",
+      "finding": "requires private pinned inputs and generates a matched clone evaluation; it is not an issued forecast ledger"
+    },
+    {
+      "path": "docs/sports/nhl-grand-salami-recovery.md",
+      "blob_sha": "3a0a36b637d1e4742f51928b2491ccb778b667f9",
+      "finding": "explicitly says the original 2023-25 V15 historical scoring artifact remains unrecovered and the original spread checkpoint is not independently recovered"
+    },
+    {
+      "path": "tests/test_nhl_gs_omitted_spread.py",
+      "blob_sha": "8c92827b4425a399c558d38dcc8abdc208c7e545",
+      "fixture_type": "synthetic",
+      "finding": "validates parser behavior for a fabricated 2026-11-29 board; it is not a historical book receipt"
+    },
+    {
+      "path": "docs/research/implementations/receipts/2026-12-07-NHL-NHL_V15_CONDITIONAL_COUNT-10d7b9cc.json",
+      "blob_sha": "8fd00cc96aebe0f0657dbee3317037f4fdd81e71",
+      "workflow_state": "BLOCKED",
+      "parity_status": "NOT_RUN",
+      "finding": "records missing registry artifacts and no role change; it is not an operational import receipt with independent readback"
+    }
+  ],
+  "boundary": {
+    "exact_issued_v15_ledger_available": false,
+    "original_spread_checkpoint_receipt_available": false,
+    "operational_modeldata_sync_receipt_with_readback": false,
+    "v15_clone_may_substitute_for_frozen_v15": false,
+    "synthetic_parser_fixture_may_substitute_for_book_receipt": false
+  },
+  "metrics_unavailable": [
+    "new calibration/Brier/log-loss comparisons",
+    "EV/ROI/CLV",
+    "Kelly or tier sizing",
+    "prospective validation",
+    "actual cash P&L"
+  ],
+  "decision": "CURRENT_MAIN_BOUNDARY_AUDITED_NO_GATE_CHANGE",
+  "next_action": "Resume P1 only with immutable exact issued V15 ledger or original spread receipt evidence; otherwise advance another independent safe gate."
+}
