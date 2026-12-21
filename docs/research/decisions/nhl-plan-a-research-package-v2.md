@@ -421,3 +421,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [December 21 game-day PuckCast enrollment and horizon comparison](2026-12-21-nhl-gameday-puckcast-enrollment.md)
 - [December 20 ordered totals replication](2026-12-21-nhl-dec20-ordered-totals-replication.md)
 - [Registry references in the four oversized rolling-export CSVs](2026-12-21-nhl-oversized-export-registry.md)
+- [Verified readable entries in the damaged NHL ML V3 ZIP](2026-12-21-nhl-ml-v3-damaged-zip.md)
