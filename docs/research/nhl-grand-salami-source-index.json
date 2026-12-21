@@ -1023,6 +1023,17 @@
     "tests": 4,
     "decision": "PRIMARY_COHORT_REMAINS_EMPTY_ALL_EIGHT_GATES_BLOCKED_ON_ALL_FOUR_DATES",
     "next_action": "Capture one complete authenticated same-book future slate with stable official membership and IDs, rules, original quote times inside the registered window and a pre-outcome manifest; otherwise resume P1 only with immutable new exact-ledger or original-receipt evidence."
+  },
+  "gs_20261221_manual_recovery": {
+    "classification": "private preservation and coverage audit only",
+    "parent_head": "3a9593b5b83dc8988bbee70ff4952544708b88ae",
+    "sha256": {
+      "docs/research/decisions/2026-12-21-nhl-gs-slate-audit.md": "7ed849ccff4d89a5db19fa29e122f12d1cd6773809c7a44e5fdc4d8dad4e601f",
+      "docs/research/results/2026-12-21-nhl-gs-slate-audit.json": "f6c78ea85d44ad2623bbea1cba78e75b3a4d9b8a8abe17fb023a9c5c964c7021",
+      "scripts/research/test_nhl_gs_slate_audit_20261221.py": "62cce5ef05074a76a89757643f941838c0272a37ad41e2ef34e6370bf1474ffd"
+    },
+    "tests": 2,
+    "decision": "EXCLUDE_NO_ORIGINAL_QUOTE_TIMES",
+    "next_action": "Require new P0 source receipts or recover original P1 evidence."
   }
 }
-

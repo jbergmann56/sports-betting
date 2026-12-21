@@ -470,3 +470,6 @@ At every run, including blocked, failed and unchanged runs, present the substant
 
 [Overnight close](../decisions/2026-12-21-nhl-gs-overnight-close.md): the latest archived run on each of four dates covers 30 games. Structural controls are present on 4/4 dates, but each of eight registered primary provenance/chronology gates passes 0/4 dates. The prospective cohort remains empty. Four tests pass; no scoring or price metric was computed. P0 blocked; P1 partial and blocked on exact ledger/original receipt; P2 controls advanced but real evidence absent; P3 descriptive only; P4 unstable; P5 ineligible. Preserve all frozen releases and operational behavior. Next require a complete authenticated paired capture or immutable new P1 evidence.
 
+## December 21 manual slate review
+
+[Five-game audit](../decisions/2026-12-21-nhl-gs-slate-audit.md) records complete membership and the supplied rule. Primary evaluation remains empty because the paired original quote evidence is missing. Keep this sample separate from game-level analysis. The next aggregate work belongs on PR #94.
