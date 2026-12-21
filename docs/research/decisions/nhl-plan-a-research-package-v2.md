@@ -407,3 +407,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [December 20 prospective publisher comparison, all nine finals](2026-12-21-nhl-dec20-final-publisher-comparison.md)
 - [Historical quote identity across capture times](2026-12-21-nhl-historical-price-id-versions.md)
 - [Historical quote coverage by calendar week](2026-12-21-nhl-historical-week-coverage.md)
+- [Registry recheck and oversized workbook payload inspection](2026-12-21-nhl-registry-recheck-workbook-payload.md)
