@@ -1,0 +1,184 @@
+{
+  "cold_start_model_cases": 2,
+  "feature_checks": 432,
+  "features_tested_per_model_case": 27,
+  "initial_hypothesis_test": {
+    "hypothesis": "Forecast date alone resets season before league first result",
+    "interpretation": "Frozen reset requires a new season label in history",
+    "mismatched_model_feature_values": 11,
+    "mismatches": {
+      "r3": {
+        "away_rest": {
+          "forecast_date_reset_assumption": 3.0,
+          "frozen_actual": 7
+        },
+        "ewma_margin_diff_home": {
+          "forecast_date_reset_assumption": 10.0,
+          "frozen_actual": 2.71
+        },
+        "home_rest": {
+          "forecast_date_reset_assumption": 3.0,
+          "frozen_actual": 7
+        },
+        "league_avg_total": {
+          "forecast_date_reset_assumption": 220.0,
+          "frozen_actual": 215.0
+        },
+        "prior_margin_diff_home": {
+          "forecast_date_reset_assumption": 10.0,
+          "frozen_actual": 0.0
+        },
+        "season_stage": {
+          "forecast_date_reset_assumption": 0.0,
+          "frozen_actual": 3.0
+        }
+      },
+      "r4": {
+        "cum_margin_diff_home": {
+          "forecast_date_reset_assumption": 0.0,
+          "frozen_actual": 10.0
+        },
+        "ewma_margin_diff_home": {
+          "forecast_date_reset_assumption": 0.0,
+          "frozen_actual": 2.71
+        },
+        "league_avg_total": {
+          "forecast_date_reset_assumption": 220.0,
+          "frozen_actual": 215.0
+        },
+        "prior_margin_diff_home": {
+          "forecast_date_reset_assumption": 10.0,
+          "frozen_actual": 0.0
+        },
+        "season_stage": {
+          "forecast_date_reset_assumption": 0.0,
+          "frozen_actual": 3.0
+        }
+      }
+    },
+    "supported": false
+  },
+  "league_reset_zero_game_model_cases": 2,
+  "limitations": [
+    "Synthetic functional correctness only",
+    "Elo is held to common frozen history but not analytically certified here",
+    "No real early-season accuracy, calibrated probabilities or returns",
+    "No proposed change to the frozen conventions"
+  ],
+  "maximum_absolute_feature_residual": 5.329070518200751e-15,
+  "paired_boundary_cases": 6,
+  "passed": true,
+  "real_evaluation_games_added": 0,
+  "reproduction": {
+    "python_version": "3.12.16",
+    "script_sha256": "f809617d9d35e1feab1ea2987d6c7887fdb01cd5637e192771f4ea1902f25753",
+    "standard_library_only": true
+  },
+  "rows": [
+    {
+      "current_games_per_team": 0,
+      "r3_cumulative_margin_difference": 10.0,
+      "r3_ewma_margin_difference": 2.71,
+      "r3_individual_rest": 7,
+      "r3_minus_r4_ewma": 0.0,
+      "r4_cumulative_margin_difference": 10.0,
+      "r4_ewma_margin_difference": 2.71,
+      "r4_individual_rest": 7,
+      "rolling5_and_10_margin_difference": 10.0,
+      "synthetic_target_date": "2026-10-01"
+    },
+    {
+      "current_games_per_team": 1,
+      "r3_cumulative_margin_difference": 4.0,
+      "r3_ewma_margin_difference": 9.4,
+      "r3_individual_rest": 2,
+      "r3_minus_r4_ewma": 9.0,
+      "r4_cumulative_margin_difference": 4.0,
+      "r4_ewma_margin_difference": 0.4,
+      "r4_individual_rest": 2,
+      "rolling5_and_10_margin_difference": 4.0,
+      "synthetic_target_date": "2026-10-04"
+    },
+    {
+      "current_games_per_team": 5,
+      "r3_cumulative_margin_difference": 4.0,
+      "r3_ewma_margin_difference": 7.5429400000000015,
+      "r3_individual_rest": 2,
+      "r3_minus_r4_ewma": 5.904900000000001,
+      "r4_cumulative_margin_difference": 4.0,
+      "r4_ewma_margin_difference": 1.6380400000000002,
+      "r4_individual_rest": 2,
+      "rolling5_and_10_margin_difference": 4.0,
+      "synthetic_target_date": "2026-10-16"
+    },
+    {
+      "current_games_per_team": 10,
+      "r3_cumulative_margin_difference": 4.0,
+      "r3_ewma_margin_difference": 6.092070640600004,
+      "r3_individual_rest": 2,
+      "r3_minus_r4_ewma": 3.4867844010000035,
+      "r4_cumulative_margin_difference": 4.0,
+      "r4_ewma_margin_difference": 2.6052862396000003,
+      "r4_individual_rest": 2,
+      "rolling5_and_10_margin_difference": 4.0,
+      "synthetic_target_date": "2026-10-31"
+    },
+    {
+      "current_games_per_team": 20,
+      "r3_cumulative_margin_difference": 4.0,
+      "r3_ewma_margin_difference": 4.72945992754342,
+      "r3_individual_rest": 2,
+      "r3_minus_r4_ewma": 1.215766545905697,
+      "r4_cumulative_margin_difference": 4.0,
+      "r4_ewma_margin_difference": 3.513693381637723,
+      "r4_individual_rest": 2,
+      "rolling5_and_10_margin_difference": 4.0,
+      "synthetic_target_date": "2026-11-30"
+    },
+    {
+      "current_games_per_team": 25,
+      "r3_cumulative_margin_difference": 4.0,
+      "r3_ewma_margin_difference": 4.4307387926151165,
+      "r3_individual_rest": 2,
+      "r3_minus_r4_ewma": 0.7178979876918574,
+      "r4_cumulative_margin_difference": 4.0,
+      "r4_ewma_margin_difference": 3.712840804923259,
+      "r4_individual_rest": 2,
+      "rolling5_and_10_margin_difference": 4.0,
+      "synthetic_target_date": "2026-12-15"
+    }
+  ],
+  "source_sha256": {
+    "r3": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e",
+    "r4": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864"
+  },
+  "synthetic_history_rows_across_nested_cases": 83,
+  "synthetic_unique_history_games": 29,
+  "tests": {
+    "analytical_ewma_gap_checks": 6,
+    "chronology_rejections": 2,
+    "deterministic_model_case_repeats": 14,
+    "missing_or_unknown_model_rejections": 2,
+    "source_tamper_rejections": 2
+  },
+  "tolerance": 1e-10,
+  "validation_class": "SYNTHETIC_EARLY_SEASON_STATE_BOUNDARY",
+  "zero_team_games_after_other_league_result": {
+    "r3": {
+      "cum_margin_diff_home": 10.0,
+      "ewma_margin_diff_home": 10.0,
+      "home_rest": 3,
+      "league_avg_total": 200.0,
+      "prior_margin_diff_home": 10.0,
+      "season_stage": 0.0
+    },
+    "r4": {
+      "cum_margin_diff_home": 0.0,
+      "ewma_margin_diff_home": 0.0,
+      "home_rest": 7,
+      "league_avg_total": 200.0,
+      "prior_margin_diff_home": 10.0,
+      "season_stage": 0.0
+    }
+  }
+}
