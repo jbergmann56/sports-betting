@@ -1,0 +1,55 @@
+{
+  "actual_attempt_skew_seconds": 298.0,
+  "analysis": "N20-3c Dec20 daily native-source binding",
+  "capture": "20261220T130010Z_3a589b",
+  "distinct_model_quote_keys": 210,
+  "extracted_quote_events": 35,
+  "extracted_quote_rows": 210,
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "features_sha256": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849",
+  "independent_temporal_attestation": false,
+  "manifest_declared_range": [
+    "2026-12-20T13:00:04+00:00",
+    "2026-12-20T13:00:04+00:00"
+  ],
+  "manifest_declared_skew_seconds": 0.0,
+  "manifest_range_matches_all_attempts": false,
+  "missing_probability_rows": 279,
+  "model_events": 35,
+  "model_math_replayed": false,
+  "model_rows_matched": 350,
+  "native_bodies_checked": 4,
+  "native_price_key_occurrences": 5726,
+  "new_outcome_games": 0,
+  "populated_by_release": {
+    "EXISTING-OU-RESEARCH-UNCHANGED": 1,
+    "NCAAFB-KEYAWARE-COHERENT-SLOPE-MLE-SHADOW-v3-20261119": 70
+  },
+  "prospective_admissions": 0,
+  "quote_times": [
+    "2026-12-20T12:55:06+00:00",
+    "2026-12-20T12:55:47+00:00",
+    "2026-12-20T12:56:46+00:00",
+    "2026-12-20T13:00:04+00:00"
+  ],
+  "quotes_sha256": "bef9c93ce7c47d924050330a47a5a6e807e656aa0f84b95d2bb57df2f8df3c75",
+  "receipt_sha256": "c271a381e05e53c5535b91696cf144b85a12c0c20def488cf4c3e67128209525",
+  "receipt_times": [
+    "2026-12-20T13:00:13.078797+00:00"
+  ],
+  "recorded_prestart_chains": 350,
+  "score_utc": "2026-12-20T13:00:16.959955+00:00",
+  "source_attempt_counts": {
+    "20261220T130010Z_3a589b:0004": 350
+  },
+  "source_observed": "2026-12-20T13:00:04.836242+00:00",
+  "start_range": [
+    "2026-12-21T16:00:00+00:00",
+    "2027-01-03T00:30:00+00:00"
+  ],
+  "status_counts": {
+    "EVALUATED_NO_PROBABILITY": 276,
+    "SCORED_EV": 71,
+    "UNSCORED": 3
+  }
+}

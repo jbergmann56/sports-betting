@@ -1,0 +1,63 @@
+{
+  "source": "Saved original Drive capture; no live line retrieval",
+  "capture_folder": "1zs_szzgRnjdtUxSPL4Yo5GwBBt8xrJag",
+  "daily_run_folder": "1rT0ct-OuXWscha0UPgZloN2mHvxqtoD_",
+  "daily_receipt_sha256": "c271a381e05e53c5535b91696cf144b85a12c0c20def488cf4c3e67128209525",
+  "files": [
+    {
+      "path": "quotes.csv",
+      "drive_file_id": "1V9SGqv5mPga56FSj5Bz1di6QMrt2s01e",
+      "sha256": "bef9c93ce7c47d924050330a47a5a6e807e656aa0f84b95d2bb57df2f8df3c75"
+    },
+    {
+      "path": "board.json",
+      "drive_file_id": "1PBaCFrMR3x2VIcY2FLpycHmPZWNrP_uD",
+      "sha256": "044a0eb6e18bd126f59d86f662661c21e6c154e9b56adddd6769d70a4425a40b"
+    },
+    {
+      "path": "manifest.json",
+      "drive_file_id": "1HgLhxGDcyVCq09oZwYIgmLred6x-0Vzx",
+      "sha256": "8d4b9f4140350f02e2ebaf7e456a62b4b527ca5895dfd3b822563e22b0d6ac21"
+    },
+    {
+      "path": "0004_NCAAFB_v2_league_prematch.meta.json",
+      "drive_file_id": "1a_Po78pdVIQnNJAbnlFQL7yuvn85PC6T",
+      "sha256": "3acad65c0cabf838c25227722d75dc92ec11dc38c6de1bb8200b0716195752be"
+    },
+    {
+      "path": "0004_NCAAFB_v2_league_prematch.body",
+      "drive_file_id": "1SxIrEmpdwR6bTHRMGf4NYj8eCjWGedzA",
+      "sha256": "9321f8dde5d9ff0496d2fd26bd93c835db63e97a1f2853d9fb4b8eac6ee4f860"
+    },
+    {
+      "path": "0003_NCAAFB_v2_league.meta.json",
+      "drive_file_id": "1kewevsJsj3qQ-7bW8OZTQ_pHmsgmLhln",
+      "sha256": "324b0e9229c4bb946b267fe509ba2042e394a898d28151a07d8da0530b8383a6"
+    },
+    {
+      "path": "0003_NCAAFB_v2_league.body",
+      "drive_file_id": "1axsTH4WWZDxGbJ8TSX-6imbI3e79KEla",
+      "sha256": "ba71ae789eae07cb7c428ae367b8e006421434c922dce0a6bdb81ca6e05dac97"
+    },
+    {
+      "path": "0002_NCAAFB_coupon_prematch_nolimit.meta.json",
+      "drive_file_id": "16631eNkgK3CZjD0t5kXfoReC2u2nEHoZ",
+      "sha256": "776040264589b625ac026a3f502df04280bfb2a57d0ae2b31a5aaf387697c96f"
+    },
+    {
+      "path": "0002_NCAAFB_coupon_prematch_nolimit.body",
+      "drive_file_id": "1Kg6q_QafaTC9FRtG7WPJwb1dUImJLDPp",
+      "sha256": "4d78203981d884188e712842d09eb7278f4d98affb98c04c5886e3d59154f651"
+    },
+    {
+      "path": "0001_NCAAFB_coupon_prematch.meta.json",
+      "drive_file_id": "1TVPvWT4OzNhHT8jnNhT9zTHv7YniLkqz",
+      "sha256": "7102425095db231646d7839a71fa9bce2f3baebafa924dccb18ed33615808905"
+    },
+    {
+      "path": "0001_NCAAFB_coupon_prematch.body",
+      "drive_file_id": "1O6SilbzSKJ8qzS47wsQ6R1J2sUns-Auy",
+      "sha256": "2ec22612ab3775b545dd1dbb9da69e12155b5b6c95b16a459632e287d7a9e536"
+    }
+  ]
+}

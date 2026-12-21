@@ -772,3 +772,15 @@ Six focused tests,5 dependency corruption subcases and byte-identical replay pas
 - [ ] N20-1b/N20-2b Manual writer/reference-population receipt remains unresolved.
 - [ ] N20-4 Continue checkpoints/tests/sync;6AM once-counted reconciliation pending.
 - [ ] NEXT N20-3b2 Recover exact checksum-named P6/P7 source code and P7 training dependency bytes;inspect construction before new model-math replay. Preserve distinct execution receipts. If source code remains unrecovered,advance separate saved daily capture20261220T130010Z_3a589b audit. No new fitted substitute,probability imputation,live lines or repeated paired analyses. Texas–Wake Forest provider crosswalk and independent temporal attestation remain open.
+
+## December21,01:00 Central — N20-3c daily native-source audit
+
+Same December20 night,parent8acccaeed46545d211fd53ab364c09ba70cb942c. [Full daily evidence](DEC20_DAILY_NATIVE_20261221.md). N20-3b2 new bounded GitHub/default-branch,Drive andLibrary hash/input-name searches did not recover source/training bytes;advance planned daily-native fallback.11 saved capture files recovered.4 raw bodies pass hashes,lengths and Date/Age clocks;210 extracted quotes and all350 model rows/35 event IDs match native keys/values and recorded prestart chains.279 missing-probability rows preserved;71 populated rows unchanged. All350 select attempt0004 snapshot13:00:04UTC. All4 attempts span12:55:06–13:00:04(298sec);manifest zero-skew selected-board summary must not be applied to all attempts. No manifest/source overwrite or implementation-defect claim.
+
+Five focused tests,2 payload-corruption subcases and byte-identical replay pass. No full-suite/CI-pass claim. Zero new outcome/prospective admissions or model/authority/cash change. B1–B5/B8 Partial,B6/B7 Pending.
+
+- [x] N20-3c Exact saved daily quote/source/clock audit,with selected-versus-all-attempt timing populations explicit.
+- [ ] N20-1b/N20-2b Manual writer/reference-population receipt remains unresolved.
+- [ ] N20-3b2 Source code/training construction remains unresolved;no fitted replacement.
+- [ ] N20-4 Continue checkpoints/tests/sync and6AM once-counted close.
+- [ ] NEXT N20-3b3 Inspect original saved P7 legacy.txt,golden.txt,evaluation.json for exact code/training dependency locations/provenance. Do not adopt/rerun their reported paired performance. Recover only exact hash-matching sources if found;otherwise record precise blockers and continue independent new evidence. Independent temporal attestation and Texas–Wake Forest crosswalk remain open.
