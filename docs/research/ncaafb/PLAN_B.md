@@ -740,3 +740,13 @@ Night priorities complete within scope:original819-row source/phase chain and48 
 - [x] N19-3i Manual81-row numerical replay with missing/conditional/timing states preserved.
 - [x] N19-4 December19 night once-counted reconciliation and closing evidence/tests/sync checkpoint.
 - [ ] Carry-forward:recover related manual XLSX/HTML and original writer/input receipts;map stored features/matchup identity to checksum-pinned source inputs and inspect explicit timing evidence. Preserve35 Listed/5 If played,319 missing probabilities and unknown observation times;no metadata-as-capture or native-clock substitution. Screen newly saved originalDec20 packets separately. No operational authority change.
+
+
+## December20 night opening — manual formats and raw-feature lineage
+[Night plan](NIGHT_20261220.md) recorded before analysis at7d0021f074365fe983705b2d04dc45ef837751f1. [Opening evidence](MANUAL_RELATED_LINEAGE_20261220.md) recovers original XLSX/HTML,with400rows each and7600/9200 safe field comparisons matching manual JSON. All40 labels uniquely join original Dec15 after rank/whitespace cleanup;slopes match<4.35e-14,PFPA exact. All40 Z values differ,max0.000487129. Manual implied scale2.2823689481335143 versus original2.28339405356292. Predefined423-row displayed-target candidate gives2.304236247238529 and is rejected. Writer/timing receipt not located in bounded title/name searches. Six focused tests and two exact JSON replays pass;no new performance/prospective or authority change.
+
+- [x] N20-1a Original related XLSX/HTML recovery and safe-field parity.
+- [x] N20-2a Exact-label/raw slope/PFPA lineage.
+- [ ] N20-1b/N20-2b Recover original writer/reference population and receipts;verify documented Z recipe against manual scale,without fitted substitution or original-Z overwrite.423-row candidate is not an explanation. If blocked,advance newDec20 source screen.
+- [ ] N20-3 Screen newly saved originalDec20 packets/independent timing evidence.
+- [ ] N20-4 Continue checkpoint evidence/tests/sync and6AM once-counted reconciliation.

@@ -1,0 +1,11 @@
+{
+  "absolute_candidate_sd_error": 0.021867299105014837,
+  "candidate_feature_rows": 423,
+  "candidate_matches_at_1e_10": false,
+  "candidate_sample_sd": 2.304236247238529,
+  "hypothesis": "Keep383 pre-target rows and only40 currently displayed target labels instead of48,with sample SD ddof1.",
+  "interpretation": "This predefined423-row candidate does not explain the manual scalar;no alternative reference population or writer recipe is certified.",
+  "manual_implied_sd": 2.2823689481335143,
+  "original_feature_rows": 431,
+  "original_sample_sd": 2.2833940535629194
+}

@@ -1,0 +1,37 @@
+{
+  "night": "2026-12-20",
+  "writer_receipt_screen": [
+    {
+      "source": "Drive names",
+      "q": "trashed = false and (name contains 'NCAAFB' or name contains 'ncaafb') and (name contains 'writer' or name contains 'receipt' or name contains '2026-12-19')",
+      "matches": 0
+    },
+    {
+      "source": "Library titles",
+      "queries": [
+        "NCAAFB writer",
+        "NCAAFB receipt"
+      ],
+      "matches": 0
+    }
+  ],
+  "recovered": [
+    {
+      "name": "NCAAFB_Betsheet_2026-12-19.xlsx",
+      "library_file_id": "libfile_cfedae7f00dc8191a21b1f74bb14ef2f",
+      "modified_utc": "2026-12-19T20:19:23.711912Z",
+      "sha256": "7623580184bffccee500f5450a21ccf5e6b1a4b308534c68865e8bf89f5bafbb"
+    },
+    {
+      "name": "NCAAFB_Betsheet_2026-12-19.html",
+      "library_file_id": "libfile_21fbd4be703c81919e5d32d1af834d5b",
+      "modified_utc": "2026-12-19T20:19:19.886624Z",
+      "sha256": "ee69fa4b214943c9f3890660f54861ddaf4908fb212404e76958c5de04e3a51a"
+    }
+  ],
+  "limits": [
+    "Bounded title/name searches do not establish universal absence.",
+    "Related exports and Library modification times are not independent capture/cutoff receipts.",
+    "Only safe fields from All Scored and public Run notes/HTML database were examined;private cash/account/sizing/parlay fields and sheets excluded."
+  ]
+}
