@@ -1,0 +1,110 @@
+{
+  "analysis": "N20-3b7 integer-score and push support",
+  "boundary_identities": [
+    {
+      "away_handicap": -1.0,
+      "event_id": "34654008",
+      "matchup": "USC (#12) @ Ole Miss (#21)",
+      "residual_pp": 2.7755575615628914e-15,
+      "state": "raw",
+      "violates": false
+    },
+    {
+      "away_handicap": -1.0,
+      "event_id": "34654008",
+      "matchup": "USC (#12) @ Ole Miss (#21)",
+      "residual_pp": -1.3877787807814457e-15,
+      "state": "cal",
+      "violates": false
+    }
+  ],
+  "boundary_identity_violations": 0,
+  "candidate": "NCAAFB_P7_JOINT_TILT_20261219_V1",
+  "canonical_contracts": 102,
+  "event_ids": 34,
+  "forward_sha256": "4b8bf279c2e85e02ceea1aa51446713b9fbc862c5d50c75f98c8eafdd9b8b9c9",
+  "markets": {
+    "Moneyline": {
+      "games": 34,
+      "half_lines": 0,
+      "integer_lines": 0,
+      "states": {
+        "cal": {
+          "integer_push_summary_pp": null,
+          "positive_push_rows": 0,
+          "zero_push_required": 34,
+          "zero_push_violations": 0
+        },
+        "raw": {
+          "integer_push_summary_pp": null,
+          "positive_push_rows": 0,
+          "zero_push_required": 34,
+          "zero_push_violations": 0
+        }
+      }
+    },
+    "Spread": {
+      "games": 34,
+      "half_lines": 16,
+      "integer_lines": 18,
+      "states": {
+        "cal": {
+          "integer_push_summary_pp": {
+            "max": 6.931153521804872,
+            "median": 4.3901481498867625,
+            "min": 1.4928956450444917
+          },
+          "positive_push_rows": 18,
+          "zero_push_required": 16,
+          "zero_push_violations": 0
+        },
+        "raw": {
+          "integer_push_summary_pp": {
+            "max": 6.719137998904473,
+            "median": 4.223914253672139,
+            "min": 1.4331857469491804
+          },
+          "positive_push_rows": 18,
+          "zero_push_required": 16,
+          "zero_push_violations": 0
+        }
+      }
+    },
+    "Total": {
+      "games": 34,
+      "half_lines": 21,
+      "integer_lines": 13,
+      "states": {
+        "cal": {
+          "integer_push_summary_pp": {
+            "max": 3.6400250850010876,
+            "median": 2.458439990325992,
+            "min": 0.8449033399477178
+          },
+          "positive_push_rows": 13,
+          "zero_push_required": 21,
+          "zero_push_violations": 0
+        },
+        "raw": {
+          "integer_push_summary_pp": {
+            "max": 3.4127754001948856,
+            "median": 2.269220898451175,
+            "min": 0.7692220181348971
+          },
+          "positive_push_rows": 13,
+          "zero_push_required": 21,
+          "zero_push_violations": 0
+        }
+      }
+    }
+  },
+  "model_sha256": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461",
+  "models_fit": 0,
+  "new_outcome_games": 0,
+  "prospective_admissions": 0,
+  "scope": "Necessary support/identity checks only; not full joint feasibility or predictive validation.",
+  "source_modules_executed": false,
+  "support_games": 2851,
+  "support_score_checks_passed": 2851,
+  "tolerance_probability_units": 1e-10
+}
