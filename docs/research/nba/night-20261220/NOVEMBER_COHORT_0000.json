@@ -1,0 +1,358 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "batches": 5,
+  "evidence_class": "ORIGINAL_ARCHIVE_DEDUPLICATION_AND_IDENTITY_AUDIT",
+  "excluded_non_broad_rows": 11,
+  "history_last_dates": [
+    "2026-11-21",
+    "2026-11-22"
+  ],
+  "maximum_prior_team_games": 18,
+  "minimum_prior_team_games": 14,
+  "native_structural_fields_vs_frozen_output": {
+    "r3": {
+      "projected_margin": {
+        "games_within_1e_10": 17,
+        "max_absolute_difference": 0.0
+      },
+      "projected_total": {
+        "games_within_1e_10": 17,
+        "max_absolute_difference": 0.0
+      },
+      "structural_home_p": {
+        "games_within_1e_10": 17,
+        "max_absolute_difference": 0.0
+      }
+    },
+    "r4": {
+      "projected_margin": {
+        "games_within_1e_10": 17,
+        "max_absolute_difference": 0.0
+      },
+      "projected_total": {
+        "games_within_1e_10": 17,
+        "max_absolute_difference": 0.0
+      },
+      "structural_home_p": {
+        "games_within_1e_10": 17,
+        "max_absolute_difference": 0.0
+      }
+    }
+  },
+  "new_certified_oos_games": 0,
+  "new_error_or_return_evaluation_games": 0,
+  "paired_contract_observations": 216,
+  "paired_game_capture_observations": 36,
+  "passed": true,
+  "prediction_rows": 443,
+  "prior_current_season_game_histogram": {
+    "11-20": 34
+  },
+  "release_pins_verified": 34,
+  "repeated_game_captures_removed": 19,
+  "selected_batch_game_counts": {
+    "0507e090db46448dbee606da": 7,
+    "e50793d0f367aaaebc88a28c": 10
+  },
+  "selected_capture_utc_range": [
+    "2026-11-22T19:48:30.740079+00:00",
+    "2026-11-23T13:45:37.169475+00:00"
+  ],
+  "selected_date_counts": {
+    "2026-11-22": 7,
+    "2026-11-23": 10
+  },
+  "selected_feature_versions": {
+    "r3": [
+      "FROZEN_R3_FEATURE_ENGINE"
+    ],
+    "r4": [
+      "NBA_LIVE_FEATURES_V1_R4_20261122"
+    ]
+  },
+  "selected_game_manifest": [
+    {
+      "batch_id": "0507e090db46448dbee606da",
+      "date": "2026-11-22",
+      "frozen_feature_pins": {
+        "r3": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+        "r4": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc"
+      },
+      "opaque_game_sha256": "adaa73c8a4f4589bf5782ad67532b0d2689f14d260f5b6afcdf6df788c4ddfd2",
+      "prior_team_game_counts": [
+        16,
+        16
+      ],
+      "quote_received_utc": "2026-11-22T19:48:30.740079+00:00"
+    },
+    {
+      "batch_id": "0507e090db46448dbee606da",
+      "date": "2026-11-22",
+      "frozen_feature_pins": {
+        "r3": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+        "r4": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc"
+      },
+      "opaque_game_sha256": "e9d6766df0bb8674b9d57590b17217327ac87452c9697caf424bb9c95c921825",
+      "prior_team_game_counts": [
+        16,
+        17
+      ],
+      "quote_received_utc": "2026-11-22T19:48:30.740079+00:00"
+    },
+    {
+      "batch_id": "0507e090db46448dbee606da",
+      "date": "2026-11-22",
+      "frozen_feature_pins": {
+        "r3": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+        "r4": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc"
+      },
+      "opaque_game_sha256": "7cee9fbcf349045eaef82678f77dccc642961b054019c966850b6c8ff3c2a1f8",
+      "prior_team_game_counts": [
+        14,
+        15
+      ],
+      "quote_received_utc": "2026-11-22T19:48:30.740079+00:00"
+    },
+    {
+      "batch_id": "0507e090db46448dbee606da",
+      "date": "2026-11-22",
+      "frozen_feature_pins": {
+        "r3": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+        "r4": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc"
+      },
+      "opaque_game_sha256": "90b4bb96bbce7e9764c94e87b91385487d6764c04fb1132cdb727848c34313fa",
+      "prior_team_game_counts": [
+        15,
+        16
+      ],
+      "quote_received_utc": "2026-11-22T19:48:30.740079+00:00"
+    },
+    {
+      "batch_id": "0507e090db46448dbee606da",
+      "date": "2026-11-22",
+      "frozen_feature_pins": {
+        "r3": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+        "r4": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc"
+      },
+      "opaque_game_sha256": "c1b9866276c269b9ff4e40420e2f3e5db5f8a9cedb6dd34b0fea9792e159924d",
+      "prior_team_game_counts": [
+        16,
+        16
+      ],
+      "quote_received_utc": "2026-11-22T19:48:30.740079+00:00"
+    },
+    {
+      "batch_id": "0507e090db46448dbee606da",
+      "date": "2026-11-22",
+      "frozen_feature_pins": {
+        "r3": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+        "r4": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc"
+      },
+      "opaque_game_sha256": "e89bb4d0dbe1182692f30916d7e4683f40cfb3b4f852b1346f08dbb967b3920d",
+      "prior_team_game_counts": [
+        16,
+        15
+      ],
+      "quote_received_utc": "2026-11-22T19:48:30.740079+00:00"
+    },
+    {
+      "batch_id": "0507e090db46448dbee606da",
+      "date": "2026-11-22",
+      "frozen_feature_pins": {
+        "r3": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+        "r4": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc"
+      },
+      "opaque_game_sha256": "0925a41242faed9cd2a69cb245a3156f7aa315e213f92ebf8c6b0378813bd84b",
+      "prior_team_game_counts": [
+        15,
+        17
+      ],
+      "quote_received_utc": "2026-11-22T19:48:30.740079+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "1e77d3e43f94e8d9b45de1d19e31cfe9cac8532dd2cf57232c5361bd1f3fdc81",
+      "prior_team_game_counts": [
+        15,
+        17
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "b1e358ca61d4a7c892bcfddffe34ae0ee71d83dd5ff35057d85ade8929c33ad2",
+      "prior_team_game_counts": [
+        17,
+        16
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "771a434e26fcb2d0967e8765bf626cdc3ca3c612b7367c2d709e89f465fd47e6",
+      "prior_team_game_counts": [
+        15,
+        17
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "905accf086880d9f38ba6588865f1bbc610e9d9f48306a98c93aa714f8d6c684",
+      "prior_team_game_counts": [
+        17,
+        15
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "c4afae853770ba8aa74542a1acd6f0befe6dd3a9f38cee1ad045d31e2595348b",
+      "prior_team_game_counts": [
+        17,
+        16
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "44947f286014577212ad205f61e799dad06737302e9ba51dfd8c6a87b62036ff",
+      "prior_team_game_counts": [
+        17,
+        17
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "52579a5022d353c1f64cad5bc73c354cf129c4c52bc7f867526b7b176d04cb6d",
+      "prior_team_game_counts": [
+        15,
+        18
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "0363d005d18f87738159d04f23dd1df7307cb15c3d3aba515e0eff40b88e5b6c",
+      "prior_team_game_counts": [
+        16,
+        17
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "60d522b6303c0fe8086884c824d8ad5174b53a2a2aed09c1dd838ac322cd12b2",
+      "prior_team_game_counts": [
+        17,
+        16
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    },
+    {
+      "batch_id": "e50793d0f367aaaebc88a28c",
+      "date": "2026-11-23",
+      "frozen_feature_pins": {
+        "r3": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+        "r4": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+      },
+      "opaque_game_sha256": "41d8554d5cd2919047ba1405c43616a862fbd828be36f67f2b5fcd29eb0e2369",
+      "prior_team_game_counts": [
+        18,
+        17
+      ],
+      "quote_received_utc": "2026-11-23T13:45:37.169475+00:00"
+    }
+  ],
+  "source_pins": {
+    "platform/live_platform/receipts/BOVADA_2026-11-22T194830740079+0000_5051acafad.json": "5051acafad9f75a1f22ebc928d5a1785a700d3d6db6344c9cacf5c80df71bc74",
+    "platform/live_platform/receipts/BOVADA_2026-11-22T195102388819+0000_5fa3e9fe10.json": "5fa3e9fe104503ca227ed7426a68926890fff22751c11f4e0230243ee48c2937",
+    "platform/live_platform/receipts/BOVADA_2026-11-22T195247300892+0000_5fa3e9fe10.json": "5fa3e9fe104503ca227ed7426a68926890fff22751c11f4e0230243ee48c2937",
+    "platform/live_platform/receipts/BOVADA_2026-11-22T230641187356+0000_fb00898f22.json": "fb00898f223f08be16e1749aaff033445fb4b683c2f5bb37e6cd3397e6dcf13a",
+    "platform/live_platform/receipts/BOVADA_2026-11-23T134537169475+0000_436d6b694c.json": "436d6b694cd2b4165aa017866ee133547ac01a7b8ef85178ac5bf5c68354ccd3",
+    "platform/live_platform/runs/0507e090db46448dbee606da/FEATURES.csv": "f95e0a3bcfe8473311b086230c61364ab2aecb51d1ab4f5e013fc2f083402e6f",
+    "platform/live_platform/runs/0507e090db46448dbee606da/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/0507e090db46448dbee606da/PREDICTIONS.csv": "645c8b00f965857082e16634748cf18a85ce9b0dd9512a248037ca470358ba12",
+    "platform/live_platform/runs/0507e090db46448dbee606da/RUN_MANIFEST.json": "8fae16518d43398ad4878c0256ad4dd364d8ee609a7fc9221fbe835456f1e623",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/FEATURES.csv": "f95e0a3bcfe8473311b086230c61364ab2aecb51d1ab4f5e013fc2f083402e6f",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/PREDICTIONS.csv": "87904eb6a133ce2275f3f99d0ffe959c15ba8bdf64a29015890887e6a43561bf",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/RUN_MANIFEST.json": "b6c6b1b2d5581505a89cd0f8b2a4e5d26f9e93b3331d9ab61d1029c0c510b59d",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/FEATURES.csv": "3ffc2a4020f670ffe87707425291427a731ab44471d8a29f73aa5274763bd7f7",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/PREDICTIONS.csv": "bb2913e6596358c2c84804b982fa927def8d72c3924af0bd498a1f37327eed71",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/RUN_MANIFEST.json": "1e46e27e79d8d68d423bde735fb90ac358863d2d46d2c4919ac880bf1fba6fc7",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "373dfce6826c0be8350b5bf83c369eabefc0b8d9686fe2da87b54161e5024015",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "df8f7a31a38770ecfdcf18da6ed3b162985866d5278414e18e411b884f96c83c",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/FEATURES.csv": "f95e0a3bcfe8473311b086230c61364ab2aecb51d1ab4f5e013fc2f083402e6f",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/PREDICTIONS.csv": "7514ab0af46a5999fb9e2fd38f689f5437776f659d428050ee42c54565d9f633",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/RUN_MANIFEST.json": "4f1fbbfd36aa605b7efcb607787954f49e270f452a2ad2265d8b4b971d8a0e21",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/FEATURES.csv": "fc45e9328adc5b3c7347eda4a7661fc8a0fdcad424c64cf61ced1ad437fd7a86",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/HISTORY_ASOF.csv": "3c3837883d2bbc25564aba3acbe68cfae7f0b0fa6e99a82cb11585f15fa10781",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/PREDICTIONS.csv": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/RUN_MANIFEST.json": "b37b06f805963513c0f22392194faec200da370e2de645fbf26a20b08d440799",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+  },
+  "team_game_appearances": 34,
+  "tests": {
+    "altered_archive_rejected": true,
+    "naive_time_rejected": true,
+    "repeatability": true
+  },
+  "unique_selected_games": 17,
+  "unpaired_broad_rows": 0
+}
