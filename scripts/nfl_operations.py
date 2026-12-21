@@ -10,12 +10,15 @@ import shutil
 import sqlite3
 
 from gambling.pipeline.run_archive import verify
-from scripts.research.nfl_phase10 import (
-    CENTRAL, DEPLOYED, auto_week, digest, inspect_log, instant, read, require,
-    schedule_games, schedule_start_utc, slots, team_code, verify_board,
-)
-from scripts.verify_nfl_run import SIDES
+from zoneinfo import ZoneInfo
 
+from gambling.models.nfl.live import auto_week
+from gambling.pipeline.nfl_board import schedule_games, schedule_start_utc, team_code
+from scripts.verify_nfl_schedule import inspect_log, slots
+from scripts.verify_nfl_run import SIDES, digest, read, require
+
+CENTRAL = ZoneInfo("America/Chicago")
+DEPLOYED = "f9bbae63f316dcbd18da350eb43ac4fdc8c466e9"
 FIRST = date(2026, 12, 19)
 LAST = date(2027, 1, 11)
 ARTIFACTS = "d05ed9907ba57fce19b580fc9b2912d5393e3e46646c6a51ae4e3359e7eca0c5"
@@ -71,7 +74,7 @@ def coverage(games, quotes, day, start):
     offered = {(tuple(map(team_code, q["description"].split(" @ "))), q["market"], q["side"])
                for q in quotes if q["quote_status"] == "OFFERED_PREGAME"}
     return [f"{pair} missing {market}/{side}" for pair, game in schedule.items()
-            if instant(schedule_start_utc(game)) > start
+            if datetime.fromisoformat(schedule_start_utc(game)) > start
             for market, sides in SIDES.items() for side in sides if (pair, market, side) not in offered]
 
 
@@ -137,6 +140,7 @@ def audit(data, day, output):
     for week, run in runs:
         folder = data / "daily/NFL" / week / run
         try:
+            from scripts.research.nfl_phase10 import instant, verify_board
             files = inventory(folder)
             games = read(folder / "inputs/games_snapshot.csv")
             manifest = json.loads((folder / "manifest.json").read_bytes())
