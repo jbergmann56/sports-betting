@@ -113,3 +113,44 @@ class SettlementGate(unittest.TestCase):
         for state in ("VOID", "OPEN"):
             ticket["ticket_status"] = state
             self.assertIsNone(evaluate({"p1"}))
+
+
+class ProvenanceTests(unittest.TestCase):
+    def test_duplicate_gate_drift(self):
+        from gambling.accounts.ncaabb_attribution import keep_score
+
+        for field in (
+            "scored_at_utc",
+            "qt",
+            "source_row_json",
+            "action_status",
+            "start_utc",
+        ):
+            pinned = {field: "original"}
+            index = {}
+            keep_score(index, "one", pinned)
+            keep_score(index, "one", dict(pinned, release_id=None))
+            self.assertIs(index["one"], pinned)
+            with self.assertRaises(ValueError):
+                keep_score(index, "one", {field: "changed"})
+
+    def test_new_import_requires_new_dq(self):
+        from gambling.accounts.ncaabb_attribution import require_current
+
+        with sqlite3.connect(":memory:") as db:
+            db.executescript("""
+            create table dq_runs(run_id,status,started_utc,raw_transactions);
+            insert into dq_runs values(1,'PASSED','2026-12-15T00:00:00Z',0);
+            create view latest_passed_run as select run_id from dq_runs;
+            create table import_runs(import_id,started_utc);
+            insert into import_runs values(1,'2026-12-14T00:00:00Z');
+            create table raw_transactions(id);
+            """)
+            self.assertEqual(require_current(db), 1)
+            db.execute("insert into import_runs values(2,'2026-12-16T00:00:00Z')")
+            with self.assertRaises(ValueError):
+                require_current(db)
+            db.execute("delete from import_runs where import_id=2")
+            db.execute("insert into raw_transactions values(1)")
+            with self.assertRaises(ValueError):
+                require_current(db)

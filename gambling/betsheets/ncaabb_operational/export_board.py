@@ -2,9 +2,10 @@ import csv,math,zipfile,io,os,json,argparse,sys
 from pathlib import Path
 from cash_cohorts import load
 read=lambda p:list(csv.DictReader(open(p)))
-parser=argparse.ArgumentParser();parser.add_argument('run_dir',type=Path);parser.add_argument('--data-root',type=Path,required=True);parser.add_argument('--previous',type=Path);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--provenance',type=Path);parser.add_argument('--payload-only',action='store_true');parser.add_argument('--ncaabb-history',type=Path);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('run_dir',type=Path);parser.add_argument('--data-root',type=Path,required=True);parser.add_argument('--previous',type=Path);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--provenance',type=Path);parser.add_argument('--payload-only',action='store_true');parser.add_argument('--ncaabb-history',type=Path);parser.add_argument('--legacy-cohorts',action='store_true');args=parser.parse_args()
 default_config=Path(__file__).resolve().parents[3]/'data/accounts/ncaabb.json'
 history_config=args.ncaabb_history or (default_config if default_config.is_file() else None)
+if not history_config and not args.legacy_cohorts:parser.error('Missing NCAABB history configuration. For historical replay only use --legacy-cohorts.')
 history=None
 if history_config:
  sys.path.insert(0,str(Path(__file__).resolve().parents[3]))

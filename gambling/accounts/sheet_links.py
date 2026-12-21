@@ -425,9 +425,17 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
     from gambling.accounts.importer import open_accounts_db
     rid, tickets = load_tickets(accounts_db)
     from .ncaabb_history import configured
-    history = configured(accounts_db, scoring_db) if "NCAABB" in sports else None
+    try:
+        history = configured(accounts_db, scoring_db) if "NCAABB" in sports else None
+    except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+        import warnings
+        warnings.warn(f"NCAABB original cash BLOCKED ({type(exc).__name__}). Check private evidence and DQ.")
+        history = None
+        revision_suffix = "/NCAABB-BLOCKED"
+    else:
+        revision_suffix = ""
     decisions = {}
-    revision = LINKER
+    revision = LINKER + revision_suffix
     if history:
         if history["dq"] != rid:
             raise ValueError("Account run changed during NCAABB refresh")
@@ -444,6 +452,9 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
     out, counts = [], {}
     for t in tickets:
         links = classify(t, rows, first)
+        if revision_suffix and t["sport"] == "NCAABB":
+            for link in links:
+                link["reason"] = (link.get("reason") or "") + " | Original cash: BLOCKED"
         if history and t["sport"] == "NCAABB":
             for link in links:
                 link["reason"] = (link.get("reason") or "") + " | Original cash: " + decisions[t["bovada_reference"]]

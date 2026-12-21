@@ -115,35 +115,31 @@ def archive(t, leg, files):
         )
 
 
+def keep_score(out, k, s):
+    # Old snapshots predate release_id. No other source or gate drift is allowed.
+    original = out.setdefault(k, s)
+    for row in (original, s):
+        check(
+            row.get("release_id") in (None, "NCAABB_V4_PROD_THROUGH2025"),
+            "Unexpected champion release",
+        )
+    check(
+        {a: original.get(a) for a in original.keys() | s.keys() if a != "release_id"}
+        == {a: s.get(a) for a in original.keys() | s.keys() if a != "release_id"},
+        "Conflicting ID " + k,
+    )
+
+
 def scores(paths):
     out = {}
     for path in paths:
         with closing(read(path)) as c:
             for row in c.execute(
-                """select s.*,q.period,q.side,q.line,q.odds_american,q.quote_status,q.quote_captured_utc as qt,e.start_utc,e.pregame_quote from model_scores s join market_quotes q using(quote_id) join events e on q.event_id=e.event_id and q.batch_id=e.batch_id and q.sport=e.sport where s.sport='NCAABB' and s.model_role='CHAMPION'"""
+                """select s.*,q.period,q.side,q.line,q.odds_american,q.quote_status,q.quote_captured_utc as qt,e.start_utc,e.pregame_quote from model_scores s join market_quotes q using(quote_id,batch_id,event_id,sport) join events e on q.event_id=e.event_id and q.batch_id=e.batch_id and q.sport=e.sport where s.sport='NCAABB' and s.model_role='CHAMPION'"""
             ):
                 s = dict(row)
                 k = s["score_id"]
-                if k in out:
-                    check(
-                        all(
-                            s[a] == out[k][a]
-                            for a in (
-                                "event_id",
-                                "source_sha256",
-                                "model_version",
-                                "production_authorized",
-                                "quoted_line",
-                                "quoted_odds",
-                                "tier",
-                                "side",
-                                "market",
-                            )
-                        ),
-                        "Conflicting ID " + k,
-                    )
-                else:
-                    out[k] = s
+                keep_score(out, k, s)
     return out
 
 
@@ -255,7 +251,7 @@ def inputs(model, cfg):
         len(prior) == len(rows) and sum(bool(t["segment"]) for t in rows) == 56,
         "Incomplete review",
     )
-    return prior, scores([model, files["archive_a"], files["archive_b"]]), files
+    return prior, scores([files["archive_a"], files["archive_b"], model]), files
 
 
 def classify(r, t, index, by_event, assigned, files=None):
@@ -346,15 +342,28 @@ def windows(c):
     return first, monday, year, end, start <= year
 
 
-def reconcile(c, prior, index, explicit=(), files=None):
-    rid, status = c.execute(
-        "select run_id,status from dq_runs order by run_id desc limit 1"
+def require_current(c):
+    """Imports must have been cleansed before their coverage can extend a window."""
+    row = c.execute(
+        "select run_id,status,started_utc,raw_transactions from dq_runs order by run_id desc limit 1"
+    ).fetchone()
+    check(row is not None and row[1] == "PASSED", "No passing current DQ")
+    rid, _, started, count = row
+    imported = c.execute(
+        "select started_utc from import_runs order by import_id desc limit 1"
     ).fetchone()
     check(
-        status == "PASSED"
+        imported is not None
+        and ts(imported[0]) <= ts(started)
+        and count == c.execute("select count(*) from raw_transactions").fetchone()[0]
         and c.execute("select run_id from latest_passed_run").fetchone()[0] == rid,
-        "DQ failed or stale",
+        "Stale account DQ",
     )
+    return rid
+
+
+def reconcile(c, prior, index, explicit=(), files=None):
+    rid = require_current(c)
     by_event = collections.defaultdict(list)
     for s in index.values():
         by_event[str(s["event_id"])].append(s)
@@ -445,21 +454,35 @@ def reconcile(c, prior, index, explicit=(), files=None):
 
 def run(accounts, model, cfg):
     with closing(read(model)) as m:
-        aliases = {
-            r[1]: r[3]
-            for r in m.execute(
-                "select * from model_release_aliases where sport='NCAABB'"
+        for version in (VERSION, "NCAABB_V4_FROZEN"):
+            aliases = m.execute(
+                "select market,release_id,evidence_level from model_release_aliases where sport='NCAABB' and model_version=?",
+                (version,),
+            ).fetchall()
+            check(
+                aliases
+                and all(
+                    release == "NCAABB_V4_PROD_THROUGH2025"
+                    and evidence in ("DOCUMENTED", "USER_CONFIRMED")
+                    for _, release, evidence in aliases
+                )
+                and (
+                    "*" in {r[0] for r in aliases}
+                    or {"Spread", "Moneyline", "Total"} <= {r[0] for r in aliases}
+                ),
+                "Release changed",
+            )
+        links = m.execute(
+            "select l.wager_id,l.score_id from wager_links l join model_scores s using(score_id) where l.basis='original_prebet' and s.sport='NCAABB'"
+        ).fetchall()
+    with closing(read(accounts)) as c:
+        refs = {
+            r[0]: r[1]
+            for r in c.execute(
+                "select wager_id,bovada_reference from pnl_baseline_sportsbook_wagers where sport='NCAABB'"
             )
         }
-        check(
-            aliases[VERSION]
-            == aliases["NCAABB_V4_FROZEN"]
-            == "NCAABB_V4_PROD_THROUGH2025",
-            "Release changed",
-        )
-        explicit = m.execute(
-            "select wager_id,score_id from wager_links where basis='original_prebet'"
-        ).fetchall()
+        explicit = [(refs[k], sid) for k, sid in links if refs.get(k)]
     prior, index, files = inputs(model, cfg)
     with closing(read(accounts)) as c:
         return reconcile(c, prior, index, explicit, files)

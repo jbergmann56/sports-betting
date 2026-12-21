@@ -7,7 +7,7 @@ from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
-from .ncaabb_attribution import check, read, run
+from .ncaabb_attribution import check, digest, read, require_current, run
 
 VERSION = "ncaabb-original-v1"
 DDL = (
@@ -36,6 +36,9 @@ def refresh(config):
         store not in {accounts, model} and store.name == "ncaabb_history.sqlite",
         "Unsafe destination",
     )
+    snapshots = {
+        name: digest(path) for name, path in (("model", model), ("accounts", accounts))
+    }
     rid, rows, span = run(accounts, model, cfg)
     first, stop, _year, end, complete = span
     encoded = [json.dumps(r, sort_keys=True, allow_nan=False) for r in rows]
@@ -49,21 +52,16 @@ def refresh(config):
         sort_keys=True,
     )
     fingerprint = hashlib.sha256(json.dumps([source, encoded]).encode()).hexdigest()
+    source = json.dumps(
+        dict(json.loads(source), database_sha256=snapshots), sort_keys=True
+    )
     with closing(sqlite3.connect(store, timeout=30)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE")
         for stmt in DDL:
             db.execute(stmt)
         with closing(read(accounts)) as acct:
-            check(
-                tuple(
-                    acct.execute(
-                        "select run_id,status from dq_runs order by run_id desc limit 1"
-                    ).fetchone()
-                )
-                == (rid, "PASSED"),
-                "Account snapshot changed",
-            )
+            check(require_current(acct) == rid, "Account snapshot changed")
         latest = db.execute(
             "SELECT id, fingerprint FROM history_runs ORDER BY id DESC LIMIT 1"
         ).fetchone()
