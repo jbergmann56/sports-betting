@@ -997,3 +997,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Confirm both native totals forecasts for all four remaining December 21 games against official pregame status. [Report](docs/research/decisions/2026-12-21-nhl-four-pregame-pairs.md).
 - [x] Reconcile the recovered Washington–Toronto totals pair to official actual start. [Report](docs/research/decisions/2026-12-21-nhl-wsh-tor-start.md).
 - [x] Measure December 21 moneyline probability agreement across both native models and both publishers. [Report](docs/research/decisions/2026-12-21-nhl-ml-pregame-agreement.md).
+- [x] Quantify home-win calibration on two matched native and external moneyline slates. [Report](docs/research/decisions/2026-12-21-nhl-matched-home-ml-calibration.md).
