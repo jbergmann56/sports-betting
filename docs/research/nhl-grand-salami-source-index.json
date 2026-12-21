@@ -668,5 +668,67 @@
     ],
     "tests": 2,
     "decision": "FAIL_CLOSED. Preserve every model and operational boundary."
+  },
+  "gs_20261220_2300": {
+    "night_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-20T23:00:00-06:00",
+    "parent_commit": "19f4e4dd4fc84c79de653bdd3683201cbbae0b9a",
+    "item": "P2",
+    "classification": "capture-readiness provenance audit; no model grading",
+    "baseline": {
+      "eligible_prospective_paired_dates": 0,
+      "direct_gs_rows": 0
+    },
+    "sources": [
+      {
+        "name": "NHL_Betsheet_2026-12-20.json",
+        "bytes": 59781,
+        "sha256": "484d92555199698b9c28766ab110bd9db158290904d23c8e8acc1cd85d3083cb",
+        "preserved_at_utc": "2026-12-20T00:32:49.280492Z",
+        "document_games": 1,
+        "official_schedule_games": 9,
+        "active_rows": 18,
+        "direct_gs_active_rows": 0,
+        "historical_gs_segment_summaries_excluded": 4,
+        "original_quote_times_present": 0,
+        "numeric_official_game_ids_present": 0,
+        "preserved_lead_seconds": 44830.719508,
+        "eligible": false
+      },
+      {
+        "name": "NHL_Betsheet_2026-12-20_Updated.json",
+        "bytes": 208470,
+        "sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927",
+        "preserved_at_utc": "2026-12-20T13:55:25.918674Z",
+        "document_games": 8,
+        "official_schedule_games": 9,
+        "active_rows": 144,
+        "direct_gs_active_rows": 0,
+        "historical_gs_segment_summaries_excluded": 0,
+        "original_quote_times_present": 0,
+        "numeric_official_game_ids_present": 0,
+        "preserved_lead_seconds": 14674.081326,
+        "eligible": false
+      }
+    ],
+    "sha256": {
+      "scripts/research/nhl_gs_dec20_candidate_search_20261220.py": "b02fe3d6b398112982577209c84a8aef4a3c091c17aeba402457bf6f81985a06",
+      "scripts/research/test_nhl_gs_dec20_candidate_search_20261220.py": "6dc898939129f47be614d8b905c00af1832b017d7eec2568edd6fe03bde33a54",
+      "docs/research/results/2026-12-20-nhl-gs-candidate-search.json": "9b0ce38b39030bdc0f529254e53c20d2f363acd04b5e3fc2cf2a8a7f62a54609"
+    },
+    "result": {
+      "candidate_exports": 2,
+      "eligible_exports": 0,
+      "eligible_dates_added": 0,
+      "direct_gs_active_rows_total": 0,
+      "historical_segment_rows_excluded": 4
+    },
+    "tests": 2,
+    "privacy": {
+      "row_level_quotes_emitted": false,
+      "account_cash_wager_fields_emitted": false
+    },
+    "decision": "NO_DIRECT_GS_RECEIPT_FOUND",
+    "next_action": "Resume P1 exact issued V15-ledger/original-receipt recovery; P0 remains blocked without actual operational-store receipt and independent readback."
   }
 }

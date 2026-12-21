@@ -147,3 +147,35 @@ This is a capture-readiness diagnostic. No Brier score, log loss, calibration, E
 - Completed: P2 aggregate readiness for the December 20 candidate.
 - Blocked: P0 actual operational receipt/readback, P1 exact issued V15 ledger and original October 25 book receipt, P2 complete timestamped same-book capture.
 - Next: search for a December 20 direct GS receipt or immutable manifest that was preserved pre-outcome. If none exists, resume P1 original-receipt and exact-ledger recovery without repeating prior artifact audits.
+
+## 23:00 CST checkpoint | P2 direct-receipt candidate search
+
+### Objective, hypothesis and baseline
+
+Search every distinct December 20 export already preserved before its represented play for a current direct Grand Salami receipt. The hypothesis was that the earlier export might contain a direct market object absent from the updated export. Baseline was zero eligible prospective paired dates and zero direct Grand Salami sides in the 22:00 audit.
+
+### Sources, population and chronology
+
+| Candidate | SHA-256 | Bytes | Preserved UTC | Games / official | Active rows | Direct GS rows | Original quote times | Eligible |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| NHL_Betsheet_2026-12-20.json | `484d92555199698b9c28766ab110bd9db158290904d23c8e8acc1cd85d3083cb` | 59,781 | 2026-12-20 00:32:49.280492 | 1 / 9 | 18 | 0 | 0 | No |
+| NHL_Betsheet_2026-12-20_Updated.json | `1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927` | 208,470 | 2026-12-20 13:55:25.918674 | 8 / 9 | 144 | 0 | 0 | No |
+
+Both artifacts were preserved before their first represented starts (44,831 and 14,674 seconds respectively). Inclusion required a current direct GS side, complete official-slate identity and original quote chronology. Four Grand Salami-labelled historical recent-segment summaries in the early export were excluded because they are retrospective summaries, not current sportsbook quotes. Private row-level quote and account/cash fields were not emitted.
+
+### Method, baseline comparison and result
+
+The audit recursively inspected current market-shaped objects, kept historical summaries separate, counted original quote timestamps and stable numeric official IDs, and applied the registered fail-closed capture gate. Compared with the 22:00 baseline, one additional distinct pre-outcome export was tested; direct GS coverage remained 0, eligible exports remained 0/2, and eligible dates remained 0. Decision: `NO_DIRECT_GS_RECEIPT_FOUND`.
+
+This is a capture-readiness provenance audit, not model grading. No Brier score, log loss, calibration, error, return, EV, ROI, CLV, Kelly, tier or cash-P&L metric is available or supported. The two exports are snapshots of the same pipeline, not independent sportsbook observations. Frozen V11 scoring, release authorities and operational behavior remain unchanged.
+
+### Tests and evidence
+
+Two unit tests pass: historical segment summaries cannot be admitted as current GS quotes, and a synthetic complete current shape can pass. Script SHA-256 is `b02fe3d6b398112982577209c84a8aef4a3c091c17aeba402457bf6f81985a06`; test SHA-256 is `6dc898939129f47be614d8b905c00af1832b017d7eec2568edd6fe03bde33a54`; result SHA-256 is `9b0ce38b39030bdc0f529254e53c20d2f363acd04b5e3fc2cf2a8a7f62a54609`.
+
+### Status and next action
+
+- Completed: P2 search of both distinct December 20 pre-outcome candidate exports; no direct receipt found.
+- Blocked: P0 operational-store receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 timestamped complete same-book paired capture.
+- Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision remain evidence-limited.
+- Next: resume P1 exact issued V15-ledger/original-receipt recovery without repeating completed artifact audits. Admit a new candidate only with immutable provenance; otherwise perform an independent source-index/PR consistency check.
