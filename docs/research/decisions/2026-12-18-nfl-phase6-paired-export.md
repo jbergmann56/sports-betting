@@ -65,3 +65,77 @@ promotion are NOT YET APPROVED. Wager authorization is NO. Request evidence
 only. Reject changed historical scores, missing receipts or time leakage.
 No changes to deployment, certification, operational schedules or databases.
 An implementation PR, owner receipt and independent review remain outstanding.
+
+## December 20 follow-up · Which contracts can overlap?
+
+The [selection audit](../../../scripts/research/nfl_phase6_overlap.py) narrows the
+original coverage finding. **Only spreads can produce an original same-side
+pair under these two frozen December configurations.** Additional captured
+boards cannot resolve the moneyline or total comparison. Keep those contrasts
+unavailable. Continue tracking the two models individually against comparable
+original market probabilities and nfelo when available.
+
+| Market | REV2 numerical selection | W8 numerical selection | Matched comparison |
+|---|---|---|---|
+| Moneyline | Selected dog from +250 inclusive to +400 exclusive and reverse signal below −5 | At least +400 and positive relative slope | Disjoint price ranges, including at +400 |
+| Total | Under with model edge at least 4 and below 12 | No selected rule | No W8 forecast |
+| Spread | Selected side with point advantage at least 5 and below 7 | Positive handicap and positive relative slope | Possible on a common underdog, subject to all original evidence checks |
+
+These are selection conditions, not instructions to synthesize predictions.
+The spread conditions are compatible at the rule level. No observed eligible
+pair follows from a boundary test. A shared contract must still satisfy all
+release, receipt, timing, availability and outcome requirements above.
+
+### Independent checks against observed rows
+
+Through 20261221T001606Z, the 27 public Week 14–15 runs contain 942 offered
+game-market observations. Exclude the manual board and all shadow forecasts.
+Compare the original probability presence on both sides to archived signed
+model inputs, without reading outcomes or reconstructing missing probabilities.
+All rows matched. In particular the REV2 spread selections were −2.5 (16),
+−3 (6), −10 (1) and −11 (1), so all failed the W8 underdog condition before
+the slope check. All nine REV2 moneylines fell below +400. W8 produced zero
+totals against 31 REV2 totals.
+
+| Market | Neither | REV2 only | W8 only | Opposite | Same contract |
+|---|---:|---:|---:|---:|---:|
+| Moneyline | 289 | 9 | 16 | 0 | 0 |
+| Spread | 189 | 23 | 101 | 1 | 0 |
+| Total | 283 | 31 | 0 | 0 | 0 |
+
+Counting the repeated December 20 capture once leaves 9 moneylines, 23 spreads
+and 29 totals on the champion side, again with zero matched contracts.
+Repeated observations cannot establish independent support. No performance
+ranking, interval or significance test applies to an empty paired sample.
+
+### Reproduction and owner handoff
+
+The approved runtime remains at f9bbae63f316dcbd18da350eb43ac4fdc8c466e9.
+The research audit starts from 31c118cd8bf118b9dcd3e22b8c08fa0cc08081b8.
+It verifies archive integrity, recorded SQLite rows, selected rules and these
+registered artifact digests across the full public population.
+
+| Input | SHA-256 |
+|---|---|
+| REV2 core.py | 997e8b0d704b099644b8b2367fc854eaca365558f7b6351604471825f5791e88 |
+| W8 segments.py | 641829bcff9d707cfcaaa947df8d599a95b6ab3e5f47d39eb77b857bf32f05d8 |
+| W8 coefficients | 326e78b15462bcd00c38182356a86eb659bea7a8a374510abe5e63a1675dc8bc |
+| Private both.json | 2bd90b8cd939b1778a0d36729b0761d2f7d956c557e0cb869f0749e0fda53c06 |
+
+Run review(DATA_DIRECTORY) from scripts.research.nfl_phase6_overlap.
+Encode with json.dumps(result, indent=2, sort_keys=True) in UTF-8 with Windows CRLF line endings and no
+trailing newline for the recorded private digest. With LF only, the digest is
+`ec08eb5f7cfaf81f63f737b5f70ae6a2a03e2d2ab346fd8549e4e81535c15e41`. Private evidence is under NFL_phase6_20261218/overlap-20261221T040409Z.
+The manifest records individual source hashes. The previous raw-source checks
+and [calibration report](../nfl/2026-12-20-phase6.md) remain separate.
+Run python -m unittest scripts.research.test_nfl_phase6_overlap
+scripts.research.test_nfl_phase6_refunds tests.test_nfl_phase6
+tests.test_nfl_phase6_grades tests.test_nfl_phase9 tests.test_nfl_phase10
+with the private data root. All 40 tests passed, including the sealed replay.
+
+For prospective spreads, preserve original selections even when they disagree.
+Respect the untouched Weeks 16–18 window and report an empty intersection
+if necessary. For moneylines and totals, any common scoring extension would
+require a separately approved and versioned research design before new games.
+Do not broaden either existing release or backfill historical scores. Keep
+authorization and all Phase 5 certification requirements unchanged.
