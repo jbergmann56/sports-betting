@@ -342,3 +342,7 @@ and the projected away minus home score. Blocked games have blank numbers
 and a reason. The nested receipt records the study hash and coverage.
 The 22 price records per game, eight visible columns, movement, EV, Kelly,
 authorization, cash and positive-signal counts are unchanged.
+
+## NCAABB running account history
+
+A configured export verifies current sources at export time. Its only cash cohort is frozen V4 version, market and exact structural segment with an explicit verified original link. Distinct settled references are counted once per cohort. Repeated board rows may overlap. Empty and unsupported periods stay null. Coverage of the four completed Monday–Sunday Chicago weeks and the calendar year is tested independently. Only the latter requires continuous coverage beginning January 1. Neither a live ticket nor a void, challenger signal or price-only match contributes.
