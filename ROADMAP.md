@@ -722,8 +722,10 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
   - [x] 2026-12-19 first real inbound package (ChatGPT → PC): `chatgpt-nba-r4-replay-20261112-4a72884d528e`, 47-row NBA R4 Nov 12 results bridge, IMPORTED on the live database as version 17 STAGED; no authority change.
   - [x] 2026-12-21 first Claude-originated model-only package `claude-nba-r4-replay-forecasts-20261112-a46d9745a0c3` (frozen NBA R4 Nov 12 replay forecasts, 12 rows) in the Drive inbox; `sync verify` ok, `pull --apply` IMPORTED/STAGED on a scratch database, Drive copy byte-identical.
   - [x] 2026-12-21 `python -m gambling sync replay` (`gambling/sync/replay_evidence.py`, tests `tests/test_sync_replay_evidence.py`): rebuilds a pinned run from a private copy of an outbox snapshot, replays it with the unchanged scorer and writes hash evidence. Scratch rehearsal: NBA_R4_20261112 PASSED twice; normalized forecasts `c965625c…` equal to the archived expected output.
-  - [ ] PC (needs the PC online): `sync pull --apply` for the Claude package (live receipt); first real snapshot built and verified locally, then published to the Drive outbox; `sync replay --list` on it.
-  - [ ] Decision: if the live store has no `GOLDEN_FIXTURE` runs, either register the five golden fixtures on the live database (`python -m gambling.modeldata --db data\gambling.sqlite golden`, after a backup) or replay a pinned LIVE run instead.
+  - [x] 2026-12-21 PC: Claude package IMPORTED live (version 18 STAGED); five golden fixtures registered after a verified backup (owner approval); NBA/NCAAFB/NFL/NHL golden replays from pins PASSED, NCAABB skipped (external package).
+  - [x] 2026-12-21 first real snapshot `20261221T184117314540Z`: verify ok, NBA_R4_20261112 replay PASSED on Windows/Python 3.12.7 (max diff 7.8e-16; normalized hash `578aae52…` vs Linux 3.13 `c965625c…`).
+  - [x] Snapshot withdrawn: NBA daily-run account context was not redacted (account check covered NFL only). Fixed in PR #117 (`inventory_account_pins`, all sports; push refuses leftover account data), tests `tests/test_sync_exchange_account_pins.py`.
+  - [ ] Berg: delete the withdrawn snapshot from the Drive outbox; run `exchange_snapshot_rebuild_pc.ps1` to publish the corrected snapshot and replay it.
   - [ ] Codex: independent `sync replay` on the published snapshot; cross-assistant parity is declared only after Codex's hashes match.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 

@@ -62,9 +62,9 @@ The `modeldata-dataset-sync/1` plan read by `gambling.modeldata.sync_sources`, p
 | Test | Status |
 | --- | --- |
 | A ChatGPT package in the inbox is imported with a receipt | **Done on the live database** 2026-12-19: `chatgpt-nba-r4-replay-20261112-4a72884d528e`, IMPORTED, dataset version 17 STAGED (receipt below) |
-| A Claude package is imported the same way | Package `claude-nba-r4-replay-forecasts-20261112-a46d9745a0c3` is in the Drive inbox (2026-12-21) and passed `sync verify` and `pull --apply` on a scratch database. **Live import pending** (PC offline when the package was delivered) |
+| A Claude package is imported the same way | **Done on the live database** 2026-12-21T18:40:57Z: `claude-nba-r4-replay-forecasts-20261112-a46d9745a0c3`, IMPORTED, version 18 VERIFIED_STAGED |
 | A duplicate package adds nothing; a conflicting one is quarantined | Passes in `tests/test_sync_exchange.py` (synthetic); re-pull of both real packages on the scratch database skipped as already receipted |
-| Snapshot + catalog rebuild a pinned run's inputs | `sync replay` (below) rebuilds and replays the golden NBA R4 Nov 12 run from a snapshot: tests `tests/test_sync_replay_evidence.py` and a scratch rehearsal PASSED. **First real snapshot pending** (`sync push` on the PC) |
+| Snapshot + catalog rebuild a pinned run's inputs | First real snapshot `20261221T184117314540Z` rebuilt and replayed NBA_R4_20261112 on the PC: PASSED. **That snapshot is withdrawn** (NBA account context not redacted, see below); a corrected snapshot is pending |
 | ChatGPT and Claude produce the same output hashes from the same snapshot | Open. Claude's side is ready (expected hashes below). Parity is declared only after Codex's independent run on the real snapshot |
 
 ## Replay from a snapshot (acceptance test 5)
@@ -169,3 +169,41 @@ Per sport, the exchange is ready for cutover when the sport's data gate step 5 r
 | NHL | `NHL_DAY0_20261112` (golden); V11 research pins | Gate partly merged; V11 runs are not replayable (recovery bundle) |
 | NCAABB | `NCAABB_V4_20261101` (golden, needs the external package) | Master storage on Drive still open |
 | NCAAFB | `NCAAFB_20261102` (golden) | After the bowls |
+
+## First real snapshot, 2026-12-21 (withdrawn)
+
+Run on the PC from a clean worktree at `b9316cc` (origin/main `d6d1c0c` + PR #117), with `GAMBLING_DATA_DIR` set to the live data folder. Logs are in `G:\My Drive\Analytics\Gambling\exchange_runlogs\20261221T183847Z`.
+
+| Step | Result |
+| --- | --- |
+| Preflight | Clean: 15 of 15 migrations, no unknown or changed migrations |
+| Backup | `db_backups\db_backup_20261221T183851Z`. `gambling.sqlite` snapshot `1429d8ff…` (352,477,184 bytes), accounts `d44cce75…`, both `integrity_check ok` |
+| Claude package import | IMPORTED. Version 18 `nba/replay/20261112/claude-r4-forecasts` VERIFIED_STAGED. `md_source_files` 948→949, `md_dataset_versions` 17→18, `md_dataset_rows` 30,518→30,530. `model_promotion: false`, `authority_changes: none` |
+| Golden fixtures (owner approval 2026-12-20 23:24 CT, after the backup) | 5 `GOLDEN_FIXTURE` runs registered (994 sources, 35 versions). Replays from pins: NBA_R4_20261112, NCAAFB_20261102, NFL_20261110_072712CST and NHL_DAY0_20261112 PASSED. NCAABB_V4_20261101 SKIPPED (external package not supplied) |
+| Snapshot | `outbox/20261221T184117314540Z`: `gambling.sqlite` `6088d50f…` (376,074,240 bytes), catalog `9366347f…` (937 rows), 53 dataset versions, 82 runs (64 LIVE, 13 RESEARCH, 5 GOLDEN_FIXTURE). Integrity ok. `sync verify` ok locally and on Drive. 44 NFL account pins and 222 operational paths redacted |
+| Replay NBA_R4_20261112 from the Drive copy | PASSED: 12×34, `differing_columns: []`, max absolute numeric difference 7.8e-16 |
+
+**Why it is withdrawn.** The account-pin check covered NFL pins only. The NBA daily runs pin their whole sealed folder, so the snapshot still held NBA run-context files: `inputs/context/accounts_tickets.csv` (2 distinct files), `lookback_tickets.csv` (4), `accounts.json` (7), `lookback.json` (17), `betsheet_v1_positive_ev.csv` (26), `previous_positive_ev.csv` (3) and `previous_run.json` (21). It also held the workbooks and pages (`betsheet.xlsx`, `master_betsheet_pos_ev.*`, `nba_inline.html`), plus the account columns of the 28 `betsheet_v1.csv` and 30 `fullmarket.csv` files where accounts were supplied. These files live as source bytes, which the text-column scan does not read, so the manifest wrongly said `contains_account_data: false`. The Drive copy is private, but it fails the "no account data, cash fields or private paths" rule for exchange snapshots, and Codex must not use it.
+
+**Fix (PR #117).** `inventory_account_pins` checks every non-golden LIVE and RESEARCH pin of every sport. NFL keeps its audited check. Other sports' pins are removed from the copy when:
+- they are a known run-context file (the NFL model-only `WITHHELD` list);
+- they are a workbook or page (never scanned, so never shared);
+- a CSV column or JSON key with an account word has a value beyond a status label;
+- they contain a private path.
+
+`GOLDEN_FIXTURE` pins are the committed repository fixtures and stay. `push` now refuses to publish if any account finding remains after redaction. Tests: `tests/test_sync_exchange_account_pins.py` (fails without the fix, passes with it). Consequence: NBA LIVE runs can no longer be proven from a snapshot, because their context and sheet pins are withheld. An NBA model-only view, like NFL's, would be needed for that.
+
+**Remaining scan warning (reported, not blocking).** 110 `md_dataset_rows.row_json` values contain a private path. The cloud rehearsal gave exactly the same count, and there every hit came from the frozen NCAAFB golden fixture `result_update_provenance.csv`, which holds ChatGPT sandbox paths (`/mnt/data/...`). Frozen evidence is not rewritten.
+
+### Replay hashes depend on the environment
+
+The PC replay ran on Windows 11 with Python 3.12.7 (numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, scikit-learn 1.8.0). The pinned reference is Python 3.13.18 on Linux, recorded with the golden run.
+
+| Output | Linux 3.13.18 (cloud, archived) | Windows 3.12.7 (PC) |
+| --- | --- | --- |
+| `NBA_V27_OCT29_FEATURES`, `_PROJECTIONS`, `_CONTRACTS`, `NBA_HISTORY_THROUGH_OCT28` | equal to `OUTPUT_HASHES.json` | equal |
+| `forecasts.csv` normalized | `c965625c…` | `578aae52…` |
+| `_QUALIFIERS`, `_ALL_MARKETS`, `portfolio.json` | equal to `OUTPUT_HASHES.json` | differ (last-digit float formatting) |
+| `run_manifest.json` | `04960257…` | differs (records the environment) |
+
+The fixture rule (numeric difference at most 1e-9) passes on both. So exact hash parity holds only within the pinned environment (`requirements-models.txt`, Python 3.13). Across environments, the acceptance rule is the fixture's tolerance comparison. Codex should report its environment with its hashes.
