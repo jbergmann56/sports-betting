@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "cf369649bcd18e23375f5903d1bcb89d38db06e0208b00d4a5539d344913ab96",
+  "decision": "No independently dated historical v0.1 rule set established by these candidates. No holdout opened.",
+  "members": {
+    "outputs/nhl_segments_2025/NHL_PROSPECTIVE_CHALLENGER_REGISTRY.csv": "51a7152c44982ed2119e8e457994821b9c2b9c3c5950382f68cefe316c65d9c1",
+    "outputs/nhl_segments_2025/NHL_PROSPECTIVE_CHALLENGER_REGISTRY.xlsx": "552ea4a524f867356219be692defac19c929c901317db7e76da98f50c686f8ce",
+    "outputs/nhl_segments_2025/NHL_PROSPECTIVE_REGISTRY_VERIFICATION.json": "85ec73922767b6ec31c64be0af07e213663025dd52880f7725647737f9b76b6a",
+    "outputs/nhl_segments_2025/NHL_SEGMENT_CHAMPION_REGISTRY.csv": "828b7fb6b7cbf8af5f93e0e1fdb222cbe569ba3275dcbcb698ab6767f9d47ae3",
+    "outputs/nhl_segments_2025/NHL_SEGMENT_MODEL_MANIFEST.json": "b9b6a16b8efdfe9fa2d38fe9eef8308b38966adb3cf8786e4f67eef8308065b0",
+    "outputs/nhl_segments_2025/NHL_SEGMENT_PACKAGE_MANIFEST.json": "9ca0652f170fefed1bceda62a83140e11df2109994571bb78b2d95037aa706df"
+  },
+  "standalone": {
+    "NHL_OU_DAY0_SEGMENT_REGISTRY_V4.csv": "5fbca3a6d8a2a91469a684ed2e73e18f46433c7e3549a78036ba39026477b4b9",
+    "NHL_OU_V13_SEGMENT_REGISTRY.csv": "c549605d8c6f3c3bfccd103ae72572eeeef8c87c7da42472f00381845ca24b24",
+    "NHL_PROSPECTIVE_CHALLENGER_REGISTRY.csv": "51a7152c44982ed2119e8e457994821b9c2b9c3c5950382f68cefe316c65d9c1",
+    "NHL_TOTAL_VALUE_CHALLENGER_REGISTRY_V2.csv": "cc0248266a69c65b8691b59eb568211621f6e580c418ecc13ceb9faf12019189"
+  }
+}
