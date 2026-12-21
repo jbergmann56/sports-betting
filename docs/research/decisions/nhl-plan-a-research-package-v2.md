@@ -404,3 +404,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [December 21 early PuckCast forecast enrollment](2026-12-21-nhl-early-puckcast-enrollment.md)
 - [December 20 prospective publisher forecasts through four finals](2026-12-21-nhl-dec20-four-finals.md)
 - [December 20 prospective publisher forecasts through eight finals](2026-12-21-nhl-dec20-eight-finals.md)
+- [December 20 prospective publisher comparison, all nine finals](2026-12-21-nhl-dec20-final-publisher-comparison.md)
