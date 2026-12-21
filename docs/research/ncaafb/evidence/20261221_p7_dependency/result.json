@@ -1,0 +1,53 @@
+{
+  "analysis": "N20-3b dependency/native binding",
+  "capture": "20261220T034307Z_5c3efd",
+  "changed_input_code_names": [
+    "ncaafb_p6.py",
+    "ncaafb_p6_check.py",
+    "ncaafb_p6_report.py"
+  ],
+  "changed_output_names": [
+    "comparison.csv",
+    "positive_research.csv",
+    "research.csv"
+  ],
+  "earlier_receipt_matches_lock": false,
+  "extracted_quote_rows": 216,
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "forward_contracts_matched": 204,
+  "forward_events": 34,
+  "independent_temporal_attestation": false,
+  "native_bodies_checked": 6,
+  "native_outcome_price_keys_across_attempts": 5442,
+  "new_outcome_games": 0,
+  "old_and_verified_model_bytes_equal": true,
+  "p6_finished": "2026-12-20T04:25:56.845874+00:00",
+  "p6_model_sha256": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461",
+  "p6_receipt_sha256": "03804f0ae0dc08335a9c24dd9e028ee104aa3f4acd2aebee0ab81f480890f257",
+  "p7_code_recovered": false,
+  "p7_sealed": "2026-12-20T04:48:29.002828+00:00",
+  "parent_feature_rows": 48,
+  "parent_input_rows": 823,
+  "parent_receipt_sha256": "fd46d8063df7f9e805683a952fd54e39d84b74966811f18138ee1a744bab7491",
+  "prospective_admissions": 0,
+  "quote_as_of": [
+    "2026-12-20T03:41:49+00:00"
+  ],
+  "source_observed": "2026-12-20T03:43:03.486436+00:00",
+  "support_rows": 2851,
+  "support_unique_keys": 2851,
+  "support_week_range": [
+    8,
+    16
+  ],
+  "support_year_counts": {
+    "2015": 401,
+    "2016": 399,
+    "2017": 409,
+    "2018": 408,
+    "2019": 433,
+    "2021": 401,
+    "2022": 400
+  },
+  "training_construction_verified": false
+}

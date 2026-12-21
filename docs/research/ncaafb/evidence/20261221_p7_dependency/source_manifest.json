@@ -1,0 +1,120 @@
+{
+  "source": "Saved original Drive artifacts; no live line retrieval",
+  "files": [
+    {
+      "path": "p6verified_receipt.json",
+      "drive_file_id": "1c-EeJ5aQQM6ZQEGx_LM9Iruexi6jjeBJ",
+      "sha256": "03804f0ae0dc08335a9c24dd9e028ee104aa3f4acd2aebee0ab81f480890f257"
+    },
+    {
+      "path": "p6verified_model.json",
+      "drive_file_id": "1g_UOe09eUNUMomS73IHnEznQXMt-nRdJ",
+      "sha256": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461"
+    },
+    {
+      "path": "p6_receipt.json",
+      "drive_file_id": "18vTO3V5jjV-Eryfr2-Qi6WfL5R9w4Q3Y",
+      "sha256": "4c013c8395d7674669dc2cf37ee65a623437854a76d613e490877a03978bbea3"
+    },
+    {
+      "path": "p6_model.json",
+      "drive_file_id": "1pAjrl7Z-VZUne0G1uBJuO-JzMdio6tK_",
+      "sha256": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461"
+    },
+    {
+      "path": "capture/quotes.csv",
+      "drive_file_id": "1QnEXj3tONt_o1dy-Rpvkz25WiDxcy_oO",
+      "sha256": "73d9ba6d91eb43a7b61d4b0454a6225342c8ad1995372c8022b41ae5b11986dc"
+    },
+    {
+      "path": "capture/board.json",
+      "drive_file_id": "1pGw9VoA5F9jfu6Byfed3vZNbVHAQx6S4",
+      "sha256": "4782ca6ed135c9348465c15c89c9e5132e26d2dd6809e584272df56878673779"
+    },
+    {
+      "path": "capture/manifest.json",
+      "drive_file_id": "14PTYoODmK-o4TQ7hMV9TWThyUJZVs3nb",
+      "sha256": "357480a96338ae1ada69200560f67c31f2fee109b4a8072b2887ec80c9167046"
+    },
+    {
+      "path": "capture/0006_NCAAFB_34683635_coupon_event.body",
+      "drive_file_id": "1g9p7uDAEtwRZl227rE60m8nDamy5FOOW",
+      "sha256": "28af927a1f754afedd0ae0f37c471e1faa8ea64c41524504408c15d7d8b70b6f"
+    },
+    {
+      "path": "capture/0006_NCAAFB_34683635_coupon_event.meta.json",
+      "drive_file_id": "1oH2gbitbdy1fWicHMlXgt3kAPhRNKMq4",
+      "sha256": "d73c023445467e28becb0556c6f73a552325d29ed2cf1ac46c11e70821530d1f"
+    },
+    {
+      "path": "capture/0005_NCAAFB_34683635_v2_event.meta.json",
+      "drive_file_id": "1csvKINjLVCANTM_bmPkzB3uSzNWvrPa7",
+      "sha256": "be8a343a827bcc6ab599f97316d20654ccaac9b1362b1d71ea5b8e0703cd0ed9"
+    },
+    {
+      "path": "capture/0005_NCAAFB_34683635_v2_event.body",
+      "drive_file_id": "1BitAhCIC38763z7CrM1RMG11k1pdhS7Q",
+      "sha256": "08c46e0b7d0cd7db48ce568b08b886b49e29b9818e52eebfc8a0cac3ca521615"
+    },
+    {
+      "path": "capture/0004_NCAAFB_v2_league_prematch.meta.json",
+      "drive_file_id": "1NkSCyji5RkKaunJQ5rLR7w8NKAfoTPxo",
+      "sha256": "f2f75fd62a541000c9c6f007b78ce61907cdfa75cbb8d74ff954baac2c9ad16e"
+    },
+    {
+      "path": "capture/0004_NCAAFB_v2_league_prematch.body",
+      "drive_file_id": "1KRnaZtOsryM5GqYCKspDvzz8DGfQvtt8",
+      "sha256": "ac4ea52e87872a778a3dac9e5371d74d22ec6a013e36678f9816943bdb00bd07"
+    },
+    {
+      "path": "capture/0003_NCAAFB_v2_league.meta.json",
+      "drive_file_id": "1Z065fjs123dWIZPTxWh3YPpzqnSi_fuC",
+      "sha256": "0d7f0422ff00238a52e39cff65edb6332a8a1d0dae0398edb373646b75700db6"
+    },
+    {
+      "path": "capture/0003_NCAAFB_v2_league.body",
+      "drive_file_id": "1mrQObXGCdy4iSyMeDQ-bY5B8eoC3Gi-_",
+      "sha256": "7c4ffd09993cb7a847589f486661b78cadd95594fc81a04a5512037a5276ff58"
+    },
+    {
+      "path": "capture/0002_NCAAFB_coupon_prematch_nolimit.meta.json",
+      "drive_file_id": "1cBVcDuKZ1Xjd-Q59WlgmtQDOleEonyhR",
+      "sha256": "4cf2fb5df92c053bd6bf4095392795448d8895720e14577c81b2c286ea840cc6"
+    },
+    {
+      "path": "capture/0002_NCAAFB_coupon_prematch_nolimit.body",
+      "drive_file_id": "1eXmcqkNcaW2VnmEps0Kh1VnCKULiEjKt",
+      "sha256": "c45d6c79da51db056abba029012fddef18a0be06f1e37a69262140ce9a681619"
+    },
+    {
+      "path": "capture/0001_NCAAFB_coupon_prematch.meta.json",
+      "drive_file_id": "1oWu03LqTfl13tLeR2BYDXrFMndKcaL3p",
+      "sha256": "b27eaf7ca7f96e731960eb071f6d8d6070be7d68b4033dfee3cb2d74efda8a55"
+    },
+    {
+      "path": "capture/0001_NCAAFB_coupon_prematch.body",
+      "drive_file_id": "1cTcfzw6GnyCtmS_oFqeBbLzeA04PLBC9",
+      "sha256": "fdb762999f0b0e90fc48cc69a7794bbe20f7ecfab4f5fe6f59d506f38edee469"
+    },
+    {
+      "path": "parent/run_receipt.json",
+      "drive_file_id": "1AoTaH-iKEOktK6UmcM8Nj7kgV6FNqPLB",
+      "sha256": "fd46d8063df7f9e805683a952fd54e39d84b74966811f18138ee1a744bab7491"
+    },
+    {
+      "path": "parent/features.csv",
+      "drive_file_id": "17ARPGj_JfJAOYWtZwGoCJc0ciNgTlYQd",
+      "sha256": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849"
+    },
+    {
+      "path": "parent/model_input.csv",
+      "drive_file_id": "1cMYU0K16MPLdAl48ujeofLtF_VV4Takd",
+      "sha256": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681"
+    },
+    {
+      "path": "parent/sources.json",
+      "drive_file_id": "1a3YwM49KVeRpTfqwkT8YcQKZfksptOha",
+      "sha256": "08e6466655b0593161e242362b98f79c07a98ae39b31083783bec5d98336da37"
+    }
+  ]
+}
