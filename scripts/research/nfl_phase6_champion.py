@@ -61,6 +61,37 @@ def early_labels(early, schedule):
     return rows
 
 
+def moneyline_inputs(rows, schedule, anchor):
+    """Independently recover the two-way market baseline and decisive outcome."""
+    sample = rows[rows.y.notna()]
+    data = sample.merge(schedule, on="game_id", suffixes=("", "_game"), validate="one_to_one")
+    require(len(data) == len(sample) and len(data) > 0 and data.game_type.eq("REG").all()
+            and data.season.eq(data.season_game).all() and data.week.eq(data.week_game).all(), "ML identity")
+    away = data.selection == data.away_team
+    require((away | (data.selection == data.home_team)).all(), "ML side")
+    dog = np.where(away, data.away_moneyline, data.home_moneyline)
+    other = np.where(away, data.home_moneyline, data.away_moneyline)
+    require(((250 <= dog) & (dog < 400) & (other <= -100) & np.isfinite(other)).all()
+            and np.array_equal(dog, data.odds), "ML odds")
+    implied = 100 / (100 + dog)
+    market = implied / (implied + other / (other - 100))
+    require(np.allclose(market, data[anchor], rtol=0, atol=1e-12), "ML anchor")
+    margin = np.where(away, data.away_score - data.home_score, data.home_score - data.away_score)
+    require(np.isfinite(margin).all() and (margin != 0).all()
+            and np.array_equal(margin > 0, data.y), "ML label")
+    return market, data.y.to_numpy()
+
+
+def phase_residual(model, market, outcomes, sign):
+    """Half sum/difference of the two penalized score equations at stored parameters."""
+    require(model["method"] == "ML market offset by season" and sign in (-1, 1), "ML method")
+    a, b = model["alpha"], model["phase_contrast"]
+    p = 1 / (1 + ((1 - market) / market) * np.exp(-a - sign*b))
+    require(np.isfinite(p).all() and ((0 < p) & (p < 1)).all(), "ML offset")
+    residual = (p - outcomes).sum() + (a / 2.25 + sign*b) / 2
+    return dict(residual=float(residual), minimum=float(p.min()), maximum=float(p.max()))
+
+
 def champion(config, early, schedule, sides):
     early = early_labels(early, schedule)
     late = sides[sides.season.between(2020, 2025)]
@@ -82,5 +113,12 @@ def champion(config, early, schedule, sides):
             if market != "Moneyline":
                 counts[label + "_pooling"] = posterior(record)
         counts["difference"] = [a+b-c for a, b, c in zip(counts["early"], counts["late"], counts["historical"])]
+        if market == "Moneyline":
+            before = moneyline_inputs(first, schedule, "market_novig_dog")
+            after = moneyline_inputs(last, schedule, "anchor")
+            counts["historical_early"] = phase_residual(config["historical_models"][market], *before, 1)
+            counts["historical_late"] = phase_residual(config["historical_models"][market], *after, -1)
+            # October additions are not present. Check only the late sample for consistency.
+            counts["updated_late"] = phase_residual(config["updated_models"][market], *after, -1)
         result[market] = counts
     return dict(markets=result, checked_early=len(early), training_membership_verified=False)

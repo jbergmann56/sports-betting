@@ -135,3 +135,51 @@ The reproduction commands above passed 31 tests after adding the analytic
 mixing check, modified-weight rejection, early schedule and refund fixtures
 and private discrepancy checks. Two evaluations matched exactly. The W8
 outputs remained identical to the prior review.
+
+## Moneyline diagnostic · 15:57–15:59 UTC
+
+The [same audit](../../../scripts/research/nfl_phase6_champion.py) additionally
+checks the moneyline fitting equations. The source in the W8 archive matches
+the REV2 registry entry for production_calibration.py, SHA-256
+ae07d6a896b595a0815d8b23882dbf527af690b6d5402751ac5ff2131c0e275b.
+For the 75 decisive 2020–25 selections, recheck game, season, week, team,
+underdog price, outcome and normalized two-sided market probability against
+the archived schedule. All matched to within 1e-12 on probability. The
+schedule and reconstructed rows share lineage.
+
+Write a for the fitted intercept, b for its period contrast and s for +1
+in Weeks 1–7 and −1 thereafter. At the stored coefficients, compute p by
+adding a + sb to the log odds of the normalized market probability.
+The period residual is sum(p − outcome) within that period plus
+(a / 2.25 + sb) / 2. This is half the intercept derivative plus s times
+half the contrast derivative of the penalized negative log likelihood.
+It should be near zero for each period at an optimum. It measures
+consistency with the fitting equation, not out-of-sample calibration.
+
+| Parameters | Reconstructed period | Decisive | Wins | Residual |
+|---|---|---:|---:|---:|
+| Historical | Weeks 1–7 | 33 | 14 | −0.210998922 |
+| Historical | Weeks 8+ | 42 | 12 | +0.000000191 |
+| Updated | Weeks 8+ | 42 | 12 | −0.000001224 |
+
+The updated early period cannot be checked without the October additions.
+The historical residuals narrow the evidence request **only under a
+deletion-only hypothesis**. Suppose the stored historical fit used the
+same rows and prices except for two omissions, one win and one loss, and
+satisfied each equation to 0.00001. A single late omission would change
+the late residual by at least 0.23 in absolute value, since late fitted
+probabilities lie between 0.23 and 0.33. Removing both late would change
+it by more than 0.34, since the two probabilities sum to less than 0.66
+and the outcomes sum to one. Neither can leave the late equation near
+zero. Under those assumptions both omissions must therefore be early.
+
+This necessary condition cannot establish the original row set. Different
+prices, substitutions, a revised schedule or different source versions
+could invalidate the hypothesis. No row search, removal or fitting to
+a chosen subset was performed. Prioritize original Weeks 1–7 selection
+logs while retaining the request for both periods.
+
+The same reproduction commands passed 33 tests including a finite-difference
+check of both derivatives and rejection of price, anchor, score, tie and week
+changes. Two reads of the pinned archive produced identical results. No
+holdout was used and no admission, sizing or release decision changed.

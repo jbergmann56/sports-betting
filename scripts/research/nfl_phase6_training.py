@@ -14,6 +14,7 @@ from scripts.research.nfl_phase6 import ARCHIVE, ID, require
 from scripts.research.nfl_phase6_champion import champion
 from scripts.research.nfl_phase6_overlap import COEFFICIENTS
 
+CALIBRATION = "ae07d6a896b595a0815d8b23882dbf527af690b6d5402751ac5ff2131c0e275b"
 CONFIG = "eba7e74904c17f0695f31afdc8965bf4d7de90b81f74e68def87332a46c05506"
 MARKETS = {"Spread": "relative_positive__underdog", "Moneyline": "relative_positive__dog_large",
            "Total": None}
@@ -83,6 +84,8 @@ def review(data):
             rows = db.execute("SELECT sha256 FROM model_release_artifacts WHERE release_id=? AND artifact_role=?",
                               (ID[role], kind)).fetchall()
             require(rows == [(expected,)], "registry artifact")
+        require(db.execute("SELECT 1 FROM model_release_artifacts WHERE release_id=? AND artifact_role='CODE' "
+                           "AND sha256=?", (ID["CHAMPION"], CALIBRATION)).fetchone(), "calibration source")
         raw = b"".join(row[0] for row in db.execute(
             "SELECT data FROM md_source_file_chunks WHERE sha256=? ORDER BY chunk_no", (ARCHIVE,)))
     require(sha256(raw).hexdigest() == ARCHIVE, "archive drift")
@@ -94,6 +97,8 @@ def review(data):
             hashes[name] = sha256(content).hexdigest()
             return content
 
+        read("src/production_calibration.py")
+        require(hashes["src/production_calibration.py"] == CALIBRATION, "calibration source drift")
         config = json.loads(read("data/champion_config_preserved.json"))
         frozen = json.loads(read(prefix + "frozen_models.json"))
         require(hashes["data/champion_config_preserved.json"] == CONFIG and

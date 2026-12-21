@@ -152,3 +152,7 @@ by one decisive spread, two totals and two moneylines. Supply the original
 row-level inclusion list and exclusion reasons, versioned market anchors
 and the separately identified 2026 additions. Do not reconcile by selecting
 a convenient subset of historical outcomes.
+
+For moneyline, prioritize the original Weeks 1–7 selections and price
+receipts. The [period fitting equations](../nfl/2026-12-21-phase6-training.md#moneyline-diagnostic--15571559-utc)
+narrow a deletion-only hypothesis. Both periods still require authentication.

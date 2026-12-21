@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from scripts.research.nfl_phase6_champion import early_labels, pooled_mean, posterior
+from scripts.research.nfl_phase6_champion import early_labels, moneyline_inputs, phase_residual, pooled_mean, posterior
 from scripts.research.nfl_phase6_training import check_fit, design, ranking, review
 
 
@@ -75,6 +75,36 @@ class TrainingReview(unittest.TestCase):
         with self.assertRaises(ValueError):
             early_labels(pd.concat([rows, rows]), schedule)
 
+    def test_moneyline_receipt_fields(self):
+        keys = dict(game_id=["game"], week=[8], season=[2020])
+        sample = pd.DataFrame(dict(**keys, selection=["A"], odds=[300], anchor=[5/21], y=[1]))
+        schedule = pd.DataFrame(dict(**keys, game_type=["REG"], away_team=["A"], home_team=["B"],
+                                     away_score=[21], home_score=[17], away_moneyline=[300], home_moneyline=[-400]))
+        p, y = moneyline_inputs(sample, schedule, "anchor")
+        self.assertAlmostEqual(p[0], 5/21)
+        self.assertEqual(y[0], 1)
+        for bad in (schedule.assign(home_moneyline=-410), schedule.assign(away_moneyline=301),
+                    schedule.assign(home_score=21), schedule.assign(home_score=24), schedule.assign(week=7)):
+            with self.assertRaises(ValueError):
+                moneyline_inputs(sample, bad, "anchor")
+
+    def test_score_equations_by_finite_difference(self):
+        m = dict(method="ML market offset by season", alpha=.5, phase_contrast=.25)
+        p, y = np.array([.2, .24, .25]), np.array([0, 1, 0])
+        signs = np.array([1, -1, -1])
+
+        def loss(a, b):
+            eta = np.log(p/(1-p)) + a + b*signs
+            return (np.logaddexp(0, eta) - y*eta).sum() + .5*((a/1.5)**2 + b*b)
+
+        h = 1e-5
+        da = (loss(.5+h, .25)-loss(.5-h, .25))/(2*h)
+        db = (loss(.5, .25+h)-loss(.5, .25-h))/(2*h)
+        for sign in (1, -1):
+            subset = signs == sign
+            got = phase_residual(m, p[subset], y[subset], sign)
+            self.assertAlmostEqual(got["residual"], (da + sign*db)/2, places=8)
+
     def test_private_replay(self):
         if not os.environ.get("GAMBLING_DATA_DIR"):
             self.skipTest("requires private modeldata")
@@ -91,3 +121,10 @@ class TrainingReview(unittest.TestCase):
                          {"Spread": [1, 0], "Total": [2, 0], "Moneyline": [2, 1]})
         for name, expected in (("Spread", .5253069614), ("Total", .5142488059)):
             self.assertAlmostEqual(champion["markets"][name]["updated_pooling"]["means"]["W8+"], expected)
+
+        ml = champion["markets"]["Moneyline"]
+        self.assertAlmostEqual(ml["historical_early"]["residual"], -.210998922)
+        for field in ("historical_late", "updated_late"):
+            self.assertLess(abs(ml[field]["residual"]), 1e-5)
+        self.assertGreater(ml["historical_late"]["minimum"], .23)
+        self.assertLess(ml["historical_late"]["maximum"], .33)
