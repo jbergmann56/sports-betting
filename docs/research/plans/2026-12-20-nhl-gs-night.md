@@ -1,0 +1,107 @@
+# NHL Grand Salami | Night of December 20, 2026 CT
+
+## 22:00 opening through 06:00 December 21
+
+Night identity is the December 20, 2026 America/Chicago 22:00 start. This plan remains fixed through midnight and the 06:00 close. The authoritative work sequence is [the committed PR #39 plan](2026-12-03-nhl-grand-salami.md), continued on draft PR #94. Scope rules in `docs/research/JOB_SCOPE_RULES.md` apply.
+
+The latest verified checkpoint is PR #94 commit `bdaa58120e08c91be51d7d367db4bd9c3d90284a`. Research path guard, repository contracts, golden replay and modeldata checks passed. The prior night has a verified 05:00 checkpoint. A separate 06:00 close commit is absent at the current branch head and is recorded as missing.
+
+## Restrictions
+
+Research records, small results and read-only research scripts only. Preserve frozen V11 scoring and every release, role, tier and authorization. Do not import account data, touch runtime SQLite, change application or betsheet code, place wagers, infer cash P&L, promote a model, or claim operational modeldata synchronization without an actual store receipt and independent readback. Direct-price EV, ROI and Kelly remain unavailable without eligible quote evidence.
+
+## Completed before this night
+
+- Original V14 formula and 1,077-date package recovered. The positive half-line equality probability remains an audit defect.
+- 728-slate season-forward proxy and 536-slate V15-clone cohorts completed as separate retrospective evidence.
+- Original V13 rollout and October 25 Day-0 Grand Salami spread artifact recovered and byte-replayed.
+- October 25 source and tracker files were saved before scheduled play. Five official outcomes match the frozen games, with 14 away and 17 home goals.
+- October 25 book coverage is confirmed for 0 of 5 games. Original quote time, direct market coverage and settlement remain unverified, so the ledger stays PENDING.
+- December 11–13 descriptive fallback covers 3 dates and 21 games. V15 minus market-sum Brier is -0.004382 with nominal date-bootstrap 95% interval [-0.063327, +0.039253]. Log loss difference is -0.004223 [-0.063579, +0.039872].
+- Four-date sensitivity through December 19 covers 30 games. Brier difference is -0.016083 [-0.057257, +0.025090]. Log loss difference is -0.016673 [-0.058801, +0.025455].
+- Zero dates satisfy the registered prospective same-book paired protocol. No model advantage or authority change is supported.
+
+## Tonight's analysis plan
+
+### 1. P0 operational-store receipt and independent readback
+
+**Hypothesis.** Operational synchronization can be verified only if the actual shared `gambling/modeldata` SQLite receipt and an independent readback of the same records are available.
+
+**Baseline.** `operational_shared_modeldata_import_readback_verified=false`.
+
+**Eligible data.** An actual private operational-store path, staged import receipt, immutable source/member digests, row and deduplication counts, and an independent post-import query. Isolated tests, repository metadata and title matches are excluded.
+
+**Validation method.** Compare receipt source hashes and inserted identities with independent readback. Confirm account tables and private wagering data are outside the research import.
+
+**Decision criteria.** Both receipt and independent readback must pass. Otherwise P0 remains BLOCKED.
+
+**Expected deliverable.** Receipt/readback reconciliation or a precise missing-evidence record. No import will be attempted in this job.
+
+### 2. P1 exact historical V15 ledger and October 25 checkpoint provenance
+
+**Hypothesis.** An exact issued V15 ledger or original book receipt may resolve the remaining historical comparison gate without substituting retrospective replay.
+
+**Baseline.** Exact historical issued V15 forecasts remain unavailable. The October 25 five-game spread artifact and official outcomes are recovered, while book coverage is 0/5 and quote timing is unverified.
+
+**Eligible data.** Original immutable forecast bytes, release ID, issue time, feature cutoff, event IDs, scorer parity and original sportsbook receipt. Retrospective V15 clones, reconstructed probabilities and post-outcome artifacts are excluded.
+
+**Validation method.** Hash and schema verification, event joins, cutoff chronology, byte replay and independent receipt comparison.
+
+**Decision criteria.** Mark recovered only with exact issued bytes and chronology. Keep settlement PENDING until direct book coverage and rule evidence are verified.
+
+**Expected deliverable.** Candidate classification and parity receipt, or an unchanged blocker with exact missing evidence.
+
+### 3. P2 prospective paired-cohort readiness
+
+**Hypothesis.** A saved December 20 research artifact can enter the paired cohort only if it contains a complete same-book slate, both direct Grand Salami sides, constituent totals, original observation times within the registered five-minute window, stable official IDs, settlement rule and a pre-outcome freeze.
+
+**Baseline.** 0 eligible prospective dates. Four latest archived dates and 30 games fail the primary protocol.
+
+**Eligible data.** User-pasted or certified same-book quotes preserved before outcomes. Include both positive and negative sides. Exclude missing direct GS contracts, incomplete schedules, absent original quote times, mismatched books, at-puck captures, revisions selected after results and account fields.
+
+**Validation method.** Pin the source hash, inspect only non-account forecast and quote fields, verify completeness, IDs, timestamps and contract rules, then apply the inclusive 300-second boundary tests.
+
+**Decision criteria.** Every gate must pass. Missing direct GS quote or original time fails closed. Failed readiness does not enter P3 scores.
+
+**Expected deliverable.** Aggregate-only readiness JSON, read-only audit script and tests. Do not commit raw private or account content.
+
+### 4. P3 matched probability comparison
+
+**Hypothesis.** Integer split must lower mean three-state Brier against market-sum Poisson on identical eligible prospective regular-season slates.
+
+**Baseline.** The three-date and four-date descriptive differences above have intervals spanning zero and are not prospective evidence.
+
+**Eligible data.** P2-passing dates only. Compare market-sum Poisson, integer split, parity secondary, V14 audit only and exact V15 only if P1 passes.
+
+**Validation method.** Both sides, legal Over/Under/Push settlement, paired Brier and log loss, calibration, coverage and uncertainty clustered by date and season.
+
+**Decision criteria.** No tuning on the holdout. A candidate requires lower loss with a predeclared uncertainty gate and stable season/date behavior. Otherwise retain the research control.
+
+**Expected deliverable.** Market-comparison table and uncertainty report when eligible data exist.
+
+### 5. P4 recency and robustness
+
+**Hypothesis.** Any candidate improvement must persist under locked train-only recency settings and season-forward tests.
+
+**Baseline.** Prior 68-date leave-one-season-out challenger minus control ranges from -0.003636 to +0.029603 Brier and -0.004055 to +0.030413 log loss. Direction reverses when 2023 or 2025 is omitted.
+
+**Eligible data and method.** Training seasons only for tuning. Prospective P2 dates remain untouched. Use the registered 10,000-draw date bootstrap with seed 20261204 and report effective date and season counts.
+
+**Decision criteria.** Directional instability keeps the model research-only.
+
+**Expected deliverable.** Locked sensitivity output only after new eligible data exist.
+
+### 6. P5 decision and handoff
+
+Publish a decision record only after the preceding evidence gates. Promotion requires a separate approved implementation and authorization. No operational change is within this plan.
+
+## Opening status
+
+- Completed this run: PR #94 checkpoint, scope rules, committed plan and current CI state were read. This dated plan was recorded before inspecting the December 20 candidate.
+- Remaining: P0, P1 and P2 are open. P3 and P4 depend on eligible P2 evidence. P5 remains future.
+- Current blockers: actual operational SQLite receipt/readback, exact issued V15 ledger, October 25 original book receipt, and at least one complete timestamped same-book direct-GS/constituent slate.
+- First action: audit the December 20 saved artifact against P2 using only aggregate non-account fields. If direct GS or original times are absent, record the failure and advance independent P1 evidence search without grading or importing private records.
+
+## Hourly reporting contract
+
+Every run will show the objective, hypothesis, exact source and hash, coverage, inclusion/exclusion, model and cutoff identity, method, baseline, numerical result, uncertainty, evidence class, change since the prior checkpoint, tests, links, full plan status, blockers and exact next task. Unavailable metrics are marked unavailable. The 06:00 report reconciles every item and counts verified work once.
