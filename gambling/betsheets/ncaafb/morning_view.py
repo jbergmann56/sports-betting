@@ -1,4 +1,5 @@
 """Standalone copy of the shared eight-column view for the daily NCAAFB archive."""
+from html import escape
 import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -6,6 +7,7 @@ from zoneinfo import ZoneInfo
 from ..chat_display import numeric
 from ..ncaafb_display_adapter import MODELS
 from .bowl_inputs import stamp
+from .morning_challenger import TITLE
 
 CENTRAL = ZoneInfo("America/Chicago")
 TEMPLATE = Path(__file__).resolve().parents[3] / "docs/betsheets/all-sports-inline.html"
@@ -22,6 +24,11 @@ cursor:pointer;color:var(--secondary-foreground);font:inherit}
 select{display:block;width:100%;margin-top:4px}td button{border:0;padding:0;font-weight:600}
 .grid{max-height:68vh;border:1px solid var(--border);border-radius:8px}
 thead{position:sticky;top:0;z-index:2}.more{background:#f6f9fc}
+.outlook{background:#f5f9fb;border-radius:8px;padding:10px 14px}
+.outlook summary{cursor:pointer;font-weight:600;color:#25465b}
+.outlook ul{padding:0;max-height:45vh;overflow:auto;list-style:none}
+.outlook li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;
+padding:8px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
 </style><body>
 """
 
@@ -59,10 +66,32 @@ def board_row(r, prior, phases):
                 four=None, year=None, details=details)
 
 
-def write_board(dest, rows, changes, summary, phases):
+def outlook(game):
+    if game["Away win"] is None:
+        return game["Source status"].replace("_", " ").capitalize()
+    return (f"Away win {game['Away win']:.2%} · Home win {game['Home win']:.2%} · "
+            f"Away margin {game['Away margin']:+.2f} pts")
+
+
+def panel(games, info):
+    items = []
+    for g in games:
+        when = stamp(g["Time CT"]).astimezone(CENTRAL).strftime("%b %d · %I:%M %p CT")
+        items.append(f"<li><span>{when} · {escape(g['Matchup'])}</span><strong>{escape(outlook(g))}</strong></li>")
+    return (f'<details class="outlook"><summary>{TITLE} · {info["forecasts"]} of {len(games)} games'
+            f' · Research only</summary><p>Frozen win probabilities and away team margin in points. '
+            'Positive margins favor the away team. No EV or Kelly. Includes all listed games regardless of filters.</p>'
+            f'<ul>{"".join(items)}</ul><small>{info["release"]} · '
+            f'Sealed {info.get("sealed_utc", "unverified")}</small></details>')
+
+
+def write_board(dest, rows, changes, summary, phases, forecasts):
     history = {(c["event_id"], c["market"], c["side"], c["model"]): c for c in changes}
     board = [board_row(r, history.get((r["event_id"], r["market"], r["side"], r["model_version"]), {}), phases)
              for r in rows]
+    by_event = {g["event_id"]: g for g in forecasts}
+    for r, item in zip(rows, board):
+        item["details"].append(f"{TITLE} · {outlook(by_event[r['event_id']])} · Research only, no EV or Kelly")
     when = stamp(summary["selection_utc"]).astimezone(CENTRAL).strftime("%b %d, %Y · %I:%M %p CT")
     data = dict(title="NCAAFB · Daily research", benchmark="SP+", rows=board,
                 subtitle=f"{when} · {summary['listed_events']} games · {summary['contracts']} market sides · "
@@ -72,5 +101,6 @@ def write_board(dest, rows, changes, summary, phases):
                      "Dashes indicate unavailable data, including unverified cash history.")
     template = TEMPLATE.read_text(encoding="utf-8").replace("sports-board", "ncaafb-daily")
     payload = json.dumps(data, allow_nan=False).replace("<", "\\u003c")
-    (dest / "betsheet.html").write_text(HEADER + template.replace("__PAYLOAD__", payload) +
-                                        "</body></html>", encoding="utf-8")
+    page = template.replace("__PAYLOAD__", payload)
+    page = page.replace("</header>", "</header>" + panel(forecasts, summary[TITLE]), 1)
+    (dest / "betsheet.html").write_text(HEADER + page + "</body></html>", encoding="utf-8")

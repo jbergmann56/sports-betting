@@ -11,6 +11,7 @@ from scripts.research import ncaafb_p7 as p7
 from scripts.research.ncaafb_p7_prices import forecast
 
 from ..ncaafb_daily import render_ledger, write_views
+from . import morning_challenger as challenger
 from .bowl_inputs import save, stamp
 from .bowl_tracking import movements
 from .bowls import game_coverage, write_csv
@@ -132,9 +133,11 @@ def publish_daily(paths, run):
         group = [r for r in added if r["model_version"] == version]
         summary[label] = dict(release=version, scored=sum(r["ev"] != "" for r in group),
                               positive=sum((r["ev"] or 0) > 0 for r in group))
+    forecasts, summary[challenger.TITLE] = challenger.projections(root, run, loaded)
     with TemporaryDirectory(dir=run) as staging:
         dest = Path(staging) / "daily_betsheet"
         dest.mkdir()
+        write_csv(dest / "postseason_challenger.csv", forecasts)
         write_csv(dest / "all.csv", rows)
         write_csv(dest / "positive_ev.csv", positive, list(rows[0]))
         write_csv(dest / "coverage.csv", coverage)
@@ -146,9 +149,9 @@ def publish_daily(paths, run):
         export["game_coverage"] = coverage
         reports = json.loads((run / "complete_export.json").read_bytes())["reports"]
         reports["Changes"] = [r for r in changes if r["change"] != "UNCHANGED" or r["signal"]]
-        export["reports"] = reports
+        export["reports"] = {challenger.TITLE: forecasts, **reports}
         write_views(dest, chat, export, summary | presentation, True)
-        write_board(dest, rows, changes, summary, PHASES)
+        write_board(dest, rows, changes, summary, PHASES, forecasts)
         if p6.sha(run / "run_receipt.json") != parent or any(
                 p6.sha(run / f) != digest for f, digest in receipt["files"].items()):
             raise ValueError("Changed original evidence")
@@ -157,7 +160,8 @@ def publish_daily(paths, run):
             raise ValueError("Kickoff during publication")
         save(dest / "receipt.json", dict(summary, parent_sha256=parent,
              implementation={f.name: p6.sha(f) for f in (
-                 Path(__file__), Path(__file__).with_name("morning_view.py"), Path(p6.__file__),
+                 Path(__file__), Path(challenger.__file__), Path(__file__).with_name("morning_view.py"),
+                 Path(p6.__file__),
                  Path(report.__file__), Path(p7.__file__), Path(p7.__file__).with_name("ncaafb_p7_prices.py"))},
              phase6_sha256=p6.MODEL_SHA, phase7_sha256=CALIBRATION_SHA,
              feature_cutoff=receipt["feature_cutoff"], published_utc=published,

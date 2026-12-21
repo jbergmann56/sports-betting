@@ -732,7 +732,7 @@ def build_parser() -> argparse.ArgumentParser:
     bowls = commands.add_parser("ncaafb-refresh", help="Refresh the 2026 R13 postseason research sheet")
     bowls.add_argument("--replay", type=Path, metavar="RUN_DIR", help="Replay archived inputs offline")
     bowls.add_argument("--include-phases", action="store_true",
-                       help="Add the frozen Phase 6 and Phase 7 research comparison to the morning sheet")
+                       help="Add Phase 6 and Phase 7 research prices and the frozen postseason challenger outlook")
     bowls.set_defaults(handler=cmd_ncaafb_refresh)
 
     grab = commands.add_parser("fetch", help="Capture Bovada main-market odds to files (read-only)")

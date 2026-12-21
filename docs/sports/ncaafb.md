@@ -174,3 +174,24 @@ locked revision and original 34 games. Daily changes do not expand that cohort.
 Run the morning integration tests with the model dependencies installed
 and `NCAAFB_DATA` set to the private data root for the locked-board replay.
 The basic command and results-only tests also run without model libraries.
+
+### Frozen postseason challenger in the 7 a.m. view
+
+The same `--include-phases` command also reads the [December 20 study](../research/decisions/2026-12-20-ncaafb-postseason-challenger.md)
+from `postseason_w8_active_20261220_v1`. The installer verifies the receipt,
+parameters, 31 forecasts and four exclusions before switching the morning task.
+The exact release is `NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220`. This is a
+read-only forecast comparison. No fit, new quote pricing or grading runs here.
+
+Match confirmed pregame listings by Bovada event, ESPN game, ordered team IDs,
+matchup and exact kickoff. Only selections at or after the study seal can
+display predictions. Keep explicit blocks for schedule changes, ambiguous
+identities, new events and repeat postseason appearances. A missing or
+invalid study at refresh time blocks the challenger while the existing
+R13 and Phase 6/7 reports remain available.
+
+Open **Postseason challenger** above the HTML filters or in the daily
+workbook. Positive away margin means the away team is projected to win by
+that many points. Neither the 34-game Phase 7 validation nor the 31-game
+postseason validation consumes this presentation. Both retain their original
+8 a.m. Central monitoring, grading inputs and locked revisions.
