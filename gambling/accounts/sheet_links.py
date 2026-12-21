@@ -39,7 +39,7 @@ from typing import Optional
 
 from gambling.betsheets import contract as c
 
-LINKER = "gambling.accounts.sheet_links/3"
+LINKER = "gambling.accounts.sheet_links/4"
 ADMISSIBLE_SEAL = "INTACT"
 SEALED_SHEET = "betsheet_v1.csv"
 SPORTS = ("NBA", "NFL")
@@ -61,7 +61,11 @@ def _num(v) -> Optional[float]:
 def _t(v) -> Optional[datetime]:
     if not v:
         return None
-    return datetime.fromisoformat(str(v).replace("Z", "+00:00")).astimezone(timezone.utc)
+    try:
+        stamp = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+        return stamp.astimezone(timezone.utc) if stamp.tzinfo else None
+    except (ValueError, OverflowError):
+        return None
 
 
 def ev_bucket(ev: Optional[float]) -> str:
@@ -120,8 +124,6 @@ def _ticket_line(t: dict) -> Optional[float]:
 def _local_run_dir(run_dir: str, data_dir: Path) -> Path:
     """A recorded run path (possibly Windows) mapped onto this machine's data folder."""
     p = Path(run_dir)
-    if p.is_dir():
-        return p
     parts = str(run_dir).replace("\\", "/").split("/")
     if "daily" not in parts:
         return p
@@ -155,10 +157,56 @@ def evidence_status(run_dir: Path) -> str:
     return "INTACT" if any(f["path"] == SEALED_SHEET for f in index.get("files", [])) else "ARTIFACT_NOT_SEALED"
 
 
+def _nba_receipts(con, data_dir):
+    """Index authenticated pregame observations by their full offered contract and capture time."""
+    from urllib.parse import urlsplit
+    tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view')")}
+    if not {"quote_observations", "fetch_attempts"} <= tables:
+        return {}
+    root = (Path(data_dir) / "captures").resolve()
+    digests, receipts = {}, {}
+    sql = """SELECT q.event_id,q.price_id,q.market,q.side,q.line,q.odds_american,
+                    q.quote_captured_utc,q.start_utc,f.received_utc,f.url,f.run_id,f.body_file,f.body_sha256
+             FROM quote_observations q JOIN fetch_attempts f USING(attempt_id)
+             WHERE q.sport='NBA' AND f.sport='NBA' AND q.pregame_quote=1 AND q.period='Game'
+               AND q.quote_status='OFFERED_PREGAME' AND f.outcome='OK' AND f.http_status=200
+               AND q.received_utc=f.received_utc"""
+    for event, price, market, side, line, odds, quote, tip, received, url, run, name, sha in con.execute(sql):
+        if not all((event, price, odds, url, run, name, sha)):
+            continue
+        try:
+            src = urlsplit(url)
+            if src.scheme != "https" or src.hostname not in ("www.bovada.lv", "bovada.lv"):
+                continue
+            path = (root / run / name).resolve()
+            if not path.is_relative_to(root):
+                continue
+            if path not in digests:
+                with path.open("rb") as f:
+                    digests[path] = hashlib.sha256(f.read()).hexdigest()
+        except (ValueError, OSError):
+            continue
+        q, ts, start = _t(quote), _t(received), _t(tip)
+        if digests[path] == sha and q and ts and start and q <= ts < start:
+            key = (str(event), f"BOVADA:{price}", market, side, line, odds, q, start)
+            receipts.setdefault(key, set()).add((ts, sha))
+    return receipts
+
+
+def _receipt(r, receipts):
+    key = (str(r.get("event_id")), r.get("quote_id"), r.get("market"), r.get("side"),
+           _num(r.get("line")), _num(r.get("american_odds")), _t(r.get("quote_as_of_utc")),
+           _t(r.get("start_time_utc")))
+    score = _t(r.get("score_as_of_utc"))
+    matches = {digest for ts, digest in receipts.get(key, ()) if score and ts <= score}
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 def load_sheet_rows(scoring_db: Path, data_dir: Path, sports=SPORTS) -> tuple[list[dict], dict]:
     """Every recorded run row of ``sports`` with its run key, folder, evidence status and row source."""
     rows, seals = [], {}
     with closing(sqlite3.connect(Path(scoring_db).resolve().as_uri() + "?mode=ro", uri=True)) as con:
+        receipts = _nba_receipts(con, data_dir) if "NBA" in sports else {}
         runs = con.execute(f"SELECT run_key, sport, run_dir, started_utc FROM pipeline_runs WHERE sport IN "
                            f"({','.join('?' * len(sports))})", sports).fetchall()
         for run_key, sport, run_dir, started in runs:
@@ -173,16 +221,24 @@ def load_sheet_rows(scoring_db: Path, data_dir: Path, sports=SPORTS) -> tuple[li
             else:
                 rs = [json.loads(j) for (j,) in con.execute(
                     "SELECT row_json FROM pipeline_sheet_rows WHERE run_key=? ORDER BY row_no", (run_key,))]
-            nos = {(q, rel): n for n, q, rel in con.execute(
-                "SELECT row_no, quote_id, model_release_id FROM pipeline_sheet_rows WHERE run_key=?", (run_key,))}
+            nos = {}
+            for n, q, rel in con.execute(
+                    "SELECT row_no, quote_id, model_release_id FROM pipeline_sheet_rows WHERE run_key=?", (run_key,)):
+                key = (q, rel)
+                nos[key] = None if sport == "NBA" and key in nos else n
             for r in rs:
                 r.setdefault("sport", sport)
+                if sport == "NBA":
+                    r["sport"] = sport
+                    r["_receipt_sha"] = _receipt(r, receipts)
                 rows.append({**r, "_run_key": run_key, "_run_dir": str(local), "_seal": seal, "_source": source,
                              "_started": started, "_row_no": nos.get((r.get("quote_id"), r.get("model_release_id")))})
     return rows, seals
 
 
 def _same_event(t: dict, leg: dict, r: dict) -> bool:
+    if t["sport"] == "NBA":
+        return bool(leg.get("event_id")) and str(r.get("event_id")) == str(leg["event_id"])
     if str(r.get("event_id")) == str(leg.get("event_id")):
         return True
     return r.get("away") == t["away"] and r.get("home") == t["home"] and \
@@ -339,6 +395,13 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
     line = base["line_placed"]
     same = [r for r in rows if r.get("sport") == t["sport"] and _contract_match(t, leg, r, line)]
     timed = [(r, _chronology(r, placed)) for r in same]
+    if same and t["sport"] == "NBA":
+        # A later reschedule must never silently rescue a ticket from an earlier cutoff.
+        event_time = _t(leg.get("event_date"))
+        if not event_time or placed >= event_time or any(
+                ch == "VERIFIED" and placed >= _t(r["start_time_utc"]) for r, ch in timed):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED",
+                            "TIP_UNVERIFIED: placement must precede both ticket and sheet start times")
     cands = [r for r, ch in timed if ch == "VERIFIED" and r["_seal"] == ADMISSIBLE_SEAL]
     if not cands:
         invalid = [r for r, ch in timed if ch == "VERIFIED"]
@@ -361,9 +424,22 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
             return _no_link(base, "NOT_ON_SHEET", "MISMATCHED_LINE_OR_SIDE",
                             "game on a recorded sheet, but not this side and line")
         return _no_link(base, "NOT_ON_SHEET", "MISSING_EVENT",
-                        "no recorded run covered this game (gap in the run archive)")
+                        "no recorded run covered this event (gap in the run archive)")
     latest = max(_t(r["score_as_of_utc"]) for r in cands)          # D1
     run_rows = [r for r in cands if _t(r["score_as_of_utc"]) == latest]
+    if t["sport"] == "NBA":
+        if len({r["_run_key"] for r in run_rows}) != 1 or len({
+                r.get("model_release_id") for r in run_rows}) != len(run_rows):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED", "AMBIGUOUS_LATEST_ROW")
+        if not _num(t.get("price_american")) or any(not _num(r.get("american_odds")) for r in run_rows):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED", "missing price")
+        if any(str(r.get("release_wager_authorized")).upper() not in ("TRUE", "FALSE")
+               or r.get("quote_status") != "OFFERED_PREGAME" for r in run_rows):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED", "UNVERIFIED_ORIGINAL_ROW")
+        if leg.get("period") != "Game" or t.get("is_live") != 0 or any(
+                not r.get("_receipt_sha") or r.get("_row_no") is None or not r.get("quote_id")
+                or not r.get("model_release_id") or not r.get("release_role") for r in run_rows):
+            return _no_link(base, "NOT_ON_SHEET", "CHRONOLOGY_UNVERIFIED", "MISSING_PREGAME_RECEIPT")
     links = []
     for r in run_rows:
         price = _num(r.get("american_odds"))
@@ -387,6 +463,11 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
             reason = ("on the sheet, model did not evaluate this side" if code == "MISSING_PROBABILITY"
                       else "on the sheet without a positive-EV signal (against model, D4)")
             ev_scored = _num(r.get("research_ev" if basis == "RESEARCH_BROAD_V3" else "ev"))
+        if t["sport"] == "NBA":
+            evidence = (f"receipt_sha256={r['_receipt_sha']} ticket_start={leg['event_date']} "
+                        f"sheet_start={r['start_time_utc']} original_release={r['model_release_id']} "
+                        f"original_wager_authorized={r['release_wager_authorized']}")
+            reason = f"{reason} | {evidence}" if reason else evidence
         links.append({**base, **common, "attribution_class": cls, "reason_code": code, "reason": reason,
                       "release_id": rel, "signal_basis": basis if sig else f"NOT_SIGNAL:{basis}", "segment": seg,
                       "ev_scored": ev_scored,
@@ -438,9 +519,15 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
         counts[links[0]["attribution_class"]] = counts.get(links[0]["attribution_class"], 0) + 1
     sha = hashlib.sha256(Path(scoring_db).read_bytes()).hexdigest()
     with closing(open_accounts_db(accounts_db, scoring_db)) as con:
-        prev = con.execute("SELECT accounts_run_id, scoring_db_sha256, counts_json FROM link_runs "
+        prev = con.execute("SELECT accounts_run_id, scoring_db_sha256, counts_json, linker, sports, link_run_id FROM link_runs "
                            "ORDER BY link_run_id DESC LIMIT 1").fetchone()
-        if prev and prev[0] == rid and prev[1] == sha:
+        # External seals and raw receipt files may change while the scoring DB is unchanged.
+        cols = COLUMNS[1:]
+        prior = con.execute(f"SELECT {', '.join(cols)} FROM ticket_sheet_links WHERE link_run_id=? "
+                            "ORDER BY bovada_reference, link_no", (prev[5],)).fetchall() if prev else []
+        current = sorted((tuple(lk.get(k) for k in cols) for lk in out), key=lambda r: r[:2])
+        if (prev and prev[0] == rid and prev[1] == sha and prev[3] == LINKER
+                and json.loads(prev[4]) == list(sports) and list(map(tuple, prior)) == current):
             return {"status": "UNCHANGED", "accounts_run_id": rid, "counts": json.loads(prev[2])}
         cur = con.execute("INSERT INTO link_runs (accounts_run_id, created_utc, linker, scoring_db_sha256, sports, "
                           "counts_json) VALUES (?, ?, ?, ?, ?, ?)",
@@ -463,18 +550,20 @@ def signal_links(accounts_db: Path) -> Optional[dict]:
     None when no link run exists yet (the sheet then falls back to the legacy strict links)."""
     with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as con:
         try:
-            meta = con.execute("SELECT link_run_id, accounts_run_id FROM link_runs ORDER BY link_run_id DESC "
+            meta = con.execute("SELECT link_run_id, accounts_run_id, linker FROM link_runs ORDER BY link_run_id DESC "
                                "LIMIT 1").fetchone()
         except sqlite3.OperationalError:
             return None
         if meta is None:
             return None
+        if meta[2] != LINKER or meta[1] != con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]:
+            return {"link_run_id": meta[0], "accounts_run_id": meta[1], "links": [], "blocked": "RELINK_REQUIRED"}
         rows = con.execute("SELECT release_id, market, segment, risk_cents, net_pnl_cents, settled_utc FROM "
                            "ticket_sheet_links WHERE link_run_id=? AND attribution_class IN (?, ?) "
-                           "AND ticket_status='SETTLED'", (meta[0], *SIGNAL_CLASSES)).fetchall()
+                           "AND ticket_status='SETTLED' AND risk_cents IS NOT NULL AND net_pnl_cents IS NOT NULL", (meta[0], *SIGNAL_CLASSES)).fetchall()
     return {"link_run_id": meta[0], "accounts_run_id": meta[1],
-            "links": [dict(release_id=r[0], market=r[1], segment=r[2], stake=(r[3] or 0) / 100,
-                           pnl=(r[4] or 0) / 100, settled_utc=r[5]) for r in rows]}
+            "links": [dict(release_id=r[0], market=r[1], segment=r[2], stake=r[3] / 100,
+                           pnl=r[4] / 100, settled_utc=r[5]) for r in rows]}
 
 
 __all__ = ["AGAINST_MODEL_CODES", "COLUMNS", "LINKER", "REASON_CODES", "SIGNAL_CLASSES", "ev_at_price", "classify", "ev_bucket", "link_tickets", "load_sheet_rows", "load_tickets",

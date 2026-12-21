@@ -155,3 +155,7 @@ NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `St
 The migration reader restores the line terminator for SQLite's completeness check so that trailing SQL comments end before the next statement. Execution still uses the original statement and the migration files and checksums are unchanged. Tests cover consecutive commented statements, an embedded trigger and missing terminators.
 
 The NFL archive replay dispatches by stored pipeline version. Versions 1–3 preserve the original scoring basis and blank contract ID. Version 4 requires the priced contract identifier in both the full and model-only record. Replays use the archived release context and compare the preceding sheet separately.
+
+## NBA attribution · linker /4
+
+The accounts linker checks the original Bovada response against fetch_attempts and quote_observations, then requires placement before the ticket and sealed sheet starts. The existing append-only schema stores detailed evidence in reason. No migration. See the [P0 verification](reconciliation/2026-12-21-nba-p0-verification.md).

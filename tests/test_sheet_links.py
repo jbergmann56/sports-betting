@@ -21,9 +21,10 @@ def ticket(**kw):
 
 def row(run, scored, **kw):
     r = dict(sport="NBA", event_id="100", market="Spread", side="Away", line="-5.0", american_odds="-110.0",
+             quote_status="OFFERED_PREGAME", release_wager_authorized="TRUE",
              away="Boston Celtics", home="Atlanta Hawks", start_time_utc="2026-12-10T00:00:00+00:00",
              model_release_id="NBA_R4_V27_20261030", release_role="CHAMPION", original_tier="B",
-             model_status="EVALUATED", ev="0.05", research_ev="", research_release_id="NBA_V3_FULL_MARKET_20261122",
+             quote_id="BOVADA:1", _row_no=1, _receipt_sha="a"*64, model_status="EVALUATED", ev="0.05", research_ev="", research_release_id="NBA_V3_FULL_MARKET_20261122",
              quote_as_of_utc=scored, score_as_of_utc=scored, _run_key=f"NBA:2026-12-10:{run}", _run_dir=run,
              _seal="INTACT", _started=scored)
     r.update(kw)
@@ -31,6 +32,34 @@ def row(run, scored, **kw):
 
 
 class Classify(unittest.TestCase):
+    def test_placement_requires_both_pregame_clocks_and_a_receipt(self):
+        r = row("A", "2026-12-09T14:00:00Z")
+        for fields, changes, marker in [
+            ({"placed_utc": "2026-12-09T18:00:00-06:00"}, {}, "TIP"),
+            ({"placed_utc": "2026-12-10T00:15:45Z"}, {}, "TIP"),
+            ({}, {"start_time_utc": "2026-12-09T20:00:00Z"}, "TIP"),
+            ({"placed_utc": "2026-12-09T20:00:00"}, {}, "placement"),
+            ({}, {"event_id": "999"}, "event"),
+            ({}, {"quote_status": "LIVE"}, "UNVERIFIED_ORIGINAL_ROW"),
+            ({}, {"release_wager_authorized": ""}, "UNVERIFIED_ORIGINAL_ROW"),
+            ({}, {"_receipt_sha": None}, "MISSING_PREGAME_RECEIPT"),
+            ({}, {"_row_no": None}, "MISSING_PREGAME_RECEIPT"),
+            ({"price_american": None}, {}, "price"),
+        ]:
+            with self.subTest(marker=marker, changes=changes):
+                [lk] = classify(ticket(**fields), [{**r, **changes}], FIRST)
+                self.assertEqual(lk["attribution_class"], "NOT_ON_SHEET")
+                self.assertIn(marker, lk["reason"])
+                self.assertEqual(lk["net_pnl_cents"], 10000)
+                self.assertIsNone(lk.get("ev_scored"))
+        for start in ("2026-12-09T20:00:00Z", "", "bad"):
+            leg = json.dumps([dict(event_id=100, event_date=start, period="Game")])
+            self.assertEqual(classify(ticket(legs_json=leg), [r], FIRST)[0]["reason_code"],
+                             "CHRONOLOGY_UNVERIFIED")
+        [lk] = classify(ticket(), [r, dict(r, _run_key="B")], FIRST)
+        self.assertIn("AMBIGUOUS", lk["reason"])
+
+
     def test_exact_signal_latest_run_before_placement(self):                         # D1
         rows = [row("A", "2026-12-09T14:00:00+00:00"), row("B", "2026-12-09T18:00:00+00:00"),
                 row("C", "2026-12-09T21:00:00+00:00")]                                   # C is after the bet
@@ -41,6 +70,8 @@ class Classify(unittest.TestCase):
         [lk] = classify(ticket(price_american=-115.0), [row("A", "2026-12-09T14:00:00+00:00")], FIRST)
         self.assertEqual(lk["attribution_class"], "SHEET_SIGNAL_PRICE_DIFF")
         self.assertIn("placed -115", lk["reason"])
+        self.assertIn("receipt_sha256=" + "a"*64, lk["reason"])
+        self.assertIn("original_wager_authorized=TRUE", lk["reason"])
 
     def test_two_releases_each_credited_native_first(self):                            # D3
         s = "2026-12-09T14:00:00+00:00"

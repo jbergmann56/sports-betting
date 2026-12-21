@@ -171,3 +171,7 @@ as off board in the comparison without any new forecast. See the [refresh audit]
 ### Closing-line observations
 
 The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
+
+## P0 cash attribution · December 21, 2026
+
+[Linker /4](../reconciliation/2026-12-21-nba-p0-verification.md) verifies pregame receipt integrity and both placement deadlines before crediting a release. Copy replay only. Production R4, R3, V3 and scheduled research remain unchanged.
