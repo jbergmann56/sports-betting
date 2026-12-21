@@ -43,6 +43,7 @@ get("[data-bench]").textContent=data.benchmark+" EV"
 const controls={},expanded=new Set()
 const order={"Start time":"utc","Model EV":"ev",[data.benchmark+" EV"]:"external","Full Kelly":"full","4W P&L":"four","YTD P&L":"year"}
 const fields={Role:"role",Model:"model",Tier:"tier",Market:"market",Status:"status",Signal:"signal",Movement:"movement","Bet status":"betStatus"}
+if(data.comparisonFilter)fields["Benchmark"]="comparison"
 for(const [name,values] of Object.entries({View:["Positive EV","All rows"],...Object.fromEntries(Object.entries(fields).map(([n,k])=>[n,["All",...new Set(rows.map(r=>r[k]).filter(Boolean).sort())]])),"Sort by":Object.keys(order)})){
   const label=add(get(".filters"),"label",name,"form-label text-small")
   const c=controls[name]=add(label,"select","","form-select")

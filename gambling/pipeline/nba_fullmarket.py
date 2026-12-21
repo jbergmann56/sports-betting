@@ -254,7 +254,9 @@ def actual_attributable(accounts_db: Path, scoring_db: Optional[Path] = None,
                 agg[1] += stake
                 agg[2] += pnl
             segment = {k: dict(n=v[0], stake=v[1]/100, pnl=v[2]/100) for k,v in sums.items()}
+    from gambling.accounts.sheet_links import signal_links
     return dict(by_market=out, raw_by_market=raw_out, by_segment=segment, run_id=rid, coverage_last_placed_utc=cov,
+                sheet_links=signal_links(accounts_db) if sport == "NBA" else None,
                 exposure=exposure_summary(accounts_db, as_of_utc=settled_through_utc, sport=sport),
                 attribution_status="STRICT_PREBET_LINKS" if scoring_db else "SCORING_DB_NOT_SUPPLIED")
 
@@ -594,14 +596,35 @@ def _sheet(wb, title, rows, cols=None, headers=None):
     return ws
 
 
+def attach_windows(rows, actual):
+    """Extend only account-enabled delivery copies. Keep the 66 model fields frozen."""
+    if actual is None:
+        return
+    from gambling.accounts.cash_windows import FIELDS, HEADERS, windows
+    from gambling.accounts.sheet_links import research_segment
+    for r in rows:
+        if r["Signal Class"] == "Original production tier":
+            key = (r["Release ID"], r["Market"], r["Original Tier"])
+        else:
+            ev = _f(r.get("EV (per 1u risked)"))
+            key = (fm.V3_RELEASE_ID, r["Market"], research_segment(fm.V3_RELEASE_ID, ev)) if ev and ev > 0 else None
+        values = windows(actual, key, r.get("Quote As-Of UTC"))
+        r.update({h: values[k] for h, k in zip(HEADERS, FIELDS)})
+
+
+def delivery_columns(rows):
+    from gambling.accounts.cash_windows import HEADERS
+    return ORDER + list(HEADERS) if rows and HEADERS[0] in rows[0] else ORDER
+
+
 def write_workbook(path: Path, rows, lines, changes, pnl_rows, status_rows) -> None:
     from openpyxl import Workbook
     wb = Workbook(); wb.remove(wb.active)  # noqa: E702
     key = lambda r: (r["Evidence Category"], r["Tip CT"], r["Game"], 0 if r["Signal Class"].startswith("Original") else 1,  # noqa: E731
                      r["Model Role"] != "CHAMPION", r["Market"], r["Side"])
     pos = sorted((r for r in rows if r["EV (per 1u risked)"] > 0), key=key)
-    _sheet(wb, "Betsheet", pos, ORDER, HEADER_NOTE)
-    _sheet(wb, "All Scored", sorted(rows, key=key), ORDER, HEADER_NOTE)
+    _sheet(wb, "Betsheet", pos, delivery_columns(rows), HEADER_NOTE)
+    _sheet(wb, "All Scored", sorted(rows, key=key), delivery_columns(rows), HEADER_NOTE)
     _sheet(wb, "Current Lines", lines)
     _sheet(wb, "P&L Summary", pnl_rows)
     _sheet(wb, "Status", status_rows)
@@ -664,12 +687,13 @@ def build(runs: list[tuple[Path, str, str, str]], out: Path, ledger: Optional[Pa
                dict(Item="Hoops", Value=f"{hoops_count} rows matched; supplied probabilities uncertified" if hoops_probabilities is not None else HOOPS_STATUS),
                dict(Item="Open exposure", Value="UNKNOWN: current open wagers not supplied (not zero)"),
                dict(Item="Promotion", Value="None. No coefficients, thresholds, calibration or sizing authority changed.")]
+    attach_windows(rows, actual)
     pnl = pnl_rows(segs, paper, actual)
     changes = line_changes(lines)
     path = out / f"NBA_BETSHEET_{runs[0][0].parent.name}_{out.name}.xlsx"
     write_workbook(path, rows, lines, changes, pnl, status)
     with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=ORDER, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)  # noqa: E702
+        w = csv.DictWriter(f, fieldnames=delivery_columns(rows), extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)  # noqa: E702
     if paper_detail:
         with open(out / "ledger_resettlement.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(paper_detail[0]), lineterminator="\n"); w.writeheader(); w.writerows(paper_detail)  # noqa: E702

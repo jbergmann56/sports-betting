@@ -168,3 +168,7 @@ Run the separate [intraday workflow](../operations/morning-routine.md) at noon a
 The [feed status audit](../operations/nba-clv.md#feed-status-audit) flags disputed live states independently of quote grading. Use the separate sensitivity counts for coverage without disputed games. A timestamp discrepancy does not establish actual tip time or authorize a substitute price.
 
 The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
+
+## NBA cash windows · December 21, 2026
+
+Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.

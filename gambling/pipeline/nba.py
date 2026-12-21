@@ -340,8 +340,6 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                                              settled_through_utc=as_of_min)
             from gambling.pipeline.nba_v1 import load_wager_tickets
             actual["tickets"] = load_wager_tickets(Path(accounts_db))   # actual wager status, not attribution
-            from gambling.accounts.sheet_links import signal_links
-            actual["sheet_links"] = signal_links(Path(accounts_db))     # None until the first link run
         verification, note = (("PROVISIONAL", f"user-pasted board ({board['format']}); lines and time user-asserted")
                               if pasted else ("VERIFIED", "native Bovada capture"))
         fm_rows, _ = fmp.build_rows(snap, "A", verification, note, v3, cfg, fm.v27_segments(),
@@ -366,7 +364,8 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                 external[name] = {"sha256": _sha(inputs / f"{name}_probabilities.json"), "rows_matched": matched,
                                   "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
         fmp.mark_groups(fm_rows)
-        _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.ORDER)
+        fmp.attach_windows(fm_rows, actual)
+        _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.delivery_columns(fm_rows))
         full_market_evidence = {"status": "SCORED", "release_id": fm.V3_RELEASE_ID, "label": fm.V3_LABEL,
                                 "code_sha256": fm.V3_CODE_SHA, "config_sha256": fm.V3_CONFIG_SHA,
                                 "push_source": fm.PUSH_SOURCE, "rows": len(fm_rows), "partial_research_sides": len(partial),
@@ -441,6 +440,10 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         "v1_contract": ("CLEAN" if full_market else "NOT_WRITTEN (--no-full-market)"),
         "dual_run": "PENDING_N7 (three slates against the current reference sheet)",
     }
+    if full_market and actual is not None:
+        from gambling.pipeline.nba_v1 import window_fields
+        # The core has native rows only. Never attach a research cohort to a native pass.
+        rows = [{**r, **window_fields(r, actual)} for r in rows]
     out = finish(run_dir, rows, manifest, now)
     out["archive_sha256"] = run_archive.seal(run_dir, now)     # last: every file of the run, hashed
     return out

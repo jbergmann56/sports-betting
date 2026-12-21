@@ -612,6 +612,7 @@ def signal_links(accounts_db: Path) -> Optional[dict]:
     """The latest link run's settled signal links (exact and price-difference, D2), for the sheet's cash columns.
     None when no link run exists yet (the sheet then falls back to the legacy strict links)."""
     with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as con:
+        con.execute("BEGIN")
         try:
             meta = con.execute("SELECT link_run_id, accounts_run_id, linker FROM link_runs ORDER BY link_run_id DESC "
                                "LIMIT 1").fetchone()
@@ -619,14 +620,31 @@ def signal_links(accounts_db: Path) -> Optional[dict]:
             return None
         if meta is None:
             return None
-        if not current_linker(meta[2]) or meta[1] != con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]:
-            return {"link_run_id": meta[0], "accounts_run_id": meta[1], "links": [], "blocked": "RELINK_REQUIRED"}
-        rows = con.execute("SELECT release_id, market, segment, risk_cents, net_pnl_cents, settled_utc FROM "
-                           "ticket_sheet_links WHERE link_run_id=? AND attribution_class IN (?, ?) "
-                           "AND ticket_status='SETTLED' AND risk_cents IS NOT NULL AND net_pnl_cents IS NOT NULL", (meta[0], *SIGNAL_CLASSES)).fetchall()
-    return {"link_run_id": meta[0], "accounts_run_id": meta[1],
-            "links": [dict(release_id=r[0], market=r[1], segment=r[2], stake=r[3] / 100,
-                           pnl=r[4] / 100, settled_utc=r[5]) for r in rows]}
+        from .cash_windows import distinct_links
+        meta_info = dict(link_run_id=meta[0], accounts_run_id=meta[1], links=[])
+        dq = con.execute("SELECT run_id, status, raw_transactions, started_utc FROM dq_runs "
+                         "ORDER BY run_id DESC LIMIT 1").fetchone()
+        imported = con.execute("SELECT started_utc FROM import_runs ORDER BY import_id DESC LIMIT 1").fetchone()
+        if (not current_linker(meta[2]) or not dq or dq[0] != meta[1] or dq[1] != "PASSED"
+                or dq[2] != con.execute("SELECT count(*) FROM raw_transactions").fetchone()[0]
+                or (imported and (not _t(imported[0]) or not _t(dq[3]) or _t(imported[0]) > _t(dq[3])))):
+            return dict(meta_info, blocked="RELINK_REQUIRED")
+        spans = con.execute("SELECT from_utc,to_utc FROM coverage_windows "
+                            "WHERE covers=1 AND status='COMPLETE' ORDER BY from_utc").fetchall()
+        con.row_factory = sqlite3.Row
+        rows = con.execute("""
+            SELECT l.*, t.settled_utc AS raw_time, t.net_pnl_cents AS raw_net,
+                   t.risk_cents AS raw_stake, t.ticket_status AS raw_status
+            FROM ticket_sheet_links l LEFT JOIN c_raw_tickets t
+              ON t.run_id=? AND t.bovada_reference=l.bovada_reference AND t.sport=l.sport
+            WHERE l.link_run_id=? AND l.attribution_class IN (?,?) AND l.ticket_status='SETTLED'
+              AND l.chronology='VERIFIED' AND l.attribution_basis='original_prebet'
+              AND l.archive_status='INTACT' AND l.row_source='SEALED_FILE'
+            ORDER BY l.bovada_reference,l.link_no""", (meta[1], meta[0], *SIGNAL_CLASSES)).fetchall()
+        if any(r["raw_status"] != "SETTLED" or r["raw_time"] != r["settled_utc"]
+               or r["raw_net"] != r["net_pnl_cents"] or r["raw_stake"] != r["risk_cents"] for r in rows):
+            return dict(meta_info, blocked="SETTLEMENT_MISMATCH")
+        return dict(meta_info, spans=spans, links=distinct_links(rows))
 
 
 __all__ = ["AGAINST_MODEL_CODES", "COLUMNS", "LINKER", "REASON_CODES", "SIGNAL_CLASSES", "ev_at_price", "classify", "ev_bucket", "link_tickets", "load_sheet_rows", "load_tickets",
