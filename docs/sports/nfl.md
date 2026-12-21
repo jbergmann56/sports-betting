@@ -211,3 +211,9 @@ The [private rolling report](../research/nfl/2026-12-18-phase8.md) uses the reco
 ### Phase 9 · December 19, 2026
 
 The [release and segment evaluation](../research/decisions/2026-12-19-nfl-phase9.md) retains December REV2-CAL as champion, December W8 as challenger and both October releases as shadows. The independent comparison remains open. No change to the production application, role registry, tier thresholds, calibration or sizing.
+
+### Phase 15 · December 20, 2026
+
+The [operations runbook](../operations/nfl-phase15.md) covers release checks, scheduled
+coverage, Central week rollover, incident escalation, private dated recovery and annual
+recertification. The verifier cannot authorize a new season or amend scheduled evidence.
