@@ -87,3 +87,30 @@ passed 22 tests. A synthetic 34-game fixture in temporary storage exercised
 204 grades. Independent opposite-side decimal-odds checks reproduced all 18
 historical log losses to 1e-12. Run this supplement alongside final analysis
 after the pinned grader verifies all 34 games and resolves any conflicts.
+
+## Independent check of a scheduled review
+
+Run the following after the pinned Phase 7 grader, with `source` set to
+its **new** review folder. Choose a fresh destination for an earlier review.
+The procedure reruns the matched comparison in temporary storage and verifies
+the source receipts, scoreboard observations, states, market summary and
+ledger hashes. Only the new check time may differ. Any prior changed team
+identity, kickoff, invalid final or inconsistent final clock needs review even
+if a later snapshot appears normal. A failed check blocks publication of
+the supplement and leaves the two primary daily evaluations independent.
+
+```python
+from scripts.research.ncaafb_p7_matched import verify_review
+verified = verify_review(root, source, source / "matched.json")
+```
+
+The December 21 04:32:45 UTC independent check of the 04:29 UTC review
+confirmed all 21 run folders, four eligible observations, 34 pending games,
+zero settled sides, unchanged historical comparisons and unchanged hashes
+for 28 input and review files. No forward Brier, log loss, returns or
+uncertainty estimates exist yet. The new evidence check leaves the recommendation
+unchanged. Require 34 verified finals and 204 grades before final analysis.
+The separate audit output `paired_audit_20261221T043241538393Z/matched.json`
+has SHA-256 `436a54ccf3bca4a6f40c912aa6a0dd195898b77da2f5080109a900c8b5393890`.
+The same three-module unittest command now passes 24 tests, including a complete
+synthetic replay, changed evidence rejection and historical kickoff conflict.

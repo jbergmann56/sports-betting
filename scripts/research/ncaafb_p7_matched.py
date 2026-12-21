@@ -5,11 +5,12 @@ import json
 import math
 from pathlib import Path
 from statistics import fmean
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 from .ncaafb_p6 import SIDES, read, sha
-from .ncaafb_p7_forward import review
+from .ncaafb_p7_forward import final_state, review
 from .ncaafb_p7_prices import pair
 from .verify_ncaafb_p7 import check
 
@@ -107,6 +108,23 @@ def summarize(rows, reference):
     return result
 
 
+def check_history(runs, proofs, locked, sealed):
+    """A later matching fixture cannot erase earlier evidence of an identity change."""
+    roster = {r["espn_id"]: r for r in locked}
+    by_run = {p.name: p for p in runs}
+    require(len(by_run) == len(runs), "Ambiguous source run")
+    for proof in proofs:
+        path = by_run[proof["run"]] / "espn_bowls.json"
+        require(sha(path) == proof["sha256"], "Changed snapshot")
+        for event in json.loads(path.read_bytes())["events"]:
+            key = event["id"]
+            if key not in roster:
+                continue
+            state, _ = final_state(roster[key], event, proof["observed"], sealed)
+            if state in {"IDENTITY_OR_START_CHANGED", "CLOCK_CONFLICT", "INVALID_SCORE"}:
+                raise ValueError(f"{state} for ESPN {key} in {proof['run']}")
+
+
 def assess(root, dest):
     """Use a fresh destination under the private Phase 7 directory. Never reuse a review."""
     folder = root / "phase7_20261219/commitment"
@@ -117,6 +135,7 @@ def assess(root, dest):
     states = read(dest / "games.csv", summary["hashes"]["games.csv"])
     complete = {r["espn_id"] for r in states if r["state"] == "FINAL"}
     locked = read(folder / "forward.csv")
+    check_history(runs, summary["observations"], locked, json.loads((folder / "lock.json").read_bytes())["sealed"])
     require(len(states) == len({r["espn_id"] for r in states}) == 34 and
             {r["espn_id"] for r in states} == {r["espn_id"] for r in locked}, "Roster mismatch")
     grades = read(dest / "grades.csv", summary["hashes"]["grades.csv"]) if complete else []
@@ -137,3 +156,25 @@ def assess(root, dest):
     with (dest / "matched.json").open("x", encoding="utf-8") as f:
         json.dump(output, f, allow_nan=False, indent=2)
     return output
+
+
+def verify_review(root, source, output):
+    """Replay in isolation. Write a new companion file only for an exact evidence match."""
+    if output.exists():
+        raise FileExistsError(output)
+    original = source / "review.json"
+    digest = sha(original)
+    report = json.loads(original.read_bytes())
+    with TemporaryDirectory() as tmp:
+        replay = Path(tmp) / "replay"
+        matched = assess(root, replay)
+        repeated = json.loads((replay / "review.json").read_bytes())
+        require(report == dict(repeated, checked=report["checked"]), "Review differs from current evidence")
+        for name, expected in repeated["hashes"].items():
+            require(sha(source / name) == expected, "Changed review evidence")
+        require(("grades.csv" in repeated["hashes"]) == (source / "grades.csv").exists(), "Unexpected grades")
+        require(sha(original) == digest, "Review changed during verification")
+        matched.update(verified_utc=matched["checked"], checked=report["checked"], review_sha256=digest)
+        with output.open("x", encoding="utf-8") as f:
+            json.dump(matched, f, allow_nan=False, indent=2)
+    return matched

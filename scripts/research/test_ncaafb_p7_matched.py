@@ -77,8 +77,44 @@ class DecisionTests(unittest.TestCase):
             with patch.object(Path, "glob", return_value=[run/"run_receipt.json"]), \
                     patch("scripts.research.ncaafb_p7_forward.now", return_value="2027-01-05T00:02:00Z"):
                 output = audit.assess(real, t/"simulation")
+                checked = audit.verify_review(real, t/"simulation", t/"supplement.json")
+                self.assertEqual(checked["forward"], output["forward"])
+                with self.assertRaises(FileExistsError):
+                    audit.verify_review(real, t/"simulation", t/"supplement.json")
             self.assertTrue(output["all_graded"])
             self.assertEqual(output["settled_sides"], 204)
             for v in output["forward"].values():
                 self.assertEqual(v["decisions"] + v["pushes"], 34)
             self.assertEqual(json.loads((t/"simulation/matched.json").read_bytes()), output)
+
+    def test_prior_time_conflict(self):
+        from .test_ncaafb_p7 import event, START, EARLY, LATE
+        row = dict(espn_id="401874407", start_utc=START, away_id="2026", home_id="2393")
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            p = run / "espn_bowls.json"
+            p.write_text(json.dumps({"events": [dict(event(), date=LATE)]}))
+            proof = dict(run=run.name, observed=LATE, sha256=audit.sha(p))
+            with self.assertRaisesRegex(ValueError, "IDENTITY_OR_START_CHANGED"):
+                audit.check_history([run], [proof], [row], EARLY)
+
+    def test_reject_unmatched_or_corrupt_review(self):
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            path = run / "review.json"
+            games = run / "games.csv"
+            games.write_text("real")
+            original = dict(checked="original", states={"PENDING":34}, hashes={"games.csv":audit.sha(games)})
+            path.write_text(json.dumps(original))
+            def replay(root, dest):
+                dest.mkdir()
+                (dest / "review.json").write_text(json.dumps(dict(original, checked="replay")))
+                return {"checked": "replay"}
+            with patch.object(audit, "assess", side_effect=replay):
+                games.write_text("changed")
+                with self.assertRaisesRegex(ValueError, "Changed review evidence"):
+                    audit.verify_review(run, run, run/"extra.json")
+                path.write_text(json.dumps(dict(original, states={"FINAL":34})))
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    audit.verify_review(run, run, run/"extra.json")
+                self.assertFalse((run/"extra.json").exists())
