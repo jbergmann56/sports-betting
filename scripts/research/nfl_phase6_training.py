@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.research.nfl_phase6 import ARCHIVE, ID, require
+from scripts.research.nfl_phase6_champion import champion
 from scripts.research.nfl_phase6_overlap import COEFFICIENTS
 
 CONFIG = "eba7e74904c17f0695f31afdc8965bf4d7de90b81f74e68def87332a46c05506"
@@ -98,6 +99,8 @@ def review(data):
         require(hashes["data/champion_config_preserved.json"] == CONFIG and
                 hashes[prefix + "frozen_models.json"] == COEFFICIENTS, "release mismatch")
         sides = pd.read_csv(io.BytesIO(read("data/reconstructed_sides.csv")))
+        early = pd.read_csv(io.BytesIO(read("data/champion_early_context.csv")))
+        schedule = pd.read_csv(io.BytesIO(read("data/nflverse_games.csv")), low_memory=False)
         history = pd.read_csv(io.BytesIO(read(prefix + "inner_selection_history.csv")))
         folds = json.loads(read(prefix + "fold_selection.json"))
     sample = sides[sides.season >= 2018]
@@ -123,5 +126,5 @@ def review(data):
             errors = {name: check_fit(matrix, offset, y, model[name]) for name, matrix in
                       [("slope", x), ("structural", x[:, :2]), ("global_market", x[:, :2] * [1, 0])]}
             results[market].update(decisive=len(y), max_errors=errors)
-    return dict(inputs=hashes, archive=ARCHIVE, markets=results, config_as_of=config["as_of"],
+    return dict(champion=champion(config, early, schedule, sides), inputs=hashes, archive=ARCHIVE, markets=results, config_as_of=config["as_of"],
                 prospective_admission=False, authority_change=False)

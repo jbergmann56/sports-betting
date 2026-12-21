@@ -71,3 +71,67 @@ the sealed archive test.
 | Reconstructed sides | 3a9ccaf3143af5cd5ce7de71cc3042f11265498b4f33174b7f0880183126ae69 |
 | Inner history | ed94e29ef4583b0de6ad770c7cc374a020d086f72e235789b1a54650ee6cd841 |
 | Fold selection | 2f5aac9842570f3d90e21b6fb139bc227c152360af6fe5419640fee16eea0f11 |
+
+## REV2 follow-up · 15:52–15:57 UTC
+
+[Calibration consistency checks](../../../scripts/research/nfl_phase6_champion.py)
+independently reproduced the spread and total posterior means using the
+registered counts. The probability calculation and the underlying training
+membership are distinct checks.
+
+### Stored-count calculation
+
+Under the recorded season partial pooling model, integrate the Jeffreys
+mixing density by Gauss–Chebyshev quadrature. The two group likelihoods
+use rising products of the two beta parameters. Their product has degree
+equal to the number of decisive labels. Choosing floor(n/2) + 2 nodes
+integrates both normalization and first moment in exact arithmetic.
+This avoids reliance on the original 240-node Legendre implementation.
+All four shared means agreed with the saved grids within 1e-13.
+The fitted group means below are conditional on a decisive observation.
+
+| Market | Historical Weeks 1–7 | Historical Week 8+ | Updated Weeks 1–7 | Updated Week 8+ |
+|---|---:|---:|---:|---:|
+| Spread | .487765 | .530711 | .470437 | .525307 |
+| Total | .553954 | .514386 | .553451 | .514249 |
+
+No additional shrinkage was applied. These are configuration checks.
+They do not validate refund rates or ex ante forecast accuracy.
+
+### Training population discrepancy
+
+Use the same W8 archive, restricting both context files to 2020–25.
+The 293 early rows each joined to one regular-season game. Check week,
+season, ordered side and outcome against the archived schedule. All labels
+agreed, including seven refunds excluded from the decisive denominator.
+For Week 8 onward apply the archived fixed REV2 side qualifiers to the
+reconstructed sides. Compare aggregate training counts before any 2026
+updates. Each cell shows decisive observations / wins.
+
+| Market | Early context | Late reconstruction | Combined | Stored historical | Difference |
+|---|---:|---:|---:|---:|---:|
+| Spread | 112 / 52 | 109 / 60 | 221 / 112 | 220 / 112 | +1 / 0 |
+| Total | 141 / 79 | 136 / 68 | 277 / 147 | 275 / 147 | +2 / 0 |
+| Moneyline | 33 / 14 | 42 / 12 | 75 / 26 | 73 / 25 | +2 / +1 |
+
+Spread and total late counts match their stored group summaries. Moneyline
+has no equivalent group counts, so its differences cannot be localized.
+These are net differences between reconstructions. Counts alone cannot
+identify exclusions or prove an error in the original calibration. No rows
+were removed to fit the target. The historical moneyline offset and the
+updated training population remain unverified. Request the original REV2
+row identities, inclusion and exclusion rules, pregame input hashes, moneyline
+anchors and the separately identified October additions. Keep both release
+cutoffs unresolved until that evidence is authenticated.
+
+Additional input hashes in the pinned archive follow.
+
+| Input | SHA-256 |
+|---|---|
+| champion_early_context.csv | d6911f1df1085a7ad018371844a241211927acb647d980b484a3f098620b5955 |
+| nflverse_games.csv | 718858fdde22b00d54b906c98f610d02a2e5f353527093b4daec59b3a7d2f643 |
+
+The reproduction commands above passed 31 tests after adding the analytic
+mixing check, modified-weight rejection, early schedule and refund fixtures
+and private discrepancy checks. Two evaluations matched exactly. The W8
+outputs remained identical to the prior review.

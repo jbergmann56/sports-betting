@@ -6,6 +6,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
+from scripts.research.nfl_phase6_champion import early_labels, pooled_mean, posterior
 from scripts.research.nfl_phase6_training import check_fit, design, ranking, review
 
 
@@ -48,6 +49,32 @@ class TrainingReview(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_fit(*inputs, {**exact, **changed})
 
+    def test_mixing_integral(self):
+        data = {"k": 100, "n": 3, "wins": 1, "groups": {
+            "W1-7": {"n": 2, "wins": 1}, "W8+": {"n": 1, "wins": 0}}}
+        # One win and one loss in one group, one loss in the other.
+        # The posterior is proportional to a Beta(1.5, 2.5) density.
+        self.assertAlmostEqual(pooled_mean(data), 1.5 / 4)
+        with self.assertRaisesRegex(ValueError, "group counts"):
+            pooled_mean(dict(data, n=4))
+        grid = dict(data, mu_nodes=[.5] * 240, mu_weights=[1/240] * 240)
+        with self.assertRaisesRegex(ValueError, "posterior mismatch"):
+            posterior(grid)
+        with self.assertRaisesRegex(ValueError, "grid"):
+            posterior(dict(grid, mu_weights=[0] * 240))
+
+    def test_linked_labels(self):
+        keys = dict(game_id=["x"], season=[2022], week=[3])
+        rows = pd.DataFrame(dict(**keys, market=["Spread"], selection=["A"], result=["P"], y=[np.nan]))
+        schedule = pd.DataFrame(dict(**keys, home_team=["H"], away_team=["A"], home_score=[21],
+                                     away_score=[18], spread_line=[3], game_type=["REG"]))
+        self.assertEqual(len(early_labels(rows, schedule)), 1)
+        for bad in (schedule.assign(week=4), schedule.assign(home_score=22), schedule.assign(game_id="other")):
+            with self.assertRaises(ValueError):
+                early_labels(rows, bad)
+        with self.assertRaises(ValueError):
+            early_labels(pd.concat([rows, rows]), schedule)
+
     def test_private_replay(self):
         if not os.environ.get("GAMBLING_DATA_DIR"):
             self.skipTest("requires private modeldata")
@@ -56,3 +83,11 @@ class TrainingReview(unittest.TestCase):
         self.assertEqual(result["markets"]["Spread"]["decisive"], 1234)
         self.assertEqual(result["markets"]["Moneyline"]["decisive"], 1271)
         self.assertEqual(result["markets"]["Total"]["selected"], [])
+
+        champion = result["champion"]
+        self.assertFalse(champion["training_membership_verified"])
+        self.assertEqual(champion["checked_early"], 293)
+        self.assertEqual({m: r["difference"] for m, r in champion["markets"].items()},
+                         {"Spread": [1, 0], "Total": [2, 0], "Moneyline": [2, 1]})
+        for name, expected in (("Spread", .5253069614), ("Total", .5142488059)):
+            self.assertAlmostEqual(champion["markets"][name]["updated_pooling"]["means"]["W8+"], expected)

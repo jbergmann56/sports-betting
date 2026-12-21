@@ -146,3 +146,9 @@ The [W8 reconstruction](../nfl/2026-12-21-phase6-training.md) verifies which
 archived population reproduces the registered coefficients. Retain the request
 for release-specific training records and point-in-time availability. A matching
 offline fit alone cannot establish either. No observed pair was admitted.
+
+The REV2 proxy reconstruction differs from the registered historical totals
+by one decisive spread, two totals and two moneylines. Supply the original
+row-level inclusion list and exclusion reasons, versioned market anchors
+and the separately identified 2026 additions. Do not reconcile by selecting
+a convenient subset of historical outcomes.
