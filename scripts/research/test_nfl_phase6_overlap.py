@@ -1,4 +1,6 @@
 """Boundary and offline tests for the frozen release coverage audit."""
+import hashlib
+import json
 import os
 from pathlib import Path
 import unittest
@@ -37,6 +39,9 @@ class OverlapChecks(unittest.TestCase):
         if not (data/"daily/NFL/2026-W15"/LAST_RUN/"betsheet.csv").is_file():
             self.skipTest("private ledger and captures required")
         result = review(data)
+        encoded = json.dumps(result, indent=2, sort_keys=True).encode("utf8")
+        self.assertEqual(hashlib.sha256(encoded).hexdigest(),
+                         "ec08eb5f7cfaf81f63f737b5f70ae6a2a03e2d2ab346fd8549e4e81535c15e41")
         self.assertEqual(result["coverage"]["game_market_runs"], 942)
         self.assertEqual(result["coverage"]["same_contract"], 0)
         self.assertEqual(result["champion_sides"], {
