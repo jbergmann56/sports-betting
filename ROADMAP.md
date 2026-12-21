@@ -1164,6 +1164,24 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
   passed 24 tests. `python -B -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution`
   passed. No historical price, score, authorization or cash changes.
 
+### NCAAFB combined morning report · 2026-12-21
+
+- [x] Make the combined betsheet primary for fresh runs. Preserve root R13
+  history, both original 8 a.m. validations and independent verification.
+  Base `1c3f89b141a2367a383e0f66af3eea3edea7163e`. No historical score,
+  eligibility, sizing, role or cash changes.
+- [x] `python -B -m unittest discover -s tests -p "test_ncaafb*.py"`
+  passed 263 tests with the model environment and private archives. The
+  December 21 run `20261221T130003Z_8051da27` replayed 0 positive R13
+  rows and 170 combined signals, 90 distinct sides and 35 games. The
+  original and combined ledger hashes matched. The original golden replay
+  `python -B -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution` passed.
+- [x] The private Phase 7 archive test tried to create a new pregame lock
+  after kickoff and correctly refused it. Running the Phase 6, Phase 7,
+  matched and postseason tests with a temporary copy of the verified
+  original commitment in place of new lock creation passed 31 tests.
+  Neither the lock function nor the validation checkouts changed.
+
 ## 2026-12-21 — NCAABB original cash attribution
 
 Implemented an opt-in running account history store and independent 4W and calendar coverage checks. The backup replay and synthetic chronology, duplicate, authorization and new-settlement checks passed. Broader calendar history still requires complete reconciled account evidence. No promotion of a new model or changes to original settlements.

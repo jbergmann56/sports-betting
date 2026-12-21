@@ -148,12 +148,18 @@ model. R13 spread, moneyline and total decision rules are unchanged.
 ## Daily Phase 6 and Phase 7 comparison
 
 The 7 a.m. Central task runs `python -m gambling ncaafb-refresh --include-phases`.
-Use the dated run's `daily_betsheet/betsheet.html` or
-`daily_betsheet/standardized_betsheet.xlsx`. The parent workbook is the
-original R13 report. A plain refresh or offline replay keeps the original
-workflow. A replay cannot publish fresh comparisons. When no pregame games
-remain, the results-only receipt still identifies the source and score clock
-for the 8 a.m. review.
+Fresh `ncaafb-refresh` runs now default to this same combined output.
+Open `betsheet.html`, `standardized_betsheet.xlsx` or `analysis_report.md` in
+the dated run directory. The morning report and JSON log lead with positive
+signals, distinct market sides and games, the Phase 6/7 overlap and a
+breakdown by model and market. The R13-only reference is in `original_r13/`.
+Older runs retain the previous layout with combined files in `daily_betsheet/`.
+
+Use `--original-only` to explicitly request a standalone R13 reference.
+Offline replay stays original only. An empty pregame slate produces a
+results-only report and sealed scoreboard for the 8 a.m. review. If combined
+publication fails, the command reports failure and leaves the sealed R13
+evidence intact. Require `primary_receipt.json` for a complete primary export.
 
 The new view reads the run's verified market, schedule and feature snapshots.
 The two pinned private inputs under `data/daily/NCAAFB` are

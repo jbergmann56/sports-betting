@@ -8,6 +8,7 @@ from ..chat_display import numeric
 from ..ncaafb_display_adapter import MODELS
 from .bowl_inputs import stamp
 from .morning_challenger import TITLE
+from .morning_report import headline
 
 CENTRAL = ZoneInfo("America/Chicago")
 TEMPLATE = Path(__file__).resolve().parents[3] / "docs/betsheets/all-sports-inline.html"
@@ -93,9 +94,9 @@ def write_board(dest, rows, changes, summary, phases, forecasts):
     for r, item in zip(rows, board):
         item["details"].append(f"{TITLE} · {outlook(by_event[r['event_id']])} · Research only, no EV or Kelly")
     when = stamp(summary["selection_utc"]).astimezone(CENTRAL).strftime("%b %d, %Y · %I:%M %p CT")
-    data = dict(title="NCAAFB · Daily research", benchmark="SP+", rows=board,
+    data = dict(title="NCAAFB · Combined morning betsheet", benchmark="SP+", rows=board,
                 subtitle=f"{when} · {summary['listed_events']} games · {summary['contracts']} market sides · "
-                         "Original models, Phase 6 and Phase 7",
+                         "Original models, Phase 6 and Phase 7 · " + headline(summary["positive_ev_summary"]),
                 note="Research only. * Phase 6 and Phase 7 show diagnostic Full Kelly with zero allocation. "
                      "SP+ is retrospective moneyline evidence with unverified timing. "
                      "Dashes indicate unavailable data, including unverified cash history.")

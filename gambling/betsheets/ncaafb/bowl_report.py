@@ -25,8 +25,9 @@ def report(out, summary, schedule, rows, tracking, account):
     def local(clock):
         return stamp(clock).astimezone(CENTRAL).strftime("%Y-%m-%d %I:%M:%S %p CT")
 
+    title = "# NCAAFB original R13 reference" if out.name == "original_r13" else "# NCAAFB postseason research"
     lines = [
-        "# NCAAFB postseason research",
+        title if rows else "# NCAAFB results update",
         "",
         f"Board cutoff {local(summary['selection_utc'])}. Capture {summary['capture']}.",
         "Research only. Regular-season R13 extrapolation with retrospective inputs, no production authority.",
@@ -35,13 +36,15 @@ def report(out, summary, schedule, rows, tracking, account):
         "",
         "## Coverage",
         "",
-        f"{len(rows)} model rows and {sum(r['ev'] is not None for r in rows)} unconditional EV estimates. "
-        f"{sum(r['ev'] is not None and r['ev'] > 0 for r in rows)} positive estimates. "
         f"{sum(g['status'] == 'STATUS_FINAL' for g in schedule)} confirmed postseason finals.",
     ]
+    if not rows:
+        lines.append("No pregame board was scored. A positive EV summary is unavailable.")
     if rows:
         lines.extend(
             [
+                f"{len(rows)} model rows and {sum(r['ev'] is not None for r in rows)} unconditional EV estimates. "
+                f"{sum(r['ev'] is not None and r['ev'] > 0 for r in rows)} positive estimates.",
                 f"{summary['scheduled_games']} confirmed matchups out of {summary['listed_events']} listings. "
                 f"{summary['price_or_line_moves']} market sides moved and {summary['new_positive']} model rows became positive.",
                 f"SP+ matched {summary['spplus_games']} games. Published ML comparisons are unverified. "
