@@ -410,3 +410,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Registry recheck and oversized workbook payload inspection](2026-12-21-nhl-registry-recheck-workbook-payload.md)
 - [Paired external performance across December 19 and 20](2026-12-21-nhl-two-slate-external-comparison.md)
 - [December 21 recent scoring benchmarks and publisher cutoff check](2026-12-21-nhl-recent-goal-benchmarks.md)
+- [Prior-slate versus seven-day scoring benchmark, two development seasons](2026-12-21-nhl-seven-day-goal-benchmark.md)
