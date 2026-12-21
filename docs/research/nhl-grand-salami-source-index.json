@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T02:00:00-06:00",
+  "reviewed_on": "2026-12-21T03:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -856,6 +856,57 @@
     },
     "tests": 4,
     "decision": "PR94_RESEARCH_PATH_BOUNDARY_VERIFIED",
+    "next_action": "Continue P1 only with immutable new exact issued V15 ledger or original spread receipt evidence."
+  },
+  "gs_20261221_0300": {
+    "night_start_date_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-21T03:00:00-06:00",
+    "items": [
+      "P1"
+    ],
+    "classification": "version-aware committed-artifact byte rehash; no model grading",
+    "source": {
+      "parent_head": "666b655ac2be61b5db78ded3a7790517015c6a01",
+      "source_index_git_blob": "ac3f55746c6583df57727ad8293df7b41c4a0d31",
+      "method": "fetch every indexed committed artifact and independently compare SHA-256 bytes"
+    },
+    "base_rehash": {
+      "reference_entries": 47,
+      "unique_paths": 44,
+      "current_digest_matches": 44,
+      "missing_paths": 0,
+      "unresolved_current_mismatches": 0
+    },
+    "final_population": {
+      "reference_entries": 50,
+      "unique_paths": 47,
+      "current_digest_matches": 47,
+      "missing_paths": 0,
+      "unresolved_current_mismatches": 0,
+      "versioned_paths": 2,
+      "historical_digest_variants": 2
+    },
+    "versioned_paths": {
+      "scripts/research/nhl_gs_paired_cohort_audit_20261219.py": {
+        "historical_checkpoint": "gs_20261219_2300",
+        "historical_sha256": "61d3a4b7626da65e93c1525c5a643f8f887d9cb609468778d52c493940c73778",
+        "latest_checkpoint": "gs_20261220_0300",
+        "current_sha256": "7b46e8ac05cb4309c6dc32906fbc16257c6f1d008cdbaba6ca07e2ec39f8fb68"
+      },
+      "scripts/research/test_nhl_gs_paired_cohort_audit_20261219.py": {
+        "historical_checkpoint": "gs_20261219_2300",
+        "historical_sha256": "172f5c7bd847619c7365dc3440d2cfdb0a0c62a7b938a310a386ba33b7145317",
+        "latest_checkpoint": "gs_20261220_0300",
+        "current_sha256": "6b0b2f5245d4a4bcc09cb09b525d7ed8b20204e77b1e6f9b7d6afe249a66fcc0"
+      }
+    },
+    "sha256": {
+      "scripts/research/nhl_gs_index_rehash_20261221.py": "2cfb003364359f8eb2afeee7ea4a9eadbec9cba2b627b8dbea7c7349695b9597",
+      "scripts/research/test_nhl_gs_index_rehash_20261221.py": "a29547a03bf09a08706c740690b5eb1ed8ff228361aa49a03f06508b564d757b",
+      "docs/research/results/2026-12-21-nhl-gs-index-rehash.json": "1a6fd0bfafd7126bc1976f8efdb53c06b1109bc32dab70c7f1261ca45f7ed5e2"
+    },
+    "tests": 4,
+    "decision": "INDEX_REFERENCED_BYTES_VERIFIED_VERSIONED_HISTORY_PRESERVED",
     "next_action": "Continue P1 only with immutable new exact issued V15 ledger or original spread receipt evidence."
   }
 }

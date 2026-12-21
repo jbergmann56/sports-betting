@@ -1,0 +1,75 @@
+{
+  "schema": "nhl_gs_index_rehash_v1",
+  "night_start_date_ct": "2026-12-20",
+  "checkpoint_ct": "2026-12-21T03:00:00-06:00",
+  "source": {
+    "repository": "jbergmann56/sports-betting",
+    "pr": 94,
+    "head": "666b655ac2be61b5db78ded3a7790517015c6a01",
+    "source_index_path": "docs/research/nhl-grand-salami-source-index.json",
+    "source_index_git_blob": "ac3f55746c6583df57727ad8293df7b41c4a0d31",
+    "method": "recursively collect committed docs/research and scripts/research SHA-256 references; fetch every current file at the pinned head; independently hash UTF-8 bytes; compare version-aware; then include the three new checkpoint artifacts by locally verified SHA-256"
+  },
+  "population": {
+    "included": "every committed research artifact path with a SHA-256 value in the source index",
+    "excluded": "private archive/member digests, non-repository paths, runtime SQLite, account data, wagers",
+    "coverage": "complete indexed committed-artifact population"
+  },
+  "base_head_rehash_counts": {
+    "reference_entries": 47,
+    "unique_paths": 44,
+    "current_digest_matches": 44,
+    "missing_paths": 0,
+    "unresolved_current_mismatches": 0
+  },
+  "checkpoint_artifacts_added": [
+    "scripts/research/nhl_gs_index_rehash_20261221.py",
+    "scripts/research/test_nhl_gs_index_rehash_20261221.py",
+    "docs/research/results/2026-12-21-nhl-gs-index-rehash.json"
+  ],
+  "counts": {
+    "reference_entries": 50,
+    "unique_paths": 47,
+    "current_digest_matches": 47,
+    "missing_paths": 0,
+    "unresolved_current_mismatches": 0,
+    "versioned_paths": 2,
+    "historical_digest_variants": 2
+  },
+  "versioned_paths": [
+    {
+      "path": "scripts/research/nhl_gs_paired_cohort_audit_20261219.py",
+      "historical_checkpoint": "gs_20261219_2300",
+      "historical_indexed_sha256": "61d3a4b7626da65e93c1525c5a643f8f887d9cb609468778d52c493940c73778",
+      "latest_checkpoint": "gs_20261220_0300",
+      "latest_indexed_sha256": "7b46e8ac05cb4309c6dc32906fbc16257c6f1d008cdbaba6ca07e2ec39f8fb68",
+      "actual_current_sha256": "7b46e8ac05cb4309c6dc32906fbc16257c6f1d008cdbaba6ca07e2ec39f8fb68",
+      "git_blob": "e3f225949e0e12597fedbaaf47d7590eefd722f4"
+    },
+    {
+      "path": "scripts/research/test_nhl_gs_paired_cohort_audit_20261219.py",
+      "historical_checkpoint": "gs_20261219_2300",
+      "historical_indexed_sha256": "172f5c7bd847619c7365dc3440d2cfdb0a0c62a7b938a310a386ba33b7145317",
+      "latest_checkpoint": "gs_20261220_0300",
+      "latest_indexed_sha256": "6b0b2f5245d4a4bcc09cb09b525d7ed8b20204e77b1e6f9b7d6afe249a66fcc0",
+      "actual_current_sha256": "6b0b2f5245d4a4bcc09cb09b525d7ed8b20204e77b1e6f9b7d6afe249a66fcc0",
+      "git_blob": "d2c8c7e71611abdb0c7ebcdc74e2ad618befe178"
+    }
+  ],
+  "interpretation": {
+    "single_digest_paths": 45,
+    "single_digest_paths_matching": 45,
+    "versioned_path_current_matches": 2,
+    "historical_variants_are_checkpoint_specific": true,
+    "evidence_gate_change": false
+  },
+  "metrics_unavailable": [
+    "model calibration/Brier/log loss",
+    "EV/ROI/CLV",
+    "Kelly/tier sizing",
+    "prospective validation",
+    "actual cash P&L"
+  ],
+  "decision": "INDEX_REFERENCED_BYTES_VERIFIED_VERSIONED_HISTORY_PRESERVED",
+  "next_action": "Continue P1 only with immutable exact issued V15 ledger or original spread receipt evidence; otherwise advance another independent safe gate."
+}

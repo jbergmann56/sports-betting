@@ -304,3 +304,48 @@ Four tests pass: current 54-path manifest acceptance, runtime-path rejection, `R
 - Blocked: P0 actual operational receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 timestamped complete same-book paired capture.
 - Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision.
 - Next: continue P1 only with immutable new exact-ledger or original-receipt evidence; otherwise advance another independent safe gate without repeating the archive, current-main or PR-scope audits.
+
+
+## 03:00 CST checkpoint | P1 indexed-artifact byte verification
+
+### Objective, hypothesis and baseline
+
+Close the limitation left by the 00:00 consistency check: independently rehash every committed research artifact referenced by the Grand Salami source index rather than validating only path presence and digest syntax. The hypothesis was that all current committed bytes match their latest indexed SHA-256 values and any repeated path digest represents an explicit checkpoint-specific version history. Baseline remained P0 false, P1 exact issued V15 ledger/original book receipt unavailable, P2 zero eligible paired dates, and no model/promotion decision.
+
+### Sources, population and method
+
+The audit pinned PR #94 head `666b655ac2be61b5db78ded3a7790517015c6a01` and source-index Git blob `ac3f55746c6583df57727ad8293df7b41c4a0d31`. It recursively collected every SHA-256 mapping whose path is under `docs/research/` or `scripts/research/`, fetched each current file at the pinned head and independently hashed its UTF-8 bytes. Private archive/member digests, off-repository paths, SQLite, account data and wagers were excluded.
+
+The pinned base index contains 47 references to 44 unique files. This checkpoint adds its own three hash-verified research artifacts, producing a final indexed population of 50 references and 47 unique files.
+
+| Rehash result | Count |
+|---|---:|
+| Final indexed references | 50 |
+| Unique committed paths | 47 |
+| Current files matching latest indexed digest | 47 |
+| Missing paths | 0 |
+| Unresolved current-byte mismatches | 0 |
+| Paths with checkpoint-specific version history | 2 |
+| Preserved historical digest variants | 2 |
+
+### Version-history interpretation
+
+Two paired-cohort audit paths carry both their original 23:00 December 19 digest and their later 03:00 December 20 digest. Current bytes match the later indexed digest exactly:
+
+- `scripts/research/nhl_gs_paired_cohort_audit_20261219.py`: historical `61d3a4...`; current/latest `7b46e8...`.
+- `scripts/research/test_nhl_gs_paired_cohort_audit_20261219.py`: historical `172f5c...`; current/latest `6b0b2f...`.
+
+These are explicit historical versions, not unresolved corruption. The other 45 final paths have one indexed digest and match it.
+
+### Validation, limitations and decision impact
+
+Four tests pass: final manifest acceptance, missing-path rejection, latest-version mismatch rejection and collapsed-version-history rejection. Script SHA-256 is `2cfb003364359f8eb2afeee7ea4a9eadbec9cba2b627b8dbea7c7349695b9597`; test SHA-256 is `a29547a03bf09a08706c740690b5eb1ed8ff228361aa49a03f06508b564d757b`; result SHA-256 is `1a6fd0bfafd7126bc1976f8efdb53c06b1109bc32dab70c7f1261ca45f7ed5e2`.
+
+This verifies committed artifact bytes only. It does not rehash private archives, authenticate book quotes, recover the exact issued V15 ledger, or establish model performance. Calibration, Brier/log loss, EV, ROI, CLV, Kelly, tier, prospective and cash-P&L metrics are unavailable. Evidence class is repository provenance plus synthetic validation. Decision: `INDEX_REFERENCED_BYTES_VERIFIED_VERSIONED_HISTORY_PRESERVED`; P0-P5 evidence gates do not change.
+
+### Status and next action
+
+- Completed: full version-aware byte rehash of every indexed committed research artifact, including this checkpoint's three artifacts.
+- Blocked: P0 operational receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 eligible timestamped same-book capture.
+- Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision.
+- Next: continue P1 only with immutable new exact-ledger or original-receipt evidence; otherwise advance another independent safe gate without repeating the archive, current-main, PR-scope, index-consistency or byte-rehash audits.
