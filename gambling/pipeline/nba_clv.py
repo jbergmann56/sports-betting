@@ -1,5 +1,6 @@
 """NBA closing observations. Read-only comparisons, separate from scoring and cash."""
 import csv
+import hashlib
 import json
 import math
 import sqlite3
@@ -10,6 +11,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from gambling.bovada import fetch_board
+from gambling.bovada.parse import parse_feed
+from gambling.bovada.transport import feed_events
 from gambling.config import default_paths
 from gambling.db.ingest import IngestError, load_capture
 from .common import CENTRAL, git_commit, sha
@@ -144,6 +147,102 @@ def grade(row, history, now):
     return {**row, **source, **compare(original, history, now)}
 
 
+def feed_verdict(records):
+    """Audit event state independently of quote grading. Never pick a replacement price."""
+    usable = [r for r in records if r["state"] == "ELIGIBLE"]
+    conflict = disagreement = False
+    for live in (r for r in usable if r["live"]):
+        for pre in (r for r in usable if not r["live"]):
+            delta = stamp(pre["snapshot_as_of_utc"]) - stamp(live["snapshot_as_of_utc"])
+            # Pregame followed by live on a later pull is a normal transition.
+            if live["batch_id"] == pre["batch_id"] or delta.total_seconds() >= 0:
+                conflict = True
+            if live["last_modified_utc"] and pre["last_modified_utc"]:
+                modified = stamp(pre["last_modified_utc"]) - stamp(live["last_modified_utc"])
+                disagreement |= delta.total_seconds() * modified.total_seconds() < 0
+    if conflict:
+        status = "FEED_STATUS_CONFLICT"
+    elif any(r["state"] == "UNVERIFIED" for r in records):
+        status = "UNVERIFIED"
+    elif not usable:
+        status = "NO_EVIDENCE"
+    elif len({r["variant"] for r in usable}) == 1:
+        status = "SINGLE_SOURCE"
+    else:
+        status = "NO_CONFLICT"
+    return dict(feed_status=status, modification_order_disagrees=disagreement)
+
+
+def inspect_variant(attempt, targets):
+    """Check the archived response against its ingested receipt once for all due events."""
+    records = {}
+    fields = ("batch_id", "attempt_id", "variant", "url", "body_sha256", "received_utc",
+              "snapshot_as_of_utc", "cdn_age_seconds")
+    for event in targets:
+        records[event] = dict({k: attempt[k] for k in fields}, state="UNVERIFIED",
+                              live=None, last_modified_utc=None)
+    try:
+        if (attempt["outcome"] != "OK" or not attempt["body_file"]
+                or urlparse(attempt["url"]).hostname not in ("www.bovada.lv", "bovada.lv")):
+            return records
+        observed, received = map(stamp, (attempt["snapshot_as_of_utc"], attempt["received_utc"]))
+        if not observed.tzinfo or not received.tzinfo or observed > received:
+            return records
+        body = (Path(attempt["capture_dir"]) / attempt["body_file"]).read_bytes()
+        if hashlib.sha256(body).hexdigest() != attempt["body_sha256"]:
+            return records
+        payload = json.loads(body)
+        events = parse_feed(payload, "NBA", observed)
+        flags = {str(e.get("id")): e.get("live") for e in feed_events(payload)}
+        for event, (away, home, tip) in targets.items():
+            record = records[event]
+            matches = [e for e in events if e.event_id == event]
+            if not matches:
+                record["state"] = "ABSENT"
+                continue
+            if len(matches) != 1:
+                continue
+            e = matches[0]
+            record.update(live=flags.get(event), last_modified_utc=e.last_modified_utc)
+            if (not isinstance(record["live"], bool) or (e.away, e.home) != (away, home)
+                    or not e.start_utc or stamp(e.start_utc) != tip):
+                continue
+            record["state"] = ("LATE" if received >= tip else
+                               "STALE" if observed < tip - WINDOW else "ELIGIBLE")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
+        # A damaged secondary variant must not suppress the rest of the report.
+        return records
+    return records
+
+
+def audit_feeds(db, entries, now):
+    targets = {r["event_id"]: (r["away"], r["home"], stamp(r["start_time_utc"]))
+               for r in entries if r["event_id"] and r["start_time_utc"]
+               and r["source_kind"] == "PUBLIC_FEED_CAPTURE" and r["bookmaker"] == "Bovada"
+               and stamp(r["start_time_utc"]) - WINDOW <= now}
+    if not targets:
+        return {}
+    tips = [t[2] for t in targets.values()]
+    evidence_by_event = {event: [] for event in targets}
+    for attempt in db.execute("""
+        SELECT f.*, b.capture_dir, b.batch_id, b.started_utc
+        FROM fetch_attempts f JOIN fetch_runs b ON b.run_id=f.run_id
+        JOIN capture_batches c ON c.batch_id=b.batch_id
+        WHERE f.sport='NBA' AND c.source_name='BOVADA_PUBLIC_EVENT_FEED'
+        AND f.received_utc>=? AND f.received_utc<=? AND b.started_utc<?
+        ORDER BY f.received_utc, f.attempt_id""",
+        ((min(tips) - WINDOW).isoformat(), now.isoformat(), max(tips).isoformat())):
+        due_events = {k: v for k, v in targets.items()
+                      if stamp(attempt["started_utc"]) < v[2]
+                      and stamp(attempt["received_utc"]) >= v[2] - WINDOW
+                      and attempt["purpose"] in ("league_board", "event_recovery:" + k)}
+        if due_events:
+            for event, row in inspect_variant(attempt, due_events).items():
+                evidence_by_event[event].append(row)
+    return {event: dict(**feed_verdict(records), responses=records)
+            for event, records in evidence_by_event.items()}
+
+
 def report(paths, day, now, capture=None):
     with closing(sqlite3.connect(paths.database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
@@ -151,6 +250,15 @@ def report(paths, day, now, capture=None):
         entries = originals(db, day)
         by = evidence(db, entries)
         rows = [grade(r, by[tuple(r[k] for k in KEY)], now) for r in entries]
+        feeds = audit_feeds(db, entries, now)
+        selected = {(q["event_id"], q["attempt_id"]) for history in by.values() for q in history}
+        for event, audit in feeds.items():
+            for response in audit["responses"]:
+                response["selected"] = (event, response["attempt_id"]) in selected
+    for row in rows:
+        audit = feeds.get(row["event_id"], {})
+        row["feed_status"] = audit.get("feed_status", "NOT_CHECKED")
+        row["modification_order_disagrees"] = audit.get("modification_order_disagrees")
     out = paths.data_dir / "reports" / "nba-clv" / str(day) / now.strftime("%Y%m%dT%H%M%S%fZ")
     out.mkdir(parents=True, exist_ok=False)
     columns = list(dict.fromkeys(k for r in rows for k in r)) or ["status"]
@@ -162,11 +270,20 @@ def report(paths, day, now, capture=None):
         writer.writeheader()
         writer.writerows(rows)
     counts = Counter(r["status"] for r in rows)
+    audit_file = out / "feed_audit.json"
+    audit_file.write_text(json.dumps(feeds, indent=2), encoding="utf8")
+    clean = [r for r in rows if r["status"] in ("MATCHED", "LINE_MOVED")
+             and r["feed_status"] == "NO_CONFLICT"]
     summary = dict(slate=str(day), checked_utc=now.isoformat(), commit=git_commit(),
                    code_sha256=sha(Path(__file__)), window_seconds=int(WINDOW.total_seconds()),
                    capture=capture, model_rows=len(rows), events=len({r["event_id"] for r in rows}),
                    statuses=counts, source_runs=sorted({r["run_key"] for r in rows}),
-                   csv_sha256=sha(out/"clv.csv"))
+                   csv_sha256=sha(out/"clv.csv"), feed_audit_sha256=sha(audit_file),
+                   feed_status_by_event=Counter(v["feed_status"] for v in feeds.values()),
+                   conflict_event_ids=sorted(k for k, v in feeds.items()
+                                             if v["feed_status"] == "FEED_STATUS_CONFLICT"),
+                   sensitivity=dict(events=len({r["event_id"] for r in clean}),
+                                    statuses=Counter(r["status"] for r in clean)))
     (out/"report.json").write_text(json.dumps(summary, indent=2), encoding="utf8")
     seal(out)
     if verify(out)["status"] != "INTACT":

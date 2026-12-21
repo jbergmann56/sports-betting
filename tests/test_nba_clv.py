@@ -54,6 +54,72 @@ class Close(unittest.TestCase):
         self.assertEqual(compare(quote(10), [quote(57)], datetime.fromisoformat(TIP).replace(hour=22))["status"],
                          "PENDING")
 
+class FeedAudit(unittest.TestCase):
+    def variant(self, live, minute, modified, batch="b", **extra):
+        return dict(dict(batch_id=batch, variant=str(minute), live=live, state="ELIGIBLE",
+                         snapshot_as_of_utc=quote(minute)["quote_captured_utc"],
+                         last_modified_utc=quote(modified)["quote_captured_utc"]), **extra)
+
+    def test_conflict_in_either_direction_and_clock_disagreement(self):
+        from gambling.pipeline.nba_clv import feed_verdict
+        for live in (True, False):
+            pair = [self.variant(live, 55, 51), self.variant(not live, 56, 47)]
+            for order in (pair, pair[::-1]):
+                verdict = feed_verdict(order)
+                self.assertEqual(verdict["feed_status"], "FEED_STATUS_CONFLICT")
+                self.assertTrue(verdict["modification_order_disagrees"])
+
+    def test_no_false_conflict_from_excluded_or_normal_transition(self):
+        from gambling.pipeline.nba_clv import feed_verdict
+        first = self.variant(False, 52, 51)
+        for state in ("STALE", "LATE", "ABSENT"):
+            ignored = self.variant(True, 56, 55, state=state)
+            self.assertEqual(feed_verdict([first, ignored])["feed_status"], "SINGLE_SOURCE")
+        later = self.variant(True, 56, 55, batch="later")
+        self.assertEqual(feed_verdict([first, later])["feed_status"], "NO_CONFLICT")
+        later["live"], first["live"] = False, True
+        self.assertEqual(feed_verdict([later, first])["feed_status"], "FEED_STATUS_CONFLICT")
+
+    def test_missing_or_untrusted_evidence_never_counts_as_clean(self):
+        from gambling.pipeline.nba_clv import feed_verdict
+        self.assertEqual(feed_verdict([])["feed_status"], "NO_EVIDENCE")
+        pair = [self.variant(False, 52, 51), self.variant(True, 56, 55, state="UNVERIFIED")]
+        self.assertEqual(feed_verdict(pair)["feed_status"], "UNVERIFIED")
+        repeat = self.variant(False, 57, 52, batch="next", variant="52")
+        self.assertEqual(feed_verdict([pair[0], repeat])["feed_status"], "SINGLE_SOURCE")
+
+    def test_raw_event_identity_hash_and_times(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from gambling.pipeline.nba_clv import inspect_variant, sha
+        tip = datetime.fromisoformat(TIP)
+        with tempfile.TemporaryDirectory() as tmp:
+            body = Path(tmp) / "league.body"
+            event = dict(id="1", live=True, startTime=int(tip.timestamp()*1000),
+                         lastModified=int(tip.timestamp()*1000)-240000,
+                         competitors=[dict(name="A", home=False), dict(name="B", home=True)])
+            body.write_text(json.dumps([dict(events=[event])]), encoding="utf8")
+            attempt = dict(body_sha256=sha(body), batch_id="b", attempt_id="a", variant="v2_league",
+                           outcome="OK", capture_dir=tmp, body_file=body.name, cdn_age_seconds=0,
+                           url="https://www.bovada.lv/events", received_utc=quote(57)["received_utc"],
+                           snapshot_as_of_utc=quote(57)["quote_captured_utc"])
+
+            def check(**changes):
+                return inspect_variant(dict(attempt, **changes), {"1": ("A", "B", tip)})["1"]
+
+            self.assertEqual(check()["state"], "ELIGIBLE")
+            self.assertTrue(check()["live"])
+            self.assertEqual(check()["last_modified_utc"], quote(56)["received_utc"])
+            self.assertEqual(check(received_utc=TIP)["state"], "LATE")
+            self.assertEqual(check(snapshot_as_of_utc=quote(49)["received_utc"])["state"], "STALE")
+            self.assertEqual(check(snapshot_as_of_utc=quote(50)["received_utc"])["state"], "ELIGIBLE")
+            self.assertEqual(check(url="https://example.org/")["state"], "UNVERIFIED")
+            body.write_text("[]", encoding="utf8")
+            self.assertEqual(check()["state"], "UNVERIFIED")
+            self.assertEqual(check(body_sha256=sha(body))["state"], "ABSENT")
+
+
 class Tracking(unittest.TestCase):
     def test_timer(self):
         from gambling.pipeline.nba_clv import due

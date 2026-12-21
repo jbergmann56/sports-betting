@@ -18,6 +18,22 @@ Use the original and closing event, teams, tip, full-game market, side and selec
 - LINE_MOVED reports points separately. Positive means the entry was better for that side. Use entry minus closing handicap for spreads and unders, and closing minus entry for overs. Never compare prices across lines or search backwards for a matching handicap.
 - PENDING means the scheduled tip is still ahead. Missing, conflicting and unavailable states have blank CLV. A suspended final observation cannot be replaced by a prior offer. Count repeated roles and snapshots as model rows, never as independent games.
 
+## Feed status audit
+
+Each report now seals `feed_audit.json` alongside the CSV and records its SHA-256 in `report.json`. Look up the event ID for endpoint URLs, response hashes, selected attempt flags, CDN ages, snapshot and receipt times, raw live flags and event modification times. Timestamps are UTC. The audit checks raw responses against ingested hashes, event identity, teams and tip. Both snapshot and receipt must fall within the last ten minutes and strictly before tip. Absent, stale and late responses do not vote.
+
+The CSV preserves `status` and adds `feed_status` and `modification_order_disagrees`. Opposing live flags in a pull trigger `FEED_STATUS_CONFLICT`. Across pulls, a live observation followed by a pregame observation at the same or a later snapshot time also triggers it. The normal pregame-to-live transition across pulls is allowed. The clock flag indicates that sorting opposing states by event modification reverses snapshot order. Missing modification times remain null. Neither clock authorizes a replacement quote.
+
+See `conflict_event_ids` and `feed_status_by_event` in the report. The separate `sensitivity` counts include only matched or moved rows with `NO_CONFLICT` and at least two distinct eligible variants. They exclude conflicts, unverified responses, single-source coverage, missing evidence and unchecked events. Event counts are distinct games with at least one included row.
+
+### December 20 replay
+
+Base `c2caa14e34475a2506e0d99fc2151b3237700147`. SQLite inspection SHA-256 `ae6dffbe2dda92c8669c78a42a569155b00069b6e2bdff5a607b97aed65ef387`. The original final CSV SHA-256 was `bd4b4f39d9856d894d8f328926ae58174e37c2fdbddb868ad768356eb65c0f1b`.
+
+Replayed 21 report timestamps in isolated folders with original source runs and read-only SQLite. All 5,640 row instances retained every original field. Of 80 league responses by game, 43 were eligible and 37 stale. Sacramento, Utah and Detroit lacked verified closes. Oklahoma City at Atlanta had a qualifying close but conflicting states and reversed timestamp order. Excluding disputed games reduced 7/10 games to 6/10, 128 matches to 104 and 88 moves to 76. All 84 unavailable rows remained unavailable. This is one slate. Live verification remains pending.
+
+`python -B -m unittest tests.test_nba_clv tests.test_nba_intraday tests.test_nba_priorities tests.test_cli_morning` passed 38 tests. No changes to scores, EV, authorization, cash or scheduling.
+
 ## Verification
 
 Base 0a92fa6ec2544fb402397627641ebf66e2a58741. SQLite snapshot 064e8906065176e93ca7548583c7c7fa1c34b02a15312ce6877e2279d8cc67f4. The Dec 19 coverage check found 120 recorded rows for four games, 108 outside the window and 12 without a later pre-tip quote. The 5 PM Portland receipt was after tip. No valid close or return was inferred.

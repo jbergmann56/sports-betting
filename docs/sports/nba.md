@@ -165,4 +165,6 @@ Run the separate [intraday workflow](../operations/morning-routine.md) at noon a
 
 ### Closing-line observations
 
+The [feed status audit](../operations/nba-clv.md#feed-status-audit) flags disputed live states independently of quote grading. Use the separate sensitivity counts for coverage without disputed games. A timestamp discrepancy does not establish actual tip time or authorize a substitute price.
+
 The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.

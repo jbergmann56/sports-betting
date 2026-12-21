@@ -938,15 +938,15 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 - [x] Grade eligible pregame research records, aggregate calibration and paper performance, and read verified account cash separately with an explicit reviewed-link gate. No history or account writes.
 - [ ] Collect future finals and extend reviewed pre-bet links when evidence exists. Historical market validation requires authentic pregame Bovada prices for the seasons being tested.
 
-## NBA betsheet priorities — December 19, 2026
+## NBA betsheet priorities — December 20, 2026
 
 - [x] [R3 shadow total consistency](docs/reconciliation/2026-12-20-nba-r3-shadow-total.md) · Reproduced the native probability mismatch, separated the V3 research row and replayed both December 21 inputs with R4 parity.
 - [ ] December 21 after 7 AM CT · Verify the scheduled run, sealed exports, R3 coverage, input pins and certification dashboard. Preserve the audit trail if blocked.
 
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 
-Deployed. The 7 AM Central job has 4/7 clean mornings through December 19.
-The next operational check is the first automatic refresh after the tip-time fix. See the
+The 7 AM Central job has **5/7 clean mornings** through December 20. RC1 has **1/30 pregame pairs** and Kelly has **0/30 qualifying dates**. Both studies remain research-only.
+Both automatic refreshes passed. December 20 closing coverage was **7/10 games** under the existing calculation and **6/10** excluding disputed feeds. Next verify the December 21 morning run and first live conflict audit. See the
 [NBA delivery contract](docs/betsheets/nba-inline-layout.md).
 
 ### High priority
@@ -961,28 +961,33 @@ The next operational check is the first automatic refresh after the tip-time fix
 ### Medium priority
 
 - [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
-- [ ] PR #104 merged. The independent collector is active. Verify December 20 pre-tip captures, input hashes and post-tip comparisons. Report missing closes and distinct events before assessing coverage.
+- [x] PR #104 · December 20 verified 14 pulls and 21 sealed reports. Across 300 final model rows, 128 matched, 88 moved and 84 lacked a verified close.
+- [x] P1 [closing feed audit](docs/operations/nba-clv.md#feed-status-audit) · Detect status conflicts, retain event modification times and flag reversed timestamp ordering. Replay flagged four games including Oklahoma City at Atlanta. All original fields matched across 5,640 row instances.
+- [ ] Verify the sealed feed audit on the next live closing window. Compare both coverage measures over additional slates before changing sampling. Keep the five-minute timer and ten-minute window.
 - [x] [Kelly calibration pilot #107](https://github.com/jbergmann56/sports-betting/pull/107) evaluated 55 games and 165 paired markets from Dec 8–18. Only six V3 signals qualified, five in development and one later. The development quarter-Kelly gain reversed without Dec 10. Keep the one-quarter display uncalibrated. Five synthetic checks and a repeat of the aggregate analysis passed.
 - [x] [Kelly forward study approved](https://github.com/jbergmann56/sports-betting/blob/0dfdcd8cc473510fb2a3c23718dcb78fa2e3fbee/docs/research/decisions/2026-12-19-nba-kelly-forward.md). Collection checks at 8:20 AM, 12:20 PM and 5:20 PM CT from Dec 20. Initial count 0/30 distinct qualifying dates. R4 and the uncalibrated quarter display stay unchanged.
+- [x] December 20 Kelly checks complete · Three public runs, nine original observations without a qualifying signal, 24 repeat records and one Clippers identity exclusion. **0/30** qualifying dates. Continue automated collection with no early validation review.
 - [ ] Lock the research comparison after 15 qualifying dates with finals. Evaluate the next 15 separately and report after all 30. Require separate exposure, dependence and authorization review before any production sizing change.
 - [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
 [Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)
 
-## NBA certification — December 19, 2026
+## NBA certification — December 20, 2026
+
+- [x] December 20 scheduled run `20261220T130321Z` exited 0. Capture `20261220T130318Z_635b38` matched the pinned input. SQLite confirmed 10 games, 60 distinct quotes and 120 model rows. The 7:07 AM CT dashboard recorded an intact archive and reproduced R4/R3 replay. Two more consecutive clean mornings are required for review.
 
 - [x] December 16–19 were clean. December 19 scheduled run `20261219T130321Z` exited 0 with 48 rows, an intact archive and a reproduced replay. The December 18 evening manual failure remains visible and excluded.
 
 - [x] Keep manual tests and extra task launches in the dashboard audit table outside the scheduled streak. Preserve the morning log and replay gates. A manual pass never fills a missed or failed morning.
 - Verification: python -m unittest tests.test_nba_priorities tests.test_cli_morning (15 passed). Includes delayed start, explicit manual, extra launch, missing day, failed scheduled run and exact legacy annotation matching.
 
-## NBA intraday and identity follow-up — December 19, 2026
+## NBA intraday and identity follow-up — December 20, 2026
 
 - [x] December 18 manual refresh passed. All 24 rows had no previous price for that slate.
 - [x] December 19 noon refresh succeeded. The 5 PM capture `20261219T230002Z_6fa864` still offered Portland at Charlotte after tip. The isolated replay excluded those six sides, preserved 18 upcoming prices and recorded 36 model rows and 25 pins on a copy.
-- [ ] Verify the December 20 noon and 5 PM automatic refreshes after PR #103 against the cutoff, excluded events and sealed comparison. Keep manual sheets separate.
+- [x] PR #103 · December 20 noon and 5 PM CT both exited 0 with intact archives and 27 verified pins each. Noon retained 60 prices and 120 model rows. At 5 PM two live and two tipped games were excluded, leaving 30 prices and 60 rows.
 - [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
 - [x] Retrospective RC1 comparison covered 15 Clippers games (3 morning pins and 12 reconstructions) and 116 controls. The owner approved [prospective shadow evaluation](https://github.com/jbergmann56/sports-betting/blob/3890447222847c51dfa6e4ab11584abf899b83b5/docs/research/decisions/2026-12-18-nba-lac-shadow.md).
-- [ ] Collect 30 pregame pairs at the daily 8:10 AM Central check. **0/30** through December 19. The first check at 8:13 AM found no Clippers game on the scheduled board and no confirmed misses. Never backfill.
+- [ ] Collect 30 pregame pairs at the daily 8:10 AM Central check. **1/30** through December 20. December 19 had no Clippers game on the morning board. Indiana at LA Clippers (event `34938002`, 9 PM CT) froze at 8:11:12 AM CT using only the scheduled capture. Verified candidate pins, audit and pair seals, and capture quote hash. No confirmed misses, one pending final. Never backfill.
 - [ ] After 30 matched finals, review paired Brier loss with weekly uncertainty, margin and total errors, and log loss. Keep R4 and its split guard unchanged unless separately approved.
 - [ ] Continue [Plan B research](https://github.com/jbergmann56/sports-betting/pull/60) independently of certification and [RC1](https://github.com/jbergmann56/sports-betting/pull/96).
