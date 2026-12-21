@@ -87,6 +87,16 @@ def exposure(rows, start, end, at):
                 groups=groups,flags=flags,tickets=[r["label"] for r in active])
 
 
+def prices(row, history, at):
+    """Every visible game-side tick constrains kickoff, only this side supplies prices."""
+    key = row["event"], row["market"], row["side"]
+    if row["kickoff"]:
+        starts = [q.kickoff for (event, _, _), ticks in history.items()
+                  if event == row["event"] for q in ticks if q.stamp <= q.receipt <= at]
+        row = dict(row, kickoff=min([row["kickoff"], *starts]))
+    return compare(row, history.get(key, []), at)
+
+
 def compare(row, ticks, at):
     result = dict(current=None, close=None, clv=None)
     if row["scope"]!="Game" or not row["kickoff"] or row["steps"][0][0]!="PL":
@@ -98,7 +108,7 @@ def compare(row, ticks, at):
     kickoff = min([row["kickoff"]]+[q.kickoff for q in known])
     done = at >= kickoff
     stop = kickoff if done else at
-    candidates = [q for q in known if placed<=q.stamp and stop-FRESH<=q.stamp and q.receipt<kickoff]
+    candidates = [q for q in known if placed<q.stamp and stop-FRESH<=q.stamp and q.receipt<kickoff]
     if not candidates:
         return dict(result, reason="No fresh post-placement "+("close" if done else "quote"))
     q = max(candidates, key=lambda x:(x.stamp,x.receipt,x.attempt))
@@ -206,8 +216,7 @@ def evaluate(data,package,at):
         db.row_factory = sqlite3.Row
         history = capture_history(db,data,events,at) if events else {}
     for r in items:
-        key = r["event"],r["market"],r["side"]
-        r["prices"] = compare(r,history.get(key,[]),at)
+        r["prices"] = prices(r, history, at)
         r["steps"] = [(k,t.isoformat(),v) for k,t,v in r["steps"]]
         if r["kickoff"]:
             r["kickoff"] = r["kickoff"].isoformat()

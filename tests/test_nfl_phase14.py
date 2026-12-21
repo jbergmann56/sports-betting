@@ -59,6 +59,22 @@ class Positions(unittest.TestCase):
         with self.assertRaises(ValueError):
             p.exposure([ticket(),ticket()],START,END,NOW)
 
+    def test_quote_must_follow_placement(self):
+        row = ticket(steps=[step("PL", 25, -100)])
+        stamp = row["steps"][0][1]
+        quote = Tick(stamp, stamp, row["kickoff"], 3, 100, "a", "1")
+        self.assertIsNone(p.compare(row, [quote], END)["clv"])
+
+    def test_cross_market_kickoff_and_receipt_boundary(self):
+        row = ticket()
+        stamp = NOW + timedelta(minutes=25)
+        quote = Tick(stamp, stamp, row["kickoff"], 3, 100, "a", "1")
+        old = Tick(START, START, NOW, None, 200, "b", "2")
+        history = {("G", "Spread", "Away"): [quote], ("G", "Moneyline", "Home"): [old]}
+        self.assertIsNone(p.prices(row, history, END)["close"])
+        history["G", "Moneyline", "Home"] = [Tick(START, END, NOW, None, 200, "c", "3")]
+        self.assertAlmostEqual(p.prices(row, history, row["kickoff"])["clv"], .05)
+
     def test_quotes_respect_time_and_line(self):
         row=ticket()
         close=row["kickoff"]

@@ -31,3 +31,13 @@ Base 31c118cd8bf118b9dcd3e22b8c08fa0cc08081b8 after PR #110. Deployed v4 f9bbae6
 - The source package supported historical open exposure, repeated imports and a full void refund. It did not cover the requested board time or provide qualifying post-placement closes. Reversals, opposing sides and comparable closing prices were tested on synthetic fixtures. New evidence requires another append-only report.
 - `python -m unittest tests.test_nfl_phase14 tests.test_nfl_phase13 tests.test_nfl_phase8 tests.test_sheet_links tests.test_weekly_report tests.test_wager_attribution tests.test_nfl_cash_reference tests.test_nfl_phase12 tests.test_nfl_phase11 tests.test_nfl_inline_layout tests.test_nfl_phase4 tests.test_nfl_phase5 tests.test_nfl_phase6 tests.test_nfl_phase6_grades tests.test_nfl_phase7 tests.test_nfl_phase9 tests.test_nfl_phase10 tests.test_nfl_kelly_guard` passed 151 checks.
 - `python -m unittest discover -s tests -p "test_accounts*.py"` passed 47 checks.
+
+### Review follow-up · December 20
+
+Require a strictly later quote than placement. Every visible pregame tick for the
+event constrains the earliest known kickoff across markets and sides. Only the
+ticket side supplies a comparable price. Later receipts cannot affect an earlier
+snapshot. Both new regression cases exposed the previous behavior. After the fix
+python -m unittest tests.test_nfl_phase14 tests.test_nfl_phase13 tests.test_nfl_phase8
+tests.test_nfl_phase12 passed 34 tests. The reproduction above reconciled 106
+tickets and preserved UNKNOWN_COVERAGE. Both 390 and 1366 pixel checks passed.
