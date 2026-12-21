@@ -12,7 +12,7 @@ const modulePath=path.join(nodeModules,'@oai/artifact-tool/dist/artifact_tool.mj
 const {Workbook,SpreadsheetFile}=await import(pathToFileURL(modulePath).href);
 const payload=JSON.parse(await fs.readFile(source,'utf8'));
 const {headers,positiveSignals,allContracts,baseline,matchBoard,provenance}=payload;
-if(!Array.isArray(headers)||headers.length!==26||!Array.isArray(matchBoard)||
+if(!Array.isArray(headers)||![26,30].includes(headers.length)||!Array.isArray(matchBoard)||
    allContracts.length!==matchBoard.length*12||
    positiveSignals.some(r=>r.length!==headers.length||!(r[11]>0))||
    allContracts.some(r=>r.length!==headers.length))throw Error('Research payload inventory invalid');

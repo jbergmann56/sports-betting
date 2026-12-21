@@ -59,3 +59,9 @@ The operational gate now rejects empty boards and invalid tip dates, validates r
 ### NCAABB read-only cash export (2026-12-07)
 
 `gambling/betsheets/ncaabb/cash_reference.py` exports settled NCAABB cash from the accounts database (schema 4) without writing to it. It checks the source hash, backup, DQ run, market controls and integer cents. Cash is assigned to a model segment only when the original score, the pregame quote and the ticket placement time are all verified in order; other cash stays unattributed. Outputs are account data and stay outside Git. It changes no model, tier, EV or authorization.
+
+## Running account integration
+
+The operational board exporter accepts --ncaabb-history pointing to the private account configuration and discovers data/accounts/ncaabb.json by default. Configured exports read the running accounts first, validate archived original scores, then write the full 30-column workbook and cash fields in the JSON and positive CSV. Unconfigured historical replay retains the prior 26-column format. See the architecture and shared betsheet contract. The standalone history store is additive and does not change accounting or model authorization.
+
+Verification on 2026-12-21 included python -m unittest discover -s tests -p "test_ncaabb*.py" and test_sheet_links.py, a private backup replay, an unchanged refresh, a synthetic additional settlement with ambiguous and exact links, and a full 396-row payload comparison. No model outputs or original cash amounts changed. Deployment requires reviewed integration and an approved private configuration.
