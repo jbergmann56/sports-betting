@@ -48,3 +48,8 @@ The executable boundary contract treats exactly five minutes as eligible only wh
 ## Synthetic complete-manifest gate — December 21, 2026 at 05:00 CST
 
 The registered protocol was encoded as a fail-closed manifest validator for official ID uniqueness, exact slate membership, direct and constituent Over/Under pairs, common book identity, explicit settlement rule, original capture times, strict pre-puck timing, the five-minute span and strict pre-puck feature cutoff. One complete three-game control passed. All 12 single/compound mutations failed, and all expected blockers were retained. The compound case retained official-membership, book and cutoff failures together. This is synthetic control validation only: zero real prices, outcomes or prospective dates were added, and the primary cohort remains empty. See `scripts/research/nhl_gs_protocol_manifest_gate_20261221.py` and `docs/research/results/2026-12-21-nhl-gs-protocol-manifest-gate.json`.
+
+## Real archived blocker coverage — December 21, 2026 at 06:00 CST
+
+The latest archived run on each of December 11, 12, 13 and 19 covers four dates and 30 games. All four have a direct pair, strictly prior features and a run start before puck, but each lacks all eight primary gates: complete official membership, stable IDs, authenticated direct quote, explicit settlement rule, original direct and constituent timestamps, independently verified same-book identity and the verified five-minute window. Every gate passes 0/4 dates; eligible and prospective dates remain zero. This is retrospective evidence-coverage reconciliation only. See `docs/research/results/2026-12-21-nhl-gs-blocker-coverage.json`.
+

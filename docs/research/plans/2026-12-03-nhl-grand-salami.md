@@ -465,3 +465,8 @@ At every run, including blocked, failed and unchanged runs, present the substant
 ## December 21, 05:00 CST | December 20 night | P2
 
 [Prospective manifest gate](../decisions/2026-12-21-nhl-gs-protocol-manifest-gate.md): one complete three-game synthetic control passed; 12/12 corrupted manifests failed closed and retained every expected identity, coverage, book, rule, chronology or feature-cutoff blocker. Zero real prices, outcomes or prospective dates were added. The real cohort remains empty, P0/P1 stay blocked, and no model, V11 scoring, tier, Kelly, wager, account or operational behavior changed. Next require an authenticated complete paired capture or new original P1 evidence.
+
+## December 21, 06:00 CST | December 20 night | P2/P5 close
+
+[Overnight close](../decisions/2026-12-21-nhl-gs-overnight-close.md): the latest archived run on each of four dates covers 30 games. Structural controls are present on 4/4 dates, but each of eight registered primary provenance/chronology gates passes 0/4 dates. The prospective cohort remains empty. Four tests pass; no scoring or price metric was computed. P0 blocked; P1 partial and blocked on exact ledger/original receipt; P2 controls advanced but real evidence absent; P3 descriptive only; P4 unstable; P5 ineligible. Preserve all frozen releases and operational behavior. Next require a complete authenticated paired capture or immutable new P1 evidence.
+

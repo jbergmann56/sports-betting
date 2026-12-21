@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T05:00:00-06:00",
+  "reviewed_on": "2026-12-21T06:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -976,5 +976,53 @@
     "outcomes_used": 0,
     "tests": 4,
     "next_action": "Obtain a complete authenticated same-book direct/constituent capture with stable official IDs, original per-quote times, rules and a pre-outcome manifest; otherwise resume P1 original evidence recovery."
+  },
+  "gs_20261221_0600": {
+    "night_start_date_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-21T06:00:00-06:00",
+    "items": [
+      "P2",
+      "P5"
+    ],
+    "parent_head": "8c26ac05aa9e18a6a82674d47c50ae59b17997db",
+    "classification": "retrospective evidence-coverage reconciliation and overnight close; no model scoring",
+    "source": {
+      "path": "docs/research/results/2026-12-20-nhl-gs-paired-cohort-readiness.json",
+      "git_blob": "5bcb7a790f0671f09417dee0058291441d8212ff",
+      "sha256": "de24f97d9cc847b9ffa4c0dd0e563cc50a1f549a7e6cf8b20be0a0a0f7f4ee3f",
+      "selection": "latest archived run per date"
+    },
+    "population": {
+      "dates": 4,
+      "date_range": [
+        "2026-12-11",
+        "2026-12-19"
+      ],
+      "games": 30,
+      "direct_total_sides": 8,
+      "constituent_total_sides": 60,
+      "eligible_dates": 0,
+      "prospective_added": 0
+    },
+    "available_controls": {
+      "direct_pair": 4,
+      "strictly_prior_features": 4,
+      "run_start_before_puck": 4
+    },
+    "primary_gates": {
+      "count": 8,
+      "dates_passing_each": 0,
+      "dates_blocked_each": 4
+    },
+    "sha256": {
+      "scripts/research/nhl_gs_blocker_coverage_20261221.py": "fa9f4acf66d0b5752b40027b6fbeaf359f013fcf9b0a12a926438ba75c4092c9",
+      "scripts/research/test_nhl_gs_blocker_coverage_20261221.py": "5adb1d57b0f83f20ec457d5a2c0b200241a1c232185c38d5f5ab3d4cfa66596d",
+      "docs/research/results/2026-12-21-nhl-gs-blocker-coverage.json": "3df99043bd8f344f6f7d64856945e7063e3562fdbfa5d5e279c5570290e4d931",
+      "docs/research/decisions/2026-12-21-nhl-gs-overnight-close.md": "cb90b600e293ee2497ba8983ebd1f694642e856610da002129a7cc1d8cbb0130"
+    },
+    "tests": 4,
+    "decision": "PRIMARY_COHORT_REMAINS_EMPTY_ALL_EIGHT_GATES_BLOCKED_ON_ALL_FOUR_DATES",
+    "next_action": "Capture one complete authenticated same-book future slate with stable official membership and IDs, rules, original quote times inside the registered window and a pre-outcome manifest; otherwise resume P1 only with immutable new exact-ledger or original-receipt evidence."
   }
 }
+
