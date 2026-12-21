@@ -139,3 +139,10 @@ if necessary. For moneylines and totals, any common scoring extension would
 require a separately approved and versioned research design before new games.
 Do not broaden either existing release or backfill historical scores. Keep
 authorization and all Phase 5 certification requirements unchanged.
+
+## December 21 training evidence update
+
+The [W8 reconstruction](../nfl/2026-12-21-phase6-training.md) verifies which
+archived population reproduces the registered coefficients. Retain the request
+for release-specific training records and point-in-time availability. A matching
+offline fit alone cannot establish either. No observed pair was admitted.
