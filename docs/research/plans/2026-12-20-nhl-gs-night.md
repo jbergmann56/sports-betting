@@ -273,34 +273,34 @@ Verify that the full continuation from authoritative plan PR #39 to draft PR #94
 
 ### Sources, population and method
 
-The audit used GitHub's complete all-page changed-file listing for PR #94 at head `dc18a5667f3aa93e3d9641d4fc3f6e049f2001bf`, base `8a35d1e74473fd8210cc200f069231e45b000f74`. The authoritative PR #39 plan head is `64fdbce059c4434024304c5911db089a96a080b2`. Population is every one of the 51 changed paths; no file contents, private archives, SQLite, account data, wager records, prices or forecasts were consumed.
+The audit used GitHub's complete all-page changed-file listing for PR #94 at head `8b102616d3c89881931d6db32ca4aa2ad0c35e68`, base `8a35d1e74473fd8210cc200f069231e45b000f74`. The authoritative PR #39 plan head is `64fdbce059c4434024304c5911db089a96a080b2`. Population is every one of the 54 changed paths; no file contents, private archives, SQLite, account data, wager records, prices or forecasts were consumed.
 
 The validator admits only `docs/research/` and `scripts/research/`; it rejects `ROADMAP.md`, runtime/application/test-suite/legacy paths and any nonzero prohibited classification.
 
 | Boundary class | Files |
 |---|---:|
-| Permitted research paths | 51 |
+| Permitted research paths | 54 |
 | Runtime/model paths | 0 |
 | Application paths | 0 |
 | Repository test-suite paths | 0 |
 | Operational ROADMAP paths | 0 |
 | Frozen V11 paths | 0 |
 | Operational store/import paths | 0 |
-| **Total** | **51** |
+| **Total** | **54** |
 
 ### Findings, limitations and decision impact
 
-All 51 changed files are confined to permitted research paths. No frozen V11 scoring, production authorization, runtime SQLite, account import, wager, daily betsheet application or operational `ROADMAP.md` path is changed. This verifies repository path scope, not the semantic correctness of every historical research claim and not the absence of private off-repository state.
+All 54 changed files are confined to permitted research paths. No frozen V11 scoring, production authorization, runtime SQLite, account import, wager, daily betsheet application or operational `ROADMAP.md` path is changed. This verifies repository path scope, not the semantic correctness of every historical research claim and not the absence of private off-repository state.
 
 No model population, forecast, outcome or quote row was evaluated. Calibration, Brier, log loss, EV, ROI, CLV, Kelly, tier, prospective-validation and cash-P&L metrics are unavailable for this task. Evidence class is synthetic governance validation plus repository provenance; it is not model performance evidence. Decision: `PR94_RESEARCH_PATH_BOUNDARY_VERIFIED`. P0-P5 evidence gates are unchanged.
 
 ### Validation and artifacts
 
-Four tests pass: current 51-path manifest acceptance, runtime-path rejection, `ROADMAP.md` rejection and rejection of a nonzero frozen-V11 classification. Script SHA-256 is `684d87ec52d66f538953b7cc08484dc7d3db3f843296dd5ef8e7edf9ae719fd2`; test SHA-256 is `41028fbbfd8e9f1c35e95650902b60c688d4d881891b93cce8265009fb752ad5`; result SHA-256 is `fb8607698a826c44cc95fa5d177f1a742bd11cbbe9f45f2cf942e84d7a69d203`.
+Four tests pass: current 54-path manifest acceptance, runtime-path rejection, `ROADMAP.md` rejection and rejection of a nonzero frozen-V11 classification. Script SHA-256 is `684d87ec52d66f538953b7cc08484dc7d3db3f843296dd5ef8e7edf9ae719fd2`; test SHA-256 is `f5986b493fd5ceaddfc5b29a20c3e1e5e12e3e95e7967165d7d903899c21ef37`; result SHA-256 is `aa5b7a9b7f72cb1b882ae7c8396a2c0441d617888716430ec465c9e7a89cd9d5`.
 
 ### Status and next action
 
-- Completed: complete PR #94 changed-path scope proof; no prohibited path changes.
+- Completed: complete final 54-path PR #94 changed-path scope proof; no prohibited path changes.
 - Blocked: P0 actual operational receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 timestamped complete same-book paired capture.
 - Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision.
 - Next: continue P1 only with immutable new exact-ledger or original-receipt evidence; otherwise advance another independent safe gate without repeating the archive, current-main or PR-scope audits.

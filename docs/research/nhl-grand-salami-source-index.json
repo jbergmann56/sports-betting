@@ -836,12 +836,12 @@
       "authoritative_plan_head": "64fdbce059c4434024304c5911db089a96a080b2",
       "continuation_pr": 94,
       "continuation_base": "8a35d1e74473fd8210cc200f069231e45b000f74",
-      "continuation_parent_head": "dc18a5667f3aa93e3d9641d4fc3f6e049f2001bf",
-      "changed_files": 51,
+      "continuation_parent_head": "8b102616d3c89881931d6db32ca4aa2ad0c35e68",
+      "changed_files": 54,
       "listing": "complete all-page pull-request changed-file list"
     },
     "findings": {
-      "allowed_research_paths": 51,
+      "allowed_research_paths": 54,
       "runtime_model_paths": 0,
       "application_paths": 0,
       "repository_test_suite_paths": 0,
@@ -851,8 +851,8 @@
     },
     "sha256": {
       "scripts/research/nhl_gs_pr_scope_20261221.py": "684d87ec52d66f538953b7cc08484dc7d3db3f843296dd5ef8e7edf9ae719fd2",
-      "scripts/research/test_nhl_gs_pr_scope_20261221.py": "41028fbbfd8e9f1c35e95650902b60c688d4d881891b93cce8265009fb752ad5",
-      "docs/research/results/2026-12-21-nhl-gs-pr-scope.json": "fb8607698a826c44cc95fa5d177f1a742bd11cbbe9f45f2cf942e84d7a69d203"
+      "scripts/research/test_nhl_gs_pr_scope_20261221.py": "f5986b493fd5ceaddfc5b29a20c3e1e5e12e3e95e7967165d7d903899c21ef37",
+      "docs/research/results/2026-12-21-nhl-gs-pr-scope.json": "aa5b7a9b7f72cb1b882ae7c8396a2c0441d617888716430ec465c9e7a89cd9d5"
     },
     "tests": 4,
     "decision": "PR94_RESEARCH_PATH_BOUNDARY_VERIFIED",

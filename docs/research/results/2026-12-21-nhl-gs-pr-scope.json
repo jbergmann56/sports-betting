@@ -8,11 +8,11 @@
     "authoritative_plan_head": "64fdbce059c4434024304c5911db089a96a080b2",
     "continuation_pr": 94,
     "continuation_base": "8a35d1e74473fd8210cc200f069231e45b000f74",
-    "continuation_head": "dc18a5667f3aa93e3d9641d4fc3f6e049f2001bf",
+    "continuation_head": "8b102616d3c89881931d6db32ca4aa2ad0c35e68",
     "listing_method": "GitHub pull-request changed-file list, all pages"
   },
   "population": {
-    "changed_files": 51,
+    "changed_files": 54,
     "coverage": "complete PR #94 changed-file list",
     "included": "every changed path",
     "excluded": "file contents, private archives, SQLite, account data, wagers"
@@ -44,6 +44,7 @@
     "docs/research/results/2026-12-20-nhl-gs-readiness.json",
     "docs/research/results/2026-12-21-nhl-gs-index-consistency.json",
     "docs/research/results/2026-12-21-nhl-gs-main-boundary.json",
+    "docs/research/results/2026-12-21-nhl-gs-pr-scope.json",
     "scripts/research/check_v15_snapshot.py",
     "scripts/research/nhl_gs_block_review_20261218.py",
     "scripts/research/nhl_gs_dec20_candidate_search_20261220.py",
@@ -54,6 +55,7 @@
     "scripts/research/nhl_gs_fixed_threshold_20261219.py",
     "scripts/research/nhl_gs_index_consistency_20261221.py",
     "scripts/research/nhl_gs_main_boundary_20261221.py",
+    "scripts/research/nhl_gs_pr_scope_20261221.py",
     "scripts/research/nhl_gs_oct25_20261220.py",
     "scripts/research/nhl_gs_paired_cohort_audit_20261219.py",
     "scripts/research/nhl_gs_push_check.py",
@@ -66,12 +68,13 @@
     "scripts/research/test_nhl_gs_fallback_20261220.py",
     "scripts/research/test_nhl_gs_index_consistency_20261221.py",
     "scripts/research/test_nhl_gs_main_boundary_20261221.py",
+    "scripts/research/test_nhl_gs_pr_scope_20261221.py",
     "scripts/research/test_nhl_gs_oct25_20261220.py",
     "scripts/research/test_nhl_gs_paired_cohort_audit_20261219.py",
     "scripts/research/v15_snapshot_replay.py"
   ],
   "findings": {
-    "allowed_research_paths": 51,
+    "allowed_research_paths": 54,
     "runtime_paths": 0,
     "application_paths": 0,
     "test_suite_paths": 0,

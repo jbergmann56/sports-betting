@@ -26,7 +26,7 @@ class PrScopeTests(unittest.TestCase):
 
     def test_current_manifest_is_research_only(self) -> None:
         result = MODULE.audit(self.payload)
-        self.assertEqual(result["changed_files"], 51)
+        self.assertEqual(result["changed_files"], 54)
         self.assertEqual(result["disallowed_paths"], 0)
 
     def test_runtime_path_is_rejected(self) -> None:
