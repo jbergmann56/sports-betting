@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T01:00:00-06:00",
+  "reviewed_on": "2026-12-21T02:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -818,5 +818,44 @@
     "tests": 4,
     "decision": "CURRENT_MAIN_BOUNDARY_AUDITED_NO_GATE_CHANGE",
     "next_action": "Resume P1 only with immutable exact issued V15 ledger or original spread receipt evidence."
+  },
+  "gs_20261221_0200": {
+    "night_start_date_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-21T02:00:00-06:00",
+    "items": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "classification": "repository research-path governance audit; no model grading",
+    "source": {
+      "authoritative_plan_pr": 39,
+      "authoritative_plan_head": "64fdbce059c4434024304c5911db089a96a080b2",
+      "continuation_pr": 94,
+      "continuation_base": "8a35d1e74473fd8210cc200f069231e45b000f74",
+      "continuation_parent_head": "dc18a5667f3aa93e3d9641d4fc3f6e049f2001bf",
+      "changed_files": 51,
+      "listing": "complete all-page pull-request changed-file list"
+    },
+    "findings": {
+      "allowed_research_paths": 51,
+      "runtime_model_paths": 0,
+      "application_paths": 0,
+      "repository_test_suite_paths": 0,
+      "roadmap_paths": 0,
+      "frozen_v11_paths": 0,
+      "operational_store_paths": 0
+    },
+    "sha256": {
+      "scripts/research/nhl_gs_pr_scope_20261221.py": "684d87ec52d66f538953b7cc08484dc7d3db3f843296dd5ef8e7edf9ae719fd2",
+      "scripts/research/test_nhl_gs_pr_scope_20261221.py": "41028fbbfd8e9f1c35e95650902b60c688d4d881891b93cce8265009fb752ad5",
+      "docs/research/results/2026-12-21-nhl-gs-pr-scope.json": "fb8607698a826c44cc95fa5d177f1a742bd11cbbe9f45f2cf942e84d7a69d203"
+    },
+    "tests": 4,
+    "decision": "PR94_RESEARCH_PATH_BOUNDARY_VERIFIED",
+    "next_action": "Continue P1 only with immutable new exact issued V15 ledger or original spread receipt evidence."
   }
 }
