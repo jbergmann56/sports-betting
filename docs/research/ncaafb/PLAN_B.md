@@ -802,3 +802,12 @@ On original204 contracts/34 IDs,use canonical AwayML/AwaySpread/Over to avoid si
 - [ ] N20-1b/N20-2b Manual writer/normalization receipt andN20-3b2 exact source/training construction remain unresolved.
 - [ ] N20-4 Continue checkpoints and6AM once-counted reconciliation.
 - [ ] NEXT N20-3b5 Check necessary storedML/Spread nesting constraints on34 exact IDs,raw/calibrated separately,at original signed spreads andpush conventions. Structural retrospective diagnostic only;no model repair,new probabilities,accuracy claim or operational authority. Continue source/training recovery when new evidence appears.
+
+## December21,03:00 Central — N20-3b5 necessary ML/Spread nesting
+
+Same December20 night,parent9db0777781152f45787c591ef1a570c8d9634884. [Full nesting evidence](P7_ML_SPREAD_NESTING_20261221.md). Original34 IDs/68 canonical AwayML/Spread contracts,raw/calibrated separately.12negative/22positive handicaps,18integer/16half lines. Bothstates0/34 violations at1e-10 probability tolerance. Median slack10.197366→10.368017pp;minimum approximately0 inUSC−1–OleMiss. Push-aware containment passes;cal residual−1.39e-15pp is floating-point scale. Necessary event nesting only,not full joint oraccuracy validation. Zero new outcome/prospective evidence.7 focused tests,2 corruption subcases,independent enumerated-margin oracle andexact replay pass. No full-suite/CI-pass claim orauthority changes.
+
+- [x] N20-3b5 Stored raw/calibrated ML/Spread necessary nesting with push mass.
+- [ ] N20-1b/N20-2b manual writer/reference receipt andN20-3b2 exact source/training construction remain unresolved.
+- [ ] N20-4 Continue checkpoints/sync and6AM once-counted close.
+- [ ] NEXT N20-3b6 Inspect connected development branch inventory/source-package pointers for exact hash-named P6/P7 source/training originals,beyond prior default-branch-only searches. No branch mutations orapplication changes. If no source lead emerges,advance integer-lattice/push-support structural checks on fixed stored vectors;no new fitted implementation,joint-feasibility certification oraccuracy claim. Independent timing/Texas–Wake Forest crosswalk remain open.

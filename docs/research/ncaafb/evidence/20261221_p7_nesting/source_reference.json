@@ -1,0 +1,12 @@
+{
+  "forward": {
+    "drive_file_id": "18-Ys_FKOqICCRxDODPqr09Xc8Afm25Q-",
+    "sha256": "4b8bf279c2e85e02ceea1aa51446713b9fbc862c5d50c75f98c8eafdd9b8b9c9"
+  },
+  "lock": {
+    "drive_file_id": "1DaGabTDtC3g8j2z2WozeSlbL0iy-vWyh",
+    "sha256": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b"
+  },
+  "layout": "new_sources/phase7/{lock.json,forward.csv}; source bytes external, immutable",
+  "prior_source_audit": "P7_DEPENDENCY_NATIVE_20261221.md"
+}
