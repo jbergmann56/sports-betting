@@ -402,3 +402,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Outright and conditional margin log loss](2026-12-20-nhl-conditional-margin-logloss.md)
 - [First prospective native totals slate, December 21](2026-12-20-nhl-dec21-native-totals-schedule.md)
 - [December 21 early PuckCast forecast enrollment](2026-12-21-nhl-early-puckcast-enrollment.md)
+- [December 20 prospective publisher forecasts through four finals](2026-12-21-nhl-dec20-four-finals.md)
