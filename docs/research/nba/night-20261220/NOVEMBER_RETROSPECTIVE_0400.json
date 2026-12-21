@@ -1,0 +1,205 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "by_date": {
+    "2026-11-22": {
+      "models": {
+        "r3": {
+          "margin_bias": -6.593131048848092,
+          "margin_mae": 7.249442697247284,
+          "margin_rmse": 10.452563517237996,
+          "ml_brier": 0.22849120135936388,
+          "ml_logloss": 0.6432927095652781,
+          "total_bias": 1.102710171833142,
+          "total_mae": 22.204247902571947,
+          "total_rmse": 31.555771213606878
+        },
+        "r4": {
+          "margin_bias": -6.46170004393613,
+          "margin_mae": 8.48598439202971,
+          "margin_rmse": 10.511099044859673,
+          "ml_brier": 0.2198847736773264,
+          "ml_logloss": 0.624222755842452,
+          "total_bias": 1.102710171833142,
+          "total_mae": 22.204247902571947,
+          "total_rmse": 31.555771213606878
+        }
+      },
+      "n": 7,
+      "neutral_controls": {
+        "home_wins": 5,
+        "margin_mae": 8,
+        "margin_rmse": 9.92831448793946,
+        "ml_brier": 0.25,
+        "ml_logloss": 0.6931471805599453
+      },
+      "r3_margin_error_wins_ties_losses": [
+        5,
+        0,
+        2
+      ],
+      "r3_minus_r4": {
+        "margin_bias": -0.13143100491196247,
+        "margin_mae": -1.2365416947824261,
+        "margin_rmse": -0.05853552762167702,
+        "ml_brier": 0.008606427682037482,
+        "ml_logloss": 0.01906995372282605,
+        "total_bias": 0.0,
+        "total_mae": 0.0,
+        "total_rmse": 0.0
+      }
+    },
+    "2026-11-23": {
+      "models": {
+        "r3": {
+          "margin_bias": -1.1286940035638058,
+          "margin_mae": 8.258945831942889,
+          "margin_rmse": 11.49392532927557,
+          "ml_brier": 0.23309076860880176,
+          "ml_logloss": 0.6461066786185408,
+          "total_bias": -5.0445137430868385,
+          "total_mae": 13.607609470568491,
+          "total_rmse": 16.146316870281936
+        },
+        "r4": {
+          "margin_bias": -0.9804890518058904,
+          "margin_mae": 8.217502085026009,
+          "margin_rmse": 10.3541679533458,
+          "ml_brier": 0.21098013505753585,
+          "ml_logloss": 0.5997987867325797,
+          "total_bias": -5.0445137430868385,
+          "total_mae": 13.607609470568491,
+          "total_rmse": 16.146316870281936
+        }
+      },
+      "n": 10,
+      "neutral_controls": {
+        "home_wins": 5,
+        "margin_mae": 12,
+        "margin_rmse": 13.740451229854134,
+        "ml_brier": 0.25,
+        "ml_logloss": 0.6931471805599453
+      },
+      "r3_margin_error_wins_ties_losses": [
+        6,
+        0,
+        4
+      ],
+      "r3_minus_r4": {
+        "margin_bias": -0.14820495175791537,
+        "margin_mae": 0.041443746916879576,
+        "margin_rmse": 1.1397573759297686,
+        "ml_brier": 0.022110633551265912,
+        "ml_logloss": 0.04630789188596107,
+        "total_bias": 0.0,
+        "total_mae": 0.0,
+        "total_rmse": 0.0
+      }
+    }
+  },
+  "candidate_games": 17,
+  "database_sha256": "15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d",
+  "evidence_class": "FIXED_NOVEMBER_RETAINED_RETROSPECTIVE_UNCERTIFIED_OOS",
+  "excluded_games": 0,
+  "identity_mapping": {
+    "candidate_sha256": "771a434e26fcb2d0967e8765bf626cdc3ca3c612b7367c2d709e89f465fd47e6",
+    "date": "2026-11-23",
+    "event_id": "401910043",
+    "feature_history_changed": false,
+    "forecast_away_label": "Los Angeles Clippers",
+    "home_label": "Houston Rockets",
+    "provider_away_id": "12",
+    "provider_away_label": "LA Clippers",
+    "provider_home_id": "10",
+    "retained_receipt_sha256": "3843296837ecb602a85d15032647ef609d39d13fbe2aca6d1c4e7a5349f3e7e1"
+  },
+  "included_games": 17,
+  "new_certified_oos_games": 0,
+  "no_calibration_fit": true,
+  "overall": {
+    "models": {
+      "r3": {
+        "margin_bias": -3.378756316327924,
+        "margin_mae": 7.843268070597639,
+        "margin_rmse": 11.076992008671393,
+        "ml_brier": 0.23119682915315087,
+        "ml_logloss": 0.644947985478962,
+        "total_bias": -2.5133038957668465,
+        "total_mae": 17.147401766099325,
+        "total_rmse": 23.73555580949244
+      },
+      "r4": {
+        "margin_bias": -3.2374582838595183,
+        "margin_mae": 8.328053623204005,
+        "margin_rmse": 10.41907290099686,
+        "ml_brier": 0.21464675095980254,
+        "ml_logloss": 0.6098557151895859,
+        "total_bias": -2.5133038957668465,
+        "total_mae": 17.147401766099325,
+        "total_rmse": 23.73555580949244
+      }
+    },
+    "n": 17,
+    "neutral_controls": {
+      "home_wins": 10,
+      "margin_mae": 10.352941176470589,
+      "margin_rmse": 12.314506032461448,
+      "ml_brier": 0.25,
+      "ml_logloss": 0.6931471805599453
+    },
+    "r3_margin_error_wins_ties_losses": [
+      11,
+      0,
+      6
+    ],
+    "r3_minus_r4": {
+      "margin_bias": -0.14129803246840567,
+      "margin_mae": -0.4847855526063656,
+      "margin_rmse": 0.6579191076745339,
+      "ml_brier": 0.016550078193348333,
+      "ml_logloss": 0.035092270289376115,
+      "total_bias": 0.0,
+      "total_mae": 0.0,
+      "total_rmse": 0.0
+    }
+  },
+  "passed": true,
+  "preregistered_result_only_identity_joins": 1,
+  "returns_kelly_actual_cash": "UNAVAILABLE",
+  "selection_manifest_sha256": "ee76fffe3d58fb9e5f259fe77a26e869c2cc2803361cdb1dd96c45daf6332846",
+  "source_pins": {
+    "platform/live_platform/runs/0507e090db46448dbee606da/PREDICTIONS.csv": "645c8b00f965857082e16634748cf18a85ce9b0dd9512a248037ca470358ba12",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/PREDICTIONS.csv": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+  },
+  "strict_exact_name_joins": 16,
+  "tests": {
+    "analytical_loss_checks": 4,
+    "database_unchanged": true,
+    "identity_contract_negative_rejections": 7,
+    "invalid_probability_rejections": 3,
+    "repeatability": true
+  },
+  "verified_original_receipts": [
+    {
+      "body_sha256": "dd1bf61f10c5e44756bbd00bb449f7e22cdd70070e3d9d49c3b3d1ccd2812b9e",
+      "bytes": 167194,
+      "capture_id": "643fcb3847b6d154001ae961cb719053fb28043eecfc268a6731adce83aaa7f7",
+      "collector": "gambling.results.espn/1",
+      "requested_date": "2026-11-22",
+      "retrieved_utc": "2026-11-28T04:34:34.096724+00:00",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261122"
+    },
+    {
+      "body_sha256": "3843296837ecb602a85d15032647ef609d39d13fbe2aca6d1c4e7a5349f3e7e1",
+      "bytes": 239077,
+      "capture_id": "9f090d714e077700328daf845b68f6d80be51db4d871bb0acf79e6f7227e4753",
+      "collector": "gambling.results.espn/1",
+      "requested_date": "2026-11-23",
+      "retrieved_utc": "2026-11-28T04:34:34.332768+00:00",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261123"
+    }
+  ]
+}
