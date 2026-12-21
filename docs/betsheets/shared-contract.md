@@ -360,3 +360,7 @@ live in `original_r13/`. The combined ledger is `daily_betsheet/all.csv`.
 The nested receipt pins its parent and the primary receipt pins both.
 Prior outputs, model eligibility, EV, Kelly, account data and score history
 remain unchanged. A separate historical export must use a fresh directory.
+
+## NCAABB running account history
+
+A configured export verifies current sources at export time. Its only cash cohort is frozen V4 version, market and exact structural segment with an explicit verified original link. Distinct settled references are counted once per cohort. Repeated board rows may overlap. Empty and unsupported periods stay null. Coverage of the four completed Monday–Sunday Chicago weeks and the calendar year is tested independently. Only the latter requires continuous coverage beginning January 1. Neither a live ticket nor a void, challenger signal or price-only match contributes.

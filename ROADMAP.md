@@ -1181,3 +1181,7 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
   matched and postseason tests with a temporary copy of the verified
   original commitment in place of new lock creation passed 31 tests.
   Neither the lock function nor the validation checkouts changed.
+
+## 2026-12-21 — NCAABB original cash attribution
+
+Implemented an opt-in running account history store and independent 4W and calendar coverage checks. The backup replay and synthetic chronology, duplicate, authorization and new-settlement checks passed. Broader calendar history still requires complete reconciled account evidence. No promotion of a new model or changes to original settlements.
