@@ -195,6 +195,9 @@ def reconcile(data, package):
             original = originals.get((x["run_key"],x["row_no"]), {})
             verified.append(dict(x, tier=original.get("original_tier"),
                                  original_status=original.get("status"),
+                                 original_kelly={key:original.get(key) or None for key in (
+                                     "full_kelly","full_kelly_basis","adjusted_kelly","adjusted_kelly_method",
+                                     "adjusted_kelly_certification","adjusted_kelly_null_reason")},
                                  research_authorization=original.get("research_authorization"),
                                  release_authorized=original.get("release_wager_authorized")))
     check(len(verified) == sum(t["sport"]=="NFL" for t in recorded), "NFL link coverage")
