@@ -1,0 +1,91 @@
+from datetime import date, datetime, timezone
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from scripts import nfl_operations as ops
+
+
+DAY = date(2026, 12, 20)
+RUN = "20261220T133108Z"
+BLOCK = f"""==== Sun 12/20/2026  7:30:01.61 NFL scheduled ====
+NFL 2026-W15 run {RUN}
+recorded NFL:2026-W15:{RUN}:
+pinned NFL_LIVE_{RUN}_2026-W15:
+exit 0
+"""
+
+
+def games():
+    return [dict(season="2026", game_type="REG", week=str(week), gameday=day,
+                 gametime="20:00", away_team=f"A{i}", home_team=f"H{i}")
+            for week, day in [(15, "2026-12-21"), (16, "2026-12-24"), (17, "2027-01-04"), (18, "2027-01-10")]
+            for i in range(16)]
+
+
+class Operations(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def test_late_cannot_fill_missing_slot(self):
+        runs, alerts = ops.launches(BLOCK + BLOCK.replace("7:30", "11:43").replace(RUN, "20261220T174423Z"), DAY)
+        self.assertEqual(runs, [("2026-W15", RUN)])
+        self.assertTrue(any("off schedule" in a for a in alerts))
+        self.assertTrue(any("11:00:00" in a for a in alerts))
+
+    def test_ambiguous_or_failed(self):
+        for log in (BLOCK * 2, BLOCK.replace("scheduled", "manual"), BLOCK.replace("exit 0", "exit 1"),
+                    BLOCK.replace("pinned", "lost"), BLOCK.replace(RUN, "20261220T174423Z")):
+            self.assertFalse(ops.launches(log, DAY)[0])
+
+    def test_rollovers(self):
+        for day, week in [("2026-12-21", 15), ("2026-12-22", 16), ("2026-12-31", 17), ("2027-01-05", 18)]:
+            self.assertEqual(ops.transition(games(), date.fromisoformat(day)), f"2026-W{week}")
+
+    def test_season_gates(self):
+        rows = games() + [dict(season="2026", game_type="POST", gameday="2027-01-12", week="19")]
+        self.assertEqual(ops.transition(rows, ops.LAST), "HOLD_NO_REGULAR_GAME")
+        self.assertEqual(ops.transition(rows, date(2027, 9, 1)), "HOLD_REAUTHORIZE")
+
+    def test_missing_and_started(self):
+        now = datetime(2026, 12, 20, tzinfo=timezone.utc)
+        self.assertEqual(len(ops.coverage(games(), [], DAY, now)), 96)
+        self.assertFalse(ops.coverage(games(), [], DAY, now.replace(day=23)))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            ops.coverage(games()[1:], [], DAY, now)
+
+    def test_no_replace_or_corruption(self):
+        source = self.root / "src"
+        source.mkdir()
+        item = source / "evidence"
+        item.write_bytes(b"ok")
+        expected = ops.inventory(source)
+        ops.clone(source, self.root / "copy", expected)
+        with self.assertRaises(FileExistsError):
+            ops.clone(source, self.root / "copy", expected)
+        item.write_bytes(b"oops")
+        with self.assertRaisesRegex(ValueError, "digest"):
+            ops.clone(source, self.root / "bad", expected)
+        self.assertFalse((self.root / "bad").exists())
+
+    def test_recovery_requires_pinned_day(self):
+        report = self.root / "report.json"
+        report.write_text(json.dumps(dict(day=str(DAY))))
+        for sha, day in [("bogus", DAY), (ops.digest(report), ops.FIRST)]:
+            with self.assertRaises(ValueError):
+                ops.recover(report, sha, day, RUN, self.root / "bad")
+
+    def test_missing_day_preserved(self):
+        index = self.root / "index"
+        index.write_text("{}")
+        self.assertEqual(ops.closeout(index, DAY, self.root / "summary"), 1)
+        result = json.loads((self.root / "summary/report.json").read_bytes())
+        self.assertEqual(len(result["issues"]), 2)
+        self.assertEqual(result["postseason"], "HOLD")
+
+    def test_missing_registry_blocks(self):
+        self.assertEqual(ops.audit(self.root / "none", DAY, self.root / "audit"), 1)
+        self.assertFalse((self.root / "none/gambling.sqlite").exists())

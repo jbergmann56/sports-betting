@@ -42,7 +42,7 @@ The [market eligibility audit](docs/research/nfl/2026-12-19-phase6.md#full-game-
 
 The December 19 grader now tracks the remaining 11 original forecasts by release role, market and tier. It keeps unresolved and disputed games separate from decisive outcomes and statistical refunds. The paired evidence and validation gates remain open.
 
-**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md) and [December 19 provisional grade](docs/research/nfl/2026-12-19-phase6.md). Retain both models. Eleven of 22 locked observations await finals. One of 15 joint trial games has a provisional grade. The current releases have no qualifying head-to-head pair across 765 repeated game-market observations. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
+**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md) and [December 19 provisional grade](docs/research/nfl/2026-12-19-phase6.md). Retain both models. The [December 20 update](docs/research/nfl/2026-12-20-phase6.md) corroborates 20 of 22 originals and grades 14 of 15 joint games. New England at Kansas City remains open. No qualifying pair across 942 repeated game-market observations. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
 
 - [ ] Validate prospective out-of-sample performance of the frozen champion and challenger on matched pregame contracts. Keep the original October protocol distinct from December slate releases.
 - [x] Assess available calibration by market and segment. Compare prior-only calibration with unchanged predictions, two-sided market prices and nfelo on eligible observations. Recheck on prospective data before changing calibration.
@@ -128,8 +128,9 @@ PR #110 review follow-up on December 20. Broad research signals and against-mode
 
 ### NFL Phase 15 — Operational automation and season rollover
 
-- [ ] Verify approved releases, regression parity and recertification annually. Handle weekly, regular-season, postseason and new-season schedule transitions.
-- [ ] Detect missing games and markets, notify and recover failed runs, retrieve dated boards and preserve season-end reports and immutable archives. Model selection and training remain separate.
+- [x] Rehearse [daily operations and isolated recovery](docs/operations/nfl-phase15.md). Check releases and replay parity, week selection, game and market gaps, missed launches, dated retrieval and season packaging. Six boards verified across December 19–20. The late Sunday launch remains an incident.
+- [ ] Verify live weekly transitions and incident notifications through January 11, reconcile gaps and retain the final package on immutable storage.
+- [ ] Require owner acceptance, regression parity and annual recertification before any new-season launch. Postseason requires separate approval. Model selection and training remain separate.
 
 # Current Plan B status — 2026-12-01
 
