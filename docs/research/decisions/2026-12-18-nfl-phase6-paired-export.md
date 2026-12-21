@@ -123,8 +123,9 @@ registered artifact digests across the full public population.
 | Private both.json | 2bd90b8cd939b1778a0d36729b0761d2f7d956c557e0cb869f0749e0fda53c06 |
 
 Run review(DATA_DIRECTORY) from scripts.research.nfl_phase6_overlap.
-Encode with json.dumps(result, indent=2, sort_keys=True) in UTF-8 without
-a trailing newline. Private evidence is under NFL_phase6_20261218/overlap-20261221T040409Z.
+Encode with json.dumps(result, indent=2, sort_keys=True) in UTF-8 with Windows CRLF line endings and no
+trailing newline for the recorded private digest. With LF only, the digest is
+`ec08eb5f7cfaf81f63f737b5f70ae6a2a03e2d2ab346fd8549e4e81535c15e41`. Private evidence is under NFL_phase6_20261218/overlap-20261221T040409Z.
 The manifest records individual source hashes. The previous raw-source checks
 and [calibration report](../nfl/2026-12-20-phase6.md) remain separate.
 Run python -m unittest scripts.research.test_nfl_phase6_overlap
