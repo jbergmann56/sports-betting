@@ -423,3 +423,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Registry references in the four oversized rolling-export CSVs](2026-12-21-nhl-oversized-export-registry.md)
 - [Verified readable entries in the damaged NHL ML V3 ZIP](2026-12-21-nhl-ml-v3-damaged-zip.md)
 - [Expected versus observed home wins on 17 matched games](2026-12-21-nhl-home-win-calibration.md)
+- [Attribution of scoring-window errors by realized goal total](2026-12-21-nhl-scoring-window-error-attribution.md)
