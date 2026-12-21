@@ -999,3 +999,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Measure December 21 moneyline probability agreement across both native models and both publishers. [Report](docs/research/decisions/2026-12-21-nhl-ml-pregame-agreement.md).
 - [x] Quantify home-win calibration on two matched native and external moneyline slates. [Report](docs/research/decisions/2026-12-21-nhl-matched-home-ml-calibration.md).
 - [x] Reconcile the first December 21 final and grade paired moneyline and puck-line forecasts. [Report](docs/research/decisions/2026-12-21-nhl-first-final-ml-pl.md).
+- [x] Test single-game sensitivity of the December 20 paired puck-line comparison. [Report](docs/research/decisions/2026-12-21-nhl-dec20-puck-line-sensitivity.md).
