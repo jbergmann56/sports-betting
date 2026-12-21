@@ -1,0 +1,548 @@
+{
+  "cutoff_exclusive": "2026-12-21",
+  "duplicate_individual_snapshot": {
+    "bytes": 141935,
+    "file": "NHL_Betsheet_2026-12-21_GS.json",
+    "sha256": "047e9bdc9d85e310a500e80e8cbc88f8b4cd7b2da9207771024b6334d27d3a1b",
+    "timestamp": "2026-12-21T16:27:32.391837Z"
+  },
+  "eligibility": "First preserved pairs recovered. Verify actual starts and official settlements before grading. No pricing eligibility.",
+  "features_sha256": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31",
+  "history_sha256": "c50b39b5cf13cd30bd9f8a934bb7d783d73f44e99f5397900aaf92aee99b3f6d",
+  "prior_finals": 584,
+  "rows": [
+    {
+      "id": "2026020585",
+      "line": null,
+      "market": "ML",
+      "match": "WSH @ TOR",
+      "model": "Day-0 Champion",
+      "release": "NHL-ML-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-21T19:00:00Z",
+      "selection": "WSH",
+      "win_push_loss": [
+        0.6065603758721618,
+        0.0,
+        0.3934396241278382
+      ]
+    },
+    {
+      "id": "2026020585",
+      "line": null,
+      "market": "ML",
+      "match": "WSH @ TOR",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-21T19:00:00Z",
+      "selection": "WSH",
+      "win_push_loss": [
+        0.6329388267639613,
+        0.0,
+        0.3670611732360387
+      ]
+    },
+    {
+      "id": "2026020585",
+      "line": 6.5,
+      "market": "OU",
+      "match": "WSH @ TOR",
+      "model": "Day-0 Champion",
+      "release": "NHL-OU-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-21T19:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.47810554187431936,
+        0.0,
+        0.5218944581256806
+      ]
+    },
+    {
+      "id": "2026020585",
+      "line": 6.5,
+      "market": "OU",
+      "match": "WSH @ TOR",
+      "model": "V15 Conditional Count",
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "scheduled_utc": "2026-12-21T19:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.42684063778530273,
+        0.0,
+        0.5731593622146973
+      ]
+    },
+    {
+      "id": "2026020585",
+      "line": 6.5,
+      "market": "OU",
+      "match": "WSH @ TOR",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-21T19:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.5291360850719729,
+        0.0,
+        0.47086391492802715
+      ]
+    },
+    {
+      "id": "2026020585",
+      "line": -1.5,
+      "market": "PL",
+      "match": "WSH @ TOR",
+      "model": "Day-0 Champion",
+      "release": "NHL-PL-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-21T19:00:00Z",
+      "selection": "WSH -1.5",
+      "win_push_loss": [
+        0.37055569759194534,
+        0.0,
+        0.6294443024080547
+      ]
+    },
+    {
+      "id": "2026020585",
+      "line": -1.5,
+      "market": "PL",
+      "match": "WSH @ TOR",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-21T19:00:00Z",
+      "selection": "WSH -1.5",
+      "win_push_loss": [
+        0.3489186228172031,
+        0.0,
+        0.6510813771827969
+      ]
+    },
+    {
+      "id": "2026020586",
+      "line": null,
+      "market": "ML",
+      "match": "STL @ FLA",
+      "model": "Day-0 Champion",
+      "release": "NHL-ML-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "STL",
+      "win_push_loss": [
+        0.34781653332174306,
+        0.0,
+        0.6521834666782569
+      ]
+    },
+    {
+      "id": "2026020586",
+      "line": null,
+      "market": "ML",
+      "match": "STL @ FLA",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "STL",
+      "win_push_loss": [
+        0.3264853843145471,
+        0.0,
+        0.6735146156854529
+      ]
+    },
+    {
+      "id": "2026020586",
+      "line": 6.5,
+      "market": "OU",
+      "match": "STL @ FLA",
+      "model": "Day-0 Champion",
+      "release": "NHL-OU-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.47810554187431936,
+        0.0,
+        0.5218944581256806
+      ]
+    },
+    {
+      "id": "2026020586",
+      "line": 6.5,
+      "market": "OU",
+      "match": "STL @ FLA",
+      "model": "V15 Conditional Count",
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.4378377604096738,
+        0.0,
+        0.5621622395903262
+      ]
+    },
+    {
+      "id": "2026020586",
+      "line": 6.5,
+      "market": "OU",
+      "match": "STL @ FLA",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.5291360850719729,
+        0.0,
+        0.47086391492802715
+      ]
+    },
+    {
+      "id": "2026020586",
+      "line": 1.5,
+      "market": "PL",
+      "match": "STL @ FLA",
+      "model": "Day-0 Champion",
+      "release": "NHL-PL-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "STL +1.5",
+      "win_push_loss": [
+        0.5845964147389089,
+        0.0,
+        0.4154035852610911
+      ]
+    },
+    {
+      "id": "2026020586",
+      "line": 1.5,
+      "market": "PL",
+      "match": "STL @ FLA",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "STL +1.5",
+      "win_push_loss": [
+        0.5792589929363487,
+        0.0,
+        0.42074100706365125
+      ]
+    },
+    {
+      "id": "2026020587",
+      "line": null,
+      "market": "ML",
+      "match": "CBJ @ PHI",
+      "model": "Day-0 Champion",
+      "release": "NHL-ML-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "CBJ",
+      "win_push_loss": [
+        0.4990808211033772,
+        0.0,
+        0.5009191788966227
+      ]
+    },
+    {
+      "id": "2026020587",
+      "line": null,
+      "market": "ML",
+      "match": "CBJ @ PHI",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "CBJ",
+      "win_push_loss": [
+        0.4833196567312552,
+        0.0,
+        0.5166803432687448
+      ]
+    },
+    {
+      "id": "2026020587",
+      "line": 6.0,
+      "market": "OU",
+      "match": "CBJ @ PHI",
+      "model": "Day-0 Champion",
+      "release": "NHL-OU-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.4627860475832419,
+        0.10906298003072197,
+        0.4281509723860361
+      ]
+    },
+    {
+      "id": "2026020587",
+      "line": 6.0,
+      "market": "OU",
+      "match": "CBJ @ PHI",
+      "model": "V15 Conditional Count",
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.42781776770070945,
+        0.16003266760854826,
+        0.41214956469074226
+      ]
+    },
+    {
+      "id": "2026020587",
+      "line": 6.0,
+      "market": "OU",
+      "match": "CBJ @ PHI",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.44857797730451965,
+        0.16936307709645457,
+        0.38205894559902576
+      ]
+    },
+    {
+      "id": "2026020587",
+      "line": 1.5,
+      "market": "PL",
+      "match": "CBJ @ PHI",
+      "model": "Day-0 Champion",
+      "release": "NHL-PL-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "CBJ +1.5",
+      "win_push_loss": [
+        0.7110896299482284,
+        0.0,
+        0.28891037005177156
+      ]
+    },
+    {
+      "id": "2026020587",
+      "line": 1.5,
+      "market": "PL",
+      "match": "CBJ @ PHI",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T00:00:00Z",
+      "selection": "CBJ +1.5",
+      "win_push_loss": [
+        0.7057522081456684,
+        0.0,
+        0.29424779185433164
+      ]
+    },
+    {
+      "id": "2026020588",
+      "line": null,
+      "market": "ML",
+      "match": "UTA @ VAN",
+      "model": "Day-0 Champion",
+      "release": "NHL-ML-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T02:00:00Z",
+      "selection": "UTA",
+      "win_push_loss": [
+        0.6891339003026359,
+        0.0,
+        0.3108660996973641
+      ]
+    },
+    {
+      "id": "2026020588",
+      "line": null,
+      "market": "ML",
+      "match": "UTA @ VAN",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T02:00:00Z",
+      "selection": "UTA",
+      "win_push_loss": [
+        0.7531026380087669,
+        0.0,
+        0.24689736199123308
+      ]
+    },
+    {
+      "id": "2026020588",
+      "line": 6.5,
+      "market": "OU",
+      "match": "UTA @ VAN",
+      "model": "Day-0 Champion",
+      "release": "NHL-OU-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T02:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.48901043612275313,
+        0.0,
+        0.5109895638772468
+      ]
+    },
+    {
+      "id": "2026020588",
+      "line": 6.5,
+      "market": "OU",
+      "match": "UTA @ VAN",
+      "model": "V15 Conditional Count",
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "scheduled_utc": "2026-12-22T02:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.428213379810333,
+        0.0,
+        0.5717866201896671
+      ]
+    },
+    {
+      "id": "2026020588",
+      "line": 6.5,
+      "market": "OU",
+      "match": "UTA @ VAN",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T02:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.545249278037031,
+        0.0,
+        0.45475072196296895
+      ]
+    },
+    {
+      "id": "2026020588",
+      "line": -1.5,
+      "market": "PL",
+      "match": "UTA @ VAN",
+      "model": "Day-0 Champion",
+      "release": "NHL-PL-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T02:00:00Z",
+      "selection": "UTA -1.5",
+      "win_push_loss": [
+        0.4763764263159573,
+        0.0,
+        0.5236235736840427
+      ]
+    },
+    {
+      "id": "2026020588",
+      "line": -1.5,
+      "market": "PL",
+      "match": "UTA @ VAN",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T02:00:00Z",
+      "selection": "UTA -1.5",
+      "win_push_loss": [
+        0.5070725885941414,
+        0.0,
+        0.49292741140585866
+      ]
+    },
+    {
+      "id": "2026020589",
+      "line": null,
+      "market": "ML",
+      "match": "CAR @ VGK",
+      "model": "Day-0 Champion",
+      "release": "NHL-ML-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T03:00:00Z",
+      "selection": "CAR",
+      "win_push_loss": [
+        0.6272066491063882,
+        0.0,
+        0.37279335089361176
+      ]
+    },
+    {
+      "id": "2026020589",
+      "line": null,
+      "market": "ML",
+      "match": "CAR @ VGK",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T03:00:00Z",
+      "selection": "CAR",
+      "win_push_loss": [
+        0.6534997435628771,
+        0.0,
+        0.34650025643712296
+      ]
+    },
+    {
+      "id": "2026020589",
+      "line": 6.5,
+      "market": "OU",
+      "match": "CAR @ VGK",
+      "model": "Day-0 Champion",
+      "release": "NHL-OU-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T03:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.47810554187431936,
+        0.0,
+        0.5218944581256806
+      ]
+    },
+    {
+      "id": "2026020589",
+      "line": 6.5,
+      "market": "OU",
+      "match": "CAR @ VGK",
+      "model": "V15 Conditional Count",
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "scheduled_utc": "2026-12-22T03:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.4308984570401296,
+        0.0,
+        0.5691015429598705
+      ]
+    },
+    {
+      "id": "2026020589",
+      "line": 6.5,
+      "market": "OU",
+      "match": "CAR @ VGK",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T03:00:00Z",
+      "selection": "Over",
+      "win_push_loss": [
+        0.5291360850719729,
+        0.0,
+        0.47086391492802715
+      ]
+    },
+    {
+      "id": "2026020589",
+      "line": -1.5,
+      "market": "PL",
+      "match": "CAR @ VGK",
+      "model": "Day-0 Champion",
+      "release": "NHL-PL-DAY0-V1-2026-10-25",
+      "scheduled_utc": "2026-12-22T03:00:00Z",
+      "selection": "CAR -1.5",
+      "win_push_loss": [
+        0.38221802872504035,
+        0.0,
+        0.6177819712749597
+      ]
+    },
+    {
+      "id": "2026020589",
+      "line": -1.5,
+      "market": "PL",
+      "match": "CAR @ VGK",
+      "model": "Week 8 Structural",
+      "release": "Legacy SegmentChampion (research)",
+      "scheduled_utc": "2026-12-22T03:00:00Z",
+      "selection": "CAR -1.5",
+      "win_push_loss": [
+        0.4074262743142193,
+        0.0,
+        0.5925737256857807
+      ]
+    }
+  ],
+  "rule": "Main full-game. Push returns stake.",
+  "schedule_sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e",
+  "source": {
+    "bytes": 133711,
+    "file": "NHL_Betsheet_2026-12-21.json",
+    "sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+    "timestamp": "2026-12-21T16:04:29.373357Z"
+  }
+}
