@@ -28,9 +28,14 @@ parser.add_argument("--ncaabb-history", type=Path)
 parser.add_argument("--legacy-cohorts", action="store_true")
 parser.add_argument("--historical-export", action="store_true")
 parser.add_argument("--history-start")
+parser.add_argument(
+    "--retrospective", type=Path, help="Private, pinned research comparison manifest"
+)
 args = parser.parse_args()
 default_config = Path(__file__).resolve().parents[3] / "data/accounts/ncaabb.json"
-if args.legacy_cohorts and (args.ncaabb_history or args.history_start):
+if args.legacy_cohorts and (
+    args.ncaabb_history or args.history_start or args.retrospective
+):
     parser.error("Use a single cash source")
 history_config = args.ncaabb_history or (
     default_config if not args.legacy_cohorts and default_config.is_file() else None
@@ -413,7 +418,14 @@ if "receipts.json" in hashes:
         ["Schedule intake", audit["mode"] + " at " + audit["cutoff"]]
     )
 if history:
-    apply_history(payload, history, history_config, args.history_start, board)
+    start = args.history_start
+    if start is None and payload["boardDate"] >= "2026-09-20":
+        start = "2026-09-20"
+    apply_history(payload, history, history_config, start, board)
+    if args.retrospective:
+        from comparison_input import attach
+
+        attach(payload, history, args.retrospective, history_config)
 deliver(payload, board, args.output, history, prev)
 if not args.payload_only:
     subprocess.run(

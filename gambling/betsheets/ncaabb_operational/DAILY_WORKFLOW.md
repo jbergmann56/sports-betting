@@ -1,5 +1,19 @@
 # NCAABB operational replay workflow
 
+## Phase 3 private comparison
+
+For the 2026 season from September 20 the exporter applies the owner's partial reporting start by default. The calendar cutoff and continuous coverage checks still apply. Rolling four weeks remain independent. An optional later start affects the labeled YTD window only.
+
+```sh
+python export_board.py "$RUN_DIR" --data-root "$PRIVATE_DATA_ROOT" --output "$OUTPUT.xlsx" --ncaabb-history "$ACCOUNT_CONFIG" --retrospective "$REVIEW_DIR/review.json"
+```
+
+Back up accounts, scoring and history databases first. Use the reconciled account revision. Run the separate frozen research review before exporting. Keep all files private. The input is a reviewed packet, not a generalized historical feature builder. For a pre-sealing historical run also supply --historical-export. Missing, changed or stale research evidence stops comparison export. Omit --retrospective to export only verified original history.
+
+- The review manifest uses schema ncaabb-retro-v1, releases mapping V4 binary and V5 parameter SHA-256 digests, and sha256 entries for packet.json, decisions.json, variants.csv and retro.csv. The review must preserve source receipts, cutoff rules, model and scorer hashes, and alternate snapshot results. File digests check consistency. They cannot authenticate a decision.
+- The packet contains fingerprint from the private history snapshot and tickets for all unmatched settled pregame singles. Each has ref, market, side, line, odds, regime and V4 and V5 objects with ev and segment. Use null EV for both if either model cannot be compared reliably. Empty segments cannot match an exact cohort. Original ticket facts come from accounts. Validate unique references, price, side, market, line and revision at export. Net values come only from the settled ledger.
+- Stop and regenerate the review if the ledger changes. Do not relabel an old packet with a new fingerprint. Repeated exports do not create links or change cash. Check the Retro decisions partition against the reviewed subset and the separate Cash coverage tab against the entire ledger. Remove the optional argument to return to verified-only output. Synthetic tests use no real account data.
+
 Research only. Receipt validation covers live schedule and forecast intake. Same-date model inputs remain independently prepared. Week 8 feature certification is open.
 
 1. Save the manually pasted Bovada board as `paste.txt`.
