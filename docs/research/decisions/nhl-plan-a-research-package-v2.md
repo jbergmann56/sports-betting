@@ -413,3 +413,4 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Prior-slate versus seven-day scoring benchmark, two development seasons](2026-12-21-nhl-seven-day-goal-benchmark.md)
 - [December 21 MomentumNHL pregame probabilities and expected goals](2026-12-21-nhl-momentum-pregame-enrollment.md)
 - [How prior-slate size affects recent scoring benchmarks](2026-12-21-nhl-prior-slate-size.md)
+- [Seven-day versus expanding season scoring average](2026-12-21-nhl-expanding-season-benchmark.md)
