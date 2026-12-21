@@ -1,0 +1,1142 @@
+{
+  "captured_ct": "2026-12-21T06:00:00-06:00",
+  "query": "complete recursive Git trees; path tokens kelly|portfolio|posterior|solver|sizing",
+  "branches": [
+    {
+      "branch": "archive/nhl-research-plan-a-20261207",
+      "head": "d08aaba9ac5d26d8a324e8686e457e6aae0b58a7",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "codex/nhl-plan-b-continuation",
+      "head": "a43c12760325e49179d879aee9fbb975c12a9ccc",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "codex/nhl-research-plan-a",
+      "head": "d559a59a12e55652b5cc4fc986d52f79aea3f170",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+          "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "docs/model-transfer-audit-20261124",
+      "head": "42a5bd0cfee34187acb65e952e61b2e09e761f47",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/core-scoring-betsheet",
+      "head": "09994bc6b8cf241d5bf253a456db388e3e722eeb",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-completed-results",
+      "head": "67dd53081ec610a339803a75a03bcc68c995278e",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-cross-assistant-replay",
+      "head": "d84053c209ead8c176ae84fb4d9d7b4f76c756c0",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-modeldata-integration",
+      "head": "9535d373bcfba9c8263c5b42631026d0e2c0b739",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-overnight-rehearsal",
+      "head": "a7266a2afcae76aeab6ee5476dd14c7affc33bcf",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/decisions/2026-12-03-nfl-kelly-defect.md",
+          "blob_sha": "a32b0fd3044b551e2c4212af0bc6708def966645",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-kelly-source-boundary.md",
+          "blob_sha": "0fdf81f559f407509cdfe87de413d420dab6ff52",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-keyed-kelly.md",
+          "blob_sha": "0841526a49073a3c648aba7a7402c4610c847237",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+          "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+          "blob_sha": "cd58bf6fc53da8608a4018db922ea72c9b613851",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+          "blob_sha": "e6dfc33be50eb5a4ed6d0faae541e009f2aa0aa4",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/KELLY_DEFECT.md",
+          "blob_sha": "d8f58357a62027c0c94a1790382ec8b0e587dc7f",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/kelly_guard.py",
+          "blob_sha": "c27c10914b4186d659768f52eef8e41613260369",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/keyed_kelly.py",
+          "blob_sha": "a3da6b2e16923d66a5ddb501dcf482f51bb72bdb",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/reproduce_kelly_defects.py",
+          "blob_sha": "f26ad9b00bd835e68729317bfdf4b4ed4bffe59e",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/tests/test_keyed_kelly.py",
+          "blob_sha": "e1bd979a8fd378e9f294cf09cec7f09881a6929e",
+          "type": "blob"
+        },
+        {
+          "path": "research/parlays/v2/NOV10_PORTFOLIO_REPLAY_V2.json",
+          "blob_sha": "46ac1515afffeccaccc049f8e8922cd4ca7db77f",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nfl_kelly_guard.py",
+          "blob_sha": "78dbef9deb1dbdcf19d2c73ff80b0410f0dce5ac",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-pasted-betsheet",
+      "head": "993a57a278f78e4d1cba53f19337236edb3687db",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-recovered-runs",
+      "head": "a931337c390c1eed6fb3850ad6743df43e083dfe",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/decisions/2026-12-03-nfl-kelly-defect.md",
+          "blob_sha": "a32b0fd3044b551e2c4212af0bc6708def966645",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-kelly-source-boundary.md",
+          "blob_sha": "0fdf81f559f407509cdfe87de413d420dab6ff52",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-keyed-kelly.md",
+          "blob_sha": "0841526a49073a3c648aba7a7402c4610c847237",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+          "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+          "blob_sha": "cd58bf6fc53da8608a4018db922ea72c9b613851",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+          "blob_sha": "e6dfc33be50eb5a4ed6d0faae541e009f2aa0aa4",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/KELLY_DEFECT.md",
+          "blob_sha": "d8f58357a62027c0c94a1790382ec8b0e587dc7f",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/kelly_guard.py",
+          "blob_sha": "c27c10914b4186d659768f52eef8e41613260369",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/keyed_kelly.py",
+          "blob_sha": "a3da6b2e16923d66a5ddb501dcf482f51bb72bdb",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/reproduce_kelly_defects.py",
+          "blob_sha": "f26ad9b00bd835e68729317bfdf4b4ed4bffe59e",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/tests/test_keyed_kelly.py",
+          "blob_sha": "e1bd979a8fd378e9f294cf09cec7f09881a6929e",
+          "type": "blob"
+        },
+        {
+          "path": "research/parlays/v2/NOV10_PORTFOLIO_REPLAY_V2.json",
+          "blob_sha": "46ac1515afffeccaccc049f8e8922cd4ca7db77f",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nfl_kelly_guard.py",
+          "blob_sha": "78dbef9deb1dbdcf19d2c73ff80b0410f0dce5ac",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-reproducibility-certification",
+      "head": "c1c90c211583588ecdc29b5cf1c455093a930764",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-results-candidate",
+      "head": "f734c534d7ad603c99dbc0d19931e74ba5136dfc",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/decisions/2026-12-03-nfl-kelly-defect.md",
+          "blob_sha": "a32b0fd3044b551e2c4212af0bc6708def966645",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-kelly-source-boundary.md",
+          "blob_sha": "0fdf81f559f407509cdfe87de413d420dab6ff52",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-keyed-kelly.md",
+          "blob_sha": "0841526a49073a3c648aba7a7402c4610c847237",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+          "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+          "blob_sha": "cd58bf6fc53da8608a4018db922ea72c9b613851",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+          "blob_sha": "e6dfc33be50eb5a4ed6d0faae541e009f2aa0aa4",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/KELLY_DEFECT.md",
+          "blob_sha": "d8f58357a62027c0c94a1790382ec8b0e587dc7f",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/kelly_guard.py",
+          "blob_sha": "c27c10914b4186d659768f52eef8e41613260369",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/keyed_kelly.py",
+          "blob_sha": "a3da6b2e16923d66a5ddb501dcf482f51bb72bdb",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/reproduce_kelly_defects.py",
+          "blob_sha": "f26ad9b00bd835e68729317bfdf4b4ed4bffe59e",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/tests/test_keyed_kelly.py",
+          "blob_sha": "e1bd979a8fd378e9f294cf09cec7f09881a6929e",
+          "type": "blob"
+        },
+        {
+          "path": "research/parlays/v2/NOV10_PORTFOLIO_REPLAY_V2.json",
+          "blob_sha": "46ac1515afffeccaccc049f8e8922cd4ca7db77f",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nfl_kelly_guard.py",
+          "blob_sha": "78dbef9deb1dbdcf19d2c73ff80b0410f0dce5ac",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-runtime-fold-20261208",
+      "head": "d6c1313b76c5c6fd4f1332f44ad6995a593c4abb",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/decisions/2026-12-03-nfl-kelly-defect.md",
+          "blob_sha": "a32b0fd3044b551e2c4212af0bc6708def966645",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-kelly-source-boundary.md",
+          "blob_sha": "0fdf81f559f407509cdfe87de413d420dab6ff52",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-keyed-kelly.md",
+          "blob_sha": "0841526a49073a3c648aba7a7402c4610c847237",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+          "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+          "blob_sha": "cd58bf6fc53da8608a4018db922ea72c9b613851",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+          "blob_sha": "e6dfc33be50eb5a4ed6d0faae541e009f2aa0aa4",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/KELLY_DEFECT.md",
+          "blob_sha": "d8f58357a62027c0c94a1790382ec8b0e587dc7f",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/kelly_guard.py",
+          "blob_sha": "c27c10914b4186d659768f52eef8e41613260369",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/keyed_kelly.py",
+          "blob_sha": "a3da6b2e16923d66a5ddb501dcf482f51bb72bdb",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/reproduce_kelly_defects.py",
+          "blob_sha": "f26ad9b00bd835e68729317bfdf4b4ed4bffe59e",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/tests/test_keyed_kelly.py",
+          "blob_sha": "e1bd979a8fd378e9f294cf09cec7f09881a6929e",
+          "type": "blob"
+        },
+        {
+          "path": "research/parlays/v2/NOV10_PORTFOLIO_REPLAY_V2.json",
+          "blob_sha": "46ac1515afffeccaccc049f8e8922cd4ca7db77f",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nfl_kelly_guard.py",
+          "blob_sha": "78dbef9deb1dbdcf19d2c73ff80b0410f0dce5ac",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-v11-authority",
+      "head": "37149f3295ab6b47a47cdd1d86a85cdba141f204",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/nhl-v11-release-run-pins",
+      "head": "47cd7f7d726ac3850614a10473d3591c2b5a3549",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/decisions/2026-12-03-nfl-kelly-defect.md",
+          "blob_sha": "a32b0fd3044b551e2c4212af0bc6708def966645",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-kelly-source-boundary.md",
+          "blob_sha": "0fdf81f559f407509cdfe87de413d420dab6ff52",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-keyed-kelly.md",
+          "blob_sha": "0841526a49073a3c648aba7a7402c4610c847237",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+          "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+          "blob_sha": "cd58bf6fc53da8608a4018db922ea72c9b613851",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+          "blob_sha": "e6dfc33be50eb5a4ed6d0faae541e009f2aa0aa4",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/KELLY_DEFECT.md",
+          "blob_sha": "d8f58357a62027c0c94a1790382ec8b0e587dc7f",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/kelly_guard.py",
+          "blob_sha": "c27c10914b4186d659768f52eef8e41613260369",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/keyed_kelly.py",
+          "blob_sha": "a3da6b2e16923d66a5ddb501dcf482f51bb72bdb",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/reproduce_kelly_defects.py",
+          "blob_sha": "f26ad9b00bd835e68729317bfdf4b4ed4bffe59e",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/tests/test_keyed_kelly.py",
+          "blob_sha": "e1bd979a8fd378e9f294cf09cec7f09881a6929e",
+          "type": "blob"
+        },
+        {
+          "path": "research/parlays/v2/NOV10_PORTFOLIO_REPLAY_V2.json",
+          "blob_sha": "46ac1515afffeccaccc049f8e8922cd4ca7db77f",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nfl_kelly_guard.py",
+          "blob_sha": "78dbef9deb1dbdcf19d2c73ff80b0410f0dce5ac",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "feature/research-import-nhl-20261208",
+      "head": "bea7a865bab97e8dcffcec682fcc526541c029d3",
+      "tree_complete": true,
+      "hits": [
+        {
+          "path": "docs/research/decisions/2026-12-03-nfl-kelly-defect.md",
+          "blob_sha": "a32b0fd3044b551e2c4212af0bc6708def966645",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-kelly-source-boundary.md",
+          "blob_sha": "0fdf81f559f407509cdfe87de413d420dab6ff52",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-04-nfl-keyed-kelly.md",
+          "blob_sha": "0841526a49073a3c648aba7a7402c4610c847237",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+          "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+          "blob_sha": "cd58bf6fc53da8608a4018db922ea72c9b613851",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+          "blob_sha": "e6dfc33be50eb5a4ed6d0faae541e009f2aa0aa4",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/nfl/KELLY_DEFECT.md",
+          "blob_sha": "d8f58357a62027c0c94a1790382ec8b0e587dc7f",
+          "type": "blob"
+        },
+        {
+          "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+          "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r3/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+          "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/portfolio_kelly.py",
+          "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+          "type": "blob"
+        },
+        {
+          "path": "legacy_models/nba_r4/test_kelly.py",
+          "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/kelly_guard.py",
+          "blob_sha": "c27c10914b4186d659768f52eef8e41613260369",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/keyed_kelly.py",
+          "blob_sha": "a3da6b2e16923d66a5ddb501dcf482f51bb72bdb",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/reproduce_kelly_defects.py",
+          "blob_sha": "f26ad9b00bd835e68729317bfdf4b4ed4bffe59e",
+          "type": "blob"
+        },
+        {
+          "path": "research/nfl/tests/test_keyed_kelly.py",
+          "blob_sha": "e1bd979a8fd378e9f294cf09cec7f09881a6929e",
+          "type": "blob"
+        },
+        {
+          "path": "research/parlays/v2/NOV10_PORTFOLIO_REPLAY_V2.json",
+          "blob_sha": "46ac1515afffeccaccc049f8e8922cd4ca7db77f",
+          "type": "blob"
+        },
+        {
+          "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+          "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nfl_kelly_guard.py",
+          "blob_sha": "78dbef9deb1dbdcf19d2c73ff80b0410f0dce5ac",
+          "type": "blob"
+        },
+        {
+          "path": "tests/test_nhl_sizing_governance_audit.py",
+          "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+          "type": "blob"
+        }
+      ]
+    }
+  ],
+  "unique_hits": [
+    {
+      "path": "docs/research/decisions/2026-12-03-nfl-kelly-defect.md",
+      "blob_sha": "a32b0fd3044b551e2c4212af0bc6708def966645",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-04-nfl-kelly-source-boundary.md",
+      "blob_sha": "0fdf81f559f407509cdfe87de413d420dab6ff52",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-04-nfl-keyed-kelly.md",
+      "blob_sha": "0841526a49073a3c648aba7a7402c4610c847237",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-06-nhl-adjusted-kelly-method-recovery.md",
+      "blob_sha": "d05680ab09476738735258c805170fd998488da9",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/nfl/2026-12-04-kelly-defect-results.json",
+      "blob_sha": "cd58bf6fc53da8608a4018db922ea72c9b613851",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/nfl/2026-12-04-kelly-defect-review.md",
+      "blob_sha": "e6dfc33be50eb5a4ed6d0faae541e009f2aa0aa4",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/nfl/KELLY_DEFECT.md",
+      "blob_sha": "d8f58357a62027c0c94a1790382ec8b0e587dc7f",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/sizing_governance_audit.py",
+      "blob_sha": "0fbdc3c90f91b165c12bf82521f3e44eed8106a1",
+      "type": "blob"
+    },
+    {
+      "path": "legacy_models/nba_r3/KELLY_TEST_RESULTS.json",
+      "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+      "type": "blob"
+    },
+    {
+      "path": "legacy_models/nba_r3/portfolio_kelly.py",
+      "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+      "type": "blob"
+    },
+    {
+      "path": "legacy_models/nba_r3/test_kelly.py",
+      "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+      "type": "blob"
+    },
+    {
+      "path": "legacy_models/nba_r4/KELLY_TEST_RESULTS.json",
+      "blob_sha": "81bc7e916c37ae177cb8c2ba447a9632243a2f2c",
+      "type": "blob"
+    },
+    {
+      "path": "legacy_models/nba_r4/portfolio_kelly.py",
+      "blob_sha": "8d1ded48b4e5cb993c6cd79785d44b5a62184d10",
+      "type": "blob"
+    },
+    {
+      "path": "legacy_models/nba_r4/test_kelly.py",
+      "blob_sha": "1264639757aa19e0f2ae797d6a1a85e843e01c64",
+      "type": "blob"
+    },
+    {
+      "path": "research/nfl/kelly_guard.py",
+      "blob_sha": "c27c10914b4186d659768f52eef8e41613260369",
+      "type": "blob"
+    },
+    {
+      "path": "research/nfl/keyed_kelly.py",
+      "blob_sha": "a3da6b2e16923d66a5ddb501dcf482f51bb72bdb",
+      "type": "blob"
+    },
+    {
+      "path": "research/nfl/reproduce_kelly_defects.py",
+      "blob_sha": "f26ad9b00bd835e68729317bfdf4b4ed4bffe59e",
+      "type": "blob"
+    },
+    {
+      "path": "research/nfl/tests/test_keyed_kelly.py",
+      "blob_sha": "e1bd979a8fd378e9f294cf09cec7f09881a6929e",
+      "type": "blob"
+    },
+    {
+      "path": "research/parlays/v2/NOV10_PORTFOLIO_REPLAY_V2.json",
+      "blob_sha": "46ac1515afffeccaccc049f8e8922cd4ca7db77f",
+      "type": "blob"
+    },
+    {
+      "path": "tests/golden/fixtures/NCAAFB_20261102/inputs/posterior_quadrature.csv",
+      "blob_sha": "97396e6f46a356ecff76f864681f6950fa56e076",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_nfl_kelly_guard.py",
+      "blob_sha": "78dbef9deb1dbdcf19d2c73ff80b0410f0dce5ac",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_nhl_sizing_governance_audit.py",
+      "blob_sha": "74c5a1f43db2229bdb76c895a94af9205962cc31",
+      "type": "blob"
+    }
+  ]
+}
