@@ -2,10 +2,18 @@ import csv,math,zipfile,io,os,json,argparse,sys
 from pathlib import Path
 from cash_cohorts import load
 read=lambda p:list(csv.DictReader(open(p)))
-parser=argparse.ArgumentParser();parser.add_argument('run_dir',type=Path);parser.add_argument('--data-root',type=Path,required=True);parser.add_argument('--previous',type=Path);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--provenance',type=Path);parser.add_argument('--payload-only',action='store_true');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('run_dir',type=Path);parser.add_argument('--data-root',type=Path,required=True);parser.add_argument('--previous',type=Path);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--provenance',type=Path);parser.add_argument('--payload-only',action='store_true');parser.add_argument('--ncaabb-history',type=Path);parser.add_argument('--legacy-cohorts',action='store_true');args=parser.parse_args()
+default_config=Path(__file__).resolve().parents[3]/'data/accounts/ncaabb.json'
+history_config=args.ncaabb_history or (default_config if default_config.is_file() else None)
+if not history_config and not args.legacy_cohorts:parser.error('Missing NCAABB history configuration. For historical replay only use --legacy-cohorts.')
+history=None
+if history_config:
+ sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+ from gambling.accounts.ncaabb_history import refresh,apply
+ history=refresh(history_config)
 board=read(args.run_dir/'board.csv');v4={(r['game_id'],r['market']):r for r in read(args.run_dir/'v4.csv')} if (args.run_dir/'v4.csv').exists() else {};v5={(r['game_id'],r['market'],r['side']):r for r in read(args.run_dir/'v5opp.csv')} if (args.run_dir/'v5opp.csv').exists() else {};prev={(r['Game ID'],r['Market'],r['Side'],r['Model']) for r in read(args.previous)} if args.previous else set()
-lookup=load(args.data_root)
-manifest=json.loads((args.data_root/'cash_manifest.json').read_text())
+lookup=None if history else load(args.data_root)
+manifest={'as_of_date':str(history['span'][3].date())} if history else json.loads((args.data_root/'cash_manifest.json').read_text())
 context=json.loads(args.provenance.read_text()) if args.provenance else {}
 forecast_dates=sorted({g['provider_date'] for g in board if g.get('provider_date')})
 def num(x):
@@ -42,7 +50,7 @@ for g in board:
      status='RESEARCH ONLY - shadow' if ev is not None else 'UNSCORED - push estimate missing'
      if ev is not None:assert abs(ev-(1-push)*(p*profit(o)-(1-p)))<1e-9
     new=('Existing positive' if (g['game_id'],m,side,model) in prev else ('New positive' if args.previous else 'No previous sheet')) if ev is not None and ev>0 else None
-    l,r=lookup({'Market':m,'Model':model,'Side':side,'Original tier':tier,'Exact structural segment':seg}) if ev is not None else ('Unavailable',None)
+    l,r=lookup({'Market':m,'Model':model,'Side':side,'Original tier':tier,'Exact structural segment':seg}) if ev is not None and lookup else ('Unavailable',None)
     if r:
      n=int(r['bets']);cash=int(r['pnl_cents'])/100;stake=int(r['risk_cents'])/100;h=[l,n,stake,cash/n,cash/stake if stake else None,cash]
     else:h=[l,None,None,None,None,None]
@@ -51,9 +59,7 @@ for g in board:
 assert len(rows)==len(board)*12
 assert len({(r[1],r[2],r[3],r[7]) for r in rows})==len(rows)
 assert all(r[11]>0 for r in positives)
-with open(args.output.with_suffix(".positive.csv"),"w") as f:
- writer=csv.writer(f);writer.writerow(headers);writer.writerows(positives)
-for r in positives:print('POS',r)
+
 provenance=[['Quote','User pasted board; quote timing unverified; no live availability asserted'],['Model','Recovered frozen V4 production candidate and V5 prospective research shadow; prior feature snapshot retained'],['Cash','Bovada settled ledger through '+manifest['as_of_date']+'; exact or labeled fallback cohort, not additive'],['Baseline','T-Rank archived forecast captures: '+(', '.join(forecast_dates) or 'unavailable')+'; moneyline only repriced'],['Kelly','V4 recorded zero authorization; V5 adjusted Kelly unavailable'],['Scope','Twelve rows per matchup; missing prices and blocked inputs explicit'],['Timing','Tip CT from supplied board or reference; current game status not verified'],['Research','No retraining, promotion or authorized wagers']]
 for key,label in [('rating_source','Ratings'),('count_source','Game counts'),('venue','Venue'),('season_week','Week'),('first_tip','First tip')]:
  if context.get(key):provenance.append([label,str(context[key])])
@@ -62,6 +68,12 @@ payload={'boardDate':board[0]['game_date'],'status':'RESEARCH ONLY','cashAsOf':m
          'modelSources':context,'headers':headers,'positiveSignals':positives,'allContracts':rows,
          'baseline':baseline,'matchBoard':[[g['tip'],g['away_team'],g['home_team']]+[num(g[k]) for k in ['away_spread','spread_away_odds','spread_home_odds','away_moneyline','home_moneyline','total_line','over_odds','under_odds']] for g in board],
          'provenance':provenance}
+if history:
+ apply(payload,history)
+ positives=payload['positiveSignals']
+with open(args.output.with_suffix(".positive.csv"),"w",newline="") as f:
+ writer=csv.writer(f);writer.writerow(headers);writer.writerows(positives)
+for r in positives:print('POS',r)
 args.output.with_suffix('.json').write_text(json.dumps(payload,indent=2,allow_nan=False)+'\n')
 if args.payload_only:
  print(f'Exported {len(rows)} contracts and {len(positives)} positive signals to {args.output.with_suffix(".json")}')

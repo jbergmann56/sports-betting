@@ -152,6 +152,21 @@ class WeeklyPackage(unittest.TestCase):
             con.commit()
         self.assertFalse(load_sheet_rows(self.scoring, self.data)[0][0]["_receipt_sha"])
 
+    def test_shared_history_revision_preserves_nba_and_still_detects_changes(self):
+        from unittest.mock import patch
+        from gambling.accounts.sheet_links import current_linker, LINKER
+        self.assertFalse(current_linker(LINKER + "0"))
+        self.assertFalse(current_linker(LINKER + "/invalid"))
+        self.assertTrue(current_linker(LINKER + "/NCAABB-BLOCKED"))
+        history = dict(dq=1, rows=[], fingerprint="a"*64)
+        with patch("gambling.accounts.ncaabb_history.configured", return_value=history):
+            self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "LINKED")
+            self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "UNCHANGED")
+            self.assertEqual(len(signal_links(self.acct)["links"]), 1)
+            self.assertTrue(weekly_report(self.acct, self.data, self.data / "out")["reconciliation"]["balanced"])
+            history["fingerprint"] = "b"*64
+            self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "LINKED")
+
     def test_old_version_and_tampered_receipt_cannot_supply_cash(self):
         from unittest.mock import patch
         with patch("gambling.accounts.sheet_links.LINKER", "legacy"):

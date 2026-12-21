@@ -267,7 +267,7 @@ def game_coverage(rows, *, expected_rows=10):
         }
 
 
-def refresh(paths, replay=None):
+def refresh(paths, replay=None, *, combined=False):
     members = verified_members(ARCHIVE)
     now = datetime.now(timezone.utc)
     out = (
@@ -385,6 +385,7 @@ def refresh(paths, replay=None):
         extension,
         audit,
         board,
+        combined=combined,
     )
 
 
@@ -412,13 +413,18 @@ def side_reports(paths, out, replay, source, at, rows, schedule):
 
 
 def publish(
-    out, replay, cap, at, scored, observed, rows, tracking, account, schedule, extension, audit, board
+    out, replay, cap, at, scored, observed, rows, tracking, account, schedule, extension, audit, board,
+    *, combined=False,
 ):
+    # Keep the sealed history ledger and scoreboard at their original paths.
+    views = out / "original_r13" if combined else out
+    if combined:
+        views.mkdir()
     write_csv(out / "all.csv", rows)
     coverage = list(game_coverage(rows))
-    write_csv(out / "coverage.csv", coverage)
+    write_csv(views / "coverage.csv", coverage)
     positive = [r for r in rows if r["ev"] is not None and r["ev"] > 0]
-    write_csv(out / "positive_ev.csv", positive, list(rows[0]))
+    write_csv(views / "positive_ev.csv", positive, list(rows[0]))
     counts = Counter(r["numeric_score_status"] for r in rows)
     summary = dict(
         scope=SCOPE,
@@ -465,8 +471,8 @@ def publish(
     }
     if chat["eligible_records"] != len(positive) or len(rows) != len(export["rows"]):
         raise ValueError("Presentation parity failed")
-    write_views(out, chat, export, summary | presentation, True)
-    write_analysis(out, summary, schedule, rows, tracking, account)
+    write_views(views, chat, export, summary | presentation, True)
+    write_analysis(views, summary, schedule, rows, tracking, account)
     receipt = dict(
         summary,
         archive_sha256=ARCHIVE_SHA,
@@ -486,7 +492,8 @@ def publish(
         feature_cutoff=FREEZE,
         observed=observed,
         quotes_sha256=sha(cap.quotes_csv().encode()),
-        files={p.name: sha(p.read_bytes()) for p in out.iterdir() if p.is_file()},
+        files={p.relative_to(out).as_posix(): sha(p.read_bytes())
+               for p in out.rglob("*") if p.is_file()},
     )
     save(out / "run_receipt.json", receipt)
     return dict(summary, output=str(out))

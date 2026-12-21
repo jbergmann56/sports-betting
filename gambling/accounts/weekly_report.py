@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Optional
 from zoneinfo import ZoneInfo
 
-from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, LINKER, SIGNAL_CLASSES
+from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, SIGNAL_CLASSES, current_linker
 
 REPORT = "gambling.accounts.weekly_report/3"
 CT = ZoneInfo("America/Chicago")
@@ -239,7 +239,7 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
         if lr is None:
             raise RuntimeError("no link run yet: run `python -m gambling accounts link` after the import")
         rid = lr["accounts_run_id"]
-        if lr["linker"] != LINKER or rid != con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]:
+        if not current_linker(lr["linker"]) or rid != con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]:
             raise RuntimeError("stale attribution evidence, rerun accounts link before reporting")
         links = [dict(r) for r in con.execute("SELECT * FROM ticket_sheet_links WHERE link_run_id=? "
                                               "ORDER BY placed_utc, bovada_reference, link_no", (lr["link_run_id"],))]

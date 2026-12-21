@@ -159,3 +159,9 @@ The NFL archive replay dispatches by stored pipeline version. Versions 1–3 pre
 ## NBA attribution · linker /5
 
 The accounts linker checks the original Bovada response against fetch_attempts and quote_observations, then requires placement before both recorded starts or the event-specific reviewed official bound. The existing append-only schema stores detailed evidence in reason. No migration. See the [P0 verification](reconciliation/2026-12-21-nba-p0-verification.md).
+
+## NCAABB running history
+
+An optional private ncaabb.json beside the accounts database enables the original-score ledger. The configuration names accounts, model and store (a dedicated ncaabb_history.sqlite) as absolute paths. Its evidence mapping binds review, archive_a, archive_b and the reviewed scoring ZIP filenames to path and sha256. Keep all these inputs and outputs outside version control. The review hash freezes the initial verified set. New receipts come from exact champion account links, recorded baseline scores or explicit original_prebet references. Both release aliases must resolve to the registered V4 release.
+
+The shared link command and post-cleanse path refresh this ledger. After a passing cleanse a history failure is reported separately because the account commit has finished. Correct the evidence and rerun accounts link. A new fingerprint appends a history run in one transaction. Replays verify the persisted rows. Sealed sheet rows and historical score evidence remain separate. PRE_ARCHIVE is valid for a historical score that predates sealed sheets. Query latest_ncaabb_attribution in the private store for historical decisions. Never use that view after a failed refresh without validating its DQ run and fingerprint against current evidence.

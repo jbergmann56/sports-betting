@@ -35,3 +35,9 @@ The broader selection passed 140 tests, including frozen NBA and NHL reconciliat
 python -B -m unittest tests.test_sheet_links tests.test_weekly_report tests.test_nba_policy_fields tests.test_nba_master_view tests.test_nba_priorities tests.test_wager_attribution tests.test_reconcile tests.test_accounts_balance_exception tests.test_accounts_cleanse tests.test_accounts_import tests.test_accounts_ledger tests.test_accounts_nonsports tests.test_accounts_profile tests.test_retro_nfl
 python -B -m unittest tests.test_sheet_links tests.test_weekly_report tests.test_nba_policy_fields
 ```
+
+## Shared account integration
+
+The subsequent integration of PR #121 enables a separate NCAABB history fingerprint. Linker /5 retains that suffix in the revision and compares both the full revision and the link rows before reusing a run. NBA accepts only its own version with a recognized suffix. The integrated test covers stale versions, a changed history fingerprint, weekly reconciliation and the NBA consumer. The separate NCAABB ledger is outside NBA attribution authority.
+
+At b33e25d the full discovery run completed 1,590 tests with 73 skips and zero failures in a checkout created with core.autocrlf=false. The default Windows checkout converted three parlay fixtures to CRLF. All three original Git blobs matched their expected hashes. After integrating main the focused account, NBA, NCAABB and NCAAFB suite completed 89 tests with two skips and zero failures.

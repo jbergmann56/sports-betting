@@ -221,7 +221,7 @@ class MovedRunFolders(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             moved = Path(d) / "daily/NBA/2026-12-10/20261210T135832Z/slates/2026-12-10"
             moved.mkdir(parents=True)
-            rec = "C:\\Github\\Sports-Betting\\data\\daily\\NBA\\runs\\2026-12-10\\20261210T135832Z\\slates\\2026-12-10"
+            rec = str(Path(d) / "old" / "daily/NBA/runs/2026-12-10/20261210T135832Z/slates/2026-12-10").replace("/", "\\")
             self.assertEqual(_local_run_dir(rec, Path(d)), moved)
             self.assertFalse(_local_run_dir(rec.replace("135832Z", "999999Z"), Path(d)).is_dir())
 

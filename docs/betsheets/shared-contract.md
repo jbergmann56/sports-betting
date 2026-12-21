@@ -346,3 +346,25 @@ authorization, cash and positive-signal counts are unchanged.
 ## NBA linked cash · candidate /5
 
 An outdated link run blocks linked NBA cash until relinked. Keep values blank and show the coverage reason. Preserve settlement separately. See [NBA attribution verification](../reconciliation/2026-12-21-nba-p0-verification.md).
+
+### Primary NCAAFB output · December 21, 2026
+
+Fresh morning runs publish the combined interactive board, workbook, positive
+CSV, coverage, display exports and analysis report at the top of the run.
+Use `primary_receipt.json` to confirm publication and verify the files.
+The eight-column board retains its Positive EV default. Count strictly
+positive unconditional EV rows by model and market. Deduplicate by event,
+market and side for distinct selections, and by event for games. Report
+the intersection of Phase 6 and Phase 7 selections separately. Exclude the
+outcome-only challenger, conditional estimates and missing EV from these counts.
+
+The original ledger `all.csv` and `run_receipt.json` stay at the root for
+tracking and grading. Their scope is R13 only. The sealed R13 reference views
+live in `original_r13/`. The combined ledger is `daily_betsheet/all.csv`.
+The nested receipt pins its parent and the primary receipt pins both.
+Prior outputs, model eligibility, EV, Kelly, account data and score history
+remain unchanged. A separate historical export must use a fresh directory.
+
+## NCAABB running account history
+
+A configured export verifies current sources at export time. Its only cash cohort is frozen V4 version, market and exact structural segment with an explicit verified original link. Distinct settled references are counted once per cohort. Repeated board rows may overlap. Empty and unsupported periods stay null. Coverage of the four completed Monday–Sunday Chicago weeks and the calendar year is tested independently. Only the latter requires continuous coverage beginning January 1. Neither a live ticket nor a void, challenger signal or price-only match contributes.

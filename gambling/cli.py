@@ -55,16 +55,25 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
     import subprocess
     from .betsheets.ncaafb.bowls import refresh
     try:
-        phases = getattr(args, "include_phases", False)
+        phases = getattr(args, "include_phases", None)
+        if phases is None:
+            phases = not args.replay
         if phases and args.replay:
             raise ValueError("Phase comparisons require a fresh run, not a replay")
-        result = refresh(paths, args.replay)
+        result = refresh(paths, args.replay, combined=phases)
         if phases and result.get("status") != "RESULTS_ONLY":
             try:
                 from .betsheets.ncaafb.morning_phases import publish_daily
-                result["daily_betsheet"] = publish_daily(paths, Path(result["output"]))
+                from .betsheets.ncaafb.morning_report import publish_primary
+                run = Path(result["output"])
+                daily = publish_daily(paths, run)
+                primary = publish_primary(run, run)
+                result = {**primary, "positive_rows": daily["positive_rows"],
+                          "positive_contracts": daily["positive_contracts"], "model_rows": daily["model_rows"],
+                          "capture": daily["capture"], "selection_utc": daily["selection_utc"],
+                          "production": "NO", "daily_betsheet": daily, "original_reference": result}
             except Exception as exc:
-                print(f"Original R13 output preserved at {result['output']}", file=sys.stderr)
+                print(f"Original R13 reference preserved at {Path(result['output']) / 'original_r13'}", file=sys.stderr)
                 raise ValueError(f"Combined betsheet blocked: {exc}") from exc
         _emit(result)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
@@ -729,11 +738,13 @@ def build_parser() -> argparse.ArgumentParser:
     parlay.add_argument("--limit", type=int, default=8)
     parlay.set_defaults(handler=cmd_parlays)
 
-    bowls = commands.add_parser("ncaafb-refresh", help="Refresh the 2026 R13 postseason research sheet")
+    bowls = commands.add_parser("ncaafb-refresh", help="Refresh the combined NCAAFB postseason research sheet")
     bowls.add_argument("--replay", type=Path, metavar="RUN_DIR", help="Replay archived inputs offline")
-    bowls.add_argument("--include-phases", action="store_true",
-                       help="Add Phase 6 and Phase 7 research prices and the frozen postseason challenger outlook")
-    bowls.set_defaults(handler=cmd_ncaafb_refresh)
+    views = bowls.add_mutually_exclusive_group()
+    views.add_argument("--include-phases", action="store_true", help="Combined sheet (default for fresh runs)")
+    views.add_argument("--original-only", dest="include_phases", action="store_false",
+                       help="Publish only the original R13 reference")
+    bowls.set_defaults(handler=cmd_ncaafb_refresh, include_phases=None)
 
     grab = commands.add_parser("fetch", help="Capture Bovada main-market odds to files (read-only)")
     grab.add_argument("--sports", help="Comma list of NFL,NCAAFB,NBA,NCAABB,NHL (default: all)")

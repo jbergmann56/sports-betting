@@ -42,7 +42,7 @@ from gambling.betsheets import contract as c
 LINKER = "gambling.accounts.sheet_links/5"
 ADMISSIBLE_SEAL = "INTACT"
 SEALED_SHEET = "betsheet_v1.csv"
-SPORTS = ("NBA", "NFL")
+SPORTS = ("NBA", "NFL", "NCAABB")
 SIGNAL_CLASSES = ("SHEET_SIGNAL_EXACT", "SHEET_SIGNAL_PRICE_DIFF")
 # research EV buckets (agreed with ChatGPT 2026-12-09): lower bound inclusive, upper bound exclusive
 EV_BUCKETS = ((0.0, "EV_NEGATIVE"), (0.02, "EV_0_2"), (0.05, "EV_2_5"), (0.10, "EV_5_10"), (float("inf"), "EV_10_PLUS"))
@@ -530,6 +530,25 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
     """Append one link run for the latest accounts import; return its summary."""
     from gambling.accounts.importer import open_accounts_db
     rid, tickets = load_tickets(accounts_db)
+    from .ncaabb_history import configured
+    try:
+        history = configured(accounts_db, scoring_db) if "NCAABB" in sports else None
+    except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+        import warnings
+        warnings.warn(f"NCAABB original cash BLOCKED ({type(exc).__name__}). Check private evidence and DQ.")
+        history = None
+        revision_suffix = "/NCAABB-BLOCKED"
+    else:
+        revision_suffix = ""
+    decisions = {}
+    revision = LINKER + revision_suffix
+    if history:
+        if history["dq"] != rid:
+            raise ValueError("Account run changed during NCAABB refresh")
+        decisions = {row["ref"]: row["decision"] for row in history["rows"]}
+        if set(decisions) != {t["bovada_reference"] for t in tickets if t["sport"] == "NCAABB"}:
+            raise ValueError("NCAABB ticket population changed")
+        revision += "/" + history["fingerprint"]
     rows, seals = load_sheet_rows(scoring_db, data_dir, sports)
     first = {}
     for r in rows:
@@ -539,6 +558,12 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
     out, counts = [], {}
     for t in tickets:
         links = classify(t, rows, first)
+        if revision_suffix and t["sport"] == "NCAABB":
+            for link in links:
+                link["reason"] = (link.get("reason") or "") + " | Original cash: BLOCKED"
+        if history and t["sport"] == "NCAABB":
+            for link in links:
+                link["reason"] = (link.get("reason") or "") + " | Original cash: " + decisions[t["bovada_reference"]]
         for i, lk in enumerate(links, 1):
             out.append({**lk, "link_no": i, "is_primary": int(i == 1)})
         counts[links[0]["attribution_class"]] = counts.get(links[0]["attribution_class"], 0) + 1
@@ -551,12 +576,12 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
         prior = con.execute(f"SELECT {', '.join(cols)} FROM ticket_sheet_links WHERE link_run_id=? "
                             "ORDER BY bovada_reference, link_no", (prev[5],)).fetchall() if prev else []
         current = sorted((tuple(lk.get(k) for k in cols) for lk in out), key=lambda r: r[:2])
-        if (prev and prev[0] == rid and prev[1] == sha and prev[3] == LINKER
+        if (prev and prev[0] == rid and prev[1] == sha and prev[3] == revision
                 and json.loads(prev[4]) == list(sports) and list(map(tuple, prior)) == current):
             return {"status": "UNCHANGED", "accounts_run_id": rid, "counts": json.loads(prev[2])}
         cur = con.execute("INSERT INTO link_runs (accounts_run_id, created_utc, linker, scoring_db_sha256, sports, "
                           "counts_json) VALUES (?, ?, ?, ?, ?, ?)",
-                          (rid, (now or datetime.now(timezone.utc)).isoformat(), LINKER, sha, json.dumps(list(sports)),
+                          (rid, (now or datetime.now(timezone.utc)).isoformat(), revision, sha, json.dumps(list(sports)),
                            json.dumps(counts, sort_keys=True)))
         lrid = cur.lastrowid
         con.executemany(f"INSERT INTO ticket_sheet_links ({', '.join(COLUMNS)}) VALUES ({', '.join('?' * len(COLUMNS))})",
@@ -570,6 +595,13 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
             "runs_without_folder": sorted(k for k, v in seals.items() if v == "FOLDER_MISSING")}
 
 
+def current_linker(revision: str) -> bool:
+    """The optional NCAABB history fingerprint does not supersede the NBA linker."""
+    version, _, suffix = revision.rpartition("/")
+    return revision == LINKER or (version == LINKER and (suffix == "NCAABB-BLOCKED" or
+           (len(suffix) == 64 and all(c in "0123456789abcdef" for c in suffix))))
+
+
 def signal_links(accounts_db: Path) -> Optional[dict]:
     """The latest link run's settled signal links (exact and price-difference, D2), for the sheet's cash columns.
     None when no link run exists yet (the sheet then falls back to the legacy strict links)."""
@@ -581,7 +613,7 @@ def signal_links(accounts_db: Path) -> Optional[dict]:
             return None
         if meta is None:
             return None
-        if meta[2] != LINKER or meta[1] != con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]:
+        if not current_linker(meta[2]) or meta[1] != con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]:
             return {"link_run_id": meta[0], "accounts_run_id": meta[1], "links": [], "blocked": "RELINK_REQUIRED"}
         rows = con.execute("SELECT release_id, market, segment, risk_cents, net_pnl_cents, settled_utc FROM "
                            "ticket_sheet_links WHERE link_run_id=? AND attribution_class IN (?, ?) "
