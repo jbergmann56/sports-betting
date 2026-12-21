@@ -1,24 +1,23 @@
 # NCAABB operational replay workflow
 
-Status: same-date replay only; research authorization. No fresh-date feature certification.
+Research only. Receipt validation covers live schedule and forecast intake. Same-date model inputs remain independently prepared. Week 8 feature certification is open.
 
 1. Save the manually pasted Bovada board as `paste.txt`.
 2. Supply a same-date, independently prepared feature reference CSV containing the original frozen model inputs and baseline forecasts. Do not reuse a different date's features. Missing or ambiguous reference matches fail closed. Reference tip times are retained if the paste omits them.
 3. Use the recovered scorer bundle as `MODEL_ROOT` (contains run28, overlay and stage). Run in a new output directory:
 
 ```sh
-python replay_board.py paste.txt --reference "$REFERENCE" --date YYYY-MM-DD --root "$MODEL_ROOT" --output "$RUN_DIR"
+python replay_board.py paste.txt --reference "$REFERENCE" --date YYYY-MM-DD --root "$MODEL_ROOT" --sources "$SOURCES" --output "$RUN_DIR"
 python export_board.py "$RUN_DIR" --data-root "$PRIVATE_DATA_ROOT" --output "$OUTPUT.xlsx"
 ```
 
-If the Python `artifact_tool` package is unavailable, create the same contract
-and positive-signal payload with `--payload-only`, then build the workbook
-with the supported JavaScript runtime:
+Run from this directory with the project installed or on PYTHONPATH. Use a fresh output stem. For private reconciled history pass `--ncaabb-history CONFIG` or use the local account configuration. Supply `--history-start 2026-09-20` for the requested partial-year display. Coverage must be continuous through the ledger cutoff. The default remains calendar YTD. Current history after the first tip cannot be used to restate an older board. An isolated historic ledger still requires `--legacy-cohorts` and a validated cash manifest.
 
-```sh
-python export_board.py "$RUN_DIR" --data-root "$PRIVATE_DATA_ROOT" --output "$OUTPUT.xlsx" --payload-only
-node build_workbook.mjs "$OUTPUT.json" "$OUTPUT.xlsx"
-```
+The source folder contains a JSON array in `manifest.json` and the original response bytes. Each entry has `file`, `url`, `captured` (offset ISO timestamp) and `sha256`. Use ESPN Division I men's scoreboard files YYYYMMDD.json for yesterday, today and tomorrow, plus trank.json from the current season's Bart Torvik super schedule. The required set must be no older than 30 minutes. Older history files retain their original capture times. Preserve official team IDs, neutral venue, original event ID, and tip. A single reversed neutral match is permitted. Started, unavailable or uncertified games stay blocked. The current live feature gate closes from December 21, 2026 until the transition is certified separately.
+
+For prior CT dates use `--archive` on replay. A historical source manifest may omit the next day. Without sources this option only replays a frozen same-date reference. Use `--historical-export` on the exporter only for old reports that predate per-file hash recording. Keep the originals. Do not reclassify these exports as fresh intake. No sportsbook requests occur. Manual paste time and bookmaker event and market-side IDs remain unknown. Never use ESPN IDs as bookmaker IDs.
+
+The default exporter uses Node with the bundled artifact-tool runtime. Set NODE_BINARY and CODEX_PRIMARY_RUNTIME_NODE_MODULES if needed. It produces .json, .positive.csv, .html and .xlsx plus a .manifest.json containing their hashes and revision. Check the manifest before consuming any output. Use `--payload-only` to omit Excel. Each delivery uses one ledger snapshot and leaves unsupported cash blank. Keep all inputs and outputs private.
 
 The payload includes the full contract inventory, positive-signal rows, cash
 attribution labels, baseline rows and provenance. `--provenance` accepts an
@@ -31,6 +30,6 @@ For a subsequent same-date board, pass `--previous "$PREVIOUS.positive.csv"` to 
 
 The cash loader requires `cash_manifest.json` in PRIVATE_DATA_ROOT with `schema_version: 1`, `sport: NCAABB`, `as_of_date` (ISO calendar date), `covered_markets` (lowercase list of markets in parent cohort report), `settled_totals` (bets, pnl_cents, risk_cents), and `sources` entries for `ledger`, `cohorts`, `exact_segments` (each with relative path and SHA-256). Supply independently reconciled control totals and refreshed cohort evidence for each ledger version. The loader checks hashes, unique settled wager IDs, cutoff dates, control totals and parent market reconciliation. Exact and retrospective cohort membership still relies on the supplied attribution report; this is not independent wager-level attribution certification. Never commit private ledgers or wager-level exports. Exact structural segment, original model-tier, retrospective role-tier and market-only returns are distinct, nonadditive cohorts. Unknown is not zero. Baseline forecasts must carry their capture date. No paper substitution, model promotion or automatic wager authorization.
 
-Regression evidence: 45-game replay (44 scored) and 7-game replay (7 scored); prior numerical scorer parity 24,480 cells. Repeated evening export after Game ID fix: 4/4 existing, zero false new. Fresh-date input acquisition and refreshed T-Rank retrieval remain outside this replay implementation. Prior raw paste fixtures were reconstructed, not independently archived.
+Regression evidence: 45-game replay (44 scored) and 7-game replay (7 scored); prior numerical scorer parity 24,480 cells. Repeated evening export after Game ID fix: 4/4 existing, zero false new. Source acquisition remains external. The receipt-backed path validates the supplied responses. Prior raw paste fixtures were reconstructed, not independently archived.
 
 Repository acceptance: the exporter and replay interface must be tested together with the committed parser and cash loader before release. The pregame metadata gate is separate and does not authenticate sources. Do not consider a gate pass production authorization.

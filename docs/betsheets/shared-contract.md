@@ -1,5 +1,9 @@
 # Shared bet-sheet output contract
 
+## NCAABB manual research export · December 21, 2026
+
+The [manual workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) produces the [eight-column view](all-sports-inline.md), positive CSV, full Excel and JSON from a single revision. A separate manifest binds the files. The blocked view opens all contracts with reasons in details. A scored board opens positive EV. Full workbooks retain both spread sides and prices, missing pairs, original timestamps, tip source, independent moneyline comparisons, attribution coverage and provenance. The explicit partial-year option labels its actual start and preserves the separate calendar check.
+
 Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
 
 The [shared eight-column betsheet](all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules. Each inline table saves and resets its filters independently by root ID.

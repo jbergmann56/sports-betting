@@ -1,5 +1,11 @@
 # Migration roadmap — reproducibility before automation
 
+## NCAABB Phase 1 · December 21, 2026
+
+- [x] Implement and locally exercise receipt validation, as-of scores, neutral-site orientation, one export revision, account coverage and a blocked board. See the [daily workflow](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md). December 17 model values held across two ledger revisions. December 18 replay preserved 360 contracts. December 21 matched 41 games, 222 offered sides, 58 moneyline comparisons and 492 model rows. The isolated inferred-week fixture retained 25 positives. Live scoring stayed blocked.
+- [x] Local checks with `python -m unittest discover -s tests -p "test_ncaabb*.py" -v` passed 103 and skipped two external fixtures. `node tests/inline_boards.cjs` passed. Private workbook and browser checks covered the positive and all-blocked views. The unavailable original handoff test bundle was replaced by independent checks.
+- [ ] Review, integration and deployment remain separate. Keep Week 8 certification, original quote identity and timing, missing priors and remaining ticket attribution open. No model, historical EV, tier, authorization or realized P&L change.
+
 ## All-sports in-chat default · December 19, 2026
 
 - [x] Adopt the final [eight-column NHL chat design](docs/betsheets/all-sports-inline.md) across sports. Preserve Central order, release identity, evidence and full exports.
