@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-20T05:00:00-06:00",
+  "reviewed_on": "2026-12-21T00:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "734d44c7dd7b53d16e43cccc682628e4361a6f34",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -730,5 +730,52 @@
     },
     "decision": "NO_DIRECT_GS_RECEIPT_FOUND",
     "next_action": "Resume P1 exact issued V15-ledger/original-receipt recovery; P0 remains blocked without actual operational-store receipt and independent readback."
+  },
+  "gs_20261221_0000": {
+    "night_ct": "2026-12-20",
+    "checkpoint_ct": "2026-12-21T00:00:00-06:00",
+    "parent_commit": "a43a25c90db78c085bc63115d6adf5d962b3d7b4",
+    "items": [
+      "P1",
+      "P2"
+    ],
+    "classification": "research-record consistency audit; no model grading",
+    "baseline": {
+      "operational_shared_modeldata_import_readback_verified": false,
+      "exact_frozen_historical_v15_forecast_ledger_available": false,
+      "independent_original_gs_spread_checkpoint_available": true,
+      "prospective_paired_dates": 0
+    },
+    "pre_fix": {
+      "checkpoint_objects": 8,
+      "timestamped_checkpoints": 3,
+      "latest_checkpoint": "gs_20261220_2300",
+      "latest_checkpoint_ct": "2026-12-20T23:00:00-06:00",
+      "reviewed_on": "2026-12-20T05:00:00-06:00",
+      "referenced_artifact_entries": 26,
+      "unique_referenced_paths": 24,
+      "missing_referenced_paths": 0,
+      "malformed_sha256_values": 0,
+      "positive_eligibility_claims": 0,
+      "plan_items_present": 6,
+      "metadata_defects": 1
+    },
+    "fix": "Advance reviewed_on to current checkpoint; no evidence status changed.",
+    "post_fix": {
+      "checkpoint_objects": 9,
+      "timestamped_checkpoints": 4,
+      "missing_referenced_paths": 0,
+      "malformed_sha256_values": 0,
+      "positive_eligibility_claims": 0,
+      "metadata_defects": 0
+    },
+    "sha256": {
+      "scripts/research/nhl_gs_index_consistency_20261221.py": "9338475858d75fef292d28da06690e545e25d3fbda86bf121060d4d356825a97",
+      "scripts/research/test_nhl_gs_index_consistency_20261221.py": "ad3d48c6b073a16b6371a6f8b8b5253f26db3cbc339473dcb00fe4f40c4e500c",
+      "docs/research/results/2026-12-21-nhl-gs-index-consistency.json": "72925f87b025830214e462dea255053d5f4b7c8d393d02c6f51a02a0ecfe5608"
+    },
+    "tests": 3,
+    "decision": "INDEX_METADATA_REPAIRED_NO_EVIDENCE_GATE_CHANGE",
+    "next_action": "Resume P1 exact issued V15-ledger or original October 25 book-receipt recovery only with immutable new evidence."
   }
 }

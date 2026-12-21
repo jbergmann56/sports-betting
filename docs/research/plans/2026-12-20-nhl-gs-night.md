@@ -179,3 +179,40 @@ Two unit tests pass: historical segment summaries cannot be admitted as current 
 - Blocked: P0 operational-store receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 timestamped complete same-book paired capture.
 - Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision remain evidence-limited.
 - Next: resume P1 exact issued V15-ledger/original-receipt recovery without repeating completed artifact audits. Admit a new candidate only with immutable provenance; otherwise perform an independent source-index/PR consistency check.
+
+## 00:00 CST checkpoint | P1/P2 evidence-index consistency
+
+### Objective, hypothesis and baseline
+
+Verify that the authoritative source index, this fixed December 20 night plan and the committed research tree agree on blockers, prospective admissions and referenced artifacts. The hypothesis was that all evidence gates remained fail-closed and every indexed research artifact was present, with no positive admission claim. Baseline remained P0 false, exact historical V15 ledger unavailable, original October 25 spread checkpoint available but quote-ineligible, and zero prospective paired dates.
+
+### Sources, method and result
+
+The audit read only PR #94 parent commit `a43a25c90db78c085bc63115d6adf5d962b3d7b4`: `docs/research/nhl-grand-salami-source-index.json`, this night plan and the recursive committed tree. It did not read private archives, SQLite, quote rows, account data, wagers or model forecasts. It checked required blocker flags, P0-P5 presence, protocol-path presence, every checkpoint SHA-256 reference for committed path presence and digest syntax, every prospective-admission field, and top-level review chronology.
+
+| Check | Result |
+|---|---:|
+| GS checkpoint objects before repair | 8 |
+| Timestamped checkpoints before repair | 3 |
+| Indexed artifact references | 26 |
+| Unique referenced paths | 24 |
+| Missing referenced paths | 0 |
+| Malformed SHA-256 values | 0 |
+| Positive prospective-admission claims | 0 |
+| Plan items present | 6/6 |
+| Metadata defects | 1 |
+
+The single defect was administrative: `reviewed_on` remained `2026-12-20T05:00:00-06:00` while the latest indexed checkpoint was 23:00. It is advanced to this 00:00 checkpoint and this audit is registered. No source, result, model, blocker or decision value changed.
+
+### Validation, limitations and decision impact
+
+Three synthetic unit tests pass: a consistent fixture, stale-review/missing-path rejection and positive-admission-conflict rejection. Script SHA-256 is `9338475858d75fef292d28da06690e545e25d3fbda86bf121060d4d356825a97`; test SHA-256 is `ad3d48c6b073a16b6371a6f8b8b5253f26db3cbc339473dcb00fe4f40c4e500c`; result SHA-256 is `72925f87b025830214e462dea255053d5f4b7c8d393d02c6f51a02a0ecfe5608`.
+
+This is a research-record consistency audit, not probability or model grading. Path presence and digest syntax do not independently rehash every historical source byte. Calibration, Brier/log loss, EV, ROI, CLV, Kelly, tier and cash-P&L metrics are unavailable for this task. Decision: `INDEX_METADATA_REPAIRED_NO_EVIDENCE_GATE_CHANGE`.
+
+### Status and next action
+
+- Completed: independent source-index/plan/tree consistency check and timestamp repair.
+- Blocked: P0 operational-store receipt/readback; P1 exact issued V15 ledger and original October 25 book receipt; P2 eligible timestamped same-book capture.
+- Unchanged: P3 fallback diagnostics, P4 robustness and P5 decision.
+- Next: resume P1 exact-ledger/original-receipt recovery only when immutable new evidence is available; otherwise advance a different independent blocker/provenance check without repeating completed searches.
