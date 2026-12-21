@@ -37,6 +37,7 @@ def write_workbook(chat, export, receipt, path):
                 76 if column == "Unscored reason" else
                 32 if column in ("published_spplus_ml_ev_research","Source status","Team") else
                 44 if column in ("model", "previous_utc", "quote_utc", "signal", "segment") else
+                32 if column in ("sealed_utc", "feature_cutoff") else
                 46 if column == "Matchup" else
                 30 if column in ("Schedule", "Kickoff CT") else
                 52 if column == "Bet" and "Score" in columns else
@@ -49,11 +50,13 @@ def write_workbook(chat, export, receipt, path):
                 cell = ws.cell(i, j, value)
                 if isinstance(value, str):
                     cell.data_type = "s"
-                if column in ("EV", "p_win", "p_loss", "p_push", "Full Kelly", "Adj. Kelly", "baseline_ev",
+                if column in ("Away win", "Home win", "EV", "p_win", "p_loss", "p_push", "Full Kelly", "Adj. Kelly", "baseline_ev",
                               "published_spplus_ml_ev_research","SP+ win","mean_p","win_rate",
                               "mean_ev","flat_roi","mean_full_kelly_return","mean_adj_kelly_return",
                               "old_ev","ev") or column.endswith(" EV"):
                     cell.number_format = "0.00%"
+                if column == "Away margin":
+                    cell.number_format = "+0.00;-0.00;0.00"
                 if column in ("Hist. P&L", "$/Bet", "cash_pnl", "cash_per_ticket", "bonus_pnl"):
                     cell.number_format = '"$"#,##0.00;-"$"#,##0.00'
                 if column == "Paper P&L":

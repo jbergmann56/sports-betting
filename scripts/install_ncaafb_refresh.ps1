@@ -30,7 +30,7 @@ $runner = Join-Path $runtime 'scripts\morning_ncaafb.ps1'
 if (!(Test-Path -LiteralPath $runner)) { throw 'Missing runner' }
 Push-Location -LiteralPath $runtime
 try {
-    $check = 'import sys; from pathlib import Path; from gambling.betsheets.ncaafb.morning_view import TEMPLATE; from gambling.betsheets.ncaafb.morning_phases import parameters; TEMPLATE.read_bytes(); parameters(Path(sys.argv[1]))'
+    $check = 'import sys; from pathlib import Path; from gambling.betsheets.ncaafb.morning_view import TEMPLATE; from gambling.betsheets.ncaafb.morning_phases import parameters, challenger; TEMPLATE.read_bytes(); root=Path(sys.argv[1]); parameters(root); challenger.study(root)'
     & (Join-Path $root '.venv\Scripts\python.exe') -B -s -c $check (Join-Path $root 'data\daily\NCAAFB')
     if ($LASTEXITCODE -ne 0) { throw 'Daily model verification failed' }
 } finally { Pop-Location }

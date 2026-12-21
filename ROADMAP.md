@@ -1148,3 +1148,17 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
   `python -S -m unittest tests.test_ncaafb_morning_phases` passed the core
   command test and skipped five model tests without NumPy and SciPy.
   Offline browser checks on the merged template passed for the 770-row view.
+
+### NCAAFB morning postseason challenger · 2026-12-20
+
+- [x] Add an outcome-only view to the 7 a.m. combined sheet on base
+  `0ec240e7c637c026acb30aa652cf543704aea259`. Preserve both 8 a.m. validations.
+  See [study and hashes](docs/research/decisions/2026-12-20-ncaafb-postseason-challenger.md).
+- [x] With `NCAAFB_DATA` set, `python -B -m unittest discover -s tests -p "test_ncaafb*.py"`
+  passed 258 tests. The December 20 board was blocked before the seal.
+  A later selection simulated in memory matched all 31 forecasts and four exclusions.
+  The staged combined view matched the archived 770-row ledger, 166 positive
+  signals and coverage CSV byte for byte on run 20261220T135033Z_24fd1e67.
+- [x] `python -B -m unittest scripts.research.test_ncaafb_postseason scripts.research.test_ncaafb_p6 scripts.research.test_ncaafb_p7`
+  passed 24 tests. `python -B -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution`
+  passed. No historical price, score, authorization or cash changes.

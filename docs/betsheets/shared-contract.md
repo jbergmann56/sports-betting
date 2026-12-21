@@ -330,3 +330,15 @@ and Phase 7 EV columns. Movement for each phase uses only its own previous
 daily ledger. Parent paper and account reports retain their original scope.
 No cash data is transferred to a new model. The nested receipt pins the
 parent, releases, implementation and output hashes.
+
+### NCAAFB postseason challenger context
+
+The morning combined sheet shows one research outlook per listed game in
+the expandable Postseason challenger section, in each matchup's details,
+in the workbook tab of that name, in `complete_export.json` reports and in
+`postseason_challenger.csv`. The section covers all listings independently
+of positive-EV filters. Show frozen away win probability, its home complement
+and the projected away minus home score. Blocked games have blank numbers
+and a reason. The nested receipt records the study hash and coverage.
+The 22 price records per game, eight visible columns, movement, EV, Kelly,
+authorization, cash and positive-signal counts are unchanged.

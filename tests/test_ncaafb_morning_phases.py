@@ -128,6 +128,12 @@ class DailyComparison(unittest.TestCase):
             try:
                 self.assertEqual(book["Positive EV"].max_row, 169)
                 self.assertEqual(book["All records"].max_row, 771)
+                section = book["Postseason challenger"]
+                self.assertEqual(section.max_row, 36)
+                self.assertTrue(all(row[2:5] == (None, None, None) for row in list(section.values)[1:]))
+                view = Path(summary["interactive"]).read_text(encoding="utf-8")
+                self.assertIn("Postseason challenger · 0 of 35 games", view)
+                self.assertEqual(view.count("<th scope="), 8)
                 records = book["Positive EV"].values
                 header = next(records)
                 first = dict(zip(header, next(records)))
