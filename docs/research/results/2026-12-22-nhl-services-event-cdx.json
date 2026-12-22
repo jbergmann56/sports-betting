@@ -1,0 +1,202 @@
+{
+  "cache": "NHL_SERVICES_CDX_20261222T064413Z",
+  "queries": [
+    {
+      "season_end": 2023,
+      "path": "coupon/events",
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2F%2A&from=20220901&to=20230630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000",
+      "received": "2026-12-22T06:44:14.366513+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "season_end": 2023,
+      "path": "v2/events",
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2F%2A&from=20220901&to=20230630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000",
+      "received": "2026-12-22T06:44:14.350598+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "season_end": 2024,
+      "path": "coupon/events",
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2F%2A&from=20230901&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000",
+      "received": "2026-12-22T06:44:14.350598+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "season_end": 2024,
+      "path": "v2/events",
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2F%2A&from=20230901&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000",
+      "received": "2026-12-22T06:44:15.431117+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "season_end": 2025,
+      "path": "coupon/events",
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2F%2A&from=20240901&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000",
+      "received": "2026-12-22T06:44:17.414288+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "season_end": 2025,
+      "path": "v2/events",
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2F%2A&from=20240901&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000",
+      "received": "2026-12-22T06:44:15.937882+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    }
+  ],
+  "all_event_urlkeys": [
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20220901&to=20230630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&collapse=urlkey&limit=3000",
+      "received": "2026-12-22T06:44:30.119441+00:00",
+      "exit": 0,
+      "sha256": "7af8d2ba37a4da6bba4829b4e3a42912a8f9807e8073bc2bd6b6b7f4838e8a83",
+      "count": 75,
+      "path_counts": {
+        "player-props-gateway/api": 3,
+        "streamConfig": 1,
+        "v1/trending": 1,
+        "v2/nav": 70
+      },
+      "nhl_nav_rows": [
+        [
+          "20220915201409",
+          "https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?lang=en",
+          "200",
+          "YPMNGQRGUKK6N7CW4OBYNRWUFKCX3IK5"
+        ]
+      ]
+    },
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20230901&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&collapse=urlkey&limit=3000",
+      "received": "2026-12-22T06:44:29.476959+00:00",
+      "exit": 0,
+      "sha256": "a0c631efcd4dbd6ee1b3c9ebad003f02fd9890f0d65665e3f350e39719051f5c",
+      "count": 354,
+      "path_counts": {
+        "player-props-gateway/api": 1,
+        "streamConfig": 1,
+        "v1/trending": 1,
+        "v2/nav": 351
+      },
+      "nhl_nav_rows": [
+        [
+          "20231129050337",
+          "https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?azSorting=true&lang=en",
+          "200",
+          "35XR4VDKZ6MAI4QK4ZQBHQZOWZGSSZHO"
+        ],
+        [
+          "20231128232752",
+          "https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?lang=en",
+          "200",
+          "35XR4VDKZ6MAI4QK4ZQBHQZOWZGSSZHO"
+        ]
+      ]
+    },
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240901&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&collapse=urlkey&limit=3000",
+      "received": "2026-12-22T06:44:30.234600+00:00",
+      "exit": 0,
+      "sha256": "a804c7692af1424cde2aed0ef9b3591d1b86a8f617fcf13880c229e128632ace",
+      "count": 487,
+      "path_counts": {
+        "streamConfig": 1,
+        "v1/trending": 1,
+        "v2/nav": 485
+      },
+      "nhl_nav_rows": [
+        [
+          "20241111105409",
+          "https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?azSorting=true&lang=en",
+          "200",
+          "35XR4VDKZ6MAI4QK4ZQBHQZOWZGSSZHO"
+        ],
+        [
+          "20241111105409",
+          "https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?lang=en",
+          "200",
+          "35XR4VDKZ6MAI4QK4ZQBHQZOWZGSSZHO"
+        ]
+      ]
+    }
+  ],
+  "nhl_replays": [
+    {
+      "url": "https://web.archive.org/web/20220915201409id_/https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?lang=en",
+      "received": "2026-12-22T06:44:55.326710+00:00",
+      "exit": 0,
+      "sha256": "8160d959c251d48c5ba6acac17db5e48533c5fab9a3859f7ed6b5260e0f26f23",
+      "keys": [
+        "current",
+        "parents",
+        "children"
+      ],
+      "child_count": 0
+    },
+    {
+      "url": "https://web.archive.org/web/20231129050337id_/https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?azSorting=true&lang=en",
+      "received": "2026-12-22T06:44:56.051418+00:00",
+      "exit": 0,
+      "sha256": "ff4dbbf9c86844257b793db2049e5cca3aadcff4cdab32875f98ae132dd2bdf4",
+      "keys": [
+        "current",
+        "parents",
+        "children"
+      ],
+      "child_count": 0
+    },
+    {
+      "url": "https://web.archive.org/web/20231128232752id_/https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?lang=en",
+      "received": "2026-12-22T06:45:05.065171+00:00",
+      "exit": 0,
+      "sha256": "ff4dbbf9c86844257b793db2049e5cca3aadcff4cdab32875f98ae132dd2bdf4",
+      "keys": [
+        "current",
+        "parents",
+        "children"
+      ],
+      "child_count": 0
+    },
+    {
+      "url": "https://web.archive.org/web/20241111105409id_/https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?azSorting=true&lang=en",
+      "received": "2026-12-22T06:45:02.109698+00:00",
+      "exit": 0,
+      "sha256": "ff4dbbf9c86844257b793db2049e5cca3aadcff4cdab32875f98ae132dd2bdf4",
+      "keys": [
+        "current",
+        "parents",
+        "children"
+      ],
+      "child_count": 0
+    },
+    {
+      "url": "https://web.archive.org/web/20241111105409id_/https://services.bovada.lv/services/sports/event/v2/nav/A/description/hockey/nhl?lang=en",
+      "received": "2026-12-22T06:44:58.490405+00:00",
+      "exit": 7,
+      "error": "curl: (7) Failed to connect to web.archive.org:443 after 2411 ms: Could not connect to server\r\n",
+      "retry": {
+        "exit": 0,
+        "received": "2026-12-22T06:45:37.550095+00:00",
+        "keys": [
+          "current",
+          "parents",
+          "children"
+        ],
+        "child_count": 0,
+        "sha256": "ff4dbbf9c86844257b793db2049e5cca3aadcff4cdab32875f98ae132dd2bdf4"
+      }
+    }
+  ]
+}

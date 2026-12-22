@@ -1074,3 +1074,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Pin the two original chat proposals to their turn timestamps, stated branch conditions and surfaced attachment. [Source record](docs/research/decisions/2026-12-22-nhl-original-chat-rule-evidence.md).
 - [x] Publish one source disposition per original missing NHL field and reconcile before/after counts. [Field-level ledger and replay](docs/research/decisions/2026-12-22-nhl-original-field-disposition.md).
 - [x] Verify alternate-host March 2023 bookmaker responses and separate NHL navigation from game prices. [Archive receipts](docs/research/decisions/2026-12-22-nhl-alternate-host-march25.md).
+- [x] Verify alternate sports-event host index coverage and NHL navigation payloads across all three target seasons. [Three-season audit](docs/research/decisions/2026-12-22-nhl-services-event-coverage.md).
