@@ -9,6 +9,7 @@ from ..ncaafb_display_adapter import MODELS
 from .bowl_inputs import stamp
 from .morning_challenger import TITLE
 from .morning_report import headline
+from . import cash_view
 
 CENTRAL = ZoneInfo("America/Chicago")
 TEMPLATE = Path(__file__).resolve().parents[3] / "docs/betsheets/all-sports-inline.html"
@@ -57,14 +58,17 @@ def board_row(r, prior, phases):
     if r["market"] == "Moneyline" and r.get("published_spplus_ml_ev_status") == "RETROSPECTIVE_UNVERIFIED":
         external = numeric(r.get("published_spplus_ml_ev_research"))
         details.append("SP+ is retrospective. Publication time is unverified.")
+    four, year = cash_view.cell(r, "four"), cash_view.cell(r, "year")
+    if r.get(cash_view.CASH_STATUS):
+        details.append(f"Cash coverage · {r[cash_view.CASH_STATUS]} · linked original pre-bet tickets only")
     return dict(utc=r["start_utc"], time=stamp(r["start_utc"]).astimezone(CENTRAL).strftime("%b %d · %I:%M %p"),
                 game=r["matchup"], contract="|".join((r["event_id"], r["market"], r["side"])),
                 bet=pick, market=r["market"], odds=numeric(r["odds"]), model=label, tier=r["tier"],
                 role=role, status=r["numeric_score_status"], signal=prior.get("signal") or "No signal",
-                movement=prior.get("change", "No prior comparison"), betStatus="No verified link",
+                movement=prior.get("change", "No prior comparison"), betStatus="Verified link" if four or year else "No verified link",
                 ev=numeric(r["ev"]), external=external, full=numeric(r["full_kelly"]),
                 adjusted=numeric(r["adjusted_kelly"]), diagnostic=version in phases and numeric(r["ev"]) is not None,
-                four=None, year=None, details=details)
+                four=four, year=year, details=details)
 
 
 def outlook(game):
