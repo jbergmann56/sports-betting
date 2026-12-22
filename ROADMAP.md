@@ -1014,3 +1014,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile bookmaker and league scheduled starts against historical capture times for 203 NHL games. [Report](docs/research/decisions/2026-12-22-nhl-historical-dual-clock.md).
 - [x] Verify the recovered challenger registry rows and their chronology against the historical v0.1 target. [Report](docs/research/decisions/2026-12-22-nhl-registry-candidate-chronology.md).
 - [x] Pin the six original quote sides per game across 27 complete historical NHL dates. [Manifest and reproduction](docs/research/decisions/2026-12-22-nhl-complete-slate-manifest.md).
+- [x] Identify missing game boards and exact UTC capture deadlines on all 18 partially recovered NHL dates. [Recovery targets](docs/research/decisions/2026-12-22-nhl-partial-slate-targets.md).
