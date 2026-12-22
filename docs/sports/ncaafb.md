@@ -212,3 +212,7 @@ workbook. Positive away margin means the away team is projected to win by
 that many points. Neither the 34-game Phase 7 validation nor the 31-game
 postseason validation consumes this presentation. Both retain their original
 8 a.m. Central monitoring, grading inputs and locked revisions.
+
+## Moneyline rule, internal-SRS gate (2026-12-22)
+
+`python -m gambling.betsheets.ncaafb.ml_rule --board BOARD --schedule SCHEDULE --output OUT.json` scores the original W8+ moneyline rule with the favorite's SRS taken from the engine (`internal_srs.py`), per Berg's 2026-12-22 decision. Research only; not part of `ncaafb-refresh`. Cutoff 10 is not recalibrated on this scale. See the [decision record](../research/decisions/2026-12-22-ncaafb-internal-srs-moneyline-gate.md).
