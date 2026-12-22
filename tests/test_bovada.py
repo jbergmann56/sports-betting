@@ -18,7 +18,7 @@ from pathlib import Path
 
 from gambling.bovada import FetchConfig, Outcome, RetryPolicy, classify, fetch_board, parse_feed, replay_run
 from gambling.bovada.capture import CaptureStore, load_attempts
-from gambling.bovada.endpoints import event_variants, league_variants
+from gambling.bovada.endpoints import cache_key_variant, event_variants, league_variants
 from gambling.bovada.parse import NOT_OFFERED, NOT_PREGAME, OFFERED, SUSPENDED, parse_american
 from gambling.bovada.transport import HttpResponse
 from gambling.config import default_paths
@@ -264,6 +264,43 @@ class FetchOrchestration(unittest.TestCase):
         self.assertEqual({p["variant"] for p in nba.provenance.values()}, {"v2_league"})
         # A cached answer is not retried on the same URL: one request per variant.
         self.assertEqual([transport.calls.count(nba_url(i)) for i in range(4)], [1, 1, 1, 1])
+
+    def test_all_stale_variants_get_one_cache_key_request(self):
+        # 2026-12-16/17 NFL: every regular URL served a day-old object (Age 99016s).
+        stale = response("", body=board_with(nba_events()), age=99016)
+        key_url = cache_key_variant("NBA", 1234).url
+        self.assertIn("eventsLimit=2234", key_url)
+        transport = FakeTransport({nba_url(i): [stale] for i in range(4)} |
+                                  {key_url: [response("", body=board_with(nba_events()), age=12)]})
+        run = self.run_fetch(transport, cache_key=1234)
+        nba = run.sports["NBA"]
+        self.assertEqual(nba.status, "OK")
+        self.assertEqual(len(nba.events), 10)
+        self.assertEqual({p["variant"] for p in nba.provenance.values()}, {"coupon_prematch_cache_key"})
+        self.assertEqual(transport.calls.count(key_url), 1)
+        self.assertEqual(run.manifest()["config"]["cache_key"], 1234)
+        replayed = replay_run(run.run_dir)
+        self.assertEqual(replayed.board(), run.board())
+
+    def test_cache_key_request_that_is_also_stale_still_fails(self):
+        stale = response("", body=board_with(nba_events()), age=99016)
+        run = self.run_fetch(FakeTransport(default=stale), cache_key=77)
+        self.assertEqual(run.sports["NBA"].status, "FAILED")
+        self.assertEqual(len(run.sports["NBA"].events), 0)
+        self.assertIn("coupon_prematch_cache_key", {a["variant"] for a in run.sports["NBA"].attempts})
+
+    def test_cache_key_is_not_used_when_a_regular_variant_is_fresh(self):
+        transport = FakeTransport({nba_url(0): [response("", body=board_with(nba_events()), age=30)]},
+                                  default=response("", body=b"{}", age=99999))
+        run = self.run_fetch(transport, cache_key=5)
+        self.assertNotIn(cache_key_variant("NBA", 5).url, transport.calls)
+        self.assertEqual(run.sports["NBA"].status, "OK")
+
+    def test_fetch_board_derives_cache_key_from_start_minute(self):
+        run = fetch_board(["NBA"], self.root, config=FetchConfig(policy=FAST),
+                          transport=FakeTransport(default=response("", body=board_with(nba_events()), age=30)),
+                          sleep=self.sleeps.append, rand=lambda: 0.5, clock=lambda: SERVER_DATE)
+        self.assertEqual(run.manifest()["config"]["cache_key"], int(SERVER_DATE.timestamp() // 60))
 
     def test_transient_errors_are_retried_with_backoff(self):
         ok = response("", body=board_with(nba_events()), age=10)
