@@ -1,0 +1,116 @@
+{
+  "scoreboard_sha256": "2667e20749ff7e4eab4b89a1efd5069226a6585ee706337670de95c10e4602c4",
+  "archives": {
+    "NHL_FOUR_MODEL_BENCHMARK_PACKAGE_2026-11-17.zip": {
+      "sha256": "c3ed7bf45765d96fcec202672df3366e93814d9c41f4f65f915777c204a9f0be",
+      "members": {
+        "NHL_EXTERNAL_BASELINES_2026-11-17/model_prediction_ledger.csv": "46c036e3298103478f1a66c6fec55f7636b15201c23c5529d5a24bc0c9eca9c5"
+      }
+    },
+    "NHL_FOUR_MODEL_BENCHMARK_UPDATED_2026-11-18.zip": {
+      "sha256": "1f934868ef4ab81caf0c7ca85833be61516af2356f9c93584c5db5af33b7c152",
+      "members": {
+        "Nov18_Update/graded_model_prediction_ledger.csv": "38e12b61edcf33f53738c99fdfc42db149c26250782d50f15b26d70b6856de6c",
+        "Nov18_Update/nov17_verified_final_scores.csv": "8cae46a68831d8635ede68535e8afd8ed2aabd67cdae828f408f596f25ec5b94"
+      }
+    }
+  },
+  "metrics": [
+    {
+      "model": "Market no-vig (reference snapshot)",
+      "metric": "ml_brier",
+      "n": 11,
+      "mean": 0.2482393319542305
+    },
+    {
+      "model": "Market no-vig (reference snapshot)",
+      "metric": "ml_logloss",
+      "n": 11,
+      "mean": 0.6891346811687169
+    },
+    {
+      "model": "Day-0 Champion",
+      "metric": "ml_brier",
+      "n": 11,
+      "mean": 0.2518687612849612
+    },
+    {
+      "model": "Day-0 Champion",
+      "metric": "ml_logloss",
+      "n": 11,
+      "mean": 0.6963530214866035
+    },
+    {
+      "model": "Day-0 Champion",
+      "metric": "total_logloss",
+      "n": 11,
+      "mean": 0.7076415251715654
+    },
+    {
+      "model": "V15 Challenger",
+      "metric": "total_logloss",
+      "n": 11,
+      "mean": 0.7707870196007488
+    },
+    {
+      "model": "PuckCast v2.0 live",
+      "metric": "ml_brier",
+      "n": 11,
+      "mean": 0.24809190909090909
+    },
+    {
+      "model": "PuckCast v2.0 live",
+      "metric": "ml_logloss",
+      "n": 11,
+      "mean": 0.6890528283888019
+    }
+  ],
+  "max_input_difference": 5.551115123125783e-17,
+  "forward_package_link_utc": "2026-11-18T03:29:26.031Z",
+  "starts": {
+    "LAK@BOS": {
+      "id": 2026020333,
+      "start": "2026-11-18T00:00:00Z"
+    },
+    "EDM@FLA": {
+      "id": 2026020335,
+      "start": "2026-11-18T00:00:00Z"
+    },
+    "CBJ@NYI": {
+      "id": 2026020336,
+      "start": "2026-11-18T00:00:00Z"
+    },
+    "BUF@PHI": {
+      "id": 2026020337,
+      "start": "2026-11-18T00:00:00Z"
+    },
+    "OTT@WPG": {
+      "id": 2026020341,
+      "start": "2026-11-18T00:00:00Z"
+    },
+    "WSH@TBL": {
+      "id": 2026020334,
+      "start": "2026-11-18T00:30:00Z"
+    },
+    "TOR@CHI": {
+      "id": 2026020338,
+      "start": "2026-11-18T00:30:00Z"
+    },
+    "ANA@STL": {
+      "id": 2026020339,
+      "start": "2026-11-18T01:00:00Z"
+    },
+    "NSH@MIN": {
+      "id": 2026020340,
+      "start": "2026-11-18T01:00:00Z"
+    },
+    "DAL@VGK": {
+      "id": 2026020342,
+      "start": "2026-11-18T03:00:00Z"
+    },
+    "CGY@SJS": {
+      "id": 2026020343,
+      "start": "2026-11-18T03:00:00Z"
+    }
+  }
+}
