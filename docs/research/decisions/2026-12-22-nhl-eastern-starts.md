@@ -1,0 +1,12 @@
+# December 21 evening puck drops and prospective totals eligibility
+
+At 00:13 UTC December 22, both eastern games had moved from PRE to LIVE. The NHL reports give actual start times to the minute. Their dates, game numbers and ordered teams match the [frozen forecast ledger](../results/2026-12-21-nhl-native-first-pairs.json). Its five native pairs were preserved December 21 at 16:04:29.373357 UTC using only history through December 20. The pair for each game uses Day-0 OU V1 and V15 Conditional Count V6 on the same full-game line.
+
+| Game | Line | Actual start EST, Dec 21 | UTC, Dec 22 | Lead to reported start minute |
+|---|---:|---:|---:|---:|
+| 2026020586 STL at FLA | 6.5 | 7:09 pm | 00:09 | 8h 04m 31s |
+| 2026020587 CBJ at PHI | 6 | 7:08 pm | 00:08 | 8h 03m 31s |
+
+[St. Louis at Florida official report](https://www.nhl.com/scores/htmlreports/20262027/GS020586.HTM) and [Columbus at Philadelphia official report](https://www.nhl.com/scores/htmlreports/20262027/GS020587.HTM). Both pairs pass the actual-start timing check. Preserve the possibility of a push at six for Columbus–Philadelphia. Three of five actual starts are now verified; Washington–Toronto remains the only official settlement. Utah–Vancouver and Carolina–Vegas were FUT with both forecasts already archived. Next verify the western starts and eastern final dispositions. No new accuracy comparison or uncertainty estimate at this check. Keep the original [28-day paired comparison](2026-12-20-nhl-prospective-ordered-totals.md) and its fixed analysis date.
+
+Private raw captures in Gambling/outputs/NHL_DEC22_STATUS_0013 were saved separately on December 22. The [scoreboard](https://api-web.nhle.com/v1/score/2026-12-21?refresh=0013) at 00:13:17.055 UTC has SHA-256 2201e77e2100c172fd85da0bf37902468a37739282c0917576f79a74ee508877. 0586.htm at 00:13:17.348 UTC has 84b1866298e4f2f41c632f547bdd819def020d1d843ebf9fb06180971b3a0599. 0587.htm at 00:13:17.577 UTC has 6ded43e3971e552aeaa2c16ca83b428ef288de9dbe4be1cea8327b007d2b9da8. Native source digest 90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6. To reproduce, match each HTML report header to its ledger ID, ordered teams and league date, convert EST to UTC, and subtract the storage timestamp. Each join had two distinct registered releases and one common line. Base 00eb424. All 32 NHL research tests passed with python -m unittest discover -s scripts/research -p "test_nhl*.py" -q.
