@@ -1,0 +1,151 @@
+{
+  "requests": [
+    {
+      "season": 2022,
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20220901&to=20230630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "received": "2026-12-22T05:15:33.538399+00:00",
+      "exit": 0,
+      "sha": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "season": 2023,
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20230901&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "received": "2026-12-22T05:15:32.630376+00:00",
+      "exit": 22,
+      "sha": ""
+    },
+    {
+      "season": 2024,
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20240901&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "received": "2026-12-22T05:15:39.254374+00:00",
+      "exit": 0,
+      "sha": "e77a6f76c7d87cc6e8d2a210576592380f3a323c456518b9b45bdc150959e084"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20230901&to=20231130&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "received": "2026-12-22T05:16:14.686122+00:00",
+      "exit": 0,
+      "sha": "0eed1503c52aa5d74ba85cf0115a7bc7aa029789ad62b5099eb8eeae2587545e",
+      "file": "20230901-20231130.json"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20231201&to=20240229&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "received": "2026-12-22T05:16:17.024019+00:00",
+      "exit": 0,
+      "sha": "c06a563627acc6dc2ccae3f3b73a0e6fe11f4f058882138df04fb3bf7c4aec41",
+      "file": "20231201-20240229.json"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20240301&to=20240430&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "received": "2026-12-22T05:16:15.655347+00:00",
+      "exit": 0,
+      "sha": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "file": "20240301-20240430.json"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20240501&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "received": "2026-12-22T05:16:32.027957+00:00",
+      "exit": 28,
+      "sha": "",
+      "file": "20240501-20240630.json"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20240501&to=20240531&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "file": "20240501-20240531.json",
+      "received": "2026-12-22T05:16:52.718216+00:00",
+      "exit": 22,
+      "sha": "",
+      "rows": null
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey&matchType=prefix&from=20240601&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+      "file": "20240601-20240630.json",
+      "received": "2026-12-22T05:16:54.153411+00:00",
+      "exit": 22,
+      "sha": "",
+      "rows": null
+    }
+  ],
+  "matched_captures": [
+    {
+      "capture_utc": "20231128232753",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "33BJX72UKFJXHKMIXSACZ47BRXIK5JSH"
+    },
+    {
+      "capture_utc": "20231207233206",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "RGMB2WZ4SAFU3Z57GBAA5LYXCF54RB6D"
+    },
+    {
+      "capture_utc": "20240105004856",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "JSIV4NMK7V2F5K4MKB234QVZTKJVC62E"
+    },
+    {
+      "capture_utc": "20240111230441",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "FMQ5NMGO4GJCE2T2AW26DDL4I3TH45UE"
+    },
+    {
+      "capture_utc": "20240116232204",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "IFZ2LPR2DQ6BH7IYMK3333VJWFKVAX2U"
+    },
+    {
+      "capture_utc": "20240117233125",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "7VHWXSEBN7MFDEXENO63LSL6XX2QUFBV"
+    },
+    {
+      "capture_utc": "20240110031843",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey?marketFilterId=def&preMatchOnly=true&eventsLimit=50&lang=en",
+      "cdx_digest": "3XH62Y4FDGSPNAU44ZJS5VYIFY5MIDPD"
+    },
+    {
+      "capture_utc": "20241227222026",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl/colorado-avalanche-utah-hockey-club-202412272138?lang=en",
+      "cdx_digest": "GILE2645XSVQU7CGYN7XJNESGQDRESPB"
+    },
+    {
+      "capture_utc": "20241111105410",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "ZQA3FSRA2Y7W4NQMNI22CBZM6AZJFSY3"
+    },
+    {
+      "capture_utc": "20241212234311",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "2F5CXNZ5WO4J6LF2MO4RVHPAVYALDFH6"
+    },
+    {
+      "capture_utc": "20241215013331",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "Z4YJU2GBAX2D4H33ABPUXQOEFRTCOPPK"
+    },
+    {
+      "capture_utc": "20241227215946",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "IS6WV4D333RILKZ7V5TRXU5MELD4SSPU"
+    },
+    {
+      "capture_utc": "20241228225353",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "5MLRBTZVMRYJOFWFTBOI4HT4JMOCBNNR"
+    },
+    {
+      "capture_utc": "20250116225628",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "4OQSL2AI5FL3OPSSPLV5LGAEZBF5JXYU"
+    },
+    {
+      "capture_utc": "20241114083953",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey?marketFilterId=def&preMatchOnly=true&eventsLimit=50&lang=en",
+      "cdx_digest": "HNBREKBYAUPYP6PJB626IQHA7MZAJ3JD"
+    },
+    {
+      "capture_utc": "20250414070609",
+      "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey?marketFilterId=def&preMatchOnly=true&eventsLimit=50&lang=en",
+      "cdx_digest": "AFIV7L5MNDD3PUPZPKRWHI4SB5BT2SYQ"
+    }
+  ]
+}

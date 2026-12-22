@@ -1018,3 +1018,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check the October 21, 2022 recovery targets against the dated Bovada event-path index and full pregame coupon. [Evidence](docs/research/decisions/2026-12-22-nhl-oct21-targeted-recovery.md).
 - [x] Recover the complete April 14, 2025 six-game Bovada slate, including two previously missing game boards. [Evidence and supplement](docs/research/decisions/2026-12-22-nhl-april14-complete-recovery.md).
 - [x] Recover and verify full January 10 and November 14, 2024 Bovada NHL slates from the hockey-wide endpoint. [Report](docs/research/decisions/2026-12-22-nhl-hockey-wide-season-recovery.md).
+- [x] Reconcile 16 archived hockey URL variants to exact verified capture identities and record unresolved query windows. [Report](docs/research/decisions/2026-12-22-nhl-hockey-prefix-audit.md).
