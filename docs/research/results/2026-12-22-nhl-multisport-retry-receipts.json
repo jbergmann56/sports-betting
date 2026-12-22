@@ -1,0 +1,47 @@
+[
+  {
+    "file": "20240830183136.body",
+    "url": "https://web.archive.org/web/20240830183136id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "received": "2026-12-22T05:22:20.975650+00:00",
+    "status": "200 https://web.archive.org/web/20240830183136id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "exit": 0,
+    "error": "",
+    "sha256": "3be2270448834d7040209bd74e256169738a8d4b25e37969bf6cb577ae8fe8ca"
+  },
+  {
+    "file": "20240907174241.body",
+    "url": "https://web.archive.org/web/20240907174241id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "received": "2026-12-22T05:22:25.912550+00:00",
+    "status": "200 https://web.archive.org/web/20240907174241id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227,239,2100&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "exit": 0,
+    "error": "",
+    "sha256": "232a277fd9e40a0a7813dea8048b61c9493fffb5e5b1c85c1ae367313b8dc26b"
+  },
+  {
+    "file": "retry-17.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2F%3FselectedPaths%3D227%2C226%2C240%2C2100%2C1201%2C239%2C1%26marketFilterId%3Ddef%26eventsLimitByPath%3D4%26preMatchOnly%3Dtrue%26lang%3Den&matchType=exact&from=20221001&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "received": "2026-12-22T05:22:15.711278+00:00",
+    "status": "200 https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2F%3FselectedPaths%3D227%2C226%2C240%2C2100%2C1201%2C239%2C1%26marketFilterId%3Ddef%26eventsLimitByPath%3D4%26preMatchOnly%3Dtrue%26lang%3Den&matchType=exact&from=20221001&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "exit": 0,
+    "error": "",
+    "sha256": "bd0e3ebf5f1b9ae39472656986ba52639dc9cdddab4b685c2df14d0ee5bfca97"
+  },
+  {
+    "file": "retry-20.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2F%3FselectedPaths%3D227%2C240%2C2100%2C239%26marketFilterId%3Ddef%26eventsLimitByPath%3D4%26preMatchOnly%3Dtrue%26lang%3Den&matchType=exact&from=20221001&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "received": "2026-12-22T05:22:17.001645+00:00",
+    "status": "200 https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2F%3FselectedPaths%3D227%2C240%2C2100%2C239%26marketFilterId%3Ddef%26eventsLimitByPath%3D4%26preMatchOnly%3Dtrue%26lang%3Den&matchType=exact&from=20221001&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "exit": 0,
+    "error": "",
+    "sha256": "e3b15f08d2cbc3379369b7c092eaab66631d6917a3677453f2c6a15bc1956f09"
+  },
+  {
+    "file": "retry-22.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2F%3FeventsLimitByPath%3D5%26selectedPaths%3D227%2C2100%2C240%2C1%2C239%26marketFilterId%3Ddef%26preMatchOnly%3Dtrue%26lang%3Den&matchType=exact&from=20221001&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "received": "2026-12-22T05:22:17.985505+00:00",
+    "status": "200 https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2F%3FeventsLimitByPath%3D5%26selectedPaths%3D227%2C2100%2C240%2C1%2C239%26marketFilterId%3Ddef%26preMatchOnly%3Dtrue%26lang%3Den&matchType=exact&from=20221001&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "exit": 0,
+    "error": "",
+    "sha256": "ef60916022fc6c408573315b0b4106126113488071321508bd25265875597863"
+  }
+]
