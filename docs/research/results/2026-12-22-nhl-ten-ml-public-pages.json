@@ -1,0 +1,486 @@
+{
+  "private_directory": "NHL_PUBLIC_PAGE_CDX_20261222T060043Z",
+  "queries": [
+    {
+      "game_id": "2020020003",
+      "start": "2021-01-14T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20210107000000&to=20210113235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:44.081985+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "rows": []
+    },
+    {
+      "game_id": "2020020371",
+      "start": "2021-03-05T03:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20210226030000&to=20210305025959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:43.790808+00:00",
+      "exit": 0,
+      "sha256": "d1e31ebb98d5d4378f6b50670e7200d7be758e741b8bc86dc2fbc926a3043d66",
+      "rows": [
+        [
+          "20210302203611",
+          "https://www.bovada.lv/sports/hockey/nhl/montreal-canadiens-ottawa-senators-202102231908",
+          "200",
+          "EQPAE6HLTU7MR5JFCRMEUHEZZMMED2LV"
+        ],
+        [
+          "20210302200508",
+          "https://www.bovada.lv/sports/hockey/nhl/pittsburgh-penguins-washington-capitals-202102231908",
+          "200",
+          "LIW2URBGVOCUVE76KKLKSDYHXOK5JFEL"
+        ]
+      ]
+    },
+    {
+      "game_id": "2020030327",
+      "start": "2021-06-26T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20210619000000&to=20210625235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:44.112424+00:00",
+      "exit": 0,
+      "sha256": "85340cfc6a6f995ba4db9fdd95d0f76d83aa5846b27c4f3b40f33ca9b18db353",
+      "rows": [
+        [
+          "20210620183645",
+          "https://www.bovada.lv/sports/hockey/nhl",
+          "200",
+          "BD5JGG7WB2DOBVWXOVJZTW6622LYAA7U"
+        ],
+        [
+          "20210620183645",
+          "https://www.bovada.lv/sports/hockey/nhl",
+          "200",
+          "BD5JGG7WB2DOBVWXOVJZTW6622LYAA7U"
+        ],
+        [
+          "20210625204320",
+          "https://www.bovada.lv/sports/hockey/nhl/new-york-islanders-tampa-bay-lightning-202106252008",
+          "200",
+          "26KUXKV3S5HAW4JYGXCJNJU5PNB45TNN"
+        ]
+      ]
+    },
+    {
+      "game_id": "2020030415",
+      "start": "2021-07-08T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20210701000000&to=20210707235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:43.828094+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "rows": []
+    },
+    {
+      "game_id": "2021020002",
+      "start": "2021-10-13T02:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20211006020000&to=20211013015959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:44.452721+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "rows": []
+    },
+    {
+      "game_id": "2021020777",
+      "start": "2022-02-03T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20220127000000&to=20220202235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:44.281852+00:00",
+      "exit": 0,
+      "sha256": "5deaf6a3f64019a455e9a912154201db3fa67ee8f5921308337bfd387938a35a",
+      "rows": [
+        [
+          "20220127052014",
+          "https://www.bovada.lv/sports/hockey/nhl",
+          "200",
+          "XKZSG2RNPAQIQERMST65D5UFGRYOKUNI"
+        ],
+        [
+          "20220127225735",
+          "https://www.bovada.lv/sports/hockey/nhl",
+          "200",
+          "AQF75FRY7CBN3MPDZ6TV6CM4UKFRSNFG"
+        ],
+        [
+          "20220129004135",
+          "https://www.bovada.lv/sports/hockey/nhl",
+          "200",
+          "FNWJXBBQKSGHW55KKZBUKJEOO3RW3YAX"
+        ],
+        [
+          "20220127194651",
+          "https://www.bovada.lv/sports/hockey/nhl/vegas-golden-knights-florida-panthers-202201271905",
+          "200",
+          "R2BGFTQL33VKNGEBWZ3DLW7GMHSRI6ED"
+        ]
+      ]
+    },
+    {
+      "game_id": "2021020902",
+      "start": "2022-03-09T00:30:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20220302003000&to=20220309002959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:45.124805+00:00",
+      "exit": 0,
+      "sha256": "ce0313e548297dbf3880a240ce4232fc8f59249d0e15818c22be42f112c24870",
+      "rows": [
+        [
+          "20220306191926",
+          "https://www.bovada.lv/sports/hockey/nhl/dallas-stars-minnesota-wild-202203061605",
+          "200",
+          "EKNHA2NU6T2JHP6GWN2ONRFEWJ5SGZ35"
+        ]
+      ]
+    },
+    {
+      "game_id": "2021020918",
+      "start": "2022-03-11T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20220304000000&to=20220310235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:44.490531+00:00",
+      "exit": 0,
+      "sha256": "ce0313e548297dbf3880a240ce4232fc8f59249d0e15818c22be42f112c24870",
+      "rows": [
+        [
+          "20220306191926",
+          "https://www.bovada.lv/sports/hockey/nhl/dallas-stars-minnesota-wild-202203061605",
+          "200",
+          "EKNHA2NU6T2JHP6GWN2ONRFEWJ5SGZ35"
+        ]
+      ]
+    },
+    {
+      "game_id": "2021021245",
+      "start": "2022-04-23T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20220416000000&to=20220422235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:44.781597+00:00",
+      "exit": 0,
+      "sha256": "178ac81c85e4cef510d27ff7938ef9259065a939a7507d73aab38814d6814d2f",
+      "rows": [
+        [
+          "20220422235358",
+          "https://www.bovada.lv/sports/hockey/nhl/washington-capitals-arizona-coyotes-202204222235",
+          "200",
+          "AYFNLSWF4NH2ACN4GYG3ZC5T7ZZUISTZ"
+        ]
+      ]
+    },
+    {
+      "game_id": "2021021179",
+      "start": "2022-05-01T18:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2Fnhl%2A&from=20220424180000&to=20220501175959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T06:00:44.835387+00:00",
+      "exit": 0,
+      "sha256": "b72cc5b2194ce59b3f312d122efceb6ba3280363ec815ffed938c76487a1db27",
+      "rows": [
+        [
+          "20220427231052",
+          "https://www.bovada.lv/sports/hockey/nhl/montreal-canadiens-new-york-rangers-202204271935",
+          "200",
+          "G6NAIVKP2YDRFQYN4CTSZLMGVBPSF44L"
+        ]
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "stamp": "20210620183645",
+      "url": "https://web.archive.org/web/20210620183645id_/https://www.bovada.lv/sports/hockey/nhl",
+      "received": "2026-12-22T06:01:03.712015+00:00",
+      "exit": 0,
+      "cdx_digest": "BD5JGG7WB2DOBVWXOVJZTW6622LYAA7U",
+      "sha256": "608bb171b67efb647a08e4b4cf6cac46edf989c8a4b8f2830b15a4a358e9da3d",
+      "digest_matches": true,
+      "bytes_decoded": 100618,
+      "literal_counts": {
+        "moneyline": 0,
+        "money line": 0,
+        "american": 3,
+        "displaygroups": 0,
+        "outcomes": 7,
+        "priceid": 0,
+        "eventid": 0,
+        "islanders": 5,
+        "kraken": 0,
+        "application/ld+json": 3
+      },
+      "title": "Bet on NHL Odds, Lines and Props | Bovada",
+      "events": [
+        {
+          "name": "Vegas Golden Knights @ Montreal Canadiens",
+          "start": "2021-06-19T00:08:00+00:00"
+        },
+        {
+          "name": "Tampa Bay Lightning @ New York Islanders",
+          "start": "2021-06-20T00:08:00+00:00"
+        }
+      ]
+    },
+    {
+      "stamp": "20210625204320",
+      "url": "https://web.archive.org/web/20210625204320id_/https://www.bovada.lv/sports/hockey/nhl/new-york-islanders-tampa-bay-lightning-202106252008",
+      "received": "2026-12-22T06:01:03.237740+00:00",
+      "exit": 0,
+      "cdx_digest": "26KUXKV3S5HAW4JYGXCJNJU5PNB45TNN",
+      "sha256": "66e75656e708b24e9e4a7e82f9a4feba31e489d5ca88021240632c747b18a194",
+      "digest_matches": true,
+      "bytes_decoded": 31042,
+      "literal_counts": {
+        "moneyline": 0,
+        "money line": 0,
+        "american": 1,
+        "displaygroups": 0,
+        "outcomes": 0,
+        "priceid": 0,
+        "eventid": 0,
+        "islanders": 0,
+        "kraken": 0,
+        "application/ld+json": 0
+      },
+      "title": "",
+      "events": []
+    },
+    {
+      "stamp": "20220127052014",
+      "url": "https://web.archive.org/web/20220127052014id_/https://www.bovada.lv/sports/hockey/nhl",
+      "received": "2026-12-22T06:01:03.330517+00:00",
+      "exit": 0,
+      "cdx_digest": "XKZSG2RNPAQIQERMST65D5UFGRYOKUNI",
+      "sha256": "098e42637e48c3e0d68e4acb5e9247500f82b95b979ea43e34a0926c26876a26",
+      "digest_matches": true,
+      "bytes_decoded": 159345,
+      "literal_counts": {
+        "moneyline": 0,
+        "money line": 0,
+        "american": 3,
+        "displaygroups": 0,
+        "outcomes": 29,
+        "priceid": 0,
+        "eventid": 0,
+        "islanders": 5,
+        "kraken": 5,
+        "application/ld+json": 14
+      },
+      "title": "Bet on NHL Odds, Lines and Props | Bovada",
+      "events": [
+        {
+          "name": "Anaheim Ducks @ Toronto Maple Leafs",
+          "start": "2022-01-27T00:05:00+00:00"
+        },
+        {
+          "name": "Calgary Flames @ Columbus Blue Jackets",
+          "start": "2022-01-27T00:05:00+00:00"
+        },
+        {
+          "name": "San Jose Sharks @ Washington Capitals",
+          "start": "2022-01-27T00:05:00+00:00"
+        },
+        {
+          "name": "Chicago Blackhawks @ Detroit Red Wings",
+          "start": "2022-01-27T00:35:00+00:00"
+        },
+        {
+          "name": "Boston Bruins @ Colorado Avalanche",
+          "start": "2022-01-27T03:05:00+00:00"
+        },
+        {
+          "name": "Away Goals @ Home Goals",
+          "start": "2022-01-27T03:10:00+00:00"
+        },
+        {
+          "name": "Carolina Hurricanes @ Ottawa Senators",
+          "start": "2022-01-27T18:00:00+00:00"
+        },
+        {
+          "name": "Los Angeles Kings @ New York Islanders",
+          "start": "2022-01-27T18:00:00+00:00"
+        },
+        {
+          "name": "Nashville Predators @ Edmonton Oilers",
+          "start": "2022-01-27T18:00:00+00:00"
+        },
+        {
+          "name": "New Jersey Devils @ Tampa Bay Lightning",
+          "start": "2022-01-27T18:00:00+00:00"
+        },
+        {
+          "name": "Seattle Kraken @ Pittsburgh Penguins",
+          "start": "2022-01-27T18:00:00+00:00"
+        },
+        {
+          "name": "Vancouver Canucks @ Winnipeg Jets",
+          "start": "2022-01-27T18:00:00+00:00"
+        },
+        {
+          "name": "Vegas Golden Knights @ Florida Panthers",
+          "start": "2022-01-27T18:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "stamp": "20220127225735",
+      "url": "https://web.archive.org/web/20220127225735id_/https://www.bovada.lv/sports/hockey/nhl",
+      "received": "2026-12-22T06:01:03.881170+00:00",
+      "exit": 0,
+      "cdx_digest": "AQF75FRY7CBN3MPDZ6TV6CM4UKFRSNFG",
+      "sha256": "532e1a5f76169978312b0f4231aa1f26f7d0933b81f15c80a4e1c9445c299cdb",
+      "digest_matches": true,
+      "bytes_decoded": 172878,
+      "literal_counts": {
+        "moneyline": 0,
+        "money line": 0,
+        "american": 3,
+        "displaygroups": 0,
+        "outcomes": 33,
+        "priceid": 0,
+        "eventid": 0,
+        "islanders": 5,
+        "kraken": 5,
+        "application/ld+json": 16
+      },
+      "title": "Bet on NHL Odds, Lines and Props | Bovada",
+      "events": [
+        {
+          "name": "Anaheim Ducks @ Montreal Canadiens",
+          "start": "2022-01-28T00:05:00+00:00"
+        },
+        {
+          "name": "Carolina Hurricanes @ Ottawa Senators",
+          "start": "2022-01-28T00:05:00+00:00"
+        },
+        {
+          "name": "Los Angeles Kings @ New York Islanders",
+          "start": "2022-01-28T00:05:00+00:00"
+        },
+        {
+          "name": "New Jersey Devils @ Tampa Bay Lightning",
+          "start": "2022-01-28T00:05:00+00:00"
+        },
+        {
+          "name": "New York Rangers @ Columbus Blue Jackets",
+          "start": "2022-01-28T00:05:00+00:00"
+        },
+        {
+          "name": "Seattle Kraken @ Pittsburgh Penguins",
+          "start": "2022-01-28T00:05:00+00:00"
+        },
+        {
+          "name": "Vegas Golden Knights @ Florida Panthers",
+          "start": "2022-01-28T00:05:00+00:00"
+        },
+        {
+          "name": "Calgary Flames @ St. Louis Blues",
+          "start": "2022-01-28T01:05:00+00:00"
+        },
+        {
+          "name": "Vancouver Canucks @ Winnipeg Jets",
+          "start": "2022-01-28T01:05:00+00:00"
+        },
+        {
+          "name": "Nashville Predators @ Edmonton Oilers",
+          "start": "2022-01-28T02:05:00+00:00"
+        },
+        {
+          "name": "Away Goals @ Home Goals",
+          "start": "2022-01-28T02:07:00+00:00"
+        },
+        {
+          "name": "Detroit Red Wings @ Pittsburgh Penguins",
+          "start": "2022-01-29T00:05:00+00:00"
+        },
+        {
+          "name": "Boston Bruins @ Arizona Coyotes",
+          "start": "2022-01-29T01:05:00+00:00"
+        },
+        {
+          "name": "Minnesota Wild @ New York Rangers",
+          "start": "2022-01-29T01:05:00+00:00"
+        },
+        {
+          "name": "Washington Capitals @ Dallas Stars",
+          "start": "2022-01-29T02:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "stamp": "20220129004135",
+      "url": "https://web.archive.org/web/20220129004135id_/https://www.bovada.lv/sports/hockey/nhl",
+      "received": "2026-12-22T06:01:10.601771+00:00",
+      "exit": 0,
+      "cdx_digest": "FNWJXBBQKSGHW55KKZBUKJEOO3RW3YAX",
+      "sha256": "e03fb55d17fd713d31ccbe5ef8c5f9adb9664a6c0bbd2b90b86829923ce00b78",
+      "digest_matches": true,
+      "bytes_decoded": 168965,
+      "literal_counts": {
+        "moneyline": 0,
+        "money line": 0,
+        "american": 3,
+        "displaygroups": 0,
+        "outcomes": 33,
+        "priceid": 0,
+        "eventid": 0,
+        "islanders": 5,
+        "kraken": 5,
+        "application/ld+json": 16
+      },
+      "title": "Bet on NHL Odds, Lines and Props | Bovada",
+      "events": [
+        {
+          "name": "Detroit Red Wings @ Pittsburgh Penguins",
+          "start": "2022-01-29T00:05:00+00:00"
+        },
+        {
+          "name": "Minnesota Wild @ New York Rangers",
+          "start": "2022-01-29T01:05:00+00:00"
+        },
+        {
+          "name": "Colorado Avalanche @ Chicago Blackhawks",
+          "start": "2022-01-29T01:35:00+00:00"
+        },
+        {
+          "name": "Boston Bruins @ Arizona Coyotes",
+          "start": "2022-01-29T02:05:00+00:00"
+        },
+        {
+          "name": "Washington Capitals @ Dallas Stars",
+          "start": "2022-01-29T02:05:00+00:00"
+        },
+        {
+          "name": "Away Goals @ Home Goals",
+          "start": "2022-01-29T02:07:00+00:00"
+        },
+        {
+          "name": "Anaheim Ducks @ Ottawa Senators",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "Edmonton Oilers @ Montreal Canadiens",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "Los Angeles Kings @ Philadelphia Flyers",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "New Jersey Devils @ Carolina Hurricanes",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "San Jose Sharks @ Florida Panthers",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "Seattle Kraken @ New York Islanders",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "Vancouver Canucks @ Calgary Flames",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "Vegas Golden Knights @ Tampa Bay Lightning",
+          "start": "2022-01-29T18:00:00+00:00"
+        },
+        {
+          "name": "Winnipeg Jets @ St. Louis Blues",
+          "start": "2022-01-29T18:00:00+00:00"
+        }
+      ]
+    }
+  ]
+}
