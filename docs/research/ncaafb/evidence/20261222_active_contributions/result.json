@@ -1,0 +1,2482 @@
+{
+  "active_minus_r1_mean_absolute_terms": {
+    "logit": {
+      "active_trend": 0.07262699848690381,
+      "removed_r1_trend": 0.008160498085138173,
+      "srs_coefficient_change": 0.010201554054806182,
+      "total": 0.06704573792356881
+    },
+    "margin": {
+      "active_trend": 0.10924995044402809,
+      "removed_r1_trend": 0.41048893370853107,
+      "srs_coefficient_change": 0.010495216077962898,
+      "total": 0.46489224401652
+    }
+  },
+  "analysis": "N21-3a stored SRS/trend contribution audit",
+  "contribution_summaries": {
+    "active": {
+      "logit": {
+        "direction_reversals": 4,
+        "max_abs_trend": 0.2300266368631184,
+        "mean_abs_srs": 0.38492330422059834,
+        "mean_abs_trend": 0.07262699848690381,
+        "median_abs_trend": 0.05904398792412687,
+        "n": 31,
+        "trend_dominates": 4,
+        "trend_opposes_srs": 20
+      },
+      "margin": {
+        "direction_reversals": 0,
+        "max_abs_trend": 0.3460200641863738,
+        "mean_abs_srs": 3.571650226977028,
+        "mean_abs_trend": 0.10924995044402809,
+        "median_abs_trend": 0.08881755943544639,
+        "n": 31,
+        "trend_dominates": 0,
+        "trend_opposes_srs": 20
+      }
+    },
+    "r1": {
+      "logit": {
+        "direction_reversals": 0,
+        "max_abs_trend": 0.03336853572871999,
+        "mean_abs_srs": 0.3747217501657922,
+        "mean_abs_trend": 0.008160498085138173,
+        "median_abs_trend": 0.007274775424625888,
+        "n": 31,
+        "trend_dominates": 0,
+        "trend_opposes_srs": 16
+      },
+      "margin": {
+        "direction_reversals": 1,
+        "max_abs_trend": 1.6785022810853794,
+        "mean_abs_srs": 3.5821454430549906,
+        "mean_abs_trend": 0.41048893370853107,
+        "median_abs_trend": 0.3659353603013737,
+        "n": 31,
+        "trend_dominates": 2,
+        "trend_opposes_srs": 15
+      }
+    },
+    "strength": {
+      "logit": {
+        "direction_reversals": 0,
+        "max_abs_trend": 0.0,
+        "mean_abs_srs": 0.37506198043311895,
+        "mean_abs_trend": 0.0,
+        "median_abs_trend": 0.0,
+        "n": 31,
+        "trend_dominates": 0,
+        "trend_opposes_srs": 0
+      },
+      "margin": {
+        "direction_reversals": 0,
+        "max_abs_trend": 0.0,
+        "mean_abs_srs": 3.5591409483942384,
+        "mean_abs_trend": 0.0,
+        "median_abs_trend": 0.0,
+        "n": 31,
+        "trend_dominates": 0,
+        "trend_opposes_srs": 0
+      }
+    }
+  },
+  "equation_cells_checked": 186,
+  "excluded_games": 4,
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "forward_games": 31,
+  "limits": [
+    "Algebraic equation contributions, not causal feature effects or predictive importance.",
+    "Mean absolute delta components are not additive because of signs and cancellation.",
+    "No new probabilities, counterfactual forecasts, outcome scoring or eligibility changes.",
+    "Univariate range flags do not establish joint support, calibration or reliability."
+  ],
+  "max_logit_residual": 3.885780586188048e-16,
+  "max_margin_residual": 0.0,
+  "new_outcome_games": 0,
+  "new_probabilities": 0,
+  "original_below_z_rows": 31,
+  "predictive_coefficients_fit": 0,
+  "prospective_admissions": 0,
+  "records": [
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.09203089456193159,
+          "removed_r1_trend": 0.0030040921218425424,
+          "srs_coefficient_change": 0.001540286606602203,
+          "total": -0.08748651583348685
+        },
+        "margin": {
+          "active_trend": -0.13843847163838965,
+          "removed_r1_trend": -0.15111167958033586,
+          "srs_coefficient_change": -0.00158462531016697,
+          "total": -0.2911347765288925
+        }
+      },
+      "espn_id": "401874407",
+      "matchup": "Appalachian State @ Middle Tennessee State",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": true,
+            "srs": 0.058117832525793264,
+            "total": -0.03391306203613832,
+            "trend": -0.09203089456193159,
+            "trend_dominates": true,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.5392673487318942,
+            "total": 0.40082887709350457,
+            "trend": -0.13843847163838965,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.05657754591919106,
+            "total": 0.05357345379734852,
+            "trend": -0.0030040921218425424,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.5408519740420612,
+            "total": 0.6919636536223971,
+            "trend": 0.15111167958033586,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.056628915751778204,
+            "total": 0.056628915751778204,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.5373786292136902,
+            "total": 0.5373786292136902,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.08324030368708435,
+          "removed_r1_trend": 0.0021676601500843096,
+          "srs_coefficient_change": -0.02034079984089562,
+          "total": -0.1014134433778957
+        },
+        "margin": {
+          "active_trend": -0.12521512994096343,
+          "removed_r1_trend": -0.10903752373535625,
+          "srs_coefficient_change": 0.02092633028084747,
+          "total": -0.21332632339547253
+        }
+      },
+      "espn_id": "401874408",
+      "matchup": "Western Michigan @ Texas State",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.7674956034329534,
+            "total": -0.8507359071200378,
+            "trend": -0.08324030368708435,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.121485802881374,
+            "total": -7.246700932822337,
+            "trend": -0.12521512994096343,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.7471548035920578,
+            "total": -0.7493224637421421,
+            "trend": -0.0021676601500843096,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.142412133162221,
+            "total": -7.033374609426865,
+            "trend": 0.10903752373535625,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.7478331860944029,
+            "total": -0.7478331860944029,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.096543648927227,
+            "total": -7.096543648927227,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.028497102574535586,
+          "removed_r1_trend": 0.00974307106597533,
+          "srs_coefficient_change": 0.0024341263564571836,
+          "total": -0.016319905152103076
+        },
+        "margin": {
+          "active_trend": -0.042867075728426164,
+          "removed_r1_trend": -0.49009543427286234,
+          "srs_coefficient_change": -0.0025041951387834945,
+          "total": -0.5354667051400721
+        }
+      },
+      "espn_id": "401874409",
+      "matchup": "Delaware @ Miami Ohio",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.09184404209244237,
+            "total": 0.06334693951790679,
+            "trend": -0.028497102574535586,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.8522081936560635,
+            "total": 0.8093411179276373,
+            "trend": -0.042867075728426164,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.0894099157359852,
+            "total": 0.07966684467000987,
+            "trend": -0.00974307106597533,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.854712388794847,
+            "total": 1.3448078230677094,
+            "trend": 0.49009543427286234,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.08949109586369078,
+            "total": 0.08949109586369078,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.8492234361833245,
+            "total": 0.8492234361833245,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.2300266368631184,
+          "removed_r1_trend": 0.021266343122467873,
+          "srs_coefficient_change": -0.022864287956804563,
+          "total": -0.23162458169745503
+        },
+        "margin": {
+          "active_trend": -0.3460200641863738,
+          "removed_r1_trend": -1.069738442573727,
+          "srs_coefficient_change": 0.02352245954746233,
+          "total": -1.3922360472126387
+        }
+      },
+      "espn_id": "401874410",
+      "matchup": "Toledo @ Georgia Southern",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.8627114282493165,
+            "total": -1.0927380651124348,
+            "trend": -0.2300266368631184,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -8.004980303183881,
+            "total": -8.351000367370256,
+            "trend": -0.3460200641863738,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.8398471402925118,
+            "total": -0.8611134834149797,
+            "trend": -0.021266343122467873,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -8.028502762731344,
+            "total": -6.958764320157617,
+            "trend": 1.069738442573727,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.8406096832111679,
+            "total": -0.8406096832111679,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.97694381520252,
+            "total": -7.97694381520252,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.0014163433142038609,
+          "removed_r1_trend": 0.011878854717377542,
+          "srs_coefficient_change": -0.012493286652221844,
+          "total": 0.0008019113793595323
+        },
+        "margin": {
+          "active_trend": 0.0021305497970758682,
+          "removed_r1_trend": -0.5975295080940269,
+          "srs_coefficient_change": 0.01285291850972691,
+          "total": -0.5825460397872249
+        }
+      },
+      "espn_id": "401874411",
+      "matchup": "Arizona State @ Washington (#22)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.47139456919141864,
+            "total": -0.4699782258772148,
+            "trend": 0.0014163433142038609,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -4.374005163073655,
+            "total": -4.37187461327658,
+            "trend": 0.0021305497970758682,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.45890128253919676,
+            "total": -0.4707801372565743,
+            "trend": -0.011878854717377542,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -4.386858081583382,
+            "total": -3.789328573489355,
+            "trend": 0.5975295080940269,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.45931794398456477,
+            "total": -0.45931794398456477,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -4.358685732101895,
+            "total": -4.358685732101895,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.06920327607552901,
+          "removed_r1_trend": 0.01899367321160879,
+          "srs_coefficient_change": 0.003496862982342595,
+          "total": -0.04671273988157763
+        },
+        "margin": {
+          "active_trend": -0.10409977886087705,
+          "removed_r1_trend": -0.9554187235263066,
+          "srs_coefficient_change": -0.003597523710363025,
+          "total": -1.0631160260975467
+        }
+      },
+      "espn_id": "401874412",
+      "matchup": "UL Lafayette @ Jacksonville State",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.1319430398877184,
+            "total": 0.0627397638121894,
+            "trend": -0.06920327607552901,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 1.2242812612169984,
+            "total": 1.1201814823561214,
+            "trend": -0.10409977886087705,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.12844617690537583,
+            "total": 0.10945250369376704,
+            "trend": -0.01899367321160879,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 1.2278787849273616,
+            "total": 2.183297508453668,
+            "trend": 0.9554187235263066,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.12856280017874142,
+            "total": 0.12856280017874142,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 1.2199933622383758,
+            "total": 1.2199933622383758,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.03819516907211258,
+          "removed_r1_trend": -0.007251696898814744,
+          "srs_coefficient_change": 0.0031800378991146848,
+          "total": -0.042266828071812645
+        },
+        "margin": {
+          "active_trend": -0.05745549747704392,
+          "removed_r1_trend": 0.3647744655431194,
+          "srs_coefficient_change": -0.0032715784975521447,
+          "total": 0.3040473895685232
+        }
+      },
+      "espn_id": "401874413",
+      "matchup": "UTSA @ Air Force",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.11998864968002272,
+            "total": 0.08179348060791014,
+            "trend": -0.03819516907211258,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 1.113358123982837,
+            "total": 1.0559026265057931,
+            "trend": -0.05745549747704392,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.11680861178090804,
+            "total": 0.12406030867972279,
+            "trend": 0.007251696898814744,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 1.1166297024803893,
+            "total": 0.75185523693727,
+            "trend": -0.3647744655431194,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.11691466867564314,
+            "total": 0.11691466867564314,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 1.1094587200518142,
+            "total": 1.1094587200518142,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.11580112539780613,
+          "removed_r1_trend": 0.00845472871937669,
+          "srs_coefficient_change": -0.022205260675441693,
+          "total": 0.10205059344174117
+        },
+        "margin": {
+          "active_trend": 0.17419509926951332,
+          "removed_r1_trend": -0.425289307172611,
+          "srs_coefficient_change": 0.022844461501084566,
+          "total": -0.228249746402013
+        }
+      },
+      "espn_id": "401915245",
+      "matchup": "Stanford @ Oregon State",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.8378451228461508,
+            "total": -0.7220439974483446,
+            "trend": 0.11580112539780613,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.774249286476206,
+            "total": -7.600054187206692,
+            "trend": 0.17419509926951332,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.815639862170709,
+            "total": -0.8240945908900857,
+            "trend": -0.00845472871937669,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.79709374797729,
+            "total": -7.371804440804679,
+            "trend": 0.425289307172611,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.8163804259843279,
+            "total": -0.8163804259843279,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.747020906339192,
+            "total": -7.747020906339192,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.006796730541645269,
+          "removed_r1_trend": 0.008202658510053988,
+          "srs_coefficient_change": -0.002323251648062282,
+          "total": 0.012676137403636975
+        },
+        "margin": {
+          "active_trend": 0.010224055658723858,
+          "removed_r1_trend": -0.41260968512441715,
+          "srs_coefficient_change": 0.0023901287900748485,
+          "total": -0.39999550067561845
+        }
+      },
+      "espn_id": "401874414",
+      "matchup": "Liberty @ New Mexico",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.08766053643432609,
+            "total": -0.08086380589268082,
+            "trend": 0.006796730541645269,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.8133900219072117,
+            "total": -0.8031659662484878,
+            "trend": 0.010224055658723858,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.0853372847862638,
+            "total": -0.09353994329631779,
+            "trend": -0.008202658510053988,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.8157801506972865,
+            "total": -0.40317046557286934,
+            "trend": 0.41260968512441715,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.08541476715071936,
+            "total": -0.08541476715071936,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.8105412204474141,
+            "total": -0.8105412204474141,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.05904398792412687,
+          "removed_r1_trend": -0.0017136753733270444,
+          "srs_coefficient_change": 0.0004972046298113488,
+          "total": -0.06026045866764257
+        },
+        "margin": {
+          "active_trend": -0.08881755943544639,
+          "removed_r1_trend": 0.08620120602695745,
+          "srs_coefficient_change": -0.0005115171665806363,
+          "total": -0.003127870575069594
+        }
+      },
+      "espn_id": "401874415",
+      "matchup": "Wyoming @ Tulane",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": true,
+            "srs": 0.01876044061057518,
+            "total": -0.04028354731355169,
+            "trend": -0.05904398792412687,
+            "trend_dominates": true,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.17407553980298662,
+            "total": 0.08525798036754023,
+            "trend": -0.08881755943544639,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.018263235980763834,
+            "total": 0.019976911354090878,
+            "trend": 0.0017136753733270444,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.17458705696956728,
+            "total": 0.08838585094260983,
+            "trend": -0.08620120602695745,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.018279818166498284,
+            "total": 0.018279818166498284,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.17346586100370284,
+            "total": 0.17346586100370284,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.02259410204352574,
+          "removed_r1_trend": 0.0005117251820763392,
+          "srs_coefficient_change": -0.0022605478236207167,
+          "total": 0.020845279401981373
+        },
+        "margin": {
+          "active_trend": 0.033987423134767256,
+          "removed_r1_trend": -0.0257407724566317,
+          "srs_coefficient_change": 0.0023256199728011865,
+          "total": 0.0105722706509368
+        }
+      },
+      "espn_id": "401874416",
+      "matchup": "San Diego State @ UNLV",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.08529460638468384,
+            "total": -0.06270050434115809,
+            "trend": 0.02259410204352574,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.7914368834347909,
+            "total": -0.7574494603000237,
+            "trend": 0.033987423134767256,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.08303405856106312,
+            "total": -0.08354578374313947,
+            "trend": -0.0005117251820763392,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.7937625034075921,
+            "total": -0.7680217309509605,
+            "trend": 0.0257407724566317,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.08310944970109958,
+            "total": -0.08310944970109958,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.7886649702220127,
+            "total": -0.7886649702220127,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.18254418090842625,
+          "removed_r1_trend": -0.0025151851335167724,
+          "srs_coefficient_change": -0.014701062863418369,
+          "total": 0.16532793291149106
+        },
+        "margin": {
+          "active_trend": 0.2745940646533452,
+          "removed_r1_trend": 0.12651870667271503,
+          "srs_coefficient_change": 0.015124247786012748,
+          "total": 0.41623701911207345
+        }
+      },
+      "espn_id": "401874417",
+      "matchup": "Virginia @ Northwestern",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.5546980060626892,
+            "total": -0.3721538251542629,
+            "trend": 0.18254418090842625,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -5.146966259341097,
+            "total": -4.872372194687752,
+            "trend": 0.2745940646533452,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.5399969431992707,
+            "total": -0.5374817580657539,
+            "trend": 0.0025151851335167724,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -5.16209050712711,
+            "total": -5.288609213799825,
+            "trend": -0.12651870667271503,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.5404872358077436,
+            "total": -0.5404872358077436,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -5.128939624395713,
+            "total": -5.128939624395713,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.20606586414931147,
+          "removed_r1_trend": -0.03336853572871999,
+          "srs_coefficient_change": 0.007326066129477262,
+          "total": 0.18002339455006872
+        },
+        "margin": {
+          "active_trend": 0.30997681186807713,
+          "removed_r1_trend": 1.6785022810853794,
+          "srs_coefficient_change": -0.007536954332373039,
+          "total": 1.9809421386210833
+        }
+      },
+      "espn_id": "401874418",
+      "matchup": "James Madison @ Pittsburgh",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.27642588240449945,
+            "total": 0.4824917465538109,
+            "trend": 0.20606586414931147,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.5649176207490387,
+            "total": 2.8748944326171157,
+            "trend": 0.30997681186807713,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.26909981627502216,
+            "total": 0.30246835200374217,
+            "trend": 0.03336853572871999,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.572454575081412,
+            "total": 0.8939522939960325,
+            "trend": -1.6785022810853794,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.2693441466411894,
+            "total": 0.2693441466411894,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.5559343029489052,
+            "total": 2.5559343029489052,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": [
+        "slope"
+      ]
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.042907407228302656,
+          "removed_r1_trend": 0.007274775424625888,
+          "srs_coefficient_change": -0.004455390486484508,
+          "total": 0.04572679216644407
+        },
+        "margin": {
+          "active_trend": 0.0645439328491467,
+          "removed_r1_trend": -0.3659353603013737,
+          "srs_coefficient_change": 0.004583643395520247,
+          "total": -0.2968077840567067
+        }
+      },
+      "espn_id": "401874419",
+      "matchup": "Illinois @ North Carolina",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.16811003680783992,
+            "total": -0.12520262957953726,
+            "trend": 0.042907407228302656,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.5598698352067903,
+            "total": -1.4953259023576437,
+            "trend": 0.0645439328491467,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.16365464632135543,
+            "total": -0.17092942174598133,
+            "trend": -0.007274775424625888,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.5644534786023108,
+            "total": -1.198518118300937,
+            "trend": 0.3659353603013737,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.16380323727996016,
+            "total": -0.16380323727996016,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.5544065773059723,
+            "total": -1.5544065773059723,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.14647410198200636,
+          "removed_r1_trend": -0.0028810906802733036,
+          "srs_coefficient_change": -0.003220960312001321,
+          "total": 0.14037205098973174
+        },
+        "margin": {
+          "active_trend": 0.22033525708422694,
+          "removed_r1_trend": 0.1449244677131678,
+          "srs_coefficient_change": 0.0033136789033696803,
+          "total": 0.3685734037007644
+        }
+      },
+      "espn_id": "401874420",
+      "matchup": "Marshall @ Central Michigan",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": true,
+            "srs": -0.12153272720981659,
+            "total": 0.024941374772189773,
+            "trend": 0.14647410198200636,
+            "trend_dominates": true,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.12768540632529,
+            "total": -0.9073501492410629,
+            "trend": 0.22033525708422694,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.11831176689781527,
+            "total": -0.11543067621754197,
+            "trend": 0.0028810906802733036,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.1309990852286596,
+            "total": -1.2759235529418274,
+            "trend": -0.1449244677131678,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.11841918858887467,
+            "total": -0.11841918858887467,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.1237358227980674,
+            "total": -1.1237358227980674,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.012866299465113749,
+          "removed_r1_trend": -0.006302120823140423,
+          "srs_coefficient_change": -0.005386549004982899,
+          "total": -0.024554969293237056
+        },
+        "margin": {
+          "active_trend": -0.01935427056393043,
+          "removed_r1_trend": 0.317008941096938,
+          "srs_coefficient_change": 0.005541606251176762,
+          "total": 0.3031962767841845
+        }
+      },
+      "espn_id": "401874422",
+      "matchup": "Minnesota @ Central Florida",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.20324435181200304,
+            "total": -0.2161106512771168,
+            "trend": -0.012866299465113749,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.8858762961909896,
+            "total": -1.90523056675492,
+            "trend": -0.01935427056393043,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.19785780280702014,
+            "total": -0.19155568198387973,
+            "trend": 0.006302120823140423,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.8914179024421665,
+            "total": -2.2084268435391046,
+            "trend": -0.317008941096938,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.19803744867255085,
+            "total": -0.19803744867255085,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.8792712395749898,
+            "total": -1.8792712395749898,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.038094756880270655,
+          "removed_r1_trend": -0.010479920244313297,
+          "srs_coefficient_change": -0.0013841579322705847,
+          "total": 0.026230678703686776
+        },
+        "margin": {
+          "active_trend": 0.057304451348038805,
+          "removed_r1_trend": 0.5271603818243865,
+          "srs_coefficient_change": 0.0014240023144671875,
+          "total": 0.5858888354868925
+        }
+      },
+      "espn_id": "401874423",
+      "matchup": "Army @ Virginia Tech",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.05222681191418411,
+            "total": -0.014132055033913453,
+            "trend": 0.038094756880270655,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.48460538133767833,
+            "total": -0.42730092998963953,
+            "trend": 0.057304451348038805,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.050842653981913524,
+            "total": -0.04036273373760023,
+            "trend": 0.010479920244313297,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.4860293836521455,
+            "total": -1.013189765476532,
+            "trend": -0.5271603818243865,
+            "trend_dominates": true,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.050888816794048705,
+            "total": -0.050888816794048705,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -0.48290810883543706,
+            "total": -0.48290810883543706,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.06515534263321238,
+          "removed_r1_trend": 0.00727548173569923,
+          "srs_coefficient_change": -0.007617800705172899,
+          "total": -0.06549766160268605
+        },
+        "margin": {
+          "active_trend": -0.09801063106202425,
+          "removed_r1_trend": -0.3659708891228179,
+          "srs_coefficient_change": 0.007837086782085055,
+          "total": -0.45614443340275734
+        }
+      },
+      "espn_id": "401915453",
+      "matchup": "Duke @ Arizona (#16)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.2874335618451876,
+            "total": -0.35258890447839997,
+            "trend": -0.06515534263321238,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.6670563594061627,
+            "total": -2.765066990468187,
+            "trend": -0.09801063106202425,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.27981576114001466,
+            "total": -0.2870912428757139,
+            "trend": -0.00727548173569923,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.6748934461882476,
+            "total": -2.3089225570654297,
+            "trend": 0.3659708891228179,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.28006982109562917,
+            "total": -0.28006982109562917,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.6577153128658777,
+            "total": -2.6577153128658777,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.12338914528311458,
+          "removed_r1_trend": 0.0061967302266634945,
+          "srs_coefficient_change": -0.042384635616312755,
+          "total": 0.08720123989346518
+        },
+        "margin": {
+          "active_trend": 0.18560946050857421,
+          "removed_r1_trend": -0.3117075890079634,
+          "srs_coefficient_change": 0.04360472010334076,
+          "total": -0.08249340839604713
+        }
+      },
+      "espn_id": "401874424",
+      "matchup": "East Carolina @ South Carolina",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -1.599249869379546,
+            "total": -1.4758607240964314,
+            "trend": 0.12338914528311458,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -14.839218868621503,
+            "total": -14.653609408112928,
+            "trend": 0.18560946050857421,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -1.5568652337632332,
+            "total": -1.5630619639898966,
+            "trend": -0.0061967302266634945,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -14.882823588724843,
+            "total": -14.57111599971688,
+            "trend": 0.3117075890079634,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -1.5582787964252367,
+            "total": -1.5582787964252367,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -14.787246275847298,
+            "total": -14.787246275847298,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": [
+        "srs"
+      ]
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.08916163524312633,
+          "removed_r1_trend": 0.007051494113185016,
+          "srs_coefficient_change": 0.015015852719584144,
+          "total": -0.06709428841035708
+        },
+        "margin": {
+          "active_trend": -0.13412235717791027,
+          "removed_r1_trend": -0.3547038758387615,
+          "srs_coefficient_change": -0.015448099185697698,
+          "total": -0.5042743322023693
+        }
+      },
+      "espn_id": "401874425",
+      "matchup": "Oklahoma State @ Clemson",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.5665756034286875,
+            "total": 0.4774139681855612,
+            "trend": -0.08916163524312633,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 5.257176846393259,
+            "total": 5.123054489215349,
+            "trend": -0.13412235717791027,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.5515597507091033,
+            "total": 0.5445082565959183,
+            "trend": -0.007051494113185016,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 5.272624945578957,
+            "total": 5.627328821417718,
+            "trend": 0.3547038758387615,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.5520605418197005,
+            "total": 0.5520605418197005,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 5.238764212022232,
+            "total": 5.238764212022232,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.059394546547244235,
+          "removed_r1_trend": -0.011761581677383838,
+          "srs_coefficient_change": -0.008373968918336349,
+          "total": -0.07953009714296438
+        },
+        "margin": {
+          "active_trend": -0.08934489104767328,
+          "removed_r1_trend": 0.591630445973365,
+          "srs_coefficient_change": 0.00861502205996545,
+          "total": 0.5109005769856574
+        }
+      },
+      "espn_id": "401874426",
+      "matchup": "Houston (#18) @ Oregon (#17)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.31596517238155797,
+            "total": -0.3753597189288022,
+            "trend": -0.059394546547244235,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.9317972366949174,
+            "total": -3.0211421277425905,
+            "trend": -0.08934489104767328,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.30759120346322166,
+            "total": -0.2958296217858378,
+            "trend": 0.011761581677383838,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.940412258754883,
+            "total": -3.532042704728248,
+            "trend": -0.591630445973365,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.30787048225431224,
+            "total": -0.30787048225431224,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.9215289668332547,
+            "total": -2.9215289668332547,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.09430314873446767,
+          "removed_r1_trend": 0.01372827349500886,
+          "srs_coefficient_change": -0.0033596663488580686,
+          "total": -0.08393454158831687
+        },
+        "margin": {
+          "active_trend": -0.14185653463035766,
+          "removed_r1_trend": -0.6905588715091108,
+          "srs_coefficient_change": 0.00345637773340172,
+          "total": -0.828959028406067
+        }
+      },
+      "espn_id": "401874427",
+      "matchup": "Louisville @ Auburn (#23)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.1267663598245543,
+            "total": -0.22106950855902197,
+            "trend": -0.09430314873446767,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.176247561204927,
+            "total": -1.3181040958352848,
+            "trend": -0.14185653463035766,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.12340669347569623,
+            "total": -0.1371349669707051,
+            "trend": -0.01372827349500886,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.1797039389383286,
+            "total": -0.4891450674292178,
+            "trend": 0.6905588715091108,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.12351874112783431,
+            "total": -0.12351874112783431,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -1.1721278945269575,
+            "total": -1.1721278945269575,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.04154095567133165,
+          "removed_r1_trend": -0.0005724810644742277,
+          "srs_coefficient_change": -0.008059603453117974,
+          "total": 0.032908871153739416
+        },
+        "margin": {
+          "active_trend": 0.06248843326919135,
+          "removed_r1_trend": 0.02879691156993533,
+          "srs_coefficient_change": 0.008291607267749378,
+          "total": 0.0995769521068759
+        }
+      },
+      "espn_id": "401874428",
+      "matchup": "Penn State @ Kentucky (#24)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.3041035880626774,
+            "total": -0.26256263239134575,
+            "trend": 0.04154095567133165,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.821735232497433,
+            "total": -2.759246799228242,
+            "trend": 0.06248843326919135,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.2960439846095594,
+            "total": -0.29547150354508517,
+            "trend": 0.0005724810644742277,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.8300268397651824,
+            "total": -2.858823751335118,
+            "trend": -0.02879691156993533,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.29631277905231496,
+            "total": -0.29631277905231496,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.8118524416677,
+            "total": -2.8118524416677,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.021127682287033184,
+          "removed_r1_trend": -0.008241202029881016,
+          "srs_coefficient_change": 0.0069838737656343075,
+          "total": 0.01987035402278653
+        },
+        "margin": {
+          "active_trend": 0.03178154530607186,
+          "removed_r1_trend": 0.4145484991759741,
+          "srs_coefficient_change": -0.007184911616188172,
+          "total": 0.4391451328658582
+        }
+      },
+      "espn_id": "401874429",
+      "matchup": "Florida (#19) @ Nebraska",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.26351433827486437,
+            "total": 0.2846420205618976,
+            "trend": 0.021127682287033184,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.4451131843442058,
+            "total": 2.4768947296502777,
+            "trend": 0.03178154530607186,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.25653046450923006,
+            "total": 0.26477166653911105,
+            "trend": 0.008241202029881016,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.4522980959603937,
+            "total": 2.0377495967844195,
+            "trend": -0.4145484991759741,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.2567633824769723,
+            "total": 0.2567633824769723,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.436549467281883,
+            "total": 2.436549467281883,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.07996860746976904,
+          "removed_r1_trend": -0.012021467755011235,
+          "srs_coefficient_change": -0.015827080179336928,
+          "total": 0.05212005953542087
+        },
+        "margin": {
+          "active_trend": 0.12029364540964185,
+          "removed_r1_trend": 0.6047032214066743,
+          "srs_coefficient_change": 0.016282678646115423,
+          "total": 0.7412795454624312
+        }
+      },
+      "espn_id": "401874396",
+      "matchup": "SMU @ UCLA (#15)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.597184700102092,
+            "total": -0.5172160926323229,
+            "trend": 0.07996860746976904,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -5.54119443088971,
+            "total": -5.420900785480068,
+            "trend": 0.12029364540964185,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.581357619922755,
+            "total": -0.5693361521677438,
+            "trend": 0.012021467755011235,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -5.557477109535825,
+            "total": -6.162180330942499,
+            "trend": -0.6047032214066743,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.5818854661402518,
+            "total": -0.5818854661402518,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -5.521787058831313,
+            "total": -5.521787058831313,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.12518762938628164,
+          "removed_r1_trend": -0.010754970349842219,
+          "srs_coefficient_change": -0.013091721321972987,
+          "total": 0.1013409377144664
+        },
+        "margin": {
+          "active_trend": 0.1883148497335028,
+          "removed_r1_trend": 0.5409959373697775,
+          "srs_coefficient_change": 0.013468579725051612,
+          "total": 0.7427793668283327
+        }
+      },
+      "espn_id": "401874430",
+      "matchup": "USC (#12) @ Ole Miss (#21)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.49397460446871533,
+            "total": -0.3687869750824337,
+            "trend": 0.12518762938628164,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -4.583522194749885,
+            "total": -4.395207345016382,
+            "trend": 0.1883148497335028,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.4808828831467423,
+            "total": -0.4701279127969001,
+            "trend": 0.010754970349842219,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -4.5969907744749365,
+            "total": -5.1379867118447144,
+            "trend": -0.5409959373697775,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.4813195028834229,
+            "total": -0.4813195028834229,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -4.5674689553841,
+            "total": -4.5674689553841,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.053342055176062636,
+          "removed_r1_trend": -0.00039923503800320893,
+          "srs_coefficient_change": -0.00587455325128451,
+          "total": -0.05961584346535034
+        },
+        "margin": {
+          "active_trend": -0.08024036523577797,
+          "removed_r1_trend": 0.020082299308112308,
+          "srs_coefficient_change": 0.006043658191928464,
+          "total": -0.05411440773573695
+        }
+      },
+      "espn_id": "401874431",
+      "matchup": "Baylor @ Missouri",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.2216576451152524,
+            "total": -0.27499970029131504,
+            "trend": -0.053342055176062636,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.0567307040297393,
+            "total": -2.1369710692655173,
+            "trend": -0.08024036523577797,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.2157830918639679,
+            "total": -0.2153838568259647,
+            "trend": 0.00039923503800320893,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.062774362221668,
+            "total": -2.0828566615297803,
+            "trend": -0.020082299308112308,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.21597901307483167,
+            "total": -0.21597901307483167,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -2.0495272502446635,
+            "total": -2.0495272502446635,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.010181064004531714,
+          "removed_r1_trend": 0.001950017947140491,
+          "srs_coefficient_change": 0.005743157004386727,
+          "total": 0.01787423895605897
+        },
+        "margin": {
+          "active_trend": 0.015314975988759,
+          "removed_r1_trend": -0.09808969740364146,
+          "srs_coefficient_change": -0.005908479571532299,
+          "total": -0.08868320098641425
+        }
+      },
+      "espn_id": "401874432",
+      "matchup": "Oklahoma (#14) @ Wisconsin (#25)",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.21669982425321893,
+            "total": 0.22688088825775066,
+            "trend": 0.010181064004531714,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.010727768346102,
+            "total": 2.026042744334861,
+            "trend": 0.015314975988759,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.2109566672488322,
+            "total": 0.2090066493016917,
+            "trend": -0.001950017947140491,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.016636247917634,
+            "total": 2.1147259453212754,
+            "trend": 0.09808969740364146,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.21114820628615968,
+            "total": 0.21114820628615968,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 2.0036854343520254,
+            "total": 2.0036854343520254,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.03682682877752454,
+          "removed_r1_trend": -0.010754431140490576,
+          "srs_coefficient_change": 0.0005901085772134397,
+          "total": -0.04699115134080167
+        },
+        "margin": {
+          "active_trend": -0.055397156743036205,
+          "removed_r1_trend": 0.5409688140901084,
+          "srs_coefficient_change": -0.000607095447815276,
+          "total": 0.484964561899257
+        }
+      },
+      "espn_id": "401874433",
+      "matchup": "Memphis @ Louisiana Tech",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": true,
+            "srs": 0.022265876568374348,
+            "total": -0.014560952209150189,
+            "trend": -0.03682682877752454,
+            "trend_dominates": true,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.20660199636471133,
+            "total": 0.15120483962167514,
+            "trend": -0.055397156743036205,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.02167576799116091,
+            "total": 0.03243019913165149,
+            "trend": 0.010754431140490576,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": true,
+            "srs": 0.20720909181252659,
+            "total": -0.3337597222775819,
+            "trend": -0.5409688140901084,
+            "trend_dominates": true,
+            "trend_opposes_srs": true
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": 0.021695448600399316,
+            "total": 0.021695448600399316,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": 0.20587839753390585,
+            "total": 0.20587839753390585,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": -0.03816506304772981,
+          "removed_r1_trend": -0.0003954476430119602,
+          "srs_coefficient_change": -0.02007268056633291,
+          "total": -0.05863319125707467
+        },
+        "margin": {
+          "active_trend": -0.057410210163229385,
+          "removed_r1_trend": 0.019891785969922558,
+          "srs_coefficient_change": 0.020650492922530815,
+          "total": -0.01686793127077557
+        }
+      },
+      "espn_id": "401923399",
+      "matchup": "Ohio @ North Dakota State",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.7573789725220693,
+            "total": -0.7955440355697991,
+            "trend": -0.03816506304772981,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.027614980582721,
+            "total": -7.08502519074595,
+            "trend": -0.057410210163229385,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.7373062919557364,
+            "total": -0.7369108443127245,
+            "trend": 0.0003954476430119602,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.048265473505252,
+            "total": -7.068157259475174,
+            "trend": -0.019891785969922558,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -0.7379757324584636,
+            "total": -0.7379757324584636,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -7.003001597978596,
+            "total": -7.003001597978596,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    },
+    {
+      "active_minus_r1": {
+        "logit": {
+          "active_trend": 0.03789496616353814,
+          "removed_r1_trend": -0.005862819315893119,
+          "srs_coefficient_change": -0.03314333347143794,
+          "total": -0.001111186623792948
+        },
+        "margin": {
+          "active_trend": 0.05700391399475496,
+          "removed_r1_trend": 0.2949112204179872,
+          "srs_coefficient_change": 0.03409739775508449,
+          "total": 0.38601253216782716
+        }
+      },
+      "espn_id": "401874395",
+      "matchup": "Iowa State @ LSU",
+      "models": {
+        "active": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -1.250558627065318,
+            "total": -1.2126636609017798,
+            "trend": 0.03789496616353814,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -11.603760944663804,
+            "total": -11.546757030669049,
+            "trend": 0.05700391399475496,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          }
+        },
+        "r1": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -1.21741529359388,
+            "total": -1.2115524742779868,
+            "trend": 0.005862819315893119,
+            "trend_dominates": false,
+            "trend_opposes_srs": true
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -11.63785834241889,
+            "total": -11.932769562836876,
+            "trend": -0.2949112204179872,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        },
+        "strength": {
+          "logit": {
+            "direction_reversal": false,
+            "srs": -1.2185206511841558,
+            "total": -1.2185206511841558,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          },
+          "margin": {
+            "direction_reversal": false,
+            "srs": -11.563120157061334,
+            "total": -11.563120157061334,
+            "trend": 0.0,
+            "trend_dominates": false,
+            "trend_opposes_srs": false
+          }
+        }
+      },
+      "original_gate": "BELOW_Z",
+      "outside_training_range": []
+    }
+  ],
+  "release": "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220",
+  "sealed": "2026-12-20T17:56:59.870634+00:00",
+  "support_exceptions": [
+    {
+      "espn_id": "401874418",
+      "features": [
+        "slope"
+      ],
+      "matchup": "James Madison @ Pittsburgh"
+    },
+    {
+      "espn_id": "401874424",
+      "features": [
+        "srs"
+      ],
+      "matchup": "East Carolina @ South Carolina"
+    }
+  ]
+}

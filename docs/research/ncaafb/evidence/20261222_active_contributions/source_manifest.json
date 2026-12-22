@@ -1,0 +1,32 @@
+{
+  "parent": "6dd14e32227d84938c52322f2a17e0d7fe530a4a",
+  "source_packet_folder": "1TmTQJQ4a5koIRIGVw0L1Fma6u3uxWHjr",
+  "originals": [
+    {
+      "name": "receipt.json",
+      "drive_file_id": "1WWyczS5B5fSz2VporPqi_wzWvNdZ-MwE",
+      "sha256": "9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17"
+    },
+    {
+      "name": "forward.csv",
+      "drive_file_id": "1pTlGfFHNkY6ZrSLNwyNmaDd6E7iDkHFI",
+      "sha256": "2a216c8bf30b1c92e436cbcb9a0c4ad5d95c92064223dc68ace20db9739973d1"
+    },
+    {
+      "name": "excluded.csv",
+      "drive_file_id": "1KEtby_Nazth8MEHjWSEYm1oViDcC54KY"
+    },
+    {
+      "name": "parameters.json",
+      "drive_file_id": "1cqrtmBmicuIKua0JYxdi2LnDp69eyDEB",
+      "sha256": "ffd560d67c42378ec1385fa12b986bf9d4cac4a43991d72458812ee35f6f2577"
+    }
+  ],
+  "training_range_baseline": {
+    "commit": "6dd14e32227d84938c52322f2a17e0d7fe530a4a",
+    "path": "docs/research/ncaafb/evidence/20261222_training_matrix/result.json",
+    "local_name": "contribution_training_summary.json",
+    "sha256": "5b7fa12c3a067c1de7bcce9d8154b8d974994a63c3fe39b4e9116b7985a8be64"
+  },
+  "scope": "Original stored outputs and coefficients only. No new observations, probability predictions, fits or outcome joins."
+}
