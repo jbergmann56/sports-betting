@@ -1054,3 +1054,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Preserve the 11 early December 22 PuckCast ML forecasts before the first start. [Enrollment](docs/research/decisions/2026-12-22-nhl-dec22-early-puckcast.md).
 - [x] Verify MomentumNHL final-page probability revisions against the five frozen December 21 pregame observations. [Edition audit](docs/research/decisions/2026-12-22-nhl-momentum-final-page-edition.md).
 - [x] Audit Downloads and recursively screen NHL archive contents for original v0.1 composite and router references. [Report](docs/research/decisions/2026-12-22-nhl-downloads-registry-scan.md).
+- [x] Freeze the prior-slate and seven-day goal forecasts for all 11 December 22 matchups. [Inputs and protocol](docs/research/decisions/2026-12-22-nhl-dec22-pregame-goal-baselines.md).
