@@ -1,0 +1,367 @@
+{
+  "private_directory": "NHL_SPORTS_API_WINDOWS_20261222T054547Z",
+  "windows": [
+    {
+      "date": "2022-10-20",
+      "cutoff": "2022-10-20T23:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20221013230000&to=20221020225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:50.010189+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "count": 0
+    },
+    {
+      "date": "2022-10-21",
+      "cutoff": "2022-10-21T23:30:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20221014233000&to=20221021232959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:50.372264+00:00",
+      "exit": 0,
+      "sha256": "0f8051d114c4ac52270adcf806ff8c0efc7fcd2db0064fb1b445889c82569d84",
+      "count": 3
+    },
+    {
+      "date": "2023-02-20",
+      "cutoff": "2023-02-20T18:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20230213180000&to=20230220175959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:47.778809+00:00",
+      "exit": 0,
+      "sha256": "1889f3d493fc2ff4a7cba82c67f89550c8dda4edb522f1225e39045b7f9ae4b3",
+      "count": 4
+    },
+    {
+      "date": "2023-03-02",
+      "cutoff": "2023-03-03T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20230224000000&to=20230302235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:52.980483+00:00",
+      "exit": 0,
+      "sha256": "1a8ad307c663b07b7c9a010e33414a08fadd8476446031b6df9d48d31318ef50",
+      "count": 2
+    },
+    {
+      "date": "2023-03-05",
+      "cutoff": "2023-03-05T20:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20230226200000&to=20230305195959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:54.506133+00:00",
+      "exit": 0,
+      "sha256": "862dfa051a1df7acfcfa5a7623686bc35634841aaf6cc262e87ff3226280edf9",
+      "count": 5
+    },
+    {
+      "date": "2023-03-06",
+      "cutoff": "2023-03-07T00:30:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20230228003000&to=20230307002959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:53.599683+00:00",
+      "exit": 0,
+      "sha256": "34ef5a0395f50e7e9c2de25ef7f89d6a766132fbd95a054b7f97c71ca853b064",
+      "count": 6
+    },
+    {
+      "date": "2023-03-18",
+      "cutoff": "2023-03-18T17:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20230311170000&to=20230318165959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:51.163558+00:00",
+      "exit": 0,
+      "sha256": "eb15af3313a9137d042b30a3e629ca560efeb435c2d7f1c517ac1d02816b0b9d",
+      "count": 1
+    },
+    {
+      "date": "2023-12-02",
+      "cutoff": "2023-12-02T19:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20231125190000&to=20231202185959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:53.382122+00:00",
+      "exit": 0,
+      "sha256": "6999a3f9915fa36188eb5ae16fb730f08c0544f444d40d6948701c6a5ce67425",
+      "count": 42
+    },
+    {
+      "date": "2023-12-08",
+      "cutoff": "2023-12-09T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20231202000000&to=20231208235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:53.867054+00:00",
+      "exit": 0,
+      "sha256": "83d0dc348950486677559c7b187b99d730098a1fb97c74ee48e197615d6ad42c",
+      "count": 63
+    },
+    {
+      "date": "2024-01-04",
+      "cutoff": "2024-01-05T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20231229000000&to=20240104235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:54.747011+00:00",
+      "exit": 0,
+      "sha256": "94b8d8794a17a4cb7918ea167d956e86c2e15cc3147dad25461aad2e4ab5f786",
+      "count": 62
+    },
+    {
+      "date": "2024-01-05",
+      "cutoff": "2024-01-06T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20231230000000&to=20240105235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:57.706953+00:00",
+      "exit": 0,
+      "sha256": "feb557adc86e684ba6a86ed720d36ceda2c461c23a26aba4466e5b345320a5b7",
+      "count": 60
+    },
+    {
+      "date": "2024-03-10",
+      "cutoff": "2024-03-10T17:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20240303170000&to=20240310165959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:57.623823+00:00",
+      "exit": 0,
+      "sha256": "44f9a60b787cf992c33a03f9f60dd8eaf88d9d7e341132d341b3041e1fc8ecf7",
+      "count": 3
+    },
+    {
+      "date": "2024-04-26",
+      "cutoff": "2024-04-26T23:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20240419230000&to=20240426225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:46:00.758100+00:00",
+      "exit": 0,
+      "sha256": "7f5808f80e310249e4ce30dd86d458762eca1c712bb1cf9037c85a0f53a8b8f5",
+      "count": 14
+    },
+    {
+      "date": "2024-05-16",
+      "cutoff": "2024-05-16T23:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20240509230000&to=20240516225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:57.660378+00:00",
+      "exit": 0,
+      "sha256": "55af444246effb045d89884b77326b353c53fe4960c40a328461d3ccbbabc3e9",
+      "count": 7
+    },
+    {
+      "date": "2024-10-12",
+      "cutoff": "2024-10-12T17:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20241005170000&to=20241012165959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:58.217449+00:00",
+      "exit": 0,
+      "sha256": "f71bbe9e338e3dbca0d25f89ef3d7932a07c3d4ebd45725ad72385284de5d680",
+      "count": 10
+    },
+    {
+      "date": "2024-12-14",
+      "cutoff": "2024-12-14T18:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20241207180000&to=20241214175959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:58.252318+00:00",
+      "exit": 0,
+      "sha256": "ba9b3bf99bf46ec2c7b584a6094843b913bef15a2a3616784eae6f4ed3f92ae0",
+      "count": 80
+    },
+    {
+      "date": "2024-12-28",
+      "cutoff": "2024-12-28T18:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20241221180000&to=20241228175959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:45:58.998242+00:00",
+      "exit": 0,
+      "sha256": "b779f925c4026f5a365ae0a2c51a46e778a3208e1cc11754e7fb8006fe4a5717",
+      "count": 17
+    }
+  ],
+  "candidate_bodies": [
+    {
+      "capture": "20221021010530",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,226,2100,240&marketFilterId=def&eventsLimitByPath=3&preMatchOnly=true&lang=en",
+      "cdx_digest": "UAGXGG34C2WRC4KSFIR73RC4XG2Q4G3G",
+      "sha256": "8955fb484175e654ecae0ae4e6d1b41cc2c6870728ace9e844684d71009cd9f8",
+      "hockey_game_events": 3,
+      "windows": [
+        "2022-10-21"
+      ]
+    },
+    {
+      "capture": "20230220035111",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,240,2100,239&marketFilterId=def&eventsLimitByPath=3&preMatchOnly=true&lang=en",
+      "cdx_digest": "CXFWKC46VUJ5JNCGABJXO4DVASZE6DQ7",
+      "sha256": "217cc8eec1494dc51de8ae94f2aa5726e5dde7aa30f8e6055a57300633da64de",
+      "hockey_game_events": 3,
+      "windows": [
+        "2023-02-20"
+      ]
+    },
+    {
+      "capture": "20230303015922",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,240,227,2100,239&marketFilterId=def&eventsLimitByPath=3&preMatchOnly=true&lang=en",
+      "cdx_digest": "Q4JMPCBLGABIX2CYSAEITALFFM5WFLNB",
+      "sha256": "278b81de55a3e14dfff17ae6eea897bb7b9e70473f1c832dbe5c00cb0ccc344f",
+      "hockey_game_events": 3,
+      "windows": [
+        "2023-03-05",
+        "2023-03-06"
+      ]
+    },
+    {
+      "capture": "20230305232734",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,240,2100,239&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+      "cdx_digest": "XCK2DWMGELB4Q4ANW5XV3OWLAD57ENTM",
+      "sha256": "3bee3b5770dee5fffde4a86109105278a5838d64dcdfe55d62942b2443e1485f",
+      "hockey_game_events": 4,
+      "windows": [
+        "2023-03-06"
+      ]
+    },
+    {
+      "capture": "20230318034342",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,226,240,239&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+      "cdx_digest": "MG4LWG5RKMTSYPKQFO6ATXPP4N7SHT6K",
+      "sha256": "98692b18b6ff702534b3ab6821d9257a2e3ec4f1cc6d1c684c19fda5250d8ae1",
+      "hockey_game_events": 4,
+      "windows": [
+        "2023-03-18"
+      ]
+    },
+    {
+      "capture": "20231128232753",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "33BJX72UKFJXHKMIXSACZ47BRXIK5JSH",
+      "sha256": "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc",
+      "hockey_game_events": 11,
+      "windows": [
+        "2023-12-02"
+      ]
+    },
+    {
+      "capture": "20231202083509",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+      "cdx_digest": "A42D6F4BPIHMSXEK2LUHUVEHNOFC4XJ5",
+      "sha256": "26559fa2140be7425c806bc40633418e5c0c4535020c6354c4a0088e532ca2eb",
+      "hockey_game_events": 4,
+      "windows": [
+        "2023-12-02",
+        "2023-12-08"
+      ]
+    },
+    {
+      "capture": "20231202201459",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+      "cdx_digest": "VHDHY6LOSTAG2ZDCSVQRM2A7OXVP224K",
+      "sha256": "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f",
+      "hockey_game_events": 4,
+      "windows": [
+        "2023-12-08"
+      ]
+    },
+    {
+      "capture": "20231207233206",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "RGMB2WZ4SAFU3Z57GBAA5LYXCF54RB6D",
+      "sha256": "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c",
+      "hockey_game_events": 15,
+      "windows": [
+        "2023-12-08"
+      ]
+    },
+    {
+      "capture": "20240105004856",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "JSIV4NMK7V2F5K4MKB234QVZTKJVC62E",
+      "sha256": "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d",
+      "hockey_game_events": 10,
+      "windows": [
+        "2024-01-05"
+      ]
+    },
+    {
+      "capture": "20240425150052",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,226,240,2100,239&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+      "cdx_digest": "Q4DSQZLYES3YYH6N7TCENK5H5PBFMODV",
+      "sha256": "89905b58f09eec3fb0d0b993a2c9052eff51237cb5e6a6645afe5b8d082e8a54",
+      "hockey_game_events": 4,
+      "windows": [
+        "2024-04-26"
+      ]
+    },
+    {
+      "capture": "20241007181130",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&preMatchOnly=true&eventsLimitByPath=10&lang=en",
+      "cdx_digest": "O56O6K52VQ5JJATUMVU7O5KATGNIRZI4",
+      "sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+      "hockey_game_events": 10,
+      "windows": [
+        "2024-10-12"
+      ]
+    },
+    {
+      "capture": "20241009134022",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/",
+      "cdx_digest": "DFUDG4CAGYHQHPZZHM4LCIBZSFCN4TOM",
+      "sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+      "hockey_game_events": 137,
+      "windows": [
+        "2024-10-12"
+      ]
+    },
+    {
+      "capture": "20241009181116",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?marketFilterId=def&lang=en",
+      "cdx_digest": "QILWMFTUQHNUHPALK3XET6DB4YGCR2MX",
+      "sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+      "hockey_game_events": 114,
+      "windows": [
+        "2024-10-12"
+      ]
+    },
+    {
+      "capture": "20241212234311",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "2F5CXNZ5WO4J6LF2MO4RVHPAVYALDFH6",
+      "sha256": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+      "hockey_game_events": 15,
+      "windows": [
+        "2024-12-14"
+      ]
+    },
+    {
+      "capture": "20241227215946",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+      "cdx_digest": "IS6WV4D333RILKZ7V5TRXU5MELD4SSPU",
+      "sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+      "hockey_game_events": 9,
+      "windows": [
+        "2024-12-28"
+      ]
+    },
+    {
+      "capture": "20241227222026",
+      "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl/colorado-avalanche-utah-hockey-club-202412272138?lang=en",
+      "cdx_digest": "GILE2645XSVQU7CGYN7XJNESGQDRESPB",
+      "sha256": "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169",
+      "hockey_game_events": 1,
+      "windows": [
+        "2024-12-28"
+      ]
+    }
+  ],
+  "matched_targets": [],
+  "unmapped_nearby_events": [
+    "Adler Mannheim @ Straubing Tigers",
+    "Alaska Fairbanks @ Michigan Tech",
+    "American International @ Ohio State",
+    "Away Goals @ Home Goals",
+    "Bemidji State @ St. Cloud State",
+    "Boston College @ Michigan State",
+    "Boxers de Bordeaux @ Rapaces de Gap",
+    "Ducs d'Angers @ Spartiates de Marseille",
+    "D\u00fcsseldorfer EG @ EHC Red Bull M\u00fcnchen",
+    "EHC Biel @ EV Zug",
+    "Ferris State @ Western Michigan",
+    "Fribourg-Gott\u00e9ron @ HC Lausanne",
+    "Grizzlys Wolfsburg @ ERC Ingolstadt",
+    "HC Ajoie @ ZSC Lions",
+    "HC Amiens Somme @ Grenoble Br\u00fbleurs de loups",
+    "HC Asiago @ Vienna Capitals",
+    "HC Bolzano-Bozen Foxes @ SZ Olimpija",
+    "HC Lugano @ HC Ambri-Piotta",
+    "HC Pustertal @ RB Salzburg",
+    "HC Vitkovice @ HC Litvinov",
+    "L\u00f6wen Frankfurt @ Augsburger Panther",
+    "Michigan @ Arizona State",
+    "Minnesota @ Air Force",
+    "Minnesota Duluth @ UMass Lowell",
+    "Northern Michigan @ Colorado College",
+    "Notre Dame @ Saint Lawrence",
+    "Pinguins Bremerhaven @ Eisb\u00e4ren Berlin",
+    "Pioneers Vorarlberg @ EC Villacher SV",
+    "Rapaces de Gap @ Rouen HE",
+    "SC Rapperswil-Jona Lakers @ EHC Kloten",
+    "Schwenninger Wild Wings @ K\u00f6lner Haie",
+    "TWK Innsbruck @ Graz 99ers"
+  ]
+}
