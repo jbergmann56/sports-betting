@@ -1,0 +1,522 @@
+{
+  "bridge_date_counts": {
+    "2026-11-06": 9,
+    "2026-11-07": 7,
+    "2026-11-08": 7,
+    "2026-11-09": 8,
+    "2026-11-10": 6,
+    "2026-11-11": 10
+  },
+  "bridge_games": 47,
+  "bridge_sha256": "4a72884d528e0d13796c7da543abfb1a60157823511e58551bb12807d5ba96c9",
+  "bridge_source_label_counts": {
+    "2026-11-11_CROSS_VERIFIED_KP_SPORTS_AND_WHYNBA": 10,
+    "ARCHIVED_ESPN_20261110_FINALS": 6,
+    "FROZEN_NOV11_SCRIPT_MANUAL_FINALS": 31
+  },
+  "candidate_manifest": [
+    {
+      "bridge_game_sha256": "b99c2e0c87d9ba0401167357a08526e24bf508ddefe34c6e44bff26a80e877bf",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "968b726053290be6b6423b664c5ef27f03ed98f4a033653a82021ba62c63c504",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "eaa1c3f78cb7dcd9eff6fd46825c2648f18aee8705b842310643f5a57cc460a9",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "eccf018fc671ca4d5228e1c31c528bbf5b0388ee298b29fb4540e78fed3fdf62",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "c0adcf1bdce396a18f27797db68c4eaa4e032ee0140df60b1de423d0260cb862",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "94b8fbb0e623ddac9a3d0c42349be0791bf0efe4811d275fa8850b5d6c474b3c",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "2b09431dd7129b21f13d51f0871b3ceb98eba4a0a8e84bfe7e23a96c01ac1f23",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "cc0f93bca07e630907a4fae69154be680f86f6f7c12ac9507c8b7926ec89032f",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "3cb9f6a36102ddb90126796828d5919cdf2427b344e684d5112034232fe1597d",
+      "date": "2026-11-06",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "446d693743c9dc41c34dca4b3a1c2a86758363b885959fe34de76d2e40751e8d",
+      "date": "2026-11-07",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "3e04dfff58964a3d5e0dc380437180351f4d3817edc045a08a77dd99adf176f2",
+      "date": "2026-11-07",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "0fe344e26467d9a3ea518d3ccd5dc7d90785273a4c22626cd866f405583a5b9e",
+      "date": "2026-11-07",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "676cee65f7d1a9f1a610aae68009925abde5cd8c4aef5824a6c25b9c523ec9a6",
+      "date": "2026-11-07",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "01afdbce7b20e8dacfeaad85815c5682cd48d81ad5d7d9f602e7542277b952eb",
+      "date": "2026-11-07",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "2bc72758ab71a749b225a0a021031da880ef9ded7687ebacf482d4711f5f5590",
+      "date": "2026-11-07",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "c581163a19cdc07b0f5b52a46db9037d6b3481e3b1eb9d61e803d93cfb8214d9",
+      "date": "2026-11-07",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "d3306a7509e06acd67d1a3006695228654f1e1d1ceaf5972cfa312519b6aa92f",
+      "date": "2026-11-08",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV08_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "d764883d9fcc129b5d84449e0c9dbf28d10ac0a2faad2a0f249c54aa5e0f4731",
+      "date": "2026-11-08",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV08_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "bf029fae245bb7602593975c016c16de563f578f74570c88b92ae6c6a67bd6df",
+      "date": "2026-11-08",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV08_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "e7a74d859937771f5c3512d403ff950e8bfd4d17fe59e58f11cbaf5f1d777988",
+      "date": "2026-11-08",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV08_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "e06e8b40fc94b8a007eee4af4d3af1cff84149cbda63ddf75831120a7873aeac",
+      "date": "2026-11-08",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV08_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "f4032970520ba4e5e8cdad382f78c83bb94bb4f85b5ae4c98282e610c449bb09",
+      "date": "2026-11-08",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV08_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "c777e2a5399653a5d762bd54b55b76873e47a55e0cbdbcbb4ff207b97a536a69",
+      "date": "2026-11-08",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "b77ee1c5a15094d79125b99693d6e4905383238b61c7c29f8296b84b4fe15ea0",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "dc0ab0a90f993aa0512c4e7f5ca91ef12fd85fb557cee55b2232372f86b95566",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "26a043f78104c0d0b6792726055cf861ab5dea4be4485c06f2e5af900d5e263e",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "e27558f54f874c7c4e31c184f03b8927709eeb7013baeb5f8e9c49276ca25682",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "4189b220daa08d9bbdc430beea7de98e7baac203319ddd962bac7186f4d3378c",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "ea9b2869508d9ff301dbfa36a94f54501d8f13cf0348a9c4d2c4887aecb349df",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "15d68287a5c874f5456e7db61b2c18e242c96364e6f42291e661a22a5fb40722",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "dccb78cb9470d8d1b928602d7e64e6b46e85b41a0f557efbaef13c1c624839d2",
+      "date": "2026-11-09",
+      "independent_provider_receipt_verified": false,
+      "key_status": "matched",
+      "normalized_source_file": "NOV09_SETTLEMENTS_CANONICAL.json",
+      "score_equal": true,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "98094875585259807034969338effe267141a2c468d5ece335996b0bfb1c4966",
+      "date": "2026-11-10",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "af0b8160c20f101cb824e9114124fe31ba502b4d639e9d2a5fd2107b27f2dd22",
+      "date": "2026-11-10",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "1f55c35a95ada66c034f44764f1b3c8315a75df6e12f2b6d4eee30dc36125be5",
+      "date": "2026-11-10",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "b60c09e31ca8c553c9eb7dcba199756d80b1ea3a96d6c6861ab47c43bda37b7e",
+      "date": "2026-11-10",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "ce1fbd3bb68b73ffd06339ea8696ee5f34dadbd3617827533bd54ee8eafd3188",
+      "date": "2026-11-10",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "872e087a5ebfdce272df2ee25aa9820264dfc8749f0e4739314dcbc2016c02df",
+      "date": "2026-11-10",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "41dbb70b9a628a429e3c60bad71ca9de84807ffa6e4df8a97885f468a5867d2e",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "72ea11cf2bfa09f7a44d6bf12a64f32505538aca5bcb2a414db28eb029a8752f",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "ef9b3baad9ffad4d88a6ea77bc783de740654e5a8ec9451494c2e834e06d6f71",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "c9cb8251166b2811ef6d2688d3363b9dec5e90c65030859bd6166f9d97d18e7c",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "8433894a8724becb112fe5949673212b5226917e6399afd672a01ab556b41d1a",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "c4a3545a042c3cbdc802dea83e8d9fde75fdd04c66fd48e9ba8a2be1cc4d3763",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "2625ecaa0e9f7d19b317e42b50cc89b624accf6d38bbb026d1388b1ab8991625",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "69a8ae458075fbe9880c029e722926467a296fb1f63d0bb0900e5aaec8e1ed82",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "8bbe0bf738e852beea49c2a7faaed6a04cf565899d29cc446c4003e8195bc365",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    },
+    {
+      "bridge_game_sha256": "f13b144ad254cfb0be6052ce806409d3deba0cc0b428c377c0e5eba9a5bb404c",
+      "date": "2026-11-11",
+      "independent_provider_receipt_verified": false,
+      "key_status": "missing",
+      "normalized_source_file": null,
+      "score_equal": false,
+      "valid_normalized_final": false
+    }
+  ],
+  "database_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "evidence_class": "BRIDGE_NORMALIZED_METADATA_AND_RAW_RECEIPT_COVERAGE",
+  "key_status_counts": {
+    "matched": 14,
+    "missing": 33
+  },
+  "matched_equal_scores": 14,
+  "matched_normalized_provenance_issue_counts": {
+    "missing_provider_team_ids": 14
+  },
+  "matched_score_conflicts": 0,
+  "matched_valid_normalized_finals": 0,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "newly_corroborated_bridge_games": 0,
+  "normalized_source_counts": {
+    "NOV08_SETTLEMENTS_CANONICAL.json": 6,
+    "NOV09_SETTLEMENTS_CANONICAL.json": 8
+  },
+  "observed_max": "2026-11-10T13:27:10.612547+00:00",
+  "observed_min": "2026-11-09T14:50:52.832877+00:00",
+  "official_result_rows_by_date": {
+    "2026-11-06": 0,
+    "2026-11-07": 0,
+    "2026-11-08": 7,
+    "2026-11-09": 8,
+    "2026-11-10": 0,
+    "2026-11-11": 0
+  },
+  "passed": true,
+  "provider_receipt_verified_games": 0,
+  "raw_capture_counts_by_date": {
+    "2026-11-06": {
+      "espn_captures": 0,
+      "other_official_captures": 0
+    },
+    "2026-11-07": {
+      "espn_captures": 0,
+      "other_official_captures": 0
+    },
+    "2026-11-08": {
+      "espn_captures": 0,
+      "other_official_captures": 0
+    },
+    "2026-11-09": {
+      "espn_captures": 0,
+      "other_official_captures": 0
+    },
+    "2026-11-10": {
+      "espn_captures": 0,
+      "other_official_captures": 0
+    },
+    "2026-11-11": {
+      "espn_captures": 0,
+      "other_official_captures": 0
+    }
+  },
+  "tests": {
+    "changed_source_rejections": 1,
+    "database_unchanged": true,
+    "negative_classifier_checks": 9,
+    "positive_classifier_checks": 1,
+    "repeatability": true
+  },
+  "unadmitted_name_variant_diagnostics": [
+    {
+      "admitted": false,
+      "bridge_away_label": "New Orleans Pelicans",
+      "bridge_game_sha256": "c777e2a5399653a5d762bd54b55b76873e47a55e0cbdbcbb4ff207b97a536a69",
+      "bridge_home_label": "Los Angeles Clippers",
+      "date": "2026-11-08",
+      "espn_game_id": "401909950",
+      "provider_away_id": null,
+      "provider_home_id": null,
+      "reason": "NO_ORIGINAL_PROVIDER_RECEIPT_OR_PREREGISTERED_IDENTITY_EXCEPTION",
+      "recorded_away_label": "New Orleans Pelicans",
+      "recorded_home_label": "LA Clippers",
+      "source_file": "NOV08_SETTLEMENTS_CANONICAL.json"
+    }
+  ]
+}
