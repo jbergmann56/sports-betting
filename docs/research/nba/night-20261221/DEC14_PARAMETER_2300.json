@@ -1,0 +1,89 @@
+{
+  "candidate_games": 11,
+  "coefficient_archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "coefficient_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "coefficient_source_pins": {
+    "platform/live_platform/frozen_r3/data/v27_coefficients.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+    "platform/live_platform/frozen_r4/data/v27_coefficients.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771"
+  },
+  "evidence_class": "DEC14_SAVED_FEATURE_TO_FROZEN_FORECAST_ARITHMETIC",
+  "forecast_checks": 66,
+  "groups": [
+    {
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "max_saved_target_link_difference": 0.0,
+      "model": "r3",
+      "n": 11,
+      "output": "spread_structural",
+      "passed": 11,
+      "tolerance": 1e-09
+    },
+    {
+      "max_absolute_difference": 0.0,
+      "max_saved_target_link_difference": 0.0,
+      "model": "r3",
+      "n": 11,
+      "output": "total_structural",
+      "passed": 11,
+      "tolerance": 1e-09
+    },
+    {
+      "max_absolute_difference": 5.551115123125783e-17,
+      "max_saved_target_link_difference": 0.0,
+      "model": "r3",
+      "n": 11,
+      "output": "moneyline_structural",
+      "passed": 11,
+      "tolerance": 1e-12
+    },
+    {
+      "max_absolute_difference": 1.3322676295501878e-15,
+      "max_saved_target_link_difference": 0.0,
+      "model": "r4",
+      "n": 11,
+      "output": "spread_structural",
+      "passed": 11,
+      "tolerance": 1e-09
+    },
+    {
+      "max_absolute_difference": 0.0,
+      "max_saved_target_link_difference": 0.0,
+      "model": "r4",
+      "n": 11,
+      "output": "total_structural",
+      "passed": 11,
+      "tolerance": 1e-09
+    },
+    {
+      "max_absolute_difference": 1.1102230246251565e-16,
+      "max_saved_target_link_difference": 0.0,
+      "model": "r4",
+      "n": 11,
+      "output": "moneyline_structural",
+      "passed": 11,
+      "tolerance": 1e-12
+    }
+  ],
+  "imputed_feature_uses": 0,
+  "independent_history_feature_reconstruction": false,
+  "model_game_pairs": 22,
+  "new_certified_oos_games": 0,
+  "new_error_return_evaluation_games": 0,
+  "original_model_source_sha256": {
+    "features_r3.csv": "c3ea4222a964084c17491b73d53f9fbadd472eac4104103ba4f67204483c3941",
+    "features_r4.csv": "2ca7d30b014232819aa6c8525f3597360e1b075d52240aa0b31bc711c5667b55",
+    "forecasts.csv": "753e84e3dc691c172debfbe668344f69300ebf90ed0e8640a63803f62f1307cd",
+    "forecasts_r3.csv": "5a641ad60a404c3f9a51a1b18cdf929b11c5fb323def7e59e105b3d4c7b3a032",
+    "run_manifest.json": "355aaf03b6cbff599c7044fbbe8a179307338d8d4e782db9f54fe08d699e39a6"
+  },
+  "outcomes_accessed": false,
+  "passed": true,
+  "passed_forecast_checks": 66,
+  "saved_target_link_checks": 66,
+  "source_manifest_sha256": "70b85f6b0c9e09a14acbd08a956bcd1f65eff03a7b5c11f7b1cf2dced2ad7d95",
+  "tests": {
+    "analytical_fixture_checks": 3,
+    "negative_rejections": 9,
+    "repeatability": true
+  }
+}
