@@ -1,0 +1,107 @@
+{
+  "root_folder": "1fkRbS_iiG4v5-rYyBVn2TustDQlC6mH4",
+  "layout": "context_originals/{review,sources}; reuse original new_sources/phase7/{lock.json,forward.csv}",
+  "files": [
+    {
+      "path": "review/audit.md",
+      "drive_file_id": "1Ybg6viE2ZuT5NiwJr4ALsRWIlf8pcPYe",
+      "retrieved_sha256": "0791334e5e813288a88f13b758ac49d736d566bafd6ce1ceb20dcd9f07a4dc58"
+    },
+    {
+      "path": "review/report.json",
+      "drive_file_id": "17t42J3Bp8kXr_FcWwq2yTquPVCx7gLSN",
+      "retrieved_sha256": "c478b2d98ee58435b32b770fff0b53416c80bf5932d9cd3ac03692cd1711d2a8"
+    },
+    {
+      "path": "review/market_gaps.csv",
+      "drive_file_id": "12axjekgF9mAqZllMrC7M5tfboNpdAZbL",
+      "retrieved_sha256": "4c9396761630745f37b0e348d4f01ec64873efab34bda873768716fa4835ceac"
+    },
+    {
+      "path": "review/team_context.csv",
+      "drive_file_id": "16vLJ7uPTxXffqYaNnl6bi2waIqWyHQ8J",
+      "retrieved_sha256": "1b68b4cb7d19d529666a1ab3c4657ea662e5e92bc6cc21e1c44e09c97a58f11b"
+    },
+    {
+      "path": "sources/bay.json",
+      "drive_file_id": "1GWn3HrGckLVqzSvnYFdt5dvWX7TibK-A",
+      "retrieved_sha256": "7a1e1bdac2619dd7ea86acf042a16f9f43ab510e448151e82d686777bd0bf081"
+    },
+    {
+      "path": "sources/bay.html",
+      "drive_file_id": "1sDSOmQyu1KXES_qVR7ia5dRe5_zG5QJE",
+      "retrieved_sha256": "61e04902fc0f4a688111ab4ea7970b53c1b3035204899c3cf2dab8b8792cd2de"
+    },
+    {
+      "path": "sources/nm.json",
+      "drive_file_id": "1nL2KUodLH9adzN6h3md6r5ICSDdnAXo_",
+      "retrieved_sha256": "dc08b13aa04e0bfdbec3f9229c090edc2f9e46c9c3ee1163616df99698bde141"
+    },
+    {
+      "path": "sources/nm.html",
+      "drive_file_id": "1gD6AzgS5jA-4nkb_7pLoNY4fePvZosYr",
+      "retrieved_sha256": "c2ef48a624ff62be09e574987b20cdb307f241a262394f48bb4387f76808dfca"
+    },
+    {
+      "path": "sources/wm.json",
+      "drive_file_id": "1nYNDegPp_-XjyyaRoPKzw0bwcY2GarsM",
+      "retrieved_sha256": "4edecbf7ee31e6694fce24e8d83d85aa72f2fb9a586b9a9a07159ad15ffe019a"
+    },
+    {
+      "path": "sources/wm.html",
+      "drive_file_id": "1yl9RNFk76GCz4jZKByMhd4Gcr_4b7N8g",
+      "retrieved_sha256": "39f8b918f7d27b475a932665ae49d68d7b296d3c85c7f3b9265c98120c192227"
+    },
+    {
+      "path": "sources/middle.html",
+      "drive_file_id": "1yIuYwyGJC9BlWMY7DHb6p0tDJfDFkURh",
+      "retrieved_sha256": "ac188cf10b246a01675354c9cbf8f0757181e051b22e066a03a5e6353694d79f"
+    },
+    {
+      "path": "sources/middle.json",
+      "drive_file_id": "17bFtjzpBrIQuMTmFTzIhj2nXqIfH7SK8",
+      "retrieved_sha256": "fa6f8eaaa99df2d87be036336c206cb78504ef6d0c846bb48c74f5ed3c311abb"
+    },
+    {
+      "path": "sources/memphis.html",
+      "drive_file_id": "1X4McsfaXL8brXqsTpcwgC4_S9y3IuSe2",
+      "retrieved_sha256": "73c957b006689c3c9c18524e19fa22e34f0ed13bf9285932ab94ccd846865290"
+    },
+    {
+      "path": "sources/memphis.json",
+      "drive_file_id": "10IVhGsnIgsLD2td6Z0GI_-C1_gooKLbe",
+      "retrieved_sha256": "de1cb5321681054a6760cf68a66d7e596ed4ff4aea32c7a0b585a0ad644bc0d7"
+    },
+    {
+      "path": "sources/latech.json",
+      "drive_file_id": "1g6zddbhsvuzJKJAY7MgUoXUC6_MonbOe",
+      "retrieved_sha256": "0c78c6310d559cf25f30efcec0843066a72069e39d8f9e82114da95d6931de33"
+    },
+    {
+      "path": "sources/latech.html",
+      "drive_file_id": "1ym9YffZI16hSPfuukvckjFNaOc3hJUz9",
+      "retrieved_sha256": "5515171be0cd631707fde3c770e875bbfd2642a118813d411cbf32ea35d26b11"
+    },
+    {
+      "path": "sources/utsa.json",
+      "drive_file_id": "1-wy8-HHNFE85AkRU35CchnzHugPMBnII",
+      "retrieved_sha256": "47ba4cc9efde37cbd9357741e237038f9a08381a8706781f46e629e173fb3279"
+    },
+    {
+      "path": "sources/utsa.html",
+      "drive_file_id": "1V4rsTMmliwuq9fLe_f0fXnSSs4hfn63y",
+      "retrieved_sha256": "c4269199c8eed42efd5d1ad0bc151b1a6e21a58de085a64356cec68c0b806736"
+    },
+    {
+      "path": "sources/tracker.json",
+      "drive_file_id": "1MC1cJQLCgCP2ysyLNFsVaL7CwT9QlcR7",
+      "retrieved_sha256": "50519d3a750d5c61838988f6f00216d13651bbed0a03d60617ccc0e71b1d49ce"
+    },
+    {
+      "path": "sources/tracker.html",
+      "drive_file_id": "1LiKG74RCZqRKvKb-65VVbNAmluiTXrph",
+      "retrieved_sha256": "3ae24000af074af48f7a7919bd10fc8f6ec88cb7000cb60fb0c16c60de79f64a"
+    }
+  ],
+  "originals_unchanged": true
+}

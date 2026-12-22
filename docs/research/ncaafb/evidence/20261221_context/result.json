@@ -1,0 +1,119 @@
+{
+  "analysis": "N21-2b context integrity and coverage",
+  "annotation_team_counts": {
+    "assistant": 28,
+    "head_coach": 5,
+    "injury": 58,
+    "opt_out": 13,
+    "portal": 47,
+    "qb_flag": 28,
+    "qb_portal": 16,
+    "suspension": 2
+  },
+  "body_verified_row_links": 67,
+  "bundle_actual": "09d7ac58c3e46b5fe14ea697e31bcea61db17b46fcc6c5aba319382a9d8dfbea",
+  "bundle_expected": "ca8dd3ebddb4ea6404129527f9d53299deb46cacd5c2b5c2e26ee9de0101d6c5",
+  "bundle_matches": false,
+  "context_game_ids": 31,
+  "context_only_rows": 62,
+  "fully_authenticated_context_bundle": false,
+  "generic_unverified_participation_rows": 55,
+  "limits": [
+    "Two retrieved source bodies fail pins; aggregate bundle is not authenticated.",
+    "Recorded source clocks are post-freeze,prestart metadata; not evidence of original feature-cutoff possession.",
+    "Flags are overlapping tracker annotations,not verified player participation; no model effects estimated.",
+    "CSV team rows lack explicit participant IDs; exact ESPN event/kickoff mapping is not independent team-ID authentication."
+  ],
+  "locked_game_ids": 34,
+  "matching_bodies": 6,
+  "mismatched_bodies": [
+    "utsa",
+    "wm"
+  ],
+  "missing_locked_games": [
+    {
+      "espn_id": "401874320",
+      "matchup": "Iowa  (#11) @ Notre Dame (#3)"
+    },
+    {
+      "espn_id": "401874321",
+      "matchup": "Texas (#5) @ Wake Forest (#4)"
+    },
+    {
+      "espn_id": "401874342",
+      "matchup": "BYU (#8) @ Georgia (#1)"
+    }
+  ],
+  "models_fit": 0,
+  "new_outcome_games": 0,
+  "nonblank_crosschecks": 7,
+  "observed_range": [
+    "2026-12-20T21:08:53.558401+00:00",
+    "2026-12-20T21:10:59.048989+00:00"
+  ],
+  "p7_seal": "2026-12-20T04:48:29.002828+00:00",
+  "prospective_admissions": 0,
+  "raw_sources": {
+    "bay": {
+      "actual_sha256": "61e04902fc0f4a688111ab4ea7970b53c1b3035204899c3cf2dab8b8792cd2de",
+      "body_matches": true,
+      "expected_sha256": "61e04902fc0f4a688111ab4ea7970b53c1b3035204899c3cf2dab8b8792cd2de",
+      "observed": "2026-12-20T21:10:59.048989+00:00",
+      "url": "https://baylorbears.com/news/2026/12/6/football-bears-to-face-missouri-in-kinders-texas-bowl-on-new-years-eve"
+    },
+    "latech": {
+      "actual_sha256": "5515171be0cd631707fde3c770e875bbfd2642a118813d411cbf32ea35d26b11",
+      "body_matches": true,
+      "expected_sha256": "5515171be0cd631707fde3c770e875bbfd2642a118813d411cbf32ea35d26b11",
+      "observed": "2026-12-20T21:08:54.440371+00:00",
+      "url": "https://latechsports.com/news/2026/12/11/louisiana-tech-football-coaching-update"
+    },
+    "memphis": {
+      "actual_sha256": "73c957b006689c3c9c18524e19fa22e34f0ed13bf9285932ab94ccd846865290",
+      "body_matches": true,
+      "expected_sha256": "73c957b006689c3c9c18524e19fa22e34f0ed13bf9285932ab94ccd846865290",
+      "observed": "2026-12-20T21:08:55.300358+00:00",
+      "url": "https://sports.yahoo.com/college-football/articles/memphis-football-first-responders-bowl-171946690.html"
+    },
+    "middle": {
+      "actual_sha256": "ac188cf10b246a01675354c9cbf8f0757181e051b22e066a03a5e6353694d79f",
+      "body_matches": true,
+      "expected_sha256": "ac188cf10b246a01675354c9cbf8f0757181e051b22e066a03a5e6353694d79f",
+      "observed": "2026-12-20T21:09:16.234817+00:00",
+      "url": "https://sports.yahoo.com/college-football/articles/potential-shootout-myrtle-beach-bowl-180022975.html"
+    },
+    "nm": {
+      "actual_sha256": "c2ef48a624ff62be09e574987b20cdb307f241a262394f48bb4387f76808dfca",
+      "body_matches": true,
+      "expected_sha256": "c2ef48a624ff62be09e574987b20cdb307f241a262394f48bb4387f76808dfca",
+      "observed": "2026-12-20T21:10:58.286783+00:00",
+      "url": "https://golobos.com/news/2026/12/11/louisiana-techs-sonny-cumbie-named-unms-35th-lobo-football-head-coach"
+    },
+    "tracker": {
+      "actual_sha256": "3ae24000af074af48f7a7919bd10fc8f6ec88cb7000cb60fb0c16c60de79f64a",
+      "body_matches": true,
+      "expected_sha256": "3ae24000af074af48f7a7919bd10fc8f6ec88cb7000cb60fb0c16c60de79f64a",
+      "observed": "2026-12-20T21:08:53.558401+00:00",
+      "url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+    },
+    "utsa": {
+      "actual_sha256": "c4269199c8eed42efd5d1ad0bc151b1a6e21a58de085a64356cec68c0b806736",
+      "body_matches": false,
+      "expected_sha256": "2f48f1a79aac97f2c91906e818f1c8301c55848ecfa6889f61a2d083ed436cbb",
+      "observed": "2026-12-20T21:08:54.064461+00:00",
+      "url": "https://goutsa.com/news/2026/12/06/utsa-to-face-air-force-in-lockheed-martin-armed-forces-bowl"
+    },
+    "wm": {
+      "actual_sha256": "39f8b918f7d27b475a932665ae49d68d7b296d3c85c7f3b9265c98120c192227",
+      "body_matches": false,
+      "expected_sha256": "e70509ed05def3719239ef1433ad770d4dca21dd4c6a96b412ca77edf2566f2e",
+      "observed": "2026-12-20T21:10:57.598022+00:00",
+      "url": "https://wmubroncos.com/sports/football/roster/coaches/walt-bell/5106"
+    }
+  },
+  "recorded_postfreeze_prestart_links": 69,
+  "report_checked": "2026-12-20T21:12:52.904002+00:00",
+  "report_sha256": "c478b2d98ee58435b32b770fff0b53416c80bf5932d9cd3ac03692cd1711d2a8",
+  "source_row_links": 69,
+  "team_rows": 62
+}

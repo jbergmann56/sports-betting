@@ -915,3 +915,14 @@ Plan[December21 night](docs/research/ncaafb/NIGHT_20261221.md) recorded before a
 - [ ] N21-2 later authenticated target observations andN21-3 supported incremental evaluation remain open.
 - [ ] N21-4 continue checkpoints/tests/sync and6AM reconciliation.
 - [ ] NEXT N21-2b inspect new postseason context report/receipt/source-observation JSONs for explicit pregame covariate timing andexact original-ID links. New model labels remain unreviewed;no feature/model application orreported-performance adoption. Seek later sealed scoreboard receipts independently when available.
+
+## December21 night,23:00 Central — N21-2b context integrity
+
+[Context audit](docs/research/ncaafb/CONTEXT_INTEGRITY_20261221.md).20 saved files recovered;2 CSV/report hashes and8 metadata entries agree. Only6/8 HTML bodies match pins:utsa.html andwm.html fail;full bundle digest also differs. Neither source claim is adopted.31/34 locked ESPN IDs/kickoffs have62 context-only team-label rows;3 games lack context.55 rows explicitly retain unverified participation. Annotation categories overlap andcount team rows withlistings,not confirmed absences. Allsource receipt clocks arepost-P7-seal/prestart metadata;context was not part offrozen inputs.0 new outcome/prospective admissions ormodel fits.
+
+6 focused tests andbyte-identical replay pass,including deliberate mismatch detection. Initial binary-annotation assumption corrected topositive count-valued team rows;originals unchanged. No full-suite/CI-pass claim orauthority changes.
+
+- [x] N21-2b bounded context coverage/timing/integrity inspection;partial status explicit.
+- [ ] Full context authentication blocked by2 mismatched bodies andaggregate digest.
+- [ ] N21-1 original writer/runtime recovery,N21-2 later target observations,N21-3 supported evaluation remain open;N21-4 ongoing.
+- [ ] NEXT N21-2c inspect saved original versions/other archived copies ofutsa.html andwm.html plusmatching receipts. Accept only exact pins,preservevariants,no current-page substitution forpast evidence. Later authenticated scoreboard evidence remains independent work.
