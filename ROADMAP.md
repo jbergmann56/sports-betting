@@ -1069,3 +1069,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Probe archived event-service responses on all four display-complete dates with ten or more games. [Source receipts](docs/research/decisions/2026-12-22-nhl-large-rendered-cdx.md).
 - [x] Screen event-service windows for the remaining 40 display-complete dates and distinguish failed queries from valid results. [Archive audit](docs/research/decisions/2026-12-22-nhl-rendered-40-cdx.md).
 - [x] Resolve all sixteen failed rendered-date CDX windows using six verified residual intervals. [Coverage reconciliation](docs/research/decisions/2026-12-22-nhl-rendered-window-retry.md).
+- [x] Determine raw quote and structural price-track overlap for all 162 games on display-complete dates. [Cohort cross-check](docs/research/decisions/2026-12-22-nhl-rendered-structural-overlap.md).
