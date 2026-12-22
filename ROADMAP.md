@@ -1012,3 +1012,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Confirm the fifth native pregame start and grade St. Louis–Florida. [Report](docs/research/decisions/2026-12-22-nhl-vegas-start-stl-final.md).
 - [x] Grade publisher goal projections against three December 21 finals and the registered benchmark. [Report](docs/research/decisions/2026-12-22-nhl-three-final-publisher-goals.md).
 - [x] Reconcile bookmaker and league scheduled starts against historical capture times for 203 NHL games. [Report](docs/research/decisions/2026-12-22-nhl-historical-dual-clock.md).
+- [x] Verify the recovered challenger registry rows and their chronology against the historical v0.1 target. [Report](docs/research/decisions/2026-12-22-nhl-registry-candidate-chronology.md).
