@@ -1092,3 +1092,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile the overnight NHL coverage counts and workstream decisions into the [Plan A research package](docs/research/decisions/nhl-plan-a-research-package-v2.md#december-22-overnight-evidence-and-decisions-by-workstream).
 - [x] Trace the original NHL model conversation attachment and named ZIP to actual bytes. [Source identity audit](docs/research/decisions/2026-12-22-nhl-original-thread-attachment.md).
 - [x] Quantify Grand Salami totals agreement with direct prices by season and with each slate omitted. [Season sensitivity](docs/research/decisions/2026-12-22-nhl-gs-season-market-distance.md).
+- [x] Compare historical team and postseason coverage by market against full league schedules. [Coverage ledger and replay](docs/research/decisions/2026-12-22-nhl-team-phase-coverage.md).
