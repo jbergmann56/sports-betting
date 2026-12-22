@@ -479,3 +479,4 @@ for season in sorted({s for s,d in dates}):
 
 ```
 - [Combined original-body verification of 1,392 side observations across 232 editions and 218 games](2026-12-22-nhl-combined-quote-raw-replay.md)
+- [December 21 full-slate Day-0, Week 8 and publisher ML/PL outcome evaluation](2026-12-22-nhl-full-slate-paired-loss.md). The separate fixed-window totals study has five officially settled pairs and 186 additional scheduled games.
