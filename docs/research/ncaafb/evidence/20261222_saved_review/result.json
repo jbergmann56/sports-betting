@@ -1,0 +1,20 @@
+{
+  "active_sealed_utc": "2026-12-20T17:56:59.870634+00:00",
+  "analysis": "N21-3b saved empty review source-admission audit",
+  "checked_utc": "2026-12-20T21:10:15.768004+00:00",
+  "first_target_start": "2026-12-21T16:00:00+00:00",
+  "games_sha256": "3a45c1f6c8b5333686817b415ab0428e5b13279086c3b1179c6328574a4f50e8",
+  "lead_before_first_start_seconds": 67784.231996,
+  "limit": "This archived prestart review supplies no outcome evidence and does not describe current game status.",
+  "metrics": null,
+  "new_outcome_games": 0,
+  "prospective_admissions": 0,
+  "release": "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220",
+  "review_games": 31,
+  "review_sha256": "ed235c5a520af18d22401133cbd2edc39476012ef56f16ca28896a8057ca17bf",
+  "source_observations": 0,
+  "states": {
+    "AWAITING_NEW_SNAPSHOT": 31
+  },
+  "verified_games": 0
+}

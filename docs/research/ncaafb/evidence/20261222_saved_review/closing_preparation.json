@@ -1,0 +1,87 @@
+{
+  "night": "2026-12-21",
+  "status": "PREPARED_BEFORE_6AM_NOT_FINAL_RECONCILIATION",
+  "prior_research_checkpoints": 8,
+  "prior_focused_test_methods_counted_once": 51,
+  "this_run_focused_test_methods": 5,
+  "total_through_this_run": 56,
+  "records": [
+    {
+      "task": "N21-2a",
+      "commit": "d3027fd45abfc1887a988ae85342f157b23f6263",
+      "report": "docs/research/ncaafb/NIGHT_OPEN_SCOREBOARD_20261221.md",
+      "report_sha256": "23f6cbd9905d25ec7ad1fffacec8b01754d474c84e77516ed41a1b3a4a8c08c6",
+      "test_source": "docs/research/ncaafb/evidence/20261221_night_open/test_n21_scoreboard_readiness.py",
+      "test_source_sha256": "620a016e053c21cd63eb7476989f01e69601c7788dc2f98257a28ae7285b56fd",
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2b",
+      "commit": "a60b26594f13d7a956bf11067a072d861a7aa619",
+      "report": "docs/research/ncaafb/CONTEXT_INTEGRITY_20261221.md",
+      "report_sha256": "91c9933b08039dd12ba8fb446f2a2c0decf46af9dda91bd5e3f679cb75c380e8",
+      "test_source": "docs/research/ncaafb/evidence/20261221_context/test_context_integrity.py",
+      "test_source_sha256": "6cd3899686cbb5632b1845b35e8672dc35cbb5e6d58d1f9b2014643f268c4cff",
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2c",
+      "commit": "62804f0734ba37be431dfd9beab3647452dbb89a",
+      "report": "docs/research/ncaafb/CONTEXT_SAVED_REVISIONS_20261221.md",
+      "report_sha256": "67577fd9fb0a0690ec5cd0160dde3de6b4717ee1f27a3eaf45b222ab7c4b4b72",
+      "test_source": "docs/research/ncaafb/evidence/20261221_context_revisions/test_context_revision_audit.py",
+      "test_source_sha256": "f440f4166da84a63109d13418649d9a3bc337d210ed6a011695f63a664dbc228",
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2d",
+      "commit": "8c8fa28c6272ff38d514131310d38618cc5cf649",
+      "report": "docs/research/ncaafb/ACTIVE_PACKET_SOURCE_20261222.md",
+      "report_sha256": "6082043337d26c96830fd604301b589935267927ffce9d7c2513f920fd0b4aa8",
+      "test_source": "docs/research/ncaafb/evidence/20261222_active_packet/test_active_packet_audit.py",
+      "test_source_sha256": "7b824e477ae4ff9cdcf80960c8ad662f0ff24db6ce81f49c0ed9d64a3337f74d",
+      "test_methods": 8
+    },
+    {
+      "task": "N21-2e",
+      "commit": "8679c23f8a80eb78e23d7e39f4deba9b535c5cbf",
+      "report": "docs/research/ncaafb/ACTIVE_PRODUCER_LINEAGE_20261222.md",
+      "report_sha256": "76e2044989fcd503e1e02a4db44b7b82cba8a9dedbbeb5eb7c98a4f189112f82",
+      "test_source": "docs/research/ncaafb/evidence/20261222_producer_lineage/test_producer_lineage_audit.py",
+      "test_source_sha256": "629a201a8dcd3f416eb2e0d655c1e4089b0848d983c3ae520cba8689349e6e71",
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2f",
+      "commit": "259123aade57269adfa34b0395f822b38b09993d",
+      "report": "docs/research/ncaafb/FORWARD_FEATURE_REPLAY_20261222.md",
+      "report_sha256": "2ea2bc0b87b44740b981ddefb8959db40fcbb48d6ef342fe67640b380afa0a5d",
+      "test_source": "docs/research/ncaafb/evidence/20261222_forward_features/test_forward_feature_replay.py",
+      "test_source_sha256": "1026fda2a20bd56d104f857afcac78621e066f8d01e4ed4e13e0b6794406c82c",
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2g",
+      "commit": "6dd14e32227d84938c52322f2a17e0d7fe530a4a",
+      "report": "docs/research/ncaafb/ACTIVE_TRAINING_MATRIX_20261222.md",
+      "report_sha256": "66d656ac0aa9d05a43ad301c8f67e0acb6bfc6749fa3fd4834eda5d73d95cd97",
+      "test_source": "docs/research/ncaafb/evidence/20261222_training_matrix/test_active_training_matrix.py",
+      "test_source_sha256": "b624108465c0a21df29b6563d817713a67cc3983c648d0066b56bced5d181c51",
+      "test_methods": 7
+    },
+    {
+      "task": "N21-3a",
+      "commit": "a349db6afbbf9812bff0727768c1e93c50f6dd00",
+      "report": "docs/research/ncaafb/ACTIVE_CONTRIBUTIONS_20261222.md",
+      "report_sha256": "d61c4931dc7b9a9f5fd1b2cf44c657d059174220eb25a0e833be08fc96730c9b",
+      "test_source": "docs/research/ncaafb/evidence/20261222_active_contributions/test_active_contributions.py",
+      "test_source_sha256": "583e13cfc9bc6dc0be0533fe619487957d6936714fe8c667fd35fb1c2bf4d9d6",
+      "test_methods": 6
+    }
+  ],
+  "limits": [
+    "Prior test methods inventoried from immutable source and report records, not rerun.",
+    "Research checkpoint count is separate from scheduled-slot coverage.",
+    "Final 6AM reconciliation and run-history coverage checks remain pending."
+  ]
+}

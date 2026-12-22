@@ -1,0 +1,36 @@
+{
+  "parent": "a349db6afbbf9812bff0727768c1e93c50f6dd00",
+  "review_folder_id": "1bp_FH368hZ8DzEKdwPKYD3pd6nwEu7p_",
+  "originals": [
+    {
+      "name": "review.json",
+      "drive_file_id": "13-SNhNVndGPgtXhojYub5DjvIALPmPHO",
+      "sha256": "ed235c5a520af18d22401133cbd2edc39476012ef56f16ca28896a8057ca17bf"
+    },
+    {
+      "name": "games.csv",
+      "drive_file_id": "1lDqS3nKDbMnWtYnfCZ-71BvvZvJq6yFJ",
+      "sha256": "3a45c1f6c8b5333686817b415ab0428e5b13279086c3b1179c6328574a4f50e8"
+    }
+  ],
+  "study": {
+    "receipt_sha256": "9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17",
+    "receipt_drive_id": "1WWyczS5B5fSz2VporPqi_wzWvNdZ-MwE",
+    "forward_drive_id": "1pTlGfFHNkY6ZrSLNwyNmaDd6E7iDkHFI"
+  },
+  "review_code": {
+    "commit": "2760d8762897afcd1b4c1a14a3cbdf052f8e3bc2",
+    "path": "scripts/research/ncaafb_postseason_review.py"
+  },
+  "saved_source_screen": {
+    "dec21_folder_id": "10N4l1lmN_no3WLOqMLV6dlZoETfsdysu",
+    "entries": [
+      {
+        "id": "1foe9l9vuNqLGN1eLWXJuWIInM-hWfBAN",
+        "title": "20261221T130003Z_8051da27"
+      }
+    ],
+    "dec22_folder_exact_search_results": 0,
+    "scope": "Bounded saved archive availability only. Not current game status."
+  }
+}
