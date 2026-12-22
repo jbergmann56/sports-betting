@@ -1071,3 +1071,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Resolve all sixteen failed rendered-date CDX windows using six verified residual intervals. [Coverage reconciliation](docs/research/decisions/2026-12-22-nhl-rendered-window-retry.md).
 - [x] Determine raw quote and structural price-track overlap for all 162 games on display-complete dates. [Cohort cross-check](docs/research/decisions/2026-12-22-nhl-rendered-structural-overlap.md).
 - [x] Verify the manifest and evidence-gate origin of the twelve-row structural challenger registry. [Lineage audit](docs/research/decisions/2026-12-22-nhl-registry-generator-lineage.md).
+- [x] Pin the two original chat proposals to their turn timestamps, stated branch conditions and surfaced attachment. [Source record](docs/research/decisions/2026-12-22-nhl-original-chat-rule-evidence.md).
