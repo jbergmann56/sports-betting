@@ -24,7 +24,7 @@ The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes prec
 
 **Archived source:** `legacy_models/ncaabb_v4/; legacy_models/ncaabb_v5/`  
 **Working scope:** NCAABB V4 frozen release and V5 shadow research  
-**Current certification:** frozen-replay adapter `gambling/models/ncaabb/v4_legacy.py` reproduces the archived Nov 1 V4 output exactly (golden `NCAABB_V4_20261101`). It covers that archived board; live use needs the items below.
+**Current certification:** frozen-replay adapter `gambling/models/ncaabb/v4_legacy.py` reproduces the archived Nov 1 V4 output exactly (golden `NCAABB_V4_20261101`). The golden's two external inputs were recovered by hash on 2026-12-22, and the replay passed again ([recovery](../golden-fixtures.md#recovered-without-the-original-package-2026-12-22)). It covers that archived board; live use needs the items below.
 
 ## Frozen V4 adapter (2026-11-25)
 
