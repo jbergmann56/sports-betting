@@ -88,6 +88,15 @@ If no analysis could be completed, state what was checked, why it was blocked, a
 
 ## Authoritative project settings
 
+### Bovada capture fallback and failure notice (all sports)
+
+User setting, December 22, 2026. Applies to every sport that captures Bovada prices in the app (NBA, NFL, NHL, NCAAFB, NCAABB) and to future sports.
+
+- **Automatic by default.** When every regular board URL is stale, the capture makes one extra request with a run-specific cache key (PR #84). Setting: `GAMBLING_STALE_FALLBACK=auto` (default) or `off`; `fetch --no-stale-fallback` turns it off for one run. The cache key and the setting are recorded in the capture manifest, so replay stays exact.
+- **Freshness rule unchanged.** If the extra request is also older than 900 seconds, the sport's capture fails and no sheet is made. No older quote or other book is substituted.
+- **Failure notice beside the sheets.** Each morning run writes `data/daily/<SPORT>/capture_status.html` and `.json` (FAILED or OK, feed detail, last good sheet, rerun command) and appends failures to `capture_incidents.jsonl`. Sealed run folders are never edited.
+- **Manual rerun.** Run `scripts\morning_<sport>.bat`, or ask Claude in the project chat to run it on the PC. A manual run is never counted as a scheduled run for certification.
+
 ## Betsheet and modeling sessions
 
 Permanent user decision, December 19, 2026. Applies to NFL, NHL, NBA, NCAABB, NCAAFB and future sports. Route work by purpose even when a single roadmap includes both kinds of work.
