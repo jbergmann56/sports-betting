@@ -257,4 +257,6 @@ Berg relayed Codex's result on 2026-12-21 at 23:57 CT: "S3 is independently veri
 
 No model, tier, release role or authorization changed. Exact-hash agreement is expected only within one machine and environment, per the table above.
 
+Owner decision D4 (2026-12-22): snapshots keep sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash). `sync push` already includes them, so no code changed. Account tables, cash fields and private paths stay withheld.
+
 From here on, the exchange is routine. A new snapshot is built and verified locally, published (manifest last), and its catalog reviewed for account data and paths before it is announced.
