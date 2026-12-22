@@ -1080,3 +1080,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Inspect repository issue/PR descriptions and comments for recoverable original NHL registry attachments. [GitHub source audit](docs/research/decisions/2026-12-22-nhl-github-registry-discussions.md).
 - [x] Assemble all 30 complete historical NHL slates into a verified two-sided three-market price ledger. [Prices and replay](docs/research/decisions/2026-12-22-nhl-30-complete-market-slates.md).
 - [x] Re-fetch all 26 archive bodies backing the complete historical slate ledger with independent per-request receipts. [Full retrieval audit](docs/research/decisions/2026-12-22-nhl-complete-slate-retrieval-receipts.md).
+- [x] Re-fetch the remaining twelve bookmaker responses and verify all 1,392 sides against freshly retrieved bodies. [All-edition replay](docs/research/decisions/2026-12-22-nhl-all-edition-fresh-replay.md).
