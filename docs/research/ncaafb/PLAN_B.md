@@ -842,3 +842,8 @@ Opening priorities:related400-row formats and40-label slope/PFPA lineage complet
 - [x] Nine run records including this close;count8 earlier research checkpoint test totals once.
 - [ ] Carry forward N20-1b/N20-2b original manual writer/reference population/timing receipt,andN20-3b2 exact P6 runtime bytes/full training tuples.
 - [ ] NEXT:recover a new original manual writer/reference-vector receipt ormatching P6 runtime archive;verify pins before replay. Inspect newly saved sealed scoreboard/source receipts when available,retaining pending/unverified states. No probability imputation,promotion,new model fit,operational change orrepeated completed analysis. Independent timing andTexas–Wake Forest provider crosswalk remain open.
+
+
+## Night beginning December21 — opening plan
+
+[December21 night plan](NIGHT_20261221.md) recorded before analysis. Continue the December20 verified close without repeating completed work. N21-1 new original writer/runtime recovery;N21-2 new sealed scoreboard/source evidence;N21-3 supported incremental evaluation only when inputs permit;N21-4 tests/sync and6AM reconciliation. Exact hashes,original probability/quote/support states andfrozen authority preserved. Broad B1–B5/B8 Partial,B6/B7 Pending.
