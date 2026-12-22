@@ -1082,3 +1082,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Re-fetch all 26 archive bodies backing the complete historical slate ledger with independent per-request receipts. [Full retrieval audit](docs/research/decisions/2026-12-22-nhl-complete-slate-retrieval-receipts.md).
 - [x] Re-fetch the remaining twelve bookmaker responses and verify all 1,392 sides against freshly retrieved bodies. [All-edition replay](docs/research/decisions/2026-12-22-nhl-all-edition-fresh-replay.md).
 - [x] Verify previous-game completion at capture time for both clubs on all 232 archived NHL game editions. [Timing audit](docs/research/decisions/2026-12-22-nhl-all-edition-team-history-clock.md).
+- [x] Match archived structural forecast history dates to the 464 historical quote-side clocks. [Forecast eligibility findings](docs/research/decisions/2026-12-22-nhl-structural-history-at-quote.md).
