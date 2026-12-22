@@ -484,3 +484,4 @@ for season in sorted({s for s,d in dates}):
 - [November 17 pregame evidence recovered for 13 printed probabilities across ten games](2026-12-22-nhl-nov17-pregame-displays.md).
 - [November 14 same-game external benchmark verified on 14 official outcomes](2026-12-22-nhl-nov14-official-replay.md).
 - [November 14 pregame native displays and Grand Salami reconstructions](2026-12-22-nhl-nov14-pregame-displays.md).
+- [November 14 Grand Salami margin replay: eight published probabilities and mean reproduced from V13 training rows](2026-12-22-nhl-nov14-margin-replay.md).
