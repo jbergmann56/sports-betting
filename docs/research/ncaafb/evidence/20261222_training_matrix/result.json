@@ -1,0 +1,152 @@
+{
+  "analysis": "N21-2g reconstructed active training-feature matrix",
+  "calendar_active_correlation": {
+    "forward": 0.5393129287113465,
+    "training": 0.6003979162014501
+  },
+  "feature_distributions": {
+    "active": {
+      "forward": {
+        "max": 2.4582466741230395,
+        "mean": 0.058697517858964515,
+        "median": 0.016896157235607223,
+        "min": -2.7440848457013027,
+        "n": 31,
+        "p05": -1.1114287271699057,
+        "p95": 1.9624989878358312,
+        "sample_sd": 1.1191863806246756
+      },
+      "training": {
+        "max": 3.6083160136871273,
+        "mean": -0.0410025087311881,
+        "median": -0.07092288635312374,
+        "min": -3.8392115161918996,
+        "n": 274,
+        "p05": -2.277034657304369,
+        "p95": 2.1734445299990575,
+        "sample_sd": 1.336762738556192
+      }
+    },
+    "slope": {
+      "forward": {
+        "max": 2.4751062266888724,
+        "mean": -0.005799322218512061,
+        "median": 0.029332270720705267,
+        "min": -1.5774278712511376,
+        "n": 31,
+        "p05": -1.2135727905678397,
+        "p95": 0.8820520956978228,
+        "sample_sd": 0.8055318333871414
+      },
+      "training": {
+        "max": 2.3565305883260503,
+        "mean": 0.02404668011756717,
+        "median": -0.033452002920830906,
+        "min": -2.1400277892532173,
+        "n": 274,
+        "p05": -1.287886044166479,
+        "p95": 1.2267524135856043,
+        "sample_sd": 0.7973848833363659
+      }
+    },
+    "srs": {
+      "forward": {
+        "max": 9.21023672514975,
+        "mean": -4.405028079201037,
+        "median": -2.7327919266271863,
+        "min": -25.997359911922807,
+        "n": 31,
+        "p05": -17.176628640406953,
+        "p95": 4.388626354357724,
+        "sample_sd": 7.616110709809205
+      },
+      "training": {
+        "max": 21.64758053520323,
+        "mean": -0.6731197912713698,
+        "median": -0.821840926405665,
+        "min": -21.04201426112335,
+        "n": 274,
+        "p05": -13.196905382941571,
+        "p95": 13.292989883434233,
+        "sample_sd": 8.13759102273765
+      }
+    }
+  },
+  "fixed_coefficient_equation_residuals": {
+    "active": {
+      "margin_normal_equation_max_abs": 6.403810529148552e-12,
+      "ridge_logistic_gradient_max_abs": 3.350253242894591e-05
+    },
+    "r1": {
+      "margin_normal_equation_max_abs": 1.9666278094190774e-12,
+      "ridge_logistic_gradient_max_abs": 2.552891274458513e-05
+    },
+    "strength": {
+      "margin_normal_equation_max_abs": 3.477945860295754e-14,
+      "ridge_logistic_gradient_max_abs": 2.8960628021913737e-05
+    }
+  },
+  "forward_comparison_rows": 31,
+  "forward_outside_training_minmax": {
+    "active": 0,
+    "slope": 1,
+    "srs": 1
+  },
+  "inherited_feature_max_abs_error": {
+    "slope": 6.206146707654625e-14,
+    "srs": 1.4033219031261979e-13
+  },
+  "limits": [
+    "Derived active values are recomputed from pinned historical panels, not recovered original fit-time memory.",
+    "Range and correlation diagnostics describe fixed feature populations, not predictive usefulness or calibrated support.",
+    "No model coefficients estimated, no new probabilities emitted, no outcome performance calculated."
+  ],
+  "masked_targets": 274,
+  "matrix_kind": "DERIVED_RECONSTRUCTION_NOT_ORIGINAL_RUNTIME_RECEIPT",
+  "matrix_sha256_derived": "e9f071d4ad093f72c427db89961054f962ad048899ec6760c3c4cb4b8c37dbad",
+  "new_outcome_games": 0,
+  "predictive_models_fit": 0,
+  "prior_rows": 5111,
+  "prospective_admissions": 0,
+  "rating_feature_systems": 84,
+  "release": "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220",
+  "team_week_sequences": {
+    "10/11/12/13": 259,
+    "10/11/12/14": 4,
+    "10/11/12/15": 1,
+    "10/11/13/14": 33,
+    "10/12/13/14": 20,
+    "10/12/13/15": 1,
+    "10/12/14/15": 1,
+    "11/12/13/14": 132,
+    "11/12/13/15": 2,
+    "11/12/14/15": 1,
+    "11/13/14/15": 2,
+    "12/13/14/15": 17,
+    "7/9/12/13": 1,
+    "8/10/11/13": 5,
+    "8/10/12/13": 1,
+    "8/9/10/13": 1,
+    "8/9/10/15": 1,
+    "8/9/12/13": 1,
+    "9/10/11/12": 3,
+    "9/10/11/13": 15,
+    "9/10/11/14": 1,
+    "9/10/11/15": 1,
+    "9/10/12/13": 16,
+    "9/10/12/14": 3,
+    "9/10/13/14": 1,
+    "9/11/12/13": 22,
+    "9/11/12/14": 3
+  },
+  "training_rows": 274,
+  "years": {
+    "2015": 40,
+    "2016": 40,
+    "2017": 39,
+    "2018": 38,
+    "2019": 39,
+    "2021": 37,
+    "2022": 41
+  }
+}

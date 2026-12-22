@@ -974,3 +974,16 @@ All186stored margin/win cells reproduce. Maximum reconstructed win error1.554312
 - [x] N21-2f current original feature/venue linkage and31-game fixed-coefficient replay.
 - [ ] Historical timing,original active fit-matrix identity,manual normalizer,distinct originalP6runtime/crosswalk andlater target observations remainopen.
 - [ ] NEXT N21-2g screen newly saved later target observations. If unavailable,derive274-row active training-feature audit matrix frompinned historicalpanels without fitting predictive coefficients. Label reconstruction separately from originalruntime execution. No repeated119-game paired performance.
+
+
+## December22,03:00 Central — N21-2g training-feature reconstruction
+
+SameDecember21 night,parent259123aade57269adfa34b0395f822b38b09993d. [Training matrix audit](docs/research/ncaafb/ACTIVE_TRAINING_MATRIX_20261222.md) findsno later observation inthecheckedDec21folder/noexactDec22folder. Independent fallback reconstructs274training rows from7pinned historical panels,5111prior rows and84rating feature systems. All274targets masked. Inherited SRS/calendar differences<1.41e-13. Derivedmatrix digest e9f071d4…dbad explicitlydoesnot certify originalfit-time memory.
+
+Trainingcalendar/active correlation0.600398,forward0.539313. Forward31has1SRSand1calendar-slope value outside trainingranges,0activeslope exceptions.548training team-week sequences include17calendar12–15. Fixedcoefficientequation residuals recorded without optimization ornewacceptance criteria. No newprobabilities,pairedperformance,outcomegames orprospective admissions.
+
+7focusedtests,finite-differencegradientoracle andexactaggregate/matrixreplays pass. Frozenauthorityunchanged,B1–B5/B8Partial,B6/B7Pending,N21-4ongoing. Originalexecutionidentity andindependenttiming remainopen.
+
+- [x] N21-2g later-saved-source screen andderived274-row training-feature/support audit.
+- [ ] N21-1 manual/runtime blockers,original activefit-matrixidentity,independent timing,crosswalk andlater outcomes remainopen.
+- [ ] NEXT N21-3a fixed31 original margin/logit SRS-versus-trend contribution audit,withtwo rangeexceptions explicit. No fitting,newprobabilities,performance scores orcausal claims. Continue later savedscoreboard research independently.

@@ -1,0 +1,103 @@
+{
+  "parent": "259123aade57269adfa34b0395f822b38b09993d",
+  "history_receipt": {
+    "drive_file_id": "1-wWGfz2vPR7DRnjeKpFIl5_o0UOBbPHm",
+    "sha256": "5d1f6df9ed21e282c7f95b28acfe560adb426ad3a2d1936c471e60a8e26fff03"
+  },
+  "r1_parameters": {
+    "drive_file_id": "1MpIlOhZG6AhmoynIpjKb4qbljk1E2SIn",
+    "sha256": "c24438cbf5e3bc4e5eee7f15e53016cc8a5abf42dd551a53fb2dd0f54766981e"
+  },
+  "original_manifest": {
+    "branch": "research/ncaafb-plan-b-20261129",
+    "parent": "8c8fa28c6272ff38d514131310d38618cc5cf649",
+    "source_branch": "codex/ncaafb-postseason-challenger-20261220",
+    "source_commit": "2760d8762897afcd1b4c1a14a3cbdf052f8e3bc2",
+    "producer_paths": [
+      "scripts/research/ncaafb_postseason.py",
+      "scripts/research/bowl_candidates.py"
+    ],
+    "saved_parents": [
+      {
+        "name": "history_receipt.json",
+        "drive_file_id": "1-wWGfz2vPR7DRnjeKpFIl5_o0UOBbPHm"
+      },
+      {
+        "name": "r1_parameters.json",
+        "drive_file_id": "1MpIlOhZG6AhmoynIpjKb4qbljk1E2SIn"
+      },
+      {
+        "name": "input_receipt.json",
+        "drive_file_id": "18mmS3EKUae5ubuWvu4e6STWVOZPs2x5u"
+      }
+    ],
+    "original_input_folder_id": "1TOunn88yC7YV99w9NCrPUpSHz7ocUk5w",
+    "original_inputs": [
+      {
+        "name": "holdout.csv",
+        "drive_file_id": "1WHMScy3qt4VCXIbNbk6uz4dzYjbzTSnD"
+      },
+      {
+        "name": "schedule_2025.csv",
+        "drive_file_id": "1313I9dy8NoYHJFV6KSpnwjwkG1My8g2g"
+      },
+      {
+        "name": "schedule_2024.csv",
+        "drive_file_id": "1H5dGbwh2HUyDlF9_aDWKmpTnDqKOhZ7d"
+      },
+      {
+        "name": "schedule_2023.csv",
+        "drive_file_id": "1oJ2rlagN3mMAfjZYlm8WEhLRSZO43Q4o"
+      },
+      {
+        "name": "training.csv",
+        "drive_file_id": "1jr7I2Z8AZykEJkEC6hg8S_WKTtYM21_D"
+      },
+      {
+        "name": "schedule_2022.csv",
+        "drive_file_id": "1js24n_HiTX7oVZYLm7o3eJPih2vhCaiH"
+      },
+      {
+        "name": "schedule_2021.csv",
+        "drive_file_id": "1z_fCRdHd2r1hpAwz_FAv5dKZw2ZI_nl5"
+      },
+      {
+        "name": "schedule_2019.csv",
+        "drive_file_id": "1OFMRgQY4j-FP9AIaPG3jWla-qKNDm0BN"
+      },
+      {
+        "name": "schedule_2018.csv",
+        "drive_file_id": "1bnCHaOHW4xevLmcEvADr7lBqoDQtBUXf"
+      },
+      {
+        "name": "schedule_2017.csv",
+        "drive_file_id": "1P2TZbPGXh85tYfpGlY2XrQ-iNrPUBUuy"
+      },
+      {
+        "name": "schedule_2016.csv",
+        "drive_file_id": "1eM3_gPDy_3qJ54KwY7dTDjIjur_Ips7l"
+      },
+      {
+        "name": "schedule_2015.csv",
+        "drive_file_id": "141LuuaIlOtU1J3Rup7PpCla_wRaK5FdC"
+      }
+    ],
+    "scope": "Static producer review, parent bindings and new active-study membership mapping. No source execution or refitting."
+  },
+  "feature_helper": {
+    "commit": "259123aade57269adfa34b0395f822b38b09993d",
+    "path": "docs/research/ncaafb/evidence/20261222_forward_features/forward_feature_replay.py",
+    "sha256": "8d448e84e6bcaeb94da499fb2c68f45a1a139a356474d846a402e4818f7a89b8"
+  },
+  "later_observation_screen": {
+    "dec21_folder": "10N4l1lmN_no3WLOqMLV6dlZoETfsdysu",
+    "entries": [
+      {
+        "id": "1foe9l9vuNqLGN1eLWXJuWIInM-hWfBAN",
+        "title": "20261221T130003Z_8051da27"
+      }
+    ],
+    "dec22_exact_folder_search_results": 0,
+    "limitation": "Bounded saved-artifact screen, not current game status or universal source absence."
+  }
+}
