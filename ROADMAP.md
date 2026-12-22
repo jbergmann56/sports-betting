@@ -1056,3 +1056,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Audit Downloads and recursively screen NHL archive contents for original v0.1 composite and router references. [Report](docs/research/decisions/2026-12-22-nhl-downloads-registry-scan.md).
 - [x] Freeze the prior-slate and seven-day goal forecasts for all 11 December 22 matchups. [Inputs and protocol](docs/research/decisions/2026-12-22-nhl-dec22-pregame-goal-baselines.md).
 - [x] Verify ten V14 Grand Salami example outcomes against 75 distinct official finals. [Source reconciliation](docs/research/decisions/2026-12-22-nhl-v14-direct-official-finals.md).
+- [x] Check the intact local members of the damaged November 7 multisport snapshot for original registry evidence. [Source audit](docs/research/decisions/2026-12-22-nhl-nov7-damaged-archive.md).

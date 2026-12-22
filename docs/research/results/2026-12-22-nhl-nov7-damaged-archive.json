@@ -1,0 +1,66 @@
+{
+  "damaged_sha256": "55caa6b5dfb919739af846ce02359606ebd3cce7e7d92183ee085dce6cbf7951",
+  "retry_sha256": "058914eb28849cedc4a376c1872622fd0b57bcb2864635d66691f76889ea7f2c",
+  "verified_members": 29,
+  "next_incomplete_member": "mbb_schedule_2026.csv",
+  "registry_markers": [
+    "PL_EARLY_COMPOSITE",
+    "OU_LATE_OVER_CONSENSUS",
+    "SEGMENT_ROUTER"
+  ],
+  "verified_member_hits": [],
+  "verified_nhl_members": {
+    "NHL_main_board.csv": "0d7f24fa04232d29deda78c3d0fe63faf36897008670ae11d259d241127e7637",
+    "NHL_league_raw.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "NHL_DAY0_ALL_SCORES.json": "a711b467ff7af97896a12afdfd532887a241a3aaa621a99b03b8b33e6cdddfdc",
+    "NHL_DAY0_ALL_SCORES.csv": "ace4202efd40e1abf4ac5264fd1ee52fb285967da499b08a9346ca55dc717643",
+    "NHL_DAY0_COHERENCE_AUDIT.json": "09fe491067264c96a18747d9be563dc67cfdea7968a622f2b2c32ef4d73d1098",
+    "NHL_DAY0_MODEL_MANIFEST.json": "45a45cd6cb94a5509e9660f08447c5a1febe89e23acd18f07e4fdd27ff240fd4"
+  },
+  "retry_same_member_bytes": {
+    "NHL_main_board.csv": false,
+    "NHL_league_raw.json": false,
+    "NHL_DAY0_ALL_SCORES.json": false,
+    "NHL_DAY0_ALL_SCORES.csv": false,
+    "NHL_DAY0_COHERENCE_AUDIT.json": false,
+    "NHL_DAY0_MODEL_MANIFEST.json": true
+  },
+  "model_manifest": {
+    "games": 12,
+    "all_model_rows": 144,
+    "champion_positive_research": 3,
+    "v15_unscored": 24,
+    "source_models": [
+      "NHL-ML-DAY0-V1-2026-10-25",
+      "NHL-PL-DAY0-V1-2026-10-25",
+      "NHL-OU-DAY0-V1-2026-10-25"
+    ],
+    "status": "ALL RESEARCH ONLY, NO PRODUCTION STAKING AUTHORIZATION"
+  },
+  "score_dates": {
+    "2026-11-07": 144
+  },
+  "score_models": {
+    "NHL-ML-DAY0-V1-2026-10-25": 24,
+    "NHL ML V3": 24,
+    "NHL-PL-DAY0-V1-2026-10-25": 24,
+    "NHL PL V1": 24,
+    "NHL-OU-DAY0-V1-2026-10-25": 24,
+    "NHL V15 Conditional Count": 24
+  },
+  "captured_timestamps": {
+    "2026-11-07T03:12:54.650167+00:00": 12,
+    "2026-11-07T03:12:54.758166+00:00": 12,
+    "2026-11-07T03:12:54.578167+00:00": 12,
+    "2026-11-07T03:12:54.598167+00:00": 12,
+    "2026-11-07T03:12:58.966125+00:00": 12,
+    "2026-11-07T03:12:55.038163+00:00": 12,
+    "2026-11-07T03:12:55.194161+00:00": 12,
+    "2026-11-07T03:12:54.490168+00:00": 12,
+    "2026-11-07T03:12:54.590167+00:00": 12,
+    "2026-11-07T03:12:54.646167+00:00": 12,
+    "2026-11-07T03:14:00.677513+00:00": 12,
+    "2026-11-07T03:14:00.749513+00:00": 12
+  },
+  "nhl_raw_empty": false
+}
