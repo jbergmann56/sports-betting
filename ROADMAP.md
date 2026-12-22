@@ -1084,3 +1084,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify previous-game completion at capture time for both clubs on all 232 archived NHL game editions. [Timing audit](docs/research/decisions/2026-12-22-nhl-all-edition-team-history-clock.md).
 - [x] Match archived structural forecast history dates to the 464 historical quote-side clocks. [Forecast eligibility findings](docs/research/decisions/2026-12-22-nhl-structural-history-at-quote.md).
 - [x] Audit archived issuance evidence for the 220 NHL quote editions passing the history check. [Forecast timestamp coverage](docs/research/decisions/2026-12-22-nhl-forecast-issuance.md).
+- [x] Compare dated historical forecast delivery candidates with the NHL quote cohort. [Workbook revision and delivery coverage](docs/research/decisions/2026-12-22-nhl-historical-delivery-overlap.md).
