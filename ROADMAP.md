@@ -1009,3 +1009,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Measure capture-date concentration in the 203-game historical NHL quote sample. [Report](docs/research/decisions/2026-12-22-nhl-historical-capture-date-coverage.md).
 - [x] Verify Utah–Vancouver puck drop against the frozen native totals pair using the official venue offset. [Report](docs/research/decisions/2026-12-22-nhl-utah-vancouver-start.md).
 - [x] Verify Columbus–Philadelphia overtime settlement and grade paired ML and PL forecasts. [Report](docs/research/decisions/2026-12-22-nhl-columbus-philadelphia-final.md).
+- [x] Confirm the fifth native pregame start and grade St. Louis–Florida. [Report](docs/research/decisions/2026-12-22-nhl-vegas-start-stl-final.md).
