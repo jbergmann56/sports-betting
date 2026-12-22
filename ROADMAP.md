@@ -1291,3 +1291,11 @@ Implemented an opt-in running account history store and independent 4W and calen
   Git only in line endings. All five `test_parlay_research_v3.py` tests
   passed in a separate copy using unconverted `git show d6d1c0c:<path>`
   bytes. Archived evidence was left untouched.
+
+## 2026-12-22 · NCAAFB ticket linker and 4W / YTD cash
+
+- [x] `gambling/accounts/ncaafb_rows.py` reads sealed NCAAFB run ledgers. `sheet_links.SPORTS` adds NCAAFB.
+- [x] `gambling/betsheets/ncaafb/cash_view.py` fills the inline 4W and YTD cells and the daily ledger cash columns from verified links.
+- [x] `python -B -m unittest tests.test_ncaafb_links -v` passed 22 tests on synthetic fixtures. The NCAAFB subset passed 286 tests (4 skipped).
+- [ ] Not yet run against the private accounts database. Run `accounts import`, `accounts link`, then a daily refresh, and check the link counts.
+- [ ] The 7 a.m. task needs its deployment refreshed before the new cells appear in scheduled runs.

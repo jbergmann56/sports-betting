@@ -176,3 +176,7 @@ The account linker takes a SQLite write lock only after evaluating the evidence.
 ### NBA private cash attribution
 
 The account reader verifies the current reconciliation, link run and settled ticket evidence before handing deduplicated cohorts to `gambling.accounts.cash_windows`. NBA delivery writers attach the same four-week and calendar-year windows and coverage reasons to local reports. The eight-column view reads the V1 ledger. The scoring recorder strips the private `nba_cash_` extension and the exchange guard rejects window counts and amounts. No schema or model release changes are required. See [verification and rollback](reconciliation/2026-12-21-nba-cash-windows.md).
+
+## Ticket linker inputs (2026-12-22)
+
+`gambling.accounts.sheet_links` reads recorded runs from the scoring database and, for NCAAFB, sealed run folders through `gambling.accounts.ncaafb_rows`. The NCAAFB daily sheet reads linked cash through `gambling.betsheets.ncaafb.cash_view`. The accounts database stays private and read-only on that path.
