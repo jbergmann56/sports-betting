@@ -1036,3 +1036,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Materialize paired market references and push eligibility for all 696 recovered market editions. [Ledger and method](docs/research/decisions/2026-12-22-nhl-all-edition-market-references.md).
 - [x] Freeze the 28-date prospective totals schedule and its unplayed denominator. [Schedule and provenance](docs/research/decisions/2026-12-22-nhl-prospective-window-schedule.md).
 - [x] Reconcile all five December 21 official finals and score the full paired ML/PL slate. [Research report](docs/research/decisions/2026-12-22-nhl-full-slate-paired-loss.md).
+- [x] Screen the existing timestamped coupon cache against 119 partial-slate targets and identify in-play-only matches. [Report](docs/research/decisions/2026-12-22-nhl-partial-slate-cache-hits.md).
