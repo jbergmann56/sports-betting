@@ -64,8 +64,8 @@ The `modeldata-dataset-sync/1` plan read by `gambling.modeldata.sync_sources`, p
 | A ChatGPT package in the inbox is imported with a receipt | **Done on the live database** 2026-12-19: `chatgpt-nba-r4-replay-20261112-4a72884d528e`, IMPORTED, dataset version 17 STAGED (receipt below) |
 | A Claude package is imported the same way | **Done on the live database** 2026-12-21T18:40:57Z: `claude-nba-r4-replay-forecasts-20261112-a46d9745a0c3`, IMPORTED, version 18 VERIFIED_STAGED |
 | A duplicate package adds nothing; a conflicting one is quarantined | Passes in `tests/test_sync_exchange.py` (synthetic); re-pull of both real packages on the scratch database skipped as already receipted |
-| Snapshot + catalog rebuild a pinned run's inputs | First real snapshot `20261221T184117314540Z` rebuilt and replayed NBA_R4_20261112 on the PC: PASSED. **That snapshot is withdrawn** (NBA account context not redacted, see below); a corrected snapshot is pending |
-| ChatGPT and Claude produce the same output hashes from the same snapshot | Open. Claude's side is ready (expected hashes below). Parity is declared only after Codex's independent run on the real snapshot |
+| Snapshot + catalog rebuild a pinned run's inputs | **Done** 2026-12-22: corrected snapshot `20261222T050251632671Z` rebuilt NBA_R4_20261112 from database pins and replayed it: PASSED (see below). The first snapshot `20261221T184117314540Z` was withdrawn and deleted |
+| ChatGPT and Claude produce the same output hashes from the same snapshot | Pending Codex's replay of `20261222T050251632671Z`. Codex's independent fixture replay (2026-12-22) gave the same Windows result as Claude's PC replay (normalized `578aae52…`) |
 
 ## Replay from a snapshot (acceptance test 5)
 
@@ -207,3 +207,41 @@ The PC replay ran on Windows 11 with Python 3.12.7 (numpy 2.5.5, pandas 3.1.1, s
 | `run_manifest.json` | `04960257…` | differs (records the environment) |
 
 The fixture rule (numeric difference at most 1e-9) passes on both. So exact hash parity holds only within the pinned environment (`requirements-models.txt`, Python 3.13). Across environments, the acceptance rule is the fixture's tolerance comparison. Codex should report its environment with its hashes.
+
+## Corrected snapshot `20261222T050251632671Z` (2026-12-22, published)
+
+Built on the PC from a clean worktree at `9834ad8` (origin/main `d6d1c0c` + PR #117) with `exchange_snapshot_rebuild_pc.ps1`. It reads the live database only. Logs: `G:\My Drive\Analytics\Gambling\exchange_runlogs\20261222T050248Z`.
+
+| Item | Value |
+| --- | --- |
+| Folder | `G:\My Drive\Analytics\Gambling\exchange\outbox\20261222T050251632671Z` (the only snapshot in the outbox) |
+| `gambling.sqlite` | `0f3dba409146b79bbf8bad69ff07e446331258679e427ada58c0dac17ac7899a`, 361,705,472 bytes, migrations 1–15, `integrity_check ok` |
+| `catalog.csv` | `f8a027600413e9ca867e53a62561bd411ab9e22edfaa7e51d8f89dfd9afb3bdf`, 542 rows |
+| `OUTBOX_MANIFEST.json` | `038f42988e2dfb9b609658d0367c2f0609559591ffe6dc3ba93a47aa2192885c` |
+| Contents | 53 dataset versions; 84 runs (66 LIVE, 13 RESEARCH, 5 GOLDEN_FIXTURE); 541 sources |
+| Verification | `sync verify` ok locally and on Drive, no problems |
+| Account data | `contains_account_data: false`. 612 account-bearing pins withheld: 543 NBA daily-run, 60 NFL, 9 NHL V11 research. Main files withheld: manifests, `betsheet_v1.*`, workbooks and pages, `accounts*.json/csv`, `lookback*`, `previous_*`, `run_archive.json`, `fullmarket.csv` with account values. Operational paths reduced in 237 cells |
+| Independent catalog review (Claude) | 0 private paths. 0 withheld file names, workbooks or pages left. Remaining account-like names, all model data: NHL V11 `ledgers/actual.csv` and `ledgers/paper.csv` (headers only, 249 and 200 bytes), NCAAFB golden `POSITIVE_EV_BOTH_MODEL_TIERS.csv` (hypothetical), NFL Authority V1 release `manifest.json` |
+| Scan warning (reported) | 110 `md_dataset_rows.row_json` values with a private path: the frozen NCAAFB golden fixture's ChatGPT sandbox paths, as above |
+| NBA daily runs kept | Model files only (quotes, history, features, forecasts, `betsheet.csv` core). Not provable from the snapshot |
+
+Replay `NBA_R4_20261112` from the Drive copy. Windows 11, Python 3.12.7, numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, scikit-learn 1.8.0, joblib 1.6.0. Evidence `REPLAY_EVIDENCE.json` `2d9142b6…`:
+
+| Item | Value |
+| --- | --- |
+| Pins (version id) | quotes `9dc34495…` (19), history `29fb3330…` (20), bridge `4a72884d…` (21), expected OUTPUT_HASHES `272cca09…` (22), expected forecasts `749f63b8…` (23), expected run_manifest `04960257…` (24), MANIFEST `5139d970…`, build script `6d243940…` |
+| Result | PASSED: forecasts 12×34, `differing_columns: []`, max abs numeric diff 7.771561172376096e-16 |
+| `forecasts.csv` normalized | `578aae52dcd8d78b930358d60505ff5bb36d2b1fa4372c1aaf9cc7850bcc7f04` |
+| Byte-stable on this machine | FEATURES `9bc7f425…`, PROJECTIONS `b9ee6f22…`, CONTRACTS `90e8931c…`, HISTORY_THROUGH_OCT28 `f8350300…` (all equal to `OUTPUT_HASHES.json`); QUALIFIERS `cdc3a675…`, ALL_MARKETS `6717e243…`, portfolio `bfa079fd…`, run_manifest `f72d7193…` (equal to the first PC run, different from the Linux archive) |
+
+### Codex fixture verification (2026-12-22, reported by Berg)
+
+Codex did not download, open or use the withdrawn snapshot. It verified the Claude package (all three SHA-256 values) and found versions 17 and 18 STAGED and lossless. Its independent repository fixture replay of NBA_R4_20261112 gave:
+
+| Environment | Result | Normalized forecasts |
+| --- | --- | --- |
+| Windows, Python 3.12.7 | PASS, 12×34, max diff 7.771561172376096e-16 | `578aae52dcd8d78b930358d60505ff5bb36d2b1fa4372c1aaf9cc7850bcc7f04`, identical to Claude's PC replay from the snapshot |
+| Linux, Python 3.13.18, pinned dependencies | PASS, 12×34, max diff 2.08e-17 | `56d4c03dd03978a598a4fb9adb5f167af2d31c3f1883559f8ecfd4d2438f94b7`. One `Adjusted_Kelly` cell differs from the archived reference |
+| Claude cloud, Linux, Python 3.13.18 (2026-12-21) | PASS, string-identical to the archive | `c965625c912aaf255c57745880a47192f7af596bc5dc1a8c454f6b4860878e05` |
+
+So even with identical Python and package versions, outputs can differ at the last float digit: Codex's OpenBLAS diagnostics show the numerical kernel varies by CPU. **Acceptance rule (agreed):** the fixture tolerance, numeric |diff| ≤ 1e-9 with identical NaN positions and other columns equal as strings. Exact hash equality is supporting evidence only within one machine and environment. Codex's evidence: `C:\Github\Sports-Betting\data\archives\codex-s3-20261222T0503Z\S3_FIXTURE_EVIDENCE.json`.

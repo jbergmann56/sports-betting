@@ -725,7 +725,9 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
   - [x] 2026-12-21 PC: Claude package IMPORTED live (version 18 STAGED); five golden fixtures registered after a verified backup (owner approval); NBA/NCAAFB/NFL/NHL golden replays from pins PASSED, NCAABB skipped (external package).
   - [x] 2026-12-21 first real snapshot `20261221T184117314540Z`: verify ok, NBA_R4_20261112 replay PASSED on Windows/Python 3.12.7 (max diff 7.8e-16; normalized hash `578aae52…` vs Linux 3.13 `c965625c…`).
   - [x] Snapshot withdrawn: NBA daily-run account context was not redacted (account check covered NFL only). Fixed in PR #117 (`inventory_account_pins`, all sports; push refuses leftover account data), tests `tests/test_sync_exchange_account_pins.py`.
-  - [ ] Berg: delete the withdrawn snapshot from the Drive outbox; run `exchange_snapshot_rebuild_pc.ps1` to publish the corrected snapshot and replay it.
+  - [x] 2026-12-22 withdrawn snapshot deleted; corrected snapshot `20261222T050251632671Z` published (db `0f3dba40…`, catalog `f8a02760…`, 612 account pins withheld, 0 private paths in catalog, verify ok locally and on Drive); NBA_R4_20261112 replay PASSED (Windows 3.12.7, normalized `578aae52…`).
+  - [x] 2026-12-22 Codex: Claude package verified; versions 17/18 STAGED and lossless; fixture replay PASS on Windows 3.12.7 (`578aae52…`, same as Claude's PC replay) and Linux 3.13.18 (`56d4c03d…`, one Adjusted_Kelly cell off the archive). Acceptance by fixture tolerance, not exact hashes.
+  - [ ] Codex: replay NBA_R4_20261112 from snapshot `20261222T050251632671Z`; cross-assistant snapshot parity is declared on its result.
   - [ ] Codex: independent `sync replay` on the published snapshot; cross-assistant parity is declared only after Codex's hashes match.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
