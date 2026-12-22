@@ -1,5 +1,9 @@
 # Shared bet-sheet output contract
 
+## NCAABB daily candidate · December 21, 2026
+
+The [season 2027 research command](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) preserves the shared eight-column display and complete workbook. Require a completed daily.json receipt with matching output hashes and cash revision before using a delivery. Keep missing quotes, blocked inputs, unevaluated V4 complements and scored nonpositive totals separate. Display T-Rank comparisons independently. Unverified V4 prices carry zero adjusted Kelly on scored rows. V5 adjusted Kelly remains unavailable. The official intake path cannot authorize scores. No replay changes original links, cash or release status.
+
 ## Optional NCAABB retrospective comparison · December 21, 2026
 
 For the owner's explicitly requested research comparison, the History menu switches the last two cells and cash sorting together. The initial comparison view uses similar historical tickets with positive retrospective EV for that model, the same market and side, and matching spread line sign or moneyline price sign. Totals use Over or Under. This comparison crosses season stages and is labeled separately. Retrospective segment requires a nonempty identical segment and the same season stage. Verified original restores the original release-attributed values. The verified-only default remains unchanged without an explicit comparison manifest.

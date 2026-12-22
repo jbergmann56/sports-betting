@@ -1,5 +1,12 @@
 # Migration roadmap — reproducibility before automation
 
+## Phase 4 · NCAABB daily scoring candidate · December 21, 2026
+
+- [x] Build one season 2027 research command with pinned releases, chronological inputs, separate modes, cash revision and delivery verification. See [daily workflow](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md).
+- [x] Compare December 16–18 and 20–21 frozen ledgers and test a held-out neutral matchup. December 16 matched all 516 rows with prepared inputs. A one-hour tip disagreement prevented a full modern export. December 17 matched 168 rows from prepared inputs. The new command reproduced 258, 273 and 324 scored rows on December 18, 20 and 21.
+- [ ] B15 / C7 remain open for December 1 standalone V1 equivalence. November 26 compatibility replay reproduced 13 archived files with archived clocks, pandas 2.3.3 and LF serialization. The current exporter uses refund-on-push EV for integer V5 lines. It changed 18 historical EV values with no positive-signal flips.
+- [ ] B14 / C4 require original season week labels, eligible game population, time-stamped results and linked pre-tip features. Confirm the missing prior and resolve the December 16 tip conflict before releasing affected rows. Review, integration and installed-version checks remain open.
+
 ## Phase 3 · NCAABB retrospective history · December 21, 2026
 
 - [x] Check schema-6 account continuity, baseline settlements and the November 16 rounding discrepancy against raw transactions. Replaying the same new synthetic settlement twice produced one additional decision with no duplicated cash. The December 17 difference is a ledger revision.

@@ -128,6 +128,18 @@ def coverage(history):
     )
 
 
+def subtitle(payload, games, cov=None, inferred=False):
+    """Research label plus run mode, so archive and inferred boards stay distinct."""
+    text = f"{games} games · Research only"
+    if payload.get("runMode"):
+        text += " • " + payload["runMode"]
+    if "comparisons" in payload:
+        text += f" • 4W from {cov['first']} • YTD from {cov['yearStart']} • Through {payload['cashAsOf']}"
+        if inferred:
+            text += " • Week 8 uncertified"
+    return text
+
+
 def deliver(payload, board, output, history, previous):
     rows = payload["allContracts"]
     if len(rows) != 12 * len(board) or len(
@@ -278,7 +290,9 @@ def deliver(payload, board, output, history, previous):
         )
     data = dict(
         title="NCAABB · " + payload["boardDate"],
-        subtitle=f"{len(board)} games · Research only",
+        subtitle=subtitle(
+            payload, len(board), payload.get("cashCoverage"), inferred
+        ),
         benchmark="T-Rank",
         revision=revision,
         rows=records,
@@ -304,14 +318,6 @@ def deliver(payload, board, output, history, previous):
             "verified": "Original V4 links only. No verified shadow history.",
             "matched": "Research comparison for the same market, model, segment and season stage. Original tickets excluded.",
         }
-    if "comparisons" in payload:
-        data["subtitle"] += (
-            f" • 4W from {cov['first']} • YTD from {cov['yearStart']} • Through {payload['cashAsOf']}"
-        )
-        if inferred:
-            data["subtitle"] += " • Week 8 uncertified"
-    elif payload.get("runMode"):
-        data["subtitle"] += " • " + payload["runMode"]
     if inferred:
         data["note"] = "Week 8 transition uncertified. " + data["note"]
     template = (

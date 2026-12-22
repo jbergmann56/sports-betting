@@ -1,5 +1,22 @@
 # NCAABB operational replay workflow
 
+## Phase 4 · Daily research entry point
+
+Run from this directory with a new private output path, reconciled account configuration and verified Python and Node environments. No network fetch or model installation occurs.
+
+~~~sh
+python daily_score.py --day "$DAY" --mode inferred --paste "$PASTE" --sources "$RECEIPTS" --cutoff "$OFFSET_TIMESTAMP" --root "$PINNED_ROOT" --out "$NEW_OUTPUT" --ncaabb-history "$ACCOUNT_CONFIG" --retrospective "$REVIEW_DIR/review.json"
+~~~
+
+1. Use YYYY-MM-DD in America/Chicago and an ISO timestamp with offset. Supply the original paste and Phase 1 manifest.json plus ESPN YYYYMMDD.json files from November 1, 2026 through the day after the slate and trank.json. Archive may omit the following day. Each receipt must be available by cutoff. Keep all original observation times and hashes.
+2. In a clean, separate directory copy the 11 files listed in phase4_pins.json from the verified source bundle at their exact relative paths. Unpinned executable files including bytecode fail validation. Never edit the source bundle or regenerate pins from unreviewed files.
+3. Choose inferred for pregame research as of the same CT date with fresh receipts at cutoff. Choose archive for an earlier CT date with Week 8 and later blocked. Choose official for current intake with real-time freshness checks and all offered rows blocked until certification. No mode grants production eligibility. Keep the original paste timestamp uncertainty visible.
+4. Omit --retrospective for verified history only. Use --previous with a previous same-day positive CSV for movement. Use --payload-only to omit Excel. Only consume a completed daily.json with verified manifest and delivery hashes. It records clocks, releases, input and code digests, eligibility and cash fingerprint. Retain failed folders separately. Revert by using the previous reviewed entry point with its original inputs in another directory.
+
+### Candidate verification
+
+From repository root, python -m gambling audit and python -m gambling replay --date 2026-11-11 passed. Python 3.13 unittest discover -s tests -p 'test*ncaabb*.py' -v ran 174 tests with 2 skipped. Discovery under gambling/betsheets/ncaabb_operational ran 29 passing tests. December 21 reproduced 40 of 41 games, 324 scores, 108 unevaluated V4 complements, 48 unoffered rows and 12 missing-prior blocks. The 18 V4 and 7 V5 positive rows span 24 contracts. All 120 scored totals were nonpositive. Separate simulated official intake blocked all 444 offered rows. Stale live intake failed. A synthetic held-out neutral reversal exercised the same inferred path. Private receipts and account files stay outside Git.
+
 ## Phase 3 private comparison
 
 For the 2026 season from September 20 the exporter applies the owner's partial reporting start by default. The calendar cutoff and continuous coverage checks still apply. Rolling four weeks remain independent. An optional later start affects the labeled YTD window only.
@@ -13,6 +30,8 @@ Back up accounts, scoring and history databases first. Use the reconciled accoun
 - The review manifest uses schema ncaabb-retro-v1, releases mapping V4 binary and V5 parameter SHA-256 digests, and sha256 entries for packet.json, decisions.json, variants.csv and retro.csv. The review must preserve source receipts, cutoff rules, model and scorer hashes, and alternate snapshot results. File digests check consistency. They cannot authenticate a decision.
 - The packet contains fingerprint from the private history snapshot and tickets for all unmatched settled pregame singles. Each has ref, market, side, line, odds, regime and V4 and V5 objects with ev and segment. Use null EV for both if either model cannot be compared reliably. Empty segments cannot match an exact cohort. Original ticket facts come from accounts. Validate unique references, price, side, market, line and revision at export. Net values come only from the settled ledger.
 - Stop and regenerate the review if the ledger changes. Do not relabel an old packet with a new fingerprint. Repeated exports do not create links or change cash. Check the Retro decisions partition against the reviewed subset and the separate Cash coverage tab against the entire ledger. Remove the optional argument to return to verified-only output. Synthetic tests use no real account data.
+
+## Legacy replay with a prepared reference
 
 Research only. Receipt validation covers live schedule and forecast intake. Same-date model inputs remain independently prepared. Week 8 feature certification is open.
 

@@ -1,5 +1,11 @@
 # NCAABB — model and bet-sheet authority
 
+## Phase 4 · Season 2027 daily research candidate
+
+[Daily scoring](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) derives features from hashed ESPN receipts. The November 2 opening and two-conference-ID filter are research assumptions. Past results enter strictly before each target date. Through inferred week 7 use the frozen prior and mask slopes. From inferred week 8 use current ratings and 28-day changes. A missing required prior blocks that matchup even if the rating solver can include its earlier games. Only neutral courts permit reversed orientation.
+
+Independent replay matched all 198 prior values and 66 masked slopes on December 20 and all 320 numeric inputs on December 21 within 1e-9. The 2,102 matched final pairings include a cross-source date difference and a score difference. Their use for comparison gives no authority to revise source records. The original WEEK mapping, game eligibility and time-linked scoring snapshots are unverified. Official scoring remains blocked. V4 retains its frozen role. V5 remains shadow only. Neither replay nor file-level compatibility with November 26 certifies the missing December 1 standalone application.
+
 ## Phase 3 · Retrospective model agreement
 
 A positive frozen model EV evaluated on the side the user held, at the actual ticket price, identifies historical agreement. It cannot establish a recommendation, authorization, or why the user placed the wager. Record the V4 and V5 results separately. Decisions in the overlap group count once in the partition. The same ticket can contribute to each model's separate comparison. Never add results across models or displayed board rows.

@@ -104,9 +104,11 @@ def merge(paste, reference, date):
     return out
 
 
-def run(paste, ref, date, root, out, *, sources=None, archive=False):
+def run(paste, ref, date, root, out, *, sources=None, archive=False, as_of=None):
     if not archive and not sources:
         raise ValueError("Live intake requires source receipts")
+    if as_of is not None and archive:
+        raise ValueError("An as-of replay is not an archive replay")
     if (
         archive
         and calendar_date.fromisoformat(date)
@@ -119,7 +121,13 @@ def run(paste, ref, date, root, out, *, sources=None, archive=False):
     if sources:
         from receipts import bind
 
-        audit = bind(board, sources, calendar_date.fromisoformat(date), archive=archive)
+        audit = bind(
+            board,
+            sources,
+            calendar_date.fromisoformat(date),
+            archive=archive,
+            as_of=as_of,
+        )
         for g, q in zip(board, quotes, strict=True):
             g["tip_local"] = q["tip_local"]
             g["tip_source"] = (
@@ -187,8 +195,12 @@ def run(paste, ref, date, root, out, *, sources=None, archive=False):
         for p in out.iterdir()
         if p.is_file()
     }
+    if as_of is not None:
+        mode = f"inferred research replay as of {as_of.isoformat()}"
+    else:
+        mode = "archive" if archive else "live intake"
     report = {
-        "mode": "archive" if archive else "live intake",
+        "mode": mode,
         "hashes": hashes,
         "events": len(board),
         "eligible": len(eligible),

@@ -1,0 +1,13 @@
+{
+  "overlay/run28/v5/NCAABB_V5_FREEZE_PARAMETERS.json": "59e68d1af7a74378dcda6a132ca7362d1119e6373a5352993ff1c01b2f16d7e2",
+  "overlay/run28/v5/score_ncaabb_v5_research_portable.py": "153c76f37757ff180b93892fabde0d8db55e4b35a02134b2b9e5664ef811807b",
+  "run28/legacy_models/ncaabb_v4/NCAABB_V4_PRODUCTION_CANDIDATE.joblib": "0f5f198fdc448755fd4dd0be48e32434097d14635aa9b868f093d1c402e4fd90",
+  "run28/research_adapter/ncaabb_matchup.py": "38c95f6966e57295de2f0ccd461b71d1f1f7e3609f1dfad80d8a26b6727bd184",
+  "run28/research_adapter/ncaabb_models.py": "c8abdfb3e36c13799e96cfaa09526b5d2c08aa47b74af0299d3a6f44eda2a3b7",
+  "run28/research_adapter/score_ncaabb_v4.py": "ccc093550cbd87f73fcb3e5bb766811298295e9e506a032f0d75215b5bda60af",
+  "run28/source_captures/NCAABB_20261126_USER_PASTE/prior_2026_ratings.csv": "e1e3cc4dbef8a08b30154e0d68069df1a3ea9966854ecd9808e00889acb16efa",
+  "stage/code/ncaabb_matchup.py": "38c95f6966e57295de2f0ccd461b71d1f1f7e3609f1dfad80d8a26b6727bd184",
+  "stage/code/ncaabb_models.py": "c8abdfb3e36c13799e96cfaa09526b5d2c08aa47b74af0299d3a6f44eda2a3b7",
+  "stage/code/score_ncaabb_v4.py": "ccc093550cbd87f73fcb3e5bb766811298295e9e506a032f0d75215b5bda60af",
+  "stage/models/NCAABB_V4_PRODUCTION_CANDIDATE.joblib": "0f5f198fdc448755fd4dd0be48e32434097d14635aa9b868f093d1c402e4fd90"
+}
