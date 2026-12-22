@@ -1090,3 +1090,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Trace archived price-specific NHL forecasts across 135 different-line contracts. [Two exact price leads and source rows](docs/research/decisions/2026-12-22-nhl-price-track-contract-recovery.md).
 - [x] Inspect original Excel cells, workbook links and dated staging inputs for the two price-specific NHL totals leads. [Source findings](docs/research/decisions/2026-12-22-nhl-two-original-excel-totals.md).
 - [x] Reconcile the overnight NHL coverage counts and workstream decisions into the [Plan A research package](docs/research/decisions/nhl-plan-a-research-package-v2.md#december-22-overnight-evidence-and-decisions-by-workstream).
+- [x] Trace the original NHL model conversation attachment and named ZIP to actual bytes. [Source identity audit](docs/research/decisions/2026-12-22-nhl-original-thread-attachment.md).
