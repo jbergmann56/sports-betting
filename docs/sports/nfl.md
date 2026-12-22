@@ -16,6 +16,8 @@ The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes prec
 
 The [approved Phase 6–10 roadmap](../../ROADMAP.md#nfl-phases-610--approved-december-18-2026) governs follow-up work. Phase 6 is research-only. Phase 5 continues on the deployed v4 revision without a reset. Retain the December slate roles, original quote-time decisions and all existing moneyline and sizing restrictions.
 
+The [Week 15 research review](https://github.com/jbergmann56/sports-betting/pull/118) completes provisional grading. The 11 later forecasts belong to the original 22. Keep the five nfelo comparisons and 15 joint games separate. Continue checking corrections and original matched pregame contracts. One tie and no pushes across four eligible spreads and five eligible totals leave refund calibration open. No release or operational changes follow from these grades.
+
 **Archived source:** `legacy_models/nfl/`  
 **Working scope:** NFL calibrated champion/segments and challengers  
 **Current certification:** frozen-replay adapter `gambling/models/nfl/rev2_legacy.py` (2026-11-25) reproduces the archived Nov 10 board exactly. The daily pipeline below adds the schedule source, the capture converter and a week driver.
