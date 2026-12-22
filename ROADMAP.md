@@ -1051,3 +1051,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Match 16 November 14 pregame displays and trace the slate-level V15 forecast to the recovered game means. [Evidence](docs/research/decisions/2026-12-22-nhl-nov14-pregame-displays.md).
 - [x] Reconcile the V14 illustrative direct lines and archive-backed Bovada direct-line cohort by date and push eligibility. [Findings](docs/research/decisions/2026-12-22-nhl-grand-salami-direct-cohorts.md).
 - [x] Reproduce the November 14 aggregate margin forecast and spread displays from original V13 training rows. [Numerical replay](docs/research/decisions/2026-12-22-nhl-nov14-margin-replay.md).
+- [x] Preserve the 11 early December 22 PuckCast ML forecasts before the first start. [Enrollment](docs/research/decisions/2026-12-22-nhl-dec22-early-puckcast.md).
