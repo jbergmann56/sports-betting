@@ -1,0 +1,393 @@
+{
+  "cache": "NHL_PRE2023_ID_CDX_20261222T064813Z",
+  "queries": [
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20200901&to=20210831&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A23142.%2A&limit=3000",
+      "key": "23142",
+      "season_end": 2021,
+      "received": "2026-12-22T06:48:13.662566+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20200901&to=20210831&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A2100.%2A&limit=3000",
+      "key": "2100",
+      "season_end": 2021,
+      "received": "2026-12-22T06:48:13.945580+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20210901&to=20220831&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A23142.%2A&limit=3000",
+      "key": "23142",
+      "season_end": 2022,
+      "received": "2026-12-22T06:48:14.231313+00:00",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20210901&to=20220831&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&filter=original%3A.%2A2100.%2A&limit=3000",
+      "key": "2100",
+      "season_end": 2022,
+      "received": "2026-12-22T06:48:14.233898+00:00",
+      "exit": 0,
+      "sha256": "5a71bbf5cbd95fa3e4bd4e6fee118c939403c54395bf380335d64e6e361919b5",
+      "records": [
+        [
+          "20211107211708",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,227,2100&marketFilterId=def&liveOnly=true&lang=en",
+          "200",
+          "ENF67P24TJGW2INPTHOLMMWQ3MYHMVJK"
+        ],
+        [
+          "20211110004840",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,227,2100&marketFilterId=def&liveOnly=true&lang=en",
+          "200",
+          "GIXBM6QQICN5VDKJ4TX37GO4377RJBRI"
+        ],
+        [
+          "20220306203933",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1%2C227%2C2100&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "XYOSDUAP3U6RWJ6MYO2O3U3LQV5NA2SZ"
+        ],
+        [
+          "20220228030220",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "73DQAINKROURZK7HG6IPY67XHYKP5JIP"
+        ],
+        [
+          "20220228034912",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "WQUVFNP5PYPYMU7VAK72452Z44VQ7JAK"
+        ],
+        [
+          "20220228043715",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "2C4SS2R3CTTRUZXHAJTCKCJEIUR4G7A6"
+        ],
+        [
+          "20220301024121",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "7PUKUP44XVPBCJCC7D3IB7RLHUF67NJU"
+        ],
+        [
+          "20220412181126",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,226,2100&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "3ZBLOMSF4X5LORJ4GQYNGWW5OQZFDUBR"
+        ],
+        [
+          "20211107211709",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,227,2100&marketFilterId=def&preMatchOnly=true&lang=en",
+          "200",
+          "4LYA57D3FHFAG4YE47436WXPYSVLEJWP"
+        ],
+        [
+          "20211110004840",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,227,2100&marketFilterId=def&preMatchOnly=true&lang=en",
+          "200",
+          "TJEKNEFFPPORUFEBYR4NLLRIBW6WBASO"
+        ],
+        [
+          "20220517213752",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1%2C227%2C2100&marketFilterId=def&eventsLimitByPath=6&preMatchOnly=true&lang=en",
+          "200",
+          "OUFECPR4EFM2ZKD5IJ4TND7W354EKCF5"
+        ],
+        [
+          "20220228030220",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&eventsLimitByPath=6&preMatchOnly=true&lang=en",
+          "200",
+          "UTABFYX5NXBONOEVQQ5FCZAVDKWNIOD3"
+        ],
+        [
+          "20220228034911",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&eventsLimitByPath=6&preMatchOnly=true&lang=en",
+          "200",
+          "L47SDOUYNJOAZIX6VPARILMCIRWHUCJS"
+        ],
+        [
+          "20220228043715",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&eventsLimitByPath=6&preMatchOnly=true&lang=en",
+          "200",
+          "5RBAWIGNUDFKJH2HWPRZ2P3JVF23VVVG"
+        ],
+        [
+          "20220301024122",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,240&marketFilterId=def&eventsLimitByPath=6&preMatchOnly=true&lang=en",
+          "200",
+          "6SIVMVHAWZEMRVKI3CWJVRJB4KSREL5F"
+        ]
+      ]
+    }
+  ],
+  "source_replay": [
+    {
+      "ts": "20211107211709",
+      "sha256": "40ae4793562fc87d1a8821ec709f66bc5924bda50eda235e559e08b460c27f99",
+      "events": [
+        {
+          "book_id": "9363924",
+          "name": "Vegas Golden Knights @ Detroit Red Wings",
+          "live": false,
+          "mapped": "2021020174",
+          "gap": false
+        },
+        {
+          "book_id": "9363921",
+          "name": "Nashville Predators @ Chicago Blackhawks",
+          "live": false,
+          "mapped": "2021020175",
+          "gap": false
+        },
+        {
+          "book_id": "9364056",
+          "name": "New York Islanders @ Minnesota Wild",
+          "live": false,
+          "mapped": "2021020176",
+          "gap": false
+        },
+        {
+          "book_id": "9363900",
+          "name": "St. Louis Blues @ Anaheim Ducks",
+          "live": false,
+          "mapped": "2021020178",
+          "gap": false
+        },
+        {
+          "book_id": "9363953",
+          "name": "Dallas Stars @ Vancouver Canucks",
+          "live": false,
+          "mapped": "2021020177",
+          "gap": false
+        }
+      ]
+    },
+    {
+      "ts": "20211110004840",
+      "sha256": "483ad955be5be5ef2156a5481a75aa40909c7868f8fe18e803e7d7e4b56f9651",
+      "events": [
+        {
+          "book_id": "9363964",
+          "name": "St. Louis Blues @ Winnipeg Jets",
+          "live": false,
+          "mapped": "2021020188",
+          "gap": false
+        },
+        {
+          "book_id": "9363922",
+          "name": "Pittsburgh Penguins @ Chicago Blackhawks",
+          "live": false,
+          "mapped": "2021020187",
+          "gap": false
+        },
+        {
+          "book_id": "9363914",
+          "name": "San Jose Sharks @ Calgary Flames",
+          "live": false,
+          "mapped": "2021020189",
+          "gap": false
+        },
+        {
+          "book_id": "9363954",
+          "name": "Anaheim Ducks @ Vancouver Canucks",
+          "live": false,
+          "mapped": "2021020190",
+          "gap": false
+        },
+        {
+          "book_id": "9385688",
+          "name": "Seattle Kraken @ Vegas Golden Knights",
+          "live": false,
+          "mapped": "2021020191",
+          "gap": true
+        }
+      ]
+    },
+    {
+      "ts": "20220517213752",
+      "sha256": "7759dde268b0791e72b61a4e9b4dcbec812223527056126cd86ffe32b335333d",
+      "events": [
+        {
+          "book_id": "10251926",
+          "name": "Tampa Bay Lightning @ Florida Panthers",
+          "live": false,
+          "mapped": "2021030211",
+          "gap": false
+        },
+        {
+          "book_id": "10251915",
+          "name": "St. Louis Blues @ Colorado Avalanche",
+          "live": false,
+          "mapped": "2021030231",
+          "gap": false
+        },
+        {
+          "book_id": "10257949",
+          "name": "Away Goals @ Home Goals",
+          "live": false,
+          "mapped": null,
+          "gap": false
+        },
+        {
+          "book_id": "10251954",
+          "name": "New York Rangers @ Carolina Hurricanes",
+          "live": false,
+          "mapped": "2021030221",
+          "gap": false
+        },
+        {
+          "book_id": "10251944",
+          "name": "Edmonton Oilers @ Calgary Flames",
+          "live": false,
+          "mapped": "2021030241",
+          "gap": false
+        }
+      ]
+    },
+    {
+      "ts": "20220228030220",
+      "sha256": "75b5a19c50681ea14db1eef7fe9a3b3dd6f0a5cb507387a8b315aea14e071654",
+      "events": [
+        {
+          "book_id": "9738261",
+          "name": "Seattle Kraken @ San Jose Sharks",
+          "live": true,
+          "mapped": null,
+          "gap": false
+        },
+        {
+          "book_id": "9733380",
+          "name": "Boston Bruins @ Los Angeles Kings",
+          "live": false,
+          "mapped": "2021020850",
+          "gap": false
+        },
+        {
+          "book_id": "9733829",
+          "name": "Toronto Maple Leafs @ Washington Capitals",
+          "live": false,
+          "mapped": null,
+          "gap": false
+        },
+        {
+          "book_id": "9733588",
+          "name": "Vancouver Canucks @ New Jersey Devils",
+          "live": false,
+          "mapped": null,
+          "gap": false
+        }
+      ]
+    },
+    {
+      "ts": "20220228034911",
+      "sha256": "bfb0b7b29a274cefc87a0f2dc4af665bcce4284267a9e6539b5cb9bc8357d848",
+      "events": [
+        {
+          "book_id": "9733380",
+          "name": "Boston Bruins @ Los Angeles Kings",
+          "live": false,
+          "mapped": "2021020850",
+          "gap": false
+        },
+        {
+          "book_id": "9733829",
+          "name": "Toronto Maple Leafs @ Washington Capitals",
+          "live": false,
+          "mapped": null,
+          "gap": false
+        },
+        {
+          "book_id": "9733588",
+          "name": "Vancouver Canucks @ New Jersey Devils",
+          "live": false,
+          "mapped": null,
+          "gap": false
+        }
+      ]
+    },
+    {
+      "ts": "20220228043715",
+      "sha256": "be460bee239f3b9e014821fa183d0c40a0f145e38a63b2a12d938976050252b1",
+      "events": [
+        {
+          "book_id": "9733380",
+          "name": "Boston Bruins @ Los Angeles Kings",
+          "live": false,
+          "mapped": "2021020850",
+          "gap": false
+        },
+        {
+          "book_id": "9733829",
+          "name": "Toronto Maple Leafs @ Washington Capitals",
+          "live": false,
+          "mapped": null,
+          "gap": false
+        },
+        {
+          "book_id": "9733588",
+          "name": "Vancouver Canucks @ New Jersey Devils",
+          "live": false,
+          "mapped": null,
+          "gap": false
+        }
+      ]
+    },
+    {
+      "ts": "20220301024122",
+      "sha256": "adf2a665e6de4e790958cbf579fa647039c076e58de678b78d029f03b26d726d",
+      "events": [
+        {
+          "book_id": "9733380",
+          "name": "Boston Bruins @ Los Angeles Kings",
+          "live": false,
+          "mapped": "2021020850",
+          "gap": false
+        },
+        {
+          "book_id": "9896663",
+          "name": "Edmonton Oilers @ Philadelphia Flyers",
+          "live": false,
+          "mapped": "2021020853",
+          "gap": false
+        },
+        {
+          "book_id": "9895785",
+          "name": "New Jersey Devils @ Columbus Blue Jackets",
+          "live": false,
+          "mapped": "2021020854",
+          "gap": false
+        },
+        {
+          "book_id": "9895739",
+          "name": "Ottawa Senators @ Tampa Bay Lightning",
+          "live": false,
+          "mapped": "2021020852",
+          "gap": false
+        },
+        {
+          "book_id": "9891704",
+          "name": "Carolina Hurricanes @ Detroit Red Wings",
+          "live": false,
+          "mapped": "2021020851",
+          "gap": false
+        },
+        {
+          "book_id": "9892318",
+          "name": "Calgary Flames @ Minnesota Wild",
+          "live": false,
+          "mapped": "2021020855",
+          "gap": false
+        }
+      ]
+    }
+  ]
+}
