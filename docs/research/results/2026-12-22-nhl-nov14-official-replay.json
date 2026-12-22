@@ -1,0 +1,90 @@
+{
+  "package_sha256": "c3ed7bf45765d96fcec202672df3366e93814d9c41f4f65f915777c204a9f0be",
+  "prediction_member_sha256": "46c036e3298103478f1a66c6fec55f7636b15201c23c5529d5a24bc0c9eca9c5",
+  "scoreboard_sha256": "ead88d1dcacf95985a71a2704af4610a00fbc1cb5201698683dee376ce5f0385",
+  "disagreeing_winner_or_total": [],
+  "official_game_ids": {
+    "SEA@CAR": 2026020321,
+    "WPG@CHI": 2026020312,
+    "MIN@BOS": 2026020313,
+    "EDM@TOR": 2026020314,
+    "COL@MTL": 2026020315,
+    "DET@TBL": 2026020316,
+    "OTT@PIT": 2026020317,
+    "NJD@WSH": 2026020318,
+    "PHI@CBJ": 2026020319,
+    "FLA@STL": 2026020320,
+    "BUF@DAL": 2026020322,
+    "SJS@UTA": 2026020323,
+    "NYI@ANA": 2026020324,
+    "CGY@LAK": 2026020325
+  },
+  "metrics": [
+    {
+      "model": "Market no-vig (reference snapshot)",
+      "metric": "ml_log_loss",
+      "n": 14,
+      "mean": 0.703905991779997
+    },
+    {
+      "model": "Market no-vig (reference snapshot)",
+      "metric": "ml_brier",
+      "n": 14,
+      "mean": 0.2557214091949985
+    },
+    {
+      "model": "Day-0 Champion",
+      "metric": "ml_log_loss",
+      "n": 14,
+      "mean": 0.7009197257759469
+    },
+    {
+      "model": "Day-0 Champion",
+      "metric": "ml_brier",
+      "n": 14,
+      "mean": 0.254314173827366
+    },
+    {
+      "model": "Day-0 Champion",
+      "metric": "totals_log_loss",
+      "n": 14,
+      "mean": 0.7624234377479944
+    },
+    {
+      "model": "V15 Challenger",
+      "metric": "totals_log_loss",
+      "n": 14,
+      "mean": 0.7687558717050572
+    },
+    {
+      "model": "V15 Challenger",
+      "metric": "total_mae",
+      "n": 14,
+      "mean": 2.5105587946549277
+    },
+    {
+      "model": "MomentumNHL (pure unblended)",
+      "metric": "ml_log_loss",
+      "n": 14,
+      "mean": 0.6994955045243965
+    },
+    {
+      "model": "MomentumNHL (pure unblended)",
+      "metric": "ml_brier",
+      "n": 14,
+      "mean": 0.25352842857142854
+    },
+    {
+      "model": "MomentumNHL (pure unblended)",
+      "metric": "totals_log_loss",
+      "n": 14,
+      "mean": 0.8010544698655536
+    },
+    {
+      "model": "MomentumNHL (pure unblended)",
+      "metric": "total_mae",
+      "n": 14,
+      "mean": 2.612142857142857
+    }
+  ]
+}
