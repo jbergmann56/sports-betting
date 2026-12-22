@@ -1095,3 +1095,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Compare historical team and postseason coverage by market against full league schedules. [Coverage ledger and replay](docs/research/decisions/2026-12-22-nhl-team-phase-coverage.md).
 - [x] Trace every archived playoff total to its structural and price-specific forecast tracks, including partial slates. [All-edition audit](docs/research/decisions/2026-12-22-nhl-all-playoff-total-contracts.md).
 - [x] Record the remaining original-release and forecast evidence needed for NHL frozen replay in the [research package](docs/research/decisions/nhl-plan-a-research-package-v2.md#december-22-follow-up-on-the-frozen-replay).
+- [x] Check which December 21 ML and PL comparisons survive omitting each physical game. [Paired Brier sensitivity](docs/research/decisions/2026-12-22-nhl-five-game-influence.md).
