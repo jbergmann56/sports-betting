@@ -1021,3 +1021,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile 16 archived hockey URL variants to exact verified capture identities and record unresolved query windows. [Report](docs/research/decisions/2026-12-22-nhl-hockey-prefix-audit.md).
 - [x] Resolve the May–June 2024 Bovada hockey-path archive query gap and reconcile both eligible bodies. [Report](docs/research/decisions/2026-12-22-nhl-may-june-index-resolution.md).
 - [x] Reconcile all verified historical NHL quote supplements by season and first-start eligibility in the authoritative research package. [December 22 checkpoint](docs/research/decisions/nhl-plan-a-research-package-v2.md#december-22-historical-market-recovery-checkpoint).
+- [x] Reconcile the fourth December 21 official NHL settlement and grade the frozen Utah–Vancouver ML and PL forecasts. [Report](docs/research/decisions/2026-12-22-nhl-utah-vancouver-final.md).
