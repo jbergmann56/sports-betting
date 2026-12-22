@@ -1,0 +1,264 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-21|PR99|05-CT",
+  "frozen_utc": "2026-12-22 11:01:20 UTC",
+  "scope": "NHL individual games A3-A5",
+  "branch": "research/nhl-plan-a-20261219",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "pr99_start": "86557eb600946fc7dceee9d769b758b8410fd70c",
+  "read_only": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr94": "b90487ba81b66c15c500a8616cb9ff4061e929e7"
+  },
+  "previous_key": "nhl-plan-a-individual|2026-12-21|PR99|04-CT",
+  "source_sha256": [
+    {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec21_gameday_ml.csv",
+      "sha256": "a5c303a2f9f59d6401dc2279528ecbee6cda27517e1d4871c9f5ebd50fbd4509"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec22_early_ml.csv",
+      "sha256": "e0ee11d82048e21877058415b0a5319380e811543847439e306a9f006dfd0c71"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-22-nhl-five-game-influence.md",
+      "sha256": "6c753c296362e451d2b03293d4afdb7b9e0a47c8f0776254a03d5b392dc60f0e"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/results/2026-12-22-nhl-full-slate-paired-loss.csv",
+      "sha256": "b9374e7a91833910d809c33010d1cdf608ba2b97ee78d950577ae4be1dbe056e"
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/results/2026-12-22-nhl-plan-a-individual-04ct.json",
+      "sha256": "e4d482b9845eb01fa68ebde79d7b29ddeb8ccb82c6c9b9ee32b89876f817752d"
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-individual-night.md",
+      "sha256": "bc0a138cc0246c0848e05e1e46c51d77fea3ec4aaa39dfcb0fec6a300c4a5fa2"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-22-nhl-dec22-early-puckcast.md",
+      "sha256": "862498165589ac722ae42308bc08a9651958f4acfd1c6e336c81d2c1e1aa90f6"
+    }
+  ],
+  "A3": {
+    "market": "ML including overtime",
+    "line": null,
+    "league_date": "2026-12-22",
+    "early": {
+      "identity": "PuckCast dated 2026-12-22 early schedule ledger",
+      "freeze_utc": "2026-12-22T06:08:10.7624697Z",
+      "source_path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec22_early_ml.csv",
+      "sha256": "e0ee11d82048e21877058415b0a5319380e811543847439e306a9f006dfd0c71"
+    },
+    "game_day": {
+      "url": "https://puckcast.ai/predictions",
+      "displayed_update_utc_minute": "2026-12-22T07:18Z",
+      "observed_utc_minute": "2026-12-22T11:00Z",
+      "snapshot": "Rendered Dec 22 Today 11, one decimal percent. First explicit Dec 22 game-day view verified here. Version and feature cutoff unknown. No raw HTML hash or independent publisher receipt. Keep separate from any higher precision export.",
+      "original_html_sha256": null
+    },
+    "first_start": "2026-12-23T00:00:00Z",
+    "correction": "04 CT later_p_home came from https://puckcast.ai/2026-27/games. Withdraw full model read label and inferred chronology. Schedule excluded from grading. IDs and starts for that page were inherited from early CSV. The 04 CT time is a slot marker, not a proven publisher timestamp.",
+    "method": "Unique (date, away, home, ET start converted to UTC) to pinned NHL IDs. Home = displayed favorite probability or complement if away. Compare game day minus early, threshold 0.5. One game once per edition. No target outcomes or prices.",
+    "rows": [
+      {
+        "id": "2026020590",
+        "away": "STL",
+        "home": "TBL",
+        "start_utc": "2026-12-23T00:00:00Z",
+        "early_home": 0.6259,
+        "schedule_home_excluded": 0.623,
+        "day_home": 0.668,
+        "delta_pp": 4.21,
+        "flip": false
+      },
+      {
+        "id": "2026020591",
+        "away": "BOS",
+        "home": "NYI",
+        "start_utc": "2026-12-23T00:00:00Z",
+        "early_home": 0.4957,
+        "schedule_home_excluded": 0.516,
+        "day_home": 0.54,
+        "delta_pp": 4.43,
+        "flip": true
+      },
+      {
+        "id": "2026020592",
+        "away": "NJD",
+        "home": "NYR",
+        "start_utc": "2026-12-23T00:00:00Z",
+        "early_home": 0.3726,
+        "schedule_home_excluded": 0.536,
+        "day_home": 0.399,
+        "delta_pp": 2.64,
+        "flip": false
+      },
+      {
+        "id": "2026020593",
+        "away": "BUF",
+        "home": "PIT",
+        "start_utc": "2026-12-23T00:00:00Z",
+        "early_home": 0.4353,
+        "schedule_home_excluded": 0.498,
+        "day_home": 0.448,
+        "delta_pp": 1.27,
+        "flip": false
+      },
+      {
+        "id": "2026020594",
+        "away": "MTL",
+        "home": "CBJ",
+        "start_utc": "2026-12-23T00:00:00Z",
+        "early_home": 0.4806,
+        "schedule_home_excluded": 0.506,
+        "day_home": 0.435,
+        "delta_pp": -4.56,
+        "flip": false
+      },
+      {
+        "id": "2026020595",
+        "away": "TOR",
+        "home": "DET",
+        "start_utc": "2026-12-23T00:00:00Z",
+        "early_home": 0.5965,
+        "schedule_home_excluded": 0.602,
+        "day_home": 0.685,
+        "delta_pp": 8.85,
+        "flip": false
+      },
+      {
+        "id": "2026020596",
+        "away": "WPG",
+        "home": "NSH",
+        "start_utc": "2026-12-23T01:00:00Z",
+        "early_home": 0.5539,
+        "schedule_home_excluded": 0.579,
+        "day_home": 0.603,
+        "delta_pp": 4.91,
+        "flip": false
+      },
+      {
+        "id": "2026020597",
+        "away": "CGY",
+        "home": "DAL",
+        "start_utc": "2026-12-23T01:00:00Z",
+        "early_home": 0.6949,
+        "schedule_home_excluded": 0.65,
+        "day_home": 0.689,
+        "delta_pp": -0.59,
+        "flip": false
+      },
+      {
+        "id": "2026020598",
+        "away": "LAK",
+        "home": "MIN",
+        "start_utc": "2026-12-23T01:00:00Z",
+        "early_home": 0.5983,
+        "schedule_home_excluded": 0.625,
+        "day_home": 0.626,
+        "delta_pp": 2.77,
+        "flip": false
+      },
+      {
+        "id": "2026020599",
+        "away": "SJS",
+        "home": "SEA",
+        "start_utc": "2026-12-23T02:40:00Z",
+        "early_home": 0.5105,
+        "schedule_home_excluded": 0.531,
+        "day_home": 0.527,
+        "delta_pp": 1.65,
+        "flip": false
+      },
+      {
+        "id": "2026020600",
+        "away": "VGK",
+        "home": "ANA",
+        "start_utc": "2026-12-23T02:30:00Z",
+        "early_home": 0.4252,
+        "schedule_home_excluded": 0.536,
+        "day_home": 0.528,
+        "delta_pp": 10.28,
+        "flip": true
+      }
+    ],
+    "metrics": {
+      "mean_delta_pp": 3.26,
+      "mean_abs_delta_pp": 4.196363636363636,
+      "flips": 2,
+      "day_favorites_mean": 0.5985454545454547,
+      "schedule_vs_day_abs_pp": 4.418181818181819,
+      "schedule_vs_day_flips": 2
+    },
+    "source_control_dec21": {
+      "ids": [
+        "2026020585",
+        "2026020586",
+        "2026020587",
+        "2026020588",
+        "2026020589"
+      ],
+      "schedule_home_read_dec22": [
+        0.458,
+        0.543,
+        0.57,
+        0.411,
+        0.477
+      ],
+      "verified_game_day_home": [
+        0.3802,
+        0.6039,
+        0.5516,
+        0.3224,
+        0.3664
+      ],
+      "mean_abs_gap_pp": 7.126,
+      "distinct_at_display_precision": 5,
+      "description": "Postgame identity check only. Do not score schedule observations. Five previous finals already counted once."
+    },
+    "native_pairs_verified_dec22": 0,
+    "new_finals": 0,
+    "performance_metrics": null,
+    "totals": "No interim analysis. Preserve Jan 17 and Feb 14 endpoints. Separate push and conditional direction by exact line."
+  },
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": null
+  },
+  "A5": {
+    "status": "unchanged from verified 02 CT receipt",
+    "eligible_holdout_rows": 0,
+    "evidence_funnel": {
+      "price_complete_dates": 30,
+      "price_complete_games": 168,
+      "history_safe_complete_dates": 25,
+      "history_safe_games": 135,
+      "outcome_contract_matches": 270,
+      "exact_line_and_both_prices": 2,
+      "independently_verified_issuance": 0,
+      "timely_complete_slate_rows": 0
+    },
+    "decision": "Holdout remains sealed. Price equality does not establish bookmaker, timestamp, release or forecast issuance."
+  },
+  "checks": "11 unique official IDs and matchup-time joins. All early sums valid. Average displayed favorite rounds to 59.9%. Five Drive metadata terms since 10 UTC returned zero. No native export established.",
+  "next": "Seek source hash and exact pregame Day-0 and totals-only V15 with release, feature cutoff, line and snapshot. Grade ML only on verified official finals. Keep releases unchanged."
+}
