@@ -1,0 +1,156 @@
+{
+  "night": "2026-12-21",
+  "checked_utc": "2026-12-22 05:13:31 UTC",
+  "context_revision_lists": [
+    {
+      "name": "utsa.html",
+      "file_id": "1V4rsTMmliwuq9fLe_f0fXnSSs4hfn63y",
+      "revisions": [
+        {
+          "revision_id": "0B_qq7DdGA9QtejkvYi83Tjh6UnpOU1hUQ09kQkxmRWZBY3RvPQ",
+          "modified_time": "2026-12-20T21:08:54.065Z",
+          "size": "372314"
+        }
+      ],
+      "previous_revision_id": null
+    },
+    {
+      "name": "wm.html",
+      "file_id": "1yl9RNFk76GCz4jZKByMhd4Gcr_4b7N8g",
+      "revisions": [
+        {
+          "revision_id": "0B_qq7DdGA9QtTWxqaHZTREJVaUtCWEVpSXVNZU9QOVVVcWlNPQ",
+          "modified_time": "2026-12-20T21:10:57.599Z",
+          "size": "342840"
+        }
+      ],
+      "previous_revision_id": null
+    }
+  ],
+  "drive_exact_context_name_search": [
+    {
+      "name": "utsa.html",
+      "matches": [
+        {
+          "id": "1V4rsTMmliwuq9fLe_f0fXnSSs4hfn63y",
+          "title": "utsa.html"
+        }
+      ],
+      "next_page_token": null
+    },
+    {
+      "name": "wm.html",
+      "matches": [
+        {
+          "id": "1yl9RNFk76GCz4jZKByMhd4Gcr_4b7N8g",
+          "title": "wm.html"
+        }
+      ],
+      "next_page_token": null
+    }
+  ],
+  "library_title_search": {
+    "queries": [
+      "utsa.html",
+      "wm.html",
+      "postseason_context_20261220",
+      "postseason context"
+    ],
+    "results": 0,
+    "note": "Bounded title search; not a claim of universal absence."
+  },
+  "drive_exact_runtime_name_search": [
+    {
+      "name": "ncaafb_p6.py",
+      "result_count": 0,
+      "next_page_token": null
+    },
+    {
+      "name": "ncaafb_p6_check.py",
+      "result_count": 0,
+      "next_page_token": null
+    },
+    {
+      "name": "ncaafb_p6_report.py",
+      "result_count": 0,
+      "next_page_token": null
+    }
+  ],
+  "dec21_archive": {
+    "folder_id": "10N4l1lmN_no3WLOqMLV6dlZoETfsdysu",
+    "files": [
+      {
+        "id": "1foe9l9vuNqLGN1eLWXJuWIInM-hWfBAN",
+        "title": "20261221T130003Z_8051da27"
+      }
+    ],
+    "next_page_token": null,
+    "later_run_found": false
+  },
+  "next_packet_inventory": [
+    {
+      "folder_id": "1bp_FH368hZ8DzEKdwPKYD3pd6nwEu7p_",
+      "files": [
+        {
+          "id": "13-SNhNVndGPgtXhojYub5DjvIALPmPHO",
+          "title": "review.json",
+          "size": "428"
+        },
+        {
+          "id": "1lDqS3nKDbMnWtYnfCZ-71BvvZvJq6yFJ",
+          "title": "games.csv",
+          "size": "1880"
+        }
+      ]
+    },
+    {
+      "folder_id": "1TmTQJQ4a5koIRIGVw0L1Fma6u3uxWHjr",
+      "files": [
+        {
+          "id": "1WWyczS5B5fSz2VporPqi_wzWvNdZ-MwE",
+          "title": "receipt.json",
+          "size": "1988"
+        },
+        {
+          "id": "1Y4C32pUl_xy54cRp9X5Xxbrf2_u_7AsR",
+          "title": "review.json",
+          "size": "3690"
+        },
+        {
+          "id": "1Gp_ZD5YfCY0UIzcprlGWOTEfQalKYFBT",
+          "title": "quote_evidence.csv",
+          "size": "104127"
+        },
+        {
+          "id": "1KEtby_Nazth8MEHjWSEYm1oViDcC54KY",
+          "title": "excluded.csv",
+          "size": "1313"
+        },
+        {
+          "id": "1pTlGfFHNkY6ZrSLNwyNmaDd6E7iDkHFI",
+          "title": "forward.csv",
+          "size": "12065"
+        },
+        {
+          "id": "18P_8YYVD1Hx_hwqbFqX8eFMoAsaJ0u_i",
+          "title": "december.csv",
+          "size": "2352"
+        },
+        {
+          "id": "1iPbO4C2alBh4FUT2QDz6WY6JvmMJbz9Y",
+          "title": "historical.csv",
+          "size": "56203"
+        },
+        {
+          "id": "1cqrtmBmicuIKua0JYxdi2LnDp69eyDEB",
+          "title": "parameters.json",
+          "size": "946"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Folder inventories are navigation only; payloads of the next packets not authenticated or adopted.",
+    "No later source observation recovered from the enumerated Dec21 folder. No live source pages fetched to repair past evidence."
+  ]
+}

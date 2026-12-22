@@ -1,0 +1,67 @@
+{
+  "analysis": "N21-2c saved revision byte recovery",
+  "baseline_bundle_sha256": "09d7ac58c3e46b5fe14ea697e31bcea61db17b46fcc6c5aba319382a9d8dfbea",
+  "baseline_matching_bodies": 6,
+  "coverage_unchanged": {
+    "authenticated_source_row_links": 69,
+    "context_games": 31,
+    "explicit_unverified_participation_rows": 55,
+    "source_row_links": 69,
+    "team_rows": 62
+  },
+  "expected_bundle_sha256": "ca8dd3ebddb4ea6404129527f9d53299deb46cacd5c2b5c2e26ee9de0101d6c5",
+  "limits": [
+    "Byte integrity does not authenticate observation time or source assertions.",
+    "Context remains post-freeze context only; original forecast inputs are unchanged.",
+    "No outcome scores, calibration benefit, predictive accuracy or cash returns estimated.",
+    "Only one listed saved revision per file; no older revision or alternate archived copy found.",
+    "The cause of different bytes across retrieval routes is not established."
+  ],
+  "models_fit": 0,
+  "new_outcome_games": 0,
+  "original_downloads_modified": false,
+  "prospective_admissions": 0,
+  "recovered": {
+    "utsa": {
+      "download_bytes": 372315,
+      "download_is_revision_with_single_s_insertion": true,
+      "download_sha256": "c4269199c8eed42efd5d1ad0bc151b1a6e21a58de085a64356cec68c0b806736",
+      "file_id": "1V4rsTMmliwuq9fLe_f0fXnSSs4hfn63y",
+      "first_differing_offset": 123617,
+      "listed_byte_size": 372314,
+      "mime_type": "text/html",
+      "previous_revision_id": null,
+      "retrieval": "fetch_file_revision content encoded as UTF-8 without normalization",
+      "revision_bytes": 372314,
+      "revision_count": 1,
+      "revision_http_at_difference": true,
+      "revision_id": "0B_qq7DdGA9QtejkvYi83Tjh6UnpOU1hUQ09kQkxmRWZBY3RvPQ",
+      "revision_modified_time": "2026-12-20T21:08:54.065Z",
+      "revision_sha256": "2f48f1a79aac97f2c91906e818f1c8301c55848ecfa6889f61a2d083ed436cbb"
+    },
+    "wm": {
+      "download_bytes": 342841,
+      "download_is_revision_with_single_s_insertion": true,
+      "download_sha256": "39f8b918f7d27b475a932665ae49d68d7b296d3c85c7f3b9265c98120c192227",
+      "file_id": "1yl9RNFk76GCz4jZKByMhd4Gcr_4b7N8g",
+      "first_differing_offset": 2924,
+      "listed_byte_size": 342840,
+      "mime_type": "text/html",
+      "previous_revision_id": null,
+      "retrieval": "fetch_file_revision content encoded as UTF-8 without normalization",
+      "revision_bytes": 342840,
+      "revision_count": 1,
+      "revision_http_at_difference": true,
+      "revision_id": "0B_qq7DdGA9QtTWxqaHZTREJVaUtCWEVpSXVNZU9QOVVVcWlNPQ",
+      "revision_modified_time": "2026-12-20T21:10:57.599Z",
+      "revision_sha256": "e70509ed05def3719239ef1433ad770d4dca21dd4c6a96b412ca77edf2566f2e"
+    }
+  },
+  "report_sha256": "c478b2d98ee58435b32b770fff0b53416c80bf5932d9cd3ac03692cd1711d2a8",
+  "selected_bundle_matches": true,
+  "selected_bundle_sha256": "ca8dd3ebddb4ea6404129527f9d53299deb46cacd5c2b5c2e26ee9de0101d6c5",
+  "selected_matching_bodies": 8,
+  "source_metadata_files": 8,
+  "total_bodies": 8,
+  "total_bundle_files": 16
+}
