@@ -1086,3 +1086,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Audit archived issuance evidence for the 220 NHL quote editions passing the history check. [Forecast timestamp coverage](docs/research/decisions/2026-12-22-nhl-forecast-issuance.md).
 - [x] Compare dated historical forecast delivery candidates with the NHL quote cohort. [Workbook revision and delivery coverage](docs/research/decisions/2026-12-22-nhl-historical-delivery-overlap.md).
 - [x] Verify structural history coverage across complete historical NHL market dates and finish the 17-revision issuance check. [Complete-slate audit](docs/research/decisions/2026-12-22-nhl-complete-slate-history-coverage.md).
+- [x] Match structural outcome targets to exact archived sides and lines across the 25 history-eligible complete dates. [Contract coverage](docs/research/decisions/2026-12-22-nhl-structural-contract-coverage.md).
