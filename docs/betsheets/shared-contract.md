@@ -377,3 +377,17 @@ A configured export verifies current sources at export time. Its only cash cohor
 ## NBA cash windows · December 21, 2026
 
 The NBA private delivery extension carries independent 4W and YTD ticket counts, net dollars and coverage metadata. Scoring records exclude the `nba_cash_` fields. Preserve the original model columns and the eight-column display. See [NBA window rules](../reconciliation/2026-12-21-nba-cash-windows.md).
+
+### NCAAFB three-model moneyline consensus
+
+The optional View entry uses the same eight visible columns, chronology,
+details, role and status filters as Positive EV. Its membership is computed
+before display filtering. Retain exactly three original research signals on
+each qualifying moneyline. The [NCAAFB specification](../sports/ncaafb.md)
+defines the common quote and frozen release requirements. No average EV,
+new probability, promotion, new ticket attribution or new stake is implied.
+
+The combined and primary receipts include `consensus_selections` and hashes
+for the separate HTML and CSV. The primary publisher checks membership
+against the sealed all-record ledger. Existing archives without the view
+remain readable. Other sports keep their existing view choices.

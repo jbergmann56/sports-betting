@@ -70,6 +70,11 @@ def write_workbook(chat, export, receipt, path):
     positive = [r for r in rows if r.get("EV") is not None and r["EV"] > 0]
     positive.sort(key=lambda r: r["EV"], reverse=True)
     sheet("Positive EV", columns, positive)
+    if "consensus_indices" in export:
+        matches = [rows[i] for i in export["consensus_indices"]]
+        consensus = sheet("Moneyline consensus", columns, matches)
+        consensus.freeze_panes = "D2"
+        consensus.column_dimensions["C"].width = 27
     if export.get("game_coverage"):
         games = export["game_coverage"]
         sheet("Game coverage", list(games[0]), games)

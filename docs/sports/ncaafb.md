@@ -212,3 +212,22 @@ workbook. Positive away margin means the away team is projected to win by
 that many points. Neither the 34-game Phase 7 validation nor the 31-game
 postseason validation consumes this presentation. Both retain their original
 8 a.m. Central monitoring, grading inputs and locked revisions.
+
+### Three-model moneyline consensus
+
+Every combined 7 a.m. Central board opens on **Positive EV**. Choose
+**View → Three-model moneyline consensus** or open the link above the
+filters. The same selections appear in the **Moneyline consensus** workbook
+tab, `three_model_moneylines.html` and `three_model_moneylines.csv`.
+The morning report links both files and counts distinct selections and
+model rows. Each selection has three rows, one per release. Counts overlap
+the full positive view. Never sum the two views or combine their Kelly values.
+
+Require positive, unconditional EV for the identical offered pregame full-game
+moneyline from Phase 6, Phase 7 and the frozen postseason challenger. Compare
+the event, team, side, kickoff, price, market, outcome, quote and source
+attempt with its timestamps. Reject missing, blocked, duplicate, conditional
+and conflicting signals. A suspended game or repeat appearance cannot qualify.
+An empty intersection still produces the view and column headers. A results-only
+run has no board. Agreement is a research filter with zero allocation.
+The frozen inputs, R13-only path and both 8 a.m. validations are unchanged.

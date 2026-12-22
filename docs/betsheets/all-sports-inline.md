@@ -24,3 +24,8 @@ Populate a private copy of [the shared template](all-sports-inline.html) from ve
 Check chronological order, eight headers, values, distinct contracts, role and status filters, row expansion, cash coverage and reset against the ledger. Deliver directly in chat with full exports available separately. Where interactive display is unavailable, disclose the limitation and show the same eight columns in chat.
 
 Optional NFL fields are edge (a short model EV annotation) and history (summary strings, optional closing text in close, and chronological ticks with trailing source identifiers). Build the detail panel on first expansion. Other sports can omit both fields.
+
+For combined NCAAFB boards, the optional `consensusLabel` adds the three-model
+moneyline consensus choice to View. Only rows marked `consensus: true` by
+the verified export and having positive model EV qualify. Keep Positive EV
+as the default. A dedicated consensus board already contains the subset.

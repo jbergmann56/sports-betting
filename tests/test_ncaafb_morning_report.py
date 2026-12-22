@@ -42,6 +42,33 @@ class PrimaryCommand(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MODELS, "private model dependencies")
 class PrimaryReport(unittest.TestCase):
+    def test_consensus_requires_three_positive_releases_on_the_exact_quote(self):
+        def signal(model):
+            return dict(model_version=model, period="Full Game", market="Moneyline", side="Away",
+                        event_id="1", selection="Team A", start_utc="2026-12-25T20:00:00Z",
+                        outcome_id="o", market_id="m", quote_id="q", source_attempt_id="a",
+                        quote_source="Bovada", quote_as_of_utc="2026-12-21T15:00:00Z",
+                        received_utc="2026-12-21T15:01:00Z", line="", odds="120.0",
+                        quote_status="OFFERED_PREGAME", numeric_score_status="SCORED_EV",
+                        production="NO", ev=".01")
+
+        six, seven, challenger = map(signal, (report.P6, report.P7, report.W8))
+        group = [six, seven, challenger]
+        self.assertEqual(report.consensus_indices([signal("R13"), *group]), [1, 2, 3])
+        self.assertEqual(report.consensus_indices([six, seven]), [])
+        self.assertEqual(report.consensus_indices([*group, seven]), [])
+        for field, value in (("ev", "0"), ("ev", "-.01"), ("ev", ""), ("ev", "nan"),
+                             ("numeric_score_status", "UNSCORED"), ("quote_status", "SUSPENDED"),
+                             ("market", "Spread"), ("period", "First Half"), ("odds", "125"),
+                             ("model_version", "R13"), ("side", "Home"), ("event_id", "other"),
+                             ("quote_id", "q2"), ("outcome_id", "o2"), ("source_attempt_id", "b"),
+                             ("quote_as_of_utc", "2026-12-21T15:01:00Z"), ("selection", "Team B")):
+            with self.subTest(field=field, value=value):
+                self.assertEqual(report.consensus_indices([six, seven, dict(challenger, **{field: value})]), [])
+        for field, value in (("market", "Total"), ("quote_id", ""), ("line", "1.5"),
+                             ("odds", "0"), ("odds", ""), ("quote_status", "SUSPENDED")):
+            self.assertEqual(report.consensus_indices([dict(r, **{field: value}) for r in group]), [])
+
     def test_unique_sides_and_games(self):
         six, seven = daily.PHASES
 
@@ -124,6 +151,25 @@ class PrimaryReport(unittest.TestCase):
             self.assertIn(f"{len(positive)} positive EV signals", public["headline"])
             md = Path(public["report"]).read_text(encoding="utf-8")
             self.assertIn(public["headline"], md)
+            matches = report.read(Path(public["consensus_csv"]))
+            count = public["consensus_selections"]
+            self.assertGreater(count, 0)
+            self.assertEqual(len(matches), 3 * count)
+            self.assertIn(f"{count} selections", md)
+            self.assertIn("three_model_moneylines.html", md)
+            def payload(path):
+                page = Path(path).read_text(encoding="utf-8")
+                self.assertEqual(page.count("<th scope="), 8)
+                return json.loads(page.split("data-source>")[1].split("</script>")[0])
+            full = payload(public["interactive"])
+            subset = payload(public["consensus_html"])["rows"]
+            self.assertEqual(subset, [r for r in full["rows"] if r.get("consensus")])
+            self.assertEqual(len(subset), len(matches))
+            for i in range(0, len(matches), 3):
+                group = matches[i:i+3]
+                self.assertEqual([r["model_version"] for r in group], list(report.RESEARCH))
+                self.assertEqual(len({(r["event_id"], r["quote_id"], r["side"], r["odds"]) for r in group}), 1)
+                self.assertTrue(all(float(r["ev"]) > 0 and r["market"] == "Moneyline" for r in group))
             self.assertIn("original_r13/analysis_report.md", md)
             self.assertIn("| Original R13 | 70 | 0 |", md)
             self.assertIn("| Phase 6 | 210 | 89 |", md)
@@ -135,12 +181,23 @@ class PrimaryReport(unittest.TestCase):
                 try:
                     self.assertEqual(wb["Positive EV"].max_row, count+1)
                     if count:
+                        tab = wb["Moneyline consensus"]
+                        self.assertEqual(tab.max_row, len(matches)+1)
+                        tab_rows = tab.values
+                        keys = next(tab_rows)
+                        for cells, expected in zip(tab_rows, matches, strict=True):
+                            model = dict(zip(keys, cells))
+                            self.assertEqual(model["model_version"], expected["model_version"])
+                            self.assertEqual(model["quote_id"], expected["quote_id"])
+                            self.assertAlmostEqual(model["EV"], float(expected["ev"]))
                         values = wb["Positive EV"].values
                         headers = next(values)
                         w8 = [dict(zip(headers, row)) for row in values if row[headers.index("Model")] == report.TITLE]
                         self.assertEqual(len(w8), count - 170)
                         for row in w8:
                             self.assertAlmostEqual(row["EV"], row["Postseason challenger EV"])
+                    else:
+                        self.assertNotIn("Moneyline consensus", wb.sheetnames)
                 finally:
                     wb.close()
             manifest = json.loads((run / "primary_receipt.json").read_bytes())

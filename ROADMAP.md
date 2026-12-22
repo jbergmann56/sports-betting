@@ -1220,3 +1220,24 @@ Implemented an opt-in running account history store and independent 4W and calen
   Git only in line endings. All five `test_parlay_research_v3.py` tests
   passed in a separate copy using unconverted `git show d6d1c0c:<path>`
   bytes. Archived evidence was left untouched.
+
+### NCAAFB three-model moneyline consensus · December 21, 2026
+
+- [x] Add an optional eight-column consensus view, linked HTML, workbook
+  tab, CSV and report count to combined morning runs. Keep Positive EV as
+  the default. Preserve original scoring, eligibility, EV, tier, allocation,
+  cash, the R13-only path and both 8 a.m. validations.
+- [x] Base `f670ddc8c4a4198fce3aa8fdadd75d31194e2cf6`. On a private copy
+  of `20261222T051819Z_de87e139` (Bovada 05:15:01 UTC on December 22,
+  original combined score 05:18:37 UTC), replayed the same frozen releases
+  through `publish_daily` and `publish_primary` at the archived scoring time.
+  22 selections, 66 rows, exact match to prior filtered CSV SHA-256
+  `7b287c9e3ee6b3b25e75d38cbb6801ca41733a339d85d8c59039a789c82fb568`.
+  The 792-row combined ledger, 179 positives, coverage and original R13
+  outputs matched. Old archives were left in place.
+- [x] With private data, `python -B -s -m unittest discover -s tests -p "test_ncaafb*.py" -v`
+  passed 265 tests. `node tests/inline_boards.cjs`, `python -m gambling audit`,
+  `python -m gambling replay --date 2026-11-11` and `python -B -s -m tests.golden.replay
+  --fixture NCAAFB_20261102 --require-execution` passed. Python 3.13 offline
+  `python -B -s -m unittest discover -s tests -v` with openpyxl and tzdata
+  ran 1,634 tests with 230 skips and no failures.

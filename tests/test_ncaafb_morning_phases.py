@@ -134,6 +134,9 @@ class DailyComparison(unittest.TestCase):
             try:
                 self.assertEqual(book["Positive EV"].max_row, 169)
                 self.assertEqual(book["All records"].max_row, 771)
+                self.assertEqual(book["Moneyline consensus"].max_row, 1)
+                self.assertEqual(summary["consensus_selections"], 0)
+                self.assertEqual(read(run / "daily_betsheet/three_model_moneylines.csv"), [])
                 section = book["Postseason challenger"]
                 self.assertEqual(section.max_row, 36)
                 self.assertTrue(all(row[2:5] == (None, None, None) for row in list(section.values)[1:]))

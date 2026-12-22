@@ -171,6 +171,7 @@ def publish_daily(paths, run):
     # Use a consistent numeric representation for coverage without rewriting the original ledger.
     coverage = list(game_coverage([dict(r, ev=report.number(r["ev"])) for r in rows], expected_rows=24 if challenger.VERSION in models else 22))
     positive = [r for r in rows if (report.number(r["ev"]) or 0) > 0]
+    consensus = morning_report.consensus_indices(rows)
     changes = p6.read(run / "changes.csv") if "changes.csv" in receipt["files"] else []
     changes.extend(daily_changes(root, run, receipt["selection_utc"], added))
     summary = dict(mode="DAILY_RESEARCH", scope="R13_PLUS_PHASE_6_AND_7" + ("_W8_ML" if challenger.VERSION in models else ""), production="NO",
@@ -184,6 +185,7 @@ def publish_daily(paths, run):
         group = [r for r in added if r["model_version"] == version]
         summary[label] = dict(release=version, scored=sum(r["ev"] != "" for r in group),
                               positive=sum((r["ev"] or 0) > 0 for r in group))
+    summary["consensus_selections"] = len(consensus) // len(morning_report.CONSENSUS_MODELS)
     summary[challenger.TITLE] = study
     summary["positive_ev_summary"] = morning_report.positive_summary(rows, PHASES)
     with TemporaryDirectory(dir=run) as staging:
@@ -192,6 +194,7 @@ def publish_daily(paths, run):
         write_csv(dest / "postseason_challenger.csv", forecasts)
         write_csv(dest / "all.csv", rows)
         write_csv(dest / "positive_ev.csv", positive, list(rows[0]))
+        write_csv(dest / morning_report.CONSENSUS_FILES[0], [rows[i] for i in consensus], list(rows[0]))
         write_csv(dest / "coverage.csv", coverage)
         if changes:
             write_csv(dest / "changes.csv", changes)
@@ -199,6 +202,7 @@ def publish_daily(paths, run):
         if chat["eligible_records"] != len(positive) or len(export["rows"]) != len(rows):
             raise ValueError("Presentation parity failed")
         export["game_coverage"] = coverage
+        export["consensus_indices"] = consensus
         # Earlier sealed runs stored R13 views directly beside the ledger.
         original = "original_r13/complete_export.json"
         export_path = original if original in receipt["files"] else "complete_export.json"
@@ -206,7 +210,7 @@ def publish_daily(paths, run):
         reports["Changes"] = [r for r in changes if r["change"] != "UNCHANGED" or r["signal"]]
         export["reports"] = {challenger.TITLE: forecasts, **reports}
         write_views(dest, chat, export, summary | presentation, True)
-        write_board(dest, rows, changes, summary, models, forecasts)
+        write_board(dest, rows, changes, summary, models, forecasts, consensus)
         if p6.sha(run / "run_receipt.json") != parent or any(
                 p6.sha(run / f) != digest for f, digest in receipt["files"].items()):
             raise ValueError("Changed original evidence")

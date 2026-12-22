@@ -1,7 +1,8 @@
 """Publish the combined view from sealed evidence without touching either ledger."""
-from collections import Counter
+from collections import Counter, defaultdict
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 
@@ -15,6 +16,40 @@ from .morning_challenger import TITLE, VERSION as W8
 PHASES = {P6: "Phase 6", P7: "Phase 7"}
 RESEARCH = {**PHASES, W8: TITLE}
 MARKETS = ("Moneyline", "Spread", "Total")
+CONSENSUS_MODELS = (P6, P7, W8)
+CONSENSUS_FILES = ("three_model_moneylines.csv", "three_model_moneylines.html")
+QUOTE_FIELDS = ("event_id", "start_utc", "side", "selection", "market_id", "outcome_id", "quote_id",
+                "source_attempt_id", "quote_source", "quote_as_of_utc", "received_utc")
+
+
+def consensus_indices(rows):
+    """Select complete triples in ledger order. Never join across offers or borrow a probability."""
+    groups = defaultdict(list)
+    for i, row in enumerate(rows):
+        if (row["model_version"] in CONSENSUS_MODELS and row["market"] == "Moneyline"
+                and row["period"] == "Full Game"):
+            groups[key(row)].append(i)
+    selected = []
+    for indices in groups.values():
+        versions = {rows[i]["model_version"] for i in indices}
+        if len(indices) != len(CONSENSUS_MODELS) or versions != set(CONSENSUS_MODELS):
+            continue
+        offers = set()
+        for i in indices:
+            row = rows[i]
+            identity = tuple(row[field] for field in QUOTE_FIELDS)
+            ev, odds = number(row["ev"]), number(row["odds"])
+            if (not all(identity) or row["side"] not in ("Away", "Home") or row["line"] not in (None, "")
+                    or row["production"] != "NO" or row["numeric_score_status"] != "SCORED_EV"
+                    or row["quote_status"] != "OFFERED_PREGAME"
+                    or ev is None or not math.isfinite(ev) or ev <= 0
+                    or odds is None or not math.isfinite(odds) or abs(odds) < 100):
+                break
+            offers.add((identity, odds))
+        else:
+            if len(offers) == 1:
+                selected.extend(indices)
+    return selected
 
 
 def positive_summary(rows, phases):
@@ -64,9 +99,16 @@ def report_text(summary, parent, reference, ledger):
         f"[Positive EV CSV](positive_ev.csv) · [All model rows]({ledger})", "",
         "## Positive EV", "", f"**{headline(counts)}.**",
         f"Phase 6 and Phase 7 both show positive EV on {counts['both_phases']} of those sides.",
-        "", "| Model | Scored EV | Positive | Moneyline | Spread | Total |",
-        "|---|---:|---:|---:|---:|---:|",
     ]
+    if "consensus_selections" in summary:
+        count = summary["consensus_selections"]
+        lines.extend(["", "## Three-model moneyline consensus", "",
+                      f"{count} selections · {count * len(CONSENSUS_MODELS)} model rows. "
+                      "Requires positive EV from Phase 6, Phase 7 and the postseason challenger at the same price.",
+                      "[Open consensus](three_model_moneylines.html) · [Consensus CSV](three_model_moneylines.csv)",
+                      "", "## Breakdown by model", ""])
+    lines.extend(["", "| Model | Scored EV | Positive | Moneyline | Spread | Total |",
+                  "|---|---:|---:|---:|---:|---:|"])
     for name, g in counts["models"].items():
         lines.append(f"| {name} | {g['scored']} | {g['positive']} | "
                      f"{g['Moneyline']} | {g['Spread']} | {g['Total']} |")
@@ -120,6 +162,17 @@ def publish_primary(run, dest):
     names = ("standardized_betsheet.xlsx", "positive_ev.csv", "coverage.csv", "betsheet.html",
              "chat_display.html", "all_records_display.html", "chat_display.json",
              "all_records_display.json", "complete_export.json", "presentation_receipt.json")
+    consensus_paths = {}
+    consensus_counts = {}
+    if "consensus_selections" in summary:
+        indices = consensus_indices(rows)
+        if (len(indices) != summary["consensus_selections"] * len(CONSENSUS_MODELS)
+                or read(daily / CONSENSUS_FILES[0]) != [rows[i] for i in indices]):
+            raise ValueError("Three-model moneyline consensus mismatch")
+        names += CONSENSUS_FILES
+        consensus_counts["consensus_selections"] = summary["consensus_selections"]
+        consensus_paths = dict(consensus_csv=str(dest / CONSENSUS_FILES[0]),
+                               consensus_html=str(dest / CONSENSUS_FILES[1]))
     if dest != run:
         dest.mkdir()
     if any((dest / name).exists() for name in (*names, "analysis_report.md", "primary_receipt.json")):
@@ -136,10 +189,10 @@ def publish_primary(run, dest):
     with (dest / "analysis_report.md").open("x", encoding="utf-8") as f:
         f.write(report)
     files["analysis_report.md"] = sha(dest / "analysis_report.md")
-    save(dest / "primary_receipt.json", dict(daily_sha256=sha(daily / "receipt.json"),
+    save(dest / "primary_receipt.json", dict(**consensus_counts, daily_sha256=sha(daily / "receipt.json"),
          parent_sha256=summary["parent_sha256"], files=files, positive_ev_summary=counts,
          implementation=sha(Path(__file__)), source=relative(daily), selection_utc=summary["selection_utc"]))
-    return dict(output=str(dest), interactive=str(dest / "betsheet.html"),
+    return dict(**consensus_counts, **consensus_paths, output=str(dest), interactive=str(dest / "betsheet.html"),
                 workbook=str(dest / "standardized_betsheet.xlsx"), report=str(dest / "analysis_report.md"),
                 positive_ev=str(dest / "positive_ev.csv"), ledger=str(daily / "all.csv"),
                 headline=headline(counts), positive_ev_summary=counts, original_r13=str(original))
