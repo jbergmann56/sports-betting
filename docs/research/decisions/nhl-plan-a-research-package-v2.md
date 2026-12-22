@@ -483,3 +483,4 @@ for season in sorted({s for s,d in dates}):
 - [Recovered November 17 benchmark and independently replayed 11 official finals](2026-12-22-nhl-nov17-recovered-replay.md). Pregame timing remains unresolved for the package.
 - [November 17 pregame evidence recovered for 13 printed probabilities across ten games](2026-12-22-nhl-nov17-pregame-displays.md).
 - [November 14 same-game external benchmark verified on 14 official outcomes](2026-12-22-nhl-nov14-official-replay.md).
+- [November 14 pregame native displays and Grand Salami reconstructions](2026-12-22-nhl-nov14-pregame-displays.md).

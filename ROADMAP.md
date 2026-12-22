@@ -1048,3 +1048,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check seven-day pregame Bovada API windows for each missing pre-2023 moneyline. [Query and body audit](docs/research/decisions/2026-12-22-nhl-ten-ml-window-recovery.md).
 - [x] Verify archived public NHL pages for ten missing moneylines and distinguish the January Seattle listing from the February rescheduled game. [Report](docs/research/decisions/2026-12-22-nhl-public-page-postponement.md).
 - [x] Verify the November 14 MomentumNHL and native benchmark against all 14 official finals. [Outcome replay](docs/research/decisions/2026-12-22-nhl-nov14-official-replay.md).
+- [x] Match 16 November 14 pregame displays and trace the slate-level V15 forecast to the recovered game means. [Evidence](docs/research/decisions/2026-12-22-nhl-nov14-pregame-displays.md).
