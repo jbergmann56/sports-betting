@@ -1,0 +1,178 @@
+[
+  {
+    "database_sha256": "3d03d23e598eb6b55ed400b01a0458d00924d95acfb8fdad5539711cd0ba9552",
+    "copies": 1,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-13"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "c6cc022fedda491617566cc144a1622756a29e986c17aa14c9f81cf06281db4d",
+    "copies": 3,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-13"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "48c68e98feecd53983c8a3df25a55be2795487beba83f0752d21b22edfd159b9",
+    "copies": 1,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-14"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "ece1feb4c14e61c543afea22854e0763485762d010527436f169d7eb638ce13f",
+    "copies": 2,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-14"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "42c88fb6b2c214f98cb97e902b449fb11612b2288674270280159355e0db1966",
+    "copies": 1,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-15"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "caa8a3d65315a98b626928d388f58280c70cf411e20113328be9d9ddc0cfee0e",
+    "copies": 1,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-15"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "9516ea4fabbc704e78d568d9e481f50884f28e9b73fb26c263e3f8804e6b7c67",
+    "copies": 2,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-14"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "52d00a04c92513b75e7782b172fd5725c5ec75167d45ca830c10e3e0d3529374",
+    "copies": 1,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-16"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "789b647a1d1646067f06508f0ff229b97dd494741880f79bf03bc35adfb1ca8d",
+    "copies": 2,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-16"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "35d4ad7b48e44a4af2a78da119b2245c8e5d75dddc21f583c6b026b8c79605ad",
+    "copies": 1,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-17"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  },
+  {
+    "database_sha256": "58eeb244f7ca834cd34302d8c84666fb0fbb62e7defcf1f6cf0091f1e8cab189",
+    "copies": 1,
+    "game_date_range": [
+      "2026-09-29",
+      "2026-12-17"
+    ],
+    "snapshots": [
+      {
+        "date": "2026-11-23",
+        "recorded_sha": "0526e479aa488a3d153407c13e9507e4f79e332765fd4874276e8c52bd05c0f9",
+        "observed_utc": null,
+        "forecast_chars": 17027
+      }
+    ]
+  }
+]
