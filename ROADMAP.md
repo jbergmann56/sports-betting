@@ -1030,3 +1030,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check the legacy v2 NHL and all-sports event paths across three seasons and reconcile the only pregame NHL coupon. [Report](docs/research/decisions/2026-12-22-nhl-legacy-v2-endpoint.md).
 - [x] Reconcile early and later price editions, contract changes and bookmaker event IDs on four historical opening games. [Report](docs/research/decisions/2026-12-22-nhl-opening-price-contract-changes.md).
 - [x] Replay the entire selected historical NHL quote cohort and its verified supplements against the original bookmaker responses. [Reproduction](docs/research/decisions/2026-12-22-nhl-combined-quote-raw-replay.md).
+- [x] Check all recovered historical book event IDs against observed SQLite NHL score records and identify the embedded registry revision. [Report](docs/research/decisions/2026-12-22-nhl-sqlite-cohort-linkage.md).
