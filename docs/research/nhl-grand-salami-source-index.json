@@ -1112,5 +1112,26 @@
     ],
     "prospective_added": 0,
     "next_action": "Check only new paired receipts, exact V15 issue evidence or original October 25 book terms. Otherwise isolate the supplied first-start field with full membership and a fixed quote span."
+  },
+  "gs_20261221_2300_start_offset": {
+    "task_key": "nhl-gs|2026-12-21|pr94|a1-a2",
+    "slot_ct": "2026-12-21T23:00:00-06:00",
+    "assigned_pr": 94,
+    "prior_item": "P2/P5 membership sensitivity",
+    "parent_head": "b918feaa05e4fc71a0c62b4fbdb9216d6e0a342a",
+    "read_only_heads": {
+      "80": "5f903b55d7575ad3d0229d37f10678b5c6695202",
+      "99": "58920c44dfbf1c1b1c88dd33877a286bdbc1e482"
+    },
+    "sha256": {
+      "scripts/research/2026-12-21-nhl-gs-start-offset.py": "aec9fc9984f71ae0165e9a243ed3f0a8aa82f10070c63ba055fc83b5377d4b99",
+      "docs/research/results/2026-12-21-nhl-gs-start-offset.json": "287f7092efea21d72d11e64b2cfa2b800f649dbef7f2adce988373b70f2012a4",
+      "docs/research/decisions/2026-12-21-nhl-gs-start-offset.md": "49a41e7f328e53e0235945488623bbbd3cc2521f592d13a9d4e9001ab11fa7e7"
+    },
+    "classification": "P2/P5 synthetic only, full membership, fixed 300-second span",
+    "late_admissions_per_order_at_schedule": 0,
+    "late_admissions_per_order_at_plus_480s": 480,
+    "new_paired_dates": 0,
+    "next_action": "Review new authenticated slate receipts, original October 25 terms or the exact V15 issue ledger. If none arrive, test pair-level timestamps against distinct side times for stale and late quotes."
   }
 }

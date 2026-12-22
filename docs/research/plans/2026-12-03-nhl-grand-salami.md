@@ -479,3 +479,9 @@ At every run, including blocked, failed and unchanged runs, present the substant
 ## December 21, 23:00 CST | A1/A2 • P2/P5
 
 [December 21 night](2026-12-21-nhl-gs-night.md) and [schedule sensitivity](../decisions/2026-12-21-nhl-gs-slate-boundary.md). Requiring the independent official schedule removed all incomplete synthetic passes. Preserve the scheduled cutoff and the December 21 exclusion. No new paired dates or P1 receipts.
+
+### 23:00 CST same-slot addendum • P2/P5
+
+[Start-time sensitivity](../decisions/2026-12-21-nhl-gs-start-offset.md) and [result](../results/2026-12-21-nhl-gs-start-offset.json). With all five IDs held fixed, substituting the reported start minute for the scheduled start admitted 480 late synthetic timestamps in each order. The scheduled cutoff remains exclusive. Zero new eligible dates. Review new authenticated slate receipts, original October 25 terms or the exact V15 issue ledger. If none arrive, test pair-level timestamps against distinct side times for stale and late quotes.
+
+The standing user-facing reporting standard above also applies to every overnight iteration, including segment and tier validation and portfolio and Kelly research. Give the analysis directly in the report, distinguish evidence classes and include the job key, verified head and exact next task on blocked runs.

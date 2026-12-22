@@ -72,3 +72,13 @@ Twelve assertions passed against the two pinned JSON inputs. See [decision](../d
 PR #94 head e92c252156ac6f1ad700a0e6769a6176e31ff35f completed the opening delta. Plan unchanged. #99 2e4eb6309e3e46e4b15250faefe0e5741acbaa5a unchanged. #80 1ffee99ea41be6f223fbd86646c5934fc4232cc3 supplied the fifth start. Same five games, zero added dates. Both files predate the 19:00 UTC scheduled cutoff. Original time coverage remains 0/12 and book, authentication and settlement evidence are incomplete. No new P1 source.
 
 [Schedule sensitivity](../decisions/2026-12-21-nhl-gs-slate-boundary.md) and [result](../results/2026-12-21-nhl-gs-slate-boundary.json) show 30/30 early and 15/30 late incomplete synthetic sets pass against self-declared membership, both 0/30 using the independent schedule. Five size strata match combinatorial counts, 11 digest mutations rejected, exact JSON replay. No prospective scores, price inference or authorization. SHA-256 of result `03db0ff90838d5614db487b693d3ced856bd46fe9753f8df01a3d14094e99c5e`, decision `4333efb0a71071f0552160acac7ffe1dfdd8a55e0f56b7af98b8ab5eea2ef829`, analysis `50962202a7f450f439eae612d8db456458ffcfa0dd91d26371722ce2f02adec0`. Next Check only new paired receipts, exact V15 issue evidence or original October 25 book terms. Otherwise isolate the supplied first-start field with full membership and a fixed quote span.
+
+### Same 23:00 CST slot • December 21, 2026 • P2/P5 addendum
+
+nhl-gs|2026-12-21|pr94|a1-a2 on #94, resumed b918feaa05e4fc71a0c62b4fbdb9216d6e0a342a after the membership test. Plan unchanged. Read-only heads #80 5f903b55d7575ad3d0229d37f10678b5c6695202 and #99 58920c44dfbf1c1b1c88dd33877a286bdbc1e482 add no eligible evidence. Count this slot once.
+
+[Start-time sensitivity](../decisions/2026-12-21-nhl-gs-start-offset.md) and [result](../results/2026-12-21-nhl-gs-start-offset.json). Full membership, fixed 300-second span. Scheduled clock 480/961 passes per order, reported start minute 960/961 including 480 late admissions. Eight count checks, four exclusions, four digest mutations and exact replay passed. No new real dates. No scoring or authorization. Review new authenticated slate receipts, original October 25 terms or the exact V15 issue ledger. If none arrive, test pair-level timestamps against distinct side times for stale and late quotes.
+
+- scripts/research/2026-12-21-nhl-gs-start-offset.py SHA-256 `aec9fc9984f71ae0165e9a243ed3f0a8aa82f10070c63ba055fc83b5377d4b99`
+- docs/research/results/2026-12-21-nhl-gs-start-offset.json SHA-256 `287f7092efea21d72d11e64b2cfa2b800f649dbef7f2adce988373b70f2012a4`
+- docs/research/decisions/2026-12-21-nhl-gs-start-offset.md SHA-256 `49a41e7f328e53e0235945488623bbbd3cc2521f592d13a9d4e9001ab11fa7e7`
