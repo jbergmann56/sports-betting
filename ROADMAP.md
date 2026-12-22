@@ -1026,3 +1026,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Recover two earlier Bovada editions for four October 2024 games and reconcile all five previously unresolved multisport requests. [Report](docs/research/decisions/2026-12-22-nhl-early-multisport-editions.md).
 - [x] Inspect Drive revision availability and current model-tab headers for the older NHL database workbooks. [Evidence](docs/research/decisions/2026-12-22-nhl-drive-revision-leads.md).
 - [x] Screen retrievable dated NHL workbook revisions for original registry markers and record rate-limited checks. [Audit](docs/research/decisions/2026-12-22-nhl-workbook-revision-markers.md).
+- [x] Complete all 17 listed historical workbook CSV revision marker checks after retrying the six unavailable exports. [Results](docs/research/decisions/2026-12-22-nhl-workbook-revision-markers.md#six-outstanding-csv-marker-checks-completed).
