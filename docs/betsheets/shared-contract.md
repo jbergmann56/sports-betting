@@ -1,5 +1,11 @@
 # Shared bet-sheet output contract
 
+## Optional NCAABB retrospective comparison · December 21, 2026
+
+For the owner's explicitly requested research comparison, the History menu switches the last two cells and cash sorting together. The initial comparison view uses similar historical tickets with positive retrospective EV for that model, the same market and side, and matching spread line sign or moneyline price sign. Totals use Over or Under. This comparison crosses season stages and is labeled separately. Retrospective segment requires a nonempty identical segment and the same season stage. Verified original restores the original release-attributed values. The verified-only default remains unchanged without an explicit comparison manifest.
+
+Retain all original columns in Excel, JSON and the positive CSV. Append two four-field comparison groups in Excel and the CSV. The JSON comparison array follows allContracts order. No comparison appears on an unscored or blocked contract. The optional display uses the same eight visible columns. Other sports do not supply cashViews and remain unchanged.
+
 ## NCAABB manual research export · December 21, 2026
 
 The [manual workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) produces the [eight-column view](all-sports-inline.md), positive CSV, full Excel and JSON from a single revision. A separate manifest binds the files. The blocked view opens all contracts with reasons in details. A scored board opens positive EV. Full workbooks retain both spread sides and prices, missing pairs, original timestamps, tip source, independent moneyline comparisons, attribution coverage and provenance. The explicit partial-year option labels its actual start and preserves the separate calendar check.

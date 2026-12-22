@@ -1,0 +1,26 @@
+/* Standalone display of the optional NCAABB history comparison. */
+#sports-board {
+  --border:#dce5eb; --secondary:#173650; --secondary-foreground:#fff;
+  --foreground:#162f43; --muted-foreground:#526777; --green:#007759; --background:#fff;
+  background:var(--background); color:var(--foreground); padding:clamp(6px,1.5vw,22px);
+  font:14px/1.35 "Segoe UI",system-ui,sans-serif; gap:14px;
+}
+#sports-board header {border-left:4px solid #097969;padding:2px 14px}
+#sports-board h3 {font-size:21px;letter-spacing:-.4px;margin:0 0 5px}
+#sports-board [data-sub],#sports-board [data-note] {font-size:13px;color:var(--muted-foreground)}
+#sports-board .filters {background:#f3f7fa;padding:12px;border-radius:8px}
+#sports-board .filters label {font-size:12px;font-weight:600}
+#sports-board .filters select,#sports-board [data-reset] {
+  border:1px solid #c3d2de;border-radius:5px;padding:6px;background:white;color:#14344d;
+  margin-top:4px;font:13px "Segoe UI",system-ui,sans-serif;cursor:pointer
+}
+#sports-board .filters label:last-child select {border-color:#097969;color:#075649;font-weight:600}
+#sports-board .summary {font-size:13px;font-weight:600}
+#sports-board .grid {border-radius:6px;border:1px solid var(--border)}
+#sports-board .grid button {font:600 13px "Segoe UI",system-ui,sans-serif;background:none;color:#1d4865;cursor:pointer;border:0;padding:0;text-align:left}
+#sports-board tr.record:hover td,#sports-board .more {background:#f2f8fa}
+#sports-board th {font-weight:600}
+#sports-board th:nth-last-child(-n+2) {background:#0d6459}
+#sports-board td:nth-last-child(-n+2) {font-variant-numeric:tabular-nums}
+#sports-board .more {border-left:3px solid #0d6459;padding-left:16px}
+@media (min-width:1250px){#sports-board .filters{grid-template-columns:repeat(11,minmax(0,1fr))}}

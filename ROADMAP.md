@@ -1,5 +1,12 @@
 # Migration roadmap — reproducibility before automation
 
+## Phase 3 · NCAABB retrospective history · December 21, 2026
+
+- [x] Check schema-6 account continuity, baseline settlements and the November 16 rounding discrepancy against raw transactions. Replaying the same new synthetic settlement twice produced one additional decision with no duplicated cash. The December 17 difference is a ledger revision.
+- [x] Keep verified attribution independent from model agreement. A private review covered 379 previously unmatched pregame singles. Positive ticket-side EV under frozen V4, V5 or both is a retrospective diagnostic. Changing model agreement across archived snapshots, missing eligible reference inputs and timing exceptions stay unresolved.
+- [x] Exercise [the optional comparison export](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) against December 18 and the separate December 21 blocked and inferred-week runs. Original signals, release permissions, tiers, scores, EV, actual cash and account links remain unchanged. The new research controls show exact segments and a distinct comparison across season stages.
+- [ ] Installation awaits review of this change and its Phase 1 base. Week 8 authority, missing source evidence and original ticket links remain separate. A changed account fingerprint requires a new review.
+
 ## NCAABB Phase 1 · December 21, 2026
 
 - [x] Implement and locally exercise receipt validation, as-of scores, neutral-site orientation, one export revision, account coverage and a blocked board. See the [daily workflow](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md). December 17 model values held across two ledger revisions. December 18 replay preserved 360 contracts. December 21 matched 41 games, 222 offered sides, 58 moneyline comparisons and 492 model rows. The isolated inferred-week fixture retained 25 positives. Live scoring stayed blocked.

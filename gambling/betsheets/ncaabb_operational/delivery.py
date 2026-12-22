@@ -192,7 +192,7 @@ def deliver(payload, board, output, history, previous):
         return dict(bets=x[i], pnl=x[i + 1])
 
     records = []
-    for x in rows:
+    for i, x in enumerate(rows):
         g = by_game[x[24]]
         prev = previous.get((x[24], x[2], x[3], x[7]))
         move = "No previous signal"
@@ -222,6 +222,27 @@ def deliver(payload, board, output, history, previous):
             x[19],
             "Research only • no wager authorization",
         ]
+        comparison = {}
+        if "comparisons" in payload:
+            values = payload["comparisons"][i]
+            comparison = dict(
+                verified=[cash(x, 26), cash(x, 28)],
+                matched=[cash(values, 0), cash(values, 2)],
+                similar=[cash(values, 4), cash(values, 6)],
+            )
+            if x[11] is None:
+                detail.append("History unavailable for blocked or unscored contracts")
+            elif not history["span"][4]:
+                detail.append("Incomplete reporting coverage")
+            elif x[7] == "V5":
+                detail.append("Shadow only. Original verified cash is unavailable.")
+            elif x[28] is None:
+                detail.append(
+                    "No verified original tickets in this segment for the reporting period"
+                )
+            detail.append(
+                "Retrospective results use positive ticket-side model EV. Both-model matches overlap. Do not sum rows."
+            )
         if prev:
             detail.append("Previous line " + str(prev.get("Line")))
         if inferred:
@@ -252,6 +273,7 @@ def deliver(payload, board, output, history, previous):
                 four=cash(x, 26),
                 year=cash(x, 28),
                 details=detail,
+                **comparison,
             )
         )
     data = dict(
@@ -271,16 +293,35 @@ def deliver(payload, board, output, history, previous):
             if cov["yearComplete"]
             else " • Incomplete calendar coverage"
         )
-    if payload.get("runMode"):
+    if "comparisons" in payload:
+        data["cashViews"] = {
+            "Similar tickets": "similar",
+            "Verified original": "verified",
+            "Retrospective segment": "matched",
+        }
+        data["cashNotes"] = {
+            "similar": "Research comparison across season stages. Same model, market, side and line or price sign. Includes historical boards with unverified times.",
+            "verified": "Original V4 links only. No verified shadow history.",
+            "matched": "Research comparison for the same market, model, segment and season stage. Original tickets excluded.",
+        }
+    if "comparisons" in payload:
+        data["subtitle"] += (
+            f" • 4W from {cov['first']} • YTD from {cov['yearStart']} • Through {payload['cashAsOf']}"
+        )
+        if inferred:
+            data["subtitle"] += " • Week 8 uncertified"
+    elif payload.get("runMode"):
         data["subtitle"] += " • " + payload["runMode"]
     if inferred:
         data["note"] = "Week 8 transition uncertified. " + data["note"]
     template = (
         Path(__file__).resolve().parents[3] / "docs/betsheets/all-sports-inline.html"
     )
-    html = template.read_text(encoding="utf-8-sig").replace(
-        "sports-board", "ncaabb-" + revision[:16]
-    )
+    html = template.read_text(encoding="utf-8-sig")
+    if "comparisons" in payload:
+        css = Path(__file__).with_name("comparison.css").read_text(encoding="utf-8-sig")
+        html = html.replace("</style>", css + "</style>", 1)
+    html = html.replace("sports-board", "ncaabb-" + revision[:16])
     if not any(x[11] is not None for x in rows):
         data["note"] = (
             "No model rows scored. Expand a matchup for the reason. " + data["note"]
@@ -300,8 +341,13 @@ def deliver(payload, board, output, history, previous):
         "w", newline="", encoding="utf8"
     ) as fp:
         w = csv.writer(fp)
-        w.writerow(payload["headers"])
-        w.writerows(payload["positiveSignals"])
+        w.writerow(payload["headers"] + payload.get("comparisonHeaders", []))
+        if "comparisons" in payload:
+            for row, extra in zip(rows, payload["comparisons"], strict=True):
+                if row[11] is not None and row[11] > 0:
+                    w.writerow(row + extra)
+        else:
+            w.writerows(payload["positiveSignals"])
     output.with_suffix(".json").write_text(
         json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )

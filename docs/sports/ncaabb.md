@@ -1,5 +1,11 @@
 # NCAABB — model and bet-sheet authority
 
+## Phase 3 · Retrospective model agreement
+
+A positive frozen model EV evaluated on the side the user held, at the actual ticket price, identifies historical agreement. It cannot establish a recommendation, authorization, or why the user placed the wager. Record the V4 and V5 results separately. Decisions in the overlap group count once in the partition. The same ticket can contribute to each model's separate comparison. Never add results across models or displayed board rows.
+
+For the December 21 review, reconstruct Early inputs from the frozen prior, pregame venue and game information. Spread tickets supply the signed line. A moneyline needs the archived two-sided market anchor and handicap. Reprice the original forecast at the ticket price without combining the ticket with an unrelated opposite quote. Evaluate competing snapshots before joining any cash. Keep inconsistent classifications and unsupported tickets out of comparison cohorts. Undated manual boards are descriptive evidence only. No live wagers or voids qualify. Preserve the exact 4W and YTD original columns even when empty. See the [comparison workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md).
+
 ## Manual intake and research delivery · December 21, 2026
 
 The [operational replay](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) checks time-stamped ESPN and T-Rank responses before joining a same-day feature reference and manual lines. V4 and V5 retain frozen probabilities, tiers, push treatment and Kelly outputs. T-Rank EV is a separate pre-tip moneyline comparison calculated at the supplied price. A missing or invalid benchmark stays blank. An as-of final retains each observation. Equal-time conflicting scores have no selected result.

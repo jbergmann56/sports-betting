@@ -57,7 +57,7 @@ const controls={},expanded=new Set()
 const order={"Start time":"utc","Model EV":"ev",[data.benchmark+" EV"]:"external","Full Kelly":"full","4W P&L":"four","YTD P&L":"year"}
 const fields={Role:"role",Model:"model",Tier:"tier",Market:"market",Status:"status",Signal:"signal",Movement:"movement","Bet status":"betStatus"}
 if(data.comparisonFilter)fields["Benchmark"]="comparison"
-for(const [name,values] of Object.entries({View:["Positive EV","All rows"],...Object.fromEntries(Object.entries(fields).map(([n,k])=>[n,["All",...new Set(rows.map(r=>r[k]).filter(Boolean).sort())]])),"Sort by":Object.keys(order)})){
+for(const [name,values] of Object.entries({View:["Positive EV","All rows"],...Object.fromEntries(Object.entries(fields).map(([n,k])=>[n,["All",...new Set(rows.map(r=>r[k]).filter(Boolean).sort())]])),"Sort by":Object.keys(order),...(data.cashViews?{"History":Object.keys(data.cashViews)}:{})})){
   const label=add(get(".filters"),"label",name,"form-label text-small")
   const c=controls[name]=add(label,"select","","form-select")
   for(const v of values)c.add(new Option(v,v))
@@ -65,6 +65,11 @@ for(const [name,values] of Object.entries({View:["Positive EV","All rows"],...Ob
 }
 function draw(){
   const val=k=>controls[k].value
+  if(data.cashViews){
+    const view=data.cashViews[val("History")]
+    for(const r of rows)[r.four,r.year]=r[view]
+    get("[data-sub]").textContent=data.subtitle+" · "+data.cashNotes[view]
+  }
   const list=rows.filter(r=>(val("View")==="All rows"||r.ev>0)&&Object.entries(fields).every(([n,k])=>val(n)==="All"||r[k]===val(n)))
   const key=order[val("Sort by")],num=r=>(["four","year"].includes(key)?r[key]?.pnl:r[key])??-Infinity
   list.sort((a,b)=>(key==="utc"?0:num(b)-num(a))||(a.utc||"~").localeCompare(b.utc||"~"))
