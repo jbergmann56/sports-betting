@@ -1,0 +1,146 @@
+{
+  "analysis_id": "nhl-gs-night-delta-20261221-2200",
+  "assigned_pr": {
+    "branch": "research/nhl-gs-recovery-20261218",
+    "number": 94,
+    "opening_head": "c6431cf93ec0b8881af2bff79560b5198762dbf4"
+  },
+  "checkpoint_ct": "2026-12-21T22:00:00-06:00",
+  "classification": "retrospective evidence-intake and protocol-coverage reconciliation; no outcome scoring",
+  "combined_coverage": {
+    "constituent_total_sides": 70,
+    "date_range": [
+      "2026-12-11",
+      "2026-12-21"
+    ],
+    "dates": 5,
+    "direct_total_sides": 10,
+    "eligible_dates": 0,
+    "games": 35,
+    "gate_coverage": [
+      {
+        "dates_passing": 1,
+        "dates_total": 5,
+        "gate": "complete_official_slate_membership"
+      },
+      {
+        "dates_passing": 1,
+        "dates_total": 5,
+        "gate": "stable_official_game_ids"
+      },
+      {
+        "dates_passing": 1,
+        "dates_total": 5,
+        "gate": "explicit_rule_field_present",
+        "limitation": "December 21 rule is user supplied; independent settlement confirmation pending"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "authenticated_direct_gs_quote"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "original_direct_quote_times"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "original_constituent_quote_times"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "independently_verified_same_book"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "five_minute_prepuck_window"
+      }
+    ],
+    "prospective_rows_added": 0
+  },
+  "decision": "NO_NEW_ELIGIBLE_A1_A2_EVIDENCE_PRIMARY_COHORT_REMAINS_EMPTY",
+  "explicitly_unavailable": [
+    "prospective Brier score and log loss",
+    "calibration",
+    "price-dependent EV, ROI or CLV",
+    "Kelly, tier, stake or wagering authorization",
+    "actual cash P&L",
+    "model promotion"
+  ],
+  "model_release_context": {
+    "exact_v15": "BLOCKED: original issued ledger not recovered",
+    "integer_split_and_parity": "registered challengers; not scored on this ineligible slate",
+    "market_sum_poisson": "registered control; not scored because primary cohort is empty",
+    "v14_original": "audit comparator only; not scored on this ineligible slate"
+  },
+  "new_slate": {
+    "constituent_total_sides": 10,
+    "date": "2026-12-21",
+    "direct_total_sides": 2,
+    "documented": [
+      "complete official membership",
+      "stable IDs",
+      "explicit all-games official-time rule and tie refund assumption"
+    ],
+    "eligibility": false,
+    "feature_history_through": "2026-12-20",
+    "games": 5,
+    "official_game_ids": [
+      "2026020585",
+      "2026020586",
+      "2026020587",
+      "2026020588",
+      "2026020589"
+    ],
+    "original_quote_times": 0,
+    "primary_admissions": 0,
+    "required_total_sides": 12,
+    "timestamp_coverage": 0.0,
+    "unverified": [
+      "authenticated_direct_gs_quote",
+      "original_direct_quote_times",
+      "original_constituent_quote_times",
+      "independently_verified_same_book",
+      "five_minute_prepuck_window"
+    ]
+  },
+  "next_action": "Admit only a new complete same-book direct/constituent capture with original per-quote times and independently verified rules, or immutable original V15/October 25 receipt evidence.",
+  "night_start_date_ct": "2026-12-21",
+  "read_only_cross_checks": {
+    "pr80": {
+      "changed_paths": 16,
+      "classification": "individual-game and historical individual-market work; excluded",
+      "head": "56f26a94c30c7fd8962aa56588c4a3c7346ebe74",
+      "new_a1_a2_source_evidence": 0,
+      "new_commits": 15,
+      "since_handoff_head": "739c2dd14b4d0377ac3067f015079de89d6b697d"
+    },
+    "pr99": {
+      "changed_paths": 11,
+      "classification": "shared handoff and individual-game/A4/A5 synthesis; read only",
+      "head": "2e4eb6309e3e46e4b15250faefe0e5741acbaa5a",
+      "new_a1_a2_source_evidence": 0,
+      "new_commits": 1,
+      "since_night_open_head": "d9fa4f26312082beca3a7d73296b8454777fbadb"
+    }
+  },
+  "sources": {
+    "december_21_slate": {
+      "aggregate_source_sha256": "047e9bdc9d85e310a500e80e8cbc88f8b4cd7b2da9207771024b6334d27d3a1b",
+      "constituent_source_sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+      "git_blob": "d1ca222589e9c7643ec4d540b6d2efaaf786d81a",
+      "path": "docs/research/results/2026-12-21-nhl-gs-slate-audit.json",
+      "schedule_sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e",
+      "sha256": "f6c78ea85d44ad2623bbea1cba78e75b3a4d9b8a8abe17fb023a9c5c964c7021"
+    },
+    "prior_four_date_coverage": {
+      "path": "docs/research/results/2026-12-21-nhl-gs-blocker-coverage.json",
+      "sha256": "3df99043bd8f344f6f7d64856945e7063e3562fdbfa5d5e279c5570290e4d931"
+    }
+  },
+  "task_key": "nhl-gs|2026-12-21|pr94|a1-a2"
+}

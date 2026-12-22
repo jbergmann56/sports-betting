@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T06:00:00-06:00",
+  "reviewed_on": "2026-12-21T22:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -1035,5 +1035,53 @@
     "tests": 2,
     "decision": "EXCLUDE_NO_ORIGINAL_QUOTE_TIMES",
     "next_action": "Require new P0 source receipts or recover original P1 evidence."
+  },
+  "gs_20261221_2200": {
+    "night_start_date_ct": "2026-12-21",
+    "checkpoint_ct": "2026-12-21T22:00:00-06:00",
+    "task_key": "nhl-gs|2026-12-21|pr94|a1-a2",
+    "items": [
+      "P1",
+      "P2"
+    ],
+    "opening_head": "c6431cf93ec0b8881af2bff79560b5198762dbf4",
+    "classification": "retrospective evidence-intake and protocol-coverage reconciliation; no outcome scoring",
+    "sources": {
+      "prior_coverage_sha256": "3df99043bd8f344f6f7d64856945e7063e3562fdbfa5d5e279c5570290e4d931",
+      "december_21_slate_git_blob": "d1ca222589e9c7643ec4d540b6d2efaaf786d81a",
+      "december_21_slate_sha256": "f6c78ea85d44ad2623bbea1cba78e75b3a4d9b8a8abe17fb023a9c5c964c7021",
+      "aggregate_source_sha256": "047e9bdc9d85e310a500e80e8cbc88f8b4cd7b2da9207771024b6334d27d3a1b",
+      "constituent_source_sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+      "schedule_sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e"
+    },
+    "population": {
+      "dates": 5,
+      "games": 35,
+      "direct_total_sides": 10,
+      "constituent_total_sides": 70,
+      "eligible_dates": 0,
+      "prospective_added": 0
+    },
+    "new_slate": {
+      "games": 5,
+      "required_total_sides": 12,
+      "original_quote_times": 0,
+      "timestamp_coverage": 0.0,
+      "eligible": false
+    },
+    "cross_pr_delta": {
+      "pr80_new_commits": 15,
+      "pr80_new_a1_a2_sources": 0,
+      "pr99_new_commits": 1,
+      "pr99_new_a1_a2_sources": 0
+    },
+    "sha256": {
+      "scripts/research/nhl_gs_night_delta_20261221.py": "815b4109b593ce515c967dd9c6aea20e8c1a1c9b6c672e86fbf3bd91c2925828",
+      "docs/research/results/2026-12-21-nhl-gs-night-delta.json": "b0c9ed10067b296e0c4ffd6e3219cd1aebba34b21923338bee064e779fafbde6",
+      "docs/research/decisions/2026-12-21-nhl-gs-night-delta.md": "a33dfb0d142ca1f5949fa48f25e2733dd837381c0b8ab62dc5f54e72e7111488"
+    },
+    "assertions": 12,
+    "decision": "NO_NEW_ELIGIBLE_A1_A2_EVIDENCE_PRIMARY_COHORT_REMAINS_EMPTY",
+    "next_action": "Admit only a new complete same-book direct/constituent capture with original per-quote times and independently verified rules, or immutable original V15/October 25 receipt evidence."
   }
 }

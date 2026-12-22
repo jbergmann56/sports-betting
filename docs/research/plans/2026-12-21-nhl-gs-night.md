@@ -58,3 +58,11 @@ Validate hashes, chronology and exact record identity. Reconcile by official gam
 ## 22:00 opening action
 
 Start priority 1 by enumerating changes after the previous #94 close and after #99's pinned #80 handoff. Classify each changed path as A1/A2 eligible or out of scope, verify the December 21 result against the registered gate fields, and record whether any new evidence can alter the zero-date primary baseline.
+
+## 22:00 CST checkpoint | Priority 1 complete
+
+The plan is unchanged. #94 added one five-file December 21 evidence package after the prior close. The new slate has five official games, two direct-total sides and ten constituent-total sides, complete official membership, stable IDs, prior-only features and a supplied rule. It has zero original quote times across all 12 required total sides, no independently authenticated direct quote or same-book identity, and no verifiable five-minute alignment. It is excluded before outcomes.
+
+The combined coverage ledger is now five dates, 35 games, ten direct-total sides and 70 constituent-total sides, with zero eligible dates. #80's 15 newer commits/16 paths are individual-game or individual-market evidence and add zero A1/A2 sources. #99's one consolidation commit/11 paths add no independent A1/A2 source. No overlapping sample is counted.
+
+Twelve assertions passed against the two pinned JSON inputs. See [decision](../decisions/2026-12-21-nhl-gs-night-delta.md) and [result](../results/2026-12-21-nhl-gs-night-delta.json). Prospective scoring, calibration and all pricing/return/sizing metrics remain unavailable. Next: wait for genuinely new original quote/receipt evidence; otherwise advance an independent P1 provenance check without repeating prior archive searches.
