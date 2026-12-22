@@ -1,5 +1,11 @@
 # NCAABB — model and bet-sheet authority
 
+## Manual intake and research delivery · December 21, 2026
+
+The [operational replay](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) checks time-stamped ESPN and T-Rank responses before joining a same-day feature reference and manual lines. V4 and V5 retain frozen probabilities, tiers, push treatment and Kelly outputs. T-Rank EV is a separate pre-tip moneyline comparison calculated at the supplied price. A missing or invalid benchmark stays blank. An as-of final retains each observation. Equal-time conflicting scores have no selected result.
+
+Week 8 remains uncertified. The earlier inferred-week fixture is isolated research. Manual prices lack authenticated timestamps and bookmaker IDs. The board grants no wager authority. Historical attribution requires reconciled original V4 release, market and segment links. A user-specified partial-year reporting start must be labeled and independently covered. Never use account totals to fill unsupported segments.
+
 Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
 
 The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
