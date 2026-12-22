@@ -176,3 +176,7 @@ Morning, intraday and pasted-board runs use the same [reconciled cash windows](.
 ## NBA closing reports · December 21, 2026
 
 [Closing report recovery](../operations/nba-clv.md#recovery-after-a-missed-tip) uses sealed report times across adjacent Central dates. Never backfill missed observations with a late quote.
+
+### Coverage follow-up
+
+Use [tracked YTD](../betsheets/tracked-cash.md) for 2026. Preserve the eight visible columns and show the effective start. The [prospective final sample](../operations/nba-clv.md#prospective-final-sample) uses the existing timer, independent of certification and research.

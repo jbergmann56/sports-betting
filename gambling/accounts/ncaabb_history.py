@@ -141,7 +141,8 @@ def apply(payload, history):
             ["Attribution fingerprint", history["fingerprint"]],
             [
                 "Verified windows",
-                f"4W from {first} to {stop} exclusive CT. YTD coverage complete: {complete}. Cutoff {end.isoformat()}",
+                f"4W from {first} to {stop} exclusive CT. Tracked YTD from {year.date()} CT. "
+                f"Tracked period complete = {complete}. Cutoff {end.isoformat()}",
             ],
         ]
     )

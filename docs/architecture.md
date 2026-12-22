@@ -134,3 +134,7 @@ Recovered NHL runs (2026-12-11): `nhl_runs.pin_recovered` adds a bundle importer
 NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` composes existing pieces (SQLite backup-API copy, `nhl_runs`, `gate.run_gate`, `sync.reconcile`) on a copy; no new table, no write to the live file.
 
 NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
+
+### Tracked cash periods
+
+The all-sport policy starts September 19, 2026 Central. The NBA delivery and NCAABB accounting adapters share `gambling.accounts.cash_windows.tracked_start`. Keep prior ledger rows immutable. Their period metadata retains the old interpretation. New results use the effective period start and require continuous coverage, including a full January start in later years.

@@ -37,12 +37,14 @@ class Windows(unittest.TestCase):
     def test_gaps_bad_cash_and_missing_clocks_are_unavailable(self):
         x = snapshot(ticket("a"),start="2026-09-20T05:00:00Z")
         r = windows(x,KEY,ASOF)
-        self.assertEqual((r["4w_bets"],r["ytd_status"]),(1,"INCOMPLETE_COVERAGE"))
+        self.assertEqual((r["4w_bets"],r["ytd_status"]),(1,"VERIFIED_TRACKED"))
+        self.assertEqual(r["ytd_start_ct"], "2026-09-20")
         x["sheet_links"]["spans"].append(("2026-01-01T06:00:00Z","2026-09-20T05:00:00Z"))
         self.assertEqual(windows(x,KEY,ASOF)["ytd_bets"],1)
         x["sheet_links"]["spans"]=[("2026-01-01T06:00:00Z","2026-12-01T06:00:00Z"),
                                    ("2026-12-01T06:00:01Z",CUT)]
         self.assertIsNone(windows(x,KEY,ASOF)["4w_pnl"])
+        self.assertIsNone(windows(x,KEY,ASOF)["ytd_pnl"])
         for bad in [snapshot(ticket("a",cents=None)),snapshot(ticket("a"),ticket("a",cents=50)),
                     snapshot(ticket("b",settled=None)),None,dict(run_id=4,sheet_links=x["sheet_links"])]:
             self.assertIsNone(windows(bad,KEY,ASOF)["4w_pnl"])
@@ -50,13 +52,24 @@ class Windows(unittest.TestCase):
             self.assertIsNone(windows(snapshot(ticket("a")),KEY,when)["4w_bets"])
 
     def test_cross_year_and_dst(self):
-        x = snapshot(ticket("a","2026-01-01T05:59:59Z"),ticket("b","2026-01-02T06:00:00Z"),
-                     start="2025-12-08T06:00:00Z",end="2026-01-06T15:00:00Z")
-        r=windows(x,KEY,"2026-01-07T12:00:00Z")
+        x = snapshot(ticket("a","2027-01-01T05:59:59Z"),ticket("b","2027-01-02T06:00:00Z"),
+                     start="2026-12-07T06:00:00Z",end="2027-01-06T15:00:00Z")
+        r=windows(x,KEY,"2027-01-07T12:00:00Z")
         self.assertEqual((r["4w_bets"],r["ytd_bets"]),(2,1))
         x=snapshot(ticket("a","2026-10-12T05:00:00Z"),ticket("b","2026-11-09T05:59:59Z"),
                    start="2026-10-12T05:00:00Z",end="2026-11-09T06:00:00Z")
         self.assertEqual(windows(x,KEY,ASOF)["4w_bets"],2)
+
+    def test_tracking_floor_and_no_arbitrary_gap_clipping(self):
+        x = snapshot(ticket("old","2026-09-19T04:59:59Z"), ticket("start","2026-09-19T05:00:00Z"),
+                     ticket("later","2026-09-20T05:00:00Z"))
+        r = windows(x, KEY, ASOF)
+        self.assertEqual((r["ytd_start_ct"], r["ytd_bets"]), ("2026-09-19", 2))
+        x["sheet_links"]["spans"] = [("2026-09-20T05:00:00Z", CUT)]
+        self.assertEqual(windows(x, KEY, ASOF)["ytd_bets"], 1)
+        for start in ("2026-09-20T05:00:01Z", "2026-10-01T05:00:00Z"):
+            self.assertIsNone(windows(snapshot(ticket("a"), start=start), KEY, ASOF)["ytd_bets"])
+        self.assertIsNone(windows(x, KEY, "2027-01-02T08:00:00Z")["ytd_bets"])
 
     def test_missing_link_run_never_uses_legacy_segment(self):
         from gambling.pipeline.nba_v1 import _cash
