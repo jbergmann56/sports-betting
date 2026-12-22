@@ -50,8 +50,32 @@ def key(name):
     ).get(token, token)
 
 
-def bind(board, source, day, *, archive=False):
-    now = datetime.now(timezone.utc)
+def _week(value):
+    """Integer season week, or None when blank or malformed (the row is then blocked)."""
+    try:
+        return int(str(value).strip())
+    except ValueError:
+        return None
+
+
+def bind(board, source, day, *, archive=False, as_of=None):
+    """Bind receipts to a board. ``as_of`` selects an inferred research replay.
+
+    With ``as_of`` the receipts must be fresh relative to that explicit cutoff, which
+    must fall on ``day`` in Central Time and not be in the future. Games tipping at or
+    before it are blocked. The Week 8 live feature gate is replaced by the research-only
+    inferred label downstream; it never makes a row production eligible.
+    """
+    checked_at = datetime.now(timezone.utc)
+    now = checked_at
+    if as_of is not None:
+        if archive:
+            raise ValueError("An as-of replay is not an archive replay")
+        if not isinstance(as_of, datetime) or as_of.utcoffset() is None:
+            raise ValueError("as_of: timezone-aware datetime required")
+        if as_of > checked_at:
+            raise ValueError("as_of cutoff is in the future")
+        now = as_of
     source = Path(source)
     manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8-sig"))
     cutoff = check_sources(manifest, now=now, day=day, archive=archive)
@@ -159,8 +183,12 @@ def bind(board, source, day, *, archive=False):
                     neutral_site=neutral,
                 )
             )
-        if not archive and (
-            not 1 <= int(g["season_week"]) < 8 or day.isoformat() >= "2026-12-21"
+        week = _week(g["season_week"])
+        if as_of is not None:
+            if week is None or week < 1:
+                g["block_reason"] = g["block_reason"] or "Invalid season week"
+        elif not archive and (
+            week is None or not 1 <= week < 8 or day.isoformat() >= "2026-12-21"
         ):
             g["block_reason"] = g["block_reason"] or "Week 8 features uncertified"
         g.update(trank_away="", trank_home="", provider_date="", provider_forecast="")
@@ -184,10 +212,16 @@ def bind(board, source, day, *, archive=False):
                     provider_forecast=f[4],
                 )
     validate_schedule(checked, cutoff=cutoff if archive else now)
-    return dict(
+    audit = dict(
         sources=manifest,
-        checkedAt=now.isoformat(),
+        checkedAt=checked_at.isoformat(),
         cutoff=cutoff.isoformat(),
         mode="archive" if archive else "live intake",
         finals=snapshots,
     )
+    if as_of is not None:
+        audit.update(
+            asOf=as_of.isoformat(),
+            mode=f"inferred research replay as of {as_of.isoformat()}; latest receipt",
+        )
+    return audit
