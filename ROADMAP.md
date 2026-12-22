@@ -1075,3 +1075,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Publish one source disposition per original missing NHL field and reconcile before/after counts. [Field-level ledger and replay](docs/research/decisions/2026-12-22-nhl-original-field-disposition.md).
 - [x] Verify alternate-host March 2023 bookmaker responses and separate NHL navigation from game prices. [Archive receipts](docs/research/decisions/2026-12-22-nhl-alternate-host-march25.md).
 - [x] Verify alternate sports-event host index coverage and NHL navigation payloads across all three target seasons. [Three-season audit](docs/research/decisions/2026-12-22-nhl-services-event-coverage.md).
+- [x] Replay all nineteen pregame-filtered bookmaker requests found by hockey path ID across the target seasons. [Archive audit](docs/research/decisions/2026-12-22-nhl-league-id-coupon-replay.md).
