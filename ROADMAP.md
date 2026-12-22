@@ -1061,3 +1061,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Replay reconstructed V13 at the four post-training archived Grand Salami spread lines. [Probability comparison](docs/research/decisions/2026-12-22-nhl-v13-archived-spread-replay.md).
 - [x] Bound the effect of post-regulation scoring conventions on the four historical V13 spread boards. [Source replay](docs/research/decisions/2026-12-22-nhl-gs-post-regulation-scope.md).
 - [x] Trace opening and closing publisher cells for all ten original missing-moneyline games. [Source reconciliation](docs/research/decisions/2026-12-22-nhl-ten-gap-publisher-ml.md).
+- [x] Reconcile all twelve pre-2023 puck-line gaps to the archived publisher cells and flag invalid prices. [Source audit](docs/research/decisions/2026-12-22-nhl-gap-pl-publisher.md).
