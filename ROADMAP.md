@@ -1088,3 +1088,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify structural history coverage across complete historical NHL market dates and finish the 17-revision issuance check. [Complete-slate audit](docs/research/decisions/2026-12-22-nhl-complete-slate-history-coverage.md).
 - [x] Match structural outcome targets to exact archived sides and lines across the 25 history-eligible complete dates. [Contract coverage](docs/research/decisions/2026-12-22-nhl-structural-contract-coverage.md).
 - [x] Trace archived price-specific NHL forecasts across 135 different-line contracts. [Two exact price leads and source rows](docs/research/decisions/2026-12-22-nhl-price-track-contract-recovery.md).
+- [x] Inspect original Excel cells, workbook links and dated staging inputs for the two price-specific NHL totals leads. [Source findings](docs/research/decisions/2026-12-22-nhl-two-original-excel-totals.md).
