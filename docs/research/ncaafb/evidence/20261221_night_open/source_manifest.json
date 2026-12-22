@@ -1,0 +1,28 @@
+{
+  "daily_run": "20261221T130003Z_8051da27",
+  "daily_folder": "1foe9l9vuNqLGN1eLWXJuWIInM-hWfBAN",
+  "files": [
+    {
+      "path": "run_receipt.json",
+      "drive_file_id": "1P8XvXt3vq3DjxhzdSWEdlr3CdMx_8l1p",
+      "sha256": "8b29491c8bf0b6745346e8d55256ba168084e69be806031cc49deadb83eb5055"
+    },
+    {
+      "path": "sources.json",
+      "drive_file_id": "1k6IK70ykwUOdnCCYDExrLuZ55W6sh6Qs",
+      "sha256": "b5b26cfecd29ccb29d9e241a7dea9a05a66fe8816b30e6da21121fc9893adc37"
+    },
+    {
+      "path": "espn_bowls.json",
+      "drive_file_id": "1cgK0ynFQFSpFKzsDIgT81_rSA8HkpVQm",
+      "sha256": "b864f9cc491bd2af4f399a6aefffdaf215497d8dc270664f46b02152a25d2861"
+    },
+    {
+      "path": "cohort.csv",
+      "drive_file_id": "17j4K_8iihQmRemgBIhfT-zXG5qaYSi3J",
+      "sha256": "a8adcd11c0b3d0a34d6beab84731b44a45ac898a0c6234d1079d14117f21ec8c"
+    }
+  ],
+  "layout": "n21_originals/{run_receipt.json,sources.json,espn_bowls.json,cohort.csv}; reuse original new_sources/phase7/{lock.json,forward.csv}",
+  "originals_immutable": true
+}

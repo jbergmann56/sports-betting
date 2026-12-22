@@ -1,0 +1,52 @@
+{
+  "night": "2026-12-21",
+  "after_previous_close_utc": "2026-12-21T12:00:00Z",
+  "daily_root_entries": 15,
+  "new_root_entries": [
+    {
+      "name": "2026-12-21",
+      "drive_file_id": "10N4l1lmN_no3WLOqMLV6dlZoETfsdysu",
+      "created": "2026-12-21T13:03:44.444Z",
+      "modified": "2026-12-21T13:00:03.360Z"
+    },
+    {
+      "name": "postseason_context_20261220",
+      "drive_file_id": "1fkRbS_iiG4v5-rYyBVn2TustDQlC6mH4",
+      "created": "2026-12-21T13:03:45.544Z",
+      "modified": "2026-12-20T21:12:52.905Z"
+    },
+    {
+      "name": "postseason_w8_review_20261220T211008571468Z",
+      "drive_file_id": "1bp_FH368hZ8DzEKdwPKYD3pd6nwEu7p_",
+      "created": "2026-12-21T13:03:46.178Z",
+      "modified": "2026-12-20T21:10:15.779Z"
+    },
+    {
+      "name": "postseason_w8_active_20261220_v1_initial_review",
+      "drive_file_id": "1omfTISQ5zsRxN_joY6PeTdN_Az9vM7IX",
+      "created": "2026-12-21T13:03:46.124Z",
+      "modified": "2026-12-20T17:57:01.698Z"
+    },
+    {
+      "name": "postseason_w8_active_20261220_v1",
+      "drive_file_id": "1TmTQJQ4a5koIRIGVw0L1Fma6u3uxWHjr",
+      "created": "2026-12-21T13:03:45.967Z",
+      "modified": "2026-12-20T17:56:59.913Z"
+    }
+  ],
+  "drive_modified_name_search": {
+    "matches": 0,
+    "name_terms": [
+      "ncaafb_p6",
+      "NCAAFB",
+      "phase7"
+    ],
+    "scope": "Modified-time/name filter; not exhaustive. Enumeration found newly saved items with earlier modification times."
+  },
+  "library_modified_search": {
+    "results": [],
+    "next": null,
+    "error": false
+  },
+  "finding": "No matching new manual writer/runtime receipt located within bounded searches. Newly enumerated original daily/context packets permit independent evidence work."
+}

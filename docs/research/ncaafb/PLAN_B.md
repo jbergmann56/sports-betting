@@ -847,3 +847,15 @@ Opening priorities:related400-row formats and40-label slope/PFPA lineage complet
 ## Night beginning December21 — opening plan
 
 [December21 night plan](NIGHT_20261221.md) recorded before analysis. Continue the December20 verified close without repeating completed work. N21-1 new original writer/runtime recovery;N21-2 new sealed scoreboard/source evidence;N21-3 supported incremental evaluation only when inputs permit;N21-4 tests/sync and6AM reconciliation. Exact hashes,original probability/quote/support states andfrozen authority preserved. Broad B1–B5/B8 Partial,B6/B7 Pending.
+
+## December21 night,22:00 Central — N21-2a new original scoreboard
+
+The [night plan](NIGHT_20261221.md) was recorded before analysis at52b84f4e8396a4d00ddf514be213f547221c6a6a. [Opening evidence](NIGHT_OPEN_SCOREBOARD_20261221.md). New daily-root entries15 versus10;modified-name/Library writer/runtime searches return0 within bounds,butenumeration recovers new Dec21 original run.4 files recovered;parent/source hashes agree. Original13:00:04.471947UTC scoreboard has47 events,9 finals/38scheduled;all34 locked P7 games arepresent withmatching participants/starts andremain pending.9 finals areoutside cohort. Observation is2h59m55.528s beforefirststart,not current status atnight.0new outcome/prospective admissions;no metrics invented.
+
+6 focused tests,4 corruption subcases andbyte-identical replay pass. No full-suite/CI-pass claim. Existing source/runtime/training/manual normalization/timing/crosswalk blockers remain explicit;authority unchanged. BroadB1–B5/B8 Partial,B6/B7 Pending.
+
+- [x] N21-1 bounded new original source search;no matching writer/runtime receipt recovered.
+- [x] N21-2a original Dec21 scoreboard/34-game identity/clock readiness.
+- [ ] N21-2 later authenticated target observations andN21-3 supported incremental evaluation remain open.
+- [ ] N21-4 continue checkpoints/tests/sync and6AM reconciliation.
+- [ ] NEXT N21-2b inspect new postseason context report/receipt/source-observation JSONs for explicit pregame covariate timing andexact original-ID links. New model labels remain unreviewed;no feature/model application orreported-performance adoption. Seek later sealed scoreboard receipts independently when available.

@@ -1,0 +1,301 @@
+{
+  "analysis": "N21-2a original Dec21 scoreboard readiness",
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "first_locked_start": "2026-12-21T16:00:00+00:00",
+  "last_locked_start": "2027-01-03T00:30:00+00:00",
+  "lead_before_first_start_seconds": 10795.528053,
+  "limitation": "Original observation readiness only. Finals require separate verification; historical forecast possession remains unverified. Source is not current game status.",
+  "locked_contracts": 204,
+  "locked_events": 34,
+  "locked_states": {
+    "PENDING": 34
+  },
+  "models_fit": 0,
+  "new_outcome_games": 0,
+  "non_target_events": 13,
+  "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+  "parent_score_utc": "2026-12-21T13:00:15.572027+00:00",
+  "prospective_admissions": 0,
+  "receipt_sha256": "8b29491c8bf0b6745346e8d55256ba168084e69be806031cc49deadb83eb5055",
+  "records": [
+    {
+      "espn_id": "401874320",
+      "event_id": "34684405",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-01T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874321",
+      "event_id": "34935595",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-02T01:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874342",
+      "event_id": "35146798",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-01T21:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874395",
+      "event_id": "34651997",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-03T00:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874396",
+      "event_id": "34654201",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-31T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874407",
+      "event_id": "34652210",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-21T16:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874408",
+      "event_id": "34651802",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-21T19:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874409",
+      "event_id": "34480196",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-22T18:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874410",
+      "event_id": "34652212",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-22T22:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874411",
+      "event_id": "34652404",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-23T01:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874412",
+      "event_id": "34649811",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-23T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874413",
+      "event_id": "34651217",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-23T22:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874414",
+      "event_id": "34652232",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-24T02:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874415",
+      "event_id": "34652809",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-24T19:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874416",
+      "event_id": "34653206",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-25T00:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874417",
+      "event_id": "34652239",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-26T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874418",
+      "event_id": "34653408",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-26T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874419",
+      "event_id": "34653410",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-26T20:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874420",
+      "event_id": "34652822",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-26T22:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874422",
+      "event_id": "34654202",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-27T00:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874423",
+      "event_id": "34649807",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-28T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874424",
+      "event_id": "34653805",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-29T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874425",
+      "event_id": "34661031",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-29T22:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874426",
+      "event_id": "34650603",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874427",
+      "event_id": "34650827",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-30T16:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874428",
+      "event_id": "34651803",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-30T20:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874429",
+      "event_id": "34651611",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-31T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874430",
+      "event_id": "34654008",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-31T20:45:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874431",
+      "event_id": "34654007",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-01T00:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874432",
+      "event_id": "34650612",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-02T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874433",
+      "event_id": "34654011",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-02T20:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401915245",
+      "event_id": "34655198",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-24T00:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401915453",
+      "event_id": "34654798",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-28T22:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401923399",
+      "event_id": "34653816",
+      "observed_utc": "2026-12-21T13:00:04.471947+00:00",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2027-01-02T21:30:00+00:00",
+      "state": "PENDING"
+    }
+  ],
+  "source_event_count": 47,
+  "source_sha256": "b864f9cc491bd2af4f399a6aefffdaf215497d8dc270664f46b02152a25d2861",
+  "source_status_counts": {
+    "STATUS_FINAL": 9,
+    "STATUS_SCHEDULED": 38
+  },
+  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500"
+}
