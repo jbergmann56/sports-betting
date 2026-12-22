@@ -1058,3 +1058,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify ten V14 Grand Salami example outcomes against 75 distinct official finals. [Source reconciliation](docs/research/decisions/2026-12-22-nhl-v14-direct-official-finals.md).
 - [x] Check the intact local members of the damaged November 7 multisport snapshot for original registry evidence. [Source audit](docs/research/decisions/2026-12-22-nhl-nov7-damaged-archive.md).
 - [x] Verify same-capture constituent moneyline coverage and V13 training chronology on ten archived Grand Salami boards. [Input audit](docs/research/decisions/2026-12-22-nhl-gs-v13-market-inputs.md).
+- [x] Replay reconstructed V13 at the four post-training archived Grand Salami spread lines. [Probability comparison](docs/research/decisions/2026-12-22-nhl-v13-archived-spread-replay.md).
