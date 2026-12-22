@@ -1,5 +1,32 @@
 # Migration roadmap — reproducibility before automation
 
+## Consolidated migration status · 2026-12-22 (Claude Code)
+
+This is the single current status. The dated sections below are the detailed log. Definitions:
+- **Implemented:** code and tests exist.
+- **Merged:** on `main`.
+- **Deployed:** the PC scheduler runs it.
+- **Certified:** passed its stated operating gate.
+- **Blocked:** waiting on evidence or an owner decision.
+
+No model authorization, champion/challenger role or historical record was changed to produce this table.
+
+| Sport | Implemented | Merged to `main` | Deployed (PC scheduler) | Certified | Blocked / open |
+| --- | --- | --- | --- | --- | --- |
+| **NBA** | Runtime N0–N8; 7 AM morning, noon and 5 PM intraday refresh; sealed runs and pins; certification dashboard; CLV/closing recovery; cash windows | Yes (through #120, #125, #127) | Yes, but from local branch `local/nba-deploy-20261218` (`af996cc`): 15 commits not on GitHub, 144 behind `main`, 42 uncommitted files (D1) | Seven-day window 6/7 clean through 12/21. 12/15 BLOCKED; 12/16–12/17 sourced from the backup run; 12/17 started 12:17 (PC asleep). 12/22 review pending | RC1 2/30 and Kelly 0/30 prospective pairs (research); Clippers split-identity production block stays |
+| **NFL** | Phases 1–15 (calibration and Kelly research with modeling); scheduled kickoff captures; sealed runs, model-only exchange view | Yes (#79, #108, #110, #118). #84 (Bovada stale-cache fallback) still open | Yes: morning plus pre-kickoff triggers through Jan 11, 2027; 12/21 18:16 CT run OK, 24 rows, pinned | C19 watch week closed 12/17. Phase 5 seven-day certification open (12/12–12/18 window failed). Phase 10 operational sign-off open | NFL-B05 tie evidence; Jan 11 transition and final package retention (Phase 15); postseason needs separate approval |
+| **NHL** | Plan B pasted-line V11 scorer; official schedule and PuckCast capture certified; V11 challenger registered (0015); data-gate tooling | Partly (#72, #74, #75) | No app daily runs since 11/28. V11 runs are produced outside the app and pinned overnight | Golden `NHL_DAY0_20261112` replays from pins (12/21) | Results reconciliation; checkpoint reproduction (V11 runs not replayable, recovery bundle); automated daily scoring integration; Grand Salami has no release |
+| **NCAABB** | Phases 1, 3, 4 (verified intake, retrospective history, season 2027 research boards); V4 champion USER_CONFIRMED (0016) | **Yes, 12/22**: #123, #124, #128, #82 (merge commits; integration suite 1,761 tests OK) | No. Migration 0016 applies on the next normal migrate | Golden `NCAABB_V4_20261101` PASSED 12/22 with both external inputs recovered by hash | B14/C4 Week 8 (week labels, eligible population, timed results, linked pre-tip features); B15/C7 Dec 1 standalone V1 equivalence (source missing); Dec 16 tip conflict; no scheduler task |
+| **NCAAFB** | R13 bowl research refresh; standardized sheet, workbook and report (production NO) | Partly (#126). #70 chronology and #71 ML rule open since 12/10 | Yes: 7 AM research refresh daily (12/19–12/21 OK; 12/22 05:18Z manual run, 179 positive research rows) | Golden `NCAAFB_20261102` replays from pins (12/21). Delivery not certified | #70/#71 review; full migration after the bowls; postseason validation commitments |
+| **Exchange (S3)** | `sync status/pull/push/verify/replay`; all-sport account redaction | Yes (#117, 12/22) | Snapshot `20261222T050251632671Z` in the Drive outbox | **Accepted 12/22** (Codex) | Flagged user-observation sources in snapshots (D4) |
+| **Accounts** | Import, cleanse, link /5, weekly report; NBA/NFL/NCAABB cash windows | Yes | Manual Tuesday step | Dec 15 export reconciled | Next Bovada export not yet supplied; current exposure unknown past 12/15 |
+
+Owner decisions and evidence needed:
+- **D1 (deployment):** the NBA scheduler checkout runs 15 local commits that are not on GitHub, plus 42 uncommitted files. Push or back up that branch, then reconcile it into `main` through a PR so the deployed code is reviewable and recoverable. Until then, "merged" does not mean "deployed" for any sport.
+- **D2 (NBA certification):** review after the 12/22 7 AM run (seventh day), with the disclosed exceptions above.
+- **D3 (accounts):** the next Bovada export (after 12/15) for the backup, import, cleanse and reconciliation workflow.
+- **D4 (privacy):** the accepted snapshot holds two NHL sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash). The model-data README allows this for private, non-public snapshots. Decide whether future snapshots withhold flagged sources. Withholding them would stop the NHL research runs that pin them from replaying from a snapshot. The same decision applies before the NCAABB master is registered in the live store.
+
 ## Phase 4 · NCAABB daily scoring candidate · December 21, 2026
 
 - [x] Build one season 2027 research command with pinned releases, chronological inputs, separate modes, cash revision and delivery verification. See [daily workflow](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md).
