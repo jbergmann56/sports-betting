@@ -141,6 +141,8 @@ NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` comp
 
 NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
 
+Registry migration 0016 (2026-12-15): one appended `model_release_status` row confirms the NCAABB V4 champion role as `USER_CONFIRMED`; the earlier `INFERRED` row is unchanged and `release_status_history` still resolves earlier quote times to it.
+
 ## NFL consolidation: attribution, semantic reproduction and model-only exchange (2026-12-14/15)
 
 - `gambling/accounts/sheet_links.py` (linker /3): original pre-bet links need an INTACT run folder whose `betsheet_v1.csv` is sealed, and explicit quote, score and kickoff times with quote ≤ score < kickoff and score ≤ placement (no run-start fallback). Unconditional and decisive-outcome probabilities are separate fields (accounts migration 0006); malformed probabilities (range, simplex, basis, conditional disagreement) give no expectation.

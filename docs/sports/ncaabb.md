@@ -28,7 +28,7 @@ The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes prec
 
 ## Frozen V4 adapter (2026-11-25)
 
-- **Release:** `NCAABB_V4_PROD_THROUGH2025` (CHAMPION, wager-authorized; effective date inferred, PR #4 decision 6).
+- **Release:** `NCAABB_V4_PROD_THROUGH2025` (CHAMPION, wager-authorized; effective date inferred, PR #4 decision 6). **Champion role confirmed by the user 2026-12-15** (migration 0016, evidence `USER_CONFIRMED`; the original `INFERRED` row and the 2026-10-06 effective date are kept; scope and open questions in `docs/research/decisions/2026-12-15-ncaabb-v4-champion-confirmed.md`).
   - `NCAABB_V5_PROSPECTIVE_SHADOW` (first score 2026-11-06) and `NCAABB_V4_VALIDATION_FROZEN2024` (retrospective only) have no scorer for this board and are not on the sheet.
 - **What runs:** the unchanged `prepare_and_score.py` (via `rebuild_nov01_offline.py`) and `score_ncaabb_v4.py`, using `NCAABB_V4_PRODUCTION_CANDIDATE.joblib` (scikit-learn 1.8.0 mandatory). The master and the 2026 schedule come from the reproducibility package, hash-checked.
 - **Quotes:** parsed from the archived Bovada response by the shared `gambling/core/bovada.py`: 14 events, 76 sides. Events the preparer blocked are `BLOCKED` with its reason. On Nov 1 that is Villanova @ Notre Dame: "Captured after scheduled tip / not a pregame quote".
@@ -77,6 +77,12 @@ The operational gate now rejects empty boards and invalid tip dates, validates r
 ### NCAABB read-only cash export (2026-12-07)
 
 `gambling/betsheets/ncaabb/cash_reference.py` exports settled NCAABB cash from the accounts database (schema 4) without writing to it. It checks the source hash, backup, DQ run, market controls and integer cents. Cash is assigned to a model segment only when the original score, the pregame quote and the ticket placement time are all verified in order; other cash stays unattributed. Outputs are account data and stay outside Git. It changes no model, tier, EV or authorization.
+
+## Decisions of 2026-12-15
+
+- V4 champion role confirmed (above). Not decided by it: whether a stake-eligible V4 "Lean" is a production qualifier, the Adjusted Kelly method (Q2), V5.1.
+- Operational path: the Dec 1 standalone `ncaabb_betsheet` V1 package is to be folded into `python -m gambling` as the single NCAABB path, after a line-by-line comparison with `gambling/betsheets/ncaabb_operational` and a byte-identical Nov 26 reproduction. Not implemented yet.
+- Master dataset storage: Google Drive with hashes recorded like other model data. Not implemented yet.
 
 ## Running account integration
 
