@@ -1,0 +1,351 @@
+{
+  "artifact_sha256": {
+    "BRIDGE_RECHECK_0400.json": "6be5349a7762bc0bd2241ea67d7ece7b3f5e4025d20d2fc9374087e76132c75e",
+    "DEC14_COMPARISON_0200.json": "7402082c20892438c4108f9b527e44929dd62bb2a1205f496fe013554a82c372",
+    "DEC14_HISTORY_0000.json": "d88ae3d53340056c1f0c051f16852a5c4f1ac8119205f76cfa7c1d574b1590f6",
+    "DEC14_OUTCOMES_0100.json": "3375c742e2d2b1a41b38cab85f04929b8ab615f710029f41066b60f978a7e7be",
+    "DEC14_PARAMETER_2300.json": "ffc0b005ea4afbbb3bce5df9add7a9f459167e64135fe5f86e1113adbf458fdb",
+    "DEC14_SENSITIVITY_0300.json": "de0a33d108c23b248271e64fc9772fa4f1c276873ee2826763bff0ed900b7ff0",
+    "DEC14_SOURCE_2200.json": "70b85f6b0c9e09a14acbd08a956bcd1f65eff03a7b5c11f7b1cf2dced2ad7d95",
+    "EARLY_SEASON_INVENTORY_0500.json": "ce9d18810cc2d2f0dff47e0014c0ae5a87e0387c07f7e575dfabdab7cec2fc13"
+  },
+  "bridge_status": {
+    "metadata_matches": 14,
+    "missing_exact_keys": 33,
+    "provider_receipt_verified": 0
+  },
+  "canonical_reporting_blob": "730b27d89aff1a7b4d5c8f6143f56fd3c1e13f40",
+  "check_labels": [
+    "exact eight-artifact population",
+    "original hash DEC14_SOURCE_2200.json",
+    "completed audit DEC14_SOURCE_2200.json",
+    "no OOS admission DEC14_SOURCE_2200.json",
+    "recorded tests DEC14_SOURCE_2200.json",
+    "original hash DEC14_PARAMETER_2300.json",
+    "completed audit DEC14_PARAMETER_2300.json",
+    "no OOS admission DEC14_PARAMETER_2300.json",
+    "recorded tests DEC14_PARAMETER_2300.json",
+    "original hash DEC14_HISTORY_0000.json",
+    "completed audit DEC14_HISTORY_0000.json",
+    "no OOS admission DEC14_HISTORY_0000.json",
+    "recorded tests DEC14_HISTORY_0000.json",
+    "original hash DEC14_OUTCOMES_0100.json",
+    "completed audit DEC14_OUTCOMES_0100.json",
+    "no OOS admission DEC14_OUTCOMES_0100.json",
+    "recorded tests DEC14_OUTCOMES_0100.json",
+    "original hash DEC14_COMPARISON_0200.json",
+    "completed audit DEC14_COMPARISON_0200.json",
+    "no OOS admission DEC14_COMPARISON_0200.json",
+    "recorded tests DEC14_COMPARISON_0200.json",
+    "original hash DEC14_SENSITIVITY_0300.json",
+    "completed audit DEC14_SENSITIVITY_0300.json",
+    "no OOS admission DEC14_SENSITIVITY_0300.json",
+    "recorded tests DEC14_SENSITIVITY_0300.json",
+    "original hash BRIDGE_RECHECK_0400.json",
+    "completed audit BRIDGE_RECHECK_0400.json",
+    "no OOS admission BRIDGE_RECHECK_0400.json",
+    "recorded tests BRIDGE_RECHECK_0400.json",
+    "original hash EARLY_SEASON_INVENTORY_0500.json",
+    "completed audit EARLY_SEASON_INVENTORY_0500.json",
+    "no OOS admission EARLY_SEASON_INVENTORY_0500.json",
+    "recorded tests EARLY_SEASON_INVENTORY_0500.json",
+    "all eight prior slots present",
+    "substantive checkpoint 2200",
+    "substantive checkpoint 2300",
+    "substantive checkpoint 0000",
+    "substantive checkpoint 0100",
+    "substantive checkpoint 0200",
+    "substantive checkpoint 0300",
+    "substantive checkpoint 0400",
+    "substantive checkpoint 0500",
+    "opening plan present",
+    "canonical reporting policy unchanged",
+    "eight unique prior checkpoint heads",
+    "CI pair 55031fc1ecd6648a95e6008ea9d8100f40750301",
+    "Research path guard 55031fc1ecd6648a95e6008ea9d8100f40750301",
+    "Verify repository contracts 55031fc1ecd6648a95e6008ea9d8100f40750301",
+    "CI pair f35e46e02538e742b27bdf17e672bb70306a96db",
+    "Verify repository contracts f35e46e02538e742b27bdf17e672bb70306a96db",
+    "Research path guard f35e46e02538e742b27bdf17e672bb70306a96db",
+    "CI pair 34b03343c8c9210abeea0295e3a1843676253e37",
+    "Research path guard 34b03343c8c9210abeea0295e3a1843676253e37",
+    "Verify repository contracts 34b03343c8c9210abeea0295e3a1843676253e37",
+    "CI pair 7e7c704e451feba915be521833ed843f509856fd",
+    "Research path guard 7e7c704e451feba915be521833ed843f509856fd",
+    "Verify repository contracts 7e7c704e451feba915be521833ed843f509856fd",
+    "CI pair 5bb2ebe6db0b1e4cf57e2422f2383d5f66f0a6e3",
+    "Research path guard 5bb2ebe6db0b1e4cf57e2422f2383d5f66f0a6e3",
+    "Verify repository contracts 5bb2ebe6db0b1e4cf57e2422f2383d5f66f0a6e3",
+    "CI pair d557aa9cd48b8dc4a1ad78ebacf9bd7e9c9195e7",
+    "Research path guard d557aa9cd48b8dc4a1ad78ebacf9bd7e9c9195e7",
+    "Verify repository contracts d557aa9cd48b8dc4a1ad78ebacf9bd7e9c9195e7",
+    "CI pair e63e4f548d8ab344925959581f4b4b816c794774",
+    "Verify repository contracts e63e4f548d8ab344925959581f4b4b816c794774",
+    "Research path guard e63e4f548d8ab344925959581f4b4b816c794774",
+    "CI pair c8f80c74dcf077f8ff728ae8e178fcd2c583c46e",
+    "Research path guard c8f80c74dcf077f8ff728ae8e178fcd2c583c46e",
+    "Verify repository contracts c8f80c74dcf077f8ff728ae8e178fcd2c583c46e",
+    "fixed eleven source identities",
+    "all selected source quotes linked",
+    "history row consistency",
+    "strict prior history cutoff",
+    "known finish clock caveat retained",
+    "shared source selection pin",
+    "66 forecast values reproduced",
+    "no median imputation",
+    "616 distinct features reproduced",
+    "exact feature parity",
+    "11 omitted-overlay control failures",
+    "original correction overlay retained",
+    "outcome identity equality",
+    "all eleven final receipts admitted",
+    "shared outcome pin",
+    "shared private database identity",
+    "complete paired evaluation",
+    "only eleven newly evaluated identities",
+    "later diagnostics add no games",
+    "sensitivity baseline fingerprint",
+    "full metric replay exact",
+    "finite metrics r3",
+    "finite metrics r4",
+    "equal totals total_mae",
+    "equal totals total_rmse",
+    "equal totals total_bias",
+    "eleven overlapping deletion subsets",
+    "deletion direction margin_mae",
+    "deletion direction margin_rmse",
+    "deletion direction ml_brier",
+    "deletion direction ml_logloss",
+    "47 bridge input rows",
+    "bridge keys unchanged",
+    "metadata content equality",
+    "bridge provenance limitation retained",
+    "earlier November duplicate accounting",
+    "native mirror adds no identities",
+    "zero early regime forecast coverage",
+    "training rows excluded from saved forecast evidence",
+    "shared original archive pin"
+  ],
+  "checkpoint_sha256": {
+    "0000": "def7cec0df39ec16b43bcc913982b0ec426677eed79ae3b65a57ec60103ff427",
+    "0100": "9548dc7ec9ebfef0edfbec0328387118cd0783bba0e94fcf8b98ab66e439782a",
+    "0200": "d2cbea06f94a233d6768c82acac6421dd872819c27b492bd1660898fda23b721",
+    "0300": "b350b4dc9421d7f9a22cf9445631fd756595308e2458e97e8d312f7e016d9580",
+    "0400": "e063ab132a16ce4e2abfd78d21af4f13b7e1053fa7bdb48a487aa331bb6869b0",
+    "0500": "413044b9d0eb19a5b8c88998abb9e822025b844225ac315276052841b0f540e5",
+    "2200": "cfc6be05e32feb21fb750765611c8bd45c15e05eda05d22db8a7960abc7a8bf6",
+    "2300": "1f29fd0819bdf7f609865568ed306e674d775729e6ced2dba57c34e23f55204a"
+  },
+  "checks_passed": 109,
+  "ci_evidence": [
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "55031fc1ecd6648a95e6008ea9d8100f40750301",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "55031fc1ecd6648a95e6008ea9d8100f40750301",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "head": "55031fc1ecd6648a95e6008ea9d8100f40750301"
+    },
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "f35e46e02538e742b27bdf17e672bb70306a96db",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "f35e46e02538e742b27bdf17e672bb70306a96db",
+          "name": "Research path guard",
+          "status": "completed"
+        }
+      ],
+      "head": "f35e46e02538e742b27bdf17e672bb70306a96db"
+    },
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "34b03343c8c9210abeea0295e3a1843676253e37",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "34b03343c8c9210abeea0295e3a1843676253e37",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "head": "34b03343c8c9210abeea0295e3a1843676253e37"
+    },
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "7e7c704e451feba915be521833ed843f509856fd",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "7e7c704e451feba915be521833ed843f509856fd",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "head": "7e7c704e451feba915be521833ed843f509856fd"
+    },
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "5bb2ebe6db0b1e4cf57e2422f2383d5f66f0a6e3",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "5bb2ebe6db0b1e4cf57e2422f2383d5f66f0a6e3",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "head": "5bb2ebe6db0b1e4cf57e2422f2383d5f66f0a6e3"
+    },
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "d557aa9cd48b8dc4a1ad78ebacf9bd7e9c9195e7",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "d557aa9cd48b8dc4a1ad78ebacf9bd7e9c9195e7",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "head": "d557aa9cd48b8dc4a1ad78ebacf9bd7e9c9195e7"
+    },
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "e63e4f548d8ab344925959581f4b4b816c794774",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "e63e4f548d8ab344925959581f4b4b816c794774",
+          "name": "Research path guard",
+          "status": "completed"
+        }
+      ],
+      "head": "e63e4f548d8ab344925959581f4b4b816c794774"
+    },
+    {
+      "checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "c8f80c74dcf077f8ff728ae8e178fcd2c583c46e",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "c8f80c74dcf077f8ff728ae8e178fcd2c583c46e",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "head": "c8f80c74dcf077f8ff728ae8e178fcd2c583c46e"
+    }
+  ],
+  "early_season_saved_forecast_candidates": 0,
+  "evidence_class": "PUBLIC_CROSS_ARTIFACT_CLOSING_RECONCILIATION",
+  "existing_total_retrospective_games": 56,
+  "formal_tasks_newly_completed": 0,
+  "full_primary_comparison": {
+    "models": {
+      "r3": {
+        "margin_bias": -5.723024678848154,
+        "margin_mae": 10.745265534758564,
+        "margin_rmse": 13.748373590311761,
+        "ml_brier": 0.19660347172198753,
+        "ml_logloss": 0.5773534938390398,
+        "total_bias": -7.904803202355794,
+        "total_mae": 14.779929744372549,
+        "total_rmse": 19.24868171308486
+      },
+      "r4": {
+        "margin_bias": -5.400989161637146,
+        "margin_mae": 10.856089237645497,
+        "margin_rmse": 13.871781464948768,
+        "ml_brier": 0.2242075283296835,
+        "ml_logloss": 0.6348978337861374,
+        "total_bias": -7.904803202355794,
+        "total_mae": 14.779929744372549,
+        "total_rmse": 19.24868171308486
+      }
+    },
+    "n": 11,
+    "neutral_controls": {
+      "home_wins": 7,
+      "margin_mae": 12.545454545454545,
+      "margin_rmse": 16.05671765393481,
+      "ml_brier": 0.25,
+      "ml_logloss": 0.6931471805599453
+    },
+    "r3_margin_error_wins_ties_losses": [
+      4,
+      0,
+      7
+    ],
+    "r3_minus_r4": {
+      "margin_bias": -0.32203551721100787,
+      "margin_mae": -0.11082370288693255,
+      "margin_rmse": -0.12340787463700664,
+      "ml_brier": -0.027604056607695965,
+      "ml_logloss": -0.05754433994709762,
+      "total_bias": 0.0,
+      "total_mae": 0.0,
+      "total_rmse": 0.0
+    }
+  },
+  "new_certified_oos_games": 0,
+  "new_distinct_feature_values_reproduced": 616,
+  "new_forecast_values_reproduced": 66,
+  "new_retrospective_games_this_night": 11,
+  "night_id": "20261221",
+  "opening_plan_sha256": "b8028efefc71bc6785ca388e21e087dc93d8c47e4702def54d9088aa3e8e1dc4",
+  "passed": true,
+  "tests": {
+    "negative_evidence_drift_rejections": 3,
+    "repeatability": true
+  },
+  "verified_prior_ci_checks": 16,
+  "verified_prior_slots": [
+    "2200",
+    "2300",
+    "0000",
+    "0100",
+    "0200",
+    "0300",
+    "0400",
+    "0500"
+  ]
+}
