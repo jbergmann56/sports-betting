@@ -1,0 +1,134 @@
+{
+  "candidate_dates": {
+    "2026-12-14": 11
+  },
+  "candidate_games": 11,
+  "candidate_manifest": [
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910109",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "00bffc6c2732a021b0ec845f8aae607a3c80a522ab46ca5b720941bc4ca0f47b",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910108",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "152eada2d21f3d22f9be39f4dc5c69b1edfaefaf3c2bd7bf8260b16fae2a9fe6",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910104",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "1eb24693cf5419531805086d44e4bca638b57185e913850f199459374cdeeb99",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910106",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "2dc20a47d9cc30e7e69020cb99cc6cef43c6b8edc0ff3851d05cc8296b490234",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910112",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "6ea8290526dbf09bd12a3629392fbf1a5ea8bf45951fe42ea59da25fc7c365ec",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910111",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "7470b707febac015b44a614713ea1da004b1d4eedaf83b25189efd3da53e6883",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910113",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "7976f3fa82fe939ea57184eb3444676f2e13f1d1346415d0f00788a664119eb3",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910114",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "93a24bce7ad0d9cbaa4be1ba529db41740b264697c1cc915de90376f74ce8cf9",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910110",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "a045ccb8875b0942374afa30ed4c5f98d7593283a878a8dcdd76abac35e611eb",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910107",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "a2def59ef1a77e1184c272b7ffbaa471c32b685a38efe680bb07f40937ca79b6",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-12-14",
+      "eligible_for_retrospective_outcome_join": true,
+      "espn_game_id": "401910105",
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "a9e182716764667fdae24b0e33ebbe6b69e56cfd4f8516a8e8c462b7ba9c3a05",
+      "receipt_reconciliation_issues": []
+    }
+  ],
+  "database_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "eligible_result_joins": 11,
+  "evidence_class": "OFFICIAL_FINAL_AND_ORIGINAL_RECEIPT_COVERAGE_ONLY",
+  "feature_sha256": "c3ea4222a964084c17491b73d53f9fbadd472eac4104103ba4f67204483c3941",
+  "new_certified_oos_games": 0,
+  "new_error_return_evaluation_games": 0,
+  "official_status_counts": {
+    "official_final_valid": 11
+  },
+  "outcome_observed_max": "2026-12-15T13:00:02.989573+00:00",
+  "outcome_observed_min": "2026-12-15T13:00:02.989573+00:00",
+  "passed": true,
+  "prediction_source_pins": {
+    "features_r3.csv": "c3ea4222a964084c17491b73d53f9fbadd472eac4104103ba4f67204483c3941"
+  },
+  "receipt_issue_counts": {},
+  "selection_manifest_sha256": "70b85f6b0c9e09a14acbd08a956bcd1f65eff03a7b5c11f7b1cf2dced2ad7d95",
+  "tests": {
+    "altered_input_rejections": 2,
+    "altered_raw_receipt_rejected": true,
+    "database_unchanged": true,
+    "positive_classifier_checks": 1,
+    "reason_classifier_checks": 10,
+    "repeatability": true,
+    "wrong_raw_length_rejected": true
+  },
+  "unadmitted_identity_exception_diagnostics": [],
+  "verified_original_receipts": [
+    {
+      "body_sha256": "5c5ba953bcf67df83c39ccd58d854844c045a874b6b39325a946963b794e65f5",
+      "bytes": 261318,
+      "capture_id": "2606b067631f75002f6d88e934b192c06621f3000236d55c323a1f474e8ecb1f",
+      "collector": "gambling.results.espn/1",
+      "requested_date": "2026-12-14",
+      "retrieved_utc": "2026-12-15T13:00:02.989573+00:00",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214"
+    }
+  ]
+}
