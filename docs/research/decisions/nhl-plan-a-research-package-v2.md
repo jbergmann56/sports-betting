@@ -425,3 +425,56 @@ The original chat records a failed workbook export. The known prospective workbo
 - [Expected versus observed home wins on 17 matched games](2026-12-21-nhl-home-win-calibration.md)
 - [Attribution of scoring-window errors by realized goal total](2026-12-21-nhl-scoring-window-error-attribution.md)
 - [First December 21 native totals enrollment cutoff](2026-12-21-nhl-first-native-enrollment-cutoff.md)
+
+## December 22 historical market recovery checkpoint
+
+PR #80 base f1783e5079bf8a11e4413e010f14da7b45356065. Reconcile the frozen v4 ledger with the [April 14 supplement](2026-12-22-nhl-april14-complete-recovery.md), the [January 10 and November 14 supplement](2026-12-22-nhl-hockey-wide-season-recovery.md), and the two previously verified [earlier alternatives](2026-12-19-nhl-first-start-alternates.md). Count each physical game once. For whole-slate coverage require at least one complete same-response ML/PL/OU board per member before the first scheduled game on the league date.
+
+| Season | Scheduled games | Games with boards | Games before slate start | Scheduled dates | Dates represented | Complete dates before first start | Games on complete dates |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2022–23 | 1,400 | 21 | 14 | 222 | 9 | 2 | 4 |
+| 2023–24 | 1,400 | 93 | 80 | 232 | 19 | 12 | 73 |
+| 2024–25 | 1,398 | 104 | 92 | 224 | 19 | 16 | 91 |
+| Total | 4,198 | 218 | 186 | 678 | 47 | 30 | 168 |
+
+Of the 47 represented dates, 17 remain partial. Another 631 have no verified game board in these inputs. Four April games have multiple editions; all four count once. The [game-level recovery queue](2026-12-22-nhl-partial-slate-targets.md) predates the supplements: exclude the two recovered April 14 targets, leaving 119 missing or earlier-capture targets on the partial dates. Capture time alone does not establish forecast availability. The [registry chronology check](2026-12-22-nhl-registry-candidate-chronology.md) rules out substituting the later challenger export for the frozen v0.1. Replay remains pending the original rule payload, dispatch order, freeze evidence and pregame inputs. No holdout or outcome is needed for this count.
+
+The following replay reads pinned Git objects. Its denominators include scheduled games with zero coverage. It checks all six market sides per original capture and reconciles timing by game and league date. All 34 scoped NHL research tests passed using python -m unittest discover -s scripts/research -p "test_nhl*.py" -q.
+
+```python
+import csv,io,subprocess
+from collections import defaultdict
+from datetime import datetime
+base='f1783e5079bf8a11e4413e010f14da7b45356065'
+def read(name):
+    path='docs/research/reproduction/nhl-2026-12-04/'+name+'.csv'
+    return list(csv.DictReader(io.StringIO(subprocess.check_output(['git','show',base+':'+path]).decode('utf-8-sig'))))
+games={r['game_id']:r for r in read('historical_market_recovery_index')}
+boards=defaultdict(set)
+for name in ('wayback_v4_selected_sides','april14_2025_complete_bovada_sides','jan10_nov14_2024_bovada_sides'):
+    for r in read(name):
+        key=(r['game_id'],r['capture_utc'],r['response_sha256'],r['book_event_id'])
+        boards[key].add((r['market'],r['side']))
+expected={(m,s) for m,sides in [('Moneyline','AH'),('Puck Line','AH'),('Total','OU')] for s in sides}
+assert all(s==expected for s in boards.values())
+observed=defaultdict(set)
+for gid,t,_,_ in boards:
+    observed[gid].add(t)
+for r in read('wayback_first_start_alternates'):
+    assert r['game_id'] in observed
+    observed[r['game_id']].add(r['alternate_capture_utc'])
+dates=defaultdict(list)
+for gid,r in games.items():dates[(r['season_label'],r['date'])].append(gid)
+for season in sorted({s for s,d in dates}):
+    counts=[0]*7
+    for (s,day),ids in dates.items():
+        if s!=season:continue
+        cutoff=min(games[g]['start_time_utc'] for g in ids)
+        ts=datetime.fromisoformat(cutoff.replace('Z','+00:00')).strftime('%Y%m%d%H%M%S')
+        n=sum(g in observed for g in ids)
+        early=sum(any(t<ts for t in observed.get(g,())) for g in ids)
+        for i,v in enumerate((len(ids),n,early,1,int(n>0),int(early==len(ids)),len(ids) if early==len(ids) else 0)):
+            counts[i]+=v
+    print(season,*counts)
+
+```
