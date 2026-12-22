@@ -1008,3 +1008,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Audit historical NHL price capture horizons relative to scheduled league starts. [Report](docs/research/decisions/2026-12-22-nhl-historical-price-horizons.md).
 - [x] Measure capture-date concentration in the 203-game historical NHL quote sample. [Report](docs/research/decisions/2026-12-22-nhl-historical-capture-date-coverage.md).
 - [x] Verify Utah–Vancouver puck drop against the frozen native totals pair using the official venue offset. [Report](docs/research/decisions/2026-12-22-nhl-utah-vancouver-start.md).
+- [x] Verify Columbus–Philadelphia overtime settlement and grade paired ML and PL forecasts. [Report](docs/research/decisions/2026-12-22-nhl-columbus-philadelphia-final.md).
