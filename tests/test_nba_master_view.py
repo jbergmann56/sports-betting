@@ -37,7 +37,8 @@ class MasterView(unittest.TestCase):
             "EV Basis", "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
             "P&L Current To", "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status",
             "Signal Status"])
-        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[22:]))
+        self.assertEqual(COLUMNS[22:26], ["4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)"])
+        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[-3:]))
 
     def test_pnl_current_to(self):
         from gambling.pipeline.nba_v1 import pnl_current_to
@@ -117,7 +118,8 @@ class MasterView(unittest.TestCase):
             self.assertEqual(native[COLUMNS.index("American Odds")], "+250")
             inline = (Path(d) / "nba_inline.html").read_text(encoding="utf8")
             self.assertIn("Reset filters", inline)
-            self.assertIn("Positive D&amp;T only", inline)
+            self.assertIn("4W Bets/P&amp;L", inline)
+            self.assertIn("YTD Bets/P&amp;L", inline)
             self.assertEqual(native[COLUMNS.index("EV")], "+28.78%")
             self.assertEqual(native[COLUMNS.index("D&T EV")], "—")
             self.assertEqual(native[COLUMNS.index("Actual Cash P&L")], "-$5.00")
