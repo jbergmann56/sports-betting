@@ -1,0 +1,377 @@
+{
+  "report_key": "nhl-gs|2026-12-21|PR94|06-CT",
+  "frozen_utc": "2026-12-22 12:00:33 UTC",
+  "scope": "A1/A2 Grand Salami aggregate research only",
+  "branch": "research/nhl-gs-recovery-20261218",
+  "starting_head": "b90487ba81b66c15c500a8616cb9ff4061e929e7",
+  "read_only": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr99": "b449f186c17e7e6c1bdcfee08b8fc8659d87d1e9"
+  },
+  "last_verified": {
+    "report_key": "nhl-gs|2026-12-21|PR94|04-CT",
+    "result_sha256": "b1c7cd681a72c851a9d0d6dc055f2cbcc31adcf9c4c0cc7ca237a78a7c36541a"
+  },
+  "changes_since_receipt": {
+    "pr94_intervening": 0,
+    "pr80": [],
+    "pr99": [
+      "docs/research/decisions/2026-12-22-nhl-plan-a-individual-05ct.md",
+      "docs/research/results/2026-12-22-nhl-plan-a-individual-05ct.json"
+    ],
+    "new_aggregate_receipts": 0,
+    "drive_metadata_modified_since_utc": "2026-12-22T10:00:00Z",
+    "drive_hits": {
+      "20261025": 0,
+      "nhl-gs": 0,
+      "V15": 0,
+      "Grand Salami": 0,
+      "October 25": 0
+    },
+    "pr_comments_found": 0
+  },
+  "slots": {
+    "legacy_night_key_only": [
+      "22",
+      "23"
+    ],
+    "verified_prior_slot_keys": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04"
+    ],
+    "missed": [
+      "05"
+    ],
+    "current": "06",
+    "note": "Distinct records support work in both legacy slots. Do not credit as exact slot keys. No backfill."
+  },
+  "coverage": {
+    "constituent_total_sides": 70,
+    "date_range": [
+      "2026-12-11",
+      "2026-12-21"
+    ],
+    "dates": 5,
+    "direct_total_sides": 10,
+    "eligible_dates": 0,
+    "games": 35,
+    "gate_coverage": [
+      {
+        "dates_passing": 1,
+        "dates_total": 5,
+        "gate": "complete_official_slate_membership"
+      },
+      {
+        "dates_passing": 1,
+        "dates_total": 5,
+        "gate": "stable_official_game_ids"
+      },
+      {
+        "dates_passing": 1,
+        "dates_total": 5,
+        "gate": "explicit_rule_field_present",
+        "limitation": "December 21 rule is user supplied; independent settlement confirmation pending"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "authenticated_direct_gs_quote"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "original_direct_quote_times"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "original_constituent_quote_times"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "independently_verified_same_book"
+      },
+      {
+        "dates_passing": 0,
+        "dates_total": 5,
+        "gate": "five_minute_prepuck_window"
+      }
+    ],
+    "prospective_rows_added": 0
+  },
+  "dec21": {
+    "constituent_total_sides": 10,
+    "date": "2026-12-21",
+    "direct_total_sides": 2,
+    "documented": [
+      "complete official membership",
+      "stable IDs",
+      "explicit all-games official-time rule and tie refund assumption"
+    ],
+    "eligibility": false,
+    "feature_history_through": "2026-12-20",
+    "games": 5,
+    "official_game_ids": [
+      "2026020585",
+      "2026020586",
+      "2026020587",
+      "2026020588",
+      "2026020589"
+    ],
+    "original_quote_times": 0,
+    "primary_admissions": 0,
+    "required_total_sides": 12,
+    "timestamp_coverage": 0,
+    "unverified": [
+      "authenticated_direct_gs_quote",
+      "original_direct_quote_times",
+      "original_constituent_quote_times",
+      "independently_verified_same_book",
+      "five_minute_prepuck_window"
+    ]
+  },
+  "scheduled_first_start_exclusive_utc": "2026-12-21T19:00:00Z",
+  "max_span_seconds": 300,
+  "prior_coverage": {
+    "dates": 4,
+    "games": 30,
+    "eligible": 0
+  },
+  "spread": {
+    "oct25_book_members_verified": 0,
+    "oct25_members": 5,
+    "settlement": "pending original terms",
+    "historical_v13": {
+      "boards": 4,
+      "constituent_games": 40,
+      "mean_signed_pp": -0.7,
+      "mean_absolute_pp": 3.23,
+      "leave_one_date_out_mean_absolute_pp": [
+        2.57,
+        3.88
+      ]
+    },
+    "gates": {
+      "complete_official_membership": "4/4 V13 boards",
+      "original_same_capture_direct_spread_and_constituent_moneylines": "4/4 V13 boards",
+      "strictly_before_scheduled_first_start": "4/4 V13 boards",
+      "exact_market_event_line_and_side_ids": "4/4 V13 boards",
+      "post_training_season": "4/4 V13 boards",
+      "exact_issued_v15_release_and_forecast_snapshot": "0/4",
+      "independently_verified_original_v13_issuance": "0/4",
+      "aggregate_specific_settlement_override": "0/4",
+      "eligible_primary_a2_dates_added": 0
+    }
+  },
+  "diagnostic": {
+    "type": "Retrospective concentration of frozen leave-one-date-out errors in predicting model-minus-Poisson market distance. No new fits or outcome analysis.",
+    "source_03": "per_date and equal-slate means",
+    "source_04": "loo_full.rmse and stored errors",
+    "method": "Each held-out contribution = squared error / (8 * full RMSE squared). Two eight-game dates are 2024-01-16 and 2024-12-27. Compare largest squared split error to 8 * displacement-only RMSE squared separately.",
+    "population": "Eight regular season direct half lines 2023-11-28 through 2025-01-16, 84 games. Four spread dates overlap. Exclude two playoff dates.",
+    "market_D_poisson": 0.004625912,
+    "comparisons": {
+      "integer_split": {
+        "mean_delta": 0.00027797315860683095,
+        "closer": 5,
+        "sign_flip_omissions": [
+          "2024-01-16",
+          "2024-12-27"
+        ],
+        "rmse_without_count": 0.008210521562745507,
+        "rmse_with_count": 0.012140673974960275,
+        "share_two_eight_game_dates": 0.25850844566819575,
+        "largest": {
+          "date": "2024-10-09",
+          "error": -0.026637188045125694,
+          "beta_games": -0.0034095837609849013
+        },
+        "share_largest": 0.6017293189125416,
+        "share_three": 0.8602377645807374,
+        "remaining_five_rmse": 0.005741134312947071,
+        "single_over_all_baseline": 1.31566485685414
+      },
+      "parity": {
+        "mean_delta": 0.0002044856146268027,
+        "closer": 5,
+        "sign_flip_omissions": [
+          "2024-01-16",
+          "2024-12-27"
+        ],
+        "rmse_without_count": 0.00710659011581402,
+        "rmse_with_count": 0.01014279304556724,
+        "share_two_eight_game_dates": 0.30875598711882024
+      },
+      "v14_reference": {
+        "mean_delta": 0.0005525226470894675,
+        "closer": 5,
+        "sign_flip_omissions": [
+          "2024-01-16",
+          "2024-12-27"
+        ],
+        "rmse_without_count": 0.008189554689160362,
+        "rmse_with_count": 0.012092361706924577,
+        "share_two_eight_game_dates": 0.25770009441596103
+      }
+    },
+    "game_weighted_sensitivity": {
+      "integer_split": -0.0012864970943606646,
+      "parity": -0.0011956345468031148,
+      "v14_reference": -0.001030139305025525,
+      "note": "Descriptive sensitivity only. The registered primary study weights each slate once."
+    },
+    "tests": [
+      "8 distinct dates, 84 member count",
+      "4/4 V13 dates and game counts nested in panel",
+      "three mean differences reproduced within 1e-12",
+      "split held-out RMSE and MAE reproduced within 1e-12",
+      "matched 03 and 04 result SHA-256 to committed decisions"
+    ],
+    "limitations": "One small historical panel. Post hoc shares are not outcome errors, independent replication or causal effects. Raw archives not reopened."
+  },
+  "gates": {
+    "P0": "blocked; authenticated operational receipt and independent readback missing",
+    "P1": "blocked; original October 25 coverage/timing/void rules or exact issued V15 ledger missing",
+    "P2": "zero eligible primary dates",
+    "P3_P4": "Retrospective concentration audit complete, no model change",
+    "P5": "not eligible"
+  },
+  "unavailable": [
+    "primary-cohort Brier score",
+    "primary-cohort log loss",
+    "calibration",
+    "predictive uncertainty interval",
+    "EV",
+    "ROI",
+    "CLV",
+    "Kelly",
+    "actual cash P&L"
+  ],
+  "next": "Prioritize first authenticated complete same-book slate strictly before scheduled first start. Reopen October 25 or exact issued V15 only on new original evidence.",
+  "evidence": [
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-21-nhl-gs-night-delta.md",
+      "sha256": "a33dfb0d142ca1f5949fa48f25e2733dd837381c0b8ab62dc5f54e72e7111488"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-21-nhl-gs-overnight-close.md",
+      "sha256": "cb90b600e293ee2497ba8983ebd1f694642e856610da002129a7cc1d8cbb0130"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-21-nhl-gs-slate-boundary.md",
+      "sha256": "4333efb0a71071f0552160acac7ffe1dfdd8a55e0f56b7af98b8ab5eea2ef829"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-21-nhl-gs-start-offset.md",
+      "sha256": "49a41e7f328e53e0235945488623bbbd3cc2521f592d13a9d4e9001ab11fa7e7"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-00ct-identity.md",
+      "sha256": "7cd6b2dec51b92cd720e5120e576ec6fba6ddf7d5295143b0ac37554dc02a1eb"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-00ct.md",
+      "sha256": "cf529810e342dbb623028c96fe55737749d44fd68f82c8ac5165591f7f25b8e1"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-01ct.md",
+      "sha256": "f53b81b2dfd9aa8e73daafc5daf5bb1424112e7548f147cdab19be5a5c5658a0"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-02ct.md",
+      "sha256": "36218c0713e732685a8e76aa207aa98d3994fdbd309131b348f2d89ed82ad744"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-03ct.md",
+      "sha256": "b73f328777ff1581f891f6b78d8bab5e081c28cb8efef90afccecb0df0343a55"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-21-nhl-gs-night.md",
+      "sha256": "8ed1cc08347867126446db7de08edc374368acc8b685a57b52897837a586381c"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-21-nhl-gs-night-delta.json",
+      "sha256": "b0c9ed10067b296e0c4ffd6e3219cd1aebba34b21923338bee064e779fafbde6"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-21-nhl-gs-slate-boundary.json",
+      "sha256": "03db0ff90838d5614db487b693d3ced856bd46fe9753f8df01a3d14094e99c5e"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-21-nhl-gs-start-offset.json",
+      "sha256": "287f7092efea21d72d11e64b2cfa2b800f649dbef7f2adce988373b70f2012a4"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-22-nhl-gs-01ct.json",
+      "sha256": "91cb053c052be5203cd5ab15ed9f7249f91e82befd805b87908b6c0f15f2326e"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-22-nhl-gs-03ct.json",
+      "sha256": "e1a85088943c9aa2915e92abc27a032a78bac4e33e32a5d5c6097ade8a567537"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-04ct.md",
+      "sha256": "fe0b68d77221df4d06068c00956361eed77dac4f12549a94047e7142a580e692"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-22-nhl-gs-04ct.json",
+      "sha256": "b1c7cd681a72c851a9d0d6dc055f2cbcc31adcf9c4c0cc7ca237a78a7c36541a"
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "pr": 99,
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    }
+  ],
+  "inherited_ledger_hashes": {
+    "latest_03ct": "e1a85088943c9aa2915e92abc27a032a78bac4e33e32a5d5c6097ade8a567537",
+    "shared99": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450",
+    "scope": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed",
+    "protocol": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812",
+    "panel": "507ef9e128b735900d7801c59fa0ce4b30b141de9bcd880d3ca68ed367a7a31b",
+    "members": "529145d7092f084a93a8b8fddbfc92d2b423e235ab721db1f227096f2ec81ae1",
+    "boards": "10889fe1b36602366353e5421456c27a21c04ee867491135f277b763413e1f03",
+    "market_sides": "9ec367bb0fcc78f9d0f0cb961e5859397bd03569b1d824928d04e65c959928a9"
+  }
+}
