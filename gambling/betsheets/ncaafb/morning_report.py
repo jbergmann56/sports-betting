@@ -10,15 +10,17 @@ from scripts.research.ncaafb_p7 import VERSION as P7
 from scripts.research.ncaafb_p6_report import key, number
 
 from .bowl_inputs import CENTRAL, save, stamp
-from .morning_challenger import TITLE
+from .morning_challenger import TITLE, VERSION as W8
 
 PHASES = {P6: "Phase 6", P7: "Phase 7"}
+RESEARCH = {**PHASES, W8: TITLE}
 MARKETS = ("Moneyline", "Spread", "Total")
 
 
 def positive_summary(rows, phases):
     """Count positive model rows separately from unique games and quoted sides."""
-    groups = {label: Counter() for label in ("Original R13", *phases.values())}
+    models = {**phases, W8: TITLE} if any(r["model_version"] == W8 for r in rows) else phases
+    groups = {label: Counter() for label in ("Original R13", *models.values())}
     signals = {version: set() for version in phases}
     contracts = set()
     for row in rows:
@@ -26,7 +28,7 @@ def positive_summary(rows, phases):
         if ev is None:
             continue
         model = row["model_version"]
-        counts = groups[phases.get(model, "Original R13")]
+        counts = groups[models.get(model, "Original R13")]
         counts["scored"] += 1
         if ev > 0:
             contract = key(row)
@@ -52,6 +54,9 @@ def report_text(summary, parent, reference, ledger):
     counts = summary["positive_ev_summary"]
     local = stamp(summary["selection_utc"]).astimezone(CENTRAL)
     outlook = summary[TITLE]
+    w8 = counts["models"].get(TITLE)
+    coverage = (f"{w8['scored']} moneylines scored. Diagnostic Full Kelly only. No spread or total pricing."
+                if w8 else "Outlooks only. No challenger prices on this snapshot.")
     lines = [
         "# NCAAFB combined morning betsheet", "",
         f"Board selected {local:%B %d, %Y at %I:%M:%S %p CT} · {summary['listed_events']} listed games",
@@ -74,7 +79,7 @@ def report_text(summary, parent, reference, ledger):
         f"{summary.get('EVALUATED_NO_PROBABILITY', 0)} evaluated without probability and "
         f"{summary.get('UNSCORED', 0)} unscored.",
         f"Postseason challenger · {outlook['forecasts']} frozen outlooks and {outlook['blocked']} blocked. "
-        "Win probabilities and projected margins only. No EV or Kelly.",
+        f"{coverage}",
         "", f"Bovada capture `{summary['capture']}`. Quote window from {parent['first_quote_utc']} "
         f"to {parent['last_quote_utc']}. Feature cutoff {summary['feature_cutoff']}. "
         f"Combined scoring {summary['score_utc']}.",

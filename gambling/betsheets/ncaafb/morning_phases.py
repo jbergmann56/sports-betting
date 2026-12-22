@@ -1,10 +1,13 @@
-"""Price each fresh main contract with two frozen research releases after R13 seals."""
+"""Price frozen research releases on eligible contracts after R13 seals."""
 import hashlib
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from gambling.models.base import SCORED, ScoreRow
+from gambling.scoring import pricing
 from scripts.research import ncaafb_p6 as p6
 from scripts.research import ncaafb_p6_report as report
 from scripts.research import ncaafb_p7 as p7
@@ -37,6 +40,51 @@ def parameters(root):
     return p6.Model(blob), params
 
 
+def research_record(ref, version, clock, block, source):
+    row = {k: "" for k in ref}
+    row.update({k: v for k, v in ref.items() if k in SHARED or k.startswith("published_spplus_")})
+    row.update(model_version=version, tier="Unscored" if block else "Research only",
+               scope="MORNING_RESEARCH_COMPARISON", production="NO", score_utc=clock,
+               status=block or "RESEARCH_ONLY", status_reason=block or "Research only, zero allocation",
+               feature_source=source, numeric_score_status="UNSCORED" if block else "SCORED_EV",
+               baseline_status="NO_VERIFIED_SPPLUS", cash_attribution_status="NO_VERIFIED_PREBET_LINK")
+    return row
+
+
+def challenger_row(ref, quote, game, selection, clock):
+    """Use the sealed away win probability and its complement on verified two-way ML only."""
+    source = f"Postseason W8 through {game['feature_cutoff']} sealed {game['sealed_utc']}"
+    try:
+        if game["Source status"] != "FORECAST":
+            raise ValueError(game["Source status"])
+        if ref["market"] != "Moneyline" or ref["period"] != "Full Game" or ref["line"]:
+            raise ValueError("BLOCKED_UNSUPPORTED_MARKET")
+        if (ref["event_id"] != game["event_id"] or ref["espn_id"] != game["espn_id"]
+                or ref["start_utc"] != game["Time CT"] or ref["side"] not in ("Away", "Home")
+                or ref["selection"] != game["Matchup"].split(" @ ")[int(ref["side"] == "Home")]):
+            raise ValueError("BLOCKED_IDENTITY")
+        if ref["status_reason"] in ("MISSING_OR_INCONSISTENT_PAIR", "INCOMPLETE_QUOTE_ID"):
+            raise ValueError(ref["status_reason"])
+        reason = report.eligible(quote)
+        if reason:
+            raise ValueError(reason)
+        if not (stamp(game["feature_cutoff"]) <= stamp(game["sealed_utc"]) <= stamp(quote["snapshot_as_of_utc"])
+                and stamp(quote["received_utc"]) <= stamp(selection) <= stamp(clock) < stamp(ref["start_utc"])):
+            raise ValueError("BLOCKED_QUOTE_TIMING")
+        odds = float(ref["odds"])
+        if not math.isfinite(odds) or abs(odds) < 100:
+            raise ValueError("BLOCKED_INVALID_PRICE")
+        win = game[ref["side"] + " win"]
+        loss = game["Home win" if ref["side"] == "Away" else "Away win"]
+        score = ScoreRow(challenger.VERSION, ref["quote_id"], SCORED, p_win=win, p_push=0.0, p_loss=loss)
+        value = pricing.price(score, odds)
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        return research_record(ref, challenger.VERSION, clock, str(exc) or "BLOCKED_INVALID_INPUT", source)
+    row = research_record(ref, challenger.VERSION, clock, None, source)
+    row.update(p_win=win, p_loss=loss, p_push=0.0, ev=value.ev, full_kelly=value.full_kelly, adjusted_kelly=0.0)
+    return row
+
+
 def research_rows(loaded, model, params, clock):
     receipt, originals, quotes = loaded[:3]
     index = {report.key(r): r for r in originals}
@@ -62,14 +110,8 @@ def research_rows(loaded, model, params, clock):
             block = reason or (values.get("blocked") if candidate else None)
             if base["status"] != "SCORED_EV" and not block:
                 block = "NO_VERIFIED_FORECAST"
-            row = {k: "" for k in ref}
-            row.update({k: v for k, v in ref.items() if k in SHARED or k.startswith("published_spplus_")})
-            row.update(model_version=version, tier="Unscored" if block else "Research only",
-                       scope="MORNING_RESEARCH_COMPARISON", production="NO", score_utc=clock,
-                       status=block or "RESEARCH_ONLY", status_reason=block or "Research only, zero allocation",
-                       feature_source="P6 retrospective regular-season inputs through " + receipt["feature_cutoff"],
-                       numeric_score_status="UNSCORED" if block else "SCORED_EV",
-                       baseline_status="NO_VERIFIED_SPPLUS", cash_attribution_status="NO_VERIFIED_PREBET_LINK")
+            row = research_record(ref, version, clock, block,
+                                  "P6 retrospective regular-season inputs through " + receipt["feature_cutoff"])
             if not block:
                 for field in ("p_win", "p_push", "p_loss", "ev", "full_kelly", "adjusted_kelly"):
                     if values.get("raw_" + field, base[field]) != base[field]:
@@ -88,7 +130,7 @@ def daily_changes(root, run, selection, added):
         info = json.loads(path.read_bytes())
         if stamp(info["selection_utc"]) < stamp(selection):
             previous = [r for r in p6.read(path.parent / "all.csv", info["files"]["all.csv"])
-                        if r["model_version"] in PHASES]
+                        if r["model_version"] in morning_report.RESEARCH]
             break
     return list(movements(previous, added)) if previous else []
 
@@ -111,18 +153,27 @@ def publish_daily(paths, run):
     added = list(research_rows(loaded, model, params, clock))
     if len(added) != 12 * receipt["listed_events"]:
         raise ValueError("Incomplete Phase 6/7 ledger")
+    forecasts, study = challenger.projections(root, run, loaded)
+    models = PHASES
+    # Never replay new pricing on snapshots from before this release existed.
+    if study.get("sealed_utc") and stamp(study["sealed_utc"]) <= stamp(receipt["selection_utc"]):
+        models = morning_report.RESEARCH
+        by_event = {g["event_id"]: g for g in forecasts}
+        added.extend(challenger_row(r, loaded[2][report.key(r)], by_event[r["event_id"]],
+                                    receipt["selection_utc"], clock)
+                     for r in originals if r["market"] == "Moneyline")
     # Validate only priced pairs. Independent unavailable sides stay explicitly unscored.
-    for version in PHASES:
+    for version in models:
         scored = [dict(r, status="SCORED_EV") for r in added
                   if r["model_version"] == version and r["numeric_score_status"] == "SCORED_EV"]
         report.check_pairs(scored)
     rows = sorted(originals + added, key=lambda r: (r["start_utc"], r["event_id"], r["market"], r["side"]))
     # Use a consistent numeric representation for coverage without rewriting the original ledger.
-    coverage = list(game_coverage([dict(r, ev=report.number(r["ev"])) for r in rows], expected_rows=22))
+    coverage = list(game_coverage([dict(r, ev=report.number(r["ev"])) for r in rows], expected_rows=24 if challenger.VERSION in models else 22))
     positive = [r for r in rows if (report.number(r["ev"]) or 0) > 0]
     changes = p6.read(run / "changes.csv") if "changes.csv" in receipt["files"] else []
     changes.extend(daily_changes(root, run, receipt["selection_utc"], added))
-    summary = dict(mode="DAILY_RESEARCH", scope="R13_PLUS_PHASE_6_AND_7", production="NO",
+    summary = dict(mode="DAILY_RESEARCH", scope="R13_PLUS_PHASE_6_AND_7" + ("_W8_ML" if challenger.VERSION in models else ""), production="NO",
                    selection_utc=receipt["selection_utc"], score_utc=clock, capture=receipt["capture"],
                    scheduled_games=receipt["scheduled_games"], listed_events=receipt["listed_events"],
                    model_rows=len(rows), positive_rows=len(positive), original_rows=len(originals),
@@ -133,7 +184,7 @@ def publish_daily(paths, run):
         group = [r for r in added if r["model_version"] == version]
         summary[label] = dict(release=version, scored=sum(r["ev"] != "" for r in group),
                               positive=sum((r["ev"] or 0) > 0 for r in group))
-    forecasts, summary[challenger.TITLE] = challenger.projections(root, run, loaded)
+    summary[challenger.TITLE] = study
     summary["positive_ev_summary"] = morning_report.positive_summary(rows, PHASES)
     with TemporaryDirectory(dir=run) as staging:
         dest = Path(staging) / "daily_betsheet"
@@ -144,7 +195,7 @@ def publish_daily(paths, run):
         write_csv(dest / "coverage.csv", coverage)
         if changes:
             write_csv(dest / "changes.csv", changes)
-        chat, export, presentation = render_ledger(dest / "all.csv", research_models=PHASES)
+        chat, export, presentation = render_ledger(dest / "all.csv", research_models=models)
         if chat["eligible_records"] != len(positive) or len(export["rows"]) != len(rows):
             raise ValueError("Presentation parity failed")
         export["game_coverage"] = coverage
@@ -155,7 +206,7 @@ def publish_daily(paths, run):
         reports["Changes"] = [r for r in changes if r["change"] != "UNCHANGED" or r["signal"]]
         export["reports"] = {challenger.TITLE: forecasts, **reports}
         write_views(dest, chat, export, summary | presentation, True)
-        write_board(dest, rows, changes, summary, PHASES, forecasts)
+        write_board(dest, rows, changes, summary, models, forecasts)
         if p6.sha(run / "run_receipt.json") != parent or any(
                 p6.sha(run / f) != digest for f, digest in receipt["files"].items()):
             raise ValueError("Changed original evidence")
@@ -164,7 +215,7 @@ def publish_daily(paths, run):
             raise ValueError("Kickoff during publication")
         save(dest / "receipt.json", dict(summary, parent_sha256=parent,
              implementation={f.name: p6.sha(f) for f in (
-                 Path(__file__), Path(challenger.__file__), Path(__file__).with_name("morning_view.py"),
+                 Path(__file__), Path(challenger.__file__), Path(pricing.__file__), Path(__file__).with_name("morning_view.py"),
                  Path(morning_report.__file__), Path(p6.__file__),
                  Path(report.__file__), Path(p7.__file__), Path(p7.__file__).with_name("ncaafb_p7_prices.py"))},
              phase6_sha256=p6.MODEL_SHA, phase7_sha256=CALIBRATION_SHA,

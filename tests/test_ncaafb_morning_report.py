@@ -104,10 +104,24 @@ class PrimaryReport(unittest.TestCase):
             public = report.publish_primary(run, run)
             self.assertEqual(before, report.sha(run / "run_receipt.json"))
             self.assertEqual(report.sha(run / "all.csv"), old["files"]["all.csv"])
-            self.assertEqual(report.sha(run / "daily_betsheet/all.csv"), combined["files"]["all.csv"])
-            self.assertEqual(report.sha(run / "positive_ev.csv"), combined["files"]["positive_ev.csv"])
+            records = report.read(run / "daily_betsheet/all.csv")
+            positive = report.read(run / "positive_ev.csv")
+            for name, ledger in (("all.csv", records), ("positive_ev.csv", positive)):
+                expected = report.read(src / "daily_betsheet" / name, combined["files"][name])
+                self.assertEqual([r for r in ledger if r["model_version"] != report.W8], expected)
+            challenger = [r for r in records if r["model_version"] == report.W8]
+            scored = [r for r in challenger if r["ev"]]
+            self.assertEqual((len(challenger), len(scored)), (70, 62))
+            self.assertTrue(all(r["market"] == "Moneyline" and r["production"] == "NO" for r in challenger))
+            self.assertEqual({r["status_reason"] for r in challenger if not r["ev"]}, {"BLOCKED_REPEAT_POSTSEASON"})
+            forecasts = {g["event_id"]: g for g in report.read(run / "daily_betsheet/postseason_challenger.csv")}
+            for r in scored:
+                self.assertEqual(r["p_win"], forecasts[r["event_id"]][r["side"] + " win"])
+                self.assertEqual(float(r["adjusted_kelly"]), 0)
             self.assertEqual(public["positive_ev_summary"]["both_phases"], 80)
-            self.assertEqual(public["headline"], "170 positive EV signals on 90 distinct market sides across 35 games")
+            self.assertEqual(len(positive), 170 + sum(float(r["ev"]) > 0 for r in scored))
+            self.assertEqual(public["positive_ev_summary"]["models"][report.TITLE]["scored"], 62)
+            self.assertIn(f"{len(positive)} positive EV signals", public["headline"])
             md = Path(public["report"]).read_text(encoding="utf-8")
             self.assertIn(public["headline"], md)
             self.assertIn("original_r13/analysis_report.md", md)
@@ -115,10 +129,18 @@ class PrimaryReport(unittest.TestCase):
             self.assertIn("| Phase 6 | 210 | 89 |", md)
             self.assertIn("| Phase 7 | 210 | 81 |", md)
             self.assertIn(public["headline"], Path(public["interactive"]).read_text(encoding="utf-8"))
-            for folder, count in ((run, 170), (run / "original_r13", 0)):
+            self.assertIn("| Postseason challenger | 62 |", md)
+            for folder, count in ((run, len(positive)), (run / "original_r13", 0)):
                 wb = load_workbook(BytesIO((folder / "standardized_betsheet.xlsx").read_bytes()), read_only=True)
                 try:
                     self.assertEqual(wb["Positive EV"].max_row, count+1)
+                    if count:
+                        values = wb["Positive EV"].values
+                        headers = next(values)
+                        w8 = [dict(zip(headers, row)) for row in values if row[headers.index("Model")] == report.TITLE]
+                        self.assertEqual(len(w8), count - 170)
+                        for row in w8:
+                            self.assertAlmostEqual(row["EV"], row["Postseason challenger EV"])
                 finally:
                     wb.close()
             manifest = json.loads((run / "primary_receipt.json").read_bytes())
