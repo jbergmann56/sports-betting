@@ -1073,7 +1073,7 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] [P0 attribution copy replay](docs/reconciliation/2026-12-21-nba-p0-verification.md) verified placement gates, sealed receipts, prior-version protection and cash conservation.
 - [x] Independently checked the official game book against the original placement records and captured outcome IDs. Linker /5 preserves the original model views on replay.
 - [x] Verify atomic publication by injecting a ticket insert failure and checking the prior link version remains intact.
-- [ ] P1 covers 4W and YTD windows and delivery parity.
+- [x] [P1 NBA cash attribution](docs/reconciliation/2026-12-21-nba-cash-windows.md) calculates distinct ticket counts and settled net P&L for four complete Central weeks and YTD across local deliveries. Full-year reporting awaits continuous account coverage from January 1.
 
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 
