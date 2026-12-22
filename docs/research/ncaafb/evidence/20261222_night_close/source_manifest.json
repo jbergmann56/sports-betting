@@ -1,0 +1,23 @@
+{
+  "parent_commit": "a348035e8a227490a466616d2d4ad156eda6e157",
+  "opening_plan": {
+    "commit": "52b84f4e8396a4d00ddf514be213f547221c6a6a",
+    "path": "docs/research/ncaafb/NIGHT_20261221.md"
+  },
+  "prepared_inventory": {
+    "commit": "a348035e8a227490a466616d2d4ad156eda6e157",
+    "path": "docs/research/ncaafb/evidence/20261222_saved_review/closing_preparation.json"
+  },
+  "source_screen": {
+    "dec21_folder": "10N4l1lmN_no3WLOqMLV6dlZoETfsdysu",
+    "entries": [
+      {
+        "id": "1foe9l9vuNqLGN1eLWXJuWIInM-hWfBAN",
+        "title": "20261221T130003Z_8051da27"
+      }
+    ],
+    "dec22_exact_folder_search_results": 0,
+    "limits": "Bounded saved artifact screen only; no current game-status claim."
+  },
+  "privacy": "Only safe research references and aggregate coverage. Internal task IDs, private run metadata, account fields and signed download URLs excluded."
+}

@@ -953,3 +953,14 @@ SameDecember21night,parenta349db6afbbf9812bff0727768c1e93c50f6dd00. [Saved revie
 - [x] N21-3b savedemptyreview/source-admission audit andclosinginventorypreparation.
 - [ ] Originaltiming/manual/runtime/fitidentity/crosswalk/later-observation blockersremainopen.
 - [ ] NEXT N21-4 at6AM:new-onlysaved-source screen,preparedfingerprint/runhistoryverification andonce-countedfullnightreconciliation. Countresearchrecordsseparatelyfromscheduledslots,flagmissing/failed/unverifiedruns,carrypreciseblockersandnexttaskforward.
+
+
+## December22,06:00 Central — December21 overnight close
+
+[Once-counted close](OVERNIGHT_CLOSE_20261222.md) verifies9 prior research checkpoints,18report/test bytefingerprints and9resultartifacts.56 focused methods countedonce,notrerun.4closing assertions pass. All8 prior hourly records completed,none missing/failed. Thisclose isseparate fromlaterterminal recording.10researchrecords includingclose and9hourlyrecords aredistinctcounts.
+
+Opening priorities reconciled:manual writer/originalruntime recovery unresolved;source/context/active packet lineage and31forward/274training feature audits completewithinlimits;newoutcomeevaluation blocked bynoqualifying laterfinals. Contextselected8/8bodies/fullbundle match,active210nativequotes match,186storedcells reproduce.2forwardrangeexceptions and4activewin-logitreversals documented.0newoutcome/prospective/cashevidence. BroadB1–B5/B8Partial,B6/B7Pending,frozenauthorityunchanged.
+
+- [x] N21-4 December21 night evidence/tests/synchronization and6AMonce-counted reconciliation.
+- [ ] Carrymanualnormalizer,distinctoriginalP6runtime/fulltuples,independenttiming,originalactivefitidentity,crosswalk andlaterfinals forward.
+- [ ] NEXT inspect saved NCAAFB_Plan_B_Research_2026-12-21.zip fororiginalwriter/runtime/input-receipt leads,verifybytes/version anddistinguishoriginalsfromdocumentation. Theninspectnewdaily originalreceipts forlater targetobservations andgradeonlynewauthenticatedeligiblefinals againstunchangedforecasts. No repeatedpairedanalysis ornewauthority.

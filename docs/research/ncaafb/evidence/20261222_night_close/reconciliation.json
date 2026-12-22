@@ -1,0 +1,157 @@
+{
+  "night": "2026-12-21",
+  "prior_research_records_verified": 9,
+  "records_including_this_close": 10,
+  "prior_report_test_fingerprints_matched": 18,
+  "result_files_fingerprinted": 9,
+  "focused_methods_counted_once": 56,
+  "prior_tests_rerun": false,
+  "opening_plan_sha256": "374f8846f4b09d12962b276aeca98223320f9e980d78b3e51ce56fd7e3411f7e",
+  "records": [
+    {
+      "task": "N21-2a",
+      "commit": "d3027fd45abfc1887a988ae85342f157b23f6263",
+      "report": "docs/research/ncaafb/NIGHT_OPEN_SCOREBOARD_20261221.md",
+      "test_source": "docs/research/ncaafb/evidence/20261221_night_open/test_n21_scoreboard_readiness.py",
+      "result_path": "docs/research/ncaafb/evidence/20261221_night_open/result.json",
+      "sha256": {
+        "report": "23f6cbd9905d25ec7ad1fffacec8b01754d474c84e77516ed41a1b3a4a8c08c6",
+        "test": "620a016e053c21cd63eb7476989f01e69601c7788dc2f98257a28ae7285b56fd",
+        "result": "2f04074222b618a4b004443f286d24a6025d5f4c5bc0cc2ee66ae2112f0c3751"
+      },
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2b",
+      "commit": "a60b26594f13d7a956bf11067a072d861a7aa619",
+      "report": "docs/research/ncaafb/CONTEXT_INTEGRITY_20261221.md",
+      "test_source": "docs/research/ncaafb/evidence/20261221_context/test_context_integrity.py",
+      "result_path": "docs/research/ncaafb/evidence/20261221_context/result.json",
+      "sha256": {
+        "report": "91c9933b08039dd12ba8fb446f2a2c0decf46af9dda91bd5e3f679cb75c380e8",
+        "test": "6cd3899686cbb5632b1845b35e8672dc35cbb5e6d58d1f9b2014643f268c4cff",
+        "result": "9de525c741016c594e4e3a530736f5cd476fecd94a95395c7ce212bd3b013b59"
+      },
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2c",
+      "commit": "62804f0734ba37be431dfd9beab3647452dbb89a",
+      "report": "docs/research/ncaafb/CONTEXT_SAVED_REVISIONS_20261221.md",
+      "test_source": "docs/research/ncaafb/evidence/20261221_context_revisions/test_context_revision_audit.py",
+      "result_path": "docs/research/ncaafb/evidence/20261221_context_revisions/result.json",
+      "sha256": {
+        "report": "67577fd9fb0a0690ec5cd0160dde3de6b4717ee1f27a3eaf45b222ab7c4b4b72",
+        "test": "f440f4166da84a63109d13418649d9a3bc337d210ed6a011695f63a664dbc228",
+        "result": "90eb808bfb58964883f932d255c63c634b36dc93945edbc1e8d1b58caa4349d1"
+      },
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2d",
+      "commit": "8c8fa28c6272ff38d514131310d38618cc5cf649",
+      "report": "docs/research/ncaafb/ACTIVE_PACKET_SOURCE_20261222.md",
+      "test_source": "docs/research/ncaafb/evidence/20261222_active_packet/test_active_packet_audit.py",
+      "result_path": "docs/research/ncaafb/evidence/20261222_active_packet/result.json",
+      "sha256": {
+        "report": "6082043337d26c96830fd604301b589935267927ffce9d7c2513f920fd0b4aa8",
+        "test": "7b824e477ae4ff9cdcf80960c8ad662f0ff24db6ce81f49c0ed9d64a3337f74d",
+        "result": "fcbf6ef4cbea54fef6e5a3d5ac776d3faa7bd32c75a6b479993a6268ec3bf11f"
+      },
+      "test_methods": 8
+    },
+    {
+      "task": "N21-2e",
+      "commit": "8679c23f8a80eb78e23d7e39f4deba9b535c5cbf",
+      "report": "docs/research/ncaafb/ACTIVE_PRODUCER_LINEAGE_20261222.md",
+      "test_source": "docs/research/ncaafb/evidence/20261222_producer_lineage/test_producer_lineage_audit.py",
+      "result_path": "docs/research/ncaafb/evidence/20261222_producer_lineage/result.json",
+      "sha256": {
+        "report": "76e2044989fcd503e1e02a4db44b7b82cba8a9dedbbeb5eb7c98a4f189112f82",
+        "test": "629a201a8dcd3f416eb2e0d655c1e4089b0848d983c3ae520cba8689349e6e71",
+        "result": "3e16d24cf8ef7a940938c2dc6e7e5a961a5e80b70b87634b1614535bbb0b6bc1"
+      },
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2f",
+      "commit": "259123aade57269adfa34b0395f822b38b09993d",
+      "report": "docs/research/ncaafb/FORWARD_FEATURE_REPLAY_20261222.md",
+      "test_source": "docs/research/ncaafb/evidence/20261222_forward_features/test_forward_feature_replay.py",
+      "result_path": "docs/research/ncaafb/evidence/20261222_forward_features/result.json",
+      "sha256": {
+        "report": "2ea2bc0b87b44740b981ddefb8959db40fcbb48d6ef342fe67640b380afa0a5d",
+        "test": "1026fda2a20bd56d104f857afcac78621e066f8d01e4ed4e13e0b6794406c82c",
+        "result": "be238092258153901d39d3a2524290bd0599b4e4cdc76e64c925076dd44ba0ca"
+      },
+      "test_methods": 6
+    },
+    {
+      "task": "N21-2g",
+      "commit": "6dd14e32227d84938c52322f2a17e0d7fe530a4a",
+      "report": "docs/research/ncaafb/ACTIVE_TRAINING_MATRIX_20261222.md",
+      "test_source": "docs/research/ncaafb/evidence/20261222_training_matrix/test_active_training_matrix.py",
+      "result_path": "docs/research/ncaafb/evidence/20261222_training_matrix/result.json",
+      "sha256": {
+        "report": "66d656ac0aa9d05a43ad301c8f67e0acb6bfc6749fa3fd4834eda5d73d95cd97",
+        "test": "b624108465c0a21df29b6563d817713a67cc3983c648d0066b56bced5d181c51",
+        "result": "5b7fa12c3a067c1de7bcce9d8154b8d974994a63c3fe39b4e9116b7985a8be64"
+      },
+      "test_methods": 7
+    },
+    {
+      "task": "N21-3a",
+      "commit": "a349db6afbbf9812bff0727768c1e93c50f6dd00",
+      "report": "docs/research/ncaafb/ACTIVE_CONTRIBUTIONS_20261222.md",
+      "test_source": "docs/research/ncaafb/evidence/20261222_active_contributions/test_active_contributions.py",
+      "result_path": "docs/research/ncaafb/evidence/20261222_active_contributions/result.json",
+      "sha256": {
+        "report": "d61c4931dc7b9a9f5fd1b2cf44c657d059174220eb25a0e833be08fc96730c9b",
+        "test": "583e13cfc9bc6dc0be0533fe619487957d6936714fe8c667fd35fb1c2bf4d9d6",
+        "result": "474b81a71ba65f400d5365e53389446a9ec3c25279fefdd3aa710201f5da24f1"
+      },
+      "test_methods": 6
+    },
+    {
+      "task": "N21-3b",
+      "commit": "a348035e8a227490a466616d2d4ad156eda6e157",
+      "report": "docs/research/ncaafb/SAVED_REVIEW_CLOSING_PREP_20261222.md",
+      "test_source": "docs/research/ncaafb/evidence/20261222_saved_review/test_saved_review_audit.py",
+      "result_path": "docs/research/ncaafb/evidence/20261222_saved_review/result.json",
+      "sha256": {
+        "report": "0ee349f60e273d0236dfaa50baf5dd2e7f936dd1d6fa1e59c2590bd72f4b48ba",
+        "test": "2b3014e2d24f2f0075272bdb07a75f62d2bfaead4b235990d668eafdf4281d96",
+        "result": "41cf920d2e7cb7f22c9595986f771f3964ba5b35fc585796e43aa75cb798cf53"
+      },
+      "test_methods": 5
+    }
+  ],
+  "coverage": {
+    "06:00": "in_progress",
+    "05:00": "completed",
+    "04:00": "completed",
+    "03:00": "completed",
+    "02:00": "completed",
+    "01:00": "completed",
+    "00:00": "completed",
+    "23:00": "completed",
+    "22:00": "completed"
+  },
+  "prior_hourly_completed": 8,
+  "missing_prior_slots": [],
+  "failed_prior_slots": [],
+  "closing_assertions": [
+    "Original report/test byte fingerprints",
+    "Unique checkpoint/test-method counts",
+    "Prior hourly coverage and current close state",
+    "Numerical evidence and zero new outcome/prospective counts"
+  ],
+  "closing_assertions_passed": 4,
+  "new_outcome_games": 0,
+  "prospective_admissions": 0,
+  "limits": [
+    "Current close was in progress when coverage was read. This artifact does not assert its later recorded terminal status.",
+    "Research records and hourly slots are counted separately.",
+    "No prior experiment or test suite rerun; this is evidence reconciliation."
+  ]
+}
