@@ -1093,7 +1093,8 @@ Both December 20 refreshes passed. The next check is the live closing-feed audit
 ### Medium priority
 
 - [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
-- [ ] Verify the first live pre-tip capture, input hashes and post-tip comparison. Report missing closes and distinct events before assessing coverage.
+- [x] Verified December 21 [closing recovery](docs/operations/nba-clv.md#recovery-after-a-missed-tip) and feed audit on 10 events. The sealed report covers 528 model rows, including 48 outside the closing window for Denver at LA Clippers. No pending rows. All 44 focused tests passed and the offline recovery reproduced the CSV and feed audit byte for byte.
+- [ ] Compare overall and conflict-free coverage on additional slates before changing sampling.
 - [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
 - [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
