@@ -1007,3 +1007,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Quantify push eligibility in the 203 verified historical NHL total-price pairs. [Report](docs/research/decisions/2026-12-22-nhl-historical-totals-push-coverage.md).
 - [x] Audit historical NHL price capture horizons relative to scheduled league starts. [Report](docs/research/decisions/2026-12-22-nhl-historical-price-horizons.md).
 - [x] Measure capture-date concentration in the 203-game historical NHL quote sample. [Report](docs/research/decisions/2026-12-22-nhl-historical-capture-date-coverage.md).
+- [x] Verify Utah–Vancouver puck drop against the frozen native totals pair using the official venue offset. [Report](docs/research/decisions/2026-12-22-nhl-utah-vancouver-start.md).
