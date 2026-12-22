@@ -1,5 +1,33 @@
 # Shared bet-sheet output contract
 
+## NCAABB daily candidate · December 21, 2026
+
+The [season 2027 research command](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) preserves the shared eight-column display and complete workbook. Require a completed daily.json receipt with matching output hashes and cash revision before using a delivery. Keep missing quotes, blocked inputs, unevaluated V4 complements and scored nonpositive totals separate. Display T-Rank comparisons independently. Unverified V4 prices carry zero adjusted Kelly on scored rows. V5 adjusted Kelly remains unavailable. The official intake path cannot authorize scores. No replay changes original links, cash or release status.
+
+## Optional NCAABB retrospective comparison · December 21, 2026
+
+For the owner's explicitly requested research comparison, the History menu switches the last two cells and cash sorting together. The initial comparison view uses similar historical tickets with positive retrospective EV for that model, the same market and side, and matching spread line sign or moneyline price sign. Totals use Over or Under. This comparison crosses season stages and is labeled separately. Retrospective segment requires a nonempty identical segment and the same season stage. Verified original restores the original release-attributed values. The verified-only default remains unchanged without an explicit comparison manifest.
+
+Retain all original columns in Excel, JSON and the positive CSV. Append two four-field comparison groups in Excel and the CSV. The JSON comparison array follows allContracts order. No comparison appears on an unscored or blocked contract. The optional display uses the same eight visible columns. Other sports do not supply cashViews and remain unchanged.
+
+## NCAABB manual research export · December 21, 2026
+
+The [manual workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) produces the [eight-column view](all-sports-inline.md), positive CSV, full Excel and JSON from a single revision. A separate manifest binds the files. The blocked view opens all contracts with reasons in details. A scored board opens positive EV. Full workbooks retain both spread sides and prices, missing pairs, original timestamps, tip source, independent moneyline comparisons, attribution coverage and provenance. The explicit partial-year option labels its actual start and preserves the separate calendar check.
+
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
+The [shared eight-column betsheet](all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules. Each inline table saves and resets its filters independently by root ID.
+
+For the [NFL Phase 11 projection](nfl-inline-layout.md), keep eight columns. Show role and status under the model, original segment count and P&L per bet in expanded details, and only evidence-backed amounts in the two cash windows.
+
+The [NFL ticket companion](nfl-positions.md) is a private read-only view outside the eight-column inline board. Timestamp every exposure snapshot, preserve unknown states outside verified coverage and count gross risk once per ticket. Separate duplicate imports from distinct positions.
+
+The [NFL performance dashboard](nfl-performance.md) is a separate private settlement report. Keep the eight-column in-chat view unchanged. Account totals count primary tickets once. Label repeated model views explicitly and never sum them across releases.
+
+The [NFL history overlay](nfl-inline-layout.md#phase-12-price-history) adds transition labels and expandable evidence without adding columns, changing existing filters or updating sealed exports. Other sports retain their own evidence rules.
+
+For NFL v4, [retrospective ticket views](../sports/nfl.md) live outside the sealed run and retain its original authority and signal history.
+
 Each sport owns its implementation under `gambling/betsheets/<sport>/` and its spec under `docs/sports/<sport>.md`. The consolidated display uses the same fixed row schema across sports but may add genuinely sport-specific diagnostic fields.
 
 For NCAAFB, the interactive all-record view shows side-by-side Champion,
@@ -31,6 +59,8 @@ Default chronological order is scheduled start (Central Time) then sport/event/m
 For the NFL manual workflow, the interactive positive-EV view also carries the board status and numerical EV coverage by model role. An empty positive view can represent a blocked or partly scored board.
 
 For manually pasted NFL odds, a matchup/date/time that does not resolve to exactly one scheduled event remains in the all-contract audit with blank official event identity and kickoff, plus `BLOCKED` status and a reason. It must not be dropped or attached to a nearby/different scheduled event. A schedule match without independent kickoff verification is also blocked from scoring.
+
+For NFL, a chat receipt or processing time is separate from the time the lines were read. A receipt alone leaves the quote time blank, freshness `HISTORICAL_OR_UNVERIFIED`, and scoring blocked with `MISSING_PREGAME_RECEIPT`. A user-supplied read time describes a manual observation only. A different capture can corroborate the kickoff without supplying a time, price or bookmaker quote ID for that observation. Preserve previously sealed runs and document corrections separately.
 
 The NCAAFB daily renderer also emits an interactive all-record view. It opens on every row and offers a positive-EV filter; the separate chat summary remains positive-EV only. Both views use the same scored ledger and retain missing-value reasons.
 
@@ -219,6 +249,17 @@ The NBA daily sheet follows `docs/betsheets/nba-authoritative-fields.md` (adopte
 
 The NBA sheet is the standard for every sport's migration: `docs/betsheets/betsheet-standard.md` (one sheet per run, short-sheet columns, research once under its layer, Adjusted Kelly with basis, three statuses, archive and reproduction, weekly account P&L).
 
+### NFL interactive candidate · December 18, 2026
+
+Use the [NFL weekly review](../sports/nfl.md) for comparisons. Keep the short sheet and all-row V1 export. The additional interactive HTML exposes model probability and basis, odds, segment cash per bet and sample size, prior line, price and EV, nfelo values and availability, qualification, signal and bet status. Positive EV is the default. Filtered counts use contract IDs within the current capture. No display operation changes eligibility or the stored rows.
+
+### NFL week pipeline v4 · December 18, 2026
+
+- Each NFL V1 row, including excluded rows, gets a stable `contract_id`. The NFL prefix and SHA-256 identify the bookmaker, event, market, side, selection-oriented line and American price. Numeric formatting differences do not change the ID. Release ID, bookmaker quote ID and quote timestamp remain separate. Compare releases by contract within a capture. Track price movement across runs by event, market, side and release.
+- The manifest records both `positive_ev_rows` and `positive_ev_contracts`. Removed rows stay visible but are excluded from active counts and mean EV. The HTML summary uses the filtered model rows and separate conditional and unconditional means. The default order follows the V1 chronological order.
+- The standard first 24 short-sheet columns keep their order. The appended fields include Odds, Contract ID, Full Kelly Basis, Release Adjusted Kelly and nfelo EV Basis. The standard Adjusted Kelly display may show the explicitly uncalibrated quarter-Kelly shadow. Release Adjusted Kelly and V1 `adjusted_kelly` remain empty when unavailable. A conditional EV has no assumed tie rate. The external binary moneyline estimate is provisional and carries no scoring authority.
+- Challenger and shadow positive actions retain their roles. A champion moneyline with unknown tie probability and a qualifying frozen action receives `QUALIFIED_NOT_WAGER_AUTHORIZED`, displayed as Research. Original authority and action fields stay intact. See the [NFL reporting specification](../sports/nfl.md).
+
 ### NFL short sheet and run archive (2026-12-10)
 
 The NFL short sheet adds `P&L Current To` after Historical Bet Count, as the bet-sheet standard requires. NFL run folders are sealed and can be reproduced from their stored inputs. No `betsheet_run_v1` column changed.
@@ -234,3 +275,119 @@ NHL archived V11 runs are pinned as research runs, never as live runs, and never
 Recovered NHL runs (2026-12-11) are pinned with model-only score ledgers: account P&L columns are dropped before storage and only their names are recorded. Recovered runs are labelled RECOVERED_NOT_ORIGINAL and are never replay evidence.
 
 The NHL overnight rehearsal (2026-12-13) never runs at the same time as a bet-sheet task (it waits for the NBA and NFL tasks) and never writes the live database.
+
+## NBA market coverage and presentation — 2026-12-18
+
+NBA inserts American Odds after Selection on the short sheet. Render the
+[NBA inline view](nba-inline-layout.md) in chat from the same master rows.
+The full native model still requires six sides. A partial market pair can only
+populate the research fields. It carries no native tier or adjusted sizing.
+
+### Intraday NBA comparisons (December 18, 2026)
+
+The noon and 5 PM refresh uses the same sheet writer with a prior sealed public-feed
+snapshot per slate. Match event, market, side and model release, requiring team agreement.
+Changes show the source timestamps, quote IDs, line and price separately. EV deltas are
+percentage points only within the same basis. The movement file retains both model views
+and must not be counted as unique opportunities. Missing evidence means unknown.
+The [morning certification](../operations/morning-routine.md) has its own log.
+
+For [NBA chat delivery](nba-inline-layout.md), keep the shared eight columns across single and combined dates. Exclude started games from active intraday rows and preserve the original snapshot and event exclusions for audit.
+
+NBA [closing-line observations](../operations/nba-clv.md) are an audit supplement. Keep their probability changes and point moves out of model EV, the eight-column display, authorization and cash.
+
+### NCAAFB 2026 postseason research
+
+The [postseason refresh](../sports/ncaafb.md#december-2026-postseason-research-refresh)
+shows kickoff in Central time, matchup on totals, signed price and a separate
+Score column. Game coverage counts unique offered sides and model rows separately.
+`SCORED_EV` includes zero and negative EV. `SCORED_CONDITIONAL_EV` excludes
+pushes and remains outside the unconditional positive view.
+`EVALUATED_NO_PROBABILITY` means a rule was checked and passed without a
+forecast. `UNSCORED` preserves the blocking reason. Missing SP+ and
+unreconciled cash fields stay blank. The positive view confers no authorization.
+
+The SP+ unverified tab is a comparison restricted to confirmed moneylines.
+The Changes tab compares the most recent prior completed live refresh with
+the current one by bookmaker event, market, side and model. A new or removed
+event has a separate change label. Market moves in the summary count each
+side once even when multiple models share its line. The positive view always
+uses the internal model's unconditional EV.
+
+Paper results select the last eligible pregame observation per ESPN game,
+side, market and model. Score and quote must predate kickoff. Conditional
+predictions use decisive games in a separate segment. Paper performance
+counts physical games separately, shows win Brier, flat units and ROI,
+and reports the mean single-contract return times the supplied Kelly fraction.
+A missing adjustment remains blank. Neither flat units nor the Kelly
+diagnostics describe actual wagers.
+
+The Account only tab gives reconciled pregame main-market singleton ticket
+totals. Locked and unlocked cash are separated from bonus wallet changes.
+Model P&L fields require reviewed source links. Repeated segment aggregates
+on a sheet must never be added together. Keep workbooks, JSON, logs, CSV
+and analysis reports private.
+
+### NCAAFB morning comparison
+
+The combined daily ledger preserves all ten R13 records per listing and adds
+one row per phase per side for spread, moneyline and total. The resulting
+22 base rows describe six contracts per game. Verified post-seal sheets add
+two postseason challenger moneyline rows per listing. Each comparison column requires
+the same quote identity and price. An original pass remains a pass even if
+one of the research releases scores the contract. Unsupported inputs remain
+unscored. Positive EV counts signals separately from distinct market sides.
+
+The shared eight-column view opens on Positive EV and includes All rows,
+model filters and expandable probability, status and quote details.
+The combined workbook includes full and adjusted Kelly and separate Phase 6,
+Phase 7 and (when included) Postseason challenger EV columns. Movement for each phase uses only its own previous
+daily ledger. Parent paper and account reports retain their original scope.
+No cash data is transferred to a new model. The nested receipt pins the
+parent, releases, implementation and output hashes.
+
+### NCAAFB postseason challenger context
+
+The morning combined sheet shows one research outlook per listed game in
+the expandable Postseason challenger section, in each matchup's details,
+in the workbook tab of that name, in `complete_export.json` reports and in
+`postseason_challenger.csv`. The section covers all listings independently
+of positive-EV filters. Show frozen away win probability, its home complement
+and the projected away minus home score. Blocked games have blank numbers
+and a reason. The nested receipt records the study hash and coverage.
+For boards selected after verification and sealing, add both full-game
+moneylines to the same eight-column view. Preserve each original record.
+Only the two-way win forecast supports pricing. Do not use projected margin
+as a cover probability or project totals. Track movement within release,
+market, game and side. Blocked records show a reason and blank pricing.
+Missing study or pre-seal selection retains the original 22-row layout.
+
+## NBA linked cash · candidate /5
+
+An outdated link run blocks linked NBA cash until relinked. Keep values blank and show the coverage reason. Preserve settlement separately. See [NBA attribution verification](../reconciliation/2026-12-21-nba-p0-verification.md).
+
+### Primary NCAAFB output · December 21, 2026
+
+Fresh morning runs publish the combined interactive board, workbook, positive
+CSV, coverage, display exports and analysis report at the top of the run.
+Use `primary_receipt.json` to confirm publication and verify the files.
+The eight-column board retains its Positive EV default. Count strictly
+positive unconditional EV rows by model and market. Deduplicate by event,
+market and side for distinct selections, and by event for games. Report
+the intersection of Phase 6 and Phase 7 selections separately. Count priced challenger moneylines under Postseason challenger. Exclude
+game outlooks, conditional estimates and missing EV from signal counts.
+
+The original ledger `all.csv` and `run_receipt.json` stay at the root for
+tracking and grading. Their scope is R13 only. The sealed R13 reference views
+live in `original_r13/`. The combined ledger is `daily_betsheet/all.csv`.
+The nested receipt pins its parent and the primary receipt pins both.
+Prior outputs, model eligibility, EV, Kelly, account data and score history
+remain unchanged. A separate historical export must use a fresh directory.
+
+## NCAABB running account history
+
+A configured export verifies current sources at export time. Its only cash cohort is frozen V4 version, market and exact structural segment with an explicit verified original link. Distinct settled references are counted once per cohort. Repeated board rows may overlap. Empty and unsupported periods stay null. Coverage of the four completed Monday–Sunday Chicago weeks and the calendar year is tested independently. Only the latter requires continuous coverage beginning January 1. Neither a live ticket nor a void, challenger signal or price-only match contributes.
+
+## NBA cash windows · December 21, 2026
+
+The NBA private delivery extension carries independent 4W and YTD ticket counts, net dollars and coverage metadata. Scoring records exclude the `nba_cash_` fields. Preserve the original model columns and the eight-column display. See [NBA window rules](../reconciliation/2026-12-21-nba-cash-windows.md).

@@ -537,6 +537,13 @@ def run_cleanse(db: Path, scoring_db: Optional[Path] = None) -> dict:
                     con.execute(f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
                                 (run_id, *it.values()))
         con.execute("COMMIT")
+        if passed and (Path(db).parent / "ncaabb.json").exists():
+            from .ncaabb_history import configured
+            try:
+                configured(db, scoring_db)
+            except Exception as exc:
+                raise RuntimeError("Account cleanse committed. NCAABB cash refresh failed. "
+                                   "Correct the evidence and retry accounts link.") from exc
         return {"run_id": run_id, "status": "PASSED" if passed else "FAILED", **summary,
                 "gates": {k: v for k, v in res["gates"].items()}}
     except BaseException:

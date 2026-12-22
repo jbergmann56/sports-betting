@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>NFL · Settlement dashboard</title>
+<style>
+:root{--ink:#112e36;--muted:#49626a;--line:#d4e0de;--green:#076353;--red:#ab3a30;--paper:#f3f6f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1260px,96%);margin:26px auto 44px}header{background:#102f37;color:white;padding:25px 28px;border-radius:15px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,36px);line-height:1.2;letter-spacing:-.04em;margin:5px 0}
+h2{font-size:19px;letter-spacing:-.02em}header p{color:#d3e8e6}.tag{font-size:12px;font-weight:700;letter-spacing:.13em;color:#94e3cb}
+nav,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}nav{margin:18px 0 8px}
+button,select{font:inherit;font-size:14px;color:var(--ink);border:1px solid #b8cbca;background:white;border-radius:7px;padding:8px 12px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #df9304}
+#coverage{color:var(--muted);margin:10px 0 15px}#coverage.partial{background:#fff1cc;color:#704311;border-left:4px solid #be801d;padding:9px 13px}
+section,.card,details{background:white;border:1px solid var(--line);border-radius:12px;min-width:0}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{padding:16px}.amount{display:block;font-weight:650;font-size:clamp(21px,3.1vw,32px);letter-spacing:-.04em}
+.small,small{font-size:13px;color:var(--muted);display:block}section,details{margin-top:14px;padding:18px 20px}
+.pos{color:var(--green)}.neg{color:var(--red)}.line{display:flex;justify-content:space-between;margin-bottom:4px}
+.scroll{overflow:auto;margin-top:12px}table{border-spacing:0;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--muted);background:#f0f6f5}tr:hover td{background:#f1f9f6}tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;max-width:min(335px,45vw);overflow-wrap:anywhere;white-space:normal}
+td:first-child{background:white;font-weight:600}td small{font-weight:400;font-size:12px}
+#trend svg{display:block;width:100%;height:158px;margin:14px 0 6px}#trend{min-height:40px}summary{cursor:pointer;font-weight:650}
+details p{max-width:90ch;margin-top:10px}label{font-size:13px;color:var(--muted)}#filters{margin-top:10px;display:flex;flex-wrap:wrap;gap:9px}select{display:block}
+@media(max-width:720px){#cards{grid-template-columns:repeat(2,1fr)}section,.card,details,header{padding:12px}main{margin-top:8px}th,td{padding:8px}button{padding:9px}#filters label{min-width:0;max-width:100%}}
+</style></head><body><main>
+<header><div class="tag">NFL &nbsp; / &nbsp; BOVADA &nbsp; / &nbsp; PRIVATE</div>
+<h1>Settlement performance</h1><p id="cutoff"></p></header>
+<nav aria-label="Reporting period"></nav>
+<div id="coverage" aria-live="polite"></div>
+<div id="cards"></div>
+<section><div class="line"><h2>Cumulative net P&amp;L</h2><span id="range" class="small"></span></div>
+<div id="trend"></div><div class="line small"><span id="from"></span><span>Daily net · CT</span><span id="through"></span></div></section>
+<section><h2>Settlement by attribution</h2>
+<p class="small">Each ticket counts once. Expected and actual returns use the same priced subset. The paired count shows its size.</p>
+<div class="scroll" id="partition"></div><p class="small" id="support"></p></section>
+<section><div class="line"><h2>Breakdown</h2><button id="reset">Reset breakdown</button></div>
+<div id="filters"><label>View<select id="mode"><option value="cohorts">Original model links</option><option value="markets">Account markets</option><option value="reasons">Unmatched reasons</option></select></label></div>
+<p id="hint" class="small"></p><div id="breakdown" class="scroll"></div></section>
+<details><summary>Coverage and calculation notes</summary><p id="audit"></p>
+<p>Only settled Bovada tickets count. The periods use Central calendar days through the last verified export time, including a partial final day. Lifetime means retained history only. The season starts on the first regular season game date in the pinned schedule. Overlapping periods cannot be added together.</p>
+<p>ROI divides net P&amp;L by settled risk. P&amp;L per bet divides net P&amp;L by settled ticket count. A dash means unavailable. Samples under ten are flagged for context only. Counts do not establish reliability.</p>
+<p>Actual P&amp;L comes from the account. Expected P&amp;L uses risk times unconditional EV at the accepted price. Conditional results and unavailable expectations stay outside paired totals. An original release permission is distinct from its individual row status. Nothing here changes model authorization.</p>
+</details></main>
+<script id="source" type="application/json">__DATA__</script>
+<script>
+const report=JSON.parse(document.querySelector('#source').textContent), periods=report.periods
+const $=id=>document.getElementById(id)
+function el(parent,tag,text,cls=''){
+  const node=document.createElement(tag)
+  node.textContent=text;node.className=cls;parent.append(node);return node
+}
+const money=v=>v==null?'—':v.toLocaleString('en-US',{style:'currency',currency:'USD'})
+const pct=v=>v==null?'—':(100*v).toFixed(2)+'%'
+const color=v=>v>0?'pos':v<0?'neg':''
+const rec=r=>[r.wins,r.losses,r.pushes].join(' / ')
+const date=s=>s.slice(0,10)
+const time=s=>date(s)+' · '+s.slice(11,16)+' CT'
+const pretty=s=>s.replaceAll('_',' ').toLowerCase().replace(/^./,c=>c.toUpperCase())
+let current
+function table(id,rows){
+  const root=$(id);root.replaceChildren()
+  if(!rows.length){el(root,'p','No settled tickets in this selection.','small');return}
+  const t=el(root,'table',''),head=el(el(t,'thead',''),'tr','')
+  for(const name of ['Group','Bets','W / L / P','Risk','Net P&L','ROI','P&L / bet','Paired','Expected','Paired actual','Price changes']){
+    el(head,'th',name).scope='col'
+  }
+  const body=el(t,'tbody','')
+  for(const r of rows){
+    const tr=el(body,'tr',''),cell=(v,c)=>el(tr,'td',v,c)
+    const first=cell(r.label)
+    if(r.info)el(first,'small',r.info)
+    if(r.bets>0 && r.bets<10)el(first,'small','Small sample')
+    cell(r.bets);cell(rec(r));cell(money(r.stake_usd));cell(money(r.pnl_usd),color(r.pnl_usd))
+    cell(pct(r.roi));cell(money(r.pnl_per_bet_usd));cell(r.expected_n)
+    cell(money(r.matched_expected_usd));cell(money(r.matched_actual_usd));cell(r.price_changes)
+  }
+}
+const keys={release:'Release',role:'Role',market:'Market',tier:'Tier',segment:'Segment',kind:'Link'}
+for(const [k,name] of Object.entries(keys)){
+  const label=el($('filters'),'label',name),sel=el(label,'select','')
+  sel.id=k;sel.onchange=breakdown
+}
+function filters(){
+  for(const k of Object.keys(keys)){
+    $(k).replaceChildren(new Option('All',''))
+    for(const value of [...new Set(current.cohorts.map(r=>r[k]).filter(Boolean))].sort())$(k).add(new Option(value,value))
+  }
+  breakdown()
+}
+function breakdown(){
+  const mode=$('mode').value,models=mode==='cohorts'
+  for(const k of Object.keys(keys))$(k).parentElement.hidden=!models
+  $('hint').textContent=models?'Original links can overlap across releases. Never sum these rows. Filters affect this table only.':
+    mode==='markets'?'All settled tickets, counted once by market.':'Cash without a qualifying model link, counted once by reason.'
+  const rows=current[mode].filter(r=>!models||Object.keys(keys).every(k=>!$(k).value||$(k).value===r[k]))
+  table('breakdown',rows.map(r=>models?{...r,label:r.release,info:[
+    r.role,r.market,'Tier '+(r.tier||'—'),'Segment '+(r.segment||'—'),pretty(r.kind),r.signal_basis,
+    ...r.authorization.map(a=>a.status+' · Release permission '+a.release_permission)
+  ].join(' · ')}:{...r,label:mode==='markets'?r.label:pretty(r.label)}))
+}
+function chart(w){
+  const area=$('trend');area.replaceChildren()
+  $('from').textContent=date(w.start);$('through').textContent=date(w.end)
+  if(!w.all.bets){$('range').textContent='';el(area,'p','No settlements in this period.');return}
+  const points=[0],day=new Date(date(w.start)+'T00:00:00Z')
+  while(day.toISOString().slice(0,10)<=date(w.end)){
+    const d=day.toISOString().slice(0,10)
+    points.push(points.at(-1)+(w.daily_cents[d]||0));day.setUTCDate(day.getUTCDate()+1)
+  }
+  const hi=Math.max(...points),lo=Math.min(...points),y=v=>8+140*(hi-v)/(hi-lo||1)
+  $('range').textContent='Low '+money(lo/100)+'   ·   High '+money(hi/100)
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 900 158');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('role','img')
+  svg.setAttribute('aria-label','Cumulative daily net from zero to '+money(points.at(-1)/100))
+  area.append(svg)
+  const range=$('range'),overview=range.textContent
+  svg.onpointermove=event=>{
+    const fraction=(event.clientX-svg.getBoundingClientRect().left)/svg.getBoundingClientRect().width
+    const i=Math.max(1,Math.min(points.length-1,Math.ceil(fraction*(points.length-1))))
+    const when=new Date(date(w.start)+'T00:00:00Z')
+    when.setUTCDate(when.getUTCDate()+i-1)
+    const stamp=when.toISOString().slice(0,10)
+    range.textContent=stamp+' · Day '+money((w.daily_cents[stamp]||0)/100)+' · Cumulative '+money(points[i]/100)
+  }
+  svg.onpointerleave=()=>{range.textContent=overview}
+  function draw(d,stroke,width){
+    const p=document.createElementNS(svg.namespaceURI,'path')
+    for(const [k,v] of Object.entries({d,stroke,fill:'none','stroke-width':width,'vector-effect':'non-scaling-stroke'}))p.setAttribute(k,v)
+    svg.append(p)
+  }
+  draw('M0 '+y(0)+' H900','#9aafae',1)
+  draw('M0 '+y(0)+points.slice(1).map((v,i)=>' H'+(i+1)*898/(points.length-1)+' V'+y(v)).join(''),'#087566',2.5)
+}
+function show(name){
+  current=periods[name]
+  const w=current,r=w.all
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.textContent===name)
+  $('coverage').className=w.coverage==='Partial'?'partial':''
+  $('coverage').textContent=w.coverage+' · '+date(w.start)+' through '+time(w.end)+(w.coverage==='Partial'?' · Available history only. Earlier results are unknown.':'')
+  $('cards').replaceChildren()
+  for(const [title,value,note,tone] of [
+    ['Settled bets',r.bets,rec(r)+' W / L / P',''],['Net P&L',money(r.pnl_usd),'All settled tickets',color(r.pnl_usd)],
+    ['ROI',pct(r.roi),money(r.stake_usd)+' risked',color(r.roi)],['P&L per bet',money(r.pnl_per_bet_usd),w.unmatched.bets+' unmatched',color(r.pnl_per_bet_usd)]]){
+    const card=el($('cards'),'div','','card')
+    el(card,'span',title,'small');el(card,'span',value,'amount '+tone);el(card,'small',note)
+  }
+  chart(w)
+  table('partition',[{...w.signals,label:'Primary signals'},{...w.against,label:'Against model'},{...w.unmatched,label:'Unmatched'},{...w.all,label:'All settled'}])
+  $('support').textContent='Comparable EV covers '+r.expected_n+' of '+r.bets+' tickets. '+(r.expected_n<10?'Insufficient paired evidence for performance conclusions.':'Matched values describe this sample only.')
+  filters()
+}
+const ev=report.evidence
+$('cutoff').textContent='Account cutoff · '+time(periods.Lifetime.end)
+$('audit').textContent='Account run '+ev.accounts_run+' · Link run '+ev.link_run+' · '+ev.gates+' quality checks · Season opened '+report.schedule.opening+'. NFL account records across the export include '+Object.entries(ev.nfl_status).map(([k,v])=>pretty(k)+' '+v).join(', ')+'.'
+$('mode').onchange=breakdown;$('reset').onclick=()=>{$('mode').value='cohorts';filters()}
+for(const name of Object.keys(periods))el(document.querySelector('nav'),'button',name).onclick=()=>show(name)
+show('30 days')
+</script></body></html>

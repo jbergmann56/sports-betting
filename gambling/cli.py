@@ -51,6 +51,37 @@ def cmd_parlays(args, paths: Paths) -> int:
 
 # -- capture -----------------------------------------------------------------
 
+def cmd_ncaafb_refresh(args, paths: Paths) -> int:
+    import subprocess
+    from .betsheets.ncaafb.bowls import refresh
+    try:
+        phases = getattr(args, "include_phases", None)
+        if phases is None:
+            phases = not args.replay
+        if phases and args.replay:
+            raise ValueError("Phase comparisons require a fresh run, not a replay")
+        result = refresh(paths, args.replay, combined=phases)
+        if phases and result.get("status") != "RESULTS_ONLY":
+            try:
+                from .betsheets.ncaafb.morning_phases import publish_daily
+                from .betsheets.ncaafb.morning_report import publish_primary
+                run = Path(result["output"])
+                daily = publish_daily(paths, run)
+                primary = publish_primary(run, run)
+                result = {**primary, "positive_rows": daily["positive_rows"],
+                          "positive_contracts": daily["positive_contracts"], "model_rows": daily["model_rows"],
+                          "capture": daily["capture"], "selection_utc": daily["selection_utc"],
+                          "production": "NO", "daily_betsheet": daily, "original_reference": result}
+            except Exception as exc:
+                print(f"Original R13 reference preserved at {Path(result['output']) / 'original_r13'}", file=sys.stderr)
+                raise ValueError(f"Combined betsheet blocked: {exc}") from exc
+        _emit(result)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+        print(f"NCAAFB refresh failed: {exc}", file=sys.stderr)
+        return EXIT_CHECK_FAILED
+    return EXIT_OK
+
+
 def cmd_fetch(args, paths: Paths) -> int:
     from .bovada import FetchConfig, fetch_board, replay_run
     from .bovada.endpoints import LEAGUES
@@ -325,6 +356,9 @@ def cmd_daily(args, paths: Paths) -> int:
             raise PipelineError("--date is required for NHL and NFL (NFL may use --week instead)")
         if args.sport == "NBA" and getattr(args, "board", None) and not args.date:
             raise PipelineError("a pasted board needs its game date (--date)")
+        if getattr(args, "received_at", None) and not (args.sport == "NFL" and getattr(args, "board", None)
+                                                        and not args.date):
+            raise PipelineError("--received-at is for an NFL pasted board scored by week (--board with --week)")
         if nfl_week_mode and args.week == "auto":
             from datetime import datetime as _dt
             from zoneinfo import ZoneInfo
@@ -349,7 +383,8 @@ def cmd_daily(args, paths: Paths) -> int:
                     capture = capture / "quotes.csv"
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
             m = run_nfl_week(args.week, capture, paths.data_dir, db, games, as_of_utc=args.as_of,
-                             accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths))
+                             accounts_db=_nfl_accounts(args, paths), nfelo=_nfl_nfelo(args, paths),
+                             received_at_utc=getattr(args, "received_at", None))
         elif getattr(args, "board", None):
             if args.sport != "NBA":
                 raise PipelineError("--board is implemented for NBA, and for NFL with --week")
@@ -399,6 +434,11 @@ def cmd_daily(args, paths: Paths) -> int:
         print(f"  history through {h['last_date']} (+{h['espn_rows_added']} ESPN finals)")
     print(f"  {m['outputs']['rows']} rows: {m['outputs']['sheet_status']}")
     print(f"  written to {m['run_dir']}")
+    nb_ = (m.get("inputs") or {}).get("board") or {}
+    if args.sport == "NFL" and nb_.get("exclusion_counts"):
+        print(f"  excluded games (UNSCORED, audit rows kept): {nb_['exclusion_counts']}")
+    if args.sport == "NFL" and nb_.get("received_at_utc"):
+        print(f"  board received {nb_['received_at_utc']} ({nb_['received_at_basis']})")
     v1 = m.get("outputs", {}).get("v1")
     if v1:
         b = (m.get("inputs") or {}).get("board") or {}
@@ -698,6 +738,14 @@ def build_parser() -> argparse.ArgumentParser:
     parlay.add_argument("--limit", type=int, default=8)
     parlay.set_defaults(handler=cmd_parlays)
 
+    bowls = commands.add_parser("ncaafb-refresh", help="Refresh the combined NCAAFB postseason research sheet")
+    bowls.add_argument("--replay", type=Path, metavar="RUN_DIR", help="Replay archived inputs offline")
+    views = bowls.add_mutually_exclusive_group()
+    views.add_argument("--include-phases", action="store_true", help="Combined sheet (default for fresh runs)")
+    views.add_argument("--original-only", dest="include_phases", action="store_false",
+                       help="Publish only the original R13 reference")
+    bowls.set_defaults(handler=cmd_ncaafb_refresh, include_phases=None)
+
     grab = commands.add_parser("fetch", help="Capture Bovada main-market odds to files (read-only)")
     grab.add_argument("--sports", help="Comma list of NFL,NCAAFB,NBA,NCAABB,NHL (default: all)")
     grab.add_argument("--out", help="Capture root directory (default: <data>/captures)")
@@ -785,7 +833,11 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--board", help="NBA, or NFL with --week: pasted board (.json rows, .txt/.md pipe table, NFL: "
                        "ChatGPT long quotes .csv) or a capture quotes.csv, instead of --capture")
     daily.add_argument("--as-of", help="--board: UTC time the pasted lines were read, e.g. 2026-12-07T17:30:00Z "
-                       "(required for a pasted board unless the file carries observed times)")
+                       "(a quote time; required for a pasted board unless the file carries observed times, or for "
+                       "NFL --received-at is given). Must agree with any per-row/capture time in the file")
+    daily.add_argument("--received-at", help="NFL --board with --week: UTC time the manual board was received/"
+                       "processed. Recorded separately, never used as a quote time: sides without a quote time stay "
+                       "null and their games are excluded as MISSING_PREGAME_RECEIPT (audit-only). Not for a capture")
     daily.add_argument("--accounts-db", help="NBA and NFL: accounts SQLite for cash P&L and open exposure "
                        "(default <data>/accounts/accounts.sqlite when present)")
     daily.add_argument("--nfelo", help="NFL: nfelo comparison baseline, a folder written by --fetch-nfelo (or its "
@@ -894,6 +946,12 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "pull":
             sp.add_argument("--apply", action="store_true", help="write STAGED versions and receipts (default: check only)")
             sp.add_argument("--actor", default="exchange-pull")
+    rp = s_commands.add_parser("replay", help="Reconstruct a pinned run from an outbox snapshot (private copy) and "
+                                              "write hash evidence for independent verification")
+    rp.add_argument("snapshot", help="outbox/<UTC> folder")
+    rp.add_argument("--run", help="pinned run id, e.g. NBA_R4_20261112")
+    rp.add_argument("--list", action="store_true", help="list pinned runs in the snapshot")
+    rp.add_argument("--out", help="new work folder for the copy, materialized files and REPLAY_EVIDENCE.json")
     sync.set_defaults(handler=cmd_sync)
     return parser
 
@@ -944,6 +1002,22 @@ def cmd_sync(args, paths: Paths) -> int:
     repo = Path(__file__).resolve().parent.parent
     if args.sync_command in ("status", "pull", "push", "verify"):
         return _cmd_exchange(args, paths)
+    if args.sync_command == "replay":
+        from .sync import replay_evidence as rv
+        if args.list or not args.run:
+            _emit(rv.list_runs(Path(args.snapshot)))
+            return EXIT_OK
+        if not args.out:
+            print("--out is required with --run", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        try:
+            ev = rv.replay_from_snapshot(Path(args.snapshot), args.run, Path(args.out))
+        except rv.ReplayError as e:
+            print(f"replay: {e}", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        _emit({k: ev[k] for k in ("snapshot", "run")} | {"status": ev["replay"]["status"],
+                                                        "evidence": str(Path(args.out) / "REPLAY_EVIDENCE.json")})
+        return EXIT_OK if ev["replay"]["status"] == "PASSED" else EXIT_CHECK_FAILED
     db = Path(args.db) if args.db else paths.database
     if args.sync_command == "preflight":
         report = s.preflight(repo, db, hash_db=args.hash_db)

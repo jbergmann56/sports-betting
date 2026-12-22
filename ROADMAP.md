@@ -1,5 +1,184 @@
 # Migration roadmap — reproducibility before automation
 
+## Consolidated migration status · 2026-12-22 (Claude Code)
+
+This is the single current status. The dated sections below are the detailed log. Definitions:
+- **Implemented:** code and tests exist.
+- **Merged:** on `main`.
+- **Deployed:** the PC scheduler runs it.
+- **Certified:** passed its stated operating gate.
+- **Blocked:** waiting on evidence or an owner decision.
+
+No model authorization, champion/challenger role or historical record was changed to produce this table.
+
+| Sport | Implemented | Merged to `main` | Deployed (PC scheduler) | Certified | Blocked / open |
+| --- | --- | --- | --- | --- | --- |
+| **NBA** | Runtime N0–N8; 7 AM morning, noon and 5 PM intraday refresh; sealed runs and pins; certification dashboard; CLV/closing recovery; cash windows | Yes (through #120, #125, #127) | Yes, but from local branch `local/nba-deploy-20261218` (`af996cc`): 15 commits not on GitHub, 144 behind `main`, 42 uncommitted files (D1) | **Seven-day gate met 12/22 (7/7, 12/16–12/22)**: 410 sealed files intact, captures match their receipts, and both releases reproduced on the PC and independently in the cloud. Exceptions: 12/17 late start; 12/19–12/22 on commits not on GitHub. Owner sign-off pending ([review](docs/operations/morning-routine.md#seven-day-review-2026-12-16-to-2026-12-22-claude-code-2026-12-22)) | RC1 2/30 and Kelly 0/30 prospective pairs (research); Clippers split-identity production block stays |
+| **NFL** | Phases 1–15 (calibration and Kelly research with modeling); scheduled kickoff captures; sealed runs, model-only exchange view | Yes (#79, #108, #110, #118). #84 (Bovada stale-cache fallback) still open | Yes: morning plus pre-kickoff triggers through Jan 11, 2027; 12/21 18:16 CT run OK, 24 rows, pinned | C19 watch week closed 12/17. Phase 5 seven-day certification open (12/12–12/18 window failed). Phase 10 operational sign-off open | NFL-B05 tie evidence; Jan 11 transition and final package retention (Phase 15); postseason needs separate approval |
+| **NHL** | Plan B pasted-line V11 scorer; official schedule and PuckCast capture certified; V11 challenger registered (0015); data-gate tooling | Partly (#72, #74, #75) | No app daily runs since 11/28. V11 runs are produced outside the app and pinned overnight | Golden `NHL_DAY0_20261112` replays from pins (12/21) | Results reconciliation; checkpoint reproduction (V11 runs not replayable, recovery bundle); automated daily scoring integration; Grand Salami has no release |
+| **NCAABB** | Phases 1, 3, 4 (verified intake, retrospective history, season 2027 research boards); V4 champion USER_CONFIRMED (0016) | **Yes, 12/22**: #123, #124, #128, #82 (merge commits; integration suite 1,761 tests OK) | No. Migration 0016 applies on the next normal migrate | Golden `NCAABB_V4_20261101` PASSED 12/22 with both external inputs recovered by hash | B14/C4 Week 8 (week labels, eligible population, timed results, linked pre-tip features); B15/C7 Dec 1 standalone V1 equivalence (source missing); Dec 16 tip conflict; no scheduler task |
+| **NCAAFB** | R13 bowl research refresh; standardized sheet, workbook and report (production NO) | Partly (#126). #70 chronology and #71 ML rule open since 12/10 | Yes: 7 AM research refresh daily (12/19–12/21 OK; 12/22 05:18Z manual run, 179 positive research rows) | Golden `NCAAFB_20261102` replays from pins (12/21). Delivery not certified | #70/#71 review; full migration after the bowls; postseason validation commitments |
+| **Exchange (S3)** | `sync status/pull/push/verify/replay`; all-sport account redaction | Yes (#117, 12/22) | Snapshot `20261222T050251632671Z` in the Drive outbox | **Accepted 12/22** (Codex) | Flagged user-observation sources in snapshots (D4) |
+| **Accounts** | Import, cleanse, link /5, weekly report; NBA/NFL/NCAABB cash windows | Yes | Manual Tuesday step | Dec 15 export reconciled | Next Bovada export not yet supplied; current exposure unknown past 12/15 |
+
+Owner decisions and evidence needed:
+- **D1 (deployment):** the NBA scheduler checkout runs 15 local commits that are not on GitHub, plus 42 uncommitted files. Push or back up that branch, then reconcile it into `main` through a PR so the deployed code is reviewable and recoverable. Until then, "merged" does not mean "deployed" for any sport.
+- **D2 (NBA certification):** the gate was met on 12/22 and the review is written. Berg signs off, or holds sign-off until D1 puts the deployed code on GitHub.
+- **D3 (accounts):** the next Bovada export (after 12/15) for the backup, import, cleanse and reconciliation workflow.
+- **D4 (privacy):** the accepted snapshot holds two NHL sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash). The model-data README allows this for private, non-public snapshots. Decide whether future snapshots withhold flagged sources. Withholding them would stop the NHL research runs that pin them from replaying from a snapshot. The same decision applies before the NCAABB master is registered in the live store.
+
+## Phase 4 · NCAABB daily scoring candidate · December 21, 2026
+
+- [x] Build one season 2027 research command with pinned releases, chronological inputs, separate modes, cash revision and delivery verification. See [daily workflow](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md).
+- [x] Compare December 16–18 and 20–21 frozen ledgers and test a held-out neutral matchup. December 16 matched all 516 rows with prepared inputs. A one-hour tip disagreement prevented a full modern export. December 17 matched 168 rows from prepared inputs. The new command reproduced 258, 273 and 324 scored rows on December 18, 20 and 21.
+- [ ] B15 / C7 remain open for December 1 standalone V1 equivalence. November 26 compatibility replay reproduced 13 archived files with archived clocks, pandas 2.3.3 and LF serialization. The current exporter uses refund-on-push EV for integer V5 lines. It changed 18 historical EV values with no positive-signal flips.
+- [ ] B14 / C4 require original season week labels, eligible game population, time-stamped results and linked pre-tip features. Confirm the missing prior and resolve the December 16 tip conflict before releasing affected rows. Review, integration and installed-version checks remain open.
+
+## Phase 3 · NCAABB retrospective history · December 21, 2026
+
+- [x] Check schema-6 account continuity, baseline settlements and the November 16 rounding discrepancy against raw transactions. Replaying the same new synthetic settlement twice produced one additional decision with no duplicated cash. The December 17 difference is a ledger revision.
+- [x] Keep verified attribution independent from model agreement. A private review covered 379 previously unmatched pregame singles. Positive ticket-side EV under frozen V4, V5 or both is a retrospective diagnostic. Changing model agreement across archived snapshots, missing eligible reference inputs and timing exceptions stay unresolved.
+- [x] Exercise [the optional comparison export](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) against December 18 and the separate December 21 blocked and inferred-week runs. Original signals, release permissions, tiers, scores, EV, actual cash and account links remain unchanged. The new research controls show exact segments and a distinct comparison across season stages.
+- [ ] Installation awaits review of this change and its Phase 1 base. Week 8 authority, missing source evidence and original ticket links remain separate. A changed account fingerprint requires a new review.
+
+## NCAABB Phase 1 · December 21, 2026
+
+- [x] Implement and locally exercise receipt validation, as-of scores, neutral-site orientation, one export revision, account coverage and a blocked board. See the [daily workflow](gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md). December 17 model values held across two ledger revisions. December 18 replay preserved 360 contracts. December 21 matched 41 games, 222 offered sides, 58 moneyline comparisons and 492 model rows. The isolated inferred-week fixture retained 25 positives. Live scoring stayed blocked.
+- [x] Local checks with `python -m unittest discover -s tests -p "test_ncaabb*.py" -v` passed 103 and skipped two external fixtures. `node tests/inline_boards.cjs` passed. Private workbook and browser checks covered the positive and all-blocked views. The unavailable original handoff test bundle was replaced by independent checks.
+- [ ] Review, integration and deployment remain separate. Keep Week 8 certification, original quote identity and timing, missing priors and remaining ticket attribution open. No model, historical EV, tier, authorization or realized P&L change.
+
+## All-sports in-chat default · December 19, 2026
+
+- [x] Adopt the final [eight-column NHL chat design](docs/betsheets/all-sports-inline.md) across sports. Preserve Central order, release identity, evidence and full exports.
+- [x] PR #101 isolates private filters by board. On head 7dc6d0a, `node tests/inline_boards.cjs` reproduced the second table showing two rows instead of one. After the fix it passed, including delayed saves, restore, reset and expansion. `python -B -m unittest tests.test_nfl_inline_layout tests.test_nfl_phase4` passed all 8 tests. Display only. No model release or data snapshot used, and no historical scores, EV, tiers, authorization or real P&L changed.
+- [x] Browser checks on the NFL v4 projection passed eight headers, positive and all-row counts, role filtering, prior EV expansion, rolling cash and EV sorting, and reset. No scoring, account, deployment or certification change.
+
+## NFL Phase 1 — Week 15 input integrity, December 18, 2026
+
+- [x] Verify the sealed Dec 16 board against the original 96 typed sides. Corroborate all 16 starts, including SF at LAC, against two independently captured boards and the schedule.
+- [x] Separate receipt time from manual read time. Keep missing quote times unscored, preserve each observed side time, reject time conflicts and distinguish kickoff issues from games already started.
+- [x] Record the [Week 15 timing correction and verification](docs/research/implementations/2026-12-18-nfl-week15-timing.md). The paste has no verified quote receipt. The separate Dec 17 evening capture keeps its own prices.
+- [x] Phase 2 verified scorer replay and isolated the moneyline, cutoff and contract identity defects. The independent validation is in commit `8d0c2ef`.
+
+## NFL Phase 3 — reporting corrections, December 18, 2026
+
+- [x] Prepare the [version 4 reporting candidate](docs/research/implementations/2026-12-18-nfl-phase3-reporting.md) with conditional moneyline reporting, actual snapshot cutoffs, priced contract IDs and filtered counts.
+- [x] Check historical replay and new weekly output separately. Preserve the Phase 1 timing exclusions.
+- [x] V4 review, integration and deployment recorded under Phase 5. NFL-B05 remains open under Phase 6 for authenticated tie evidence. Calibrated Adjusted Kelly and broader cash coverage carry forward to Phases 7 and 8.
+
+## NFL Phase 4 — betsheet functionality, December 18, 2026
+
+- [x] Add [interactive NFL review](docs/research/implementations/2026-12-18-nfl-phase4.md) with positive/all rows, role, model, tier, market, status and movement filters.
+- [x] Validate nfelo comparisons, prior-run movement, linked ticket status and settled segment cash on saved inputs.
+## NFL Phase 5 — testing and certification, December 18, 2026
+
+- [x] Rebuild the complete Week 15 feed, independently audit the manual prices and verify all 96 sides across four releases. See [test evidence](docs/research/implementations/2026-12-18-nfl-phase5.md).
+- [x] Run regression and frozen replays. Document weekly defaults, checks and remaining limits.
+- [x] Reject archive substitutions by checking each logged run time and sealed identity.
+- [x] Address review findings on future quotes, registry checks, revision identity and later reconciled ticket views.
+- [x] Verify authorized integer spreads and totals independently of the conditional moneyline gate.
+- [ ] Complete seven clean scheduled days on the reviewed version. The Dec 12–18 window failed. Keep certification, owner approval and deployment separate.
+
+## NFL Phases 6–10 — approved December 18, 2026
+
+This is the authoritative NFL continuation plan. [Plan B](docs/research/nfl/PLAN_B.md) supplies the research protocols. Phase 6 runs alongside the independent Phase 5 certification of [PR #85](https://github.com/jbergmann56/sports-betting/pull/85) at `f9bbae63f316dcbd18da350eb43ac4fdc8c466e9`. Deployment and the earlier consolidation decision do not satisfy the seven-day requirement. No phase changes recorded authorizations or historical scores. Approval covers the roadmap and execution of Phase 6. Phase 7 research was subsequently requested on December 18. Phase 8 research followed on December 18. Phase 9 evaluation followed on December 19. Phase 10 monitoring began December 19.
+
+### NFL Phase 6 — Probability calibration and model refinement
+
+The [market eligibility audit](docs/research/nfl/2026-12-19-phase6.md#full-game-rules-and-market-eligibility) verified 67 full-game selections against raw responses. Published tie and push treatment is documented. Historical terms and rare-event probability validation remain open.
+
+The December 19 grader now tracks the remaining 11 original forecasts by release role, market and tier. It keeps unresolved and disputed games separate from decisive outcomes and statistical refunds. The paired evidence and validation gates remain open.
+
+**In progress.** [December 18 research and reproducibility record](docs/research/nfl/2026-12-18-phase6.md) and [December 19 provisional grade](docs/research/nfl/2026-12-19-phase6.md). Retain both models. The [December 20 update](docs/research/nfl/2026-12-20-phase6.md) corroborates 20 of 22 originals and grades 14 of 15 joint games. New England at Kansas City remains open. No qualifying pair across 942 repeated game-market observations. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
+
+- [ ] Validate prospective out-of-sample performance of the frozen champion and challenger on matched pregame contracts. Keep the original October protocol distinct from December slate releases.
+- [x] Assess available calibration by market and segment. Compare prior-only calibration with unchanged predictions, two-sided market prices and nfelo on eligible observations. Recheck on prospective data before changing calibration.
+- [ ] Resolve regular-season moneyline ties and validate integer spread and total push probabilities separately. Preserve conditional results and unknowns where evidence is missing.
+- [x] Evaluate coherent joint scores and outcomes, investigate inactive and underperforming segments and record uncertainty, holdout coverage and a retain or refine decision. The experimental score mixture covers all three historical misses. Both research variants are frozen for 15 Week 15 games. Pregame event identities are pinned and the [offline grader](docs/research/nfl/2026-12-18-phase6.md#week-15-result-verification) awaits independent results. Neither is authorized.
+
+Exit requires a reproducible report, verified prospective evidence and defensible decisions for each market. No improvement is an acceptable result. Missing evidence stays open.
+
+### NFL Phase 7 — Adjusted Kelly and bankroll methodology
+
+**Research decision recorded.** [Phase 7 evidence and reproducibility](docs/research/nfl/2026-12-18-phase7.md). Withhold joint sizing. Independent validation remains open.
+
+- [x] Reproduce the original exposure and duplicate identity defects and verify the separate keyed correction on physical scenarios.
+- [x] Verify single application of predictive uncertainty in controlled scenarios and test prior-season uncertainty sensitivity.
+- [ ] Validate predictive uncertainty independently on new forecasts and authenticate actual scenario-aligned open exposure.
+- [x] Assess correlation and synthetic open exposure. Backtest growth, drawdowns and loss risk against single-contract baselines. Joint Kelly is unsupported on current evidence.
+- [ ] Replace the quarter-Kelly display comparison only after independent validation and separate approval.
+
+### NFL Phase 8 — Actual profitability and attribution
+
+**Completed for the reconciled December 15 export.** [Scope, exclusions and reproduction](docs/research/nfl/2026-12-18-phase8.md). Recheck future packages as they become available.
+
+- [x] Reconcile the standing Bovada package and replay every NFL ticket against sealed runs. Report unmatched coverage. No additional original links qualified.
+- [x] Add rolling look-backs by release, market, tier and segment with sample sizes, wins, ROI and P&L per bet. Compare expected and realized performance on matched records only.
+
+### NFL Phase 9 — Champion and challenger evaluation
+
+**In progress.** [December 19 release and segment decision](docs/research/decisions/2026-12-19-nfl-phase9.md). Keep all four roles unchanged. No matched December champion/challenger forecast in the 18-run audit.
+
+- [x] PR #100 pinned 20 bookmaker responses and their metadata separately and verified priced offers against raw feeds. Original report reproduced byte for byte. No retrospective admission.
+- [x] Freeze original first forecasts and all six pair comparisons. Evaluate available results separately from independent validation.
+- [ ] Compare REV2-CAL, W8 Full Slope and shadows prospectively. Validate promotion, restriction and retirement proposals on an independent holdout. Weeks 16–18 are reserved for the next observation window.
+- [x] Submit formal release and segment recommendations for a separate authorization decision. No new permissions requested.
+
+### NFL Phase 10 — Operational maturity
+
+December 19 review tightened scheduled evidence checks for complete input pins, full semantic
+replay, scheduled event coverage and earliest kickoff. All three scheduled runs passed again.
+
+**In progress, December 19.** The [monitoring and recovery record](docs/operations/nfl-phase10.md)
+documents the read-only checks, all three scheduled replays, isolated v3 fallback and v4 restoration,
+and the application-owner acceptance checklist. Seven-day certification and operational sign-off remain open.
+
+- [ ] Integrate approved changes through the application owner. Automate calibration, performance, drift and data-quality monitoring.
+- [ ] Test rollback, set recertification intervals and complete operational acceptance with documented release and data identities.
+
+## NFL betsheet Phases 11–15
+
+Approved December 19, 2026. Apply the [permanent all-sport work split](docs/engineering-policy.md#betsheet-and-modeling-sessions). Phases 5–10 continue independently. Phases 5, 8 and 10 cover operations and accounting. The research in 6, 7 and 9 remains with modeling. Their betsheet deliverables are approved calibration integration, faithful Kelly display and release parity respectively. Pending research never expands production permissions. See the [separate NFL modeling backlog](docs/handoff/NFL_MODELING_BACKLOG.md).
+
+### NFL Phase 11 — Betsheet completeness and usability
+
+- [x] Verify the common eight-column NHL-style chat view, persistent board-specific filters and sorting, Central chronology, positive EV default and all rows.
+- [x] Distinguish release roles and permissions, Full and Adjusted Kelly, original segment sample and P&L per bet in details, prior values, missing data and blocked reasons.
+- [x] Verify desktop and mobile interaction and parity with the full HTML, CSV, JSON and Excel records.
+
+[December 19 Phase 11 verification](docs/betsheets/nfl-inline-layout.md#phase-11-verification) covers the private v4 projection. Review and integration remain separate.
+
+### NFL Phase 12 — Odds history and line movement
+
+- [x] Track observed opening, prior, current and closing prices with timestamps, line and total changes, prior/current EV and differences. Distinguish newly positive and lost edges.
+- [x] Expand chronological price history, identify stale or missing quotes and report closing-line value on comparable contracts. Predictive analysis stays with modeling.
+
+[Phase 12 verified December 19](docs/betsheets/nfl-inline-layout.md#phase-12-price-history). The private projection keeps historical prices, original EV and optional retrospective comparisons separate. Both replayed boards have no qualifying close yet. A synthetic test verifies comparable closing arithmetic. Review and merge are separate from deployment.
+
+PR #108 recheck covered receipt drift and revised kickoff chronology. All 82 focused checks passed. Both private replays remained byte-identical.
+
+### NFL Phase 13 — Profitability and performance dashboard
+
+- [x] Extend Phase 8 with settled wins, losses, pushes, net P&L, P&L per bet, ROI and matched expected versus realized results.
+- [x] Show 7, 30, 60, 90, 180 and 365 days, season and lifetime by release, market, tier and segment. Report counts, insufficient coverage, unmatched tickets and original attribution.
+
+[December 19 Phase 13 dashboard verification](docs/betsheets/nfl-performance.md) reconciled eight private settlement views against the December 15 package. The 90-, 180-, 365-day, season and lifetime figures cover only the available portion. Model attribution and comparable expected returns remain limited. Reporting is complete for this package. Future exports require the same reconciliation. No scoring, certification, authorization or schedule changes.
+
+PR #110 review follow-up on December 20. Broad research signals and against-model links use their own sealed research status and never inherit production permission. The new regression failed before the fix. The same two test commands passed 71 and 47 checks after the correction. All eight private reporting windows reproduced unchanged.
+
+### NFL Phase 14 — Wager tracking and exposure reporting
+
+- [x] Identify linked placements, pending, settled, unmatched and duplicate records. Reconcile voids, refunds and corrections. Compare accepted, current and closing prices.
+- [x] Report authenticated open exposure by game, market and model, overlaps and opposing positions. Preserve approved Kelly method versions. Read-only accounting with no stake management.
+
+[December 20 verification](docs/betsheets/nfl-positions.md) covers the private ledger, wallet replay and exposure snapshots. The current board is beyond account coverage. Current exposure stays unknown pending a reconciled export. Same-line closing calculations, opposing sides and reversals required synthetic tests. No changes to models, permissions, stakes or ongoing schedules.
+
+### NFL Phase 15 — Operational automation and season rollover
+
+- [x] Rehearse [daily operations and isolated recovery](docs/operations/nfl-phase15.md). Check releases and replay parity, week selection, game and market gaps, missed launches, dated retrieval and season packaging. Six boards verified across December 19–20. The late Sunday launch remains an incident. Regression checks cover same-time retirements and malformed extra launches.
+- [ ] Verify live weekly transitions and incident notifications through January 11, reconcile gaps and retain the final package on immutable storage.
+- [ ] Require owner acceptance, regression parity and annual recertification before any new-season launch. Postseason requires separate approval. Model selection and training remain separate.
+
 # Current Plan B status — 2026-12-01
 
 The NHL Plan B implementation is operational for frozen V11 scoring from manual pasted sportsbook lines. Full archived replay, partial-slate conservation/recovery, delivery publication, official NHL schedule capture, staged historical-results refresh, and PuckCast provenance validation are implemented and covered by passing CI. The daily historical-refresh wrapper is `gambling.betsheets.nhl.run_with_history`; it stages a read-only historical update before invoking the unchanged scorer and records hashes in `workflow_inputs.json`.
@@ -598,8 +777,19 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
   - [x] NHL recovered Dec 6-10 runs (code): `nhl_runs pin-recovered` verifies a ChatGPT recovery bundle against its SHA256SUMS and pins nine runs as `NHL_V11_RECOVERED_*` research runs with model-only score ledgers (7 account columns + `gs_pnl_scope` dropped); guard extended to workbooks and account-bearing JSON. Not replayable (original state, intake and logs missing). Reconstructed state not registered (paper/snapshots stop Nov 23). Open: apply to live on a copy first.
   - [x] NHL overnight rehearsal (code): `gambling/modeldata/nhl_overnight.py` + `scripts\nhl_overnight.bat` + `scripts\register_nhl_overnight_task.ps1`; copy-only, report with morning apply commands; tests `tests/test_nhl_overnight.py`. Open: NHL results dataset (gate NOT_STARTED), live apply of Dec 3-5 pins after review.
   - [x] NHL results candidate dataset (code): `gambling/modeldata/nhl_results.py` registers a results file as STAGED `NHL/GAME_RESULTS_CHATGPT_CANDIDATE` with a deterministic quarantine file and coverage report; tests `tests/test_nhl_results.py`. Rehearsal on a scratch database: Dec 10 file 498 rows, 494 imported, 4 quarantined; NHL gate PASS_WITHOUT_RUN_PINS there. Open: primary-source checks and per-day schedule counts from ChatGPT, live apply on the PC (single writer), publishing.
+  - [x] NCAABB V4 champion confirmed (registry): migration `0016_ncaabb_v4_champion_confirmed.sql` appends a `USER_CONFIRMED` status row (user approval 2026-12-15; original `INFERRED` row kept; no tier, eligibility or sizing change); tests `tests/test_ncaabb_v4_confirmation.py`. Recorded, not implemented: fold the Dec 1 `ncaabb_betsheet` V1 package into `python -m gambling` after a comparison with `ncaabb_operational`; NCAABB master on Drive.
 - [x] S2 data gate: `python -m gambling.modeldata gate` (`gambling/modeldata/gate.py`, tests `tests/test_modeldata_gate.py`) runs lossless, point-in-time, idempotent re-import, source, run-pin and authority checks on a private copy; NBA history on the Dec 7 backup: PASS_WITHOUT_RUN_PINS (no run pins yet). S0 Drive source search and S5 restore test done 2026-12-08 (reports kept privately in `data/catalog/20261208_drive/`).
-- [x] S3 package exchange: `python -m gambling sync status|pull|push|verify` (`gambling/sync/exchange.py`, tests `tests/test_sync_exchange.py`, docs `docs/model-data/exchange.md`); exchange folder `G:\My Drive\Analytics\Gambling\exchange`. Four of five exchange acceptance tests pass on synthetic packages; the cross-assistant output-hash test and the first real package are open.
+- [x] S3 package exchange (**accepted 2026-12-22**): `python -m gambling sync status|pull|push|verify` (`gambling/sync/exchange.py`, tests `tests/test_sync_exchange.py`, docs `docs/model-data/exchange.md`); exchange folder `G:\My Drive\Analytics\Gambling\exchange`. Four of five exchange acceptance tests pass on synthetic packages; the cross-assistant output-hash test and the first real package are open.
+  - [x] 2026-12-19 first real inbound package (ChatGPT → PC): `chatgpt-nba-r4-replay-20261112-4a72884d528e`, 47-row NBA R4 Nov 12 results bridge, IMPORTED on the live database as version 17 STAGED; no authority change.
+  - [x] 2026-12-21 first Claude-originated model-only package `claude-nba-r4-replay-forecasts-20261112-a46d9745a0c3` (frozen NBA R4 Nov 12 replay forecasts, 12 rows) in the Drive inbox; `sync verify` ok, `pull --apply` IMPORTED/STAGED on a scratch database, Drive copy byte-identical.
+  - [x] 2026-12-21 `python -m gambling sync replay` (`gambling/sync/replay_evidence.py`, tests `tests/test_sync_replay_evidence.py`): rebuilds a pinned run from a private copy of an outbox snapshot, replays it with the unchanged scorer and writes hash evidence. Scratch rehearsal: NBA_R4_20261112 PASSED twice; normalized forecasts `c965625c…` equal to the archived expected output.
+  - [x] 2026-12-21 PC: Claude package IMPORTED live (version 18 STAGED); five golden fixtures registered after a verified backup (owner approval); NBA/NCAAFB/NFL/NHL golden replays from pins PASSED, NCAABB skipped (external package).
+  - [x] 2026-12-21 first real snapshot `20261221T184117314540Z`: verify ok, NBA_R4_20261112 replay PASSED on Windows/Python 3.12.7 (max diff 7.8e-16; normalized hash `578aae52…` vs Linux 3.13 `c965625c…`).
+  - [x] Snapshot withdrawn: NBA daily-run account context was not redacted (account check covered NFL only). Fixed in PR #117 (`inventory_account_pins`, all sports; push refuses leftover account data), tests `tests/test_sync_exchange_account_pins.py`.
+  - [x] 2026-12-22 withdrawn snapshot deleted; corrected snapshot `20261222T050251632671Z` published (db `0f3dba40…`, catalog `f8a02760…`, 612 account pins withheld, 0 private paths in catalog, verify ok locally and on Drive); NBA_R4_20261112 replay PASSED (Windows 3.12.7, normalized `578aae52…`).
+  - [x] 2026-12-22 Codex: Claude package verified; versions 17/18 STAGED and lossless; fixture replay PASS on Windows 3.12.7 (`578aae52…`, same as Claude's PC replay) and Linux 3.13.18 (`56d4c03d…`, one Adjusted_Kelly cell off the archive). Acceptance by fixture tolerance, not exact hashes.
+  - [x] 2026-12-22 Codex independently verified snapshot `20261222T050251632671Z`; **S3 accepted** (Berg, 2026-12-21 23:57 CT). All five exchange acceptance tests met.
+  - [ ] Codex: independent `sync replay` on the published snapshot; cross-assistant parity is declared only after Codex's hashes match.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
@@ -927,5 +1117,177 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [ ] Remaining Plan B gates: B5-B7 historical attribution coverage, B14 fresh feature-input certification, and B15 generalized fresh-date adapter certification. B18 display and B19 workbook generation are complete for the recovered Dec. 5 archive. Plan B stands at 34/39 provisionally complete (87.2%). See the input-recovery report and `docs/research/implementations/2026-12-07-ncaabb-plan-b-cash-export.md` for gate-by-gate status.
 - [x] Adopt detailed reporting for every scheduled model-work run across all sports; policy and both assistant entry points updated. NBA/NHL automation prompts updated; NHL remains paused.
 
+## NFL consolidation (PR #73 implementation, 2026-12-14)
+
+- [x] C15 strict INTACT seal gate (linker /3), unconditional vs decisive probabilities, matched expectation cohorts (weekly report /3), canonical NFL look-back keys, full-contract semantic reproduction with archived authority, dual-run inventory hardening.
+- [x] C23 model-only exchange view of sealed NFL runs; daily NFL pins use it; store inventory; `sync push` redacts account-bearing pins from the outbox copy.
+- [x] C16 database-only reproduction of all 12 Week 14 runs on a live-DB copy (REPRODUCED_FROM_STORE, semantic EXACT).
+- [x] C17 model-only exports + PR #73 comparator run (receipt `docs/research/nfl/2026-12-14-nfl-consolidation-model-only-receipt.json`).
+- [x] Owner decision (2026-12-14, option a): live store keeps the 22 account-bearing NFL pins; `sync push` redacts them from the outbox copy (rehearsed on a live-DB copy: 22 pins, 11 runs, verify ok).
+- [x] PR #79 independent verification findings corrected (explicit chronology, probability validation, common retro schema, typed semantics, full view conservation, new_vs_previous and v1 rebuild, whole-database outbox scan with private staging, tightened guard).
+- [x] Scope change 2026-12-15 (personal app): privacy scans report instead of block; no further security work; only rule kept: no account data committed to the public repo.
+- [x] PR #79 CI (2026-12-15): `tests/test_nfl_exchange.py` runs the frozen scorer, so it is skipped where the model environment is absent and runs in the `modeldata` CI job.
+- [x] C18 real 2026-12-15 import with linker /3 (DQ run 7 PASSED, link run 1, weekly report balanced).
+- [x] C19 watch week closed 2026-12-17: every completed run CERTIFIED; two stale-capture failures documented (owner accepted). C5 met on three Week 15 slates.
+- [x] C20 repository consolidation authorized for integration via PR #79. [Independent C15/C17 verification](docs/research/decisions/2026-12-18-nfl-consolidation-verification.md) completed December 18. SQLite trailing-comment compatibility fixed without editing migrations. This workstream closes on merge.
+- [ ] Separate operational follow-up for Claude Code: verify the deployed V4 commit and scheduled week. No change in release authority.
+
 ## NBA morning run: unpriced future date (2026-12-15)
 - [x] A date whose games are all `NOT_OFFERED` is reported as `NO_PRICED_GAME` instead of stopping the run (`gambling.pipeline.common.priced_games`, `nba_run.run_nba_board`; test `test_unpriced_future_date_is_reported_not_fatal`).
+
+## Temporary worktrees (December 18, 2026, local)
+
+- [x] Adopt the [worktree checks](docs/branch-strategy.md#worktree-checks). Verified three merged tips against fetched `origin/main` at `895bb76` with `git merge-base --is-ancestor` and removed their checkouts. Moved NFL phases 1 and 2 under `.worktrees/Sports-Betting/`. Verified all five branch tips and matching SHA-256 hashes for the history database copies. No model or accounting changes.
+
+## NBA betsheet priorities — December 21, 2026
+
+- [x] [P0 attribution copy replay](docs/reconciliation/2026-12-21-nba-p0-verification.md) verified placement gates, sealed receipts, prior-version protection and cash conservation.
+- [x] Independently checked the official game book against the original placement records and captured outcome IDs. Linker /5 preserves the original model views on replay.
+- [x] Verify atomic publication by injecting a ticket insert failure and checking the prior link version remains intact.
+- [x] [P1 NBA cash attribution](docs/reconciliation/2026-12-21-nba-cash-windows.md) calculates distinct ticket counts and settled net P&L for four complete Central weeks and YTD across local deliveries. Full-year reporting awaits continuous account coverage from January 1.
+
+- [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
+
+The 7 AM Central job recorded 6/7 clean mornings through December 21. All 35 original files verified intact on recheck. RC1 has 2/30 pairs and Kelly has 0/30 qualifying dates.
+Both December 20 refreshes passed. The next check is the live closing-feed audit. See the
+[NBA delivery contract](docs/betsheets/nba-inline-layout.md).
+
+### High priority
+
+- [x] Evaluate paired pregame markets on incomplete boards with frozen V3 research only. Keep incomplete native inputs unscored and retain all missing sides.
+- [x] Include signed American odds alongside each selection in the short sheet, inline view, CSV and Excel.
+- [x] Generate a standardized chronological interactive NBA chat view with filters, counts, comparison EV, Kelly, cash and evidence.
+- [x] Generate a rolling seven-day dashboard from morning log attempts, capture receipts, sheet counts, seals and frozen replays.
+- [ ] Review after seven consecutive clean mornings, December 22 at the earliest. Recheck capture receipts, archives, sheet counts and frozen replays before certification.
+- [x] Reconcile the two Clippers names in research and preserve the frozen evidence. The production block remains active pending the separate RC1 evaluation below.
+
+### Medium priority
+
+- [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
+- [x] Verified December 21 [closing recovery](docs/operations/nba-clv.md#recovery-after-a-missed-tip) and feed audit on 10 events. The sealed report covers 528 model rows, including 48 outside the closing window for Denver at LA Clippers. No pending rows. All 44 focused tests passed and the offline recovery reproduced the CSV and feed audit byte for byte.
+- [ ] Compare overall and conflict-free coverage on additional slates before changing sampling.
+- [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
+- [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
+
+[Implementation checks and historical replay results](docs/reconciliation/2026-12-18-nba-sheet-priorities.md)
+
+## NBA certification — December 18, 2026
+
+- [x] Keep manual tests and extra task launches in the dashboard audit table outside the scheduled streak. Preserve the morning log and replay gates. A manual pass never fills a missed or failed morning.
+- Verification: python -m unittest tests.test_nba_priorities tests.test_cli_morning (15 passed). Includes delayed start, explicit manual, extra launch, missing day, failed scheduled run and exact legacy annotation matching.
+
+## Worktree maintenance (December 18, 2026)
+
+- [x] Install the [local Windows cleanup task](docs/operations/worktree-cleanup.md). Check origin/main every 15 minutes and verify a standalone recovery before retiring idle merged temporary checkouts. Preserve branch references and leave unresolved work in place.
+- Verification on Windows with Python 3.12.7 passed all 12 tests using python -B -m unittest discover -s tests -p test_worktree_cleanup.py -v. The first scheduled run returned 0, observed the merged NBA checkout and protected the initial NFL checkout, locked deployment, active research and primary repository. Removal and recovery tested on disposable repositories. No scoring or accounting changes.
+
+## NBA intraday and identity follow-up — December 18, 2026
+
+- [x] Intraday implementation for noon and 5 PM CT with fresh Bovada snapshots, sealed movements and separate task logs. Noon passed. The 5 PM boundary fix merged in #103. Both December 20 checks are scheduled.
+- [x] Research-only Clippers identity reconciliation and paired structural comparison on four sealed slates. [Evidence and next gate](docs/reconciliation/2026-12-18-nba-clippers-intraday.md).
+- [ ] RC1 prospective shadow evaluation approved and active. December 19 had no Clippers matchup on the morning board, 0/30 pairs and no confirmed misses. Keep R4 unchanged pending finals, evaluation and separate approval.
+
+### NBA inline and intraday verification — December 19, 2026
+
+- [x] Carry the NBA evidence and multi-date rules into the permanent [eight-column chat layout](docs/betsheets/nba-inline-layout.md). Keep the full exports.
+- [x] Reproduce the 5 PM tip boundary and isolate started or live events before scoring. The [isolated replay](docs/operations/morning-routine.md#nba-intraday-refresh-2026-12-18) preserved 18 upcoming quotes and recorded 36 model rows on a database copy.
+- [ ] Check the next automatic refresh against its raw capture and exclusion report. The historical blocked attempt remains unchanged.
+
+## NCAAFB postseason research refresh (December 18, 2026, local)
+
+- [x] Verified all four missing Week 13 results. Repeating the original 480-row experiment changed 96 Shadow EVs and zero tiers.
+- [x] Added [the 2026 refresh command](docs/sports/ncaafb.md#december-2026-postseason-research-refresh), fresh market and scoreboard archives, game coverage, and a fail-closed playoff opponent check. Original model authority is unchanged.
+- [x] Ran `python -m gambling ncaafb-refresh` and `--replay data/daily/NCAAFB/2026-12-18/20261218T193002Z_ce5bd187`. Input and frozen output hashes matched. The run yielded 35 confirmed games, seven pending listings and one positive row. Verified both HTML views and reopened the workbook. Local evidence is in that run's analysis_report.md and run_receipt.json.
+- [x] Ran `python -m unittest discover -s tests -p "test_ncaafb*.py"` (237 passed) and `python -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution` (passed).
+- [x] Recheck opponents on every pull and extend the research calculation to confirmed semifinal and title games.
+
+The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z_4f427476`. It includes four bowl finals and excludes the live game. Replay `20261218T194154Z_52552656` matched and the positive set was unchanged. The wider suite ran 1,355 tests with 70 skips, three Windows temp database cleanup errors and three parlay hash failures from local line endings. All nine checked parlay assets matched their Git HEAD digests. See the final run's analysis_report.md for details.
+
+### NCAAFB phases 3–5, December 18, 2026
+
+- [x] Implement a pinned Windows morning job, archive separate source clocks, track changed prices, lines and new positives and support offline replay. See [deployment and test evidence](docs/research/implementations/2026-12-18-ncaafb-refresh.md).
+- [x] Investigate ML restrictions and spread thresholds. Integrate published SP+ as an unverified comparison. Evaluate outcome-only margin, win and total candidates on 119 held-out games. [Keep the existing authority](docs/research/decisions/2026-12-18-ncaafb-bowls.md).
+- [x] Grade eligible pregame research records, aggregate calibration and paper performance, and read verified account cash separately with an explicit reviewed-link gate. No history or account writes.
+- [ ] Collect future finals and extend reviewed pre-bet links when evidence exists. Historical market validation requires authentic pregame Bovada prices for the seasons being tested.
+
+### NCAAFB morning comparisons · 2026-12-19
+
+- [x] Integrate the existing 7 a.m. refresh (8d0260f) with main (3d47738)
+  and publish both frozen phases separately from R13 and the 8 a.m. review.
+- [x] With NCAAFB_DATA pointing to the private data root,
+  `python -m unittest discover -s tests -p "test_ncaafb*.py"` passed 252 tests.
+  `python -m unittest scripts.research.test_ncaafb_p6 scripts.research.test_ncaafb_p7 tests.test_chat_display`
+  passed 34 tests. `python -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution` passed.
+- [x] Archived run 20261220T034301Z_f480a9cb reproduced 350 original rows
+  and both sets of 204 priced forecasts. Twelve new rows remained unscored.
+  The sealed 34-game commitment stays independent of all new daily quotes.
+- [x] Integration check against e256769. The same commands above passed 253
+  NCAAFB and 34 research/display tests plus the original replay.
+  `python -S -m unittest tests.test_ncaafb_morning_phases` passed the core
+  command test and skipped five model tests without NumPy and SciPy.
+  Offline browser checks on the merged template passed for the 770-row view.
+
+### NCAAFB morning postseason challenger · 2026-12-20
+
+- [x] Add an outcome-only view to the 7 a.m. combined sheet on base
+  `0ec240e7c637c026acb30aa652cf543704aea259`. Preserve both 8 a.m. validations.
+  See [study and hashes](docs/research/decisions/2026-12-20-ncaafb-postseason-challenger.md).
+- [x] With `NCAAFB_DATA` set, `python -B -m unittest discover -s tests -p "test_ncaafb*.py"`
+  passed 258 tests. The December 20 board was blocked before the seal.
+  A later selection simulated in memory matched all 31 forecasts and four exclusions.
+  The staged combined view matched the archived 770-row ledger, 166 positive
+  signals and coverage CSV byte for byte on run 20261220T135033Z_24fd1e67.
+- [x] `python -B -m unittest scripts.research.test_ncaafb_postseason scripts.research.test_ncaafb_p6 scripts.research.test_ncaafb_p7`
+  passed 24 tests. `python -B -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution`
+  passed. No historical price, score, authorization or cash changes.
+
+### NCAAFB combined morning report · 2026-12-21
+
+- [x] Make the combined betsheet primary for fresh runs. Preserve root R13
+  history, both original 8 a.m. validations and independent verification.
+  Base `1c3f89b141a2367a383e0f66af3eea3edea7163e`. No historical score,
+  eligibility, sizing, role or cash changes.
+- [x] `python -B -m unittest discover -s tests -p "test_ncaafb*.py"`
+  passed 263 tests with the model environment and private archives. The
+  December 21 run `20261221T130003Z_8051da27` replayed 0 positive R13
+  rows and 170 combined signals, 90 distinct sides and 35 games. The
+  original and combined ledger hashes matched. The original golden replay
+  `python -B -m tests.golden.replay --fixture NCAAFB_20261102 --require-execution` passed.
+- [x] The private Phase 7 archive test tried to create a new pregame lock
+  after kickoff and correctly refused it. Running the Phase 6, Phase 7,
+  matched and postseason tests with a temporary copy of the verified
+  original commitment in place of new lock creation passed 31 tests.
+  Neither the lock function nor the validation checkouts changed.
+
+## 2026-12-21 — NCAABB original cash attribution
+
+Implemented an opt-in running account history store and independent 4W and calendar coverage checks. The backup replay and synthetic chronology, duplicate, authorization and new-settlement checks passed. Broader calendar history still requires complete reconciled account evidence. No promotion of a new model or changes to original settlements.
+
+### NCAAFB postseason challenger moneylines · 2026-12-21
+
+- [x] Add eligible, post-seal moneyline EV and diagnostic Full Kelly to
+  combined comparisons, filters, workbook, CSV and positive counts. Preserve
+  zero allocation, original records, both 8 a.m. cohorts and Phase 6/7 overlap.
+  Base `d6d1c0c0582ce4309b36077314d253840e1ae228`. The existing 7 a.m.
+  task remains pinned until a separate deployment.
+- [x] `python -B -s -m unittest discover -s tests -p "test_ncaafb*.py" -v`
+  passed 264 tests with private data, including 62 priced sides and eight
+  blocked sides on the 7 a.m. snapshot. `python -B -s -m tests.golden.replay
+  --fixture NCAAFB_20261102 --require-execution` passed with identical results.
+  `python -m gambling audit` and `python -m gambling replay --date 2026-11-11`
+  exited 0.
+- [x] Reprice a private copy of `20261221T165526Z_3c52c491` with
+  `morning_phases.publish_daily` and `morning_report.publish_primary`.
+  Parent receipt SHA-256 `963ef47e6a4cfdbd81e32914098552c47e183892a7cf51d2cf5d3561eb525ef3`.
+  Selection 16:55:41 UTC, quote 16:50:37 UTC, comparison 18:46:18 UTC.
+  All 748 existing records matched apart from the new scoring clock.
+  Of 68 challenger rows, 60 scored and 26 were positive. Four repeat
+  appearances stayed blocked. CSV, interactive board and Excel matched on
+  all 191 positive rows and 89 distinct sides. No settlement, retroactive
+  authorization, new probability model or validation change.
+- [x] `python -B -s -m unittest discover -s tests -v` ran 1,623 tests.
+  1,550 passed, 70 skipped and three unrelated parlay SHA-256 checks
+  failed with Windows CRLF conversion. Verified those files differ from
+  Git only in line endings. All five `test_parlay_research_v3.py` tests
+  passed in a separate copy using unconverted `git show d6d1c0c:<path>`
+  bytes. Archived evidence was left untouched.

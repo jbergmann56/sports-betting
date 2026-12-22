@@ -86,6 +86,13 @@ def load(csv_path: Path, source_json: Optional[Path] = None) -> dict:
     return {"rows": rows, "source": src}
 
 
+def _probability(value):
+    p = float(value)
+    if not 0 <= p <= 1:
+        raise ValueError("invalid published probability")
+    return p
+
+
 def baseline(row: Optional[dict], market: str, side: str, line: Optional[float]) -> dict:
     """Baseline for one quoted side. ``status`` is a supported status, or why nothing is supplied."""
     if row is None:
@@ -93,14 +100,14 @@ def baseline(row: Optional[dict], market: str, side: str, line: Optional[float])
     if market == "Total":
         return dict(status="UNSUPPORTED_TOTAL")
     if market == "Moneyline":
-        p = float(row["nfelo_home_probability_close"])
+        p = _probability(row["nfelo_home_probability_close"])
         return dict(status="WIN_PUBLISHED_TIE_HANDLING_UNSPECIFIED", p_win=p if side == "Home" else 1 - p)
     if market == "Spread":
         ref = float(row["nfelo_home_line_close"]) * (1 if side == "Home" else -1)
-        if line is None or abs(float(line) - ref) > 1e-8:
+        if line is None or not abs(float(line) - ref) <= 1e-8:
             return dict(status="LINE_MISMATCH")
         key = "nfelo_" + side.lower() + "_cover_prob_close"
-        return dict(status="EXACT_PUBLISHED_SPREAD", p_win=float(row[key]))
+        return dict(status="EXACT_PUBLISHED_SPREAD", p_win=_probability(row[key]))
     return dict(status="UNSUPPORTED_MARKET")
 
 

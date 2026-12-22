@@ -17,7 +17,7 @@ same inputs as for a capture (N3 exit criterion). Rules:
   ``gambling.sqlite`` (source named), else left **unknown**. A time is never invented.
 * A quote read at or after a known tip is refused (pregame only). With an unknown tip the board is scored but its
   freshness is ``HISTORICAL_OR_UNVERIFIED``.
-* Incomplete games (any of the six prices missing) are refused with the list of gaps; nothing is filled in.
+* Incomplete games retain absent sides. Only paired pregame markets can enter V3 research.
 * The raw supplied file is stored unchanged in the run folder and hashed.
 """
 from __future__ import annotations
@@ -104,14 +104,25 @@ def parse_pipe_table(text: str, date: str) -> list[dict]:
         away, home = _team(m.group(1)), _team(m.group(2))
         sa, sh = re.fullmatch(_PRICE, cells[1]), re.fullmatch(_PRICE, cells[2])
         tot = re.fullmatch(r"(\d+(?:\.\d+)?)\s*O/U\s*([+-]?\d+)(?:\s*/\s*([+-]?\d+))?", cells[5], re.I)
-        if not sa or not sh or not tot:
+        blank = {"", "-", "—"}
+        if any(not match and cell not in blank for match, cell in
+               ((sa, cells[1]), (sh, cells[2]), (tot, cells[5]))):
             raise PipelineError(f"table row {n} ({cells[0]}): cannot read spread/total cells {cells[1:3] + [cells[5]]}")
-        if abs(float(sa.group(1)) + float(sh.group(1))) > 1e-9:
+        if sa and sh and abs(float(sa.group(1)) + float(sh.group(1))) > 1e-9:
             raise PipelineError(f"table row {n} ({cells[0]}): away/home spreads are not mirror images")
-        g = dict(date=date, away=away, home=home, away_spread=float(sa.group(1)),
-                 away_spread_odds=float(sa.group(2)), home_spread_odds=float(sh.group(2)),
-                 away_ml=float(cells[3]), home_ml=float(cells[4]), total=float(tot.group(1)),
-                 over_odds=float(tot.group(2)), under_odds=float(tot.group(3) or tot.group(2)))
+
+        def ml(cell):
+            if cell in blank:
+                return None
+            if not re.fullmatch(r"[+-]?\d+", cell):
+                raise PipelineError(f"table row {n}: invalid moneyline {cell!r}")
+            return float(cell)
+
+        g = dict(date=date, away=away, home=home,
+                 away_spread=float(sa[1]) if sa else -float(sh[1]) if sh else None,
+                 away_spread_odds=float(sa[2]) if sa else None, home_spread_odds=float(sh[2]) if sh else None,
+                 away_ml=ml(cells[3]), home_ml=ml(cells[4]), total=float(tot[1]) if tot else None,
+                 over_odds=float(tot[2]) if tot else None, under_odds=float(tot[3] or tot[2]) if tot else None)
         if tip_col is not None and tip_col < len(cells) and cells[tip_col]:
             g["start_utc"] = cells[tip_col]
         out.append(g)
@@ -182,11 +193,6 @@ def load_board(path: Path, *, as_of_utc: Optional[str], slate: str, scoring_db: 
         raise PipelineError(f"board: {exc}") from None
     if board_date != slate:
         raise PipelineError(f"board is for {board_date}, not the slate {slate}")
-    gaps = sorted({f"{q['description']} {q['market']} {q['side']}" for q in cap
-                   if q["quote_status"] in ("MISSING_QUOTE", "BLOCKED_INCOMPLETE_GAME") and q["odds_american"] is None})
-    blocked = sorted({q["description"] for q in cap if q["quote_status"] in ("MISSING_QUOTE", "BLOCKED_INCOMPLETE_GAME")})
-    if blocked:
-        raise PipelineError(f"incomplete games on the board (nothing is filled in): {blocked}; missing: {gaps[:12]}")
     espn = _espn_starts(scoring_db, slate)
     sources, unknown = {}, []
     for game in dict.fromkeys(q["description"] for q in cap):
@@ -208,13 +214,14 @@ def load_board(path: Path, *, as_of_utc: Optional[str], slate: str, scoring_db: 
             unknown.append(game)
     rows = []
     for q in cap:
-        o = float(q["odds_american"])
+        o = q["odds_american"]
+        missing = q["quote_status"] == "MISSING_QUOTE"
         rows.append({**dict.fromkeys(CAPTURE_FIELDS, ""), **{k: q[k] for k in (
             "sport", "event_id", "description", "start_utc", "market", "side", "selection", "snapshot_as_of_utc")},
-            "line": "" if q["line"] in ("", None) else f"{float(q['line']):.1f}", "odds_american": f"{o:g}",
-            "odds_decimal": f"{1 + (o / 100 if o > 0 else 100 / -o):.6f}", "live": "0", "physical_game": "1",
+            "line": "" if q["line"] in ("", None) else f"{float(q['line']):.1f}", "odds_american": "" if o is None else f"{o:g}",
+            "odds_decimal": "" if o is None else f"{1 + (o / 100 if o > 0 else 100 / -o):.6f}", "live": "0", "physical_game": "1",
             # offered as asserted by the user; the separate freshness/verification fields carry the caveat
-            "quote_status": "OFFERED_PREGAME", "status_detail": "USER_SUPPLIED_UNVERIFIED",
+            "quote_status": "MISSING_QUOTE" if missing else "OFFERED_PREGAME", "status_detail": "USER_SUPPLIED_UNVERIFIED",
             "source_attempt_id": "USER_PASTED", "source_variant": f"user_pasted_{fmt}"})
     return dict(source_kind=USER_PASTED, format=fmt, rows=rows, raw_path=path, raw_sha256=sha(path),
                 as_of_utc=as_of, start_sources=sources,
@@ -235,6 +242,8 @@ def games_from_capture_rows(rows: list[dict], slate: str) -> list[list]:
         by.setdefault(r["description"], {})[(r["market"], r["side"])] = r
     out = []
     for game, gg in by.items():
+        if len(gg) != 6 or any(q["quote_status"] != "OFFERED_PREGAME" for q in gg.values()):
+            continue
         away, home = game.split(" @ ")
         f = lambda m, s, k: float(gg[(m, s)][k])  # noqa: E731
         out.append([slate, game, away, home, f("Spread", "Away", "line"), f("Spread", "Away", "odds_american"),

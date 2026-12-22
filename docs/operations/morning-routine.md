@@ -34,7 +34,7 @@ Outputs: one folder per run, `data\daily\NBA\runs\<run date>\<run time>\`. The p
 Register the task once, in PowerShell. Run it as yourself, not as Administrator, so it runs under your account:
 
 ```
-$a = New-ScheduledTaskAction -Execute "C:\Github\Sports-Betting\scripts\morning_nba.bat"
+$a = New-ScheduledTaskAction -Execute "C:\Github\Sports-Betting\scripts\morning_nba.bat" -Argument "daily"
 $t = New-ScheduledTaskTrigger -Daily -At 7:00AM
 $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 Register-ScheduledTask -TaskName "Gambling NBA morning" -Action $a -Trigger $t -Settings $s -Force
@@ -45,7 +45,7 @@ Register-ScheduledTask -TaskName "Gambling NBA morning" -Action $a -Trigger $t -
 
 Commands:
 - Check it: `Get-ScheduledTaskInfo "Gambling NBA morning"` (LastRunTime, NextRunTime, LastTaskResult).
-- Run it now: `Start-ScheduledTask "Gambling NBA morning"`.
+- Run a manual test with `scripts\morning_nba.bat` (no argument). This writes a manual marker. Reserve the scheduled task for the trigger.
 
 Lines move and some games post late, so run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
 
@@ -166,3 +166,93 @@ Each NFL run folder is sealed like an NBA one. `archive verify` and `reproduce` 
 
 ### A listed date with no prices (fixed 2026-12-15)
 Bovada can list a later game before posting its lines (all six main-market sides `NOT_OFFERED`). The NBA frozen scorer needs at least one fully priced game, and such a date used to stop the whole `morning NBA` run (12/14 and 12/15, "Quotes must have twelve fields per game"), so that run's sheet was not recorded. Now a date without a fully priced game is listed under `dates_not_scored` with `NO_PRICED_GAME` and the other dates are scored, sealed and recorded as usual.
+
+## NBA verification dashboard — December 18, 2026
+
+After recording the morning exit, the batch runs
+`python -m gambling.pipeline.nba_certification --backup "G:\My Drive\Analytics\Gambling\run_archive"`.
+For historical checks add `--through YYYY-MM-DD`. Use `--data PATH` to select another data root.
+Open `data/reports/nba-certification/latest.html`. Each check also writes a dated report.
+The optional mirror is read only and used only for absent folders. A local seal failure stays visible.
+
+The seven-day window uses Central dates in morning.log, including late starts. Direct daily CLI runs
+cannot fill gaps. Run the registration above when upgrading. The one daily trigger passes
+`daily` to the batch. Its first launch at or after 07:00 CT counts, including delayed wake.
+Earlier and extra launches are audit only. Direct batch tests without that argument are manual.
+Task Scheduler Run and Start-ScheduledTask reuse the daily argument and cannot distinguish a manual
+start from a delayed trigger in an unfilled slot. Use the no-argument batch for testing.
+Legacy unmarked runs count unless identified by an exact start and capture ID in the append-only
+`data/logs/nba-manual-attempts.jsonl` (one JSON object per line with start, capture, reason).
+Never edit morning.log. A missing daily run or any failed counted attempt breaks the streak. Check exit,
+NBA capture receipt and quote hashes, combined ledger hash and row counts, intact archives and
+both native releases' feature and forecast replays. Disclose future NO_PRICED_GAME dates without
+failing an otherwise clean run. A research-only day without both native replays cannot certify.
+These checks address operational reliability. They do not establish complete game coverage or model validity.
+A short streak does not change the morning exit code. Dashboard generation errors are logged in
+data/logs/nba-certification.log. Review seven clean days manually before signing off.
+
+### Seven-day review, 2026-12-16 to 2026-12-22 (Claude Code, 2026-12-22)
+
+The dashboard (`20261222T070750710037.html`) shows **7/7 consecutive clean days**. Each counted day was rechecked independently:
+
+| Day (CT) | Run | Start | Rows | Seal (run + slate files) | Capture copy = receipt quotes | Replay, PC | Replay, cloud (Linux, Python 3.13.18) | Code |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12/16 | `20261216T130314Z` | 7:00 | 156 | 56 files, 0 mismatches | yes | REPRODUCED | R4/R3 forecasts and features IDENTICAL | `895bb76` (in `main`) |
+| 12/17 | `20261217T182236Z` | **12:17** | 36 | 56, 0 | yes | REPRODUCED | forecasts WITHIN_1E-9, features IDENTICAL | `895bb76` |
+| 12/18 | `20261218T130307Z` | 7:00 | 144 | 56, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `895bb76` |
+| 12/19 | `20261219T130321Z` | 7:00 | 48 | 61, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `9bd4d55` (not on GitHub) |
+| 12/20 | `20261220T130321Z` | 7:00 | 120 | 61, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `7f89492` (not on GitHub) |
+| 12/21 | `20261221T130322Z` | 7:00 | 120 | 61, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `032b717` (not on GitHub) |
+| 12/22 | `20261222T130317Z` | 7:00 | 36 | 59, 0 | yes | REPRODUCED | IDENTICAL / IDENTICAL | `af996cc` (not on GitHub) |
+
+How each check was run:
+- Seals: every file listed in each run and slate `run_archive.json` was re-hashed on the PC, 410 files in total.
+- Capture: the slate's `inputs/capture_quotes.csv` equals the original `data/captures/<capture>/quotes.csv`, and every capture folder holds its raw Bovada bodies and metadata receipts.
+- Cloud replay: `python -m gambling reproduce <slate>` at `main` `09797ba` on the staged slate inputs. Input hashes matched on all seven days.
+- 12/21 intraday: noon (`20261221T180002Z`, commit `befb5c1`) and 5 PM (`20261221T230002Z`, commit `0a14762`, 120 rows, 5 original-model positive-EV, 27 pins) both report OK.
+
+Exceptions (disclosed, none breaks the dashboard rule):
+1. **12/17 late start, 12:17 PM CT.** The PC was asleep at 7:00. It counts under the Central-date rule.
+2. **12/16 and 12/17 were first reported as "backup run".** On the 12/22 dashboard they show `local`, with seals intact.
+3. **NO_PRICED_GAME on 2026-12-18** in the 12/16 and 12/17 runs. No game on that date had all six main-market sides pregame, so it was correctly not scored; 12/18 had its own clean run.
+4. **Manual 12/18 20:32 BLOCKED launch.** Audit only (deployment test, zero pregame games). It does not count.
+5. **Code changed five times inside the window, and four of the counted mornings plus both 12/21 intraday runs ran commits that are not on GitHub** (branch `local/nba-deploy-20261218`). Model outputs are not affected: the cloud replays at `main` reproduce every day's frozen R4/R3 forecasts and features. But the deployed sheet code for 12/19 onward cannot be reviewed or rebuilt from the repository until that branch is pushed (ROADMAP D1).
+
+**Result:** the operating gate (seven clean scheduled mornings, archive intact, both releases reproduced) is met. Owner sign-off is Berg's. No scheduler, model, tier or authorization change was made by this review.
+
+## NBA intraday refresh (2026-12-18)
+
+Register from the operational checkout with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install_nba_intraday.ps1`.
+The separate **Gambling NBA intraday** task runs daily at noon and 5 PM Central time in the
+signed-in Windows session. It requests wake, skips missed slots and ignores overlapping
+launches of itself. The 7 AM job, certification log and independent research schedules stay separate.
+
+Run `python -m gambling.pipeline.nba_intraday` for a fresh manual pull. Every run writes
+its own Bovada raw capture and a sealed `data/reports/nba-intraday/<UTC>/report.json`.
+The scheduled log is `data/logs/nba-intraday.log`. Inspect the report status before relying on
+a sheet. NO_PREGAME and NO_PRICES are explicit empty outcomes. Failed capture, identity
+or freshness checks never select an older feed. An ingest can succeed even if later stages
+fail. Check the report for the capture and sheet IDs before retrying.
+
+The standard daily run, ledger, pinning and account joins use that capture. The baseline
+is the previous sealed local public-feed slate. Pasted boards are skipped. Changes are in
+`changes.csv` alongside the report. Preserve the original signed odds, lines, quote IDs,
+quote times, EV and basis for both observations. No prior price, suspended, stale and off-board
+states are separate. A changed line is a different contract. Its displayed EV difference
+describes the two offers, not closing-line value. The morning archive copy includes prior
+daily runs and captures; keep the local comparison reports separately.
+
+At the intraday cutoff, a cached pregame label can survive the scheduled tip.
+Exclude every side of an event if any row is live or its start is at or before the cutoff.
+The original capture is ingested unchanged. If exclusions occur, compare the report's
+`quotes_sha256` with the raw capture and `pregame_sha256` with the sealed sibling
+`pregame.csv`. Check `cutoff_utc`, `excluded_events` and `excluded_rows` before
+interpreting off-board changes. With no upcoming events, expect NO_PREGAME.
+Stale or future observations and missing quote IDs on offered upcoming sides still block.
+
+On December 19, capture `20261219T230002Z_6fa864` included Portland at Charlotte
+with a 23:00 UTC tip and a 22:57:11 UTC quote. The refresh finished at 23:00:04 UTC.
+An isolated replay at that cutoff using the noon baseline excluded the six started sides.
+All 18 remaining observations matched the source, with 36 ledger rows, 25 pins and
+intact sheet and comparison seals. The replay used a database copy and did not replace
+the failed run.

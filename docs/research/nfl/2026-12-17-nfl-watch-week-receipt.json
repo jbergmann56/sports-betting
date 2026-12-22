@@ -1,0 +1,31 @@
+{
+  "record": "NFL consolidation C19 watch week close and C5 Week 15 slate comparison",
+  "prepared_utc": "2026-12-18T00:45:00Z",
+  "prepared_by": "Claude Code",
+  "owner_decision": "2026-12-17 18:28 CT: week with two failures accepted",
+  "verifier_code": "feature/nfl-consolidation-c15-c23 @ 309b595 (gambling.pipeline.nfl_archive.reproduce_nfl_run)",
+  "runs_produced_by_code": "895bb76ae4a3e09e01b4620641457542437c1560",
+  "input_bundle_sha256": "88fd3882c8b071263f0ed48e2a34cadbcc039d166307c9667c264c841b51eec8",
+  "runs": [
+    {"run_id": "20261215T003427Z", "week": "2026-W14", "slot": "Mon pre-kickoff", "result": "REPRODUCED", "certification": "CERTIFIED", "seal": "ORIGINAL_SEAL",
+     "run_archive_sha256": "54f9297f66a108c56970dc734bb9a9452bd78e8764186016a9bf6f11e2e270a3", "betsheet_v1_sha256": "48a345f26a7d97032390e447295dff5b326c24427e9851f157914afca9814b6b"},
+    {"run_id": "20261215T133110Z", "week": "2026-W15", "slot": "Tue 7:30 AM", "result": "REPRODUCED", "certification": "CERTIFIED", "seal": "ORIGINAL_SEAL",
+     "run_archive_sha256": "b2bc14938d603704f5e15149f9e42053b55b85df0ce6f461ce157621a30bd81f", "betsheet_v1_sha256": "14a90ca4d1d88fc70153647da19b58fb71bd913c634ed12c2d343f818d45c6b7"},
+    {"run_id": null, "week": "2026-W15", "slot": "Wed 7:30 AM", "result": "NO_RUN", "reason": "capture 20261216T133107Z_5cd347 FAILED: STALE CDN Age 3542s > 900s on all variants"},
+    {"run_id": "20261216T161102Z", "week": "2026-W15", "slot": "manual pasted board", "result": "INCOMPLETE", "reason": "inputs written, no manifest, not recorded"},
+    {"run_id": "20261216T161154Z", "week": "2026-W15", "slot": "manual pasted board", "result": "REPRODUCED", "certification": "CERTIFIED", "seal": "ORIGINAL_SEAL",
+     "run_archive_sha256": "682423738ef1164f5193ed2460ccd0885ff25560809f5bb95f7395c39038940c", "betsheet_v1_sha256": "2a8492b58ae02cf9a6af70ad57da05fe832bf6f5d0e2e8f8cedf7c3c2c7c38bb"},
+    {"run_id": null, "week": "2026-W15", "slot": "Thu 7:30 AM (ran 12:17 PM)", "result": "NO_RUN", "reason": "capture 20261217T182534Z_0a26e0 FAILED: STALE CDN Age 99016s; newest lastModified 2026-12-16T14:52:00Z"},
+    {"run_id": "20261218T001606Z", "week": "2026-W15", "slot": "Thu pre-kickoff", "result": "REPRODUCED", "certification": "CERTIFIED", "seal": "ORIGINAL_SEAL",
+     "run_archive_sha256": "79296496c2c45730a57f2836df12a94bc4e369ad2253f6e9d3429eac7627e0d3", "betsheet_v1_sha256": "ff5adc5fa732f1ba744f9a10f38736c44acaa66fd8816de615cc8e6a3b93f26f"}
+  ],
+  "c5_week15": {
+    "slates": ["20261215T133110Z", "20261216T161154Z", "20261218T001606Z"],
+    "rows_each": 384,
+    "row_keys_identical": true,
+    "rev2_probability_changed_at_unchanged_line": 0,
+    "probability_changed_at_unchanged_line": {"NFL_W8_FULL_SLOPE_20261026": 13, "NFL_W8_FULL_SLOPE_SLATE_20261208": 9, "all_with_price_change": true},
+    "pasted_board_unscored": {"rows": 24, "reason": "KICKOFF_NOT_INDEPENDENTLY_VERIFIED"},
+    "unexplained_material_differences": 0
+  }
+}

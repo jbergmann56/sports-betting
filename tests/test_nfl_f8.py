@@ -138,9 +138,9 @@ class PipelineRerun(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             kw = dict(as_of_utc="2026-11-29T19:00:00Z")
             a = run_nfl_week(12, fix / "w12_quotes.csv", Path(t), None, fix / "history.csv",
-                             now=datetime(2026, 11, 28, 14, 0, tzinfo=timezone.utc), **kw)
+                             now=datetime(2026, 11, 29, 19, 1, tzinfo=timezone.utc), **kw)
             b = run_nfl_week(12, fix / "w12_quotes.csv", Path(t), None, fix / "history.csv",
-                             now=datetime(2026, 11, 28, 15, 0, tzinfo=timezone.utc), **kw)
+                             now=datetime(2026, 11, 29, 19, 2, tzinfo=timezone.utc), **kw)
             self.assertIsNone(a["previous_run"])
             self.assertEqual(b["previous_run"], a["run_dir"])
             rd = Path(b["run_dir"])
@@ -176,7 +176,7 @@ class KickoffVerification(unittest.TestCase):
                 w.writeheader()
                 w.writerows(data)
             m = run_nfl_week(12, board, Path(t) / "out", None, fix / "history.csv",
-                             as_of_utc="2026-11-29T19:00:00Z", now=datetime(2026, 11, 28, 14, 0, tzinfo=timezone.utc))
+                             as_of_utc="2026-11-29T19:00:00Z", now=datetime(2026, 11, 29, 19, 1, tzinfo=timezone.utc))
             self.assertTrue(any(v == UNVERIFIED_KICKOFF_REASON for v in
                                 m["inputs"]["board"]["excluded_reasons"].values()))
             with open(Path(m["run_dir"]) / "betsheet_v1.csv", newline="", encoding="utf-8") as f:

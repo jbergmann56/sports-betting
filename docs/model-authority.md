@@ -1,5 +1,9 @@
 # Model authority registry and migration controls
 
+## NFL weekly reporting candidate · December 18, 2026
+
+Pipeline v4 distinguishes the recorded release authorization from qualification of an individual moneyline. The binary REV2 and W8 releases provide no tie probability. For new outputs the NFL adapter reports decisive-outcome values and withholds production qualification when the tie probability is unknown. Frozen historical actions and recorded authorizations stay intact. No model, coefficient, release role, calibration, migration or deployment changed. NFL-B05 still requires verified tie evidence. See the [Phase 3 review](research/implementations/2026-12-18-nfl-phase3-reporting.md).
+
 ## Current repository evidence
 
 The existing SQLite migration files `0004_model_registry.sql` and `0005_seed_model_registry.sql` register **18 historical releases**, map **29 legacy aliases**, and attribute the **10,173 archived score rows**. The `model_predictions` view deduplicates 858 shared NCAAFB component observations without altering the original `model_scores` rows. These are results documented in the current branch; a fresh automated audit is required when promoting to `main`.
@@ -43,6 +47,7 @@ Original V13 paired-moneyline source archive recovered with exact November 4 sou
 | 2026-11-25 | `NCAAFB_SPREAD_PP_V2_20261028`, `NCAAFB_SPREAD_CONTINUOUS_V1_20261023`, `NCAAFB_ML_W8PLUS_RULE`, `NCAAFB_OU_RESEARCH` | `gambling/models/ncaafb/w8plus_legacy.py` (frozen replay) | Golden `NCAAFB_20261102`; 186/186 archived rows; rerun identical within 1e-9 | **None**: PP-V2 and ML rule stay wager-authorized as registered; continuous V1 stays challenger (not authorized); OU stays research with zero allocation |
 | 2026-11-25 | `NBA_R4_V27_20261030` (champion), `NBA_R3_20261029` (challenger) | `gambling/models/nba/r4_legacy.py` (frozen replay) | Golden `NBA_R4_20261112`; 12/12 archived rows; rerun identical within 1e-9 | **None**: R4 stays wager-authorized champion; portfolio Adjusted Kelly stays shadow/not certified; R3 shown BLOCKED (artifacts missing) |
 | 2026-11-25 | `NCAABB_V4_PROD_THROUGH2025` | `gambling/models/ncaabb/v4_legacy.py` (frozen replay + master append) | Golden `NCAABB_V4_20261101`; 35/35 archived rows; full rerun identical | **None**: V4 stays wager-authorized champion; action classes follow the recorded `stake_eligible` (7 tier-Lean rows eligible), flagged for review; V5 shadow and V4 validation release not on the sheet (no scorer for this board) |
+| 2026-12-15 | `NCAABB_V4_PROD_THROUGH2025` | Registry migration `0016_ncaabb_v4_champion_confirmed.sql` | `tests/test_ncaabb_v4_confirmation.py` | Champion role **confirmed by the user** (evidence `INFERRED` to `USER_CONFIRMED`, new row effective 2026-12-16 00:39 UTC; the original row and its inferred 2026-10-06 date are kept). No role, tier, eligibility, sizing or Kelly change |
 | 2026-11-28 | `NFL_REV2_CAL_20261024`, `NFL_W8_FULL_SLOPE_20261026` | `gambling/models/nfl/live.py` + `gambling/pipeline/nfl.py` (week driver: frozen `score.py`, only Week-10 literals parameterized; `UNVALIDATED_GENERALIZED_WRAPPER`) | Week-10 driver text byte-identical to the frozen file; Nov 10 board reproduced by the converter; 36/36 archived rows reproduced by daily runs (1e-12) | **None** — releases, tiers, calibration and wagering flags unchanged; new weeks are not yet validated (M3/M4) |
 | 2026-11-28 | `NBA_R3_20261029` (challenger), `NBA_MODEL_AUTHORITY_V3_FULL_MARKET` (probability layer) | `gambling/models/nba/fullmarket.py` + `gambling/pipeline/nba_fullmarket.py` (frozen R3 scorer recovered from ChatGPT V4.14; V3 layer hash-checked) | Nov 28 handoff regression: R4 3/3 and R3 1/1 original-tier contracts, Full Kelly exact, push-aware EV equals ChatGPT within rounding; 128/128 V3 tiers equal native scorer tiers | **None** — R4 stays champion; R3 challenger, never authorized; V3 broad probabilities shadow for authorization; Adjusted Kelly shadow only |
 | 2026-11-28 | `NBA_R3_20261029` (challenger) | `gambling/models/nba/r3_legacy.py` + opt-in `daily NBA --r3-release-dir` (ChatGPT `feature/nba-r3-recovery` consolidated onto the V4.14 reconciliation) | Pinned manifest `0b7a7519…` = in-repo `legacy_models/nba_r3`; adapter path reproduces the Nov 28 R3 fixture within 1e-9; real R3 on the archived Nov 12 board leaves every R4 champion row unchanged | **None** — opt-in only; R3 stays CHALLENGER, not wager-authorized; registry `ARTIFACTS_MISSING` status not migrated |
@@ -63,3 +68,26 @@ The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksu
 2026-12-09 attribution: the NBA look-back (`retro_nba`) also groups settled tickets by broad V3 EV bucket for research rows. This is reporting only; no release, tier rule or registry role changed.
 
 2026-12-09 look-back calibration columns (observed vs predicted) added to `retro_nba` segments. Reporting only; no release, tier rule or registry role changed.
+
+2026-12-18 NCAAFB. [R1 research](research/decisions/2026-12-18-ncaafb-bowls.md)
+evaluates separate outcome-only candidates. No release promotion, registry
+mutation, published-forecast certification or postseason betting authorization
+is granted. R13, all prior forecasts, stakes and recorded authorizations remain
+unchanged. The 2026 playoff extension uses the same retrospective research
+scope. Reviewed account links affect reporting only.
+
+2026-12-19 NCAAFB morning comparison. The frozen R13 release and all original
+eligibility decisions remain unchanged. `NCAAFB_JOINT_ANALOG_P6_20261219_V1`
+and `NCAAFB_P7_JOINT_TILT_20261219_V1` are research only. Their full Kelly
+is diagnostic and scored rows have zero adjusted allocation. No promotion,
+refit, change to original authorization or replacement of the December 19
+forward commitment is part of this integration.
+
+2026-12-21 NCAAFB postseason pricing. The combined view may compare
+`NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220` against eligible Bovada pregame
+moneylines for research only. Receipt SHA-256
+`9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17`.
+Use sealed win probabilities without refitting or shrinkage. Full Kelly
+is diagnostic, adjusted Kelly zero. No spread, total, cash attribution,
+allocation or model promotion. The original releases and both forward
+validation cohorts remain unchanged.

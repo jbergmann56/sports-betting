@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFL · Weekly betsheet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#132b40;font:14px system-ui;font-variant-numeric:tabular-nums}
+header{background:#122b41;color:white;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:4px solid #16b89b}
+h1{font-size:23px;letter-spacing:-.6px;margin:0}small{color:#bdd2e2}main{padding:18px}section{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{font-size:12px;font-weight:600}select,button{display:block;padding:8px;border:1px solid #bdcad6;border-radius:6px;background:white;color:#16374e;margin-top:4px;max-width:185px}
+button{cursor:pointer;background:#173c55;color:white}#stats{font-size:16px;font-weight:650;margin:18px 0 10px}article{max-height:62vh;overflow:auto;border:1px solid #d6dfe8;border-radius:8px;background:white}
+table{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap}th,td{padding:10px;text-align:left;border-bottom:1px solid #e2e9ef}
+th{position:sticky;top:0;z-index:2;background:#dce7f1;color:#143652}tr:nth-child(even){background:#f6f9fc}tr:hover{background:#e6f7f3}td.pos{color:#007455;font-weight:700}td:first-child,th:first-child{position:sticky;left:0;background:#edf3f8}th:first-child{z-index:3}p{max-width:1100px;color:#42596f;line-height:1.5}
+</style>
+<header><h1 id="title"></h1><small id="source"></small></header>
+<main><section id="filters"></section><div id="stats" aria-live="polite"></div>
+<article><table><thead id="head"></thead><tbody id="body"></tbody></table></article>
+<p>Times are Central. Each model has its own row. A conditional probability or EV excludes pushes and ties. Full Kelly on those rows is diagnostic. When the release has no Adjusted Kelly, the displayed quarter-Kelly estimate is uncalibrated and for comparison only.</p>
+<p>nfelo is an external comparison. Moneyline EV is provisional because nfelo does not specify tie handling. An integer spread has no baseline EV without a push estimate. A dash means unavailable. Unknown bet status means no verified link to this row. Segment cash uses settled linked tickets through the quote cutoff. Do not add results across releases.</p>
+</main><script>
+const data=__PAYLOAD__, $=id=>document.getElementById(id), controls={};
+function add(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+$('title').textContent='NFL  /  Week '+data.week+'   ·   Betsheet';
+$('source').textContent='Snapshot '+data.run+' UTC   ·   '+(data.links?'Account link run '+data.links:'No ticket links');
+const columns=Object.keys(data.rows[0]);
+const head=add($('head'),'tr','');columns.forEach(k=>add(head,'th',k));
+function pick(key,values){
+ const el=add(add($('filters'),'label',key),'select','');controls[key]=el;
+ values.forEach(v=>add(el,'option',v));el.onchange=draw;
+}
+pick('View',['Positive EV','All rows']);
+for(const k of ['Role','Model','Market','Tier','Signal','Movement','Bet status','Qualification','Scoring'])
+ pick(k,['All',...Array.from(new Set(data.rows.map(r=>r[k]).filter(Boolean))).sort()]);
+add($('filters'),'button','Reset').onclick=()=>{Object.values(controls).forEach(c=>c.selectedIndex=0);draw()};
+function format(k,v){
+ if(v==null||v==='')return '—';
+ if(['EV','Model P','Full Kelly','Adjusted Kelly','Prior EV','nfelo P','nfelo EV'].includes(k))return (100*v).toFixed(2)+'%';
+ if(['Odds','Prior odds'].includes(k))return (v>0?'+':'')+Number(v);
+ if(k==='Segment P&L / bet')return Number(v).toLocaleString('en-US',{style:'currency',currency:'USD'});
+ return String(v);
+}
+function draw(){
+ const rows=data.rows.filter(r=>Object.entries(controls).every(([k,c])=>k==='View'?(c.value==='All rows'||Number(r.EV)>0):c.value==='All'||c.value===r[k]));
+ const positive=rows.filter(r=>Number(r.EV)>0);
+ $('stats').textContent=rows.length+' model rows   ·   '+positive.length+' positive   ·   '+new Set(positive.map(r=>r.Contract)).size+' distinct positive contracts';
+ $('body').replaceChildren();
+ for(const r of rows){const tr=add($('body'),'tr','');for(const k of columns){const td=add(tr,'td',format(k,r[k]));if(k==='EV'&&r[k]>0)td.className='pos'}}
+}
+draw();
+</script></html>

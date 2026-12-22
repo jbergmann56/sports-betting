@@ -1,15 +1,53 @@
 # NFL — model and bet-sheet authority
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session. See the [NFL betsheet roadmap](../../ROADMAP.md#nfl-betsheet-phases-1115).
+
+The [Phase 14 ticket ledger](../betsheets/nfl-positions.md) reconstructs gross open exposure at a specified instant. Keep later settlement facts separate from point-in-time exposure. Require authenticated wallet records and preserve original authorization and Kelly provenance.
+
+[Phase 13 settlement reporting](../betsheets/nfl-performance.md) uses the Phase 8 account and link checks. Preserve partial coverage, primary cash, original release permissions and separate overlapping model views. Retain unknown expectations and unmatched tickets.
+
+[Phase 12 price history](../betsheets/nfl-inline-layout.md#phase-12-price-history) uses read-only public Bovada observations and original release EV. Opening means first observed. Compare only verified pregame quotes. Retrospective CLV stays outside scoring and wager attribution.
+
+The [Phase 10 operating procedure](../operations/nfl-phase10.md) covers scheduled evidence,
+calibration and forecast drift, rollback rehearsal and owner acceptance. Preserve Phase 5
+certification independence and all existing approval boundaries.
+
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules. Each inline table saves and resets its filters independently by root ID.
+
+The [approved Phase 6–10 roadmap](../../ROADMAP.md#nfl-phases-610--approved-december-18-2026) governs follow-up work. Phase 6 is research-only. Phase 5 continues on the deployed v4 revision without a reset. Retain the December slate roles, original quote-time decisions and all existing moneyline and sizing restrictions.
+
 **Archived source:** `legacy_models/nfl/`  
 **Working scope:** NFL calibrated champion/segments and challengers  
 **Current certification:** frozen-replay adapter `gambling/models/nfl/rev2_legacy.py` (2026-11-25) reproduces the archived Nov 10 board exactly. The daily pipeline below adds the schedule source, the capture converter and a week driver.
+
+## Authoritative NFL weekly review settings · December 18, 2026
+
+For the v4 candidate use `betsheet_interactive.html` as the default review view, positive EV across all releases in ascending Central time. Include the model, tier, market, signal, bet status and movement filters with an all-row option. Retain CSV and workbook ledgers. The unit of reconciliation is one quote side per release. An eligible 16-game main-market board has 96 sides and 384 rows. A shorter later feed never replaces an earlier board. Use an audit-only record when timing is missing.
+
+The [Phase 5 verification record](../research/implementations/2026-12-18-nfl-phase5.md) governs the test evidence. Require a clean scheduled week on the reviewed runtime before certification. Keep the existing freshness limit and frozen authority. Deployment was approved on Dec 18 for scheduled evaluation. Verify the installed commit separately. No model promotion or certification follows from deployment.
+
+Use `python -m scripts.verify_nfl_schedule --data <private-data> --through YYYY-MM-DD --commit <deployed-full-SHA>` after the last Central slot. Require seven complete days on one clean revision. For later reconciled tickets, use `python -m scripts.verify_nfl_run <sealed-v4-folder> --data <private-data> --overlay <new-private-file.html>`. This read-only retrospective view refreshes ticket status and settled segment cash from verified links. It preserves the original model fields and prior movement. Keep the new file outside the archive.
+
+## Phase 4 interactive review · December 18, 2026
+
+Each weekly candidate run writes `betsheet_interactive.html` alongside the existing exports. The view starts in Central chronological order with all positive model rows. Use All rows to examine excluded, removed or nonpositive rows and the reasons for missing values. The same-week predecessor must be sealed and intact. Skip legacy manual boards without separate receipt provenance. Display movement by event, market, side and release regardless of rotating price IDs.
+
+The latest passed accounts import must agree with the latest link run. Verified original prebet links to intact NFL sheets identify exact, different-price or non-signal bets. Without a supporting link the status stays unknown. Segment cash uses settled signal tickets by release, market and original tier through the earliest quote timestamp. Count each ticket once per segment. Keep original sheet history separate. See the [validation record](../research/implementations/2026-12-18-nfl-phase4.md).
+
+## Week reporting v4 · December 18, 2026
+
+The [Phase 3 candidate](../research/implementations/2026-12-18-nfl-phase3-reporting.md) keeps the REV2-CAL and W8 model files, tiers and registry roles. The November 10 frozen adapter and sealed pipeline versions 1–3 retain their original scoring basis.
+
+- New regular-season two-way moneylines can tie. The binary output belongs in `p_win_given_decisive` with unknown push probability. Leave unconditional win, loss and push blank. The other side gets only a derived conditional complement. Display EV conditional on a decisive result and Full Kelly as a single-contract diagnostic. A positive champion action with unknown tie probability keeps its original action and release flags but cannot qualify the row for production. The existing spread and total rules continue unchanged.
+- The v4 scoring wrapper verifies the first date of the target week against the schedule and checks prior-game inputs before writing model inputs. It records the latest rating snapshot's contributing week, exclusive date boundary, game count and last contributing date. The stale shadow retains its frozen October 27 fallback. Its last snapshot can end in Week 7 even though the four-snapshot slope includes a later game in another snapshot. `through_week` in the original team features remains a nominal target.
+- New exports populate the shared contract ID and report positive model rows separately from distinct priced sides. See the [shared contract](../betsheets/shared-contract.md). The unverified Dec 16 board remains audit-only. Quote receipt, original tier, model decision, current eligibility and actual settlement are distinct.
 
 ## Daily pipeline (2026-11-28, `UNVALIDATED_GENERALIZED_WRAPPER`)
 
 `python -m gambling nfl-schedule` then `python -m gambling daily NFL --date D [--capture …]` (`gambling/pipeline/nfl.py`, `gambling/models/nfl/live.py`).
 - **Schedule/results source (resolved):** the frozen `games_snapshot.csv` is the nflverse `games.csv` (`https://github.com/nflverse/nfldata/raw/master/data/games.csv`). Same 46 columns; all 7,239 frozen rows agree on teams, dates, weeks and scores with the nflverse file of 2026-11-28 (the frozen copy writes scores as `17.0`). `nfl-schedule` downloads it to `data/nfl/nflverse_games.csv` and keeps a timestamped copy in `data/nfl/archive/`.
 - **Board converter:** capture quotes → `board.json` rows with nflverse team codes. The archived Nov 10 raw payload converts to exactly the archived `board.json` (same 12 rows, same order, same 2 skipped events).
-- **Week driver:** the frozen `score.py` hard-codes Week 10. The driver is that file with only its Week-10 literals replaced (`WEEK_REPLACEMENTS`: feature week, calibration week, cut-off = first gameday of the week, prior-week completeness); for Week 10 the generated text is byte-identical to the frozen file. Model files are the frozen ones. The REV2 calibration itself distinguishes only weeks 1–7 and 8+.
+- **Week driver** uses the frozen Week 10 template with the scoring week, calibration week, first gameday and prior-week completeness parameterized. Legacy Week 10 fallback replay preserves the original bytes. Version 4 adds the reporting checks above. The REV2 calibration still distinguishes weeks 1–7 and 8+.
 - **Guards:** all board games must be one regular-season week; the run is BLOCKED unless every game of the prior week is final in the schedule file. Events without six offered pregame sides are UNSCORED rows.
 - **Validation:** daily runs for Nov 12, 15 and 16 on the Nov 10 capture reproduce all 36 archived Week-10 rows (within 1e-12; the archived numbers differ from any re-execution by ≤ 3.6e-14), with the frozen snapshot and with the current nflverse file alike (`tests/test_pipeline_nfl.py`).
 - **Not yet:** dual-run/validation (M3/M4); playoffs (`game_type` other than REG) are out of scope of the frozen release.
@@ -17,11 +55,21 @@
 ## Week-based board intake (2026-12-08, migration step F2)
 
 `python -m gambling daily NFL --week W [--capture … | --board FILE --as-of UTC]` (`gambling/pipeline/nfl_board.py`, `run_nfl_week` in `gambling/pipeline/nfl.py`). `--date D` still works and is a thin wrapper that scores the games of one Central date.
-- **Boards:** a Bovada capture `quotes.csv` (`gambling fetch`); a pasted pipe table (`| Game | Away spread | Home spread | Away ML | Home ML | Total | [Tip] |`, team codes or full names); ChatGPT's long quotes CSV (`CHAMPION` rows carry the board; per-row observed times are used); or `board.json` rows. A pasted board needs `--week` and `--as-of` (or per-row observed times). No time or price is ever invented.
+- **Boards:** a Bovada capture `quotes.csv` (`gambling fetch`), a pasted pipe table (`| Game | Away spread | Home spread | Away ML | Home ML | Total | [Tip] |`, team codes or full names), ChatGPT's long quotes CSV (`CHAMPION` rows carry the board), or `board.json` rows. For manual input use `--week` and follow the timing rules below.
 - **Start times:** the board's own time is kept. The nflverse `gameday` + `gametime` (Eastern) is joined as a named second source (`start_source`: `BOVADA_CAPTURE`, `BOARD` or `NFLVERSE_SCHEDULE_ET`). A disagreement over 60 s is recorded as a start-time conflict with both times; the board's time is never overwritten. The earlier of the two decides whether a game had started.
 - **Freshness (per game):** `CAPTURE_TIMESTAMPED`, `USER_ASSERTED_PREGAME`, `HISTORICAL_OR_UNVERIFIED`.
 - **Started games:** a game whose quote time is at or after its earliest known start is excluded from scoring and carried on the sheet as UNSCORED (`STARTED_AT_QUOTE_TIME`), for every release.
 - **Evidence:** ChatGPT's Week 11, Nov 17, Nov 18 and Week 12 boards load to exactly the `board.json` of the parity fixture; the week run reproduces ChatGPT's Week 12 champion rows (`tests/test_nfl_board.py`). The Week 12 board has three start-time conflicts between ChatGPT's tips and the nflverse schedule, which the intake reports.
+
+### Manual timing and blocked boards (December 18, 2026)
+
+Use `--as-of` only for the time the user says they read the lines. Each observed side in a long CSV keeps its own timestamp. Use `--received-at` for when a board reached the operator or was processed. Include a UTC offset. A quote time later than receipt, a receipt later than the run, or conflicting file and command quote times block intake.
+
+With only receipt time, run `python -m gambling daily NFL --week 15 --board board.md --received-at 2026-12-16T16:10:46Z --no-record --no-accounts`. Missing observation times stay blank and their games receive `MISSING_PREGAME_RECEIPT`. A game can have multiple reasons. Only known starts at or before a known quote time count in `excluded_started`. If no games can be scored, the command returns a blocked result with `blocked.json` and hashed inputs. It creates no model scores. For a partially eligible board see the manifest's `inputs.board.excluded_reason_codes` and the all-rows sheet.
+
+Use the original board or the original feed CSV as input. The intake names each normalized row's `start_utc_source` and refuses generated manual capture files, missing feed timestamps, missing offered price IDs, and inconsistent start times within a game. A prior generated file may contain a schedule fallback or a manually assigned time. Its contents cannot establish independent evidence. Stored replay still uses the original archived inputs.
+
+See the [Week 15 evidence review](../research/implementations/2026-12-18-nfl-week15-timing.md) for the original paste and the two independent kickoff checks.
 
 ## Frozen-replay adapter (2026-11-25)
 
@@ -115,7 +163,7 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 
 - `morning NFL`, `daily NFL --week auto`, `scripts/morning_nfl.bat`: see `docs/operations/morning-routine.md`.
 - **Kickoff verification (shared-contract.md).** A game whose only start time is the schedule's (the board or capture gave none) is not scored: UNSCORED with `KICKOFF_NOT_INDEPENDENTLY_VERIFIED`, listed in `manifest.inputs.board.excluded_reasons`. Known gap: a pasted matchup that does not resolve to exactly one scheduled game still stops the whole run instead of staying in the audit as `BLOCKED` rows.
-- **Three separate fields.** `nfl_qualification` (Production-qualified, Challenger, Research, Shadow, Pass, Not evaluated; from the scorer's own status and the registry role), `nfl_bet_status` (always `UNKNOWN: ...` until per-contract ledger links exist for NFL; it never says NOT_BET), `nfl_signal_status` (against the previous run of the same week).
+- **Three separate fields.** `nfl_qualification` (Production-qualified, Challenger, Research, Shadow, Pass, Not evaluated; from the scorer's own status and the registry role), `nfl_bet_status` (verified ticket link where available, otherwise unknown), `nfl_signal_status` (against the previous run of the same week).
 - **Short sheet.** `master_betsheet_pos_ev.{html,xlsx,csv}`; nfelo and stale-champion columns stand where Dunks & Threes stands for NBA. Sizing is unchanged.
 
 ## F9: model-data import and run pins (2026-12-09)
@@ -134,10 +182,38 @@ The local Phase 3 workbook and task-by-task progress are recorded in [the combin
 - `morning NFL` downloads nfelo on every run. A blank published value reads `NFELO_VALUE_UNAVAILABLE`.
 - A recorded run also pins the stored nfelo file in the model-data store.
 - **Layout.** NFL keeps `data/daily/NFL/<season>-W<week>/<run id>/`. A week is one slate, so a run is already one sheet; there is no separate `slates/` level.
-- **Not done.** NFL bet status is still `UNKNOWN` per contract, so no ticket list is archived. There is no NFL look-back report in the run. Certification needs a week of clean scheduled runs.
+- **Remaining limits.** NFL status stays unknown without verified links. No raw ticket list is archived. There is no NFL look-back report in the run. Certification needs a week of clean scheduled runs.
 - No model, tier, probability, role or sizing changed.
 
 ## One entry point for the standalone tools (2026-12-10)
 
 `python -m gambling nfl <tool> ...` forwards its arguments unchanged to the existing module entry points (`gambling/betsheets/nfl/commands.py`); the `python -m gambling.betsheets.nfl.<module>` forms keep working. Tools: `authority-replay`, `external-replay`, `manual-run`, `preflight`, `nfelo-ingest`, `archive`, `refresh`, `attribution`, `cash-reference`, `phase-y-export`, `feature-cutoff`. `refresh` and `attribution` are script-style modules without a `main()`; they run under their `__main__` guard. The pipeline commands (`daily NFL`, `morning NFL`, `nfl-schedule`, `reproduce`, `archive` at top level) are separate and unchanged; `nfl archive` here is the content-addressed run archive tool, not the sealed run folder.
 This adds routing only: no scorer, release role, tier, probability, sizing or wagering authority changes, and no database writes beyond what each tool already did. Tests: `tests/test_nfl_cli_group.py`.
+
+## Consolidation (PR #73 implementation, 2026-12-14)
+`reproduce` on an NFL run now also compares the whole core contract (`gambling.pipeline.nfl_semantic`; authority from the run's archived `registry_roles.json`) and the CSV/JSON/XLSX views, and reports `certification` (INTACT seal + input hashes + scorer + exact semantics; backfilled seals labelled). Daily NFL pins are the model-only view (`gambling.modeldata.nfl_exchange`, run id `NFL_LIVE_MO_<run>_<week>`), never the raw `betsheet_v1.csv` / `manifest.json`. The retrospective look-back uses canonical release ids. Evidence: `docs/research/decisions/2026-12-14-nfl-consolidation-implementation.md`.
+
+### December 18 consolidation review
+
+[Independent Week 14 verification](../research/decisions/2026-12-18-nfl-consolidation-verification.md) closes the model comparison for PR #79. This preserves the V4 conditional moneyline policy, contract checks, archived exclusions and pre-V4 historical scoring. Scheduled V4 operation remains a separate Claude Code verification task.
+
+
+### Phase 7 research decision · December 18, 2026
+
+The [bankroll study](../research/nfl/2026-12-18-phase7.md) reproduced both original optimizer defects and verified the keyed research correction. Keep release Adjusted Kelly unavailable and the quarter-Kelly comparison explicitly uncalibrated. Independent uncertainty, dependence and open-exposure validation remain outstanding. No Phase 5, Phase 6 or deployed v4 changes.
+
+
+### Phase 8 · December 18, 2026
+
+The [private rolling report](../research/nfl/2026-12-18-phase8.md) uses the reconciled account package and verified original pre-bet links. Count primary tickets once. Keep release views separate and compare expectation with actual P&L only on identical tickets with unconditional EV. The research report does not alter the operational display.
+
+
+### Phase 9 · December 19, 2026
+
+The [release and segment evaluation](../research/decisions/2026-12-19-nfl-phase9.md) retains December REV2-CAL as champion, December W8 as challenger and both October releases as shadows. The independent comparison remains open. No change to the production application, role registry, tier thresholds, calibration or sizing.
+
+### Phase 15 · December 20, 2026
+
+The [operations runbook](../operations/nfl-phase15.md) covers release checks, scheduled
+coverage, Central week rollover, incident escalation, private dated recovery and annual
+recertification. The verifier cannot authorize a new season or amend scheduled evidence.

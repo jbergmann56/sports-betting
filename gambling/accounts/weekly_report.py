@@ -28,9 +28,9 @@ from pathlib import Path
 from typing import Optional
 from zoneinfo import ZoneInfo
 
-from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, SIGNAL_CLASSES
+from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, SIGNAL_CLASSES, current_linker
 
-REPORT = "gambling.accounts.weekly_report/2"
+REPORT = "gambling.accounts.weekly_report/3"
 CT = ZoneInfo("America/Chicago")
 WINDOWS = ("week", "to_date")
 
@@ -69,8 +69,17 @@ def report_week(cutoff_utc: datetime) -> tuple[date, date]:
     return monday - timedelta(days=7), monday - timedelta(days=1)
 
 
+COUNTERS = ("bets", "stake_cents", "pnl_cents", "price_diff_bets", "wins", "losses", "pushes", "prob_bets",
+            "prob_stake_cents", "prob_pnl_cents", "prob_wins", "prob_losses", "prob_pushes", "uncovered_bets",
+            "uncovered_stake_cents", "uncovered_pnl_cents", "decisive_bets", "decisive_wins")
+
+
 def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
+    """Per release view and window: all-ticket cash, and the expectation-covered cohort on exactly the same tickets
+    (PR #73 G1). Expected P&L and its residual are only ever compared with that cohort's realized P&L; uncovered
+    tickets are reported apart, never as zero expectation. Decisive-outcome calibration (G2) is its own cohort."""
     seg: dict = {}
+    seen: set = set()
     for lk in links:                                  # per-release views (D3): every signal and against-model link
         if lk["ticket_status"] != "SETTLED":
             continue
@@ -81,24 +90,42 @@ def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
         else:
             continue
         k = (lk["sport"], lk["release_id"], lk["market"], lk["segment"], kind)
-        a = seg.setdefault(k, {f"{w}_{m}": 0 for w in WINDOWS for m in (
-            "bets", "stake_cents", "pnl_cents", "price_diff_bets", "wins", "losses", "pushes", "prob_bets")})
+        if (k, lk["bovada_reference"]) in seen:           # one ticket once per view
+            continue
+        seen.add((k, lk["bovada_reference"]))
+        a = seg.setdefault(k, {f"{w}_{m}": 0 for w in WINDOWS for m in COUNTERS})
         settled = _ct_date(lk["settled_utc"])
+        stake, pnl, res = lk["risk_cents"] or 0, lk["net_pnl_cents"] or 0, lk["result"]
+        covered = lk["p_win_scored"] is not None and lk["ev_placed"] is not None
+        pd = lk.get("p_win_decisive_scored")
         for w in WINDOWS:
             if w == "week" and not (settled and week[0] <= settled <= week[1]):
                 continue
             a[f"{w}_bets"] += 1
-            a[f"{w}_stake_cents"] += lk["risk_cents"] or 0
-            a[f"{w}_pnl_cents"] += lk["net_pnl_cents"] or 0
+            a[f"{w}_stake_cents"] += stake
+            a[f"{w}_pnl_cents"] += pnl
             a[f"{w}_price_diff_bets"] += lk["attribution_class"] == "SHEET_SIGNAL_PRICE_DIFF"
-            a[f"{w}_wins"] += lk["result"] == "WIN"
-            a[f"{w}_losses"] += lk["result"] == "LOSS"
-            a[f"{w}_pushes"] += lk["result"] == "PUSH"
-            if lk["p_win_scored"] is not None and lk["ev_placed"] is not None:
+            a[f"{w}_wins"] += res == "WIN"
+            a[f"{w}_losses"] += res == "LOSS"
+            a[f"{w}_pushes"] += res == "PUSH"
+            if covered:
                 a[f"{w}_prob_bets"] += 1
-                a[f"{w}_expected"] = a.get(f"{w}_expected", 0.0) + (lk["risk_cents"] or 0) / 100 * lk["ev_placed"]
+                a[f"{w}_prob_stake_cents"] += stake
+                a[f"{w}_prob_pnl_cents"] += pnl
+                a[f"{w}_prob_wins"] += res == "WIN"
+                a[f"{w}_prob_losses"] += res == "LOSS"
+                a[f"{w}_prob_pushes"] += res == "PUSH"
+                a[f"{w}_expected"] = a.get(f"{w}_expected", 0.0) + stake / 100 * lk["ev_placed"]
                 a[f"{w}_sum_p_win"] = a.get(f"{w}_sum_p_win", 0.0) + lk["p_win_scored"]
                 a[f"{w}_sum_p_push"] = a.get(f"{w}_sum_p_push", 0.0) + (lk["p_push_scored"] or 0)
+            else:
+                a[f"{w}_uncovered_bets"] += 1
+                a[f"{w}_uncovered_stake_cents"] += stake
+                a[f"{w}_uncovered_pnl_cents"] += pnl
+            if pd is not None and res in ("WIN", "LOSS"):
+                a[f"{w}_decisive_bets"] += 1
+                a[f"{w}_decisive_wins"] += res == "WIN"
+                a[f"{w}_sum_p_win_decisive"] = a.get(f"{w}_sum_p_win_decisive", 0.0) + pd
     out = []
     for k, a in sorted(seg.items(), key=lambda kv: tuple(str(x) for x in kv[0])):
         row = {"sport": k[0], "release_id": k[1], "market": k[2], "segment": k[3], "kind": k[4],
@@ -112,17 +139,35 @@ def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
                         f"{w}_losses": a[f"{w}_losses"], f"{w}_pushes": a[f"{w}_pushes"],
                         f"{w}_prob_bets": a[f"{w}_prob_bets"],
                         f"{w}_sum_p_win": round(a[f"{w}_sum_p_win"], 6) if f"{w}_sum_p_win" in a else None,
-                        f"{w}_sum_p_push": round(a[f"{w}_sum_p_push"], 6) if f"{w}_sum_p_push" in a else None})
+                        f"{w}_sum_p_push": round(a[f"{w}_sum_p_push"], 6) if f"{w}_sum_p_push" in a else None,
+                        f"{w}_prob_stake_usd": _usd(a[f"{w}_prob_stake_cents"]),
+                        f"{w}_prob_pnl_usd": _usd(a[f"{w}_prob_pnl_cents"]),
+                        f"{w}_prob_wins": a[f"{w}_prob_wins"], f"{w}_prob_losses": a[f"{w}_prob_losses"],
+                        f"{w}_prob_pushes": a[f"{w}_prob_pushes"],
+                        # realized minus expected on exactly the covered tickets; null when none is covered
+                        f"{w}_residual_pnl_usd": round(a[f"{w}_prob_pnl_cents"] / 100 - a[f"{w}_expected"], 2)
+                        if f"{w}_expected" in a else None,
+                        f"{w}_uncovered_bets": a[f"{w}_uncovered_bets"],
+                        f"{w}_uncovered_stake_usd": _usd(a[f"{w}_uncovered_stake_cents"]),
+                        f"{w}_uncovered_pnl_usd": _usd(a[f"{w}_uncovered_pnl_cents"]),
+                        f"{w}_decisive_bets": a[f"{w}_decisive_bets"], f"{w}_decisive_wins": a[f"{w}_decisive_wins"],
+                        f"{w}_sum_p_win_decisive": round(a[f"{w}_sum_p_win_decisive"], 6)
+                        if f"{w}_sum_p_win_decisive" in a else None})
         out.append(row)
     return out
 
 
 SEGMENT_FIELDS = ["sport", "release_id", "market", "segment", "kind", "attribution_basis"] + [
     f"{w}_{m}" for w in WINDOWS for m in ("bets", "stake_usd", "pnl_usd", "expected_pnl_usd", "price_diff_bets",
-                                          "wins", "losses", "pushes", "prob_bets", "sum_p_win", "sum_p_push")]
-LOOKBACK_FIELDS = ["sport", "report", "kind", "attribution_basis", "release_id", "market", "segment", "bets",
-                   "stake_usd", "pnl_usd", "expected_pnl_usd", "wins", "losses", "pushes", "prob_bets", "sum_p_win",
-                   "sum_p_push", "basis"]
+                                          "wins", "losses", "pushes", "prob_bets", "sum_p_win", "sum_p_push",
+                                          "prob_stake_usd", "prob_pnl_usd", "prob_wins", "prob_losses", "prob_pushes",
+                                          "residual_pnl_usd", "uncovered_bets", "uncovered_stake_usd",
+                                          "uncovered_pnl_usd", "decisive_bets", "decisive_wins",
+                                          "sum_p_win_decisive")]
+LOOKBACK_FIELDS = ["sport", "report", "kind", "attribution_basis", "release_id", "legacy_label", "aggregation_level",
+                   "window", "additive", "market", "segment", "nfl_week", "bets", "stake_usd", "pnl_usd",
+                   "expected_pnl_usd", "wins", "losses", "pushes", "prob_bets", "prob_stake_usd", "prob_pnl_usd",
+                   "sum_p_win", "sum_p_push", "decisive_bets", "decisive_wins", "sum_p_win_decisive", "basis"]
 
 
 def _registry_roles(data_dir: Path) -> dict:
@@ -164,9 +209,19 @@ def _lookback_rows(data_dir: Path) -> list[dict]:
         for kind, block in (("release_tier", "segments"), ("broad_v3_research", "research_segments")):
             for key, v in (data.get(block) or {}).items():
                 parts = key.split("|")
+                structured = "release_id" in v and "aggregation_level" in v      # NFL retro /PR #73 G3 records
+                release = v["release_id"] if structured else parts[0]
                 look.append({"sport": sport.upper(), "report": rep.name, "kind": kind,
-                             "attribution_basis": _lookback_basis(parts[0], v, roles), "release_id": parts[0],
-                             "market": parts[1] if len(parts) > 1 else "", "segment": "|".join(parts[2:]),
+                             "attribution_basis": _lookback_basis(release, v, roles), "release_id": release,
+                             "legacy_label": v.get("legacy_label"),
+                             "aggregation_level": v["aggregation_level"] if structured else "RELEASE_MARKET_SEGMENT",
+                             "window": v.get("window", "TO_DATE_OF_IMPORT"), "additive": v.get("additive", True),
+                             "market": v["market"] if structured else (parts[1] if len(parts) > 1 else ""),
+                             "segment": v["tier"] if structured else "|".join(parts[2:]),
+                             "nfl_week": v.get("nfl_week") if structured else None,
+                             "prob_stake_usd": v.get("prob_stake"), "prob_pnl_usd": v.get("prob_pnl"),
+                             "decisive_bets": v.get("decisive_bets"), "decisive_wins": v.get("decisive_wins"),
+                             "sum_p_win_decisive": v.get("sum_p_win_decisive"),
                              "bets": v.get("n"), "stake_usd": v.get("stake"), "pnl_usd": v.get("pnl"),
                              "expected_pnl_usd": v.get("expected_pnl"), "wins": v.get("wins"),
                              "losses": v.get("losses"), "pushes": v.get("pushes"), "prob_bets": v.get("prob_bets"),
@@ -184,6 +239,8 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
         if lr is None:
             raise RuntimeError("no link run yet: run `python -m gambling accounts link` after the import")
         rid = lr["accounts_run_id"]
+        if not current_linker(lr["linker"]) or rid != con.execute("SELECT run_id FROM latest_passed_run").fetchone()[0]:
+            raise RuntimeError("stale attribution evidence, rerun accounts link before reporting")
         links = [dict(r) for r in con.execute("SELECT * FROM ticket_sheet_links WHERE link_run_id=? "
                                               "ORDER BY placed_utc, bovada_reference, link_no", (lr["link_run_id"],))]
         raw = [dict(r) for r in con.execute(
@@ -279,9 +336,17 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
         "data_quality": {
             "links_by_archive_status": {k: sum(1 for lk in links if lk["run_key"] and lk["archive_status"] == k)
                                         for k in sorted({lk["archive_status"] for lk in links if lk["run_key"]})},
-            "note": "FOLDER_MISSING links were read from the recorded rows in gambling.sqlite, which lack the research "
-                    "(V3) layer; INTACT links were read from the sealed run folder"},
+            "note": "only INTACT sealed run folders give original_prebet links (linker /3); other evidence statuses "
+                    "appear on SEAL_BROKEN no-link rows"},
+        "expectation_coverage": {
+            "note": "expected_pnl_usd and residual_pnl_usd cover only the prob_* tickets (same ticket IDs); "
+                    "uncovered_* tickets have no usable unconditional probability and are never counted as zero. "
+                    "decisive_* compares P(win | decisive) with wins and losses only (pushes excluded).",
+            "links_by_expectation_status": {k: sum(1 for lk in links if lk.get("expectation_status") == k)
+                                            for k in sorted({lk.get("expectation_status") for lk in links
+                                                             if lk.get("expectation_status")})}},
         "views": {"segment_pnl_additive_across_releases": False,
+                  "lookback_levels_overlap": "aggregation_level rows with additive=False share tickets",
                   "authoritative_cash": "tickets.csv (each ticket once)",
                   "lookback_is_cash": False},
         "files": {},

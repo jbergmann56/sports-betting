@@ -34,7 +34,8 @@ TABLE = """| Game | Away spread | Home spread | Away ML | Home ML | Total |
 PROVENANCE = {"event_id", "start_time_utc", "start_time_ct", "quote_id", "score_as_of_utc", "new_vs_previous",
               "start_time_status", "evidence_category", "verification_status", "contract_id",
               "source_quotes_sha256_16", "run_id", "source_kind", "quote_freshness", "start_time_source",
-              "board_sha256", "nba_runtime_scored_utc", "nba_signal_status"}
+              "board_sha256", "nba_runtime_scored_utc", "nba_signal_status",
+              "nba_prior_line", "nba_prior_odds", "nba_prior_ev", "nba_prior_basis"}
 
 
 def read(p):
@@ -72,12 +73,13 @@ class PipeTableIntake(unittest.TestCase):
         self.assertTrue(all(r["start_utc"] == "" for r in b["rows"]))
         self.assertEqual(len(b["rows"]), 30)
 
-    def test_incomplete_game_is_refused_not_filled(self):
+    def test_incomplete_game_is_retained_not_filled(self):
         bad = json.dumps([{"date": "2026-11-28", "away": "Orlando Magic", "home": "Washington Wizards",
                            "away_spread": -4, "away_spread_odds": -110, "home_spread_odds": -110, "away_ml": -165,
                            "home_ml": "", "total": 219.5, "over_odds": -110, "under_odds": -110}])
-        with self.assertRaises(PipelineError):
-            self._board(bad, name="b.json")
+        board = self._board(bad, name="b.json")
+        missing = [r for r in board["rows"] if r["quote_status"] == "MISSING_QUOTE"]
+        self.assertEqual([(r["side"], r["odds_american"]) for r in missing], [("Home", "")])
 
     def test_espn_schedule_join_and_pregame_guard(self):
         with tempfile.TemporaryDirectory() as d:
@@ -156,6 +158,17 @@ class PastedVersusCaptured(unittest.TestCase):
         self.assertEqual(len(a), 60)
         changed = {col for k in a for col in a[k] if a[k][col] != b[k][col]}
         self.assertLessEqual(changed, PROVENANCE, changed - PROVENANCE)
+        # Only the second run can have a previous positive quote. Verify it against the first.
+        self.assertFalse(any(r["nba_prior_basis"] for r in self.a))
+        prior = [k for k in b if b[k]["nba_prior_basis"]]
+        self.assertTrue(prior)
+        for k in prior:
+            self.assertEqual(float(b[k]["nba_prior_odds"]), float(a[k]["american_odds"]))
+            basis = b[k]["nba_prior_basis"]
+            self.assertIn(basis, {"ORIGINAL_MODEL", "RESEARCH_BROAD_V3"})
+            field = "ev" if basis == "ORIGINAL_MODEL" else "research_ev"
+            self.assertEqual(float(b[k]["nba_prior_ev"]), float(a[k][field]))
+            self.assertEqual(b[k]["nba_prior_line"], a[k]["line"])
         self.assertEqual({r["source_kind"] for r in self.b}, {"USER_PASTED"})
         self.assertEqual({r["start_time_status"] for r in self.b}, {"UNKNOWN_NOT_SUPPLIED"})
         self.assertEqual({r["start_time_utc"] for r in self.b}, {""})
@@ -223,3 +236,49 @@ class RetrospectiveAttribution(unittest.TestCase):
         bad = {**dict.fromkeys(c.V1_COLUMNS), "quote_id": "x", "model_release_id": "r", "cash_retro_pnl": 1.0,
                "cash_retro_basis": "something else"}
         self.assertTrue(any("RETRO_CASH_UNLABELLED" in p for p in c.validate_v1([bad])))
+
+@unittest.skipUnless(MODEL_ENV, "model environment")
+class PartialBoard(unittest.TestCase):
+    def test_total_only(self):
+        from gambling.pipeline.nba import reproduce_nba_run, run_nba_daily
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "board.md"
+            path.write_text("| Game | Away spread | Home spread | Away ML | Home ML | Total | Tip |\n"
+                            "|---|---|---|---|---|---|---|\n"
+                            "| ORL @ WAS | - | - | - | - | 219.5 O/U +120/-140 | 2026-11-29T00:00:00Z |")
+            board = nb.load_board(path, as_of_utc=AS_OF, slate="2026-11-28", scoring_db=None)
+            run = root / "out"
+            run_nba_daily("2026-11-28", path, root, None, board=board, run_dir=run, base_history=HISTORY,
+                          authority=registry_authority())
+            rows = read(run / "betsheet_v1.csv")
+            self.assertEqual(len(rows), 12)
+            priced = [r for r in rows if r["research_ev"]]
+            self.assertEqual(sorted(r["side"] for r in priced), ["Over", "Under"])
+            self.assertTrue(all(not r["ev"] and not r["adjusted_kelly"] for r in rows))
+            replay = reproduce_nba_run(run)
+            self.assertEqual(replay["result"], "REPRODUCED", replay)
+
+    def test_mixed_capture_retains_native_and_research_boundaries(self):
+        from gambling.pipeline.nba_run import run_nba_board
+        from gambling.pipeline.nba import reproduce_nba_run
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cap = root / "quotes.csv"
+            quotes = read(CAPTURE)
+            first = quotes[0]["event_id"]
+            for q in quotes:
+                if q["event_id"] == first and q["market"] == "Moneyline" and q["side"] == "Away":
+                    q.update(odds_american="", odds_decimal="", price_id="", quote_status="NOT_OFFERED")
+            nb.write_capture(quotes, cap)
+            run = run_nba_board(cap, root, None, dates=["2026-11-28"],
+                                base_history=HISTORY, authority=registry_authority())
+            folder = Path(run["run_dir"])
+            rows = read(folder / "betsheet_v1.csv")
+            partial = [r for r in rows if r["event_id"] == first]
+            self.assertEqual(len(partial), 12)
+            self.assertEqual(len([r for r in partial if r["research_ev"]]), 4)
+            self.assertFalse(any(r["ev"] or r["nba_qualification"] == "Production-qualified" for r in partial))
+            self.assertTrue(any(r["model_status"] == "SCORED" for r in rows if r["event_id"] != first))
+            replay = reproduce_nba_run(folder / "slates" / "2026-11-28")
+            self.assertEqual(replay["result"], "REPRODUCED", replay)

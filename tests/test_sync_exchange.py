@@ -173,6 +173,78 @@ class ExchangeTests(unittest.TestCase):
             fh.write("tampered\n")
         self.assertFalse(ex.verify_outbox(snap)["ok"])
 
+    def test_push_redacts_account_pins_in_the_copy_only(self):
+        import hashlib
+        from gambling.modeldata.store import open_store
+        data = b"quote_id,model_release_id,cash_pnl\nQ1,R,12.5\n"
+        clean = b"quote_id,model_release_id,p_win\nQ1,R,0.55\n"
+        store = open_store(self.db, migrate=False)
+        try:
+            with store.tx():
+                bad = store.register_source(data, "betsheet_v1.csv", "MODEL_INTERNAL", "raw pin", "t")
+                good = store.register_source(clean, "features.csv", "MODEL_INTERNAL", "view", "t")
+                store.register_run("NFL_LIVE_RAW", "LIVE", [], {}, {}, sport="NFL")
+                store.pin_input("NFL_LIVE_RAW", "betsheet_v1.csv", "EXPECTED_OUTPUT", bad)
+                store.pin_input("NFL_LIVE_RAW", "features.csv", "EXPECTED_OUTPUT", good)
+        finally:
+            store.con.close()
+        live_before = hashlib.sha256(self.db.read_bytes()).hexdigest()
+        pushed = ex.push(self.exchange, self.db)
+        self.assertEqual(hashlib.sha256(self.db.read_bytes()).hexdigest(), live_before)     # live untouched
+        self.assertEqual([(r["run_id"], r["stage_path"]) for r in pushed["redacted_account_pins"]],
+                         [("NFL_LIVE_RAW", "betsheet_v1.csv")])
+        snap = Path(pushed["path"]) / "gambling.sqlite"
+        self.assertNotIn(b"12.5", snap.read_bytes())                                      # physically gone
+        self.assertTrue(ex.verify_outbox(Path(pushed["path"]))["ok"])
+        con = sqlite3.connect(str(snap))
+        try:
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM md_source_files WHERE sha256=?", (bad,)).fetchone()[0],
+                             0)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM md_run_inputs WHERE run_id='NFL_LIVE_RAW'").fetchone()[0],
+                             1)
+            with self.assertRaises(sqlite3.DatabaseError):                         # triggers restored
+                con.execute("DELETE FROM md_source_files WHERE sha256=?", (good,))
+        finally:
+            con.close()
+
+    def test_scan_reports_paths_and_account_values(self):
+        con = sqlite3.connect(str(self.db))
+        con.execute("CREATE TABLE side_notes (note TEXT)")
+        con.execute("INSERT INTO side_notes VALUES (?)", (json.dumps({"x": {"cash_pnl": 12.5}}),))
+        con.commit()
+        self.assertTrue(any("account data" in p for p in ex.scan_database(con)))
+        con.execute("DELETE FROM side_notes")
+        con.execute("INSERT INTO side_notes VALUES (?)", (json.dumps({"actual_cash_pnl": ""}),))   # blank is fine
+        con.commit()
+        self.assertEqual(ex.scan_database(con), [])
+        con.execute("INSERT INTO side_notes VALUES ('D:\\private\\x.csv')")
+        con.commit()
+        con.close()
+        pushed = ex.push(self.exchange, self.db)       # personal app: published, with the leftover reported
+        self.assertEqual(pushed["whole_database_scan"], "WARNINGS")
+        self.assertTrue(any("private path" in w for w in pushed["scan_warnings"]))
+        self.assertFalse(ex._filled_account({"actual_cash_pnl": None}))
+        self.assertIsNotNone(ex.PRIVATE_PATH.search("C:/Users/x"))
+        self.assertIsNone(ex.PRIVATE_PATH.search("https://raw.githubusercontent.com/x"))
+
+    def test_operational_paths_are_reduced_in_the_copy(self):
+        snap = self.root / "copy.sqlite"
+        con = sqlite3.connect(str(snap))
+        con.execute("CREATE TABLE fetch_runs (capture_dir TEXT)")
+        con.execute("CREATE TRIGGER fetch_runs_no_update BEFORE UPDATE ON fetch_runs BEGIN SELECT RAISE(ABORT, 'x'); END")
+        con.execute("INSERT INTO fetch_runs VALUES ('C:\\Github\\Sports-Betting\\data\\captures\\20261213T1')")
+        con.commit()
+        con.close()
+        self.assertEqual(ex.redact_operational(snap), {"fetch_runs.capture_dir": 1})
+        con = sqlite3.connect(str(snap))
+        self.assertEqual(con.execute("SELECT capture_dir FROM fetch_runs").fetchone()[0], "20261213T1")
+        with self.assertRaises(sqlite3.DatabaseError):
+            con.execute("UPDATE fetch_runs SET capture_dir='y'")               # trigger restored
+        con.close()
+        self.assertEqual(json.loads(ex._clean_manifest(json.dumps(
+            {"accounts": {"run_id": 6}, "run_id": "R", "inputs": {"schedule": {"path": "C:\\x", "sha256": "a"}}}))),
+            {"inputs": {"schedule": {"sha256": "a"}}, "run_id": "R"})
+
     def test_package_verify_needs_no_database(self):
         d = self.package("claude-verify-only", "claude")
         self.assertTrue(ex.verify_package(d)["ok"])
