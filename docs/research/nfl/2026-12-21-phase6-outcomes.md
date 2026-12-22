@@ -94,3 +94,21 @@ with the data directory set.
 | Verified games | 9a745941de2e949f91bb1ff9e1d7b9356e980d02fdc01fd5160e14217556f3bc |
 | Calibration and sensitivity | ec04cedf122f6d1b1258d29c6d05566922f2f639bff7a624fc47a02590f53d82 |
 | Refund analysis | 8322890c9b49dbf17ee4e561c6af0c4df4cd8b858bf2c85b5c5d3fde952ccfd9 |
+
+### Private reproduction scripts
+
+Verify these files in check-20261222T050325Z before replay. Use a fresh
+destination for new results and preserve the original receipts. The
+overlap check extends only the archived run count and observation cutoff.
+
+| Script | SHA-256 |
+|---|---|
+| check.py | 4f82c58ee90fa461cce5b536c908ddef278ddf25c91d5af8daee604d09b754df |
+| comparison.py | 8b094cdc216ee56aa716f458a2b9103ab571624047903d7f9a111adef83bfff4 |
+| complete.py | 89b86df2ada3d3848151b8744e3bffd50c43344e247d429fdd8fe63bd018b306 |
+| fresh.py | 82a3432039fdcf8357d534eaad65e3bacaa7188eb85d1670c9cf23967fd78140 |
+| marginals.py | 0a4abd60c0f1211d68d418d9632f16d99233f87b7058dbf4fdff1eb4d67c0f80 |
+| overlap.py | 3bf75c682d81b1a126bb7b0d37d806b2c76a1717ffbb74e88361ce6dddd84b3c |
+| refresh.py | adb59feb2139bc6fc489c3342d45ee501bea111ec241035cc81d22344ccb229c |
+| run.py | 1b7235eee3eb923521edb18d7699eaa78e909dde1b9f65ae0f1b43dec6587ceb |
+| verify.py | a873dc6194597c12efce0dfe2c6c098fc5a666466aadacf6200dba776c4982ae |
