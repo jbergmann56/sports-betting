@@ -113,3 +113,15 @@ python -m unittest discover -s tests -v
 User-approved setting, December 6, 2026. For every scheduled or overnight run, display a detailed analysis report in the originating chat, including blocked or unchanged runs. Applies to every sport and all model research, calibration, replay and implementation.
 
 Report run times, objective and model versions; sources/hashes/cutoffs/sample sizes/exclusions; methods, chronology, holdout, clustering and multiplicity controls; numerical results and uncertainty against baseline; changes since last run; actual commands/tests and failures; artifact paths and GitHub commit/PR; decision, authorization, blockers and next action. Use N/A with reasons when appropriate. Distinguish completed work from plans and exploratory results from independent validation. Save an append-only dated report when workspace access permits. Preserve task scope and pause state; this setting does not authorize promotion or resuming paused work.
+
+## Authoritative project settings (runtime branch excerpt)
+
+### Bovada capture fallback and failure notice (all sports)
+
+User setting, December 22, 2026. Applies to every sport that captures Bovada prices in the app (NBA, NFL, NHL, NCAAFB, NCAABB) and to future sports.
+
+- **Automatic by default.** When every regular board URL is stale, the capture makes one extra request with a run-specific cache key (PR #84). Setting: `GAMBLING_STALE_FALLBACK=auto` (default) or `off`; `fetch --no-stale-fallback` turns it off for one run. The cache key and the setting are recorded in the capture manifest, so replay stays exact.
+- **Freshness rule unchanged.** If the extra request is also older than 900 seconds, the sport's capture fails and no sheet is made. No older quote or other book is substituted.
+- **Failure notice beside the sheets.** Each morning run writes `data/daily/<SPORT>/capture_status.html` and `.json` (FAILED or OK, feed detail, last good sheet, rerun command) and appends failures to `capture_incidents.jsonl`. Sealed run folders are never edited.
+- **Manual rerun.** Run `scripts\morning_<sport>.bat`, or ask Claude in the project chat to run it on the PC. A manual run is never counted as a scheduled run for certification.
+

@@ -71,6 +71,7 @@ class FetchConfig:
     # fetch_board derives it from the run's start minute; the manifest keeps it
     # so a replay asks for the same URL.
     cache_key: int | None = None
+    stale_fallback: bool = True         # all-sport setting (GAMBLING_STALE_FALLBACK); off: never use cache_key
     policy: RetryPolicy = field(default_factory=RetryPolicy)
 
 
@@ -142,7 +143,8 @@ class RunResult:
                        "recover_events": self.config.recover_events,
                        "max_recoveries_per_sport": self.config.max_recoveries_per_sport,
                        "max_attempts": self.config.policy.max_attempts,
-                       "cache_key": self.config.cache_key},
+                       "cache_key": self.config.cache_key,
+                       "stale_fallback": self.config.stale_fallback},
             "note": "Prices are observations of Bovada's public feed at snapshot_as_of_utc "
                     "(response Date minus CDN Age); not guaranteed executable.",
             "sports": {s: r.summary() for s, r in self.sports.items()},
@@ -237,7 +239,7 @@ class Fetcher:
                 good.append(source)
                 if not self.config.all_variants:
                     break
-        if (not good and self.config.cache_key is not None and verdicts
+        if (not good and self.config.stale_fallback and self.config.cache_key is not None and verdicts
                 and all(v.outcome is Outcome.STALE for v in verdicts)):
             endpoint = cache_key_variant(sport, self.config.cache_key)
             source = self._get(endpoint, sport=sport, purpose="league_board",
@@ -330,7 +332,7 @@ def fetch_board(sports: Iterable[str], capture_root: Path, *, config: FetchConfi
     ``manifest.json``, ``board.json`` and ``quotes.csv`` for the run."""
     config = config or FetchConfig()
     started = clock()
-    if config.cache_key is None:
+    if config.stale_fallback and config.cache_key is None:
         config = replace(config, cache_key=int(started.timestamp() // 60))
     store = CaptureStore(Path(capture_root), new_run_id(started))
     fetcher = Fetcher(transport or UrllibTransport(), store, config, sleep=sleep, rand=rand)
@@ -375,6 +377,7 @@ def replay_run(run_dir: Path, config: FetchConfig | None = None) -> RunResult:
             recover_events=saved.get("recover_events", True),
             max_recoveries_per_sport=saved.get("max_recoveries_per_sport", 40),
             cache_key=saved.get("cache_key"),
+            stale_fallback=saved.get("stale_fallback", saved.get("cache_key") is not None),
             policy=RetryPolicy(max_attempts=saved.get("max_attempts", 3)))
     # The capture holds every original retry in order, so the same decisions replay exactly.
     fetcher = Fetcher(ReplayTransport(attempts), MemorySink(manifest["run_id"]), config,

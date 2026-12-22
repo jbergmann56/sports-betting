@@ -296,6 +296,30 @@ class FetchOrchestration(unittest.TestCase):
         self.assertNotIn(cache_key_variant("NBA", 5).url, transport.calls)
         self.assertEqual(run.sports["NBA"].status, "OK")
 
+    def test_stale_fallback_setting_off_skips_cache_key_request(self):
+        stale = response("", body=board_with(nba_events()), age=99016)
+        transport = FakeTransport(default=stale)
+        run = self.run_fetch(transport, stale_fallback=False)
+        self.assertEqual(run.sports["NBA"].status, "FAILED")
+        self.assertFalse(any("eventsLimit=" in u and "eventsLimit=5000" not in u for u in transport.calls))
+        self.assertIsNone(run.manifest()["config"]["cache_key"])
+        self.assertFalse(run.manifest()["config"]["stale_fallback"])
+        self.assertEqual(replay_run(run.run_dir).board(), run.board())
+
+    def test_stale_fallback_setting_reads_environment(self):
+        from unittest import mock
+        from gambling.config import stale_fallback_enabled
+        with mock.patch.dict("os.environ", {}, clear=False):
+            import os
+            os.environ.pop("GAMBLING_STALE_FALLBACK", None)
+            self.assertTrue(stale_fallback_enabled())
+        for value, expected in (("auto", True), ("off", False), ("OFF", False), ("on", True)):
+            with mock.patch.dict("os.environ", {"GAMBLING_STALE_FALLBACK": value}):
+                self.assertIs(stale_fallback_enabled(), expected)
+        with mock.patch.dict("os.environ", {"GAMBLING_STALE_FALLBACK": "maybe"}):
+            with self.assertRaises(ValueError):
+                stale_fallback_enabled()
+
     def test_fetch_board_derives_cache_key_from_start_minute(self):
         run = fetch_board(["NBA"], self.root, config=FetchConfig(policy=FAST),
                           transport=FakeTransport(default=response("", body=board_with(nba_events()), age=30)),

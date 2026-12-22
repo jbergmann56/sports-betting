@@ -59,8 +59,10 @@ def cmd_fetch(args, paths: Paths) -> int:
         run = replay_run(Path(args.replay))
     else:
         sports = [s.strip().upper() for s in args.sports.split(",")] if args.sports else list(LEAGUES)
+        from .config import stale_fallback_enabled
         config = FetchConfig(max_age_seconds=args.max_age, all_variants=not args.first_ok,
-                             recover_events=not args.no_recover)
+                             recover_events=not args.no_recover,
+                             stale_fallback=stale_fallback_enabled() and not args.no_stale_fallback)
         run = fetch_board(sports, Path(args.out) if args.out else paths.captures, config=config)
     manifest = run.manifest()
     manifest["run_dir"] = str(run.run_dir) if run.run_dir else None
@@ -582,6 +584,9 @@ def cmd_morning(args, paths: Paths) -> int:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
             steps += [("capture", ["fetch", "--sports", sport]), ("ingest", ["ingest", "--all"]), ("sheets", None)]
+        from datetime import datetime as _dt, timezone as _tz
+        capture_started = _dt.now(_tz.utc).replace(microsecond=0).isoformat()
+        capture_rc = None
         for name, argv in steps:
             if name == "sheets" and sport == "NBA":     # one sheet per run, every date in the capture
                 argv = ["daily", "NBA"] + (["--date", today.isoformat()] if args.date else []) + \
@@ -623,12 +628,31 @@ def cmd_morning(args, paths: Paths) -> int:
             else:
                 print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
                 rc = main(argv, paths)
+            if name == "capture":
+                capture_rc = rc
             if rc != EXIT_OK:
                 print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
                 worst = rc
                 if name not in ("results", "lookback", "ingest"):
                     break
+        if capture_rc is not None:
+            _record_capture_status(paths, sport, capture_rc, capture_started)
     return worst
+
+
+def _record_capture_status(paths: Paths, sport: str, capture_rc: int, since_utc: str) -> None:
+    """Write data/daily/<SPORT>/capture_status.{json,html} (and an incident line on failure). Never fatal."""
+    import os
+    from .pipeline import capture_status
+    try:
+        mode = os.environ.get("GAMBLING_RUN_MODE") or os.environ.get(f"{sport}_MODE") or "unknown"
+        capture = capture_status.newest_capture(paths.captures, sport, since_utc)
+        status = capture_status.record(paths.data_dir / "daily", sport, ok=capture_rc == EXIT_OK,
+                                       step="capture", exit_code=capture_rc, capture=capture, mode=mode)
+        print(f"[morning] {sport} capture status {status['state']}: "
+              f"{paths.data_dir / 'daily' / sport / 'capture_status.html'}", file=sys.stderr, flush=True)
+    except Exception as exc:  # the status page must never stop a run
+        print(f"[morning] {sport} capture status not written: {exc}", file=sys.stderr, flush=True)
 
 
 def cmd_reproduce(args, paths: Paths) -> int:
@@ -713,6 +737,9 @@ def build_parser() -> argparse.ArgumentParser:
     grab.add_argument("--max-age", type=int, default=900, help="Reject CDN responses older than N seconds")
     grab.add_argument("--first-ok", action="store_true", help="Stop at the first usable URL variant per sport")
     grab.add_argument("--no-recover", action="store_true", help="Skip event-page recovery of incomplete games")
+    grab.add_argument("--no-stale-fallback", action="store_true",
+                      help="Skip the cache-key request when every board URL is stale (default: setting "
+                           "GAMBLING_STALE_FALLBACK, auto)")
     grab.add_argument("--replay", metavar="RUN_DIR", help="Rebuild a captured run offline instead of fetching")
     grab.set_defaults(handler=cmd_fetch)
 

@@ -49,6 +49,15 @@ Commands:
 
 Lines move and some games post late, so run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
 
+## When a capture fails (all sports, setting 2026-12-22)
+
+The capture already tries four board URLs. When all four are stale, it automatically makes one more request with a run-specific `eventsLimit` (PR #84); turn this off with `GAMBLING_STALE_FALLBACK=off`. If that request is stale too, no sheet is written, and the run writes:
+
+- `data\daily\<SPORT>\capture_status.html`: a red banner with the feed detail, the last good sheet and the rerun command. A green page replaces it after the next good capture.
+- `data\daily\<SPORT>\capture_incidents.jsonl`: one line per failure, never rewritten.
+
+Rerun by hand with `scripts\morning_<sport>.bat`, or ask Claude in the project chat to run it on the PC. A manual run doesn't count as a scheduled run for certification.
+
 ## What is recorded when a game is run more than once
 
 | What | Where |
