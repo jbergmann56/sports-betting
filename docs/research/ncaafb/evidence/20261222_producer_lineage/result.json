@@ -1,0 +1,64 @@
+{
+  "analysis": "N21-2e active producer and original input lineage",
+  "historical_source_finished_metadata": "2026-12-18T20:04:39.236744+00:00",
+  "holdout": {
+    "active_team_week_matches": 238,
+    "masked_targets": 119,
+    "ordered_identity_sha256_derived": "df3bc4341dad6a071cf2cdd8361683b37178c74a7e627ae002066b2b9e3621da",
+    "ordered_r1_input_tuple_sha256_derived": "e862d98725fabdfb729944be8da9201d4ea9e8b251585a05ca115c9d1b23421c",
+    "prior_schedule_rows": 2262,
+    "year_counts": {
+      "2023": 41,
+      "2024": 39,
+      "2025": 39
+    }
+  },
+  "input_feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "input_files_bound_to_parent": 12,
+  "limits": [
+    "Fingerprint digests are derived audit records, not original runtime tuple receipts.",
+    "Active training features are reconstructed in memory by the original producer; no archived active training-feature ledger was found.",
+    "Historical sources were retrieved after the seasons. Stored cutoffs and target masking do not certify historical pregame possession.",
+    "Static model source inspection only; no imported source module, fitting, probability replay or performance analysis."
+  ],
+  "models_fit": 0,
+  "new_outcome_games": 0,
+  "parent_pins": {
+    "history_receipt.json": "5d1f6df9ed21e282c7f95b28acfe560adb426ad3a2d1936c471e60a8e26fff03",
+    "input_receipt.json": "3924ef94ae5edc0b343542230dde0f45694ee2dd83a607c327f79f701d9f417e",
+    "r1_parameters.json": "c24438cbf5e3bc4e5eee7f15e53016cc8a5abf42dd551a53fb2dd0f54766981e"
+  },
+  "prospective_admissions": 0,
+  "r1_holdout_input_cells_matching": 714,
+  "r1_parameters_equal_active_r1": true,
+  "source_pins": {
+    "bowl_candidates.py": {
+      "crlf_representation_sha256": "289944665c6a16503258bcecc512d8897a0de269278e13210222acfc1fe09e55",
+      "expected_sha256": "289944665c6a16503258bcecc512d8897a0de269278e13210222acfc1fe09e55",
+      "raw_bytes_match": false,
+      "retrieved_sha256": "c1b0582021af68d1190622d642785723c15d457125d2551b052118d096d7226c"
+    },
+    "ncaafb_postseason.py": {
+      "crlf_representation_sha256": "f17b7baf185c67dee8bb81fb4c9192a9f1dec83545af8843c86415d7feafac9d",
+      "expected_sha256": "bf5f8972dde480ac1429242c4f2e622bdeb19c4baac09243b174faafdcb2efd2",
+      "raw_bytes_match": true,
+      "retrieved_sha256": "bf5f8972dde480ac1429242c4f2e622bdeb19c4baac09243b174faafdcb2efd2"
+    }
+  },
+  "training": {
+    "active_team_week_matches": 0,
+    "masked_targets": 274,
+    "ordered_identity_sha256_derived": "d4416fbf1c72e157b38e44f19bb81103729adaebad4562352ffbd1aabba212df",
+    "ordered_r1_input_tuple_sha256_derived": "7f9e426894d859d6b2e8177a56a815d00081ddbe016b39edbe9e7fb509be42ca",
+    "prior_schedule_rows": 5111,
+    "year_counts": {
+      "2015": 40,
+      "2016": 40,
+      "2017": 39,
+      "2018": 38,
+      "2019": 39,
+      "2021": 37,
+      "2022": 41
+    }
+  }
+}

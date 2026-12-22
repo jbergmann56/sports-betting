@@ -1,0 +1,76 @@
+{
+  "branch": "research/ncaafb-plan-b-20261129",
+  "parent": "8c8fa28c6272ff38d514131310d38618cc5cf649",
+  "source_branch": "codex/ncaafb-postseason-challenger-20261220",
+  "source_commit": "2760d8762897afcd1b4c1a14a3cbdf052f8e3bc2",
+  "producer_paths": [
+    "scripts/research/ncaafb_postseason.py",
+    "scripts/research/bowl_candidates.py"
+  ],
+  "saved_parents": [
+    {
+      "name": "history_receipt.json",
+      "drive_file_id": "1-wWGfz2vPR7DRnjeKpFIl5_o0UOBbPHm"
+    },
+    {
+      "name": "r1_parameters.json",
+      "drive_file_id": "1MpIlOhZG6AhmoynIpjKb4qbljk1E2SIn"
+    },
+    {
+      "name": "input_receipt.json",
+      "drive_file_id": "18mmS3EKUae5ubuWvu4e6STWVOZPs2x5u"
+    }
+  ],
+  "original_input_folder_id": "1TOunn88yC7YV99w9NCrPUpSHz7ocUk5w",
+  "original_inputs": [
+    {
+      "name": "holdout.csv",
+      "drive_file_id": "1WHMScy3qt4VCXIbNbk6uz4dzYjbzTSnD"
+    },
+    {
+      "name": "schedule_2025.csv",
+      "drive_file_id": "1313I9dy8NoYHJFV6KSpnwjwkG1My8g2g"
+    },
+    {
+      "name": "schedule_2024.csv",
+      "drive_file_id": "1H5dGbwh2HUyDlF9_aDWKmpTnDqKOhZ7d"
+    },
+    {
+      "name": "schedule_2023.csv",
+      "drive_file_id": "1oJ2rlagN3mMAfjZYlm8WEhLRSZO43Q4o"
+    },
+    {
+      "name": "training.csv",
+      "drive_file_id": "1jr7I2Z8AZykEJkEC6hg8S_WKTtYM21_D"
+    },
+    {
+      "name": "schedule_2022.csv",
+      "drive_file_id": "1js24n_HiTX7oVZYLm7o3eJPih2vhCaiH"
+    },
+    {
+      "name": "schedule_2021.csv",
+      "drive_file_id": "1z_fCRdHd2r1hpAwz_FAv5dKZw2ZI_nl5"
+    },
+    {
+      "name": "schedule_2019.csv",
+      "drive_file_id": "1OFMRgQY4j-FP9AIaPG3jWla-qKNDm0BN"
+    },
+    {
+      "name": "schedule_2018.csv",
+      "drive_file_id": "1bnCHaOHW4xevLmcEvADr7lBqoDQtBUXf"
+    },
+    {
+      "name": "schedule_2017.csv",
+      "drive_file_id": "1P2TZbPGXh85tYfpGlY2XrQ-iNrPUBUuy"
+    },
+    {
+      "name": "schedule_2016.csv",
+      "drive_file_id": "1eM3_gPDy_3qJ54KwY7dTDjIjur_Ips7l"
+    },
+    {
+      "name": "schedule_2015.csv",
+      "drive_file_id": "141LuuaIlOtU1J3Rup7PpCla_wRaK5FdC"
+    }
+  ],
+  "scope": "Static producer review, parent bindings and new active-study membership mapping. No source execution or refitting."
+}

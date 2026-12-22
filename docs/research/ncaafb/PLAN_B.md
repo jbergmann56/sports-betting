@@ -894,3 +894,14 @@ Selected native attempt0001 body95185bytes matches pin;all210quote IDs/prices/li
 - [x] N21-2d active packet receipt/identity/recorded chronology andselected native quote audit.
 - [ ] N21-1 original writer/runtime/fulltuples,independenttiming andprovider crosswalk remainopen;N21-2 later observations/N21-3 eligibleevaluation remainopen.
 - [ ] NEXT N21-2e recover exact active producer/bowl_candidates source andsource/history/R1 dependency packages fromnewreceipt pins. Inspect construction/orderedtraining membership read-only beforemathreplay. Continue seekinglatersealedscoreboards independently.
+
+
+## December22,01:00 Central — N21-2e producer and training lineage
+
+Same December21 night. [Producer lineage audit](ACTIVE_PRODUCER_LINEAGE_20261222.md) recovers exact producer source, candidate CRLF correspondence and three matching parent files. The new active-study link binds the12 existing original inputs. Membership reconciles274training targets and119evaluation targets against masked schedules,zero ID overlap. All393 target outcomes are masked. 714 inherited R1 input cells and238 evaluation team-week sequences agree. Derived ordered fingerprints remain distinct from original active runtime tuple receipts.
+
+Source explicitly generates historical features retrospectively and reconstructs active training features in memory. No archived active-fit matrix found. Historical completion metadataDec18,2026 cannot certify past pregame possession. No source module executed,fit orpaired performance repeated.6focused tests,2syntax parses andexact replay pass.0new outcome/prospective admissions. BroadB1–B5/B8 Partial,B6/B7 Pending. Frozen authority unchanged,N21-4 ongoing.
+
+- [x] N21-2e active producer/parent recovery and original membership mapping,with active-fit-matrix limits explicit.
+- [ ] N21-1 original manual/runtime/fulltuple blockers,independent timing,crosswalk andlater target observations remain open.
+- [ ] NEXT N21-2f recover exact input-run model_input.csv and features.csv from matched input receipt. Audit31 forward played-week identities/cutoff against masked panel,then fixed-coefficient stored prediction replay only if complete inputs permit. No fitting ormodel/authority changes. Seek later saved scoreboard originals independently.
