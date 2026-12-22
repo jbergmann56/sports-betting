@@ -1,5 +1,6 @@
 """Internal REV2 calibration consistency and cross-archive population diagnostics."""
 import numpy as np
+import pandas as pd
 
 from scripts.research.nfl_phase6 import require
 
@@ -35,6 +36,47 @@ def posterior(model):
     require(error < 1e-10, "posterior mismatch")
     return dict(error=error, means={key: (v["wins"] + model["k"] * mu) / (v["n"] + model["k"])
                                    for key, v in model["groups"].items()})
+
+
+def early_selection(regular, year):
+    """Rebuild the 2020–25 early context from prior REG scores and quoted lines."""
+    prior = regular[regular.season == year - 1].copy()
+    prior["home_team"] = prior.home_team.replace({"OAK": "LV"})
+    prior["away_team"] = prior.away_team.replace({"OAK": "LV"})
+    teams = sorted(set(prior.home_team) | set(prior.away_team))
+    require(len(teams) > 1 and prior.game_id.is_unique and
+            np.isfinite(prior[["home_score", "away_score"]]).all().all(), "prior games")
+    home = pd.get_dummies(prior.home_team, dtype=float).reindex(columns=teams, fill_value=0)
+    away = pd.get_dummies(prior.away_team, dtype=float).reindex(columns=teams, fill_value=0)
+    x = home - away
+    require(np.linalg.matrix_rank(x) == len(teams) - 1, "disconnected schedule")
+    # Adding the all-ones matrix imposes a zero sum on the ratings.
+    strength = dict(zip(teams, np.linalg.solve(x.T @ x + np.ones((len(teams), len(teams))),
+                                               x.T @ (prior.home_score - prior.away_score))))
+    ppg = (home.T @ prior.home_score + away.T @ prior.away_score) / (home + away).sum()
+    selected = {}
+    games = regular[(regular.season == year) & regular.week.between(1, 7)]
+    require(games.game_id.is_unique and len(games) > 0, "early schedule")
+    for r in games.itertuples():
+        h, a = r.home_team, r.away_team
+        require(h in strength and a in strength and np.isfinite([r.spread_line, r.total_line]).all(),
+                "early matchup")
+        edge = strength[h] - strength[a] + 1.5 - r.spread_line
+        if 5 <= abs(edge) < 7:
+            selected[r.game_id, "Spread"] = (h, r.home_spread_odds) if edge > 0 else (a, r.away_spread_odds)
+        if 4 <= r.total_line - ppg[a] - ppg[h] < 12:
+            selected[r.game_id, "Total"] = ("Under", r.under_odds)
+        dog_away = r.away_moneyline > 0
+        price, other = ((r.away_moneyline, r.home_moneyline) if dog_away
+                        else (r.home_moneyline, r.away_moneyline))
+        if 250 <= price < 400 and (edge if dog_away else -edge) > 5 and np.isfinite(other) and abs(other) >= 100:
+            selected[r.game_id, "Moneyline"] = (a if dog_away else h, price)
+    return {key: value for key, value in selected.items() if np.isfinite(value[1]) and abs(value[1]) >= 100}
+
+
+def verify_early_selection(rows, expected):
+    observed = {(r.game_id, r.market): (r.selection, r.odds) for r in rows.itertuples()}
+    require(len(rows) == len(observed) and observed == expected, "early selection or price mismatch")
 
 
 def early_labels(early, schedule):
@@ -94,6 +136,9 @@ def phase_residual(model, market, outcomes, sign):
 
 def champion(config, early, schedule, sides):
     early = early_labels(early, schedule)
+    regular = schedule[schedule.game_type == "REG"]
+    for year in range(2020, 2026):
+        verify_early_selection(early[early.season == year], early_selection(regular, year))
     late = sides[sides.season.between(2020, 2025)]
     require(late.week.ge(8).all(), "late period")
     masks = {"Moneyline": late.odds.ge(250) & late.odds.lt(400) & late.gap.lt(-5),

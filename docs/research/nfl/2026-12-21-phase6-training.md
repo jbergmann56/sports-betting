@@ -187,3 +187,45 @@ holdout was used and no admission, sizing or release decision changed.
 The [December 21 outcome review](2026-12-21-phase6-outcomes.md) closes
 the pending Week 15 grades. Training provenance and prospective pairing
 remain open.
+
+## Early selection replay · December 22 UTC
+
+At 05:10 UTC we checked whether the training count differences could arise
+from changes between the W8 schedule and the locally retained December
+snapshots. The [research check](../../../scripts/research/nfl_phase6_champion.py)
+now reconstructs all qualifying Weeks 1–7 game, market, side and price
+records for 2020–25. Previously the check verified the outcomes of supplied
+rows but could miss omissions.
+
+Use the preceding regular season only. Map Oakland to Las Vegas across
+the 2019–20 boundary. Fit team margin ratings from the opponent incidence
+matrix with a zero-sum constraint and calculate points scored per game.
+Apply the archived 1.5 home adjustment, the absolute spread gap in [5,7),
+the under gap in [4,12), and the moneyline underdog price in [250,400)
+with an adverse gap strictly above five. Require the other moneyline price
+for the two-sided anchor. Current-game scores play no part in selection.
+
+All 293 selections matched, including 114 spreads, 144 totals and 35
+moneylines. Seven refunds leave the same 286 decisive rows. Two complete
+archive reads returned identical results. Separately compared 1,871
+regular-season game IDs from 2019–25 against 29 local schedule files
+through 20261222T001603Z, representing 28 distinct file hashes. Zero
+differences in season, week, type, teams, scores, spread, total, both
+moneylines, under price and both spread prices. Files with identical
+historical fields add no independent performance evidence.
+
+These snapshots cannot establish the exact source in use on October 24.
+The discrepancy with the stored fit remains one spread, two totals and
+two moneylines. Obtain the original REV2 inclusion and exclusion records
+and October additions before drawing conclusions about membership.
+No reclassification or change to authority.
+
+Private evidence-20261222T051005Z/compare.py DATA produced evidence.json
+SHA-256 bf9ebee58e988e46ea00476791ba5cf8672f7d742bdcd00287adc41175ca253d.
+Base 34a8326899efd49fb8a8704baf9e1a8fdbc5e544. The initial private reconstruction
+missed the Oakland rename. The archived alias resolved it. Tests cover
+both side directions, thresholds, current-score independence, duplicate
+and omitted games and price changes. After correcting the fractional
+spread fixture type, all 52 passed with GAMBLING_DATA_DIR set.
+
+    python -m unittest scripts.research.test_nfl_phase6_training scripts.research.test_nfl_phase6_overlap scripts.research.test_nfl_phase6_refunds tests.test_nfl_phase6 tests.test_nfl_phase6_grades tests.test_nfl_phase9 tests.test_nfl_phase10

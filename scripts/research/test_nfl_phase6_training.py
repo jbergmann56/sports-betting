@@ -6,7 +6,10 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from scripts.research.nfl_phase6_champion import early_labels, moneyline_inputs, phase_residual, pooled_mean, posterior
+from scripts.research.nfl_phase6_champion import (
+    early_labels, early_selection, moneyline_inputs, phase_residual, pooled_mean, posterior,
+    verify_early_selection,
+)
 from scripts.research.nfl_phase6_training import check_fit, design, ranking, review
 
 
@@ -74,6 +77,41 @@ class TrainingReview(unittest.TestCase):
                 early_labels(rows, bad)
         with self.assertRaises(ValueError):
             early_labels(pd.concat([rows, rows]), schedule)
+
+    def test_early_selection_boundaries_and_prior_season_only(self):
+        # Equal teams, 20 points per game. OAK in the prior season becomes LV.
+        rows = pd.DataFrame(dict(
+            game_id=["old", "g", "next"], season=[2019, 2020, 2020], week=[17, 1, 8],
+            away_team=["OAK", "LV", "LV"], home_team=["B"]*3,
+            away_score=[20, 14, 60], home_score=[20, 31, 0],
+            spread_line=[0., -4., 4.], total_line=[40, 44, 44],
+            away_moneyline=[100, 250, 250], home_moneyline=[100, -300, -300],
+            home_spread_odds=[-110]*3, away_spread_odds=[-110]*3, under_odds=[-105]*3))
+        expected = {("g", "Spread"): ("B", -110), ("g", "Total"): ("Under", -105),
+                    ("g", "Moneyline"): ("LV", 250)}
+        self.assertEqual(early_selection(rows, 2020), expected)
+        rows.loc[1:, "home_score"] = 0
+        self.assertEqual(early_selection(rows, 2020), expected)
+        rows.loc[1, ["spread_line", "total_line", "away_moneyline"]] = [-5.5, 52, 400]
+        self.assertEqual(early_selection(rows, 2020), {})
+        rows.loc[1, ["spread_line", "away_moneyline"]] = [-3.5, 250]
+        self.assertEqual(early_selection(rows, 2020), {("g", "Spread"): ("B", -110)})
+        rows.loc[1, ["spread_line", "total_line", "home_moneyline", "away_moneyline"]] = [7.5, 43, 399, -450]
+        self.assertEqual(early_selection(rows, 2020), {
+            ("g", "Spread"): ("LV", -110), ("g", "Moneyline"): ("B", 399)})
+        with self.assertRaises(ValueError):
+            early_selection(rows.assign(home_score=np.nan), 2020)
+        with self.assertRaises(ValueError):
+            early_selection(pd.concat([rows, rows.iloc[[0]]]), 2020)
+
+    def test_early_inventory_is_exact(self):
+        records = pd.DataFrame(dict(game_id=["g"], market=["Spread"], selection=["A"], odds=[-110]))
+        expected = {("g", "Spread"): ("A", -110)}
+        verify_early_selection(records, expected)
+        for bad in (records.iloc[:0], pd.concat([records, records]), records.assign(odds=-105),
+                    records.assign(selection="B"), records.assign(game_id="extra")):
+            with self.assertRaises(ValueError):
+                verify_early_selection(bad, expected)
 
     def test_moneyline_receipt_fields(self):
         keys = dict(game_id=["game"], week=[8], season=[2020])
