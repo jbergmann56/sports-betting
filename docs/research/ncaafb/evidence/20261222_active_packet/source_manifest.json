@@ -1,0 +1,67 @@
+{
+  "packet_folder_id": "1TmTQJQ4a5koIRIGVw0L1Fma6u3uxWHjr",
+  "files": [
+    {
+      "name": "receipt.json",
+      "drive_file_id": "1WWyczS5B5fSz2VporPqi_wzWvNdZ-MwE"
+    },
+    {
+      "name": "review.json",
+      "drive_file_id": "1Y4C32pUl_xy54cRp9X5Xxbrf2_u_7AsR"
+    },
+    {
+      "name": "quote_evidence.csv",
+      "drive_file_id": "1Gp_ZD5YfCY0UIzcprlGWOTEfQalKYFBT"
+    },
+    {
+      "name": "excluded.csv",
+      "drive_file_id": "1KEtby_Nazth8MEHjWSEYm1oViDcC54KY"
+    },
+    {
+      "name": "forward.csv",
+      "drive_file_id": "1pTlGfFHNkY6ZrSLNwyNmaDd6E7iDkHFI"
+    },
+    {
+      "name": "december.csv",
+      "drive_file_id": "18P_8YYVD1Hx_hwqbFqX8eFMoAsaJ0u_i"
+    },
+    {
+      "name": "historical.csv",
+      "drive_file_id": "1iPbO4C2alBh4FUT2QDz6WY6JvmMJbz9Y"
+    },
+    {
+      "name": "parameters.json",
+      "drive_file_id": "1cqrtmBmicuIKua0JYxdi2LnDp69eyDEB"
+    }
+  ],
+  "native_folder_id": "1APlLb9s_dgVspo8078UrS4YizeyPKN7G",
+  "native_files": [
+    {
+      "name": "manifest.json",
+      "drive_file_id": "1wvzkfU3ETT85niNlKfksdN_i-8KmuqTo"
+    },
+    {
+      "name": "0001.meta.json",
+      "drive_file_id": "18kivUxc2BcXrTJ0je7LEDvnsfvriUsyA"
+    },
+    {
+      "name": "0001.body",
+      "drive_file_id": "1SU2QK3yEyCCq1GEf-wp7dni1f4JLofBA"
+    }
+  ],
+  "baseline": {
+    "commit": "62804f0734ba37be431dfd9beab3647452dbb89a",
+    "p7_forward": "4b8bf279c2e85e02ceea1aa51446713b9fbc862c5d50c75f98c8eafdd9b8b9c9"
+  },
+  "source_branches": [
+    {
+      "branch": "codex/ncaafb-phase6-20261219",
+      "commit": "7dabb0272f330e7fff002ee0e3e5b16df661a35b"
+    },
+    {
+      "branch": "codex/ncaafb-phase7-20261219",
+      "commit": "dd6a9b423d7f824dbeef861bf25457bd3dd7574e"
+    }
+  ],
+  "limits": "Original source payloads external. Native metadata is recorded evidence. No account, cash, signed download URL or private author details published."
+}

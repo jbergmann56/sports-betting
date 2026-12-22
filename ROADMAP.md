@@ -937,3 +937,16 @@ Bounded exact-name runtime searches return0;Dec21 daily folder hasonly the previ
 - [x] N21-2c context byte-integrity blocker cleared using exact saved revisions;previous downloaded mismatch evidence preserved.
 - [ ] N21-1 original writer/runtime/full-training/timing/crosswalk blockers remain;N21-2 later target observations andN21-3 supported evaluation open;N21-4 ongoing.
 - [ ] NEXT N21-2d recover saved postseason_w8_active_20261220_v1 receipt.json,bind payloads andinspect explicit model/input/quote/forecast clocks andsource/package pointers. No adoption ofreported model performance orauthority;seek later sealed scoreboard originals independently.
+
+
+## December22,00:00 Central — N21-2d active packet andselected native source
+
+Same December21 night,parent62804f0734ba37be431dfd9beab3647452dbb89a. [Active source audit](docs/research/ncaafb/ACTIVE_PACKET_SOURCE_20261222.md). All7 payloads match receipt9965e048…ab17. Separate research releaseNCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220 contains31forward/4excluded games and93stored win scalars.31/34 P7 IDs match participants,provider IDs andstarts. All35 original PP gates BELOW_Z,kept separate fromestimates.119 historical rows(41/39/39) and8December rows inventoried only,no paired outcome analysis repeated.
+
+Selected native attempt0001 body95185bytes matches pin;all210quote IDs/prices/lines/starts agree. SnapshotDec20 13:45:26UTC,received13:50:38.607544,active seal17:56:59.870634. Date-minus-Age311seconds agrees. Allselected quote clocks postdate P7seal andcannot substitute originalP7quotes. Recorded ordering isnot independent historical possession.3 source texts matchactive pins underexplicit CRLF representation,without executing code orresolving distinct originalP6pins.
+
+8focused tests andexact replay pass. One oversized transfer resolved bychunking beforehash validation.0new outcome/prospective admissions/fits. Frozen authority unchanged,B1–B5/B8 Partial,B6/B7 Pending. N21-4 ongoing,6AMclose pending.
+
+- [x] N21-2d active packet receipt/identity/recorded chronology andselected native quote audit.
+- [ ] N21-1 original writer/runtime/fulltuples,independenttiming andprovider crosswalk remainopen;N21-2 later observations/N21-3 eligibleevaluation remainopen.
+- [ ] NEXT N21-2e recover exact active producer/bowl_candidates source andsource/history/R1 dependency packages fromnewreceipt pins. Inspect construction/orderedtraining membership read-only beforemathreplay. Continue seekinglatersealedscoreboards independently.

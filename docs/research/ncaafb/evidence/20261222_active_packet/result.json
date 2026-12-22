@@ -1,0 +1,112 @@
+{
+  "all_gate_counts": {
+    "BELOW_Z": 35
+  },
+  "analysis": "N21-2d active packet source and chronology",
+  "capture_attempts": [
+    "20261220T135038Z_c22375:0001"
+  ],
+  "december_rows_unscored_this_run": 8,
+  "declared_training_rows": 274,
+  "declared_training_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021,
+    2022
+  ],
+  "excluded_games": 4,
+  "excluded_outside_p7": [
+    "401874299"
+  ],
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "first_start": "2026-12-21T16:00:00+00:00",
+  "forward_games": 31,
+  "forward_gate_counts": {
+    "BELOW_Z": 31
+  },
+  "frozen": "2026-12-20T17:56:59.454892+00:00",
+  "historical_declared_cutoffs": [
+    "2023-12-13T06:00:00+00:00",
+    "2024-12-11T13:30:00+00:00",
+    "2025-12-10T13:00:00+00:00"
+  ],
+  "historical_recorded_order_pass": 119,
+  "historical_rows": 119,
+  "historical_year_counts": {
+    "2023": 41,
+    "2024": 39,
+    "2025": 39
+  },
+  "lead_from_seal_to_first_start_seconds": 79380.129366,
+  "limits": [
+    "Recorded timing only; no independent forecast possession or feature/training availability certification.",
+    "Selected native body/IDs/prices and recorded Date/Age clocks verified; exact runtime/input dependencies remain unverified.",
+    "119 historical and 8 December rows inventoried only; no paired outcome analysis repeated.",
+    "31 stored forecasts belong to a separate unapproved research release and later quote snapshot.",
+    "Declared training years/274 rows do not prove original training membership or construction."
+  ],
+  "locked_games": 34,
+  "locked_missing_forward": [
+    "401874320",
+    "401874321",
+    "401874342"
+  ],
+  "matching_payloads": 7,
+  "max_no_vig_reference_residual": 1.1102230246251565e-16,
+  "models_fit": 0,
+  "native_body_hashes_unrecovered": [],
+  "native_capture": {
+    "body_bytes": 95185,
+    "body_sha256": "e5aedbc2928a41d6e3d7847ff71faf0711748bc0ebac55ae651f5fc80821cc6f",
+    "cdn_age_seconds": 311,
+    "events": 35,
+    "manifest_sha256": "2e1424c5edf356bbb2305919c09e09f529aa8212ca4105a96faf14e26446cdd3",
+    "matched_quotes": 210,
+    "metadata_sha256": "ac4cd4b88503fa2677abb73dd09ba576d4df2b5ba76518b27273f9477f4090ce",
+    "received_utc": "2026-12-20T13:50:38.607544+00:00",
+    "scope": "Selected attempt0001 only; other three capture attempts not audited.",
+    "server_date_utc": "2026-12-20T13:50:37+00:00",
+    "snapshot_as_of_utc": "2026-12-20T13:45:26+00:00"
+  },
+  "new_outcome_games": 0,
+  "other_dependency_pins": {
+    "code": "bf5f8972dde480ac1429242c4f2e622bdeb19c4baac09243b174faafdcb2efd2",
+    "history": "5d1f6df9ed21e282c7f95b28acfe560adb426ad3a2d1936c471e60a8e26fff03",
+    "r1_sha256": "c24438cbf5e3bc4e5eee7f15e53016cc8a5abf42dd551a53fb2dd0f54766981e",
+    "source": "3924ef94ae5edc0b343542230dde0f45694ee2dd83a607c327f79f701d9f417e"
+  },
+  "payload_hashes": {
+    "december.csv": "664fa0b5d3031c04c7817180c1defd9471c72286ef2b502b0c81fb90ca2c06df",
+    "excluded.csv": "ec2d2de5292502e83fbaf87b85d29510b21c45141c0fcb6ce81b6b8a20ae515a",
+    "forward.csv": "2a216c8bf30b1c92e436cbcb9a0c4ad5d95c92064223dc68ace20db9739973d1",
+    "historical.csv": "3c924fec4afdd8d2742368917dbc3fb206f40c95a27bcc21b33a3ffb375fbec0",
+    "parameters.json": "ffd560d67c42378ec1385fa12b986bf9d4cac4a43991d72458812ee35f6f2577",
+    "quote_evidence.csv": "a26361ace687ca6923b3a00f0d12def2b6019dfa0c9c6f082c94f35100cd9d8e",
+    "review.json": "8fc772d0dea1f75d94a31c8510a66a3419e3bb12e1ebb271c31e8fa33314aaec"
+  },
+  "production": "NO",
+  "prospective_admissions": 0,
+  "quote_games": 35,
+  "quote_received": [
+    "2026-12-20T13:50:38.607544+00:00"
+  ],
+  "quote_recorded_order_pass": 210,
+  "quote_rows": 210,
+  "quote_rows_after_p7_seal": 210,
+  "quote_snapshots": [
+    "2026-12-20T13:45:26+00:00"
+  ],
+  "receipt_sha256": "9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17",
+  "release": "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220",
+  "sealed": "2026-12-20T17:56:59.870634+00:00",
+  "source_code_pins": {
+    "bowl_candidates.py": "289944665c6a16503258bcecc512d8897a0de269278e13210222acfc1fe09e55",
+    "ncaafb_p6.py": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+    "ncaafb_p6_report.py": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+    "ncaafb_p7_forward.py": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a"
+  },
+  "stored_binary_win_scalars": 93
+}

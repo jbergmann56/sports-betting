@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "path": "p6_branch_code/ncaafb_p6.py",
+      "retrieved_sha256": "24654ff6ec83300ba6b028b5dcad8f8fa47b491862b1cedb31949367a5f0787e",
+      "crlf_representation_sha256": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+      "expected_active_release_sha256": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+      "matches": true
+    },
+    {
+      "path": "p6_branch_code/ncaafb_p6_report.py",
+      "retrieved_sha256": "a9ce6b7ffe20017e6d5dcbbc37196efdc7c7cc0513fd2584a90989d8716dc169",
+      "crlf_representation_sha256": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+      "expected_active_release_sha256": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+      "matches": true
+    },
+    {
+      "path": "recovered_code/ncaafb_p7_forward.py",
+      "retrieved_sha256": "b6574a40c4cdc2879ba8fde0ca641c4e5a29ba7d236ef06efef2e226c51bea45",
+      "crlf_representation_sha256": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a",
+      "expected_active_release_sha256": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a",
+      "matches": true
+    }
+  ],
+  "limits": "Explicit representation correspondence only. No source module executed. Does not resolve different P7/P6 original runtime pins."
+}
