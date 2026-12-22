@@ -1,0 +1,50 @@
+{
+  "parent_commit": "8679c23f8a80eb78e23d7e39f4deba9b535c5cbf",
+  "original_run_folder": "1F0ufrBCJcPLXdHs3vGpbb6vxnK_kENiJ",
+  "files": [
+    {
+      "name": "input_receipt.json",
+      "drive_file_id": "18mmS3EKUae5ubuWvu4e6STWVOZPs2x5u"
+    },
+    {
+      "name": "model_input.csv",
+      "drive_file_id": "1N8Ob4fS2Drq21u6KjkhqTKlPMUb3ciUF"
+    },
+    {
+      "name": "features.csv",
+      "drive_file_id": "1sf9B3l3bsklTd8Dz8MXlIi1cKNfQLGP7"
+    },
+    {
+      "name": "forward.csv",
+      "drive_file_id": "1pTlGfFHNkY6ZrSLNwyNmaDd6E7iDkHFI"
+    },
+    {
+      "name": "excluded.csv",
+      "drive_file_id": "1KEtby_Nazth8MEHjWSEYm1oViDcC54KY"
+    },
+    {
+      "name": "parameters.json",
+      "drive_file_id": "1cqrtmBmicuIKua0JYxdi2LnDp69eyDEB"
+    },
+    {
+      "name": "receipt.json",
+      "drive_file_id": "1WWyczS5B5fSz2VporPqi_wzWvNdZ-MwE"
+    },
+    {
+      "name": "postseason.json",
+      "drive_file_id": "1vT6QK2UmxfT2t7YlTFEYE5csM7WTrC3V"
+    },
+    {
+      "name": "espn_bowls.json",
+      "drive_file_id": "1TT2xmNYt1EnagKF_h0v2vIK5K1NAynHv"
+    }
+  ],
+  "source_definitions": {
+    "ref": "2760d8762897afcd1b4c1a14a3cbdf052f8e3bc2",
+    "paths": [
+      "scripts/research/ncaafb_postseason.py",
+      "scripts/research/ncaafb_p6.py"
+    ]
+  },
+  "limits": "Source originals restored from Drive after missing scratch copies. Public research aggregates only. Signed download URLs and private account fields excluded."
+}

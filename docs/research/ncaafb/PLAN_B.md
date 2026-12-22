@@ -905,3 +905,16 @@ Source explicitly generates historical features retrospectively and reconstructs
 - [x] N21-2e active producer/parent recovery and original membership mapping,with active-fit-matrix limits explicit.
 - [ ] N21-1 original manual/runtime/fulltuple blockers,independent timing,crosswalk andlater target observations remain open.
 - [ ] NEXT N21-2f recover exact input-run model_input.csv and features.csv from matched input receipt. Audit31 forward played-week identities/cutoff against masked panel,then fixed-coefficient stored prediction replay only if complete inputs permit. No fitting ormodel/authority changes. Seek later saved scoreboard originals independently.
+
+
+## December22,02:00 Central — N21-2f current feature and fixed-coefficient replay
+
+Same December21 night,parent8679c23f8a80eb78e23d7e39f4deba9b535c5cbf. [Forward feature replay](FORWARD_FEATURE_REPLAY_20261222.md) restores exact current panel/cache/venue originals after missing scratch copies.823panel rows comprise775prior/48maskedtargets. All31forward identities,62played-week sequences and31cached slopes match.12original cumulative rating feature systems recalculated,no predictive-coefficient fitting.
+
+All186stored margin/win cells reproduce. Maximum reconstructed win error1.5543122344752192e-15 andmargin error5.46229728115577e-14. Stored-input margin error0,win error2.7755575615628914e-17. All62played-week sequences differ from12/13/14/15. This verifies feature/equation consistency without predictive benefit orindependent possession claims.4exclusions preserved,0new outcomes/prospective admissions.
+
+6focused tests,independent scalar oracle andbyte-identical replay pass. No full-suite/CI-pass claim. Frozen authority unchanged,B1–B5/B8 Partial,B6/B7 Pending,N21-4ongoing.
+
+- [x] N21-2f current original feature/venue linkage and31-game fixed-coefficient replay.
+- [ ] Historical timing,original active fit-matrix identity,manual normalizer,distinct originalP6runtime/crosswalk andlater target observations remainopen.
+- [ ] NEXT N21-2g screen newly saved later target observations. If unavailable,derive274-row active training-feature audit matrix frompinned historicalpanels without fitting predictive coefficients. Label reconstruction separately from originalruntime execution. No repeated119-game paired performance.

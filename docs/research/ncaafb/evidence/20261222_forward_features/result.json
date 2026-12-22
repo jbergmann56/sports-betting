@@ -1,0 +1,72 @@
+{
+  "analysis": "N21-2f forward feature and fixed-coefficient replay",
+  "cached_slope_matches": 31,
+  "excluded_games": 4,
+  "feature_cutoff": "2026-12-15T22:18:26+00:00",
+  "feature_max_abs_errors": {
+    "active": 4.574118861455645e-14,
+    "slope": 5.573319583618286e-14,
+    "srs": 9.592326932761353e-14
+  },
+  "feature_rating_systems_recalculated": 12,
+  "forward_games": 31,
+  "input_hashes": {
+    "espn_bowls.json": "bfb0d38111c2a91cfa67c36de8ae5552947821a811a62d90a7ccee28d59d927b",
+    "features.csv": "3a3ba4c4aab61432daaea72a0654e22962fb987577cff3c1b4b9dfd7133a4849",
+    "model_input.csv": "df354741739a4d114e28494d97562b7bc97f164cf77d04d319d05c3b4ddfd681",
+    "postseason.json": "27a55bee39823c761383024e814795859160c5077211d918fb05c6d5072e246a"
+  },
+  "limits": [
+    "Feature reconstruction and numerical parity only. No independent historical possession certification.",
+    "93 stored binary win scalars remain separate from eligibility and do not supply spread/total push probabilities.",
+    "No model source imported, refit, performance comparison or original output modification."
+  ],
+  "masked_targets": 48,
+  "models_fit": 0,
+  "new_outcome_games": 0,
+  "observed": "2026-12-20T13:50:34.198141+00:00",
+  "panel_rows": 823,
+  "prediction_cells_checked": 186,
+  "prior_rows": 775,
+  "prior_week_counts": {
+    "1": 51,
+    "10": 62,
+    "11": 67,
+    "12": 66,
+    "13": 69,
+    "14": 10,
+    "15": 1,
+    "2": 49,
+    "3": 57,
+    "4": 58,
+    "5": 56,
+    "6": 58,
+    "7": 59,
+    "8": 56,
+    "9": 56
+  },
+  "prospective_admissions": 0,
+  "reconstructed_margin_max_abs_error": {
+    "active": 5.417888360170764e-14,
+    "r1": 4.263256414560601e-14,
+    "strength": 5.46229728115577e-14
+  },
+  "reconstructed_win_max_abs_error": {
+    "active": 1.3322676295501878e-15,
+    "r1": 1.5543122344752192e-15,
+    "strength": 1.3322676295501878e-15
+  },
+  "release": "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220",
+  "score_utc": "2026-12-20T13:50:44.097010+00:00",
+  "selection_utc": "2026-12-20T13:50:40.382699+00:00",
+  "stored_input_margin_max_abs_error": 0.0,
+  "stored_input_win_max_abs_error": 2.7755575615628914e-17,
+  "team_week_matches": 62,
+  "team_week_sequences": {
+    "10/11/12/13": 42,
+    "10/12/13/15": 1,
+    "11/12/13/14": 10,
+    "9/10/11/13": 3,
+    "9/11/12/13": 6
+  }
+}
