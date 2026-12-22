@@ -451,6 +451,8 @@ The Oct 25 spread checkpoint's exact artifact/ledger provenance is recovered, bu
 
 ## Standing user-facing reporting standard
 
+Apply this standard across Sports-Betting modeling, evaluation, attribution, calibration, validation, segment, portfolio and sizing reports. For every blocked or failed step specify the attempt, precise failure, missing evidence, what would unblock it and what remains unchanged. Separate new results from prior work and report remote readback and CI independently. Preserve job-specific ownership and carry-forward.
+
 At every run, including blocked, failed and unchanged runs, present the substantive analysis in the run report. Include the objective and hypothesis; exact sources, hashes, date range, population, sample sizes, coverage and inclusion/exclusion; model/release identity, feature cutoff, quote timing and provenance; method, assumptions and baseline; quantitative findings and useful comparisons; uncertainty, calibration, limitations and missing evidence; evidence class and decision impact; changes, tests and commit/PR links; and the full current plan, blockers and next task. Mark unavailable metrics explicitly. Distinguish descriptive, retrospective, synthetic, out-of-sample, prospective and actual cash evidence. Never invent a result or expose private wagering/account data.
 
 
@@ -473,3 +475,7 @@ At every run, including blocked, failed and unchanged runs, present the substant
 ## December 21 manual slate review
 
 [Five-game audit](../decisions/2026-12-21-nhl-gs-slate-audit.md) records complete membership and the supplied rule. Primary evaluation remains empty because the paired original quote evidence is missing. Keep this sample separate from game-level analysis. The next aggregate work belongs on PR #94.
+
+## December 21, 23:00 CST | A1/A2 • P2/P5
+
+[December 21 night](2026-12-21-nhl-gs-night.md) and [schedule sensitivity](../decisions/2026-12-21-nhl-gs-slate-boundary.md). Requiring the independent official schedule removed all incomplete synthetic passes. Preserve the scheduled cutoff and the December 21 exclusion. No new paired dates or P1 receipts.

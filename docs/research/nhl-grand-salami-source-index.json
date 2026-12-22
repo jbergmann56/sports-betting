@@ -1,6 +1,6 @@
 {
   "schema": "nhl-grand-salami-research-source-index/1",
-  "reviewed_on": "2026-12-21T22:00:00-06:00",
+  "reviewed_on": "2026-12-21T23:00:00-06:00",
   "repository": "jbergmann56/sports-betting",
   "main_head_at_review": "1c3f89b141a2367a383e0f66af3eea3edea7163e",
   "purpose": "GitHub code/specification provenance and private-data dependency register; no model authorization",
@@ -1083,5 +1083,34 @@
     "assertions": 12,
     "decision": "NO_NEW_ELIGIBLE_A1_A2_EVIDENCE_PRIMARY_COHORT_REMAINS_EMPTY",
     "next_action": "Admit only a new complete same-book direct/constituent capture with original per-quote times and independently verified rules, or immutable original V15/October 25 receipt evidence."
+  },
+  "gs_20261221_2300": {
+    "night_start_date_ct": "2026-12-21",
+    "checkpoint_ct": "2026-12-21T23:00:00-06:00",
+    "task_key": "nhl-gs|2026-12-21|pr94|a1-a2",
+    "items": [
+      "P2",
+      "P5"
+    ],
+    "parent_head": "e92c252156ac6f1ad700a0e6769a6176e31ff35f",
+    "prior_item": "22:00 delta coverage",
+    "classification": "Slate chronology and synthetic schedule test only",
+    "sha256": {
+      "scripts/research/2026-12-21-nhl-gs-slate-boundary.py": "50962202a7f450f439eae612d8db456458ffcfa0dd91d26371722ce2f02adec0",
+      "docs/research/results/2026-12-21-nhl-gs-slate-boundary.json": "03db0ff90838d5614db487b693d3ced856bd46fe9753f8df01a3d14094e99c5e",
+      "docs/research/decisions/2026-12-21-nhl-gs-slate-boundary.md": "4333efb0a71071f0552160acac7ffe1dfdd8a55e0f56b7af98b8ab5eea2ef829"
+    },
+    "synthetic_subsets": 31,
+    "synthetic_times": 2,
+    "internal_incomplete_passes": [
+      30,
+      15
+    ],
+    "schedule_incomplete_passes": [
+      0,
+      0
+    ],
+    "prospective_added": 0,
+    "next_action": "Check only new paired receipts, exact V15 issue evidence or original October 25 book terms. Otherwise isolate the supplied first-start field with full membership and a fixed quote span."
   }
 }
