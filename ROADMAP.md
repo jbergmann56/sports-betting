@@ -1045,3 +1045,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile the 28 overlapping historical structural price tracks against all retained Bovada editions. [Price and contract parity](docs/research/decisions/2026-12-22-nhl-structural-price-parity.md).
 - [x] Trace ten exact historical totals through the structural ledger to raw workbook cells and verify the missing time fields. [Source evidence](docs/research/decisions/2026-12-22-nhl-ten-total-source-rows.md).
 - [x] Cross-check all pre-2023 missing moneylines against direct V3 observation and repair records. [Targets and findings](docs/research/decisions/2026-12-22-nhl-pre2023-ml-repair-overlap.md).
+- [x] Check seven-day pregame Bovada API windows for each missing pre-2023 moneyline. [Query and body audit](docs/research/decisions/2026-12-22-nhl-ten-ml-window-recovery.md).

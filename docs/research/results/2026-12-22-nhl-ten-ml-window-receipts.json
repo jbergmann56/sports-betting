@@ -1,0 +1,232 @@
+{
+  "private_directory": "NHL_TEN_ML_CDX_20261222T055932Z",
+  "queries": [
+    {
+      "game_id": "2020020003",
+      "start": "2021-01-14T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20210107000000&to=20210113235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:33.081978+00:00",
+      "exit": 0,
+      "rows": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "game_id": "2020020371",
+      "start": "2021-03-05T03:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20210226030000&to=20210305025959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:36.225789+00:00",
+      "exit": 0,
+      "rows": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "game_id": "2020030327",
+      "start": "2021-06-26T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20210619000000&to=20210625235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:33.862251+00:00",
+      "exit": 0,
+      "rows": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "game_id": "2020030415",
+      "start": "2021-07-08T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20210701000000&to=20210707235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:33.529830+00:00",
+      "exit": 0,
+      "rows": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "game_id": "2021020002",
+      "start": "2021-10-13T02:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20211006020000&to=20211013015959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:36.491470+00:00",
+      "exit": 0,
+      "rows": [
+        [
+          "20211007212814",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,226,227&marketFilterId=def&liveOnly=true&lang=en",
+          "200",
+          "GYSHTZXJY2YUT4AZNYKYOHF7B6HDINW7"
+        ],
+        [
+          "20211007212814",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,226,227&marketFilterId=def&preMatchOnly=true&lang=en",
+          "200",
+          "GCXA7WSUVBVXUS4L4Q2ABJ745OQVAQ4O"
+        ]
+      ],
+      "sha256": "cc4312cf5e2c07733574bf79add46f968f731ef26a20f32873ec055f5f1de17a"
+    },
+    {
+      "game_id": "2021020777",
+      "start": "2022-02-03T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20220127000000&to=20220202235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:34.078366+00:00",
+      "exit": 0,
+      "rows": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "game_id": "2021020902",
+      "start": "2022-03-09T00:30:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20220302003000&to=20220309002959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:34.316535+00:00",
+      "exit": 0,
+      "rows": [
+        [
+          "20220305044743",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220305044745",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=rank&liveOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220305044743",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220305044745",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=rank&preMatchOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220306203933",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1%2C227%2C2100&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "XYOSDUAP3U6RWJ6MYO2O3U3LQV5NA2SZ"
+        ]
+      ],
+      "sha256": "a11ad076e30e73712fc389392d0758f14655826ff4247f13d98ece967717001e"
+    },
+    {
+      "game_id": "2021020918",
+      "start": "2022-03-11T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20220304000000&to=20220310235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:34.959297+00:00",
+      "exit": 0,
+      "rows": [
+        [
+          "20220305044743",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220305044745",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=rank&liveOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220305044743",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220305044745",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/nfl?marketFilterId=rank&preMatchOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220306203933",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1%2C227%2C2100&marketFilterId=def&liveOnly=true&eventsLimitByPath=5&lang=en",
+          "200",
+          "XYOSDUAP3U6RWJ6MYO2O3U3LQV5NA2SZ"
+        ]
+      ],
+      "sha256": "a11ad076e30e73712fc389392d0758f14655826ff4247f13d98ece967717001e"
+    },
+    {
+      "game_id": "2021021245",
+      "start": "2022-04-23T00:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20220416000000&to=20220422235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:36.532286+00:00",
+      "exit": 0,
+      "rows": [
+        [
+          "20220418042910",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba-playoffs-series-prices?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220418042909",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba-playoffs-series-prices?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "VQ4QWQCF5SRMEWERQV7YSYFL37U2UHM4"
+        ],
+        [
+          "20220418042804",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220418042804",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/basketball/nba?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+          "200",
+          "NSQED4U2SLHIISSSPEGAJII436QOKQO2"
+        ],
+        [
+          "20220420071322",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/college-football?marketFilterId=def&liveOnly=true&eventsLimit=50&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220420071324",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/college-football?marketFilterId=rank&liveOnly=true&eventsLimit=50&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220420071323",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/college-football?marketFilterId=def&preMatchOnly=true&eventsLimit=50&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ],
+        [
+          "20220420071323",
+          "https://www.bovada.lv/services/sports/event/coupon/events/A/description/football/college-football?marketFilterId=rank&preMatchOnly=true&eventsLimit=50&lang=en",
+          "200",
+          "YLQ4WZ6NZFJJVBPCDEPS2LT3B5VCFHGP"
+        ]
+      ],
+      "sha256": "00d51a17bf43bb38948663970c47b85448356d144c7ea9d0661a0ed995272a7e"
+    },
+    {
+      "game_id": "2021021179",
+      "start": "2022-05-01T18:00:00Z",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&from=20220424180000&to=20220501175959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+      "received": "2026-12-22T05:59:35.477169+00:00",
+      "exit": 0,
+      "rows": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "distinct_records": 15,
+  "candidate": {
+    "capture": "20211007212814",
+    "original": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,226,227&marketFilterId=def&preMatchOnly=true&lang=en",
+    "cdx_digest": "GCXA7WSUVBVXUS4L4Q2ABJ745OQVAQ4O",
+    "sha256": "a3d513a4d75fe1ad7011ad41756c706d9618f07c53989e6bf3e426ff3a87c247",
+    "sport_counts": {
+      "FOOT": 5,
+      "BASE": 5,
+      "BASK": 5
+    },
+    "hockey_event_descriptions": []
+  }
+}
