@@ -1,0 +1,92 @@
+{
+  "hockey": [
+    {
+      "start": "20220901",
+      "end": "20230630",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2Fhockey%2A&from=20220901&to=20230630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=2000",
+      "received": "2026-12-22T05:29:33.319057+00:00",
+      "http": "200",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "start": "20230901",
+      "end": "20240630",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2Fhockey%2A&from=20230901&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=2000",
+      "received": "2026-12-22T05:29:33.884968+00:00",
+      "http": "200",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    },
+    {
+      "start": "20240901",
+      "end": "20250630",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2Fhockey%2A&from=20240901&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=2000",
+      "received": "2026-12-22T05:29:33.488731+00:00",
+      "http": "200",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": []
+    }
+  ],
+  "all_paths": [
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2F%2A&from=20220901&to=20230630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=2000",
+      "received": "2026-12-22T05:29:44.493124+00:00",
+      "http": "200",
+      "exit": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "rows": []
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2F%2A&from=20230901&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=2000",
+      "received": "2026-12-22T05:29:45.448281+00:00",
+      "http": "200",
+      "exit": 0,
+      "sha256": "ac8f5337fe3c807ef94f51da4d92a499f31807b6de79f8b8e5a1a1cdecd88d3a",
+      "rows": [
+        [
+          "20240310233632",
+          "https://www.bovada.lv/services/sports/event/v2/events/A/description/?eventsLimitByPath=5&selectedPaths=227,2100,240,1,239&marketFilterId=def&liveOnly=true&lang=en",
+          "200",
+          "VFJLB63A3KD6KCWISSTM3J77QCNN4YZ7"
+        ],
+        [
+          "20240310233620",
+          "https://www.bovada.lv/services/sports/event/v2/events/A/description/?eventsLimitByPath=5&selectedPaths=227,2100,240,1,239&marketFilterId=def&preMatchOnly=true&lang=en",
+          "200",
+          "4TNUW23DI7AUN22O2BNFYECPFLYLQTVK"
+        ],
+        [
+          "20231205075418",
+          "https://www.bovada.lv/services/sports/event/v2/events/A/description/?selectedPaths=1,226,240,237,239,227,1201,2100,6000,5000,22884,1200,215,22878,238,22886,22881,22877,22885,22888,22889,1100,1600,2700,2900,3100,1206,1203,7000&marketFilterId=def&liveOnly=true&lang=en",
+          "200",
+          "6I5MVBIWLXMAQA3TVXKNX2K6WRY5D5HF"
+        ]
+      ]
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fv2%2Fevents%2FA%2Fdescription%2F%2A&from=20240901&to=20250630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=2000",
+      "received": "2026-12-22T05:29:44.409822+00:00",
+      "http": "200",
+      "exit": 0,
+      "sha256": "e8d7eebaa57732b70e9e3c9e7db62371ac51088be59a5c915e437303a6c65fda",
+      "rows": [
+        [
+          "20250102010309",
+          "https://www.bovada.lv/services/sports/event/v2/events/A/description/politics?marketFilterId=rank&preMatchOnly=true&eventsLimit=50&lang=en",
+          "200",
+          "JMX62WUEYI4NCUU6BHZ6FF5EK2HO5OWW"
+        ],
+        [
+          "20250102010313",
+          "https://www.bovada.lv/services/sports/event/v2/events/A/description/politics?marketFilterId=rank&liveOnly=true&eventsLimit=8&lang=en",
+          "200",
+          "3DMQ2UBY5FX4KL4PA3NFZJOA2DFR3ET5"
+        ]
+      ]
+    }
+  ]
+}
