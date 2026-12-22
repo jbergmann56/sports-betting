@@ -1063,3 +1063,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Trace opening and closing publisher cells for all ten original missing-moneyline games. [Source reconciliation](docs/research/decisions/2026-12-22-nhl-ten-gap-publisher-ml.md).
 - [x] Reconcile all twelve pre-2023 puck-line gaps to the archived publisher cells and flag invalid prices. [Source audit](docs/research/decisions/2026-12-22-nhl-gap-pl-publisher.md).
 - [x] Classify the original sources for 1,005 missing Over prices and check six Workbook pointers through raw cells. [Source audit](docs/research/decisions/2026-12-22-nhl-gap-workbook-ou-cells.md).
+- [x] Compare opening and closing publisher snapshots for all 990 archive-labeled missing Over prices. [Reproduction and counts](docs/research/decisions/2026-12-22-nhl-gap-publisher-open-close.md).
