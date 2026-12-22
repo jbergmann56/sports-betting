@@ -1,0 +1,841 @@
+{
+  "private_directory": "NHL_GS_OFFICIAL_20261222T061344Z",
+  "v14_member_sha256": "2e3ad1432687ea3cf2b7b511595f9c12adc6c2f884a15f43fc52e50ec63eb385",
+  "dates": [
+    {
+      "date": "2022-02-16",
+      "url": "https://api-web.nhle.com/v1/score/2022-02-16?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.313616+00:00",
+      "exit": 0,
+      "archived_games": 4,
+      "archived_goals": 24,
+      "archived_line": "25.0",
+      "archived_result": "Under",
+      "sha256": "c64aa9459d2abe5e638a362ee39da6aa1a1340edc07264114a38187b69a4cf6e",
+      "games": [
+        {
+          "id": 2021020633,
+          "type": 2,
+          "state": "OFF",
+          "away": "MIN",
+          "home": "WPG",
+          "away_score": 3,
+          "home_score": 6
+        },
+        {
+          "id": 2021020527,
+          "type": 2,
+          "state": "OFF",
+          "away": "FLA",
+          "home": "CAR",
+          "away_score": 3,
+          "home_score": 2
+        },
+        {
+          "id": 2021020500,
+          "type": 2,
+          "state": "OFF",
+          "away": "ANA",
+          "home": "CGY",
+          "away_score": 2,
+          "home_score": 6
+        },
+        {
+          "id": 2021020535,
+          "type": 2,
+          "state": "OFF",
+          "away": "COL",
+          "home": "VGK",
+          "away_score": 2,
+          "home_score": 0
+        }
+      ],
+      "official_games": 4,
+      "official_goals": 24,
+      "comparison_to_archived_line": "Under"
+    },
+    {
+      "date": "2022-03-08",
+      "url": "https://api-web.nhle.com/v1/score/2022-03-08?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.346920+00:00",
+      "exit": 0,
+      "archived_games": 11,
+      "archived_goals": 85,
+      "archived_line": "67.5",
+      "archived_result": "Over",
+      "sha256": "d6d39abae9aa97529a87047c6229a744b73ecd015f5403fc79379f254adc1801",
+      "games": [
+        {
+          "id": 2021020904,
+          "type": 2,
+          "state": "OFF",
+          "away": "COL",
+          "home": "NJD",
+          "away_score": 3,
+          "home_score": 5
+        },
+        {
+          "id": 2021020905,
+          "type": 2,
+          "state": "OFF",
+          "away": "VGK",
+          "home": "PHI",
+          "away_score": 1,
+          "home_score": 2
+        },
+        {
+          "id": 2021020906,
+          "type": 2,
+          "state": "OFF",
+          "away": "FLA",
+          "home": "PIT",
+          "away_score": 4,
+          "home_score": 3
+        },
+        {
+          "id": 2021020902,
+          "type": 2,
+          "state": "OFF",
+          "away": "SEA",
+          "home": "TOR",
+          "away_score": 4,
+          "home_score": 6
+        },
+        {
+          "id": 2021020903,
+          "type": 2,
+          "state": "OFF",
+          "away": "ARI",
+          "home": "DET",
+          "away_score": 9,
+          "home_score": 2
+        },
+        {
+          "id": 2021020908,
+          "type": 2,
+          "state": "OFF",
+          "away": "OTT",
+          "home": "STL",
+          "away_score": 4,
+          "home_score": 1
+        },
+        {
+          "id": 2021020909,
+          "type": 2,
+          "state": "OFF",
+          "away": "DAL",
+          "home": "NSH",
+          "away_score": 1,
+          "home_score": 2
+        },
+        {
+          "id": 2021020910,
+          "type": 2,
+          "state": "OFF",
+          "away": "NYR",
+          "home": "MIN",
+          "away_score": 2,
+          "home_score": 5
+        },
+        {
+          "id": 2021020911,
+          "type": 2,
+          "state": "OFF",
+          "away": "TBL",
+          "home": "WPG",
+          "away_score": 4,
+          "home_score": 7
+        },
+        {
+          "id": 2021020907,
+          "type": 2,
+          "state": "OFF",
+          "away": "ANA",
+          "home": "CHI",
+          "away_score": 3,
+          "home_score": 8
+        },
+        {
+          "id": 2021020912,
+          "type": 2,
+          "state": "OFF",
+          "away": "WSH",
+          "home": "CGY",
+          "away_score": 5,
+          "home_score": 4
+        }
+      ],
+      "official_games": 11,
+      "official_goals": 85,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2022-03-31",
+      "url": "https://api-web.nhle.com/v1/score/2022-03-31?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.323800+00:00",
+      "exit": 0,
+      "archived_games": 9,
+      "archived_goals": 57,
+      "archived_line": "56.5",
+      "archived_result": "Over",
+      "sha256": "3b253f4381cedecdf6ca7f097b5a9be5d3f697986a5dbc8e237c1bcfbf9937ba",
+      "games": [
+        {
+          "id": 2021021074,
+          "type": 2,
+          "state": "OFF",
+          "away": "NJD",
+          "home": "BOS",
+          "away_score": 1,
+          "home_score": 8
+        },
+        {
+          "id": 2021021075,
+          "type": 2,
+          "state": "OFF",
+          "away": "WPG",
+          "home": "TOR",
+          "away_score": 3,
+          "home_score": 7
+        },
+        {
+          "id": 2021021076,
+          "type": 2,
+          "state": "OFF",
+          "away": "CHI",
+          "home": "FLA",
+          "away_score": 0,
+          "home_score": 4
+        },
+        {
+          "id": 2021021077,
+          "type": 2,
+          "state": "OFF",
+          "away": "CBJ",
+          "home": "NYI",
+          "away_score": 2,
+          "home_score": 5
+        },
+        {
+          "id": 2021021078,
+          "type": 2,
+          "state": "OFF",
+          "away": "MTL",
+          "home": "CAR",
+          "away_score": 0,
+          "home_score": 4
+        },
+        {
+          "id": 2021021079,
+          "type": 2,
+          "state": "OFF",
+          "away": "PIT",
+          "home": "MIN",
+          "away_score": 4,
+          "home_score": 3
+        },
+        {
+          "id": 2021021080,
+          "type": 2,
+          "state": "OFF",
+          "away": "SJS",
+          "home": "COL",
+          "away_score": 2,
+          "home_score": 4
+        },
+        {
+          "id": 2021021081,
+          "type": 2,
+          "state": "OFF",
+          "away": "LAK",
+          "home": "CGY",
+          "away_score": 3,
+          "home_score": 2
+        },
+        {
+          "id": 2021021082,
+          "type": 2,
+          "state": "OFF",
+          "away": "DAL",
+          "home": "ANA",
+          "away_score": 3,
+          "home_score": 2
+        }
+      ],
+      "official_games": 9,
+      "official_goals": 57,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2022-04-13",
+      "url": "https://api-web.nhle.com/v1/score/2022-04-13?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.315774+00:00",
+      "exit": 0,
+      "archived_games": 3,
+      "archived_goals": 22,
+      "archived_line": "18.5",
+      "archived_result": "Over",
+      "sha256": "f59a88b84f05c93509af8bd31050afadb825defa24aa866e7d8560742d482bb6",
+      "games": [
+        {
+          "id": 2021021177,
+          "type": 2,
+          "state": "OFF",
+          "away": "NYR",
+          "home": "PHI",
+          "away_score": 4,
+          "home_score": 0
+        },
+        {
+          "id": 2021021178,
+          "type": 2,
+          "state": "OFF",
+          "away": "MTL",
+          "home": "CBJ",
+          "away_score": 1,
+          "home_score": 5
+        },
+        {
+          "id": 2021021180,
+          "type": 2,
+          "state": "OFF",
+          "away": "LAK",
+          "home": "COL",
+          "away_score": 3,
+          "home_score": 9
+        }
+      ],
+      "official_games": 3,
+      "official_goals": 22,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2022-11-27",
+      "url": "https://api-web.nhle.com/v1/score/2022-11-27?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.626653+00:00",
+      "exit": 0,
+      "archived_games": 5,
+      "archived_goals": 37,
+      "archived_line": "31.5",
+      "archived_result": "Over",
+      "sha256": "29229d33bfc4afe4474ce0077488533224df08945bcec8eca30bb24922dd3df0",
+      "games": [
+        {
+          "id": 2022020341,
+          "type": 2,
+          "state": "OFF",
+          "away": "ARI",
+          "home": "MIN",
+          "away_score": 3,
+          "home_score": 4
+        },
+        {
+          "id": 2022020342,
+          "type": 2,
+          "state": "OFF",
+          "away": "WPG",
+          "home": "CHI",
+          "away_score": 7,
+          "home_score": 2
+        },
+        {
+          "id": 2022020343,
+          "type": 2,
+          "state": "OFF",
+          "away": "SEA",
+          "home": "ANA",
+          "away_score": 5,
+          "home_score": 4
+        },
+        {
+          "id": 2022020344,
+          "type": 2,
+          "state": "OFF",
+          "away": "VAN",
+          "home": "SJS",
+          "away_score": 4,
+          "home_score": 3
+        },
+        {
+          "id": 2022020345,
+          "type": 2,
+          "state": "OFF",
+          "away": "OTT",
+          "home": "LAK",
+          "away_score": 3,
+          "home_score": 2
+        }
+      ],
+      "official_games": 5,
+      "official_goals": 37,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2022-12-05",
+      "url": "https://api-web.nhle.com/v1/score/2022-12-05?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.610582+00:00",
+      "exit": 0,
+      "archived_games": 6,
+      "archived_goals": 48,
+      "archived_line": "38.5",
+      "archived_result": "Over",
+      "sha256": "173874792ebdaf07ce0dd54ebced359734fa6af666301b506f9a21082b7569c8",
+      "games": [
+        {
+          "id": 2022020397,
+          "type": 2,
+          "state": "OFF",
+          "away": "COL",
+          "home": "PHI",
+          "away_score": 3,
+          "home_score": 5
+        },
+        {
+          "id": 2022020398,
+          "type": 2,
+          "state": "OFF",
+          "away": "STL",
+          "home": "NYR",
+          "away_score": 4,
+          "home_score": 6
+        },
+        {
+          "id": 2022020399,
+          "type": 2,
+          "state": "OFF",
+          "away": "VGK",
+          "home": "BOS",
+          "away_score": 4,
+          "home_score": 3
+        },
+        {
+          "id": 2022020400,
+          "type": 2,
+          "state": "OFF",
+          "away": "WSH",
+          "home": "EDM",
+          "away_score": 3,
+          "home_score": 2
+        },
+        {
+          "id": 2022020401,
+          "type": 2,
+          "state": "OFF",
+          "away": "ARI",
+          "home": "CGY",
+          "away_score": 2,
+          "home_score": 3
+        },
+        {
+          "id": 2022020402,
+          "type": 2,
+          "state": "OFF",
+          "away": "MTL",
+          "home": "VAN",
+          "away_score": 6,
+          "home_score": 7
+        }
+      ],
+      "official_games": 6,
+      "official_goals": 48,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2022-12-22",
+      "url": "https://api-web.nhle.com/v1/score/2022-12-22?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.665333+00:00",
+      "exit": 0,
+      "archived_games": 8,
+      "archived_goals": 57,
+      "archived_line": "49.5",
+      "archived_result": "Over",
+      "sha256": "bd48340bb7d66178a2ff0c8fec4dbd11578d19e81a7ea4dc742d95ba9a7cf1ff",
+      "games": [
+        {
+          "id": 2022020525,
+          "type": 2,
+          "state": "OFF",
+          "away": "PHI",
+          "home": "TOR",
+          "away_score": 3,
+          "home_score": 4
+        },
+        {
+          "id": 2022020526,
+          "type": 2,
+          "state": "OFF",
+          "away": "CAR",
+          "home": "PIT",
+          "away_score": 4,
+          "home_score": 3
+        },
+        {
+          "id": 2022020527,
+          "type": 2,
+          "state": "OFF",
+          "away": "NYI",
+          "home": "NYR",
+          "away_score": 3,
+          "home_score": 5
+        },
+        {
+          "id": 2022020528,
+          "type": 2,
+          "state": "OFF",
+          "away": "WSH",
+          "home": "OTT",
+          "away_score": 3,
+          "home_score": 2
+        },
+        {
+          "id": 2022020529,
+          "type": 2,
+          "state": "OFF",
+          "away": "WPG",
+          "home": "BOS",
+          "away_score": 2,
+          "home_score": 3
+        },
+        {
+          "id": 2022020530,
+          "type": 2,
+          "state": "OFF",
+          "away": "SEA",
+          "home": "VAN",
+          "away_score": 5,
+          "home_score": 6
+        },
+        {
+          "id": 2022020531,
+          "type": 2,
+          "state": "OFF",
+          "away": "CGY",
+          "home": "LAK",
+          "away_score": 3,
+          "home_score": 4
+        },
+        {
+          "id": 2022020532,
+          "type": 2,
+          "state": "OFF",
+          "away": "MIN",
+          "home": "SJS",
+          "away_score": 2,
+          "home_score": 5
+        }
+      ],
+      "official_games": 8,
+      "official_goals": 57,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2022-12-29",
+      "url": "https://api-web.nhle.com/v1/score/2022-12-29?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.651933+00:00",
+      "exit": 0,
+      "archived_games": 11,
+      "archived_goals": 71,
+      "archived_line": "69.5",
+      "archived_result": "Over",
+      "sha256": "83eb567819e0b86403717e8bc5e96373434bf52202a510c91f4ade2c73a96340",
+      "games": [
+        {
+          "id": 2022020563,
+          "type": 2,
+          "state": "OFF",
+          "away": "DET",
+          "home": "BUF",
+          "away_score": 3,
+          "home_score": 6
+        },
+        {
+          "id": 2022020564,
+          "type": 2,
+          "state": "OFF",
+          "away": "MTL",
+          "home": "FLA",
+          "away_score": 2,
+          "home_score": 7
+        },
+        {
+          "id": 2022020565,
+          "type": 2,
+          "state": "OFF",
+          "away": "NYR",
+          "home": "TBL",
+          "away_score": 1,
+          "home_score": 2
+        },
+        {
+          "id": 2022020566,
+          "type": 2,
+          "state": "OFF",
+          "away": "OTT",
+          "home": "WSH",
+          "away_score": 4,
+          "home_score": 3
+        },
+        {
+          "id": 2022020567,
+          "type": 2,
+          "state": "OFF",
+          "away": "CBJ",
+          "home": "NYI",
+          "away_score": 1,
+          "home_score": 2
+        },
+        {
+          "id": 2022020568,
+          "type": 2,
+          "state": "OFF",
+          "away": "CHI",
+          "home": "STL",
+          "away_score": 1,
+          "home_score": 3
+        },
+        {
+          "id": 2022020569,
+          "type": 2,
+          "state": "OFF",
+          "away": "DAL",
+          "home": "MIN",
+          "away_score": 4,
+          "home_score": 1
+        },
+        {
+          "id": 2022020570,
+          "type": 2,
+          "state": "OFF",
+          "away": "VAN",
+          "home": "WPG",
+          "away_score": 2,
+          "home_score": 4
+        },
+        {
+          "id": 2022020571,
+          "type": 2,
+          "state": "OFF",
+          "away": "LAK",
+          "home": "COL",
+          "away_score": 5,
+          "home_score": 4
+        },
+        {
+          "id": 2022020572,
+          "type": 2,
+          "state": "OFF",
+          "away": "TOR",
+          "home": "ARI",
+          "away_score": 3,
+          "home_score": 6
+        },
+        {
+          "id": 2022020573,
+          "type": 2,
+          "state": "OFF",
+          "away": "PHI",
+          "home": "SJS",
+          "away_score": 4,
+          "home_score": 3
+        }
+      ],
+      "official_games": 11,
+      "official_goals": 71,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2024-04-30",
+      "url": "https://api-web.nhle.com/v1/score/2024-04-30?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.928520+00:00",
+      "exit": 0,
+      "archived_games": 4,
+      "archived_goals": 24,
+      "archived_line": "23.5",
+      "archived_result": "Over",
+      "sha256": "9e46d12a011797055e6732c685aac79fe68871c51727d8f0e925a0cfe7d0bc73",
+      "games": [
+        {
+          "id": 2023030125,
+          "type": 3,
+          "state": "OFF",
+          "away": "TOR",
+          "home": "BOS",
+          "away_score": 2,
+          "home_score": 1
+        },
+        {
+          "id": 2023030145,
+          "type": 3,
+          "state": "OFF",
+          "away": "NYI",
+          "home": "CAR",
+          "away_score": 3,
+          "home_score": 6
+        },
+        {
+          "id": 2023030165,
+          "type": 3,
+          "state": "OFF",
+          "away": "COL",
+          "home": "WPG",
+          "away_score": 6,
+          "home_score": 3
+        },
+        {
+          "id": 2023030175,
+          "type": 3,
+          "state": "OFF",
+          "away": "NSH",
+          "home": "VAN",
+          "away_score": 2,
+          "home_score": 1
+        }
+      ],
+      "official_games": 4,
+      "official_goals": 24,
+      "comparison_to_archived_line": "Over"
+    },
+    {
+      "date": "2026-10-10",
+      "url": "https://api-web.nhle.com/v1/score/2026-10-10?check=20261222T061344Z",
+      "received": "2026-12-22T06:13:45.966950+00:00",
+      "exit": 0,
+      "archived_games": 14,
+      "archived_goals": 75,
+      "archived_line": "87.5",
+      "archived_result": "Under",
+      "sha256": "3eb272be74411f27d96d260b20c7748a86257d227dd8125cf340ef3f18fec3d8",
+      "games": [
+        {
+          "id": 2026020070,
+          "type": 2,
+          "state": "OFF",
+          "away": "PHI",
+          "home": "BOS",
+          "away_score": 1,
+          "home_score": 5
+        },
+        {
+          "id": 2026020071,
+          "type": 2,
+          "state": "OFF",
+          "away": "VAN",
+          "home": "NJD",
+          "away_score": 1,
+          "home_score": 4
+        },
+        {
+          "id": 2026020072,
+          "type": 2,
+          "state": "OFF",
+          "away": "EDM",
+          "home": "SJS",
+          "away_score": 3,
+          "home_score": 1
+        },
+        {
+          "id": 2026020073,
+          "type": 2,
+          "state": "OFF",
+          "away": "MIN",
+          "home": "FLA",
+          "away_score": 4,
+          "home_score": 1
+        },
+        {
+          "id": 2026020074,
+          "type": 2,
+          "state": "OFF",
+          "away": "UTA",
+          "home": "BUF",
+          "away_score": 4,
+          "home_score": 1
+        },
+        {
+          "id": 2026020075,
+          "type": 2,
+          "state": "OFF",
+          "away": "DET",
+          "home": "MTL",
+          "away_score": 0,
+          "home_score": 1
+        },
+        {
+          "id": 2026020076,
+          "type": 2,
+          "state": "OFF",
+          "away": "NSH",
+          "home": "OTT",
+          "away_score": 2,
+          "home_score": 3
+        },
+        {
+          "id": 2026020077,
+          "type": 2,
+          "state": "OFF",
+          "away": "DAL",
+          "home": "PIT",
+          "away_score": 1,
+          "home_score": 2
+        },
+        {
+          "id": 2026020078,
+          "type": 2,
+          "state": "OFF",
+          "away": "CAR",
+          "home": "CHI",
+          "away_score": 5,
+          "home_score": 2
+        },
+        {
+          "id": 2026020079,
+          "type": 2,
+          "state": "OFF",
+          "away": "CBJ",
+          "home": "STL",
+          "away_score": 3,
+          "home_score": 5
+        },
+        {
+          "id": 2026020080,
+          "type": 2,
+          "state": "OFF",
+          "away": "TOR",
+          "home": "COL",
+          "away_score": 6,
+          "home_score": 3
+        },
+        {
+          "id": 2026020081,
+          "type": 2,
+          "state": "OFF",
+          "away": "TBL",
+          "home": "NYI",
+          "away_score": 5,
+          "home_score": 3
+        },
+        {
+          "id": 2026020082,
+          "type": 2,
+          "state": "OFF",
+          "away": "ANA",
+          "home": "CGY",
+          "away_score": 4,
+          "home_score": 2
+        },
+        {
+          "id": 2026020083,
+          "type": 2,
+          "state": "OFF",
+          "away": "LAK",
+          "home": "VGK",
+          "away_score": 1,
+          "home_score": 2
+        }
+      ],
+      "official_games": 14,
+      "official_goals": 75,
+      "comparison_to_archived_line": "Under"
+    }
+  ]
+}
