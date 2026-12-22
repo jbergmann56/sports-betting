@@ -478,3 +478,4 @@ for season in sorted({s for s,d in dates}):
     print(season,*counts)
 
 ```
+- [Combined original-body verification of 1,392 side observations across 232 editions and 218 games](2026-12-22-nhl-combined-quote-raw-replay.md)
