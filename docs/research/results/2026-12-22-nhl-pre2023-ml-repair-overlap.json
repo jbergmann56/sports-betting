@@ -1,0 +1,116 @@
+{
+  "gap_sha256": "e6599ac39b42d1ee48f526929fcc63e9f25acbb34a5dd97fc227feed4a40cb03",
+  "archive_sha256": "508bde322897706e25da16e6ccc4f13c4c863caa06382a3cee9e6be10ac65bd2",
+  "gap_games": 1009,
+  "missing_ml_games": 10,
+  "NHL_ML_DIRECT_BOOK_OBSERVATION_LEDGER.csv": {
+    "member_sha256": "a09cb6ab0922afb225cb2112595bba50672807638cf215f1699482fed8243278",
+    "all_gap_games_intersecting": 7,
+    "missing_ml_games_intersecting": 0,
+    "rows": 0,
+    "books": {},
+    "snapshot_types": {},
+    "game_ids": []
+  },
+  "NHL_ML_DIRECT_REPAIRS.csv": {
+    "member_sha256": "1dd1e53dcc8e72e0950f413ebcc44e517e47529aead3f3486c43a044876ca20a",
+    "all_gap_games_intersecting": 0,
+    "missing_ml_games_intersecting": 0,
+    "rows": 0,
+    "books": {},
+    "snapshot_types": {},
+    "game_ids": []
+  },
+  "targets": [
+    {
+      "game_id": "2020020003",
+      "date": "2021-01-13",
+      "away_abbr": "MTL",
+      "home_abbr": "TOR",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2020020371",
+      "date": "2021-03-04",
+      "away_abbr": "TOR",
+      "home_abbr": "VAN",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2020030327",
+      "date": "2021-06-25",
+      "away_abbr": "NYI",
+      "home_abbr": "TBL",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2020030415",
+      "date": "2021-07-07",
+      "away_abbr": "MTL",
+      "home_abbr": "TBL",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2021020002",
+      "date": "2021-10-12",
+      "away_abbr": "SEA",
+      "home_abbr": "VGK",
+      "missing_fields": "ml_away;ml_home",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2021020777",
+      "date": "2022-02-02",
+      "away_abbr": "SEA",
+      "home_abbr": "NYI",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2021020902",
+      "date": "2022-03-08",
+      "away_abbr": "SEA",
+      "home_abbr": "TOR",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2021020918",
+      "date": "2022-03-10",
+      "away_abbr": "SEA",
+      "home_abbr": "OTT",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2021021245",
+      "date": "2022-04-22",
+      "away_abbr": "SEA",
+      "home_abbr": "MIN",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    },
+    {
+      "game_id": "2021021179",
+      "date": "2022-05-01",
+      "away_abbr": "SEA",
+      "home_abbr": "WPG",
+      "missing_fields": "ml_away;ml_home;pl_away;pl_price_away;pl_price_home;total_line;over_price;under_price",
+      "same_date_direct_games": 0,
+      "ordered_pair_direct_rows": 0
+    }
+  ]
+}

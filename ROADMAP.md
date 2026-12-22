@@ -1044,3 +1044,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Identify the structural champion registry and match its historical replay population against the recovered 218-game quote cohort. [Audit](docs/research/decisions/2026-12-22-nhl-structural-registry-overlap.md).
 - [x] Reconcile the 28 overlapping historical structural price tracks against all retained Bovada editions. [Price and contract parity](docs/research/decisions/2026-12-22-nhl-structural-price-parity.md).
 - [x] Trace ten exact historical totals through the structural ledger to raw workbook cells and verify the missing time fields. [Source evidence](docs/research/decisions/2026-12-22-nhl-ten-total-source-rows.md).
+- [x] Cross-check all pre-2023 missing moneylines against direct V3 observation and repair records. [Targets and findings](docs/research/decisions/2026-12-22-nhl-pre2023-ml-repair-overlap.md).
