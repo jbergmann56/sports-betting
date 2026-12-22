@@ -1010,3 +1010,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify Utah–Vancouver puck drop against the frozen native totals pair using the official venue offset. [Report](docs/research/decisions/2026-12-22-nhl-utah-vancouver-start.md).
 - [x] Verify Columbus–Philadelphia overtime settlement and grade paired ML and PL forecasts. [Report](docs/research/decisions/2026-12-22-nhl-columbus-philadelphia-final.md).
 - [x] Confirm the fifth native pregame start and grade St. Louis–Florida. [Report](docs/research/decisions/2026-12-22-nhl-vegas-start-stl-final.md).
+- [x] Grade publisher goal projections against three December 21 finals and the registered benchmark. [Report](docs/research/decisions/2026-12-22-nhl-three-final-publisher-goals.md).
