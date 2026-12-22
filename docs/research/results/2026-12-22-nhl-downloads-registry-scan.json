@@ -1,0 +1,34 @@
+{
+  "base_audit_sha256": "8c63e36181ebc4ee32088cfbc95f0c41c71533521b0d22c159b1a116a6069315",
+  "base_counts": {
+    "archive_containers_scanned": 72,
+    "archive_members_scanned": 3742,
+    "large_archive_members_skipped": 6,
+    "large_text_files_skipped": 0
+  },
+  "base_categories": {
+    "exact_payload_files": 0,
+    "post_2025_registry_files": 6,
+    "unverified_filename_matches": 0,
+    "reference_only_files": 9,
+    "registry_workbooks_with_matching_sheet_names": 7,
+    "unreadable_archives": 6
+  },
+  "recursive_nhl_outer_files": 19,
+  "recursive_counts": {
+    "containers": 81,
+    "text_members": 1688
+  },
+  "recursive_hits": [],
+  "recursive_errors": [],
+  "large_text_members": [
+    [
+      "NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip!data/workbook_payload.json",
+      28771731
+    ],
+    [
+      "NHL_MODEL_VALIDATION_AND_REPRODUCTION.zip!outputs/nhl_rebuild_2025/NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip!data/workbook_payload.json",
+      28771731
+    ]
+  ]
+}
