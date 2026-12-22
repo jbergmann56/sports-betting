@@ -1004,3 +1004,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Grade the two archived publisher goal projections against the first December 21 final and registered benchmark. [Report](docs/research/decisions/2026-12-21-nhl-first-final-publisher-goals.md).
 - [x] Check nested moneyline and puck-line events for both native models across five December 21 games. [Report](docs/research/decisions/2026-12-21-nhl-native-margin-consistency.md).
 - [x] Reconcile both December 21 eastern evening starts against the frozen NHL totals pairs. [Report](docs/research/decisions/2026-12-22-nhl-eastern-starts.md).
+- [x] Quantify push eligibility in the 203 verified historical NHL total-price pairs. [Report](docs/research/decisions/2026-12-22-nhl-historical-totals-push-coverage.md).
