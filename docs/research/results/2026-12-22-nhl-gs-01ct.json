@@ -1,0 +1,229 @@
+{
+  "report_key": "nhl-gs|2026-12-21|PR94|01-CT",
+  "generated_at_utc": "2026-12-22T07:07:06Z",
+  "scope": "NHL Grand Salami aggregate research A1/A2 only",
+  "assigned_pr": {
+    "number": 94,
+    "branch": "research/nhl-gs-recovery-20261218",
+    "parent_head": "e7d846deb0cacd977d3f35aa642e409ac9936b4e"
+  },
+  "read_only_heads": {
+    "pr80": "f96628cece13b88754468507d75439e6820d1340",
+    "pr99": "6350d9f3638901e92e68f5efd7e2a0960911371b"
+  },
+  "baseline": {
+    "primary_paired_cohort": {
+      "reviewed_dates": 5,
+      "reviewed_games": 35,
+      "eligible_dates": 0
+    },
+    "historical_direct_cohort": {
+      "boards": 10,
+      "constituent_games": 88,
+      "note": "The four V13 boards below are a subset, not an additive sample."
+    },
+    "original_october_25_spread_coverage_verified": "0/5",
+    "exact_issued_v15_ledger": "missing"
+  },
+  "new_evidence": {
+    "classification": "retrospective post-training-season market-agreement audit; not prospective, not an untouched holdout, no actual cash evidence",
+    "v13_training_population": {
+      "regular_season_games": 2621,
+      "seasons_ending": [
+        2023,
+        2024
+      ],
+      "sha256": "ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12"
+    },
+    "matched_boards": [
+      {
+        "date": "2024-10-09",
+        "capture_utc": "20241009181116",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "book_event_id": "14209653",
+        "games": 5,
+        "lead_seconds": 17324,
+        "spread": [
+          {
+            "side": "A",
+            "line": "0.5",
+            "price": "-110",
+            "market_id": "361265978",
+            "outcome_id": "1740492253",
+            "price_id": "18003162254"
+          },
+          {
+            "side": "H",
+            "line": "-0.5",
+            "price": "-110",
+            "market_id": "361265978",
+            "outcome_id": "1740492254",
+            "price_id": "18003162255"
+          }
+        ],
+        "lead_minutes": 288.73333333333335,
+        "home_no_vig_recomputed": 0.5,
+        "v13_home_cover": 0.4735,
+        "book_no_vig": 0.5,
+        "gap_pp": -2.65,
+        "post_regulation_goal_bound": 1
+      },
+      {
+        "date": "2024-12-12",
+        "capture_utc": "20241212234311",
+        "response_sha256": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+        "book_event_id": "14548233",
+        "games": 14,
+        "lead_seconds": 1009,
+        "spread": [
+          {
+            "side": "A",
+            "line": "4.5",
+            "price": "-120",
+            "market_id": "372191596",
+            "outcome_id": "1793003988",
+            "price_id": "18643933128"
+          },
+          {
+            "side": "H",
+            "line": "-4.5",
+            "price": "EVEN",
+            "market_id": "372191596",
+            "outcome_id": "1793003989",
+            "price_id": "18643933127"
+          }
+        ],
+        "lead_minutes": 16.816666666666666,
+        "home_no_vig_recomputed": 0.4782608695652174,
+        "v13_home_cover": 0.4262,
+        "book_no_vig": 0.4783,
+        "gap_pp": -5.2,
+        "post_regulation_goal_bound": 2
+      },
+      {
+        "date": "2024-12-27",
+        "capture_utc": "20241227215946",
+        "response_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+        "book_event_id": "14617965",
+        "games": 8,
+        "lead_seconds": 7214,
+        "spread": [
+          {
+            "side": "A",
+            "line": "-1.5",
+            "price": "-103",
+            "market_id": "374356925",
+            "outcome_id": "1804237501",
+            "price_id": "18764230116"
+          },
+          {
+            "side": "H",
+            "line": "1.5",
+            "price": "-117",
+            "market_id": "374356925",
+            "outcome_id": "1804237502",
+            "price_id": "18764230115"
+          }
+        ],
+        "lead_minutes": 120.23333333333333,
+        "home_no_vig_recomputed": 0.5151837230488916,
+        "v13_home_cover": 0.553,
+        "book_no_vig": 0.5152,
+        "gap_pp": 3.78,
+        "post_regulation_goal_bound": 1
+      },
+      {
+        "date": "2025-01-16",
+        "capture_utc": "20250116225628",
+        "response_sha256": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+        "book_event_id": "14722142",
+        "games": 13,
+        "lead_seconds": 3812,
+        "spread": [
+          {
+            "side": "A",
+            "line": "7.5",
+            "price": "-112",
+            "market_id": "377748314",
+            "outcome_id": "1820804556",
+            "price_id": "18961058597"
+          },
+          {
+            "side": "H",
+            "line": "-7.5",
+            "price": "-108",
+            "market_id": "377748314",
+            "outcome_id": "1820804557",
+            "price_id": "18961058596"
+          }
+        ],
+        "lead_minutes": 63.53333333333333,
+        "home_no_vig_recomputed": 0.4956702459300312,
+        "v13_home_cover": 0.5085,
+        "book_no_vig": 0.4957,
+        "gap_pp": 1.28,
+        "post_regulation_goal_bound": 4
+      }
+    ],
+    "aggregate_market_gap": {
+      "boards": 4,
+      "constituent_games": 40,
+      "mean_signed_pp": -0.7,
+      "mean_absolute_pp": 3.23,
+      "leave_one_date_out_mean_absolute_pp": [
+        2.57,
+        3.88
+      ]
+    },
+    "v14_outcome_provenance": {
+      "dates": 10,
+      "distinct_final_games": 75,
+      "total_goals": 500,
+      "over": 8,
+      "under": 2,
+      "push": 0,
+      "note": "Official finals confirm already examined V14 examples; date intersection with the Bovada direct cohort is empty, so no matched forecast-market sample is created."
+    }
+  },
+  "protocol_audit": {
+    "complete_official_membership": "4/4 V13 boards",
+    "original_same_capture_direct_spread_and_constituent_moneylines": "4/4 V13 boards",
+    "strictly_before_scheduled_first_start": "4/4 V13 boards",
+    "exact_market_event_line_and_side_ids": "4/4 V13 boards",
+    "post_training_season": "4/4 V13 boards",
+    "exact_issued_v15_release_and_forecast_snapshot": "0/4",
+    "independently_verified_original_v13_issuance": "0/4",
+    "aggregate_specific_settlement_override": "0/4",
+    "eligible_primary_a2_dates_added": 0
+  },
+  "evidence_sha256": {
+    "prior_pr94_00ct_identity": "7cd6b2dec51b92cd720e5120e576ec6fba6ddf7d5295143b0ac37554dc02a1eb",
+    "pr80_v13_market_inputs": "822ebda5d31fd2cf07f2ff5e666bfe9aa9f4311ea8208822d35f76de65c2b161",
+    "pr80_v13_spread_replay": "b013ef6ae5244090c30ca527fb7bb54b09f35b8d177b71609a3f89028aec2c8f",
+    "pr80_post_regulation_scope": "058ec693a8c38ae095520d17f315e9c2fc3fc484ee88a5bb8e96f72cfd058ff2",
+    "pr80_v14_official_finals_result": "3b027820c286f6c6fc09ffdaf2cd53bd2e6096e7b9fac73d97f9e962e2450be7",
+    "archived_slate_scope": "10889fe1b36602366353e5421456c27a21c04ee867491135f277b763413e1f03",
+    "archived_market_sides": "9ec367bb0fcc78f9d0f0cb961e5859397bd03569b1d824928d04e65c959928a9",
+    "constituent_total_pairs": "529145d7092f084a93a8b8fddbfc92d2b423e235ab721db1f227096f2ec81ae1"
+  },
+  "gates": {
+    "P0": "blocked; authenticated operational receipt and independent readback missing",
+    "P1": "historical V13 market agreement advanced descriptively; exact issued V15 and October 25 original receipt remain missing",
+    "P2": "unchanged at zero eligible primary dates",
+    "P3_P4": "prior descriptive comparisons retained; no overlapping samples added",
+    "P5": "not eligible"
+  },
+  "unavailable_metrics": [
+    "primary-cohort Brier score",
+    "primary-cohort log loss",
+    "calibration",
+    "uncertainty interval for predictive superiority",
+    "EV",
+    "ROI",
+    "CLV",
+    "Kelly",
+    "actual cash P&L"
+  ],
+  "decision": "No release, scoring, registry, role, tier, sizing, wagering or operational change.",
+  "next_task": "Check only new immutable evidence for an exact issued V15 ledger or October 25 original book receipt/coverage/timing/void rules; otherwise seek aggregate-specific settlement evidence for the four V13 boards without repeating exhausted archive checks."
+}
