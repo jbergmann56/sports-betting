@@ -41,6 +41,9 @@ def record_run(con: sqlite3.Connection, run_dir: Path) -> dict:
         return {"run_key": key, "recorded": False, "rows": 0}
     with open(sheet, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    if m["sport"] == "NBA":
+        # Private account annotations belong only to the local delivery files.
+        rows = [{k: v for k, v in r.items() if not k.startswith("nba_cash_")} for r in rows]
     if len(rows) != m["outputs"]["rows"]:
         raise RecordError("row count differs from the manifest")
     with con:

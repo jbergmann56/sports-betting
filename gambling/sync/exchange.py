@@ -253,6 +253,68 @@ def _refuse_accounts(con: sqlite3.Connection) -> None:
 
 
 REDACT_TRIGGERS = ("md_run_inputs_no_delete", "md_source_file_chunks_no_delete", "md_source_files_no_delete")
+WORKBOOK_SUFFIXES = (".xlsx", ".xlsm", ".xls", ".html", ".htm", ".sqlite", ".db")
+# extra header words for non-NFL sheets (NBA full-market workbook: "Actual Attributable P&L ($)", "Actual Wager Count")
+EXTRA_ACCOUNT_HEADER_TOKENS = ("p&l", "attributable", "bet status")
+_STATUS_ONLY = re.compile(r"^[A-Z_ :;,.()/-]*$")
+
+
+def _account_header(h: str) -> bool:
+    from gambling.modeldata.nfl_exchange import ACCOUNT_V1_FIELDS, _deny
+    return _deny(h) or h in ACCOUNT_V1_FIELDS or any(t in h.lower() for t in EXTRA_ACCOUNT_HEADER_TOKENS)
+
+
+def pin_account_findings(path: str, data: bytes) -> list[str]:
+    """Why one pinned LIVE/RESEARCH file must stay out of a shared snapshot (empty = may be shared). Fail-closed:
+    the sealed-run context files known to carry account data are withheld by name; workbooks and pages are never
+    scanned, so they are withheld; CSV columns and JSON keys with an account word count when any value is filled
+    with more than a status label; any private machine path counts."""
+    from gambling.modeldata.nfl_exchange import WITHHELD
+    low = path.replace("\\", "/").lower()
+    if path in WITHHELD:
+        return [f"{path}: withheld run-context file ({WITHHELD[path]})"]
+    if low.endswith(WORKBOOK_SUFFIXES):
+        return [f"{path}: workbook or page (not scanned)"]
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return []                                   # binary model artifact (e.g. a fitted model); no text to leak
+    found = []
+    if low.endswith(".csv"):
+        rd = csv.DictReader(io.StringIO(text))
+        cols = [h for h in (rd.fieldnames or []) if h and _account_header(h)]
+        if cols:
+            filled = sum(1 for r in rd if any((r.get(h) or "").strip() and not _STATUS_ONLY.match((r.get(h) or "").strip())
+                                              for h in cols))
+            if filled:
+                found.append(f"{path}: {filled} rows with filled account column(s) {cols[:3]}")
+    elif low.endswith(".json"):
+        try:
+            obj = json.loads(text)
+        except ValueError:
+            obj = None
+        if obj is not None and _filled_account(obj):
+            found.append(f"{path}: JSON with account values")
+    if PRIVATE_PATH.search(text):
+        found.append(f"{path}: private machine path")
+    return found
+
+
+def inventory_account_pins(con: sqlite3.Connection) -> dict:
+    """Account-bearing pins in a snapshot copy, every sport. NFL keeps its own audited check
+    (``nfl_exchange.inventory_store``); other sports' LIVE and RESEARCH pins use ``pin_account_findings``.
+    GOLDEN_FIXTURE pins are the committed repository fixtures and are left as they are."""
+    from gambling.modeldata.nfl_exchange import inventory_store
+    from gambling.modeldata.store import Store
+    store = Store(con)
+    detail = {run: list(items) for run, items in inventory_store(store)["detail"].items()}
+    rows = store.fetchall("SELECT r.run_id, i.stage_path, i.source_sha256 FROM md_run_inputs i JOIN md_model_runs r "
+                          "ON r.run_id = i.run_id WHERE r.sport <> 'NFL' AND r.run_kind <> 'GOLDEN_FIXTURE'")
+    for run_id, path, sha in rows:
+        findings = pin_account_findings(path, store.read_source(sha))
+        if findings:
+            detail.setdefault(run_id, []).append({"stage_path": path, "sha256": sha, "findings": findings})
+    return {"affected_runs": sorted(detail), "affected_pins": sum(map(len, detail.values())), "detail": detail}
 
 
 def redact_account_pins(snapshot: Path) -> list[dict]:
@@ -263,13 +325,12 @@ def redact_account_pins(snapshot: Path) -> list[dict]:
     delete triggers are lifted for the three tables, the pins and their now-unreferenced bytes are deleted, the
     triggers are restored with their original SQL, and the file is VACUUMed so the bytes are physically gone. The
     snapshot is then rescanned; any account-bearing pin left, or a redacted object still referenced elsewhere, stops
-    the push."""
-    from gambling.modeldata.nfl_exchange import inventory_store
-    from gambling.modeldata.store import Store
+    the push. Since 2026-12-21 the same applies to every sport's LIVE/RESEARCH pins (``inventory_account_pins``): the
+    first real snapshot showed NBA daily-run context files (account tickets, look-back cash) passing unscanned."""
     snapshot = Path(snapshot)
     redacted = []
     with closing(sqlite3.connect(str(snapshot))) as con:
-        inv = inventory_store(Store(con))
+        inv = inventory_account_pins(con)
         if not inv["affected_runs"]:
             return []
         targets = [(run, item["stage_path"], item["sha256"], "; ".join(item["findings"]))
@@ -300,7 +361,7 @@ def redact_account_pins(snapshot: Path) -> list[dict]:
             con.execute("ROLLBACK")
             raise
         con.execute("VACUUM")
-        left = inventory_store(Store(con))
+        left = inventory_account_pins(con)
         if left["affected_runs"]:
             raise ExchangeError(f"redaction incomplete: {left['affected_pins']} account-bearing pins remain")
     return redacted
@@ -322,7 +383,8 @@ def write_catalog(store, dest: Path) -> int:
 
 
 PRIVATE_PATH = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]|\\\\[^\\\s\"]+\\|/Users/|/home/|/mnt/|/sessions/")
-ACCOUNT_VALUE_KEYS = ("actual_cash_pnl", "cash_pnl", "cash_stake", "cash_n_bets", "cash_pnl_per_bet",
+ACCOUNT_VALUE_KEYS = ("nba_cash_4w_bets", "nba_cash_4w_pnl", "nba_cash_ytd_bets", "nba_cash_ytd_pnl",
+                      "actual_cash_pnl", "cash_pnl", "cash_stake", "cash_n_bets", "cash_pnl_per_bet",
                       "cash_retro_pnl", "cash_retro_stake", "open_exposure_count", "open_exposure_risk",
                       "bovada_reference", "risk_cents", "net_pnl_cents", "payout_cents", "placed_utc")
 # operational columns that hold a private local path or the run manifest: rewritten in the outbox COPY only
@@ -383,8 +445,6 @@ def redact_operational(snapshot: Path) -> dict:
 def scan_database(con) -> list[str]:
     """Whole-database check of a copy about to be shared: private paths and filled account values in every text
     column (JSON parsed where it is JSON), plus account-bearing NFL model-data pins. Empty means shareable."""
-    from gambling.modeldata.nfl_exchange import inventory_store
-    from gambling.modeldata.store import Store
     problems = []
     tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")]
     for t in tables:
@@ -407,7 +467,7 @@ def scan_database(con) -> list[str]:
                 problems.append(f"{t}.{col}: {paths} values with a private path")
             if values:
                 problems.append(f"{t}.{col}: {values} JSON values with account data")
-    inv = inventory_store(Store(con))
+    inv = inventory_account_pins(con)
     if inv["affected_runs"]:
         problems.append(f"{inv['affected_pins']} account-bearing model-data pins")
     return problems
@@ -458,6 +518,8 @@ def push(exchange: Path, db: Path) -> dict:
             problems = scan_database(snap_con)
             if integrity != "ok":
                 raise ExchangeError(f"snapshot not shared: integrity {integrity}")
+            if any("account" in p for p in problems):
+                raise ExchangeError(f"snapshot not shared: account data remains after redaction: {problems}")
             # personal app (owner, 2026-12-15): leftover account data or paths are reported, not blocking
             warnings = problems
             catalog_rows = write_catalog(Store(snap_con), Path(tmp) / "catalog.csv")

@@ -946,6 +946,12 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "pull":
             sp.add_argument("--apply", action="store_true", help="write STAGED versions and receipts (default: check only)")
             sp.add_argument("--actor", default="exchange-pull")
+    rp = s_commands.add_parser("replay", help="Reconstruct a pinned run from an outbox snapshot (private copy) and "
+                                              "write hash evidence for independent verification")
+    rp.add_argument("snapshot", help="outbox/<UTC> folder")
+    rp.add_argument("--run", help="pinned run id, e.g. NBA_R4_20261112")
+    rp.add_argument("--list", action="store_true", help="list pinned runs in the snapshot")
+    rp.add_argument("--out", help="new work folder for the copy, materialized files and REPLAY_EVIDENCE.json")
     sync.set_defaults(handler=cmd_sync)
     return parser
 
@@ -996,6 +1002,22 @@ def cmd_sync(args, paths: Paths) -> int:
     repo = Path(__file__).resolve().parent.parent
     if args.sync_command in ("status", "pull", "push", "verify"):
         return _cmd_exchange(args, paths)
+    if args.sync_command == "replay":
+        from .sync import replay_evidence as rv
+        if args.list or not args.run:
+            _emit(rv.list_runs(Path(args.snapshot)))
+            return EXIT_OK
+        if not args.out:
+            print("--out is required with --run", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        try:
+            ev = rv.replay_from_snapshot(Path(args.snapshot), args.run, Path(args.out))
+        except rv.ReplayError as e:
+            print(f"replay: {e}", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        _emit({k: ev[k] for k in ("snapshot", "run")} | {"status": ev["replay"]["status"],
+                                                        "evidence": str(Path(args.out) / "REPLAY_EVIDENCE.json")})
+        return EXIT_OK if ev["replay"]["status"] == "PASSED" else EXIT_CHECK_FAILED
     db = Path(args.db) if args.db else paths.database
     if args.sync_command == "preflight":
         report = s.preflight(repo, db, hash_db=args.hash_db)

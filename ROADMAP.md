@@ -731,7 +731,17 @@ Record: `docs/migration/OPERATIONAL_TRANSFER_ACK_2026-12-07.md` (acknowledges th
   - [x] NHL overnight rehearsal (code): `gambling/modeldata/nhl_overnight.py` + `scripts\nhl_overnight.bat` + `scripts\register_nhl_overnight_task.ps1`; copy-only, report with morning apply commands; tests `tests/test_nhl_overnight.py`. Open: NHL results dataset (gate NOT_STARTED), live apply of Dec 3-5 pins after review.
   - [x] NHL results candidate dataset (code): `gambling/modeldata/nhl_results.py` registers a results file as STAGED `NHL/GAME_RESULTS_CHATGPT_CANDIDATE` with a deterministic quarantine file and coverage report; tests `tests/test_nhl_results.py`. Rehearsal on a scratch database: Dec 10 file 498 rows, 494 imported, 4 quarantined; NHL gate PASS_WITHOUT_RUN_PINS there. Open: primary-source checks and per-day schedule counts from ChatGPT, live apply on the PC (single writer), publishing.
 - [x] S2 data gate: `python -m gambling.modeldata gate` (`gambling/modeldata/gate.py`, tests `tests/test_modeldata_gate.py`) runs lossless, point-in-time, idempotent re-import, source, run-pin and authority checks on a private copy; NBA history on the Dec 7 backup: PASS_WITHOUT_RUN_PINS (no run pins yet). S0 Drive source search and S5 restore test done 2026-12-08 (reports kept privately in `data/catalog/20261208_drive/`).
-- [x] S3 package exchange: `python -m gambling sync status|pull|push|verify` (`gambling/sync/exchange.py`, tests `tests/test_sync_exchange.py`, docs `docs/model-data/exchange.md`); exchange folder `G:\My Drive\Analytics\Gambling\exchange`. Four of five exchange acceptance tests pass on synthetic packages; the cross-assistant output-hash test and the first real package are open.
+- [x] S3 package exchange (**accepted 2026-12-22**): `python -m gambling sync status|pull|push|verify` (`gambling/sync/exchange.py`, tests `tests/test_sync_exchange.py`, docs `docs/model-data/exchange.md`); exchange folder `G:\My Drive\Analytics\Gambling\exchange`. Four of five exchange acceptance tests pass on synthetic packages; the cross-assistant output-hash test and the first real package are open.
+  - [x] 2026-12-19 first real inbound package (ChatGPT → PC): `chatgpt-nba-r4-replay-20261112-4a72884d528e`, 47-row NBA R4 Nov 12 results bridge, IMPORTED on the live database as version 17 STAGED; no authority change.
+  - [x] 2026-12-21 first Claude-originated model-only package `claude-nba-r4-replay-forecasts-20261112-a46d9745a0c3` (frozen NBA R4 Nov 12 replay forecasts, 12 rows) in the Drive inbox; `sync verify` ok, `pull --apply` IMPORTED/STAGED on a scratch database, Drive copy byte-identical.
+  - [x] 2026-12-21 `python -m gambling sync replay` (`gambling/sync/replay_evidence.py`, tests `tests/test_sync_replay_evidence.py`): rebuilds a pinned run from a private copy of an outbox snapshot, replays it with the unchanged scorer and writes hash evidence. Scratch rehearsal: NBA_R4_20261112 PASSED twice; normalized forecasts `c965625c…` equal to the archived expected output.
+  - [x] 2026-12-21 PC: Claude package IMPORTED live (version 18 STAGED); five golden fixtures registered after a verified backup (owner approval); NBA/NCAAFB/NFL/NHL golden replays from pins PASSED, NCAABB skipped (external package).
+  - [x] 2026-12-21 first real snapshot `20261221T184117314540Z`: verify ok, NBA_R4_20261112 replay PASSED on Windows/Python 3.12.7 (max diff 7.8e-16; normalized hash `578aae52…` vs Linux 3.13 `c965625c…`).
+  - [x] Snapshot withdrawn: NBA daily-run account context was not redacted (account check covered NFL only). Fixed in PR #117 (`inventory_account_pins`, all sports; push refuses leftover account data), tests `tests/test_sync_exchange_account_pins.py`.
+  - [x] 2026-12-22 withdrawn snapshot deleted; corrected snapshot `20261222T050251632671Z` published (db `0f3dba40…`, catalog `f8a02760…`, 612 account pins withheld, 0 private paths in catalog, verify ok locally and on Drive); NBA_R4_20261112 replay PASSED (Windows 3.12.7, normalized `578aae52…`).
+  - [x] 2026-12-22 Codex: Claude package verified; versions 17/18 STAGED and lossless; fixture replay PASS on Windows 3.12.7 (`578aae52…`, same as Claude's PC replay) and Linux 3.13.18 (`56d4c03d…`, one Adjusted_Kelly cell off the archive). Acceptance by fixture tolerance, not exact hashes.
+  - [x] 2026-12-22 Codex independently verified snapshot `20261222T050251632671Z`; **S3 accepted** (Berg, 2026-12-21 23:57 CT). All five exchange acceptance tests met.
+  - [ ] Codex: independent `sync replay` on the published snapshot; cross-assistant parity is declared only after Codex's hashes match.
 - [ ] NFL ASOF decision; C4 single manual-board intake; C5 dual-run (3 slates per sport); C6 per-sport cutover.
 
 No frozen scorer, probability, tier, Kelly method, authorization, wager record or live database was changed.
@@ -1086,7 +1096,7 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] [P0 attribution copy replay](docs/reconciliation/2026-12-21-nba-p0-verification.md) verified placement gates, sealed receipts, prior-version protection and cash conservation.
 - [x] Independently checked the official game book against the original placement records and captured outcome IDs. Linker /5 preserves the original model views on replay.
 - [x] Verify atomic publication by injecting a ticket insert failure and checking the prior link version remains intact.
-- [ ] P1 covers 4W and YTD windows and delivery parity.
+- [x] [P1 NBA cash attribution](docs/reconciliation/2026-12-21-nba-cash-windows.md) calculates distinct ticket counts and settled net P&L for four complete Central weeks and YTD across local deliveries. Full-year reporting awaits continuous account coverage from January 1.
 
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 
@@ -1106,7 +1116,8 @@ Both December 20 refreshes passed. The next check is the live closing-feed audit
 ### Medium priority
 
 - [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
-- [ ] Verify the first live pre-tip capture, input hashes and post-tip comparison. Report missing closes and distinct events before assessing coverage.
+- [x] Verified December 21 [closing recovery](docs/operations/nba-clv.md#recovery-after-a-missed-tip) and feed audit on 10 events. The sealed report covers 528 model rows, including 48 outside the closing window for Denver at LA Clippers. No pending rows. All 44 focused tests passed and the offline recovery reproduced the CSV and feed audit byte for byte.
+- [ ] Compare overall and conflict-free coverage on additional slates before changing sampling.
 - [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
 - [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
@@ -1203,3 +1214,32 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 ## 2026-12-21 — NCAABB original cash attribution
 
 Implemented an opt-in running account history store and independent 4W and calendar coverage checks. The backup replay and synthetic chronology, duplicate, authorization and new-settlement checks passed. Broader calendar history still requires complete reconciled account evidence. No promotion of a new model or changes to original settlements.
+
+### NCAAFB postseason challenger moneylines · 2026-12-21
+
+- [x] Add eligible, post-seal moneyline EV and diagnostic Full Kelly to
+  combined comparisons, filters, workbook, CSV and positive counts. Preserve
+  zero allocation, original records, both 8 a.m. cohorts and Phase 6/7 overlap.
+  Base `d6d1c0c0582ce4309b36077314d253840e1ae228`. The existing 7 a.m.
+  task remains pinned until a separate deployment.
+- [x] `python -B -s -m unittest discover -s tests -p "test_ncaafb*.py" -v`
+  passed 264 tests with private data, including 62 priced sides and eight
+  blocked sides on the 7 a.m. snapshot. `python -B -s -m tests.golden.replay
+  --fixture NCAAFB_20261102 --require-execution` passed with identical results.
+  `python -m gambling audit` and `python -m gambling replay --date 2026-11-11`
+  exited 0.
+- [x] Reprice a private copy of `20261221T165526Z_3c52c491` with
+  `morning_phases.publish_daily` and `morning_report.publish_primary`.
+  Parent receipt SHA-256 `963ef47e6a4cfdbd81e32914098552c47e183892a7cf51d2cf5d3561eb525ef3`.
+  Selection 16:55:41 UTC, quote 16:50:37 UTC, comparison 18:46:18 UTC.
+  All 748 existing records matched apart from the new scoring clock.
+  Of 68 challenger rows, 60 scored and 26 were positive. Four repeat
+  appearances stayed blocked. CSV, interactive board and Excel matched on
+  all 191 positive rows and 89 distinct sides. No settlement, retroactive
+  authorization, new probability model or validation change.
+- [x] `python -B -s -m unittest discover -s tests -v` ran 1,623 tests.
+  1,550 passed, 70 skipped and three unrelated parlay SHA-256 checks
+  failed with Windows CRLF conversion. Verified those files differ from
+  Git only in line endings. All five `test_parlay_research_v3.py` tests
+  passed in a separate copy using unconverted `git show d6d1c0c:<path>`
+  bytes. Archived evidence was left untouched.
