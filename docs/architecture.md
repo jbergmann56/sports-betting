@@ -1,5 +1,11 @@
 # Repository architecture — V1 target
 
+## NFL weekly reporting candidate · December 18, 2026
+
+The NFL adapter supplies the sport-specific tie assumption to shared binary pricing. The shared sheet preserves the release flags and action while withholding production qualification for a conditional NFL moneyline. Other sports retain their existing qualification paths. The v4 weekly run uses a checked prior-game snapshot, stores the interactive view before sealing, and records the view hash and applicable account link run. The archive reader selects the original driver and probability basis for versions 1–3. No schema change is required.
+
+The [NFL weekly specification](sports/nfl.md) describes the quote-time gate and projections. The interactive renderer reads the same model rows as the CSV and workbook, the preceding intact sheet, and verified ticket links in a read-only account transaction. It neither creates links nor writes to the accounts ledger. The [verification tools](research/implementations/2026-12-18-nfl-phase5.md) consume archived inputs and the existing registry. Scheduled evidence remains separate from retrospective replay.
+
 NHL completed-output publication uses `gambling/betsheets/nhl/publication.py`: Windows no-replace rename, POSIX hard link, always from staging on the destination filesystem. Existing outputs are never overwritten. This applies to workbook, display JSON and staged NHL state snapshots, with no schema, scoring or account-data changes.
 
 ## Source-of-truth hierarchy
@@ -136,3 +142,36 @@ NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` comp
 NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
 
 Registry migration 0016 (2026-12-15): one appended `model_release_status` row confirms the NCAABB V4 champion role as `USER_CONFIRMED`; the earlier `INFERRED` row is unchanged and `release_status_history` still resolves earlier quote times to it.
+
+## NFL consolidation: attribution, semantic reproduction and model-only exchange (2026-12-14/15)
+
+- `gambling/accounts/sheet_links.py` (linker /3): original pre-bet links need an INTACT run folder whose `betsheet_v1.csv` is sealed, and explicit quote, score and kickoff times with quote ≤ score < kickoff and score ≤ placement (no run-start fallback). Unconditional and decisive-outcome probabilities are separate fields (accounts migration 0006); malformed probabilities (range, simplex, basis, conditional disagreement) give no expectation.
+- `gambling/accounts/weekly_report.py` (/3): expected vs realized P&L only on the expectation-covered tickets; uncovered and decisive cohorts apart.
+- `gambling/performance/retro_nfl.py`: canonical release ids and aggregation levels; `common_tickets` emits the shared consumer schema read by `gambling.betsheets.v1_common._retro`.
+- `gambling/pipeline/nfl_semantic.py` + `nfl_archive.py`: typed 53-field core comparison (numeric fields within 1e-9 and never NaN/inf; `model_signal` numeric only for REV2-CAL releases, exact for the W8 challenger; case-insensitive only on boolean authority fields; blank keys fail), `new_vs_previous` against the previous run's record, 93-field v1 model-only rebuild through the pipeline's own v1 writer, full CSV/JSON/XLSX/positive-EV cell conservation, and `certification`.
+- `gambling/modeldata/nfl_exchange.py`: the model-only view of a sealed run (allowlisted files, 93-field v1 projection, manifest without accounts or paths, previous run by id only, recorded features required, fail-closed guard over headers, keys and bodies); daily NFL pins use it; `prove_model_only_run` reproduces core, v1 and `new_vs_previous` from the store alone.
+- `gambling/sync/exchange.py` `push`: the snapshot is built and redacted in a private local folder (account-bearing model-data pins removed, run manifests stripped of the accounts block and paths, local paths reduced to names), VACUUMed, scanned whole (every text column, JSON values, NFL pins) and only then copied to the outbox, manifest last; `verify_outbox` repeats the whole-database scan. Since 2026-12-15 (personal app) scan findings are reported as warnings, not failures. The source database is never changed (owner decision 2026-12-14, option a).
+- `gambling/sync/replay_evidence.py` (`python -m gambling sync replay <snapshot> --run <id> --out <dir>`, 2026-12-21): copies an outbox snapshot's database into a private work folder (the snapshot is never written), re-hashes the run's pins, materializes the run, replays it with the unchanged scorer (golden runner, or the NBA/NFL live provers) and writes `REPLAY_EVIDENCE.json` with raw and normalized output hashes for the cross-assistant comparison. It never declares parity itself. See `docs/model-data/exchange.md`.
+- Outbox account redaction covers every sport (2026-12-21): `exchange.inventory_account_pins` checks all non-golden LIVE/RESEARCH pins. NFL uses `nfl_exchange.inventory_store`; other sports use `pin_account_findings`, which withholds run-context files by name, workbooks and pages, filled account columns and keys, and private paths. `push` refuses to publish if account data remains.
+
+### Migration statement boundaries and NFL replay (2026-12-18)
+
+The migration reader restores the line terminator for SQLite's completeness check so that trailing SQL comments end before the next statement. Execution still uses the original statement and the migration files and checksums are unchanged. Tests cover consecutive commented statements, an embedded trigger and missing terminators.
+
+The NFL archive replay dispatches by stored pipeline version. Versions 1–3 preserve the original scoring basis and blank contract ID. Version 4 requires the priced contract identifier in both the full and model-only record. Replays use the archived release context and compare the preceding sheet separately.
+
+## NBA attribution · linker /5
+
+The accounts linker checks the original Bovada response against fetch_attempts and quote_observations, then requires placement before both recorded starts or the event-specific reviewed official bound. The existing append-only schema stores detailed evidence in reason. No migration. See the [P0 verification](reconciliation/2026-12-21-nba-p0-verification.md).
+
+## NCAABB running history
+
+An optional private ncaabb.json beside the accounts database enables the original-score ledger. The configuration names accounts, model and store (a dedicated ncaabb_history.sqlite) as absolute paths. Its evidence mapping binds review, archive_a, archive_b and the reviewed scoring ZIP filenames to path and sha256. Keep all these inputs and outputs outside version control. The review hash freezes the initial verified set. New receipts come from exact champion account links, recorded baseline scores or explicit original_prebet references. Both release aliases must resolve to the registered V4 release.
+
+The shared link command and post-cleanse path refresh this ledger. After a passing cleanse a history failure is reported separately because the account commit has finished. Correct the evidence and rerun accounts link. A new fingerprint appends a history run in one transaction. Replays verify the persisted rows. Sealed sheet rows and historical score evidence remain separate. PRE_ARCHIVE is valid for a historical score that predates sealed sheets. Query latest_ncaabb_attribution in the private store for historical decisions. Never use that view after a failed refresh without validating its DQ run and fingerprint against current evidence.
+
+The account linker takes a SQLite write lock only after evaluating the evidence. It rechecks the passed import and the latest revision under that lock and commits the run header and all ticket rows atomically. A failed insert leaves the prior version visible.
+
+### NBA private cash attribution
+
+The account reader verifies the current reconciliation, link run and settled ticket evidence before handing deduplicated cohorts to `gambling.accounts.cash_windows`. NBA delivery writers attach the same four-week and calendar-year windows and coverage reasons to local reports. The eight-column view reads the V1 ledger. The scoring recorder strips the private `nba_cash_` extension and the exchange guard rejects window counts and amounts. No schema or model release changes are required. See [verification and rollback](reconciliation/2026-12-21-nba-cash-windows.md).

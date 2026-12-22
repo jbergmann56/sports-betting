@@ -1,0 +1,705 @@
+{
+  "authority_change": false,
+  "completed_games": 13,
+  "counts": {
+    "all_rows": 5496,
+    "manual": 384,
+    "no_original": 4849,
+    "numerical": 263
+  },
+  "lock": "f875dd0a69b45cf40fe3487ea480ace4bd49c6d73cc6fb9966f54723dc492d70",
+  "pairs": {
+    "NFL_REV2_CAL_20261024 vs NFL_W8_FULL_SLOPE_20261026": {
+      "equal": 0,
+      "games": 1,
+      "left": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 1,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 1,
+        "refunds": 0,
+        "wins": 0
+      },
+      "right": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 1,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 1,
+        "refunds": 0,
+        "wins": 0
+      },
+      "snapshots": 4
+    },
+    "NFL_REV2_CAL_SLATE_20261208 vs NFL_REV2_CAL_20261024": {
+      "equal": 6,
+      "games": 6,
+      "left": {
+        "decisive": 3,
+        "market_p": {
+          "brier": 0.1869117948348142,
+          "log_loss": 0.5535151666812214
+        },
+        "n": 6,
+        "p": {
+          "brier": 0.2042989922642994,
+          "log_loss": 0.5936116853775999
+        },
+        "pending": 3,
+        "refunds": 0,
+        "wins": 0
+      },
+      "right": {
+        "decisive": 3,
+        "market_p": {
+          "brier": 0.1869117948348142,
+          "log_loss": 0.5535151666812214
+        },
+        "n": 6,
+        "p": {
+          "brier": 0.2042989922642994,
+          "log_loss": 0.5936116853775999
+        },
+        "pending": 3,
+        "refunds": 0,
+        "wins": 0
+      },
+      "snapshots": 25
+    },
+    "NFL_REV2_CAL_SLATE_20261208 vs NFL_W8_FULL_SLOPE_20261026": {
+      "equal": 0,
+      "games": 0,
+      "left": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 0,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 0,
+        "refunds": 0,
+        "wins": 0
+      },
+      "right": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 0,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 0,
+        "refunds": 0,
+        "wins": 0
+      },
+      "snapshots": 0
+    },
+    "NFL_REV2_CAL_SLATE_20261208 vs NFL_W8_FULL_SLOPE_SLATE_20261208": {
+      "equal": 0,
+      "games": 0,
+      "left": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 0,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 0,
+        "refunds": 0,
+        "wins": 0
+      },
+      "right": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 0,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 0,
+        "refunds": 0,
+        "wins": 0
+      },
+      "snapshots": 0
+    },
+    "NFL_W8_FULL_SLOPE_SLATE_20261208 vs NFL_REV2_CAL_20261024": {
+      "equal": 0,
+      "games": 1,
+      "left": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 1,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 1,
+        "refunds": 0,
+        "wins": 0
+      },
+      "right": {
+        "decisive": 0,
+        "market_p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "n": 1,
+        "p": {
+          "brier": null,
+          "log_loss": null
+        },
+        "pending": 1,
+        "refunds": 0,
+        "wins": 0
+      },
+      "snapshots": 4
+    },
+    "NFL_W8_FULL_SLOPE_SLATE_20261208 vs NFL_W8_FULL_SLOPE_20261026": {
+      "equal": 10,
+      "games": 8,
+      "left": {
+        "decisive": 4,
+        "market_p": {
+          "brier": 0.1934491662119071,
+          "log_loss": 0.5616387296774555
+        },
+        "n": 10,
+        "p": {
+          "brier": 0.18989828300337433,
+          "log_loss": 0.5594135542618128
+        },
+        "pending": 6,
+        "refunds": 0,
+        "wins": 2
+      },
+      "right": {
+        "decisive": 4,
+        "market_p": {
+          "brier": 0.1934491662119071,
+          "log_loss": 0.5616387296774555
+        },
+        "n": 10,
+        "p": {
+          "brier": 0.18989828300337433,
+          "log_loss": 0.5594135542618128
+        },
+        "pending": 6,
+        "refunds": 0,
+        "wins": 2
+      },
+      "snapshots": 47
+    }
+  },
+  "physical_games": 26,
+  "prospective_admitted": 0,
+  "receipts": "34049980d102bc6ff5ad9e1fdf370a0822b72d07581aff99b8c6ec4af27d490c",
+  "registry": {
+    "NFL_REV2_CAL_20261024": {
+      "artifacts": [
+        [
+          "AUTHORITY",
+          "88e2f6adc9237304c7f29bd88e7d693e4a2b2d7c8b901464ff14a915bd0bd69e"
+        ],
+        [
+          "CODE",
+          "65e39b94780e32c148c631baabf7d1f0a3e32edeb9448f0f1690d785bc81b97d"
+        ],
+        [
+          "CODE",
+          "6fe3e0e4ec92567c72c263a95bbccf30fbac42bfd6d78d33b7e662d4c054d74b"
+        ],
+        [
+          "CODE",
+          "997e8b0d704b099644b8b2367fc854eaca365558f7b6351604471825f5791e88"
+        ],
+        [
+          "CODE",
+          "9f78dbb6f66663294413bc9697990f900d9ee49d8fae49b23d81b253ea683324"
+        ],
+        [
+          "CODE",
+          "ae07d6a896b595a0815d8b23882dbf527af690b6d5402751ac5ff2131c0e275b"
+        ],
+        [
+          "CONFIG",
+          "eba7e74904c17f0695f31afdc8965bf4d7de90b81f74e68def87332a46c05506"
+        ]
+      ],
+      "role": "SHADOW",
+      "training_cutoff": null
+    },
+    "NFL_REV2_CAL_SLATE_20261208": {
+      "artifacts": [
+        [
+          "AUTHORITY",
+          "88e2f6adc9237304c7f29bd88e7d693e4a2b2d7c8b901464ff14a915bd0bd69e"
+        ],
+        [
+          "CODE",
+          "65e39b94780e32c148c631baabf7d1f0a3e32edeb9448f0f1690d785bc81b97d"
+        ],
+        [
+          "CODE",
+          "6fe3e0e4ec92567c72c263a95bbccf30fbac42bfd6d78d33b7e662d4c054d74b"
+        ],
+        [
+          "CODE",
+          "997e8b0d704b099644b8b2367fc854eaca365558f7b6351604471825f5791e88"
+        ],
+        [
+          "CODE",
+          "9f78dbb6f66663294413bc9697990f900d9ee49d8fae49b23d81b253ea683324"
+        ],
+        [
+          "CODE",
+          "ae07d6a896b595a0815d8b23882dbf527af690b6d5402751ac5ff2131c0e275b"
+        ],
+        [
+          "CONFIG",
+          "eba7e74904c17f0695f31afdc8965bf4d7de90b81f74e68def87332a46c05506"
+        ]
+      ],
+      "role": "CHAMPION",
+      "training_cutoff": null
+    },
+    "NFL_W8_FULL_SLOPE_20261026": {
+      "artifacts": [
+        [
+          "AUTHORITY",
+          "88e2f6adc9237304c7f29bd88e7d693e4a2b2d7c8b901464ff14a915bd0bd69e"
+        ],
+        [
+          "CODE",
+          "641829bcff9d707cfcaaa947df8d599a95b6ab3e5f47d39eb77b857bf32f05d8"
+        ],
+        [
+          "CODE",
+          "6fe3e0e4ec92567c72c263a95bbccf30fbac42bfd6d78d33b7e662d4c054d74b"
+        ],
+        [
+          "CODE",
+          "73a23cbed718eb1ddf9572d520b838eba5b2fdce9e1c6a5625b0dcb4a0af428b"
+        ],
+        [
+          "CODE",
+          "997e8b0d704b099644b8b2367fc854eaca365558f7b6351604471825f5791e88"
+        ],
+        [
+          "CODE",
+          "c31a63eaa1b8b0f09558868c8ab32bd892254c0a85b748d902d2ddfbad7a2653"
+        ],
+        [
+          "COEFFICIENTS",
+          "326e78b15462bcd00c38182356a86eb659bea7a8a374510abe5e63a1675dc8bc"
+        ]
+      ],
+      "role": "SHADOW",
+      "training_cutoff": null
+    },
+    "NFL_W8_FULL_SLOPE_SLATE_20261208": {
+      "artifacts": [
+        [
+          "AUTHORITY",
+          "88e2f6adc9237304c7f29bd88e7d693e4a2b2d7c8b901464ff14a915bd0bd69e"
+        ],
+        [
+          "CODE",
+          "641829bcff9d707cfcaaa947df8d599a95b6ab3e5f47d39eb77b857bf32f05d8"
+        ],
+        [
+          "CODE",
+          "6fe3e0e4ec92567c72c263a95bbccf30fbac42bfd6d78d33b7e662d4c054d74b"
+        ],
+        [
+          "CODE",
+          "73a23cbed718eb1ddf9572d520b838eba5b2fdce9e1c6a5625b0dcb4a0af428b"
+        ],
+        [
+          "CODE",
+          "997e8b0d704b099644b8b2367fc854eaca365558f7b6351604471825f5791e88"
+        ],
+        [
+          "CODE",
+          "c31a63eaa1b8b0f09558868c8ab32bd892254c0a85b748d902d2ddfbad7a2653"
+        ],
+        [
+          "COEFFICIENTS",
+          "326e78b15462bcd00c38182356a86eb659bea7a8a374510abe5e63a1675dc8bc"
+        ]
+      ],
+      "role": "CHALLENGER",
+      "training_cutoff": null
+    }
+  },
+  "releases": {
+    "NFL_REV2_CAL_20261024": {
+      "overall": {
+        "decisive": 7,
+        "market_p": {
+          "brier": 0.22143657464749258,
+          "log_loss": 0.6302531662922481
+        },
+        "n": 11,
+        "p": {
+          "brier": 0.2219070362530575,
+          "log_loss": 0.6334587550093452
+        },
+        "pending": 4,
+        "refunds": 0,
+        "wins": 3
+      },
+      "segments": {
+        "Moneyline/A": {
+          "decisive": 1,
+          "market_p": {
+            "brier": 0.04963212330958801,
+            "log_loss": 0.2520352789158328
+          },
+          "n": 1,
+          "p": {
+            "brier": 0.0724977387515144,
+            "log_loss": 0.31368940533923967
+          },
+          "pending": 0,
+          "refunds": 0,
+          "wins": 0
+        },
+        "Spread/A": {
+          "decisive": 4,
+          "market_p": {
+            "brier": 0.25386294050878244,
+            "log_loss": 0.7008754504485653
+          },
+          "n": 5,
+          "p": {
+            "brier": 0.2379869615891366,
+            "log_loss": 0.6691011037358867
+          },
+          "pending": 1,
+          "refunds": 0,
+          "wins": 3
+        },
+        "Total/B+": {
+          "decisive": 2,
+          "market_p": {
+            "brier": 0.24248606859386512,
+            "log_loss": 0.6781175416678218
+          },
+          "n": 5,
+          "p": {
+            "brier": 0.26445183433167085,
+            "log_loss": 0.7220587323913155
+          },
+          "pending": 3,
+          "refunds": 0,
+          "wins": 0
+        }
+      }
+    },
+    "NFL_REV2_CAL_SLATE_20261208": {
+      "overall": {
+        "decisive": 6,
+        "market_p": {
+          "brier": 0.1851509932336123,
+          "log_loss": 0.5490207558478845
+        },
+        "n": 10,
+        "p": {
+          "brier": 0.20481026720683496,
+          "log_loss": 0.5938099776811874
+        },
+        "pending": 4,
+        "refunds": 0,
+        "wins": 0
+      },
+      "segments": {
+        "Moneyline/A": {
+          "decisive": 2,
+          "market_p": {
+            "brier": 0.046581044323195625,
+            "log_loss": 0.24301775070367998
+          },
+          "n": 2,
+          "p": {
+            "brier": 0.06828377889010001,
+            "log_loss": 0.3027701892445377
+          },
+          "pending": 0,
+          "refunds": 0,
+          "wins": 0
+        },
+        "Spread/A": {
+          "decisive": 3,
+          "market_p": {
+            "brier": 0.257351626018315,
+            "log_loss": 0.7078546942578812
+          },
+          "n": 4,
+          "p": {
+            "brier": 0.275947403709713,
+            "log_loss": 0.7450869184022445
+          },
+          "pending": 1,
+          "refunds": 0,
+          "wins": 0
+        },
+        "Total/B+": {
+          "decisive": 1,
+          "market_p": {
+            "brier": 0.2456889927003376,
+            "log_loss": 0.6845249509063038
+          },
+          "n": 4,
+          "p": {
+            "brier": 0.26445183433167085,
+            "log_loss": 0.7220587323913155
+          },
+          "pending": 3,
+          "refunds": 0,
+          "wins": 0
+        }
+      }
+    },
+    "NFL_W8_FULL_SLOPE_20261026": {
+      "overall": {
+        "decisive": 10,
+        "market_p": {
+          "brier": 0.2227094852436516,
+          "log_loss": 0.6311995490067488
+        },
+        "n": 20,
+        "p": {
+          "brier": 0.21853111132838926,
+          "log_loss": 0.6247701696238039
+        },
+        "pending": 10,
+        "refunds": 0,
+        "wins": 6
+      },
+      "segments": {
+        "Moneyline/relative_positive__dog_large": {
+          "decisive": 1,
+          "market_p": {
+            "brier": 0.02356190350014524,
+            "log_loss": 0.16664374407472488
+          },
+          "n": 2,
+          "p": {
+            "brier": 0.03652263652828378,
+            "log_loss": 0.21209106205238187
+          },
+          "pending": 1,
+          "refunds": 0,
+          "wins": 0
+        },
+        "Spread/relative_positive__underdog": {
+          "decisive": 9,
+          "market_p": {
+            "brier": 0.24483699432626344,
+            "log_loss": 0.6828168606658626
+          },
+          "n": 18,
+          "p": {
+            "brier": 0.23875427519506764,
+            "log_loss": 0.6706234037984063
+          },
+          "pending": 9,
+          "refunds": 0,
+          "wins": 6
+        }
+      }
+    },
+    "NFL_W8_FULL_SLOPE_SLATE_20261208": {
+      "overall": {
+        "decisive": 5,
+        "market_p": {
+          "brier": 0.20562903313758074,
+          "log_loss": 0.5896798637632613
+        },
+        "n": 12,
+        "p": {
+          "brier": 0.19901613038109828,
+          "log_loss": 0.5803536199246169
+        },
+        "pending": 7,
+        "refunds": 0,
+        "wins": 3
+      },
+      "segments": {
+        "Moneyline/relative_positive__dog_large": {
+          "decisive": 1,
+          "market_p": {
+            "brier": 0.02356190350014524,
+            "log_loss": 0.16664374407472488
+          },
+          "n": 2,
+          "p": {
+            "brier": 0.03652263652828378,
+            "log_loss": 0.21209106205238187
+          },
+          "pending": 1,
+          "refunds": 0,
+          "wins": 0
+        },
+        "Spread/relative_positive__underdog": {
+          "decisive": 4,
+          "market_p": {
+            "brier": 0.2511458155469396,
+            "log_loss": 0.6954388936853954
+          },
+          "n": 10,
+          "p": {
+            "brier": 0.2396395038443019,
+            "log_loss": 0.6724192593926757
+          },
+          "pending": 6,
+          "refunds": 0,
+          "wins": 3
+        }
+      }
+    }
+  },
+  "schedule": "30b6c74150efc081ea5c1ae77a6e5511db74cc20fc708fc3a59f0ad72f026709",
+  "scope": "RESEARCH_ONLY",
+  "sources": {
+    "20261210T142515Z": {
+      "capture": "c109c7a7602aefb7380577ae78e2b56882c3e9c1e65b9b16eed702166b8c0c37",
+      "manifest": "edf6ece8a8242c9f827a055663b4b9e56390fe25f7aebf9a793a015144e777f5",
+      "pins": "d52f3c3bcb1a2cbdde22d1648ec025dbc42a34299f67f199511dcc0a5cd4eac5",
+      "sheet": "bbc062f5b7558f0aba8c8357382890da958138aa481afec19997b384c63e34e5"
+    },
+    "20261210T152936Z": {
+      "capture": "f8204ad7b4e92ab28fc378dfcaceda1cc2a98fd7671a7e84692d2d66875c0ae2",
+      "manifest": "7bba8fd193dd4774d842193559a1376098d2aa5561185f21c60f7271f064610c",
+      "pins": "86dd11cf11f497771935313a703292203c229eb1ba3f79a781539e499bc36742",
+      "sheet": "29d92aa3d5524f3a02047d2dc92af54b4eabe4fe11a6142e6e6bd086d2062a41"
+    },
+    "20261210T160909Z": {
+      "capture": "e0552b0532729c782dffe19291f5881da02676fc18c531b09587d9956e29841a",
+      "manifest": "5a95ad78bcbb2c13c0524b8ed0fc7869d3cffb32bb656bab4b629a2e86e395ea",
+      "pins": "c201d3b7c1982c20304095c37dab086ee576f7be4f37c7945dec279fe46eac55",
+      "sheet": "ece7b7e55c14316b92a1d159c3ea4fc04ac07dcc771cfddac15117fbafd9e7ed"
+    },
+    "20261211T001606Z": {
+      "capture": "90a0ae1fbeb030f192a8727b1f6baf5fb9469109be3ce19f413973d798b5eb01",
+      "manifest": "fa6346d0e42bc7f70c7cfa93ae1220dfa0533e493b996bb2f94d281bae899cb8",
+      "pins": "3f17b26c14aaa25deba696a1ecbf125315f454ccac312fd2d7ab867b1ad00f79",
+      "sheet": "90d30c6aad737ce5bb835dd2061760aa6b47e37cbd67712b9227265ca2d79031"
+    },
+    "20261211T133109Z": {
+      "capture": "e248b8365a0f3f9a6b8b025e1bc8ce10966c7b0b77c2067a1b68da7104d55a8a",
+      "manifest": "adf2ae2326046fb965e4f9b21f87b9367e435568840d27b9c6fa30068f6c35e8",
+      "pins": "90acf1e136740c879d2c0547a0a86f59dffbe254688b137894cad6850befa3ed",
+      "sheet": "0116ba9da37f0177744170271e0346b91e91d79f2a0b813db32a03ca29c5c4ee"
+    },
+    "20261212T133108Z": {
+      "capture": "67062d68dc89cd83f40f190a0d2fce45dbbaeda8d3eff2d050dfa171f176a3da",
+      "manifest": "d084b6b86217ebbd8c5ad7afe1e7daeaf89901911c5ef0856a170967e2739901",
+      "pins": "fd0fe74f37a584cfbcc6e9122ac759d3f172e655fd6eb2653b91912aa7b6bc9d",
+      "sheet": "2ab06290b58ce02690b39dae9a77528e3a6e97c2e38a3a09d3881b134f10ce20"
+    },
+    "20261213T133108Z": {
+      "capture": "c58a67c27982f10070b61a5fdb8b3c4c9eacd7c00df5108565e5f29ee3f3e68c",
+      "manifest": "112a63a5827f093eed30f4fedf88a35f8200eb4661e7b7b4705c2f1594dbe5f0",
+      "pins": "b89b681845e9c097f4f86427f129ea1196f7d084548bfb21cf21afff27e8c58d",
+      "sheet": "8367107eb6405bba5d5ed6badd59f6628b4f2aa6be0e4d9dc184cf2fe73802ab"
+    },
+    "20261213T170106Z": {
+      "capture": "cfc8c4d706d82c47fe97551307db01b34eb5fdeb3edb3d8ad098b7df8effaa64",
+      "manifest": "92be5a82f8ed52ab113c242550d895fc2ce87d41bed4bc246f26ce7db86372ad",
+      "pins": "27b30702cad3dc1fd8d27f3bf79e7f46714094d0ae7243a5173396cc3e8154c7",
+      "sheet": "75173eb6adbd54585b9c41c6779841a422ef0b7ab530be289e3cd85317175c04"
+    },
+    "20261213T201606Z": {
+      "capture": "5f257a03bc691f5680ed6ade0df8b95c871d81a09ef04f6282233d5a407ec922",
+      "manifest": "1eba576649a541f48a4614717d079cec59bce48da518a9fd641e4e53e3041718",
+      "pins": "242858d210891ccd530e1d327ff1e2f08d1db617657f85be0c9ec46e7d982bd8",
+      "sheet": "995cd5be9a75ff6c30f9feb5e66e5a4a019418eab1277724a5b95220081416ab"
+    },
+    "20261214T001606Z": {
+      "capture": "85144fb830f30c60c1b4cfcd22d5dc985368e774d4a1c5361057486f8d00ee8f",
+      "manifest": "4692bef2ffb95cd76a3a6f9642c4cbb3bb373429a1cddf8ba5340a38b2106533",
+      "pins": "70d3523f4c933eb4e07ca481c2775a0479f9f5521bd8e205368ceae74a817574",
+      "sheet": "c7faad11aa02658256f41d67f6bfd0e5ebd890561595cbb768c8e1837a0e8654"
+    },
+    "20261214T133106Z": {
+      "capture": "e0bc35b96f385783fc85b1ce89c7522cf88ec1d5c0b21190d96a3e2d3969491c",
+      "manifest": "3fe61a66c358097476570e8dc0c7b088a413575df1515445b5d049ae40ea84cd",
+      "pins": "8c7213ea0ae87a175167cccc357ac623b9ddd7ef24819adf2e3fb06af7214e52",
+      "sheet": "44b33d57d984dcaa1d55db525db26f7fbcba316fbaaf10185852fcc4547a19a7"
+    },
+    "20261215T003427Z": {
+      "capture": "f6b10ee9b6f525bc3c0edd7ceec9644162a39b5f5c1061f73c339cb2ac5294ef",
+      "manifest": "f3fdee36c9bf20779bef55cada4c858bfa815a42597456b1eefa8e3976a191d4",
+      "pins": "3aacc458ce6a295d75db84469f61ea91d3feed9b12d1bc4189e46acd05080cf4",
+      "sheet": "8bd3f644b643c81e85b9972af9f116ec44914ea0b73df2d4174b44dbae081895"
+    },
+    "20261215T133110Z": {
+      "capture": "ddaafe2eea5638bd3b3cd7cce3cf936e70c19ef5a81494e5d3f527c180447657",
+      "manifest": "c4de76c7ac2969cb29b1589c0d948187b8b62f3b1e6a50c3f69c36c47b2697cd",
+      "pins": "e09856d1c8b3c3145adc747995a91260ca4575aa16df768277bc68a7eb1f40cd",
+      "sheet": "7497067fe6bc1cfd05e1cd67b6ff19bb49e78caa45eb7f7ec20f400219c0e0d5"
+    },
+    "20261216T161154Z": {
+      "capture": "ddc279fa0050bfa0ca6797bdf697a522077413b340892d31b7d49379c8020000",
+      "manifest": "99a2ee0efc8c4b75c1dc18b889bd268f88a01344668a18c81fbc9a3904d86bc8",
+      "pins": "fd571e8717429dfe99c46d5baa67b5252812784d8978be6d665194020d091419",
+      "sheet": "99b239100d416797114e08751dc3c319931ba6ee3e7dcc90b9433f596deaeeba"
+    },
+    "20261218T001606Z": {
+      "capture": "7d9fc61062d50b39c294bd0f738555265d7d60e8695b2c8b2494db687a96ff84",
+      "manifest": "97d35789eee0e89bc852e3745ec9b7730dd54c131fa83cbe3238072abcaf4dce",
+      "pins": "a4d7b2e6529ac0b1b4fc1d30e5c040fb40b9f1a209bf7593210a912f20df8a53",
+      "sheet": "303f0d41b4b2d07192dc74d079651686eaff5786bf04a0413255b9634cedad76"
+    },
+    "20261218T133108Z": {
+      "capture": "a1a31817b25298cb7b3e48cdc38ea9da23c57fd0ff19e4b0b099ba46337dca0f",
+      "manifest": "428ef79f931061defb061a200a6010024348d1e0670bac0bc68aea41037e04f7",
+      "pins": "6e2754fb94a37c3d654b9e7d0b90505f9b3e09403e14245f3d6878c5b37979a4",
+      "sheet": "55418b08576ea46a319bc48405692d74e1c4d6fcbbc19d8c544092eec3ba33a6"
+    },
+    "20261219T011116Z": {
+      "capture": "c2299f4482578176278255cb3b61d4f90714f14e59f813246dfa306277b1aa04",
+      "manifest": "d63a86089646eb3a221ef821da505ba2820b6043423c52df5b2c033691dccde0",
+      "pins": "26ae7fd6395b33877ad8a3f69200fe894384bf4883256ddc949a0a151f503a69",
+      "sheet": "c26d112fe247356225c4bc68f63cd597587c4fbce85ea4e49052663b7ada9a8e"
+    },
+    "20261219T133107Z": {
+      "capture": "697c389d8f16d677451df07b6daea7e9fc58d2d74acaf699d36f3182a851c0b7",
+      "manifest": "2b1912beb36a9c90d7c4ac937146e0ebeb3d5159baaabd00947a62d87afe7676",
+      "pins": "350f6005890e8708dda8ab1478b171fa3d69b76d6c3cff51e14d7b8da7394cce",
+      "sheet": "7163111507dffdcf6b751bfd4ac21e0cb645df551feb1abc317c489131a6732e"
+    }
+  },
+  "through": "20261219T133107Z"
+}

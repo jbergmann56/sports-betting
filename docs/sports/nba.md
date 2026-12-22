@@ -1,5 +1,9 @@
 # NBA — model and bet-sheet authority
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 **Archived source:** `legacy_models/nba_r4/`  
 **Working scope:** NBA V27/R4 production candidate, earlier R3 research challenger  
 **Current certification:** frozen-replay adapter `gambling/models/nba/r4_legacy.py` reproduces the archived Nov 12 R4 output exactly (golden `NBA_R4_20261112`). It covers that archived board; live use needs the items below.
@@ -139,3 +143,41 @@ Look-back (2026-12-09, ChatGPT review): research buckets are `EV_NEGATIVE`, `EV_
 
 Each sealed per-slate run folder (`run_archive.json` INTACT) is pinned in the model-data store by `gambling/modeldata/nba_runs.py`: one LIVE run `NBA_LIVE_<run id>_<slate>` in `md_model_runs` against the releases it used (R4 champion, R3 challenger, V3 when `fullmarket.csv` exists), and every file in `md_run_inputs` (history, scorer quotes, board, features and sheet context as `INPUT`; forecasts and sheets as `EXPECTED_OUTPUT`; manifest and seal as `MANIFEST`). `daily NBA` and `morning NBA` pin each slate after recording it; a pin failure is reported and does not stop the run. Idempotent; a modified or unsealed folder is refused; conflicting bytes for a pinned path are an error.
 `python -m gambling.modeldata.nba_runs --db <copy> pin data/daily/NBA` pins existing runs; `... prove [run_id ...]` rebuilds each run from the store alone and reproduces it with the frozen scorers (forecasts and model inputs must match what the run recorded), appending the result to `md_run_results`. Pre-seal runs must go through `archive backfill` first. The Nov 12 and Nov 28 goldens are proved from pins only after their run folders are pinned this way. No release role, tier, probability or sizing changes.
+
+## December 18 NBA delivery
+
+See [partial-market evidence rules](../betsheets/nba-authoritative-fields.md) and
+[inline layout](../betsheets/nba-inline-layout.md). The morning batch generates a
+[seven-day verification report](../operations/morning-routine.md). The registered
+R4 champion, R3 challenger, V3 research layer and release permissions are unchanged.
+
+### Scheduled certification
+
+The [morning dashboard](../operations/morning-routine.md) retains manual test outcomes separately.
+Only eligible daily attempts count toward seven clean days. The change leaves release roles, historical rows and cash untouched.
+
+## Clippers candidate and intraday snapshots (December 18, 2026)
+
+The [identity study](../reconciliation/2026-12-18-nba-clippers-intraday.md) normalizes
+the two spellings only in a new derived CSV. Game keys are intentionally preserved
+for the frozen release correction joins. Replay is research only, with no EV, sizing,
+authorization, ledger or release change. The production split-identity guard remains in place.
+Run the separate [intraday workflow](../operations/morning-routine.md) at noon and 5 PM CT.
+
+Use the [eight-column NBA chat view](../betsheets/nba-inline-layout.md) for pasted and captured boards.
+Intraday comparisons use only upcoming events at the scoring cutoff. An excluded event can appear
+as off board in the comparison without any new forecast. See the [refresh audit](../operations/morning-routine.md#nba-intraday-refresh-2026-12-18).
+
+### Closing-line observations
+
+The [feed audit and recovery rules](../operations/nba-clv.md#feed-status-audit) track conflicting feed states separately from price changes. After a missed timer, use the latest intact report to identify outstanding tips across adjacent Central dates. Only upcoming games inside the ten-minute window trigger new observations. Leave unsupported closing prices blank.
+
+The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
+
+## P0 cash attribution · December 21, 2026
+
+[Linker /5](../reconciliation/2026-12-21-nba-p0-verification.md) verifies pregame receipt integrity and both placement deadlines before crediting a release. A documented official start bound can resolve conflicting schedules for historical accounting only. Production R4, R3, V3 and scheduled research remain unchanged.
+
+## NBA cash windows · December 21, 2026
+
+Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.

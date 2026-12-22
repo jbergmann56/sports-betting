@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.betsheets import contract as c
+from gambling.accounts.cash_windows import instant, windows
 from gambling.pipeline.common import CENTRAL as CT
 from gambling.pipeline.nba_master import write_master
 
@@ -40,6 +41,10 @@ def _cash(row: dict, actual: Optional[dict]) -> dict:
     ledger_to = (actual.get("exposure") or {}).get("coverage_to")   # end of the raw Bovada export coverage
     tier = row.get("original_tier")
     links = actual.get("sheet_links")
+    if "sheet_links" in actual and links is None:
+        return dict(cash_coverage="NO_VERIFIED_LINK_RUN")
+    if links and links.get("accounts_run_id", actual["run_id"]) != actual["run_id"]:
+        return dict(cash_coverage="BLOCKED: RELINK_REQUIRED")
     if links is not None:     # attribution spec (2026-12-09): tickets linked to the sealed sheet rows they were bet from
         return _linked_cash(row, actual, links, ledger_to)
     if row.get("model_status") == "NOT_EVALUATED_BY_MODEL" or tier in (None, "", "NONE", "Pass"):
@@ -61,25 +66,35 @@ def row_segment(row: dict) -> Optional[tuple]:
     the research layer and EV bucket for a research row; None when the row carries neither."""
     from gambling.accounts.sheet_links import research_segment
     tier = row.get("original_tier")
+    rev = _num(row.get("research_ev"))
+    if rev is not None and rev > 0 and (_num(row.get("ev")) or 0) <= 0:
+        rel = row.get("research_release_id")
+        return (rel, row["market"], research_segment(rel, rev)) if rel else None
     if row.get("model_status") != "NOT_EVALUATED_BY_MODEL" and tier not in (None, "", "NONE", "Pass"):
         return row["model_release_id"], row["market"], tier
-    rev = _num(row.get("research_ev"))
-    if rev is not None and rev > 0 and row.get("research_release_id"):
-        return row["research_release_id"], row["market"], research_segment(row["research_release_id"], rev)
     return None
 
 
 def _linked_cash(row: dict, actual: dict, links: dict, ledger_to) -> dict:
     """Actual cash of settled tickets linked (exact or price-difference) to this row's release, market and segment,
     settled before this row's quote time."""
+    if links.get("blocked"):
+        return dict(cash_coverage="BLOCKED: " + links["blocked"])
     key = row_segment(row)
     src = (f"ticket links (link run {links.get('link_run_id')}, accounts import {links.get('accounts_run_id')}, "
            f"export through {ledger_to})")
     if key is None:
         return dict(cash_coverage="NOT_APPLICABLE: no original tier or research signal on this side")
-    cutoff = _instant(row["quote_as_of_utc"]) if row.get("quote_as_of_utc") else None
+    cutoff = instant(row.get("quote_as_of_utc"))
+    if not cutoff:
+        return dict(cash_coverage="MISSING_QUOTE_TIME")
+    if instant(ledger_to):
+        cutoff = min(cutoff, instant(ledger_to))
     mine = [lk for lk in links.get("links", []) if (lk["release_id"], lk["market"], lk["segment"]) == key
-            and lk["settled_utc"] and (cutoff is None or _instant(lk["settled_utc"]) <= cutoff)]
+            and (not instant(lk["settled_utc"]) or instant(lk["settled_utc"]) <= cutoff)]
+    if any(lk.get("invalid") or not instant(lk["settled_utc"]) or lk["pnl"] is None
+           or lk["stake"] is None for lk in mine):
+        return dict(cash_coverage="INVALID_SETTLEMENT")
     if not mine:
         return dict(cash_coverage=f"NO_LINKED_BETS in {key[0]} {key[1]} {key[2]}: {src}")
     n, stake, pnl = len(mine), sum(lk["stake"] for lk in mine), sum(lk["pnl"] for lk in mine)
@@ -260,8 +275,12 @@ def mark_signal_status(rows: list[dict], positive: list[dict], previous_positive
     before = {_signal_key(p): p for p in previous_positive}
     for r in rows:
         k = _signal_key(r)
+        p = before.get(k)
+        if p:
+            basis = p.get("ev_signal_basis")
+            r.update(nba_prior_line=p.get("line"), nba_prior_odds=p.get("american_odds"),
+                     nba_prior_basis=basis, nba_prior_ev=p.get("research_ev" if basis == "RESEARCH_BROAD_V3" else "ev"))
         if k in now:
-            p = before.get(k)
             same = p is not None and _num(p.get("line")) == _num(r.get("line")) and \
                 _num(p.get("american_odds")) == _num(r.get("american_odds")) and \
                 p.get("ev_signal_basis") == now[k].get("ev_signal_basis")
@@ -281,6 +300,11 @@ def _start_source(row: dict, board: dict) -> str:
     return src or "BOVADA_CAPTURE"
 
 
+def window_fields(row, actual):
+    values = windows(actual, row_segment(row), row.get("quote_as_of_utc"))
+    return {"nba_cash_" + k: v for k, v in values.items()}
+
+
 def build_v1(daily_rows: list[dict], fm_rows: list[dict], *, board: dict, run_id: str,
              actual: Optional[dict], retro: Optional[dict] = None) -> list[dict]:
     rows = c.merge_nba_runtime(daily_rows, fm_rows)
@@ -289,6 +313,7 @@ def build_v1(daily_rows: list[dict], fm_rows: list[dict], *, board: dict, run_id
         r.update(run_id=run_id, source_kind=board["source_kind"], quote_freshness=board["quote_freshness"],
                  board_sha256=board["raw_sha256"], start_time_source=_start_source(r, board))
         r.update(_cash(r, actual))
+        r.update(window_fields(r, actual))
         r.update(_retro(r, retro))
         r["cash_current_to_utc"] = pnl_current_to(r, actual)
         r.update(exposure)
@@ -368,6 +393,12 @@ def write_v1(run_dir: Path, daily_rows: list[dict], fm_rows: list[dict], *, boar
 def write_sheet_outputs(run_dir: Path, rows: list[dict], removed: list[dict], run_info: dict) -> dict:
     """betsheet_v1 (.csv/.json/.xlsx), its positive-EV view and master_betsheet_pos_ev for ``rows``."""
     rows = sorted(rows, key=_chrono)
+    for r in rows:
+        # Multi-slate aggregation reads the sealed CSV. Restore numeric types.
+        for name in ("4w_bets", "ytd_bets", "4w_pnl", "ytd_pnl", "import_id", "link_run_id"):
+            k = "nba_cash_" + name
+            n = _num(r.get(k))
+            r[k] = n if n is None or name.endswith("_pnl") else int(n)
     positive = c.positive_ev_view(rows)
     _write_csv(run_dir / "betsheet_v1.csv", rows, c.V1_COLUMNS)
     _write_csv(run_dir / "betsheet_v1_positive_ev.csv", positive, POSITIVE_COLUMNS)

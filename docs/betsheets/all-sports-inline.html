@@ -1,0 +1,145 @@
+<section id="sports-board">
+<style>
+#sports-board{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#sports-board .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(133px,100%),1fr));gap:7px 10px;align-items:end}
+#sports-board .filters label{min-width:0}
+#sports-board .summary{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#sports-board .grid{overflow-x:auto;min-width:0}
+#sports-board table{width:100%;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+#sports-board th,#sports-board td{padding:10px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--border);white-space:nowrap}
+#sports-board th{font-size:12px;background:var(--secondary);color:var(--secondary-foreground);font-weight:500}
+#sports-board tr.record td:first-child,#sports-board th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--border)}
+#sports-board tr.record td:first-child{background:var(--background,Canvas)}
+#sports-board td:nth-child(n+4),#sports-board th:nth-child(n+4){text-align:right}
+#sports-board small{display:block;font-size:12px;color:var(--muted-foreground);margin-top:3px}
+#sports-board .plus{color:color-mix(in srgb,var(--green) 72%,var(--foreground));font-weight:600}
+#sports-board .more{white-space:normal;line-height:1.65;max-width:0;overflow-wrap:anywhere}
+#sports-board .pick{font-weight:500}
+#sports-board .filters select{width:100%;min-width:0;max-width:100%}
+#sports-board .grid{container-type:inline-size}
+#sports-board .more div{max-width:min(620px,95cqw)}
+#sports-board .grid button{white-space:normal;overflow-wrap:anywhere}
+@container (max-width:540px){
+  #sports-board th,#sports-board td{padding:8px 5px}
+  #sports-board tr.record td:first-child,#sports-board th:first-child{max-width:40cqw;white-space:normal}
+  #sports-board tr.record td:first-child button{max-width:38cqw;min-height:40px}
+  #sports-board tr.record td:nth-child(3) small{max-width:155px;white-space:normal;overflow-wrap:anywhere}
+}
+#sports-board .history{margin-top:8px;border-top:1px solid var(--border);padding-top:6px;font-variant-numeric:tabular-nums}
+#sports-board .history summary{font-weight:600;cursor:pointer}
+#sports-board .history .tick{padding:4px 0;border-bottom:1px solid var(--border)}
+#sports-board .history .tick small{margin-top:0}
+</style>
+<header><h3 data-title></h3><div class="text-small text-muted" data-sub></div></header>
+<div class="filters"></div>
+<div class="summary"><span class="text-small" aria-live="polite" data-count></span><button type="button" class="btn" data-reset>Reset filters</button></div>
+<div class="grid table-responsive">
+<table aria-label="Betsheet by Central start time">
+<thead><tr><th scope="col">Matchup · CT</th><th scope="col">Bet</th><th scope="col">Model / Tier</th><th scope="col">Model EV</th><th scope="col" data-bench>External EV</th><th scope="col">Full Kelly</th><th scope="col">4W Bets/P&amp;L</th><th scope="col">YTD Bets/P&amp;L</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<div class="text-small text-muted" data-note></div>
+<script type="application/json" data-source>__PAYLOAD__</script>
+<script>
+(()=>{
+const root=document.getElementById("sports-board"),get=s=>root.querySelector(s)
+const data=JSON.parse(get("[data-source]").textContent),rows=data.rows
+const add=(p,t,v,cls="")=>{const x=document.createElement(t);x.textContent=v;x.className=cls;p.append(x);return x}
+const pct=x=>x==null?"—":(100*x).toFixed(2)+"%"
+const signed=x=>x==null?"—":(x>0?"+":"")+x
+const ev=x=>(x>0?"+":"")+pct(x)
+const cash=x=>x==null?"—":x.bets+" / "+x.pnl.toLocaleString("en-US",{style:"currency",currency:"USD",signDisplay:"exceptZero"})
+get("[data-title]").textContent=data.title
+get("[data-sub]").textContent=data.subtitle
+get("[data-note]").textContent=data.note
+get("[data-bench]").textContent=data.benchmark+" EV"
+const controls={},expanded=new Set()
+const order={"Start time":"utc","Model EV":"ev",[data.benchmark+" EV"]:"external","Full Kelly":"full","4W P&L":"four","YTD P&L":"year"}
+const fields={Role:"role",Model:"model",Tier:"tier",Market:"market",Status:"status",Signal:"signal",Movement:"movement","Bet status":"betStatus"}
+if(data.comparisonFilter)fields["Benchmark"]="comparison"
+for(const [name,values] of Object.entries({View:["Positive EV","All rows"],...Object.fromEntries(Object.entries(fields).map(([n,k])=>[n,["All",...new Set(rows.map(r=>r[k]).filter(Boolean).sort())]])),"Sort by":Object.keys(order),...(data.cashViews?{"History":Object.keys(data.cashViews)}:{})})){
+  const label=add(get(".filters"),"label",name,"form-label text-small")
+  const c=controls[name]=add(label,"select","","form-select")
+  for(const v of values)c.add(new Option(v,v))
+  c.onchange=()=>{expanded.clear();draw();save()}
+}
+function draw(){
+  const val=k=>controls[k].value
+  if(data.cashViews){
+    const view=data.cashViews[val("History")]
+    for(const r of rows)[r.four,r.year]=r[view]
+    get("[data-sub]").textContent=data.subtitle+" · "+data.cashNotes[view]
+  }
+  const list=rows.filter(r=>(val("View")==="All rows"||r.ev>0)&&Object.entries(fields).every(([n,k])=>val(n)==="All"||r[k]===val(n)))
+  const key=order[val("Sort by")],num=r=>(["four","year"].includes(key)?r[key]?.pnl:r[key])??-Infinity
+  list.sort((a,b)=>(key==="utc"?0:num(b)-num(a))||(a.utc||"~").localeCompare(b.utc||"~"))
+  const count=new Set(list.map(r=>r.contract)).size
+  get("[data-count]").textContent=list.length+" of "+rows.length+" model rows · "+count+" distinct "+(count===1?"contract":"contracts")
+  const body=get("tbody");body.replaceChildren()
+  if(!list.length)add(add(body,"tr",""),"td","No matching rows").colSpan=8
+  for(const r of list){
+    const row=add(body,"tr","","record"),cell=(v,cls)=>add(row,"td",v,cls)
+    const first=cell(""),toggle=add(first,"button","","btn btn-ghost"),detail=add(body,"tr","")
+    const panel=add(detail,"td","","more");panel.colSpan=8
+    const show=()=>{detail.hidden=!expanded.has(r);if(!detail.hidden&&!panel.filled)fillPanel();toggle.textContent=(detail.hidden?"▸ ":"▾ ")+r.game;toggle.setAttribute("aria-expanded",String(!detail.hidden))}
+    toggle.type="button";toggle.onclick=()=>{expanded.has(r)?expanded.delete(r):expanded.add(r);show()};show()
+    add(first,"small",r.time)
+    add(cell(r.bet,"pick"),"small",r.market+" · "+signed(r.odds))
+    const model=cell(r.model)
+    add(model,"small",r.tier||"—")
+    if(data.showRole)add(model,"small",r.role+" · "+r.status)
+    const modelEV=cell(ev(r.ev),r.ev>0?"plus":"")
+    if(r.edge)add(modelEV,"small",r.edge)
+    cell(ev(r.external))
+    add(cell(pct(r.full)),"small","Adj. "+pct(r.adjusted)+(r.diagnostic?"*":""))
+    cell(cash(r.four));cell(cash(r.year))
+    function fillPanel(){
+      panel.filled=true
+      for(const line of r.details)add(panel,"div",line)
+      if(r.history){
+        const history=add(panel,"div","","history")
+        const {summary,ticks,close}=r.history
+        for(const line of summary)add(history,"div",line)
+        if(close)add(history,"div",close)
+        if(ticks.length){
+          const list=add(history,"details","")
+          add(list,"summary","Price history · "+ticks.length+" observations")
+          for(const line of ticks){
+            const parts=line.split(" · ")
+            const ids=parts.pop()
+            add(add(list,"div",parts.join(" · "),"tick"),"small",ids)
+          }
+        }
+      }
+    }
+  }
+}
+// Share pending writes across roots even before the host echoes widgetState.
+const shared=window[Symbol.for("betsheets.inline.state")]??={state:window.openai?.widgetState??{}}
+function save(){
+  const filters=Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value]))
+  const state=shared.state,priv=state.privateContent
+  shared.state={...state,privateContent:{...priv,inlineBoards:{...priv?.inlineBoards,[root.id]:filters}}}
+  window.openai?.setWidgetState?.(shared.state)?.catch(()=>{})
+}
+function restore(filters,force=false){
+  let changed=false
+  for(const [k,c] of Object.entries(controls)){
+    const index=Math.max(0,[...c.options].findIndex(o=>o.value===filters?.[k]))
+    if(c.selectedIndex!==index){c.selectedIndex=index;changed=true}
+  }
+  if(force||changed){expanded.clear();draw()}
+}
+get("[data-reset]").onclick=()=>{restore(null,true);save()}
+window.addEventListener("openai:set_globals",e=>{
+  const state=e.detail?.globals?.widgetState
+  if(!state)return
+  const prev=shared.state.privateContent,priv=state.privateContent
+  const boards=priv?.inlineBoards
+  shared.state={...shared.state,...state,privateContent:{...prev,...priv,inlineBoards:{...prev?.inlineBoards,...boards}}}
+  if(Object.hasOwn(boards??{},root.id))restore(boards[root.id])
+})
+restore(shared.state.privateContent?.inlineBoards?.[root.id],true)
+})()
+</script>
+</section>

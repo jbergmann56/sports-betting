@@ -11,7 +11,8 @@ Mapping (verified against the archived ``model_scores`` for the Nov 10 batch):
   recorded tier/signal/action. A calibrated probability exists only for tiers
   A/B+ (``champion_p``); it is a binary win probability, so the row is
   ``SCORED`` (P(push)=0) on half-point lines and ``CONDITIONAL_SCORED`` on
-  integer lines (research decision 4). Tiers without a probability are
+  integer lines and new NFL moneylines (refundable ties). Legacy replays
+  retain their recorded basis. Tiers without a probability are
   ``EVALUATED``. The opposite side is ``NOT_EVALUATED_BY_MODEL``.
 * Challenger row: if a segment was selected, the selected side carries
   ``challenger_p`` the same way and the opposite side is not evaluated. If no
@@ -119,7 +120,7 @@ def _check_price(q: QuoteSide, line: Optional[float], odds: Optional[float], who
 
 
 def adapt_dual_sheet(rows: Iterable[Mapping], quotes: Iterable[QuoteSide], score_as_of_utc: Optional[str],
-                     adjusted_reason: str, mapping=DEFAULT_MAPPING) -> list[ScoreRow]:
+                     adjusted_reason: str, mapping=DEFAULT_MAPPING, *, legacy_replay: bool = False) -> list[ScoreRow]:
     """Map the frozen ``dual_model_bet_sheet.csv`` rows to ScoreRows for every quoted side.
 
     ``mapping`` says which release each column group of the frozen sheet is recorded as."""
@@ -153,8 +154,11 @@ def adapt_dual_sheet(rows: Iterable[Mapping], quotes: Iterable[QuoteSide], score
             p = _f(r[f"{prefix}_p"])
             legacy = dict(legacy_ev=_f(r[f"{prefix}_ev"]), legacy_full_kelly=_f(r[f"{prefix}_full_kelly"]))
             if p is not None:
+                tie_unknown = market == "Moneyline" and not legacy_replay
                 out.append(binary_probability_row(release_id=release, quote_id=q.quote_id, p_win=p,
-                                                  push_possible=push_possible(market, q.line), original_tier=tier,
+                                                  push_possible=tie_unknown or push_possible(market, q.line),
+                                                  reason="NFL_TIE_PROBABILITY_UNKNOWN" if tie_unknown else "",
+                                                  original_tier=tier,
                                                   model_signal=signal, action_class=_action_class(action),
                                                   **legacy, **common))
             else:
@@ -222,7 +226,8 @@ def score_frozen_board(zip_path: Path = FROZEN_ZIP, prefix: str = NOV10_PREFIX,
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             sheet = run_frozen_scorer(Path(workdir or tmp), zip_path, prefix)
-    rows = adapt_dual_sheet(sheet, board["quotes"], None, board["metadata"].get("adjusted_reason") or "not recorded")
+    rows = adapt_dual_sheet(sheet, board["quotes"], None, board["metadata"].get("adjusted_reason") or "not recorded",
+                            legacy_replay=True)
     return board["quotes"], rows
 
 

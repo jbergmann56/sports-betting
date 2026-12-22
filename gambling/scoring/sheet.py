@@ -136,6 +136,9 @@ def _status(q: QuoteSide, s: ScoreRow, auth: Optional[ReleaseAuthority]) -> str:
     if s.status in ("UNSCORED", "BLOCKED", NOT_EVALUATED_BY_MODEL):
         return s.status
     if s.action_class == QUALIFIED:
+        # Keep the frozen action and release flags separate from this quote's eligibility.
+        if q.sport == "NFL" and q.market == "Moneyline" and s.status == CONDITIONAL_SCORED:
+            return "QUALIFIED_NOT_WAGER_AUTHORIZED"
         if auth and auth.role == "CHAMPION" and auth.wagering_authorized:
             return "PRODUCTION_QUALIFIED"
         return "QUALIFIED_NOT_WAGER_AUTHORIZED"

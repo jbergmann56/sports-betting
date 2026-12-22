@@ -1,5 +1,27 @@
 # NCAABB — model and bet-sheet authority
 
+## Phase 4 · Season 2027 daily research candidate
+
+[Daily scoring](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) derives features from hashed ESPN receipts. The November 2 opening and two-conference-ID filter are research assumptions. Past results enter strictly before each target date. Through inferred week 7 use the frozen prior and mask slopes. From inferred week 8 use current ratings and 28-day changes. A missing required prior blocks that matchup even if the rating solver can include its earlier games. Only neutral courts permit reversed orientation.
+
+Independent replay matched all 198 prior values and 66 masked slopes on December 20 and all 320 numeric inputs on December 21 within 1e-9. The 2,102 matched final pairings include a cross-source date difference and a score difference. Their use for comparison gives no authority to revise source records. The original WEEK mapping, game eligibility and time-linked scoring snapshots are unverified. Official scoring remains blocked. V4 retains its frozen role. V5 remains shadow only. Neither replay nor file-level compatibility with November 26 certifies the missing December 1 standalone application.
+
+## Phase 3 · Retrospective model agreement
+
+A positive frozen model EV evaluated on the side the user held, at the actual ticket price, identifies historical agreement. It cannot establish a recommendation, authorization, or why the user placed the wager. Record the V4 and V5 results separately. Decisions in the overlap group count once in the partition. The same ticket can contribute to each model's separate comparison. Never add results across models or displayed board rows.
+
+For the December 21 review, reconstruct Early inputs from the frozen prior, pregame venue and game information. Spread tickets supply the signed line. A moneyline needs the archived two-sided market anchor and handicap. Reprice the original forecast at the ticket price without combining the ticket with an unrelated opposite quote. Evaluate competing snapshots before joining any cash. Keep inconsistent classifications and unsupported tickets out of comparison cohorts. Undated manual boards are descriptive evidence only. No live wagers or voids qualify. Preserve the exact 4W and YTD original columns even when empty. See the [comparison workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md).
+
+## Manual intake and research delivery · December 21, 2026
+
+The [operational replay](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) checks time-stamped ESPN and T-Rank responses before joining a same-day feature reference and manual lines. V4 and V5 retain frozen probabilities, tiers, push treatment and Kelly outputs. T-Rank EV is a separate pre-tip moneyline comparison calculated at the supplied price. A missing or invalid benchmark stays blank. An as-of final retains each observation. Equal-time conflicting scores have no selected result.
+
+Week 8 remains uncertified. The earlier inferred-week fixture is isolated research. Manual prices lack authenticated timestamps and bookmaker IDs. The board grants no wager authority. Historical attribution requires reconciled original V4 release, market and segment links. A user-specified partial-year reporting start must be labeled and independently covered. Never use account totals to fill unsupported segments.
+
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 **Archived source:** `legacy_models/ncaabb_v4/; legacy_models/ncaabb_v5/`  
 **Working scope:** NCAABB V4 frozen release and V5 shadow research  
 **Current certification:** frozen-replay adapter `gambling/models/ncaabb/v4_legacy.py` reproduces the archived Nov 1 V4 output exactly (golden `NCAABB_V4_20261101`). It covers that archived board; live use needs the items below.
@@ -61,3 +83,11 @@ The operational gate now rejects empty boards and invalid tip dates, validates r
 - V4 champion role confirmed (above). Not decided by it: whether a stake-eligible V4 "Lean" is a production qualifier, the Adjusted Kelly method (Q2), V5.1.
 - Operational path: the Dec 1 standalone `ncaabb_betsheet` V1 package is to be folded into `python -m gambling` as the single NCAABB path, after a line-by-line comparison with `gambling/betsheets/ncaabb_operational` and a byte-identical Nov 26 reproduction. Not implemented yet.
 - Master dataset storage: Google Drive with hashes recorded like other model data. Not implemented yet.
+
+## Running account integration
+
+The operational board exporter accepts --ncaabb-history pointing to the private account configuration and discovers data/accounts/ncaabb.json by default. Configured exports read the running accounts first, validate archived original scores, then write the full 30-column workbook and cash fields in the JSON and positive CSV. Only explicit --legacy-cohorts historical replay retains the prior 26-column format. See the architecture and shared betsheet contract. The standalone history store is additive and does not change accounting or model authorization.
+
+Verification on 2026-12-21 included python -m unittest discover -s tests -p "test_ncaabb*.py" and test_sheet_links.py, a private backup replay, an unchanged refresh, a synthetic additional settlement with ambiguous and exact links, and a full 396-row payload comparison. No model outputs or original cash amounts changed. Deployment requires reviewed integration and an approved private configuration.
+
+Review hardening includes rejecting imports newer than DQ, duplicate score drift and inconsistent market aliases. Archived dual batches predate the normalized production_authorized field. Only the immutable reviewed list can use the original V4 stake eligibility, V4 authoritative flag, exact raw offer and pre-bet timestamp from those hash-pinned files. New tickets must use normalized authorized scores. External wager IDs resolve through the NCAABB baseline. Account and model file hashes record the first publication of each logical result and are excluded from its identity so an unrelated shared link append cannot retrigger publication. A failed NCAABB evidence check blocks the cash export independently of other sports. The history view is the last successful snapshot only.

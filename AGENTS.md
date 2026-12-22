@@ -1,5 +1,7 @@
 # Gambling Python — Codex working rules
 
+Follow the permanent [betsheet and modeling session boundaries](docs/engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
 You are working on a historical sports-model research system, not an automated
 wagering bot. Prioritize provenance, determinism, explicit missing-data states,
 and accurate champion/challenger boundaries.
@@ -61,7 +63,11 @@ Read the ownership amendment in `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEG
 
 ## Authoritative project settings
 
+For every sport and every betsheet request, apply the [shared eight-column inline table](docs/betsheets/all-sports-inline.md) under the [project policy](docs/engineering-policy.md). This supersedes earlier sport-specific chat layouts.
+
 These are mandatory project rules for all contributors and assistants. Read [docs/engineering-policy.md](docs/engineering-policy.md) before any repository change. It is the canonical shared contract; this entry point is not an independent policy fork. Sport specifications and implementation settings must conform to it. Record approved rule changes there and keep both assistant entry points consistent. Chat memory, imports, positive EV, and branch names do not change frozen model authorization.
+
+Follow the [temporary worktree policy](docs/engineering-policy.md#temporary-worktrees) when creating, relocating or retiring a checkout.
 
 ## Scheduled model-work reports
 

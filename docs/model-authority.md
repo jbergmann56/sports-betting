@@ -1,5 +1,9 @@
 # Model authority registry and migration controls
 
+## NFL weekly reporting candidate · December 18, 2026
+
+Pipeline v4 distinguishes the recorded release authorization from qualification of an individual moneyline. The binary REV2 and W8 releases provide no tie probability. For new outputs the NFL adapter reports decisive-outcome values and withholds production qualification when the tie probability is unknown. Frozen historical actions and recorded authorizations stay intact. No model, coefficient, release role, calibration, migration or deployment changed. NFL-B05 still requires verified tie evidence. See the [Phase 3 review](research/implementations/2026-12-18-nfl-phase3-reporting.md).
+
 ## Current repository evidence
 
 The existing SQLite migration files `0004_model_registry.sql` and `0005_seed_model_registry.sql` register **18 historical releases**, map **29 legacy aliases**, and attribute the **10,173 archived score rows**. The `model_predictions` view deduplicates 858 shared NCAAFB component observations without altering the original `model_scores` rows. These are results documented in the current branch; a fresh automated audit is required when promoting to `main`.
@@ -64,3 +68,26 @@ The NFL R2 recovery archive and its Week 11/12 outputs are registered as checksu
 2026-12-09 attribution: the NBA look-back (`retro_nba`) also groups settled tickets by broad V3 EV bucket for research rows. This is reporting only; no release, tier rule or registry role changed.
 
 2026-12-09 look-back calibration columns (observed vs predicted) added to `retro_nba` segments. Reporting only; no release, tier rule or registry role changed.
+
+2026-12-18 NCAAFB. [R1 research](research/decisions/2026-12-18-ncaafb-bowls.md)
+evaluates separate outcome-only candidates. No release promotion, registry
+mutation, published-forecast certification or postseason betting authorization
+is granted. R13, all prior forecasts, stakes and recorded authorizations remain
+unchanged. The 2026 playoff extension uses the same retrospective research
+scope. Reviewed account links affect reporting only.
+
+2026-12-19 NCAAFB morning comparison. The frozen R13 release and all original
+eligibility decisions remain unchanged. `NCAAFB_JOINT_ANALOG_P6_20261219_V1`
+and `NCAAFB_P7_JOINT_TILT_20261219_V1` are research only. Their full Kelly
+is diagnostic and scored rows have zero adjusted allocation. No promotion,
+refit, change to original authorization or replacement of the December 19
+forward commitment is part of this integration.
+
+2026-12-21 NCAAFB postseason pricing. The combined view may compare
+`NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220` against eligible Bovada pregame
+moneylines for research only. Receipt SHA-256
+`9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17`.
+Use sealed win probabilities without refitting or shrinkage. Full Kelly
+is diagnostic, adjusted Kelly zero. No spread, total, cash attribution,
+allocation or model promotion. The original releases and both forward
+validation cohorts remain unchanged.

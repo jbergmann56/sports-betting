@@ -1,5 +1,9 @@
 # NCAAFB — model and bet-sheet authority
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
+The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
+
 **Archived source:** `legacy_models/ncaafb/authority.json; legacy_models/ncaafb/score_both.py`  
 **Working scope:** NCAAFB point-in-time SRS and market-specific authority  
 **Current certification:** frozen-replay adapter `gambling/models/ncaafb/w8plus_legacy.py` reproduces the archived Nov 2 (Week 10) output exactly (golden `NCAAFB_20261102`). It covers that archived board only; new weeks need the live inputs listed below.
@@ -83,3 +87,128 @@ The complete Excel/CSV/JSON export preserves display and source fields. To
 remain importable by case-insensitive CSV readers, source tier, ev, segment,
 and market fields use model_tier, model_ev, model_segment, and model_market;
 none are dropped or substituted for their display counterparts.
+
+## December 2026 postseason research refresh
+
+Run `python -m gambling ncaafb-refresh` from the repository with the model
+environment active. For offline verification, add `--replay RUN_DIR` pointing
+to a completed refresh. Both modes write a new directory under
+`data/daily/NCAAFB/<Central date>/`. A completed run has `run_receipt.json`.
+Keep the original capture directories alongside the runs. The command reads
+the local reconciled account ledger if present. It writes no database rows.
+
+This command applies the user's postseason research exception only to the
+December 15 cohort and confirmed late playoff games. It requires the verified local R13 archive at
+`.local_archive/NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip` and the original
+`data/captures/20261215T222321Z_e9d24c/board.json`. The 48 target pairings
+stay fixed to preserve the spread standardization population. Every target
+has blank outcomes in the feature input. The adapter retains actual phase
+and maps season type to regular solely for the legacy computation at nominal week 16.
+ESPN weeks 13–15 supply 69, 10 and 1 finals after the frozen first 12 weeks.
+Those results were retrieved after the December 15 22:18:26 UTC feature cutoff.
+The projection is retrospective and has no postseason calibration or wagering authority.
+
+The current ESPN bowl schedule controls eligibility. Only exact team pairs on
+the same Central date, scheduled and pregame on both clocks, may receive EV.
+Live games and finals are excluded. Conditional playoff quotes stay unscored
+until the schedule confirms the participants. The only additions are the two
+semifinals and the championship (ESPN 401874300, 401874301, 401874322).
+A separate copy of the regular-season compatibility file adds those confirmed
+pairings as unplayed targets. Only their extra features are used. Original
+targets keep their original denominator. Only fresh Bovada quotes are used, with source
+receipts and quote IDs retained. Replay checks the original source hashes and
+compares normalized quotes, model inputs, features and frozen output.
+
+Use `cohort.csv` for missing listings, `postseason.json` for results,
+`coverage.csv` for per-game diagnostics and `all.csv` for model-level evidence.
+The workbook, interactive HTML and JSON are projections of that ledger.
+Unconditional positive EV is a research filter. The release's withheld
+moneyline probabilities and zero totals allocation remain unchanged.
+
+### Daily automation and analysis
+
+The [deployment note](../research/implementations/2026-12-18-ncaafb-refresh.md)
+covers installation and verification. The 2026 season job is limited to
+January 27, 2027 inclusive, allowing time to record the final outcome.
+A fresh empty board can still produce a results-only report. A rejected
+capture is blocked and cannot publish a priced sheet. Previous successful
+runs and original evidence stay in their own directories.
+
+The public [SP+ workbook](https://docs.google.com/spreadsheets/d/1vwoVl-Dxy0es87Z9I1RTvFzr72Lb1fAkREfbLxbK-eg/edit)
+is archived separately with its own observation time and hash. The FBS
+postseason tab uses Eastern time. Both teams and kickoff must match exactly
+after alias and time-zone normalization. Published moneyline comparisons have
+no certified pre-quote publication time. January rows carrying a conflicting
+source year are left unmatched. No price is inferred from the projected margin.
+
+For the [outcome-only research evaluation](../research/decisions/2026-12-18-ncaafb-bowls.md),
+use the separate scripts in `scripts/research`. They do not refit any deployed
+model. R13 spread, moneyline and total decision rules are unchanged.
+
+## Daily Phase 6 and Phase 7 comparison
+
+The 7 a.m. Central task runs `python -m gambling ncaafb-refresh --include-phases`.
+Fresh `ncaafb-refresh` runs now default to this same combined output.
+Open `betsheet.html`, `standardized_betsheet.xlsx` or `analysis_report.md` in
+the dated run directory. The morning report and JSON log lead with positive
+signals, distinct market sides and games, the Phase 6/7 overlap and a
+breakdown by model and market. The R13-only reference is in `original_r13/`.
+Older runs retain the previous layout with combined files in `daily_betsheet/`.
+
+Use `--original-only` to explicitly request a standalone R13 reference.
+Offline replay stays original only. An empty pregame slate produces a
+results-only report and sealed scoreboard for the 8 a.m. review. If combined
+publication fails, the command reports failure and leaves the sealed R13
+evidence intact. Require `primary_receipt.json` for a complete primary export.
+
+The new view reads the run's verified market, schedule and feature snapshots.
+The two pinned private inputs under `data/daily/NCAAFB` are
+`phase6_20261219_verified/model.json` and
+`phase7_20261219/commitment/calibration.json` (2026 parameters).
+The morning job never rewrites these files or reads the forward predictions
+to generate today's prices. It seals R13 first. If a comparison fails, inspect
+the scheduled log and the intact parent report. Never substitute yesterday's rows.
+
+To install from a committed checkout, run
+`powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/install_ncaafb_refresh.ps1 -Repository C:\Github\Sports-Betting`.
+The installer checks the private R13 archive and both research inputs before
+changing the existing task. The prior task definition is saved privately in
+the new installation as `previous-task.xml`. Restore that definition from
+Task Scheduler to roll back. Leave the independent Phase 7 validator on its
+locked revision and original 34 games. Daily changes do not expand that cohort.
+
+Run the morning integration tests with the model dependencies installed
+and `NCAAFB_DATA` set to the private data root for the locked-board replay.
+The basic command and results-only tests also run without model libraries.
+
+### Frozen postseason challenger in the 7 a.m. view
+
+The same `--include-phases` command also reads the [December 20 study](../research/decisions/2026-12-20-ncaafb-postseason-challenger.md)
+from `postseason_w8_active_20261220_v1`. The installer verifies the receipt,
+parameters, 31 forecasts and four exclusions before switching the morning task.
+The exact release is `NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220`. The study stays read-only.
+The combined output prices its two full-game moneyline sides using the
+verified away win probability, its home complement, zero push and the
+shared American-odds pricing function. Only quotes timestamped at or after
+the study seal and received by pregame selection qualify. Retain the exact
+release and quote IDs. Exclude live, unverified, inconsistent and unsupported
+offers. This comparison does not fit, calibrate, settle or authorize anything.
+
+Choose **Postseason challenger** in the Model filter for the research-only
+moneylines. The full workbook compares EV for the same quote across releases.
+Full Kelly is diagnostic and adjusted Kelly is zero. No spread or total
+probability distribution exists in this release. Projected margin remains
+context. Any such model would require a separate research decision.
+
+Match confirmed pregame listings by Bovada event, ESPN game, ordered team IDs,
+matchup and exact kickoff. Only selections at or after the study seal can
+display predictions. Keep explicit blocks for schedule changes, ambiguous
+identities, new events and repeat postseason appearances. A missing or
+invalid study at refresh time blocks the challenger while the existing
+R13 and Phase 6/7 reports remain available.
+
+Open **Postseason challenger** above the HTML filters or in the daily
+workbook. Positive away margin means the away team is projected to win by
+that many points. Neither the 34-game Phase 7 validation nor the 31-game
+postseason validation consumes this presentation. Both retain their original
+8 a.m. Central monitoring, grading inputs and locked revisions.

@@ -32,12 +32,13 @@ RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="O
 
 class MasterView(unittest.TestCase):
     def test_required_fields_in_order(self):
-        self.assertEqual(COLUMNS[:21], [
-            "Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "Model Role", "Segment/Tier",
+        self.assertEqual(COLUMNS[:22], [
+            "Date", "Game Time CT", "Matchup", "Selection", "American Odds", "Market", "Model", "Model Role", "Segment/Tier",
             "EV Basis", "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
             "P&L Current To", "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status",
             "Signal Status"])
-        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[21:]))
+        self.assertEqual(COLUMNS[22:26], ["4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)"])
+        self.assertTrue(all(c.endswith("(research)") for c in COLUMNS[-3:]))
 
     def test_pnl_current_to(self):
         from gambling.pipeline.nba_v1 import pnl_current_to
@@ -108,12 +109,17 @@ class MasterView(unittest.TestCase):
 
     def test_files(self):
         with tempfile.TemporaryDirectory() as d:
-            paths = write_master(Path(d), [row(), RESEARCH], all_rows=[row(), RESEARCH])
+            paths = write_master(Path(d), [row(american_odds=250), RESEARCH], all_rows=[row(), RESEARCH])
             self.assertEqual([p.name for p in paths[:2]], ["master_betsheet_pos_ev.csv", "master_betsheet_pos_ev.html"])
             with open(paths[0], newline="", encoding="utf-8-sig") as f:
                 got = list(csv.reader(f))
             self.assertEqual(got[0], COLUMNS)
             native = got[2]
+            self.assertEqual(native[COLUMNS.index("American Odds")], "+250")
+            inline = (Path(d) / "nba_inline.html").read_text(encoding="utf8")
+            self.assertIn("Reset filters", inline)
+            self.assertIn("4W Bets/P&amp;L", inline)
+            self.assertIn("YTD Bets/P&amp;L", inline)
             self.assertEqual(native[COLUMNS.index("EV")], "+28.78%")
             self.assertEqual(native[COLUMNS.index("D&T EV")], "—")
             self.assertEqual(native[COLUMNS.index("Actual Cash P&L")], "-$5.00")
@@ -122,9 +128,9 @@ class MasterView(unittest.TestCase):
             data = json.loads(re.search(r"ROWS=(\[.*?\]),NOTES", page).group(1))
             self.assertEqual(len(data), 2)
             self.assertIn("New signals only", page)
-            if len(paths) > 2:
+            if any(p.suffix == ".xlsx" for p in paths):
                 from openpyxl import load_workbook
-                wb = load_workbook(paths[2])
+                wb = load_workbook(next(p for p in paths if p.suffix == ".xlsx"))
                 ws = wb["Positive EV"]
                 self.assertEqual([c.value for c in ws[1]], COLUMNS)
                 self.assertEqual(ws.cell(row=3, column=COLUMNS.index("EV") + 1).value, 0.2878)

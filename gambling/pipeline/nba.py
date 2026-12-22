@@ -42,7 +42,7 @@ from gambling.pipeline.common import (CENTRAL, VALIDATION_STATUS, PipelineError,
                                      new_run_dir, sha)
 from gambling.pipeline.common import latest_capture as _latest_capture
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
-from gambling.pipeline import nba_board as nb
+from gambling.pipeline import nba_board as nb, nba_partial
 
 PIPELINE_ID = "gambling.pipeline.nba/1"
 BASE_HISTORY = r4.FIXTURE / "inputs" / "nba_history_through_2026-11-11.csv"
@@ -145,8 +145,24 @@ def reproduce_nba_run(run_dir: Path) -> dict:
         # the frozen scorer stamps its own run time; every other value must be identical
         return run_archive.compare_rows(stored, fresh, ignore=("Frozen_UTC",))
 
-    r4_fc = r4.run_frozen_scorer(quotes_json, history)
-    report["R4_forecasts"] = compare(run_dir / "forecasts.csv", r4_fc)
+    r4_fc = []
+    if json.loads(quotes_json.read_text(encoding="utf-8")):
+        r4_fc = r4.run_frozen_scorer(quotes_json, history)
+        report["R4_forecasts"] = compare(run_dir / "forecasts.csv", r4_fc)
+    if m.get("full_market", {}).get("partial_research_sides"):
+        cap = run_dir / "inputs" / "capture_quotes.csv"
+        if not cap.exists():
+            cap = run_dir / "inputs" / "quotes.csv"
+        with cap.open(encoding="utf-8", newline="") as f:
+            capture = list(csv.DictReader(f))
+        excluded = {g[1] for g in json.loads(quotes_json.read_text())} | set(_split_identity_games(
+            history, [q["description"] for q in capture]))
+        stamp = datetime.fromisoformat(m["started_utc"]).isoformat(timespec="seconds")
+        replay = nba_partial.research(capture, slate, history, excluded, stamp,
+                                      dict(history=_sha(history), capture=_sha(cap)))
+        # CSV writes None as an empty cell. Normalize only that serialization difference.
+        report["partial_forecasts"] = compare(run_dir / "partial_research.csv", [
+            {k: "" if v is None else v for k, v in row.items()} for row in replay])
     r3_ev = m.get("r3_evidence") or {}
     r3_fc, r3_dir = None, None
     if r3_ev.get("status") not in (None, "DISABLED", "BLOCKED"):
@@ -162,8 +178,8 @@ def reproduce_nba_run(run_dir: Path) -> dict:
                                                   fm.feature_snapshot(model, history, matchups, release_dir=rel))
     checks = [v for k, v in report.items() if k.endswith(("_forecasts", "_features"))]
     ok = ("IDENTICAL", "WITHIN_1E-9", "NOT_STORED")
-    report["result"] = "REPRODUCED" if checks and all(v in ok for v in checks) and \
-        any(v in ok[:2] for v in checks) else "NOT_REPRODUCED"
+    complete = report.get("partial_forecasts") != "NOT_STORED" and all(v in ok for v in checks)
+    report["result"] = "REPRODUCED" if complete and any(v in ok[:2] for v in checks) else "NOT_REPRODUCED"
     report["archive"] = run_archive.verify(run_dir)["status"]
     report["environment_then"] = m.get("environment")
     report["environment_now"] = runtime_environment()
@@ -267,17 +283,19 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         quotes_csv, quotes_json, quotes, slate_games, blocked_identity, identity_audit = _pasted_board_inputs(
             board, slate, history, inputs)
     else:
-        blocked_identity = _split_identity_games(history, [g[1] for g in json.loads(quotes_json)])
+        blocked_identity = _split_identity_games(history, sorted({f"{q.away} @ {q.home}" for q in quotes}))
         if blocked_identity:
             games = [g for g in json.loads(quotes_json) if g[1] not in blocked_identity]
-            if not games:
+            if not games and all(f"{q.away} @ {q.home}" in blocked_identity for q in quotes):
                 raise PipelineError(f"every game on the slate is blocked by the split team identity: {blocked_identity}")
             quotes_json = json.dumps(games, indent=2)
             (inputs / f"{slate}_nba_quotes.json").write_bytes(quotes_json.encode("utf-8"))
             slate_games = len(games)
 
+    if not slate_games and not full_market:
+        raise PipelineError("Incomplete boards require the full-market research layer")
     # 3) scoring
-    forecasts = (scorer or r4.run_frozen_scorer)(inputs / f"{slate}_nba_quotes.json", history)
+    forecasts = (scorer or r4.run_frozen_scorer)(inputs / f"{slate}_nba_quotes.json", history) if slate_games else []
     with open(run_dir / "forecasts.csv", "w", newline="", encoding="utf-8") as f:
         if forecasts:
             w = csv.DictWriter(f, fieldnames=list(forecasts[0]), lineterminator="\n")
@@ -285,7 +303,10 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
             w.writerows(forecasts)
     scores = r4.adapt(forecasts, quotes)
     r3_forecasts = None
-    if r3_release_dir is None:
+    if not slate_games:
+        scores = [s for s in scores if s.release_id == r4.CHAMPION] + r3.blocked(quotes, "INCOMPLETE_BOARD")
+        r3_evidence = {"status": "BLOCKED", "reason": "INCOMPLETE_BOARD"}
+    elif r3_release_dir is None:
         # original R4-only sheet: R4.adapt's own R3 placeholders (archived Nov 12 replay text) are kept
         r3_evidence = {"status": "DISABLED", "reason": "R3 scoring disabled for this run"}
     else:
@@ -319,12 +340,18 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                                              settled_through_utc=as_of_min)
             from gambling.pipeline.nba_v1 import load_wager_tickets
             actual["tickets"] = load_wager_tickets(Path(accounts_db))   # actual wager status, not attribution
-            from gambling.accounts.sheet_links import signal_links
-            actual["sheet_links"] = signal_links(Path(accounts_db))     # None until the first link run
         verification, note = (("PROVISIONAL", f"user-pasted board ({board['format']}); lines and time user-asserted")
                               if pasted else ("VERIFIED", "native Bovada capture"))
         fm_rows, _ = fmp.build_rows(snap, "A", verification, note, v3, cfg, fm.v27_segments(),
                                     None, actual, started.isoformat(timespec="seconds"), authority)
+        excluded = {g[1] for g in snap["games"]} | set(blocked_identity)
+        partial = nba_partial.research(capture_rows, slate, history, excluded,
+                                       started.isoformat(timespec="seconds"), snap["shas"])
+        if not slate_games and not partial:
+            raise PipelineError("NO_PRICED_GAME: no complete pregame pair with verified start and team identity")
+        if partial:
+            _write_rows(run_dir / "partial_research.csv", partial)
+        fm_rows.extend(partial)
         external = {}
         for name, path, apply in (("dunks_threes", dunks_probabilities, fmp.apply_dunks_probabilities),):
             if path is not None:
@@ -337,15 +364,19 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                 external[name] = {"sha256": _sha(inputs / f"{name}_probabilities.json"), "rows_matched": matched,
                                   "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
         fmp.mark_groups(fm_rows)
-        _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.ORDER)
+        fmp.attach_windows(fm_rows, actual)
+        _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.delivery_columns(fm_rows))
         full_market_evidence = {"status": "SCORED", "release_id": fm.V3_RELEASE_ID, "label": fm.V3_LABEL,
                                 "code_sha256": fm.V3_CODE_SHA, "config_sha256": fm.V3_CONFIG_SHA,
-                                "push_source": fm.PUSH_SOURCE, "rows": len(fm_rows),
+                                "push_source": fm.PUSH_SOURCE, "rows": len(fm_rows), "partial_research_sides": len(partial),
                                 "fullmarket_csv_sha256": _sha(run_dir / "fullmarket.csv")}
 
     # 4) sheet
     rows = assemble(quotes, scores, authority, releases=list(r4.RELEASES))
+    paired_keys = {(p["Event ID"], p["Market"], p["Side"], p["Release ID"]) for p in partial} if full_market else set()
     for r in rows:
+        if (r["event_id"], r["market"], r["side"], r["model_release_id"]) in paired_keys:
+            r["status_reason"] = "PARTIAL_BOARD_RESEARCH_ONLY"
         if f"{r['away']} @ {r['home']}" in blocked_identity:
             r["status_reason"] = SPLIT_IDENTITY_REASON
     previous = (_load_previous(previous_dir) if previous_dir else _previous_run(out_root, slate, run_id)) \
@@ -409,6 +440,10 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
         "v1_contract": ("CLEAN" if full_market else "NOT_WRITTEN (--no-full-market)"),
         "dual_run": "PENDING_N7 (three slates against the current reference sheet)",
     }
+    if full_market and actual is not None:
+        from gambling.pipeline.nba_v1 import window_fields
+        # The core has native rows only. Never attach a research cohort to a native pass.
+        rows = [{**r, **window_fields(r, actual)} for r in rows]
     out = finish(run_dir, rows, manifest, now)
     out["archive_sha256"] = run_archive.seal(run_dir, now)     # last: every file of the run, hashed
     return out
@@ -462,7 +497,7 @@ def _board_evidence(board: Optional[dict], quotes_csv: Path, blocked: list, audi
     if board is None or board["source_kind"] == nb.PUBLIC_FEED_CAPTURE:
         return {"source_kind": nb.PUBLIC_FEED_CAPTURE, "format": "capture_csv", "raw_sha256": _sha(quotes_csv),
                 "quote_freshness": nb.FRESH_CAPTURE, "start_sources": "BOVADA_CAPTURE", "unknown_start_games": [],
-                "blocked_identity_games": []}
+                "blocked_identity_games": blocked}
     return {"source_kind": board["source_kind"], "format": board["format"], "raw_name": Path(board["raw_path"]).name,
             "raw_sha256": board["raw_sha256"], "as_of_utc_user_asserted": board["as_of_utc"],
             "quote_freshness": board["freshness"], "start_sources": board["start_sources"],

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>NFL · Ticket activity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#112e36;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1280px,96%);margin:24px auto 48px}header{background:#102f37;color:#fff;padding:24px;border-radius:14px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.04em}h2{font-size:19px;letter-spacing:-.02em}
+header b{font-size:12px;color:#94e3cb;letter-spacing:.13em}header p{color:#d3e8e6}
+section{background:white;border:1px solid #d4e0de;border-radius:12px;margin-top:15px;padding:18px;min-width:0}
+.line,#controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:space-between}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b1c6c7;padding:9px 11px;border-radius:7px;max-width:100%}
+button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #edaf2d}
+button[aria-pressed=true]{color:white;background:#076353;border-color:#076353}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}#summary{border-radius:8px;background:#e3f4ec;padding:14px;font-size:16px}
+#summary.warn{background:#fff2d5;color:#764602}.sub,small,label{font-size:13px;color:#455e69}small{display:block}
+#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px}
+#groups:empty{display:none}#groups article{min-width:0;padding-top:13px}#groups p{padding:5px 0;border-bottom:1px solid #e5ebec;font-size:14px;overflow-wrap:anywhere}
+#groups strong{white-space:nowrap}#flags p{margin-top:8px}#controls{margin:15px 0;align-items:end}#controls label{min-width:0}select,input{display:block;color:#112e36;font-size:14px}
+.scroll{overflow:auto;max-height:650px;margin-top:12px}table{border-spacing:0;width:100%;font-size:14px}
+th,td{padding:9px;border-bottom:1px solid #d4e0de;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#edf4f3;z-index:1;white-space:nowrap;font-size:12px}
+th:first-child,td:first-child:not([colspan]){position:sticky;left:0;background:#fff}
+th:first-child{z-index:2;background:#edf4f3}
+td:not([colspan]){min-width:94px}td:nth-child(2){min-width:180px}td:last-child:not([colspan]){min-width:175px;overflow-wrap:anywhere;max-width:235px}
+td button{font-size:13px;padding:7px;color:#076353}td[colspan]{background:#f4faf8;overflow-wrap:anywhere;white-space:normal;max-width:0}
+.info{max-width:min(900px,80vw);display:grid;gap:5px}.neg{color:#ab3a30}.pos{color:#076353}
+#notes{margin-top:13px}.money{text-align:right;white-space:nowrap}
+@media(max-width:620px){main{margin-top:8px}header,section{padding:12px}#controls label{width:100%}select,input{width:100%}th,td{padding:7px}button{min-height:42px}}
+</style></head><body><main>
+<header><b>NFL &nbsp; / &nbsp; BOVADA &nbsp; / &nbsp; PRIVATE</b><h1>Ticket activity &amp; exposure</h1><p id="cutoff"></p></header>
+<section><h2>Open exposure</h2>
+<p class="sub">Choose a snapshot. Each active ticket contributes its full recorded risk once. No offsets are applied.</p>
+<nav aria-label="Exposure time"></nav><div id="summary" aria-live="polite"></div><div id="groups"></div><div id="flags"></div>
+</section>
+<section><div class="line"><h2>Ticket ledger</h2><button id="reset">Reset filters</button></div>
+<p id="ledger" class="sub"></p>
+<div id="controls">
+<label>Game or selection<input type="search" id="search" placeholder="Search tickets"></label>
+<label>Account status<select id="status"><option value="">All</option><option value="OPEN">Pending</option><option value="SETTLED">Settled</option><option value="VOID">Void</option><option value="PLACEMENT_NOT_COVERED">Placement missing</option></select></label>
+<label>Link<select id="link"><option value="">All</option><option>Signal</option><option>Against model</option><option>Unmatched</option></select></label>
+<label>Market<select id="market"><option value="">All</option></select></label>
+<label>Review<select id="review"><option value="">All records</option><option>Open at snapshot</option><option>Repeated imports</option><option>Refunds</option><option>Corrections</option></select></label>
+</div>
+<p class="sub" id="count" aria-live="polite"></p>
+<div class="scroll"><table aria-label="NFL account records"><thead><tr><th>Ticket</th><th>Game · CT</th><th>Selection</th><th>Accepted</th><th>Current</th><th>Close</th><th>Account status</th><th class="money">Risk</th><th class="money">Net P&amp;L</th><th>Primary link</th></tr></thead><tbody></tbody></table></div>
+<p class="sub" id="notes"></p></section></main>
+<script id="source" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id)
+const d=JSON.parse($('source').textContent),snaps=d.snapshots,items=d.items
+const money=v=>v==null?'—':(v/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const pct=v=>v==null||v===''?'—':(100*Number(v)).toFixed(2)+'%'
+const ct=t=>t?new Date(t).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}):'—'
+const odds=v=>v==null?'—':(v>0?'+':'')+v
+const pretty=s=>s.replaceAll('_',' ').toLowerCase().replace(/^./,c=>c.toUpperCase())
+const link=r=>r.release?'Signal':r.reason.startsWith('AGAINST_MODEL_')?'Against model':'Unmatched'
+function add(parent,tag,text,cls=''){
+  const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e
+}
+let snapshot
+function show(name){
+  snapshot=snaps[name]
+  const s=snapshot,ok=s.status==='COVERED'
+  for(const button of document.querySelectorAll('nav button'))button.setAttribute('aria-pressed',name===button.textContent)
+  $('summary').className=ok?'':'warn'
+  $('summary').textContent=ct(s.time)+' CT · '+(ok?s.count+' open · '+money(s.risk)+' gross risk':
+    s.status==='UNKNOWN_COVERAGE'?'Unknown exposure · Account history does not cover this time.':'Unknown exposure · Placement time missing.')
+  $('groups').replaceChildren();$('flags').replaceChildren()
+  if(ok&&s.count){
+    for(const [key,label] of Object.entries({event:'Game',market:'Market',release:'Original model signal'})){
+      const box=add($('groups'),'article','');add(box,'b',label)
+      for(const [k,g] of Object.entries(s.groups[key])){
+        const row=add(box,'p','','line')
+        add(row,'span',key==='event'?items.find(t=>t.event===k)?.game||k:k)
+        add(row,'strong',g.count+' · '+money(g.risk))
+      }
+    }
+    for(const [kind,groups] of Object.entries(s.flags)){
+      if(groups.length)add($('flags'),'p',kind+' · '+groups.map(g=>g.join(', ')).join(' / '))
+    }
+    add($('flags'),'p','Repeated contracts are separate tickets. Opposing sides can have different lines.','sub')
+  }
+  $('review').options[1].disabled=!ok
+  if(!ok&&$('review').value==='Open at snapshot')$('review').value=''
+  draw()
+}
+function detail(r,parent){
+  const box=add(parent,'div','','info')
+  const note=s=>add(box,'div',s)
+  note('Event '+r.event+' · '+(r.scope==='Game'?'Full game':'Outside pregame scope')+' · '+pretty(r.reason))
+  note('Placement comparison · Scored '+odds(r.model.scored_price)+' · Accepted '+odds(r.accepted)+' · '+r.prices.reason+' · CLV '+pct(r.prices.clv))
+  for(const key of ['current','close']){
+    const q=r.prices[key]
+    if(q)note(pretty(key)+' · '+ct(q.stamp)+' CT · '+(q.line??'ML')+' at '+odds(q.price)+' · '+q.attempt+' / '+q.quote)
+  }
+  if(r.model.name){
+    const m=r.model,k=m.kelly
+    note(m.name+' · '+m.role+' · '+(m.tier||'—')+' · '+(m.status||'Unknown')+' · Release permission '+(m.authorized??'Unverified'))
+    note('Original Full Kelly '+pct(k.full_kelly)+' · Adjusted Kelly '+pct(k.adjusted_kelly)+' · '+(k.adjusted_kelly_method||k.adjusted_kelly_null_reason||'Method unavailable'))
+    if(m.display_adjusted!=null && !k.adjusted_kelly)note('Diagnostic adjusted Kelly '+pct(m.display_adjusted)+' · '+m.display_basis)
+    note('Original source · '+m.run+' · '+m.quote)
+  }
+  note('Wallet history · '+r.repeated_sightings+' duplicate import sightings · '+r.corrections+' corrections')
+  for(const [code,t,v] of r.steps)note(ct(t)+' CT · '+({PL:'Placed',ST:'Settled',US:'Settlement reversed',VD:'Void refund'})[code]+' · '+money(v))
+}
+function draw(){
+  const query=$('search').value.trim().toLowerCase(),mode=$('review').value
+  const rows=items.filter(r=>
+    [r.game,r.selection,r.label].join(' ').toLowerCase().includes(query)&&
+    (!$('status').value||r.status===$('status').value)&&(!$('market').value||r.market===$('market').value)&&
+    (!$('link').value||link(r)===$('link').value)&&(!mode||
+    ({'Open at snapshot':snapshot.tickets?.includes(r.label),'Refunds':r.refund!=null,
+      'Repeated imports':r.repeated_sightings,'Corrections':r.corrections})[mode]))
+  $('count').textContent=rows.length+' of '+items.length+' records · Expand a ticket to review its original link and wallet history.'
+  const body=document.querySelector('tbody');body.replaceChildren()
+  for(const r of [...rows].reverse()){
+    const tr=add(body,'tr',''),cell=(txt,cls)=>add(tr,'td',txt,cls)
+    const button=add(cell(''),'button',r.label)
+    button.setAttribute('aria-expanded','false')
+    const placement=r.steps[0][0]==='PL'?ct(r.steps[0][1]):'Placement unavailable'
+    add(cell(r.game),'small',placement)
+    add(cell(r.selection||r.side||'—'),'small',r.market)
+    cell(odds(r.accepted))
+    for(const q of [r.prices.current,r.prices.close]){
+      const td=cell(odds(q?.price))
+      if(q&&q.line!=null)add(td,'small','Line '+q.line)
+    }
+    add(cell(r.status==='OPEN'?'Pending':pretty(r.status)),'small',pretty(r.outcome))
+    cell(money(r.risk),'money');cell(money(r.net),'money '+(r.net<0?'neg':r.net>0?'pos':''))
+    add(cell(link(r)),'small',r.model.name||pretty(r.reason))
+    const more=add(body,'tr','');more.hidden=true
+    const panel=add(more,'td','');panel.colSpan=10
+    button.onclick=()=>{more.hidden=!more.hidden;button.setAttribute('aria-expanded',String(!more.hidden));if(!panel.childElementCount)detail(r,panel)}
+  }
+}
+$('cutoff').textContent='Account export through '+ct(snaps['Export cutoff'].time)+' CT · Prices as of '+ct(snaps['Requested time'].time)+' CT'
+$('ledger').textContent='Final account status through the export cutoff, independent of the exposure snapshot. '+Object.entries(d.counts).map(([k,n])=>pretty(k)+' '+n).join(' · ')
+$('notes').textContent=items.reduce((n,r)=>n+r.repeated_sightings,0)+' repeated transaction sightings excluded. Only verified later pregame prices within 15 minutes of the snapshot or kickoff appear. A dash means unavailable. CLV uses the accepted price and same-line observed close. No official closing price is inferred.'
+for(const name of Object.keys(snaps))add(document.querySelector('nav'),'button',name).onclick=()=>show(name)
+for(const m of [...new Set(items.map(r=>r.market))].sort())$('market').add(new Option(m,m))
+const controls=document.querySelectorAll('#controls select,#controls input')
+for(const c of controls)c.oninput=draw
+$('reset').onclick=()=>{for(const c of controls)c.value='';draw()}
+show('Requested time')
+</script></body></html>

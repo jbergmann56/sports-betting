@@ -29,14 +29,22 @@ def _cell(v):
     return v
 
 
+def _private_columns(rows):
+    from gambling.accounts.cash_windows import FIELDS
+    if rows and rows[0].get("sport") == "NBA" and "nba_cash_4w_status" in rows[0]:
+        return ["nba_cash_" + name for name in FIELDS]
+    return []
+
+
 def write_csv(rows: Sequence[Mapping], path: str | Path) -> str:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="raise")
+        columns = list(COLUMNS) + _private_columns(rows)
+        w = csv.DictWriter(f, fieldnames=columns, extrasaction="raise")
         w.writeheader()
         for r in rows:
-            w.writerow({k: _cell(r.get(k)) for k in COLUMNS})
+            w.writerow({k: _cell(r.get(k)) for k in columns})
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -45,7 +53,7 @@ def champion_challenger_view(rows: Sequence[Mapping]) -> tuple[list[str], list[l
     key_cols = ["start_time_ct", "sport", "event_id", "away", "home", "market", "side", "selection", "line",
                 "american_odds", "quote_status"]
     per = ["model_release_id", "model_status", "original_tier", "action_class", "p_win", "p_win_given_decisive",
-           "derived_p_win", "ev", "ev_basis", "full_kelly", "adjusted_kelly", "adjusted_kelly_null_reason", "status"]
+           "derived_p_win", "ev", "ev_basis", "full_kelly", "adjusted_kelly", "adjusted_kelly_null_reason", "status"] + _private_columns(rows)
     groups: dict[tuple, dict[str, list[Mapping]]] = {}
     for r in rows:
         k = tuple(r.get(c) for c in key_cols)
@@ -95,12 +103,13 @@ def write_excel(rows: Sequence[Mapping], path: str | Path, provenance: Optional[
 
     ws = wb.active
     ws.title = "All rows"
-    sheet(ws, COLUMNS, [[r.get(c) for c in COLUMNS] for r in rows])
+    columns = list(COLUMNS) + _private_columns(rows)
+    sheet(ws, columns, [[r.get(c) for c in columns] for r in rows])
     header, body = champion_challenger_view(rows)
     sheet(wb.create_sheet("Champion vs Challenger"), header, body)
     positive = [r for r in rows if r.get("ev") not in (None, "") and float(r["ev"]) > 0
                 and r.get("model_status") in ("SCORED", "CONDITIONAL_SCORED")]
-    sheet(wb.create_sheet("Positive EV view"), COLUMNS, [[r.get(c) for c in COLUMNS] for r in positive],
+    sheet(wb.create_sheet("Positive EV view"), columns, [[r.get(c) for c in columns] for r in positive],
           note=POSITIVE_EV_VIEW_NOTE)
     prov = dict(provenance or {})
     prov.setdefault("rows_total", len(rows))

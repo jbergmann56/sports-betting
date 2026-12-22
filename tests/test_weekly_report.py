@@ -28,6 +28,7 @@ def _ticket(ref, pnl, **kw):
 
 def _row(**kw):
     r = dict(sport="NBA", event_id="100", market="Spread", side="Away", line=-5.0, american_odds=-110.0,
+             quote_status="OFFERED_PREGAME", release_wager_authorized="TRUE",
              away="Boston Celtics", home="Atlanta Hawks", start_time_utc="2026-12-10T00:00:00+00:00",
              model_release_id=R4, release_role="CHAMPION", original_tier="B", model_status="EVALUATED",
              status="PRODUCTION_QUALIFIED", ev=0.05, p_win=0.56, p_push=0.03, research_ev="",
@@ -68,8 +69,34 @@ class WeeklyPackage(unittest.TestCase):
                      model_status="NOT_EVALUATED_BY_MODEL", status="NOT_EVALUATED_BY_MODEL", quote_id="BOVADA:3")]
         s.executemany("INSERT INTO pipeline_sheet_rows VALUES ('NBA:2026-12-10:A', ?, ?, ?, ?)",
                       [(i, r["quote_id"], R4, json.dumps(r)) for i, r in enumerate(rows, 1)])
+        import hashlib
+        capture = self.data / "captures" / "test"
+        capture.mkdir(parents=True)
+        self.body = capture / "book.body"
+        self.body.write_bytes(b"synthetic response")
+        s.execute("CREATE TABLE fetch_attempts (attempt_id, sport, received_utc, url, run_id, body_file, "
+                  "body_sha256, outcome, http_status)")
+        s.execute("INSERT INTO fetch_attempts VALUES (1,'NBA',?,'https://www.bovada.lv/test','test',"
+                  "'book.body',?,'OK',200)", (rows[0]["quote_as_of_utc"], hashlib.sha256(self.body.read_bytes()).hexdigest()))
+        s.execute("CREATE TABLE observed (attempt_id, sport, event_id, price_id, market, side, "
+                  "line, odds_american, quote_captured_utc, start_utc, received_utc, pregame_quote, period, quote_status)")
+        s.execute("CREATE VIEW quote_observations AS SELECT * FROM observed")
+        for r in rows:
+            s.execute("INSERT INTO observed VALUES (1,'NBA','100',?,?,?,?,?,?,?,?,1,'Game','OFFERED_PREGAME')",
+                      (r["quote_id"].split(":")[1], r["market"], r["side"], r["line"], r["american_odds"],
+                       r["quote_as_of_utc"], r["start_time_utc"], r["quote_as_of_utc"]))
+        s.execute("CREATE TABLE saved AS SELECT * FROM observed")
         s.commit()
         s.close()
+        self.run_dir = self.data / "daily/NBA/runs/A"         # the sealed run folder (linker /3: INTACT only)
+        self.run_dir.mkdir(parents=True)
+        cols = list(dict.fromkeys(k for r in rows for k in r)) + ["model_release_id"]
+        with open(self.run_dir / "betsheet_v1.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(cols)), lineterminator="\n")
+            w.writeheader()
+            w.writerows({**r, "model_release_id": R4} for r in rows)
+        from gambling.pipeline import run_archive
+        run_archive.seal(self.run_dir, now=datetime(2026, 12, 9, 14, 5, tzinfo=timezone.utc))
 
     def _coverage(self):
         """Export cutoff Tue 2026-12-15 05:00 UTC (Mon 12/14 23:00 CT) -> report week Mon 12/7 - Sun 12/13."""
@@ -105,6 +132,70 @@ class WeeklyPackage(unittest.TestCase):
         self.assertEqual(report_week(datetime(2026, 12, 14, 6, tzinfo=timezone.utc)),     # Mon 12/14 00:00 CT
                          (date(2026, 12, 7), date(2026, 12, 13)))
 
+    def test_observation_must_be_the_right_contract_received_before_scoring(self):
+        from gambling.accounts.sheet_links import load_sheet_rows
+        from contextlib import closing
+        for field, value in (("side", "Home"), ("line", 8.5), ("price_id", "other"),
+                             ("odds_american", -115), ("event_id", "999"), ("pregame_quote", 0),
+                             ("start_utc", "2026-12-11T00:00:00Z")):
+            with self.subTest(field=field), closing(sqlite3.connect(self.scoring)) as con:
+                con.execute(f"UPDATE observed SET {field}=? WHERE price_id='1'", (value,))
+                con.commit()
+                rows, _ = load_sheet_rows(self.scoring, self.data)
+                self.assertFalse(rows[0]["_receipt_sha"])
+                con.execute("DELETE FROM observed")
+                con.execute("INSERT INTO observed SELECT * FROM saved")
+                con.commit()
+        with closing(sqlite3.connect(self.scoring)) as con:
+            for table in ("observed", "fetch_attempts"):
+                con.execute(f"UPDATE {table} SET received_utc='2026-12-09T14:01:00Z'")
+            con.commit()
+        self.assertFalse(load_sheet_rows(self.scoring, self.data)[0][0]["_receipt_sha"])
+
+    def test_incomplete_link_batch_is_never_published(self):
+        from contextlib import closing
+        link_tickets(self.acct, self.scoring, self.data)
+        with closing(sqlite3.connect(self.acct)) as con:
+            con.execute("""CREATE TRIGGER fail_link BEFORE INSERT ON ticket_sheet_links
+                           WHEN NEW.bovada_reference='S2'
+                           BEGIN SELECT RAISE(ABORT,'injected failure'); END""")
+            con.commit()
+        self.body.write_bytes(b"changed receipt")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "injected failure"):
+            link_tickets(self.acct, self.scoring, self.data)
+        with closing(sqlite3.connect(self.acct)) as con:
+            self.assertEqual(con.execute("SELECT count(*) FROM link_runs").fetchone()[0], 1)
+            self.assertEqual(con.execute("SELECT count(*) FROM ticket_sheet_links WHERE link_run_id<>1").fetchone()[0], 0)
+        self.assertEqual(len(signal_links(self.acct)["links"]), 1)
+
+    def test_shared_history_revision_preserves_nba_and_still_detects_changes(self):
+        from unittest.mock import patch
+        from gambling.accounts.sheet_links import current_linker, LINKER
+        self.assertFalse(current_linker(LINKER + "0"))
+        self.assertFalse(current_linker(LINKER + "/invalid"))
+        self.assertTrue(current_linker(LINKER + "/NCAABB-BLOCKED"))
+        history = dict(dq=1, rows=[], fingerprint="a"*64)
+        with patch("gambling.accounts.ncaabb_history.configured", return_value=history):
+            self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "LINKED")
+            self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "UNCHANGED")
+            self.assertEqual(len(signal_links(self.acct)["links"]), 1)
+            self.assertTrue(weekly_report(self.acct, self.data, self.data / "out")["reconciliation"]["balanced"])
+            history["fingerprint"] = "b"*64
+            self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "LINKED")
+
+    def test_old_version_and_tampered_receipt_cannot_supply_cash(self):
+        from unittest.mock import patch
+        with patch("gambling.accounts.sheet_links.LINKER", "legacy"):
+            link_tickets(self.acct, self.scoring, self.data)
+        self.assertEqual(signal_links(self.acct)["blocked"], "RELINK_REQUIRED")
+        with self.assertRaisesRegex(RuntimeError, "stale attribution"):
+            weekly_report(self.acct, self.data, self.data / "out")
+        self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "LINKED")
+        self.body.write_bytes(b"changed")
+        self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "LINKED")
+        self.assertFalse(signal_links(self.acct)["links"])
+        self.assertEqual(link_tickets(self.acct, self.scoring, self.data)["status"], "UNCHANGED")
+
     def test_link_then_package(self):
         now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
         res = link_tickets(self.acct, self.scoring, self.data, now=now)
@@ -138,11 +229,49 @@ class WeeklyPackage(unittest.TestCase):
             codes = {r["bovada_reference"]: r["reason_code"] for r in csv.DictReader(f)}
         self.assertEqual(codes, {"S2": "AGAINST_MODEL_EV", "M1": "MISSING_PROBABILITY", "P1": "MULTI_LEG",
                                  "N1": "UNSUPPORTED_SPORT"})
+        self.assertEqual((b["to_date_prob_pnl_usd"], b["to_date_uncovered_bets"]), ("10.0", "0"))
+        self.assertAlmostEqual(float(b["to_date_residual_pnl_usd"]),
+                               10.0 - 11 * (0.56 * 100 / 110 - 0.41), places=2)
         m = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(m["data_quality"]["links_by_archive_status"], {"INTACT": 4})
         self.assertEqual(set(m["files"]), {"lookback_pnl.csv", "segment_pnl.csv", "ticket_sheet_links.csv",
                                            "tickets.csv", "unattributed.csv"})
         self.assertEqual(m["partial_week_after_report_week"]["settled_tickets"], 0)
         self.assertFalse(m["views"]["segment_pnl_additive_across_releases"])
+    def test_unsealed_run_gives_no_strict_links_but_cash_still_balances(self):
+        (self.run_dir / "run_archive.json").unlink()
+        now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
+        res = link_tickets(self.acct, self.scoring, self.data, now=now)
+        self.assertEqual(res["counts"], {"NOT_ON_SHEET": 5, "MULTI_LEG": 1})
+        self.assertEqual(res["runs_by_evidence_status"], {"UNSEALED": 1})
+        w = weekly_report(self.acct, self.data, Path(self.tmp.name) / "out", now=now)
+        self.assertTrue(w["reconciliation"]["balanced"])
+        with open(Path(w["dir"]) / "unattributed.csv", encoding="utf-8") as f:
+            codes = {r["bovada_reference"]: r["reason_code"] for r in csv.DictReader(f)}
+        self.assertEqual({codes[k] for k in ("S1", "S2", "M1", "O1")}, {"SEAL_BROKEN"})
+
+
+class MatchedCohort(unittest.TestCase):
+    """PR #73 G1 synthetic example: the residual uses only the covered ticket (+85.91, not -14.09)."""
+
+    def test_residual_on_covered_tickets_only(self):
+        from gambling.accounts.weekly_report import _segment_rows
+        base = dict(sport="NFL", release_id="R", market="Spread", segment="A", attribution_class="SHEET_SIGNAL_EXACT",
+                    reason_code="SIGNAL_EXACT", ticket_status="SETTLED", settled_utc="2026-12-10T03:00:00+00:00",
+                    risk_cents=10000, p_push_scored=0.0)
+        covered = dict(base, bovada_reference="A", net_pnl_cents=9091, result="WIN", p_win_scored=0.55, ev_placed=0.05)
+        uncovered = dict(base, bovada_reference="B", net_pnl_cents=-10000, result="LOSS", p_win_scored=None,
+                         ev_placed=None, p_win_decisive_scored=0.55)
+        [r] = _segment_rows([covered, uncovered, dict(covered)], (date(2026, 12, 7), date(2026, 12, 13)))
+        self.assertEqual((r["to_date_bets"], r["to_date_pnl_usd"], r["to_date_expected_pnl_usd"]), (2, -9.09, 5.0))
+        self.assertEqual((r["to_date_prob_bets"], r["to_date_prob_pnl_usd"], r["to_date_residual_pnl_usd"]),
+                         (1, 90.91, 85.91))
+        self.assertEqual((r["to_date_uncovered_bets"], r["to_date_uncovered_pnl_usd"]), (1, -100.0))
+        self.assertEqual((r["to_date_decisive_bets"], r["to_date_decisive_wins"]), (1, 0))
+        [z] = _segment_rows([uncovered], (date(2026, 12, 7), date(2026, 12, 13)))
+        self.assertIsNone(z["to_date_expected_pnl_usd"])
+        self.assertIsNone(z["to_date_residual_pnl_usd"])
+
 
 if __name__ == "__main__":
     unittest.main()

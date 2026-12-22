@@ -1,0 +1,13 @@
+# NCAAFB postseason challenger · December 20, 2026
+
+Base 31c118cd8bf118b9dcd3e22b8c08fa0cc08081b8. Research only. No activation, allocation, EV, new tier or modification of R13, R1, Phase 6, Phase 7 or regular-season parameters. The earlier postseason authority remains unavailable per the [recovery record](../../operational/ncaafb-postseason-recovery.md). Preserve its place as blocked. R1 is the December 18 outcome study.
+
+## Fixed experiment
+
+The current R13 spread gate selects the higher slope underdog at absolute Z of at least 1.243. The 2026 terminal weeks contain 69, 10 and 1 game. Zero of 35 listings clear that Z threshold. The existing 2023–25 R1 evaluation already disclosed that one of 119 games clears it. This is an exploratory retrospective comparison with known baseline results.
+
+- Keep the frozen PP V2 eligibility decision as a separate reference. Do not shift the cutoff or borrow its regular-season probability. Preserve its original evaluation for each side.
+- Change one feature. Use the Week 8+ four-point slope of cumulative weekly, opponent-adjusted team ratings, sampled at each team's last four **played** weeks in weeks 4–15. Use the original least-squares game margin, 2.5 non-neutral home adjustment and sum-zero constraint. A missing fourth observation blocks a prediction. Keep the original end-of-season strength differential and venue treatment. Compare with the calendar-week slope and with strength alone.
+- Fit postseason-only away margin by least squares and away win by ridge logistic regression, no intercept, unit penalty as in R1. Fit once on the 274 first postseason games in 2015–19 and 2021–22. Omit disrupted 2020. Freeze before evaluating 119 games in 2023–25. Verify R1 parameters and held-out outputs. No tuning on later years. No fitted totals, spread probabilities, betting prices, or pseudo-probabilities from projected margins.
+- Primary comparisons are paired game-level away win Brier and margin MAE against R1. Report log loss, calibration, per-year estimates, strength-only ablation and all 27 ordered season resamples. Three season clusters, overlapping teams and multiple descriptive outcomes limit inference. No significance claims or automatic selection.
+- Compare separately to no-vig moneylines and spread-implied margins in the existing eight completed December games at verified paired quotes. No realized cash. Freeze a distinct 2026 research cohort before kickoff using the sealed 07:50 CT snapshot. Only first postseason appearances for both teams are in scope. Keep repeat playoff participants as explicit exclusions. The separate 34-game Phase 7 validation remains intact. No retraining on its outcomes.

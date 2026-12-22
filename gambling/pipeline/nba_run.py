@@ -23,8 +23,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from gambling.pipeline import run_archive
-from gambling.pipeline.common import CENTRAL, PipelineError, capture_slates, git_commit
+from gambling.pipeline import nba_partial, run_archive
+from gambling.pipeline.common import CENTRAL, PipelineError, capture_slates, git_commit, priced_games
 from gambling.pipeline.nba import run_nba_daily, runtime_environment
 from gambling.pipeline.nba_v1 import off_board_removed, previous_positive_view, write_sheet_outputs
 
@@ -52,7 +52,7 @@ def previous_for_slate(out_root: Path, slate: str, before_run_id: str) -> Option
 
 def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], *,
                   dates: Optional[list[str]] = None, board: Optional[dict] = None,
-                  now: Optional[datetime] = None, **daily_kwargs) -> dict:
+                  now: Optional[datetime] = None, previous_lookup=previous_for_slate, **daily_kwargs) -> dict:
     """Score every date of the board into one run folder; return the run manifest (with ``run_dir``)."""
     started = now or datetime.now(timezone.utc)
     run_id = started.strftime("%Y%m%dT%H%M%SZ")
@@ -67,8 +67,13 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
     run_dir.mkdir(parents=True, exist_ok=False)
     slates, rows, removed, problems, current_to = {}, [], [], {}, set()
     for slate in sorted(dates):
+        if board is None and not priced_games(Path(quotes_csv), "NBA", slate) and not any(
+                nba_partial.paired(_read_rows(Path(quotes_csv)), slate)):
+            # A future date can be listed before any market has paired prices.
+            problems[slate] = "NO_PRICED_GAME: no paired pregame market on this date"
+            continue
         sdir = run_dir / "slates" / slate
-        prev = previous_for_slate(out_root, slate, run_id)
+        prev = previous_lookup(out_root, slate, run_id)
         try:
             m = run_nba_daily(slate, quotes_csv, out_root, scoring_db, board=board, now=started,
                               run_dir=sdir, previous_dir=prev, **daily_kwargs)
