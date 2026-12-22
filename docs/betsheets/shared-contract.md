@@ -318,15 +318,16 @@ and analysis reports private.
 
 The combined daily ledger preserves all ten R13 records per listing and adds
 one row per phase per side for spread, moneyline and total. The resulting
-22 rows describe six contracts per game. Each comparison column requires
+22 base rows describe six contracts per game. Verified post-seal sheets add
+two postseason challenger moneyline rows per listing. Each comparison column requires
 the same quote identity and price. An original pass remains a pass even if
 one of the research releases scores the contract. Unsupported inputs remain
 unscored. Positive EV counts signals separately from distinct market sides.
 
 The shared eight-column view opens on Positive EV and includes All rows,
 model filters and expandable probability, status and quote details.
-The combined workbook includes full and adjusted Kelly and separate Phase 6
-and Phase 7 EV columns. Movement for each phase uses only its own previous
+The combined workbook includes full and adjusted Kelly and separate Phase 6,
+Phase 7 and (when included) Postseason challenger EV columns. Movement for each phase uses only its own previous
 daily ledger. Parent paper and account reports retain their original scope.
 No cash data is transferred to a new model. The nested receipt pins the
 parent, releases, implementation and output hashes.
@@ -340,8 +341,12 @@ in the workbook tab of that name, in `complete_export.json` reports and in
 of positive-EV filters. Show frozen away win probability, its home complement
 and the projected away minus home score. Blocked games have blank numbers
 and a reason. The nested receipt records the study hash and coverage.
-The 22 price records per game, eight visible columns, movement, EV, Kelly,
-authorization, cash and positive-signal counts are unchanged.
+For boards selected after verification and sealing, add both full-game
+moneylines to the same eight-column view. Preserve each original record.
+Only the two-way win forecast supports pricing. Do not use projected margin
+as a cover probability or project totals. Track movement within release,
+market, game and side. Blocked records show a reason and blank pricing.
+Missing study or pre-seal selection retains the original 22-row layout.
 
 ## NBA linked cash · candidate /5
 
@@ -355,8 +360,8 @@ Use `primary_receipt.json` to confirm publication and verify the files.
 The eight-column board retains its Positive EV default. Count strictly
 positive unconditional EV rows by model and market. Deduplicate by event,
 market and side for distinct selections, and by event for games. Report
-the intersection of Phase 6 and Phase 7 selections separately. Exclude the
-outcome-only challenger, conditional estimates and missing EV from these counts.
+the intersection of Phase 6 and Phase 7 selections separately. Count priced challenger moneylines under Postseason challenger. Exclude
+game outlooks, conditional estimates and missing EV from signal counts.
 
 The original ledger `all.csv` and `run_receipt.json` stay at the root for
 tracking and grading. Their scope is R13 only. The sealed R13 reference views
@@ -368,3 +373,7 @@ remain unchanged. A separate historical export must use a fresh directory.
 ## NCAABB running account history
 
 A configured export verifies current sources at export time. Its only cash cohort is frozen V4 version, market and exact structural segment with an explicit verified original link. Distinct settled references are counted once per cohort. Repeated board rows may overlap. Empty and unsupported periods stay null. Coverage of the four completed Monday–Sunday Chicago weeks and the calendar year is tested independently. Only the latter requires continuous coverage beginning January 1. Neither a live ticket nor a void, challenger signal or price-only match contributes.
+
+## NBA cash windows · December 21, 2026
+
+The NBA private delivery extension carries independent 4W and YTD ticket counts, net dollars and coverage metadata. Scoring records exclude the `nba_cash_` fields. Preserve the original model columns and the eight-column display. See [NBA window rules](../reconciliation/2026-12-21-nba-cash-windows.md).

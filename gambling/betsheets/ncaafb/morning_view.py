@@ -81,7 +81,7 @@ def panel(games, info):
         items.append(f"<li><span>{when} · {escape(g['Matchup'])}</span><strong>{escape(outlook(g))}</strong></li>")
     return (f'<details class="outlook"><summary>{TITLE} · {info["forecasts"]} of {len(games)} games'
             f' · Research only</summary><p>Frozen win probabilities and away team margin in points. '
-            'Positive margins favor the away team. No EV or Kelly. Includes all listed games regardless of filters.</p>'
+            'Positive margins favor the away team. Eligible moneyline EV appears in the table. This panel covers all listings.</p>'
             f'<ul>{"".join(items)}</ul><small>{info["release"]} · '
             f'Sealed {info.get("sealed_utc", "unverified")}</small></details>')
 
@@ -92,16 +92,16 @@ def write_board(dest, rows, changes, summary, phases, forecasts):
              for r in rows]
     by_event = {g["event_id"]: g for g in forecasts}
     for r, item in zip(rows, board):
-        item["details"].append(f"{TITLE} · {outlook(by_event[r['event_id']])} · Research only, no EV or Kelly")
+        item["details"].append(f"{TITLE} · {outlook(by_event[r['event_id']])} · Research only, moneylines only")
     when = stamp(summary["selection_utc"]).astimezone(CENTRAL).strftime("%b %d, %Y · %I:%M %p CT")
     data = dict(title="NCAAFB · Combined morning betsheet", benchmark="SP+", rows=board,
                 subtitle=f"{when} · {summary['listed_events']} games · {summary['contracts']} market sides · "
-                         "Original models, Phase 6 and Phase 7 · " + headline(summary["positive_ev_summary"]),
-                note="Research only. * Phase 6 and Phase 7 show diagnostic Full Kelly with zero allocation. "
+                         "Original models, Phase 6, Phase 7 and postseason challenger · " + headline(summary["positive_ev_summary"]),
+                note="Research only. * Full Kelly is diagnostic with zero allocation. "
                      "SP+ is retrospective moneyline evidence with unverified timing. "
                      "Dashes indicate unavailable data, including unverified cash history.")
     template = TEMPLATE.read_text(encoding="utf-8").replace("sports-board", "ncaafb-daily")
-    payload = json.dumps(data, allow_nan=False).replace("<", "\\u003c")
+    payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     page = template.replace("__PAYLOAD__", payload)
     page = page.replace("</header>", "</header>" + panel(forecasts, summary[TITLE]), 1)
     (dest / "betsheet.html").write_text(HEADER + page + "</body></html>", encoding="utf-8")

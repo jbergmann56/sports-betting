@@ -1083,7 +1083,7 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] [P0 attribution copy replay](docs/reconciliation/2026-12-21-nba-p0-verification.md) verified placement gates, sealed receipts, prior-version protection and cash conservation.
 - [x] Independently checked the official game book against the original placement records and captured outcome IDs. Linker /5 preserves the original model views on replay.
 - [x] Verify atomic publication by injecting a ticket insert failure and checking the prior link version remains intact.
-- [ ] P1 covers 4W and YTD windows and delivery parity.
+- [x] [P1 NBA cash attribution](docs/reconciliation/2026-12-21-nba-cash-windows.md) calculates distinct ticket counts and settled net P&L for four complete Central weeks and YTD across local deliveries. Full-year reporting awaits continuous account coverage from January 1.
 
 - [x] Adopted the [standing NBA chat layout](docs/betsheets/nba-inline-layout.md) for new and updated sheets. December 19–20 pasted board verified against 72 model rows, four active signals and two distinct contracts. Four NBA priority tests passed.
 
@@ -1103,7 +1103,8 @@ Both December 20 refreshes passed. The next check is the live closing-feed audit
 ### Medium priority
 
 - [x] Implement [closing-line tracking](docs/operations/nba-clv.md) with independent pre-tip observations, a same-line price comparison and separate point moves. The December 19 baseline had no qualifying close across 120 model rows.
-- [ ] Verify the first live pre-tip capture, input hashes and post-tip comparison. Report missing closes and distinct events before assessing coverage.
+- [x] Verified December 21 [closing recovery](docs/operations/nba-clv.md#recovery-after-a-missed-tip) and feed audit on 10 events. The sealed report covers 528 model rows, including 48 outside the closing window for Denver at LA Clippers. No pending rows. All 44 focused tests passed and the offline recovery reproduced the CSV and feed audit byte for byte.
+- [ ] Compare overall and conflict-free coverage on additional slates before changing sampling.
 - [ ] Calibrated research Kelly. Validate uncertainty and shrinkage on chronological held-out data before considering a versioned replacement for the labelled display shadow. Keep exposure/dependence gates and require separate approval.
 - [x] Deploy independent noon and 5 PM Central refreshes with sealed snapshots, change reports and separate logs. Preserve the original pre-bet record and flag stale or absent prices.
 
@@ -1200,3 +1201,32 @@ The final December 18 snapshot is `data/daily/NCAAFB/2026-12-18/20261218T194143Z
 ## 2026-12-21 — NCAABB original cash attribution
 
 Implemented an opt-in running account history store and independent 4W and calendar coverage checks. The backup replay and synthetic chronology, duplicate, authorization and new-settlement checks passed. Broader calendar history still requires complete reconciled account evidence. No promotion of a new model or changes to original settlements.
+
+### NCAAFB postseason challenger moneylines · 2026-12-21
+
+- [x] Add eligible, post-seal moneyline EV and diagnostic Full Kelly to
+  combined comparisons, filters, workbook, CSV and positive counts. Preserve
+  zero allocation, original records, both 8 a.m. cohorts and Phase 6/7 overlap.
+  Base `d6d1c0c0582ce4309b36077314d253840e1ae228`. The existing 7 a.m.
+  task remains pinned until a separate deployment.
+- [x] `python -B -s -m unittest discover -s tests -p "test_ncaafb*.py" -v`
+  passed 264 tests with private data, including 62 priced sides and eight
+  blocked sides on the 7 a.m. snapshot. `python -B -s -m tests.golden.replay
+  --fixture NCAAFB_20261102 --require-execution` passed with identical results.
+  `python -m gambling audit` and `python -m gambling replay --date 2026-11-11`
+  exited 0.
+- [x] Reprice a private copy of `20261221T165526Z_3c52c491` with
+  `morning_phases.publish_daily` and `morning_report.publish_primary`.
+  Parent receipt SHA-256 `963ef47e6a4cfdbd81e32914098552c47e183892a7cf51d2cf5d3561eb525ef3`.
+  Selection 16:55:41 UTC, quote 16:50:37 UTC, comparison 18:46:18 UTC.
+  All 748 existing records matched apart from the new scoring clock.
+  Of 68 challenger rows, 60 scored and 26 were positive. Four repeat
+  appearances stayed blocked. CSV, interactive board and Excel matched on
+  all 191 positive rows and 89 distinct sides. No settlement, retroactive
+  authorization, new probability model or validation change.
+- [x] `python -B -s -m unittest discover -s tests -v` ran 1,623 tests.
+  1,550 passed, 70 skipped and three unrelated parlay SHA-256 checks
+  failed with Windows CRLF conversion. Verified those files differ from
+  Git only in line endings. All five `test_parlay_research_v3.py` tests
+  passed in a separate copy using unconverted `git show d6d1c0c:<path>`
+  bytes. Archived evidence was left untouched.

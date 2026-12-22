@@ -541,9 +541,10 @@ def score(quotes: Path, out: Path, history: Path, as_of_utc: Optional[str] = Non
                 w = csv.DictWriter(f, fieldnames=list(changes[0]), lineterminator="\n")
                 w.writeheader(); w.writerows(changes)
     lines.sort(key=lambda row: (row["Tip CT"], row["Game"]))
+    fmp.attach_windows(rows, actual)
     fmp.write_workbook(book, rows, lines, changes, fmp.pnl_rows(segs, None, actual), status)
     with open(out / "all_scored.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fmp.ORDER, extrasaction="ignore", lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=fmp.delivery_columns(rows), extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     manifest = dict(runtime=RUNTIME_ID, slate=slate, scored_utc=scored_utc, quotes=str(quotes),
