@@ -65,7 +65,7 @@ The `modeldata-dataset-sync/1` plan read by `gambling.modeldata.sync_sources`, p
 | A Claude package is imported the same way | **Done on the live database** 2026-12-21T18:40:57Z: `claude-nba-r4-replay-forecasts-20261112-a46d9745a0c3`, IMPORTED, version 18 VERIFIED_STAGED |
 | A duplicate package adds nothing; a conflicting one is quarantined | Passes in `tests/test_sync_exchange.py` (synthetic); re-pull of both real packages on the scratch database skipped as already receipted |
 | Snapshot + catalog rebuild a pinned run's inputs | **Done** 2026-12-22: corrected snapshot `20261222T050251632671Z` rebuilt NBA_R4_20261112 from database pins and replayed it: PASSED (see below). The first snapshot `20261221T184117314540Z` was withdrawn and deleted |
-| ChatGPT and Claude produce the same output hashes from the same snapshot | Pending Codex's replay of `20261222T050251632671Z`. Codex's independent fixture replay (2026-12-22) gave the same Windows result as Claude's PC replay (normalized `578aae52…`) |
+| ChatGPT and Claude produce the same output hashes from the same snapshot | **Accepted** 2026-12-22: Codex independently verified snapshot `20261222T050251632671Z` and accepted S3 (Berg, 2026-12-21 23:57 CT). The rule is the fixture tolerance; on Windows/Python 3.12.7 both assistants also got the same normalized forecasts `578aae52…` |
 
 ## Replay from a snapshot (acceptance test 5)
 
@@ -245,3 +245,16 @@ Codex did not download, open or use the withdrawn snapshot. It verified the Clau
 | Claude cloud, Linux, Python 3.13.18 (2026-12-21) | PASS, string-identical to the archive | `c965625c912aaf255c57745880a47192f7af596bc5dc1a8c454f6b4860878e05` |
 
 So even with identical Python and package versions, outputs can differ at the last float digit: Codex's OpenBLAS diagnostics show the numerical kernel varies by CPU. **Acceptance rule (agreed):** the fixture tolerance, numeric |diff| ≤ 1e-9 with identical NaN positions and other columns equal as strings. Exact hash equality is supporting evidence only within one machine and environment. Codex's evidence: `C:\Github\Sports-Betting\data\archives\codex-s3-20261222T0503Z\S3_FIXTURE_EVIDENCE.json`.
+
+## S3 acceptance (2026-12-22)
+
+Berg relayed Codex's result on 2026-12-21 at 23:57 CT: "S3 is independently verified and accepted." The five acceptance tests are met:
+1. Inbound ChatGPT package.
+2. Outbound Claude package.
+3. Duplicate and conflict handling (synthetic, plus real re-pulls skipped).
+4. Snapshot rebuild of a pinned run.
+5. Cross-assistant replay, judged by the fixture tolerance.
+
+No model, tier, release role or authorization changed. Exact-hash agreement is expected only within one machine and environment, per the table above.
+
+From here on, the exchange is routine. A new snapshot is built and verified locally, published (manifest last), and its catalog reviewed for account data and paths before it is announced.
