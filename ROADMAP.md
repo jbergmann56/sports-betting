@@ -1049,3 +1049,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify archived public NHL pages for ten missing moneylines and distinguish the January Seattle listing from the February rescheduled game. [Report](docs/research/decisions/2026-12-22-nhl-public-page-postponement.md).
 - [x] Verify the November 14 MomentumNHL and native benchmark against all 14 official finals. [Outcome replay](docs/research/decisions/2026-12-22-nhl-nov14-official-replay.md).
 - [x] Match 16 November 14 pregame displays and trace the slate-level V15 forecast to the recovered game means. [Evidence](docs/research/decisions/2026-12-22-nhl-nov14-pregame-displays.md).
+- [x] Reconcile the V14 illustrative direct lines and archive-backed Bovada direct-line cohort by date and push eligibility. [Findings](docs/research/decisions/2026-12-22-nhl-grand-salami-direct-cohorts.md).
