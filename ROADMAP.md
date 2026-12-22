@@ -1034,3 +1034,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check dated NHL betsheet SQLite copies for distinct historical forecast snapshots and observation timestamps. [Inventory](docs/research/decisions/2026-12-22-nhl-betsheet-sqlite-linkage.md).
 - [x] Compare the first four official December 21 finals on a matched ML/PL panel. [Interim research](docs/research/decisions/2026-12-22-nhl-four-final-paired-loss.md).
 - [x] Materialize paired market references and push eligibility for all 696 recovered market editions. [Ledger and method](docs/research/decisions/2026-12-22-nhl-all-edition-market-references.md).
+- [x] Freeze the 28-date prospective totals schedule and its unplayed denominator. [Schedule and provenance](docs/research/decisions/2026-12-22-nhl-prospective-window-schedule.md).
