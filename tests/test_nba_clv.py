@@ -128,7 +128,8 @@ class Tracking(unittest.TestCase):
         before = AFTER.replace(hour=22, minute=57)
         self.assertEqual(due([row], before), (True, False))
         self.assertEqual(due([row], AFTER), (False, True))
-        self.assertEqual(due([row], AFTER.replace(minute=5)), (False, False))
+        self.assertEqual(due([row], AFTER.replace(minute=5), AFTER), (False, False))
+        self.assertEqual(due([row], AFTER.replace(minute=5), before), (False, True))
         self.assertEqual(due([dict(row, source_kind="USER_PASTED")], before), (False, False))
 
     def test_moneyline_and_quote_identity(self):
@@ -157,3 +158,43 @@ class Tracking(unittest.TestCase):
                 self.assertEqual(clv.tick(paths), 0)
                 fetch.assert_not_called()
                 self.assertFalse(paths.captures.exists())
+
+    def test_resume_after_midnight_rechecks_only_unfinished_slate(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from gambling.config import Paths
+        from gambling.pipeline import nba_clv as clv
+        import json
+
+        tip = datetime.fromisoformat("2026-12-22T03:30:00+00:00")
+        resumed = tip.replace(hour=7)
+        row = dict(source_kind="PUBLIC_FEED_CAPTURE", bookmaker="Bovada", quote_status="OFFERED_PREGAME",
+                   started_utc="2026-12-21T23:00:05+00:00", start_time_utc=tip.isoformat())
+        day = tip.astimezone(clv.CENTRAL).date()
+        with TemporaryDirectory() as tmp:
+            paths = Paths(Path(tmp))
+            paths.database.touch()
+
+            def snapshot(at):
+                folder = paths.data_dir / "reports" / "nba-clv" / str(day) / at.strftime("%Y%m%dT%H%M%S%fZ")
+                folder.mkdir(parents=True)
+                path = folder / "report.json"
+                path.write_text(json.dumps(dict(slate=str(day), checked_utc=at.isoformat())))
+                clv.seal(folder)
+                return path
+
+            snapshot(tip.replace(minute=2))
+            with patch.object(clv, "datetime", wraps=datetime) as clock, patch.object(
+                    clv, "originals", side_effect=lambda db, d: [row] if d == day else []), patch.object(
+                    clv, "fetch_board") as fetch, patch.object(clv, "report") as write:
+                clock.now.return_value = resumed
+                self.assertEqual(clv.tick(paths), 0)
+                write.assert_called_once_with(paths, day, resumed, None)
+                final = snapshot(resumed)
+                clv.tick(paths)
+                self.assertEqual(write.call_count, 1)
+                final.write_text("{}")
+                clv.tick(paths)
+                self.assertEqual(write.call_count, 2)
+                fetch.assert_not_called()

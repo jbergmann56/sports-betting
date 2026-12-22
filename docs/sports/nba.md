@@ -172,3 +172,7 @@ The [closing-line tracker](../operations/nba-clv.md) retains original public-fee
 ## NBA cash windows · December 21, 2026
 
 Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.
+
+## NBA closing reports · December 21, 2026
+
+[Closing report recovery](../operations/nba-clv.md#recovery-after-a-missed-tip) uses sealed report times across adjacent Central dates. Never backfill missed observations with a late quote.

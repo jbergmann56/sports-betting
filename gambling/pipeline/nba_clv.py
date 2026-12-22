@@ -292,13 +292,29 @@ def report(paths, day, now, capture=None):
     return out
 
 
-def due(entries, now):
+def last_report(paths, day, now):
+    """Only a sealed report for this slate can acknowledge elapsed tips."""
+    folder = paths.data_dir / "reports" / "nba-clv" / str(day)
+    for path in sorted(folder.glob("*/report.json"), reverse=True):
+        try:
+            if verify(path.parent)["status"] != "INTACT":
+                continue
+            data = json.loads(path.read_text(encoding="utf8"))
+            checked = stamp(data["checked_utc"])
+            if data["slate"] == str(day) and checked.tzinfo and checked <= now:
+                return checked
+        except (ValueError, KeyError, TypeError, OSError):
+            continue
+    return None
+
+
+def due(entries, now, reported_through=None):
     tips = {stamp(r["start_time_utc"]) for r in entries
             if r["source_kind"] == "PUBLIC_FEED_CAPTURE" and r["bookmaker"] == "Bovada"
             and r["quote_status"] == "OFFERED_PREGAME" and r["start_time_utc"]
             and stamp(r["started_utc"]) < stamp(r["start_time_utc"])}
     return (any(now < tip <= now + WINDOW for tip in tips),
-            any(tip <= now < tip + timedelta(minutes=5) for tip in tips))
+            any(tip <= now and (reported_through is None or reported_through < tip) for tip in tips))
 
 
 def tick(paths):
@@ -308,7 +324,10 @@ def tick(paths):
     day = now.astimezone(CENTRAL).date()
     with closing(sqlite3.connect(paths.database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
-        slots = {d: due(originals(db, d), now) for d in (day - timedelta(days=1), day, day + timedelta(days=1))}
+        slots = {}
+        for d in (day - timedelta(days=1), day, day + timedelta(days=1)):
+            entries = originals(db, d)
+            slots[d] = due(entries, now, last_report(paths, d, now) if entries else None)
     capture = None
     failed = False
     if any(pull for pull, _ in slots.values()):

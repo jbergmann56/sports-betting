@@ -4,7 +4,7 @@ This independent observation job compares each recorded NBA sheet row with its l
 
 ## Schedule and evidence
 
-Install once in the operational checkout with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install_nba_clv.ps1`. The Windows task **Gambling NBA closing observations** checks the local SQLite schedule every five minutes at :02, :07 and so on. It runs in a signed-in Central session on AC power. Keep the machine awake and connected. It skips overlapping starts. The 7 AM job, noon and 5 PM jobs, certification and RC1 are independent.
+Install once in the operational checkout with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install_nba_clv.ps1`. The Windows task **Gambling NBA closing observations** checks the local SQLite schedule every five minutes at :02, :07 and so on. It runs in a signed-in Central session on AC or battery and starts when available after a missed trigger. Keep the machine awake and connected. It skips overlapping starts. The 7 AM job, noon and 5 PM jobs, certification and RC1 are independent.
 
 Only recorded public-feed NBA sheet games trigger a pull. The ten-minute window is an operational sampling choice. For a 5 PM game, expect 4:52 and 4:57 pulls and a 5:02 report. Simultaneous games share a pull. The timer uses adjacent dates at midnight. Outside the window it does no fetching. No late or historical substitution. A sleeping computer, unrecorded game, unavailable book or missed timer may leave no close. Check the last result and report timestamp before using it.
 
@@ -39,3 +39,12 @@ Replayed 21 report timestamps in isolated folders with original source runs and 
 Base 0a92fa6ec2544fb402397627641ebf66e2a58741. SQLite snapshot 064e8906065176e93ca7548583c7c7fa1c34b02a15312ce6877e2279d8cc67f4. The Dec 19 coverage check found 120 recorded rows for four games, 108 outside the window and 12 without a later pre-tip quote. The 5 PM Portland receipt was after tip. No valid close or return was inferred.
 
 `python -B -m unittest tests.test_nba_clv tests.test_nba_intraday tests.test_nba_priorities tests.test_cli_morning` passed 34 tests. A temporary database copy replayed two timer ticks with an existing recorded capture instead of a live fetch. Both reports verified. Prospective close coverage remains to be confirmed.
+
+
+## Recovery after a missed tip
+
+Run from the operational checkout so relative capture receipts resolve. The timer reads the latest intact slate report for yesterday, today and tomorrow Central. If a public tip has elapsed since the last verified check, the next available tick creates a new sealed report using saved evidence. A later tick skips the completed tips. Only a separate upcoming tip can trigger a fetch. Sleep can still prevent an observation. The task does not wake the computer every five minutes.
+
+On December 21 the PC went on battery and entered standby at 9:08 PM CT. The AC-only timer missed the Denver–Clippers window. The old five-minute finalization condition then expired. The last observed quote preceded the scheduled 9:30 PM tip by 35 minutes 58 seconds. All 48 affected model rows were outside the ten-minute window. The new sealed revision preserved the earlier 9:02 PM report and left their closing fields blank.
+
+Verified with `python -B -m unittest tests.test_nba_clv tests.test_nba_intraday tests.test_nba_priorities tests.test_cli_morning tests.test_nba_cash_windows` (44 passed). A temporary replay from the 9:02 PM report reproduced the recovered CSV and feed audit byte for byte. A second tick wrote nothing and neither tick fetched prices.
