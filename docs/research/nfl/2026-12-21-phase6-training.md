@@ -183,3 +183,7 @@ The same reproduction commands passed 33 tests including a finite-difference
 check of both derivatives and rejection of price, anchor, score, tie and week
 changes. Two reads of the pinned archive produced identical results. No
 holdout was used and no admission, sizing or release decision changed.
+
+The [December 21 outcome review](2026-12-21-phase6-outcomes.md) closes
+the pending Week 15 grades. Training provenance and prospective pairing
+remain open.
