@@ -1040,3 +1040,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check seven-day pre-cutoff archive windows for every partial historical NHL slate. [Receipts and results](docs/research/decisions/2026-12-22-nhl-seven-day-partial-index.md).
 - [x] Verify the project settings export and trace both NHL registry entries to their source conversation. [Provenance audit](docs/research/decisions/2026-12-22-nhl-settings-export-provenance.md).
 - [x] Recover the November 17 and 18 comparison packages and replay all 11 official finals with a separate forecast timing gate. [Report](docs/research/decisions/2026-12-22-nhl-nov17-recovered-replay.md).
+- [x] Match November 17 pregame probability displays to recovered ledger values and document publisher timing gaps. [Evidence](docs/research/decisions/2026-12-22-nhl-nov17-pregame-displays.md).
