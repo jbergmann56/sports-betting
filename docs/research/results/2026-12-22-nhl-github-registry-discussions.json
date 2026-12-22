@@ -1,0 +1,39 @@
+{
+  "cache": "NHL_GITHUB_DISCUSSIONS_20261222T065019Z",
+  "groups": [
+    {
+      "endpoint": "repos/jbergmann56/sports-betting/issues?per_page=100&state=all",
+      "received": "2026-12-22T06:50:21.327712+00:00",
+      "count": 130,
+      "pages": 2,
+      "sha256": "ffd04861ecc45304c51a0aba599375873d9fbffcf6ad7e7d509d16cf253b8f92",
+      "marker_hits": [
+        {
+          "url": "https://github.com/jbergmann56/sports-betting/pull/30",
+          "terms": [
+            "NHL_PROSPECTIVE_CHALLENGER_REGISTRY"
+          ]
+        }
+      ],
+      "attachment_links": []
+    },
+    {
+      "endpoint": "repos/jbergmann56/sports-betting/issues/comments?per_page=100",
+      "received": "2026-12-22T06:50:21.948807+00:00",
+      "count": 80,
+      "pages": 1,
+      "sha256": "5360308fbb8931252ca87267617859c1bd79489d2d6b905155e43250741d1a21",
+      "marker_hits": [],
+      "attachment_links": []
+    },
+    {
+      "endpoint": "repos/jbergmann56/sports-betting/pulls/comments?per_page=100",
+      "received": "2026-12-22T06:50:22.283548+00:00",
+      "count": 0,
+      "pages": 1,
+      "sha256": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+      "marker_hits": [],
+      "attachment_links": []
+    }
+  ]
+}
