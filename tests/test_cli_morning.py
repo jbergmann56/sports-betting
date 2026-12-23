@@ -110,3 +110,21 @@ class CaptureSlates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CaptureStatusHook(unittest.TestCase):
+    """Owner setting 2026-12-22: every sport's capture outcome is written beside its sheets."""
+
+    def test_failed_and_ok_captures_are_recorded(self):
+        for code, expected in ((2, 2), (0, 0)):
+            seen = []
+            with mock.patch.object(cli, "_record_capture_status",
+                                   lambda paths, sport, rc, since: seen.append((sport, rc))):
+                run({"fetch": code}, sport=["NFL"])
+            self.assertEqual(seen, [("NFL", expected)])
+
+    def test_pasted_board_records_no_capture_status(self):
+        seen = []
+        with mock.patch.object(cli, "_record_capture_status", lambda *a: seen.append(a)):
+            run({}, date="2026-12-08", board="board.md", as_of="2026-12-08T17:30:00Z")
+        self.assertEqual(seen, [])

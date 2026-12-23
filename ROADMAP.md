@@ -227,6 +227,13 @@ Tests: `test_all_stale_variants_get_one_cache_key_request` and three others in
 against Bovada (the development machine cannot reach it): confirm with the
 next live `fetch --sports NFL`.
 
+Setting added 2026-12-22 (owner): the fallback is automatic by default for every
+sport (`GAMBLING_STALE_FALLBACK=auto|off`, `fetch --no-stale-fallback`), recorded
+in the manifest. A failed capture writes `data/daily/<SPORT>/capture_status.html`
+and `.json` beside the sheets and appends `capture_incidents.jsonl`; manual rerun
+from the chat or `scripts\morning_<sport>.bat`. Tests: `tests/test_capture_status.py`,
+`CaptureStatusHook` in `tests/test_cli_morning.py`, two more in `tests/test_bovada.py`.
+
 Also done: package cleanup into importable modules (`config`, `odds`,
 `timeutil`, `history`, `db`, thin `cli`), and the persistent rolling SQLite
 history — hashed numbered migrations, one-time verified import of the frozen

@@ -46,3 +46,19 @@ class Paths:
 def default_paths() -> Paths:
     override = os.environ.get("GAMBLING_DATA_DIR")
     return Paths(Path(override) if override else PACKAGE_ROOT / "data")
+
+
+# -- capture settings (all sports) ------------------------------------------
+# GAMBLING_STALE_FALLBACK: "auto" (default) or "off". With "auto", a Bovada capture whose every board URL
+# is stale makes one extra request with a run-specific cache key (PR #84). Owner setting 2026-12-22:
+# automatic by default for every sport; a failure is reported beside the sheets (capture_status.html).
+STALE_FALLBACK_ENV = "GAMBLING_STALE_FALLBACK"
+
+
+def stale_fallback_enabled() -> bool:
+    value = os.environ.get(STALE_FALLBACK_ENV, "auto").strip().lower()
+    if value in ("auto", "on", "1", "true", "yes", ""):
+        return True
+    if value in ("off", "0", "false", "no"):
+        return False
+    raise ValueError(f"{STALE_FALLBACK_ENV} must be 'auto' or 'off', not {value!r}")
