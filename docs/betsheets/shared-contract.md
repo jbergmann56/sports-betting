@@ -428,3 +428,7 @@ The NHL manual runner publishes a manifest-bound data-readiness report independe
 ### NHL official schedule evidence sources (2026-12-22)
 
 NHL schedule evidence for the pasted-board runner may come from the official score endpoint (`/v1/score/{date}`, source `NHL official score API`) or the official schedule endpoint (`/v1/schedule/{date}`, `gameWeek` schema, source `NHL official schedule API`). Either source is verified byte-for-byte against its saved `official_raw.json` before scoring; any other source stays caller-attested. Captures send browser request headers. Row contract, scoring and authorization are unchanged.
+
+### `_current` copies for external tools (2026-12-22)
+
+Every new sheet is also copied, unchanged, to `data/daily/<SPORT>/<SPORT>_betsheet_pos_ev_current.*` and `<SPORT>_betsheet_all_current.*` (NCAAFB: `NCAAFB_betsheet_current.xlsx` and the two CSVs), with `<SPORT>_current.json` naming the source run and hashes. Columns are exactly the run's own sheet files; the copies add nothing and are not evidence. See `docs/operations/morning-routine.md`.

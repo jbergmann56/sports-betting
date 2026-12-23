@@ -51,6 +51,15 @@ def cmd_parlays(args, paths: Paths) -> int:
 
 # -- capture -----------------------------------------------------------------
 
+def _publish_current(paths, sport: str, run_dir: Path) -> None:
+    """Copy a new sheet to data/daily/<SPORT>/<SPORT>_..._current.* (owner setting 2026-12-22). Never raises."""
+    try:
+        from .pipeline.current_copy import publish_quietly
+        publish_quietly(paths.data_dir / "daily", sport, run_dir)
+    except Exception as exc:  # a convenience copy must never fail a run
+        print(f"  {sport} _current copy not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
 def cmd_ncaafb_refresh(args, paths: Paths) -> int:
     import subprocess
     from .betsheets.ncaafb.bowls import refresh
@@ -67,6 +76,7 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
                 from .betsheets.ncaafb.morning_report import publish_primary
                 run = Path(result["output"])
                 daily = publish_daily(paths, run)
+                _publish_current(paths, "NCAAFB", run / "daily_betsheet")
                 primary = publish_primary(run, run)
                 result = {**primary, "positive_rows": daily["positive_rows"],
                           "positive_contracts": daily["positive_contracts"], "model_rows": daily["model_rows"],
@@ -438,6 +448,8 @@ def cmd_daily(args, paths: Paths) -> int:
         print(f"  history through {h['last_date']} (+{h['espn_rows_added']} ESPN finals)")
     print(f"  {m['outputs']['rows']} rows: {m['outputs']['sheet_status']}")
     print(f"  written to {m['run_dir']}")
+    if m["outputs"].get("rows"):
+        _publish_current(paths, args.sport, Path(m["run_dir"]))
     nb_ = (m.get("inputs") or {}).get("board") or {}
     if args.sport == "NFL" and nb_.get("exclusion_counts"):
         print(f"  excluded games (UNSCORED, audit rows kept): {nb_['exclusion_counts']}")
@@ -487,6 +499,8 @@ def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
     print(f"  sheet: {sheet.get('rows', 0)} rows, {sheet.get('positive_ev_rows', 0)} positive-EV "
           f"{sheet.get('positive_by_basis', {})}")
     print(f"  written to {run['run_dir']} (open master_betsheet_pos_ev.html)")
+    if run["dates"]:
+        _publish_current(paths, "NBA", Path(run["run_dir"]))
     if args.no_record or db is None:
         print("  not recorded in the database" + (" (--no-record)" if args.no_record else " (no gambling.sqlite)"))
         return 0

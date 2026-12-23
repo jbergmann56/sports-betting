@@ -156,12 +156,9 @@ powershell -ExecutionPolicy Bypass -File scripts\register_nfl_task.ps1
 
 | When (Central) | For |
 |---|---|
-| Daily 7:30 AM | the week's board |
-| Thursday and Monday 6:15 PM | 7:15 PM kickoff |
-| Sunday 11:00 AM, 2:15 PM, 6:15 PM | noon, mid-afternoon and night games |
-| Dec 19 at 3:00 and 6:15 PM; Dec 25 at 11:00 AM, 2:30 and 6:15 PM | Saturday and Christmas games |
+| Daily 7:00 AM and 4:30 PM | the week's board (owner setting 2026-12-22; the earlier game-window and one-off runs are removed) |
 
-A scheduled run waits for a running NBA task, so the two do not write the database together. The triggers end on Jan 11, 2027, after Week 18. Week 18 kickoff times were still placeholders on 2026-12-10; check them against the schedule when they are set.
+A scheduled run waits for a running NBA task (morning or intraday), so they do not write the database together. The triggers end on Jan 11, 2027, after Week 18. Week 18 kickoff times were still placeholders on 2026-12-10; check them against the schedule when they are set.
 
 ### NFL run archive
 
@@ -232,7 +229,7 @@ Exceptions (disclosed, none breaks the dashboard rule):
 ## NBA intraday refresh (2026-12-18)
 
 Register from the operational checkout with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install_nba_intraday.ps1`.
-The separate **Gambling NBA intraday** task runs daily at noon and 5 PM Central time in the
+The separate **Gambling NBA intraday** task runs daily at 4:30 PM Central time (noon and 5 PM until 2026-12-22) in the
 signed-in Windows session. It requests wake, skips missed slots and ignores overlapping
 launches of itself. The 7 AM job, certification log and independent research schedules stay separate.
 
@@ -271,3 +268,29 @@ the failed run.
 The NBA morning, intraday and closing-observation tasks and the NHL overnight rehearsal used to run from the main checkout, whose code could fall behind `main` and which other sessions also edit. They now run from one locked worktree, `C:\Github\.worktrees\Sports-Betting\runtime-main-<date>`, at a reviewed `main` commit. NFL runs from its own worktree at the same commit. The runtime worktree omits the tracked `data\` folder and links `data` and `.venv` to the main checkout, so the database, logs, captures and environment are unchanged.
 
 Deploy: `powershell -ExecutionPolicy Bypass -File scripts\deploy_runtime_main.ps1 -Commit <sha>`. It stops before changing anything if a task is missing a file in that commit, the commit lacks a migration, or a worktree already exists. Task definitions are saved to `data\backups\runtime-<stamp>\`. Rollback: `-Rollback <that folder>`. Upgrade later by deploying a new commit under a new `-Name`. The NCAAFB morning task keeps its own immutable runtime and does not open `gambling.sqlite` for writing.
+
+## Bet-sheet schedule and `_current` copies (December 22, 2026)
+
+Owner setting (see `docs/engineering-policy.md`, Authoritative project settings): every sport's bet sheet runs at **7:00 AM and 4:30 PM Central**, and every new sheet is also copied to the sport's base folder under fixed `_current` names for Tableau.
+
+| Task | Runs (Central) |
+|---|---|
+| Gambling NBA morning | 7:00 AM |
+| Gambling NBA intraday | 4:30 PM |
+| Gambling NFL | 7:00 AM, 4:30 PM (through 2027-01-11) |
+| Gambling NCAAFB morning | 7:00 AM, 4:30 PM (through 2027-01-27) |
+| Gambling NBA closing observations | unchanged (closing lines near tip-off, not a bet sheet) |
+
+NHL and NCAABB have no scheduled bet-sheet task yet; they get the same two times when one is added.
+
+Files for Tableau (overwritten by each new sheet; the timestamped run folder is unchanged):
+
+| Sport | Folder | Files |
+|---|---|---|
+| NBA, NFL (and NHL, NCAABB when automated) | `data\daily\<SPORT>\` | `<SPORT>_betsheet_pos_ev_current.csv` / `.xlsx`, `<SPORT>_betsheet_all_current.csv` / `.xlsx` |
+| NCAAFB | `data\daily\NCAAFB\` | `NCAAFB_betsheet_current.xlsx`, `NCAAFB_betsheet_pos_ev_current.csv`, `NCAAFB_betsheet_all_current.csv` |
+| all | same folder | `<SPORT>_current.json`: source run folder, time, SHA-256 and status per file |
+
+Point Tableau at the CSVs for the most stable schema. If a `_current` file is open (for example in Excel) when a run finishes, Windows will not let it be replaced: that file keeps the previous sheet and `<SPORT>_current.json` shows `LOCKED`; the next run updates it. Tableau extracts normally read the file without locking it.
+
+Apply on the PC, once (PowerShell, as yourself): `powershell -ExecutionPolicy Bypass -File scripts\apply_betsheet_update.ps1 -Commit <reviewed main sha>` (for 2026-12-22 a copy with the commit filled in is in `data\ops\20261223\`, outside Git). It deploys the reviewed `main` commit to the runtime worktrees (`deploy_runtime_main.ps1`, which also moves NFL), installs the NCAAFB runtime from that commit (`install_ncaafb_refresh.ps1`), then sets the triggers (`set_betsheet_schedule.ps1`). Each step saves the task definitions first and stops before changing anything if a check fails. Rollback: the `-Rollback <folder>` command each step prints.

@@ -97,6 +97,13 @@ User setting, December 22, 2026. Applies to every sport that captures Bovada pri
 - **Failure notice beside the sheets.** Each morning run writes `data/daily/<SPORT>/capture_status.html` and `.json` (FAILED or OK, feed detail, last good sheet, rerun command) and appends failures to `capture_incidents.jsonl`. Sealed run folders are never edited.
 - **Manual rerun.** Run `scripts\morning_<sport>.bat`, or ask Claude in the project chat to run it on the PC. A manual run is never counted as a scheduled run for certification.
 
+### Bet-sheet schedule and `_current` copies (all sports)
+
+User setting, December 22, 2026. Applies to NBA, NFL, NHL, NCAAFB, NCAABB and future sports.
+
+- **Two scheduled runs a day: 7:00 AM and 4:30 PM Central.** No other scheduled bet-sheet runs (the NBA noon and 5:00 PM refreshes and the NFL game-window and one-off runs are removed). `scripts/set_betsheet_schedule.ps1` sets the existing tasks; the per-sport installers use the same times. Closing-line observation (NBA, every 5 minutes near tip-off) is not a bet sheet and is unchanged. A sport added to the schedule later uses these two times.
+- **A `_current` copy of every new sheet.** After a sheet is written to its timestamped run folder, its files are also copied to the sport's base folder `data/daily/<SPORT>/` under fixed names for Tableau: `<SPORT>_betsheet_pos_ev_current.csv/.xlsx`, `<SPORT>_betsheet_all_current.csv/.xlsx` (NCAAFB: `NCAAFB_betsheet_current.xlsx` plus the two CSVs), and `<SPORT>_current.json` naming the source run with hashes. The copy is swapped in whole; a file open in another program keeps its previous version (`LOCKED` in the JSON). The run folder stays the sealed record; a copy never fails a run (`gambling/pipeline/current_copy.py`).
+
 ## Betsheet and modeling sessions
 
 Permanent user decision, December 19, 2026. Applies to NFL, NHL, NBA, NCAABB, NCAAFB and future sports. Route work by purpose even when a single roadmap includes both kinds of work.
