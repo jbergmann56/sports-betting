@@ -189,6 +189,19 @@ def verify_receipt(db, receipt, quote, external):
                 == utc(receipt["snapshot_as_of_utc"]), "external receipt timing")
 
 
+def local_capture(recorded, data):
+    """A recorded capture path (often Windows) mapped onto this data folder; the caller still checks its hash."""
+    path = Path(recorded)
+    if path.is_file():
+        return path
+    parts = str(recorded).replace("\\", "/").split("/")
+    if "captures" in parts:
+        mapped = Path(data).joinpath(*parts[parts.index("captures"):])
+        if mapped.is_file():
+            return mapped
+    return path
+
+
 def load_runs(db, data, meta, ticks):
     scores = defaultdict(dict)
     current_prices = {}
@@ -203,7 +216,7 @@ def load_runs(db, data, meta, ticks):
         require(m["run_id"] == run["run_id"] and m["slate_date"] == meta["slate_date"], "week mismatch")
         if m["inputs"]["board"]["source_kind"] != "PUBLIC_FEED_CAPTURE":
             continue
-        cap = Path(m["inputs"]["capture_quotes_csv"]["path"])
+        cap = local_capture(m["inputs"]["capture_quotes_csv"]["path"], data)
         require(digest(cap) == run["capture_sha256"] == digest(folder/"inputs/board_raw.csv"),
                 "source CSV mismatch")
         ledger = read(folder/"betsheet.csv")
@@ -244,6 +257,8 @@ def load_runs(db, data, meta, ticks):
                     "original offer mismatch")
             game = m["inputs"]["board"]["games"][key[0]]
             start = min([t.kickoff] + [utc(game[k]) for k in ("schedule_start_utc","start_utc") if game.get(k)])
+            if not r.get("score_as_of_utc"):       # UNSCORED or BLOCKED: no scored price to place in history
+                continue
             score_at = utc(r["score_as_of_utc"])
             if not (t.receipt <= score_at < start and score_at <= utc(meta["started_utc"])):
                 continue

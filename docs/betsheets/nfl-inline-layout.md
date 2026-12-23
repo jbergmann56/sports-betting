@@ -45,3 +45,19 @@ Based on 66ff4607a61788a7356c53393765a2bc78160ad7 after PR #106. Deployed NFL v4
 - Earlier Phase 11 local discovery finished with four missing fixture errors and three Windows line-ending hash failures. Using the bundled data and original LF content at the merged commit, `python -m unittest tests.test_db tests.test_bovada tests.test_offline tests.test_parlay_research_v3 tests.test_nfl_inline_layout tests.test_nfl_phase4 tests.test_nfl_phase11` passed 67 checks including all affected modules. No original evidence was modified.
 
 PR #108 review follow-up. Require scored receipt metadata to match every stored SQLite fetch field. For private matched captures outside an ingested batch, check the pinned CSV, attempt, server timestamp and age. The separate local receipt time for these copies lacks an independent fetch record. Check all known kickoff revisions through the retrospective cutoff before returning pending. Rerunning the command above with the two new regression cases passed 82 tests. Both private HTML hashes above reproduced exactly.
+
+## December 22, 2026: retrospective restatement and three fixes
+
+Restating a sealed board on a newer reconciled export:
+
+~~~text
+python -m scripts.research.nfl_phase8 DATA_DIR WEEKLY_PACKAGE PRIVATE/NFL-Phase8-<date>.json
+python -m scripts.nfl_inline RUN_DIR DATA_DIR PRIVATE_HTML --phase8 PRIVATE/NFL-Phase8-<date>.json --sha256 DIGEST --retrospective
+~~~
+
+- `--retrospective` first checks the sealed values exactly as recorded. It then takes cash, the segment sample and bet status from the latest reconciled link run, using the same `nfl_view.apply_links` rule as the retrospective overlay, on copies only. The Phase 8 report must match that accounts run, link run and export cutoff. The board note names both the restated and the original account runs. Model values, tiers, Kelly and permissions are unchanged, and the archive is never written. Without the flag, the Phase 8 report must match the run's own account snapshot, as before.
+- The first run of a week archives a previous-run context that names no sheet, and the replay reports it as `EXACT` with no previous run. `verify_certification` now accepts that, as well as a missing context, when the manifest names no previous run. It still requires a named previous run when the manifest has one.
+- Price history maps recorded Windows capture paths (`...\captures\<batch>\quotes.csv`) onto the data folder in use, so a cloud copy works. The capture hash check is unchanged.
+- Price history skips `UNSCORED` and `BLOCKED` rows, which have no score time. Before, one unscored game stopped history for the whole board.
+
+Evidence (12/22): Week 16 run `20261222T133110Z`, accounts run 8, link run 4, Phase 8 JSON SHA-256 `ea7ef0ee8ebf5d0c711e31c602ab31da7688c0e9d0a96eea3496ad722b41946d`. 384 rows, 3 positive; 4W through 12/20; YTD unavailable (coverage starts 9/20). Browser checks passed at 390 and 1366 px. Bet status remains `UNKNOWN` unless a ticket is strictly linked to a row of the same run; export tickets carry no Bovada event ID. Tests: `tests/test_nfl_inline_retrospective.py` and the extended `tests/test_nfl_phase10.py`.
