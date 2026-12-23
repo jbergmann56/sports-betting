@@ -210,6 +210,10 @@ def _same(a, b, tol=_NUMERIC_TOL) -> bool:
         return str(a) == str(b)
 
 
+# the runtime's placeholder when no D&T input was given; v1 replaces it with nba_v1.DUNKS_NOT_SUPPLIED
+_DEFAULT_BASELINE_STATUS = "UNAVAILABLE: no contemporaneous Dunks & Threes forecast"
+
+
 def _clean(v):
     """Runtime sentinels: blank and the text UNAVAILABLE (a stated absence) both become null."""
     if _blank(v) or (isinstance(v, str) and v.startswith(_UNAVAILABLE)):
@@ -356,6 +360,9 @@ def merge_nba_runtime(daily_rows: Sequence[Mapping], runtime_rows: Sequence[Mapp
                     if cert and not _blank(d["adjusted_kelly"]) and d["adjusted_kelly_certification"] != cert:
                         raise ContractError(f"Adjusted Kelly certification disagrees for {ident}")
                     row[dest] = exposure
+                elif kind == "ext" and col.endswith("Status") and not _blank(primary[col]) \
+                        and not str(primary[col]).startswith(_DEFAULT_BASELINE_STATUS):
+                    row[dest] = primary[col]   # a specific D&T reason (locked, not pregame, no conversion) is kept
                 else:
                     row[dest] = val
         for col, (orig_dest, broad_dest) in _SPLIT.items():

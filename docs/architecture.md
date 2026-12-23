@@ -114,6 +114,8 @@ Read-only handoff controls between research and the application, built on the ex
 
 ### One NBA sheet per run (2026-12-09)
 
+`gambling/pipeline/nba_dunks.py` parses a Dunks & Threes games-page capture (saved page or best-effort fetch) into D&T moneyline EV and per-row reasons on the full-market rows; comparison only, never authorizing.
+
 `gambling/pipeline/nba_run.py` wraps the per-date pipeline: one run folder per run time, per-date records under `slates/`, one combined `betsheet_v1` / `master_betsheet_pos_ev`, sealed with `run_archive`. `nba_v1.write_sheet_outputs` writes the sheet files for any set of v1 rows.
 
 ## NFL recovery checkpoint modules (2026-12-08)

@@ -417,7 +417,9 @@ def cmd_daily(args, paths: Paths) -> int:
                                 allow_new_names=args.allow_new_names, r3_release_dir=r3_dir,
                                 full_market=not args.no_full_market, accounts_db=accounts,
                                 dunks_probabilities=Path(args.dunks_probabilities) if args.dunks_probabilities
-                                else None, bref_fallback=not args.no_bref_fallback)
+                                else None, dunks_page=Path(args.dunks_page) if args.dunks_page else None,
+                                dunks_captured_utc=args.dunks_captured_at, dunks_url=args.dunks_url, dunks_fetch=args.fetch_dunks,
+                                bref_fallback=not args.no_bref_fallback)
             return _report_nba_run(args, paths, db, run, capture)
         elif args.sport == "NHL":
             from .pipeline.nhl import run_nhl_daily
@@ -909,6 +911,13 @@ def build_parser() -> argparse.ArgumentParser:
                        "pinned commit into <data>/nfl/nfelo/<utc>/ (URL, time and hash recorded)")
     daily.add_argument("--no-accounts", action="store_true", help="NBA and NFL: do not join the accounts database")
     daily.add_argument("--dunks-probabilities", help="NBA: JSON records of documented Dunks & Threes pregame probabilities")
+    daily.add_argument("--dunks-page", help="NBA: Dunks & Threes games page (dunksandthrees.com/games?date=...) saved "
+                       "from a browser BEFORE the board's quote time; fills D&T moneyline EV (comparison only)")
+    daily.add_argument("--dunks-captured-at", help="--dunks-page: UTC time the page was saved, e.g. 2026-12-23T16:00:00Z")
+    daily.add_argument("--dunks-url", help="--dunks-page: the URL the page was saved from (default the games page for "
+                       "the slate date)")
+    daily.add_argument("--fetch-dunks", action="store_true", help="NBA: try to fetch the D&T games page at run time "
+                       "(best effort; a refusal or locked cells become row reasons)")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
