@@ -196,7 +196,7 @@ class CashCells(unittest.TestCase):
             settled(P6, "2026-12-10T03:00:00+00:00", 500, market="Spread", ref="D")])
         w = cash_view.row_windows(actual, self.rows()[0])
         self.assertEqual((w["4w_status"], w["4w_bets"], w["4w_pnl"]), ("VERIFIED", 1, 32.0))
-        self.assertEqual((w["ytd_status"], w["ytd_bets"], w["ytd_pnl"]), ("VERIFIED_TRACKED", 2, 22.0))  # 2026 tracked YTD from Sept 19/20 CT (all-sport floor)
+        self.assertEqual((w["ytd_status"], w["ytd_bets"], w["ytd_pnl"]), ("VERIFIED_TRACKED", 2, 22.0))  # 2026 tracked start
 
     def test_a_row_without_a_positive_ev_has_no_cash(self):
         w = cash_view.row_windows(window_context([settled(P7, "2026-12-10T03:00:00+00:00", 100)]), self.rows()[1])
