@@ -1407,3 +1407,4 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-23: `morning NBA` records sealed slates and relinks when the link run is stale (no hand-run `accounts link` after a linker change or Tuesday import); stale portable-runtime text in `docs/sports/nba.md` marked historical. `tests.test_cli_morning` 20 OK; scratch-copy relink 4 → 5, second call no-op.
 
 - 2026-12-23 NHL A+E: `nhl morning` orchestrator plus the `Gambling NHL morning` task (7:00 AM and 4:30 PM, regular season). The offline rehearsal passed; the first live run is pending on Windows. Tests: test_nhl_morning 4 OK, test_betsheet_schedule OK.
+- 2026-12-23 NHL D: account linker /7 adds NHL (sealed `nhl morning` runs only, research attribution). The master sheet fills actual cash columns 12–15 (YTD cohort) and Bet Status. Tests: test_nhl_links 9 OK; linker and weekly-report fixtures updated (the NHL ticket moves from UNSUPPORTED_SPORT to PRE_ARCHIVE).

@@ -5,7 +5,8 @@ Nothing is rescored: every value is copied from the frozen V11 output (``all_sco
 ``all_rows_with_blocked.csv`` for a partial slate). Release 0015 is a CHALLENGER with $0 authorized, so no row is
 production-qualified. Unavailable values are a dash, and the reason is listed in ``master_betsheet_notes.json``.
 
-Columns 12-14 (actual cash) and 20 (Bet Status) stay a dash until the NHL account linker exists (build item D).
+Columns 12-15 (actual cash, YTD from 2026-09-19 Central) and 20 (Bet Status) come from the accounts database's latest
+current link run (``gambling.accounts.nhl_cash``, build item D) when one is supplied; otherwise a dash with the reason.
 Columns 22-24 are the V11 segment join to the archived actual ledger (through Nov 10), marked research.
 Adjusted Kelly stays blank: NHL policy has no validated joint slate-level solver (decision 2026-12-22).
 Signal Status compares each positive contract with the latest earlier run's positive rows, when one is supplied.
@@ -35,10 +36,10 @@ MARKETS = {"ML": "Moneyline", "PL": "Puck Line", "OU": "Total"}
 KELLY_BASIS = "NHL policy: no validated joint slate-level solver (Adjusted Kelly not computed)"
 NOTES = {
     "External baseline EV (PuckCast)": "PuckCast moneyline only; blank where PuckCast had no pregame forecast",
-    "Actual Cash P&L": "NHL account linker not built yet (build item D); never shown as $0",
-    "Cash P&L per Bet": "NHL account linker not built yet (build item D)",
-    "Historical Bet Count": "NHL account linker not built yet (build item D)",
-    "Bet Status": "NHL account linker not built yet (build item D)",
+    "Actual Cash P&L": "no verified NHL link for this cohort (V11 model, market, tier); never shown as $0",
+    "Cash P&L per Bet": "no verified NHL link for this cohort",
+    "Historical Bet Count": "no verified NHL link for this cohort",
+    "Bet Status": "no accounts database supplied for this run",
     "Adjusted Kelly": KELLY_BASIS,
     "P&L Current To": "no weekly account summary supplied for this run",
     "MomentumNHL EV": "V11 MomentumNHL parser reads no games from the current page (Dec 19 capture); new parser pending",
@@ -83,7 +84,9 @@ def read_rows(path: Path) -> list[dict]:
 
 
 def build(rows: list[dict], *, previous: Optional[list[dict]] = None, pnl_current_to: Optional[str] = None,
-          score_time_utc: Optional[str] = None) -> list[dict]:
+          score_time_utc: Optional[str] = None, actual: Optional[dict] = None,
+          quote_time_utc: Optional[str] = None) -> list[dict]:
+    from gambling.accounts import nhl_cash
     pos = positive(rows)
     # Compare only games this run scored: a game the earlier run had but this run does not (an earlier slate) is
     # not a removed signal.
@@ -94,16 +97,18 @@ def build(rows: list[dict], *, previous: Optional[list[dict]] = None, pnl_curren
 
     def row(r: dict, status: str) -> dict:
         p_win, p_push = _f(r.get("p_win")), _f(r.get("p_push")) or 0.0
+        money = nhl_cash.cash(actual, r, quote_time_utc or score_time_utc)
+        bet = nhl_cash.bet_status(actual, r, quote_time_utc or score_time_utc) if actual is not None else None
         values = {
             "Date": _ct(r["start_utc"]).date().isoformat(), "Game Time CT": r.get("tip_ct"), "Matchup": r["game"],
             "Selection": r["selection"], "Market": MARKETS.get(r["market"], r["market"]), "Model": r["model"],
             "Model Role": r.get("role"), "Segment/Tier": r.get("tier"),
             "EV Basis": "Unconditional, push-aware (V11)", "EV": _f(r.get("internal_ev")),
             "External baseline EV (PuckCast)": _f(r.get("puckcast_ev")),
-            "Actual Cash P&L": None, "Cash P&L per Bet": None, "Historical Bet Count": None,
-            "P&L Current To": pnl_current_to, "Full Kelly": _f(r.get("full_kelly_diagnostic")),
+            "Actual Cash P&L": money["pnl"], "Cash P&L per Bet": money["per_bet"],
+            "Historical Bet Count": money["bets"], "P&L Current To": money["current_to"] or pnl_current_to, "Full Kelly": _f(r.get("full_kelly_diagnostic")),
             "Adjusted Kelly": None, "Adjusted Kelly Basis": KELLY_BASIS, "Qualification": qualification(r),
-            "Bet Status": None, "Signal Status": status,
+            "Bet Status": bet, "Signal Status": status,
             "Look-back Cash P&L (research)": _f(r.get("actual_pnl_usd")),
             "Look-back Cash P&L per Bet (research)": _f(r.get("actual_pnl_per_bet")),
             "Look-back Bet Count (research)": r.get("actual_bets") or None,
@@ -141,9 +146,11 @@ def _sha(p: Path) -> str:
 
 
 def write(run_dir: Path, rows: list[dict], *, previous: Optional[list[dict]] = None,
-          pnl_current_to: Optional[str] = None, score_time_utc: Optional[str] = None, run_id: str = "") -> dict:
+          pnl_current_to: Optional[str] = None, score_time_utc: Optional[str] = None, run_id: str = "",
+          actual: Optional[dict] = None, quote_time_utc: Optional[str] = None) -> dict:
     run_dir = Path(run_dir)
-    sheet = build(rows, previous=previous, pnl_current_to=pnl_current_to, score_time_utc=score_time_utc)
+    sheet = build(rows, previous=previous, pnl_current_to=pnl_current_to, score_time_utc=score_time_utc,
+                  actual=actual, quote_time_utc=quote_time_utc)
     csv_path = run_dir / "master_betsheet_pos_ev.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=LABELS)
@@ -152,6 +159,16 @@ def write(run_dir: Path, rows: list[dict], *, previous: Optional[list[dict]] = N
     notes = {k: v for k, v in NOTES.items() if any(r[k] == DASH for r in sheet)}
     if pnl_current_to:
         notes.pop("P&L Current To", None)
+    if actual is not None:
+        from gambling.accounts import nhl_cash
+        statuses = {}
+        for r in positive(rows):
+            st = nhl_cash.cash(actual, r, quote_time_utc or score_time_utc)["status"]
+            statuses[st] = statuses.get(st, 0) + 1
+        for col in ("Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count"):
+            if col in notes:
+                notes[col] += "; YTD window status counts " + json.dumps(statuses, sort_keys=True)
+        notes.pop("Bet Status", None)
     (run_dir / "master_betsheet_notes.json").write_text(json.dumps(
         {"run_id": run_id, "unavailable_columns": notes, "release": "NHL_V11_BETSHEET_AUTHORITY_20261128 (CHALLENGER, $0)",
          "signal_status_basis": "latest earlier run supplied" if previous is not None else "no earlier run supplied"},
@@ -190,7 +207,8 @@ def _write_xlsx(path: Path, sheet: list[dict], notes: dict) -> str:
     return "written"
 
 
-def publish(out: Path, *, previous_dir: Optional[Path] = None, pnl_current_to: Optional[str] = None) -> dict:
+def publish(out: Path, *, previous_dir: Optional[Path] = None, pnl_current_to: Optional[str] = None,
+            accounts_db: Optional[str] = None, quote_time_utc: Optional[str] = None) -> dict:
     """Write the short sheet into a ``run_paste`` output folder from its accepted ledger."""
     out = Path(out)
     source = out / "all_rows_with_blocked.csv"
@@ -203,5 +221,10 @@ def publish(out: Path, *, previous_dir: Optional[Path] = None, pnl_current_to: O
         if not prev_src.is_file():
             prev_src = Path(previous_dir) / "native" / "run" / "scored" / "all_scored_with_pnl.csv"
         previous = read_rows(prev_src)
+    actual = None
+    if accounts_db:
+        from gambling.accounts import nhl_cash
+        actual = nhl_cash.load_actual(accounts_db)
     return write(out, read_rows(source), previous=previous, pnl_current_to=pnl_current_to,
-                 score_time_utc=daily.get("started_utc"), run_id=out.name)
+                 score_time_utc=daily.get("started_utc"), run_id=out.name, actual=actual,
+                 quote_time_utc=quote_time_utc)

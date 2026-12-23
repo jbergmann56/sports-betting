@@ -236,7 +236,9 @@ def publish_products(out, *, csv_only, excel_timeout):
         import os
         from . import master_sheet
         master_sheet.publish(out, previous_dir=os.environ.get('NHL_PREVIOUS_RUN') or None,
-                             pnl_current_to=os.environ.get('NHL_PNL_CURRENT_TO') or None)
+                             pnl_current_to=os.environ.get('NHL_PNL_CURRENT_TO') or None,
+                             accounts_db=os.environ.get('NHL_ACCOUNTS_DB') or None,
+                             quote_time_utc=os.environ.get('NHL_QUOTE_TIME_UTC') or None)
     except Exception as exc:
         delivery.write_new(out/'master_sheet_failure.json',
                            {'status':'MASTER_SHEET_FAILED','error':str(exc),'score_receipt_unchanged':True})

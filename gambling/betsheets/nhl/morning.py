@@ -230,6 +230,10 @@ def run(a) -> dict:
         prev = previous_run(runs_root, run_id)
         if prev:
             os.environ["NHL_PREVIOUS_RUN"] = str(prev)
+        accounts = Path(a.accounts_db) if a.accounts_db else data / "accounts" / "accounts.sqlite"
+        if accounts.is_file():          # read-only: actual cash columns and Bet Status (build item D)
+            os.environ["NHL_ACCOUNTS_DB"] = str(accounts)
+        receipt["steps"]["accounts_db"] = str(accounts) if accounts.is_file() else "NOT_FOUND (cash columns show a dash)"
         args = ["--live", "--archive", str(archive), "--schedule", str(sched_dir / "schedule.json"), "--nhl-db",
                 str(work_db), "--accounts-db", str(a.actual_db), "--output", str(out / "capture"), "--date", date]
         for s in specs:
@@ -252,6 +256,14 @@ def run(a) -> dict:
                                                     "--receipts", str(out / "paper_receipts"))
         except RuntimeError as exc:  # e.g. a refresh of a date already enrolled: kept as the first snapshot
             receipt["steps"]["paper_archive"] = f"NOT_ARCHIVED: {exc}"[:400]
+        try:   # seal the scored ledger for the ticket linker (gambling.accounts.nhl_rows)
+            from gambling.accounts import nhl_rows
+            daily_receipt = json.loads((scored / "native" / "daily_receipt.json").read_text(encoding="utf-8"))
+            seal = nhl_rows.write_receipt(scored, quote_as_of_utc=evidence["as_of_utc"],
+                                          score_as_of_utc=daily_receipt.get("started_utc"), run_id=run_id)
+            receipt["steps"]["link_receipt"] = "WRITTEN" if seal else "NOT_WRITTEN (no betsheet_v1.csv or already sealed)"
+        except Exception as exc:
+            receipt["steps"]["link_receipt"] = f"FAILED: {exc}"[:300]
         if not a.no_record:
             receipt["steps"]["checkpoint"] = v11_state.register(store, work_db, ACTOR, parent)["sha256"]
             pin = nhl_runs.pin_run(store, scored, date, f"Claude morning NHL {run_id}")
@@ -282,6 +294,8 @@ def main(argv=None) -> int:
     ap.add_argument("--data-dir", default="data")
     ap.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     ap.add_argument("--actual-db", type=Path, default=DEFAULT_ACTUAL, help="V11 archived actual ledger (research)")
+    ap.add_argument("--accounts-db", help="accounts SQLite for actual cash and Bet Status (read-only; default "
+                    "data/accounts/accounts.sqlite when present)")
     ap.add_argument("--date", help="Central date to score (default today)")
     ap.add_argument("--momentum-html", type=Path, help="saved rendered MomentumNHL page for today")
     ap.add_argument("--no-record", action="store_true", help="write the run folder only; no checkpoint or pins")
