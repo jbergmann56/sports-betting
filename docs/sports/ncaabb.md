@@ -63,7 +63,7 @@ These are the first pieces of the daily preparer above. They build inputs only: 
 
 - **Prior anchor.** The original fixture anchored 2025–26 season-end ratings on a historical prior rebuilt from `NCAABB_DB_CLEAN_REBUILT_2021_2025.csv`, which isn't in this checkout. This module anchors that season on 0 instead: the same algorithm with a different anchor. That's an approximation, and its effect on V4 has not been measured.
 - **`srs_slope_28d`** is not computed yet.
-- **Week boundary, needs Berg's confirmation.** `season_week` is defined as 1 + whole weeks since the season's first scheduled game. No canonical NCAABB week source exists for real dates. This definition decides V4's week-8 early/late cutover.
+- **Week boundary, confirmed by Berg on 2026-12-23.** `season_week` is 1 + whole weeks since the season's first scheduled game. No canonical NCAABB week source exists for real dates, so this definition is the standard. It decides V4's week-8 early/late cutover.
 - **Quotes are pasted, not authenticated.** The input is a manual Bovada paste, so rows built from it carry no Bovada quote time or IDs and stay unauthenticated (`MISSING_PREGAME_RECEIPT` rules apply).
 - **No end-to-end score on the pinned environment yet.** In the authoring sandbox (Python 3.10), a two-game Dec 23 row set passed every schema and timing check `score_ncaabb_v4.py` enforces. Scoring itself needs scikit-learn 1.8.0 on Python ≥ 3.11, and has not been run.
 
