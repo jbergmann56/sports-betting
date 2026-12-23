@@ -213,6 +213,9 @@ that many points. Neither the 34-game Phase 7 validation nor the 31-game
 postseason validation consumes this presentation. Both retain their original
 8 a.m. Central monitoring, grading inputs and locked revisions.
 
+## Moneyline rule, internal-SRS gate (2026-12-22)
+
+`python -m gambling.betsheets.ncaafb.ml_rule --board BOARD --schedule SCHEDULE --output OUT.json` scores the original W8+ moneyline rule with the favorite's SRS taken from the engine (`internal_srs.py`), per Berg's 2026-12-22 decision. Research only; not part of `ncaafb-refresh`. Cutoff 10 is not recalibrated on this scale. See the [decision record](../research/decisions/2026-12-22-ncaafb-internal-srs-moneyline-gate.md).
 ## Reconciled cash on the daily sheet (2026-12-22)
 
 The 4W and YTD columns of the shared eight-column view now read verified original pre-bet links (see the NCAAFB section of `docs/betsheets/attribution-spec.md`). Figures are research-cohort history by release, market and segment, and every row of a cohort shows the same figure. A dash means unavailable, with the reason in the row's detail and in `cash_window_status`. Run `accounts import` then `accounts link` before the daily refresh, or the cells stay empty.

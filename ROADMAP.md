@@ -1299,6 +1299,12 @@ Implemented an opt-in running account history store and independent 4W and calen
   passed in a separate copy using unconverted `git show d6d1c0c:<path>`
   bytes. Archived evidence was left untouched.
 
+## NCAAFB moneyline internal-SRS gate (2026-12-22)
+
+- [x] Gate input decision (Berg 2026-12-22): engine SRS, cutoff 10 unchanged.
+- [x] `internal_srs.py` and `ml_rule.py` with tests; frozen-feature parity on the 2026-12-22 run.
+- [ ] Recalibrate or confirm the cutoff on the engine scale (needs the Week 12-13 archived rows and ChatGPT review).
+- [ ] Decide whether to add the rule as a release in the 7 AM `ncaafb-refresh` combined sheet (pinned hashes and row counts need their own change).
 ## 2026-12-22 · NCAAFB ticket linker and 4W / YTD cash
 
 - [x] `gambling/accounts/ncaafb_rows.py` reads sealed NCAAFB run ledgers. `sheet_links.SPORTS` adds NCAAFB.

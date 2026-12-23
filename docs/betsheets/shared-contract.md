@@ -392,6 +392,9 @@ A configured export verifies current sources at export time. Its only cash cohor
 
 The NBA private delivery extension carries independent 4W and YTD ticket counts, net dollars and coverage metadata. Scoring records exclude the `nba_cash_` fields. Preserve the original model columns and the eight-column display. See [NBA window rules](../reconciliation/2026-12-21-nba-cash-windows.md).
 
+### NCAAFB moneyline rule (`ml_rule`)
+
+Input: a Bovada board (`board_input.json` or paste-board CSV) and an R13-schema schedule. Output: one JSON row per full-game price pair with status `SCORED`, `NOT_MODEL_SELECTED`, `UNSCORED_SRS_GATE` or `UNSCORED_MISSING_PRICE`, `gate_version`, `adjusted_kelly` null with status `UNAVAILABLE`, `production` `NO`. A favorite with no engine rating is never filled from another source.
 ## NCAAFB cash cells (2026-12-22)
 
 The NCAAFB inline view fills `four` and `year` only from verified original pre-bet cohort links (release, market, segment) through the shared window rules; every other state is a dash with its status. See `docs/betsheets/attribution-spec.md`.
