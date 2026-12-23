@@ -13,4 +13,15 @@ if /i "%~1"=="scheduled" powershell -NoProfile -Command "Start-Sleep 60; $n=0; w
 ".venv\Scripts\python.exe" -m gambling morning NFL >> "data\logs\morning_nfl.log" 2>&1
 set RC=%ERRORLEVEL%
 echo exit %RC% >> "data\logs\morning_nfl.log"
+rem After the run (2026-12-23); none of these change the run's exit code or write the run folder.
+rem 1. Off-PC copy of the NFL run folders (adds/updates only, never deletes); skipped when G: is not available.
+if exist "G:\My Drive\Analytics\Gambling" robocopy "data\daily\NFL" "G:\My Drive\Analytics\Gambling\run_archive\daily\NFL" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\nfl-checks.log"
+rem 2. Read-only checks: re-verify the newest sealed run, and the seven-day schedule proof through yesterday.
+if "%NFL_MODE%"=="scheduled" (
+  echo ==== %DATE% %TIME% NFL checks ==== >> "data\logs\nfl-checks.log"
+  ".venv\Scripts\python.exe" -m scripts.verify_nfl_run --latest --data data >> "data\logs\nfl-checks.log" 2>&1
+  call echo verify_run exit %%ERRORLEVEL%% >> "data\logs\nfl-checks.log"
+  ".venv\Scripts\python.exe" -m scripts.verify_nfl_schedule --data data --through yesterday --commit HEAD > "data\logs\nfl-phase10-latest.json" 2>&1
+  call echo verify_schedule exit %%ERRORLEVEL%% >> "data\logs\nfl-checks.log"
+)
 exit /b %RC%

@@ -33,7 +33,11 @@ SHORT_LABELS = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model
                 "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)",
                 # sport-specific additions (the standard allows them; columns 1-24 are never removed or renamed)
                 "Stale-champion EV", "Stale-champion tier", "nfelo p(win)", "nfelo status",
-                "Odds", "Contract ID", "Full Kelly Basis", "Release Adjusted Kelly", "nfelo EV Basis"]
+                "Odds", "Contract ID", "Full Kelly Basis", "Release Adjusted Kelly", "nfelo EV Basis",
+                # nfl/5 data points (2026-12-23): actual cash windows and opening price, also on the Tableau
+                # _current copy of this sheet. Account values; a missing window shows its coverage status, never $0.
+                "4W Bets", "4W Cash P&L", "4W Coverage", "YTD Bets", "YTD Cash P&L", "YTD Coverage",
+                "Opening Line", "Opening Odds", "Opening Quote CT", "Line From Open", "Price From Open (decimal)"]
 DASH = "\u2014"
 
 
@@ -329,6 +333,19 @@ def adjusted_kelly(r: Mapping) -> tuple:
     return None, DASH
 
 
+def _ct_text(utc):
+    """UTC ISO instant -> 'MM/DD h:mm AM CT'; blank stays blank."""
+    if not utc:
+        return None
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        t = datetime.fromisoformat(str(utc).replace("Z", "+00:00")).astimezone(ZoneInfo("America/Chicago"))
+    except ValueError:
+        return str(utc)
+    return t.strftime("%m/%d %I:%M %p").replace(" 0", " ").lstrip("0") + " CT"
+
+
 def short_rows(built: list[dict], positive: list[dict], pnl_current_to: Optional[str] = None) -> list[dict]:
     """The short sheet is a filter over the v1 rows: every positive-EV signal plus signals removed since the previous
     run. Nothing is re-scored; unavailable values show a dash (never zero).
@@ -382,7 +399,14 @@ def short_rows(built: list[dict], positive: list[dict], pnl_current_to: Optional
                "nfelo EV Basis": (None if nfelo is None else "Provisional binary, tie unknown"
                                   if r["market"] == "Moneyline" else "Half-point spread"),
                "Contract ID": r.get("contract_id") or contract_id(r), "Odds": r.get("american_odds"),
-               "Full Kelly Basis": r.get("full_kelly_basis"), "Release Adjusted Kelly": r.get("adjusted_kelly")}
+               "Full Kelly Basis": r.get("full_kelly_basis"), "Release Adjusted Kelly": r.get("adjusted_kelly"),
+               "4W Bets": r.get("nfl_cash_4w_bets"), "4W Cash P&L": r.get("nfl_cash_4w_pnl"),
+               "4W Coverage": r.get("nfl_cash_4w_status"), "YTD Bets": r.get("nfl_cash_ytd_bets"),
+               "YTD Cash P&L": r.get("nfl_cash_ytd_pnl"), "YTD Coverage": r.get("nfl_cash_ytd_status"),
+               "Opening Line": r.get("nfl_open_line"), "Opening Odds": r.get("nfl_open_odds"),
+               "Opening Quote CT": _ct_text(r.get("nfl_open_as_of_utc")),
+               "Line From Open": r.get("nfl_open_line_change"),
+               "Price From Open (decimal)": r.get("nfl_open_decimal_change")}
         out.append({lab: (DASH if c._blank(row.get(lab)) else row[lab]) for lab in SHORT_LABELS})
     return out
 

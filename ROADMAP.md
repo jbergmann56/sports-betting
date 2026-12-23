@@ -1,5 +1,13 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL · Tableau sheet columns, Drive copy and daily checks · December 23, 2026
+
+- [x] The nfl/5 cash windows and opening price are on `master_betsheet_pos_ev`, so they reach the Tableau `_current` copy.
+- [x] `morning_nfl.bat` copies NFL run folders to Drive after each run, and runs the read-only latest-run verification and the seven-day schedule proof (`data\logs\nfl-checks.log`, `nfl-phase10-latest.json`).
+- [x] The schedule proof reads `scripts/betsheet_schedule.json` from 12/23 (7:30 AM only, through 1/10). Before this, it would have counted the removed game-day triggers as missed runs.
+- [ ] Deploy on the PC with `apply_betsheet_update.ps1 -Commit <merged sha>`, then the first scheduled v5 run and checks on 12/23.
+- No score, tier, release, authorization or sizing change.
+
 ## D1 · NBA scheduler branch reconciled into `main` · December 22, 2026
 
 - [x] Merged `local/nba-deploy-20261218` (`af996cc`, 14 squashed deploy commits) into `main`. Branch-only work now on `main`: NBA CLV game coverage and the prospective 75-second final sample, R3 shadow-total and live-flag records, and the December 20–21 NBA status lines. Main keeps linker /6, NCAAFB file rows and the #146 tracked-YTD port (identical to the branch code). No score, tier, release, authorization or sizing change.
