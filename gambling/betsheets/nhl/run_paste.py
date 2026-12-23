@@ -231,6 +231,16 @@ def publish_products(out, *, csv_only, excel_timeout):
         delivery.write_new(out/'display_delivery_failure.json',
                            {'status':'DISPLAY_DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
         failed = True
+    try:
+        # Standard short sheet (master_betsheet_pos_ev) from the same accepted ledger.
+        import os
+        from . import master_sheet
+        master_sheet.publish(out, previous_dir=os.environ.get('NHL_PREVIOUS_RUN') or None,
+                             pnl_current_to=os.environ.get('NHL_PNL_CURRENT_TO') or None)
+    except Exception as exc:
+        delivery.write_new(out/'master_sheet_failure.json',
+                           {'status':'MASTER_SHEET_FAILED','error':str(exc),'score_receipt_unchanged':True})
+        failed = True
     if not csv_only:
         excel_status = delivery.deliver(out,excel_timeout)
         if excel_status != 0:

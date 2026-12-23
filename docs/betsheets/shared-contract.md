@@ -440,3 +440,7 @@ The NCAAFB daily workbook now carries `master_betsheet_pos_ev` (also `master_bet
 Baseline = published SP+ (moneyline, unverified), Adjusted Kelly = dash with basis (joint optimizer not recovered), Qualification, Bet Status
 (linked tickets by event, market and side) and Signal Status (against the previous sealed run) are separate fields; the look-back columns are
 dashes with the reason printed under the table.
+
+### NHL short sheet (2026-12-23)
+
+NHL now writes `master_betsheet_pos_ev` with the standard columns 1-24 (external baseline PuckCast) and NHL additions after column 24, plus `betsheet_v1.csv`. See `docs/sports/nhl.md` (C).
