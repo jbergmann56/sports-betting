@@ -33,6 +33,10 @@ class ModeldataDelta(unittest.TestCase):
         (run / "native/daily_receipt.json").write_text('{"status": "COMPLETE_OFFLINE_RESEARCH"}')
         s = open_store(self.after, migrate=False)
         self.rid = nhl_runs.pin_run(s, run, "2026-12-14", "test")["run_id"]
+        from gambling.modeldata import nhl_results
+        self.ds = nhl_results.register_official(
+            s, b"2026-10-13,2026020092,2,OFF,2026-10-13T22:30:00Z,BUF,MTL,3,4,SO\n",
+            b"2026-10-13,200,1,cf5c,2026-12-23T05:14:39.087Z,16\n")
         s.con.close()
 
     def tearDown(self):
@@ -52,6 +56,8 @@ class ModeldataDelta(unittest.TestCase):
             self.assertEqual(self.count(self.live, t), self.count(self.after, t), t)
         s = open_store(self.live, migrate=False)
         self.assertEqual(nhl_runs.verify_run(s, self.rid)["result"], "MATCH")
+        self.assertEqual(s.status(self.ds["version_id"]), "STAGED")
+        self.assertEqual(r["rows"]["md_dataset_rows"], 1)
         s.con.close()
         a2 = delta.apply(self.root / "d.sqlite", self.live, None)
         self.assertEqual(sum(a2["inserted"].values()), 0)
@@ -77,6 +83,16 @@ class ModeldataDelta(unittest.TestCase):
         Path(str(self.live) + "-journal").write_bytes(b"")
         with self.assertRaisesRegex(delta.DeltaError, "journal"):
             delta.apply(self.root / "d2.sqlite", self.live, None)
+
+    def test_dataset_version_id_taken_in_live_refuses(self):
+        delta.export(self.before, self.after, self.root / "d.sqlite")
+        s = open_store(self.live, migrate=False)
+        from gambling.modeldata import nhl_results
+        nhl_results.register_official(s, b"2026-10-17,2026020126,2,OFF,2026-10-17T23:00:00Z,BUF,MTL,3,4,OT\n",
+                                      b"2026-10-17,200,1,77c2,2026-12-23T05:14:39.917Z,14\n")
+        s.con.close()
+        with self.assertRaisesRegex(delta.DeltaError, "differs"):
+            delta.apply(self.root / "d.sqlite", self.live, None)
 
 
 if __name__ == "__main__":
