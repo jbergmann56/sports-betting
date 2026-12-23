@@ -1410,3 +1410,14 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-23 NHL D: account linker /7 adds NHL (sealed `nhl morning` runs only, research attribution). The master sheet fills actual cash columns 12–15 (YTD cohort) and Bet Status. Tests: test_nhl_links 9 OK; linker and weekly-report fixtures updated (the NHL ticket moves from UNSUPPORTED_SPORT to PRE_ARCHIVE).
 - 2026-12-23 Linker /8 `user_paste_prebet` (approved separate basis, NHL and NCAAFB): `gambling/accounts/paste_links.py`, accounts migration `0007_ticket_paste_links`, weekly report /4 (`user_paste_links.csv`, `user_paste_segment_pnl.csv`). Strict `ticket_sheet_links` rows identical to /7 on a copy of the live accounts DB (1,845 rows); 84 NHL tickets gain paste links (66 exact, 17 price difference, 1 against model), 0 NCAAFB. Tests: test_paste_links 7 OK; with the linker, NHL, NCAAFB and weekly-report suites 86 OK.
   - [ ] Deploy to the scheduler checkout before any `accounts link` applies `0007` to the live accounts DB.
+- 2026-12-23 NCAABB daily preparer, first pieces ([details](docs/sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23)):
+  - [x] Point-in-time current-season SRS/OSRS/def-allowance generator (`gambling/features/ncaabb_current_srs.py`).
+  - [x] V4 feature-row builder from a parsed Bovada paste (`gambling/features/ncaabb_feature_row.py`).
+  - Tests: `scripts/test_ncaabb_current_srs.py` 3 and `scripts/test_ncaabb_feature_row.py` 5. On Windows, 8/8 passed when called directly; not in CI.
+  - [ ] Berg to confirm the `season_week` definition (decides V4's week-8 cutover).
+  - [ ] Replace the zero prior anchor with the historical 2021–2025 rebuild, or measure its effect on V4.
+  - [ ] Compute `srs_slope_28d`.
+  - [ ] Score a live row set end to end on the pinned environment.
+  - [ ] Wire into a daily NCAABB pipeline (not started).
+  - [ ] Move the tests under `tests/` so CI runs them.
+

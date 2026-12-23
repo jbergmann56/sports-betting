@@ -174,6 +174,10 @@ The NFL archive replay dispatches by stored pipeline version. Versions 1–3 pre
 
 The accounts linker checks the original Bovada response against fetch_attempts and quote_observations, then requires placement before both recorded starts or the event-specific reviewed official bound. The existing append-only schema stores detailed evidence in reason. No migration. See the [P0 verification](reconciliation/2026-12-21-nba-p0-verification.md).
 
+## NCAABB current-season features (in progress, 2026-12-23)
+
+`gambling/features/ncaabb_current_srs.py` computes point-in-time current-season SRS, OSRS and defensive-allowance ratings from the public SportsDataverse schedule feed. `gambling/features/ncaabb_feature_row.py` builds V4-scorer input rows from a parsed Bovada paste and those ratings. Both are input builders only: nothing calls them from a pipeline or scheduler yet. The known gaps are listed in [NCAABB](sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23).
+
 ## NCAABB running history
 
 An optional private ncaabb.json beside the accounts database enables the original-score ledger. The configuration names accounts, model and store (a dedicated ncaabb_history.sqlite) as absolute paths. Its evidence mapping binds review, archive_a, archive_b and the reviewed scoring ZIP filenames to path and sha256. Keep all these inputs and outputs outside version control. The review hash freezes the initial verified set. New receipts come from exact champion account links, recorded baseline scores or explicit original_prebet references. Both release aliases must resolve to the registered V4 release.

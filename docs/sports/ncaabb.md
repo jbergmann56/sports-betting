@@ -46,6 +46,29 @@ The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes prec
 - A V5 shadow adapter.
 - Reconciling the Nov 6–10 user-database NCAABB batches (V4 and V5) against this adapter.
 
+## Current-season ratings and V4 feature rows (in progress, 2026-12-23)
+
+These are the first pieces of the daily preparer above. They build inputs only: neither module scores, writes a sheet, runs on a schedule, or changes any release or authorization.
+
+- **Ratings.** `gambling/features/ncaabb_current_srs.py` ports the ridge-graph solve (prior weight 5) from the golden fixture's `prepare_and_score.py::solve_season` and adds a point-in-time cutoff. It produces SRS, OSRS and defensive allowance for any current-season date. Only games completed before the cutoff count.
+  - **Source:** the SportsDataverse ESPN men's college basketball schedule release, the same source the Nov 1 fixture used.
+  - **D1 filter:** both conference IDs present. That gives 365 teams.
+  - **Prior layer:** exposed separately (`season_end_ratings`, `prior_and_current_ratings`, `games_played_before`).
+- **Feature rows.** `gambling/features/ncaabb_feature_row.py` turns a board parsed by `gambling/betsheets/ncaabb_operational/bovada_paste.py`, plus those ratings, into the column set `legacy_models/ncaabb_v4/score_ncaabb_v4.py` requires.
+  - **Matching:** team names use the fixture's normalization, and neutral site and tip time are cross-checked against the schedule.
+  - **Rating layers:** both layers are always present, because the scorer chooses between them itself (`week_early`).
+  - **Unmatched teams:** a team that can't be matched gives a `BLOCKED` row, not a guess.
+
+**Known gaps (open):**
+
+- **Prior anchor.** The original fixture anchored 2025–26 season-end ratings on a historical prior rebuilt from `NCAABB_DB_CLEAN_REBUILT_2021_2025.csv`, which isn't in this checkout. This module anchors that season on 0 instead: the same algorithm with a different anchor. That's an approximation, and its effect on V4 has not been measured.
+- **`srs_slope_28d`** is not computed yet.
+- **Week boundary, needs Berg's confirmation.** `season_week` is defined as 1 + whole weeks since the season's first scheduled game. No canonical NCAABB week source exists for real dates. This definition decides V4's week-8 early/late cutover.
+- **Quotes are pasted, not authenticated.** The input is a manual Bovada paste, so rows built from it carry no Bovada quote time or IDs and stay unauthenticated (`MISSING_PREGAME_RECEIPT` rules apply).
+- **No end-to-end score on the pinned environment yet.** In the authoring sandbox (Python 3.10), a two-game Dec 23 row set passed every schema and timing check `score_ncaabb_v4.py` enforces. Scoring itself needs scikit-learn 1.8.0 on Python ≥ 3.11, and has not been run.
+
+**Tests.** `scripts/test_ncaabb_current_srs.py` (3) and `scripts/test_ncaabb_feature_row.py` (5) are pytest-style and are outside `unittest discover -s tests`, so CI does not run them. On Windows (Python 3.12.7, scikit-learn 1.8.0), 8/8 passed on 2026-12-23 when each test function was called directly. pytest isn't installed in the project environment.
+
 ## Required model audit
 
 Audit early-season feature completeness, moneyline orientation, champion vs shadow, T-Rank baseline if actually available and model-specific Kelly calibration.
