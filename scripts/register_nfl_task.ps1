@@ -2,13 +2,12 @@
 # Times are the PC's local time (Central). It scores and records only; it never places a wager.
 $bat = Join-Path (Split-Path -Parent $PSScriptRoot) 'scripts\morning_nfl.bat'
 if (-not (Test-Path $bat)) { throw "not found: $bat" }
-$end = '2027-01-11T23:59:00'    # the day after the last scheduled Week 18 game
+$end = '2027-01-10T23:59:59'    # last regular-season day (Week 18, Jan 9-10, 2027)
 
-# Owner setting 2026-12-22: every sport's bet sheet runs at 7:00 AM and 4:30 PM Central, daily (game-window and
-# one-off runs removed). A scheduled run waits for a running NBA task (morning_nfl.bat).
+# Owner setting 2026-12-22 (scripts\betsheet_schedule.json): NFL once a day at 7:30 AM Central, regular season only.
+# A scheduled run waits for a running NBA task (morning_nfl.bat). set_betsheet_schedule.ps1 applies the setting.
 $triggers = @(
-    New-ScheduledTaskTrigger -Daily -At '7:00 AM'
-    New-ScheduledTaskTrigger -Daily -At '4:30 PM'
+    New-ScheduledTaskTrigger -Daily -At '7:30 AM'
 )
 foreach ($t in $triggers) { $t.EndBoundary = $end }
 $action = New-ScheduledTaskAction -Execute $bat -Argument 'scheduled'

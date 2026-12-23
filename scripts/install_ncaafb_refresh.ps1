@@ -49,9 +49,10 @@ if ($prior) {
     Set-ScheduledTask -InputObject $prior
     return
 }
-# Owner setting 2026-12-22: 7:00 AM and 4:30 PM Central, daily.
-$trigger = @((New-ScheduledTaskTrigger -Daily -At '07:00'), (New-ScheduledTaskTrigger -Daily -At '16:30'))
-foreach ($t in $trigger) { $t.EndBoundary = '2027-01-27T23:59:59' }
+# Owner setting 2026-12-22 (scripts\betsheet_schedule.json): 7:30 AM Central, regular season only (ended 2026-12-12;
+# set_betsheet_schedule.ps1 disables the task outside the season).
+$trigger = New-ScheduledTaskTrigger -Daily -At '07:30'
+$trigger.EndBoundary = '2026-12-12T23:59:59'
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 Register-ScheduledTask -TaskName $task -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description "Read-only NCAAFB research through January 27, 2027. $commit" -Force
