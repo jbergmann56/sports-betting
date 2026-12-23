@@ -73,3 +73,24 @@ class BetStatus(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CalendarYTD(unittest.TestCase):
+    """Phase 8 'ytd' exists only when coverage reaches January 1 Central of the cutoff's year."""
+
+    def test_rolling_adds_ytd_only_with_january_coverage(self):
+        from datetime import datetime, timezone
+        from unittest import mock
+        import scripts.research.nfl_phase8 as p8
+        row = dict(ticket_status="SETTLED", settled_utc="2027-01-04T03:00:00+00:00")
+        with mock.patch.object(p8, "summarize", side_effect=lambda rows: len(rows)):
+            late = p8.rolling([row], datetime(2026, 9, 20, 5, tzinfo=timezone.utc),
+                              datetime(2027, 1, 10, tzinfo=timezone.utc))
+            self.assertEqual(late["ytd"], 1)
+            self.assertEqual(list(late)[-1], "to_date")
+            short = p8.rolling([row], datetime(2027, 1, 2, tzinfo=timezone.utc),
+                               datetime(2027, 1, 10, tzinfo=timezone.utc))
+            self.assertNotIn("ytd", short)
+            prior = p8.rolling([], datetime(2026, 9, 20, 5, tzinfo=timezone.utc),
+                               datetime(2026, 12, 22, tzinfo=timezone.utc))
+            self.assertNotIn("ytd", prior)

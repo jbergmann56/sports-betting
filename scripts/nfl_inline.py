@@ -49,9 +49,10 @@ def windows(report, accounts):
     stop = end.date() - timedelta(days=end.weekday())
     key = f"{stop - timedelta(days=1)}/4w"
     four = cohorts(report["windows"][key]) if key in report["windows"] else {}
-    # to_date can only stand for YTD when the original export begins at the year boundary.
-    complete = start == datetime(end.year, 1, 1, tzinfo=CT)
-    year = cohorts(report["windows"]["to_date"]) if complete else {}
+    # Calendar YTD: Phase 8's "ytd" window exists only when coverage reaches January 1 Central of the cutoff's year;
+    # older reports fall back to to_date when the export itself begins at the year boundary.
+    complete = "ytd" in report["windows"] or start == datetime(end.year, 1, 1, tzinfo=CT)
+    year = cohorts(report["windows"].get("ytd") or report["windows"]["to_date"]) if complete else {}
     note = f"Linked settlements {start:%Y-%m-%d} through {end:%Y-%m-%d %H:%M} CT. "
     note += f"4W through {key[:10]}. " if key in report["windows"] else "4W unavailable. "
     if not complete:
