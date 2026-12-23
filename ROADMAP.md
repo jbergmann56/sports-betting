@@ -1413,11 +1413,10 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-23 NCAABB daily preparer, first pieces ([details](docs/sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23)):
   - [x] Point-in-time current-season SRS/OSRS/def-allowance generator (`gambling/features/ncaabb_current_srs.py`).
   - [x] V4 feature-row builder from a parsed Bovada paste (`gambling/features/ncaabb_feature_row.py`).
-  - Tests: `scripts/test_ncaabb_current_srs.py` 3 and `scripts/test_ncaabb_feature_row.py` 5. On Windows, 8/8 passed when called directly; not in CI.
+  - Tests: `tests/test_ncaabb_current_srs.py` 3 and `tests/test_ncaabb_feature_row.py` 5 (unittest; moved from `scripts/`). 8/8 OK on Windows; the CI golden-replay job runs them with the pinned model environment.
   - [ ] Berg to confirm the `season_week` definition (decides V4's week-8 cutover).
   - [ ] Replace the zero prior anchor with the historical 2021–2025 rebuild, or measure its effect on V4.
   - [ ] Compute `srs_slope_28d`.
   - [ ] Score a live row set end to end on the pinned environment.
   - [ ] Wire into a daily NCAABB pipeline (not started).
-  - [ ] Move the tests under `tests/` so CI runs them.
 

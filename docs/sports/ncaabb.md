@@ -67,7 +67,7 @@ These are the first pieces of the daily preparer above. They build inputs only: 
 - **Quotes are pasted, not authenticated.** The input is a manual Bovada paste, so rows built from it carry no Bovada quote time or IDs and stay unauthenticated (`MISSING_PREGAME_RECEIPT` rules apply).
 - **No end-to-end score on the pinned environment yet.** In the authoring sandbox (Python 3.10), a two-game Dec 23 row set passed every schema and timing check `score_ncaabb_v4.py` enforces. Scoring itself needs scikit-learn 1.8.0 on Python ≥ 3.11, and has not been run.
 
-**Tests.** `scripts/test_ncaabb_current_srs.py` (3) and `scripts/test_ncaabb_feature_row.py` (5) are pytest-style and are outside `unittest discover -s tests`, so CI does not run them. On Windows (Python 3.12.7, scikit-learn 1.8.0), 8/8 passed on 2026-12-23 when each test function was called directly. pytest isn't installed in the project environment.
+**Tests.** `tests/test_ncaabb_current_srs.py` (3) and `tests/test_ncaabb_feature_row.py` (5) are unittest tests. They skip without numpy, pandas and scipy, so the contracts CI job (openpyxl only) skips them. The golden-replay job, which installs `requirements-models.txt`, runs them. 8/8 passed on Windows (Python 3.12.7, scikit-learn 1.8.0) on 2026-12-23.
 
 ## Required model audit
 
