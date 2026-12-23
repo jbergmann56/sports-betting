@@ -126,3 +126,35 @@ class PnlCurrentTo(unittest.TestCase):
 def rows_bom(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
+
+
+class SlateFailureIsolation(unittest.TestCase):
+    """A scorer failure on one date is reported for that date and never stops the run (12/14 incident)."""
+
+    def test_scorer_exception_is_a_date_problem_not_a_crash(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("gambling.pipeline.nba_run.run_nba_daily",
+                           side_effect=RuntimeError("R4 frozen scorer failed: Quotes must have twelve fields")):
+            with self.assertRaises(PipelineError) as ctx:          # every date failed, so nothing to combine
+                run_nba_board(r4.CAPTURE_20261112, Path(d), None, now=NOW)
+        self.assertIn("SCORER_FAILED: RuntimeError", str(ctx.exception))
+
+
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
+class UnrecordedSlateSweep(unittest.TestCase):
+    """Sealed slates without a database record are recorded by the next run's sweep, once."""
+
+    def test_sweep_records_sealed_slates_once(self):
+        from gambling import db as dbm
+        from gambling.cli import _record_unrecorded_nba_slates
+        from gambling.config import Paths
+        with tempfile.TemporaryDirectory() as d:
+            paths = Paths(Path(d) / "data")
+            run = run_nba_board(r4.CAPTURE_20261112, paths.data_dir, None, now=NOW, authority=registry_authority())
+            con = dbm.connect(paths.database)                       # empty schema, no frozen import needed
+            dbm.apply_migrations(con)
+            con.close()
+            first = _record_unrecorded_nba_slates(paths)
+            self.assertEqual(first, [f"NBA:{date}:{run['run_id']}" for date in run["dates"]])
+            self.assertEqual(_record_unrecorded_nba_slates(paths), [])      # idempotent
