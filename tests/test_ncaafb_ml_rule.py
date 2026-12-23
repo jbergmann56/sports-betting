@@ -1,5 +1,5 @@
 """Original NCAAFB W8+ ML rule: parity with the archived Week 12 arithmetic and gate behaviour."""
-import csv, json, tempfile, unittest
+import csv, json, tempfile, unittest, importlib.util
 from math import exp, log
 from pathlib import Path
 
@@ -116,6 +116,7 @@ class Board(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ml_rule.load_srs_receipt(p)
 
+    @unittest.skipUnless(__import__('importlib').util.find_spec('numpy'), 'numpy not installed (research stack)')
     def test_cli_end_to_end_write_once(self):
         sched = self.d / "s.csv"
         sched.write_text("game_id,season,week,start_date,completed,neutral_site,away_points,home_points,a,h,season_type,away_division,home_division\n"
