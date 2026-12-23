@@ -228,3 +228,5 @@ is missing or has no link run the sheets state the status instead. No change to 
 ### Model Comparison and SP+ Benchmark sheets (2026-12-22)
 
 `ncaafb/model_comparison.py` builds both sheets from sealed ledger rows; no rescoring, no change to tiers or permissions.
+
+SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.

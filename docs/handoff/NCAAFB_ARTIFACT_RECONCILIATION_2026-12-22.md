@@ -22,19 +22,20 @@ Only the text of the handoff report reached this session. The workbook parity ch
 |---|---|---|
 | A. Model Comparison (Champion, Challenger, Shadow V3, ML rule, PFPA total, Phase 6, Phase 7, W8) | PARTIAL → implemented this change from ledger rows | Per-model EV and conditional-EV columns already in `All records`/`Moneyline consensus` (`ncaafb_daily.render_ledger`). New `ncaafb/model_comparison.py` adds a one-row-per-contract sheet with every role's EV, conditional EV and status/reason, agreement. Equivalence with the historical combined sheet is NOT demonstrated (original not available). |
 | B. SP+ Benchmark | PARTIAL | `spplus_descriptive.py`, `spplus_normalize.py` match exact team and kickoff pairs and keep `NORMALIZED_UNVERIFIED` / `TIME_OR_FORECAST_MISMATCH`; `SP+ unverified` sheet exists; source captures `data/benchmarks/ncaafb/spplus_20261201_*`, `…20261205_*`. New `SP+ Benchmark` sheet separates SP+ from native p_win and shows differences. Published-SRS and SP+ raw archives for Weeks 12/13: MISSING. |
-| C. Internal SRS | PARTIAL | Implementation in open PR #133 (`internal_srs.py`, `ml_rule.py`); not on `main`. Gate decision conflict below. |
+| C. Internal SRS | PARTIAL | Implementation in open PR #133 (`internal_srs.py`, `ml_rule.py`); not on `main`. Roles resolved below. |
 | D. Adjusted Kelly / joint optimizer | BLOCKED | `docs/sports/ncaafb.md` (Adjusted Kelly null with reason "Joint sizing not run; current exposure not reconciled"). Not substituted. |
 | E. Phase 6 / Phase 7 / W8 frozen releases | PRESENT (repo pins) | `scripts/research/ncaafb_p6.py` (`MODEL_SHA` pinned `916c1902…`), `ncaafb_p6_inputs.json`, `ncaafb_p7.py`, `morning_phases.CALIBRATION_SHA` (`a3b8ad75…`), `morning_challenger.py`. ChatGPT-side originals not recovered; repo pins are the authority. |
 | F. Paper P&L / historical segments | PARTIAL | `Paper results`, `Paper performance` sheets; adapter's `paper_reference_*` cites `R13 evidence/paper_forward_segments.csv`, which is not in the repo. Paper stays separate from cash. |
 | G. Postseason features | PARTIAL | `bowl_inputs.py`, `ncaafb_postseason_context.py`, review scripts. Pregame injury/opt-out snapshots: MISSING; none backfilled. |
 | Cash 4W/YTD, coverage | PRESENT | PR #134, #137, #140. |
 
-## Gate decision conflict (needs Berg)
+## SRS roles (resolved by Berg, 2026-12-22)
 
-The handoff says published SRS stays authoritative for the cutoff-10 moneyline gate and internal SRS is diagnostic unless
-separately approved. Berg decided on 2026-12-22 that internal SRS replaces published SRS (PR #133, still open and unmerged).
-`main` therefore still uses the published-SRS rule. ChatGPT's own checkpoint found Auburn crossing the cutoff under internal
-SRS; independent review of #133 should address that case.
+Internal SRS is the cutoff-10 moneyline gate input. Published SRS is a comparison only: it is used to check that the
+internal calculation stays accurate (internal values reproduced within 1e-8 for Week 9; 16 of 17 Week 10/11 classifications
+agreed, Auburn crossed the cutoff). A published value never gates a row. The ChatGPT handoff text that keeps published SRS
+authoritative predates this decision and is superseded. PR #133 implements the internal-SRS gate and is still open, so `main`
+still uses the published-SRS rule until it merges.
 
 ## Unresolved research list for ChatGPT
 

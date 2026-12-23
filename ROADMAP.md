@@ -1311,3 +1311,5 @@ Implemented an opt-in running account history store and independent 4W and calen
 - 2026-12-22: NCAAFB daily workbook carries all cash datapoints (typed 4W/YTD columns, Hist. P&L/$/Bet from verified windows, `Account cash` and `Cash link coverage` sheets). Inline view development paused at Berg's direction. Tests: `tests.test_ncaafb_links` 26 OK; NCAAFB subset 290 OK (4 skipped).
 
 - 2026-12-22: NCAAFB Model Comparison and SP+ Benchmark workbook sheets; artifact reconciliation recorded in `docs/handoff/NCAAFB_ARTIFACT_RECONCILIATION_2026-12-22.md` (five ChatGPT files not yet received; Adjusted Kelly still BLOCKED). Tests: NCAAFB subset 292 OK (4 skipped).
+
+- 2026-12-22: SRS roles recorded: internal SRS gates the NCAAFB moneyline rule; published SRS is comparison only (Berg). PR #133 still to merge.

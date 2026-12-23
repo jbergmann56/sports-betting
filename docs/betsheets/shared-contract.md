@@ -413,3 +413,5 @@ The daily workbook adds `Model Comparison` (one row per priced contract; each mo
 status or reason; agreement) and `SP+ Benchmark` (moneylines; published SP+ probability, margin, status and source beside
 native p_win and the difference). Values are copied from ledger rows; blanks are not zero; SP+ remains unverified external
 evidence. See `docs/handoff/NCAAFB_ARTIFACT_RECONCILIATION_2026-12-22.md`.
+
+SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
