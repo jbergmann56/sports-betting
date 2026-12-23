@@ -490,7 +490,43 @@ def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
     for d in run["dates"]:
         rc = max(rc, _record_run(paths, Path(run["run_dir"]) / "slates" / d))
         rc = max(rc, _pin_nba_run(paths, Path(run["run_dir"]) / "slates" / d))
+    _record_unrecorded_nba_slates(paths)
     return rc
+
+
+def _record_unrecorded_nba_slates(paths: Paths) -> list[str]:
+    """Record every sealed NBA slate folder the database does not have yet.
+
+    A slate can be sealed on disk without a record when its run stopped on a later date (12/14: the 12/18 slate's
+    scorer failed after 12/14 was sealed) or a run was made without recording. The account linker reads recorded
+    runs only, so such a slate's bets could never be attributed. Only slates whose seal verifies INTACT are
+    recorded; a failure is reported and never stops the run."""
+    from . import db as dbm
+    from .accounts.sheet_links import ADMISSIBLE_SEAL, evidence_status
+    from .pipeline.record import RecordError, record_run
+    done = []
+    try:
+        con = dbm.open_database(paths)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  unrecorded-slate sweep skipped: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return done
+    try:
+        known = {k for (k,) in con.execute("SELECT run_key FROM pipeline_runs WHERE sport='NBA'")}
+        for sdir in sorted((paths.data_dir / "daily" / "NBA" / "runs").glob("*/*/slates/*")):
+            key = f"NBA:{sdir.name}:{sdir.parents[1].name}"
+            if key in known or not (sdir / "run_archive.json").is_file() or evidence_status(sdir) != ADMISSIBLE_SEAL:
+                continue
+            try:
+                r = record_run(con, sdir)
+            except (RecordError, Exception) as exc:  # noqa: BLE001
+                print(f"  NOT RECORDED (sweep) {key}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                continue
+            if r.get("recorded"):
+                done.append(r["run_key"])
+                print(f"  recorded earlier sealed slate {r['run_key']}: {r['rows']} sheet rows")
+    finally:
+        con.close()
+    return done
 
 
 def _pin_nba_run(paths: Paths, run_dir: Path) -> int:

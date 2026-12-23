@@ -181,3 +181,12 @@ The [closing-line tracker](../operations/nba-clv.md) retains original public-fee
 ## NBA cash windows · December 21, 2026
 
 Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.
+
+## Linker /6 and unrecorded-slate sweep · December 22, 2026
+
+Two defects kept the automated sheet's Actual Cash, 4W and YTD columns nearly empty. Both are fixed; no score, tier, EV, release role or authorization changed.
+
+1. **R4 never credited.** Within one run, R4 and R3 rows carry score times a few seconds apart. The linker kept only rows at the single latest timestamp, so R3 (scored last) took every ticket. Linker /6 picks the latest pre-bet *run* and credits every release that signalled in it (`tests/test_sheet_links.py::test_every_release_in_the_latest_run_is_credited`, which fails on /5). The version bump makes sheets refuse /5 link runs (`RELINK_REQUIRED`) until `accounts link` runs again.
+2. **Sealed slates without a record.** The linker reads recorded runs only. On 12/14 the 7 AM run sealed the 12/14 slate, then the R4 scorer raised `RuntimeError` on an unpriced 12/18 slate; only `PipelineError` was caught, so nothing was recorded. Seven later sealed slates were also never recorded. A per-date scorer exception is now a `SCORER_FAILED` date problem, and every NBA run ends with a sweep that records any sealed (INTACT) slate the database lacks (`tests/test_nba_run.py::SlateFailureIsolation`, `::UnrecordedSlateSweep`).
+
+Effect on NBA tickets placed 12/8–12/22 (Bovada import 8, measured on database copies): signal links 6 → 14, R4 credited for the first time. Bets placed after the line moved stay unattributed.

@@ -32,6 +32,21 @@ def row(run, scored, **kw):
 
 
 class Classify(unittest.TestCase):
+    def test_every_release_in_the_latest_run_is_credited(self):
+        """R4 and R3 rows of one run are scored seconds apart; both releases get the ticket (D1 picks the run)."""
+        rows = [row("A", "2026-12-09T14:00:00+00:00"),                                   # R4, scored first
+                row("A", "2026-12-09T14:00:04+00:00", model_release_id="NBA_R3_20261029",
+                    release_role="CHALLENGER")]                                          # R3, 4 s later
+        links = classify(ticket(), rows, FIRST)
+        self.assertEqual(sorted(lk["release_id"] for lk in links if lk["attribution_class"] == "SHEET_SIGNAL_EXACT"),
+                         ["NBA_R3_20261029", "NBA_R4_V27_20261030"])
+
+    def test_an_earlier_run_is_not_credited(self):
+        rows = [row("A", "2026-12-09T13:00:00+00:00", model_release_id="NBA_R3_20261029", release_role="CHALLENGER"),
+                row("B", "2026-12-09T18:00:00+00:00")]                                  # later run: R4 only
+        links = classify(ticket(), rows, FIRST)
+        self.assertEqual({(lk["run_dir"], lk["release_id"]) for lk in links}, {("B", "NBA_R4_V27_20261030")})
+
     def test_reviewed_start_is_event_specific_and_does_not_bypass_evidence(self):
         teams = dict(away="San Antonio Spurs", home="Memphis Grizzlies")
         def resolve(at="02:47:59", event=34624998, start="02:30", name="Memphis Grizzlies", **kw):
