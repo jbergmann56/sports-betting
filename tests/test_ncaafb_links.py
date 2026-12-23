@@ -312,6 +312,14 @@ class ModelComparisonSheets(unittest.TestCase):
         self.assertEqual(row["Champion status"], "NO_ROW_FOR_CONTRACT")
         self.assertEqual((row["Models scored"], row["Models positive"], row["Agreement"]), (2, 1, "MIXED"))
 
+    def test_pinned_release_ids_match_the_research_stack_when_available(self):
+        try:
+            from gambling.betsheets.ncaafb import morning_report
+        except ImportError:
+            self.skipTest("research stack (numpy) not installed")
+        from gambling.betsheets.ncaafb import model_comparison as mc
+        self.assertEqual(mc.RESEARCH, morning_report.RESEARCH)
+
     def test_benchmark_is_separate_and_hides_mismatched_forecasts(self):
         from gambling.betsheets.ncaafb import model_comparison as mc
         row = mc.benchmark(self.rows())[0]

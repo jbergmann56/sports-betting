@@ -5,7 +5,6 @@ status and reason; a missing value is a blank, never zero. SP+ stays an external
 """
 from __future__ import annotations
 
-from .morning_report import RESEARCH
 from .r13_contract_audit import KEY, contract_key
 
 COMPARISON_SHEET = "Model Comparison"
@@ -18,6 +17,10 @@ ROLES = {   # model_version -> (role label, role kind)
     "EXISTING-W8PLUS-ML-UNCHANGED": ("ML rule", "Production"),
     "EXISTING-OU-RESEARCH-UNCHANGED": ("PFPA total", "Research"),
 }
+# Pinned release ids, repeated here so the sheets build without the numpy research stack
+# (morning_report.RESEARCH carries the same ids; a test compares them where numpy exists).
+RESEARCH = {"NCAAFB_JOINT_ANALOG_P6_20261219_V1": "Phase 6", "NCAAFB_P7_JOINT_TILT_20261219_V1": "Phase 7",
+            "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220": "Postseason challenger"}
 ROLES.update({version: (label, "Research") for version, label in RESEARCH.items()})
 ORDER = list(ROLES)
 NOTE = ("Every value is copied from the sealed ledger row of that model for the same priced contract and quote. "
