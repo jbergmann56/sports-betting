@@ -12,5 +12,5 @@ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir ('ncaafb-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ') + '.log')
 $python = Join-Path $Repository '.venv\Scripts\python.exe'
 "Scheduled NCAAFB research refresh from $PWD" | Out-File -Encoding unicode -LiteralPath $log
-& $python -B -s -m gambling ncaafb-refresh *>> $log
+& $python -B -s -m gambling ncaafb-refresh --include-phases *>> $log
 exit $LASTEXITCODE

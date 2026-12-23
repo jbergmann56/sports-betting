@@ -1,0 +1,328 @@
+{
+  "adjusted_kelly": null,
+  "archive": "498536495d1f86e5771862bfa8ff60ee2096f8127463d2bfa90a9e63d45a439f",
+  "csv": "4c5d919a4f740d1340013073cdcd04e4984e19a35de5eb325bb2298a34a80361",
+  "historical": {
+    "prior_shocks": {
+      "2022/Moneyline": {
+        "inside": false,
+        "n": 5,
+        "next_residual": 0.21059466858938908,
+        "prior": {
+          "blocks": 9,
+          "interval": [
+            -0.19166977191892523,
+            0.1832864931981795
+          ],
+          "mean": -0.035026295101115955
+        },
+        "shift": -0.19166977191892523
+      },
+      "2022/Spread": {
+        "inside": true,
+        "n": 72,
+        "next_residual": -0.07305430650304212,
+        "prior": {
+          "blocks": 11,
+          "interval": [
+            -0.15286576893322107,
+            0.12558762234305396
+          ],
+          "mean": -0.010700857806943322
+        },
+        "shift": -0.15286576893322107
+      },
+      "2023/Moneyline": {
+        "inside": true,
+        "n": 11,
+        "next_residual": 0.07932436705974213,
+        "prior": {
+          "blocks": 14,
+          "interval": [
+            -0.1332176841197612,
+            0.2444455202183929
+          ],
+          "mean": 0.033201750368468765
+        },
+        "shift": -0.1332176841197612
+      },
+      "2023/Spread": {
+        "inside": true,
+        "n": 88,
+        "next_residual": -0.0005179026820558607,
+        "prior": {
+          "blocks": 22,
+          "interval": [
+            -0.1297938946978409,
+            0.04676821120498517
+          ],
+          "mean": -0.04083138335136689
+        },
+        "shift": -0.1297938946978409
+      },
+      "2024/Moneyline": {
+        "inside": false,
+        "n": 5,
+        "next_residual": -0.20832111843034928,
+        "prior": {
+          "blocks": 21,
+          "interval": [
+            -0.08675270562455539,
+            0.20939331644052503
+          ],
+          "mean": 0.05069653600998625
+        },
+        "shift": -0.08675270562455539
+      },
+      "2024/Spread": {
+        "inside": true,
+        "n": 77,
+        "next_residual": -0.01970553929507808,
+        "prior": {
+          "blocks": 33,
+          "interval": [
+            -0.09240561438054806,
+            0.03984549843111327
+          ],
+          "mean": -0.02586266479061006
+        },
+        "shift": -0.09240561438054806
+      },
+      "2025/Moneyline": {
+        "inside": false,
+        "n": 4,
+        "next_residual": -0.16616213809764388,
+        "prior": {
+          "blocks": 26,
+          "interval": [
+            -0.10345318772539751,
+            0.14823011156785887
+          ],
+          "mean": 0.012605704474642791
+        },
+        "shift": -0.10345318772539751
+      },
+      "2025/Spread": {
+        "inside": false,
+        "n": 64,
+        "next_residual": 0.1432264873050559,
+        "prior": {
+          "blocks": 44,
+          "interval": [
+            -0.08234443225608702,
+            0.03334082941157262
+          ],
+          "mean": -0.024352796436610178
+        },
+        "shift": -0.08234443225608702
+      }
+    },
+    "windows": {
+      "2021": {
+        "active": 136,
+        "available": 430,
+        "mean_weekly_log_delta_vs_quarter": {
+          "full_kelly": {
+            "blocks": 55,
+            "interval": [
+              -0.014826515175694572,
+              0.014979531182417715
+            ],
+            "mean": -0.0005339545302914591
+          },
+          "one_per_game": {
+            "blocks": 55,
+            "interval": [
+              -0.012681253360192173,
+              0.016247757504431436
+            ],
+            "mean": 0.0011524564991204167
+          }
+        },
+        "methods": {
+          "full_kelly": {
+            "active": 136,
+            "log_growth": 0.0025889894048075485,
+            "log_interval": [
+              -1.0592024927353474,
+              1.1804176255992427
+            ],
+            "loss_weeks": 28,
+            "max_drawdown": 0.39441200847847413,
+            "peak_weekly_fraction": 0.21988173217031293,
+            "resampled_loss_rate": 0.51425,
+            "terminal": 1.0025923437320239,
+            "worst_week": -0.1303423956286613
+          },
+          "one_per_game": {
+            "active": 126,
+            "log_growth": 0.09534159602246073,
+            "log_interval": [
+              -0.9356202680865467,
+              1.2302282228862695
+            ],
+            "loss_weeks": 26,
+            "max_drawdown": 0.39441200847847424,
+            "peak_weekly_fraction": 0.1730593831577703,
+            "resampled_loss_rate": 0.448,
+            "terminal": 1.100034558382793,
+            "worst_week": -0.1303423956286613
+          },
+          "quarter": {
+            "active": 136,
+            "log_growth": 0.03195648857083781,
+            "log_interval": [
+              -0.24390185338917728,
+              0.34543287988088345
+            ],
+            "loss_weeks": 28,
+            "max_drawdown": 0.11558194966970659,
+            "peak_weekly_fraction": 0.05497043304257823,
+            "resampled_loss_rate": 0.42975,
+            "terminal": 1.0324725799702177,
+            "worst_week": -0.03258559890716532
+          }
+        },
+        "refunds": 4,
+        "unique_games": 126,
+        "weeks": 55
+      },
+      "2022": {
+        "active": 77,
+        "available": 337,
+        "mean_weekly_log_delta_vs_quarter": {
+          "downside": {
+            "blocks": 44,
+            "interval": [
+              -0.005252512567399316,
+              0.004924808067178386
+            ],
+            "mean": 0.00021725546484147647
+          },
+          "full_kelly": {
+            "blocks": 44,
+            "interval": [
+              -0.01590227781397877,
+              0.013458509272831933
+            ],
+            "mean": -0.002260144252532031
+          },
+          "one_per_game": {
+            "blocks": 44,
+            "interval": [
+              -0.01652095320963453,
+              0.012727523857588326
+            ],
+            "mean": -0.0029314976290316583
+          }
+        },
+        "methods": {
+          "downside": {
+            "active": 0,
+            "log_growth": 0.0,
+            "log_interval": [
+              0.0,
+              0.0
+            ],
+            "loss_weeks": 0,
+            "max_drawdown": 0.0,
+            "peak_weekly_fraction": 0.0,
+            "resampled_loss_rate": 0.0,
+            "terminal": 1.0,
+            "worst_week": 0.0
+          },
+          "full_kelly": {
+            "active": 77,
+            "log_growth": -0.1090055875644344,
+            "log_interval": [
+              -0.9026869887995063,
+              0.7920108475670735
+            ],
+            "loss_weeks": 21,
+            "max_drawdown": 0.39441200847847435,
+            "peak_weekly_fraction": 0.14872231673811065,
+            "resampled_loss_rate": 0.60675,
+            "terminal": 0.8967254069732451,
+            "worst_week": -0.1303423956286613
+          },
+          "one_per_game": {
+            "active": 75,
+            "log_growth": -0.13854513613041797,
+            "log_interval": [
+              -0.9226504538972792,
+              0.7449679082965481
+            ],
+            "loss_weeks": 21,
+            "max_drawdown": 0.39441200847847424,
+            "peak_weekly_fraction": 0.14550831833147523,
+            "resampled_loss_rate": 0.63325,
+            "terminal": 0.8706239537859312,
+            "worst_week": -0.1303423956286613
+          },
+          "quarter": {
+            "active": 77,
+            "log_growth": -0.009559240453024965,
+            "log_interval": [
+              -0.21253113852906322,
+              0.22239326913530708
+            ],
+            "loss_weeks": 21,
+            "max_drawdown": 0.1155819496697067,
+            "peak_weekly_fraction": 0.03718057918452766,
+            "resampled_loss_rate": 0.54275,
+            "terminal": 0.9904863038474895,
+            "worst_week": -0.03258559890716532
+          }
+        },
+        "refunds": 2,
+        "unique_games": 75,
+        "weeks": 44
+      }
+    }
+  },
+  "joint_supported": false,
+  "legacy": {
+    "aligned": 0.07611609817534384,
+    "duplicate_reported": 0.05805835272963197,
+    "internal": 0.11611670545926389,
+    "reversed": 0.11645408587084927
+  },
+  "missing_adjustments": {
+    "NO_MODEL_PROBABILITY": 1713,
+    "RELEASE_REPORTS_UNAVAILABLE: Joint predictive distribution and existing exposure amounts unavailable": 3423
+  },
+  "module": "9bd4d4535de6af1c8da96ac240d68f12838e22801618fc9862a977e5e8c6b3e2",
+  "production_authority": false,
+  "scope": "RESEARCH_ONLY",
+  "synthetic": {
+    "independent": {
+      "growth": 0.01157518020146387,
+      "minimum": 0.7711324446997255,
+      "signature": "2329051071460f336e9f7a1bd672ff3e3d92aaf123393cf573d180a1bab7de6e",
+      "total": 0.22886755530027444
+    },
+    "mixture": {
+      "analytic": 0.15999999999999992,
+      "total": 0.159999997995313
+    },
+    "open": {
+      "growth": 0.005821865103330819,
+      "minimum": 0.8842110445905739,
+      "signature": "212be0ea74c74225e5c2fc0bb2c5d32540031d23235ef313585f709781492472",
+      "total": 0.07578895540942614
+    },
+    "same": {
+      "growth": 0.005821865103449508,
+      "minimum": 0.8842105266208391,
+      "signature": "87e93fa4873c7d6e70a9f35ed05f0b07316baa4985cf98a990ea381f458722bc",
+      "total": 0.11578947337916086
+    },
+    "single": {
+      "growth": 0.005821865103449543,
+      "minimum": 0.8842105264810864,
+      "signature": "fd8f80bfa914862aac89800bb5c3baf677c5267e9285c7be06412b49116e0d6e",
+      "total": 0.11578947351891351
+    }
+  },
+  "through_run": "20261219T011116Z"
+}

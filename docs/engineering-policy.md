@@ -72,6 +72,8 @@ Research branches (`research/*`, `codex/*`) may change only `docs/research/` and
 
 Create temporary checkouts under `<parent>/.worktrees/Sports-Betting/<topic>` beside the main checkout. On this Windows machine use `C:\Github\.worktrees\Sports-Betting\<topic>`. Use `git worktree move` for existing checkouts after checking for active jobs and path dependencies. Once merged, verify the checkout is idle, clean and free of unique local data before removing it with `git worktree remove`. Preserve branch refs. Follow the [worktree checks](branch-strategy.md#worktree-checks).
 
+The [Windows cleanup task](operations/worktree-cleanup.md) may retire a merged temporary checkout only after one hour of unchanged observations and a verified recovery test. Keep unmerged work, unique local evidence and active checkouts in place for review. Lock any long-lived checkout with `git worktree lock`.
+
 ## Model analysis reporting — all sports and runs
 
 For every model research run, including scheduled overnight runs and runs with no new result, show the substantive analysis in the user-facing report. A link or progress label alone does not satisfy this requirement. Include, as applicable:
@@ -85,6 +87,25 @@ For every model research run, including scheduled overnight runs and runs with n
 If no analysis could be completed, state what was checked, why it was blocked, and the evidence needed to proceed. Mark unavailable figures explicitly; do not fabricate estimates. This reporting contract applies to model evaluation, calibration, attribution, validation, segment/tier research and portfolio/Kelly methodology across every sport. Reporting does not itself change release authorization.
 
 ## Authoritative project settings
+
+### Bovada capture fallback and failure notice (all sports)
+
+User setting, December 22, 2026. Applies to every sport that captures Bovada prices in the app (NBA, NFL, NHL, NCAAFB, NCAABB) and to future sports.
+
+- **Automatic by default.** When every regular board URL is stale, the capture makes one extra request with a run-specific cache key (PR #84). Setting: `GAMBLING_STALE_FALLBACK=auto` (default) or `off`; `fetch --no-stale-fallback` turns it off for one run. The cache key and the setting are recorded in the capture manifest, so replay stays exact.
+- **Freshness rule unchanged.** If the extra request is also older than 900 seconds, the sport's capture fails and no sheet is made. No older quote or other book is substituted.
+- **Failure notice beside the sheets.** Each morning run writes `data/daily/<SPORT>/capture_status.html` and `.json` (FAILED or OK, feed detail, last good sheet, rerun command) and appends failures to `capture_incidents.jsonl`. Sealed run folders are never edited.
+- **Manual rerun.** Run `scripts\morning_<sport>.bat`, or ask Claude in the project chat to run it on the PC. A manual run is never counted as a scheduled run for certification.
+
+## Betsheet and modeling sessions
+
+Permanent user decision, December 19, 2026. Applies to NFL, NHL, NBA, NCAABB, NCAAFB and future sports. Route work by purpose even when a single roadmap includes both kinds of work.
+
+- **Betsheet sessions** validate source receipts and lines, integrate approved frozen releases, verify scoring parity, display original authority and diagnostic values, and maintain filters, exports, observed movement, linked settlement reports, exposure records, monitoring, rollback and season transitions. Report observed outcomes and benchmark comparisons without changing the predictive rule.
+- **Modeling sessions** own feature engineering, training, probability calibration, push and tie estimation, predictive analysis of market movements, segment optimization, uncertainty, dependence, Kelly methodology, holdouts and model selection recommendations. Keep experiments, evaluation and proposed changes in the sport's separate modeling work session. Never tune a model or select a release in a betsheet task.
+- **Handoff** follows the [research protocol](handoff/RESEARCH_TO_DEVELOPMENT.md). Share immutable evidence and parity fixtures. Record the decision, release and data hashes, permitted markets, original roles, restrictions and explicit authorization. The application owner verifies integration, replay, rollback and deployed identity separately. Keep unsupported fields unavailable and research rows visibly separate. A merge, successful run or profitable segment grants no new permission.
+
+Keep existing scoped automations and paused states intact. For mixed work, record research dependencies separately and continue independent betsheet tasks. This separation preserves operational ownership and all historical evidence.
 
 Every sport uses the [shared eight-column in-chat betsheet](betsheets/all-sports-inline.md) for new boards, pasted lines and refreshes. The final December 19 Create NHL Betsheet decision supersedes all earlier display instructions, including sport-specific exceptions. Preserve full exports, evidence and authorization.
 

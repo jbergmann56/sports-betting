@@ -1,5 +1,7 @@
 # ChatGPT model research → Claude Code implementation protocol
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
 **This is the intended permanent collaboration workflow.** Research happens in ChatGPT; Claude handles application engineering. Both use GitHub documents and versioned artifacts, not implicit shared chat memory.
 
 ## Stage A — ChatGPT research proposal

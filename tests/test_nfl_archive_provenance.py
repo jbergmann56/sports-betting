@@ -1,5 +1,6 @@
 import hashlib
 import json
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -10,7 +11,7 @@ from research.nfl.audit_archived_provenance import audit, coherent_vectors
 
 class ArchiveProvenanceTests(unittest.TestCase):
     def database(self,path,source):
-        with sqlite3.connect(path) as c:
+        with closing(sqlite3.connect(path)) as c, c:
             c.execute('create table model_scores (score_id text, quote_id text, game_key text, model_role text, model_version text, scored_at_utc text, source_row_json text, sport text, quote_captured_utc text)')
             c.execute('create table market_quotes (quote_id text)')
             c.execute('create table events (event_id text)')

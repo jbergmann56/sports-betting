@@ -252,6 +252,121 @@ def _refuse_accounts(con: sqlite3.Connection) -> None:
         raise ExchangeError(f"account tables {found} found: account data never goes to the outbox")
 
 
+REDACT_TRIGGERS = ("md_run_inputs_no_delete", "md_source_file_chunks_no_delete", "md_source_files_no_delete")
+WORKBOOK_SUFFIXES = (".xlsx", ".xlsm", ".xls", ".html", ".htm", ".sqlite", ".db")
+# extra header words for non-NFL sheets (NBA full-market workbook: "Actual Attributable P&L ($)", "Actual Wager Count")
+EXTRA_ACCOUNT_HEADER_TOKENS = ("p&l", "attributable", "bet status")
+_STATUS_ONLY = re.compile(r"^[A-Z_ :;,.()/-]*$")
+
+
+def _account_header(h: str) -> bool:
+    from gambling.modeldata.nfl_exchange import ACCOUNT_V1_FIELDS, _deny
+    return _deny(h) or h in ACCOUNT_V1_FIELDS or any(t in h.lower() for t in EXTRA_ACCOUNT_HEADER_TOKENS)
+
+
+def pin_account_findings(path: str, data: bytes) -> list[str]:
+    """Why one pinned LIVE/RESEARCH file must stay out of a shared snapshot (empty = may be shared). Fail-closed:
+    the sealed-run context files known to carry account data are withheld by name; workbooks and pages are never
+    scanned, so they are withheld; CSV columns and JSON keys with an account word count when any value is filled
+    with more than a status label; any private machine path counts."""
+    from gambling.modeldata.nfl_exchange import WITHHELD
+    low = path.replace("\\", "/").lower()
+    if path in WITHHELD:
+        return [f"{path}: withheld run-context file ({WITHHELD[path]})"]
+    if low.endswith(WORKBOOK_SUFFIXES):
+        return [f"{path}: workbook or page (not scanned)"]
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return []                                   # binary model artifact (e.g. a fitted model); no text to leak
+    found = []
+    if low.endswith(".csv"):
+        rd = csv.DictReader(io.StringIO(text))
+        cols = [h for h in (rd.fieldnames or []) if h and _account_header(h)]
+        if cols:
+            filled = sum(1 for r in rd if any((r.get(h) or "").strip() and not _STATUS_ONLY.match((r.get(h) or "").strip())
+                                              for h in cols))
+            if filled:
+                found.append(f"{path}: {filled} rows with filled account column(s) {cols[:3]}")
+    elif low.endswith(".json"):
+        try:
+            obj = json.loads(text)
+        except ValueError:
+            obj = None
+        if obj is not None and _filled_account(obj):
+            found.append(f"{path}: JSON with account values")
+    if PRIVATE_PATH.search(text):
+        found.append(f"{path}: private machine path")
+    return found
+
+
+def inventory_account_pins(con: sqlite3.Connection) -> dict:
+    """Account-bearing pins in a snapshot copy, every sport. NFL keeps its own audited check
+    (``nfl_exchange.inventory_store``); other sports' LIVE and RESEARCH pins use ``pin_account_findings``.
+    GOLDEN_FIXTURE pins are the committed repository fixtures and are left as they are."""
+    from gambling.modeldata.nfl_exchange import inventory_store
+    from gambling.modeldata.store import Store
+    store = Store(con)
+    detail = {run: list(items) for run, items in inventory_store(store)["detail"].items()}
+    rows = store.fetchall("SELECT r.run_id, i.stage_path, i.source_sha256 FROM md_run_inputs i JOIN md_model_runs r "
+                          "ON r.run_id = i.run_id WHERE r.sport <> 'NFL' AND r.run_kind <> 'GOLDEN_FIXTURE'")
+    for run_id, path, sha in rows:
+        findings = pin_account_findings(path, store.read_source(sha))
+        if findings:
+            detail.setdefault(run_id, []).append({"stage_path": path, "sha256": sha, "findings": findings})
+    return {"affected_runs": sorted(detail), "affected_pins": sum(map(len, detail.values())), "detail": detail}
+
+
+def redact_account_pins(snapshot: Path) -> list[dict]:
+    """Remove model-data pins whose bytes carry account fields from an OUTBOX SNAPSHOT copy (never the live database).
+
+    Owner decision 2026-12-14 (option a): the live store keeps the 22 account-bearing NFL pins written by the F9 daily
+    pin (append-only, unchanged); the copy shared with ChatGPT leaves them out. In the snapshot only, the append-only
+    delete triggers are lifted for the three tables, the pins and their now-unreferenced bytes are deleted, the
+    triggers are restored with their original SQL, and the file is VACUUMed so the bytes are physically gone. The
+    snapshot is then rescanned; any account-bearing pin left, or a redacted object still referenced elsewhere, stops
+    the push. Since 2026-12-21 the same applies to every sport's LIVE/RESEARCH pins (``inventory_account_pins``): the
+    first real snapshot showed NBA daily-run context files (account tickets, look-back cash) passing unscanned."""
+    snapshot = Path(snapshot)
+    redacted = []
+    with closing(sqlite3.connect(str(snapshot))) as con:
+        inv = inventory_account_pins(con)
+        if not inv["affected_runs"]:
+            return []
+        targets = [(run, item["stage_path"], item["sha256"], "; ".join(item["findings"]))
+                   for run, items in inv["detail"].items() for item in items]
+        trig = {n: sql for n, sql in con.execute(
+            "SELECT name, sql FROM sqlite_master WHERE type='trigger' AND name IN (?,?,?)", REDACT_TRIGGERS)}
+        try:
+            con.execute("BEGIN")
+            for name in trig:
+                con.execute(f"DROP TRIGGER {name}")
+            for run, path, sha, why in targets:
+                con.execute("DELETE FROM md_run_inputs WHERE run_id=? AND stage_path=? AND source_sha256=?",
+                            (run, path, sha))
+                redacted.append({"run_id": run, "stage_path": path, "sha256": sha, "reason": why})
+            for sha in sorted({t[2] for t in targets}):
+                refs = con.execute(
+                    "SELECT (SELECT COUNT(*) FROM md_run_inputs WHERE source_sha256=?)"
+                    " + (SELECT COUNT(*) FROM md_dataset_versions WHERE source_sha256=?)"
+                    " + (SELECT COUNT(*) FROM md_source_files WHERE parent_sha256=?)", (sha, sha, sha)).fetchone()[0]
+                if refs:
+                    raise ExchangeError(f"account-bearing object {sha[:12]} is still referenced; snapshot not shared")
+                con.execute("DELETE FROM md_source_file_chunks WHERE sha256=?", (sha,))
+                con.execute("DELETE FROM md_source_files WHERE sha256=?", (sha,))
+            for sql in trig.values():
+                con.execute(sql)
+            con.execute("COMMIT")
+        except Exception:
+            con.execute("ROLLBACK")
+            raise
+        con.execute("VACUUM")
+        left = inventory_account_pins(con)
+        if left["affected_runs"]:
+            raise ExchangeError(f"redaction incomplete: {left['affected_pins']} account-bearing pins remain")
+    return redacted
+
+
 def write_catalog(store, dest: Path) -> int:
     rows = store.fetchall(
         "SELECT s.sha256, s.original_name, s.bytes, s.sensitivity, s.provenance, s.registered_utc, "
@@ -267,32 +382,166 @@ def write_catalog(store, dest: Path) -> int:
     return len(rows)
 
 
+PRIVATE_PATH = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]|\\\\[^\\\s\"]+\\|/Users/|/home/|/mnt/|/sessions/")
+ACCOUNT_VALUE_KEYS = ("nba_cash_4w_bets", "nba_cash_4w_pnl", "nba_cash_ytd_bets", "nba_cash_ytd_pnl",
+                      "actual_cash_pnl", "cash_pnl", "cash_stake", "cash_n_bets", "cash_pnl_per_bet",
+                      "cash_retro_pnl", "cash_retro_stake", "open_exposure_count", "open_exposure_risk",
+                      "bovada_reference", "risk_cents", "net_pnl_cents", "payout_cents", "placed_utc")
+# operational columns that hold a private local path or the run manifest: rewritten in the outbox COPY only
+PATH_COLUMNS = (("history_imports", "source_path"), ("fetch_runs", "capture_dir"), ("pipeline_runs", "run_dir"))
+MANIFEST_DROP = ("accounts", "authority_source", "previous_run", "archive_context")
+
+
+def _basename(v):
+    return v if v is None else str(v).replace("\\", "/").rstrip("/").split("/")[-1]
+
+
+def _clean_manifest(text: str) -> str:
+    def strip(o):
+        if isinstance(o, dict):
+            return {k: strip(v) for k, v in o.items() if k not in MANIFEST_DROP and k != "path"}
+        if isinstance(o, list):
+            return [strip(v) for v in o]
+        return _basename(o) if isinstance(o, str) and PRIVATE_PATH.search(o) else o
+    return json.dumps(strip(json.loads(text)), sort_keys=True)
+
+
+def redact_operational(snapshot: Path) -> dict:
+    """In the outbox COPY only: drop the accounts block and private paths from recorded run manifests, and reduce
+    local paths to their final name (PR #79 verification: the whole database is shared, not only model-data pins).
+    Append-only update triggers are lifted for these tables in the copy and restored with their original SQL."""
+    counts = {}
+    with closing(sqlite3.connect(str(snapshot))) as con:
+        tables = {t for t, _ in PATH_COLUMNS} | {"pipeline_runs"}
+        present = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        trig = {n: sql for n, t, sql in con.execute(
+            "SELECT name, tbl_name, sql FROM sqlite_master WHERE type='trigger'") if t in tables & present
+                and "UPDATE" in (sql or "").upper().split(" ON ")[0]}
+        try:
+            con.execute("BEGIN")
+            for name in trig:
+                con.execute(f"DROP TRIGGER {name}")
+            for table, col in PATH_COLUMNS:
+                if table not in present:
+                    continue
+                rows = con.execute(f'SELECT rowid, "{col}" FROM "{table}" WHERE "{col}" IS NOT NULL').fetchall()
+                changed = [(_basename(v), rid) for rid, v in rows if PRIVATE_PATH.search(str(v))]
+                con.executemany(f'UPDATE "{table}" SET "{col}" = ? WHERE rowid = ?', changed)
+                counts[f"{table}.{col}"] = len(changed)
+            if "pipeline_runs" in present:
+                rows = con.execute("SELECT rowid, manifest_json FROM pipeline_runs").fetchall()
+                changed = [(_clean_manifest(m), rid) for rid, m in rows if m and _clean_manifest(m) != m]
+                con.executemany("UPDATE pipeline_runs SET manifest_json = ? WHERE rowid = ?", changed)
+                counts["pipeline_runs.manifest_json"] = len(changed)
+            for sql in trig.values():
+                con.execute(sql)
+            con.execute("COMMIT")
+        except Exception:
+            con.execute("ROLLBACK")
+            raise
+    return counts
+
+
+def scan_database(con) -> list[str]:
+    """Whole-database check of a copy about to be shared: private paths and filled account values in every text
+    column (JSON parsed where it is JSON), plus account-bearing NFL model-data pins. Empty means shareable."""
+    problems = []
+    tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+    for t in tables:
+        cols = [c[1] for c in con.execute(f'PRAGMA table_info("{t}")') if (c[2] or "TEXT").upper() in ("TEXT", "")]
+        for col in cols:
+            paths = values = 0
+            for (v,) in con.execute(f'SELECT "{col}" FROM "{t}" WHERE "{col}" IS NOT NULL'):
+                if not isinstance(v, str):
+                    continue
+                if PRIVATE_PATH.search(v):
+                    paths += 1
+                if v[:1] in "{[" and any(k in v for k in ACCOUNT_VALUE_KEYS + ('"accounts"',)):
+                    try:
+                        o = json.loads(v)
+                    except ValueError:
+                        continue
+                    if _filled_account(o):
+                        values += 1
+            if paths:
+                problems.append(f"{t}.{col}: {paths} values with a private path")
+            if values:
+                problems.append(f"{t}.{col}: {values} JSON values with account data")
+    inv = inventory_account_pins(con)
+    if inv["affected_runs"]:
+        problems.append(f"{inv['affected_pins']} account-bearing model-data pins")
+    return problems
+
+
+def _filled_account(o) -> bool:
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "accounts" and v:
+                return True
+            if k in ACCOUNT_VALUE_KEYS and v not in (None, "", "None"):
+                return True
+            if _filled_account(v):
+                return True
+    elif isinstance(o, list):
+        return any(_filled_account(v) for v in o)
+    return False
+
+
 def push(exchange: Path, db: Path) -> dict:
-    """Consistent snapshot of gambling.sqlite + catalog into outbox/<UTC>/ (never overwritten)."""
+    """Shareable snapshot of gambling.sqlite + catalog into outbox/<UTC>/ (never overwritten).
+
+    The copy is built and redacted in a private local folder first; only a copy that passes the whole-database scan,
+    integrity and source re-read is published to the (synced) outbox, manifest last. The source database is never
+    changed. Owner decision 2026-12-14 option (a) for account-bearing pins; PR #79 verification for the rest."""
+    import shutil
+    import tempfile
+
     from gambling.modeldata.store import Store
 
     db = Path(db)
     if not db.is_file():
         raise ExchangeError(f"{db} does not exist")
-    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
-        _refuse_accounts(con)
-        store = Store(con)
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-        out = layout(exchange)["outbox"] / stamp
-        if out.exists():
-            raise ExchangeError(f"{out} exists; outbox snapshots are never overwritten")
-        out.mkdir(parents=True)
-        snap = store.snapshot(out / "gambling.sqlite")
-        with closing(sqlite3.connect(str(out / "gambling.sqlite"))) as snap_con:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    out = layout(exchange)["outbox"] / stamp
+    if out.exists():
+        raise ExchangeError(f"{out} exists; outbox snapshots are never overwritten")
+    with tempfile.TemporaryDirectory(prefix="outbox_private_") as tmp:
+        work = Path(tmp) / "gambling.sqlite"
+        with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
+            _refuse_accounts(con)
+            migrations = Store(con).snapshot(work)["migrations"]
+        redacted = redact_account_pins(work)
+        operational = redact_operational(work)
+        with closing(sqlite3.connect(str(work))) as snap_con:
+            snap_con.execute("VACUUM")
             integrity = snap_con.execute("PRAGMA integrity_check").fetchone()[0]
-            catalog_rows = write_catalog(Store(snap_con), out / "catalog.csv")
+            problems = scan_database(snap_con)
+            if integrity != "ok":
+                raise ExchangeError(f"snapshot not shared: integrity {integrity}")
+            if any("account" in p for p in problems):
+                raise ExchangeError(f"snapshot not shared: account data remains after redaction: {problems}")
+            # personal app (owner, 2026-12-15): leftover account data or paths are reported, not blocking
+            warnings = problems
+            catalog_rows = write_catalog(Store(snap_con), Path(tmp) / "catalog.csv")
             versions = snap_con.execute("SELECT COUNT(*) FROM md_dataset_versions").fetchone()[0]
             runs = snap_con.execute("SELECT COUNT(*) FROM md_model_runs").fetchone()[0]
-    manifest = {"tool": TOOL, "created_utc": _utc(), "source_database": str(db),
-                "snapshot": {"file": "gambling.sqlite", "sha256": snap["sha256"], "bytes": snap["bytes"],
-                             "migrations": snap["migrations"], "integrity_check": integrity},
+        sha = _sha_file(work)
+        out.mkdir(parents=True)
+        shutil.copyfile(work, out / "gambling.sqlite")
+        shutil.copyfile(Path(tmp) / "catalog.csv", out / "catalog.csv")
+    if _sha_file(out / "gambling.sqlite") != sha:
+        raise ExchangeError("published snapshot differs from the validated copy")
+    Path(str(out / "gambling.sqlite") + ".sha256").write_text(f"{sha}  gambling.sqlite\n", encoding="utf-8")
+    manifest = {"tool": TOOL, "created_utc": _utc(), "source_database": db.name,
+                "snapshot": {"file": "gambling.sqlite", "sha256": sha, "bytes": (out / "gambling.sqlite").stat().st_size,
+                             "migrations": migrations, "integrity_check": integrity},
                 "catalog": {"file": "catalog.csv", "sha256": _sha_file(out / "catalog.csv"), "rows": catalog_rows},
-                "dataset_versions": versions, "model_runs": runs, "contains_account_data": False}
+                "dataset_versions": versions, "model_runs": runs, "contains_account_data": False,
+                "whole_database_scan": "PASS" if not warnings else "WARNINGS",
+                "scan_warnings": warnings,
+                "redacted_account_pins": redacted, "redacted_operational": operational,
+                "redaction_note": "this copy only; the source database is unchanged (owner decision 2026-12-14, "
+                                  "option a; PR #79 verification)"}
     (out / "OUTBOX_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return {"path": str(out), **manifest}
 
@@ -321,11 +570,13 @@ def verify_outbox(snapshot_dir: Path) -> dict:
                 bad.append(f"{digest[:12]}: {exc}")
         if bad:
             problems.append(f"{len(bad)} sources do not re-read: {bad[:3]}")
+        warnings = scan_database(con)          # reported, not a failure (personal app, 2026-12-15)
     with (d / "catalog.csv").open(encoding="utf-8", newline="") as fh:
         listed = {r["sha256"] for r in csv.DictReader(fh)}
     if listed != stored:
         problems.append("catalog and snapshot list different sources")
-    return {"path": str(d), "ok": not problems, "problems": problems, "sources": len(stored)}
+    return {"path": str(d), "ok": not problems, "problems": problems, "sources": len(stored),
+            "privacy_warnings": warnings}
 
 
 def latest_outbox(exchange: Path) -> Optional[Path]:

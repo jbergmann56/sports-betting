@@ -80,6 +80,9 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
         except PipelineError as exc:
             problems[slate] = str(exc)
             continue
+        except Exception as exc:  # noqa: BLE001 - one date's scorer failure never discards the dates already sealed
+            problems[slate] = f"SCORER_FAILED: {type(exc).__name__}: {str(exc)[-300:]}"
+            continue
         slates[slate] = {"dir": f"slates/{slate}", "manifest_sha256": run_archive._sha(sdir / "manifest.json"),
                          "previous": str(prev) if prev else None, "rows": m["outputs"]["rows"],
                          "sheet_status": m["outputs"]["sheet_status"],

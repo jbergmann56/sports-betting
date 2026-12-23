@@ -1,5 +1,7 @@
 # NBA — model and bet-sheet authority
 
+Follow the permanent [betsheet and modeling session boundaries](../engineering-policy.md#betsheet-and-modeling-sessions) for every sport. Route model development to the separate modeling session.
+
 The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes precedence over all earlier in-chat layouts below. Preserve full exports and sport-specific scoring and evidence rules.
 
 **Archived source:** `legacy_models/nba_r4/`  
@@ -169,6 +171,18 @@ The [feed status audit](../operations/nba-clv.md#feed-status-audit) flags disput
 
 The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
 
+Use the [eight-column NBA chat view](../betsheets/nba-inline-layout.md) for pasted and captured boards.
+Intraday comparisons use only upcoming events at the scoring cutoff. An excluded event can appear
+as off board in the comparison without any new forecast. See the [refresh audit](../operations/morning-routine.md#nba-intraday-refresh-2026-12-18).
+
+### Closing-line observations
+
+The [feed audit and recovery rules](../operations/nba-clv.md#feed-status-audit) track conflicting feed states separately from price changes. After a missed timer, use the latest intact report to identify outstanding tips across adjacent Central dates. Only upcoming games inside the ten-minute window trigger new observations. Leave unsupported closing prices blank.
+
+## P0 cash attribution · December 21, 2026
+
+[Linker /5](../reconciliation/2026-12-21-nba-p0-verification.md) verifies pregame receipt integrity and both placement deadlines before crediting a release. A documented official start bound can resolve conflicting schedules for historical accounting only. Production R4, R3, V3 and scheduled research remain unchanged.
+
 ## NBA cash windows · December 21, 2026
 
 Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.
@@ -180,3 +194,11 @@ Morning, intraday and pasted-board runs use the same [reconciled cash windows](.
 ### Coverage follow-up
 
 Use [tracked YTD](../betsheets/tracked-cash.md) for 2026. Preserve the eight visible columns and show the effective start. The [prospective final sample](../operations/nba-clv.md#prospective-final-sample) uses the existing timer, independent of certification and research.
+## Linker /6 and unrecorded-slate sweep · December 22, 2026
+
+Two defects kept the automated sheet's Actual Cash, 4W and YTD columns nearly empty. Both are fixed; no score, tier, EV, release role or authorization changed.
+
+1. **R4 never credited.** Within one run, R4 and R3 rows carry score times a few seconds apart. The linker kept only rows at the single latest timestamp, so R3 (scored last) took every ticket. Linker /6 picks the latest pre-bet *run* and credits every release that signalled in it (`tests/test_sheet_links.py::test_every_release_in_the_latest_run_is_credited`, which fails on /5). The version bump makes sheets refuse /5 link runs (`RELINK_REQUIRED`) until `accounts link` runs again.
+2. **Sealed slates without a record.** The linker reads recorded runs only. On 12/14 the 7 AM run sealed the 12/14 slate, then the R4 scorer raised `RuntimeError` on an unpriced 12/18 slate; only `PipelineError` was caught, so nothing was recorded. Seven later sealed slates were also never recorded. A per-date scorer exception is now a `SCORER_FAILED` date problem, and every NBA run ends with a sweep that records any sealed (INTACT) slate the database lacks (`tests/test_nba_run.py::SlateFailureIsolation`, `::UnrecordedSlateSweep`).
+
+Effect on NBA tickets placed 12/8–12/22 (Bovada import 8, measured on database copies): signal links 6 → 14, R4 credited for the first time. Bets placed after the line moved stay unattributed.

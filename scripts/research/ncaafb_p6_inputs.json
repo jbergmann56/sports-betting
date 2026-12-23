@@ -1,0 +1,14 @@
+{
+  "schedule_2015.csv": "1ef21791eaefda5d2bcbdccacb405b1e4b16ecf256966c0aea2c4cd6e63d35cb",
+  "schedule_2016.csv": "faaae8dc7dbfba53329bebbcfa23fdfd24f9399e29e547564db88d3f83f6674f",
+  "schedule_2017.csv": "c6f79365f6e2be04c1097f8c48b69e31c4018ae33ac809ce9a185f20c28b3357",
+  "schedule_2018.csv": "249a4e82ad7c688cab5fd2acbbcce510d22111815f35f641e559aec771997b81",
+  "schedule_2019.csv": "b90646717fabf7842d70aa7a20d52afce7bcb5e751c984129e3c7711b3aa37ef",
+  "schedule_2021.csv": "7b50ab0cb39b0094093ffd68ec1d4e905f938c38d582ffa0a2a1ba2ba4fe8c06",
+  "schedule_2022.csv": "316abd06b03f81cb5028dd6982641732af49fddec7d88bbe73643c78455ae3c6",
+  "schedule_2023.csv": "57360036bfd51a6ed58f50de5d7090b2ef8c8a58c945de59510019e77c72c395",
+  "schedule_2024.csv": "2404e4e13a4f2b9ea01a3b1d44cb47dcbc4ac56ea8ff7182961caf3784badd2b",
+  "schedule_2025.csv": "0d192023808fac49f593ea4e45288035f87466aac2d654020ba7e76188ffe9d3",
+  "training.csv": "d31aaf3a0cfa0be64e1d07a96807348543c4ba0c5e6227407fbaf38ae4bfd1cd",
+  "holdout.csv": "e8575ace5a7895e7ce473e756d065d04dcfdabb6e343180c9730ebd453d06c3a"
+}

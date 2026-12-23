@@ -194,6 +194,7 @@ and `wager_links` row hashes unchanged. Full capture and score provenance is in
 - Rows store values as text in source order: lossless, but not typed. Typed projections (odds, features) are a later migration.
 - **Size:** each source is stored once as chunks and once as parsed rows. Importing the NCAABB externals (the 51.6 MB master plus the 29.6 MB schedule) grows the file by about 260 MB; the proof copy went from 42 MB to 304 MB. The user decided the master stays in the live database. Appends add only their delta.
 - The NCAABB master carries user-observation flags (`CONTAINS_USER_OBSERVATION_FLAGS`). A snapshot that includes it must not be shared publicly.
+- Owner decision D4 (2026-12-22): exchange snapshots **include** `CONTAINS_USER_OBSERVATION_FLAGS` sources (bet-status flags with zero stakes). They are private to the Drive exchange. Account tables, cash fields and private paths are still withheld.
 - `md_dataset_rows.game_key` is not a foreign key, because `events` is keyed by `(batch_id, sport, event_id)` and a game appears in many batches. Joins go through `md_rows_by_game`.
 
 ## NFL R2 candidate import (draft, 2026-11-28)
@@ -328,3 +329,6 @@ Limits:
 `python -m gambling.modeldata.nhl_overnight` (2026-12-13): copy-only NHL rehearsal (pins, verify, gate, reconcile) with a report of morning apply commands. See `docs/operations/morning-routine.md`.
 
 `python -m gambling.modeldata.nhl_results --db <copy> register results.csv` (2026-12-13): registers a ChatGPT results file as the STAGED candidate dataset `NHL/GAME_RESULTS_CHATGPT_CANDIDATE`; rows failing deterministic checks go to a quarantine source and are not imported; nothing is published. See `docs/sports/nhl.md` (Results candidate dataset).
+
+## NFL model-only exchange view (C23, 2026-12-14)
+A sealed NFL run mixes model output and account context, so it is never pinned raw. `gambling.modeldata.nfl_exchange.build_view` exports allowlisted files only: board, capture, schedule snapshot, nfelo file and provenance (local path removed), archived registry decision, the core `betsheet.csv`, the frozen scorer sheets, features and model inputs, `betsheet_v1_model_only.csv` (the 93 non-account NFL v1 fields) and `manifest_model_only.json` (no accounts block or paths; lineage to the original archive SHA-256; it is not the original seal). A fail-closed guard refuses any account-like column, JSON key or private path. `pin_model_only_run` pins it; `prove_model_only_run` reproduces it from the store alone; `inventory_store` lists pins that carry account fields (counts, never values); `sync push` removes such pins from the outbox copy only (owner decision 2026-12-14: the live store keeps them unchanged), VACUUMs the copy, records them under `redacted_account_pins`, and `verify_outbox` fails any snapshot that still holds one.

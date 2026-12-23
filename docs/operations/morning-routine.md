@@ -49,6 +49,15 @@ Commands:
 
 Lines move and some games post late, so run `python -m gambling morning NBA` again before tip-off. Each run gets its own folder, and Signal Status shows NEW / EXISTING / CHANGED / REMOVED against the previous run of the same slate.
 
+## When a capture fails (all sports, setting 2026-12-22)
+
+The capture already tries four board URLs. When all four are stale, it automatically makes one more request with a run-specific `eventsLimit` (PR #84); turn this off with `GAMBLING_STALE_FALLBACK=off`. If that request is stale too, no sheet is written, and the run writes:
+
+- `data\daily\<SPORT>\capture_status.html`: a red banner with the feed detail, the last good sheet and the rerun command. A green page replaces it after the next good capture.
+- `data\daily\<SPORT>\capture_incidents.jsonl`: one line per failure, never rewritten.
+
+Rerun by hand with `scripts\morning_<sport>.bat`, or ask Claude in the project chat to run it on the PC. A manual run doesn't count as a scheduled run for certification.
+
 ## What is recorded when a game is run more than once
 
 | What | Where |
@@ -190,6 +199,35 @@ failing an otherwise clean run. A research-only day without both native replays 
 These checks address operational reliability. They do not establish complete game coverage or model validity.
 A short streak does not change the morning exit code. Dashboard generation errors are logged in
 data/logs/nba-certification.log. Review seven clean days manually before signing off.
+
+### Seven-day review, 2026-12-16 to 2026-12-22 (Claude Code, 2026-12-22)
+
+The dashboard (`20261222T070750710037.html`) shows **7/7 consecutive clean days**. Each counted day was rechecked independently:
+
+| Day (CT) | Run | Start | Rows | Seal (run + slate files) | Capture copy = receipt quotes | Replay, PC | Replay, cloud (Linux, Python 3.13.18) | Code |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12/16 | `20261216T130314Z` | 7:00 | 156 | 56 files, 0 mismatches | yes | REPRODUCED | R4/R3 forecasts and features IDENTICAL | `895bb76` (in `main`) |
+| 12/17 | `20261217T182236Z` | **12:17** | 36 | 56, 0 | yes | REPRODUCED | forecasts WITHIN_1E-9, features IDENTICAL | `895bb76` |
+| 12/18 | `20261218T130307Z` | 7:00 | 144 | 56, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `895bb76` |
+| 12/19 | `20261219T130321Z` | 7:00 | 48 | 61, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `9bd4d55` (not on GitHub) |
+| 12/20 | `20261220T130321Z` | 7:00 | 120 | 61, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `7f89492` (not on GitHub) |
+| 12/21 | `20261221T130322Z` | 7:00 | 120 | 61, 0 | yes | REPRODUCED | WITHIN_1E-9 / IDENTICAL | `032b717` (not on GitHub) |
+| 12/22 | `20261222T130317Z` | 7:00 | 36 | 59, 0 | yes | REPRODUCED | IDENTICAL / IDENTICAL | `af996cc` (not on GitHub) |
+
+How each check was run:
+- Seals: every file listed in each run and slate `run_archive.json` was re-hashed on the PC, 410 files in total.
+- Capture: the slate's `inputs/capture_quotes.csv` equals the original `data/captures/<capture>/quotes.csv`, and every capture folder holds its raw Bovada bodies and metadata receipts.
+- Cloud replay: `python -m gambling reproduce <slate>` at `main` `09797ba` on the staged slate inputs. Input hashes matched on all seven days.
+- 12/21 intraday: noon (`20261221T180002Z`, commit `befb5c1`) and 5 PM (`20261221T230002Z`, commit `0a14762`, 120 rows, 5 original-model positive-EV, 27 pins) both report OK.
+
+Exceptions (disclosed, none breaks the dashboard rule):
+1. **12/17 late start, 12:17 PM CT.** The PC was asleep at 7:00. It counts under the Central-date rule.
+2. **12/16 and 12/17 were first reported as "backup run".** On the 12/22 dashboard they show `local`, with seals intact.
+3. **NO_PRICED_GAME on 2026-12-18** in the 12/16 and 12/17 runs. No game on that date had all six main-market sides pregame, so it was correctly not scored; 12/18 had its own clean run.
+4. **Manual 12/18 20:32 BLOCKED launch.** Audit only (deployment test, zero pregame games). It does not count.
+5. **Code changed five times inside the window, and four of the counted mornings plus both 12/21 intraday runs ran commits that are not on GitHub** (branch `local/nba-deploy-20261218`). Model outputs are not affected: the cloud replays at `main` reproduce every day's frozen R4/R3 forecasts and features. But the deployed sheet code for 12/19 onward cannot be reviewed or rebuilt from the repository until that branch is pushed (ROADMAP D1).
+
+**Result:** the operating gate (seven clean scheduled mornings, archive intact, both releases reproduced) is met. Owner sign-off is Berg's. No scheduler, model, tier or authorization change was made by this review.
 
 ## NBA intraday refresh (2026-12-18)
 

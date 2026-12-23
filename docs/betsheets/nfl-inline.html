@@ -1,0 +1,71 @@
+<section id="nfl-review-v4">
+<h2>NFL / Week __WEEK__ · Betsheet</h2>
+<div class="text-muted text-small">__BOARD__</div>
+<hr>
+<div class="viz-row" data-filters></div>
+<hr>
+<div class="viz-row"><strong data-count aria-live="polite"></strong><span class="viz-badge">__QUALIFIED__</span></div>
+<div class="table-responsive"><table class="table table-sm tabular-nums"><thead></thead><tbody></tbody></table></div>
+<div class="text-small text-muted">Conditional P and EV exclude ties and pushes. Adjusted Kelly marked * is an uncalibrated ¼-Kelly comparison. — unavailable · Unknown bet status means no verified ticket link.</div>
+<style>
+#nfl-review-v4 [data-filters]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));align-items:end;gap:8px}
+#nfl-review-v4 [data-filters] label{min-width:0;overflow-wrap:anywhere}
+#nfl-review-v4 th,#nfl-review-v4 td{white-space:nowrap;vertical-align:top}
+#nfl-review-v4 thead{background:var(--secondary);color:var(--secondary-foreground)}
+#nfl-review-v4 .table-responsive{margin-block:10px}
+#nfl-review-v4 .positive{font-weight:600;color:color-mix(in srgb,var(--green) 65%,var(--foreground))}
+#nfl-review-v4 .sub{display:block;font-size:12px;color:var(--muted-foreground)}
+</style>
+<script type="application/json" id="nfl-review-v4data">__PAYLOAD__</script>
+<script>
+(()=>{
+const root=document.getElementById("nfl-review-v4"), el=s=>root.querySelector(s);
+const data=JSON.parse(el("#nfl-review-v4data").textContent), rows=data.rows, controls={};
+const add=(p,t,v)=>{const n=document.createElement(t);n.textContent=v;p.append(n);return n};
+const groups=[];
+const cols=Object.keys(rows[0]||{});
+const h=add(el("thead"),"tr","");
+for(const k of cols) add(h,"th",k).scope="col";
+const pct=["EV","Model P","Full Kelly","Adjusted Kelly","Prior EV","nfelo P","nfelo EV"];
+function draw(){
+const subset=rows.filter(r=>Object.entries(controls).every(([k,c])=>k==="Sort"?true:k==="View"?(c.value==="All rows"||Number(r.EV)>0):c.value==="All"||c.value===r[k]));
+if(controls.Sort.value!=="Kickoff"){
+const k=controls.Sort.value, num=r=>r[k]==null||r[k]===""?-Infinity:Number(r[k]);
+subset.sort((a,b)=>num(b)-num(a))}
+const pos=subset.filter(r=>Number(r.EV)>0);
+const contracts=new Set(pos.map(r=>r.Contract)).size;
+el("[data-count]").textContent=subset.length+" of "+rows.length+" model rows · "+pos.length+" positive · "+contracts+" distinct positive contract"+(contracts===1?"":"s")+(pos.length?" · Mean positive EV "+(100*pos.reduce((s,r)=>s+Number(r.EV),0)/pos.length).toFixed(2)+"%":"");
+for(const g of groups)for(const k of g.keys)if(cols.includes(k))h.children[cols.indexOf(k)].hidden=!g.c.checked;
+const body=el("tbody");body.replaceChildren();
+if(!subset.length)add(add(body,"tr",""),"td","No rows match these filters.").colSpan=cols.length;
+for(const r of subset){
+const tr=add(body,"tr","");
+for(const k of cols){
+const v=r[k],td=add(tr,"td","");td.hidden=h.children[cols.indexOf(k)].hidden;
+if(v==null||v===""){td.textContent="—";continue}
+if(k==="Start CT"){td.textContent=v.slice(5,10);add(td,"span",v.slice(11)).className="sub"}
+else if(k==="Model"){td.textContent=v.slice(0,-8);add(td,"span",v.slice(-8)).className="sub"}
+else if(pct.includes(k)){td.textContent=(100*Number(v)).toFixed(2)+"%"+(k==="Adjusted Kelly"&&String(r["Kelly basis"]).includes("Uncalibrated")?"*":"");if(k==="EV"&&v>0)td.className="positive"}
+else if(k==="Odds"||k==="Prior odds")td.textContent=(Number(v)>0?"+":"")+Number(v);
+else if(k==="Segment P&L / bet"||k==="Segment P&L")td.textContent=Number(v).toLocaleString("en-US",{style:"currency",currency:"USD"});
+else td.textContent=v;
+}}}
+function save(){draw();window.openai?.setWidgetState?.({modelContent:{filters:Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value]))},privateContent:{hidden:groups.filter(g=>!g.c.checked).map(g=>g.name)}})?.catch(()=>{})}
+function restore(s){for(const g of groups)g.c.checked=!(Array.isArray(s?.privateContent?.hidden)&&s.privateContent.hidden.includes(g.name));for(const [k,c] of Object.entries(controls)){const val=s?.modelContent?.filters?.[k];c.selectedIndex=Math.max(0,[...c.options].findIndex(o=>o.value===val))}draw()}
+for(const k of ["View","Role","Model","Market","Tier","Signal","Movement","Bet status","Qualification","Scoring","Sort"]){
+const label=add(el("[data-filters]"),"label",k);label.className="form-label text-small";
+const c=add(label,"select","");c.className="form-select";controls[k]=c;
+const choices=k==="Sort"?["Kickoff","EV","nfelo EV","Segment P&L / bet"]:k==="View"?["Positive EV","All rows"]:["All",...Array.from(new Set(rows.map(r=>r[k]).filter(Boolean))).sort()];
+for(const v of choices)add(c,"option",v);
+c.onchange=save}
+for(const [name,keys] of [["Kelly",["Full Kelly","Adjusted Kelly","Kelly basis"]],["Cash P&L",["Segment P&L","Segment P&L / bet","Bets"]]]){
+const label=add(el("[data-filters]"),"label","");label.className="form-check";
+const c=add(label,"input","");c.type="checkbox";c.checked=true;c.className="form-check-input";
+add(label,"span",name).className="form-check-label";
+c.onchange=save;groups.push({name,keys,c})}
+const reset=add(el("[data-filters]"),"button","Reset");reset.type="button";reset.className="btn";reset.onclick=()=>{for(const g of groups)g.c.checked=true;for(const c of Object.values(controls))c.selectedIndex=0;save()};
+window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+restore(window.openai?.widgetState);
+})();
+</script>
+</section>

@@ -240,14 +240,14 @@ def run_frozen(members, out, observed):
     return json.loads((out / "frozen_output.json").read_bytes())["rows"]
 
 
-def game_coverage(rows):
+def game_coverage(rows, *, expected_rows=10):
     """Count side/model rows separately from unique priced contracts."""
     groups = defaultdict(list)
     for row in rows:
         groups[row["event_id"]].append(row)
     for group in groups.values():
         r = group[0]
-        if len(group) != 10:
+        if len(group) != expected_rows:
             raise ValueError("Incomplete model coverage for event " + r["event_id"])
         counts = Counter(x["numeric_score_status"] for x in group)
         offers = {(x["market"], x["side"]) for x in group if x["quote_status"] == "OFFERED_PREGAME"}
@@ -267,7 +267,7 @@ def game_coverage(rows):
         }
 
 
-def refresh(paths, replay=None):
+def refresh(paths, replay=None, *, combined=False):
     members = verified_members(ARCHIVE)
     now = datetime.now(timezone.utc)
     out = (
@@ -342,6 +342,9 @@ def refresh(paths, replay=None):
         )
         summary = dict(
             status="RESULTS_ONLY",
+            # The 8 a.m. review still needs the sealed final scoreboard on an empty slate.
+            mode="REPLAY" if replay else "RESEARCH_REFRESH",
+            score_utc=datetime.now(timezone.utc).isoformat(),
             scope=SCOPE,
             production="NO",
             capture=cap.run_id,
@@ -382,6 +385,7 @@ def refresh(paths, replay=None):
         extension,
         audit,
         board,
+        combined=combined,
     )
 
 
@@ -409,13 +413,18 @@ def side_reports(paths, out, replay, source, at, rows, schedule):
 
 
 def publish(
-    out, replay, cap, at, scored, observed, rows, tracking, account, schedule, extension, audit, board
+    out, replay, cap, at, scored, observed, rows, tracking, account, schedule, extension, audit, board,
+    *, combined=False,
 ):
+    # Keep the sealed history ledger and scoreboard at their original paths.
+    views = out / "original_r13" if combined else out
+    if combined:
+        views.mkdir()
     write_csv(out / "all.csv", rows)
     coverage = list(game_coverage(rows))
-    write_csv(out / "coverage.csv", coverage)
+    write_csv(views / "coverage.csv", coverage)
     positive = [r for r in rows if r["ev"] is not None and r["ev"] > 0]
-    write_csv(out / "positive_ev.csv", positive, list(rows[0]))
+    write_csv(views / "positive_ev.csv", positive, list(rows[0]))
     counts = Counter(r["numeric_score_status"] for r in rows)
     summary = dict(
         scope=SCOPE,
@@ -462,8 +471,8 @@ def publish(
     }
     if chat["eligible_records"] != len(positive) or len(rows) != len(export["rows"]):
         raise ValueError("Presentation parity failed")
-    write_views(out, chat, export, summary | presentation, True)
-    write_analysis(out, summary, schedule, rows, tracking, account)
+    write_views(views, chat, export, summary | presentation, True)
+    write_analysis(views, summary, schedule, rows, tracking, account)
     receipt = dict(
         summary,
         archive_sha256=ARCHIVE_SHA,
@@ -483,7 +492,8 @@ def publish(
         feature_cutoff=FREEZE,
         observed=observed,
         quotes_sha256=sha(cap.quotes_csv().encode()),
-        files={p.name: sha(p.read_bytes()) for p in out.iterdir() if p.is_file()},
+        files={p.relative_to(out).as_posix(): sha(p.read_bytes())
+               for p in out.rglob("*") if p.is_file()},
     )
     save(out / "run_receipt.json", receipt)
     return dict(summary, output=str(out))

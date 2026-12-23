@@ -72,7 +72,7 @@ def numerical_coverage(rows):
             "by_model": {model: summarize(group) for model, group in sorted(models.items())}}
 
 
-def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
+def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None, research_models=None):
     ledger = Path(ledger)
     with ledger.open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -80,9 +80,14 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
         raise ValueError("Unexpected scoring authority")
     if published_spplus is not None:
         rows = attach_published(rows, published_spplus, spplus_aliases)
+    labels = MODELS | (research_models or {})
     translated = []
     for row, versions in zip(rows, comparison_columns(rows), strict=True):
         record = translate(row)
+        if research_models:
+            record["Model"] = labels[row["model_version"]]
+            for p in ("p_win", "p_push", "p_loss"):
+                record[p] = numeric(row.get(p))
         if row.get("numeric_score_status"):
             if row["market"] == "Total":
                 record["Bet"] = row["matchup"] + " " + record["Bet"]
@@ -91,7 +96,7 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
             record["Score"] = row["numeric_score_status"]
         record["Baseline EV"] = numeric(row.get("baseline_ev"))
         record["published_spplus_ml_ev_research"] = numeric(row.get("published_spplus_ml_ev_research"))
-        for version, label in MODELS.items():
+        for version, label in labels.items():
             comparable = versions.get(version, {})
             for field, suffix in (("ev", "EV"), ("conditional_ev", "Conditional EV")):
                 record[f"{label} {suffix}"] = numeric(comparable.get(field))
@@ -104,6 +109,12 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None):
         if "published_spplus_ml_ev_research" in columns:
             columns.remove("published_spplus_ml_ev_research")
             columns.insert(columns.index("EV") + 1, "published_spplus_ml_ev_research")
+    if research_models:
+        leading = ["Time CT", "Bet", "Model", "Tier", "Score", "p_win", "p_push", "p_loss", "EV",
+                   *(f"{label} EV" for label in research_models.values()), "Full Kelly", "Adj. Kelly",
+                   *(c for c in ("4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)", "4W coverage", "YTD coverage",
+                                 "Hist. P&L", "$/Bet") if c in columns)]
+        columns = leading + [col for col in columns if col not in leading]
     return chat, {"columns": columns, "rows": records}, {
         "ledger_sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),
         "input_records": len(rows), "export_records": len(records),

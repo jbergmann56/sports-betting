@@ -39,10 +39,11 @@ from typing import Optional
 
 from gambling.betsheets import contract as c
 
-LINKER = "gambling.accounts.sheet_links/5"
+LINKER = "gambling.accounts.sheet_links/6"
 ADMISSIBLE_SEAL = "INTACT"
 SEALED_SHEET = "betsheet_v1.csv"
-SPORTS = ("NBA", "NFL", "NCAABB")
+SPORTS = ("NBA", "NFL", "NCAABB", "NCAAFB")
+FILE_SPORTS = ("NCAAFB",)      # sealed run folders only; never recorded in pipeline_runs
 SIGNAL_CLASSES = ("SHEET_SIGNAL_EXACT", "SHEET_SIGNAL_PRICE_DIFF")
 # research EV buckets (agreed with ChatGPT 2026-12-09): lower bound inclusive, upper bound exclusive
 EV_BUCKETS = ((0.0, "EV_NEGATIVE"), (0.02, "EV_0_2"), (0.05, "EV_2_5"), (0.10, "EV_5_10"), (float("inf"), "EV_10_PLUS"))
@@ -233,6 +234,11 @@ def load_sheet_rows(scoring_db: Path, data_dir: Path, sports=SPORTS) -> tuple[li
                     r["_receipt_sha"] = _receipt(r, receipts)
                 rows.append({**r, "_run_key": run_key, "_run_dir": str(local), "_seal": seal, "_source": source,
                              "_started": started, "_row_no": nos.get((r.get("quote_id"), r.get("model_release_id")))})
+    if any(x in sports for x in FILE_SPORTS):
+        from .ncaafb_rows import load_rows
+        file_rows, file_seals = load_rows(data_dir)
+        rows.extend(file_rows)
+        seals.update(file_seals)
     return rows, seals
 
 
@@ -446,8 +452,12 @@ def classify(t: dict, rows: list[dict], first_run_utc: dict) -> list[dict]:
                             "game on a recorded sheet, but not this side and line")
         return _no_link(base, "NOT_ON_SHEET", "MISSING_EVENT",
                         "no recorded run covered this event (gap in the run archive)")
-    latest = max(_t(r["score_as_of_utc"]) for r in cands)          # D1
-    run_rows = [r for r in cands if _t(r["score_as_of_utc"]) == latest]
+    # D1: the latest RUN that scored the contract before placement. Releases in one run carry score times a few
+    # seconds apart (R4 before R3), so the run is chosen by its latest row and every release row of that run is
+    # credited; comparing single row timestamps would keep only the last-scored release (R3) and drop R4.
+    latest = max(_t(r["score_as_of_utc"]) for r in cands)
+    latest_runs = {r["_run_key"] for r in cands if _t(r["score_as_of_utc"]) == latest}
+    run_rows = [r for r in cands if r["_run_key"] in latest_runs]
     if t["sport"] == "NBA":
         if len({r["_run_key"] for r in run_rows}) != 1 or len({
                 r.get("model_release_id") for r in run_rows}) != len(run_rows):

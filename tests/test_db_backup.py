@@ -4,6 +4,7 @@ import lzma
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,7 +34,7 @@ class Backup(unittest.TestCase):
         self.assertEqual(f["status"], "OK")
         restored = self.root / "restored.sqlite"
         restored.write_bytes(lzma.open(Path(res["dir"]) / f["file"]).read())
-        with sqlite3.connect(restored) as c:
+        with closing(sqlite3.connect(restored)) as c:
             self.assertEqual(c.execute("SELECT count(*) FROM t").fetchone()[0], 100)
         self.assertEqual(json.loads((Path(res["dir"]) / MANIFEST).read_text())["files"]["gambling"]["xz_sha256"],
                          f["xz_sha256"])
