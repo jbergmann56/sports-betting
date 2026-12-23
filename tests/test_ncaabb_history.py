@@ -16,9 +16,10 @@ class HistoryCoverage(unittest.TestCase):
 
     def test_partial_year(self):
         self.add("2026-09-20T05:00:00Z", "2026-12-15T14:16:00Z")
-        first, stop, _, _, complete = windows(self.db)
+        first, stop, tracked, _, complete = windows(self.db)
+        self.assertEqual(tracked.date(), date(2026, 9, 20))
         self.assertEqual(
-            (first, stop, complete), (date(2026, 11, 16), date(2026, 12, 14), False)
+            (first, stop, complete), (date(2026, 11, 16), date(2026, 12, 14), True)
         )
 
     def test_gap(self):

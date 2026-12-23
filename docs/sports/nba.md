@@ -190,3 +190,7 @@ Two defects kept the automated sheet's Actual Cash, 4W and YTD columns nearly em
 2. **Sealed slates without a record.** The linker reads recorded runs only. On 12/14 the 7 AM run sealed the 12/14 slate, then the R4 scorer raised `RuntimeError` on an unpriced 12/18 slate; only `PipelineError` was caught, so nothing was recorded. Seven later sealed slates were also never recorded. A per-date scorer exception is now a `SCORER_FAILED` date problem, and every NBA run ends with a sweep that records any sealed (INTACT) slate the database lacks (`tests/test_nba_run.py::SlateFailureIsolation`, `::UnrecordedSlateSweep`).
 
 Effect on NBA tickets placed 12/8–12/22 (Bovada import 8, measured on database copies): signal links 6 → 14, R4 credited for the first time. Bets placed after the line moved stay unattributed.
+
+## YTD tracked start on `main` · December 22, 2026
+
+The 2026 tracked-YTD start (September 19, or September 20 where opening-day evidence is absent; see [tracked cash](../betsheets/tracked-cash.md)) had been deployed on the scheduler from local commit `af996cc` but was never on `main`, so `main` started YTD on January 1 and every YTD cell read `INCOMPLETE_COVERAGE`. This change ports only the cash-window part of `af996cc` (cash_windows, the NCAABB modules that share the start, the short sheet, tests, docs); its CLV changes stay with the D1 reconciliation. Verified on copies of the live databases with linker /6 (import 8): NBA YTD is `VERIFIED_TRACKED` from 2026-09-20, e.g. R4 Moneyline B+ YTD 4 bets / +$21.00.
