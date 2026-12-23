@@ -4,11 +4,14 @@ NHL V11 run folders carry no archive seal, so this module hashes every file itse
 ``RESEARCH`` run against ``NHL_V11_BETSHEET_AUTHORITY_20261128`` (a CHALLENGER with no scoring or wagering authority,
 migration 0015). Account data is never imported. A file is left out, and only its relative path and the reason are listed in the
 pinned ``PIN_MANIFEST.json``, when (1) its name contains an account word (``actual``, ``account``, ``ledger``, ``pnl``,
-``wager``, ``ticket``, ``bankroll``, ``balance``), (2) it is a CSV whose header has an account column, or (3) it is a
+``wager``, ``ticket``, ``bankroll``, ``balance``), (2) it is a CSV with an account column (checked per column; ``authorized_stake_usd`` and ``paper_*`` are model columns), or (3) it is a
 SQLite file that is not a V11 research-state ``nhl.sqlite`` (exactly the ``v11_state`` tables, no others), (4) it is a
 spreadsheet workbook (never scanned, always left out), or (5) it is JSON with an account-named key whose value is not a
-SHA-256 hex digest, a boolean, null, or a zero ``authorized_*`` amount (unparseable JSON is left out too). Plain text
-is not scanned; review ``pin --dry-run`` before pinning a new kind of folder.
+SHA-256 hex digest, a boolean, null, a zero ``authorized_*`` amount (number or numeric string), or an http(s) URL under
+a key naming a link or URL (unparseable JSON is left out too), or (6) it is
+HTML, NDJSON/JSONL, text, log, Markdown or TSV that mentions actual P&L, an actual ledger, or a ticket, wager or
+transaction id (rendered betsheets and workbook dumps carry account aggregates as plain text). Review ``pin --dry-run``
+before pinning a new kind of folder.
 
 ``pin-recovered`` imports a ChatGPT recovery bundle (``SHA256SUMS.txt`` + ``RUN_INDEX.json``): every file is checked
 against the sums first, then each indexed run is pinned with a model-only projection of its score ledger (account
@@ -21,6 +24,7 @@ run id and a pinned run is never overwritten. Always run against a copy of ``gam
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -40,6 +44,11 @@ INPUT_DIRS = {"paste_intake", "intake", "state_snapshot", "asof", "historical"}
 WORKBOOK_SUFFIXES = (".xlsx", ".xlsm", ".xls", ".xlsb", ".ods")
 MODEL_COLUMN_ALLOW = {"authorized_stake_usd"}
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+URL = re.compile(r"^https?://[^\s]+$")
+# Display and log text (rendered betsheets, workbook dumps) can carry actual P&L outside any CSV/JSON field.
+TEXT_SUFFIXES = (".html", ".htm", ".ndjson", ".jsonl", ".txt", ".log", ".md", ".tsv")
+TEXT_ACCOUNT = re.compile(rb"actual[ _-]?(?:segment|pnl|p&l|cash|\$/bet|bets\b|ledger(?!_unchanged))"
+                          rb"|ticket[ _-]?(?:id|number|no)\b|wager[ _-]?id|transaction[ _-]?id|stake[ _-]?usd", re.I)
 
 
 def digest(data: bytes) -> str:
@@ -53,8 +62,10 @@ def account_reason(rel: str, data: bytes) -> Optional[str]:
     if word:
         return f"name contains '{word}'"
     if name.endswith(".csv"):
-        header = data.split(b"\n", 1)[0].decode("utf-8", "replace").lower()
-        col = next((c for c in ACCOUNT_COLUMNS if c in header), None)
+        header = data.split(b"\n", 1)[0].decode("utf-8-sig", "replace")
+        # Column by column: a substring match on the whole line would reject model ledgers for their
+        # zero ``authorized_stake_usd`` column.
+        col = next((c.strip() for c in next(csv.reader([header]), []) if is_account_column(c)), None)
         if col:
             return f"CSV header has an account column ('{col}')"
     if name.endswith((".sqlite", ".sqlite3", ".db")):
@@ -63,6 +74,10 @@ def account_reason(rel: str, data: bytes) -> Optional[str]:
         return "spreadsheet workbook (not scanned)"
     if name.endswith(".json"):
         return _json_reason(data)
+    if name.endswith(TEXT_SUFFIXES):
+        m = TEXT_ACCOUNT.search(data)
+        if m:
+            return f"text mentions account data ('{m.group(0).decode('utf-8', 'replace')}')"
     return None
 
 
@@ -71,6 +86,15 @@ def is_account_column(col: str) -> bool:
     if c in MODEL_COLUMN_ALLOW or c.startswith("paper_"):
         return False
     return any(w in c for w in ACCOUNT_COLUMNS + ACCOUNT_WORDS)
+
+
+def _is_zero(v) -> bool:
+    if isinstance(v, bool):
+        return False
+    try:
+        return float(v) == 0
+    except (TypeError, ValueError):
+        return False
 
 
 def _json_reason(data: bytes) -> Optional[str]:
@@ -82,8 +106,10 @@ def _json_reason(data: bytes) -> Optional[str]:
     def safe(key, v):
         if v is None or isinstance(v, bool) or (isinstance(v, str) and HEX64.match(v)):
             return True
-        if isinstance(v, (int, float)) and key.lower().startswith("authorized") and v == 0:
+        if key.lower().startswith("authorized") and _is_zero(v):
             return True
+        if isinstance(v, str) and any(t in key.lower() for t in ("link", "url")) and URL.match(v):
+            return True  # public page link (e.g. NHL API ``ticketsLink``), not an account record
         return isinstance(v, dict) and all(safe(k, x) for k, x in v.items())
 
     stack = [obj]
