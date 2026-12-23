@@ -334,12 +334,13 @@ def windows(c):
     local = end.astimezone(CT)
     monday = local.date() - timedelta(days=local.weekday())
     first = monday - timedelta(weeks=4)
-    year = local.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    from .cash_windows import TRACKING_START, tracked_start
+    year = tracked_start(end, spans)
     check(
-        start <= datetime.combine(first, datetime.min.time(), CT),
+        max(start, TRACKING_START) <= datetime.combine(first, datetime.min.time(), CT),
         "Insufficient continuous four-week coverage",
     )
-    return first, monday, year, end, start <= year
+    return first, monday, year, end, start <= year <= end
 
 
 def require_current(c):

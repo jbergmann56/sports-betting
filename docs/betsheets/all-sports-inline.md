@@ -11,7 +11,7 @@ The owner's final Create NHL Betsheet decision on December 19, 2026 supersedes p
 5. **External EV** uses the named sport benchmark (NFL nfelo, NHL PuckCast, NBA Dunks & Threes, NCAABB T-Rank, NCAAFB approved comparison when available). Only use comparable sourced values.
 6. **Full Kelly** includes Adjusted Kelly beneath it with any diagnostic label.
 7. **4W Bets/P&L** combines verified ticket count and net dollars for the latest four available reconciled weeks, advancing with each new reconciled week.
-8. **YTD Bets/P&L** combines verified ticket count and net dollars from January 1 through the same evidence cutoff.
+8. **YTD Bets/P&L** combines verified ticket count and net dollars from the [tracked start](tracked-cash.md) through the same evidence cutoff. For 2026 label tracked YTD and state the verified start. September 19 is the earliest allowed Central date. Verified coverage currently begins September 20. Later years begin January 1.
 
 Use one row per original signal, positive model EV and all eligible model roles by default. Sort by UTC start and present Central time. Keep modest horizontal scrolling. Include Role and Status as filters along with model, tier, market and applicable signal, movement and bet status filters. Allow all rows, reset and sorting by start, EV, Kelly and cash. Expand the matchup for prior line, odds, EV, movement, scoring notes, model ID, basis and permissions. Keep weekly columns and P&L per bet out of the eight visible columns. NFL places the verified original segment count and P&L per bet in expanded details. Set showRole to true for an additional role and status line in the model cell.
 

@@ -30,7 +30,9 @@ COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "American Odds", "Mar
            "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "P&L Current To", "Full Kelly",
            "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
            *HEADERS, "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
-NOTE = ("4W covers the last four complete Monday–Sunday weeks in Central time. YTD starts January 1. "
+NOTE = ("4W covers the last four complete Monday–Sunday weeks in Central time. Tracked YTD begins "
+        "September 19, 2026 CT or September 20 where opening-day evidence is absent. "
+        "See YTD start CT for the verified period. Later years start January 1. "
         "Only reconciled original tickets count. Repeated cohorts overlap. A dash means unavailable. "
         "Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
         "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, as of P&L Current To: the cutoff of the last weekly P&L summary (Tuesday Bovada export). "
@@ -242,7 +244,7 @@ def _text(col: str, v) -> str:
 
 def _pair(row, label):
     n, pnl = row[label + " bets"], row[label + " P&L ($)"]
-    if row[label + " coverage"] == "VERIFIED" and n is not None and pnl is not None:
+    if row[label + " coverage"] in ("VERIFIED", "VERIFIED_TRACKED") and n is not None and pnl is not None:
         return dict(bets=n, pnl=pnl)
     return None
 
@@ -282,7 +284,10 @@ def write_inline(path, positive, all_rows):
                          comparison="Positive D&T only" if external and external > 0 else "Other / unavailable"))
     rows.sort(key=lambda r: (r["utc"] or "~", r["game"]))
     dates = sorted({r["time"].split()[0] for r in rows})
-    meta = dict(title="NBA · " + " / ".join(dates), subtitle="Central time · American odds · original signals",
+    starts = sorted({str(r["nba_cash_ytd_start_ct"]) for r in all_rows or positive
+                     if r.get("nba_cash_ytd_start_ct") and str(r["nba_cash_ytd_start_ct"]).startswith("2026-09-")})
+    coverage = " · Tracked YTD from " + ", ".join(starts) + " CT" if starts else ""
+    meta = dict(title="NBA · " + " / ".join(dates), subtitle="Central time · American odds · original signals" + coverage,
                 benchmark="Dunks & Threes", rows=rows, showRole=True, comparisonFilter=True,
                 note="* Diagnostic Kelly. " + NOTE)
     payload = json.dumps(meta, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")

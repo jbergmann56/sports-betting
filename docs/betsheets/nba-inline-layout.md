@@ -13,3 +13,5 @@ Default to positive signals across eligible roles in Central time. Show a broad 
 ## NBA cash windows · December 21, 2026
 
 Read `nba_cash_4w_bets`, `nba_cash_4w_pnl`, `nba_cash_ytd_bets` and `nba_cash_ytd_pnl` from the V1 ledger for the selected release, market and original segment. Keep counts paired with dollars. Show the coverage status, period boundaries and cutoff in the expanded row. Preserve a verified zero. If either input is unavailable, show a dash. Never total repeated display rows. See [window rules](../reconciliation/2026-12-21-nba-cash-windows.md).
+
+For 2026, display `VERIFIED_TRACKED` with the actual `nba_cash_ytd_start_ct` and cutoff. The [all-sport tracking start](tracked-cash.md) supersedes the former January 1 requirement for 2026 only. Missing tickets remain unavailable.

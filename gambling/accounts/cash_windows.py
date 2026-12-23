@@ -3,6 +3,19 @@ from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 CT = ZoneInfo("America/Chicago")
+TRACKING_START = datetime(2026, 9, 19, tzinfo=CT)
+FIRST_EXPORT = TRACKING_START + timedelta(days=1)
+
+
+def tracked_start(as_of, spans):
+    """Owner's all-sport reporting floor. Only the documented opening day may be missing."""
+    jan = as_of.astimezone(CT).replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    if jan > TRACKING_START:
+        return jan
+    earliest = min((lo for lo, hi in spans if hi > TRACKING_START), default=None)
+    return FIRST_EXPORT if earliest == FIRST_EXPORT else TRACKING_START
+
+
 FIELDS = ("4w_bets", "4w_pnl", "ytd_bets", "ytd_pnl", "4w_status", "ytd_status",
           "4w_start_ct", "4w_end_ct", "ytd_start_ct", "cutoff_utc", "import_id", "link_run_id", "cohort")
 HEADERS = ("4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)", "4W coverage", "YTD coverage",
@@ -67,9 +80,9 @@ def windows(actual, key, quote):
     from .weekly_report import report_week
     last = report_week(cutoff)[1]
     start = last - timedelta(days=27)
-    jan = cutoff.astimezone(CT).date().replace(month=1, day=1)
+    year_start = tracked_start(at, spans).date()
     result.update({"4w_start_ct": start.isoformat(), "4w_end_ct": last.isoformat(),
-                   "ytd_start_ct": jan.isoformat(), "cutoff_utc": cutoff.isoformat()})
+                   "ytd_start_ct": year_start.isoformat(), "cutoff_utc": cutoff.isoformat()})
     if not key:
         return unavailable("NOT_APPLICABLE")
     cohort = [r for r in links["links"] if (r["release_id"], r["market"], r["segment"]) == key]
@@ -80,8 +93,8 @@ def windows(actual, key, quote):
         return datetime.combine(day, time.min, CT).astimezone(timezone.utc)
 
     for label, lo, hi in (("4w", midnight(start), midnight(last + timedelta(days=1))),
-                          ("ytd", midnight(jan), cutoff)):
-        if not _covered(spans, lo, hi):
+                          ("ytd", midnight(year_start), cutoff)):
+        if lo < TRACKING_START or hi < lo or not _covered(spans, lo, hi):
             status = "INCOMPLETE_COVERAGE"
         else:
             amounts = [r.get("cents") for r in cohort if lo <= (ts := instant(r["settled_utc"]))
@@ -93,6 +106,6 @@ def windows(actual, key, quote):
             else:
                 result[label + "_bets"] = len(amounts)
                 result[label + "_pnl"] = sum(amounts) / 100
-                status = "VERIFIED"
+                status = "VERIFIED_TRACKED" if label == "ytd" and year_start.year == 2026 else "VERIFIED"
         result[label + "_status"] = status
     return result
