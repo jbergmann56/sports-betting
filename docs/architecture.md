@@ -181,3 +181,6 @@ The account reader verifies the current reconciliation, link run and settled tic
 ## Ticket linker inputs (2026-12-22)
 
 `gambling.accounts.sheet_links` reads recorded runs from the scoring database and, for NCAAFB, sealed run folders through `gambling.accounts.ncaafb_rows`. The NCAAFB daily sheet reads linked cash through `gambling.betsheets.ncaafb.cash_view`. The accounts database stays private and read-only on that path.
+
+NCAAFB workbook (2026-12-22): `morning_phases.publish_daily` passes `cash_view.report_tables(...)` into the export reports, and
+`ncaafb_workbook` writes cash columns as numbers. Read-only access to `accounts.sqlite`.

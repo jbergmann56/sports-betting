@@ -84,6 +84,66 @@ def apply(rows: list[dict], accounts_db: Optional[Path]) -> tuple[list[dict], di
     return out, summary
 
 
+CASH_SHEET = "Account cash"
+COVERAGE_SHEET = "Cash link coverage"
+NOTE = ("Cohort figures: settled, reconciled original pre-bet links by release, market and segment, one settlement per "
+        "ticket. Overlapping cohorts are never added. Account-wide, retrospective and simulated returns are excluded.")
+
+
+def link_counts(accounts_db: Optional[Path], link_run_id) -> list[dict]:
+    """NCAAFB tickets of one link run by attribution class and reason (primary link per ticket), read-only."""
+    if accounts_db is None or link_run_id is None or not Path(accounts_db).is_file():
+        return []
+    try:
+        con = sqlite3.connect(f"file:{Path(accounts_db).as_posix()}?mode=ro", uri=True)
+        try:
+            return [dict(zip(("Attribution class", "Reason", "Tickets"), r)) for r in con.execute(
+                "SELECT attribution_class, reason_code, COUNT(*) FROM ticket_sheet_links "
+                "WHERE link_run_id=? AND sport='NCAAFB' AND is_primary=1 GROUP BY 1,2 ORDER BY 3 DESC, 1, 2",
+                (link_run_id,))]
+        finally:
+            con.close()
+    except (OSError, sqlite3.Error):
+        return []
+
+
+def report_tables(rows: list[dict], accounts_db: Optional[Path]) -> dict:
+    """Workbook sheets that state the cash cohorts and the link coverage behind every 4W / YTD cell."""
+    actual, status = load(accounts_db)
+    if actual is None:
+        table = [{"Release": "—", "Market": "—", "Segment": "—", "Positive EV rows": sum(is_signal(r) for r in rows),
+                  "4W status": status, "YTD status": status}]
+        return {CASH_SHEET: table, COVERAGE_SHEET: [
+            {"Attribution class": "TOTAL", "Reason": status, "Tickets": None},
+            {"Attribution class": "NOTE", "Reason": NOTE, "Tickets": None}]}
+    cohorts: dict = {}
+    for r in rows:
+        if is_signal(r):
+            key = (r["model_version"], r["market"], segment_of(r))
+            entry = cohorts.setdefault(key, dict(rows=0, quote=r.get("quote_as_of_utc")))
+            entry["rows"] += 1
+    links = (actual or {}).get("sheet_links") or {}
+    for item in links.get("links", []):
+        cohorts.setdefault((item["release_id"], item["market"], item["segment"]), dict(rows=0, quote=None))
+    table = []
+    for key, entry in sorted(cohorts.items()):
+        w = row_windows(actual, dict(model_version=key[0], market=key[1], segment=key[2], tier=key[2], ev="1",
+                                     numeric_score_status="SCORED_EV", quote_as_of_utc=entry["quote"]
+                                     or max((r.get("quote_as_of_utc") or "" for r in rows), default="")))
+        table.append({"Release": key[0], "Market": key[1], "Segment": key[2], "Positive EV rows": entry["rows"],
+                      "4W start CT": w["4w_start_ct"], "4W end CT": w["4w_end_ct"], "4W bets": w["4w_bets"],
+                      "4W P&L ($)": w["4w_pnl"], "4W status": w["4w_status"], "YTD start CT": w["ytd_start_ct"],
+                      "YTD bets": w["ytd_bets"], "YTD P&L ($)": w["ytd_pnl"], "YTD status": w["ytd_status"],
+                      "Cash cutoff UTC": w["cutoff_utc"], "Import": w["import_id"], "Link run": w["link_run_id"]})
+    if not table:
+        table = [{"Release": "—", "Market": "—", "Segment": "—", "Positive EV rows": 0, "4W status": status,
+                  "YTD status": status}]
+    coverage = link_counts(accounts_db, links.get("link_run_id"))
+    coverage.append({"Attribution class": "TOTAL", "Reason": status, "Tickets": sum(c["Tickets"] for c in coverage)})
+    coverage.append({"Attribution class": "NOTE", "Reason": NOTE, "Tickets": None})
+    return {CASH_SHEET: table, COVERAGE_SHEET: coverage}
+
+
 def cell(row: dict, label: str) -> Optional[dict]:
     """``{bets, pnl}`` for the inline view's 4W or YTD column, or ``None`` (shown as a dash)."""
     lo = "4w" if label == "four" else "ytd"
