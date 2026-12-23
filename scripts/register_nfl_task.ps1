@@ -12,8 +12,10 @@ $triggers = @(
     New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At '6:15 PM'             # 7:20 PM game
 )
 foreach ($t in $triggers) { $t.EndBoundary = $end }
-# Saturday Week 15 and Christmas Day games
-foreach ($when in '2026-12-19 15:00', '2026-12-19 18:15', '2026-12-25 11:00', '2026-12-25 14:30', '2026-12-25 18:15') {
+# Saturday Week 15, Christmas Day and Saturday Week 16 games (12/26 3:30 and 7:00 PM, added 2026-12-22).
+# Week 18 kickoffs are set after Week 17: recheck around 2027-01-04 and add any Saturday 1/9 slots.
+foreach ($when in '2026-12-19 15:00', '2026-12-19 18:15', '2026-12-25 11:00', '2026-12-25 14:30', '2026-12-25 18:15',
+                  '2026-12-26 14:30', '2026-12-26 18:00') {
     $triggers += New-ScheduledTaskTrigger -Once -At ([datetime]$when)
 }
 $action = New-ScheduledTaskAction -Execute $bat -Argument 'scheduled'
