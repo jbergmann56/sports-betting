@@ -134,7 +134,15 @@ def build_feature_rows(
         away_name, home_name = b["away_team"], b["home_team"]
         aid = names.get(normalize_name(away_name))
         hid = names.get(normalize_name(home_name))
-        tip = pd.to_datetime(b["tip_local"]).tz_localize("America/Chicago").tz_convert(timezone.utc) if b.get("tip_local") else None
+        _raw_tip = pd.to_datetime(b["tip_local"]) if b.get("tip_local") else None
+        if _raw_tip is None:
+            tip = None
+        elif _raw_tip.tzinfo is None:
+            # bovada_paste.py gives a naive Central wall-clock string.
+            tip = _raw_tip.tz_localize("America/Chicago").tz_convert(timezone.utc)
+        else:
+            # a live capture's QuoteSide.start_utc is already tz-aware (UTC).
+            tip = _raw_tip.tz_convert(timezone.utc)
 
         reasons: list[str] = []
         if aid is None:
@@ -156,11 +164,12 @@ def build_feature_rows(
         if tip is not None and tip <= captured_utc:
             reasons.append("Captured after scheduled tip / not a pregame quote")
 
+        event_id = b.get("event_id")
         row: dict = {
-            "game_id": f"BOVADA_PASTE_{i:04d}",
+            "game_id": f"BOVADA_{event_id}" if event_id else f"BOVADA_PASTE_{i:04d}",
             "season": current_season_label,
             "game_date": game_date,
-            "start_time_utc": tip.isoformat() if tip else None,
+            "start_time_utc": None,  # filled in below once tip is finalized (paste or schedule fallback)
             "away_id": aid,
             "home_id": hid,
             "away_team": away_name,
@@ -190,14 +199,27 @@ def build_feature_rows(
         }
 
         match = schedule_by_teams.get(frozenset([t for t in (aid, hid) if t is not None]))
+        tip_source = "bovada_paste"
         if match is not None:
             row["neutral_site"] = bool(match.get("neutral_site", False))
             if tip is not None and pd.notna(match.get("game_date")):
                 sched_tip = match["game_date"]
                 if abs((sched_tip - tip).total_seconds()) > 3600:
                     reasons.append("Schedule start mismatch >1h")
+            elif tip is None and pd.notna(match.get("game_date")):
+                # Bovada's paste groups consecutive same-time games under one shared
+                # time header; a copy that starts mid-group can clip that header off
+                # the first game in it. Recover the real tip from the schedule feed
+                # instead of blocking the row -- disclosed via tip_time_source, not
+                # silently treated as if Bovada itself gave us this time.
+                tip = match["game_date"]
+                tip_source = "schedule_fallback (tip missing from paste; recovered by team-name match)"
+                reasons = [r for r in reasons if r != "No tip time parsed for this block"]
         else:
             reasons.append("No matching scheduled game found for cross-check")
+        row["tip_time_source"] = tip_source
+        row["start_time_utc"] = tip.isoformat() if tip is not None else None
+        row["game_date"] = tip.date().isoformat() if tip is not None else row["game_date"]
 
         for side, team_id in [("away", aid), ("home", hid)]:
             if team_id is not None and team_id in current.ratings:
