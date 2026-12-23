@@ -72,3 +72,7 @@ The inline board now shows actual wager status per contract. It applies in both 
 - This is the chat board only. The scheduled sheet's `nfl_bet_status` is unchanged.
 
 Evidence: Week 16 `20261222T133110Z` on link run 4: 384 `NOT_BET` (no Week 16 NFL tickets by the 12/22 10:11 CT cutoff). Week 15 `20261219T011116Z`: NE ML `SETTLED_WIN` on all four releases, 356 `NOT_BET`. Browser checks passed. Tests: `tests/test_nfl_inline_bet_status.py` (8).
+
+## December 22, 2026: calendar YTD window
+
+Phase 8 now adds a `ytd` window, starting January 1 Central of the cutoff's year, but only when the reconciled export coverage reaches back to that date. The inline YTD column uses it. Before, YTD needed the export itself to start on January 1, and coverage starts 2026-09-20, so the column could never fill. 2026 boards are unchanged: the 12/22 board was rebuilt and its rows are identical. From the first reconciled export in 2027, YTD covers January 1 through the cutoff, and 4W keeps advancing with each complete Monday–Sunday week. Test: `CalendarYTD` in `tests/test_nfl_inline_bet_status.py`.
