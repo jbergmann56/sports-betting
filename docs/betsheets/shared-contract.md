@@ -432,3 +432,11 @@ NHL schedule evidence for the pasted-board runner may come from the official sco
 ### `_current` copies for external tools (2026-12-22)
 
 Every new sheet is also copied, unchanged, to `data/daily/<SPORT>/<SPORT>_betsheet_pos_ev_current.*` and `<SPORT>_betsheet_all_current.*` (NCAAFB: `NCAAFB_betsheet_current.xlsx` and the two CSVs), with `<SPORT>_current.json` naming the source run and hashes. Columns are exactly the run's own sheet files; the copies add nothing and are not evidence. See `docs/operations/morning-routine.md`.
+
+## NCAAFB standard short sheet (2026-12-22)
+
+The NCAAFB daily workbook now carries `master_betsheet_pos_ev` (also `master_betsheet_pos_ev.csv` in the run folder): columns 1-24 of
+`betsheet-standard` section 2 in order, then NCAAFB additions (P(win/push/loss), line, odds, conditional EV, quote and score times, 4W cash).
+Baseline = published SP+ (moneyline, unverified), Adjusted Kelly = dash with basis (joint optimizer not recovered), Qualification, Bet Status
+(linked tickets by event, market and side) and Signal Status (against the previous sealed run) are separate fields; the look-back columns are
+dashes with the reason printed under the table.
