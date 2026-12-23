@@ -26,6 +26,7 @@ TOOLS: dict[str, tuple[str, str]] = {
     "capture-intake": ("capture_intake", "Adapt a shared Bovada capture into saved-input research"),
     "puckcast": ("puckcast", "Capture and validate PuckCast forecasts"),
     "momentum": ("momentum", "Parse a saved MomentumNHL page into a V11 external spec"),
+    "morning": ("morning", "Scheduled V11 run: finals, schedule, baselines, capture, score, record"),
     "delivery": ("delivery", "Retryable Excel delivery from a verified scoring run"),
     "display": ("display_delivery", "Read-only in-chat view of the pinned scoring ledger"),
 }
