@@ -46,7 +46,7 @@ def translate(row):
     elif market == 'Total' and line is not None:
         selection += f' {line:g}'
     # Retain identity and provenance; do not infer missing historical values.
-    cash_verified = row.get('cash_attribution_status') == 'REVIEWED_EXACT_SEGMENT_SOURCE_DECLARED'
+    cash_verified = row.get('cash_attribution_status') in ('REVIEWED_EXACT_SEGMENT_SOURCE_DECLARED', 'VERIFIED_PREBET_LINK_WINDOWS')
     conditional = numeric(row.get('conditional_ev')) is not None
     ev = numeric(row.get('ev'))
     full_kelly = numeric(row.get('full_kelly'))

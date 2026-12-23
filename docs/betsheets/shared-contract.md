@@ -397,3 +397,12 @@ The NBA private delivery extension carries independent 4W and YTD ticket counts,
 The NCAAFB inline view fills `four` and `year` only from verified original pre-bet cohort links (release, market, segment) through the shared window rules; every other state is a dash with its status. See `docs/betsheets/attribution-spec.md`.
 
 NCAAFB cash cells show a YTD figure for `VERIFIED_TRACKED` as well as `VERIFIED`; the YTD start date is in the coverage text.
+
+## NCAAFB workbook cash datapoints (2026-12-22)
+
+`standardized_betsheet.xlsx` carries the shared window columns (`4W bets`, `4W P&L ($)`, `YTD bets`, `YTD P&L ($)`,
+`4W coverage`, `YTD coverage`) next to Adj. Kelly on every record sheet, stored as numbers (blank = no verified link or
+unsupported coverage, never zero). `Hist. P&L` and `$/Bet` repeat the YTD cell when the status is
+`VERIFIED_PREBET_LINK_WINDOWS`. Two sheets are added: `Account cash` (one line per release, market and segment cohort:
+bets, P&L, status and window dates, cutoff, import, link run) and `Cash link coverage` (NCAAFB tickets by attribution
+class and reason from the link run). Overlapping cohorts are never added.

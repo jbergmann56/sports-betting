@@ -218,3 +218,9 @@ postseason validation consumes this presentation. Both retain their original
 The 4W and YTD columns of the shared eight-column view now read verified original pre-bet links (see the NCAAFB section of `docs/betsheets/attribution-spec.md`). Figures are research-cohort history by release, market and segment, and every row of a cohort shows the same figure. A dash means unavailable, with the reason in the row's detail and in `cash_window_status`. Run `accounts import` then `accounts link` before the daily refresh, or the cells stay empty.
 
 The YTD cash cell also accepts `VERIFIED_TRACKED` (complete from the first reconciled export date); the coverage text names the start.
+
+### Workbook cash datapoints (2026-12-22)
+
+The daily workbook now includes typed 4W/YTD cash columns and the `Account cash` and `Cash link coverage` sheets
+(`cash_view.report_tables`). Figures come only from the linked original pre-bet tickets of the private accounts database; when it
+is missing or has no link run the sheets state the status instead. No change to model scoring or tiers.

@@ -207,7 +207,8 @@ def publish_daily(paths, run):
         export_path = original if original in receipt["files"] else "complete_export.json"
         reports = json.loads((run / export_path).read_bytes())["reports"]
         reports["Changes"] = [r for r in changes if r["change"] != "UNCHANGED" or r["signal"]]
-        export["reports"] = {challenger.TITLE: forecasts, **reports}
+        export["reports"] = {challenger.TITLE: forecasts, **reports,
+                             **cash_view.report_tables(rows, paths.data_dir / "accounts" / "accounts.sqlite")}
         write_views(dest, chat, export, summary | presentation, True)
         write_board(dest, rows, changes, summary, models, forecasts)
         if p6.sha(run / "run_receipt.json") != parent or any(

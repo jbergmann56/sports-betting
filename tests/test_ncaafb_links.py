@@ -247,5 +247,46 @@ class CashCells(unittest.TestCase):
         self.assertEqual(cash_view.cell(row, "year"), {"bets": 1, "pnl": 32.0})
 
 
+class WorkbookDatapoints(unittest.TestCase):
+    def test_report_tables_state_cohorts_and_coverage(self):
+        actual = window_context([settled(P6, "2026-12-10T03:00:00+00:00", 3200)])
+        original = cash_view.load
+        cash_view.load = lambda db: (actual, "LINK_RUN_READ")
+        try:
+            rows = [dict(ledger_row(), tier="Research only", segment="Research only"), ledger_row(P7, ev="-0.1")]
+            tables = cash_view.report_tables(rows, None)
+        finally:
+            cash_view.load = original
+        cohorts = tables[cash_view.CASH_SHEET]
+        self.assertEqual(len(cohorts), 1)
+        self.assertEqual((cohorts[0]["Release"], cohorts[0]["YTD bets"], cohorts[0]["YTD P&L ($)"]), (P6, 1, 32.0))
+        self.assertEqual(cohorts[0]["4W status"], "VERIFIED")
+        self.assertEqual(tables[cash_view.COVERAGE_SHEET][-1]["Attribution class"], "NOTE")
+
+    def test_report_tables_without_a_database_say_why(self):
+        tables = cash_view.report_tables([ledger_row()], Path("/nonexistent/accounts.sqlite"))
+        self.assertEqual(tables[cash_view.CASH_SHEET][0]["YTD status"], "ACCOUNTS_DB_NOT_FOUND")
+
+    def test_workbook_writes_typed_cash_cells_and_both_sheets(self):
+        from openpyxl import load_workbook
+        from gambling.betsheets.ncaafb_workbook import write_workbook
+        cols = ["Time CT", "Bet", "Model", "EV", "4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)", "4W coverage"]
+        rows = [{"Time CT": None, "Bet": "x", "Model": "Phase 6", "EV": 0.1, "4W bets": "", "4W P&L ($)": "",
+                 "YTD bets": "1", "YTD P&L ($)": "-3.0", "4W coverage": "NO_VERIFIED_LINKS"}]
+        export = {"columns": cols, "rows": rows, "reports": {
+            cash_view.CASH_SHEET: [{"Release": "r", "YTD bets": 1}],
+            cash_view.COVERAGE_SHEET: [{"Attribution class": "NOTE", "Reason": "n", "Tickets": None}]}}
+        with tempfile.TemporaryDirectory() as d:
+            path = write_workbook({}, export, {"k": "v"}, Path(d) / "w.xlsx")
+            wb = load_workbook(path)
+        sheet = wb["Positive EV"]
+        header = [c.value for c in sheet[1]]
+        values = dict(zip(header, [c.value for c in sheet[2]]))
+        self.assertEqual((values["YTD bets"], values["YTD P&L ($)"]), (1, -3.0))
+        self.assertIsNone(values["4W bets"])
+        self.assertIn(cash_view.CASH_SHEET, wb.sheetnames)
+        self.assertIn(cash_view.COVERAGE_SHEET, wb.sheetnames)
+
+
 if __name__ == "__main__":
     unittest.main()
