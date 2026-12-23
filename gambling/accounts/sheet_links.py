@@ -42,7 +42,8 @@ from gambling.betsheets import contract as c
 LINKER = "gambling.accounts.sheet_links/5"
 ADMISSIBLE_SEAL = "INTACT"
 SEALED_SHEET = "betsheet_v1.csv"
-SPORTS = ("NBA", "NFL", "NCAABB")
+SPORTS = ("NBA", "NFL", "NCAABB", "NCAAFB")
+FILE_SPORTS = ("NCAAFB",)      # sealed run folders only; never recorded in pipeline_runs
 SIGNAL_CLASSES = ("SHEET_SIGNAL_EXACT", "SHEET_SIGNAL_PRICE_DIFF")
 # research EV buckets (agreed with ChatGPT 2026-12-09): lower bound inclusive, upper bound exclusive
 EV_BUCKETS = ((0.0, "EV_NEGATIVE"), (0.02, "EV_0_2"), (0.05, "EV_2_5"), (0.10, "EV_5_10"), (float("inf"), "EV_10_PLUS"))
@@ -233,6 +234,11 @@ def load_sheet_rows(scoring_db: Path, data_dir: Path, sports=SPORTS) -> tuple[li
                     r["_receipt_sha"] = _receipt(r, receipts)
                 rows.append({**r, "_run_key": run_key, "_run_dir": str(local), "_seal": seal, "_source": source,
                              "_started": started, "_row_no": nos.get((r.get("quote_id"), r.get("model_release_id")))})
+    if any(x in sports for x in FILE_SPORTS):
+        from .ncaafb_rows import load_rows
+        file_rows, file_seals = load_rows(data_dir)
+        rows.extend(file_rows)
+        seals.update(file_seals)
     return rows, seals
 
 

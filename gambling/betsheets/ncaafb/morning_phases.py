@@ -170,6 +170,8 @@ def publish_daily(paths, run):
     rows = sorted(originals + added, key=lambda r: (r["start_utc"], r["event_id"], r["market"], r["side"]))
     # Use a consistent numeric representation for coverage without rewriting the original ledger.
     coverage = list(game_coverage([dict(r, ev=report.number(r["ev"])) for r in rows], expected_rows=24 if challenger.VERSION in models else 22))
+    from . import cash_view
+    rows, cash = cash_view.apply(rows, paths.data_dir / "accounts" / "accounts.sqlite")
     positive = [r for r in rows if (report.number(r["ev"]) or 0) > 0]
     changes = p6.read(run / "changes.csv") if "changes.csv" in receipt["files"] else []
     changes.extend(daily_changes(root, run, receipt["selection_utc"], added))
@@ -184,6 +186,7 @@ def publish_daily(paths, run):
         group = [r for r in added if r["model_version"] == version]
         summary[label] = dict(release=version, scored=sum(r["ev"] != "" for r in group),
                               positive=sum((r["ev"] or 0) > 0 for r in group))
+    summary["cash_windows"] = cash
     summary[challenger.TITLE] = study
     summary["positive_ev_summary"] = morning_report.positive_summary(rows, PHASES)
     with TemporaryDirectory(dir=run) as staging:

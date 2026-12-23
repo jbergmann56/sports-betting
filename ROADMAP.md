@@ -171,7 +171,7 @@ PR #110 review follow-up on December 20. Broad research signals and against-mode
 - [x] Identify linked placements, pending, settled, unmatched and duplicate records. Reconcile voids, refunds and corrections. Compare accepted, current and closing prices.
 - [x] Report authenticated open exposure by game, market and model, overlaps and opposing positions. Preserve approved Kelly method versions. Read-only accounting with no stake management.
 
-[December 20 verification](docs/betsheets/nfl-positions.md) covers the private ledger, wallet replay and exposure snapshots. The current board is beyond account coverage. Current exposure stays unknown pending a reconciled export. Same-line closing calculations, opposing sides and reversals required synthetic tests. No changes to models, permissions, stakes or ongoing schedules.
+[December 20 verification](docs/betsheets/nfl-positions.md) covers the private ledger, wallet replay and exposure snapshots. December 22: Phase 8/13/14 accept link runs carrying the NCAABB history fingerprint (`current_linker`); restated on the 12/22 export. Inline board: `nfl_inline --retrospective` restates cash and bet status on a newer link run; first-run-of-week replay, Windows capture paths and unscored rows fixed ([notes](docs/betsheets/nfl-inline-layout.md)). Bet Status on the inline board from primary ticket links (NBA rule; chat board only). The current board is beyond account coverage. Current exposure stays unknown pending a reconciled export. Same-line closing calculations, opposing sides and reversals required synthetic tests. No changes to models, permissions, stakes or ongoing schedules.
 
 ### NFL Phase 15 — Operational automation and season rollover
 
@@ -213,6 +213,19 @@ for the CDN stale-cache failure, response classification, retries/backoff,
 per-market parsing with explicit states, event-page recovery, append-only raw
 captures with checksums, `Date − Age` snapshot times, `fetch --replay`, golden
 tests against archived NFL/NBA payloads and fault-injection tests.
+
+Added 2026-12-17: all-stale fallback. On 12/16 and 12/17 every NFL ladder URL
+was stale (CDN `Age` 3,542 s, then 99,016 s with newest event `lastModified`
+2026-12-16 14:52 UTC), so no NFL sheet was produced. When every regular variant
+is `STALE`, the fetcher now makes one more request whose `eventsLimit` is a
+run-specific value (1000 + start-minute mod 9000), a URL the edge has not
+cached. The value is stored as `config.cache_key` in `manifest.json` so replay
+asks for the same URL; older captures replay unchanged. The 900 s freshness
+rule is unchanged: if this request is also stale the sport still `FAILED`.
+Tests: `test_all_stale_variants_get_one_cache_key_request` and three others in
+`tests/test_bovada.py`; full suite 1,353 OK (69 skipped). Not yet confirmed
+against Bovada (the development machine cannot reach it): confirm with the
+next live `fetch --sports NFL`.
 
 Also done: package cleanup into importable modules (`config`, `odds`,
 `timeutil`, `history`, `db`, thin `cli`), and the persistent rolling SQLite
@@ -1278,3 +1291,12 @@ Implemented an opt-in running account history store and independent 4W and calen
   Git only in line endings. All five `test_parlay_research_v3.py` tests
   passed in a separate copy using unconverted `git show d6d1c0c:<path>`
   bytes. Archived evidence was left untouched.
+
+## 2026-12-22 · NCAAFB ticket linker and 4W / YTD cash
+
+- [x] `gambling/accounts/ncaafb_rows.py` reads sealed NCAAFB run ledgers. `sheet_links.SPORTS` adds NCAAFB.
+- [x] `gambling/betsheets/ncaafb/cash_view.py` fills the inline 4W and YTD cells and the daily ledger cash columns from verified links.
+- [x] `python -B -m unittest tests.test_ncaafb_links -v` passed 22 tests on synthetic fixtures. The NCAAFB subset passed 286 tests (4 skipped).
+- [ ] Not yet run against the private accounts database. Run `accounts import`, `accounts link`, then a daily refresh, and check the link counts.
+- [ ] The 7 a.m. task needs its deployment refreshed before the new cells appear in scheduled runs.
+- [x] 2026-12-22: NCAAFB cash cells accept `VERIFIED_TRACKED`; `python -B -m unittest tests.test_ncaafb_links` passed 23 tests, NCAAFB subset 287 (4 skipped). First real link run on a scratch copy of the accounts data: one NCAAFB signal ticket, Western Michigan ML +425, Phase 6 and Phase 7 cohorts.

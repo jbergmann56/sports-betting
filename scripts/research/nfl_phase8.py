@@ -133,6 +133,10 @@ def rolling(rows, start, cutoff):
             if lo >= monday:
                 windows[f"{stop-timedelta(days=1)}/{weeks}w"] = summarize([r for d,r in dated if lo<=d<stop])
         stop += timedelta(days=7)
+    # Calendar YTD (2026-12-22): only when coverage reaches back to January 1 Central of the cutoff's year.
+    year_start = datetime(end.year, 1, 1, tzinfo=CT)
+    if begin <= year_start:
+        windows["ytd"] = summarize([r for d,r in dated if d >= year_start.date()])
     windows["to_date"] = summarize([r for _,r in dated])
     return windows
 
@@ -159,7 +163,8 @@ def reconcile(data, package):
         rid, raw = sl.load_tickets(account)
         run = db.execute("SELECT * FROM link_runs ORDER BY link_run_id DESC LIMIT 1").fetchone()
         check(rid == m["accounts_run_id"] == run["accounts_run_id"] and
-              run["link_run_id"] == m["link_run_id"] and run["linker"] == m["linker"] == sl.LINKER, "stale links")
+              run["link_run_id"] == m["link_run_id"] and run["linker"] == m["linker"]
+          and sl.current_linker(run["linker"]), "stale links")
         dq = db.execute("SELECT * FROM dq_runs WHERE run_id=?", (rid,)).fetchone()
         gates = [v for v in json.loads(dq["gates_json"]).values() if isinstance(v,dict) and "pass" in v]
         check(dq["status"] == "PASSED" and gates and all(g["pass"] for g in gates), "account gates")
@@ -244,7 +249,8 @@ def render(report):
 
     options, sections = [], []
     for i,(name,w) in enumerate(reversed(list(report["windows"].items()))):
-        label = "Through export cutoff" if name=="to_date" else "Week ending "+name.replace("/", " · ")
+        label = ("Through export cutoff" if name=="to_date" else "Calendar year to cutoff" if name=="ytd"
+                 else "Week ending "+name.replace("/", " · "))
         options.append(f'<option value="w{i}">{label}</option>')
         main = table([("All settled",w["all_settled"]),("Primary signals",w["primary_signals"]),
                       ("Other tickets",w["other"])])

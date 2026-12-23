@@ -34,3 +34,7 @@ The standing December 15 package passed the existing Phase 8 checks. The pinned 
 - `python -m unittest tests.test_nfl_phase13 tests.test_nfl_phase8 tests.test_sheet_links tests.test_weekly_report tests.test_wager_attribution tests.test_nfl_cash_reference` passed 70 checks.
 - `python -m unittest discover -s tests -p "test_accounts*.py"` passed 47 checks.
 - Historical P&L, recorded predictions, permissions, production data and active phase automations remain unchanged. Descriptive reporting cannot establish predictive performance.
+
+## December 22, 2026 fix: NCAABB fingerprint on link runs
+
+Since the NCAABB merges of 12/22, a link run that includes NCAABB records its linker as `gambling.accounts.sheet_links/5/<history fingerprint>` (or `/NCAABB-BLOCKED`). The Phase 8 reconciliation, which this dashboard and the [positions report](nfl-positions.md) both use, required the bare linker name, so every such link run was refused as `stale links`. It now uses `sheet_links.current_linker`, the same rule the linker itself applies. Any other linker version is still refused. Regression in `tests/test_nfl_phase8.py::test_future_package` (failed before the fix). Rerun on the 12/22 package: 101 settled NFL tickets verified; positions reconciled 107 NFL records. No scoring, schedule or runtime change.

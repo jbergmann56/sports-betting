@@ -49,9 +49,10 @@ def windows(report, accounts):
     stop = end.date() - timedelta(days=end.weekday())
     key = f"{stop - timedelta(days=1)}/4w"
     four = cohorts(report["windows"][key]) if key in report["windows"] else {}
-    # to_date can only stand for YTD when the original export begins at the year boundary.
-    complete = start == datetime(end.year, 1, 1, tzinfo=CT)
-    year = cohorts(report["windows"]["to_date"]) if complete else {}
+    # Calendar YTD: Phase 8's "ytd" window exists only when coverage reaches January 1 Central of the cutoff's year;
+    # older reports fall back to to_date when the export itself begins at the year boundary.
+    complete = "ytd" in report["windows"] or start == datetime(end.year, 1, 1, tzinfo=CT)
+    year = cohorts(report["windows"].get("ytd") or report["windows"]["to_date"]) if complete else {}
     note = f"Linked settlements {start:%Y-%m-%d} through {end:%Y-%m-%d %H:%M} CT. "
     note += f"4W through {key[:10]}. " if key in report["windows"] else "4W unavailable. "
     if not complete:
@@ -106,6 +107,103 @@ def project(records, review, four=None, year=None):
     return sorted(rows, key=lambda row: row["utc"] or "~")
 
 
+def restate(data, meta, records, review):
+    """Copies of the sealed rows with cash, segment sample and bet status from the latest reconciled link run.
+    Model values, tiers, Kelly and permissions are untouched; the sealed archive is never written."""
+    import copy
+    from gambling.pipeline import nfl_view
+    checked = datetime.now(timezone.utc).isoformat()
+    accounts = nfl_view.linked_accounts(Path(data) / "accounts/accounts.sqlite", checked)
+    require(accounts, "no reconciled link run")
+    records, review = copy.deepcopy(records), copy.deepcopy(review)
+    index = {(r["contract_id"], r["model_release_id"]): r for r in records}
+    for v in review:
+        r = index[(v["Contract"], v["Model"])]
+        nfl_view.apply_links(r, accounts)
+        v.update({"Bet status": r["nfl_bet_status"], "Bets": r["cash_n_bets"],
+                  "Segment P&L / bet": r["cash_pnl_per_bet"]})
+    original = meta.get("accounts") or {}
+    identity = dict(run_id=accounts["accounts_run_id"], link_run_id=accounts["link_run_id"],
+                    exposure=dict(coverage_to=coverage_to(Path(data) / "accounts/accounts.sqlite",
+                                                          accounts["accounts_run_id"])))
+    prefix = (f"Retrospective: cash, segment sample and bet status from import {accounts['accounts_run_id']}, "
+              f"link run {accounts['link_run_id']} (checked {checked[:16]}Z); the sealed run was scored with import "
+              f"{original.get('run_id', '—')}, link run {original.get('link_run_id', '—')}. Model values, tiers, Kelly "
+              f"and permissions unchanged. ")
+    return records, review, identity, prefix
+
+
+def bet_statuses(path, link_run_id, cutoff):
+    """Actual wager status per contract from one link run's primary NFL ticket links (event, market, side are the
+    linker's resolved Bovada identity; no team, day or price matching here). Same rule as NBA: tickets on the side
+    give their state; none on the side is NOT_BET when the export covers the quote, else NOT_BET as of the export."""
+    import sqlite3
+    from collections import defaultdict
+    from contextlib import closing
+    tickets = defaultdict(list)
+    if path and link_run_id is not None and Path(path).is_file():
+        with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            db.row_factory = sqlite3.Row
+            for t in db.execute(
+                    "SELECT * FROM ticket_sheet_links WHERE link_run_id=? AND sport='NFL' AND is_primary=1 "
+                    "AND attribution_class<>'MULTI_LEG' AND event_id IS NOT NULL ORDER BY placed_utc",
+                    (link_run_id,)):
+                tickets[(str(t["event_id"]), t["market"], t["side"])].append(dict(t))
+
+    def status(r):
+        mine = tickets.get((str(r.get("event_id")), r.get("market"), r.get("side")), [])
+        if not mine:
+            if not cutoff:
+                return "UNKNOWN: no account export imported"
+            quoted = r.get("quote_as_of_utc") or r.get("score_as_of_utc")
+            if quoted and instant(cutoff) >= instant(quoted):
+                return "NOT_BET"
+            return f"NOT_BET as of the {instant(cutoff):%m/%d} export"
+        parts = []
+        for t in mine:
+            st = "OPEN" if t["ticket_status"] != "SETTLED" else f"SETTLED_{t['result'] or 'UNKNOWN'}"
+            line, price = _num(r.get("line")), _num(r.get("american_odds"))
+            if ((t["line_placed"] is not None and line is not None and abs(t["line_placed"] - line) > 1e-9) or
+                    (t["price_placed"] is not None and price is not None and abs(t["price_placed"] - price) > 1e-9)):
+                at = f"{t['line_placed']:+g} " if t["line_placed"] is not None and r.get("market") == "Spread" else (
+                     f"{t['line_placed']:g} " if t["line_placed"] is not None else "")
+                st += f" (bet at {at}{t['price_placed']:+g})"
+            parts.append(st)
+        return parts[0] if len(parts) == 1 else f"{len(parts)} tickets: " + "; ".join(parts)
+    return status
+
+
+def _num(value):
+    try:
+        return None if value in (None, "") else float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def apply_bet_status(records, review, identity, accounts_db):
+    """Copies of the review rows with actual bet status from the identity's link run."""
+    import copy
+    status = bet_statuses(accounts_db, (identity or {}).get("link_run_id"),
+                          ((identity or {}).get("exposure") or {}).get("coverage_to"))
+    index = {(r["contract_id"], r["model_release_id"]): r for r in records}
+    review = copy.deepcopy(review)
+    for v in review:
+        v["Bet status"] = status(index[(v["Contract"], v["Model"])])
+    return review
+
+
+def coverage_to(path, run_id):
+    """End of the reconciled export coverage for this accounts run (the latest COMPLETE window), or None."""
+    import sqlite3
+    from contextlib import closing
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        names = {r[0] for r in db.execute("SELECT name FROM sqlite_master")}
+        if "coverage_windows" not in names:
+            return None
+        row = db.execute("SELECT max(to_utc) FROM coverage_windows WHERE status='COMPLETE'").fetchone()
+    return row[0] if row and row[0] else None
+
+
 def render(run, week, rows, note):
     data = dict(title=f"NFL · Week {week}", subtitle=f"Bovada · v4 · {run} · Central time",
                 benchmark="nfelo", rows=rows, showRole=True,
@@ -147,6 +245,9 @@ def main():
     parser.add_argument("--phase8", type=Path)
     parser.add_argument("--sha256")
     parser.add_argument("--closing-as-of", type=utc, help="Separate retrospective overlay with offset")
+    parser.add_argument("--retrospective", action="store_true",
+                        help="Restate cash, segment sample and bet status from the latest reconciled link run "
+                             "(model values unchanged); the Phase 8 report must match that link run")
     args = parser.parse_args()
     folder = args.folder
     require(not args.output.resolve().is_relative_to(folder.resolve()), "output inside sealed archive")
@@ -170,9 +271,15 @@ def main():
         raw = args.phase8.read_bytes()
         require(hashlib.sha256(raw).hexdigest() == args.sha256, "Phase 8 digest")
         report = json.loads(raw)
-    four, year, note = windows(report, meta["accounts"])
-    rows = project(ledger["rows"], view["rows"], four, year)
-    cutoff = (meta.get("accounts") or {}).get("exposure", {}).get("coverage_to")
+    project(ledger["rows"], view["rows"])          # the sealed values first, exactly as recorded
+    records, review, identity, prefix = ledger["rows"], view["rows"], meta["accounts"], ""
+    if args.retrospective:
+        records, review, identity, prefix = restate(args.data, meta, ledger["rows"], view["rows"])
+    review = apply_bet_status(records, review, identity, args.data / "accounts/accounts.sqlite")
+    four, year, note = windows(report, identity)
+    note = prefix + note
+    rows = project(records, review, four, year)
+    cutoff = (identity or {}).get("exposure", {}).get("coverage_to")
     if cutoff:
         note += f" Segment sample through {instant(cutoff):%Y-%m-%d %H:%M} CT."
     note += annotate(args.data, meta, ledger["rows"], rows, args.closing_as_of)
