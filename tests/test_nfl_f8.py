@@ -106,6 +106,24 @@ class ShortSheet(unittest.TestCase):
                "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
         self.assertEqual(v1.SHORT_LABELS[:24], std)
 
+    def test_v5_cash_windows_and_opening_price_on_the_short_sheet(self):
+        """nfl/5 data points reach master_betsheet_pos_ev (and so the Tableau _current copy); missing is a dash."""
+        built = [row(eid="1", nfl_signal_status="NEW", nfl_qualification="Challenger",
+                     nfl_cash_4w_bets="1", nfl_cash_4w_pnl="-3.0", nfl_cash_4w_status="VERIFIED",
+                     nfl_cash_ytd_status="VERIFIED_TRACKED", nfl_cash_ytd_bets="4", nfl_cash_ytd_pnl="12.5",
+                     nfl_open_line="-3.5", nfl_open_odds="-110", nfl_open_as_of_utc="2026-12-22T13:31:10Z",
+                     nfl_open_line_change="0.5", nfl_open_decimal_change="0.02"),
+                 row(eid="2", nfl_signal_status="NEW", nfl_qualification="Challenger")]
+        out = v1.short_rows(built, c.positive_ev_view(built))
+        self.assertEqual(v1.SHORT_LABELS[-11:], ["4W Bets", "4W Cash P&L", "4W Coverage", "YTD Bets", "YTD Cash P&L",
+                                                "YTD Coverage", "Opening Line", "Opening Odds", "Opening Quote CT",
+                                                "Line From Open", "Price From Open (decimal)"])
+        first = next(r for r in out if r["4W Bets"] != v1.DASH)
+        self.assertEqual((first["4W Cash P&L"], first["YTD Coverage"], first["Opening Quote CT"]),
+                         ("-3.0", "VERIFIED_TRACKED", "12/22 7:31 AM CT"))
+        other = next(r for r in out if r is not first)
+        self.assertEqual({other[k] for k in v1.SHORT_LABELS[-11:]}, {v1.DASH})
+
     def test_adjusted_kelly_basis_and_baseline_ev(self):
         self.assertEqual(v1.adjusted_kelly(row(full_kelly="0.04"))[0], 0.01)
         self.assertIn("Uncalibrated shadow", v1.adjusted_kelly(row(full_kelly="0.04"))[1])

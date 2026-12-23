@@ -222,13 +222,29 @@ def write_overlay(folder, data, output):
                 link_run_id=accounts["link_run_id"], accounts_run_id=accounts["accounts_run_id"])
 
 
+def latest_run(data):
+    """Newest sealed NFL run folder (data/daily/NFL/<week>/<YYYYMMDDTHHMMSSZ>/run_archive.json)."""
+    runs = sorted((p.parent for p in (Path(data) / "daily/NFL").glob("*-W*/*Z/run_archive.json")),
+                  key=lambda p: p.name)
+    if not runs:
+        raise SystemExit("no sealed NFL run found")
+    return runs[-1]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path)
+    parser.add_argument("folder", type=Path, nargs="?", help="run folder; omit with --latest")
     parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--latest", action="store_true", help="verify the newest sealed NFL run under <data>/daily/NFL")
     parser.add_argument("--games", type=int)
     parser.add_argument("--overlay", type=Path, help="New retrospective HTML outside the archive")
     args = parser.parse_args()
+    if args.latest:
+        if args.folder:
+            parser.error("use either a folder or --latest")
+        args.folder = latest_run(args.data)
+    elif not args.folder:
+        parser.error("pass a run folder or --latest")
     if args.overlay and args.games is not None:
         parser.error("use --games separately from --overlay")
     print(json.dumps(write_overlay(args.folder, args.data, args.overlay) if args.overlay else
