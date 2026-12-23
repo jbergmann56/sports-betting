@@ -96,7 +96,8 @@ def main(argv=None, *, capture_context=None):
     raw=a.paste.read_bytes(); sch=a.schedule.read_bytes()
     schedule=json.loads(sch)
     official_raw=None
-    if schedule.get('source')=='NHL official score API':
+    from .official_schedule import SCORE_SOURCE, SCHEDULE_SOURCE
+    if schedule.get('source') in (SCORE_SOURCE, SCHEDULE_SOURCE):
         from .official_schedule import verify_saved
         official_raw=a.schedule.with_name('official_raw.json').read_bytes()
         verify_saved(official_raw,schedule)
