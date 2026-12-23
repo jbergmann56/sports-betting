@@ -216,7 +216,10 @@ postseason validation consumes this presentation. Both retain their original
 ## Moneyline rule, internal-SRS gate (2026-12-22)
 
 `python -m gambling.betsheets.ncaafb.ml_rule --board BOARD --schedule SCHEDULE --output OUT.json` scores the original W8+ moneyline rule with the favorite's SRS taken from the engine (`internal_srs.py`), per Berg's 2026-12-22 decision. Research only; not part of `ncaafb-refresh`. Cutoff 10 is not recalibrated on this scale. See the [decision record](../research/decisions/2026-12-22-ncaafb-internal-srs-moneyline-gate.md).
-## Reconciled cash on the daily sheet (2026-12-22)
+## User-paste pre-bet links (linker /8, 2026-12-23)
+
+The 2026-12-15 pasted bowl board is read under the separate `user_paste_prebet` basis (attribution spec). Rows match on Bovada team names only, because the paste states no time zone. The board has no scored rows, so a link can only be `PASTE_MISSING_PROBABILITY`. No ticket on the 2026-12-22 import qualifies. These links never change the daily sheet's cash cells.
+
 
 The 4W and YTD columns of the shared eight-column view now read verified original pre-bet links (see the NCAAFB section of `docs/betsheets/attribution-spec.md`). Figures are research-cohort history by release, market and segment, and every row of a cohort shows the same figure. A dash means unavailable, with the reason in the row's detail and in `cash_window_status`. Run `accounts import` then `accounts link` before the daily refresh, or the cells stay empty.
 
