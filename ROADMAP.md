@@ -1319,3 +1319,18 @@ Implemented an opt-in running account history store and independent 4W and calen
 - 2026-12-22: NCAAFB Model Comparison and SP+ Benchmark workbook sheets; artifact reconciliation recorded in `docs/handoff/NCAAFB_ARTIFACT_RECONCILIATION_2026-12-22.md` (five ChatGPT files not yet received; Adjusted Kelly still BLOCKED). Tests: NCAAFB subset 292 OK (4 skipped).
 
 - 2026-12-22: SRS roles recorded: internal SRS gates the NCAAFB moneyline rule; published SRS is comparison only (Berg). PR #133 still to merge.
+
+
+
+### NHL Plan B operational follow-up — 2026-12-08
+
+PR #58 follows the already merged PR #23. Readiness publication, late-slate intake, independently dated history/scoring dispatch, and combined verified CSV/JSON/Excel delivery have passed offline acceptance. Native archived replay verified 90 quoted model records across 900 fields and 7,172 combined workbook cells; independent partial-market replay verified 24 numeric scores and 7,035 primary-view cells. B15/B16 are accepted for the manual offline release, not live quote freshness or complete results coverage. B13 (newer actual-settlement ledger and exact attribution) remains open; stale or unavailable actual P&L is explicitly labeled, not inferred. B17 follows final PR verification. Existing separate official-results, PuckCast and cross-assistant research work is preserved. No frozen model, tier, Kelly or authorization changes.
+
+## NHL Plan B follow-up merged to main (2026-12-22)
+
+Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`) into `main` (`8bd1b46`). This brings the code the ChatGPT-side Dec 14-18 NHL betsheets ran on: readiness and late-update (remaining pregame slate), mixed-date ledgers and verified mixed-date workbook delivery, newer `run_paste`, `partial_board`, `output_contract`, `official_schedule`, `inline_export`. No model, tier, release role, Kelly method or authorization change. Code merged without conflicts; the three documentation conflicts (this file, `docs/betsheets/shared-contract.md`, `docs/sports/nhl.md`) were additive and resolved by keeping both sides.
+
+- [x] `python -m unittest discover -s tests -p 'test_nhl*.py'`: 288 tests OK.
+- [x] `python -m unittest discover -s tests`: 1,890 tests OK (74 skipped), Python 3.13, 614 s.
+- [ ] Not merged: `codex/nhl-plan-b-continuation` (`a43c127`, Dec 1). It rewrites shared core files (`gambling/db/migrate.py`, `gambling/modeldata/store.py`, `gambling/scoring/sheet.py`, `tests/golden/replay.py`) that `main` has since developed differently. Port only its two NHL capture fixes in a follow-up: browser request headers for `api-web.nhle.com` (403 without them on GitHub Actions) and the schedule endpoint `gameWeek` schema in `official_schedule.normalize`.
+- Reconciliation evidence: `docs/inventory/NHL_RECONCILIATION_20261222.md` (private PC copy) / project doc `claude/NHL_RECONCILIATION_20261222.md`.
