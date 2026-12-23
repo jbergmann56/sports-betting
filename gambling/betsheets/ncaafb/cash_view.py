@@ -18,6 +18,7 @@ from ...accounts.ncaafb_rows import segment_of
 from ...accounts.sheet_links import signal_links
 
 CASH_STATUS = "cash_window_status"
+VERIFIED = ("VERIFIED", "VERIFIED_TRACKED")   # TRACKED: verified from the first reconciled export date
 LINKED = "VERIFIED_PREBET_LINK_WINDOWS"
 NOT_LINKED = "NO_VERIFIED_PREBET_LINK"
 
@@ -68,13 +69,14 @@ def apply(rows: list[dict], accounts_db: Optional[Path]) -> tuple[list[dict], di
         item = dict(r)
         item.update({h: w[k] for h, k in zip(HEADERS, FIELDS)})
         item[CASH_STATUS] = f"4W {w['4w_status']} · YTD {w['ytd_status']}"
-        if w["ytd_status"] == "VERIFIED" or w["4w_status"] == "VERIFIED":
+        if w["ytd_status"] in VERIFIED or w["4w_status"] in VERIFIED:
             verified += 1
             item["cash_attribution_status"] = LINKED
-            if w["ytd_status"] == "VERIFIED":
+            if w["ytd_status"] in VERIFIED:
                 item["cash_bets"], item["cash_pnl"] = w["ytd_bets"], w["ytd_pnl"]
                 item["cash_pnl_per_bet"] = round(w["ytd_pnl"] / w["ytd_bets"], 2) if w["ytd_bets"] else None
-            item["cash_coverage"] = f"{item[CASH_STATUS]} · through {w['cutoff_utc']} · import {w['import_id']}"
+            item["cash_coverage"] = (f"{item[CASH_STATUS]} · YTD from {w['ytd_start_ct']} · through {w['cutoff_utc']}"
+                                     f" · import {w['import_id']}")
         out.append(item)
     summary = dict(status=status, rows_with_verified_cash=verified,
                    accounts_run=(actual or {}).get("run_id"),
@@ -85,7 +87,7 @@ def apply(rows: list[dict], accounts_db: Optional[Path]) -> tuple[list[dict], di
 def cell(row: dict, label: str) -> Optional[dict]:
     """``{bets, pnl}`` for the inline view's 4W or YTD column, or ``None`` (shown as a dash)."""
     lo = "4w" if label == "four" else "ytd"
-    if row.get(HEADERS[FIELDS.index(lo + "_status")]) != "VERIFIED":
+    if row.get(HEADERS[FIELDS.index(lo + "_status")]) not in VERIFIED:
         return None
     bets, pnl = row.get(HEADERS[FIELDS.index(lo + "_bets")]), row.get(HEADERS[FIELDS.index(lo + "_pnl")])
     return None if bets is None or pnl is None else dict(bets=int(bets), pnl=float(pnl))
