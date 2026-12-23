@@ -50,7 +50,7 @@ class WeeklyPackage(unittest.TestCase):
                    _ticket("S2", -1100, direction="Home", selection="Atlanta Hawks +5"),    # against model (D4)
                    _ticket("M1", 900, market="Total", direction="Over", selection="Over 220"),  # not evaluated
                    _ticket("P1", 5000, bet_type="Parlay", legs=2, legs_json="[{},{}]"),     # multi-leg
-                   _ticket("N1", -500, sport="NHL"),                                        # other sport (D5)
+                   _ticket("N1", -500, sport="NHL"),         # NHL (linker /7): no NHL run recorded, so PRE_ARCHIVE
                    _ticket("O1", None, ticket_status="OPEN", result="OPEN")]                # open: no P&L
         cols = list(tickets[0])
         con.executemany(f"INSERT INTO c_raw_tickets ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
@@ -200,7 +200,7 @@ class WeeklyPackage(unittest.TestCase):
         now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
         res = link_tickets(self.acct, self.scoring, self.data, now=now)
         self.assertEqual(res["counts"], {"SHEET_SIGNAL_EXACT": 2, "SHEET_SCORED_NOT_SIGNAL": 2, "MULTI_LEG": 1,
-                                         "NOT_ON_SHEET": 1})                 # S1 and the open O1 both signal
+                                         "PRE_ARCHIVE": 1})                  # S1 and the open O1 both signal
         self.assertEqual(link_tickets(self.acct, self.scoring, self.data, now=now)["status"], "UNCHANGED")
         sl = signal_links(self.acct)                                         # settled signal links only
         self.assertEqual([(lk["release_id"], lk["segment"]) for lk in sl["links"]], [(R4, "B")])
@@ -228,7 +228,7 @@ class WeeklyPackage(unittest.TestCase):
         with open(out / "unattributed.csv", encoding="utf-8") as f:
             codes = {r["bovada_reference"]: r["reason_code"] for r in csv.DictReader(f)}
         self.assertEqual(codes, {"S2": "AGAINST_MODEL_EV", "M1": "MISSING_PROBABILITY", "P1": "MULTI_LEG",
-                                 "N1": "UNSUPPORTED_SPORT"})
+                                 "N1": "PRE_ARCHIVE"})
         self.assertEqual((b["to_date_prob_pnl_usd"], b["to_date_uncovered_bets"]), ("10.0", "0"))
         self.assertAlmostEqual(float(b["to_date_residual_pnl_usd"]),
                                10.0 - 11 * (0.56 * 100 / 110 - 0.41), places=2)
@@ -242,7 +242,7 @@ class WeeklyPackage(unittest.TestCase):
         (self.run_dir / "run_archive.json").unlink()
         now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
         res = link_tickets(self.acct, self.scoring, self.data, now=now)
-        self.assertEqual(res["counts"], {"NOT_ON_SHEET": 5, "MULTI_LEG": 1})
+        self.assertEqual(res["counts"], {"NOT_ON_SHEET": 4, "PRE_ARCHIVE": 1, "MULTI_LEG": 1})
         self.assertEqual(res["runs_by_evidence_status"], {"UNSEALED": 1})
         w = weekly_report(self.acct, self.data, Path(self.tmp.name) / "out", now=now)
         self.assertTrue(w["reconciliation"]["balanced"])

@@ -134,7 +134,7 @@ class Classify(unittest.TestCase):
         s = "2026-12-09T14:00:00+00:00"
         rows = [row("A", s)]
         self.assertEqual(classify(ticket(bet_type="Parlay"), rows, FIRST)[0]["attribution_class"], "MULTI_LEG")
-        self.assertEqual(classify(ticket(sport="NHL"), rows, FIRST)[0]["reason"], "sport not in the first build (D5)")
+        self.assertEqual(classify(ticket(sport="MLB"), rows, FIRST)[0]["reason"], "sport not in the first build (D5)")
         self.assertEqual(classify(ticket(is_live=1), rows, FIRST)[0]["reason"], "live bet")
         self.assertEqual(classify(ticket(placed_utc="2026-11-20T00:00:00+00:00"), rows, FIRST)[0]["attribution_class"],
                          "PRE_ARCHIVE")

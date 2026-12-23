@@ -394,3 +394,14 @@ The V11 zip lives in the git-ignored `data/nhl_inline/v11/`. It is copied from t
 - State step from `2a26188d…`: 136 already settled, 0 pending; Grand Salami 24 pending (these need NHL native HTTP).
 - The schedule step stopped on the network allowlist as expected.
 - The first full run has to happen on Windows.
+
+## D — NHL account linker, actual cash and Bet Status (2026-12-23)
+
+- **Linking.** `gambling.accounts.sheet_links` (/7) now links NHL tickets to sealed V11 morning-run rows (`gambling/accounts/nhl_rows.py`). The rules are in the attribution spec, NHL section.
+- **Sealing.** `nhl morning` seals each scored folder with `link_receipt.json` before pinning it.
+- **Cash columns.** `gambling/accounts/nhl_cash.py` fills master-sheet columns 12–15 from the latest current link run:
+  - Actual Cash P&L, Cash P&L per Bet and Historical Bet Count are YTD from 2026-09-19 Central, for the cohort (V11 model, market, tier).
+  - P&L Current To is the cash cutoff.
+- **Bet Status (column 20).** Per contract: OPEN, SETTLED_<result> (with "bet at …" when the line or price differed), NOT_BET, or UNKNOWN with the reason.
+- **Accounts DB.** It is read-only. `nhl morning` uses `data/accounts/accounts.sqlite` when present (`--accounts-db` to override).
+- **What shows a dash, and why.** Without an accounts DB, or with a stale link run, the columns are a dash with the reason in the notes, never $0. Earlier NHL tickets have no sealed pre-bet run, so YTD cohort cash starts from the first sealed morning run. Reconciling to the cent follows the Tuesday account import.

@@ -446,3 +446,4 @@ dashes with the reason printed under the table.
 NHL now writes `master_betsheet_pos_ev` with the standard columns 1-24 (external baseline PuckCast) and NHL additions after column 24, plus `betsheet_v1.csv`. See `docs/sports/nhl.md` (C).
 
 - NHL: `python -m gambling nhl morning` (A, 2026-12-23) produces the master sheet and `_current` copies on the shared schedule. It is research-only (CHALLENGER, $0).
+- NHL actual cash (columns 12–15) and Bet Status (20) come from the shared linker (/7) and `cash_windows`, from sealed `nhl morning` runs only (D, 2026-12-23).

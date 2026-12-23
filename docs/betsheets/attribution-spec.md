@@ -151,3 +151,13 @@ Berg approved the build on 2026-12-22. The ticket linker now reads NCAAFB runs. 
 - **Operation.** Tuesday import, then `python -m gambling accounts link`, then the next daily run reads the new link run. Until a link run exists after the account cutoff, every cell is a dash.
 
 **NCAAFB cash status update (2026-12-22).** The 4W and YTD cells accept `VERIFIED` and `VERIFIED_TRACKED`. `VERIFIED_TRACKED` is how the deployed local `cash_windows` reports a YTD window that is complete from the first reconciled export date (2026-09-20), not from Jan 1. The coverage text names the YTD start. `main`'s `cash_windows` does not yet have this status and reports `INCOMPLETE_COVERAGE`, so the YTD cell stays a dash on a `main`-only checkout.
+
+## NHL (linker /7, 2026-12-23)
+
+Under D5(a), NHL is added now that it adopts the standard. Rows come from sealed `nhl morning` run folders (`gambling/accounts/nhl_rows.py`).
+
+- **Seal:** `link_receipt.json` holds the `betsheet_v1.csv` SHA-256, the Bovada capture time and the scoring time.
+- **Matching:** V11 rows have no Bovada event id, so they are matched by Bovada team names and UTC game date.
+- **Releases:** each V11 model is its own cohort release (`NHL_V11:<model>`). Release 0015 is a CHALLENGER with $0 authorized, so these links are research attribution only.
+- **Earlier runs:** runs without a receipt (pasted boards, runs before D) never give a strict link. NHL tickets placed before the first recorded NHL run are `PRE_ARCHIVE`.
+- **Relink:** the linker version change (/6 → /7) makes the next morning run relink automatically (`RELINK_REQUIRED`).
