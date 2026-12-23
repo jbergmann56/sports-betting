@@ -331,5 +331,37 @@ class ModelComparisonSheets(unittest.TestCase):
         self.assertIsNone(row["Phase 6 p_win − SP+"])
 
 
+class MasterSheet(unittest.TestCase):
+    def test_standard_columns_in_order_and_dashes_with_reasons(self):
+        from gambling.betsheets.ncaafb import master_sheet as ms
+        rows, _ = cash_view.apply([dict(ledger_row(), ev="0.1", numeric_score_status="SCORED_EV", event_id="e1",
+                                        side="Away", odds="320", production="NO", tier="Research only")], None)
+        table = ms.table(rows, [], None)
+        self.assertEqual(list(table[0])[:24], list(ms.STANDARD))
+        row = table[0]
+        self.assertEqual((row["Adjusted Kelly"], row["Qualification"], row["Signal Status"]), (ms.DASH, "Research", "NO_PRIOR_RUN"))
+        self.assertEqual(row["Bet Status"], "UNKNOWN: ACCOUNTS_DB_NOT_FOUND")
+        self.assertEqual(table[-1]["Matchup"], "NOTE")
+        self.assertIn("joint portfolio optimizer", table[-1]["Selection"])
+
+    def test_non_positive_and_unscored_rows_are_excluded(self):
+        from gambling.betsheets.ncaafb import master_sheet as ms
+        rows = [dict(ledger_row(), ev="-0.1", numeric_score_status="SCORED_EV"),
+                dict(ledger_row(), ev="", numeric_score_status="EVALUATED_NO_PROBABILITY")]
+        self.assertEqual(len(ms.table(rows, [], None)), 1)  # only the NOTE row
+
+    def test_signal_and_bet_status_rules(self):
+        from gambling.betsheets.ncaafb import master_sheet as ms
+        row = dict(event_id="e1", market="Moneyline", side="Away", model_version=P6, line="", odds="320",
+                   quote_as_of_utc="2026-12-22T13:00:00+00:00")
+        key = dict(event_id="e1", market="Moneyline", side="Away", model=P6)
+        self.assertEqual(ms.signal_status(row, [dict(key, signal="NEW_POSITIVE", change="ADDED")]), "NEW")
+        self.assertEqual(ms.signal_status(row, [dict(key, signal="STILL_POSITIVE", change="PRICE")]), "CHANGED")
+        self.assertEqual(ms.signal_status(row, [dict(key, signal="STILL_POSITIVE", change="UNCHANGED")]), "EXISTING")
+        tickets = {("e1", "Moneyline", "Away"): [dict(ticket_status="SETTLED", result="LOSS", line_placed=None, price_placed=425.0)]}
+        self.assertEqual(ms.bet_status(row, tickets, "2026-12-22T16:00:00+00:00", "x"), "SETTLED_LOSS (bet at +425)")
+        self.assertEqual(ms.bet_status(row, {}, "2026-12-22T16:00:00+00:00", "x"), "NOT_BET")
+
+
 if __name__ == "__main__":
     unittest.main()

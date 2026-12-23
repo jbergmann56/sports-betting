@@ -1390,3 +1390,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - [x] `gambling/pipeline/current_copy.py`: each new NBA (morning and intraday), NFL, NHL (`daily NHL`) and NCAAFB sheet is copied to `data/daily/<SPORT>/<SPORT>_betsheet_*_current.*` with `<SPORT>_current.json`; a locked file keeps its previous copy; never fails a run. Tests: `tests.test_current_copy` 5 OK; full suite 1,922 OK (74 skipped).
 - [ ] Apply on the PC: `scripts\apply_betsheet_update.ps1 -Commit <sha>` (copy with the commit filled in: `data\ops\20261223\run.cmd`; runtime deploy at the merged commit, NCAAFB runtime install, triggers).
 - [ ] NHL (build A) and NCAABB automated runs: call `current_copy.publish` and register at 7:00 AM / 4:30 PM when built.
+
+- 2026-12-22: NCAAFB standard short sheet (master_betsheet_pos_ev, columns 1-24 plus additions) in the daily workbook and run folder. Tests: NCAAFB subset 312 OK (5 skipped). Not yet done: look-back columns (research), reproduce check, certification.

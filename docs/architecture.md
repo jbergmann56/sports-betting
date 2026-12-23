@@ -194,3 +194,5 @@ NCAAFB workbook (2026-12-22): `morning_phases.publish_daily` passes `cash_view.r
 `morning_phases.publish_daily` also adds `model_comparison.report_tables(rows)` to the workbook reports (2026-12-22).
 
 SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
+
+`morning_phases.publish_daily` adds `master_sheet.report_tables(rows, changes, accounts_db)` as the first workbook report (2026-12-22).

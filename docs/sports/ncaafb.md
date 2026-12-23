@@ -233,3 +233,7 @@ is missing or has no link run the sheets state the status instead. No change to 
 `ncaafb/model_comparison.py` builds both sheets from sealed ledger rows; no rescoring, no change to tiers or permissions.
 
 SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
+
+### Standard short sheet (2026-12-22)
+
+`ncaafb/master_sheet.py` builds `master_betsheet_pos_ev` from sealed ledger rows and the read-only accounts database; no scoring change.
