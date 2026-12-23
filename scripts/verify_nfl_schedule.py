@@ -78,7 +78,7 @@ def check(data, end, commit=None):
                 issues.append(f"{run} missing, different or dirty reviewed revision")
             if result["source"] != "PUBLIC_FEED_CAPTURE":
                 issues.append(f"{run} source was not a captured feed")
-            if result["pipeline"] != "gambling.pipeline.nfl/4" or not (folder / "betsheet_interactive.html").is_file():
+            if result["pipeline"] not in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5") or not (folder / "betsheet_interactive.html").is_file():
                 issues.append(f"{run} does not demonstrate the v4 interactive candidate")
     return dict(through_ct=str(end), scheduled_completions=len(runs), issues=issues,
                 verified=verified, status="REVIEW_REQUIRED" if issues else "READY_FOR_OWNER_REVIEW")

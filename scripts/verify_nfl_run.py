@@ -155,7 +155,7 @@ def verify_saved(folder, data, games=None, *, strict_scheduled=False):
     pin = f"NFL_LIVE_{m['run_id']}_{m['slate_date']}"
     with closing(sqlite3.connect((data.resolve() / "gambling.sqlite").as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
-        if m["pipeline"] == "gambling.pipeline.nfl/4":
+        if m["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5"):
             verify_authority(rows, v1, Authority.from_connection(db), datetime.fromisoformat(m["started_utc"]))
         stored = db.execute("SELECT betsheet_sha256,capture_sha256 FROM pipeline_runs WHERE run_key=?",
                             (run_key,)).fetchone()
@@ -187,7 +187,7 @@ def write_overlay(folder, data, output):
     require(not output.is_relative_to(folder) and not output.is_relative_to((data / "daily").resolve()),
             "overlay destination must be outside archives")
     report = verify_saved(folder, data)
-    require(report["pipeline"] == "gambling.pipeline.nfl/4", "overlay requires v4")
+    require(report["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5"), "overlay requires v4 or v5")
     cutoff = datetime.now(timezone.utc).isoformat()
     accounts = nfl_view.linked_accounts(data / "accounts/accounts.sqlite", cutoff)
     require(accounts, "no reconciled link run")
@@ -196,11 +196,21 @@ def write_overlay(folder, data, output):
     source = read(folder / "betsheet_v1.csv")
     lookup = {(r["contract_id"], r["model_release_id"]): r for r in source}
     require(len(lookup) == len(payload["rows"]) == len(source), "overlay population")
+    from gambling.accounts.sheet_links import signal_links
+    from gambling.pipeline.nfl_v1 import bet_status, load_nfl_tickets
+    acc = data / "accounts/accounts.sqlite"
+    current = (signal_links(acc) or {}) if acc.is_file() else {}
+    spans = [hi for _, hi in current.get("spans") or []]
+    contract_status = (dict(nfl_tickets=load_nfl_tickets(acc, current["link_run_id"]),
+                            nfl_tickets_cutoff=max(spans) if spans else None)
+                       if current and not current.get("blocked") else None)
     for row in payload["rows"]:
         r = lookup.pop((row["Contract"], row["Model"]))
         require(report["run"] == f"NFL:2026-W{int(r['nfl_week']):02d}:{r['run_id']}"
                 and payload["run"] == r["run_id"], "overlay run identity")
         nfl_view.apply_links(r, accounts)
+        if contract_status is not None and "nfl_cash_4w_status" in r:     # nfl/5: per-contract status
+            r["nfl_bet_status"] = bet_status(contract_status, r)
         row.update({"Bet status": r["nfl_bet_status"], "Bets": r["cash_n_bets"],
                     "Segment P&L / bet": r["cash_pnl_per_bet"]})
     payload["links"] = (f"{accounts['link_run_id']} | retrospective | import "

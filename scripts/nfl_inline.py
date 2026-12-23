@@ -252,7 +252,7 @@ def main():
     folder = args.folder
     require(not args.output.resolve().is_relative_to(folder.resolve()), "output inside sealed archive")
     check = verify_saved(folder, args.data, strict_scheduled=True)
-    require(check["pipeline"] == "gambling.pipeline.nfl/4", "requires v4")
+    require(check["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5"), "requires v4 or v5")
     meta = json.loads((folder / "manifest.json").read_bytes())
     ledger = json.loads((folder / "betsheet_v1.json").read_bytes())
     html = (folder / "betsheet_interactive.html").read_text(encoding="utf8")

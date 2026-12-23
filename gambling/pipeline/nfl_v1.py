@@ -19,8 +19,11 @@ import json
 from decimal import Decimal
 from pathlib import Path
 from typing import Mapping, Optional
+from zoneinfo import ZoneInfo as _ZoneInfo
 
 from gambling.betsheets import contract as c
+
+_CT = _ZoneInfo("America/Chicago")
 from gambling.betsheets.v1_common import _cash, _chrono, _exposure, _retro, _sha, _write_csv, write_xlsx
 
 POSITIVE_COLUMNS = ["ev_signal_basis"] + c.NFL_V1_COLUMNS
@@ -46,12 +49,100 @@ def qualification(row: Mapping) -> str:
     return "Pass"
 
 
-def bet_status(actual: Optional[Mapping]) -> str:
-    """Per-contract ledger links are not built for NFL: the status is UNKNOWN with the coverage end, never NOT_BET."""
+def bet_status(actual: Optional[Mapping], r: Optional[Mapping] = None) -> str:
+    """Actual wager status of this contract (nfl/5, same rule as NBA). ``actual["nfl_tickets"]`` holds the scoring-
+    time link run's primary NFL ticket links keyed by the linker's resolved Bovada (event, market, side); no team,
+    day or price matching. A ticket on the side gives OPEN / SETTLED_<result>, with "(bet at ...)" when line or price
+    differ; none is NOT_BET when the reconciled export covers the quote, else NOT_BET as of the export."""
     if actual is None:
         return "UNKNOWN: ACCOUNTS_DB_NOT_SUPPLIED"
     to = (actual.get("exposure") or {}).get("coverage_to")
-    return f"UNKNOWN: account export ends {to}; per-contract ledger link not implemented for NFL"
+    tickets = actual.get("nfl_tickets")
+    if tickets is None or r is None:
+        return f"UNKNOWN: account export ends {to}; no verified link run"
+    mine = tickets.get((str(r.get("event_id")), r.get("market"), r.get("side")), [])
+    if not mine:
+        cutoff = actual.get("nfl_tickets_cutoff") or to
+        if not cutoff:
+            return "UNKNOWN: no account export imported"
+        quoted = r.get("quote_as_of_utc") or r.get("score_as_of_utc")
+        if quoted and _instant(cutoff) and _instant(quoted) and _instant(cutoff) >= _instant(quoted):
+            return "NOT_BET"
+        return f"NOT_BET as of the {_instant(cutoff).astimezone(_CT):%m/%d} export" if _instant(cutoff) else \
+            "UNKNOWN: account export cutoff unreadable"
+    parts = []
+    for t in mine:
+        st = "OPEN" if t["ticket_status"] != "SETTLED" else f"SETTLED_{t['result'] or 'UNKNOWN'}"
+        line, price = _n(r.get("line")), _n(r.get("american_odds"))
+        lp, pp = t.get("line_placed"), t.get("price_placed")
+        if (lp is not None and line is not None and abs(lp - line) > 1e-9) or \
+                (pp is not None and price is not None and abs(pp - price) > 1e-9):
+            at = (f"{lp:+g} " if r.get("market") == "Spread" else f"{lp:g} ") if lp is not None else ""
+            st += f" (bet at {at}{pp:+g})" if pp is not None else f" (bet at {at.strip()})"
+        parts.append(st)
+    return parts[0] if len(parts) == 1 else f"{len(parts)} tickets: " + "; ".join(parts)
+
+
+def _decimal(odds):
+    o = _n(odds)
+    return None if o is None or o == 0 else (1 + o / 100 if o > 0 else 1 + 100 / -o)
+
+
+def _opening(r: Mapping, opening: Optional[Mapping]) -> dict:
+    """Opening line and price (display only): signed line change and decimal-odds change from open to this quote."""
+    o = (opening or {}).get((str(r.get("event_id")), r.get("market"), r.get("side")))
+    if not o:
+        return {}
+    line, odds = _n(r.get("line")), _n(r.get("american_odds"))
+    d_now, d_open = _decimal(odds), _decimal(o["odds"])
+    return dict(nfl_open_line=o["line"], nfl_open_odds=o["odds"], nfl_open_as_of_utc=o["as_of"],
+                nfl_open_line_change=None if line is None or o["line"] is None else round(line - o["line"], 4),
+                nfl_open_decimal_change=None if d_now is None or d_open is None else round(d_now - d_open, 6))
+
+
+def opening_prices(scoring_db: Path, event_ids, until: str) -> dict:
+    """First public Bovada pregame game quote per (event, market, side) received at or before ``until``."""
+    import sqlite3
+    from contextlib import closing
+    events = sorted({str(e) for e in event_ids})
+    if not events or not scoring_db or not Path(scoring_db).is_file():
+        return {}
+    marks = ",".join("?" for _ in events)
+    out = {}
+    with closing(sqlite3.connect(Path(scoring_db).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        for event, market, side, line, odds, captured, received in db.execute(
+                f"""SELECT q.event_id, q.market, q.side, q.line, q.odds_american, q.quote_captured_utc, q.received_utc
+                    FROM market_quotes q JOIN capture_batches b ON b.batch_id=q.batch_id
+                    WHERE q.sport='NFL' AND q.period='Game' AND q.quote_status='OFFERED_PREGAME'
+                    AND b.source_name='BOVADA_PUBLIC_EVENT_FEED' AND q.event_id IN ({marks})
+                    AND q.odds_american IS NOT NULL ORDER BY q.quote_captured_utc, q.received_utc, q.quote_id""",
+                tuple(events)):
+            at = _instant(received)
+            if at is None or (_instant(until) and at > _instant(until)):
+                continue
+            out.setdefault((str(event), market, side), dict(line=line, odds=odds, as_of=captured))
+    return out
+
+
+def _instant(value):
+    from gambling.accounts.cash_windows import instant
+    return instant(value)
+
+
+def load_nfl_tickets(accounts_db: Path, link_run_id) -> dict:
+    """Primary single-ticket NFL links of one link run, keyed by the linker's resolved (event, market, side)."""
+    import sqlite3
+    from collections import defaultdict
+    from contextlib import closing
+    out = defaultdict(list)
+    with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        for t in db.execute("SELECT event_id, market, side, ticket_status, result, line_placed, price_placed, "
+                            "placed_utc FROM ticket_sheet_links WHERE link_run_id=? AND sport='NFL' AND is_primary=1 "
+                            "AND attribution_class<>'MULTI_LEG' AND event_id IS NOT NULL ORDER BY placed_utc",
+                            (link_run_id,)):
+            out[(str(t["event_id"]), t["market"], t["side"])].append(dict(t))
+    return dict(out)
 
 
 def contract_id(row: Mapping) -> str:
@@ -107,7 +198,8 @@ def _cutoff_of(release_id: str, slate_releases: set) -> str:
 def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_boundary: Optional[str],
              pairs: Mapping[str, str], slate_releases: set, actual: Optional[dict] = None,
              retro: Optional[dict] = None, baseline: Optional[Mapping] = None,
-             previous: Optional[list] = None, links: Optional[dict] = None) -> list[dict]:
+             previous: Optional[list] = None, links: Optional[dict] = None,
+             opening: Optional[Mapping] = None) -> list[dict]:
     """``pairs`` maps each slate release id to its stale comparison release id; ``previous`` is the earlier run's
     betsheet_v1 rows for the same week (None: no previous sheet)."""
     from gambling.pipeline.nfl_view import apply_links
@@ -131,8 +223,12 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
         rel = src["model_release_id"]
         r["nfl_week"] = week
         r["nfl_qualification"] = qualification(src)
-        r["nfl_bet_status"] = bet_status(actual)
         apply_links(r, links)
+        r["nfl_bet_status"] = bet_status(actual, r)     # nfl/5: per contract; replaces the strict-link label
+        if actual is not None:
+            from gambling.accounts.cash_windows import windows
+            seg = (rel, r["market"], r["original_tier"]) if r.get("original_tier") else None
+            r.update({"nfl_cash_" + k: v for k, v in windows(actual, seg, r.get("quote_as_of_utc")).items()})
         r["nfl_feature_cutoff"] = _cutoff_of(rel, slate_releases)
         r["nfl_slate_boundary"] = slate_boundary if rel in slate_releases else None
         r["nfl_quote_freshness_game"] = g.get("freshness")
@@ -150,6 +246,8 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
             r.update(nfl_baseline_source=b["source"], nfl_baseline_status=b["status"])
             if b.get("p_win") is not None:
                 r.update(nfl_baseline_p_win=b["p_win"], nfl_baseline_authorization=c.NFL_BASELINE_AUTHORIZATION)
+        r["nfl_baseline_ev"] = baseline_ev(r)
+        r.update(_opening(r, opening))
         for k in c.NFL_V1_COLUMNS:
             if r[k] == "":
                 r[k] = None
@@ -164,11 +262,12 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
 def write_v1(run_dir: Path, rows: list[dict], *, board: Mapping, run_id: str, week: int,
              slate_boundary: Optional[str], pairs: Mapping[str, str], slate_releases: set,
              actual: Optional[dict] = None, retro: Optional[dict] = None, baseline: Optional[Mapping] = None,
-             previous: Optional[list] = None, links: Optional[dict] = None) -> dict:
+             previous: Optional[list] = None, links: Optional[dict] = None,
+             opening: Optional[Mapping] = None) -> dict:
     run_dir = Path(run_dir)
     built = sorted(build_v1(rows, board=board, run_id=run_id, week=week, slate_boundary=slate_boundary, pairs=pairs,
                             slate_releases=slate_releases, actual=actual, retro=retro, baseline=baseline,
-                            previous=previous, links=links),
+                            previous=previous, links=links, opening=opening),
                    key=_chrono)
     positive = c.positive_ev_view(built)
     _write_csv(run_dir / "betsheet_v1.csv", built, c.NFL_V1_COLUMNS)

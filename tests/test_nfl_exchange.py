@@ -36,7 +36,7 @@ class ModelOnlyExchange(unittest.TestCase):
         self.store.con.close()
 
     def test_contract_split_is_93_model_fields(self):
-        self.assertEqual((len(ex.MODEL_ONLY_V1_COLUMNS), len(ex.ACCOUNT_V1_FIELDS)), (93, 15))
+        self.assertEqual((len(ex.MODEL_ONLY_V1_COLUMNS), len(ex.ACCOUNT_V1_FIELDS)), (93, 28))  # nfl/5: +13 cash-window fields
 
     def test_view_has_no_account_data_and_declares_lineage(self):
         v = ex.build_view(self.run_dir)
