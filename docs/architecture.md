@@ -186,3 +186,5 @@ NCAAFB workbook (2026-12-22): `morning_phases.publish_daily` passes `cash_view.r
 `ncaafb_workbook` writes cash columns as numbers. Read-only access to `accounts.sqlite`.
 
 `morning_phases.publish_daily` also adds `model_comparison.report_tables(rows)` to the workbook reports (2026-12-22).
+
+SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
