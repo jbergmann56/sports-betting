@@ -1382,3 +1382,10 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - Reconciliation evidence: `docs/inventory/NHL_RECONCILIATION_20261222.md` (private PC copy) / project doc `claude/NHL_RECONCILIATION_20261222.md`.
 
 - 2026-12-22: NBA D&T EV from a games-page capture in the existing daily run (`--dunks-page`/`--fetch-dunks`, `gambling/pipeline/nba_dunks.py`); moneyline only; contract keeps specific D&T reasons. Public pregame Win/margin cells verified subscriber-only and scripted fetches 403, so the real 12/22 run had 0 of 36 rows with D&T EV (4 locked, 8 not pregame, 24 no spread/total conversion). `tests.test_nba_dunks` 16 OK; NBA/contract subset 197 OK.
+
+## Bet-sheet schedule and `_current` copies (2026-12-22)
+
+- [x] Owner setting: every sport's bet sheet at 7:00 AM and 4:30 PM Central. `scripts/set_betsheet_schedule.ps1` sets the NBA morning (7:00), NBA intraday (4:30 PM; was noon and 5 PM), NFL (7:00, 4:30 PM; game-window and one-off runs removed) and NCAAFB (7:00, 4:30 PM) tasks after backing them up; installers updated to the same times; NFL waits for either NBA task.
+- [x] `gambling/pipeline/current_copy.py`: each new NBA (morning and intraday), NFL, NHL (`daily NHL`) and NCAAFB sheet is copied to `data/daily/<SPORT>/<SPORT>_betsheet_*_current.*` with `<SPORT>_current.json`; a locked file keeps its previous copy; never fails a run. Tests: `tests.test_current_copy` 5 OK; full suite 1,922 OK (74 skipped).
+- [ ] Apply on the PC: `scripts\apply_betsheet_update.ps1 -Commit <sha>` (copy with the commit filled in: `data\ops\20261223\run.cmd`; runtime deploy at the merged commit, NCAAFB runtime install, triggers).
+- [ ] NHL (build A) and NCAABB automated runs: call `current_copy.publish` and register at 7:00 AM / 4:30 PM when built.
