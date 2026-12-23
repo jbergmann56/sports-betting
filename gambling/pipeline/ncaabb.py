@@ -1,0 +1,89 @@
+"""NCAABB daily pipeline around the live-capable V4 adapter (2026-12-23).
+
+1. **Quotes:** the capture rows of NCAABB games starting on the slate date (Central)
+   are copied to ``inputs/quotes.csv`` (hashed).
+2. **Ratings:** the current-season SRS/OSRS/def-allowance generator
+   (``gambling.features.ncaabb_current_srs``) as of the slate date, anchored to the
+   prior season's own final ratings -- see that module's docstring for the one
+   disclosed approximation (zero-prior bootstrap, not the original historical anchor).
+3. **Scoring:** the unchanged frozen V4 scorer (``legacy_models/ncaabb_v4``,
+   scikit-learn==1.8.0 pinned), run via ``gambling.models.ncaabb.v4_live``.
+4. **Sheet:** every quoted side x the V4 champion, registry authority --
+   ``gambling.betsheets.ncaabb.build_live_sheet``.
+
+Output and recording as for NBA/NHL (``gambling/pipeline/common.py``, ``record.py``).
+
+Known gaps, carried from the plan doc (``claude/2026-12-22-ncaabb-automated-betsheet-plan.md``):
+``season_week`` is a disclosed Claude-made convention, not a canonical source; cash/accounts
+columns are not yet wired (item D); no standard 24-column tab yet (item C) -- this produces
+the same shared-contract sheet every other sport's pipeline produces, not yet the
+``master_betsheet_pos_ev`` short sheet.
+"""
+from __future__ import annotations
+
+from datetime import date as Date, datetime, timezone
+from pathlib import Path
+from typing import Optional
+
+from gambling.betsheets.ncaabb import build_live_sheet
+from gambling.models.ncaabb.v4_live import MODEL_PATH
+from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, finish, git_commit, new_run_dir, sha,
+                                      write_slate_capture)
+from gambling.scoring.sheet import Authority
+
+PIPELINE_ID = "gambling.pipeline.ncaabb/1"
+
+
+def run_ncaabb_daily(
+    slate: str,
+    quotes_csv: Path,
+    out_root: Path,
+    scoring_db: Optional[Path],
+    current_schedule_path: Path,
+    prior_schedule_path: Path,
+    current_season_label: int,
+    prior_season_label: int,
+    authority: Optional[Authority] = None,
+    python_executable: Optional[str] = None,
+    model_path: Path = MODEL_PATH,
+    now: Optional[datetime] = None,
+) -> dict:
+    started = now or datetime.now(timezone.utc)
+    Date.fromisoformat(slate)
+    quotes_csv = Path(quotes_csv)
+    run_id, run_dir = new_run_dir(out_root, "NCAABB", slate, started)
+    slate_csv = run_dir / "inputs" / "quotes.csv"
+    n = write_slate_capture(quotes_csv, "NCAABB", slate, slate_csv)
+    if n == 0:
+        raise PipelineError(f"capture has no NCAABB games starting on {slate} (Central)")
+    if authority is None and scoring_db:
+        authority = Authority.from_sqlite(str(scoring_db))
+    rows = build_live_sheet(
+        slate_csv, current_schedule_path, prior_schedule_path, Date.fromisoformat(slate), started,
+        current_season_label, prior_season_label, authority, python_executable, model_path,
+    )
+    manifest = {
+        "pipeline": PIPELINE_ID, "validation_status": VALIDATION_STATUS, "sport": "NCAABB", "slate_date": slate,
+        "run_id": run_id, "started_utc": started.isoformat(), "code_commit": git_commit(),
+        "releases": {"champion": "NCAABB_V4_PROD_THROUGH2025 (migration 0016, USER_CONFIRMED)"},
+        "authority_source": str(scoring_db) if authority is not None and scoring_db else
+        ("injected" if authority is not None else "NONE (no registry: sheet statuses cannot be production)"),
+        "inputs": {
+            "capture_quotes_csv": {"path": str(quotes_csv), "sha256": sha(quotes_csv)},
+            "scorer_quotes_csv": {"sha256": sha(slate_csv), "rows": n},
+            "current_schedule_csv": str(current_schedule_path),
+            "prior_schedule_csv": str(prior_schedule_path),
+            "model_sha256": sha(model_path),
+        },
+        "known_gaps": [
+            "season_week is a disclosed, Claude-made convention (1 + weeks since the current "
+            "season's first scheduled game) -- not a canonical source in this repo.",
+            "srs_slope_28d not computed.",
+            "Prior-season anchor is a zero-prior bootstrap, not the original historical "
+            "NCAABB_DB_CLEAN_REBUILT_2021_2025.csv reconstruction (not present in this checkout).",
+            "Cash/accounts columns (item D) and the standard 24-column master_betsheet_pos_ev "
+            "tab (item C) are not yet wired into this pipeline's output.",
+        ],
+        "outputs": {"games_quoted": len({r["event_id"] for r in rows if "event_id" in r})},
+    }
+    return finish(run_dir, rows, manifest, now)
