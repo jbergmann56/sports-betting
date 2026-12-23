@@ -49,9 +49,10 @@ def windows(report, accounts):
     stop = end.date() - timedelta(days=end.weekday())
     key = f"{stop - timedelta(days=1)}/4w"
     four = cohorts(report["windows"][key]) if key in report["windows"] else {}
-    # to_date can only stand for YTD when the original export begins at the year boundary.
-    complete = start == datetime(end.year, 1, 1, tzinfo=CT)
-    year = cohorts(report["windows"]["to_date"]) if complete else {}
+    # Calendar YTD: Phase 8's "ytd" window exists only when coverage reaches January 1 Central of the cutoff's year;
+    # older reports fall back to to_date when the export itself begins at the year boundary.
+    complete = "ytd" in report["windows"] or start == datetime(end.year, 1, 1, tzinfo=CT)
+    year = cohorts(report["windows"].get("ytd") or report["windows"]["to_date"]) if complete else {}
     note = f"Linked settlements {start:%Y-%m-%d} through {end:%Y-%m-%d %H:%M} CT. "
     note += f"4W through {key[:10]}. " if key in report["windows"] else "4W unavailable. "
     if not complete:
@@ -130,6 +131,65 @@ def restate(data, meta, records, review):
               f"{original.get('run_id', '—')}, link run {original.get('link_run_id', '—')}. Model values, tiers, Kelly "
               f"and permissions unchanged. ")
     return records, review, identity, prefix
+
+
+def bet_statuses(path, link_run_id, cutoff):
+    """Actual wager status per contract from one link run's primary NFL ticket links (event, market, side are the
+    linker's resolved Bovada identity; no team, day or price matching here). Same rule as NBA: tickets on the side
+    give their state; none on the side is NOT_BET when the export covers the quote, else NOT_BET as of the export."""
+    import sqlite3
+    from collections import defaultdict
+    from contextlib import closing
+    tickets = defaultdict(list)
+    if path and link_run_id is not None and Path(path).is_file():
+        with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            db.row_factory = sqlite3.Row
+            for t in db.execute(
+                    "SELECT * FROM ticket_sheet_links WHERE link_run_id=? AND sport='NFL' AND is_primary=1 "
+                    "AND attribution_class<>'MULTI_LEG' AND event_id IS NOT NULL ORDER BY placed_utc",
+                    (link_run_id,)):
+                tickets[(str(t["event_id"]), t["market"], t["side"])].append(dict(t))
+
+    def status(r):
+        mine = tickets.get((str(r.get("event_id")), r.get("market"), r.get("side")), [])
+        if not mine:
+            if not cutoff:
+                return "UNKNOWN: no account export imported"
+            quoted = r.get("quote_as_of_utc") or r.get("score_as_of_utc")
+            if quoted and instant(cutoff) >= instant(quoted):
+                return "NOT_BET"
+            return f"NOT_BET as of the {instant(cutoff):%m/%d} export"
+        parts = []
+        for t in mine:
+            st = "OPEN" if t["ticket_status"] != "SETTLED" else f"SETTLED_{t['result'] or 'UNKNOWN'}"
+            line, price = _num(r.get("line")), _num(r.get("american_odds"))
+            if ((t["line_placed"] is not None and line is not None and abs(t["line_placed"] - line) > 1e-9) or
+                    (t["price_placed"] is not None and price is not None and abs(t["price_placed"] - price) > 1e-9)):
+                at = f"{t['line_placed']:+g} " if t["line_placed"] is not None and r.get("market") == "Spread" else (
+                     f"{t['line_placed']:g} " if t["line_placed"] is not None else "")
+                st += f" (bet at {at}{t['price_placed']:+g})"
+            parts.append(st)
+        return parts[0] if len(parts) == 1 else f"{len(parts)} tickets: " + "; ".join(parts)
+    return status
+
+
+def _num(value):
+    try:
+        return None if value in (None, "") else float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def apply_bet_status(records, review, identity, accounts_db):
+    """Copies of the review rows with actual bet status from the identity's link run."""
+    import copy
+    status = bet_statuses(accounts_db, (identity or {}).get("link_run_id"),
+                          ((identity or {}).get("exposure") or {}).get("coverage_to"))
+    index = {(r["contract_id"], r["model_release_id"]): r for r in records}
+    review = copy.deepcopy(review)
+    for v in review:
+        v["Bet status"] = status(index[(v["Contract"], v["Model"])])
+    return review
 
 
 def coverage_to(path, run_id):
@@ -215,6 +275,7 @@ def main():
     records, review, identity, prefix = ledger["rows"], view["rows"], meta["accounts"], ""
     if args.retrospective:
         records, review, identity, prefix = restate(args.data, meta, ledger["rows"], view["rows"])
+    review = apply_bet_status(records, review, identity, args.data / "accounts/accounts.sqlite")
     four, year, note = windows(report, identity)
     note = prefix + note
     rows = project(records, review, four, year)

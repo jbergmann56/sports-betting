@@ -133,6 +133,10 @@ def rolling(rows, start, cutoff):
             if lo >= monday:
                 windows[f"{stop-timedelta(days=1)}/{weeks}w"] = summarize([r for d,r in dated if lo<=d<stop])
         stop += timedelta(days=7)
+    # Calendar YTD (2026-12-22): only when coverage reaches back to January 1 Central of the cutoff's year.
+    year_start = datetime(end.year, 1, 1, tzinfo=CT)
+    if begin <= year_start:
+        windows["ytd"] = summarize([r for d,r in dated if d >= year_start.date()])
     windows["to_date"] = summarize([r for _,r in dated])
     return windows
 
@@ -245,7 +249,8 @@ def render(report):
 
     options, sections = [], []
     for i,(name,w) in enumerate(reversed(list(report["windows"].items()))):
-        label = "Through export cutoff" if name=="to_date" else "Week ending "+name.replace("/", " · ")
+        label = ("Through export cutoff" if name=="to_date" else "Calendar year to cutoff" if name=="ytd"
+                 else "Week ending "+name.replace("/", " · "))
         options.append(f'<option value="w{i}">{label}</option>')
         main = table([("All settled",w["all_settled"]),("Primary signals",w["primary_signals"]),
                       ("Other tickets",w["other"])])
