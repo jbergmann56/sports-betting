@@ -1,5 +1,13 @@
 # Migration roadmap — reproducibility before automation
 
+## D1 · NBA scheduler branch reconciled into `main` · December 22, 2026
+
+- [x] Merged `local/nba-deploy-20261218` (`af996cc`, 14 squashed deploy commits) into `main`. Branch-only work now on `main`: NBA CLV game coverage and the prospective 75-second final sample, R3 shadow-total and live-flag records, and the December 20–21 NBA status lines. Main keeps linker /6, NCAAFB file rows and the #146 tracked-YTD port (identical to the branch code). No score, tier, release, authorization or sizing change.
+- [x] Uncommitted and untracked files in the PC's main checkout (NCAABB SRS features, NHL/NCAABB/NCAAFB inline docs, the Bovada exporter edit and others from separate sessions) were backed up to `data\backups` and left in place, not committed here.
+- [x] Added `scripts/deploy_runtime_main.ps1`: one locked worktree at a reviewed `main` commit (without `data\`, linked to the main checkout's data and `.venv`) for the NBA morning, intraday, closing-observation and NHL overnight tasks, then NFL from the same commit. It checks everything before changing anything, saves every task definition and restores them if any step fails. All jobs that open `gambling.sqlite` then know migration 0016 together.
+- [ ] Run the deploy on the PC, then verify the first NBA and NFL scheduled runs on December 23.
+- Verification: full suite 1,849 tests, 2 failures before the fix: one expected-status update now matching #146, and the known environment-only golden NBA hash (fails on `main` in this container; CI is authoritative). PowerShell 7.4 parser: 0 errors.
+
 ## Consolidated migration status · 2026-12-22 (Claude Code)
 
 This is the single current status. The dated sections below are the detailed log. Definitions:
