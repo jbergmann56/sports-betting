@@ -320,4 +320,4 @@ Release review: PR #23 was merged into sport/nhl at 871389ce5a9c2b8a2e5e486352d3
 
 ## Plan B follow-up on main (2026-12-22)
 
-`sport/nhl` (readiness, late update, mixed-date delivery) is merged into `main`; see `ROADMAP.md`. The Dec 1 `codex/nhl-plan-b-continuation` branch is not merged; its NHL API request headers and `gameWeek` schedule schema are a follow-up port.
+`sport/nhl` (readiness, late update, mixed-date delivery) is merged into `main`; see `ROADMAP.md`. The Dec 1 `codex/nhl-plan-b-continuation` branch is not merged (it rewrites shared core files). Its two NHL capture fixes are ported: `official_schedule` sends browser request headers (`api-web.nhle.com` returns 403 to Python's default user agent) and accepts the schedule endpoint's `gameWeek` schema with source `NHL official schedule API`; `run_paste` verifies saved raw evidence for either source. The capture command still fetches the score endpoint.
