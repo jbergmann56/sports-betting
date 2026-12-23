@@ -24,7 +24,7 @@
       "tasks": {"Gambling NFL": ["7:30 AM"]}
     },
     "NCAAFB": {
-      "season": {"start": "2026-08-29", "end": "2026-12-12", "source": "FBS Week 0 Aug 29, 2026; Army-Navy Dec 12, 2026 is the final FBS regular-season game"},
+      "season": {"start": "2026-08-29", "end": "2027-01-25", "source": "FBS Week 0 Aug 29, 2026 to the CFP national championship Jan 25, 2027 (Las Vegas); regular season ended with Army-Navy Dec 12, 2026, bowls and the CFP run Dec 17 to Jan 25 (ESPN, NCAA.com)"},
       "times": ["7:30 AM"],
       "tasks": {"Gambling NCAAFB morning": ["7:30 AM"]}
     }

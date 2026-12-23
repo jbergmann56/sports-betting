@@ -279,9 +279,9 @@ Owner setting (see `docs/engineering-policy.md`, Authoritative project settings)
 | NHL | (none yet) | 7:00 AM and 4:30 PM | Sep 29 to Apr 10 |
 | NCAABB | (none yet) | 7:00 AM and 4:30 PM | Nov 1 to Mar 14 (through conference tournaments) |
 | NFL | Gambling NFL | 7:30 AM | Sep 9 to Jan 10 |
-| NCAAFB | Gambling NCAAFB morning | 7:30 AM | Aug 29 to Dec 12 (Army-Navy); **ended**, so the task is disabled |
+| NCAAFB | Gambling NCAAFB morning | 7:30 AM | Aug 29 to Jan 25 (regular season ended Dec 12 Army-Navy; bowls and CFP through the Jan 25 title game) |
 
-`Gambling NBA closing observations` (closing lines near tip-off) is not a bet sheet and is unchanged. `scripts\set_betsheet_schedule.ps1` applies the file: triggers stop at 11:59 PM on the last regular-season day, and a task whose season is over is disabled (kept, not deleted). For a new season, update the dates in the file and run it again. Postseason sheets (bowls, playoffs) are made by hand or on request in the chat.
+`Gambling NBA closing observations` (closing lines near tip-off) is not a bet sheet and is unchanged. `scripts\set_betsheet_schedule.ps1` applies the file: triggers stop at 11:59 PM on the last regular-season day, and a task whose season is over is disabled (kept, not deleted). For a new season, update the dates in the file and run it again. NCAAFB is the exception: its window runs through the CFP final so bowl-season sheets keep running. Other postseason sheets are made by hand or on request in the chat.
 
 Files for Tableau (overwritten by each new sheet; the timestamped run folder is unchanged):
 
