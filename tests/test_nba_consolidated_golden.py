@@ -85,6 +85,37 @@ class ConsolidatedGolden(unittest.TestCase):
         self.assertEqual(MAN["releases"]["R3"]["manifest_sha256"], fm.PINNED_MANIFEST["R3"])
         self.assertEqual(MAN["releases"]["R4"]["manifest_sha256"], fm.PINNED_MANIFEST["R4"])
 
+    def test_r3_shadow_under_keeps_only_broad_probability(self):
+        # Synthetic structural forecast on a copy of the fixture. A gap over
+        # ten points activates V3's tier rule but R3 supplies no native P.
+        r3 = expected("forecasts_r3.csv")
+        game = r3[0]["Game"]
+        for row in r3:
+            if row["Game"] == game:
+                row["Predicted_Total"] = str(float(row["Market_Total"]) - 11)
+                if row["Market"] == "Total":
+                    row.update(Tier="Shadow", Model_P="", EV="", Reason="Under rule moved to shadow")
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.run_pipeline(Path(tmp), scorer=lambda q, h: expected("forecasts.csv"),
+                                       r3_scorer=lambda q, h: r3)
+            run = Path(result["run_dir"])
+            rows = read(run / "betsheet_v1.csv")
+            self.assertEqual(len(rows), 60)
+            under = [r for r in rows if r["model_release_id"] == fm.RELEASE_ID["R3"]
+                     and r["side"] == "Under" and f"{r['away']} @ {r['home']}" == game]
+            self.assertEqual(len(under), 1)
+            row = under[0]
+            self.assertEqual(row["original_tier"], "Shadow")
+            self.assertEqual(row["release_wager_authorized"], "False")
+            for field in ("p_win", "ev", "full_kelly", "adjusted_kelly"):
+                self.assertEqual(row[field], "", field)
+            self.assertTrue(row["research_p_win"])
+            self.assertTrue(row["research_ev"])
+            self.assertEqual([r["Signal Class"] for r in read(run / "fullmarket.csv")
+                              if r["Game"] == game and r["Release ID"] == fm.RELEASE_ID["R3"]
+                              and r["Market"] == "Total" and r["Side"] == "Under"],
+                             ["Broad-market research"])
+
     def test_injected_forecasts_reproduce_outputs_cross_platform(self):
         with tempfile.TemporaryDirectory() as tmp:
             m = self.run_pipeline(Path(tmp), scorer=lambda q, h: expected("forecasts.csv"),

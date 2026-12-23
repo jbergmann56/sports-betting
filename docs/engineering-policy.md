@@ -140,3 +140,7 @@ python -m unittest discover -s tests -v
 User-approved setting, December 6, 2026. For every scheduled or overnight run, display a detailed analysis report in the originating chat, including blocked or unchanged runs. Applies to every sport and all model research, calibration, replay and implementation.
 
 Report run times, objective and model versions; sources/hashes/cutoffs/sample sizes/exclusions; methods, chronology, holdout, clustering and multiplicity controls; numerical results and uncertainty against baseline; changes since last run; actual commands/tests and failures; artifact paths and GitHub commit/PR; decision, authorization, blockers and next action. Use N/A with reasons when appropriate. Distinguish completed work from plans and exploratory results from independent validation. Save an append-only dated report when workspace access permits. Preserve task scope and pause state; this setting does not authorize promotion or resuming paused work.
+
+## NBA chat bet-sheet layout (approved December 19, 2026)
+
+The [shared eight-column layout](betsheets/all-sports-inline.md) supersedes this earlier display default. Keep the sport’s evidence and export rules.

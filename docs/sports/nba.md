@@ -54,6 +54,7 @@ The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes prec
 - **Outputs:** `forecasts.csv` (R4), `forecasts_r3.csv`, `betsheet.csv/.xlsx` (canonical contract, R4+R3), `fullmarket.csv` (R4/R3 × original-tier and broad V3 bases, with `EV (per 1u risked)` push-aware, `EV | Decisive (conditional)`, frozen scorer EV, release IDs, registry role), manifest `r3_evidence`, `full_market`, `ev_convention`.
 - **Workbook:** `python -m gambling.pipeline.nba_fullmarket --run <run folder> --out <dir> --scoring-db data/gambling.sqlite` uses the run's own `forecasts_r3.csv` (hash-checked against the run manifest; older runs re-run the pinned R3), the same `build_rows`, and the registry for production status. Without `--scoring-db` no row is production (`QUALIFIED_REGISTRY_NOT_SUPPLIED`).
 - **Historical P&L:** V27 segment hypothetical P&L is shown for R4 only; R3 shows `UNAVAILABLE` (not assigned R4 performance).
+- **R3 shadow totals.** When the shared tier rule fires on an R3 total demoted to Shadow, keep the native tier and reason. Native probability, EV and Kelly stay blank. Publish only the broad V3 research basis for that side. The daily agreement checks still reject inconsistent native scores. See the [December 20 replay and rollout plan](../reconciliation/2026-12-20-nba-r3-shadow-total.md).
 - **Flags:** `--no-r3` (R3 placeholders as in the archived Nov 12 replay), `--no-full-market` (original R4-only probability basis), `--r3-release-dir <dir>` (other copy; must match the pin, failure stops the run). The archived Nov 12 regression sheet is reproduced with both `--no-*` flags.
 - **Golden fixture** `tests/fixtures/nba_consolidated_20261128` uses the verified native capture `20261128T154022Z_b11a20` and the Nov 27 history. It has 60 sheet rows, and 3 of them are PRODUCTION_QUALIFIED (all R4): Brooklyn +6.5 −115 (EV 2.06%), Milwaukee +12 −110 (push-aware EV 4.06%, conditional 4.21%) and Philadelphia +13 −115 (2.02% / 2.06%). R3 Philadelphia +13 is QUALIFIED_NOT_WAGER_AUTHORIZED. `fullmarket.csv` has 64 rows. Tests: `tests/test_nba_consolidated_golden.py`, `tests/test_nba_r3_integration.py`, `tests/test_migration_0010_nba_r3.py`.
 - **Portable offline package (2026-11-29):** `python -m gambling.pipeline.nba_export --out <dir> --scoring-db data/gambling.sqlite --through <D-1> --wheels <dir>` writes `NBA_SCORING_RUNTIME.zip` and its `.sha256`. Contents:
@@ -164,6 +165,12 @@ for the frozen release correction joins. Replay is research only, with no EV, si
 authorization, ledger or release change. The production split-identity guard remains in place.
 Run the separate [intraday workflow](../operations/morning-routine.md) at noon and 5 PM CT.
 
+### Closing-line observations
+
+The [feed status audit](../operations/nba-clv.md#feed-status-audit) flags disputed live states independently of quote grading. Use the separate sensitivity counts for coverage without disputed games. A timestamp discrepancy does not establish actual tip time or authorize a substitute price.
+
+The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
+
 Use the [eight-column NBA chat view](../betsheets/nba-inline-layout.md) for pasted and captured boards.
 Intraday comparisons use only upcoming events at the scoring cutoff. An excluded event can appear
 as off board in the comparison without any new forecast. See the [refresh audit](../operations/morning-routine.md#nba-intraday-refresh-2026-12-18).
@@ -171,8 +178,6 @@ as off board in the comparison without any new forecast. See the [refresh audit]
 ### Closing-line observations
 
 The [feed audit and recovery rules](../operations/nba-clv.md#feed-status-audit) track conflicting feed states separately from price changes. After a missed timer, use the latest intact report to identify outstanding tips across adjacent Central dates. Only upcoming games inside the ten-minute window trigger new observations. Leave unsupported closing prices blank.
-
-The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
 
 ## P0 cash attribution · December 21, 2026
 
@@ -182,6 +187,13 @@ The [closing-line tracker](../operations/nba-clv.md) retains original public-fee
 
 Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.
 
+## NBA closing reports · December 21, 2026
+
+[Closing report recovery](../operations/nba-clv.md#recovery-after-a-missed-tip) uses sealed report times across adjacent Central dates. Never backfill missed observations with a late quote.
+
+### Coverage follow-up
+
+Use [tracked YTD](../betsheets/tracked-cash.md) for 2026. Preserve the eight visible columns and show the effective start. The [prospective final sample](../operations/nba-clv.md#prospective-final-sample) uses the existing timer, independent of certification and research.
 ## Linker /6 and unrecorded-slate sweep · December 22, 2026
 
 Two defects kept the automated sheet's Actual Cash, 4W and YTD columns nearly empty. Both are fixed; no score, tier, EV, release role or authorization changed.

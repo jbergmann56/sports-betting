@@ -243,6 +243,19 @@ def audit_feeds(db, entries, now):
             for event, records in evidence_by_event.items()}
 
 
+def game_coverage(rows):
+    """Count distinct games, never model rows. Only public entries form the denominator."""
+    public = [r for r in rows if r["source_kind"] == "PUBLIC_FEED_CAPTURE"
+              and r["bookmaker"] == "Bovada" and r["event_id"]]
+    games = {r["event_id"] for r in public}
+    pending = {r["event_id"] for r in public if r["status"] == "PENDING"}
+    usable = [r for r in public if r["status"] in ("MATCHED", "LINE_MOVED")]
+    covered = {r["event_id"] for r in usable}
+    clean = {r["event_id"] for r in usable if r["feed_status"] == "NO_CONFLICT"}
+    return dict(public_games=len(games), pending=len(pending), covered=len(covered),
+                conflict_free=len(clean), missing=sorted(games - pending - covered))
+
+
 def report(paths, day, now, capture=None):
     with closing(sqlite3.connect(paths.database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
@@ -277,7 +290,8 @@ def report(paths, day, now, capture=None):
     summary = dict(slate=str(day), checked_utc=now.isoformat(), commit=git_commit(),
                    code_sha256=sha(Path(__file__)), window_seconds=int(WINDOW.total_seconds()),
                    capture=capture, model_rows=len(rows), events=len({r["event_id"] for r in rows}),
-                   statuses=counts, source_runs=sorted({r["run_key"] for r in rows}),
+                   statuses=counts, game_coverage=game_coverage(rows),
+                   source_runs=sorted({r["run_key"] for r in rows}),
                    csv_sha256=sha(out/"clv.csv"), feed_audit_sha256=sha(audit_file),
                    feed_status_by_event=Counter(v["feed_status"] for v in feeds.values()),
                    conflict_event_ids=sorted(k for k, v in feeds.items()
@@ -308,37 +322,65 @@ def last_report(paths, day, now):
     return None
 
 
-def due(entries, now, reported_through=None):
-    tips = {stamp(r["start_time_utc"]) for r in entries
+def public_tips(entries):
+    return {stamp(r["start_time_utc"]) for r in entries
             if r["source_kind"] == "PUBLIC_FEED_CAPTURE" and r["bookmaker"] == "Bovada"
             and r["quote_status"] == "OFFERED_PREGAME" and r["start_time_utc"]
             and stamp(r["started_utc"]) < stamp(r["start_time_utc"])}
+
+
+def due(entries, now, reported_through=None):
+    tips = public_tips(entries)
     return (any(now < tip <= now + WINDOW for tip in tips),
             any(tip <= now and (reported_through is None or reported_through < tip) for tip in tips))
 
 
+def observe(paths):
+    from gambling import cli
+    run = fetch_board(["NBA"], paths.captures / "nba-clv")
+    capture = dict(run_id=run.run_id, ok=run.ok, ingested=False)
+    if run.ok:
+        capture["ingested"] = cli.main(["ingest", str(run.run_dir)], paths) == 0
+    return capture
+
+
 def tick(paths):
     """One five-minute timer tick. Never creates a model run or changes the morning baseline."""
-    from gambling import cli
+    import time
     now = datetime.now(timezone.utc)
     day = now.astimezone(CENTRAL).date()
     with closing(sqlite3.connect(paths.database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         slots = {}
+        late_slot = {}
         for d in (day - timedelta(days=1), day, day + timedelta(days=1)):
             entries = originals(db, d)
             slots[d] = due(entries, now, last_report(paths, d, now) if entries else None)
+            # The normal :02/:07 timer fires about three minutes before most tips.
+            # Pick a fixed follow-up independent of line, price or feed status.
+            for tip in public_tips(entries):
+                if 120 <= (tip - now).total_seconds() <= 190:
+                    late_slot.setdefault(tip, set()).add(d)
     capture = None
     failed = False
     if any(pull for pull, _ in slots.values()):
-        run = fetch_board(["NBA"], paths.captures / "nba-clv")
-        capture = dict(run_id=run.run_id, ok=run.ok, ingested=False)
-        if run.ok:
-            capture["ingested"] = cli.main(["ingest", str(run.run_dir)], paths) == 0
+        capture = observe(paths)
         failed = not capture["ingested"]
     for d, (pull, finish) in slots.items():
         if pull or finish:
             report(paths, d, datetime.now(timezone.utc), capture)
+    if late_slot:
+        tip = min(late_slot)
+        delay = (tip - datetime.now(timezone.utc)).total_seconds() - 75
+        # Seal the regular report first. Skip on a slow capture, clock jump or late wake.
+        if 15 <= delay <= 115:
+            time.sleep(delay)
+            if 45 <= (tip - datetime.now(timezone.utc)).total_seconds() <= 76:
+                extra = observe(paths)
+                extra["phase"] = "FINAL_75S"
+                failed |= not extra["ingested"]
+                for d in sorted(late_slot[tip]):
+                    report(paths, d, datetime.now(timezone.utc), extra)
     return int(failed)
 
 

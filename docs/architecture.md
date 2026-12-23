@@ -144,6 +144,9 @@ NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` comp
 
 NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
 
+### Tracked cash periods
+
+The all-sport policy starts September 19, 2026 Central. The NBA delivery and NCAABB accounting adapters share `gambling.accounts.cash_windows.tracked_start`. Keep prior ledger rows immutable. Their period metadata retains the old interpretation. New results use the effective period start and require continuous coverage, including a full January start in later years.
 Registry migration 0016 (2026-12-15): one appended `model_release_status` row confirms the NCAABB V4 champion role as `USER_CONFIRMED`; the earlier `INFERRED` row is unchanged and `release_status_history` still resolves earlier quote times to it.
 
 ## NFL consolidation: attribution, semantic reproduction and model-only exchange (2026-12-14/15)
