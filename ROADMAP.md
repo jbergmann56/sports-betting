@@ -1414,7 +1414,7 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
   - [x] Point-in-time current-season SRS/OSRS/def-allowance generator (`gambling/features/ncaabb_current_srs.py`).
   - [x] V4 feature-row builder from a parsed Bovada paste (`gambling/features/ncaabb_feature_row.py`).
   - Tests: `tests/test_ncaabb_current_srs.py` 3 and `tests/test_ncaabb_feature_row.py` 5 (unittest; moved from `scripts/`). 8/8 OK on Windows; the CI golden-replay job runs them with the pinned model environment.
-  - [ ] Berg to confirm the `season_week` definition (decides V4's week-8 cutover).
+  - [x] `season_week` definition confirmed by Berg on 2026-12-23 (1 + whole weeks since the season's first game; decides V4's week-8 cutover).
   - [ ] Replace the zero prior anchor with the historical 2021–2025 rebuild, or measure its effect on V4.
   - [ ] Compute `srs_slope_28d`.
   - [ ] Score a live row set end to end on the pinned environment.
