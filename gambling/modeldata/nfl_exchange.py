@@ -37,9 +37,10 @@ from .store import ModelDataError
 
 ACTOR = "nfl-model-only-exchange"
 VIEW = "gambling.modeldata.nfl_exchange/1"
-ACCOUNT_V1_FIELDS = tuple(f for f in c.NFL_V1_COLUMNS if f.startswith(("cash_", "open_exposure_"))) + (
+ACCOUNT_V1_FIELDS = tuple(f for f in c.NFL_V1_COLUMNS if f.startswith(("cash_", "open_exposure_", "nfl_cash_"))) + (
     "adjusted_kelly_exposure_status", "nfl_bet_status")
-MODEL_ONLY_V1_COLUMNS = tuple(f for f in c.NFL_V1_COLUMNS if f not in ACCOUNT_V1_FIELDS)
+MODEL_ONLY_V1_COLUMNS = tuple(f for f in c.NFL_V1_COLUMNS
+                              if f not in ACCOUNT_V1_FIELDS and f not in c.NFL_DISPLAY_FIELDS)
 # file -> role in the store; inputs first. Optional files are pinned when the run has them.
 REQUIRED = {"inputs/board.json": "INPUT", "inputs/board_capture.csv": "INPUT", "inputs/games_snapshot.csv": "INPUT",
             "betsheet.csv": "EXPECTED_OUTPUT", "dual_model_bet_sheet.csv": "EXPECTED_OUTPUT",
