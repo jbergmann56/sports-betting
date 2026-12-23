@@ -6,6 +6,9 @@ It runs after the Tuesday import, cleanse and link. It writes, to a folder per e
 * segment_pnl.csv: original pre-bet attribution by sport x release x market x segment x kind (signal / against_model),
   for the report week and to date: bets, stake, P&L, expected P&L, price-difference bets, observed W/L/P and the sums
   of predicted win and push probabilities (calibration);
+* user_paste_links.csv and user_paste_segment_pnl.csv: ``user_paste_prebet`` links (linker /8, table
+  ``ticket_paste_links``) and their segments by the same keys: research only, user-pasted runs without a Bovada quote
+  time, never cash and never in segment_pnl.csv;
 * lookback_pnl.csv: the latest look-back reports by the same keys, retrospective only (never cash);
 * ticket_sheet_links.csv: every link (ticket -> run, row, chronology, quoted and placed line and price);
 * unattributed.csv: every ticket whose primary link is not a signal, with a reason code;
@@ -28,9 +31,10 @@ from pathlib import Path
 from typing import Optional
 from zoneinfo import ZoneInfo
 
-from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, SIGNAL_CLASSES, current_linker
+from gambling.accounts import paste_links
+from gambling.accounts.sheet_links import AGAINST_MODEL_CODES, COLUMNS, PASTE_COLUMNS, SIGNAL_CLASSES, current_linker
 
-REPORT = "gambling.accounts.weekly_report/3"
+REPORT = "gambling.accounts.weekly_report/4"   # /4: user_paste_segment_pnl.csv
 CT = ZoneInfo("America/Chicago")
 WINDOWS = ("week", "to_date")
 
@@ -74,7 +78,9 @@ COUNTERS = ("bets", "stake_cents", "pnl_cents", "price_diff_bets", "wins", "loss
             "uncovered_stake_cents", "uncovered_pnl_cents", "decisive_bets", "decisive_wins")
 
 
-def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
+def _segment_rows(links: list[dict], week: tuple[date, date], signal_classes=SIGNAL_CLASSES,
+                  against_codes=AGAINST_MODEL_CODES, basis: str = "original_prebet",
+                  price_diff: str = "SHEET_SIGNAL_PRICE_DIFF") -> list[dict]:
     """Per release view and window: all-ticket cash, and the expectation-covered cohort on exactly the same tickets
     (PR #73 G1). Expected P&L and its residual are only ever compared with that cohort's realized P&L; uncovered
     tickets are reported apart, never as zero expectation. Decisive-outcome calibration (G2) is its own cohort."""
@@ -83,9 +89,11 @@ def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
     for lk in links:                                  # per-release views (D3): every signal and against-model link
         if lk["ticket_status"] != "SETTLED":
             continue
-        if lk["attribution_class"] in SIGNAL_CLASSES:
+        if lk.get("attribution_basis", "original_prebet") != basis:
+            continue
+        if lk["attribution_class"] in signal_classes:
             kind = "signal"
-        elif lk["reason_code"] in AGAINST_MODEL_CODES:
+        elif lk["reason_code"] in against_codes:
             kind = "against_model"
         else:
             continue
@@ -104,7 +112,7 @@ def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
             a[f"{w}_bets"] += 1
             a[f"{w}_stake_cents"] += stake
             a[f"{w}_pnl_cents"] += pnl
-            a[f"{w}_price_diff_bets"] += lk["attribution_class"] == "SHEET_SIGNAL_PRICE_DIFF"
+            a[f"{w}_price_diff_bets"] += lk["attribution_class"] == price_diff
             a[f"{w}_wins"] += res == "WIN"
             a[f"{w}_losses"] += res == "LOSS"
             a[f"{w}_pushes"] += res == "PUSH"
@@ -129,7 +137,7 @@ def _segment_rows(links: list[dict], week: tuple[date, date]) -> list[dict]:
     out = []
     for k, a in sorted(seg.items(), key=lambda kv: tuple(str(x) for x in kv[0])):
         row = {"sport": k[0], "release_id": k[1], "market": k[2], "segment": k[3], "kind": k[4],
-               "attribution_basis": "original_prebet"}
+               "attribution_basis": basis}
         for w in WINDOWS:
             row.update({f"{w}_bets": a[f"{w}_bets"], f"{w}_stake_usd": _usd(a[f"{w}_stake_cents"]),
                         f"{w}_pnl_usd": _usd(a[f"{w}_pnl_cents"]),
@@ -243,6 +251,10 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
             raise RuntimeError("stale attribution evidence, rerun accounts link before reporting")
         links = [dict(r) for r in con.execute("SELECT * FROM ticket_sheet_links WHERE link_run_id=? "
                                               "ORDER BY placed_utc, bovada_reference, link_no", (lr["link_run_id"],))]
+        has_paste = con.execute("SELECT 1 FROM sqlite_master WHERE name='ticket_paste_links'").fetchone()
+        pasted = [dict(r) for r in con.execute("SELECT * FROM ticket_paste_links WHERE link_run_id=? "
+                                               "ORDER BY placed_utc, bovada_reference, link_no",
+                                               (lr["link_run_id"],))] if has_paste else []
         raw = [dict(r) for r in con.execute(
             "SELECT bovada_reference, sport, market, direction, away, home, selection, price_american, placed_utc, "
             "settled_utc, ticket_status, result, risk_cents, net_pnl_cents FROM c_raw_tickets WHERE run_id=? "
@@ -278,6 +290,11 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
     _write(out / "ticket_sheet_links.csv", links, list(COLUMNS) + ["is_primary"])
     seg_rows = _segment_rows(links, week)
     _write(out / "segment_pnl.csv", seg_rows, SEGMENT_FIELDS)
+    # user_paste_prebet (linker /8): non-primary research links from user-pasted runs, never cash or primary counts
+    _write(out / "user_paste_links.csv", pasted, list(PASTE_COLUMNS[1:]))
+    _write(out / "user_paste_segment_pnl.csv",
+           _segment_rows(pasted, week, paste_links.SIGNAL_CLASSES, paste_links.AGAINST_MODEL_CODES,
+                         paste_links.BASIS, "PASTE_SIGNAL_PRICE_DIFF"), SEGMENT_FIELDS)
     unattr = [{**lk, "stake_usd": _usd(lk["risk_cents"]), "pnl_usd": _usd(lk["net_pnl_cents"])}
               for lk in primary.values() if lk["attribution_class"] not in SIGNAL_CLASSES]
     _write(out / "unattributed.csv", unattr, ["bovada_reference", "sport", "market", "attribution_class",
@@ -345,6 +362,16 @@ def weekly_report(accounts_db: Path, data_dir: Path, dest_root: Path, now: Optio
             "links_by_expectation_status": {k: sum(1 for lk in links if lk.get("expectation_status") == k)
                                             for k in sorted({lk.get("expectation_status") for lk in links
                                                              if lk.get("expectation_status")})}},
+        "user_paste_prebet": {
+            "note": "research attribution from user-pasted runs without a Bovada quote time or IDs (chronology "
+                    "INGEST_BOUNDED), stored apart in ticket_paste_links: not in tickets.csv classes, primary "
+                    "links, segment_pnl.csv or any sheet cash column. Files: user_paste_links.csv, "
+                    "user_paste_segment_pnl.csv.",
+            "tickets": len({lk["bovada_reference"] for lk in pasted}),
+            "links_by_class": {k: sum(1 for lk in pasted if lk["attribution_class"] == k)
+                               for k in sorted({lk["attribution_class"] for lk in pasted})},
+            "tickets_by_sport": {k: len({lk["bovada_reference"] for lk in pasted if lk["sport"] == k})
+                                 for k in sorted({lk["sport"] for lk in pasted})}},
         "views": {"segment_pnl_additive_across_releases": False,
                   "lookback_levels_overlap": "aggregation_level rows with additive=False share tickets",
                   "authoritative_cash": "tickets.csv (each ticket once)",
