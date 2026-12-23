@@ -1,0 +1,32 @@
+{
+  "format": "betsheet-schedule/1",
+  "setting": "Owner setting 2026-12-22: bet sheets are created on a schedule only during each sport's regular season. NFL and NCAAFB run once a day at 7:30 AM; NBA, NHL and NCAABB at 7:00 AM and 4:30 PM. All times Central. Update the season dates each season.",
+  "timezone": "Central Standard Time",
+  "sports": {
+    "NBA": {
+      "season": {"start": "2026-10-20", "end": "2027-04-11", "source": "NBA.com key dates: regular season Oct 20, 2026 to Apr 11, 2027"},
+      "times": ["7:00 AM", "4:30 PM"],
+      "tasks": {"Gambling NBA morning": ["7:00 AM"], "Gambling NBA intraday": ["4:30 PM"]}
+    },
+    "NHL": {
+      "season": {"start": "2026-09-29", "end": "2027-04-10", "source": "NHL.com 2026-27 schedule release: Sep 29, 2026 to Apr 10, 2027"},
+      "times": ["7:00 AM", "4:30 PM"],
+      "tasks": {}
+    },
+    "NCAABB": {
+      "season": {"start": "2026-11-01", "end": "2027-03-14", "source": "NCAA.com: season opens Nov 1, 2026; regular season and conference tournaments end Sunday Mar 14, 2027 (Selection Sunday)"},
+      "times": ["7:00 AM", "4:30 PM"],
+      "tasks": {}
+    },
+    "NFL": {
+      "season": {"start": "2026-09-09", "end": "2027-01-10", "source": "NFL 2026 schedule release: Sep 9, 2026 to Week 18 on Jan 9-10, 2027"},
+      "times": ["7:30 AM"],
+      "tasks": {"Gambling NFL": ["7:30 AM"]}
+    },
+    "NCAAFB": {
+      "season": {"start": "2026-08-29", "end": "2026-12-12", "source": "FBS Week 0 Aug 29, 2026; Army-Navy Dec 12, 2026 is the final FBS regular-season game"},
+      "times": ["7:30 AM"],
+      "tasks": {"Gambling NCAAFB morning": ["7:30 AM"]}
+    }
+  }
+}

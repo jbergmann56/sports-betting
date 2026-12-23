@@ -156,7 +156,7 @@ powershell -ExecutionPolicy Bypass -File scripts\register_nfl_task.ps1
 
 | When (Central) | For |
 |---|---|
-| Daily 7:00 AM and 4:30 PM | the week's board (owner setting 2026-12-22; the earlier game-window and one-off runs are removed) |
+| Daily 7:30 AM, regular season only (through 2027-01-10) | the week's board (owner setting 2026-12-22; the earlier game-window and one-off runs are removed) |
 
 A scheduled run waits for a running NBA task (morning or intraday), so they do not write the database together. The triggers end on Jan 11, 2027, after Week 18. Week 18 kickoff times were still placeholders on 2026-12-10; check them against the schedule when they are set.
 
@@ -229,7 +229,7 @@ Exceptions (disclosed, none breaks the dashboard rule):
 ## NBA intraday refresh (2026-12-18)
 
 Register from the operational checkout with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install_nba_intraday.ps1`.
-The separate **Gambling NBA intraday** task runs daily at 4:30 PM Central time (noon and 5 PM until 2026-12-22) in the
+The separate **Gambling NBA intraday** task runs daily at 4:30 PM Central time during the regular season (noon and 5 PM until 2026-12-22) in the
 signed-in Windows session. It requests wake, skips missed slots and ignores overlapping
 launches of itself. The 7 AM job, certification log and independent research schedules stay separate.
 
@@ -271,17 +271,17 @@ Deploy: `powershell -ExecutionPolicy Bypass -File scripts\deploy_runtime_main.ps
 
 ## Bet-sheet schedule and `_current` copies (December 22, 2026)
 
-Owner setting (see `docs/engineering-policy.md`, Authoritative project settings): every sport's bet sheet runs at **7:00 AM and 4:30 PM Central**, and every new sheet is also copied to the sport's base folder under fixed `_current` names for Tableau.
+Owner setting (see `docs/engineering-policy.md`, Authoritative project settings): scheduled bet sheets run **only during each sport's regular season**, on the timetable in `scripts\betsheet_schedule.json`, and every new sheet is also copied to the sport's base folder under fixed `_current` names for Tableau.
 
-| Task | Runs (Central) |
-|---|---|
-| Gambling NBA morning | 7:00 AM |
-| Gambling NBA intraday | 4:30 PM |
-| Gambling NFL | 7:00 AM, 4:30 PM (through 2027-01-11) |
-| Gambling NCAAFB morning | 7:00 AM, 4:30 PM (through 2027-01-27) |
-| Gambling NBA closing observations | unchanged (closing lines near tip-off, not a bet sheet) |
+| Sport | Task | Runs (Central) | 2026-27 regular season |
+|---|---|---|---|
+| NBA | Gambling NBA morning / Gambling NBA intraday | 7:00 AM / 4:30 PM | Oct 20 to Apr 11 |
+| NHL | (none yet) | 7:00 AM and 4:30 PM | Sep 29 to Apr 10 |
+| NCAABB | (none yet) | 7:00 AM and 4:30 PM | Nov 1 to Mar 14 (through conference tournaments) |
+| NFL | Gambling NFL | 7:30 AM | Sep 9 to Jan 10 |
+| NCAAFB | Gambling NCAAFB morning | 7:30 AM | Aug 29 to Dec 12 (Army-Navy); **ended**, so the task is disabled |
 
-NHL and NCAABB have no scheduled bet-sheet task yet; they get the same two times when one is added.
+`Gambling NBA closing observations` (closing lines near tip-off) is not a bet sheet and is unchanged. `scripts\set_betsheet_schedule.ps1` applies the file: triggers stop at 11:59 PM on the last regular-season day, and a task whose season is over is disabled (kept, not deleted). For a new season, update the dates in the file and run it again. Postseason sheets (bowls, playoffs) are made by hand or on request in the chat.
 
 Files for Tableau (overwritten by each new sheet; the timestamped run folder is unchanged):
 
