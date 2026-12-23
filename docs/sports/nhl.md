@@ -238,7 +238,7 @@ This is an entry point only. `daily NHL` still runs the frozen Day-0 scorer, V11
 
 Decision `docs/research/decisions/2026-12-10-nhl-v11-challenger.md` (user approval 2026-12-10). Migration `0015_nhl_v11_challenger.sql` registers `NHL_V11_BETSHEET_AUTHORITY_20261128` as a CHALLENGER: `scoring_authority = 0`, `wagering_authorized = 0`, artifact status PARTIAL (identity pinned by archive and manifest hash; no artifact rows). No existing release, tier or status row changes. Grand Salami stays BLOCKED and is not a listed market.
 
-`gambling/modeldata/nhl_runs.py` pins an archived NHL run folder (`python -m gambling.modeldata.nhl_runs --db <copy> pin <folder> --date YYYY-MM-DD`) as one `RESEARCH` run `NHL_V11_RESEARCH_<date>_<tree digest>` against that release, with `INPUT`, `EXPECTED_OUTPUT` and `MANIFEST` pins. NHL V11 folders have no archive seal, so the module hashes every file and writes a `PIN_MANIFEST.json` of paths and hashes. Account data is never imported. A file is left out, and only its path and the reason appear in the manifest, when its name contains an account word (`actual`, `account`, `ledger`, `pnl`, `wager`, `ticket`, `bankroll`, `balance`), when it is a CSV whose header has an account column, or when it is a SQLite file other than a V11 research-state `nhl.sqlite` (exactly the `v11_state` tables). JSON and text content are not scanned; run `pin --dry-run` first to list what would be pinned and excluded. Added 2026-12-11 after the local session found four archived Dec 3-5 files (for example `all_scored_with_pnl.csv`, `positive_with_pnl.csv`) with account P&L columns that the first name filter (`actual*` only) missed; nothing was pinned. `verify` re-hashes a pinned run from the database alone.
+`gambling/modeldata/nhl_runs.py` pins an archived NHL run folder (`python -m gambling.modeldata.nhl_runs --db <copy> pin <folder> --date YYYY-MM-DD`) as one `RESEARCH` run `NHL_V11_RESEARCH_<date>_<tree digest>` against that release, with `INPUT`, `EXPECTED_OUTPUT` and `MANIFEST` pins. NHL V11 folders have no archive seal, so the module hashes every file and writes a `PIN_MANIFEST.json` of paths and hashes. Account data is never imported. A file is left out, and only its path and the reason appear in the manifest, when its name contains an account word (`actual`, `account`, `ledger`, `pnl`, `wager`, `ticket`, `bankroll`, `balance`), when it is a CSV with an account column (checked column by column; `authorized_stake_usd` and `paper_*` are model columns), or when it is a SQLite file other than a V11 research-state `nhl.sqlite` (exactly the `v11_state` tables). JSON and display/log text are scanned too (see the 2026-12-11 and 2026-12-22 notes below); run `pin --dry-run` first to list what would be pinned and excluded. Added 2026-12-11 after the local session found four archived Dec 3-5 files (for example `all_scored_with_pnl.csv`, `positive_with_pnl.csv`) with account P&L columns that the first name filter (`actual*` only) missed; nothing was pinned. `verify` re-hashes a pinned run from the database alone.
 
 What this is not: a replay. `verify` proves the stored bytes are intact and retrievable; it does not re-score the board. A store-only V11 replay of Nov 23, Nov 28 and Dec 3-5 is still open and needs the V11 research state checkpoint (`v11_state`) registered first. The newest state located is the Dec 5 snapshot (see the project doc `2026-12-10-nhl-data-gate-scope`), approved as the one to checkpoint on 2026-12-11.
 
@@ -321,3 +321,39 @@ Release review: PR #23 was merged into sport/nhl at 871389ce5a9c2b8a2e5e486352d3
 ## Plan B follow-up on main (2026-12-22)
 
 `sport/nhl` (readiness, late update, mixed-date delivery) is merged into `main`; see `ROADMAP.md`. The Dec 1 `codex/nhl-plan-b-continuation` branch is not merged (it rewrites shared core files). Its two NHL capture fixes are ported: `official_schedule` sends browser request headers (`api-web.nhle.com` returns 403 to Python's default user agent) and accepts the schedule endpoint's `gameWeek` schema with source `NHL official schedule API`; `run_paste` verifies saved raw evidence for either source. The capture command still fetches the score endpoint.
+
+## R4: ChatGPT Dec 14-22 runs and evidence transferred (2026-12-22)
+
+Research only: nothing rescored, refit, re-tiered or promoted; release 0015 stays CHALLENGER with $0 authorized. Source: `C:\Users\jberg\Documents\ChatGPT\Gambling\outputs` (read-only), copied and hash-checked (582 files, `SOURCE_SHA256SUMS.txt`). Script: `scripts/nhl_r4_chatgpt_transfer.py` (run under V11's pinned stack: Python 3.13, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, scikit-learn 1.8.0, joblib 1.5.3; V11 manifest 161/161).
+
+**Runs pinned** (`RESEARCH`, re-hashed MATCH from the store):
+
+| Date | Run | Files | Note |
+|---|---|---|---|
+| Dec 14 | `NHL_V11_RESEARCH_2026-12-14_5634454602ec` | 117 | three scorings (first FAILED; `scoring-pinned` and `scoring-utf8` produce identical `all_scored.csv`) |
+| Dec 15 | `NHL_V11_RESEARCH_2026-12-15_e9e9defd4542` | 65 | from the combined Dec 15-16 folder |
+| Dec 16 | `NHL_V11_RESEARCH_2026-12-16_c15f442ab1f0` | 54 | Dec 16 board scored Dec 15 evening; superseded |
+| Dec 16 | `NHL_V11_RESEARCH_2026-12-16_bb08fff7b892` | 45 | Dec 16 morning refresh (delivered sheet) |
+| Dec 17 | `NHL_V11_RESEARCH_2026-12-17_c06fca4979ab` | 58 | superseded by the update |
+| Dec 17 | `NHL_V11_RESEARCH_2026-12-17_0eeb234b939f` | 44 | updated sheet (delivered) |
+| Dec 18 | `NHL_V11_RESEARCH_2026-12-18_99900d4371c5` | 47 | remaining slate (7 of 8 games) |
+
+**Paper snapshots** (child state checkpoint `c976ca27faeb61ca…`, parent Dec 5 checkpoint `943d3b1b…`; games, legacy paper and settlements all matched, none removed). One canonical snapshot per date, from the delivered sheet: the latest completed run whose board ingestion preceded every included puck drop. None of these runs recorded a quote time (`observed_utc` null, "quote timestamp unknown"), so `observed_utc` is the board ingestion time, an upper bound on observation; the source text says so. V11 `sync_state archive` (ML/PL/OU, from `individual_scored.csv`, which equals `all_scored.csv` minus Grand Salami rows) and `sync_gs archive` (Grand Salami, full-slate spec) enforced the pregame check themselves.
+
+| Date | Games | Ingested (UTC) | First puck drop (UTC) | Positive signals | Grand Salami |
+|---|---|---|---|---|---|
+| Dec 14 | 5 | 17:42 | 19:00 | 16 | 6 rows |
+| Dec 15 | 11 | 22:26 | Dec 16 00:00 | 33 | 6 rows |
+| Dec 16 | 4 | 14:25 | Dec 17 00:30 | 13 | 6 rows |
+| Dec 17 | 8 | 18:24 | Dec 18 00:00 | 25 | 6 rows |
+| Dec 18 | 7 | 19:18 | Dec 19 00:00 | 23 | none (run has no GS spec) |
+
+Not archivable: Dec 11-13 (no run on either side). Finals after Dec 4 are not in this checkpoint; settlement of these snapshots waits for the results import (build item B).
+
+**External evidence** registered as `PUBLIC_MARKET` source files (50 files, none excluded): PuckCast rendered pages Dec 19-22, MomentumNHL rendered pages Dec 19-22 (`https://www.renenunez.dev/nhl/games`), and NHL score API snapshots, each with ChatGPT's `captures.json` (URL, retrieval time, SHA-256).
+
+**MomentumNHL finding.** V11's `MomentumNHL` adapter (`capture_external.py --provider MomentumNHL`) parses **0 of 9** games from the Dec 19 capture: the page now shows "Pregame win probability" cards that the V11 grammar does not match. `momentum_ev` is empty in all eight ChatGPT scorings, so there are no MomentumNHL values to transfer. The MomentumNHL EV column stays a dash with that reason until a parser for the current layout is built and tested on these captures (spec build item C).
+
+**Guard changes** (`gambling/modeldata/nhl_runs.py`), found by the dry runs: (1) the CSV header check matched substrings of the whole line, so `stake_usd` inside `authorized_stake_usd` excluded every model ledger (`all_scored.csv`, `day0_all.csv`, `v15_all.csv`, `positive.csv`); it now checks column by column with the existing allow-list. (2) JSON: a zero `authorized_*` amount may be a numeric string (`"0"`), and an http(s) URL under a key naming a link or URL (NHL API `ticketsLink`, `ticketsLinkFr`) is not account data; without this every official schedule/score capture was excluded. (3) HTML, NDJSON/JSONL, text, log, Markdown and TSV files are scanned for actual P&L, an actual ledger, or ticket/wager/transaction ids; this excludes ChatGPT's Dec 15-16 interactive betsheet HTML and workbook dump, which carry actual segment P&L as text. Public pages that only say "bankroll" are kept. Excluded files are listed by path and reason only in each `PIN_MANIFEST.json` and in the transfer receipt.
+
+**Live apply.** The transfer ran on a copy of `gambling.sqlite` (byte-identical to live, `93dec701…`). The live file is written only natively on Windows: from the Cowork shell the folder is a FUSE mount whose SQLite locks are not shared with the Windows scheduler (the NBA closing-observation task runs every 5 minutes) and whose file deletes are blocked, so a rollback-journal commit cannot complete (compare the stale `gambling.sqlite-journal.STALE_failed_commit_20261208T1710`). `scripts/modeldata_delta.py` exports the appended rows (`r4_delta.sqlite`, `e364d256…`: 359 source files, 7 runs, 7 release links, 430 run inputs; no existing row changed) and applies them with the standard library only: backup via the SQLite backup API, one IMMEDIATE transaction, insert-if-absent and refuse on any differing row, then re-hash every delta source from the live chunks, check references and `quick_check`. Rehearsed on a live copy: tables identical to the verified copy, re-apply inserts 0, 16 NHL pinned runs MATCH. Command (from `C:\Github\Sports-Betting`): `data\nhl_inline\r4_transfer\apply_r4.cmd`.
