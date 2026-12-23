@@ -170,7 +170,7 @@ def publish_daily(paths, run):
     rows = sorted(originals + added, key=lambda r: (r["start_utc"], r["event_id"], r["market"], r["side"]))
     # Use a consistent numeric representation for coverage without rewriting the original ledger.
     coverage = list(game_coverage([dict(r, ev=report.number(r["ev"])) for r in rows], expected_rows=24 if challenger.VERSION in models else 22))
-    from . import cash_view
+    from . import cash_view, model_comparison
     rows, cash = cash_view.apply(rows, paths.data_dir / "accounts" / "accounts.sqlite")
     positive = [r for r in rows if (report.number(r["ev"]) or 0) > 0]
     changes = p6.read(run / "changes.csv") if "changes.csv" in receipt["files"] else []
@@ -208,6 +208,7 @@ def publish_daily(paths, run):
         reports = json.loads((run / export_path).read_bytes())["reports"]
         reports["Changes"] = [r for r in changes if r["change"] != "UNCHANGED" or r["signal"]]
         export["reports"] = {challenger.TITLE: forecasts, **reports,
+                             **model_comparison.report_tables(rows),
                              **cash_view.report_tables(rows, paths.data_dir / "accounts" / "accounts.sqlite")}
         write_views(dest, chat, export, summary | presentation, True)
         write_board(dest, rows, changes, summary, models, forecasts)

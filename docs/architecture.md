@@ -184,3 +184,5 @@ The account reader verifies the current reconciliation, link run and settled tic
 
 NCAAFB workbook (2026-12-22): `morning_phases.publish_daily` passes `cash_view.report_tables(...)` into the export reports, and
 `ncaafb_workbook` writes cash columns as numbers. Read-only access to `accounts.sqlite`.
+
+`morning_phases.publish_daily` also adds `model_comparison.report_tables(rows)` to the workbook reports (2026-12-22).

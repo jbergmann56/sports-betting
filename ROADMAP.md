@@ -1309,3 +1309,5 @@ Implemented an opt-in running account history store and independent 4W and calen
 - [x] 2026-12-22: NCAAFB cash cells accept `VERIFIED_TRACKED`; `python -B -m unittest tests.test_ncaafb_links` passed 23 tests, NCAAFB subset 287 (4 skipped). First real link run on a scratch copy of the accounts data: one NCAAFB signal ticket, Western Michigan ML +425, Phase 6 and Phase 7 cohorts.
 
 - 2026-12-22: NCAAFB daily workbook carries all cash datapoints (typed 4W/YTD columns, Hist. P&L/$/Bet from verified windows, `Account cash` and `Cash link coverage` sheets). Inline view development paused at Berg's direction. Tests: `tests.test_ncaafb_links` 26 OK; NCAAFB subset 290 OK (4 skipped).
+
+- 2026-12-22: NCAAFB Model Comparison and SP+ Benchmark workbook sheets; artifact reconciliation recorded in `docs/handoff/NCAAFB_ARTIFACT_RECONCILIATION_2026-12-22.md` (five ChatGPT files not yet received; Adjusted Kelly still BLOCKED). Tests: NCAAFB subset 292 OK (4 skipped).

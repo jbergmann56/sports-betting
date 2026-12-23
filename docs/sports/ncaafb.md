@@ -224,3 +224,7 @@ The YTD cash cell also accepts `VERIFIED_TRACKED` (complete from the first recon
 The daily workbook now includes typed 4W/YTD cash columns and the `Account cash` and `Cash link coverage` sheets
 (`cash_view.report_tables`). Figures come only from the linked original pre-bet tickets of the private accounts database; when it
 is missing or has no link run the sheets state the status instead. No change to model scoring or tiers.
+
+### Model Comparison and SP+ Benchmark sheets (2026-12-22)
+
+`ncaafb/model_comparison.py` builds both sheets from sealed ledger rows; no rescoring, no change to tiers or permissions.
