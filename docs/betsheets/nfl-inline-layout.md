@@ -45,3 +45,34 @@ Based on 66ff4607a61788a7356c53393765a2bc78160ad7 after PR #106. Deployed NFL v4
 - Earlier Phase 11 local discovery finished with four missing fixture errors and three Windows line-ending hash failures. Using the bundled data and original LF content at the merged commit, `python -m unittest tests.test_db tests.test_bovada tests.test_offline tests.test_parlay_research_v3 tests.test_nfl_inline_layout tests.test_nfl_phase4 tests.test_nfl_phase11` passed 67 checks including all affected modules. No original evidence was modified.
 
 PR #108 review follow-up. Require scored receipt metadata to match every stored SQLite fetch field. For private matched captures outside an ingested batch, check the pinned CSV, attempt, server timestamp and age. The separate local receipt time for these copies lacks an independent fetch record. Check all known kickoff revisions through the retrospective cutoff before returning pending. Rerunning the command above with the two new regression cases passed 82 tests. Both private HTML hashes above reproduced exactly.
+
+## December 22, 2026: retrospective restatement and three fixes
+
+Restating a sealed board on a newer reconciled export:
+
+~~~text
+python -m scripts.research.nfl_phase8 DATA_DIR WEEKLY_PACKAGE PRIVATE/NFL-Phase8-<date>.json
+python -m scripts.nfl_inline RUN_DIR DATA_DIR PRIVATE_HTML --phase8 PRIVATE/NFL-Phase8-<date>.json --sha256 DIGEST --retrospective
+~~~
+
+- `--retrospective` first checks the sealed values exactly as recorded. It then takes cash, the segment sample and bet status from the latest reconciled link run, using the same `nfl_view.apply_links` rule as the retrospective overlay, on copies only. The Phase 8 report must match that accounts run, link run and export cutoff. The board note names both the restated and the original account runs. Model values, tiers, Kelly and permissions are unchanged, and the archive is never written. Without the flag, the Phase 8 report must match the run's own account snapshot, as before.
+- The first run of a week archives a previous-run context that names no sheet, and the replay reports it as `EXACT` with no previous run. `verify_certification` now accepts that, as well as a missing context, when the manifest names no previous run. It still requires a named previous run when the manifest has one.
+- Price history maps recorded Windows capture paths (`...\captures\<batch>\quotes.csv`) onto the data folder in use, so a cloud copy works. The capture hash check is unchanged.
+- Price history skips `UNSCORED` and `BLOCKED` rows, which have no score time. Before, one unscored game stopped history for the whole board.
+
+Evidence (12/22): Week 16 run `20261222T133110Z`, accounts run 8, link run 4, Phase 8 JSON SHA-256 `ea7ef0ee8ebf5d0c711e31c602ab31da7688c0e9d0a96eea3496ad722b41946d`. 384 rows, 3 positive; 4W through 12/20; YTD unavailable (coverage starts 9/20). Browser checks passed at 390 and 1366 px. Bet status remains `UNKNOWN` unless a ticket is strictly linked to a row of the same run; export tickets carry no Bovada event ID. Tests: `tests/test_nfl_inline_retrospective.py` and the extended `tests/test_nfl_phase10.py`.
+
+## December 22, 2026: Bet Status on the inline board
+
+The inline board now shows actual wager status per contract. It applies in both modes: the run's own link run, or with `--retrospective`, the latest one.
+
+- The source is that link run's primary NFL ticket links (`ticket_sheet_links`). The linker has already resolved each ticket's Bovada event ID, market and side, including tickets that never matched a sheet (`NOT_ON_SHEET`, `PRE_ARCHIVE`). The board joins on that identity. It never matches by team, day or price, and it ignores parlays, secondary links and other sports.
+- Same rule as NBA. A ticket on the side gives `OPEN` or `SETTLED_<result>`, adding `(bet at …)` when the line or price differs; several tickets are listed. With no ticket, a row is `NOT_BET` when the export covers its quote time, `NOT_BET as of the MM/DD export` when the quote is later, and `UNKNOWN: no account export imported` without an export.
+- Status belongs to the contract, so every release row of that contract shows it. Attribution, segment cash and the 4W/YTD columns are unchanged.
+- This is the chat board only. The scheduled sheet's `nfl_bet_status` is unchanged.
+
+Evidence: Week 16 `20261222T133110Z` on link run 4: 384 `NOT_BET` (no Week 16 NFL tickets by the 12/22 10:11 CT cutoff). Week 15 `20261219T011116Z`: NE ML `SETTLED_WIN` on all four releases, 356 `NOT_BET`. Browser checks passed. Tests: `tests/test_nfl_inline_bet_status.py` (8).
+
+## December 22, 2026: calendar YTD window
+
+Phase 8 now adds a `ytd` window, starting January 1 Central of the cutoff's year, but only when the reconciled export coverage reaches back to that date. The inline YTD column uses it. Before, YTD needed the export itself to start on January 1, and coverage starts 2026-09-20, so the column could never fill. 2026 boards are unchanged: the 12/22 board was rebuilt and its rows are identical. From the first reconciled export in 2027, YTD covers January 1 through the cutoff, and 4W keeps advancing with each complete Monday–Sunday week. Test: `CalendarYTD` in `tests/test_nfl_inline_bet_status.py`.

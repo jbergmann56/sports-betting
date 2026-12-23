@@ -1,6 +1,9 @@
 import csv, os, tempfile, unittest
 from pathlib import Path
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # offline CI has no research stack
+    raise unittest.SkipTest('numpy not installed')
 from gambling.betsheets.ncaafb import internal_srs as s
 
 HEAD = "game_id,season,week,start_date,completed,neutral_site,away_points,home_points,a,h,season_type,away_division,home_division"

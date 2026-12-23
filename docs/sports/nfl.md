@@ -217,3 +217,20 @@ The [release and segment evaluation](../research/decisions/2026-12-19-nfl-phase9
 The [operations runbook](../operations/nfl-phase15.md) covers release checks, scheduled
 coverage, Central week rollover, incident escalation, private dated recovery and annual
 recertification. The verifier cannot authorize a new season or amend scheduled evidence.
+
+## nfl/5 scheduled sheet data points (2026-12-22)
+
+On Berg's instruction, every NFL data point goes into the scheduled sheet (`betsheet_interactive.html`, `betsheet_v1.xlsx`/CSV/JSON). The inline chat board is no longer developed. v5 reuses shared code from `main`:
+
+| Data point | v1 columns | HTML column | Source |
+|---|---|---|---|
+| Bet Status per contract | `nfl_bet_status` | Bet status | `nfl_v1.bet_status`: same rule as NBA, from the scoring-time link run's primary NFL ticket links on the linker-resolved Bovada event, market and side. No team, day or price matching; parlays and secondary links ignored |
+| 4W / YTD Bets and P&L | `nfl_cash_<FIELD>` (13 fields of `cash_windows.FIELDS`) | 4W Bets/P&L, YTD Bets/P&L | `gambling/accounts/cash_windows.windows` with `sheet_links.signal_links`; cohort = release, market, original tier; one settlement per ticket; INCOMPLETE_COVERAGE until coverage reaches the window start (YTD from Jan 1 Central) |
+| nfelo EV | `nfl_baseline_ev` | nfelo EV | `nfl_v1.baseline_ev` (unchanged rules) |
+| Opening price | `nfl_open_line`, `nfl_open_odds`, `nfl_open_as_of_utc`, `nfl_open_line_change`, `nfl_open_decimal_change` | Opening, From open | `nfl_v1.opening_prices`: first public Bovada pregame game quote for the contract's event, market and side received before the run (SQLite) |
+
+- **Replay:** cash and Bet Status are account fields, and nfelo EV and opening price are display fields (`contract.NFL_DISPLAY_FIELDS`). None of them is among the 93 model-only fields, so v4 archives replay as before (`nfl/4` is still accepted as non-legacy) and the research comparator is unchanged.
+- **Closing price and CLV** come after kickoff and stay in the retrospective overlay (`scripts/nfl_inline.py --closing-as-of`). They are never in the pregame sheet.
+- **Historical rules from the November 18 ChatGPT workbooks**, already implemented and now all tested (`tests/test_nfl_v5_sheet.py`): nfelo cover probability only at the published handicap (`LINE_MISMATCH`); no nfelo totals (`UNSUPPORTED_TOTAL`); moneyline tie mass unspecified (`WIN_PUBLISHED_TIE_HANDLING_UNSPECIFIED`, EV basis "Provisional binary, tie unknown"); integer spreads (push possible) and missing values give no nfelo EV, never zero. The workbooks themselves (ChatGPT library links) were not reachable from Claude Code, so they are not parity fixtures.
+- **Known data timing:** the nfelo game file adds a week's games partway through the week. Tuesday runs for Weeks 15 and 16 had `NO_NFELO_GAME` on every row, while Saturday 12/12 had Week 14 values. External EV fills in once nfelo publishes the week.
+- **Evidence (12/22):** the v5 pipeline on the original Week 16 capture `20261222T133110Z` with copies of the scoring and accounts databases (accounts run 8, link run 4) gave 384 rows, all `NOT_BET`; 4W VERIFIED on 8 rows (11/23–12/20; B+ Under segment 1 bet, −$3.00); YTD INCOMPLETE_COVERAGE; 352 rows with an opening price. These values match the inline restatement.

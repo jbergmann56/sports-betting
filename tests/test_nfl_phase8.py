@@ -128,3 +128,12 @@ class Phase8(TestCase):
             run("stale links")
             m["link_run_id"] = 1
             run("coverage gap")
+            # 2026-12-22: link runs that include NCAABB carry its history fingerprint; still the current linker
+            for linker, reason in ((p.sl.LINKER + "/" + "a" * 64, "coverage gap"),
+                                   (p.sl.LINKER + "/NCAABB-BLOCKED", "coverage gap"),
+                                   ("gambling.accounts.sheet_links/4", "stale links")):
+                with closing(sqlite3.connect(root/"accounts/accounts.sqlite")) as db:
+                    db.execute("update link_runs set linker=?", (linker,))
+                    db.commit()
+                m["linker"] = linker
+                run(reason)

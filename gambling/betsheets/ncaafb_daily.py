@@ -111,7 +111,9 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None, researc
             columns.insert(columns.index("EV") + 1, "published_spplus_ml_ev_research")
     if research_models:
         leading = ["Time CT", "Bet", "Model", "Tier", "Score", "p_win", "p_push", "p_loss", "EV",
-                   *(f"{label} EV" for label in research_models.values()), "Full Kelly", "Adj. Kelly"]
+                   *(f"{label} EV" for label in research_models.values()), "Full Kelly", "Adj. Kelly",
+                   *(c for c in ("4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)", "4W coverage", "YTD coverage",
+                                 "Hist. P&L", "$/Bet") if c in columns)]
         columns = leading + [col for col in columns if col not in leading]
     return chat, {"columns": columns, "rows": records}, {
         "ledger_sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),

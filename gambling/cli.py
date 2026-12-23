@@ -90,8 +90,10 @@ def cmd_fetch(args, paths: Paths) -> int:
         run = replay_run(Path(args.replay))
     else:
         sports = [s.strip().upper() for s in args.sports.split(",")] if args.sports else list(LEAGUES)
+        from .config import stale_fallback_enabled
         config = FetchConfig(max_age_seconds=args.max_age, all_variants=not args.first_ok,
-                             recover_events=not args.no_recover)
+                             recover_events=not args.no_recover,
+                             stale_fallback=stale_fallback_enabled() and not args.no_stale_fallback)
         run = fetch_board(sports, Path(args.out) if args.out else paths.captures, config=config)
     manifest = run.manifest()
     manifest["run_dir"] = str(run.run_dir) if run.run_dir else None
@@ -490,7 +492,43 @@ def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
     for d in run["dates"]:
         rc = max(rc, _record_run(paths, Path(run["run_dir"]) / "slates" / d))
         rc = max(rc, _pin_nba_run(paths, Path(run["run_dir"]) / "slates" / d))
+    _record_unrecorded_nba_slates(paths)
     return rc
+
+
+def _record_unrecorded_nba_slates(paths: Paths) -> list[str]:
+    """Record every sealed NBA slate folder the database does not have yet.
+
+    A slate can be sealed on disk without a record when its run stopped on a later date (12/14: the 12/18 slate's
+    scorer failed after 12/14 was sealed) or a run was made without recording. The account linker reads recorded
+    runs only, so such a slate's bets could never be attributed. Only slates whose seal verifies INTACT are
+    recorded; a failure is reported and never stops the run."""
+    from . import db as dbm
+    from .accounts.sheet_links import ADMISSIBLE_SEAL, evidence_status
+    from .pipeline.record import RecordError, record_run
+    done = []
+    try:
+        con = dbm.open_database(paths)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  unrecorded-slate sweep skipped: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return done
+    try:
+        known = {k for (k,) in con.execute("SELECT run_key FROM pipeline_runs WHERE sport='NBA'")}
+        for sdir in sorted((paths.data_dir / "daily" / "NBA" / "runs").glob("*/*/slates/*")):
+            key = f"NBA:{sdir.name}:{sdir.parents[1].name}"
+            if key in known or not (sdir / "run_archive.json").is_file() or evidence_status(sdir) != ADMISSIBLE_SEAL:
+                continue
+            try:
+                r = record_run(con, sdir)
+            except (RecordError, Exception) as exc:  # noqa: BLE001
+                print(f"  NOT RECORDED (sweep) {key}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                continue
+            if r.get("recorded"):
+                done.append(r["run_key"])
+                print(f"  recorded earlier sealed slate {r['run_key']}: {r['rows']} sheet rows")
+    finally:
+        con.close()
+    return done
 
 
 def _pin_nba_run(paths: Paths, run_dir: Path) -> int:
@@ -613,6 +651,9 @@ def cmd_morning(args, paths: Paths) -> int:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
             steps += [("capture", ["fetch", "--sports", sport]), ("ingest", ["ingest", "--all"]), ("sheets", None)]
+        from datetime import datetime as _dt, timezone as _tz
+        capture_started = _dt.now(_tz.utc).replace(microsecond=0).isoformat()
+        capture_rc = None
         for name, argv in steps:
             if name == "sheets" and sport == "NBA":     # one sheet per run, every date in the capture
                 argv = ["daily", "NBA"] + (["--date", today.isoformat()] if args.date else []) + \
@@ -654,12 +695,31 @@ def cmd_morning(args, paths: Paths) -> int:
             else:
                 print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
                 rc = main(argv, paths)
+            if name == "capture":
+                capture_rc = rc
             if rc != EXIT_OK:
                 print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
                 worst = rc
                 if name not in ("results", "lookback", "ingest"):
                     break
+        if capture_rc is not None:
+            _record_capture_status(paths, sport, capture_rc, capture_started)
     return worst
+
+
+def _record_capture_status(paths: Paths, sport: str, capture_rc: int, since_utc: str) -> None:
+    """Write data/daily/<SPORT>/capture_status.{json,html} (and an incident line on failure). Never fatal."""
+    import os
+    from .pipeline import capture_status
+    try:
+        mode = os.environ.get("GAMBLING_RUN_MODE") or os.environ.get(f"{sport}_MODE") or "unknown"
+        capture = capture_status.newest_capture(paths.captures, sport, since_utc)
+        status = capture_status.record(paths.data_dir / "daily", sport, ok=capture_rc == EXIT_OK,
+                                       step="capture", exit_code=capture_rc, capture=capture, mode=mode)
+        print(f"[morning] {sport} capture status {status['state']}: "
+              f"{paths.data_dir / 'daily' / sport / 'capture_status.html'}", file=sys.stderr, flush=True)
+    except Exception as exc:  # the status page must never stop a run
+        print(f"[morning] {sport} capture status not written: {exc}", file=sys.stderr, flush=True)
 
 
 def cmd_reproduce(args, paths: Paths) -> int:
@@ -752,6 +812,9 @@ def build_parser() -> argparse.ArgumentParser:
     grab.add_argument("--max-age", type=int, default=900, help="Reject CDN responses older than N seconds")
     grab.add_argument("--first-ok", action="store_true", help="Stop at the first usable URL variant per sport")
     grab.add_argument("--no-recover", action="store_true", help="Skip event-page recovery of incomplete games")
+    grab.add_argument("--no-stale-fallback", action="store_true",
+                      help="Skip the cache-key request when every board URL is stale (default: setting "
+                           "GAMBLING_STALE_FALLBACK, auto)")
     grab.add_argument("--replay", metavar="RUN_DIR", help="Rebuild a captured run offline instead of fetching")
     grab.set_defaults(handler=cmd_fetch)
 

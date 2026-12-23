@@ -78,7 +78,15 @@ NFL_EXTENSION_COLUMNS = [
     "nfl_baseline_source", "nfl_baseline_status", "nfl_baseline_p_win", "nfl_baseline_authorization",
     # three separate fields, never combined (claude/nba-authoritative-fields.md)
     "nfl_qualification", "nfl_bet_status", "nfl_signal_status",
+    # nfl/5 (2026-12-22): sheet data points. Account fields (cash windows) and display fields are excluded from the
+    # 93 model-only fields, so v4 archives and the research comparator are unchanged.
+    *("nfl_cash_" + f for f in CASH_FIELDS),
+    "nfl_baseline_ev",
+    # opening price: first public Bovada pregame quote for the contract's event, market and side before the run
+    "nfl_open_line", "nfl_open_odds", "nfl_open_as_of_utc", "nfl_open_line_change", "nfl_open_decimal_change",
 ]
+NFL_DISPLAY_FIELDS = ("nfl_baseline_ev", "nfl_open_line", "nfl_open_odds", "nfl_open_as_of_utc",
+                      "nfl_open_line_change", "nfl_open_decimal_change")
 NFL_QUALIFICATIONS = ("Production-qualified", "Challenger", "Research", "Shadow", "Pass", "Not evaluated")
 NFL_SIGNAL_STATUSES = ("NEW", "EXISTING", "CHANGED", "REMOVED", "NOT_A_SIGNAL", "NO_PREVIOUS_SHEET")
 NFL_V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NFL_EXTENSION_COLUMNS

@@ -18,14 +18,14 @@ No model authorization, champion/challenger role or historical record was change
 | **NHL** | Plan B pasted-line V11 scorer; official schedule and PuckCast capture certified; V11 challenger registered (0015); data-gate tooling | Partly (#72, #74, #75) | No app daily runs since 11/28. V11 runs are produced outside the app and pinned overnight | Golden `NHL_DAY0_20261112` replays from pins (12/21) | Results reconciliation; checkpoint reproduction (V11 runs not replayable, recovery bundle); automated daily scoring integration; Grand Salami has no release |
 | **NCAABB** | Phases 1, 3, 4 (verified intake, retrospective history, season 2027 research boards); V4 champion USER_CONFIRMED (0016) | **Yes, 12/22**: #123, #124, #128, #82 (merge commits; integration suite 1,761 tests OK) | No. Migration 0016 applies on the next normal migrate | Golden `NCAABB_V4_20261101` PASSED 12/22 with both external inputs recovered by hash | B14/C4 Week 8 (week labels, eligible population, timed results, linked pre-tip features); B15/C7 Dec 1 standalone V1 equivalence (source missing); Dec 16 tip conflict; no scheduler task |
 | **NCAAFB** | R13 bowl research refresh; standardized sheet, workbook and report (production NO) | Partly (#126). #70 chronology and #71 ML rule open since 12/10 | Yes: 7 AM research refresh daily (12/19–12/21 OK; 12/22 05:18Z manual run, 179 positive research rows) | Golden `NCAAFB_20261102` replays from pins (12/21). Delivery not certified | #70/#71 review; full migration after the bowls; postseason validation commitments |
-| **Exchange (S3)** | `sync status/pull/push/verify/replay`; all-sport account redaction | Yes (#117, 12/22) | Snapshot `20261222T050251632671Z` in the Drive outbox | **Accepted 12/22** (Codex) | Flagged user-observation sources in snapshots (D4) |
-| **Accounts** | Import, cleanse, link /5, weekly report; NBA/NFL/NCAABB cash windows | Yes | Manual Tuesday step | Dec 15 export reconciled | Next Bovada export not yet supplied; current exposure unknown past 12/15 |
+| **Exchange (S3)** | `sync status/pull/push/verify/replay`; all-sport account redaction | Yes (#117, 12/22) | Snapshot `20261222T050251632671Z` in the Drive outbox | **Accepted 12/22** (Codex) | None. D4 decided 12/22: bet-status flag sources stay in snapshots. Planned: independent per-sport snapshots (`sync push --sport`), the base for parlay research ([design](docs/model-data/exchange.md#planned-independent-per-sport-snapshots-owner-request-2026-12-22)), after NFL certification |
+| **Accounts** | Import, cleanse, link /6 (12/22: every release on the latest pre-bet run credited; sealed slates swept into the record), weekly report; NBA/NFL/NCAABB cash windows | Yes | Manual Tuesday step | Dec 15 export reconciled | Next Bovada export not yet supplied; current exposure unknown past 12/15 |
 
 Owner decisions and evidence needed:
 - **D1 (deployment):** the NBA scheduler checkout runs 15 local commits that are not on GitHub, plus 42 uncommitted files. Push or back up that branch, then reconcile it into `main` through a PR so the deployed code is reviewable and recoverable. Until then, "merged" does not mean "deployed" for any sport.
 - **D2 (NBA certification):** the gate was met on 12/22 and the review is written. Berg signs off, or holds sign-off until D1 puts the deployed code on GitHub.
 - **D3 (accounts):** the next Bovada export (after 12/15) for the backup, import, cleanse and reconciliation workflow.
-- **D4 (privacy):** the accepted snapshot holds two NHL sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash). The model-data README allows this for private, non-public snapshots. Decide whether future snapshots withhold flagged sources. Withholding them would stop the NHL research runs that pin them from replaying from a snapshot. The same decision applies before the NCAABB master is registered in the live store.
+- **D4 (privacy): decided 2026-12-22, include.** Berg: "include bet status notes." Exchange snapshots keep sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash), so NHL research runs that pin them stay replayable from a snapshot. The same applies when the NCAABB master is registered. Account data, cash fields and private paths stay withheld. Snapshots stay private (Drive exchange only).
 
 ## Phase 4 · NCAABB daily scoring candidate · December 21, 2026
 
@@ -171,7 +171,7 @@ PR #110 review follow-up on December 20. Broad research signals and against-mode
 - [x] Identify linked placements, pending, settled, unmatched and duplicate records. Reconcile voids, refunds and corrections. Compare accepted, current and closing prices.
 - [x] Report authenticated open exposure by game, market and model, overlaps and opposing positions. Preserve approved Kelly method versions. Read-only accounting with no stake management.
 
-[December 20 verification](docs/betsheets/nfl-positions.md) covers the private ledger, wallet replay and exposure snapshots. The current board is beyond account coverage. Current exposure stays unknown pending a reconciled export. Same-line closing calculations, opposing sides and reversals required synthetic tests. No changes to models, permissions, stakes or ongoing schedules.
+[December 20 verification](docs/betsheets/nfl-positions.md) covers the private ledger, wallet replay and exposure snapshots. December 22: Phase 8/13/14 accept link runs carrying the NCAABB history fingerprint (`current_linker`); restated on the 12/22 export. Inline board: `nfl_inline --retrospective` restates cash and bet status on a newer link run; first-run-of-week replay, Windows capture paths and unscored rows fixed ([notes](docs/betsheets/nfl-inline-layout.md)). Bet Status on the inline board from primary ticket links (NBA rule; chat board only). **nfl/5 (12/22):** the scheduled sheet now carries Bet Status per contract, 4W/YTD cash (`cash_windows`), nfelo EV and opening price; inline development stopped ([details](docs/sports/nfl.md#nfl5-scheduled-sheet-data-points-2026-12-22)). Deploy pending. The current board is beyond account coverage. Current exposure stays unknown pending a reconciled export. Same-line closing calculations, opposing sides and reversals required synthetic tests. No changes to models, permissions, stakes or ongoing schedules.
 
 ### NFL Phase 15 — Operational automation and season rollover
 
@@ -213,6 +213,26 @@ for the CDN stale-cache failure, response classification, retries/backoff,
 per-market parsing with explicit states, event-page recovery, append-only raw
 captures with checksums, `Date − Age` snapshot times, `fetch --replay`, golden
 tests against archived NFL/NBA payloads and fault-injection tests.
+
+Added 2026-12-17: all-stale fallback. On 12/16 and 12/17 every NFL ladder URL
+was stale (CDN `Age` 3,542 s, then 99,016 s with newest event `lastModified`
+2026-12-16 14:52 UTC), so no NFL sheet was produced. When every regular variant
+is `STALE`, the fetcher now makes one more request whose `eventsLimit` is a
+run-specific value (1000 + start-minute mod 9000), a URL the edge has not
+cached. The value is stored as `config.cache_key` in `manifest.json` so replay
+asks for the same URL; older captures replay unchanged. The 900 s freshness
+rule is unchanged: if this request is also stale the sport still `FAILED`.
+Tests: `test_all_stale_variants_get_one_cache_key_request` and three others in
+`tests/test_bovada.py`; full suite 1,353 OK (69 skipped). Not yet confirmed
+against Bovada (the development machine cannot reach it): confirm with the
+next live `fetch --sports NFL`.
+
+Setting added 2026-12-22 (owner): the fallback is automatic by default for every
+sport (`GAMBLING_STALE_FALLBACK=auto|off`, `fetch --no-stale-fallback`), recorded
+in the manifest. A failed capture writes `data/daily/<SPORT>/capture_status.html`
+and `.json` beside the sheets and appends `capture_incidents.jsonl`; manual rerun
+from the chat or `scripts\morning_<sport>.bat`. Tests: `tests/test_capture_status.py`,
+`CaptureStatusHook` in `tests/test_cli_morning.py`, two more in `tests/test_bovada.py`.
 
 Also done: package cleanup into importable modules (`config`, `odds`,
 `timeutil`, `history`, `db`, thin `cli`), and the persistent rolling SQLite
@@ -1285,3 +1305,15 @@ Implemented an opt-in running account history store and independent 4W and calen
 - [x] `internal_srs.py` and `ml_rule.py` with tests; frozen-feature parity on the 2026-12-22 run.
 - [ ] Recalibrate or confirm the cutoff on the engine scale (needs the Week 12-13 archived rows and ChatGPT review).
 - [ ] Decide whether to add the rule as a release in the 7 AM `ncaafb-refresh` combined sheet (pinned hashes and row counts need their own change).
+## 2026-12-22 · NCAAFB ticket linker and 4W / YTD cash
+
+- [x] `gambling/accounts/ncaafb_rows.py` reads sealed NCAAFB run ledgers. `sheet_links.SPORTS` adds NCAAFB.
+- [x] `gambling/betsheets/ncaafb/cash_view.py` fills the inline 4W and YTD cells and the daily ledger cash columns from verified links.
+- [x] `python -B -m unittest tests.test_ncaafb_links -v` passed 22 tests on synthetic fixtures. The NCAAFB subset passed 286 tests (4 skipped).
+- [ ] Not yet run against the private accounts database. Run `accounts import`, `accounts link`, then a daily refresh, and check the link counts.
+- [ ] The 7 a.m. task needs its deployment refreshed before the new cells appear in scheduled runs.
+- [x] 2026-12-22: NCAAFB cash cells accept `VERIFIED_TRACKED`; `python -B -m unittest tests.test_ncaafb_links` passed 23 tests, NCAAFB subset 287 (4 skipped). First real link run on a scratch copy of the accounts data: one NCAAFB signal ticket, Western Michigan ML +425, Phase 6 and Phase 7 cohorts.
+
+- 2026-12-22: NCAAFB daily workbook carries all cash datapoints (typed 4W/YTD columns, Hist. P&L/$/Bet from verified windows, `Account cash` and `Cash link coverage` sheets). Inline view development paused at Berg's direction. Tests: `tests.test_ncaafb_links` 26 OK; NCAAFB subset 290 OK (4 skipped).
+
+- 2026-12-22: NCAAFB Model Comparison and SP+ Benchmark workbook sheets; artifact reconciliation recorded in `docs/handoff/NCAAFB_ARTIFACT_RECONCILIATION_2026-12-22.md` (five ChatGPT files not yet received; Adjusted Kelly still BLOCKED). Tests: NCAAFB subset 292 OK (4 skipped).

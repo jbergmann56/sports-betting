@@ -94,7 +94,7 @@ def verify_board(folder, data, day):
     quotes = read(folder/"inputs/board_capture.csv")
     starts = scheduled_scope(read(folder/"inputs/games_snapshot.csv"), quotes, day, folder.parent.name, started)
     run = verify_saved(folder, data, len(starts), strict_scheduled=True)
-    require(run["commit"] == DEPLOYED and run["dirty"] == [] and run["pipeline"] == "gambling.pipeline.nfl/4"
+    require(run["commit"] == DEPLOYED and run["dirty"] == [] and run["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5")
             and run["source"] == "PUBLIC_FEED_CAPTURE" and run["run"] == f"NFL:{folder.parent.name}:{folder.name}",
             "unexpected scheduled identity")
     board = manifest["inputs"]["board"]

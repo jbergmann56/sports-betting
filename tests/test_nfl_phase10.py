@@ -1,3 +1,4 @@
+import copy
 """Offline Phase 10 checks. No scheduler or database mutations."""
 from datetime import date, datetime, timedelta, timezone
 from importlib.util import find_spec
@@ -109,7 +110,17 @@ class Monitoring(unittest.TestCase):
         replay = dict(result="REPRODUCED", certification=dict(status="CERTIFIED"),
                       semantic=dict(status="EXACT"), v1_model_only=dict(status="EXACT"),
                       views=dict(status="CONSERVED"), previous=dict(status="EXACT"))
+        replay["previous"]["previous_run"] = "20261218T131500Z"
         verify_certification(replay, True)
+        # 2026-12-22: the first run of a week archives a context naming no previous sheet
+        first = copy.deepcopy(replay)
+        first["previous"] = {"status": "EXACT", "mismatches": 0, "previous_run": None}
+        verify_certification(first, False)
+        self.assert_review(lambda: verify_certification(first, True), "not certified")
+        first["previous"] = {"status": "NO_PREVIOUS_RUN_CONTEXT"}
+        verify_certification(first, False)
+        claimed = copy.deepcopy(replay)
+        self.assert_review(lambda: verify_certification(claimed, False), "not certified")
         for field in ("certification", "semantic", "v1_model_only", "views", "previous"):
             changed = {**replay, field: {"status":"NOT_CERTIFIED"}}
             self.assert_review(lambda: verify_certification(changed, True), "not certified")
