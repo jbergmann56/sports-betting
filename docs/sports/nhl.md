@@ -375,3 +375,22 @@ Not archivable: Dec 11-13 (no run on either side). Finals after Dec 4 are not in
 **`master_betsheet_pos_ev`.** `gambling/betsheets/nhl/master_sheet.py` writes `master_betsheet_pos_ev.csv` / `.xlsx`, `betsheet_v1.csv` (every scored contract, exactly as V11 wrote it) and `master_betsheet_notes.json` (why each dashed column is blank) into each `paste` run folder, as one more product in `run_paste.publish_products` (a failure writes `master_sheet_failure.json`; the score receipt is untouched). Columns 1-24 follow `claude/betsheet-standard.md` in order, with PuckCast as the external baseline (column 11); NHL additions follow: P(win), P(push), P(loss), Line, American Odds, MomentumNHL EV, Paper P&L units / per Bet / Count / Coverage, Quote Source, Quote Status, Score Time CT, Contract ID. Values are copied from V11's ledger, nothing rescored. Qualification is "Challenger (not wager-authorized)" or "Research" (release 0015, $0). Adjusted Kelly is blank with basis "NHL policy: no validated joint slate-level solver". Actual cash (12-14) and Bet Status wait for the NHL account linker (D). Look-back cash (22-24) is V11's segment join to the archived ledger through Nov 10 (research). Signal Status compares with the earlier run given in `NHL_PREVIOUS_RUN`, only for games both runs scored (NEW / EXISTING / CHANGED / REMOVED); without one it is "NEW (no earlier run supplied)". `NHL_PNL_CURRENT_TO` fills column 15. Gate: non-removed rows equal V11's positive rows. On ChatGPT's runs: Dec 17 updated vs Dec 17 original, 26 positive (22 CHANGED, 4 EXISTING) and 1 REMOVED; Dec 18, 23 positive.
 
 **MomentumNHL.** `python -m gambling nhl momentum --html <saved page> --date D --output spec.json` parses the current page layout ("Pregame win probability" cards) into V11's external-spec format for `run_daily.py --external-spec`; V11 is unchanged. Only complementary pregame moneyline probabilities are taken; final and live cards are skipped; the publication time is the page's "Updated" stamp (V11 refuses forecasts published at or after puck drop). On the six ChatGPT captures (Dec 19-22) it reads every game (9, 9, 5 by slate; captures taken before the page rolled over show the previous slate and are refused by `--date`). The frozen V11 `load_spec` accepts the Dec 19 spec: 18 contracts, no rejections. A live capture of the page is part of build item A.
+
+## A and E — `nhl morning` orchestrator and schedule (2026-12-23)
+
+`python -m gambling nhl morning` runs the whole NHL V11 bet sheet (release 0015, CHALLENGER, $0) in one step:
+
+1. **State.** Materialize the head state checkpoint. Update finals from the earliest ungraded date, using V11 native HTTP first. If that fails, fall back to saved official JSON. Then settle and Grand Salami settle. If both result paths fail, the step is recorded as `FAILED_TOLERATED`, scoring continues on the existing state, and V11's own staleness guard decides.
+2. **Schedule.** Official schedule, `--allow-partial`.
+3. **Baselines.** PuckCast via `PUCKAPI_KEY`; MomentumNHL only from saved page HTML (`--momentum-html`). A missing baseline is N/A.
+4. **Score.** Bovada live capture plus scoring (`capture_intake --live`), with the previous run used as the master-sheet comparison.
+5. **Record.** Pregame state archive, child checkpoint, run pin, `_current` copies, capture status. `--no-record` skips this step.
+
+The V11 zip lives in the git-ignored `data/nhl_inline/v11/`. It is copied from the Drive backup when missing, and the copy is refused unless the SHA matches. Each run writes `data/daily/NHL/runs/<date>/<run_id>/morning_receipt.json`.
+
+**Schedule (E).** The scheduled task `Gambling NHL morning` runs at 7:00 AM and 4:30 PM Central through the end of the regular season, per `scripts/betsheet_schedule.json`. Register it with `scripts/register_nhl_task.ps1`. `scripts/morning_nhl.bat` waits for any running NBA or NFL task.
+
+**Rehearsal on a copy (VM, 2026-12-23), without network:**
+- State step from `2a26188d…`: 136 already settled, 0 pending; Grand Salami 24 pending (these need NHL native HTTP).
+- The schedule step stopped on the network allowlist as expected.
+- The first full run has to happen on Windows.

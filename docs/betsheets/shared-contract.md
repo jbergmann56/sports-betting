@@ -444,3 +444,5 @@ dashes with the reason printed under the table.
 ### NHL short sheet (2026-12-23)
 
 NHL now writes `master_betsheet_pos_ev` with the standard columns 1-24 (external baseline PuckCast) and NHL additions after column 24, plus `betsheet_v1.csv`. See `docs/sports/nhl.md` (C).
+
+- NHL: `python -m gambling nhl morning` (A, 2026-12-23) produces the master sheet and `_current` copies on the shared schedule. It is research-only (CHALLENGER, $0).
