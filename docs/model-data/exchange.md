@@ -257,4 +257,23 @@ Berg relayed Codex's result on 2026-12-21 at 23:57 CT: "S3 is independently veri
 
 No model, tier, release role or authorization changed. Exact-hash agreement is expected only within one machine and environment, per the table above.
 
+Owner decision D4 (2026-12-22): snapshots keep sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash). `sync push` already includes them, so no code changed. Account tables, cash fields and private paths stay withheld.
+
 From here on, the exchange is routine. A new snapshot is built and verified locally, published (manifest last), and its catalog reviewed for account data and paths before it is announced.
+
+## Planned: independent per-sport snapshots (owner request 2026-12-22)
+
+**Why.** Today `sync push` writes one snapshot holding every sport (about 362 MB). Replays are already independent: each one picks a single pinned run, copies the snapshot into its own private folder and reads only that run's pins. The shared snapshot still couples the sports, though: a problem in one sport holds up publication for all of them. On 12/21, account files in NBA run folders withdrew the whole snapshot, NFL and NHL included.
+
+**Design.**
+- `sync push --sport <SPORT>` writes `outbox/<SPORT>/<UTC>/` holding that sport's sources, runs, pins and dataset versions. It also copies the shared tables (release registry, migrations, schema version), each recorded by hash.
+- Each sport snapshot has its own `catalog.csv`, `OUTBOX_MANIFEST.json`, privacy review and publication schedule. A failed check for one sport blocks only that sport.
+- `sync verify` and `sync replay` take a sport snapshot unchanged. A replay refuses a run whose pins are not all inside that sport's snapshot, so no sport snapshot depends on another.
+- The all-sport snapshot stays available until every sport has passed acceptance on its own.
+- D4 applies: bet-status flag sources are included; account tables, cash fields and private paths are withheld.
+
+**Parlays (later).** Parlay research will be built on this design. A parlay snapshot (or a parlay run's inputs) pins the exact sport snapshots it draws legs from, by manifest SHA-256, and adds only its own sources: combined book odds, promotion rules, push behaviour. It never copies another sport's data. Replaying a parlay means verifying each referenced sport snapshot and then the parlay pins. The existing rules still apply: one leg per physical game, book-quoted combined odds, and research-only status until separately authorized.
+
+**Acceptance per sport.** The sport snapshot's privacy review is clean; its golden fixture replays from the sport snapshot within the fixture tolerance; Codex independently replays it. Cross-assistant parity is not claimed for a sport until Codex confirms it.
+
+**Order.** Planned after NFL certification (12/30), so the NFL runtime does not change during its seven-day window. NFL goes first, then NBA, NHL, NCAABB and NCAAFB, then parlays.
