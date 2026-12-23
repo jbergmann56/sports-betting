@@ -288,5 +288,48 @@ class WorkbookDatapoints(unittest.TestCase):
         self.assertIn(cash_view.COVERAGE_SHEET, wb.sheetnames)
 
 
+class ModelComparisonSheets(unittest.TestCase):
+    def rows(self):
+        from gambling.betsheets.ncaafb.r13_contract_audit import KEY
+        base = dict(matchup="A @ B", market="Moneyline", side="Away", line="", odds="320", tip="2026-12-22 12:30 CT",
+                    quote_source="Bovada", event_id="e1", quote_id="q1", quote_as_of_utc="2026-12-22T13:00:03+00:00",
+                    published_spplus_status="NORMALIZED_UNVERIFIED", published_spplus_board_second_probability="0.30",
+                    published_spplus_board_second_margin="-6", published_spplus_ml_ev_research="0.20")
+        for k in KEY:
+            base.setdefault(k, "x")
+        return [dict(base, model_version=P6, ev="0.10", p_win="0.28", numeric_score_status="SCORED_EV"),
+                dict(base, model_version=P7, ev="-0.05", p_win="0.24", numeric_score_status="SCORED_EV"),
+                dict(base, model_version="EXISTING-W8PLUS-ML-UNCHANGED", ev="", p_win="",
+                     numeric_score_status="EVALUATED_NO_PROBABILITY", status_reason="Original ML eligibility not met")]
+
+    def test_comparison_keeps_every_role_status_and_blank_is_not_zero(self):
+        from gambling.betsheets.ncaafb import model_comparison as mc
+        table = mc.comparison(self.rows())
+        row = table[0]
+        self.assertEqual((row["Phase 6 EV"], row["Phase 7 EV"]), (0.10, -0.05))
+        self.assertIsNone(row["ML rule EV"])
+        self.assertIn("eligibility not met", row["ML rule status"])
+        self.assertEqual(row["Champion status"], "NO_ROW_FOR_CONTRACT")
+        self.assertEqual((row["Models scored"], row["Models positive"], row["Agreement"]), (2, 1, "MIXED"))
+
+    def test_pinned_release_ids_match_the_research_stack_when_available(self):
+        try:
+            from gambling.betsheets.ncaafb import morning_report
+        except ImportError:
+            self.skipTest("research stack (numpy) not installed")
+        from gambling.betsheets.ncaafb import model_comparison as mc
+        self.assertEqual(mc.RESEARCH, morning_report.RESEARCH)
+
+    def test_benchmark_is_separate_and_hides_mismatched_forecasts(self):
+        from gambling.betsheets.ncaafb import model_comparison as mc
+        row = mc.benchmark(self.rows())[0]
+        self.assertAlmostEqual(row["Phase 6 p_win − SP+"], -0.02)
+        self.assertIsNone(row["ML rule p_win"])
+        rows = [dict(r, published_spplus_status="TIME_OR_FORECAST_MISMATCH") for r in self.rows()]
+        row = mc.benchmark(rows)[0]
+        self.assertIsNone(row["SP+ win probability"])
+        self.assertIsNone(row["Phase 6 p_win − SP+"])
+
+
 if __name__ == "__main__":
     unittest.main()

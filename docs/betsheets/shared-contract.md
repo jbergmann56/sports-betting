@@ -406,3 +406,10 @@ unsupported coverage, never zero). `Hist. P&L` and `$/Bet` repeat the YTD cell w
 `VERIFIED_PREBET_LINK_WINDOWS`. Two sheets are added: `Account cash` (one line per release, market and segment cohort:
 bets, P&L, status and window dates, cutoff, import, link run) and `Cash link coverage` (NCAAFB tickets by attribution
 class and reason from the link run). Overlapping cohorts are never added.
+
+## NCAAFB Model Comparison and SP+ Benchmark sheets (2026-12-22)
+
+The daily workbook adds `Model Comparison` (one row per priced contract; each model role's EV, conditional EV and
+status or reason; agreement) and `SP+ Benchmark` (moneylines; published SP+ probability, margin, status and source beside
+native p_win and the difference). Values are copied from ledger rows; blanks are not zero; SP+ remains unverified external
+evidence. See `docs/handoff/NCAAFB_ARTIFACT_RECONCILIATION_2026-12-22.md`.
