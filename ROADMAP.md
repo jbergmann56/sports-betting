@@ -1299,3 +1299,4 @@ Implemented an opt-in running account history store and independent 4W and calen
 - [x] `python -B -m unittest tests.test_ncaafb_links -v` passed 22 tests on synthetic fixtures. The NCAAFB subset passed 286 tests (4 skipped).
 - [ ] Not yet run against the private accounts database. Run `accounts import`, `accounts link`, then a daily refresh, and check the link counts.
 - [ ] The 7 a.m. task needs its deployment refreshed before the new cells appear in scheduled runs.
+- [x] 2026-12-22: NCAAFB cash cells accept `VERIFIED_TRACKED`; `python -B -m unittest tests.test_ncaafb_links` passed 23 tests, NCAAFB subset 287 (4 skipped). First real link run on a scratch copy of the accounts data: one NCAAFB signal ticket, Western Michigan ML +425, Phase 6 and Phase 7 cohorts.

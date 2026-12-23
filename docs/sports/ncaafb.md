@@ -216,3 +216,5 @@ postseason validation consumes this presentation. Both retain their original
 ## Reconciled cash on the daily sheet (2026-12-22)
 
 The 4W and YTD columns of the shared eight-column view now read verified original pre-bet links (see the NCAAFB section of `docs/betsheets/attribution-spec.md`). Figures are research-cohort history by release, market and segment, and every row of a cohort shows the same figure. A dash means unavailable, with the reason in the row's detail and in `cash_window_status`. Run `accounts import` then `accounts link` before the daily refresh, or the cells stay empty.
+
+The YTD cash cell also accepts `VERIFIED_TRACKED` (complete from the first reconciled export date); the coverage text names the start.

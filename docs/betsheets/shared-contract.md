@@ -395,3 +395,5 @@ The NBA private delivery extension carries independent 4W and YTD ticket counts,
 ## NCAAFB cash cells (2026-12-22)
 
 The NCAAFB inline view fills `four` and `year` only from verified original pre-bet cohort links (release, market, segment) through the shared window rules; every other state is a dash with its status. See `docs/betsheets/attribution-spec.md`.
+
+NCAAFB cash cells show a YTD figure for `VERIFIED_TRACKED` as well as `VERIFIED`; the YTD start date is in the coverage text.

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from gambling.accounts import ncaafb_rows
 from gambling.accounts.sheet_links import classify, load_sheet_rows
+from gambling.accounts.cash_windows import FIELDS as FIELDS_W, HEADERS as HEADERS_W
 from gambling.betsheets.ncaafb import cash_view
 
 P6 = "NCAAFB_JOINT_ANALOG_P6_20261219_V1"
@@ -227,6 +228,14 @@ class CashCells(unittest.TestCase):
         actual["sheet_links"]["blocked"] = "RELINK_REQUIRED"
         w = cash_view.row_windows(actual, self.rows()[0])
         self.assertEqual(w["ytd_status"], "RELINK_REQUIRED")
+
+    def test_tracked_ytd_status_is_shown(self):
+        row = dict(self.rows()[0])
+        w = dict.fromkeys(FIELDS_W)
+        w.update({"ytd_status": "VERIFIED_TRACKED", "ytd_bets": 1, "ytd_pnl": -3.0, "4w_status": "NO_VERIFIED_LINKS"})
+        row.update({h: w[k] for h, k in zip(HEADERS_W, FIELDS_W)})
+        self.assertEqual(cash_view.cell(row, "year"), {"bets": 1, "pnl": -3.0})
+        self.assertIsNone(cash_view.cell(row, "four"))
 
     def test_cell_reads_verified_windows_only(self):
         actual = window_context([settled(P6, "2026-12-10T03:00:00+00:00", 3200)])
