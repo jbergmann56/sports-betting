@@ -125,10 +125,15 @@ def verify_pins(folder, pins):
 
 
 def verify_certification(replay, has_previous):
+    previous = replay["previous"]
+    if has_previous:
+        previous_ok = previous["status"] == "EXACT" and previous.get("previous_run") is not None
+    else:  # first run of a week: no context file (older runs), or a context naming no previous sheet
+        previous_ok = (previous["status"] == "NO_PREVIOUS_RUN_CONTEXT" or
+                       (previous["status"] == "EXACT" and previous.get("previous_run") is None))
     require(replay["certification"]["status"] == "CERTIFIED" and
             replay["semantic"]["status"] == replay["v1_model_only"]["status"] == "EXACT" and
-            replay["views"]["status"] == "CONSERVED" and
-            replay["previous"]["status"] == ("EXACT" if has_previous else "NO_PREVIOUS_RUN_CONTEXT"),
+            replay["views"]["status"] == "CONSERVED" and previous_ok,
             "scheduled semantic replay not certified")
 
 

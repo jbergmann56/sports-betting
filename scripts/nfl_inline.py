@@ -106,6 +106,44 @@ def project(records, review, four=None, year=None):
     return sorted(rows, key=lambda row: row["utc"] or "~")
 
 
+def restate(data, meta, records, review):
+    """Copies of the sealed rows with cash, segment sample and bet status from the latest reconciled link run.
+    Model values, tiers, Kelly and permissions are untouched; the sealed archive is never written."""
+    import copy
+    from gambling.pipeline import nfl_view
+    checked = datetime.now(timezone.utc).isoformat()
+    accounts = nfl_view.linked_accounts(Path(data) / "accounts/accounts.sqlite", checked)
+    require(accounts, "no reconciled link run")
+    records, review = copy.deepcopy(records), copy.deepcopy(review)
+    index = {(r["contract_id"], r["model_release_id"]): r for r in records}
+    for v in review:
+        r = index[(v["Contract"], v["Model"])]
+        nfl_view.apply_links(r, accounts)
+        v.update({"Bet status": r["nfl_bet_status"], "Bets": r["cash_n_bets"],
+                  "Segment P&L / bet": r["cash_pnl_per_bet"]})
+    original = meta.get("accounts") or {}
+    identity = dict(run_id=accounts["accounts_run_id"], link_run_id=accounts["link_run_id"],
+                    exposure=dict(coverage_to=coverage_to(Path(data) / "accounts/accounts.sqlite",
+                                                          accounts["accounts_run_id"])))
+    prefix = (f"Retrospective: cash, segment sample and bet status from import {accounts['accounts_run_id']}, "
+              f"link run {accounts['link_run_id']} (checked {checked[:16]}Z); the sealed run was scored with import "
+              f"{original.get('run_id', '—')}, link run {original.get('link_run_id', '—')}. Model values, tiers, Kelly "
+              f"and permissions unchanged. ")
+    return records, review, identity, prefix
+
+
+def coverage_to(path, run_id):
+    """End of the reconciled export coverage for this accounts run (the latest COMPLETE window), or None."""
+    import sqlite3
+    from contextlib import closing
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        names = {r[0] for r in db.execute("SELECT name FROM sqlite_master")}
+        if "coverage_windows" not in names:
+            return None
+        row = db.execute("SELECT max(to_utc) FROM coverage_windows WHERE status='COMPLETE'").fetchone()
+    return row[0] if row and row[0] else None
+
+
 def render(run, week, rows, note):
     data = dict(title=f"NFL · Week {week}", subtitle=f"Bovada · v4 · {run} · Central time",
                 benchmark="nfelo", rows=rows, showRole=True,
@@ -147,6 +185,9 @@ def main():
     parser.add_argument("--phase8", type=Path)
     parser.add_argument("--sha256")
     parser.add_argument("--closing-as-of", type=utc, help="Separate retrospective overlay with offset")
+    parser.add_argument("--retrospective", action="store_true",
+                        help="Restate cash, segment sample and bet status from the latest reconciled link run "
+                             "(model values unchanged); the Phase 8 report must match that link run")
     args = parser.parse_args()
     folder = args.folder
     require(not args.output.resolve().is_relative_to(folder.resolve()), "output inside sealed archive")
@@ -170,9 +211,14 @@ def main():
         raw = args.phase8.read_bytes()
         require(hashlib.sha256(raw).hexdigest() == args.sha256, "Phase 8 digest")
         report = json.loads(raw)
-    four, year, note = windows(report, meta["accounts"])
-    rows = project(ledger["rows"], view["rows"], four, year)
-    cutoff = (meta.get("accounts") or {}).get("exposure", {}).get("coverage_to")
+    project(ledger["rows"], view["rows"])          # the sealed values first, exactly as recorded
+    records, review, identity, prefix = ledger["rows"], view["rows"], meta["accounts"], ""
+    if args.retrospective:
+        records, review, identity, prefix = restate(args.data, meta, ledger["rows"], view["rows"])
+    four, year, note = windows(report, identity)
+    note = prefix + note
+    rows = project(records, review, four, year)
+    cutoff = (identity or {}).get("exposure", {}).get("coverage_to")
     if cutoff:
         note += f" Segment sample through {instant(cutoff):%Y-%m-%d %H:%M} CT."
     note += annotate(args.data, meta, ledger["rows"], rows, args.closing_as_of)
