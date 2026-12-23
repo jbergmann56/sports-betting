@@ -215,7 +215,8 @@ class WeeklyPackage(unittest.TestCase):
         self.assertEqual(out.name, "2026-12-14")                             # export cutoff date, Central
         self.assertEqual(sorted(p.name for p in out.iterdir()),
                          ["MANIFEST.json", "lookback_pnl.csv", "segment_pnl.csv", "ticket_sheet_links.csv",
-                          "tickets.csv", "unattributed.csv"])
+                          "tickets.csv", "unattributed.csv", "user_paste_links.csv",
+                          "user_paste_segment_pnl.csv"])
         with open(out / "segment_pnl.csv", encoding="utf-8") as f:
             seg = {(r["segment"], r["kind"]): r for r in csv.DictReader(f)}
         self.assertEqual(set(seg), {("B", "signal"), ("Pass", "against_model")})   # not-evaluated M1 is not here
@@ -235,7 +236,8 @@ class WeeklyPackage(unittest.TestCase):
         m = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(m["data_quality"]["links_by_archive_status"], {"INTACT": 4})
         self.assertEqual(set(m["files"]), {"lookback_pnl.csv", "segment_pnl.csv", "ticket_sheet_links.csv",
-                                           "tickets.csv", "unattributed.csv"})
+                                           "tickets.csv", "unattributed.csv", "user_paste_links.csv",
+                                           "user_paste_segment_pnl.csv"})
         self.assertEqual(m["partial_week_after_report_week"]["settled_tickets"], 0)
         self.assertFalse(m["views"]["segment_pnl_additive_across_releases"])
     def test_unsealed_run_gives_no_strict_links_but_cash_still_balances(self):

@@ -8,6 +8,10 @@ Approved 2026-12-09:
 * D4 bets on scored non-signal rows are kept as "against model";
 * D5 NBA and NFL first (NCAABB, NCAAFB and NHL added later; NHL in /7 from sealed V11 morning runs).
 
+Linker /8 (2026-12-23) also writes ``user_paste_prebet`` links for NHL and NCAAFB tickets the strict path could not
+credit, from user-pasted runs (``paste_links``), to their own table ``ticket_paste_links`` (migration 0007). They are
+never in ``ticket_sheet_links``, so never primary, never in ``signal_links`` (sheet cash) or strict counts.
+
 Inputs:
 * tickets of the latest passed accounts import (``c_raw_tickets``);
 * recorded sheet runs (``pipeline_runs`` in gambling.sqlite) and each run folder's ``betsheet_v1.csv``, which falls
@@ -39,7 +43,7 @@ from typing import Optional
 
 from gambling.betsheets import contract as c
 
-LINKER = "gambling.accounts.sheet_links/7"   # /7: NHL V11 morning runs (build item D)
+LINKER = "gambling.accounts.sheet_links/8"   # /8: user_paste_prebet links (NHL, NCAAFB); /7: NHL V11 morning runs
 ADMISSIBLE_SEAL = "INTACT"
 SEALED_SHEET = "betsheet_v1.csv"
 SPORTS = ("NBA", "NFL", "NCAABB", "NCAAFB", "NHL")
@@ -538,6 +542,14 @@ REASON_CODES = ("SIGNAL_EXACT", "SIGNAL_PRICE_DIFF", "AGAINST_MODEL_EV", "AGAINS
                 "NON_FULL_GAME", "UNSUPPORTED_MARKET", "PRE_ARCHIVE", "SEAL_BROKEN", "CHRONOLOGY_UNVERIFIED",
                 "SCORED_AFTER_PLACEMENT", "MISMATCHED_LINE_OR_SIDE", "MISSING_EVENT")
 AGAINST_MODEL_CODES = ("AGAINST_MODEL_EV", "AGAINST_MODEL_PASS", "AGAINST_MODEL_RESEARCH_EV")
+# user_paste_prebet links (migration 0007): their own table, never in ticket_sheet_links
+PASTE_COLUMNS = ("link_run_id", "bovada_reference", "link_no", "attribution_class", "reason_code", "reason",
+                 "attribution_basis", "strict_reason_code", "sport", "event_id", "market", "side", "away", "home",
+                 "placed_utc", "settled_utc", "ticket_status", "result", "risk_cents", "net_pnl_cents", "line_placed",
+                 "price_placed", "run_key", "row_no", "run_dir", "ledger_sha256", "archive_status", "row_source",
+                 "chronology", "quote_as_of_utc", "score_as_of_utc", "release_id", "release_role", "signal_basis",
+                 "segment", "line_scored", "price_scored", "ev_scored", "p_win_scored", "p_push_scored", "ev_placed",
+                 "probability_basis", "p_win_decisive_scored", "ev_conditional_placed", "expectation_status")
 
 
 def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optional[datetime] = None,
@@ -565,14 +577,21 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
             raise ValueError("NCAABB ticket population changed")
         revision += "/" + history["fingerprint"]
     rows, seals = load_sheet_rows(scoring_db, data_dir, sports)
+    from . import paste_links
+    paste_rows, paste_runs = paste_links.load_rows(scoring_db, data_dir, sports)
     first = {}
     for r in rows:
         s = _t(r["_started"])
         if s and (r["sport"] not in first or s < first[r["sport"]]):
             first[r["sport"]] = s
-    out, counts = [], {}
+    out, pasted_out, counts, paste_counts = [], [], {}, {}
     for t in tickets:
         links = classify(t, rows, first)
+        pasted = paste_links.classify(t, links, paste_rows, rows) if paste_rows else []
+        if pasted:                    # its own table: never a primary link, never signal cash
+            key = f"{t['sport']}:{pasted[0]['attribution_class']}"
+            paste_counts[key] = paste_counts.get(key, 0) + 1
+            pasted_out += [{**lk, "link_no": i} for i, lk in enumerate(pasted, 1)]
         if revision_suffix and t["sport"] == "NCAABB":
             for link in links:
                 link["reason"] = (link.get("reason") or "") + " | Original cash: BLOCKED"
@@ -597,8 +616,13 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
         prior = con.execute(f"SELECT {', '.join(cols)} FROM ticket_sheet_links WHERE link_run_id=? "
                             "ORDER BY bovada_reference, link_no", (prev[5],)).fetchall() if prev else []
         current = sorted((tuple(lk.get(k) for k in cols) for lk in out), key=lambda r: r[:2])
+        pcols = PASTE_COLUMNS[1:]
+        prior_paste = con.execute(f"SELECT {', '.join(pcols)} FROM ticket_paste_links WHERE link_run_id=? "
+                                  "ORDER BY bovada_reference, link_no", (prev[5],)).fetchall() if prev else []
+        current_paste = sorted((tuple(lk.get(k) for k in pcols) for lk in pasted_out), key=lambda r: (r[0], r[1]))
         if (prev and prev[0] == rid and prev[1] == sha and prev[3] == revision
-                and json.loads(prev[4]) == list(sports) and list(map(tuple, prior)) == current):
+                and json.loads(prev[4]) == list(sports) and list(map(tuple, prior)) == current
+                and list(map(tuple, prior_paste)) == current_paste):
             return {"status": "UNCHANGED", "accounts_run_id": rid, "counts": json.loads(prev[2])}
         cur = con.execute("INSERT INTO link_runs (accounts_run_id, created_utc, linker, scoring_db_sha256, sports, "
                           "counts_json) VALUES (?, ?, ?, ?, ?, ?)",
@@ -607,9 +631,15 @@ def link_tickets(accounts_db: Path, scoring_db: Path, data_dir: Path, now: Optio
         lrid = cur.lastrowid
         con.executemany(f"INSERT INTO ticket_sheet_links ({', '.join(COLUMNS)}) VALUES ({', '.join('?' * len(COLUMNS))})",
                         [tuple({**lk, "link_run_id": lrid}.get(k) for k in COLUMNS) for lk in out])
+        con.executemany(f"INSERT INTO ticket_paste_links ({', '.join(PASTE_COLUMNS)}) "
+                        f"VALUES ({', '.join('?' * len(PASTE_COLUMNS))})",
+                        [tuple({**lk, "link_run_id": lrid}.get(k) for k in PASTE_COLUMNS) for lk in pasted_out])
         con.commit()
     return {"status": "LINKED", "link_run_id": lrid, "accounts_run_id": rid, "tickets": len(tickets),
             "links": len(out), "counts": counts, "runs": len(seals),
+            "user_paste_prebet": {"tickets_by_first_class": paste_counts, "links": len(pasted_out),
+                                  "runs_by_status": {st: sum(1 for v in paste_runs.values() if v == st)
+                                                     for st in sorted(set(paste_runs.values()))}},
             "runs_with_broken_seal": sorted(k for k, v in seals.items() if v == "MODIFIED"),
             "runs_by_evidence_status": {st: sum(1 for v in seals.values() if v == st) for st in sorted(set(seals.values()))},
             # recorded rows only (no research layer): attribution of research signals is incomplete for these runs
@@ -662,5 +692,5 @@ def signal_links(accounts_db: Path) -> Optional[dict]:
         return dict(meta_info, spans=spans, links=distinct_links(rows))
 
 
-__all__ = ["AGAINST_MODEL_CODES", "COLUMNS", "LINKER", "REASON_CODES", "SIGNAL_CLASSES", "ev_at_price", "classify", "ev_bucket", "link_tickets", "load_sheet_rows", "load_tickets",
+__all__ = ["AGAINST_MODEL_CODES", "COLUMNS", "PASTE_COLUMNS", "LINKER", "REASON_CODES", "SIGNAL_CLASSES", "ev_at_price", "classify", "ev_bucket", "link_tickets", "load_sheet_rows", "load_tickets",
            "research_segment", "signal_links"]

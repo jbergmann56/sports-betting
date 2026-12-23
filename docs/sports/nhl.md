@@ -399,6 +399,7 @@ The V11 zip lives in the git-ignored `data/nhl_inline/v11/`. It is copied from t
 
 - **Linking.** `gambling.accounts.sheet_links` (/7) now links NHL tickets to sealed V11 morning-run rows (`gambling/accounts/nhl_rows.py`). The rules are in the attribution spec, NHL section.
 - **Sealing.** `nhl morning` seals each scored folder with `link_receipt.json` before pinning it.
+- **Pasted runs (linker /8).** Tickets from before sealed runs can be linked to the pinned, user-pasted V11 runs of Dec 6–18 under `user_paste_prebet` (attribution spec). These links sit in their own table and never fill the cash columns. On the 2026-12-22 import, 84 NHL tickets qualify; four recovered runs have no recorded time and give no link.
 - **Cash columns.** `gambling/accounts/nhl_cash.py` fills master-sheet columns 12–15 from the latest current link run:
   - Actual Cash P&L, Cash P&L per Bet and Historical Bet Count are YTD from 2026-09-19 Central, for the cohort (V11 model, market, tier).
   - P&L Current To is the cash cutoff.
