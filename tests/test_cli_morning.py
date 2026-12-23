@@ -21,6 +21,10 @@ def run(codes, slates=("2026-12-08",), **kw):
         calls.append(["lookback"])
         return codes.get("lookback", 0)
 
+    def links(paths):
+        calls.append(["links"])
+        return codes.get("links", 0)
+
     def cap_slates(q, sport, start):
         seen["start"] = start
         return list(slates)
@@ -28,6 +32,7 @@ def run(codes, slates=("2026-12-08",), **kw):
     opts = dict(sport=["NBA"], date=None, lookback=3, no_record=False, board=None, as_of=None)
     opts.update(kw)
     with mock.patch.object(cli, "main", fake), mock.patch.object(cli, "_refresh_lookback", lookback), \
+            mock.patch.object(cli, "_refresh_links", links), \
             mock.patch.object(cli, "_central_today", lambda: dt.date(2026, 12, 8)), \
             mock.patch("gambling.pipeline.common.latest_capture", lambda root, sport: "quotes.csv"), \
             mock.patch("gambling.pipeline.common.capture_slates", cap_slates):
@@ -44,12 +49,12 @@ class MorningTests(unittest.TestCase):
     def test_results_cash_capture_sheet_in_order(self):
         rc, calls, seen = run({})
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, [RESULTS, ["lookback"], CAPTURE, INGEST, ["daily", "NBA"]])
+        self.assertEqual(calls, [RESULTS, ["lookback"], ["links"], CAPTURE, INGEST, ["daily", "NBA"]])
 
     def test_nba_scores_every_date_in_one_sheet(self):
         """NBA: one `daily NBA` call without --date; the run itself covers every date in the capture."""
         rc, calls, seen = run({}, slates=("2026-12-10", "2026-12-11"))
-        self.assertEqual(calls[4:], [["daily", "NBA"]])
+        self.assertEqual(calls[5:], [["daily", "NBA"]])
         self.assertNotIn("start", seen)
 
     def test_nba_no_games_is_reported_by_daily(self):
@@ -66,7 +71,7 @@ class MorningTests(unittest.TestCase):
 
     def test_pasted_board_replaces_the_capture(self):
         rc, calls, _ = run({}, date="2026-12-08", board="board.md", as_of="2026-12-08T17:30:00Z")
-        self.assertEqual(calls, [RESULTS, ["lookback"],
+        self.assertEqual(calls, [RESULTS, ["lookback"], ["links"],
                                  ["daily", "NBA", "--date", "2026-12-08", "--board", "board.md",
                                   "--as-of", "2026-12-08T17:30:00Z"]])
 
@@ -76,16 +81,61 @@ class MorningTests(unittest.TestCase):
 
     def test_failed_capture_stops_before_the_sheet(self):
         rc, calls, _ = run({"fetch": 3})
-        self.assertEqual((rc, [c[0] for c in calls]), (3, ["results", "lookback", "fetch"]))
+        self.assertEqual((rc, [c[0] for c in calls]), (3, ["results", "lookback", "links", "fetch"]))
 
     def test_results_and_lookback_errors_still_build_the_sheet(self):
         rc, calls, _ = run({"results": 3, "lookback": 1})
         self.assertEqual((rc, calls[-1][0]), (1, "daily"))
 
 
+    def test_link_error_still_builds_the_sheet(self):
+        rc, calls, _ = run({"links": 1})
+        self.assertEqual((rc, calls[-1][0]), (1, "daily"))
+
+    def test_no_record_skips_links(self):
+        rc, calls, _ = run({}, no_record=True)
+        self.assertNotIn(["links"], calls)
+
     def test_ingest_error_still_builds_the_sheet(self):
         rc, calls, _ = run({"ingest": 1})
         self.assertEqual((rc, calls[-1][0]), (1, "daily"))
+
+
+class RefreshLinks(unittest.TestCase):
+    """`_refresh_links`: relink only when the latest link run is stale or new slates were recorded."""
+    def go(self, state, recorded=(), after=None):
+        import tempfile
+        from pathlib import Path
+        d = Path(tempfile.mkdtemp())
+        (d / "accounts").mkdir()
+        (d / "accounts" / "accounts.sqlite").write_bytes(b"")
+        (d / "g.sqlite").write_bytes(b"")
+        paths = SimpleNamespace(data_dir=d, database=d / "g.sqlite")
+        linked = []
+        seq = iter([state, after if after is not None else {"link_run_id": 9, "links": [1, 2]}])
+        with mock.patch.object(cli, "_record_unrecorded_nba_slates", lambda p: list(recorded)), \
+                mock.patch("gambling.accounts.sheet_links.signal_links", lambda a: next(seq)), \
+                mock.patch("gambling.accounts.sheet_links.link_tickets", lambda *a: linked.append(a) or {}):
+            rc = cli._refresh_links(paths)
+        return rc, linked
+
+    def test_current_links_are_left_alone(self):
+        self.assertEqual(self.go({"link_run_id": 8, "links": []}), (0, []))
+
+    def test_stale_linker_relinks(self):
+        rc, linked = self.go({"link_run_id": 8, "blocked": "RELINK_REQUIRED"})
+        self.assertEqual((rc, len(linked)), (0, 1))
+
+    def test_newly_recorded_slates_relink(self):
+        rc, linked = self.go({"link_run_id": 8, "links": []}, recorded=["NBA:2026-12-14:20261214T130000Z"])
+        self.assertEqual((rc, len(linked)), (0, 1))
+
+    def test_no_link_run_is_not_created(self):
+        self.assertEqual(self.go(None), (0, []))
+
+    def test_still_blocked_after_relink_is_reported(self):
+        rc, linked = self.go({"blocked": "RELINK_REQUIRED", "link_run_id": 8}, after={"blocked": "SETTLEMENT_MISMATCH"})
+        self.assertEqual((rc, len(linked)), (cli.EXIT_CHECK_FAILED, 1))
 
 
 class CaptureSlates(unittest.TestCase):
