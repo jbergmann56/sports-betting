@@ -53,6 +53,16 @@ class TeamRating:
     def_allowance: float
 
 
+@dataclass(frozen=True)
+class SeasonRatings:
+    """A rating snapshot plus the scoring baseline it was solved with (the V4 scorer's
+    own ``prior_scoring_baseline_per_team`` input needs the baseline alongside the
+    per-team numbers, not just the ratings)."""
+
+    ratings: dict[int, TeamRating]
+    baseline_per_team: float
+
+
 def load_schedule(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path, low_memory=False)
     df["game_date"] = pd.to_datetime(df["date"], utc=True)
@@ -104,6 +114,22 @@ def solve_season(games: pd.DataFrame, prior: dict[int, tuple[float, float, float
     return {t: (float(srs[i]), float(comp[i]), float(comp[n + i])) for t, i in ix.items()}
 
 
+def season_end_ratings(season_schedule: pd.DataFrame) -> SeasonRatings:
+    """A completed season's own final ratings, zero-prior bootstrap (see module
+    docstring for why this is an approximation of the original historical anchor).
+    Used both as (a) the "prior_srs/prior_osrs/prior_def_allowance" feature-row inputs
+    for weeks < 8 of the following season, and (b) the ridge anchor that seeds that
+    following season's in-season solve.
+    """
+    g = d1_final_games(season_schedule)
+    baseline = (g.away_score.sum() + g.home_score.sum()) / (2 * len(g))
+    ratings = solve_season(g, prior={}, baseline=baseline)
+    return SeasonRatings(
+        ratings={t: TeamRating(team_id=t, srs=v[0], osrs=v[1], def_allowance=v[2]) for t, v in ratings.items()},
+        baseline_per_team=baseline,
+    )
+
+
 def current_season_ratings(
     prior_season_schedule: pd.DataFrame,
     current_season_schedule: pd.DataFrame,
@@ -111,22 +137,50 @@ def current_season_ratings(
 ) -> dict[int, TeamRating]:
     """Point-in-time current-season ratings as of ``as_of_date`` (exclusive — no lookahead).
 
-    ``prior_season_schedule``: the full completed prior season (e.g. 2025-26), used to
-    bootstrap the anchor for the current season. Zero-prior bootstrap — see module
-    docstring for why, and the caveat this implies.
-    ``current_season_schedule``: the current season (e.g. 2026-27); only games strictly
-    before ``as_of_date`` are used.
+    Back-compatible convenience wrapper around :func:`prior_and_current_ratings` that
+    returns only the current-season (pregame) layer. Prefer
+    :func:`prior_and_current_ratings` when both the prior-season and pregame layers are
+    needed (e.g. building a V4 feature row, which requires both regardless of week).
     """
-    g_prior = d1_final_games(prior_season_schedule)
-    baseline_prior = (g_prior.away_score.sum() + g_prior.home_score.sum()) / (2 * len(g_prior))
-    prior_end = solve_season(g_prior, prior={}, baseline=baseline_prior)
+    return prior_and_current_ratings(prior_season_schedule, current_season_schedule, as_of_date).ratings
+
+
+def prior_and_current_ratings(
+    prior_season_schedule: pd.DataFrame,
+    current_season_schedule: pd.DataFrame,
+    as_of_date: date,
+) -> SeasonRatings:
+    """Both rating layers the V4 feature contract needs: the prior (completed) season's
+    own final ratings (used as ``prior_srs`` etc., and as the in-season ridge anchor),
+    and the current season's point-in-time pregame ratings as of ``as_of_date``
+    (exclusive — no lookahead). Returns the CURRENT season's :class:`SeasonRatings`
+    (ratings + baseline); call :func:`season_end_ratings` separately on
+    ``prior_season_schedule`` for the prior-season-only layer a feature-row builder
+    also needs.
+    """
+    prior_end = season_end_ratings(prior_season_schedule)
 
     cutoff = datetime(as_of_date.year, as_of_date.month, as_of_date.day, tzinfo=timezone.utc)
     g_current = d1_final_games(current_season_schedule, before=cutoff)
     baseline_current = (g_current.away_score.sum() + g_current.home_score.sum()) / (2 * len(g_current))
-    current = solve_season(g_current, prior=prior_end, baseline=baseline_current)
+    current = solve_season(
+        g_current,
+        prior={t: (r.srs, r.osrs, r.def_allowance) for t, r in prior_end.ratings.items()},
+        baseline=baseline_current,
+    )
+    return SeasonRatings(
+        ratings={t: TeamRating(team_id=t, srs=v[0], osrs=v[1], def_allowance=v[2]) for t, v in current.items()},
+        baseline_per_team=baseline_current,
+    )
 
-    return {
-        t: TeamRating(team_id=t, srs=v[0], osrs=v[1], def_allowance=v[2])
-        for t, v in current.items()
-    }
+
+def games_played_before(schedule: pd.DataFrame, as_of_date: date) -> dict[int, int]:
+    """Count of D1-vs-D1 final games each team has played strictly before
+    ``as_of_date`` this season — the V4 contract's ``away/home_games_before``."""
+    cutoff = datetime(as_of_date.year, as_of_date.month, as_of_date.day, tzinfo=timezone.utc)
+    g = d1_final_games(schedule, before=cutoff)
+    counts: dict[int, int] = {}
+    for r in g.itertuples():
+        counts[r.away_id] = counts.get(r.away_id, 0) + 1
+        counts[r.home_id] = counts.get(r.home_id, 0) + 1
+    return counts
