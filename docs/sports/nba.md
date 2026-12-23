@@ -206,3 +206,24 @@ Effect on NBA tickets placed 12/8–12/22 (Bovada import 8, measured on database
 ## YTD tracked start on `main` · December 22, 2026
 
 The 2026 tracked-YTD start (September 19, or September 20 where opening-day evidence is absent; see [tracked cash](../betsheets/tracked-cash.md)) had been deployed on the scheduler from local commit `af996cc` but was never on `main`, so `main` started YTD on January 1 and every YTD cell read `INCOMPLETE_COVERAGE`. This change ports only the cash-window part of `af996cc` (cash_windows, the NCAABB modules that share the start, the short sheet, tests, docs); its CLV changes stay with the D1 reconciliation. Verified on copies of the live databases with linker /6 (import 8): NBA YTD is `VERIFIED_TRACKED` from 2026-09-20, e.g. R4 Moneyline B+ YTD 4 bets / +$21.00.
+
+## Dunks & Threes EV from a games-page capture · December 22, 2026
+
+The D&T EV column (`Dunks & Threes EV` / `nba_dunks_threes_ev`, the inline External EV) is now filled from the D&T games page inside the existing `daily NBA` run. It is a comparison only: `gambling/pipeline/nba_dunks.py` writes the two D&T fields and nothing else (no probability, tier, authorization or Kelly change; `tests/test_nba_dunks.py::Apply::test_dt_never_changes_model_fields`, and a real run diff shows no other field changes).
+
+Source access, verified 2026-12-22 on `https://dunksandthrees.com/games?date=2026-12-23`, signed out:
+- every upcoming game's Win cell and predicted-margin cell is a lock icon linking to `/subscribe` ("Premium feature"); the page shows a public forecast update stamp (`Upd 7:11p`) but no value;
+- completed games show Win %, predicted and actual scores, but only after tip; those values are never used;
+- the server answers scripted HTTP clients with 403 (cloud and PC VM, after the proxy allowed the host); a browser loads the page;
+- no spread or total column exists; D&T predicted margin and score have no validated cover-probability conversion here.
+
+Missing without a subscription: the pregame home win probability, predicted score and predicted margin for upcoming games (Basic plan, $24.95/year per the 12/6 audit, also includes the REST API).
+
+How it works:
+- `--dunks-page FILE --dunks-captured-at UTC [--dunks-url URL]`: a games page saved from a browser before the board's quote time. `--fetch-dunks`: a best-effort fetch at run time (today it records HTTP 403 as the reason). The page bytes go to `inputs/dunks_threes_page.html`; URL, capture time, HTTP status, SHA-256, games parsed and counts by reason go to the slate manifest under `external_baselines.dunks_threes_page`.
+- Games are matched to Bovada events by the NBA team ids in D&T's `/teams/<id>` links and the board's team names; the D&T game id is kept in the status.
+- Moneyline: p = displayed Win % on that team's line (other side 1 − p); EV = b·p − (1 − p) at the row's exact Bovada odds. Spreads and totals: `UNAVAILABLE: no validated D&T margin/score -> cover probability conversion`.
+- Chronology: the page must be captured before the row's Bovada quote and before tip, and the game must still be upcoming on the page. Otherwise the reason is `UNAVAILABLE_CHRONOLOGY` or `UNAVAILABLE_NOT_PREGAME`; a locked cell is `UNAVAILABLE_SUBSCRIBER_ONLY`. A pasted board without a verified tip relies on the page's own not-started state and says so.
+- `betsheets.contract.merge_nba_runtime` now keeps these specific reasons; previously any runtime text beginning `UNAVAILABLE` was blanked and replaced by the generic `NOT_SUPPLIED`. Runs without D&T input are unchanged.
+
+Verification (real 12/22 5 PM board, 36 rows, real D&T page captured 2026-12-23T01:45:32Z): 3 games parsed, 0 rows with D&T EV. 4 moneylines `UNAVAILABLE_SUBSCRIBER_ONLY`, 8 `UNAVAILABLE_NOT_PREGAME`, 24 spread/total no conversion. `--fetch-dunks`: HTTP 403, 36 rows with that reason. A synthetic unlocked page (invented 60%, labelled as a test page) filled the four DAL @ GSW moneyline rows (+0.38 at +130, −0.333 at −150) in the betsheet and the inline External EV column.
