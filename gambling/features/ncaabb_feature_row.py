@@ -215,6 +215,9 @@ def build_feature_rows(
                 tip = match["game_date"]
                 tip_source = "schedule_fallback (tip missing from paste; recovered by team-name match)"
                 reasons = [r for r in reasons if r != "No tip time parsed for this block"]
+                # The pregame check above ran before the tip was known; apply it now.
+                if tip <= captured_utc:
+                    reasons.append("Captured after scheduled tip / not a pregame quote")
         else:
             reasons.append("No matching scheduled game found for cross-check")
         row["tip_time_source"] = tip_source
@@ -246,7 +249,7 @@ def build_feature_rows(
             else:
                 row[status_key] = "Captured after scheduled tip" if tip is not None else "Missing"
             row[f"{market}_snapshot_utc"] = captured_utc.isoformat()
-            row[f"{market}_source"] = "Manual Bovada paste (bovada_paste.py)"
+            row[f"{market}_source"] = b.get("source") or "Manual Bovada paste (bovada_paste.py)"
 
         row["input_status"] = "BLOCKED: " + "; ".join(reasons) if reasons else "Ready"
         board_rows.append(row)

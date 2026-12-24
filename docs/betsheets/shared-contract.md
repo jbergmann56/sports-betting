@@ -1,5 +1,13 @@
 # Shared bet-sheet output contract
 
+## NCAABB live daily sheet · December 23, 2026
+
+`python -m gambling daily NCAABB` writes the shared contract-v2 sheet through `assemble`. It has every quoted side × the V4 champion, in the same columns as NHL, without cash columns. Preparer blocks keep their reason (`PREPARER_BLOCKED: …`).
+- **Pregame basis:** the latest quote time in the capture, recorded in the manifest `pregame_check`.
+- **Unpriced market:** keeps null EV and Kelly; it never gets a zero or an assumed price.
+
+The standard 24-column tab and cash windows are still open. See [NCAABB](../sports/ncaabb.md#live-daily-pipeline--python--m-gambling-daily-ncaabb-2026-12-23).
+
 ## NCAABB daily candidate · December 21, 2026
 
 The [season 2027 research command](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) preserves the shared eight-column display and complete workbook. Require a completed daily.json receipt with matching output hashes and cash revision before using a delivery. Keep missing quotes, blocked inputs, unevaluated V4 complements and scored nonpositive totals separate. Display T-Rank comparisons independently. Unverified V4 prices carry zero adjusted Kelly on scored rows. V5 adjusted Kelly remains unavailable. The official intake path cannot authorize scores. No replay changes original links, cash or release status.

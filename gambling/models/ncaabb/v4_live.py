@@ -47,6 +47,7 @@ def quotes_to_board(quotes: list[QuoteSide]) -> list[dict]:
             continue
         row = by_event.setdefault(q.event_id, dict(
             event_id=q.event_id, away_team=q.away, home_team=q.home,
+            source="Bovada capture quotes.csv (v4_live.quotes_to_board)",
             tip_local=q.start_utc,  # tz-aware UTC ISO string; build_feature_rows handles both
                                     # this and bovada_paste.py's naive-Central-local strings.
         ))

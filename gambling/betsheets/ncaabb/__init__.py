@@ -15,7 +15,6 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.models.ncaabb.v4_legacy import RELEASES, score_frozen_board
-from gambling.models.ncaabb.v4_live import MODEL_PATH, score_live_capture
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
 
 
@@ -35,9 +34,14 @@ def build_live_sheet(
     prior_season_label: int,
     authority: Optional[Authority] = None,
     python_executable: Optional[str] = None,
-    model_path: Path = MODEL_PATH,
+    model_path: Optional[Path] = None,
     previous=None,
 ) -> list[dict]:
+    # Imported here, not at module level: v4_live needs pandas, and the contracts CI job
+    # (openpyxl only) imports this package for build_frozen_sheet.
+    from gambling.models.ncaabb.v4_live import MODEL_PATH, score_live_capture
+
+    model_path = model_path or MODEL_PATH
     quotes, scores = score_live_capture(
         quotes_csv, current_schedule_path, prior_schedule_path, as_of_date, captured_utc,
         current_season_label, prior_season_label, python_executable, model_path,

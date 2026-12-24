@@ -65,9 +65,46 @@ These are the first pieces of the daily preparer above. They build inputs only: 
 - **`srs_slope_28d`** is not computed yet.
 - **Week boundary, confirmed by Berg on 2026-12-23.** `season_week` is 1 + whole weeks since the season's first scheduled game. No canonical NCAABB week source exists for real dates, so this definition is the standard. It decides V4's week-8 early/late cutover.
 - **Quotes are pasted, not authenticated.** The input is a manual Bovada paste, so rows built from it carry no Bovada quote time or IDs and stay unauthenticated (`MISSING_PREGAME_RECEIPT` rules apply).
-- **No end-to-end score on the pinned environment yet.** In the authoring sandbox (Python 3.10), a two-game Dec 23 row set passed every schema and timing check `score_ncaabb_v4.py` enforces. Scoring itself needs scikit-learn 1.8.0 on Python ≥ 3.11, and has not been run.
+- **End-to-end scoring:** done on 2026-12-23 through the live daily pipeline below.
 
 **Tests.** `tests/test_ncaabb_current_srs.py` (3) and `tests/test_ncaabb_feature_row.py` (5) are unittest tests. They skip without numpy, pandas and scipy, so the contracts CI job (openpyxl only) skips them. The golden-replay job, which installs `requirements-models.txt`, runs them. 8/8 passed on Windows (Python 3.12.7, scikit-learn 1.8.0) on 2026-12-23.
+
+## Live daily pipeline · `python -m gambling daily NCAABB` (2026-12-23)
+
+`gambling/pipeline/ncaabb.py` (`gambling.pipeline.ncaabb/2`) builds a sheet for any date from a capture `quotes.csv`. It uses the shared daily layout (`pipeline/common.py`), the same as NHL. It is a generalized wrapper (`UNVALIDATED_GENERALIZED_WRAPPER`): there is no golden fixture for a live date, and without a registry no row can be production.
+
+1. **Quotes:** the capture rows for NCAABB games on the slate date (Central), copied to `inputs/quotes.csv` and hashed.
+2. **Board:** `gambling/models/ncaabb/v4_live.py::quotes_to_board` groups each event's six sides into the row the feature builder expects. It keeps the real Bovada event ID, so `game_id` is `BOVADA_<event_id>`.
+3. **Features:** the current-season ratings and feature rows above.
+   - **Schedules:** fetched from the SportsDataverse release for the inferred season (`--current-schedule` / `--prior-schedule` take a local file instead).
+   - **Season label:** the year the season ends, so 2026-27 is 2027.
+4. **Scoring:** the unchanged frozen scorer, run as a subprocess.
+   - **Interpreter:** `--python` names one with scikit-learn 1.8.0 and numpy 2.x. The model file does not load under numpy 1.x. On the PC that is `C:\Github\Sports-Betting\.venv\Scripts\python.exe`.
+5. **Sheet:** `v4_legacy.adapt` (unchanged mapping) and `build_live_sheet`, through the shared `assemble`.
+
+**Pregame check.** A row is blocked when its tip is at or before the **latest quote time in the capture** (manifest `pregame_check`, basis `LATEST_QUOTE_AS_OF`). Only a capture with no quote times falls back to the run start (`RUN_STARTED_NO_QUOTE_TIME`).
+- **Why:** pipeline /1 used the run start, so a sheet built after the first tip blocked every row. That happened to the Dec 23 sheet `20261224T012637Z`: quotes at 21:49 UTC, run at 01:26 UTC, all 30 rows BLOCKED. That sheet stays as it is.
+- **Ratings:** these count only games completed before the slate date, so a late run cannot pick up same-day results.
+
+**Tips missing from a paste.** When a paste clips the shared time header, the tip is recovered from the schedule by team match. The row's `tip_time_source` records this. The recovered tip then gets the same pregame check.
+
+**Unpriced markets.** A market Bovada did not price (for example a moneyline) scores with no EV or Kelly. A price on only one side of scorer and quote still raises an error.
+
+**Verification, 2026-12-23.** The Dec 23 board (the saved `inputs/quotes.csv`, quotes at 21:49 UTC) was re-scored with `--no-record` as run `20261224T033518Z`.
+- **Scored:** 5/5 games, 30 rows.
+  - 2 QUALIFIED_NOT_WAGER_AUTHORIZED: Marquette ML −400 and St. John's ML −370, both tier B.
+  - 12 PASS, 14 NOT_EVALUATED_BY_MODEL and 2 QUOTE_NOT_OFFERED.
+- **Authority:** none, because no registry was passed.
+
+The same day's live `gambling fetch --sports NCAABB` (20:43 CT) returned `NO_EVENTS`. A real Bovada capture has not yet been scored end to end.
+
+**Open:**
+- Cash/accounts columns (item D).
+- The standard 24-column `master_betsheet_pos_ev` tab (item C).
+- A scheduler task (item E).
+- `srs_slope_28d` and the prior anchor gaps above.
+
+**Tests.** `tests/test_ncaabb_live_pipeline.py` (13). The CLI, import and unpriced-market tests run in the contracts job. The rest need numpy, pandas and scipy and run in golden-replay. The pipeline test stubs the scorer.
 
 ## Required model audit
 

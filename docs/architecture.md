@@ -176,7 +176,7 @@ The accounts linker checks the original Bovada response against fetch_attempts a
 
 ## NCAABB current-season features (in progress, 2026-12-23)
 
-`gambling/features/ncaabb_current_srs.py` computes point-in-time current-season SRS, OSRS and defensive-allowance ratings from the public SportsDataverse schedule feed. `gambling/features/ncaabb_feature_row.py` builds V4-scorer input rows from a parsed Bovada paste and those ratings. Both are input builders only: nothing calls them from a pipeline or scheduler yet. The known gaps are listed in [NCAABB](sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23).
+`gambling/features/ncaabb_current_srs.py` computes point-in-time current-season SRS, OSRS and defensive-allowance ratings from the public SportsDataverse schedule feed. `gambling/features/ncaabb_feature_row.py` builds V4-scorer input rows from a parsed Bovada paste and those ratings. `gambling/models/ncaabb/v4_live.py` and `gambling/pipeline/ncaabb.py` call them from `python -m gambling daily NCAABB` ([live pipeline](sports/ncaabb.md#live-daily-pipeline--python--m-gambling-daily-ncaabb-2026-12-23)); no scheduler task runs it yet. The known gaps are listed in [NCAABB](sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23).
 
 ## NCAABB running history
 
