@@ -106,6 +106,22 @@ The same day's live `gambling fetch --sports NCAABB` (20:43 CT) returned `NO_EVE
 
 **Tests.** `tests/test_ncaabb_live_pipeline.py` (13). The CLI, import and unpriced-market tests run in the contracts job. The rest need numpy, pandas and scipy and run in golden-replay. The pipeline test stubs the scorer.
 
+## CLI entry point, B2 live proof, and `master_betsheet_pos_ev` first cut (2026-12-24)
+
+**CLI.** `python -m gambling daily NCAABB --date <d> --capture <quotes.csv>` is wired into the shared CLI (`gambling/cli.py`): `NCAABB` added to `daily`'s sport choices, plus `--current-schedule`, `--prior-schedule` and `--python` flags that forward to `run_ncaabb_daily`. Season labels and schedule URLs default from the slate date when not given.
+
+**B2 live proof (confirmed live by Berg, not from this sandbox — it has no network path to Bovada).** `fetch --sports NCAABB` reached Bovada for real on 2026-12-23 at 23:43 CT and correctly returned `NO_EVENTS` (no NCAABB games left pregame that Christmas Eve night). `daily NCAABB` then correctly refused to score the empty capture (`BLOCKED: no capture with NCAABB quotes`) rather than fabricating a sheet. Both halves of the live chain behaved exactly as designed on a real empty board. A populated-board proof is still open — the next real D1 slate is 2026-12-28 (1 game), with real volume from 2026-12-29 — and must be run from Berg's own machine or his other local session, not from here.
+
+**`master_betsheet_pos_ev` — item C, scoped-down first cut.** `gambling/betsheets/ncaabb/master_sheet.py` reshapes the existing, already-scored `betsheet.csv` rows (nothing is rescored) into the standard 24-column layout from `claude/betsheet-standard.md`, filtered to positive EV, and `run_ncaabb_daily` writes it alongside the existing sheet as `master_betsheet_pos_ev.csv`/`.xlsx` plus `master_betsheet_notes.json`.
+- Columns 1–10, 16–19, 21 map directly from the existing row fields (Segment/Tier from `original_tier`, Qualification from `release_wager_authorized`/`release_role`/`recorded_role`, Signal Status read straight from the row's own `new_vs_previous` — no second run-diff computed here, unlike NHL's master sheet).
+- Column 11 (External baseline EV, T-Rank) and columns 12–15, 20, 22–24 (cash/accounts, item D) are a dash with the reason printed in the notes file — never fabricated, never $0, per the standard's own "unavailable values" rule.
+- NCAABB additions (SRS/OSRS/Def Allowance for both teams, D1 vs D1, Season Week, Rating As-Of Date, Tip Time Source) are joined on event ID from the per-game feature inputs that `build_feature_rows` already computes during scoring but previously discarded. `gambling/models/ncaabb/v4_live.py` gained a small additive function, `feature_inputs_for_capture`, that recomputes just that dataframe (deterministic, no extra network) so the pipeline can persist it to `inputs/features.csv` without touching `score_live_capture`'s existing, already-tested signature or behavior. A join failure (missing/unreachable schedule) degrades to a dash sheet; it never blocks the run, since `features.csv` is enrichment, not part of the scored contract.
+- **Not done** (left for the full certification migration, not attempted in this pass): run-folder/archive sealing (`run_archive.json`, SHA-256 manifest), the `archive verify`/`reproduce` CLI, and the interactive filterable HTML that the full standard specifies.
+
+**Verification, 2026-12-24.** Re-scored the saved 5-game, not-yet-played 2026-12-30 board: 2 of 30 rows were positive-EV and landed on the master sheet with T-Rank/cash columns dashed and all nine SRS/OSRS/etc. additions populated from the joined feature row. `tests/test_ncaabb_master_sheet.py` (new, 14 tests) covers the column mapping, the positive-EV filter, the Bovada-prefix strip on the feature join, and the pipeline wiring including the features-join-failure-does-not-block-the-run case. Full NCAABB suite: 56 passed, 2 skipped.
+
+**Open, unchanged from the prior entry:** cash/accounts columns (item D — deliberately not started this pass; real financial-reconciliation code with strict hash/evidence requirements and no shared cross-sport implementation to reuse, needs Berg's call on approach first), a scheduler task (item E), `srs_slope_28d`, and the prior-anchor rebuild.
+
 ## Required model audit
 
 Audit early-season feature completeness, moneyline orientation, champion vs shadow, T-Rank baseline if actually available and model-specific Kelly calibration.

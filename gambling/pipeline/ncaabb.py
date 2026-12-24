@@ -22,13 +22,15 @@ the same shared-contract sheet every other sport's pipeline produces, not yet th
 from __future__ import annotations
 
 import csv
+import json
 from datetime import date as Date, datetime, timezone
 from pathlib import Path
 from typing import Optional
 
 from gambling.betsheets.ncaabb import build_live_sheet
+from gambling.betsheets.ncaabb import master_sheet
 from gambling.features.ncaabb_current_srs import infer_season_labels, schedule_url
-from gambling.models.ncaabb.v4_live import MODEL_PATH
+from gambling.models.ncaabb.v4_live import MODEL_PATH, feature_inputs_for_capture
 from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, finish, git_commit, new_run_dir, sha,
                                       write_slate_capture)
 from gambling.scoring.sheet import Authority
@@ -93,6 +95,21 @@ def run_ncaabb_daily(
         slate_csv, current_schedule_path, prior_schedule_path, slate_date, check_utc,
         current_season_label, prior_season_label, authority, python_executable, model_path,
     )
+    # Persist the per-game feature inputs (SRS/OSRS/def-allowance, season_week, tip_time_source,
+    # etc.) that build_live_sheet computes and discards after scoring -- item C's master sheet
+    # (below) joins them back in on event_id. Best-effort: a join failure here must never block
+    # the betsheet itself (features.csv is purely an enrichment, not part of the scored contract).
+    features_csv = run_dir / "inputs" / "features.csv"
+    try:
+        feature_inputs_for_capture(
+            slate_csv, current_schedule_path, prior_schedule_path, slate_date, check_utc,
+            current_season_label, prior_season_label,
+        ).to_csv(features_csv, index=False)
+    except Exception as exc:  # noqa: BLE001 -- enrichment only, must not block the run
+        features_csv = None
+        features_error = str(exc)
+    else:
+        features_error = None
     as_of = sorted({r["quote_as_of_utc"] for r in rows if r.get("quote_as_of_utc")})
     manifest = {
         "pipeline": PIPELINE_ID, "validation_status": VALIDATION_STATUS, "sport": "NCAABB", "slate_date": slate,
@@ -117,9 +134,18 @@ def run_ncaabb_daily(
             "srs_slope_28d not computed.",
             "Prior-season anchor is a zero-prior bootstrap, not the original historical "
             "NCAABB_DB_CLEAN_REBUILT_2021_2025.csv reconstruction (not present in this checkout).",
-            "Cash/accounts columns (item D) and the standard 24-column master_betsheet_pos_ev "
-            "tab (item C) are not yet wired into this pipeline's output.",
+            "Cash/accounts columns (item D) are not yet wired into this pipeline's output.",
+            "master_betsheet_pos_ev (item C) is a scoped-down first cut (2026-12-24): existing "
+            "betsheet rows reshaped into the standard 24-column layout, with T-Rank (col 11) and "
+            "cash (cols 12-15, 20, 22-24) as dash-with-reason placeholders; not yet the full "
+            "archive-sealing/reproduce-CLI/interactive-HTML certification standard.",
         ],
         "outputs": {"games_quoted": len({r["event_id"] for r in rows if "event_id" in r})},
     }
-    return finish(run_dir, rows, manifest, now)
+    result = finish(run_dir, rows, manifest, now)
+    master_note = master_sheet.write(run_dir, rows, features_csv=features_csv, run_id=run_id)
+    if features_error:
+        master_note["features_join_error"] = features_error
+    result["outputs"]["master_betsheet_pos_ev"] = master_note
+    (run_dir / "manifest.json").write_bytes(json.dumps(result, indent=2, default=str).encode("utf-8"))
+    return result

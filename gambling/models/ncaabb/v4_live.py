@@ -33,7 +33,7 @@ from gambling.models.ncaabb.v4_legacy import CHAMPION, RELEASES, adapt
 MODEL_PATH = PACKAGE_ROOT / "legacy_models" / "ncaabb_v4" / "NCAABB_V4_PRODUCTION_CANDIDATE.joblib"
 SCORER_SCRIPT = PACKAGE_ROOT / "legacy_models" / "ncaabb_v4" / "score_ncaabb_v4.py"
 
-__all__ = ["quotes_to_board", "run_score_ncaabb_v4", "score_live_capture"]
+__all__ = ["quotes_to_board", "run_score_ncaabb_v4", "score_live_capture", "feature_inputs_for_capture"]
 
 
 def quotes_to_board(quotes: list[QuoteSide]) -> list[dict]:
@@ -89,6 +89,32 @@ def run_score_ncaabb_v4(inputs: pd.DataFrame, python_executable: Optional[str] =
         )
         with open(out_csv, newline="", encoding="utf-8") as f:
             return list(csv.DictReader(f))
+
+
+def feature_inputs_for_capture(
+    quotes_csv: Path,
+    current_schedule_path: Path,
+    prior_schedule_path: Path,
+    as_of_date: date,
+    captured_utc: datetime,
+    current_season_label: int,
+    prior_season_label: int,
+) -> pd.DataFrame:
+    """The per-game feature row dataframe (SRS/OSRS/def-allowance, season_week, tip time
+    source, etc.) ``score_live_capture`` builds and discards after scoring. Recomputed
+    here, separately and additively, purely so a run can persist it for the standard
+    sheet's NCAABB-addition columns (item C) without touching ``score_live_capture``'s
+    existing, already-tested return shape. Deterministic and cheap (no network beyond the
+    schedule loads the caller already did) -- not a second live capture."""
+    quotes = [q for q in from_capture_csv(quotes_csv, sport="NCAABB")]
+    board = quotes_to_board(quotes)
+    current_schedule = load_schedule(current_schedule_path)
+    prior_schedule = load_schedule(prior_schedule_path)
+    result = build_feature_rows(
+        board, current_schedule, prior_schedule, as_of_date, captured_utc,
+        current_season_label=current_season_label, prior_season_label=prior_season_label,
+    )
+    return result.inputs
 
 
 def score_live_capture(
