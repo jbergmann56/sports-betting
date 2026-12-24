@@ -81,5 +81,27 @@ class Morning(unittest.TestCase):
         self.assertIn("get_predictions", spec["source_kind"])
 
 
+    def test_no_games_day_is_a_clean_exit(self):
+        orig = mo.fetch_score
+        mo.fetch_score = lambda day: json.dumps({"games": []}).encode()
+        try:
+            rc = mo.main(["--db", str(self.root / "missing.sqlite"), "--data-dir", str(self.root),
+                          "--date", "2026-12-24"])
+        finally:
+            mo.fetch_score = orig
+        self.assertEqual(rc, 0)
+        (rec,) = self.root.glob("daily/NHL/runs/2026-12-24/*/morning_receipt.json")
+        self.assertEqual(json.loads(rec.read_text())["status"], "NO_GAMES")
+
+    def test_unreadable_schedule_does_not_short_circuit(self):
+        orig = mo.fetch_score
+        def boom(day):
+            raise OSError("offline")
+        mo.fetch_score = boom
+        try:
+            self.assertIsNone(mo.games_on("2026-12-26"))
+        finally:
+            mo.fetch_score = orig
+
 if __name__ == "__main__":
     unittest.main()

@@ -451,3 +451,4 @@ NHL now writes `master_betsheet_pos_ev` with the standard columns 1-24 (external
 NCAAFB scheduled run order (2026-12-24): finals fetch, capture and score (stop on failed capture), then ingest. No change to scoring or the sheet.
 
 NCAAFB run folders are sealed after publish (2026-12-24); no change to scoring or sheet content.
+- NHL `nhl morning` ends as `NO_GAMES` (exit 0) on days with no games on the official schedule; nothing is scored or recorded (2026-12-24).

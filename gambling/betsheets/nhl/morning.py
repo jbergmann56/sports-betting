@@ -104,6 +104,15 @@ def fetch_score(day: str) -> bytes:
         return r.read()
 
 
+def games_on(day: str):
+    """Number of games on the official NHL schedule for ``day``; None when the schedule cannot be read (the run then
+    proceeds and the schedule step decides)."""
+    try:
+        return len(json.loads(fetch_score(day)).get("games") or [])
+    except Exception:
+        return None
+
+
 def puckcast_spec(rows: list, date: str, endpoint: str) -> dict:
     """PuckAPI rows -> V11 external spec. ``source_url`` is V11's PuckCast provider URL (V11 checks it names the
     provider); the PuckAPI endpoint actually used is recorded in ``source_kind``."""
@@ -153,6 +162,11 @@ def run(a) -> dict:
     def save():
         (out / "morning_receipt.json").write_text(json.dumps(receipt, indent=2, default=str) + "\n", encoding="utf-8")
 
+    slate = games_on(date)
+    if slate == 0:      # holiday break or off day: nothing to price or score; not a failure
+        receipt.update(status="NO_GAMES", detail=f"official NHL schedule has no games on {date}")
+        save()
+        return receipt
     store = open_store(Path(a.db), migrate=False)
     capture_ok = None
     try:
@@ -302,7 +316,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     r = run(a)
     print(json.dumps({k: r[k] for k in ("run_id", "date", "status")} | ({"error": r["error"]} if "error" in r else {})))
-    return 0 if r["status"].startswith("COMPLETE") else 1
+    return 0 if r["status"].startswith("COMPLETE") or r["status"] == "NO_GAMES" else 1
 
 
 if __name__ == "__main__":
