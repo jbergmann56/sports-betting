@@ -295,3 +295,7 @@ Files for Tableau (overwritten by each new sheet; the timestamped run folder is 
 Point Tableau at the CSVs for the most stable schema. If a `_current` file is open (for example in Excel) when a run finishes, Windows will not let it be replaced: that file keeps the previous sheet and `<SPORT>_current.json` shows `LOCKED`; the next run updates it. Tableau extracts normally read the file without locking it.
 
 Apply on the PC, once (PowerShell, as yourself): `powershell -ExecutionPolicy Bypass -File scripts\apply_betsheet_update.ps1 -Commit <reviewed main sha>` (for 2026-12-22 a copy with the commit filled in is in `data\ops\20261223\`, outside Git). It deploys the reviewed `main` commit to the runtime worktrees (`deploy_runtime_main.ps1`, which also moves NFL), installs the NCAAFB runtime from that commit (`install_ncaafb_refresh.ps1`), then sets the triggers (`set_betsheet_schedule.ps1`). Each step saves the task definitions first and stops before changing anything if a check fails. Rollback: the `-Rollback <folder>` command each step prints.
+
+## NCAAFB scheduled run (2026-12-24)
+
+`scripts/morning_ncaafb.ps1` now follows the standard order: `results fetch --sport NCAAFB` for the last three days (a failure is logged and the run continues), then `ncaafb-refresh --include-phases` (captures the Bovada board; a failed capture writes `blocked.json` and no sheet), then `ingest --all` only after a successful run (a failure is logged, not fatal). Archive seal and `reproduce` for NCAAFB are not yet built; NCAAFB runs have no `run_archive.json`.

@@ -1429,3 +1429,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
   - [ ] Score a live row set end to end on the pinned environment.
   - [ ] Wire into a daily NCAABB pipeline (not started).
 
+
+- 2026-12-24: NCAAFB scheduled run records finals first and ingests the capture afterwards (scripts/morning_ncaafb.ps1). Not yet done: NCAAFB run archive seal and reproduce.

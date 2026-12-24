@@ -240,3 +240,7 @@ SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS 
 ### Standard short sheet (2026-12-22)
 
 `ncaafb/master_sheet.py` builds `master_betsheet_pos_ev` from sealed ledger rows and the read-only accounts database; no scoring change.
+
+### Scheduled run order (2026-12-24)
+
+Finals fetch, then capture and score, then `ingest --all`; see `docs/operations/morning-routine.md`. Seal/reproduce for NCAAFB remain open.
