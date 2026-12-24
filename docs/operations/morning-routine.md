@@ -266,7 +266,7 @@ the failed run.
 
 ## Shared runtime worktree (December 22, 2026)
 
-The NBA morning, intraday and closing-observation tasks and the NHL overnight rehearsal used to run from the main checkout, whose code could fall behind `main` and which other sessions also edit. They now run from one locked worktree, `C:\Github\.worktrees\Sports-Betting\runtime-main-<date>`, at a reviewed `main` commit. NFL runs from its own worktree at the same commit. The runtime worktree omits the tracked `data\` folder and links `data` and `.venv` to the main checkout, so the database, logs, captures and environment are unchanged.
+The NBA morning, intraday and closing-observation tasks and the NHL overnight rehearsal used to run from the main checkout, whose code could fall behind `main` and which other sessions also edit. They now run from one locked worktree, `C:\Github\.worktrees\Sports-Betting\runtime-main-<date>`, at a reviewed `main` commit. Since 2026-12-24 NFL and the NHL morning task run from the same worktree; the NFL task keeps its `set GAMBLING_DATA_DIR=...` action and only its working folder moves. The runtime worktree omits the tracked `data\` folder and links `data` and `.venv` to the main checkout, so the database, logs, captures and environment are unchanged.
 
 Deploy: `powershell -ExecutionPolicy Bypass -File scripts\deploy_runtime_main.ps1 -Commit <sha>`. It stops before changing anything if a task is missing a file in that commit, the commit lacks a migration, or a worktree already exists. Task definitions are saved to `data\backups\runtime-<stamp>\`. Rollback: `-Rollback <that folder>`. Upgrade later by deploying a new commit under a new `-Name`. The NCAAFB morning task keeps its own immutable runtime and does not open `gambling.sqlite` for writing.
 

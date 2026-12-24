@@ -1,5 +1,13 @@
 # Migration roadmap — reproducibility before automation
 
+## Runtime deploy fix: one worktree for NBA, NFL and NHL · December 24, 2026
+
+- [x] The 12/23 run of `apply_betsheet_update.ps1` stopped silently after saving task definitions, before any task changed (tasks kept running from the main checkout and the NFL v4 worktree; the NBA 4:30 PM run succeeded). Cause: under Windows PowerShell 5.1 with redirected output, `git worktree add` progress text on stderr became a terminating error. Native programs now run through `Invoke-Native` in `deploy_runtime_main.ps1` and `apply_betsheet_update.ps1`. The launcher redirects with `cmd`, not `Tee-Object`.
+- [x] NFL moves to the same runtime worktree instead of a second one. `deploy_nfl_runtime.ps1`/`register_nfl_task.ps1` would have re-registered the NFL task without its `GAMBLING_DATA_DIR` setting. Only the working folder of the existing action moves. `Gambling NHL morning` is moved too when registered. Data-folder paths in task arguments are never rewritten.
+- [x] `set_betsheet_schedule.ps1` waits up to 5 minutes for a running task instead of stopping at once.
+- [x] Default worktree name `runtime-main-20261224`. The stale registration `runtime-main-20261223` (no folder) from the stopped run is left for the worktree cleanup.
+- Verification: PowerShell 7.4 parser, 0 errors in all three scripts. The helpers were exercised in PowerShell 7.4: `git worktree add` stderr is captured without stopping, failures throw, and the path rewrite keeps `...\data` paths. Windows PowerShell 5.1 itself was not available here.
+
 ## NFL · Tableau sheet columns, Drive copy and daily checks · December 23, 2026
 
 - [x] The nfl/5 cash windows and opening price are on `master_betsheet_pos_ev`, so they reach the Tableau `_current` copy.
