@@ -635,8 +635,35 @@ def _refresh_lookback(paths: Paths) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _nba_runs_recorded_after_link(paths: Paths, accounts) -> int:
+    """NBA slates recorded after the latest link run whose run time is inside the latest import's coverage.
+
+    Such a slate can hold the pre-bet row of an imported ticket, so the link run no longer reflects the recorded
+    evidence (12/23: eight slates were recorded at 23:00 UTC by the 5 PM run, three hours after link run 7).
+    Slates run after the export's end cannot be attributed yet and do not count."""
+    import sqlite3
+    from contextlib import closing
+    with closing(sqlite3.connect(Path(accounts).resolve().as_uri() + "?mode=ro", uri=True)) as a:
+        link = a.execute("SELECT created_utc FROM link_runs ORDER BY link_run_id DESC LIMIT 1").fetchone()
+        end = a.execute("SELECT max(to_utc) FROM coverage_windows WHERE covers=1 AND status='COMPLETE'").fetchone()
+    if not link or not end or not end[0]:
+        return 0
+    with closing(sqlite3.connect(Path(paths.database).resolve().as_uri() + "?mode=ro", uri=True)) as g:
+        rows = g.execute("SELECT run_key FROM pipeline_runs WHERE sport='NBA' AND recorded_utc > ?", (link[0],)).fetchall()
+    from datetime import datetime, timezone
+
+    def run_time(key):
+        try:
+            return datetime.strptime(key.rsplit(":", 1)[1], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except (IndexError, ValueError):
+            return None
+    cutoff = datetime.fromisoformat(str(end[0]).replace("Z", "+00:00"))
+    return sum(1 for (k,) in rows if run_time(k) and run_time(k) < cutoff)
+
+
 def _refresh_links(paths: Paths) -> int:
-    """NBA morning: record sealed slates the database lacks, then relink when the latest link run is stale.
+    """NBA morning: record sealed slates the database lacks, then relink when the latest link run is stale or
+    older than a recorded slate that the latest import covers (``_nba_runs_recorded_after_link``).
 
     The sheet's cash columns read the latest link run and refuse one made by an older linker or before the latest
     passed import (``RELINK_REQUIRED``). Without this step the first run after a linker change, or after Tuesday's
@@ -653,13 +680,14 @@ def _refresh_links(paths: Paths) -> int:
         if state is None:
             print("[morning] NBA links: no link run yet; run `accounts link` once by hand", file=sys.stderr, flush=True)
             return EXIT_OK
-        if state.get("blocked") != "RELINK_REQUIRED" and not recorded:
+        late = _nba_runs_recorded_after_link(paths, accounts)
+        if state.get("blocked") != "RELINK_REQUIRED" and not recorded and not late:
             print(f"[morning] NBA links current (link run {state['link_run_id']})", file=sys.stderr, flush=True)
             return EXIT_OK
         r = link_tickets(accounts, paths.database, paths.data_dir)
         after = signal_links(accounts) or {}
         print(f"[morning] NBA links: new link run {after.get('link_run_id')} "
-              f"({'stale linker or newer import' if state.get('blocked') else f'{len(recorded)} slates recorded'}); "
+              f"({'stale linker or newer import' if state.get('blocked') else f'{len(recorded) or late} slates recorded since the last link run'}); "
               f"{after.get('blocked') or 'current'}; {len(after.get('links') or [])} settled signal links",
               file=sys.stderr, flush=True)
         _ = r
