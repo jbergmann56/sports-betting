@@ -60,6 +60,16 @@ def _publish_current(paths, sport: str, run_dir: Path) -> None:
         print(f"  {sport} _current copy not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
+def _seal_ncaafb_run(run: Path) -> None:
+    """Write run_archive.json (path, bytes, SHA-256 of every file) once the run folder is complete. Never raises."""
+    try:
+        from .pipeline import run_archive
+        digest = run_archive.seal(run)
+        print(f"  NCAAFB run sealed: {run / run_archive.ARCHIVE_INDEX} sha256 {digest}", file=sys.stderr, flush=True)
+    except Exception as exc:  # a seal problem is reported, never a failed sheet
+        print(f"  NCAAFB run not sealed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
 def cmd_ncaafb_refresh(args, paths: Paths) -> int:
     import subprocess
     from .betsheets.ncaafb.bowls import refresh
@@ -78,6 +88,7 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
                 daily = publish_daily(paths, run)
                 _publish_current(paths, "NCAAFB", run / "daily_betsheet")
                 primary = publish_primary(run, run)
+                _seal_ncaafb_run(run)
                 result = {**primary, "positive_rows": daily["positive_rows"],
                           "positive_contracts": daily["positive_contracts"], "model_rows": daily["model_rows"],
                           "capture": daily["capture"], "selection_utc": daily["selection_utc"],

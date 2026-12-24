@@ -363,5 +363,22 @@ class MasterSheet(unittest.TestCase):
         self.assertEqual(ms.bet_status(row, {}, "2026-12-22T16:00:00+00:00", "x"), "NOT_BET")
 
 
+class RunSeal(unittest.TestCase):
+    def test_seal_detects_later_change_and_never_raises(self):
+        import tempfile
+        from pathlib import Path as P
+        from gambling import cli
+        from gambling.pipeline import run_archive
+        with tempfile.TemporaryDirectory() as d:
+            run = P(d)
+            (run / "daily_betsheet").mkdir()
+            (run / "daily_betsheet" / "all.csv").write_text("a\n1\n", encoding="utf-8")
+            cli._seal_ncaafb_run(run)
+            self.assertEqual(run_archive.verify(run)["status"], "INTACT")
+            (run / "daily_betsheet" / "all.csv").write_text("a\n2\n", encoding="utf-8")
+            self.assertEqual(run_archive.verify(run)["status"], "MODIFIED")
+        cli._seal_ncaafb_run(P(d) / "missing")  # must not raise
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -244,3 +244,5 @@ SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS 
 ### Scheduled run order (2026-12-24)
 
 Finals fetch, then capture and score, then `ingest --all`; see `docs/operations/morning-routine.md`. Seal/reproduce for NCAAFB remain open.
+
+Run seal: `ncaafb-refresh` calls `run_archive.seal` on the finished run folder (2026-12-24).
