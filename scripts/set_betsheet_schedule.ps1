@@ -42,7 +42,9 @@ $found = [ordered]@{}
 foreach ($name in $plan.Keys) {
     $t = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
     if (-not $t) { Write-Host "Not registered, skipped: $name"; continue }
-    if ($t.State -eq 'Running') { throw "$name is running; try again when it finishes. Nothing was changed." }
+    $waited = 0    # 2026-12-24: wait up to 5 minutes for a running task instead of stopping at once
+    while ($t.State -eq 'Running' -and $waited -lt 60) { Start-Sleep 5; $waited++; $t = Get-ScheduledTask -TaskName $name }
+    if ($t.State -eq 'Running') { throw "$name is still running after 5 minutes; try again when it finishes. Nothing was changed." }
     $found[$name] = $t
 }
 if ($found.Count -eq 0) { throw 'No bet-sheet task is registered; nothing to change' }
