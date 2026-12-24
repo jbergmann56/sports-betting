@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.betsheets.ncaabb import build_live_sheet
+from gambling.features.ncaabb_current_srs import infer_season_labels, schedule_url
 from gambling.models.ncaabb.v4_live import MODEL_PATH
 from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, finish, git_commit, new_run_dir, sha,
                                       write_slate_capture)
@@ -39,18 +40,29 @@ def run_ncaabb_daily(
     quotes_csv: Path,
     out_root: Path,
     scoring_db: Optional[Path],
-    current_schedule_path: Path,
-    prior_schedule_path: Path,
-    current_season_label: int,
-    prior_season_label: int,
+    current_schedule_path: Optional[Path] = None,
+    prior_schedule_path: Optional[Path] = None,
+    current_season_label: Optional[int] = None,
+    prior_season_label: Optional[int] = None,
     authority: Optional[Authority] = None,
     python_executable: Optional[str] = None,
     model_path: Path = MODEL_PATH,
     now: Optional[datetime] = None,
 ) -> dict:
     started = now or datetime.now(timezone.utc)
-    Date.fromisoformat(slate)
+    slate_date = Date.fromisoformat(slate)
     quotes_csv = Path(quotes_csv)
+    # Season label and schedule default: inferred from the slate date and fetched
+    # straight from the sportsdataverse GitHub release (reachable even where Bovada/
+    # ESPN are not) when no local copy is given -- pandas.read_csv reads a URL directly.
+    if current_season_label is None or prior_season_label is None:
+        inferred_current, inferred_prior = infer_season_labels(slate_date)
+        current_season_label = current_season_label or inferred_current
+        prior_season_label = prior_season_label or inferred_prior
+    if current_schedule_path is None:
+        current_schedule_path = schedule_url(current_season_label)
+    if prior_schedule_path is None:
+        prior_schedule_path = schedule_url(prior_season_label)
     run_id, run_dir = new_run_dir(out_root, "NCAABB", slate, started)
     slate_csv = run_dir / "inputs" / "quotes.csv"
     n = write_slate_capture(quotes_csv, "NCAABB", slate, slate_csv)
@@ -59,9 +71,10 @@ def run_ncaabb_daily(
     if authority is None and scoring_db:
         authority = Authority.from_sqlite(str(scoring_db))
     rows = build_live_sheet(
-        slate_csv, current_schedule_path, prior_schedule_path, Date.fromisoformat(slate), started,
+        slate_csv, current_schedule_path, prior_schedule_path, slate_date, started,
         current_season_label, prior_season_label, authority, python_executable, model_path,
     )
+    as_of = sorted({r["quote_as_of_utc"] for r in rows if r.get("quote_as_of_utc")})
     manifest = {
         "pipeline": PIPELINE_ID, "validation_status": VALIDATION_STATUS, "sport": "NCAABB", "slate_date": slate,
         "run_id": run_id, "started_utc": started.isoformat(), "code_commit": git_commit(),
@@ -69,7 +82,9 @@ def run_ncaabb_daily(
         "authority_source": str(scoring_db) if authority is not None and scoring_db else
         ("injected" if authority is not None else "NONE (no registry: sheet statuses cannot be production)"),
         "inputs": {
-            "capture_quotes_csv": {"path": str(quotes_csv), "sha256": sha(quotes_csv)},
+            "capture_quotes_csv": {"path": str(quotes_csv), "sha256": sha(quotes_csv),
+                                   "quote_as_of_utc_min": as_of[0] if as_of else None,
+                                   "quote_as_of_utc_max": as_of[-1] if as_of else None},
             "scorer_quotes_csv": {"sha256": sha(slate_csv), "rows": n},
             "current_schedule_csv": str(current_schedule_path),
             "prior_schedule_csv": str(prior_schedule_path),
