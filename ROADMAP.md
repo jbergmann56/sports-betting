@@ -1,5 +1,20 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL · ChatGPT artifact reconciliation · December 24, 2026
+
+- [x] `docs/handoff/NFL_ARTIFACT_RECONCILIATION_2026-12-24.md`: each field and rule from ChatGPT's Nov 18 workbook audit, mapped to main (on main, overlay, not shown, not adopted, unverified). The two workbooks are not reachable from Claude Code. The Bovada source hash matches the Nov 18 raw capture from the 11/28 recovery; the nfelo source is in neither the repo nor the live DB. No parity is claimed.
+- [x] `tests/test_nfl_reconciliation_rules.py`: odds conversion, nfelo EV math and N/A cases, move from open (4 tests).
+- [x] Postseason: the frozen NFL release scores `game_type == "REG"` only (`gambling/models/nfl/live.py`), and the timetable ends the task 1/10. Scoring playoffs would need a new ChatGPT-approved release, not a schedule change.
+- [ ] ChatGPT: export the workbooks with hashes, the open-based CLV formula and the nfelo source `9772aa51…`.
+
+## Runtime deploy fix: one worktree for NBA, NFL and NHL · December 24, 2026
+
+- [x] The 12/23 run of `apply_betsheet_update.ps1` stopped silently after saving task definitions, before any task changed (tasks kept running from the main checkout and the NFL v4 worktree; the NBA 4:30 PM run succeeded). Cause: under Windows PowerShell 5.1 with redirected output, `git worktree add` progress text on stderr became a terminating error. Native programs now run through `Invoke-Native` in `deploy_runtime_main.ps1` and `apply_betsheet_update.ps1`. The launcher redirects with `cmd`, not `Tee-Object`.
+- [x] NFL moves to the same runtime worktree instead of a second one. `deploy_nfl_runtime.ps1`/`register_nfl_task.ps1` would have re-registered the NFL task without its `GAMBLING_DATA_DIR` setting. Only the working folder of the existing action moves. `Gambling NHL morning` is moved too when registered. Data-folder paths in task arguments are never rewritten.
+- [x] `set_betsheet_schedule.ps1` waits up to 5 minutes for a running task instead of stopping at once.
+- [x] Default worktree name `runtime-main-20261224`. The stale registration `runtime-main-20261223` (no folder) from the stopped run is left for the worktree cleanup.
+- Verification: PowerShell 7.4 parser, 0 errors in all three scripts. The helpers were exercised in PowerShell 7.4: `git worktree add` stderr is captured without stopping, failures throw, and the path rewrite keeps `...\data` paths. Windows PowerShell 5.1 itself was not available here.
+
 ## NCAABB · live daily pipeline · December 23, 2026
 
 - [x] `python -m gambling daily NCAABB --date <d>`: capture → current-season ratings → unchanged frozen V4 scorer → shared sheet ([details](docs/sports/ncaabb.md#live-daily-pipeline--python--m-gambling-daily-ncaabb-2026-12-23)).
@@ -1411,6 +1426,7 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - [ ] Apply on the PC: `scripts\apply_betsheet_update.ps1 -Commit <sha>` (copy with the commit filled in: `data\ops\20261223\run.cmd`; runtime deploy at the merged commit, NCAAFB runtime install, triggers).
 - [ ] NHL (build A) and NCAABB automated runs: call `current_copy.publish` and register at 7:00 AM / 4:30 PM when built.
 
+- 2026-12-22: NCAAFB schedule window extended to the 2027-01-25 CFP final (was 2026-12-12, which disabled the task during bowl season). Proposed; awaiting Berg's confirmation of the setting change. Tests: test_betsheet_schedule 3 OK.
 - 2026-12-22: NCAAFB standard short sheet (master_betsheet_pos_ev, columns 1-24 plus additions) in the daily workbook and run folder. Tests: NCAAFB subset 312 OK (5 skipped). Not yet done: look-back columns (research), reproduce check, certification.
 
 - 2026-12-23: `morning NBA` records sealed slates and relinks when the link run is stale (no hand-run `accounts link` after a linker change or Tuesday import); stale portable-runtime text in `docs/sports/nba.md` marked historical. `tests.test_cli_morning` 20 OK; scratch-copy relink 4 → 5, second call no-op.
@@ -1429,3 +1445,7 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
   - [ ] Score a live row set end to end on the pinned environment.
   - [ ] Wire into a daily NCAABB pipeline (not started).
 
+
+- 2026-12-24: NCAAFB scheduled run records finals first and ingests the capture afterwards (scripts/morning_ncaafb.ps1). Not yet done: NCAAFB run archive seal and reproduce.
+
+- 2026-12-24: NCAAFB runs are sealed with run_archive.json after publish; archive verify works on them. Not done: NCAAFB reproduce comparison, backfill of older runs.

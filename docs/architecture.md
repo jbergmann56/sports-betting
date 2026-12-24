@@ -202,3 +202,7 @@ NCAAFB workbook (2026-12-22): `morning_phases.publish_daily` passes `cash_view.r
 SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
 
 `morning_phases.publish_daily` adds `master_sheet.report_tables(rows, changes, accounts_db)` as the first workbook report (2026-12-22).
+
+`scripts/morning_ncaafb.ps1` runs results fetch, `ncaafb-refresh` and `ingest --all` in that order (2026-12-24).
+
+`cmd_ncaafb_refresh` seals the run folder through `pipeline/run_archive` (2026-12-24).
