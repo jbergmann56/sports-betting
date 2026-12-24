@@ -1442,3 +1442,4 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-24: NCAAFB runs are sealed with run_archive.json after publish; archive verify works on them. Not done: NCAAFB reproduce comparison, backfill of older runs.
 
 - 2026-12-24: NBA morning relinks when slates were recorded after the latest link run (12/23: eight slates recorded three hours after link run 7). Rehearsal on live-database copies: every cohort equals the verified 12/22 figures. `tests.test_cli_morning` OK.
+- 2026-12-24 NHL F prep: `scripts/nhl_certify_run.py` (structural checks plus a pinned-stack rescore; the Dec 14 real run reproduced within 2.2e-16). `nhl morning` exits as `NO_GAMES` on days with no games, and `morning_nhl.bat` logs a structural check. Tests: test_nhl_certify 3 OK, test_nhl_morning 6 OK.
