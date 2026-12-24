@@ -333,6 +333,17 @@ def adjusted_kelly(r: Mapping) -> tuple:
     return None, DASH
 
 
+def _american_text(odds):
+    """-110.0 -> '-110', 270.0 -> '+270' (display only); blank stays blank."""
+    if odds in (None, ""):
+        return None
+    try:
+        v = float(odds)
+    except (TypeError, ValueError):
+        return str(odds)
+    return f"{int(round(v)):+d}"
+
+
 def _ct_text(utc):
     """UTC ISO instant -> 'MM/DD h:mm AM CT'; blank stays blank."""
     if not utc:
@@ -403,7 +414,7 @@ def short_rows(built: list[dict], positive: list[dict], pnl_current_to: Optional
                "4W Bets": r.get("nfl_cash_4w_bets"), "4W Cash P&L": r.get("nfl_cash_4w_pnl"),
                "4W Coverage": r.get("nfl_cash_4w_status"), "YTD Bets": r.get("nfl_cash_ytd_bets"),
                "YTD Cash P&L": r.get("nfl_cash_ytd_pnl"), "YTD Coverage": r.get("nfl_cash_ytd_status"),
-               "Opening Line": r.get("nfl_open_line"), "Opening Odds": r.get("nfl_open_odds"),
+               "Opening Line": r.get("nfl_open_line"), "Opening Odds": _american_text(r.get("nfl_open_odds")),
                "Opening Quote CT": _ct_text(r.get("nfl_open_as_of_utc")),
                "Line From Open": r.get("nfl_open_line_change"),
                "Price From Open (decimal)": r.get("nfl_open_decimal_change")}
