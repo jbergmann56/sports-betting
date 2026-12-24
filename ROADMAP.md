@@ -1431,3 +1431,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 
 
 - 2026-12-24: NCAAFB scheduled run records finals first and ingests the capture afterwards (scripts/morning_ncaafb.ps1). Not yet done: NCAAFB run archive seal and reproduce.
+
+- 2026-12-24: NCAAFB runs are sealed with run_archive.json after publish; archive verify works on them. Not done: NCAAFB reproduce comparison, backfill of older runs.
