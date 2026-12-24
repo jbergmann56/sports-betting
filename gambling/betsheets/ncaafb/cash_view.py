@@ -151,3 +151,24 @@ def cell(row: dict, label: str) -> Optional[dict]:
         return None
     bets, pnl = row.get(HEADERS[FIELDS.index(lo + "_bets")]), row.get(HEADERS[FIELDS.index(lo + "_pnl")])
     return None if bets is None or pnl is None else dict(bets=int(bets), pnl=float(pnl))
+
+
+def ticket_links(accounts_db: Optional[Path], link_run_id) -> dict:
+    """Primary NCAAFB ticket links of one link run keyed by (event_id, market, side), read-only (Bet Status)."""
+    if accounts_db is None or link_run_id is None or not Path(accounts_db).is_file():
+        return {}
+    try:
+        con = sqlite3.connect(f"file:{Path(accounts_db).as_posix()}?mode=ro", uri=True)
+        try:
+            out: dict = {}
+            for event, market, side, status, result, line, price in con.execute(
+                    "SELECT event_id, market, side, ticket_status, result, line_placed, price_placed "
+                    "FROM ticket_sheet_links WHERE link_run_id=? AND sport='NCAAFB' AND is_primary=1 "
+                    "AND event_id IS NOT NULL", (link_run_id,)):
+                out.setdefault((str(event), market, side), []).append(
+                    dict(ticket_status=status, result=result, line_placed=line, price_placed=price))
+            return out
+        finally:
+            con.close()
+    except (OSError, sqlite3.Error):
+        return {}

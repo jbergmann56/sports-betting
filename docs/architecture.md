@@ -50,7 +50,9 @@ Register release and artifact hashes → fix feature cutoff/snapshot → compare
 
 - `gambling/pipeline/` — daily pipelines (`nba.py`, `nhl.py`, `nfl.py`, shared `common.py`): capture → unchanged frozen scorer → complete bet sheet, with a hashed run manifest in a new run folder. Status `UNVALIDATED_GENERALIZED_WRAPPER` until dual-run and validation. `record.py` appends each run to `pipeline_runs` / `pipeline_sheet_rows` (migration 0009).
 - `gambling/accounts/cash_windows.py` — 4W and YTD settlement windows for the sheets' cash columns; 2026 YTD starts at the tracked start (September 19, or September 20 where opening-day evidence is absent), later years on January 1 (`docs/betsheets/tracked-cash.md`).
-- `gambling/accounts/sheet_links.py` (linker /6: the latest pre-bet run is credited for every release in it) — links each ticket of the latest passed import to the sealed bet-sheet row it was bet from (`docs/betsheets/attribution-spec.md`; accounts migration `0005_ticket_sheet_links`, append-only link runs). Reads the scoring database and run folders read-only; feeds the sheets' Actual Cash P&L.
+- `gambling/accounts/sheet_links.py` (linker /8: the latest pre-bet run is credited for every release in it; /7 adds NHL; /8 adds the separate `user_paste_prebet` table) — links each ticket of the latest passed import to the sealed bet-sheet row it was bet from (`docs/betsheets/attribution-spec.md`; accounts migration `0005_ticket_sheet_links`, append-only link runs). Reads the scoring database and run folders read-only; feeds the sheets' Actual Cash P&L.
+- `gambling/accounts/paste_links.py` — linker /8 `user_paste_prebet` links: NHL runs pinned in the modeldata store and NCAAFB pasted-board folders, linked only when the strict result has no credit; written to `ticket_paste_links` (accounts migration `0007`), never primary and never sheet cash.
+- `gambling/accounts/nhl_rows.py` — sealed NHL V11 morning-run rows (`link_receipt.json`) in the linker's shape; V11 abbreviations mapped to Bovada names. `gambling/accounts/nhl_cash.py` — NHL master-sheet actual cash (YTD cohort) and per-contract Bet Status from the latest current link run (read-only).
 - `gambling/accounts/weekly_report.py` — weekly P&L package for ChatGPT (segment P&L for the Monday–Sunday CT report week and to date, links, unattributed, look-back, manifest reconciled to the import's raw tickets); written to Google Drive, never the repository.
 - `gambling/accounts/nonsports.py` — DQ-14 raw non-sports ledger; treatment per raw category learned from the baseline and verified to the cent (migration `0004_raw_non_sports`). Zero-P&L label disagreements in the baseline are logged, not gate failures.
 - `gambling/accounts/ledger.py` — DQ-13 raw ticket ledger (one row per bet reference from raw sportsbook transactions), cross-checked to the cent against the P&L baseline (migration `0003_raw_tickets`).
@@ -172,6 +174,10 @@ The NFL archive replay dispatches by stored pipeline version. Versions 1–3 pre
 
 The accounts linker checks the original Bovada response against fetch_attempts and quote_observations, then requires placement before both recorded starts or the event-specific reviewed official bound. The existing append-only schema stores detailed evidence in reason. No migration. See the [P0 verification](reconciliation/2026-12-21-nba-p0-verification.md).
 
+## NCAABB current-season features (in progress, 2026-12-23)
+
+`gambling/features/ncaabb_current_srs.py` computes point-in-time current-season SRS, OSRS and defensive-allowance ratings from the public SportsDataverse schedule feed. `gambling/features/ncaabb_feature_row.py` builds V4-scorer input rows from a parsed Bovada paste and those ratings. Both are input builders only: nothing calls them from a pipeline or scheduler yet. The known gaps are listed in [NCAABB](sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23).
+
 ## NCAABB running history
 
 An optional private ncaabb.json beside the accounts database enables the original-score ledger. The configuration names accounts, model and store (a dedicated ncaabb_history.sqlite) as absolute paths. Its evidence mapping binds review, archive_a, archive_b and the reviewed scoring ZIP filenames to path and sha256. Keep all these inputs and outputs outside version control. The review hash freezes the initial verified set. New receipts come from exact champion account links, recorded baseline scores or explicit original_prebet references. Both release aliases must resolve to the registered V4 release.
@@ -194,3 +200,5 @@ NCAAFB workbook (2026-12-22): `morning_phases.publish_daily` passes `cash_view.r
 `morning_phases.publish_daily` also adds `model_comparison.report_tables(rows)` to the workbook reports (2026-12-22).
 
 SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
+
+`morning_phases.publish_daily` adds `master_sheet.report_tables(rows, changes, accounts_db)` as the first workbook report (2026-12-22).

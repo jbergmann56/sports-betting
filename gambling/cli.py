@@ -624,6 +624,40 @@ def _refresh_lookback(paths: Paths) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _refresh_links(paths: Paths) -> int:
+    """NBA morning: record sealed slates the database lacks, then relink when the latest link run is stale.
+
+    The sheet's cash columns read the latest link run and refuse one made by an older linker or before the latest
+    passed import (``RELINK_REQUIRED``). Without this step the first run after a linker change, or after Tuesday's
+    import, showed no cash until ``accounts link`` was run by hand. Link runs are append-only and use the latest
+    passed import only; a failure is reported and the sheet still runs."""
+    accounts = paths.data_dir / "accounts" / "accounts.sqlite"
+    if not accounts.exists() or not paths.database.exists():
+        print("[morning] NBA links skipped: no accounts or scoring database", file=sys.stderr, flush=True)
+        return EXIT_OK
+    try:
+        from .accounts.sheet_links import link_tickets, signal_links
+        recorded = _record_unrecorded_nba_slates(paths)
+        state = signal_links(accounts)
+        if state is None:
+            print("[morning] NBA links: no link run yet; run `accounts link` once by hand", file=sys.stderr, flush=True)
+            return EXIT_OK
+        if state.get("blocked") != "RELINK_REQUIRED" and not recorded:
+            print(f"[morning] NBA links current (link run {state['link_run_id']})", file=sys.stderr, flush=True)
+            return EXIT_OK
+        r = link_tickets(accounts, paths.database, paths.data_dir)
+        after = signal_links(accounts) or {}
+        print(f"[morning] NBA links: new link run {after.get('link_run_id')} "
+              f"({'stale linker or newer import' if state.get('blocked') else f'{len(recorded)} slates recorded'}); "
+              f"{after.get('blocked') or 'current'}; {len(after.get('links') or [])} settled signal links",
+              file=sys.stderr, flush=True)
+        _ = r
+        return EXIT_CHECK_FAILED if after.get("blocked") else EXIT_OK
+    except Exception as exc:  # noqa: BLE001 - the sheet still runs; its cash columns then say why
+        print(f"[morning] NBA links failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        return EXIT_CHECK_FAILED
+
+
 def _central_today():
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -638,7 +672,8 @@ def cmd_morning(args, paths: Paths) -> int:
        A results error is reported and the run continues: the daily pipeline itself refuses stale history
        (and falls back to Basketball-Reference for NBA).
     2. NBA only: rebuild the look-back cash report from the accounts database (a failure is reported and the
-       run continues on the previous report).
+       run continues on the previous report); then record sealed slates the database lacks and relink when the
+       latest link run is stale (``_refresh_links``; skipped with ``--no-record``; never fatal).
     3. Lines: ``fetch --sports <sport>`` captures the Bovada board, unless ``--board FILE --as-of UTC`` supplies a
        pasted board instead. If the capture fails the routine stops: no sheet from an old board. ``ingest --all``
        then loads every not-yet-ingested capture into the line-history tables (an error is reported, not fatal).
@@ -662,6 +697,8 @@ def cmd_morning(args, paths: Paths) -> int:
                   ["results", "fetch", "--sport", sport, "--date", first.isoformat(), "--through", last.isoformat()])]
         if sport == "NBA":
             steps.append(("lookback", None))
+            if not args.no_record:
+                steps.append(("links", None))
         sheet = ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else [])
         if args.board:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
@@ -705,7 +742,10 @@ def cmd_morning(args, paths: Paths) -> int:
                         print(f"[morning] {sport} sheet {slate} exited {rc}", file=sys.stderr, flush=True)
                         worst = rc
                 continue
-            if argv is None:
+            if argv is None and name == "links":
+                print(f"[morning] {sport} links: record sealed slates, relink if stale", file=sys.stderr, flush=True)
+                rc = _refresh_links(paths)
+            elif argv is None:
                 print(f"[morning] {sport} {name}: refresh the look-back cash report", file=sys.stderr, flush=True)
                 rc = _refresh_lookback(paths)
             else:
@@ -716,7 +756,7 @@ def cmd_morning(args, paths: Paths) -> int:
             if rc != EXIT_OK:
                 print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
                 worst = rc
-                if name not in ("results", "lookback", "ingest"):
+                if name not in ("results", "lookback", "links", "ingest"):
                     break
         if capture_rc is not None:
             _record_capture_status(paths, sport, capture_rc, capture_started)

@@ -108,3 +108,55 @@ class NhlResults(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ROWS = """2026-10-13,2026020092,2,OFF,2026-10-13T22:30:00Z,BUF,MTL,3,4,SO
+2026-10-13,2026020093,2,OFF,2026-10-13T22:45:00Z,WSH,CAR,2,4,REG
+2026-10-17,2026020126,2,OFF,2026-10-17T23:00:00Z,BUF,MTL,3,4,OT
+2026-10-17,2026020125,2,OFF,2026-10-17T23:00:00Z,NYI,TOR,4,1,REG
+"""
+RECEIPTS = """2026-10-13,200,128816,cf5c8327e027d04333e09fd65b9a140f8763760fb5e210d60d1c8054b1ff9095,2026-12-23T05:14:39.087Z,16
+2026-10-17,200,98225,77c268c8444f011f0fff23526a09f540325e9c22fb6fa18a5e3322e4c84a9c1b,2026-12-23T05:14:39.917Z,14
+"""
+
+
+class OfficialResults(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        db = Path(self.tmp.name) / "g.sqlite"
+        con = connect(db)
+        apply_migrations(con)
+        con.close()
+        self.store = open_store(db, migrate=False)
+
+    def tearDown(self):
+        self.store.con.close()
+        self.tmp.cleanup()
+
+    def test_rematch_with_same_score_and_distinct_ids_is_not_quarantined(self):
+        rows = nr.official_rows(ROWS, RECEIPTS)
+        clean, quarantined = nr.split(rows)
+        self.assertEqual((len(clean), len(quarantined)), (4, 0))
+        # Without game IDs the same pair is quarantined, as before.
+        bare = [{k: v for k, v in r.items() if k != "game_id"} for r in rows]
+        self.assertEqual(len(nr.split(bare)[1]), 2)
+        dup = rows + [dict(rows[0], date="2026-10-14")]
+        self.assertIn("DUPLICATE_GAME_ID", nr.split(dup)[1][0]["reason"])
+
+    def test_register_official_is_staged_point_in_time_and_idempotent(self):
+        first = nr.register_official(self.store, ROWS.encode(), RECEIPTS.encode())
+        again = nr.register_official(self.store, ROWS.encode(), RECEIPTS.encode())
+        self.assertEqual(first["rows"], 4)
+        self.assertEqual(first["status"], "STAGED")
+        self.assertFalse(first["already_registered"])
+        self.assertTrue(again["already_registered"])
+        self.assertEqual(first["version_id"], again["version_id"])
+        v = self.store.fetchone("SELECT available_from_utc, key_columns FROM md_dataset_versions WHERE version_id = ?",
+                                (first["version_id"],))
+        self.assertEqual(v[0], "2026-12-23T05:14:39.917Z")
+
+    def test_official_rows_refuse_nonfinal_and_missing_receipt(self):
+        with self.assertRaisesRegex(ValueError, "not a final"):
+            nr.official_rows(ROWS.replace("OFF", "LIVE", 1), RECEIPTS)
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            nr.official_rows(ROWS, RECEIPTS.splitlines()[0] + "\n")

@@ -1,5 +1,13 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL · Tableau sheet columns, Drive copy and daily checks · December 23, 2026
+
+- [x] The nfl/5 cash windows and opening price are on `master_betsheet_pos_ev`, so they reach the Tableau `_current` copy.
+- [x] `morning_nfl.bat` copies NFL run folders to Drive after each run, and runs the read-only latest-run verification and the seven-day schedule proof (`data\logs\nfl-checks.log`, `nfl-phase10-latest.json`).
+- [x] The schedule proof reads `scripts/betsheet_schedule.json` from 12/23 (7:30 AM only, through 1/10). Before this, it would have counted the removed game-day triggers as missed runs.
+- [ ] Deploy on the PC with `apply_betsheet_update.ps1 -Commit <merged sha>`, then the first scheduled v5 run and checks on 12/23.
+- No score, tier, release, authorization or sizing change.
+
 ## D1 · NBA scheduler branch reconciled into `main` · December 22, 2026
 
 - [x] Merged `local/nba-deploy-20261218` (`af996cc`, 14 squashed deploy commits) into `main`. Branch-only work now on `main`: NBA CLV game coverage and the prospective 75-second final sample, R3 shadow-total and live-flag records, and the December 20–21 NBA status lines. Main keeps linker /6, NCAAFB file rows and the #146 tracked-YTD port (identical to the branch code). No score, tier, release, authorization or sizing change.
@@ -1378,7 +1386,10 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - [ ] Not merged: `codex/nhl-plan-b-continuation` (`a43c127`, Dec 1) as a branch. It rewrites shared core files (`gambling/db/migrate.py`, `gambling/modeldata/store.py`, `gambling/scoring/sheet.py`, `tests/golden/replay.py`) that `main` has since developed differently. Its two NHL capture fixes are ported (#150).
 - [x] R4 (2026-12-22): ChatGPT Dec 14-18 runs pinned (7 `RESEARCH` runs, MATCH), Dec 14-18 pregame paper snapshots archived into child state checkpoint `c976ca27…` (5 single-game, 4 Grand Salami; Dec 11-13 have no run), 50 PuckCast/MomentumNHL/NHL score capture files registered. `scripts/nhl_r4_chatgpt_transfer.py`; details in `docs/sports/nhl.md` (R4). Pin guard: CSV per-column check (model ledgers no longer excluded for `authorized_stake_usd`), JSON link/zero-string rules, display/log text scan. `scripts/modeldata_delta.py` moves verified appended rows into the live DB natively (backup, one transaction, refuse on conflict, re-hash). Tests: `tests.test_nhl_run_pins` 13 OK, `tests.test_modeldata_delta` 3 OK, full suite 1,917 OK (74 skipped).
 - [ ] R4 live apply: run `data\nhl_inline\r4_transfer\apply_r4.cmd` on the PC (delta `e364d256…`); rehearsed on a live copy (identical tables, re-apply 0, 16 NHL runs MATCH).
-- [ ] MomentumNHL: V11 parser reads 0 of 9 games from the current page (Dec 19 capture); build a parser for the current layout before the MomentumNHL EV column can fill.
+- [x] R5 (2026-12-22): official NHL finals Sep 29-Dec 22 (599 games, browser fetch, per-date hashes) registered as `NHL/GAME_RESULTS_OFFICIAL` (STAGED, 0 quarantined); quarantine rule respects distinct official game IDs. Tests: `tests.test_nhl_results` 10 OK.
+- [x] B (2026-12-22): V11 state child checkpoint `2a26188d…` (Dec 5-21 finals; 110 Dec 14-18 paper settlements); `scripts/nhl_state_continue.py`. Grand Salami Dec 14-17 pending native HTTP finals (first `morning NHL` run).
+- [ ] R5/B live apply: `data\nhl_inline\r5\apply_r5.cmd` (delta `ffb3a1c0…`). `scripts/modeldata_delta.py` now covers dataset tables; tests `tests.test_modeldata_delta` 4 OK; full suite 1,932 OK (74 skipped).
+- [x] C (2026-12-23): `gambling/betsheets/nhl/master_sheet.py` writes the standard `master_betsheet_pos_ev` (columns 1-24 + NHL additions) and `betsheet_v1.csv` in every `paste` run; Signal Status vs `NHL_PREVIOUS_RUN`. `python -m gambling nhl momentum` parses the current MomentumNHL page into the V11 external spec (all games on six real captures; frozen V11 `load_spec` accepts it). Tests: `tests.test_nhl_master_sheet` 3 OK, `tests.test_nhl_momentum` 3 OK; full suite 1949 OK (74 skipped).
 - Reconciliation evidence: `docs/inventory/NHL_RECONCILIATION_20261222.md` (private PC copy) / project doc `claude/NHL_RECONCILIATION_20261222.md`.
 
 - 2026-12-22: NBA D&T EV from a games-page capture in the existing daily run (`--dunks-page`/`--fetch-dunks`, `gambling/pipeline/nba_dunks.py`); moneyline only; contract keeps specific D&T reasons. Public pregame Win/margin cells verified subscriber-only and scripted fetches 403, so the real 12/22 run had 0 of 36 rows with D&T EV (4 locked, 8 not pregame, 24 no spread/total conversion). `tests.test_nba_dunks` 16 OK; NBA/contract subset 197 OK.
@@ -1392,3 +1403,21 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - [ ] NHL (build A) and NCAABB automated runs: call `current_copy.publish` and register at 7:00 AM / 4:30 PM when built.
 
 - 2026-12-22: NCAAFB schedule window extended to the 2027-01-25 CFP final (was 2026-12-12, which disabled the task during bowl season). Proposed; awaiting Berg's confirmation of the setting change. Tests: test_betsheet_schedule 3 OK.
+- 2026-12-22: NCAAFB standard short sheet (master_betsheet_pos_ev, columns 1-24 plus additions) in the daily workbook and run folder. Tests: NCAAFB subset 312 OK (5 skipped). Not yet done: look-back columns (research), reproduce check, certification.
+
+- 2026-12-23: `morning NBA` records sealed slates and relinks when the link run is stale (no hand-run `accounts link` after a linker change or Tuesday import); stale portable-runtime text in `docs/sports/nba.md` marked historical. `tests.test_cli_morning` 20 OK; scratch-copy relink 4 → 5, second call no-op.
+
+- 2026-12-23 NHL A+E: `nhl morning` orchestrator plus the `Gambling NHL morning` task (7:00 AM and 4:30 PM, regular season). The offline rehearsal passed; the first live run is pending on Windows. Tests: test_nhl_morning 4 OK, test_betsheet_schedule OK.
+- 2026-12-23 NHL D: account linker /7 adds NHL (sealed `nhl morning` runs only, research attribution). The master sheet fills actual cash columns 12–15 (YTD cohort) and Bet Status. Tests: test_nhl_links 9 OK; linker and weekly-report fixtures updated (the NHL ticket moves from UNSUPPORTED_SPORT to PRE_ARCHIVE).
+- 2026-12-23 Linker /8 `user_paste_prebet` (approved separate basis, NHL and NCAAFB): `gambling/accounts/paste_links.py`, accounts migration `0007_ticket_paste_links`, weekly report /4 (`user_paste_links.csv`, `user_paste_segment_pnl.csv`). Strict `ticket_sheet_links` rows identical to /7 on a copy of the live accounts DB (1,845 rows); 84 NHL tickets gain paste links (66 exact, 17 price difference, 1 against model), 0 NCAAFB. Tests: test_paste_links 7 OK; with the linker, NHL, NCAAFB and weekly-report suites 86 OK.
+  - [ ] Deploy to the scheduler checkout before any `accounts link` applies `0007` to the live accounts DB.
+- 2026-12-23 NCAABB daily preparer, first pieces ([details](docs/sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23)):
+  - [x] Point-in-time current-season SRS/OSRS/def-allowance generator (`gambling/features/ncaabb_current_srs.py`).
+  - [x] V4 feature-row builder from a parsed Bovada paste (`gambling/features/ncaabb_feature_row.py`).
+  - Tests: `tests/test_ncaabb_current_srs.py` 3 and `tests/test_ncaabb_feature_row.py` 5 (unittest; moved from `scripts/`). 8/8 OK on Windows; the CI golden-replay job runs them with the pinned model environment.
+  - [x] `season_week` definition confirmed by Berg on 2026-12-23 (1 + whole weeks since the season's first game; decides V4's week-8 cutover).
+  - [ ] Replace the zero prior anchor with the historical 2021–2025 rebuild, or measure its effect on V4.
+  - [ ] Compute `srs_slope_28d`.
+  - [ ] Score a live row set end to end on the pinned environment.
+  - [ ] Wire into a daily NCAABB pipeline (not started).
+

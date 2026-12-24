@@ -33,6 +33,12 @@ conversation history before declaring evidence missing:
 - Never infer model attribution from a settlement export by team, date, market,
   or price alone. Require an explicit verified prediction/ticket link; otherwise
   preserve cash P&L and model results as separate unlinked records.
+- Approved exception (2026-12-23): NHL and NCAAFB tickets may be linked to
+  user-pasted runs under the separate basis `user_paste_prebet`. These links
+  are research attribution only, stored apart from `original_prebet` links,
+  never primary, and never feed sheet cash, 4W or YTD columns. The quote time
+  stays unknown and is bounded by the run's ingest time. See the
+  [attribution spec](betsheets/attribution-spec.md#user-paste-pre-bet-links--user_paste_prebet-linker-8-2026-12-23).
 - If a pregame receipt is absent from both the betsheet chats and settlement
   evidence, do not hold the board open waiting for one: exclude that quote or
   wager from eligible scoring/attribution, retain an audit-only excluded row

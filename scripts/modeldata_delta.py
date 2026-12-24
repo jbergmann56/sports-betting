@@ -4,7 +4,7 @@ Some work (an R4-style transfer, for example) has to run where the live ``gambli
 safely, such as a shell whose SQLite locks are invisible to the Windows scheduler. Run it against a copy there,
 verify it, then:
 
-  export  rows present in AFTER and not in BEFORE, for the append-only ``md_*`` tables below; every BEFORE row
+  export  rows present in AFTER and not in BEFORE, for the append-only ``md_*`` tables below (sources, runs, datasets); every BEFORE row
           must be unchanged in AFTER (the work only appended). Writes a small delta SQLite + its SHA-256.
   apply   on the live database (natively, so locks are shared with other writers): back it up with the SQLite
           backup API, then in one IMMEDIATE transaction insert each delta row that is absent and require an
@@ -33,7 +33,15 @@ TABLES = [
     ("md_model_runs", ("run_id",)),
     ("md_run_releases", ("run_id", "release_id")),
     ("md_run_inputs", ("run_id", "stage_path")),
+    ("md_datasets", ("dataset_id",)),
+    ("md_dataset_versions", ("version_id",)),
+    ("md_dataset_columns", ("version_id", "ordinal")),
+    ("md_dataset_rows", ("version_id", "row_no")),
+    ("md_dataset_version_events", ("event_id",)),
 ]
+# Dataset version and event ids are AUTOINCREMENT integers: if the live database gained other versions after the
+# working copy was taken, an id in the delta can already exist with different content, and apply refuses (no
+# partial write). Re-run the work on a fresh copy then.
 
 
 class DeltaError(Exception):
@@ -140,6 +148,12 @@ def apply(delta: Path, db: Path, backup_dir: Path | None) -> dict:
             missing += con.execute(
                 "SELECT COUNT(*) FROM md_run_releases r LEFT JOIN model_releases m ON m.release_id = r.release_id "
                 "WHERE m.release_id IS NULL").fetchone()[0]
+            missing += con.execute(
+                "SELECT COUNT(*) FROM md_dataset_versions v LEFT JOIN md_source_files s ON s.sha256 = v.source_sha256 "
+                "WHERE s.sha256 IS NULL").fetchone()[0]
+            missing += con.execute(
+                "SELECT COUNT(*) FROM md_dataset_versions v LEFT JOIN md_datasets d ON d.dataset_id = v.dataset_id "
+                "WHERE d.dataset_id IS NULL").fetchone()[0]
             if missing:
                 raise DeltaError(f"{missing} unresolved references after insert")
             con.execute("COMMIT")
