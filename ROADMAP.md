@@ -1,5 +1,12 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL · ChatGPT artifact reconciliation · December 24, 2026
+
+- [x] `docs/handoff/NFL_ARTIFACT_RECONCILIATION_2026-12-24.md`: each field and rule from ChatGPT's Nov 18 workbook audit, mapped to main (on main, overlay, not shown, not adopted, unverified). The two workbooks are not reachable from Claude Code. The Bovada source hash matches the Nov 18 raw capture from the 11/28 recovery; the nfelo source is in neither the repo nor the live DB. No parity is claimed.
+- [x] `tests/test_nfl_reconciliation_rules.py`: odds conversion, nfelo EV math and N/A cases, move from open (4 tests).
+- [x] Postseason: the frozen NFL release scores `game_type == "REG"` only (`gambling/models/nfl/live.py`), and the timetable ends the task 1/10. Scoring playoffs would need a new ChatGPT-approved release, not a schedule change.
+- [ ] ChatGPT: export the workbooks with hashes, the open-based CLV formula and the nfelo source `9772aa51…`.
+
 ## Runtime deploy fix: one worktree for NBA, NFL and NHL · December 24, 2026
 
 - [x] The 12/23 run of `apply_betsheet_update.ps1` stopped silently after saving task definitions, before any task changed (tasks kept running from the main checkout and the NFL v4 worktree; the NBA 4:30 PM run succeeded). Cause: under Windows PowerShell 5.1 with redirected output, `git worktree add` progress text on stderr became a terminating error. Native programs now run through `Invoke-Native` in `deploy_runtime_main.ps1` and `apply_betsheet_update.ps1`. The launcher redirects with `cmd`, not `Tee-Object`.
