@@ -103,7 +103,7 @@ class MorningTests(unittest.TestCase):
 
 class RefreshLinks(unittest.TestCase):
     """`_refresh_links`: relink only when the latest link run is stale or new slates were recorded."""
-    def go(self, state, recorded=(), after=None):
+    def go(self, state, recorded=(), after=None, late=0):
         import tempfile
         from pathlib import Path
         d = Path(tempfile.mkdtemp())
@@ -114,6 +114,7 @@ class RefreshLinks(unittest.TestCase):
         linked = []
         seq = iter([state, after if after is not None else {"link_run_id": 9, "links": [1, 2]}])
         with mock.patch.object(cli, "_record_unrecorded_nba_slates", lambda p: list(recorded)), \
+                mock.patch.object(cli, "_nba_runs_recorded_after_link", lambda p, a: late), \
                 mock.patch("gambling.accounts.sheet_links.signal_links", lambda a: next(seq)), \
                 mock.patch("gambling.accounts.sheet_links.link_tickets", lambda *a: linked.append(a) or {}):
             rc = cli._refresh_links(paths)
@@ -130,12 +131,38 @@ class RefreshLinks(unittest.TestCase):
         rc, linked = self.go({"link_run_id": 8, "links": []}, recorded=["NBA:2026-12-14:20261214T130000Z"])
         self.assertEqual((rc, len(linked)), (0, 1))
 
+    def test_slates_recorded_after_the_link_run_relink(self):
+        """12/23: the 5 PM run recorded eight slates three hours after link run 7; the next morning must relink."""
+        rc, linked = self.go({"link_run_id": 7, "links": []}, late=8)
+        self.assertEqual((rc, len(linked)), (0, 1))
+
     def test_no_link_run_is_not_created(self):
         self.assertEqual(self.go(None), (0, []))
 
     def test_still_blocked_after_relink_is_reported(self):
         rc, linked = self.go({"blocked": "RELINK_REQUIRED", "link_run_id": 8}, after={"blocked": "SETTLEMENT_MISMATCH"})
         self.assertEqual((rc, len(linked)), (cli.EXIT_CHECK_FAILED, 1))
+
+
+class RecordedAfterLink(unittest.TestCase):
+    def test_counts_covered_slates_recorded_after_the_link_run(self):
+        import sqlite3
+        import tempfile
+        from pathlib import Path
+        d = Path(tempfile.mkdtemp())
+        a, g = d / "a.sqlite", d / "g.sqlite"
+        with sqlite3.connect(a) as c:
+            c.execute("CREATE TABLE link_runs (link_run_id INTEGER, created_utc TEXT)")
+            c.execute("CREATE TABLE coverage_windows (from_utc TEXT, to_utc TEXT, covers INT, status TEXT)")
+            c.execute("INSERT INTO link_runs VALUES (7, '2026-12-23T20:01:03+00:00')")
+            c.execute("INSERT INTO coverage_windows VALUES ('2026-09-20T05:00:00+00:00', '2026-12-22T16:11:45+00:00', 1, 'COMPLETE')")
+        with sqlite3.connect(g) as c:
+            c.execute("CREATE TABLE pipeline_runs (run_key TEXT, sport TEXT, recorded_utc TEXT)")
+            c.executemany("INSERT INTO pipeline_runs VALUES (?, 'NBA', ?)", [
+                ("NBA:2026-12-14:20261214T130253Z", "2026-12-23T23:00:52+00:00"),   # covered, recorded late: counts
+                ("NBA:2026-12-23:20261223T230004Z", "2026-12-23T23:01:00+00:00"),   # run after the export: no
+                ("NBA:2026-12-12:20261212T130000Z", "2026-12-12T13:05:00+00:00")])  # recorded before the link: no
+        self.assertEqual(cli._nba_runs_recorded_after_link(SimpleNamespace(database=g), a), 1)
 
 
 class CaptureSlates(unittest.TestCase):
