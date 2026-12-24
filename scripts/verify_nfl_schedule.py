@@ -65,7 +65,8 @@ def inspect_log(log, end):
         if not stamp <= run_ct < next_slot[slot]:
             issues.append(f"{stamp} run {run} outside scheduled interval")
             continue
-        if f"recorded NFL:{week}:{run}:" not in block or f"pinned NFL_LIVE_{run}_{week}:" not in block:
+        pinned = (f"pinned NFL_LIVE_{run}_{week}:" in block or f"pinned NFL_LIVE_MO_{run}_{week}:" in block)
+        if f"recorded NFL:{week}:{run}:" not in block or not pinned:
             issues.append(f"{stamp} missing ledger or pin confirmation")
         expected[slot].append((week, run))
     for slot, matches in expected.items():

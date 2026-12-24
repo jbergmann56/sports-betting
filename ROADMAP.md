@@ -1,5 +1,11 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL · first v5 run and daily-check fix · December 24, 2026
+
+- [x] First scheduled v5 run, `20261224T133106Z`: pipeline nfl/5, 384 rows, 3 positive EV, sealed and recorded, exit 0. The Tableau `_current` files were published with 4W/YTD cash, coverage and the opening price. The Drive copy ran.
+- [x] The daily check failed with "model release pins". Since C23, runs pin the model-only view as `NFL_LIVE_MO_<run>_<week>`, but `verify_nfl_run`/`verify_nfl_schedule` looked only for `NFL_LIVE_<run>_<week>`. Both names are accepted now. A model-only pin must equal the view rebuilt from the sealed folder: on the PC, 17 of 17 pins matched today's run. The fix reaches the PC with the next deploy, and until then the logged checks can be re-run by hand with this code.
+- [x] The short sheet shows Opening Odds as American odds (`+270`, `-110`) instead of `270.0`.
+
 ## NFL · ChatGPT artifact reconciliation · December 24, 2026
 
 - [x] `docs/handoff/NFL_ARTIFACT_RECONCILIATION_2026-12-24.md`: each field and rule from ChatGPT's Nov 18 workbook audit, mapped to main (on main, overlay, not shown, not adopted, unverified). The two workbooks are not reachable from Claude Code. The Bovada source hash matches the Nov 18 raw capture from the 11/28 recovery; the nfelo source is in neither the repo nor the live DB. No parity is claimed.

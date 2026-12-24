@@ -124,6 +124,15 @@ def verify_pins(folder, pins):
         require(digest(folder / name) == checksum, "scheduled pin hash mismatch " + name)
 
 
+def verify_model_only_pins(folder, pins):
+    """The model-only pins must be exactly the model-only view rebuilt from the sealed run folder."""
+    from gambling.modeldata.nfl_exchange import build_view
+    view = {name: hashlib.sha256(data).hexdigest() for name, data in build_view(folder)["files"].items()}
+    require(Counter(name for name, _ in pins) == Counter(view.keys()), "incomplete model-only pins")
+    for name, checksum in pins:
+        require(view[name] == checksum, "model-only pin hash mismatch " + name)
+
+
 def verify_certification(replay, has_previous):
     previous = replay["previous"]
     if has_previous:
@@ -152,7 +161,8 @@ def verify_saved(folder, data, games=None, *, strict_scheduled=False):
     require(Counter(map(key, read(folder / "betsheet_v1_positive_ev.csv"))) ==
             Counter(key(r) for r in rows if float(r["ev"] or 0) > 0), "positive filter")
     run_key = f"NFL:{m['slate_date']}:{m['run_id']}"
-    pin = f"NFL_LIVE_{m['run_id']}_{m['slate_date']}"
+    legacy_pin = f"NFL_LIVE_{m['run_id']}_{m['slate_date']}"
+    model_only_pin = f"NFL_LIVE_MO_{m['run_id']}_{m['slate_date']}"
     with closing(sqlite3.connect((data.resolve() / "gambling.sqlite").as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         if m["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5"):
@@ -164,13 +174,20 @@ def verify_saved(folder, data, games=None, *, strict_scheduled=False):
         dbrows = [json.loads(j) for j, in db.execute("SELECT row_json FROM pipeline_sheet_rows WHERE run_key=?",
                                                      (run_key,))]
         require(sorted(dbrows, key=key) == sorted(rows, key=key), "SQLite row mismatch")
+        # Runs are pinned either as the full run (NFL_LIVE_<run>_<week>, earlier runtimes) or, since the C23
+        # model-only exchange, as the model-only view (NFL_LIVE_MO_<run>_<week>); exactly one must exist.
+        named = [p for p in (model_only_pin, legacy_pin)
+                 if db.execute("SELECT 1 FROM md_run_releases WHERE run_id=? LIMIT 1", (p,)).fetchone()]
+        require(len(named) == 1, "model release pins")
+        pin = named[0]
         require({r for r, in db.execute("SELECT release_id FROM md_run_releases WHERE run_id=?", (pin,))}
                 == set(SHEET_RELEASES), "model release pins")
-        pins = db.execute("SELECT count(*) FROM md_run_inputs WHERE run_id=?", (pin,)).fetchone()[0]
-        require(pins > 0, "missing input pins")
-        if strict_scheduled:
-            verify_pins(folder, db.execute("SELECT stage_path,source_sha256 FROM md_run_inputs WHERE run_id=?",
-                                           (pin,)).fetchall())
+        pinned = db.execute("SELECT stage_path,source_sha256 FROM md_run_inputs WHERE run_id=?", (pin,)).fetchall()
+        require(len(pinned) > 0, "missing input pins")
+        if pin == model_only_pin:
+            verify_model_only_pins(folder, pinned)
+        elif strict_scheduled:
+            verify_pins(folder, pinned)
     replay = reproduce_nfl_run(folder)
     require(replay["result"] == "REPRODUCED", replay)
     if strict_scheduled:
