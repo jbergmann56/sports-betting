@@ -824,8 +824,14 @@ def _record_capture_status(paths: Paths, sport: str, capture_rc: int, since_utc:
 
 
 def cmd_reproduce(args, paths: Paths) -> int:
-    """Re-score a stored NBA or NFL run folder from its own inputs and compare with what it recorded."""
+    """Re-score a stored NBA, NFL or NCAAFB run folder from its own inputs and compare with what it recorded."""
     import json
+    from .pipeline.ncaafb_archive import is_ncaafb_run
+    if is_ncaafb_run(Path(args.run_dir)):
+        from .pipeline.ncaafb_archive import reproduce_ncaafb_run
+        report = reproduce_ncaafb_run(Path(args.run_dir), archive=Path(args.r13_archive) if args.r13_archive else None)
+        _emit(report)
+        return EXIT_OK if report.get("result") == "REPRODUCED" else EXIT_CHECK_FAILED
     manifest = json.loads((Path(args.run_dir) / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("sport") == "NFL":
         from .pipeline.nfl_archive import reproduce_nfl_run as reproduce
@@ -1043,9 +1049,12 @@ def build_parser() -> argparse.ArgumentParser:
     ab = ar_c.add_parser("backfill", help="add features, context and the seal to runs made before the archive")
     ab.add_argument("--sport", choices=["NBA", "NFL"], default="NBA")
     ar.set_defaults(handler=cmd_archive)
-    rp = commands.add_parser("reproduce", help="NBA, NFL: re-score a stored run folder from its inputs and compare "
-                                               "forecasts and model inputs with what it recorded")
-    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id> or data/daily/NFL/<season>-W<week>/<run id>")
+    rp = commands.add_parser("reproduce", help="NBA, NFL, NCAAFB: re-score a stored run folder from its inputs and "
+                                               "compare forecasts and model inputs with what it recorded")
+    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id>, data/daily/NFL/<season>-W<week>/<run id> or "
+                                    "data/daily/NCAAFB/<date>/<run id>")
+    rp.add_argument("--r13-archive", help="NCAAFB: the R13 model archive (default .local_archive/"
+                                          "NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip; checksum-verified)")
     rp.set_defaults(handler=cmd_reproduce)
     from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
     nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")

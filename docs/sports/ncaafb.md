@@ -243,6 +243,18 @@ SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS 
 
 ### Scheduled run order (2026-12-24)
 
-Finals fetch, then capture and score, then `ingest --all`; see `docs/operations/morning-routine.md`. Seal/reproduce for NCAAFB remain open.
+Finals fetch, then capture and score, then `ingest --all`; see `docs/operations/morning-routine.md`. The seal and `reproduce` are below.
 
 Run seal: `ncaafb-refresh` calls `run_archive.seal` on the finished run folder (2026-12-24).
+
+### Run reproduction (2026-12-25)
+
+`python -m gambling reproduce <data/daily/NCAAFB/<date>/<run id>> [--r13-archive <zip>]` re-runs the frozen R13 worker on a stored run and writes nothing to it (`gambling/pipeline/ncaafb_archive.py`):
+
+1. `run_archive.verify`: INTACT, UNSEALED (runs before 12/24) or MODIFIED. MODIFIED fails.
+2. The run's inputs and outputs (`model_input.csv`, `board_input.json`, `playoff_input.csv`, `features.csv`, `playoff_features.csv`, `frozen_output.json`, `all.csv`) must match the SHA-256 in `run_receipt.json`. Any mismatch stops before rescoring.
+3. The R13 archive must be the one the run used (`archive_sha256`), and `bowl_worker.py` must match the recorded hash (LF or Windows CRLF form).
+4. The worker runs in a temporary folder with the run's own feature cutoff and observation time (`bowls.run_frozen(..., freeze=...)`; the default is unchanged).
+5. `features.csv`, `frozen_output.json` rows and the model values on `all.csv` (P(win), P(push), conditional values, EV, Full and Adjusted Kelly, keyed by tip, matchup, market, side and model) are compared with `run_archive.compare_rows`: IDENTICAL or WITHIN_1E-9 passes. A results-only run reports NOT_SCORED.
+
+Evidence (cloud, Python 3.13.18, pandas 3.1.1, numpy 2.5.5, on copies of the PC runs made on Windows): `20261223T130003Z_ea7ae6cb` (300 rows) and `20261224T133003Z_7b39a7cf` (260 rows) REPRODUCED; inputs HASHES_MATCH, model archive and worker IDENTICAL, features, frozen rows and sheet values WITHIN_1E-9 (last-digit differences only, for example P(win) 0.45260497696575586 vs 0.452604976965756), feature receipt IDENTICAL. Research only; no score, tier, release, authorization or sizing change.
