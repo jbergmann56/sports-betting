@@ -7,6 +7,12 @@
 - [x] `tests/test_ncaafb_reproduce.py` (11 tests, stub worker): pass, last-digit tolerance, changed probability, changed input (stops before rescoring), other model archive, changed worker text, modified seal, results-only run, nothing written, CLI routing.
 - [ ] Reaches the PC with the next deploy. Research only: no score, tier, release, authorization or sizing change.
 
+## NFL · daily check NameError · December 25, 2026
+
+- [x] After the 12/25 redeploy, `verify_nfl_run --latest` got past the pins and stopped with `NameError: pins` at the very end. #172 had renamed the variable, and its unit tests patch `verify_saved`, so they did not cover that line. Fixed: the result now records `pin` (name) and `pins` (count).
+- [x] `tests/test_nfl_script_names.py`: a static guard that fails if the NFL check scripts read an undefined name. It fails on the old code.
+- [ ] Redeploy so the PC's daily check runs the fix. The sheets are unaffected; the 12/25 run was clean.
+
 ## NFL · first v5 run and daily-check fix · December 24, 2026
 
 - [x] First scheduled v5 run, `20261224T133106Z`: pipeline nfl/5, 384 rows, 3 positive EV, sealed and recorded, exit 0. The Tableau `_current` files were published with 4W/YTD cash, coverage and the opening price. The Drive copy ran.
