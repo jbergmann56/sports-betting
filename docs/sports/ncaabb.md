@@ -148,6 +148,24 @@ file list `run_archive.json` records stays accurate).
   immediately after a run. Full NCAABB suite still green. No score, tier, release, authorization or sizing
   change — `run_archive.json` is a new output file only.
 
+**`archive verify` CLI subcommand already works for NCAABB (2026-12-25).** `gambling/cli.py`'s `cmd_archive`
+calls `run_archive.verify(Path(args.run_dir))` directly, with no per-sport branch, so `python -m gambling
+archive verify <run_dir>` already recognized a sealed NCAABB run folder as `INTACT` the moment archive sealing
+landed above — no NCAABB-specific CLI wiring was needed. Updated the command's help text (it previously said
+"Run archive (NBA, NFL)", which undersold what it already covered) and added a test that shells out to the
+real CLI subcommand against an NCAABB-sealed run folder and checks the JSON report.
+
+**`reproduce` CLI subcommand — not built, left as an open design question.** Unlike `archive verify`,
+`reproduce` genuinely is sport-specific in its existing NBA/NFL implementations (`reproduce_nba_run`,
+`reproduce_nfl_run`): it re-runs the frozen scorer against the run folder's own stored inputs and diffs the
+result against what was recorded, row by row. For NCAABB this runs into a real gap: `run_ncaabb_daily` stores
+the post-filter Bovada capture locally (`inputs/quotes.csv`, hashed), but the current/prior-season schedule
+CSVs the scorer reads are only referenced in the manifest by path or URL — not copied into the run folder, and
+no hash is recorded for them. Building `reproduce_ncaabb_run` before deciding whether (and how) to archive
+those schedule inputs locally would either silently expand scope (archiving schedule data is a new behavior,
+not wiring an existing one) or ship a `reproduce` command that can't actually detect a schedule-data change.
+Flagged for Berg rather than decided here.
+
 ## Required model audit
 
 Audit early-season feature completeness, moneyline orientation, champion vs shadow, T-Rank baseline if actually available and model-specific Kelly calibration.

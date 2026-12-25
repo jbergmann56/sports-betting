@@ -997,11 +997,14 @@ def build_parser() -> argparse.ArgumentParser:
     mo.add_argument("--board", help="NBA: score a pasted Bovada board instead of capturing (.txt/.md pipe table or .json)")
     mo.add_argument("--as-of", help="with --board: UTC time the lines were read, e.g. 2026-12-09T17:30:00Z")
     mo.set_defaults(handler=cmd_morning)
-    ar = commands.add_parser("archive", help="Run archive (NBA, NFL): verify a sealed run folder or backfill older runs")
+    ar = commands.add_parser("archive", help="Run archive: verify any sealed run folder, or backfill older "
+                                              "NBA/NFL runs made before the archive existed")
     ar_c = ar.add_subparsers(dest="archive_command", required=True)
-    av = ar_c.add_parser("verify", help="check every file of a run folder against its run_archive.json")
+    av = ar_c.add_parser("verify", help="check every file of a run folder against its run_archive.json "
+                                        "(any sealed sport: NBA, NFL, NCAAFB, NCAABB)")
     av.add_argument("run_dir")
-    ab = ar_c.add_parser("backfill", help="add features, context and the seal to runs made before the archive")
+    ab = ar_c.add_parser("backfill", help="add features, context and the seal to runs made before the archive "
+                                          "(NBA, NFL only -- other sports were never run unsealed)")
     ab.add_argument("--sport", choices=["NBA", "NFL"], default="NBA")
     ar.set_defaults(handler=cmd_archive)
     rp = commands.add_parser("reproduce", help="NBA, NFL: re-score a stored run folder from its inputs and compare "

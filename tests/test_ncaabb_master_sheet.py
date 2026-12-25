@@ -176,6 +176,30 @@ class PipelineWiring(unittest.TestCase):
             verdict = run_archive.verify(run_dir)
             self.assertEqual(verdict["status"], "INTACT")
 
+    def test_archive_verify_cli_subcommand_already_works_for_ncaabb(self):
+        """`python -m gambling archive verify <run_dir>` is sport-agnostic (gambling.cli.cmd_archive calls
+        run_archive.verify() directly, with no per-sport branch) -- confirm it recognizes an NCAABB-sealed
+        run folder as INTACT with no NCAABB-specific CLI wiring needed."""
+        import subprocess
+        import sys
+        from gambling.pipeline import ncaabb
+
+        def fake_sheet(slate_csv, cur, prior, slate_date, check_utc, *rest):
+            return [dict(event_id="E1", quote_as_of_utc="2026-12-23T21:49:54+00:00", status="BLOCKED", ev="0")]
+
+        started = datetime(2026, 12, 24, 1, 26, 37, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d, \
+             mock.patch.object(ncaabb, "build_live_sheet", fake_sheet), \
+             mock.patch.object(ncaabb, "feature_inputs_for_capture", side_effect=RuntimeError("no network")):
+            m = ncaabb.run_ncaabb_daily("2026-12-23", self._capture(Path(d)), Path(d), None,
+                                        current_schedule_path=Path("c.csv"), prior_schedule_path=Path("p.csv"),
+                                        now=started)
+            out = subprocess.run([sys.executable, "-m", "gambling", "archive", "verify", m["run_dir"]],
+                                 capture_output=True, text=True, cwd=str(Path(__file__).resolve().parents[1]))
+            self.assertEqual(out.returncode, 0, out.stderr)
+            report = json.loads(out.stdout)
+            self.assertEqual(report["status"], "INTACT")
+
 
 if __name__ == "__main__":
     unittest.main()

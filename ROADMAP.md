@@ -36,6 +36,18 @@
   the on-disk `run_archive.json`, `run_archive.verify()` returns `INTACT`), full NCAABB suite still green. No
   score, tier, release, authorization or sizing change; `run_archive.json` is a new output alongside
   `betsheet.csv/.xlsx` and `master_betsheet_pos_ev.csv/.xlsx`.
+- [x] Confirmed `python -m gambling archive verify <run_dir>` already works against a sealed NCAABB run folder
+  with no code changes (`cmd_archive`/`run_archive.verify` are sport-agnostic, not NBA/NFL-specific as the old
+  help text implied). Updated the `archive`/`archive verify` CLI help text to say so, and added a test that
+  shells out to the real CLI subcommand against an NCAABB-sealed run and checks it reports `INTACT`
+  (`tests/test_ncaabb_master_sheet.py`, now 17 tests).
+- [ ] Still not built for NCAABB: the `reproduce` CLI subcommand (re-score a stored run from its own inputs and
+  diff against what it recorded). Unlike `archive verify`, this one is genuinely sport-specific in both NBA's
+  and NFL's implementations (`reproduce_nba_run`/`reproduce_nfl_run`), and NCAABB's run folders don't yet
+  locally archive the schedule CSVs the scorer reads (only referenced by path/URL, no stored hash) — building
+  `reproduce_ncaabb_run` without first deciding whether/how to archive those inputs would either silently widen
+  scope or produce a reproduce command that can't actually verify anything. Left as an open design question
+  for Berg rather than guessed at overnight.
 
 ## NFL · Tableau sheet columns, Drive copy and daily checks · December 23, 2026
 
