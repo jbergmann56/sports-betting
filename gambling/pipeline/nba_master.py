@@ -173,25 +173,39 @@ def _is_research(r: dict) -> bool:
     return r.get("ev_signal_basis") not in (None, "", "ORIGINAL_MODEL")
 
 
+_STATUS_RANK = {"CHANGED": 3, "EXISTING": 2, "NEW": 1}
+
+
 def _merge_research(rows: list[dict]) -> list[dict]:
-    """A broad V3 research signal is one signal per contract, not one per frozen release: the R4 and R3 rows of the
-    same contract carry the same V3 probability. Show it once, as V3 research, with each release's frozen tier."""
-    out, seen = [], {}
+    """A broad V3 research signal is one signal per contract, not one per frozen release. Show it once, as V3
+    research, with each release's frozen tier.
+
+    The V3 probability can differ slightly by release (12/25: LAL -1 was +2.22% on the R3 row, +2.18% on R4), and the
+    per-release Signal Status can differ when only one release's row signalled before (R3 CHANGED, R4 NEW after the
+    line moved). Neither splits the contract: the champion (R4) row's values are shown when present, and the status is
+    the most informative one (CHANGED, then EXISTING, then NEW)."""
+    groups, order, out = {}, [], []
     for r in rows:
         if not _is_research(r):
-            out.append(r)
+            out.append(("row", r))
             continue
-        key = tuple(str(r.get(k)) for k in ("event_id", "market", "side", "line", "american_odds",
-                                            "nba_signal_status"))
-        tier = f"{r['model_release_id'].split('_')[1] if '_' in r['model_release_id'] else r['model_release_id']} " \
-               f"{r.get('research_tier') or r.get('original_tier') or 'NONE'}"
-        if key in seen:
-            seen[key]["_frozen_tiers"].append(tier)
+        key = tuple(str(r.get(k)) for k in ("event_id", "market", "side", "line", "american_odds"))
+        if key not in groups:
+            groups[key] = []
+            out.append(("group", key))
+        groups[key].append(r)
+    merged_rows = []
+    for kind, item in out:
+        if kind == "row":
+            merged_rows.append(item)
             continue
-        merged = {**r, "_frozen_tiers": [tier]}
-        seen[key] = merged
-        out.append(merged)
-    return out
+        members = groups[item]
+        tiers = [f"{m['model_release_id'].split('_')[1] if '_' in m['model_release_id'] else m['model_release_id']} "
+                 f"{m.get('research_tier') or m.get('original_tier') or 'NONE'}" for m in members]
+        rep = next((m for m in members if str(m.get("model_release_id", "")).startswith("NBA_R4")), members[0])
+        status = max((m.get("nba_signal_status") for m in members), key=lambda v: _STATUS_RANK.get(v, 0))
+        merged_rows.append({**rep, "nba_signal_status": status, "_frozen_tiers": tiers})
+    return merged_rows
 
 
 def master_rows(positive: list[dict], removed: Optional[list[dict]] = None,
