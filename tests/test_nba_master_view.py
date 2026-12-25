@@ -90,6 +90,16 @@ class MasterView(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["Segment/Tier"], "V3 broad Total (frozen tier: R4 Pass, R3 NONE)")
 
+    def test_research_signal_once_when_status_and_ev_differ(self):
+        """12/25: the line moved, so the R3 row was CHANGED and the R4 row NEW, with V3 EV 2.22% vs 2.18%."""
+        r3 = {**RESEARCH, "model_release_id": "NBA_R3_20261029", "release_role": "CHALLENGER", "research_tier": "Pass",
+              "nba_signal_status": "CHANGED", "research_ev": 0.0222}
+        r4 = {**RESEARCH, "research_tier": "Pass", "nba_signal_status": "NEW", "research_ev": 0.0218}
+        rows = master_rows([r3, r4])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["Signal Status"], rows[0]["EV"]), ("CHANGED", 0.0218))
+        self.assertEqual(rows[0]["Segment/Tier"], "V3 broad Total (frozen tier: R3 Pass, R4 Pass)")
+
     def test_removed_signals_are_listed(self):
         gone = row(nba_signal_status="REMOVED", ev=-0.01)
         off = row(away="Utah Jazz", home="Phoenix Suns", selection="Utah Jazz", event_id="2")
