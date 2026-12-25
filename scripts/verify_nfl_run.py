@@ -192,7 +192,7 @@ def verify_saved(folder, data, games=None, *, strict_scheduled=False):
     require(replay["result"] == "REPRODUCED", replay)
     if strict_scheduled:
         verify_certification(replay, bool(m.get("previous_run")))
-    return dict(**result, run=run_key, pipeline=m["pipeline"], pins=pins, sha256=stored[0],
+    return dict(**result, run=run_key, pipeline=m["pipeline"], pin=pin, pins=len(pinned), sha256=stored[0],
                 commit=m.get("code_commit"), dirty=m.get("code_uncommitted_changes"),
                 source=m["inputs"]["board"]["source_kind"], replay=replay["result"])
 
