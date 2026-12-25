@@ -1458,3 +1458,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 
 - 2026-12-24: NBA morning relinks when slates were recorded after the latest link run (12/23: eight slates recorded three hours after link run 7). Rehearsal on live-database copies: every cohort equals the verified 12/22 figures. `tests.test_cli_morning` OK.
 - 2026-12-24 NHL F prep: `scripts/nhl_certify_run.py` (structural checks plus a pinned-stack rescore; the Dec 14 real run reproduced within 2.2e-16). `nhl morning` exits as `NO_GAMES` on days with no games, and `morning_nhl.bat` logs a structural check. Tests: test_nhl_certify 3 OK, test_nhl_morning 6 OK.
+
+- 2026-12-25: `deploy_runtime_main.ps1` finds a task's runtime from its program path when it has no working folder (NBA morning), so a redeploy from `runtime-main-20261224` no longer stops at the checks. Simulated on the four real task definitions; `tests.test_deploy_runtime_detect` OK (PowerShell not run in CI).

@@ -96,9 +96,12 @@ foreach ($t in Get-ScheduledTask) {
 foreach ($name in $Tasks) {
     $t = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
     if (-not $t) { Write-Host "Not registered, skipped: $name"; continue }
-    # The task's current runtime folder: its working folder if that is a checkout, else the main checkout.
+    # The task's current runtime folder: its working folder if that is a checkout; else the worktree its program
+    # runs from (NBA morning has no working folder: after the 12/24 deploy it runs
+    # <WorktreeRoot>\runtime-main-20261224\scripts\morning_nba.bat); else the main checkout.
     $wd = $t.Actions[0].WorkingDirectory
-    $base = if ($wd -and (Test-Path (Join-Path $wd '.git'))) { $wd.TrimEnd('\') } else { $Repo }
+    $inWorktree = [regex]::Match("$($t.Actions[0].Execute)", '^' + [regex]::Escape($WorktreeRoot.TrimEnd('\') + '\') + '[^\\"]+', 'IgnoreCase')
+    $base = if ($wd -and (Test-Path (Join-Path $wd '.git'))) { $wd.TrimEnd('\') } elseif ($inWorktree.Success -and (Test-Path (Join-Path $inWorktree.Value '.git'))) { $inWorktree.Value } else { $Repo }
     $all = ($t.Actions | ForEach-Object { "$($_.Execute) $($_.Arguments) $($_.WorkingDirectory)" }) -join ' '
     if ($all -notmatch [regex]::Escape($base)) { throw "Task '$name' does not run from $base ($all); stopping" }
     # Every script the task names (absolute under its runtime, or relative scripts\...) must exist in -Commit.
