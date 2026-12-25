@@ -63,6 +63,22 @@ class SeasonRatings:
     baseline_per_team: float
 
 
+def infer_season_labels(as_of: date) -> tuple[int, int]:
+    """(current_season_label, prior_season_label) for a slate date, in the sportsdataverse
+    convention (a season label is the year it ENDS, so the 2026-27 season is 2027).
+    NCAABB seasons run roughly November-April; July is a safely early cutover month with
+    no real games played either side of it."""
+    current = as_of.year + 1 if as_of.month >= 7 else as_of.year
+    return current, current - 1
+
+
+def schedule_url(season_label: int) -> str:
+    """The sportsdataverse GitHub release URL for a season's schedule CSV -- readable
+    directly by pandas.read_csv (GitHub is reachable; Bovada and ESPN are not, from this
+    sandbox) as a default when no local copy is given."""
+    return SCHEDULE_URL_TEMPLATE.format(season=season_label)
+
+
 def load_schedule(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path, low_memory=False)
     df["game_date"] = pd.to_datetime(df["date"], utc=True)

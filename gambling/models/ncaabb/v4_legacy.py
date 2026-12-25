@@ -125,6 +125,14 @@ def _action(r: Mapping) -> str:
     return LEAN if r["tier"] == "Lean" else PASS
 
 
+def _opt_float(v) -> Optional[float]:
+    """float(v), or None for a blank/missing cell -- an unpriced market (no odds to bet
+    against) has no expected_unit_net_at_quote/full_kelly/final_recommended_kelly either.
+    Surfaced 2026-12-23 scoring a real live board for the first time (every market was
+    priced in the Nov-1 frozen fixture, so this case never came up before)."""
+    return None if v in (None, "", "nan", "NaN") else float(v)
+
+
 def _quoted_line(r: Mapping, side: str) -> Optional[float]:
     if r["market"] == "Spread":
         away = float(r["away_spread"])
@@ -142,9 +150,18 @@ def adapt(scored: Iterable[Mapping], quotes: Iterable[QuoteSide],
         side = r["selected_side"]
         q = by_key[(event, r["market"], side)]
         line = _quoted_line(r, side)
+        raw_odds = r.get("quoted_odds")
+        scored_odds = None if raw_odds in (None, "", "nan", "NaN") else float(raw_odds)
+        # An unpriced market (e.g. a moneyline Bovada didn't quote for this game) legitimately
+        # has no quoted_odds on either side -- the model can still score a side without a price
+        # to act on (see ncaabb_models.py; such rows come back Unpriced/not stake-eligible).
+        # Surfaced 2026-12-23 running this against a real live board for the first time (the
+        # frozen Nov-1 fixture happened to have every market priced).
         if (line is None) != (q.line is None) or (line is not None and abs(q.line - line) > 1e-9) \
-                or abs(q.american_odds - float(r["quoted_odds"])) > 1e-9:
-            raise ValueError(f"{r['game_id']} {r['market']} {side}: scored {line}/{r['quoted_odds']} "
+                or (scored_odds is None) != (q.american_odds is None) \
+                or (scored_odds is not None and q.american_odds is not None
+                    and abs(q.american_odds - scored_odds) > 1e-9):
+            raise ValueError(f"{r['game_id']} {r['market']} {side}: scored {line}/{raw_odds} "
                              f"but quoted {q.line}/{q.american_odds}")
         p, push = float(r["selected_probability"]), float(r["estimated_push_probability"])
         if push > 0 and not push_possible(q.market, q.line):
@@ -161,8 +178,8 @@ def adapt(scored: Iterable[Mapping], quotes: Iterable[QuoteSide],
             push_probability_status=PUSH_MODEL if push_possible(q.market, q.line) else PUSH_ZERO_BY_LINE,
             action_class=_action(r), recorded_role="CHAMPION", original_tier=r["tier"],
             model_signal=r["health"], model_action=f"stake_eligible={r['stake_eligible']}",
-            legacy_ev=float(r["expected_unit_net_at_quote"]), legacy_full_kelly=float(r["full_kelly"]),
-            adjusted_kelly=float(r["final_recommended_kelly"]), adjusted_kelly_method=AK_METHOD,
+            legacy_ev=_opt_float(r["expected_unit_net_at_quote"]), legacy_full_kelly=_opt_float(r["full_kelly"]),
+            adjusted_kelly=_opt_float(r["final_recommended_kelly"]), adjusted_kelly_method=AK_METHOD,
             adjusted_kelly_certification=AK_LEGACY_NOT_CERTIFIED, score_as_of_utc=None, diagnostics=diag))
         opp = by_key[(event, r["market"], OPPOSITE[side])]
         out.append(ScoreRow(CHAMPION, opp.quote_id, NOT_EVALUATED_BY_MODEL, recorded_role="CHAMPION",

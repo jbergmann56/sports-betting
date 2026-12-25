@@ -21,6 +21,15 @@
 - [x] Default worktree name `runtime-main-20261224`. The stale registration `runtime-main-20261223` (no folder) from the stopped run is left for the worktree cleanup.
 - Verification: PowerShell 7.4 parser, 0 errors in all three scripts. The helpers were exercised in PowerShell 7.4: `git worktree add` stderr is captured without stopping, failures throw, and the path rewrite keeps `...\data` paths. Windows PowerShell 5.1 itself was not available here.
 
+## NCAABB · live daily pipeline · December 23, 2026
+
+- [x] `python -m gambling daily NCAABB --date <d>`: capture → current-season ratings → unchanged frozen V4 scorer → shared sheet ([details](docs/sports/ncaabb.md#live-daily-pipeline--python--m-gambling-daily-ncaabb-2026-12-23)).
+- [x] Pregame check against the latest quote time, not the run start (pipeline /2). The Dec 23 sheet built after tip-off had blocked all 30 rows. Its re-score is 5/5 games, 2 qualified (not wager-authorized), no registry. The original sheet is kept.
+- [x] A tip recovered from the schedule gets the pregame check. An unpriced market scores with no EV. Live-capture rows no longer say "Manual Bovada paste". `gambling.betsheets.ncaabb` no longer needs pandas to import.
+- [ ] Score a real Bovada capture end to end. The 12/23 20:43 CT fetch returned `NO_EVENTS`.
+- [ ] Cash/accounts columns (D), the 24-column tab (C), a scheduler task (E), `srs_slope_28d`, and the prior-anchor rebuild.
+- Verification: `tests/test_ncaabb_live_pipeline.py` 13/13, plus the NCAABB suites (see the PR). No score, tier, release, authorization or sizing change.
+
 ## NFL · Tableau sheet columns, Drive copy and daily checks · December 23, 2026
 
 - [x] The nfl/5 cash windows and opening price are on `master_betsheet_pos_ev`, so they reach the Tableau `_current` copy.

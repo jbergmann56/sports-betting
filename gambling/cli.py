@@ -376,7 +376,7 @@ def cmd_daily(args, paths: Paths) -> int:
         if args.sport != "NFL" and getattr(args, "week", None) is not None:
             raise PipelineError("--week is for NFL only (NFL boards are a week, not a date)")
         if args.sport != "NBA" and not args.date and not nfl_week_mode:
-            raise PipelineError("--date is required for NHL and NFL (NFL may use --week instead)")
+            raise PipelineError("--date is required for NHL, NFL and NCAABB (NFL may use --week instead)")
         if args.sport == "NBA" and getattr(args, "board", None) and not args.date:
             raise PipelineError("a pasted board needs its game date (--date)")
         if getattr(args, "received_at", None) and not (args.sport == "NFL" and getattr(args, "board", None)
@@ -445,6 +445,12 @@ def cmd_daily(args, paths: Paths) -> int:
         elif args.sport == "NHL":
             from .pipeline.nhl import run_nhl_daily
             m = run_nhl_daily(args.date, capture, paths.data_dir, db)
+        elif args.sport == "NCAABB":
+            from .pipeline.ncaabb import run_ncaabb_daily
+            m = run_ncaabb_daily(args.date, capture, paths.data_dir, db,
+                                 current_schedule_path=getattr(args, "current_schedule", None),
+                                 prior_schedule_path=getattr(args, "prior_schedule", None),
+                                 python_executable=getattr(args, "python", None))
         else:
             from .pipeline.nfl import run_nfl_daily
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
@@ -972,8 +978,8 @@ def build_parser() -> argparse.ArgumentParser:
     nh.add_argument("--allow-new-names", action="store_true")
     results.set_defaults(handler=cmd_results)
 
-    daily = commands.add_parser("daily", help="Daily pipeline: capture -> frozen scorer -> bet sheet (NBA, NHL, NFL)")
-    daily.add_argument("sport", choices=["NBA", "NHL", "NFL"])
+    daily = commands.add_parser("daily", help="Daily pipeline: capture -> frozen scorer -> bet sheet (NBA, NHL, NFL, NCAABB)")
+    daily.add_argument("sport", choices=["NBA", "NHL", "NFL", "NCAABB"])
     daily.add_argument("--schedule", help="NFL: nflverse games.csv (default <data>/nfl/nflverse_games.csv)")
     daily.add_argument("--date", help="game date (Central), YYYY-MM-DD. NBA: optional, default every date in the "
                                       "capture from today on, in one sheet; NHL: required; NFL: or use --week")
@@ -1014,6 +1020,12 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    daily.add_argument("--current-schedule", help="NCAABB: current-season sportsdataverse schedule CSV or URL "
+                       "(default: fetched from the sportsdataverse GitHub release for the inferred season)")
+    daily.add_argument("--prior-schedule", help="NCAABB: prior-season sportsdataverse schedule CSV or URL (default: "
+                       "same source, inferred prior season)")
+    daily.add_argument("--python", help="NCAABB: interpreter with the pinned scikit-learn==1.8.0 to run the frozen "
+                       "scorer under (default: this interpreter -- only override if it isn't already pinned)")
     daily.set_defaults(handler=cmd_daily)
     mo = commands.add_parser("morning", help="Record recent finals, refresh look-back cash, capture Bovada lines and "
                                              "write today's bet sheet (NBA, NHL) or this week's (NFL)")
