@@ -9,7 +9,7 @@
 #   3. set_betsheet_schedule.ps1: triggers from scripts\betsheet_schedule.json; tasks out of season are disabled.
 # Nothing here scores, places a wager or changes a model, release or the database.
 param([Parameter(Mandatory=$true)][string]$Commit, [string]$Repo = 'C:\Github\Sports-Betting',
-      [string]$Name = 'runtime-main-20261224')
+      [string]$Name = ('runtime-main-' + (Get-Date -Format 'yyyyMMdd')))
 $ErrorActionPreference = 'Stop'
 # 2026-12-24: native programs (git, child PowerShell) run through Invoke-Native. Under Windows PowerShell 5.1 with
 # redirected output, their stderr progress text otherwise becomes a terminating error (the 12/23 run stopped that way,

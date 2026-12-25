@@ -1,5 +1,10 @@
 # Migration roadmap — reproducibility before automation
 
+## Runtime redeploy: move tasks off the previous runtime worktree · December 25, 2026
+
+- [x] `deploy_runtime_main.ps1` now finds each task's current runtime from its working folder or from its program path (`Get-RuntimeBase`). Before this, a second deploy would have stopped on `Gambling NBA morning`, which has no working folder and runs `…\runtime-main-20261224\scripts\morning_nba.bat`. The worktree name defaults to `runtime-main-<today>` in both scripts.
+- [ ] Deploy current main on the PC (brings #169 NBA relink, #166/#167 NCAAFB, #172 NFL checks). The previous runtime worktree stays locked for rollback.
+
 ## NFL · first v5 run and daily-check fix · December 24, 2026
 
 - [x] First scheduled v5 run, `20261224T133106Z`: pipeline nfl/5, 384 rows, 3 positive EV, sealed and recorded, exit 0. The Tableau `_current` files were published with 4W/YTD cash, coverage and the opening price. The Drive copy ran.

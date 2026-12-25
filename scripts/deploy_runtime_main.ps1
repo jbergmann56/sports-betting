@@ -14,6 +14,7 @@
 #      program and working folder change; triggers, settings and the data folder (GAMBLING_DATA_DIR) are kept.
 #      If any step fails after a task changed, every task is restored from the saved XML.
 # Scoring, models, releases and data are not changed. Migrations apply on the next scheduled run.
+# 2026-12-25: a redeploy finds tasks on the previous runtime worktree (program path or working folder).
 # 2026-12-24: one runtime for NFL too (the NFL task keeps its cmd /c set GAMBLING_DATA_DIR action; only its working
 # folder moves). Native commands run through Invoke-Native, so git/python progress text on stderr can no longer stop
 # the script under Windows PowerShell 5.1 when output is redirected (the 12/23 run stopped silently that way).
@@ -21,7 +22,7 @@ param(
     [string]$Commit,
     [string]$Rollback,
     [string]$Repo = 'C:\Github\Sports-Betting',
-    [string]$Name = 'runtime-main-20261224',
+    [string]$Name = ('runtime-main-' + (Get-Date -Format 'yyyyMMdd')),
     [string]$NflName    # accepted for older callers; NFL now runs from the same worktree
 )
 $ErrorActionPreference = 'Stop'
@@ -52,6 +53,15 @@ function Restore-Tasks([string]$dir) {
         Register-ScheduledTask -TaskName $name -Xml (Get-Content $xml.FullName -Raw) -Force | Out-Null
         Write-Host "Restored $name"
     }
+}
+
+function Get-RuntimeBase([string]$execute, [string]$wd) {
+    # The task's current runtime folder: its working folder if that is a checkout; else the worktree its program
+    # lives in (a redeploy moves tasks off the previous runtime worktree); else the main checkout.
+    if ($wd -and (Test-Path (Join-Path $wd '.git'))) { return $wd.TrimEnd('\') }
+    $m = [regex]::Match([string]$execute, '^' + [regex]::Escape($WorktreeRoot + '\') + '[^\\]+', 'IgnoreCase')
+    if ($m.Success -and (Test-Path (Join-Path $m.Value '.git'))) { return $m.Value }
+    return $Repo
 }
 
 function Move-Path([string]$text, [string]$base, [string]$new) {
@@ -98,7 +108,7 @@ foreach ($name in $Tasks) {
     if (-not $t) { Write-Host "Not registered, skipped: $name"; continue }
     # The task's current runtime folder: its working folder if that is a checkout, else the main checkout.
     $wd = $t.Actions[0].WorkingDirectory
-    $base = if ($wd -and (Test-Path (Join-Path $wd '.git'))) { $wd.TrimEnd('\') } else { $Repo }
+    $base = Get-RuntimeBase $t.Actions[0].Execute $wd
     $all = ($t.Actions | ForEach-Object { "$($_.Execute) $($_.Arguments) $($_.WorkingDirectory)" }) -join ' '
     if ($all -notmatch [regex]::Escape($base)) { throw "Task '$name' does not run from $base ($all); stopping" }
     # Every script the task names (absolute under its runtime, or relative scripts\...) must exist in -Commit.
