@@ -145,8 +145,36 @@ class PipelineWiring(unittest.TestCase):
                                         now=started)
             manifest = json.loads((Path(m["run_dir"]) / "manifest.json").read_text())
             self.assertTrue((Path(m["run_dir"]) / "master_betsheet_pos_ev.csv").is_file())
+            self.assertTrue((Path(m["run_dir"]) / "run_archive.json").is_file())
         self.assertEqual(manifest["outputs"]["master_betsheet_pos_ev"]["features_join_error"], "no network")
         self.assertIn("master_betsheet_pos_ev (item C) is a scoped-down first cut", "\n".join(manifest["known_gaps"]))
+        self.assertIn("archive_sha256", m)
+        self.assertEqual(len(m["archive_sha256"]), 64)  # a hex sha256, confirming run_archive.seal() actually ran
+
+    def test_archive_seal_is_the_last_file_written_and_matches_on_disk(self):
+        """run_archive.seal() must run after every other file (manifest included) is on disk, and the
+        returned archive_sha256 must be the SHA-256 of the run_archive.json it wrote (gambling.pipeline.
+        run_archive, same shared module NBA/NFL/NCAAFB use)."""
+        from gambling.pipeline import ncaabb, run_archive
+        import hashlib
+
+        def fake_sheet(slate_csv, cur, prior, slate_date, check_utc, *rest):
+            return [dict(event_id="E1", quote_as_of_utc="2026-12-23T21:49:54+00:00", status="BLOCKED", ev="0")]
+
+        started = datetime(2026, 12, 24, 1, 26, 37, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d, \
+             mock.patch.object(ncaabb, "build_live_sheet", fake_sheet), \
+             mock.patch.object(ncaabb, "feature_inputs_for_capture", side_effect=RuntimeError("no network")):
+            m = ncaabb.run_ncaabb_daily("2026-12-23", self._capture(Path(d)), Path(d), None,
+                                        current_schedule_path=Path("c.csv"), prior_schedule_path=Path("p.csv"),
+                                        now=started)
+            run_dir = Path(m["run_dir"])
+            archive_index = run_dir / run_archive.ARCHIVE_INDEX
+            self.assertTrue(archive_index.is_file())
+            on_disk_sha = hashlib.sha256(archive_index.read_bytes()).hexdigest()
+            self.assertEqual(m["archive_sha256"], on_disk_sha)
+            verdict = run_archive.verify(run_dir)
+            self.assertEqual(verdict["status"], "INTACT")
 
 
 if __name__ == "__main__":

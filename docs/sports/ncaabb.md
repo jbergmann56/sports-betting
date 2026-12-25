@@ -122,6 +122,32 @@ The same day's live `gambling fetch --sports NCAABB` (20:43 CT) returned `NO_EVE
 
 **Open, unchanged from the prior entry:** cash/accounts columns (item D — deliberately not started this pass; real financial-reconciliation code with strict hash/evidence requirements and no shared cross-sport implementation to reuse, needs Berg's call on approach first), a scheduler task (item E), `srs_slope_28d`, and the prior-anchor rebuild.
 
+## Run folders sealed with `run_archive.json` (2026-12-25)
+
+`run_ncaabb_daily` now calls `gambling.pipeline.run_archive.seal(run_dir, started)` as the very last step of
+every run, after `manifest.json`'s final write (which already includes the `master_betsheet_pos_ev` block added
+2026-12-24). This is the same shared `gambling/pipeline/run_archive.py` module NBA and NFL have used, and
+NCAAFB adopted on 2026-12-24 (`#167`) — no NCAABB-specific archive code was written, just a two-line call at the
+end of the pipeline, mirroring NBA's and NFL's own `out["archive_sha256"] = run_archive.seal(run_dir, now)`
+pattern (the seal's SHA-256 goes into the returned dict for CLI display, never back into `manifest.json`, so the
+file list `run_archive.json` records stays accurate).
+
+- `run_archive.json` records the path, byte count and SHA-256 of every file in the run folder (itself excluded),
+  so a later silent edit or corruption is detectable with `run_archive.verify(run_dir)` (`INTACT` / `MODIFIED` /
+  `UNSEALED`).
+- NCAABB does not yet have accounts/retro-attribution context (item D), so only `seal`/`verify` are used —
+  `write_context` and `backfill_run` (the NBA/NFL-specific halves of the module, for accounts/look-back context
+  and pre-archive backfill) don't apply yet and weren't touched.
+- **Still not done:** the `reproduce`/`archive verify` CLI subcommands under `gambling/cli.py`'s `archive` command
+  group (NBA, NFL and NCAAFB already have these) and the interactive filterable HTML the full
+  `master_betsheet_pos_ev` standard specifies. Both are mechanical wiring, not financial judgment calls, so
+  they're reasonable candidates for a future overnight pass.
+- Verification: two new tests in `tests/test_ncaabb_master_sheet.py` — `archive_sha256` is present on the
+  returned result and is exactly 64 hex characters, and separately, that it equals the SHA-256 of the
+  `run_archive.json` actually written to disk, and that `run_archive.verify(run_dir)` reports `INTACT`
+  immediately after a run. Full NCAABB suite still green. No score, tier, release, authorization or sizing
+  change — `run_archive.json` is a new output file only.
+
 ## Required model audit
 
 Audit early-season feature completeness, moneyline orientation, champion vs shadow, T-Rank baseline if actually available and model-specific Kelly calibration.

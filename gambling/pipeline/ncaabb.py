@@ -137,8 +137,10 @@ def run_ncaabb_daily(
             "Cash/accounts columns (item D) are not yet wired into this pipeline's output.",
             "master_betsheet_pos_ev (item C) is a scoped-down first cut (2026-12-24): existing "
             "betsheet rows reshaped into the standard 24-column layout, with T-Rank (col 11) and "
-            "cash (cols 12-15, 20, 22-24) as dash-with-reason placeholders; not yet the full "
-            "archive-sealing/reproduce-CLI/interactive-HTML certification standard.",
+            "cash (cols 12-15, 20, 22-24) as dash-with-reason placeholders. Run folders are now "
+            "sealed (run_archive.json, 2026-12-25, same shared gambling.pipeline.run_archive "
+            "module NBA/NFL/NCAAFB use) -- reproduce/verify CLI and interactive HTML are still "
+            "not built for NCAABB.",
         ],
         "outputs": {"games_quoted": len({r["event_id"] for r in rows if "event_id" in r})},
     }
@@ -148,4 +150,6 @@ def run_ncaabb_daily(
         master_note["features_join_error"] = features_error
     result["outputs"]["master_betsheet_pos_ev"] = master_note
     (run_dir / "manifest.json").write_bytes(json.dumps(result, indent=2, default=str).encode("utf-8"))
+    from gambling.pipeline import run_archive
+    result["archive_sha256"] = run_archive.seal(run_dir, started)     # last: every file of the run, hashed
     return result

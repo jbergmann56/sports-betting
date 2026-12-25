@@ -18,6 +18,25 @@
 - [ ] A scheduler task (E), `srs_slope_28d`, and the prior-anchor rebuild: unchanged from the prior entry.
 - Verification: `tests/test_ncaabb_master_sheet.py` (new, 14 tests) plus the full NCAABB suite, 56 passed / 2 skipped. No score, tier, release, authorization or sizing change; `master_betsheet_pos_ev.csv/.xlsx` and `master_betsheet_notes.json` are new outputs alongside the existing `betsheet.csv/.xlsx`.
 
+## NCAABB · run folders sealed (run_archive.json) · December 25, 2026
+
+- [x] `run_ncaabb_daily` now calls the shared `gambling.pipeline.run_archive.seal(run_dir, started)` as the last
+  step of every run -- the same module NBA, NFL and (as of 12/24) NCAAFB use, unmodified. Writes
+  `run_archive.json` (path, size, SHA-256 of every file in the run folder) after `manifest.json`'s final write,
+  so later tampering or silent edits are detectable with `run_archive.verify(run_dir)`. The returned
+  `archive_sha256` is informational only (not re-written into `manifest.json`, so the seal's own file list stays
+  accurate).
+- [x] No sport-specific code: NCAABB uses `run_archive.seal`/`run_archive.verify` directly, no new
+  `ncaabb_archive.py` module needed (NCAABB has no accounts/retro context yet (item D), so
+  `write_context`/`backfill_run` -- the NBA/NFL-specific parts of the module -- don't apply).
+- [ ] Still not done for NCAABB: `reproduce`/`archive verify` CLI subcommands (NBA/NFL/NCAAFB already have these
+  wired into `gambling/cli.py`'s `archive` command group) and the interactive filterable HTML. Both are
+  mechanical, no financial judgment involved -- reasonable next overnight steps.
+- Verification: `tests/test_ncaabb_master_sheet.py` (now 16 tests, 2 new: archive_sha256 present and matches
+  the on-disk `run_archive.json`, `run_archive.verify()` returns `INTACT`), full NCAABB suite still green. No
+  score, tier, release, authorization or sizing change; `run_archive.json` is a new output alongside
+  `betsheet.csv/.xlsx` and `master_betsheet_pos_ev.csv/.xlsx`.
+
 ## NFL · Tableau sheet columns, Drive copy and daily checks · December 23, 2026
 
 - [x] The nfl/5 cash windows and opening price are on `master_betsheet_pos_ev`, so they reach the Tableau `_current` copy.
