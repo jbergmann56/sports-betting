@@ -1,5 +1,12 @@
 # Migration roadmap — reproducibility before automation
 
+## NCAAFB · run reproduction · December 25, 2026
+
+- [x] `python -m gambling reproduce <NCAAFB run folder>` (`gambling/pipeline/ncaafb_archive.py`): checks the run's seal and every input/output hash in `run_receipt.json`, the R13 archive and worker identity, re-runs the frozen R13 worker on the stored inputs with the run's own feature cutoff and observation time, and compares features, frozen rows and `all.csv` model values within 1e-9. Writes nothing to the run. `bowls.run_frozen` gains an optional `freeze` argument; its default is unchanged.
+- [x] Evidence on copies of two PC runs made on Windows, reproduced in the cloud (Python 3.13.18, pandas 3.1.1, numpy 2.5.5): `20261223T130003Z_ea7ae6cb` (300 rows) and `20261224T133003Z_7b39a7cf` (260 rows) both REPRODUCED. Inputs HASHES_MATCH; model archive `01d61849…` and worker IDENTICAL; features, frozen rows and sheet values WITHIN_1E-9; feature receipt IDENTICAL. Both runs predate the seal (#167), so the archive reads UNSEALED.
+- [x] `tests/test_ncaafb_reproduce.py` (11 tests, stub worker): pass, last-digit tolerance, changed probability, changed input (stops before rescoring), other model archive, changed worker text, modified seal, results-only run, nothing written, CLI routing.
+- [ ] Reaches the PC with the next deploy. Research only: no score, tier, release, authorization or sizing change.
+
 ## NFL · first v5 run and daily-check fix · December 24, 2026
 
 - [x] First scheduled v5 run, `20261224T133106Z`: pipeline nfl/5, 384 rows, 3 positive EV, sealed and recorded, exit 0. The Tableau `_current` files were published with 4W/YTD cash, coverage and the opening price. The Drive copy ran.

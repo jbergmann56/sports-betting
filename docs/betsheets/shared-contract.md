@@ -460,3 +460,5 @@ NCAAFB scheduled run order (2026-12-24): finals fetch, capture and score (stop o
 
 NCAAFB run folders are sealed after publish (2026-12-24); no change to scoring or sheet content.
 - NHL `nhl morning` ends as `NO_GAMES` (exit 0) on days with no games on the official schedule; nothing is scored or recorded (2026-12-24).
+
+NCAAFB run reproduction (2026-12-25): `python -m gambling reproduce <run folder>` re-runs the frozen R13 worker on a stored run and compares features, frozen rows and the `all.csv` model values within 1e-9. `bowls.run_frozen` takes the feature cutoff as an optional argument (default unchanged). No change to scoring or sheet content.
