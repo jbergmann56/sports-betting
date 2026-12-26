@@ -517,3 +517,4 @@ The [daily workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.
 NCAAFB master_betsheet_pos_ev lists signals positive in the previous run and not positive now as Signal Status REMOVED, values from the change record, other columns dashed (2026-12-26).
 
 NHL shared-capture intake (2026-12-26): a Bovada event whose own status is `U` (the normal pregame state on the feed) is accepted alongside `O`; any other event status stays refused. No column, field or row-status contract changes. See `docs/sports/nhl.md`.
+- NHL: one projection (`board.project`) feeds the master workbook and the eight-column inline board. Each delivery is sealed under `board/<revision>/receipt.json` and verified before display. From Week 8 (2026-12-20) the display roles put Week 8 Structural first; original roles, tiers and authorization are kept (2026-12-26).

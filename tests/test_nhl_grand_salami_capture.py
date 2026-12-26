@@ -44,6 +44,19 @@ class GrandSalamiCaptureTests(unittest.TestCase):
              ('GS ML','Away Goals',None,220),('GS ML','Home Goals',None,-270),
              ('GS Total','Over',82.5,-120),('GS Total','Under',82.5,100)])
 
+    def test_real_pregame_status_u_accepted_other_statuses_refused(self):
+        self.assertEqual(gs.PREGAME_EVENT_STATUSES, ci.PREGAME_EVENT_STATUSES)
+        raw,m,e=fixture(); raw['status']='U'
+        _,r=gs.extract([e],[capture(raw,m)],DATE,ASOF,SCHEDULE)
+        self.assertEqual(r['status'],'CAPTURED_COMPLETE_PAIRS_RESEARCH')
+        for status in ('C','S','I',None):
+            raw,m,e=fixture(); raw['status']=status
+            h,r=gs.extract([e],[capture(raw,m)],DATE,ASOF,SCHEDULE)
+            self.assertIsNone(h); self.assertEqual(r['status'],'BLOCKED_AGGREGATE_EVIDENCE')
+        raw,m,e=fixture(); raw['status']='U'; raw['displayGroups'][0]['markets'][0]['status']='S'
+        h,r=gs.extract([e],[capture(raw,m)],DATE,ASOF,SCHEDULE)
+        self.assertIsNone(h)                                   # a suspended market still blocks the aggregate
+
     def test_shared_parser_placeholder_roundtrip(self):
         from gambling.bovada.parse import parse_feed
         raw,m,e=fixture()

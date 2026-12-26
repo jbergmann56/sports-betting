@@ -9,6 +9,7 @@ Checks:
   native    every V11 output listed in ``native/daily_receipt.json`` still has its recorded SHA-256
   seal      ``link_receipt.json`` is INTACT (``gambling.accounts.nhl_rows``), so the run can link tickets
   master    the standard sheet exists and there is no ``master_sheet_failure.json``
+  board     the newest shared board revision (``board/<revision>/``) verifies against its receipt and the run files
   current   when ``NHL_current.json`` points at this run, every ``_current`` file equals its source
   rescore   (``--rescore``) re-runs V11 ``run_daily.py`` on the run's own saved inputs (board, state copy, Grand
             Salami spec, baseline specs) with this interpreter, and compares every native CSV cell by cell.
@@ -141,6 +142,17 @@ def check(run_dir: Path, *, rescore=False, tol=1e-12, archive=None, actual_db=No
     failed = (scored / "master_sheet_failure.json").is_file()
     c["master"] = {"status": "PASS" if has_master and not failed else "FAIL", "files": has_master,
                    "failure_file": failed}
+    from gambling.betsheets.nhl import board
+    if (scored / board.BOARD_DIR).is_dir():
+        try:
+            got = board.load_verified(scored)
+            c["board"] = {"status": "PASS", "revision": got["receipt"]["revision"],
+                          "rows": got["receipt"]["counts"]["board_rows"],
+                          "renderer": got["receipt"]["renderer"].get("commit")}
+        except ValueError as exc:
+            c["board"] = {"status": "FAIL", "detail": str(exc)[:400]}
+    else:
+        c["board"] = {"status": "SKIPPED", "detail": "run predates the shared board"}
     manifest = run_dir.resolve().parents[2] / "NHL_current.json"      # data/daily/NHL/runs/<date>/<run_id>
     if manifest.is_file():
         cur = json.loads(manifest.read_text(encoding="utf-8"))

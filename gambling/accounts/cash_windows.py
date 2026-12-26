@@ -39,6 +39,11 @@ def distinct_links(rows):
         item = dict(release_id=key[0], market=key[1], segment=key[2], settled_utc=r["settled_utc"],
                     cents=net, stake=stake / 100 if isinstance(stake, int) else None,
                     pnl=net / 100 if isinstance(net, int) else None)
+        names = r.keys() if hasattr(r, "keys") else ()
+        if "side" in names:              # kept for exact sub-cohorts (NHL game totals: side and line)
+            item["side"] = r["side"]
+        if "line_placed" in names:
+            item["line"] = r["line_placed"]
         if not key[3] or key in seen and seen[key] != item:
             item["invalid"] = True
         seen[key] = item
@@ -54,8 +59,11 @@ def _covered(spans, first, end):
     return cursor >= end
 
 
-def windows(actual, key, quote):
-    """Return independent, DST-aware settlement windows, never reaching beyond the observed quote."""
+def windows(actual, key, quote, match=None):
+    """Return independent, DST-aware settlement windows, never reaching beyond the observed quote.
+
+    ``match`` optionally narrows the cohort to links for which ``match(link)`` is true (for example an exact side
+    and line within a model/market/tier cohort). It never widens it."""
     result = dict.fromkeys(FIELDS)
     result["cohort"] = " / ".join(key) if key and all(key) else None
 
@@ -85,7 +93,8 @@ def windows(actual, key, quote):
                    "ytd_start_ct": year_start.isoformat(), "cutoff_utc": cutoff.isoformat()})
     if not key:
         return unavailable("NOT_APPLICABLE")
-    cohort = [r for r in links["links"] if (r["release_id"], r["market"], r["segment"]) == key]
+    cohort = [r for r in links["links"] if (r["release_id"], r["market"], r["segment"]) == key
+              and (match is None or match(r))]
     if any(r.get("invalid") or not instant(r["settled_utc"]) for r in cohort):
         return unavailable("INVALID_SETTLEMENT")
 
