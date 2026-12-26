@@ -18,6 +18,8 @@ from typing import Optional
 from zoneinfo import ZoneInfo
 
 from .cash_windows import instant, windows
+
+GS_UNAVAILABLE = "GS_NO_STRICT_LINK"   # Grand Salami has no strict single-game ticket link (nhl_rows)
 from .nhl_rows import contract, release_of
 
 CT = ZoneInfo("America/Chicago")
@@ -107,3 +109,37 @@ def bet_status(actual: Optional[dict], r: dict, quote_utc: Optional[str]) -> str
             st += f" (bet at {at}{pp:+g})" if pp is not None else f" (bet at {at.strip()})"
         parts.append(st)
     return parts[0] if len(parts) == 1 else f"{len(parts)} tickets: " + "; ".join(parts)
+
+
+def _cohort(r: dict):
+    k = contract(r)
+    if k is None:
+        return None, None
+    return k, (release_of(r.get("model") or ""), k["market"], (r.get("tier") or "NONE").strip() or "NONE")
+
+
+def cash_views(actual: Optional[dict], r: dict, quote_utc: Optional[str]) -> dict:
+    """Four-week and tracked-YTD cohort cash for one V11 row, plus the exact side and line view for game totals.
+
+    ``{"cohort": windows(...), "exact": windows(...) or None, "scope": text}``. Grand Salami rows and rows without a
+    mapped contract get status ``GS_NO_STRICT_LINK`` / ``NOT_APPLICABLE``. A missing link is never a settled zero:
+    ``*_bets``/``*_pnl`` stay None unless at least one settled, verified link exists in the window."""
+    if (r.get("market") or "").startswith("GS"):
+        w = dict.fromkeys(("4w_bets", "4w_pnl", "ytd_bets", "ytd_pnl"))
+        w.update({"4w_status": GS_UNAVAILABLE, "ytd_status": GS_UNAVAILABLE, "cohort": None})
+        return {"cohort": w, "exact": None, "scope": "Grand Salami: no strict single-game link"}
+    k, key = _cohort(r)
+    if actual is None:
+        w = dict.fromkeys(("4w_bets", "4w_pnl", "ytd_bets", "ytd_pnl", "cutoff_utc"))
+        w.update({"4w_status": "ACCOUNTS_DB_NOT_SUPPLIED", "ytd_status": "ACCOUNTS_DB_NOT_SUPPLIED", "cohort": None})
+        return {"cohort": w, "exact": None, "scope": "no accounts database supplied"}
+    cohort = windows(actual, key, quote_utc)
+    exact = None
+    if k is not None and k["market"] == "Total":
+        side, line = k["side"], k["line"]
+        exact = windows(actual, key, quote_utc,
+                        match=lambda lk: lk.get("side") == side and lk.get("line") is not None
+                        and line is not None and abs(float(lk["line"]) - line) < 1e-9)
+    scope = "V11 model / market / tier" + (f"; exact {k['side']} {k['line']:g} shown separately"
+                                            if exact is not None else "")
+    return {"cohort": cohort, "exact": exact, "scope": scope}

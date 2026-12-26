@@ -1617,3 +1617,9 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - [ ] Full feature certification needs original timed transition vectors and parity of prior and slope inputs. Live comparison coverage needs the original same-capture V5 and T-Rank receipts. See [NCAABB](docs/sports/ncaabb.md).
 
 - 2026-12-26: NCAAFB master sheet adds REMOVED rows (standard Signal Status); tests: NCAAFB subset 346 OK (5 skipped). Interactive filters (Role, Signal, Status, Bet status) come from the shared inline template.
+- 2026-12-26 NHL betsheet parity (decision PR #189), items 2–5:
+  - Shared projection plus a sealed board delivery. Week 8 display roles, original roles kept.
+  - 4W and YTD cash, with an exact totals view; Grand Salami unavailable.
+  - Instant ordering. Momentum note from capture status.
+  - Grand Salami accepts pregame status `U`. Board check in certification.
+  - Results: Dec 22 (198/37) and Dec 17 against ChatGPT (150/26), exact on identical inputs.

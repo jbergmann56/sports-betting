@@ -433,3 +433,45 @@ The 12/26 7:00 AM `nhl morning` was the first game day after the holiday break, 
 Cause: `capture_intake.prepare` required the Bovada event's own `status` to be `'O'`. In every shared-feed capture on the scheduler machine from 12/20 to 12/26, all sports, pregame events show `'U'`; `'O'` appears only on a few events close to start. Whether a price is open is carried by the market and outcome status `'O'`, which the shared parser already checks. The synthetic tests had used `'O'`, so the adapter had never met a real pregame board.
 
 Fix: `PREGAME_EVENT_STATUSES = {'U', 'O'}`; any other status is still refused. The live, started, stale, period, slot and price checks are unchanged. Regression test `test_real_shared_capture_2026_12_26` uses the real 12/26 board and official schedule (`tests/fixtures/nhl_capture_20261226/`, `board.json` SHA-256 `7e05a0c4…`) and accepts all 11 games. Scoring after the intake (`run_paste`, V11 CHALLENGER, $0) was not exercised here; the next scheduled run after a deploy is the first full game-day test.
+
+## Shared verified delivery and Week 8 presentation (2026-12-26, decision PR #189)
+
+This implements [the NHL betsheet parity decision](https://github.com/jbergmann56/sports-betting/pull/189), items 2–5, on top of the existing V11 path. Item 1 (manual and scheduled intake through the same V11 scorer) was already in place: `capture_intake` (scheduled) and `run_paste` (manual) both reach `run_paste.main`. Nothing here changes a model, tier, release or authorization.
+
+- **One projection.** `gambling/betsheets/nhl/board.py`, `project()`. Every row of the run's sealed `betsheet_v1.csv` appears exactly once, in start-instant order (parsed UTC, not text). `master_sheet.build` and the inline board both consume it, so they cannot disagree.
+- **Display roles (presentation only).**
+  - Regular-season slates from 2026-12-20 (Week 8): Week 8 Structural is shown as Champion (the comparison lead), Day-0 as Challenger, and V15 Conditional Count as Challenger (totals only).
+  - Weeks 1–7: Day-0 first.
+  - Grand Salami is always Research.
+
+  The labels match the ChatGPT view (`scripts/research/nhl_sheet_parity.py`). The master sheet keeps the original V11 role in **Model Role** and adds **Display Role**. Each inline row's details keep the original role, full tier, scoring status, authorized stake ($0) and diagnostic Kelly.
+- **Signals and movement.** NEW / EXISTING / CHANGED / REMOVED are kept from the earlier run on the same Central date and game; a matchup on another date is never compared. Previous EV is shown only for the same model, game, market, side and handicap; a handicap change shows "line moved". The board also lists agreeing models and opposing positive sides in the same market.
+- **Cash** (`accounts/nhl_cash.cash_views`, shared `cash_windows`):
+  - Four completed weeks and tracked YTD (from 2026-09-19 Central) by V11 model, market and tier.
+  - Game totals add an exact side-and-line view next to the broader cohort. `cash_windows.windows(match=...)` only narrows the cohort, and ticket links keep their side and line for it.
+  - Grand Salami stays `GS_NO_STRICT_LINK`.
+  - No sample is a dash, never $0; a settled zero shows as 1 bet / $0.
+- **Externals.**
+  - PuckCast (pregame moneyline, from V11's external spec at scoring time) is the inline benchmark. MomentumNHL is shown separately.
+  - Each source's capture status comes from the morning receipt. The stale "parser pending" note is gone.
+  - Grand Salami capture accepts Bovada's real pregame event status `U` (same set as PR #195). A complete slate and all three paired, open markets are still required, otherwise it is `BLOCKED_AGGREGATE_EVIDENCE` and the individual games are still scored.
+- **Sealed delivery.** `master_sheet.publish` writes the workbook and then `board/<revision>/`, which holds `inline.json`, `nhl_inline.html` (shared eight-column template) and `receipt.json`. The receipt records:
+  - run ID, slate date, ledger SHA-256;
+  - SHA-256 of the master CSV and XLSX and `display_view.json`;
+  - input hashes: quotes, Grand Salami spec, state and actual snapshots, daily receipt, official schedule, PuckCast and MomentumNHL specs, morning receipt;
+  - renderer commit and dirty flag;
+  - account import, link run and cash cutoff;
+  - counts by display role.
+
+  `board.load_verified(scored_dir)` re-hashes the newest revision and the run files before anything is shown, and raises if they don't match. A refresh (for example a new account link run) adds a revision and keeps the earlier ones. The certification checker now includes a `board` check.
+
+**Verification on identical inputs (pinned stack: Python 3.13, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0):**
+- **Dec 22 (Week 8, 11 games, V11 run folder from `data/nhl_inline/runs/2026-12-22`).**
+  - 198 ledger rows went to 198 board rows, with 37 positive rows in both the master sheet and the board, and the same positive set in each.
+  - Zero EV, Kelly, PuckCast or odds differences from the ledger. Rows are chronological. The revision verified.
+  - Display roles: Week 8 Structural 25 Champion, Day-0 5 Challenger, V15 7 Challenger (totals only); the original roles were kept.
+- **Dec 17 (ChatGPT `NHL_BETSHEET_2026-12-17_UPDATED.json` against the board built from the same V11 scored folder).**
+  - The contract and model key sets are identical (150). The positive sets are identical (26), and so is ChatGPT's 26-row short sheet. Tiers are equal.
+  - The maximum difference in EV and Full Kelly is 0.
+  - 48 PuckCast cells differ only because ChatGPT's `display.py` added PuckCast after scoring; the V11 ledger has none for that run. The app takes PuckCast only through V11's pregame external spec.
+- `check_views` itself needs the Dec 21 chat-export format and its private workflow ZIP (`bc1ed960…`), which are not on this machine.
