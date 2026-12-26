@@ -1,0 +1,44 @@
+{
+  "constituent_total_sides": 10,
+  "constituents": {
+    "bytes": 133711,
+    "file": "NHL_Betsheet_2026-12-21.json",
+    "sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+    "timestamp": "2026-12-21T16:04:29.373357Z"
+  },
+  "dates_audited_including_prior_four": 5,
+  "direct_aggregate_winner_sides": 2,
+  "direct_total_sides": 2,
+  "disposition": "Exclude from primary study. No original quote times. No result used.",
+  "documented": [
+    "complete official membership",
+    "stable IDs",
+    "explicit all-games official-time rule and tie refund assumption"
+  ],
+  "eligibility": false,
+  "feature_history_through": "2026-12-20",
+  "ids": [
+    "2026020585",
+    "2026020586",
+    "2026020587",
+    "2026020588",
+    "2026020589"
+  ],
+  "original_quote_times": 0,
+  "primary_admissions": 0,
+  "rule": "All games must go official time. Independent settlement confirmation pending.",
+  "schedule_sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e",
+  "source": {
+    "bytes": 141935,
+    "file": "NHL_Betsheet_2026-12-21_GS.json",
+    "sha256": "047e9bdc9d85e310a500e80e8cbc88f8b4cd7b2da9207771024b6334d27d3a1b",
+    "timestamp": "2026-12-21T16:27:32.391837Z"
+  },
+  "unverified": [
+    "authenticated_direct_gs_quote",
+    "original_direct_quote_times",
+    "original_constituent_quote_times",
+    "independently_verified_same_book",
+    "five_minute_prepuck_window"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "chronology": {
+    "earliest_start_utc": "2026-12-20T18:00:00Z",
+    "history_statement": "575 finals through Dec 19, Buffalo at Seattle corrected on Dec 6. No same-day games.",
+    "original_quote_times_present": 0,
+    "preserved_lead_seconds": 14674.081326
+  },
+  "classification": "capture-readiness only; no model grading",
+  "decision": "FAIL_CLOSED",
+  "identity": {
+    "numeric_official_game_ids_present": 0,
+    "release_ids": [
+      "Legacy SegmentChampion (research)",
+      "NHL-ML-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-PL-DAY0-V1-2026-10-25"
+    ]
+  },
+  "population": {
+    "declared_games": 8,
+    "direct_grand_salami_rows": 0,
+    "document_games": 8,
+    "market_rows": {
+      "ML": 48,
+      "OU": 48,
+      "PL": 48
+    },
+    "model_rows": {
+      "Day-0": 48,
+      "V15 Conditional Count": 48,
+      "Week 8 Structural": 48
+    },
+    "official_missing_matchups": [
+      "OTT@CHI"
+    ],
+    "official_schedule_games": 9,
+    "rows": 144,
+    "supported_probability_rows": 112
+  },
+  "privacy": {
+    "account_fields_emitted": false,
+    "cash_or_wager_fields_emitted": false,
+    "row_level_quotes_emitted": false
+  },
+  "protocol": {
+    "direct_gs_settlement_rule_present": false,
+    "eligible_dates_added": 0,
+    "failures": [
+      "incomplete_official_schedule",
+      "missing_direct_grand_salami_quote",
+      "missing_original_quote_times",
+      "missing_stable_official_game_ids",
+      "missing_direct_gs_settlement_rule"
+    ],
+    "passed": false,
+    "registered_window_seconds": 300,
+    "same_book_window_assessable": false
+  },
+  "source": {
+    "bytes": 208470,
+    "name": "NHL_Betsheet_2026-12-20_Updated.json",
+    "preserved_at_utc": "2026-12-20T13:55:25.918674Z",
+    "sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "analysis_id": "nhl-gs-blocker-coverage-20261221",
+  "authority_effect": "none",
+  "available_controls": {
+    "dates_with_direct_pair": 4,
+    "dates_with_run_start_before_puck": 4,
+    "dates_with_strictly_prior_features": 4
+  },
+  "checkpoint": "2026-12-21 06:00 CST",
+  "classification": "retrospective evidence-coverage reconciliation; no model scoring",
+  "decision": "All four archived dates have structural direct pairs, prior-only features and pregame run starts, but each still lacks all eight primary provenance/chronology gates. Keep the prospective cohort empty.",
+  "explicitly_not_supported": [
+    "calibration or model comparison",
+    "EV, ROI, CLV, Kelly or stake",
+    "model promotion or production change",
+    "cash-P&L inference"
+  ],
+  "next_action": "Capture one complete future same-book slate with official membership and IDs, authenticated direct quote, explicit rules, original direct/constituent timestamps and a verified five-minute pre-puck window.",
+  "night": "2026-12-20 CT",
+  "per_date": [
+    {
+      "date": "2026-12-11",
+      "direct_pair_present": true,
+      "eligible": false,
+      "feature_history_strictly_prior": true,
+      "games": 4,
+      "missing_primary_gate_count": 8,
+      "missing_primary_gates": [
+        "complete_official_slate_membership",
+        "stable_official_game_ids",
+        "authenticated_direct_gs_quote",
+        "explicit_direct_settlement_rule",
+        "original_direct_quote_times",
+        "original_constituent_quote_times",
+        "independently_verified_same_book",
+        "five_minute_prepuck_window"
+      ],
+      "run_started_before_first_puck": true
+    },
+    {
+      "date": "2026-12-12",
+      "direct_pair_present": true,
+      "eligible": false,
+      "feature_history_strictly_prior": true,
+      "games": 13,
+      "missing_primary_gate_count": 8,
+      "missing_primary_gates": [
+        "complete_official_slate_membership",
+        "stable_official_game_ids",
+        "authenticated_direct_gs_quote",
+        "explicit_direct_settlement_rule",
+        "original_direct_quote_times",
+        "original_constituent_quote_times",
+        "independently_verified_same_book",
+        "five_minute_prepuck_window"
+      ],
+      "run_started_before_first_puck": true
+    },
+    {
+      "date": "2026-12-13",
+      "direct_pair_present": true,
+      "eligible": false,
+      "feature_history_strictly_prior": true,
+      "games": 4,
+      "missing_primary_gate_count": 8,
+      "missing_primary_gates": [
+        "complete_official_slate_membership",
+        "stable_official_game_ids",
+        "authenticated_direct_gs_quote",
+        "explicit_direct_settlement_rule",
+        "original_direct_quote_times",
+        "original_constituent_quote_times",
+        "independently_verified_same_book",
+        "five_minute_prepuck_window"
+      ],
+      "run_started_before_first_puck": true
+    },
+    {
+      "date": "2026-12-19",
+      "direct_pair_present": true,
+      "eligible": false,
+      "feature_history_strictly_prior": true,
+      "games": 9,
+      "missing_primary_gate_count": 8,
+      "missing_primary_gates": [
+        "complete_official_slate_membership",
+        "stable_official_game_ids",
+        "authenticated_direct_gs_quote",
+        "explicit_direct_settlement_rule",
+        "original_direct_quote_times",
+        "original_constituent_quote_times",
+        "independently_verified_same_book",
+        "five_minute_prepuck_window"
+      ],
+      "run_started_before_first_puck": true
+    }
+  ],
+  "population": {
+    "constituent_total_sides": 60,
+    "date_range": [
+      "2026-12-11",
+      "2026-12-19"
+    ],
+    "dates": 4,
+    "direct_total_sides": 8,
+    "eligible_dates": 0,
+    "games": 30,
+    "prospective_rows_added": 0
+  },
+  "primary_gate_coverage": [
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "complete_official_slate_membership",
+      "required_for_primary": true
+    },
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "stable_official_game_ids",
+      "required_for_primary": true
+    },
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "authenticated_direct_gs_quote",
+      "required_for_primary": true
+    },
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "explicit_direct_settlement_rule",
+      "required_for_primary": true
+    },
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "original_direct_quote_times",
+      "required_for_primary": true
+    },
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "original_constituent_quote_times",
+      "required_for_primary": true
+    },
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "independently_verified_same_book",
+      "required_for_primary": true
+    },
+    {
+      "dates_blocked": 4,
+      "dates_passing": 0,
+      "gate": "five_minute_prepuck_window",
+      "required_for_primary": true
+    }
+  ],
+  "source": {
+    "path": "docs/research/results/2026-12-20-nhl-gs-paired-cohort-readiness.json",
+    "selection": "latest archived run per date",
+    "sha256": "de24f97d9cc847b9ffa4c0dd0e563cc50a1f549a7e6cf8b20be0a0a0f7f4ee3f"
+  }
+}

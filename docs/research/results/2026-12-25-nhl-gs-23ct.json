@@ -1,0 +1,249 @@
+{
+  "report_key": "nhl-gs|2026-12-25|PR94|23-CT",
+  "observed_utc": "2026-12-26 05:05:31 UTC",
+  "scope": "Grand Salami aggregate A1/A2 only",
+  "starting_head": "2ed222d2d78f4de4c79bf29106c374bd468d900e",
+  "read_only_heads": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr99": "4d8462feaf05a85f4283acdb7b5612a196e6b523"
+  },
+  "recovery": {
+    "prior": "nhl-gs|2026-12-25|PR94|22-CT",
+    "sha256": "d23d027467979757e40a286c3930ad111da9b2da266b0498e3a02e6bab40d595",
+    "opening_ci": "Both workflows passed"
+  },
+  "pins": {
+    "night_plan": "6d18da37b2b9e0b40d569e1018a6e3b6dfaa713df1300b82d9f45057afb16732",
+    "paired_cohort_protocol": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812",
+    "prior_close_md": "6f84f201e2abcd2e14641bedfd97940e136e741aa005ad9b1cacbfccf504e944",
+    "scope_rules": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed",
+    "dec21_handoff": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450",
+    "normalized_gamecenter_join": "bf6c958f5b5acfe654cdc224297f682e299a350b6b73b6e3ad428b85ccebfda1"
+  },
+  "delta": {
+    "pr80": "unchanged",
+    "pr94": "opening plan and receipt only",
+    "pr99": "individual night plan only; no aggregate evidence",
+    "drive_modified_since_utc": "2026-12-26T04:00:00Z",
+    "drive": [
+      {
+        "query": "Grand Salami",
+        "count": 0
+      },
+      {
+        "query": "nhl-gs",
+        "count": 0
+      },
+      {
+        "query": "20261226",
+        "count": 0
+      },
+      {
+        "query": "V15",
+        "count": 0
+      },
+      {
+        "query": "20261025",
+        "count": 0
+      }
+    ]
+  },
+  "A1_P2": {
+    "date_ct": "2026-12-26",
+    "hypothesis": "Official Gamecenter paths corroborate the game numbers and ordered teams without shifting the scheduled cutoff.",
+    "baseline_full_id_corroboration": 1,
+    "full_id_corroboration": 11,
+    "source": "Official NHL schedule pinned in opening plus eleven official localized Gamecenter pages, normalized by URL team order/date and full ID. Schedule times inherited from league schedule; Gamecenter paths corroborate full IDs.",
+    "raw_source_sha256": null,
+    "scheduled_first_start_exclusive": "2026-12-26T23:00:00.000Z",
+    "rows": [
+      {
+        "id": "2026020601",
+        "away": "TBL",
+        "home": "FLA",
+        "start_utc": "2026-12-26T23:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/gamecenter/tbl-vs-fla/2026/12/26/2026020601",
+        "delay_after_slate_first_minutes": 0
+      },
+      {
+        "id": "2026020602",
+        "away": "NYI",
+        "home": "BOS",
+        "start_utc": "2026-12-27T00:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/ru/gamecenter/nyi-vs-bos/2026/12/26/2026020602",
+        "delay_after_slate_first_minutes": 60
+      },
+      {
+        "id": "2026020603",
+        "away": "NJD",
+        "home": "BUF",
+        "start_utc": "2026-12-27T00:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/sv/gamecenter/njd-vs-buf/2026/12/26/2026020603",
+        "delay_after_slate_first_minutes": 60
+      },
+      {
+        "id": "2026020604",
+        "away": "TOR",
+        "home": "MTL",
+        "start_utc": "2026-12-27T00:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/de/gamecenter/tor-vs-mtl/2026/12/26/2026020604",
+        "delay_after_slate_first_minutes": 60
+      },
+      {
+        "id": "2026020606",
+        "away": "PIT",
+        "home": "CAR",
+        "start_utc": "2026-12-27T00:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/sv/gamecenter/pit-vs-car/2026/12/26/2026020606",
+        "delay_after_slate_first_minutes": 60
+      },
+      {
+        "id": "2026020607",
+        "away": "DET",
+        "home": "NSH",
+        "start_utc": "2026-12-27T00:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/sv/gamecenter/det-vs-nsh/2026/12/26/2026020607",
+        "delay_after_slate_first_minutes": 60
+      },
+      {
+        "id": "2026020608",
+        "away": "WPG",
+        "home": "MIN",
+        "start_utc": "2026-12-27T00:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/cs/gamecenter/wpg-vs-min/2026/12/26/2026020608",
+        "delay_after_slate_first_minutes": 60
+      },
+      {
+        "id": "2026020605",
+        "away": "CBJ",
+        "home": "WSH",
+        "start_utc": "2026-12-27T01:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/ru/gamecenter/cbj-vs-wsh/2026/12/26/2026020605",
+        "delay_after_slate_first_minutes": 120
+      },
+      {
+        "id": "2026020609",
+        "away": "VAN",
+        "home": "CGY",
+        "start_utc": "2026-12-27T03:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/sk/gamecenter/van-vs-cgy/2026/12/26/2026020609",
+        "delay_after_slate_first_minutes": 240
+      },
+      {
+        "id": "2026020610",
+        "away": "UTA",
+        "home": "LAK",
+        "start_utc": "2026-12-27T03:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/de/gamecenter/uta-vs-lak/2026/12/26/2026020610",
+        "delay_after_slate_first_minutes": 240
+      },
+      {
+        "id": "2026020611",
+        "away": "VGK",
+        "home": "SJS",
+        "start_utc": "2026-12-27T03:00:00.000Z",
+        "gamecenter": "https://www.nhl.com/sv/gamecenter/vgk-vs-sjs/2026/12/26/2026020611",
+        "delay_after_slate_first_minutes": 240
+      }
+    ],
+    "counts_by_minutes_after_first": {
+      "0": 1,
+      "60": 6,
+      "120": 1,
+      "240": 3
+    },
+    "counterfactual": "Individual start eligibility could accept quotes captured after slate start for 10/11 members. Illustrative timing exposure only, not observed late quotes. Aggregate cutoff remains exclusive first scheduled start. Maximum original quote span is 300 seconds.",
+    "required": {
+      "direct_pairs": 1,
+      "constituent_pairs": 11,
+      "sides": 24
+    },
+    "verified": {
+      "direct_pairs": 0,
+      "constituent_pairs": 0,
+      "sides": 0,
+      "feature_and_release_manifest": 0,
+      "verified_finals": 0,
+      "admitted_dates": 0
+    },
+    "previous_coverage": {
+      "constituent_total_sides": 70,
+      "date_range": [
+        "2026-12-11",
+        "2026-12-21"
+      ],
+      "dates": 5,
+      "direct_total_sides": 10,
+      "eligible_dates": 0,
+      "games": 35,
+      "gate_coverage": [
+        {
+          "dates_passing": 1,
+          "dates_total": 5,
+          "gate": "complete_official_slate_membership"
+        },
+        {
+          "dates_passing": 1,
+          "dates_total": 5,
+          "gate": "stable_official_game_ids"
+        },
+        {
+          "dates_passing": 1,
+          "dates_total": 5,
+          "gate": "explicit_rule_field_present",
+          "limitation": "December 21 rule is user supplied; independent settlement confirmation pending"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "authenticated_direct_gs_quote"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "original_direct_quote_times"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "original_constituent_quote_times"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "independently_verified_same_book"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "five_minute_prepuck_window"
+        }
+      ],
+      "prospective_rows_added": 0
+    }
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing"
+  },
+  "P0": "Authenticated operational receipt and independent readback missing.",
+  "P3_P4": "Historical market-agreement work preserved as descriptive. No new fit or overlap added.",
+  "P5": "Ineligible. Retain equal-slate integer split versus market-sum Poisson three-category Brier as registered.",
+  "unavailable": [
+    "Brier",
+    "log loss",
+    "calibration",
+    "pricing or return metrics",
+    "actual cash evidence"
+  ],
+  "tests": [
+    "Opening readback hash exact",
+    "11 unique Gamecenter ID/date/ordered-team path matches",
+    "Reproduced four start-time groups and unchanged first start",
+    "No prices, scores or overlapping study samples added"
+  ],
+  "next": "Prioritize a same-book December 26 direct and complete constituent quote set with original timestamps, explicit settlement, and exact release/feature/forecast manifest. Reconfirm membership on any actual receipt. Reopen December 22 or October 25 only on new original evidence."
+}

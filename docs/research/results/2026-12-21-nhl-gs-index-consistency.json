@@ -1,0 +1,49 @@
+{
+  "analysis_id": "nhl-gs-index-consistency-20261221-0000",
+  "night_ct": "2026-12-20",
+  "checkpoint_ct": "2026-12-21T00:00:00-06:00",
+  "classification": "research-record consistency audit; no model grading",
+  "parent_commit": "a43a25c90db78c085bc63115d6adf5d962b3d7b4",
+  "objective": "Verify that the authoritative Grand Salami source index, current night plan and committed research tree agree on blockers, prospective admissions and referenced evidence.",
+  "baseline": {
+    "operational_import_readback_verified": false,
+    "exact_historical_v15_ledger_available": false,
+    "original_spread_checkpoint_available": true,
+    "prospective_paired_dates": 0
+  },
+  "pre_fix": {
+    "checkpoint_objects": 8,
+    "timestamped_checkpoints": 3,
+    "latest_checkpoint": "gs_20261220_2300",
+    "latest_checkpoint_ct": "2026-12-20T23:00:00-06:00",
+    "reviewed_on": "2026-12-20T05:00:00-06:00",
+    "referenced_artifact_entries": 26,
+    "unique_referenced_paths": 24,
+    "missing_referenced_paths": 0,
+    "malformed_sha256_values": 0,
+    "positive_eligibility_claims": 0,
+    "plan_items_present": 6,
+    "errors": [
+      "reviewed_on precedes the latest timestamped checkpoint"
+    ]
+  },
+  "fix": "Advance reviewed_on to the current checkpoint and register this audit without changing any evidence status.",
+  "post_fix_expected": {
+    "checkpoint_objects": 9,
+    "timestamped_checkpoints": 4,
+    "latest_checkpoint": "gs_20261221_0000",
+    "latest_checkpoint_ct": "2026-12-21T00:00:00-06:00",
+    "missing_referenced_paths": 0,
+    "malformed_sha256_values": 0,
+    "positive_eligibility_claims": 0,
+    "errors": []
+  },
+  "tests": 3,
+  "decision": "INDEX_METADATA_REPAIRED_NO_EVIDENCE_GATE_CHANGE",
+  "limitations": [
+    "The audit verifies committed path presence and SHA-256 syntax, not source-byte equality for every historical artifact.",
+    "No private archive, SQLite database, quote, account, wager or model row was read.",
+    "No calibration, return, EV, ROI, CLV, Kelly, tier, cash-P&L, promotion or operational synchronization claim is supported."
+  ],
+  "next_action": "Resume P1 exact issued V15-ledger or original October 25 book-receipt recovery when immutable new evidence is available; otherwise continue an independent blocker/provenance check without repeating completed searches."
+}

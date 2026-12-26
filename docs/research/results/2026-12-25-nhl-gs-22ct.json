@@ -1,0 +1,246 @@
+{
+  "report_key": "nhl-gs|2026-12-25|PR94|22-CT",
+  "observed_utc": "2026-12-26 03:59:07 UTC",
+  "scope": "Grand Salami A1/A2 only",
+  "starting_head": "0bc87f72ac2b99d1d59a8fcb6a7434f01816e148",
+  "plan_commit": "37e1858427b0ac2c94720a05e95677f6488090d6",
+  "plan_sha256": "6d18da37b2b9e0b40d569e1018a6e3b6dfaa713df1300b82d9f45057afb16732",
+  "read_only_heads": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr99": "3d0a23af5aff371b027a93d2cbf9c525ae9699ab"
+  },
+  "last_verified_receipt": "nhl-gs|2026-12-21|PR94|06-CT",
+  "source_sha256": {
+    "plans/2026-12-03-nhl-grand-salami.md": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b",
+    "plans/2026-12-04-nhl-grand-salami-paired-cohort.md": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812",
+    "decisions/2026-12-22-nhl-gs-06ct.md": "6f84f201e2abcd2e14641bedfd97940e136e741aa005ad9b1cacbfccf504e944",
+    "results/2026-12-22-nhl-gs-06ct.json": "53580aca83aff3503e6428b73dd932a0335b29214d1c517c7dfdd02fa22076f5",
+    "JOB_SCOPE_RULES.md": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed",
+    "decisions/2026-12-21-nhl-plan-a-consolidated.md": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450",
+    "/docs/engineering-policy.md": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+  },
+  "changes": {
+    "pr80_commits": 0,
+    "pr99_individual_only_commits": 2,
+    "pr94_intervening_before_plan": 0,
+    "new_aggregate_source_artifact_count": 0,
+    "prior_nights_without_receipt": [
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ]
+  },
+  "intake": {
+    "scope": "New commits, PR discussion, and Drive metadata modified since 2026-12-22 12:00 UTC. No repeat archive audit.",
+    "drive": [
+      {
+        "query": "Grand Salami",
+        "count": 0
+      },
+      {
+        "query": "nhl-gs",
+        "count": 0
+      },
+      {
+        "query": "V15",
+        "count": 0
+      },
+      {
+        "query": "October 25",
+        "count": 5
+      },
+      {
+        "query": "20261226",
+        "count": 0
+      },
+      {
+        "query": "20261222",
+        "count": 18
+      }
+    ],
+    "classification": "Five October 25 metadata hits were unrelated. December 22 generic time-stamped folders did not establish an eligible source. Only five closely dated candidate folders were screened at the metadata level. This is not content-level certification.",
+    "dec22_candidate": "No independently authenticated timestamped direct and full constituent receipt verified. Retain as unresolved intake without changing five-date prior coverage."
+  },
+  "A1": {
+    "historical_screened": {
+      "constituent_total_sides": 70,
+      "date_range": [
+        "2026-12-11",
+        "2026-12-21"
+      ],
+      "dates": 5,
+      "direct_total_sides": 10,
+      "eligible_dates": 0,
+      "games": 35,
+      "gate_coverage": [
+        {
+          "dates_passing": 1,
+          "dates_total": 5,
+          "gate": "complete_official_slate_membership"
+        },
+        {
+          "dates_passing": 1,
+          "dates_total": 5,
+          "gate": "stable_official_game_ids"
+        },
+        {
+          "dates_passing": 1,
+          "dates_total": 5,
+          "gate": "explicit_rule_field_present",
+          "limitation": "December 21 rule is user supplied; independent settlement confirmation pending"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "authenticated_direct_gs_quote"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "original_direct_quote_times"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "original_constituent_quote_times"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "independently_verified_same_book"
+        },
+        {
+          "dates_passing": 0,
+          "dates_total": 5,
+          "gate": "five_minute_prepuck_window"
+        }
+      ],
+      "prospective_rows_added": 0
+    },
+    "new_schedule": {
+      "sources": [
+        "https://www.nhl.com/schedule",
+        "https://media.d3.nhle.com/image/private/t_document/prd/zuwcgfuotr5tbkrvn8lm.pdf#page=70",
+        "https://www.nhl.com/gamecenter/tbl-vs-fla/2026/12/26/2026020601"
+      ],
+      "source_raw_sha256": null,
+      "normalized_rows_sha256": "fdc6a6069941e3e8b2f9af9e4290eb8f5c9e95fd59f8c3bc3a7f143baa2e975a",
+      "dec25_games": 0,
+      "chicago_date": "2026-12-26",
+      "rows": [
+        {
+          "league_game_number": 601,
+          "game_id_derived": "2026020601",
+          "away": "TBL",
+          "home": "FLA",
+          "start_utc": "2026-12-26T23:00:00.000Z"
+        },
+        {
+          "league_game_number": 602,
+          "game_id_derived": "2026020602",
+          "away": "NYI",
+          "home": "BOS",
+          "start_utc": "2026-12-27T00:00:00.000Z"
+        },
+        {
+          "league_game_number": 603,
+          "game_id_derived": "2026020603",
+          "away": "NJD",
+          "home": "BUF",
+          "start_utc": "2026-12-27T00:00:00.000Z"
+        },
+        {
+          "league_game_number": 604,
+          "game_id_derived": "2026020604",
+          "away": "TOR",
+          "home": "MTL",
+          "start_utc": "2026-12-27T00:00:00.000Z"
+        },
+        {
+          "league_game_number": 606,
+          "game_id_derived": "2026020606",
+          "away": "PIT",
+          "home": "CAR",
+          "start_utc": "2026-12-27T00:00:00.000Z"
+        },
+        {
+          "league_game_number": 607,
+          "game_id_derived": "2026020607",
+          "away": "DET",
+          "home": "NSH",
+          "start_utc": "2026-12-27T00:00:00.000Z"
+        },
+        {
+          "league_game_number": 608,
+          "game_id_derived": "2026020608",
+          "away": "WPG",
+          "home": "MIN",
+          "start_utc": "2026-12-27T00:00:00.000Z"
+        },
+        {
+          "league_game_number": 605,
+          "game_id_derived": "2026020605",
+          "away": "CBJ",
+          "home": "WSH",
+          "start_utc": "2026-12-27T01:00:00.000Z"
+        },
+        {
+          "league_game_number": 609,
+          "game_id_derived": "2026020609",
+          "away": "VAN",
+          "home": "CGY",
+          "start_utc": "2026-12-27T03:00:00.000Z"
+        },
+        {
+          "league_game_number": 610,
+          "game_id_derived": "2026020610",
+          "away": "UTA",
+          "home": "LAK",
+          "start_utc": "2026-12-27T03:00:00.000Z"
+        },
+        {
+          "league_game_number": 611,
+          "game_id_derived": "2026020611",
+          "away": "VGK",
+          "home": "SJS",
+          "start_utc": "2026-12-27T03:00:00.000Z"
+        }
+      ],
+      "full_id_note": "Regular-season 202602 prefix combined with official game numbers. First ID corroborated in NHL Gamecenter. Reconfirm all full IDs and time with official pregame snapshot before admission.",
+      "earliest_scheduled_start_exclusive": "2026-12-26T23:00:00.000Z",
+      "original_quote_span_max_seconds": 300,
+      "required_pairs": 12,
+      "required_sides": 24,
+      "eligible_direct_pairs_verified": 0,
+      "eligible_constituent_pairs_verified": 0,
+      "eligible_features_or_issued_forecast_verified": 0,
+      "eligible_official_finals": 0,
+      "admitted_dates": 0
+    }
+  },
+  "A2": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing"
+  },
+  "decision": "Retain the registered equal-slate three-category Brier comparison of integer split and market-sum Poisson. Parity and V14 remain historical comparators with original labels. Require exact V15 ledger before V15 admission.",
+  "validation": [
+    "Deduplicated repeated PDF retrieval lines. Eleven unique league game numbers and eleven regular-season derived IDs.",
+    "Chicago conversion retains all eleven on December 26 including ten with next-day UTC starts.",
+    "Earliest scheduled start matches the league schedule and Tampa Bay–Florida Gamecenter.",
+    "Recovered 06 CT JSON digest matched the committed receipt. Opening plan matched remote bytes before result commit."
+  ],
+  "evidence_class": "Prospective schedule and evidence intake only. Previous eight-slate market study remains retrospective descriptive evidence. No new outcome evaluation.",
+  "unavailable": [
+    "three-category Brier",
+    "log loss",
+    "calibration",
+    "forecast interval",
+    "EV",
+    "ROI",
+    "actual cash performance"
+  ],
+  "next": "Check new December 22 original quote evidence and acquire December 26 same-book direct and 11 constituent pairs with original times, book rule and prestart forecast/feature provenance. Reconfirm official schedule and IDs. October 25 and exact V15 advance only on newly surfaced original evidence."
+}

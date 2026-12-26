@@ -1,0 +1,124 @@
+{
+  "ML": {
+    "mean_abs_push_gap": {
+      "Week 8 Structural": 0.0
+    },
+    "mean_abs_win_gap": {
+      "Week 8 Structural": 0.016009054259210072
+    },
+    "n": 21,
+    "versions": [
+      "Legacy SegmentChampion (research)",
+      "NHL-ML-DAY0-V1-2026-10-25"
+    ]
+  },
+  "OU": {
+    "mean_abs_push_gap": {
+      "V15 Conditional Count": 0.030999315034946028,
+      "Week 8 Structural": 0.03718482887673795
+    },
+    "mean_abs_win_gap": {
+      "V15 Conditional Count": 0.056128689983498334,
+      "Week 8 Structural": 0.03264850549098932
+    },
+    "n": 21,
+    "versions": [
+      "Legacy SegmentChampion (research)",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "NHL-OU-DAY0-V1-2026-10-25"
+    ]
+  },
+  "PL": {
+    "mean_abs_push_gap": {
+      "Week 8 Structural": 0.0
+    },
+    "mean_abs_win_gap": {
+      "Week 8 Structural": 0.019642919168246682
+    },
+    "n": 21,
+    "versions": [
+      "Legacy SegmentChampion (research)",
+      "NHL-PL-DAY0-V1-2026-10-25"
+    ]
+  },
+  "half": {
+    "V15 Conditional Count": {
+      "conditional_component": -0.029183221748410784,
+      "conditional_mae_vs_day0": 0.04376752134966571,
+      "mae_vs_day0": 0.04376752134966571,
+      "mean_delta": -0.029183221748410784,
+      "push_component": 0.0
+    },
+    "Week 8 Structural": {
+      "conditional_component": 0.046461227434733514,
+      "conditional_mae_vs_day0": 0.046461227434733514,
+      "mae_vs_day0": 0.046461227434733514,
+      "mean_delta": 0.046461227434733514,
+      "push_component": 0.0
+    },
+    "mean_push": {
+      "Day-0 Champion": 0.0,
+      "V15 Conditional Count": 0.0,
+      "Week 8 Structural": 0.0
+    },
+    "n": 11
+  },
+  "integer": {
+    "V15 Conditional Count": {
+      "conditional_component": -0.038475657907588855,
+      "conditional_mae_vs_day0": 0.044729926548491124,
+      "mae_vs_day0": 0.06972597548071421,
+      "mean_delta": -0.06972597548071421,
+      "push_component": -0.0312503175731254
+    },
+    "Week 8 Structural": {
+      "conditional_component": 0.02363489566365068,
+      "conditional_mae_vs_day0": 0.026918024152051984,
+      "mae_vs_day0": 0.017454511352870718,
+      "mean_delta": -0.017454511352870718,
+      "push_component": -0.04108940701652144
+    },
+    "mean_push": {
+      "Day-0 Champion": 0.091443256141978,
+      "V15 Conditional Count": 0.15654181771536466,
+      "Week 8 Structural": 0.16953139678312767
+    },
+    "n": 10
+  },
+  "replay_sha256": "01967119d8d4009d2212a1397190f9046802c9ff24b52b7ba3b9b2766c9c9d8c",
+  "shadow": {
+    "archives": {
+      "NHL_FORWARD_VALIDATION_ADJUSTED_KELLY_SHADOW_FROZEN_20261029.zip": "d30fd82fce5b87602219f73be3e7cb23d6d0e16e0c97a1e466a684f53cb7da92",
+      "NHL_FORWARD_VALIDATION_AND_ADJUSTED_KELLY_EXECUTED_20261029.zip": "8f8f5dbce001696240c9ac813747b231c6316045daf27100061fbc4d437dc948",
+      "NHL_OCT29_FROZEN_CONTINUATION_CORRECTED_2026.zip": "a8dd6b52368b1589da6f6150110d5ff3a7eec753b357d59d8ff2b1e10b94354e",
+      "NHL_V15_JOINT_SCORE_ML_PL_RESEARCH_2026_10_27.zip": "744d8c91593d95b0f15c5fcbed5a01dd5b4544f09aa9661da2d5be1c10fe4f99"
+    },
+    "code": "e7f65687571197e61df7e8442fd7cd18a81c738ea5221e9aae267d8128f0c771",
+    "cutoff": "2026-10-28",
+    "first": "2026-10-29T23:00:00+00:00",
+    "ledger": "6e9f6b1c684bf6bdf46aa1f16383c7447c7cbdd40bedb4d313470dd6ed6c6be3",
+    "members": {
+      "NHL_FORWARD_MASTER_ALL_MODEL_CONTRACTS.csv": "0558d402d10c0d7cf155ce1282c96f7c0beb4dcb5b61c7abcaa769b9cb6983bc",
+      "NHL_JOINT_KELLY_POSTERIOR_SHADOW.csv": "3152c461fdb52c207fd7e1e999f11757c2e3831a9397b0636c48afbd15b883a7",
+      "NHL_KELLY_PORTFOLIO_PRIOR_SENSITIVITY.csv": "6d93fb8c4792ee48880d98e784f67d6b4d9e1a3bc037c631948b31f5790210d2",
+      "NHL_POSTERIOR_CALIBRATION_RESEARCH.json": "cf2511fe440c6b3172d3342207bf2053f5abe573b93d2fde9b1603f01f008d81"
+    },
+    "model": "NHL_POSTERIOR_JOINT_KELLY_SHADOW_RESEARCH_V1_20261029",
+    "registered": "2026-10-29T18:43:35.854645+00:00",
+    "scenarios": 2500,
+    "solver_in_archives": false,
+    "source_hashes": {
+      "FREEZE_2026_10_29_V2/FREEZE_ATTESTATION.json": "6fae1263d8ef960a8ca97bdd355f7057977014b76d3ba4b95cf2ccc76522ceb1",
+      "NHL_FORWARD_VALIDATION_MANIFEST.json": "3b2f7bcbc68a22f1848538b54b8e20df97c6531ad1ec90c55ee45a31c0b9fc10",
+      "NHL_OCT29_POSTERIOR_SHADOW_PREGAME_FREEZE.json": "c1432f000912c1170b226742dfc17460ea7dc661f46c85d65b14f6f9abe73f60",
+      "NHL_PORTFOLIO_RESEARCH_METRICS.json": "8b61a62b57470abc03cdd43c2d7ad774871083b21bd00545ec9bc8f02f5bc414",
+      "code/v15_joint_score_challenger.py": "240db4cd6a868296a223148de7ce0bd4bc1f66b7b00020688267319bb6ca4472"
+    }
+  },
+  "week8_members": [
+    "58578165759144a94bc0c4c0471b983b0bd6ddcf2d9b277634cebab892541887",
+    "b363ac0faf4bfcf87b1c38571ee3e4c4230299a4f19c4faf73d12807c22f2914",
+    "88dfa265fe1c4386198a877a1146fc33f3fafaed4764b1b2a9547951729bcd2b",
+    "537d3d617e218c44f4e44550e8d92d6aeb94f42adc40aaaa67c8554869b20646"
+  ]
+}
