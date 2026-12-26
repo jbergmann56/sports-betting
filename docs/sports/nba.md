@@ -245,3 +245,7 @@ The 12/25 7:00 AM sheet showed LAL −1 twice as V3 research: the line had moved
 
 Berg signed off the NBA scheduled betsheet as operational: seven consecutive clean daily runs, 12/19–12/25 (capture OK, archive `INTACT`, replay `REPRODUCED`). Record: [decision](../research/decisions/2026-12-25-nba-d2-seven-day-signoff.md). Model roles and permissions are unchanged.
 
+## Postseason out of scope · December 25, 2026
+
+Same approach as NFL (Berg, 12/25): R4 stays champion; play-in and playoff dates are outside the frozen releases' scope. `run_nba_board` refuses any date after the regular season's last day in `scripts/betsheet_schedule.json` (`POSTSEASON_OUT_OF_SCOPE`), so a hand-run board cannot score playoffs either. Record: [decision](../research/decisions/2026-12-25-nba-postseason-scope.md).
+
