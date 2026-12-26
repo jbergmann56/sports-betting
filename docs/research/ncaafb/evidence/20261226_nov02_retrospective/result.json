@@ -1,0 +1,753 @@
+{
+  "night": "2026-12-25",
+  "checkpoint": "2026-12-26 04:00 Central",
+  "final_identity_matches": 62,
+  "admitted_game_ids": [
+    "401856738",
+    "401856739",
+    "401856740",
+    "401856741",
+    "401856742",
+    "401856743",
+    "401856744",
+    "401856745",
+    "401856849",
+    "401856850",
+    "401856851",
+    "401856852",
+    "401856853",
+    "401856854",
+    "401856855",
+    "401856856",
+    "401858285",
+    "401858286",
+    "401858287",
+    "401858288",
+    "401858289",
+    "401858291",
+    "401858292",
+    "401858510",
+    "401858511",
+    "401858512",
+    "401858513",
+    "401858514",
+    "401858515",
+    "401858516",
+    "401858517",
+    "401860911",
+    "401860912",
+    "401860913",
+    "401862817",
+    "401862818",
+    "401862819",
+    "401862820",
+    "401862821",
+    "401862822",
+    "401862823",
+    "401864532",
+    "401864533",
+    "401864534",
+    "401864535",
+    "401866453",
+    "401866454",
+    "401866455",
+    "401866456",
+    "401866457",
+    "401869927",
+    "401869936",
+    "401869945",
+    "401869951",
+    "401869964",
+    "401869968",
+    "401870795",
+    "401871073",
+    "401871074",
+    "401871075",
+    "401871076",
+    "401871098"
+  ],
+  "aliases": [
+    {
+      "game_id": "401866454",
+      "side": "home",
+      "quoted": "Miami Ohio",
+      "source_location": "Miami (OH)"
+    },
+    {
+      "game_id": "401869964",
+      "side": "home",
+      "quoted": "Southern Mississippi",
+      "source_location": "Southern Miss"
+    },
+    {
+      "game_id": "401858292",
+      "side": "home",
+      "quoted": "Connecticut",
+      "source_location": "UConn"
+    },
+    {
+      "game_id": "401869927",
+      "side": "home",
+      "quoted": "Appalachian State",
+      "source_location": "App State"
+    },
+    {
+      "game_id": "401871076",
+      "side": "home",
+      "quoted": "Middle Tennessee State",
+      "source_location": "Middle Tennessee"
+    },
+    {
+      "game_id": "401856850",
+      "side": "away",
+      "quoted": "Central Florida",
+      "source_location": "UCF"
+    },
+    {
+      "game_id": "401869968",
+      "side": "home",
+      "quoted": "UL Lafayette",
+      "source_location": "Louisiana"
+    },
+    {
+      "game_id": "401871075",
+      "side": "away",
+      "quoted": "Sam Houston State",
+      "source_location": "Sam Houston"
+    },
+    {
+      "game_id": "401856741",
+      "side": "home",
+      "quoted": "Mississippi (#12)",
+      "source_location": "Ole Miss"
+    },
+    {
+      "game_id": "401858291",
+      "side": "away",
+      "quoted": "Miami Florida (#1)",
+      "source_location": "Miami"
+    }
+  ],
+  "listed_start_changes": [],
+  "market_rows": 186,
+  "rows_with_paired_probabilities": 14,
+  "unique_games_with_probabilities": 13,
+  "missing_probability_rows": {
+    "Spread": 56,
+    "ML": 56,
+    "Total": 60
+  },
+  "metrics": {
+    "Spread": {
+      "n_decisive_games": 6,
+      "wins": 5,
+      "losses": 1,
+      "pushes": 0,
+      "brier": {
+        "champion": 0.23772732119720474,
+        "challenger": 0.20541477496621888,
+        "market_p": 0.25183151840011725
+      },
+      "log_loss": {
+        "champion": 0.6683644132741177,
+        "challenger": 0.6032188575310063,
+        "market_p": 0.6968107923897393
+      },
+      "paired_brier": {
+        "champion_minus_market": {
+          "brier_difference": -0.014104197202912469,
+          "nominal_95_interval": [
+            -0.04423357826169461,
+            0.0025609877620734974
+          ]
+        },
+        "challenger_minus_market": {
+          "brier_difference": -0.046416743433898365,
+          "nominal_95_interval": [
+            -0.07804964681895869,
+            -0.004673668678079779
+          ]
+        },
+        "challenger_minus_champion": {
+          "brier_difference": -0.032312546230985895,
+          "nominal_95_interval": [
+            -0.06108428645599112,
+            0.004443164769802241
+          ]
+        }
+      }
+    },
+    "ML": {
+      "n_decisive_games": 6,
+      "wins": 0,
+      "losses": 6,
+      "pushes": 0,
+      "brier": {
+        "champion": 0.06022832945727805,
+        "challenger": 0.06022832945727805,
+        "market_p": 0.05313776837511568
+      },
+      "log_loss": {
+        "champion": 0.2810963735157133,
+        "challenger": 0.2810963735157133,
+        "market_p": 0.2614597988340411
+      },
+      "paired_brier": {
+        "champion_minus_market": {
+          "brier_difference": 0.007090561082162376,
+          "nominal_95_interval": [
+            0.004115069344156154,
+            0.009094815487526019
+          ]
+        },
+        "challenger_minus_market": {
+          "brier_difference": 0.007090561082162376,
+          "nominal_95_interval": [
+            0.004115069344156154,
+            0.009094815487526019
+          ]
+        },
+        "challenger_minus_champion": {
+          "brier_difference": 0.0,
+          "nominal_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Total": {
+      "n_decisive_games": 2,
+      "wins": 0,
+      "losses": 2,
+      "pushes": 0,
+      "brier": {
+        "champion": 0.29752066115702475,
+        "challenger": 0.29752066115702475,
+        "market_p": 0.25217425042013764
+      },
+      "log_loss": {
+        "champion": 0.78845736036427,
+        "challenger": 0.78845736036427,
+        "market_p": 0.6974957903332147
+      },
+      "paired_brier": {
+        "champion_minus_market": {
+          "brier_difference": 0.04534641073688714,
+          "nominal_95_interval": [
+            0.04317216031674953,
+            0.047520661157024746
+          ]
+        },
+        "challenger_minus_market": {
+          "brier_difference": 0.04534641073688714,
+          "nominal_95_interval": [
+            0.04317216031674953,
+            0.047520661157024746
+          ]
+        },
+        "challenger_minus_champion": {
+          "brier_difference": 0.0,
+          "nominal_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "evaluated_rows": [
+    {
+      "game_id": "401866453",
+      "market": "ML",
+      "selection": "Akron",
+      "line": "",
+      "odds": "390.0",
+      "away_score": 28,
+      "home_score": 20,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.21167108593391482,
+      "challenger": 0.21167108593391482,
+      "market_p": 0.1954652071931196,
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401862817",
+      "market": "Total",
+      "selection": "Under",
+      "line": "72.0",
+      "odds": "-110.0",
+      "away_score": 29,
+      "home_score": 60,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.5454545454545454,
+      "challenger": 0.5454545454545454,
+      "market_p": 0.5,
+      "original_champion_tier": "Lean",
+      "original_challenger_tier": "Lean",
+      "champion_model": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "challenger_model": "SHARED-OU-RESEARCH; no distinct current total challenger adopted"
+    },
+    {
+      "game_id": "401856853",
+      "market": "ML",
+      "selection": "Iowa State",
+      "line": "",
+      "odds": "290.0",
+      "away_score": 31,
+      "home_score": 42,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.2456874019864088,
+      "challenger": 0.2456874019864088,
+      "market_p": 0.2456874019864088,
+      "original_champion_tier": "B descriptive",
+      "original_challenger_tier": "B descriptive",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856738",
+      "market": "ML",
+      "selection": "Arkansas",
+      "line": "",
+      "odds": "325.0",
+      "away_score": 23,
+      "home_score": 26,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.24312730216044756,
+      "challenger": 0.24312730216044756,
+      "market_p": 0.22520107238605896,
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856851",
+      "market": "Spread",
+      "selection": "Cincinnati",
+      "line": "11.0",
+      "odds": "-110.0",
+      "away_score": 24,
+      "home_score": 31,
+      "settlement": "WIN",
+      "y": 1,
+      "champion": 0.4987879548238005,
+      "challenger": 0.5588701302801135,
+      "market_p": 0.5,
+      "original_champion_tier": "Pass",
+      "original_challenger_tier": "B provisional",
+      "champion_model": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+      "challenger_model": "FROZEN-CONTINUOUS-v1-20261023"
+    },
+    {
+      "game_id": "401869951",
+      "market": "ML",
+      "selection": "Marshall",
+      "line": "",
+      "odds": "310.0",
+      "away_score": 13,
+      "home_score": 49,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.2520245935044721,
+      "challenger": 0.2520245935044721,
+      "market_p": 0.2336448598130841,
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401869951",
+      "market": "Total",
+      "selection": "Under",
+      "line": "55.0",
+      "odds": "-112.0",
+      "away_score": 13,
+      "home_score": 49,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.5454545454545454,
+      "challenger": 0.5454545454545454,
+      "market_p": 0.5043297540699688,
+      "original_champion_tier": "Lean",
+      "original_challenger_tier": "Lean",
+      "champion_model": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "challenger_model": "SHARED-OU-RESEARCH; no distinct current total challenger adopted"
+    },
+    {
+      "game_id": "401871074",
+      "market": "Spread",
+      "selection": "Missouri State",
+      "line": "4.5",
+      "odds": "-112.0",
+      "away_score": 20,
+      "home_score": 23,
+      "settlement": "WIN",
+      "y": 1,
+      "champion": 0.4987879548238005,
+      "challenger": 0.5826477829031738,
+      "market_p": 0.5043297540699688,
+      "original_champion_tier": "Pass",
+      "original_challenger_tier": "B provisional",
+      "champion_model": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+      "challenger_model": "FROZEN-CONTINUOUS-v1-20261023"
+    },
+    {
+      "game_id": "401864534",
+      "market": "ML",
+      "selection": "Northern Illinois",
+      "line": "",
+      "odds": "310.0",
+      "away_score": 19,
+      "home_score": 30,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.2520245935044721,
+      "challenger": 0.2520245935044721,
+      "market_p": 0.2336448598130841,
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856742",
+      "market": "Spread",
+      "selection": "Vanderbilt",
+      "line": "3.0",
+      "odds": "-108.0",
+      "away_score": 25,
+      "home_score": 23,
+      "settlement": "WIN",
+      "y": 1,
+      "champion": 0.4987879548238005,
+      "challenger": 0.544173058786845,
+      "market_p": 0.4956702459300312,
+      "original_champion_tier": "Pass",
+      "original_challenger_tier": "B provisional",
+      "champion_model": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+      "challenger_model": "FROZEN-CONTINUOUS-v1-20261023"
+    },
+    {
+      "game_id": "401856741",
+      "market": "Spread",
+      "selection": "Mississippi (#12)",
+      "line": "3.5",
+      "odds": "-110.0",
+      "away_score": 42,
+      "home_score": 7,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.4987879548238005,
+      "challenger": 0.5487040836724776,
+      "market_p": 0.5,
+      "original_champion_tier": "Pass",
+      "original_challenger_tier": "B provisional",
+      "champion_model": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+      "challenger_model": "FROZEN-CONTINUOUS-v1-20261023"
+    },
+    {
+      "game_id": "401864532",
+      "market": "ML",
+      "selection": "UTEP",
+      "line": "",
+      "odds": "290.0",
+      "away_score": 17,
+      "home_score": 14,
+      "settlement": "LOSS",
+      "y": 0,
+      "champion": 0.26468727228634925,
+      "challenger": 0.26468727228634925,
+      "market_p": 0.2456874019864088,
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856856",
+      "market": "Spread",
+      "selection": "West Virginia",
+      "line": "17.0",
+      "odds": "-110.0",
+      "away_score": 48,
+      "home_score": 53,
+      "settlement": "WIN",
+      "y": 1,
+      "champion": 0.4987879548238005,
+      "challenger": 0.5583916564894822,
+      "market_p": 0.5,
+      "original_champion_tier": "Pass",
+      "original_challenger_tier": "B provisional",
+      "champion_model": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+      "challenger_model": "FROZEN-CONTINUOUS-v1-20261023"
+    },
+    {
+      "game_id": "401860912",
+      "market": "Spread",
+      "selection": "Texas State",
+      "line": "6.5",
+      "odds": "-105.0",
+      "away_score": 42,
+      "home_score": 21,
+      "settlement": "WIN",
+      "y": 1,
+      "champion": 0.5844035053238725,
+      "challenger": 0.6002026589759571,
+      "market_p": 0.4891657638136511,
+      "original_champion_tier": "B+ provisional",
+      "original_challenger_tier": "B+ provisional",
+      "champion_model": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+      "challenger_model": "FROZEN-CONTINUOUS-v1-20261023"
+    }
+  ],
+  "sources": [
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/week10.json",
+      "sha256": "cd8ba8c4146148adf76af0e5f972e538b508d7ab95fde5e1b7244f4aadbd8aad",
+      "final_observations": 25
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/nov7.json",
+      "sha256": "c552cbf8f52b949a83cc387caaa0ab595807e6bea101d7f63a0e3bc9bf56697a",
+      "final_observations": 25
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401856742.json",
+      "sha256": "4dfffe70a607f8194a336861668cb8d19480ceda7405f8e6037e6dc378ab30e4",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401856850.json",
+      "sha256": "c4d420424cdf668ae48bf38d19a37caec20e47e8391dcaf68fd627d8dfaa2da1",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401856852.json",
+      "sha256": "344b4134f99ff8161f5f1356f20f66c5dab88282796d51b34187f79da1d40dbf",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401858287.json",
+      "sha256": "6883bbe2ccc54c99d3e8cd815d62376a8283874c09cbc9857d68645f56dbe6dc",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401858511.json",
+      "sha256": "1079433816f77c06711a657d738416092d5b913c2cbbce3868781f51c8ca3c00",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401858516.json",
+      "sha256": "99095da05679e8264429a9942a4d0be4c7266aedbd9f4350862eb41802e11183",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401858517.json",
+      "sha256": "6eeb59b6911fecad5d13f6de4f35d14485d27791c08e39d3f7dc52fdb86a838d",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401860912.json",
+      "sha256": "2ee4aaeacdad8548c040a4d25396f76955964cf92b5f6da896b4df2972410108",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401860913.json",
+      "sha256": "fba58833b2fc591c9e9eaa043090433ff0b31bfc27ec824a87850cdca102ea65",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401862819.json",
+      "sha256": "6d7eb771530c62c65745e7b6e31116b8a05f097aa42454d4139dabee991c9107",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401862820.json",
+      "sha256": "c8d91dd38b5fb3515fa7fee070547c049f637e78c98b807a548cdd349fde8c9c",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401862821.json",
+      "sha256": "a8fa60d2ae7178a8ef57887471a96bbaeb51dc9b7fafc8028244d6d7165d06b1",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401862823.json",
+      "sha256": "4e6e7d3f06ed587ca8e711edf0a9490480458a81fdc968c0cdd9cdff147b2db2",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401864532.json",
+      "sha256": "128adf37b9c2a9e10340b9aebc832924398decb80aedddf1768af1521b5fa2c3",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401864534.json",
+      "sha256": "da94b2bc75c264f68a9c7f9c895ac22516502059b6174826f9709af1b54f76c0",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401864535.json",
+      "sha256": "bff9aa57a0612aecf89d910743a273b2e3fb9206b35a4163c1852b06be6812f6",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401869927.json",
+      "sha256": "ba81574bf354ab959bf950b3f826201f75bba9e8986028f8a04c6c7dbeb7388a",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401869936.json",
+      "sha256": "61bf501bb78461bec652ac3e17cd6ebe9dc1ca921ce37b2587baba6ea24c7f85",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401869951.json",
+      "sha256": "59bd26e91d67319ab6a8b8c9114cdc178ac3dbf4a228a71cb288fa268163a228",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401869968.json",
+      "sha256": "480468aba569c384b9f76146326b3f77a713d040d515d1006de9f16e68698aa1",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401870795.json",
+      "sha256": "9b9d0e1d52ec4e84841772a819050d3bfad38705bedd001910877b95d7975814",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401871073.json",
+      "sha256": "7b2221493232cbc625a39fbc8ef301fe64a96be7ca3c85b316563393f95d6d10",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401871074.json",
+      "sha256": "7125e4594d007f4dd7d7442706f51afd42d64de3bbc791acc6c7cf9414d671ca",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401871075.json",
+      "sha256": "8b04907a8a4e02392e2f3e3aac32cf8ba49e224854aa9b65eb50b5021ee07cb4",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401871076.json",
+      "sha256": "9618b1021c688a0ed09af1af32457e790f0e4c6a5205d2bc87998cabdcb9f633",
+      "final_observations": 1
+    },
+    {
+      "path": "n25e_inputs/nov08_week11_rollforward/finals/401871098.json",
+      "sha256": "7dccff21283fbf5a9cec62cd18927a447545b3665a611e43aa802299723d120c",
+      "final_observations": 1
+    }
+  ],
+  "limits": [
+    "Retrospective diagnostics only; independent pregame possession unestablished",
+    "Four derived-file manifest conflicts remain; original forecast and quote inputs match their pins",
+    "Conditional decisive scoring excludes observed pushes; push probabilities unavailable",
+    "Shared ML and total components are not independent model corroboration",
+    "Bootstrap nominal only; selection, season, multiplicity and parameter uncertainty omitted",
+    "No actual cash or return inference"
+  ],
+  "leave_one_game_out_brier": {
+    "Spread": {
+      "values": [
+        {
+          "omitted_game_id": "401856851",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": -0.044619204512494855
+        },
+        {
+          "omitted_game_id": "401871074",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": -0.041398868203737796
+        },
+        {
+          "omitted_game_id": "401856742",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": -0.04638603201977121
+        },
+        {
+          "omitted_game_id": "401856741",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": -0.06591532640844869
+        },
+        {
+          "omitted_game_id": "401856856",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": -0.044703677932298735
+        },
+        {
+          "omitted_game_id": "401860912",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": -0.03547735152663889
+        }
+      ],
+      "min": -0.06591532640844869,
+      "max": -0.03547735152663889
+    },
+    "ML": {
+      "values": [
+        {
+          "omitted_game_id": "401866453",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": 0.007189073019116138
+        },
+        {
+          "omitted_game_id": "401856853",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": 0.008508673298594852
+        },
+        {
+          "omitted_game_id": "401856738",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": 0.006829600888197532
+        },
+        {
+          "omitted_game_id": "401869951",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": 0.006723378255791118
+        },
+        {
+          "omitted_game_id": "401864534",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": 0.006723378255791118
+        },
+        {
+          "omitted_game_id": "401864532",
+          "remaining_n": 5,
+          "challenger_minus_market_brier": 0.0065692627754835005
+        }
+      ],
+      "min": 0.0065692627754835005,
+      "max": 0.008508673298594852
+    },
+    "Total": {
+      "values": [
+        {
+          "omitted_game_id": "401862817",
+          "remaining_n": 1,
+          "challenger_minus_market_brier": 0.04317216031674953
+        },
+        {
+          "omitted_game_id": "401869951",
+          "remaining_n": 1,
+          "challenger_minus_market_brier": 0.047520661157024746
+        }
+      ],
+      "min": 0.04317216031674953,
+      "max": 0.047520661157024746
+    }
+  }
+}
