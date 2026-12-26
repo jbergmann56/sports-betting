@@ -446,6 +446,9 @@ def cmd_daily(args, paths: Paths) -> int:
                                 dunks_probabilities=Path(args.dunks_probabilities) if args.dunks_probabilities
                                 else None, dunks_page=Path(args.dunks_page) if args.dunks_page else None,
                                 dunks_captured_utc=args.dunks_captured_at, dunks_url=args.dunks_url, dunks_fetch=args.fetch_dunks,
+                                forecastcard_page=Path(args.forecastcard_page) if args.forecastcard_page else None,
+                                forecastcard_captured_utc=args.forecastcard_captured_at, forecastcard_url=args.forecastcard_url,
+                                forecastcard_fetch=args.fetch_forecastcard,
                                 bref_fallback=not args.no_bref_fallback)
             return _report_nba_run(args, paths, db, run, capture)
         elif args.sport == "NHL":
@@ -1029,6 +1032,15 @@ def build_parser() -> argparse.ArgumentParser:
                        "the slate date)")
     daily.add_argument("--fetch-dunks", action="store_true", help="NBA: try to fetch the D&T games page at run time "
                        "(best effort; a refusal or locked cells become row reasons)")
+    daily.add_argument("--forecastcard-page", help="NBA: The Forecast Card NBA games page "
+                       "(theforecastcard.com/nba/...) saved from a browser BEFORE the board's quote time; fills "
+                       "Forecast Card moneyline EV (comparison only; Berg's live pregame baseline, 2026-12-25)")
+    daily.add_argument("--forecastcard-captured-at", help="--forecastcard-page: UTC time the page was saved, e.g. "
+                       "2026-12-26T16:00:00Z")
+    daily.add_argument("--forecastcard-url", help="--forecastcard-page: the URL the page was saved from (default "
+                       "the NBA page for the slate date)")
+    daily.add_argument("--fetch-forecastcard", action="store_true", help="NBA: try to fetch the Forecast Card NBA "
+                       "page at run time (best effort; a public page, no login needed; failures become row reasons)")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")

@@ -31,10 +31,22 @@ RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="O
 
 
 class MasterView(unittest.TestCase):
+    def test_external_comparisons_stay_separate(self):
+        from gambling.pipeline.nba_master import write_inline
+        import json
+        data = [row(nba_forecastcard_ev=0.13, nba_dunks_threes_ev=-0.05)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "inline.html"
+            write_inline(path, data, data)
+            payload = json.loads(path.read_text(encoding="utf8").split("data-source>")[1].split("</script>")[0])
+        self.assertEqual(payload["benchmark"], "Forecast Card")
+        self.assertEqual(payload["rows"][0]["external"], 0.13)
+        self.assertEqual(master_rows(data)[0]["D&T EV"], -0.05)
+
     def test_required_fields_in_order(self):
         self.assertEqual(COLUMNS[:22], [
             "Date", "Game Time CT", "Matchup", "Selection", "American Odds", "Market", "Model", "Model Role", "Segment/Tier",
-            "EV Basis", "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
+            "EV Basis", "EV", "Forecast Card EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
             "P&L Current To", "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status",
             "Signal Status"])
         self.assertEqual(COLUMNS[22:26], ["4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)"])

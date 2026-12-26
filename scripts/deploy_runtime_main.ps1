@@ -25,7 +25,7 @@ param(
     [string]$NflName    # accepted for older callers; NFL now runs from the same worktree
 )
 $ErrorActionPreference = 'Stop'
-$Tasks = @('Gambling NBA morning', 'Gambling NBA intraday', 'Gambling NBA closing observations', 'Gambling NFL',
+$Tasks = @('Gambling NBA morning', 'Gambling NBA intraday', 'Gambling NBA closing observations', 'Gambling NBA Forecast Card', 'Gambling NFL',
            'Gambling NHL morning', 'Gambling NHL overnight rehearsal')
 $WorktreeRoot = 'C:\Github\.worktrees\Sports-Betting'
 

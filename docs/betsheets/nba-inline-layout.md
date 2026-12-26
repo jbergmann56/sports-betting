@@ -1,5 +1,7 @@
 # NBA interactive chat sheet — standing default from December 19, 2026
 
+Use [shared NBA delivery](nba-shared.md) for both assistants. Render the active table from the verified inline payload. Preserve the complete ledger and show price differences separately.
+
 The [shared eight-column betsheet](all-sports-inline.md) is the permanent display for NBA chat requests. Preserve full exports and sport-specific scoring and evidence rules.
 
 Apply automatically to every NBA sheet, refresh and pasted board. Use the [authoritative fields](nba-authoritative-fields.md). Start with the dates, Central read time, evidence status, game count, positive model rows and distinct contracts. In text chat, show all active rows in a chronological table. Exact release IDs and shared evidence or cutoff notes may appear immediately below it. When no signals qualify, explicitly report zero and distinguish blocked or missing inputs. Never count multiple releases on one selection as independent contracts.

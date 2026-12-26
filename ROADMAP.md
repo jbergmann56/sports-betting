@@ -1,5 +1,10 @@
 # Migration roadmap — reproducibility before automation
 
+## NBA · Shared Claude and Codex delivery · December 26, 2026
+
+- [x] Shared launcher, deployed-engine lookup, price audit and Forecast Card comparison with separate D&T evidence. See [verification](docs/betsheets/nba-shared.md).
+- [ ] Verify deployment receipt and cross-client acceptance against one sealed scheduled run.
+
 ## NCAAFB · postseason champion by user override · December 25, 2026
 
 - [x] Berg (2026-12-25 23:19 CT): the postseason W8 model becomes the 2026 postseason moneyline champion and the regular-season models become challengers, effective 2026-12-26 05:19 UTC. Recorded against the 2026-12-20 evaluation, which kept it in research (decision `docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md`).

@@ -1,5 +1,7 @@
 # Shared bet-sheet output contract
 
+For NBA, use the [same sealed run and renderer](nba-shared.md) for Claude and Codex, including price comparison and full exports.
+
 ## NCAABB live daily sheet · December 23, 2026
 
 `python -m gambling daily NCAABB` writes the shared contract-v2 sheet through `assemble`. It has every quoted side × the V4 champion, in the same columns as NHL, without cash columns. Preparer blocks keep their reason (`PREPARER_BLOCKED: …`).

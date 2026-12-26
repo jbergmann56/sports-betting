@@ -8,7 +8,7 @@ The owner's final Create NHL Betsheet decision on December 19, 2026 supersedes p
 2. **Bet** combines selection, line, market and signed American odds.
 3. **Model / Tier** combines the model and original tier. Preserve the exact release ID and tier in details.
 4. **Model EV** uses the verified model value and preserves its basis.
-5. **External EV** uses the named sport benchmark (NFL nfelo, NHL PuckCast, NBA Dunks & Threes, NCAABB T-Rank, NCAAFB approved comparison when available). Only use comparable sourced values.
+5. **External EV** uses the named sport benchmark (NFL nfelo, NHL PuckCast, NBA Forecast Card for pregame moneylines (Dunks & Threes retained separately for retrospective analysis), NCAABB T-Rank, NCAAFB approved comparison when available). Only use comparable sourced values.
 6. **Full Kelly** includes Adjusted Kelly beneath it with any diagnostic label.
 7. **4W Bets/P&L** combines verified ticket count and net dollars for the latest four available reconciled weeks, advancing with each new reconciled week.
 8. **YTD Bets/P&L** combines verified ticket count and net dollars from the [tracked start](tracked-cash.md) through the same evidence cutoff. For 2026 label tracked YTD and state the verified start. September 19 is the earliest allowed Central date. Verified coverage currently begins September 20. Later years begin January 1.

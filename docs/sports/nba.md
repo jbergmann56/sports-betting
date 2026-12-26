@@ -249,3 +249,7 @@ Berg signed off the NBA scheduled betsheet as operational: seven consecutive cle
 
 Same approach as NFL (Berg, 12/25): R4 stays champion; play-in and playoff dates are outside the frozen releases' scope. `run_nba_board` refuses any date after the regular season's last day in `scripts/betsheet_schedule.json` (`POSTSEASON_OUT_OF_SCOPE`), so a hand-run board cannot score playoffs either. Record: [decision](../research/decisions/2026-12-25-nba-postseason-scope.md).
 
+
+## Shared delivery · December 26, 2026
+
+Follow [shared delivery](../betsheets/nba-shared.md) for Claude Code and Codex. Forecast Card is the pregame moneyline comparison. Dunks & Threes remains separate for retrospective work. Neither changes authorization or sizing.
