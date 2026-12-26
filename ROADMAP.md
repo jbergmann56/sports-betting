@@ -1,5 +1,12 @@
 # Migration roadmap — reproducibility before automation
 
+## NBA · ESPN BPI free pregame comparison · December 26, 2026
+
+- [x] `gambling/pipeline/nba_espn_bpi.py`: captures ESPN's public BPI Matchup Predictor (scoreboard plus each event's summary) before the Bovada board, from `morning NBA` and the intraday refresh. Every response's bytes, URL, status, hash and own retrieval time are recorded. `daily NBA` uses the newest prior capture to fill `ESPN BPI EV` / `ESPN BPI Status` (v1 `nba_espn_bpi_*`) for moneylines, with pregame, before-quote, 2-hour-age and identity checks. Comparison only: no probability, tier, authorization or Kelly change. The files are sealed in the run's `inputs/espn_bpi/`.
+- [x] Fixtures trimmed from the real 12/26 responses (8 games). `tests/test_nba_espn_bpi.py`: capture, parse, refusals, tamper, missing/swapped predictor, chronology, staleness, post-tip, name matching, no-field-change, the morning order, and two end-to-end `run_nba_daily` runs (synthetic 40% value, labelled) through v1, manifest and seal.
+- [ ] Reaches the PC with the next deploy. The first real capture then comes from the 7:00 AM `morning NBA` run.
+- [ ] ChatGPT evaluates BPI against R4 and the market once enough sealed captures exist. The D&T one-month trial decision stays with Berg.
+
 ## NCAAFB · run reproduction · December 25, 2026
 
 - [x] `python -m gambling reproduce <NCAAFB run folder>` (`gambling/pipeline/ncaafb_archive.py`): checks the run's seal and every input/output hash in `run_receipt.json`, the R13 archive and worker identity, re-runs the frozen R13 worker on the stored inputs with the run's own feature cutoff and observation time, and compares features, frozen rows and `all.csv` model values within 1e-9. Writes nothing to the run. `bowls.run_frozen` gains an optional `freeze` argument; its default is unchanged.

@@ -464,3 +464,7 @@ NCAAFB run folders are sealed after publish (2026-12-24); no change to scoring o
 NCAAFB run reproduction (2026-12-25): `python -m gambling reproduce <run folder>` re-runs the frozen R13 worker on a stored run and compares features, frozen rows and the `all.csv` model values within 1e-9. `bowls.run_frozen` takes the feature cutoff as an optional argument (default unchanged). No change to scoring or sheet content.
 
 NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
+
+## NBA ESPN BPI extension fields · December 26, 2026
+
+`NBA_EXTENSION_COLUMNS` gains `nba_espn_bpi_ev` and `nba_espn_bpi_status` (runtime `ESPN BPI EV` / `ESPN BPI Status`, kind `ext`). They are an outside comparison like `nba_dunks_threes_*`. `validate_v1` rejects a BPI EV without a status. A specific status, which always begins `UNAVAILABLE` or `SUPPLIED_UNCERTIFIED`, is kept as written. A blank one becomes `NOT_SUPPLIED: no ESPN BPI capture taken before this run`. No core field, tier, authorization or Kelly value depends on them. Source and chronology: `docs/sports/nba.md`, "ESPN BPI EV".

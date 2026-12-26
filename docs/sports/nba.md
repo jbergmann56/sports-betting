@@ -249,3 +249,19 @@ Berg signed off the NBA scheduled betsheet as operational: seven consecutive cle
 
 Same approach as NFL (Berg, 12/25): R4 stays champion; play-in and playoff dates are outside the frozen releases' scope. `run_nba_board` refuses any date after the regular season's last day in `scripts/betsheet_schedule.json` (`POSTSEASON_OUT_OF_SCOPE`), so a hand-run board cannot score playoffs either. Record: [decision](../research/decisions/2026-12-25-nba-postseason-scope.md).
 
+## ESPN BPI EV, a free pregame comparison · December 26, 2026
+
+Berg asked on 2026-12-25 for a free pregame source similar to Dunks & Threes, whose pregame values need a subscription. ESPN's BPI Matchup Predictor is public, so it is now captured and compared. It is a comparison only: `gambling/pipeline/nba_espn_bpi.py` writes `ESPN BPI EV` / `ESPN BPI Status` (v1 `nba_espn_bpi_ev` / `nba_espn_bpi_status`) and nothing else. No probability, tier, authorization or Kelly value changes (`tests/test_nba_espn_bpi.py::Apply::test_bpi_never_changes_model_fields`).
+
+Source, verified 2026-12-26 for the eight games of the 12/26 slate, all `pre`, read at 05:47:49Z:
+- `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD` lists event id, tip, state and the home/away teams.
+- `.../nba/summary?event=<id>` has `predictor.homeTeam.gameProjection` and `awayTeam.gameProjection`. These are win percentages with one decimal that sum to 100, e.g. POR @ WSH 68.7 / 31.3. No sign-in. ESPN removes the predictor once a game starts.
+
+How it runs:
+- The capture runs before the Bovada fetch. `morning NBA` runs the `espn_bpi` step just before `fetch`, and the intraday refresh calls `capture_bpi` just before `fetch_board`. Both capture today and tomorrow (Central). Each response keeps its original bytes, URL, HTTP status, SHA-256 and its own retrieval time in `<data>/captures/espn_bpi/<utc>/capture.json`. A failed or refused fetch is recorded and never stops the sheet.
+- `daily NBA` uses the newest capture that covers the slate and finished before the run started (`--espn-bpi DIR` picks one, `--no-espn-bpi` leaves it out). Every file is re-hashed on load. The files are copied into the run's `inputs/espn_bpi/` and sealed with the run. The slate manifest gets `external_baselines.espn_bpi`: folder, `capture.json` hash, times, games parsed, errors, and counts by reason.
+- Per row: moneyline only (`NO_CONVERSION` for spread and total). The game must match once by team name, abbreviation or nickname (Bovada "Los Angeles Clippers" = ESPN "LA Clippers"). Both the summary and the predictor must carry the scoreboard's home and away ids. The state must be `pre`, and the game's summary must have been retrieved before tip (`UNAVAILABLE_NOT_PREGAME`), before the row's Bovada quote (`UNAVAILABLE_CHRONOLOGY`), and no more than 2 hours before it (`UNAVAILABLE_STALE`). EV = b·p − (1 − p) at the exact Bovada price.
+- With no capture, the row reads `UNAVAILABLE: no ESPN BPI capture taken before this run`, and no manifest entry is written. An unreadable or changed capture becomes a row reason and never blocks the slate.
+- The master board shows it in each row's details line. The `D&T EV` / External EV column and the shared eight-column inline table are unchanged.
+
+Why BPI: the D&T retrospective (`claude/2026-12-25-nba-dnt-retrospective-and-free-baselines.md` in the project) found D&T's near-tip values beat both the market and R4 on 107 games. That finding is an upper bound, because D&T publishes those values close to tip. BPI is the free pregame alternative, and it is captured before the board. Its own track record is built from these sealed captures. Evaluating it stays with ChatGPT.

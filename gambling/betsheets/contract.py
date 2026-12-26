@@ -52,7 +52,7 @@ QUOTE_FRESHNESS = ("CAPTURE_TIMESTAMPED", "USER_ASSERTED_PREGAME", "HISTORICAL_O
 NBA_EXTENSION_COLUMNS = [
     "nba_snapshot_label", "nba_betline", "nba_model_name", "nba_model_version", "nba_probability_framework",
     "nba_original_probability_basis", "nba_segment", "nba_segment_total_pnl", "nba_segment_pnl_per_bet",
-    "nba_dunks_threes_ev", "nba_dunks_threes_status",
+    "nba_dunks_threes_ev", "nba_dunks_threes_status", "nba_espn_bpi_ev", "nba_espn_bpi_status",
     "nba_actual_attributable_pnl", "nba_actual_attributable_pnl_per_bet", "nba_actual_wager_count",
     "nba_actual_attribution_basis", "nba_production_qualification", "nba_native_tier_check",
     "nba_same_opportunity_group", "nba_edge_metric", "nba_model_home_margin", "nba_model_total",
@@ -140,6 +140,8 @@ RUNTIME_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "Adjusted Kelly Status": ("core", "adjusted_kelly_exposure_status"),
     "Dunks & Threes EV": ("ext", "nba_dunks_threes_ev"),
     "Dunks & Threes Status": ("ext", "nba_dunks_threes_status"),
+    "ESPN BPI EV": ("ext", "nba_espn_bpi_ev"),
+    "ESPN BPI Status": ("ext", "nba_espn_bpi_status"),
     "Hoops EV": ("removed", REMOVED_REASON),
     "Hoops Status": ("removed", REMOVED_REASON),
     "Historical Sample Size": ("removed", REMOVED_REASON),
@@ -286,7 +288,7 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
             problems.append(f"QUALIFICATION_VOCABULARY {k}: {r['nba_qualification']!r}")
         if not _blank(r.get("nba_signal_status")) and r["nba_signal_status"] not in SIGNAL_STATUSES:
             problems.append(f"SIGNAL_STATUS_VOCABULARY {k}: {r['nba_signal_status']!r}")
-        for ext in ("nba_dunks_threes",):
+        for ext in ("nba_dunks_threes", "nba_espn_bpi"):
             if not _blank(r.get(f"{ext}_ev")) and _blank(r.get(f"{ext}_status")):
                 problems.append(f"BASELINE_EV_WITHOUT_STATUS {k}: {ext}")
     return problems

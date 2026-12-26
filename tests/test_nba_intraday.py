@@ -51,7 +51,7 @@ class Refresh(unittest.TestCase):
                 cap.mkdir()
                 (cap / "quotes.csv").write_text("sport,event_id,start_utc,live\n")
                 run = SimpleNamespace(run_dir=cap, run_id="capture", ok=ok)
-                with patch.object(n, "fetch_board", return_value=run), patch.object(n.cli, "main", return_value=0) as ingest, \
+                with patch.object(n, "capture_bpi", return_value=None), patch.object(n, "fetch_board", return_value=run), patch.object(n.cli, "main", return_value=0) as ingest, \
                         patch.object(n, "run_nba_board") as score:
                     self.assertEqual(n.refresh(Paths(root)), 0 if ok else 1)
                     score.assert_not_called()
@@ -181,7 +181,7 @@ class PregameCutoff(unittest.TestCase):
                         writer.writerow(dict(self.future, **overrides))
                 cap = SimpleNamespace(run_dir=root, ok=True, run_id=name,
                                       config=SimpleNamespace(max_age_seconds=900))
-                with patch.object(n, "fetch_board", return_value=cap), patch.object(
+                with patch.object(n, "capture_bpi", return_value=None), patch.object(n, "fetch_board", return_value=cap), patch.object(
                         n.cli, "main", return_value=0), patch.object(n, "run_nba_board") as score, patch.object(
                         n, "datetime", wraps=n.datetime) as clock:
                     clock.now.return_value = self.now

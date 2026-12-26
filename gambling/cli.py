@@ -446,6 +446,8 @@ def cmd_daily(args, paths: Paths) -> int:
                                 dunks_probabilities=Path(args.dunks_probabilities) if args.dunks_probabilities
                                 else None, dunks_page=Path(args.dunks_page) if args.dunks_page else None,
                                 dunks_captured_utc=args.dunks_captured_at, dunks_url=args.dunks_url, dunks_fetch=args.fetch_dunks,
+                                espn_bpi_dir=Path(args.espn_bpi) if args.espn_bpi else None,
+                                espn_bpi_root=None if (args.no_espn_bpi or args.espn_bpi) else paths.captures,
                                 bref_fallback=not args.no_bref_fallback)
             return _report_nba_run(args, paths, db, run, capture)
         elif args.sport == "NHL":
@@ -709,6 +711,22 @@ def _refresh_links(paths: Paths) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _capture_espn_bpi(paths: Paths, today) -> int:
+    """NBA: capture ESPN BPI for today and tomorrow (Central) before the Bovada fetch. Never fatal."""
+    from datetime import timedelta
+    from .pipeline import nba_espn_bpi
+    try:
+        folder = nba_espn_bpi.capture([today.isoformat(), (today + timedelta(days=1)).isoformat()], paths.captures)
+        cap = nba_espn_bpi.load_capture(folder)
+        ok = sum(g["home_win_p"] is not None for g in cap["games"])
+        print(f"[morning] NBA ESPN BPI: {ok}/{len(cap['games'])} games with a forecast -> {folder}"
+              + (f"; {'; '.join(cap['errors'])}" if cap["errors"] else ""), file=sys.stderr, flush=True)
+    except Exception as exc:  # noqa: BLE001 - an outside comparison never stops the sheet
+        print(f"[morning] NBA ESPN BPI capture failed (sheet continues without it): {type(exc).__name__}: {exc}",
+              file=sys.stderr, flush=True)
+    return EXIT_OK
+
+
 def _central_today():
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -754,6 +772,8 @@ def cmd_morning(args, paths: Paths) -> int:
         if args.board:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
+            if sport == "NBA":      # an outside forecast is only comparable if taken before the board
+                steps.append(("espn_bpi", None))
             steps += [("capture", ["fetch", "--sports", sport]), ("ingest", ["ingest", "--all"]), ("sheets", None)]
         from datetime import datetime as _dt, timezone as _tz
         capture_started = _dt.now(_tz.utc).replace(microsecond=0).isoformat()
@@ -792,6 +812,9 @@ def cmd_morning(args, paths: Paths) -> int:
                     if rc != EXIT_OK:
                         print(f"[morning] {sport} sheet {slate} exited {rc}", file=sys.stderr, flush=True)
                         worst = rc
+                continue
+            if name == "espn_bpi":
+                _capture_espn_bpi(paths, today)
                 continue
             if argv is None and name == "links":
                 print(f"[morning] {sport} links: record sealed slates, relink if stale", file=sys.stderr, flush=True)
@@ -1029,6 +1052,10 @@ def build_parser() -> argparse.ArgumentParser:
                        "the slate date)")
     daily.add_argument("--fetch-dunks", action="store_true", help="NBA: try to fetch the D&T games page at run time "
                        "(best effort; a refusal or locked cells become row reasons)")
+    daily.add_argument("--espn-bpi", help="NBA: an ESPN BPI capture folder (written by `morning NBA` / the intraday "
+                       "refresh before the Bovada fetch). Default: the newest one covering the date that finished "
+                       "before this run, from <data>/captures/espn_bpi/. Comparison only")
+    daily.add_argument("--no-espn-bpi", action="store_true", help="NBA: leave the ESPN BPI columns out of this run")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")

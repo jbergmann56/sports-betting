@@ -197,6 +197,7 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   dunks_probabilities: Optional[Path] = None,
                   dunks_page: Optional[Path] = None, dunks_captured_utc: Optional[str] = None, dunks_url: Optional[str] = None,
                   dunks_fetch: bool = False, dunks_fetcher: Optional[Callable] = None,
+                  espn_bpi_dir: Optional[Path] = None, espn_bpi_root: Optional[Path] = None,
                   bref_fallback: bool = False, bref_getter: Optional[Callable] = None,
                   run_dir: Optional[Path] = None, previous_dir: Optional[Path] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
@@ -218,6 +219,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     ``dunks_page`` (a D&T games page saved before the board, with ``dunks_captured_utc``) or ``dunks_fetch`` (a
     best-effort fetch at run time) fill D&T moneyline EV from the published win probability
     (``nba_dunks.apply_page``); the page bytes are stored and hashed; failures become row reasons, never a block.
+    ``espn_bpi_dir`` (a folder written by ``nba_espn_bpi.capture``) or ``espn_bpi_root`` (the captures folder: the
+    newest BPI capture covering the slate that finished before this run starts) fill ESPN BPI moneyline EV
+    (``nba_espn_bpi.apply_capture``); comparison only, every file hash-checked; problems become row reasons.
     ``bref_fallback`` extends the history from Basketball-Reference monthly schedules when the recorded ESPN finals
     leave it more than the scorer's 7-day limit behind; raw pages are stored and hashed in the run folder.
     """
@@ -385,6 +389,28 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                 "sha256": page["sha256"], "error": page["error"], "games_parsed": len(page["games"]),
                 "rows": counts["rows"], "rows_with_dt_ev": counts["valid"], "by_reason": counts["by_reason"],
                 "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
+        from gambling.pipeline import nba_espn_bpi
+        bpi_dir = Path(espn_bpi_dir) if espn_bpi_dir is not None else (
+            nba_espn_bpi.latest_capture(espn_bpi_root, slate, started) if espn_bpi_root is not None else None)
+        if bpi_dir is not None:     # none found: rows keep "no ESPN BPI capture taken before this run"
+            try:
+                bpi = nba_espn_bpi.load_capture(bpi_dir)
+            except (OSError, ValueError, KeyError) as exc:   # never blocks the sheet; every row says why
+                bpi = dict(folder=str(bpi_dir), capture_sha256=None, started_utc=None, finished_utc=None, games=[],
+                           errors=[f"UNREADABLE: {type(exc).__name__}: {exc}"], error=f"UNREADABLE: {exc}")
+            bpi_counts = nba_espn_bpi.apply_capture(fm_rows, bpi, {q.event_id: (q.away, q.home, q.start_utc)
+                                                                   for q in quotes})
+            external["espn_bpi"] = {
+                "capture": str(bpi_dir), "capture_json_sha256": bpi["capture_sha256"],
+                "started_utc": bpi["started_utc"], "finished_utc": bpi["finished_utc"],
+                "games_parsed": len(bpi["games"]), "errors": bpi["errors"],
+                "rows": bpi_counts["rows"], "rows_with_bpi_ev": bpi_counts["valid"],
+                "by_reason": bpi_counts["by_reason"], "status": nba_espn_bpi.STATUS_LABEL}
+            dest = inputs / "espn_bpi"       # the files the EV came from, inside the sealed run folder
+            dest.mkdir()
+            for f in sorted(Path(bpi_dir).iterdir()) if Path(bpi_dir).is_dir() else []:
+                if f.is_file():
+                    (dest / f.name).write_bytes(f.read_bytes())
         fmp.mark_groups(fm_rows)
         fmp.attach_windows(fm_rows, actual)
         _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.delivery_columns(fm_rows))
