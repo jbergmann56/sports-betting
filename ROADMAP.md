@@ -1111,3 +1111,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check push support and calibration on 35 archived native NHL totals. [Whole-line analysis](docs/research/decisions/2026-12-26-nhl-native-push-calibration.md).
 - [x] Enroll all eleven December 26 PuckCast moneyline forecasts before puck drop. [Source receipts and ledger](docs/research/decisions/2026-12-26-nhl-puckcast-pregame-enrollment.md).
 - [x] Reconcile four native and external ML forecasts on 22 games and check December 26 MomentumNHL enrollment. [Three-date comparison](docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md).
+- [x] Resolve the remaining two NHL SQLite source identities against the original archive and finish the bounded registry marker search. [Catalog reconciliation](docs/research/decisions/2026-12-26-nhl-complete-catalog-marker-scope.md).
