@@ -12,7 +12,7 @@ from typing import Optional
 from zoneinfo import ZoneInfo
 
 from . import cash_view
-from .model_comparison import ROLES
+from .model_comparison import OVERRIDE_RECORD, overridden, role
 
 SHEET = "master_betsheet_pos_ev"
 CT = ZoneInfo("America/Chicago")
@@ -30,6 +30,9 @@ REASONS = {
     "Look-back Cash P&L (research)": "Retrospective research look-back is not built for NCAAFB; a dash is not zero.",
     "Actual Cash P&L (YTD)": "Settled, reconciled original pre-bet tickets linked to this row's release, market and segment; a dash means no verified link or unsupported coverage, never zero. Cohort values repeat on every row of a cohort and are not additive.",
     "Signal Status": "Compared with the previous sealed run that scored the contract; NO_PRIOR_RUN when none exists.",
+    "Model Role": ("From 2026-12-26 05:19 UTC (Berg's override of 2026-12-25): the postseason W8 model is the moneyline "
+                   "champion and the regular-season models are challengers. Earlier runs keep their original roles; the "
+                   "sealed release records are unchanged. The Dec 20 evaluation kept this model in research."),
 }
 SIGNAL = {"NEW_POSITIVE": "NEW", "STILL_POSITIVE": "EXISTING"}
 
@@ -54,11 +57,18 @@ def _ct(utc: Optional[str]) -> Optional[str]:
 def qualification(row: dict) -> str:
     if row.get("numeric_score_status") != "SCORED_EV":
         return "Not evaluated"
+    kind = role(row)[1]
+    if overridden(row):
+        # The sealed release records keep their own production flags; the override is a separate, later record.
+        if kind == "Production":
+            ev = _num(row.get("ev"))
+            return f"Production-qualified ({OVERRIDE_RECORD})" if ev is not None and ev > 0 else "Pass"
+        return f"Challenger ({OVERRIDE_RECORD})"
     if row.get("production") == "YES":
         return "Production-qualified"
     if row.get("tier") == "Pass":
         return "Pass"
-    return {"Challenger": "Challenger", "Shadow": "Shadow"}.get(ROLES.get(row.get("model_version"), ("", "Research"))[1], "Research")
+    return {"Challenger": "Challenger", "Shadow": "Shadow"}.get(kind, "Research")
 
 
 def bet_status(row: dict, tickets: Optional[dict], cutoff: Optional[str], status: str) -> str:
@@ -103,14 +113,14 @@ def table(rows: list[dict], changes: list[dict], accounts_db: Optional[Path]) ->
         ev = _num(row.get("ev"))
         if row.get("numeric_score_status") != "SCORED_EV" or ev is None or ev <= 0:
             continue
-        label, _ = ROLES.get(row.get("model_version"), (row.get("model_version"), "Research"))
+        label, kind = role(row)
         four, year = cash_view.cell(row, "four"), cash_view.cell(row, "year")
         cutoff = row.get("Cash cutoff UTC") or None
         sp_ok = row.get("published_spplus_status") == "NORMALIZED_UNVERIFIED" and row.get("market") == "Moneyline"
         out.append({
             "Date": row.get("date"), "Game Time CT": row.get("tip"), "Matchup": row.get("matchup"),
             "Selection": row.get("selection"), "Market": row.get("market"), "Model": label,
-            "Model Role": ROLES.get(row.get("model_version"), ("", "Research"))[1],
+            "Model Role": kind,
             "Segment/Tier": row.get("segment") or row.get("tier"),
             "EV Basis": "unconditional, push-aware" if _num(row.get("p_push")) is not None else "unconditional",
             "EV": ev,
@@ -121,7 +131,9 @@ def table(rows: list[dict], changes: list[dict], accounts_db: Optional[Path]) ->
             "P&L Current To": _ct(cutoff) or DASH,
             "Full Kelly": _num(row.get("full_kelly")),
             "Adjusted Kelly": DASH,
-            "Adjusted Kelly Basis": "Unavailable: joint optimizer not recovered",
+            "Adjusted Kelly Basis": ("Unavailable: no validated sizing for the postseason champion (user override)"
+                                     if overridden(row) and kind == "Production"
+                                     else "Unavailable: joint optimizer not recovered"),
             "Qualification": qualification(row),
             "Bet Status": bet_status(row, tickets, cutoff, status),
             "Signal Status": signal_status(row, changes),
