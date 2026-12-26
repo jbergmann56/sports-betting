@@ -1,0 +1,79 @@
+{
+  "night": "2026-12-25",
+  "checkpoint": "2026-12-26 03:00 Central",
+  "cohorts": [
+    {
+      "cohort": "nov02_production_feature_rebuild",
+      "events": 62,
+      "contracts": 372,
+      "price_comparisons": 372,
+      "line_comparisons": 248,
+      "missing_contracts": [],
+      "name_comparisons": 124,
+      "start_comparisons": 62,
+      "event_set_exact": true,
+      "matching_events": 62,
+      "differences": [],
+      "contract_identity_digest_sha256": "22c07c6865e0b20bcf8867a2a4680dd6f60663d6910b3aa43e568324a2e5af65",
+      "independent_capture_receipt": false
+    },
+    {
+      "cohort": "nov08_week11_rollforward",
+      "events": 67,
+      "contracts": 400,
+      "price_comparisons": 400,
+      "line_comparisons": 268,
+      "missing_contracts": [
+        {
+          "event_id": "33386565",
+          "market": "2W-12",
+          "side": "A",
+          "normalized_missing": true
+        },
+        {
+          "event_id": "33386565",
+          "market": "2W-12",
+          "side": "H",
+          "normalized_missing": true
+        }
+      ],
+      "name_comparisons": 134,
+      "start_comparisons": 67,
+      "event_set_exact": true,
+      "matching_events": 67,
+      "differences": [],
+      "contract_identity_digest_sha256": "a2bdea7348ac4f4571c948aa730d2aa481e266d58ae8cbec417687d363e816bd",
+      "independent_capture_receipt": false
+    }
+  ],
+  "sources": [
+    {
+      "path": "nov02_production_feature_rebuild/inputs/raw_bovada_response.json",
+      "size_bytes": 168423,
+      "sha256": "e75585d7471dbe453a67abe09b927274d7171c8ed63e4503bde2d26b60c4c1c9"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/quoted_lines.csv",
+      "size_bytes": 8099,
+      "sha256": "0e77a87655d353cf35fc5e88cc2d7f9ab3ca27b58f2f83977f9da2bb857818d0"
+    },
+    {
+      "path": "nov08_week11_rollforward/raw_bovada.json",
+      "size_bytes": 181424,
+      "sha256": "dc62c4272066b752525ac2dd95988fe233dce7cdb2b4aed9c208274510c95226"
+    },
+    {
+      "path": "nov08_week11_rollforward/inputs/quoted_lines.csv",
+      "size_bytes": 13549,
+      "sha256": "18a9fa4069249314aa844ed0a1bc2a5bd14fc43494d562a39ae84d7576126a6c"
+    }
+  ],
+  "new_probabilities": 0,
+  "new_performance_evaluations": 0,
+  "limits": [
+    "No raw-response capture timestamp proof",
+    "Explicit competitor home flags; only (#rank) suffix and whitespace removed in name comparison",
+    "EVEN normalized to +100; no missing values filled",
+    "Only archived open main Game markets compared; no live odds acquired"
+  ]
+}

@@ -1092,3 +1092,16 @@ Migration archive40418921 bytes/247members, four nested ZIPs/367members,601nondi
 - [ ] Independent capture/feature/training possession,4manifestvariants andNov8producer/statusbinding unresolved.
 - [ ] N25-2laterobservations;N25-3remainingvalidation;N25-4ongoing/06:00close. BroadB1–B5/B8Partial,B6/B7Pending.
 - [ ] NEXT N25-1e compare129archived raw-event quotes to normalized quoted_lines.csv byoriginalevent/market/side/line/price,read-only. Preservemissingprobabilities andoriginalstatus. Seek onlyneworiginalreceipt/manifestvariant leads;nonewodds/fitting/finalsverification/repeatedpairedstudies. Existingmanual/P6runtime/fulltuples/Activefitidentity/Texas–Wake/start-changeblockersremain.
+
+
+## December25 night,03:00 — N25-1e quote parity
+
+[Historical quote parity](docs/research/ncaafb/HISTORICAL_QUOTE_PARITY_20261226.md) verifies129/129raw-to-normalizedevent joins,772sideprices,516sidelines,258teamnames and129listedstarts,with0differences. BostonCollege–NotreDame33386565rawMLabsent;bothnormalizedMLblank,2missingcontracts preserved. Onlyrank-suffix/whitespace,EVEN andexplicitdatetimeformat normalization. No newodds orprobabilities.
+
+8newtests pass,0skips;39unique focusedmethodsnight-to-date;earlier31notrerun. Independentcapturetiming,4Nov2manifestvariants andNov8all201Unscored/producerbinding remainunresolved. Preliminarynumeric-ID/final-stateprobe finds62/62Nov2targetIDs in28archivedsourcefiles,0scoreconflicts;participant/settlementadmissionpending,0newadmittedgames,0performanceevaluations. Postseason8/25/1unchanged. Daily-rootstill24entries,latestDec24.
+
+- [x] N25-1e archivedraw-to-normalizedquoteparity andmissingcontracthandling.
+- [x] N25-3b preliminary62-IDarchivalfinalcoverage only.
+- [ ] N25-3b identity/settlement/unchangedforecastcomparisonpending;N25-2timing/laterobservations;N25-4ongoing/06:00close.
+- [ ] B1–B5/B8Partial,B6/B7Pending;existingmanual/P6runtime/fulltuples/Activefitidentity/Texas–Wake/start-changeblockerspersist.
+- [ ] NEXT N25-3b bind62targetfinalparticipant identities andoriginalcontracts to unchangedNovember2forecastrows. Evaluateonlynonmissingstoredprobabilities aftersupportedjoins,reportdescriptivepairedmodel/marketerrors,push/missingcoverage andgame-baseduncertaintywhen supported. Preservemanifest/timing/statuslimits;nofitting/imputation/promotion/newodds/repeatedpairedstudies. Independentlyscreennew savedscoreboards only.

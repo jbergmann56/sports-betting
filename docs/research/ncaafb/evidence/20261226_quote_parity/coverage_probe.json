@@ -1,0 +1,150 @@
+{
+  "target_games": 62,
+  "ids_with_archived_final_state": 62,
+  "score_conflicts": [],
+  "sources": [
+    {
+      "path": "nov08_week11_rollforward/week10.json",
+      "sha256": "cd8ba8c4146148adf76af0e5f972e538b508d7ab95fde5e1b7244f4aadbd8aad",
+      "matched_final_observations": 24
+    },
+    {
+      "path": "nov08_week11_rollforward/nov7.json",
+      "sha256": "c552cbf8f52b949a83cc387caaa0ab595807e6bea101d7f63a0e3bc9bf56697a",
+      "matched_final_observations": 24
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401856742.json",
+      "sha256": "4dfffe70a607f8194a336861668cb8d19480ceda7405f8e6037e6dc378ab30e4",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401856850.json",
+      "sha256": "c4d420424cdf668ae48bf38d19a37caec20e47e8391dcaf68fd627d8dfaa2da1",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401856852.json",
+      "sha256": "344b4134f99ff8161f5f1356f20f66c5dab88282796d51b34187f79da1d40dbf",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858287.json",
+      "sha256": "6883bbe2ccc54c99d3e8cd815d62376a8283874c09cbc9857d68645f56dbe6dc",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858511.json",
+      "sha256": "1079433816f77c06711a657d738416092d5b913c2cbbce3868781f51c8ca3c00",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858516.json",
+      "sha256": "99095da05679e8264429a9942a4d0be4c7266aedbd9f4350862eb41802e11183",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858517.json",
+      "sha256": "6eeb59b6911fecad5d13f6de4f35d14485d27791c08e39d3f7dc52fdb86a838d",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401860912.json",
+      "sha256": "2ee4aaeacdad8548c040a4d25396f76955964cf92b5f6da896b4df2972410108",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401860913.json",
+      "sha256": "fba58833b2fc591c9e9eaa043090433ff0b31bfc27ec824a87850cdca102ea65",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862819.json",
+      "sha256": "6d7eb771530c62c65745e7b6e31116b8a05f097aa42454d4139dabee991c9107",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862820.json",
+      "sha256": "c8d91dd38b5fb3515fa7fee070547c049f637e78c98b807a548cdd349fde8c9c",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862821.json",
+      "sha256": "a8fa60d2ae7178a8ef57887471a96bbaeb51dc9b7fafc8028244d6d7165d06b1",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862823.json",
+      "sha256": "4e6e7d3f06ed587ca8e711edf0a9490480458a81fdc968c0cdd9cdff147b2db2",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401864532.json",
+      "sha256": "128adf37b9c2a9e10340b9aebc832924398decb80aedddf1768af1521b5fa2c3",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401864534.json",
+      "sha256": "da94b2bc75c264f68a9c7f9c895ac22516502059b6174826f9709af1b54f76c0",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401864535.json",
+      "sha256": "bff9aa57a0612aecf89d910743a273b2e3fb9206b35a4163c1852b06be6812f6",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869927.json",
+      "sha256": "ba81574bf354ab959bf950b3f826201f75bba9e8986028f8a04c6c7dbeb7388a",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869936.json",
+      "sha256": "61bf501bb78461bec652ac3e17cd6ebe9dc1ca921ce37b2587baba6ea24c7f85",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869951.json",
+      "sha256": "59bd26e91d67319ab6a8b8c9114cdc178ac3dbf4a228a71cb288fa268163a228",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869968.json",
+      "sha256": "480468aba569c384b9f76146326b3f77a713d040d515d1006de9f16e68698aa1",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401870795.json",
+      "sha256": "9b9d0e1d52ec4e84841772a819050d3bfad38705bedd001910877b95d7975814",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871073.json",
+      "sha256": "7b2221493232cbc625a39fbc8ef301fe64a96be7ca3c85b316563393f95d6d10",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871074.json",
+      "sha256": "7125e4594d007f4dd7d7442706f51afd42d64de3bbc791acc6c7cf9414d671ca",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871075.json",
+      "sha256": "8b04907a8a4e02392e2f3e3aac32cf8ba49e224854aa9b65eb50b5021ee07cb4",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871076.json",
+      "sha256": "9618b1021c688a0ed09af1af32457e790f0e4c6a5205d2bc87998cabdcb9f633",
+      "matched_final_observations": 1
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871098.json",
+      "sha256": "7dccff21283fbf5a9cec62cd18927a447545b3665a611e43aa802299723d120c",
+      "matched_final_observations": 1
+    }
+  ],
+  "admission_status": "preliminary numeric-ID/final-state screen only; participant identity and settlement join pending",
+  "new_admitted_games": 0,
+  "performance_scored": false
+}
