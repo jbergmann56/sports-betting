@@ -1,5 +1,17 @@
 # Migration roadmap — reproducibility before automation
 
+## NBA · Shared Claude and Codex delivery · December 26, 2026
+
+- [x] Shared launcher, deployed-engine lookup, price audit and Forecast Card comparison with separate D&T evidence. See [verification](docs/betsheets/nba-shared.md).
+- [ ] Verify deployment receipt and cross-client acceptance against one sealed scheduled run.
+
+## NBA · ESPN BPI free pregame comparison · December 26, 2026
+
+- [x] `gambling/pipeline/nba_espn_bpi.py`: captures ESPN's public BPI Matchup Predictor (scoreboard plus each event's summary) before the Bovada board, from `morning NBA` and the intraday refresh. Every response's bytes, URL, status, hash and own retrieval time are recorded. `daily NBA` uses the newest prior capture to fill `ESPN BPI EV` / `ESPN BPI Status` (v1 `nba_espn_bpi_*`) for moneylines, with pregame, before-quote, 2-hour-age and identity checks. Comparison only: no probability, tier, authorization or Kelly change. The files are sealed in the run's `inputs/espn_bpi/`.
+- [x] Fixtures trimmed from the real 12/26 responses (8 games). `tests/test_nba_espn_bpi.py`: capture, parse, refusals, tamper, missing/swapped predictor, chronology, staleness, post-tip, name matching, no-field-change, the morning order, and two end-to-end `run_nba_daily` runs (synthetic 40% value, labelled) through v1, manifest and seal.
+- [ ] Reaches the PC with the next deploy. The first real capture then comes from the 7:00 AM `morning NBA` run.
+- [ ] ChatGPT evaluates BPI against R4 and the market once enough sealed captures exist. The D&T one-month trial decision stays with Berg.
+
 ## NCAAFB · postseason champion by user override · December 25, 2026
 
 - [x] Berg (2026-12-25 23:19 CT): the postseason W8 model becomes the 2026 postseason moneyline champion and the regular-season models become challengers, effective 2026-12-26 05:19 UTC. Recorded against the 2026-12-20 evaluation, which kept it in research (decision `docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md`).
@@ -263,6 +275,9 @@ and the application-owner acceptance checklist. Seven-day certification and oper
 Approved December 19, 2026. Apply the [permanent all-sport work split](docs/engineering-policy.md#betsheet-and-modeling-sessions). Phases 5–10 continue independently. Phases 5, 8 and 10 cover operations and accounting. The research in 6, 7 and 9 remains with modeling. Their betsheet deliverables are approved calibration integration, faithful Kelly display and release parity respectively. Pending research never expands production permissions. See the [separate NFL modeling backlog](docs/handoff/NFL_MODELING_BACKLOG.md).
 
 ### NFL Phase 11 — Betsheet completeness and usability
+
+- [x] [Reconcile the NFL full and compact views](docs/handoff/NFL_BETSHEET_PARITY_2026-12-26.md) on Week 15 and Week 16 archives. Use one compact renderer and shared ticket and cash logic.
+- [ ] After review and deployment, verify the first scheduled companion against its pinned run and the on-demand command. Keep the existing evidence gates unchanged.
 
 - [x] Verify the common eight-column NHL-style chat view, persistent board-specific filters and sorting, Central chronology, positive EV default and all rows.
 - [x] Distinguish release roles and permissions, Full and Adjusted Kelly, original segment sample and P&L per bet in details, prior values, missing data and blocked reasons.

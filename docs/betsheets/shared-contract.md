@@ -1,5 +1,11 @@
 # Shared bet-sheet output contract
 
+For NBA, use the [same sealed run and renderer](nba-shared.md) for Claude and Codex, including price comparison and full exports.
+
+## NFL full and inline delivery
+
+Use [one verified NFL run](nfl-inline-layout.md) for both presentations. Keep the full scheduled exports. The scheduled compact companion and on-demand chat board share one renderer, the original release and the same account evidence. A companion error must be visible and retried against that exact run. Never regenerate model values to resolve a display disagreement.
+
 ## NCAABB shared publication • December 26, 2026
 
 For [both entry profiles](../sports/ncaabb.md#shared-daily-and-manual-betsheet--december-26-2026), read ledger.json once per delivery. Use inline.html and master_betsheet_pos_ev.csv or .xlsx in that same publication. Capture writes at the run root and manual research under publication/. Retain full exports separately. The ledger retains every unavailable, blocked, unevaluated and nonpositive row. The master positive subset preserves the first 24 standard columns plus sport fields and separate tracked windows. Verify the delivery hashes before consumption.
@@ -499,3 +505,7 @@ NCAAFB run reproduction (2026-12-25): `python -m gambling reproduce <run folder>
 NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
 
 NCAAFB postseason roles (2026-12-25): rows scored from 2026-12-26 05:19 UTC take their role from `model_comparison.role(row)`. The W8 postseason model is "Postseason champion" (Production) and the regular-season models are challengers; earlier rows keep `ROLES`. Qualification, Model Role and Adjusted Kelly Basis follow; sealed ledger fields are never rewritten.
+
+## NBA ESPN BPI extension fields · December 26, 2026
+
+`NBA_EXTENSION_COLUMNS` gains `nba_espn_bpi_ev` and `nba_espn_bpi_status`. Their runtime columns `ESPN BPI EV` / `ESPN BPI Status` are optional: they are listed in `nba_fullmarket.OPTIONAL` and mapped in `contract.OPTIONAL_RUNTIME_COLUMN_MAP` (kind `ext`), not in the 66-column `ORDER`/`RUNTIME_COLUMN_MAP`. Only runs that look for an ESPN BPI capture write them; scheduled `daily NBA` runs do this by default. The archived golden runs keep their 66 full-market columns byte for byte. When the columns are absent, the v1 fields are null and `nba_v1` fills the status with `NOT_SUPPLIED: no ESPN BPI capture taken before this run`. A specific status (`UNAVAILABLE…` or `SUPPLIED_UNCERTIFIED…`) is kept as written. `validate_v1` rejects a BPI EV without a status. They are an outside comparison like `nba_dunks_threes_*`: no core field, tier, authorization or Kelly value depends on them. Source and chronology are in `docs/sports/nba.md`, "ESPN BPI EV".

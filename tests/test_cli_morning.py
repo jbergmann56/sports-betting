@@ -29,10 +29,12 @@ def run(codes, slates=("2026-12-08",), **kw):
         seen["start"] = start
         return list(slates)
 
+    bpi = kw.pop("espn_bpi", lambda paths, today: 0)
     opts = dict(sport=["NBA"], date=None, lookback=3, no_record=False, board=None, as_of=None)
     opts.update(kw)
     with mock.patch.object(cli, "main", fake), mock.patch.object(cli, "_refresh_lookback", lookback), \
             mock.patch.object(cli, "_refresh_links", links), \
+            mock.patch.object(cli, "_capture_espn_bpi", bpi), \
             mock.patch.object(cli, "_central_today", lambda: dt.date(2026, 12, 8)), \
             mock.patch("gambling.pipeline.common.latest_capture", lambda root, sport: "quotes.csv"), \
             mock.patch("gambling.pipeline.common.capture_slates", cap_slates):

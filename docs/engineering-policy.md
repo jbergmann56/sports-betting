@@ -112,6 +112,8 @@ User setting, December 22, 2026 (timetable revised the same evening). Applies to
 
 ## Betsheet and modeling sessions
 
+NBA delivery follows the [shared run procedure](betsheets/nba-shared.md). Both assistants consume the deployed NBA engine, sealed run and official eight-column renderer. Compare pasted quotes separately, preserving original timestamps and authorization.
+
 Permanent user decision, December 19, 2026. Applies to NFL, NHL, NBA, NCAABB, NCAAFB and future sports. Route work by purpose even when a single roadmap includes both kinds of work.
 
 - **Betsheet sessions** validate source receipts and lines, integrate approved frozen releases, verify scoring parity, display original authority and diagnostic values, and maintain filters, exports, observed movement, linked settlement reports, exposure records, monitoring, rollback and season transitions. Report observed outcomes and benchmark comparisons without changing the predictive rule.

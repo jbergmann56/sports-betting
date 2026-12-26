@@ -52,11 +52,13 @@ class Phase11(unittest.TestCase):
         meta = dict(run_id=7, link_run_id=1)
         four, year, note = windows(report, meta)
         self.assertEqual(list(four.values()), [dict(bets=2, pnl=0)])
-        self.assertEqual(year, {})
+        self.assertEqual(year, four)
         self.assertIn('2026-09-20', note)
         with self.assertRaises(ValueError):
             windows(report, dict(meta, run_id=8))
         report['exports'][0]['from_utc'] = '2026-01-01T06:00:00Z'
+        self.assertEqual(windows(report, meta)[1], {})
+        report['exports'][0]['from_utc'] = '2026-09-19T05:00:00Z'
         self.assertEqual(windows(report, meta)[1], four)
         report['windows']['to_date']['nonadditive_views'].append(group)
         with self.assertRaises(ValueError):

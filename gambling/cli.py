@@ -533,6 +533,11 @@ def cmd_daily(args, paths: Paths) -> int:
                                 dunks_probabilities=Path(args.dunks_probabilities) if args.dunks_probabilities
                                 else None, dunks_page=Path(args.dunks_page) if args.dunks_page else None,
                                 dunks_captured_utc=args.dunks_captured_at, dunks_url=args.dunks_url, dunks_fetch=args.fetch_dunks,
+                                forecastcard_page=Path(args.forecastcard_page) if args.forecastcard_page else None,
+                                forecastcard_captured_utc=args.forecastcard_captured_at, forecastcard_url=args.forecastcard_url,
+                                forecastcard_fetch=args.fetch_forecastcard,
+                                espn_bpi_dir=Path(args.espn_bpi) if args.espn_bpi else None,
+                                espn_bpi_root=None if (args.no_espn_bpi or args.espn_bpi) else paths.captures,
                                 bref_fallback=not args.no_bref_fallback)
             return _report_nba_run(args, paths, db, run, capture)
         elif args.sport == "NHL":
@@ -584,7 +589,10 @@ def cmd_daily(args, paths: Paths) -> int:
         return 0
     rc = _record_run(paths, Path(m["run_dir"]))
     if args.sport == "NFL" and rc == EXIT_OK:
-        rc = _pin_nfl_run(paths, Path(m["run_dir"])) or rc
+        pin_rc = _pin_nfl_run(paths, Path(m["run_dir"]))
+        rc = pin_rc or rc
+        if pin_rc == EXIT_OK:  # companion only after a successful record and pin; never changes rc
+            _publish_nfl_inline(paths, Path(m["run_dir"]))
     return rc
 
 
@@ -603,6 +611,65 @@ def _pin_nfl_run(paths: Paths, run_dir: Path) -> int:
     except Exception as exc:  # the sheet and record already exist; the pin can be redone with the same run folder
         print(f"  PIN NOT WRITTEN: {type(exc).__name__}: {exc}", file=sys.stderr)
         return EXIT_CHECK_FAILED
+
+
+def _publish_nfl_inline(paths: Paths, run_dir: Path) -> None:
+    """Publish the compact HTML companion of one recorded, pinned NFL run (Claude/ChatGPT betsheet parity).
+
+    Reads week and run ID from that run's own manifest.json (no latest-run guessing, no rescoring) and writes
+    data/daily/NFL/inline/<week>/<run_id>.html, outside the sealed run folder. export_inline writes into a fresh
+    exclusive temporary directory; the finished file is then linked into place, which refuses to replace an
+    existing file, so a previous HTML is never clobbered and no partial file is ever visible. Never raises: like
+    the _current copy, a companion failure is reported separately and never changes the run's exit code."""
+    import re
+    import shutil
+    import tempfile
+    tmp_dir = None
+    try:
+        run_dir = Path(run_dir).resolve()
+        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+        run_id, week = manifest.get("run_id"), manifest.get("week")
+        v1_rows = ((manifest.get("outputs") or {}).get("v1") or {}).get("rows")
+        if (manifest.get("sport") != "NFL" or manifest.get("pipeline") != "gambling.pipeline.nfl/5"
+                or not (manifest.get("outputs") or {}).get("rows") or not v1_rows):
+            print(f"  NFL inline HTML skipped: {run_dir.name} is not a nonempty nfl/5 run with v1 rows",
+                  file=sys.stderr, flush=True)
+            return
+        if not (isinstance(run_id, str) and re.fullmatch(r"\d{8}T\d{6}Z", run_id) and run_id == run_dir.name):
+            raise ValueError(f"manifest run_id {run_id!r} does not match run folder {run_dir.name!r}")
+        if isinstance(week, bool) or not isinstance(week, int) or week < 1:
+            raise ValueError(f"manifest week {week!r} is not a week number")
+        slate = manifest.get("slate_date")
+        if (not isinstance(slate, str) or not re.fullmatch(r"\d{4}-W\d{2}", slate)
+                or slate != run_dir.parent.name or int(slate[-2:]) != week):
+            raise ValueError("manifest week does not match NFL run folder")
+        out_dir = (paths.data_dir / "daily" / "NFL" / "inline" / slate).resolve()
+        if out_dir == run_dir or run_dir in out_dir.parents:
+            raise ValueError(f"inline folder {out_dir} is inside the sealed run folder")
+        final = out_dir / f"{run_id}.html"
+        if final.exists():
+            raise FileExistsError(f"{final} already exists; previous HTML kept unchanged")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        tmp_dir = Path(tempfile.mkdtemp(prefix=f".{run_id}.", suffix=".tmp", dir=out_dir))  # exclusive, mode 0700
+        tmp = tmp_dir / f"{run_id}.html"
+        from scripts.nfl_inline import export_inline
+        export_inline(run_dir, paths.data_dir, tmp)
+        if not tmp.is_file() or tmp.stat().st_size == 0:
+            raise ValueError("export_inline produced no HTML")
+        try:
+            os.link(tmp, final)  # atomic; FileExistsError instead of overwriting
+        except FileExistsError:
+            raise
+        except OSError:
+            if os.name != "nt":
+                raise
+            os.rename(tmp, final)  # Windows rename is atomic on one volume and refuses an existing target
+        print(f"  NFL inline HTML: {final}", flush=True)
+    except Exception as exc:  # a convenience companion must never fail a run
+        print(f"  NFL inline HTML not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+    finally:
+        if tmp_dir is not None:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
@@ -801,6 +868,22 @@ def _refresh_links(paths: Paths) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _capture_espn_bpi(paths: Paths, today) -> int:
+    """NBA: capture ESPN BPI for today and tomorrow (Central) before the Bovada fetch. Never fatal."""
+    from datetime import timedelta
+    from .pipeline import nba_espn_bpi
+    try:
+        folder = nba_espn_bpi.capture([today.isoformat(), (today + timedelta(days=1)).isoformat()], paths.captures)
+        cap = nba_espn_bpi.load_capture(folder)
+        ok = sum(g["home_win_p"] is not None for g in cap["games"])
+        print(f"[morning] NBA ESPN BPI: {ok}/{len(cap['games'])} games with a forecast -> {folder}"
+              + (f"; {'; '.join(cap['errors'])}" if cap["errors"] else ""), file=sys.stderr, flush=True)
+    except Exception as exc:  # noqa: BLE001 - an outside comparison never stops the sheet
+        print(f"[morning] NBA ESPN BPI capture failed (sheet continues without it): {type(exc).__name__}: {exc}",
+              file=sys.stderr, flush=True)
+    return EXIT_OK
+
+
 def _central_today():
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -846,6 +929,8 @@ def cmd_morning(args, paths: Paths) -> int:
         if args.board:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
+            if sport == "NBA":      # an outside forecast is only comparable if taken before the board
+                steps.append(("espn_bpi", None))
             steps += [("capture", ["fetch", "--sports", sport]), ("ingest", ["ingest", "--all"]), ("sheets", None)]
         from datetime import datetime as _dt, timezone as _tz
         capture_started = _dt.now(_tz.utc).replace(microsecond=0).isoformat()
@@ -884,6 +969,9 @@ def cmd_morning(args, paths: Paths) -> int:
                     if rc != EXIT_OK:
                         print(f"[morning] {sport} sheet {slate} exited {rc}", file=sys.stderr, flush=True)
                         worst = rc
+                continue
+            if name == "espn_bpi":
+                _capture_espn_bpi(paths, today)
                 continue
             if argv is None and name == "links":
                 print(f"[morning] {sport} links: record sealed slates, relink if stale", file=sys.stderr, flush=True)
@@ -1121,6 +1209,19 @@ def build_parser() -> argparse.ArgumentParser:
                        "the slate date)")
     daily.add_argument("--fetch-dunks", action="store_true", help="NBA: try to fetch the D&T games page at run time "
                        "(best effort; a refusal or locked cells become row reasons)")
+    daily.add_argument("--forecastcard-page", help="NBA: The Forecast Card NBA games page "
+                       "(theforecastcard.com/nba/...) saved from a browser BEFORE the board's quote time; fills "
+                       "Forecast Card moneyline EV (comparison only; Berg's live pregame baseline, 2026-12-25)")
+    daily.add_argument("--forecastcard-captured-at", help="--forecastcard-page: UTC time the page was saved, e.g. "
+                       "2026-12-26T16:00:00Z")
+    daily.add_argument("--forecastcard-url", help="--forecastcard-page: the URL the page was saved from (default "
+                       "the NBA page for the slate date)")
+    daily.add_argument("--fetch-forecastcard", action="store_true", help="NBA: try to fetch the Forecast Card NBA "
+                       "page at run time (best effort; a public page, no login needed; failures become row reasons)")
+    daily.add_argument("--espn-bpi", help="NBA: an ESPN BPI capture folder (written by `morning NBA` / the intraday "
+                       "refresh before the Bovada fetch). Default: the newest one covering the date that finished "
+                       "before this run, from <data>/captures/espn_bpi/. Comparison only")
+    daily.add_argument("--no-espn-bpi", action="store_true", help="NBA: leave the ESPN BPI columns out of this run")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
