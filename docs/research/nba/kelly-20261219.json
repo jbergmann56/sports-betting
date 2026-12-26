@@ -1,0 +1,351 @@
+{
+  "start": "2026-12-20T05:24:51.847418+00:00",
+  "exclusions_and_counts": {
+    "runs_without_public_label": 2,
+    "repeat_games": 8,
+    "advance_runs": 5,
+    "late_or_unknown": 1,
+    "included_games": 55,
+    "native_overlap": 2,
+    "identity_block": 4
+  },
+  "sources": {
+    "NBA_LIVE_20261208T222235Z_2026-12-08": {
+      "sheet": "46c3ba1b0fe879edd6c13a077050a941af1b947257a7a17000f0e1a07410fd23",
+      "history": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+      "quotes": "afb836d8ff3ebcc9a04653451f46250628dea7f0a60e39b39570b43f8e7d05f9",
+      "capture": "20261208T222233Z_c7342e",
+      "board": "39409d0312f256c0d8a08205c6cd74539ed00b718e3c9230316892085ef8c7c9",
+      "manifest": "d8d21744b4dc11e2ccb4c7f3b45d509fd4afc11d582ab6274d245539f25040dd"
+    },
+    "NBA_LIVE_20261208T222310Z_2026-12-08": {
+      "sheet": "0e673f04ea2ab63320c108b9478358a3a603fe916a3e449f125ad34f04722f3a",
+      "history": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+      "quotes": "9b7ea929ebb9ff0f00a82788f9f5e44620ee97c25b54805f6b9470caf15f8fa1",
+      "capture": "20261208T222308Z_4b448b",
+      "board": "2492dbafc9c6aa9b7d0daf4833ecd596583db083a07acbd1f002f1c5f9ffc3e7",
+      "manifest": "7645f987ebff77562aedbe34d4d1943939e77be9b3df1eb8d5e5f81d01116e75"
+    },
+    "NBA_LIVE_20261208T223311Z_2026-12-08": {
+      "sheet": "36aee8da8062abc095a1390ee987321079f748fbe5d16c85991ebf084c035710",
+      "history": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+      "quotes": "3d33c821563f18e204317584b5609764686f33967ef3bb3d47a2576ce4c0171c",
+      "capture": "20261208T223309Z_1a5aee",
+      "board": "18cecb00a89c32f5be37c1e6e54428927840416dda03c7a794a75edc7e60cf0e",
+      "manifest": "11c588b36377e7bf50377452164b0d137f180fb7795205cc14b6daee9d5a18d1"
+    },
+    "NBA_LIVE_20261208T224532Z_2026-12-08": {
+      "sheet": "b1a038ea2eaa8abf1ac25212b78aa4444a90f988171317c5cca9aaefada91896",
+      "history": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+      "quotes": "b75b0b90d93e520cd436ac94472dcc9036b572d46c4f01c8b74bdf7387373d0c",
+      "capture": "20261208T224530Z_ab557d",
+      "board": "404281f82e6a801e4e28cd88f85e7134484df23028854e1ef420b9069d41946c",
+      "manifest": "114759726a5ccc908733852f59d4512c965a7199371857cfd55545a2608b4ea5"
+    },
+    "NBA_LIVE_20261208T231558Z_2026-12-08": {
+      "sheet": "81a235b57070cb432bd379df5f7cc94c628d37fd7a0ed10cc3d91c213b2e6bba",
+      "history": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+      "quotes": "658849a34055620bc8d1137bd35caa85b6a6657ac5103c941c7baec6d12d5301",
+      "capture": "20261208T231141Z_185e6c",
+      "board": "c3447ab4d5e3f1391263abd4b9ecb265e42850e4c0252e5a18511b716840b0b9",
+      "manifest": "e10277b672cd66a53f984d8b8f203cc56f220d1332b640e22dbf19f7da7457a4"
+    },
+    "NBA_LIVE_20261210T135832Z_2026-12-10": {
+      "sheet": "23b28df2abb321ad7af4bc83f50ca54c9075fd5b91c625f5642067fe8be9c9b7",
+      "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+      "quotes": "2e45f6cb65c60210d89c342c18b196c2643e22ba20d6ada815f96d971fbda372",
+      "capture": "20261210T135828Z_698b4d",
+      "board": "7813ed8179e15e7a9e44c645d18ccb3670e34fc97635a8ad99ca67838c2d5515",
+      "manifest": "4902e7b1faf02b2e939665fad52923de71c352f14741c0a540a42bd07a5fa9ab"
+    },
+    "NBA_LIVE_20261211T130350Z_2026-12-11": {
+      "sheet": "1cbc0e433dfa61befd7a30b888e73ab8c0456dee06fcaa1f7e36b1e304935b4d",
+      "history": "008b9e0a7ce0fb1128a90027afd25343bbe681fcbd59c1809b8a533db4b9b76d",
+      "quotes": "be91733e47b26cf41aa49e3ec00f230f451dc0a0694f2cbb44c9e6aec5d1c60e",
+      "capture": "20261211T130346Z_862eb6",
+      "board": "1d8ea1f7e074363d3ab78aced6f7842308f98e9f79f296a694add17facc63453",
+      "manifest": "c6030ba2c7412878ff7714b5d14c12f880c1c42bf7b8fdbafba45eca6a980835"
+    },
+    "NBA_LIVE_20261212T130255Z_2026-12-12": {
+      "sheet": "8598a338c2e4044cdf5db9f6ae8397764cbe7c3a8c8ccf7981f50d1b01249ea2",
+      "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+      "quotes": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f",
+      "capture": "20261212T130252Z_599cd3",
+      "board": "400e9774112cdf570496c412ca30c075254f1a3cfc70eb1b27612ff482ababff",
+      "manifest": "ac389c05d018317186bb7f9af9913936e6130e140d97e81991fb41c0316d6a68"
+    },
+    "NBA_LIVE_20261213T130300Z_2026-12-13": {
+      "sheet": "873fe110eca3562b6338e08e2fb2a04bccedcc7275b20208ae9918e473f2dfc8",
+      "history": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+      "quotes": "a7d861be0eb79c167f9d9fd6883efeb94a7c04ffb2e0c9bf645c7e2b6593e7bd",
+      "capture": "20261213T130257Z_a9dbed",
+      "board": "c6f52971c555e1f3b1b750f8819872e6343170025fb5bbaeec56776e624d6a32",
+      "manifest": "b405e5ecc3fc6b219a7e497730819e113f6d8deb547d4d452070fa6c3e5867a6"
+    },
+    "NBA_LIVE_20261216T015112Z_2026-12-15": {
+      "sheet": "093bc7585e91049855cca0725ee7e568693e9fe220d49f9cb41cde04ddf5f3bf",
+      "history": "7bc2098644a2bafbf24938fa09b99348e72820817ea61d9dcf1e833a16f72fa5",
+      "quotes": "b799e2b5b3c11adc236d0dc651396472ef97bbb31d79d690bb35e397e2c88023",
+      "capture": "20261216T015109Z_7072be",
+      "board": "8203124a111c324006c973443181d37ea5643a56042876fef51a1fa2d8ef0e6c",
+      "manifest": "fb7bbe7a184794c85c0c5ba79e9d32d21ceb3f0b47cafba1a23402f480188841"
+    },
+    "NBA_LIVE_20261216T130314Z_2026-12-16": {
+      "sheet": "0de782fed764c8c7a09a6eb688933185520000f1085ef4288176da1cad1f5b94",
+      "history": "fa0dfee537d2fc33f149ea14ab4605d8bc2a78055e9bc24706229d235a6b49ac",
+      "quotes": "466c15a8496fd507baee7fe05cf86e9f0ff816f467f84921a84f5cbf6fc55c92",
+      "capture": "20261216T130310Z_813b50",
+      "board": "36813b699515453347e847fc740e14f2ec8d4aafdef62dfbd8473dd14e1a647e",
+      "manifest": "eb5496219e3d88df04d699f28423fbc93ef02b6b3333ef03325dcab1f8426532"
+    },
+    "NBA_LIVE_20261217T182236Z_2026-12-17": {
+      "sheet": "e0c37e862671dc814d4c53100d109318741b64dcb3320c750eca4eb65b36119a",
+      "history": "6142d46b3330aea92e23794d8a15277ca4031d30c105cbbd83b540550328fa61",
+      "quotes": "7a8059cdd54e2bf1cb77ac12ed1757e13a63c71cfc50a71341cd1d53f0d258ce",
+      "capture": "20261217T182231Z_97d708",
+      "board": "3c3f9b2111377023db071e26b02577dca0167975b14c7f966cecb9796a125650",
+      "manifest": "21a967cddf78416dfededa8d7fa2ea0ce582342fd21347afce8f07f591a0c277"
+    },
+    "NBA_LIVE_20261218T130307Z_2026-12-18": {
+      "sheet": "ebec85cf1dbd9369375ee0522c554097442f20f9671ab9e849dfd392e1a59c2e",
+      "history": "11a4de8b78cca31b88341be4c0cbc1a59a640649156b6e4c63f9b6ce7f524d75",
+      "quotes": "eb4ec528c9a3997d3f691073651ee5bc7588621e9dfc1796b5ba3f4a64437e0a",
+      "capture": "20261218T130305Z_4c3c45",
+      "board": "7d383371e36b185fd23ad6f0999c5118f7ff7586440cfe179c45fd50c32e8b5f",
+      "manifest": "dbae98b74945e629a6e5b495821649a34ee4b7cfa9881a70dfe027ebce4b10b3"
+    }
+  },
+  "finals_sha256": "9dba8fb1b5f4013dc46bace4fc890d2aa1c19fc90e7137fe1367ddd7eb43a6f7",
+  "r4": "72aba7903aebc4d8595bcb4fb782f44505cf8b05d5cb2439f93d6b88fa8e558a",
+  "v3_code": "5816e61209845c11229833eefba5491a2c5336164eb1b21b8f7832507bf517ff",
+  "v3_config": "02d89a32ae590558549e876af0d2366fd0eea7fdb8c01386217fa62568356887",
+  "script": "0419f1aae396213f22e051726d8a3ea7d8a50ee3d1dde36f9b009abe2d1b27a9",
+  "authorization": false,
+  "development": {
+    "all_markets": {
+      "n": 84,
+      "games": 28,
+      "excess_slope": -3.652839735849598,
+      "max_abs_gap": 0.056356125977500504,
+      "excess_slope_omit_date": {
+        "2026-12-08": -2.077783712003991,
+        "2026-12-10": -9.156853543325452,
+        "2026-12-11": -4.323152611167498,
+        "2026-12-12": -2.343592742547929,
+        "2026-12-13": -2.101021324185879
+      },
+      "v3_brier": 0.25318317801953205,
+      "book_brier": 0.2518962208631971,
+      "brier_delta_interval": [
+        -0.00043956383895716526,
+        0.00443816948249425
+      ],
+      "v3_log_loss": 0.7010629505745911,
+      "book_log_loss": 0.6984915763561513
+    },
+    "markets": {
+      "Moneyline": {
+        "n": 28,
+        "games": 28,
+        "excess_slope": null,
+        "max_abs_gap": 1.1102230246251565e-16,
+        "excess_slope_omit_date": {
+          "2026-12-08": null,
+          "2026-12-10": null,
+          "2026-12-11": null,
+          "2026-12-12": null,
+          "2026-12-13": null
+        },
+        "v3_brier": 0.2567806207349637,
+        "book_brier": 0.2567806207349637,
+        "brier_delta_interval": [
+          -1.2490009027033011e-17,
+          7.93016446160826e-18
+        ],
+        "v3_log_loss": 0.7113653274063431,
+        "book_log_loss": 0.7113653274063431
+      },
+      "Spread": {
+        "n": 28,
+        "games": 28,
+        "excess_slope": -5.551519956874133,
+        "max_abs_gap": 0.03891048446838197,
+        "excess_slope_omit_date": {
+          "2026-12-08": -2.02653085682679,
+          "2026-12-10": -7.724871759742219,
+          "2026-12-11": -7.255712168131819,
+          "2026-12-12": -7.037754480003614,
+          "2026-12-13": -3.2231304096589293
+        },
+        "v3_brier": 0.2522278775927751,
+        "book_brier": 0.2488996575207888,
+        "brier_delta_interval": [
+          -0.001291600364716782,
+          0.013663996908561633
+        ],
+        "v3_log_loss": 0.6976065529664841,
+        "book_log_loss": 0.6909454484966205
+      },
+      "Total": {
+        "n": 28,
+        "games": 28,
+        "excess_slope": -0.9027719591174752,
+        "max_abs_gap": 0.056356125977500504,
+        "excess_slope_omit_date": {
+          "2026-12-08": -2.132235248075959,
+          "2026-12-10": -14.493595193344117,
+          "2026-12-11": -0.26044272504554283,
+          "2026-12-12": 4.675028752077924,
+          "2026-12-13": -0.760187438914575
+        },
+        "v3_brier": 0.25054103573085734,
+        "book_brier": 0.2500083843338387,
+        "brier_delta_interval": [
+          -0.0028784915364347733,
+          0.005215031788754207
+        ],
+        "v3_log_loss": 0.6942169713509463,
+        "book_log_loss": 0.6931639531654903
+      }
+    },
+    "dates": [
+      "2026-12-08",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13"
+    ],
+    "n_signals": 5,
+    "signal_dates": 4,
+    "signal_games": 5,
+    "signal_markets": {
+      "Spread": 3,
+      "Total": 2
+    },
+    "wins": 2,
+    "mean_log_growth": {
+      "0": 0.0,
+      "0.125": 0.000806747463384929,
+      "0.25": 0.0015996835783824567,
+      "0.5": 0.0031448096091237143,
+      "1": 0.0060766650944076355
+    },
+    "quarter_omit_date": {
+      "2026-12-08": 0.0023230210732763305,
+      "2026-12-10": -0.0018539444431566838,
+      "2026-12-12": 0.002951262494465387,
+      "2026-12-13": 0.003316289917965526
+    },
+    "quarter_interval": [
+      -0.003331118986266668,
+      0.01024396130341681
+    ]
+  },
+  "later": {
+    "all_markets": {
+      "n": 81,
+      "games": 27,
+      "excess_slope": 6.41524515418074,
+      "max_abs_gap": 0.03967807526056166,
+      "excess_slope_omit_date": {
+        "2026-12-15": 7.828361956379424,
+        "2026-12-16": 7.6762029206669355,
+        "2026-12-17": 6.826874053520756,
+        "2026-12-18": 2.496339738277662
+      },
+      "v3_brier": 0.24656068004663512,
+      "book_brier": 0.24756102639089791,
+      "brier_delta_interval": [
+        -0.0020423363041467174,
+        0.0003583153989796821
+      ],
+      "v3_log_loss": 0.6857315588817318,
+      "book_log_loss": 0.6877345774800716
+    },
+    "markets": {
+      "Moneyline": {
+        "n": 27,
+        "games": 27,
+        "excess_slope": null,
+        "max_abs_gap": 1.1102230246251565e-16,
+        "excess_slope_omit_date": {
+          "2026-12-15": null,
+          "2026-12-16": null,
+          "2026-12-17": null,
+          "2026-12-18": null
+        },
+        "v3_brier": 0.24344214086288937,
+        "book_brier": 0.24344214086288937,
+        "brier_delta_interval": [
+          -3.122502256758253e-17,
+          0.0
+        ],
+        "v3_log_loss": 0.6784277255588489,
+        "book_log_loss": 0.6784277255588489
+      },
+      "Spread": {
+        "n": 27,
+        "games": 27,
+        "excess_slope": 6.012062081328888,
+        "max_abs_gap": 0.03967807526056166,
+        "excess_slope_omit_date": {
+          "2026-12-15": 8.694276562264742,
+          "2026-12-16": 9.21797879410276,
+          "2026-12-17": 5.1050267485726,
+          "2026-12-18": -0.24721865870884038
+        },
+        "v3_brier": 0.24690650484439736,
+        "book_brier": 0.24924093830980437,
+        "brier_delta_interval": [
+          -0.007050152074833842,
+          0.0053960896955795295
+        ],
+        "v3_log_loss": 0.6869526788244418,
+        "book_log_loss": 0.6916288263214206
+      },
+      "Total": {
+        "n": 27,
+        "games": 27,
+        "excess_slope": 8.452241908704934,
+        "max_abs_gap": 0.019389940182137355,
+        "excess_slope_omit_date": {
+          "2026-12-15": 3.1025040677686446,
+          "2026-12-16": 0.5472909625762792,
+          "2026-12-17": 12.919322812357294,
+          "2026-12-18": 25.4134328100592
+        },
+        "v3_brier": 0.24933339443261865,
+        "book_brier": 0.25,
+        "brier_delta_interval": [
+          -0.0037965895669439826,
+          0.000923143162393697
+        ],
+        "v3_log_loss": 0.6918142722619045,
+        "book_log_loss": 0.6931471805599453
+      }
+    },
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ],
+    "n_signals": 1,
+    "signal_dates": 1,
+    "signal_games": 1,
+    "signal_markets": {
+      "Spread": 1
+    },
+    "wins": 0,
+    "mean_log_growth": {
+      "0": 0.0,
+      "0.125": -0.0002914921370105925,
+      "0.25": -0.0005830692664623543,
+      "0.5": -0.001166478701045421,
+      "1": -0.002334319663854814
+    },
+    "quarter_omit_date": {},
+    "quarter_interval": null
+  },
+  "end": "2026-12-20T05:24:53.301270+00:00"
+}
