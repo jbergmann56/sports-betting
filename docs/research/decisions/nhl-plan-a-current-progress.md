@@ -16,3 +16,4 @@
 **Latest source check:** Local SQLite contains seven V11 research registrations beyond the shared snapshot. They cover Dec 14–18 and include superseded editions. They added zero verified Dec 22/26 Day-0/V15 pairs. The next V11 audit is to establish which editions were delivered before play.
 
 [Full research package](nhl-plan-a-research-package-v2.md) · [Prospective enrollment](2026-12-26-nhl-prospective-enrollment.md) · [Latest SQLite audit](2026-12-26-nhl-local-run-registrations.md) · [Five-game model comparison](2026-12-22-nhl-five-game-influence.md)
+V11 follow-up: seven registrations contain eleven verified execution receipts, including eight successful offline runs and three failures. Exact delivery times remain unverified. [Receipt chronology](2026-12-26-nhl-v11-native-receipt-chronology.md)
