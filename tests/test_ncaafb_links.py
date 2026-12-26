@@ -351,6 +351,20 @@ class MasterSheet(unittest.TestCase):
                 dict(ledger_row(), ev="", numeric_score_status="EVALUATED_NO_PROBABILITY")]
         self.assertEqual(len(ms.table(rows, [], None)), 1)  # only the NOTE row
 
+    def test_combined_projection_rejects_reordered_quotes_and_handles_no_positive(self):
+        from gambling.betsheets.ncaafb import master_sheet as ms
+        source = dict(ledger_row(), quote_id="a", ev="-0.1", numeric_score_status="SCORED_EV")
+        row = dict(quote_id="b", EV=-0.1, model_version=source["model_version"])
+        export = dict(rows=[row], columns=["EV"], consensus_indices=[])
+        with self.assertRaisesRegex(ValueError, "ledger order"):
+            ms.combined([source], [], None, export)
+        row["quote_id"] = "a"
+        export["columns"] = ["EV"]
+        result = ms.combined([source], [], None, export)
+        self.assertEqual(len(result[ms.SHEET]), 1)
+        self.assertEqual(row[ms.CONSENSUS], "No")
+        self.assertEqual(row["Bet Status"], "UNKNOWN: ACCOUNTS_DB_NOT_FOUND")
+
     def test_signal_and_bet_status_rules(self):
         from gambling.betsheets.ncaafb import master_sheet as ms
         row = dict(event_id="e1", market="Moneyline", side="Away", model_version=P6, line="", odds="320",

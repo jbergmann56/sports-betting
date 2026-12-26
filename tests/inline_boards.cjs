@@ -25,11 +25,11 @@ function mount(widgetState) {
       if (name === "openai:set_globals") listeners.push(fn)
     },
   }
-  function board(id) {
+  function board(id, extra = {}) {
     const nodes = {}
     const root = {id, querySelector: key => nodes[key] ??= new Element()}
     root.querySelector("[data-source]").textContent = JSON.stringify({
-      benchmark: "External", rows: [1, -1].map(ev => ({ev, details: []})),
+      benchmark: "External", rows: [1, -1].map(ev => ({ev, details: []})), ...extra,
     })
     const document = {getElementById: key => key === id && root, createElement: () => new Element()}
     vm.runInNewContext(script.replaceAll("sports-board", id), {
@@ -37,6 +37,8 @@ function mount(widgetState) {
     })
     const view = nodes[".filters"].children[0].children[0]
     return {
+      views() { return view.options.map(o => o.value) },
+      consensus() { view.selectedIndex = 2; view.onchange() },
       all() { view.selectedIndex = 1; view.onchange() },
       reset() { nodes["[data-reset]"].onclick() },
       rows() { return nodes.tbody.children.length / 2 },
@@ -45,7 +47,7 @@ function mount(widgetState) {
     }
   }
   return {
-    a: board("nfl"), b: board("nhl"), writes,
+    board, a: board("nfl"), b: board("nhl"), writes,
     emit(state) {
       window.openai.widgetState = state
       for (const fn of listeners) fn({detail: {globals: {widgetState: state}}})
@@ -88,3 +90,17 @@ both.emit({privateContent: {other: 43}})
 both.a.reset()
 assert.equal(both.writes[0].privateContent.other, 43)
 assert.equal(mount(both.writes[0]).b.rows(), 2)
+
+const preview = mount(initial)
+assert.deepEqual(preview.a.views(), ["Positive EV", "All rows"])
+const payload = {consensusLabel: "Three-model moneyline consensus",
+  rows: [1, 2, 3, 4, -1].map(ev => ({ev, consensus: ev <= 3, details: []}))}
+const football = preview.board("ncaafb", payload)
+assert.equal(football.rows(), 4)
+football.consensus()
+assert.equal(football.rows(), 3)
+assert.equal(mount(preview.writes[0]).board("ncaafb", payload).rows(), 3)
+football.all()
+assert.equal(football.rows(), 5)
+football.reset()
+assert.equal(football.rows(), 4)

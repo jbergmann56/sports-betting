@@ -426,6 +426,8 @@ class EndToEnd(unittest.TestCase):
         with (
             mock.patch.object(daily_score, "PINS", self.pins),
             mock.patch.object(daily_score, "export", export),
+            # Shared publication has its own tests (tests/test_ncaabb_both_routes.py).
+            mock.patch.object(daily_score, "publish_shared", return_value={"dir": "publication"}),
             mock.patch.dict(sys.modules, daily_features=self.fake_build(week)),
         ):
             record = daily_score.run(

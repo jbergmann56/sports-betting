@@ -14,6 +14,12 @@ from zoneinfo import ZoneInfo
 
 from bovada_paste import parse
 
+# Standalone script: sibling modules import by bare name, shared code by absolute ``gambling.*``.
+REPO = Path(__file__).resolve().parents[3]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from gambling.models.ncaabb.v4_engine import run_v4  # noqa: E402
+
 FIELDS = (
     "away_spread",
     "home_spread",
@@ -154,20 +160,14 @@ def run(paste, ref, date, root, out, *, sources=None, archive=False, as_of=None)
     eligible = [r for r in board if not r["block_reason"]]
     write(out / "inputs.csv", eligible, fields)
     if eligible:
-        subprocess.run(
-            [
-                sys.executable,
-                str(root / "run28/research_adapter/score_ncaabb_v4.py"),
-                str(out / "inputs.csv"),
-                "--model",
-                str(
-                    root
-                    / "run28/legacy_models/ncaabb_v4/NCAABB_V4_PRODUCTION_CANDIDATE.joblib"
-                ),
-                "--output",
-                str(out / "v4.csv"),
-            ],
-            check=True,
+        # The one shared V4 execution function (also used by the capture route). This route's
+        # files are pinned and verified by daily_score, so no hash profile is requested here.
+        run_v4(
+            out / "inputs.csv",
+            out / "v4.csv",
+            scorer=root / "run28/research_adapter/score_ncaabb_v4.py",
+            model=root
+            / "run28/legacy_models/ncaabb_v4/NCAABB_V4_PRODUCTION_CANDIDATE.joblib",
         )
         subprocess.run(
             [
