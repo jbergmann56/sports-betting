@@ -1080,3 +1080,15 @@ Migration archive40418921 bytes/247members, four nested ZIPs/367members,601nondi
 - [ ] N25-2 independent timing/later observations;N25-3remaining incrementalvalidation;N25-4ongoing/06:00close.
 - [ ] BroadB1–B5/B8Partial,B6/B7Pending. Manualwriter/P6runtime/fulltuples/Activefitidentity/independenttiming/Texas–Wakecrosswalk/start-change blockersremain.
 - [ ] NEXT N25-1d inspect nov02_production_feature_rebuild and nov08_week11_rollforward in pinned GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip. Bind reported clocks to original raw-capture metadata,feature-file hashes andscorer construction read-only;check cohort overlap before any evaluation. No archived fetcher/fitter execution or repeatedpairedstudies. Independentlyscreennew savedscoreboards only.
+
+
+## December25 night,02:00 — N25-1d historical chronology
+
+[Historical chronology audit](docs/research/ncaafb/HISTORICAL_CHRONOLOGY_20261226.md) binds recovered package metadata to stored features without archived code execution or fitting. Target62Week10/67Week11games have0IDoverlap withprior111/119studies or eachother.174/241feature rows reproduce stored-rating slope/PFPA/Z arithmetic within7.1055e-15. Internal quote/start/lastModified ordering has0violations, but no independent response/possession receipt. November2manifest19/23matches;fourderivedfeature/rating/provenance variants mismatch and0expectedcopiesfoundwithinmigration+nestedarchives. November8all201rowsretainUnscored status despitepopulatedML/total cells;producerbinding unresolved. No newvalidatedcohort/performanceclaim.
+
+5newtests pass,0skips;31unique focusedmethodsnight-to-date. Earlier26notrerun. Daily-root24entriesstillthroughDec24;postseason8admitted/25pending/1quarantined unchanged. Noauthoritychange.
+
+- [x] N25-1d bounded historical chronology/feature arithmetic/status/overlap audit.
+- [ ] Independent capture/feature/training possession,4manifestvariants andNov8producer/statusbinding unresolved.
+- [ ] N25-2laterobservations;N25-3remainingvalidation;N25-4ongoing/06:00close. BroadB1–B5/B8Partial,B6/B7Pending.
+- [ ] NEXT N25-1e compare129archived raw-event quotes to normalized quoted_lines.csv byoriginalevent/market/side/line/price,read-only. Preservemissingprobabilities andoriginalstatus. Seek onlyneworiginalreceipt/manifestvariant leads;nonewodds/fitting/finalsverification/repeatedpairedstudies. Existingmanual/P6runtime/fulltuples/Activefitidentity/Texas–Wake/start-changeblockersremain.

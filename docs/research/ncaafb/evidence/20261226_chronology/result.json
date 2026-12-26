@@ -1,0 +1,503 @@
+{
+  "night": "2026-12-25",
+  "checkpoint": "2026-12-26 02:00 Central",
+  "cohorts": [
+    {
+      "cohort": "nov02_production_feature_rebuild",
+      "target_week": 10,
+      "target_games": 62,
+      "feature_rows": 174,
+      "prior_result_rows": 500,
+      "prior_result_start_at_or_after_declared_capture": 0,
+      "raw_events": 62,
+      "quoted_games": 62,
+      "quote_clock": "2026-11-02T15:13:19.962243+00:00",
+      "raw_start_after_declared_quote": 62,
+      "raw_last_modified_after_declared_quote": 0,
+      "raw_last_modified_missing": 0,
+      "stored_rows": 186,
+      "probability_coverage": {
+        "Spread": {
+          "Champion": 6,
+          "Challenger": 6
+        },
+        "ML": {
+          "Champion": 6,
+          "Challenger": 6
+        },
+        "Total": {
+          "Champion": 2,
+          "Challenger": 2
+        }
+      },
+      "scoring_status_counts": {},
+      "arithmetic_max_abs_error": {
+        "slope_error": 3.552713678800501e-15,
+        "pfpa_error": 7.105427357601002e-15,
+        "z_error": 8.881784197001252e-16
+      },
+      "within_1e_9_all_rows": true,
+      "manifest_entries": 23,
+      "manifest_matches": 19,
+      "manifest_mismatches": [
+        {
+          "path": "results/feature_parity.csv",
+          "expected_sha256": "b467608907b12aef17f0a77e30c22e4409cf88268b618d1ac3394aec35997eee",
+          "actual_sha256": "30267e6274361329914e329837594d3746c67e1f3a4be98ae69d14be38b10d85",
+          "match": false
+        },
+        {
+          "path": "results/weekly_ratings.csv",
+          "expected_sha256": "41b31b9ede8b22e1aba40bc0270e00e05b2b5ce710c617adb49a14b99164a62e",
+          "actual_sha256": "7e02f1acfaeefcbacabaf98ec55787b36166030fc61d0330573061be6f69ada3",
+          "match": false
+        },
+        {
+          "path": "results/features_weeks8_10.csv",
+          "expected_sha256": "4ebc5d5f663cfc667561f47604e3e77179b87edca56826b13f3421ed8633f322",
+          "actual_sha256": "e56d44fa2b226f0998170d0d97fb9cb27b65194364788564902133b79aa2cead",
+          "match": false
+        },
+        {
+          "path": "results/result_update_provenance.csv",
+          "expected_sha256": "b6c12e0e4658a5b6d2f88912b72a63c7f508d621d3b5e55f23399ca161e97b69",
+          "actual_sha256": "3d7da55fff4a5e92277ec9e3d61bfc94a0d9fe05df123ce4cabbc6b78cf14142",
+          "match": false
+        }
+      ],
+      "overlap_prior_111": 0,
+      "overlap_historical_119": 0,
+      "raw_top_fields": [
+        "path",
+        "events"
+      ],
+      "independent_observation_receipt": false
+    },
+    {
+      "cohort": "nov08_week11_rollforward",
+      "target_week": 11,
+      "target_games": 67,
+      "feature_rows": 241,
+      "prior_result_rows": 562,
+      "prior_result_start_at_or_after_declared_capture": 0,
+      "raw_events": 67,
+      "quoted_games": 67,
+      "quote_clock": "2026-11-09T03:31:31+00:00",
+      "raw_start_after_declared_quote": 67,
+      "raw_last_modified_after_declared_quote": 0,
+      "raw_last_modified_missing": 0,
+      "stored_rows": 201,
+      "probability_coverage": {
+        "Spread": {
+          "Champion": 0,
+          "Challenger": 0
+        },
+        "ML": {
+          "Champion": 11,
+          "Challenger": 11
+        },
+        "Total": {
+          "Champion": 2,
+          "Challenger": 2
+        }
+      },
+      "scoring_status_counts": {
+        "Unscored \u2014 Week11 features require update": 201
+      },
+      "arithmetic_max_abs_error": {
+        "slope_error": 3.552713678800501e-15,
+        "pfpa_error": 7.105427357601002e-15,
+        "z_error": 8.881784197001252e-16
+      },
+      "within_1e_9_all_rows": true,
+      "manifest_entries": 0,
+      "manifest_matches": 0,
+      "manifest_mismatches": [],
+      "overlap_prior_111": 0,
+      "overlap_historical_119": 0,
+      "raw_top_fields": [
+        "path",
+        "events"
+      ],
+      "independent_observation_receipt": false
+    }
+  ],
+  "target_overlap_between_two_archives": 0,
+  "new_performance_evaluations": 0,
+  "files": [
+    {
+      "path": "nov02_production_feature_rebuild/FILE_HASHES.json",
+      "bytes": 2323,
+      "sha256": "b3ca6538f0b4ca282e378bc3a98cd28c3ee1dc4943bde448b90b53f09c7f01c7"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/README.md",
+      "bytes": 3405,
+      "sha256": "2fbd3c1e52755812a4b526856a366e0711f64738877ffb54d2a0e8fc0923caca"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/VERIFICATION.json",
+      "bytes": 711,
+      "sha256": "a51766c9e18e8dee3dcbe56d5aaebbaba34675e1a1e1dcc1e1cdbef6c61dd85c"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/build_features.py",
+      "bytes": 4135,
+      "sha256": "d729d72f3778c76381414153c3c6540ca08e19681ca41178ea1d8905994228a0"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/authority.json",
+      "bytes": 5120,
+      "sha256": "9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/evidence/replay.py",
+      "bytes": 4405,
+      "sha256": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/evidence/schedule2026.csv.gz",
+      "bytes": 83110,
+      "sha256": "31ef4731014670b960fb2a270734c20c1409876d7c816e850daaba30254ba167"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/finals_week8.csv",
+      "bytes": 9992,
+      "sha256": "900ab9ea443db5eeee364f0ae2a39354edae262bbbd09d5a80e678eb0c5f4483"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/finals_week9.csv",
+      "bytes": 10859,
+      "sha256": "91f9eefbf7a5949d467fc63995fd43ab384956141928fbf3ca8afed94b00ca82"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/posterior_quadrature.csv",
+      "bytes": 869819,
+      "sha256": "2779e0f259236df43ecd446ba139236006997bfa0cc8d0c24cf2c6faf79828c4"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/prior_features.csv",
+      "bytes": 16660,
+      "sha256": "65a7d18c2a168632e196eb4a49898f83b6b6d42cb98fe6d04ddac7af7d60b058"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/quoted_lines.csv",
+      "bytes": 8099,
+      "sha256": "0e77a87655d353cf35fc5e88cc2d7f9ab3ca27b58f2f83977f9da2bb857818d0"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/inputs/raw_bovada_response.json",
+      "bytes": 168423,
+      "sha256": "e75585d7471dbe453a67abe09b927274d7171c8ed63e4503bde2d26b60c4c1c9"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/ALL_62_GAMES_BOTH_MODEL_TIERS.csv",
+      "bytes": 91318,
+      "sha256": "cc2585b14081675478675785f0305e8feebdce3da18b69bded6f5943f9692a78"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/CURRENT_PRICED_FEATURES.csv",
+      "bytes": 13376,
+      "sha256": "4e4c9755278f357cc3c4636c3947cd13db24eeb9c059d11f58643b8abfc7612f"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/POSITIVE_EV_BOTH_MODEL_TIERS.csv",
+      "bytes": 8869,
+      "sha256": "269f98a62c260d0313b01da94fab6c2557552ce13bfe6cbefceb2421f6b04dd0"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/feature_parity.csv",
+      "bytes": 7484,
+      "sha256": "30267e6274361329914e329837594d3746c67e1f3a4be98ae69d14be38b10d85"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/features_weeks8_10.csv",
+      "bytes": 48207,
+      "sha256": "e56d44fa2b226f0998170d0d97fb9cb27b65194364788564902133b79aa2cead"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/oct27_scoreboard.json",
+      "bytes": 31467,
+      "sha256": "c4af6618470d10b27945ea5e4793353497011dc3c622504d3e9788a32cc51277"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/published_srs_gates.csv",
+      "bytes": 741,
+      "sha256": "8c9f39465592030f10519e9386830bce066b19043f26b07eb81e02867febe291"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/result_update_provenance.csv",
+      "bytes": 15349,
+      "sha256": "3d7da55fff4a5e92277ec9e3d61bfc94a0d9fe05df123ce4cabbc6b78cf14142"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/updated_schedule2026.csv",
+      "bytes": 181051,
+      "sha256": "d7016aef5fb02af1ef30624a64fe7cb977f216cddf5a857f3088cb35e72f16fa"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/results/weekly_ratings.csv",
+      "bytes": 25930,
+      "sha256": "7e02f1acfaeefcbacabaf98ec55787b36166030fc61d0330573061be6f69ada3"
+    },
+    {
+      "path": "nov02_production_feature_rebuild/score_both.py",
+      "bytes": 6445,
+      "sha256": "e9fde3457c18085d830ab637c81f8f0458d4ffaf248d8775fa7884736fa81400"
+    },
+    {
+      "path": "nov08_week11_rollforward/NCAAFB_WEEK11_ALL_67_GAMES_DUAL_SCORE.csv",
+      "bytes": 123399,
+      "sha256": "fbe0b2650108bad70777d93d7b6f2c291ecb6792ca2eeea2fd7871641a0ab2f3"
+    },
+    {
+      "path": "nov08_week11_rollforward/VERIFICATION.json",
+      "bytes": 548,
+      "sha256": "39f8d81924c12bdade4b5c50ea8da35918dc0841547ac99922a6785625ce0134"
+    },
+    {
+      "path": "nov08_week11_rollforward/build11.py",
+      "bytes": 2137,
+      "sha256": "aa0ea90f71b9c84698cbf461caccf29c111c072926ee652fb1490394332dea39"
+    },
+    {
+      "path": "nov08_week11_rollforward/fetch_finals.py",
+      "bytes": 831,
+      "sha256": "9309715efab3354f15481e85039f073e026fb4522b943e0500e70243d97dd557"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401856742.json",
+      "bytes": 589911,
+      "sha256": "4dfffe70a607f8194a336861668cb8d19480ceda7405f8e6037e6dc378ab30e4"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401856850.json",
+      "bytes": 585348,
+      "sha256": "c4d420424cdf668ae48bf38d19a37caec20e47e8391dcaf68fd627d8dfaa2da1"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401856852.json",
+      "bytes": 506314,
+      "sha256": "344b4134f99ff8161f5f1356f20f66c5dab88282796d51b34187f79da1d40dbf"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858287.json",
+      "bytes": 567525,
+      "sha256": "6883bbe2ccc54c99d3e8cd815d62376a8283874c09cbc9857d68645f56dbe6dc"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858511.json",
+      "bytes": 477288,
+      "sha256": "1079433816f77c06711a657d738416092d5b913c2cbbce3868781f51c8ca3c00"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858516.json",
+      "bytes": 443911,
+      "sha256": "99095da05679e8264429a9942a4d0be4c7266aedbd9f4350862eb41802e11183"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401858517.json",
+      "bytes": 492558,
+      "sha256": "6eeb59b6911fecad5d13f6de4f35d14485d27791c08e39d3f7dc52fdb86a838d"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401860912.json",
+      "bytes": 541698,
+      "sha256": "2ee4aaeacdad8548c040a4d25396f76955964cf92b5f6da896b4df2972410108"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401860913.json",
+      "bytes": 436775,
+      "sha256": "fba58833b2fc591c9e9eaa043090433ff0b31bfc27ec824a87850cdca102ea65"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862819.json",
+      "bytes": 539929,
+      "sha256": "6d7eb771530c62c65745e7b6e31116b8a05f097aa42454d4139dabee991c9107"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862820.json",
+      "bytes": 510354,
+      "sha256": "c8d91dd38b5fb3515fa7fee070547c049f637e78c98b807a548cdd349fde8c9c"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862821.json",
+      "bytes": 551012,
+      "sha256": "a8fa60d2ae7178a8ef57887471a96bbaeb51dc9b7fafc8028244d6d7165d06b1"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401862823.json",
+      "bytes": 437311,
+      "sha256": "4e6e7d3f06ed587ca8e711edf0a9490480458a81fdc968c0cdd9cdff147b2db2"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401864532.json",
+      "bytes": 460368,
+      "sha256": "128adf37b9c2a9e10340b9aebc832924398decb80aedddf1768af1521b5fa2c3"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401864534.json",
+      "bytes": 497993,
+      "sha256": "da94b2bc75c264f68a9c7f9c895ac22516502059b6174826f9709af1b54f76c0"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401864535.json",
+      "bytes": 525366,
+      "sha256": "bff9aa57a0612aecf89d910743a273b2e3fb9206b35a4163c1852b06be6812f6"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869927.json",
+      "bytes": 581763,
+      "sha256": "ba81574bf354ab959bf950b3f826201f75bba9e8986028f8a04c6c7dbeb7388a"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869936.json",
+      "bytes": 514174,
+      "sha256": "61bf501bb78461bec652ac3e17cd6ebe9dc1ca921ce37b2587baba6ea24c7f85"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869951.json",
+      "bytes": 562058,
+      "sha256": "59bd26e91d67319ab6a8b8c9114cdc178ac3dbf4a228a71cb288fa268163a228"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401869968.json",
+      "bytes": 516255,
+      "sha256": "480468aba569c384b9f76146326b3f77a713d040d515d1006de9f16e68698aa1"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401870795.json",
+      "bytes": 457048,
+      "sha256": "9b9d0e1d52ec4e84841772a819050d3bfad38705bedd001910877b95d7975814"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871073.json",
+      "bytes": 646050,
+      "sha256": "7b2221493232cbc625a39fbc8ef301fe64a96be7ca3c85b316563393f95d6d10"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871074.json",
+      "bytes": 555946,
+      "sha256": "7125e4594d007f4dd7d7442706f51afd42d64de3bbc791acc6c7cf9414d671ca"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871075.json",
+      "bytes": 491227,
+      "sha256": "8b04907a8a4e02392e2f3e3aac32cf8ba49e224854aa9b65eb50b5021ee07cb4"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871076.json",
+      "bytes": 605509,
+      "sha256": "9618b1021c688a0ed09af1af32457e790f0e4c6a5205d2bc87998cabdcb9f633"
+    },
+    {
+      "path": "nov08_week11_rollforward/finals/401871098.json",
+      "bytes": 578174,
+      "sha256": "7dccff21283fbf5a9cec62cd18927a447545b3665a611e43aa802299723d120c"
+    },
+    {
+      "path": "nov08_week11_rollforward/inputs/authority.json",
+      "bytes": 5120,
+      "sha256": "9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb"
+    },
+    {
+      "path": "nov08_week11_rollforward/inputs/evidence/replay.py",
+      "bytes": 4405,
+      "sha256": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015"
+    },
+    {
+      "path": "nov08_week11_rollforward/inputs/posterior_quadrature.csv",
+      "bytes": 869819,
+      "sha256": "2779e0f259236df43ecd446ba139236006997bfa0cc8d0c24cf2c6faf79828c4"
+    },
+    {
+      "path": "nov08_week11_rollforward/inputs/quoted_lines.csv",
+      "bytes": 13549,
+      "sha256": "18a9fa4069249314aa844ed0a1bc2a5bd14fc43494d562a39ae84d7576126a6c"
+    },
+    {
+      "path": "nov08_week11_rollforward/nov7.json",
+      "bytes": 417504,
+      "sha256": "c552cbf8f52b949a83cc387caaa0ab595807e6bea101d7f63a0e3bc9bf56697a"
+    },
+    {
+      "path": "nov08_week11_rollforward/ratings_tail.py",
+      "bytes": 1340,
+      "sha256": "8c8ec06764f7157339502d061ee566db74e6f43ee45ddd13b3ee4cec55ae9809"
+    },
+    {
+      "path": "nov08_week11_rollforward/raw_bovada.json",
+      "bytes": 181424,
+      "sha256": "dc62c4272066b752525ac2dd95988fe233dce7cdb2b4aed9c208274510c95226"
+    },
+    {
+      "path": "nov08_week11_rollforward/results/features_weeks8_10.csv",
+      "bytes": 48207,
+      "sha256": "e56d44fa2b226f0998170d0d97fb9cb27b65194364788564902133b79aa2cead"
+    },
+    {
+      "path": "nov08_week11_rollforward/results/features_weeks8_11.csv",
+      "bytes": 66341,
+      "sha256": "b50b83ed169663e49e219425954a629373e49d2cebe4c02be99080930346a7b3"
+    },
+    {
+      "path": "nov08_week11_rollforward/results/published_srs_gates.csv",
+      "bytes": 1394,
+      "sha256": "e944ffb2899b58a3ccd66ce0535e65eea3e81f8b636b8ad20969866d591d616d"
+    },
+    {
+      "path": "nov08_week11_rollforward/results/schedule_through_week10.csv",
+      "bytes": 181476,
+      "sha256": "bec42d07a1aae44804168fffae282b1646106d303ab9de43126fdabf42ae069c"
+    },
+    {
+      "path": "nov08_week11_rollforward/results/updated_schedule2026.csv",
+      "bytes": 181051,
+      "sha256": "d7016aef5fb02af1ef30624a64fe7cb977f216cddf5a857f3088cb35e72f16fa"
+    },
+    {
+      "path": "nov08_week11_rollforward/results/week10_result_provenance.csv",
+      "bytes": 6439,
+      "sha256": "185842980cd56cc84dededc02f3a23039f07dd0fa28751b75461f5fd87e60bc6"
+    },
+    {
+      "path": "nov08_week11_rollforward/results/weekly_ratings.csv",
+      "bytes": 30392,
+      "sha256": "8a5c4a0decc7dd4850df178162e94613ed656e5fd60decc91239c21cd5700758"
+    },
+    {
+      "path": "nov08_week11_rollforward/score_both.py",
+      "bytes": 7101,
+      "sha256": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6"
+    },
+    {
+      "path": "nov08_week11_rollforward/week10.json",
+      "bytes": 408705,
+      "sha256": "cd8ba8c4146148adf76af0e5f972e538b508d7ab95fde5e1b7244f4aadbd8aad"
+    }
+  ],
+  "limits": [
+    "Arithmetic reconstruction uses stored ratings, no rating fit or original execution certification",
+    "Declared capture timestamps and provider lastModified are not independent response/possession receipts",
+    "Probability presence does not override archived eligibility or ScoringStatus",
+    "No archived code executed; no raw private payload committed"
+  ],
+  "manifest_variant_recovery": {
+    "scope": "migration top level and four nested ZIPs, one level",
+    "expected_mismatched_hashes": 4,
+    "matches": []
+  },
+  "comparison_sources": {
+    "paired_111": {
+      "path": "docs/research/ncaafb/evidence/20261218_two_week/paired.csv",
+      "bytes": 10477,
+      "sha256": "a20009fcc24db689afa4018001fa4bf7db4138d2d2f9963ebfccd8f64ed90572",
+      "rows": 111
+    },
+    "historical_119": {
+      "private_path": "historical_inputs/holdout.csv",
+      "sha256": "e8575ace5a7895e7ce473e756d065d04dcfdabb6e343180c9730ebd453d06c3a",
+      "rows": 119
+    }
+  }
+}
