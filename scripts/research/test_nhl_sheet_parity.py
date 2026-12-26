@@ -78,3 +78,60 @@ class SheetParity(unittest.TestCase):
         self.data["positive"].pop()
         with self.assertRaises(ValueError):
             compare(self.data, self.rows)
+
+
+class DeliveryEvidence(unittest.TestCase):
+    def test_identifiers(self):
+        from scripts.research.nhl_sheet_parity import identity_gaps
+        full = dict(run_id="a", source_sha256="digest", renderer_commit="abc")
+        self.assertEqual(identity_gaps(full, full, "digest"), [])
+        self.assertEqual(identity_gaps(full, {}, "digest"), list(full))
+        for field in full:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                identity_gaps(full, dict(full, **{field: "other"}), "digest")
+
+    def test_saved_views_and_clock(self):
+        from unittest.mock import patch
+        from gambling.betsheets.nhl import display_delivery as dd
+        from scripts.research.nhl_sheet_parity import check_delivery
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            rows = [row(model="Day-0 Champion", start_utc="2026-12-19T04:00:00Z", tip_ct="10:00 PM CT"),
+                    row(model="Week 8 Structural", start_utc="2026-12-19T00:00:00Z", tip_ct="6:00 PM CT")]
+            master_sheet.write(base, rows, run_id="fixture")
+            source = base / "source.csv"
+            source.write_bytes((base / "betsheet_v1.csv").read_bytes())
+            plan = dict(all_rows_path=source.name, inputs={source.name: dd.delivery.digest(source)},
+                        counts=dict(all_rows=2, positive_rows=2, gs_rows=0))
+            with patch.object(dd.delivery, "load_verified", return_value=(plan, dict(date="2026-12-18"), {})):
+                dd.publish(base)
+                short = base / "master_betsheet_pos_ev.csv"
+                header, *body = short.read_text().splitlines()
+                for reverse in (True, False):
+                    ordered = sorted(body, key=lambda s: "10:00 PM" in s, reverse=reverse)
+                    short.write_text("\n".join([header, *ordered]) + "\n")
+                    self.assertEqual(check_delivery(base)["chronological"], not reverse)
+                for name, msg in [("master_betsheet_pos_ev.csv", "master forecast"),
+                                  (dd.FILENAME, "saved display"), ("betsheet_v1.csv", "all-row export")]:
+                    path = base / name
+                    original = path.read_bytes()
+                    path.write_bytes(original.replace(b"0.05", b"0.09"))
+                    with self.assertRaisesRegex(ValueError, msg):
+                        check_delivery(base)
+                    path.write_bytes(original)
+
+    def test_history_windows_and_line_scope(self):
+        from scripts.research.nhl_sheet_parity import history_sensitivity
+        r = dict(market="OU", selection="Over", line=6, source_model="m", tier="A",
+                 cash_cutoff="2026-12-14", four_week_bets=1, four_week_cash=0, ev=.01)
+        data = dict(info={}, all_rows=[r])
+        ticket = dict(model="m", tier="A", market="OU", selection="Over", line="6.0", ticket="one",
+                      settled_ct="2026-12-14", net_cents="0", dated_only="True")
+        for change in (dict(selection="Under"), dict(line="6.5")):
+            out = history_sensitivity(data, [ticket, ticket, dict(ticket, ticket="two", **change)])
+            self.assertEqual(out["affected_positive"], dict(completed_weeks=1, pooled_sides_lines=1))
+            self.assertFalse(out["verified_cash"])
+        with self.assertRaisesRegex(ValueError, "ambiguous settlement"):
+            history_sensitivity(data, [ticket, dict(ticket, net_cents="1")])
+        with self.assertRaisesRegex(ValueError, "does not reproduce"):
+            history_sensitivity(data, [])

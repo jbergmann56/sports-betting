@@ -135,3 +135,102 @@ def check_views(chat_json, scored_dir):
                 raise ValueError("master value mismatch in " + column)
     return dict(result, master_active=len(active), display_signals=shown["total_signals"],
                 differing_role_labels=roles, cash_parity="NOT_TESTED", deployment="NOT_TESTED")
+
+
+def check_delivery(folder):
+    """Replay the saved display against the manifest. Never certify a live run."""
+    from gambling.betsheets.nhl import delivery, display_delivery, master_sheet
+
+    base = Path(folder).resolve()
+    plan, receipt, _ = delivery.load_verified(base)
+    source = plan["all_rows_path"]
+    digest = plan["inputs"][source]
+    native = master_sheet.read_rows(delivery.safe(base, source))
+    if native != master_sheet.read_rows(delivery.safe(base, "betsheet_v1.csv")):
+        raise ValueError("all-row export differs from verified source")
+    expected = display_delivery.payload(native, slate_date=receipt["date"], source_path=source,
+                                        source_sha256=digest, counts=plan["counts"])
+    shown = json.loads(delivery.safe(base, display_delivery.FILENAME).read_bytes())
+    if any(shown.get(k) != v for k, v in expected.items()):
+        raise ValueError("saved display differs from verified source")
+    notes = json.loads(delivery.safe(base, "master_betsheet_notes.json").read_bytes())
+    short = master_sheet.read_rows(delivery.safe(base, "master_betsheet_pos_ev.csv"))
+    active = [r for r in short if r["Signal Status"] != "REMOVED"]
+    reference = master_sheet.build(native)
+    fields = ("Contract ID", "Date", "Game Time CT", "Matchup", "Selection", "Market",
+              "Model", "Segment/Tier", "EV", "External baseline EV (PuckCast)", "P(win)",
+              "P(push)", "Full Kelly", "Adjusted Kelly", "Line", "American Odds")
+    def projection(rows):
+        return Counter(tuple(str(r[k]) for k in fields) for r in rows)
+    if projection(reference) != projection(active):
+        raise ValueError("master forecast differs from verified source")
+    starts = {master_sheet.contract_id(r): datetime.fromisoformat(r["start_utc"].replace("Z", "+00:00"))
+              for r in master_sheet.positive(native)}
+    order = [starts[r["Contract ID"]] for r in active]
+    gaps = identity_gaps(shown, notes, digest)
+    return dict(rows=len(native), positive=len(active), chronological=order == sorted(order),
+                identity_gaps=gaps, live_certified=False)
+
+
+def identity_gaps(shown, notes, digest):
+    """Check agreement of the two exports. Independent host verification is still required."""
+    gaps = []
+    for name in ("run_id", "source_sha256", "renderer_commit"):
+        values = [obj.get(name) for obj in (shown, notes)]
+        if name == "source_sha256" and any(v and v != digest for v in values):
+            raise ValueError("ledger digest mismatch")
+        if not all(isinstance(v, str) and v.strip() for v in values):
+            gaps.append(name)
+        elif values[0] != values[1]:
+            raise ValueError("mixed delivery " + name)
+    return gaps
+
+
+def history_sensitivity(data, links):
+    """Count affected model rows, holding historical attribution fixed. No verified cash claim."""
+    from datetime import date, timedelta
+
+    end = date.fromisoformat(data["all_rows"][0]["cash_cutoff"])
+    if any(r["cash_cutoff"] != end.isoformat() for r in data["all_rows"]):
+        raise ValueError("inconsistent cash cutoff")
+    rolling = date.fromisoformat(data["info"].get("four_week_start", (end - timedelta(days=27)).isoformat()))
+    if end - rolling != timedelta(days=27):
+        raise ValueError("expected a rolling 28-day archive")
+    sunday = end - timedelta(days=(end.weekday() + 1) % 7)
+    monday = sunday - timedelta(days=27)
+    if monday < date(2026, 9, 19):
+        raise ValueError("outside tracked history")
+    cohorts = {}
+    for item in links:
+        ident = (item["model"], item["tier"], item["market"])
+        cohorts.setdefault(ident, []).append(item)
+
+    def totals(group, lo, hi):
+        tickets = {}
+        for x in group:
+            if lo <= date.fromisoformat(x["settled_ct"]) <= hi:
+                cents = int(x["net_cents"])
+                if not x["ticket"] or tickets.setdefault(x["ticket"], cents) != cents:
+                    raise ValueError("ambiguous settlement")
+        return len(tickets), sum(tickets.values()) if tickets else None
+
+    all_rows, positive = Counter(), Counter()
+    for r in data["all_rows"]:
+        market = r["market"]
+        broad = cohorts.get((r["source_model"], r["tier"], market), [])
+        exact = [x for x in broad if
+                 (market != "OU" or (x["selection"] == r["selection"] and number(x["line"]) == number(r["line"])))
+                 and (not market.startswith("GS ") or x["selection"] == r["selection"])]
+        original = totals(exact, rolling, end)
+        if original != (r["four_week_bets"], None if r["four_week_cash"] is None
+                        else round(100 * r["four_week_cash"])):
+            raise ValueError("archive cash does not reproduce")
+        for name, alt in (("completed_weeks", totals(exact, monday, sunday)),
+                          ("pooled_sides_lines", totals(broad, rolling, end)),
+                          ("dated_only", totals([x for x in exact if x["dated_only"] == "True"], rolling, end))):
+            if alt != original:
+                all_rows[name] += 1
+                if (number(r["ev"]) or 0) > 0:
+                    positive[name] += 1
+    return dict(start=monday.isoformat(), end=sunday.isoformat(), affected=dict(all_rows),
+                affected_positive=dict(positive), verified_cash=False)
