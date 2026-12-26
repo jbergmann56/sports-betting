@@ -1106,3 +1106,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Evaluate the verified V11 totals forecasts across five additional December dates with paired game scores and calendar-date sensitivity. [Retrospective results](docs/research/decisions/2026-12-26-nhl-v11-retrospective-totals.md).
 - [x] Measure Day-0/V15 score sensitivity to forecast refreshes on identical December 16–17 contracts. [Paired edition results](docs/research/decisions/2026-12-26-nhl-v11-same-line-revisions.md).
 - [x] Reconcile the two disjoint totals fixtures and assess weighting and temporal sensitivity across nine consecutive dates. [Nine-date replay](docs/research/decisions/2026-12-26-nhl-nine-date-totals.md).
+- [x] Compare Week 8 and Day-0 across 105 matched game-market pairs on December 14–18. [Five-date scorer evaluation](docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md).
