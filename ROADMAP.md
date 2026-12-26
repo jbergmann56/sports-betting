@@ -1102,3 +1102,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Publish the [current NHL Plan A progress view](docs/research/decisions/nhl-plan-a-current-progress.md) with the December 26 enrollment and release gates.
 - [x] Recover native V11 run receipt timestamps and distinguish superseded editions. [Attempt-level chronology](docs/research/decisions/2026-12-26-nhl-v11-native-receipt-chronology.md).
 - [x] Reconcile the December 22 morning delivery and verify the registry inventory referenced by the other NHL research PR. [Evidence](docs/research/decisions/2026-12-26-nhl-morning-delivery-evidence.md).
+- [x] Verify archived V11 forecast bytes and measure changes between delivered-labeled and superseded editions. [Forecast identity audit](docs/research/decisions/2026-12-26-nhl-v11-output-identities.md).
