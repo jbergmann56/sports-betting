@@ -59,6 +59,10 @@ def cash_reporting_reference(rows):
                 v = "accounts database not supplied"
             projected[k] = "UNAVAILABLE" if k in cash else v
             if k == "Dunks & Threes Status":
+                projected["Forecast Card EV"] = ""
+                projected["Forecast Card Status"] = (
+                    "UNAVAILABLE: no contemporaneous Forecast Card capture for this run (public theforecastcard.com "
+                    "page; no page saved or fetched for this run)")
                 projected["Hoops EV"] = ""
                 projected["Hoops Status"] = "UNAVAILABLE: no contemporaneous documented Hoops probabilities supplied"
             if k == "Actual Attributable P&L ($)":

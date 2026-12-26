@@ -49,6 +49,10 @@ PIPELINE_ID = "gambling.pipeline.nba_fullmarket/2"
 DUNKS_STATUS = ("UNAVAILABLE: no contemporaneous Dunks & Threes forecast captured (authenticated integration "
                 "not built; margin/total projections are not probabilities)")
 HOOPS_STATUS = "UNAVAILABLE: no contemporaneous documented Hoops probabilities supplied"
+# Berg's decision (2026-12-25): Forecast Card is the live pregame external baseline; D&T stays wired for
+# postgame/retrospective analysis only (docs/reconciliation/2026-12-04-outside-forecast-source-audit.md).
+FORECASTCARD_STATUS = ("UNAVAILABLE: no contemporaneous Forecast Card capture for this run (public "
+                       "theforecastcard.com page; no page saved or fetched for this run)")
 SEG_OF = {("Spread", "B"): "Spread B", ("Total", "B"): "Total Under B", ("Moneyline", "B+"): "Moneyline B+",
           ("Moneyline", "Lean"): "Moneyline Lean"}
 
@@ -480,6 +484,7 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Frozen Scorer EV (cond. non-push)": _f(native["EV"]) if (is_tier and native) else None,
                                  "Full Kelly": fk, "Adjusted Kelly": ak, "Adjusted Kelly Status": ak_status,
                                  "Dunks & Threes EV": None, "Dunks & Threes Status": DUNKS_STATUS,
+                                 "Forecast Card EV": None, "Forecast Card Status": FORECASTCARD_STATUS,
                                  "Hoops EV": None, "Hoops Status": HOOPS_STATUS,
                                  "Historical Sample Size": hist["n"] if hist else "UNAVAILABLE",
                                  "Historical Backtest Cash P&L ($)": "UNAVAILABLE",
@@ -550,7 +555,7 @@ ORDER = ["Snapshot", "Evidence Category", "Tip CT", "Game", "Betline", "Model Na
          "Probability Basis", "P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)",
          "Probability Edge", "EV (per 1u risked)", "EV Basis", "EV | Decisive (conditional)",
          "Frozen Scorer EV (cond. non-push)", "Full Kelly", "Adjusted Kelly",
-         "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Hoops EV", "Hoops Status", "Historical Sample Size",
+         "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Forecast Card EV", "Forecast Card Status", "Hoops EV", "Hoops Status", "Historical Sample Size",
          "Historical Backtest Cash P&L ($)", "Historical Backtest Cash P&L per Bet ($)",
          "Historical Hypothetical Bet Count", "Historical Evidence Basis", "Prospective Paper Bets (settled)",
          "Prospective Paper Cash P&L ($)", "Prospective Paper Basis", "Actual Attributable P&L ($)", "Actual Attributable P&L per Bet ($)", "Actual Wager Count",
@@ -563,7 +568,7 @@ HEADER_NOTE = {"Total Profit/Loss": "Total Profit/Loss (historical cash USD)",
                "EV (per 1u risked)": "EV (push-aware, per 1u risked)"}
 PCT = {"P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)", "Probability Edge",
        "EV (per 1u risked)", "EV | Decisive (conditional)", "Frozen Scorer EV (cond. non-push)", "Full Kelly",
-       "Adjusted Kelly", "Structural Home Win P", "Dunks & Threes EV", "Hoops EV", "ROI"}
+       "Adjusted Kelly", "Structural Home Win P", "Dunks & Threes EV", "Forecast Card EV", "Hoops EV", "ROI"}
 
 
 def _sheet(wb, title, rows, cols=None, headers=None):

@@ -197,6 +197,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   dunks_probabilities: Optional[Path] = None,
                   dunks_page: Optional[Path] = None, dunks_captured_utc: Optional[str] = None, dunks_url: Optional[str] = None,
                   dunks_fetch: bool = False, dunks_fetcher: Optional[Callable] = None,
+                  forecastcard_page: Optional[Path] = None, forecastcard_captured_utc: Optional[str] = None,
+                  forecastcard_url: Optional[str] = None, forecastcard_fetch: bool = False,
+                  forecastcard_fetcher: Optional[Callable] = None,
                   bref_fallback: bool = False, bref_getter: Optional[Callable] = None,
                   run_dir: Optional[Path] = None, previous_dir: Optional[Path] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
@@ -218,6 +221,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     ``dunks_page`` (a D&T games page saved before the board, with ``dunks_captured_utc``) or ``dunks_fetch`` (a
     best-effort fetch at run time) fill D&T moneyline EV from the published win probability
     (``nba_dunks.apply_page``); the page bytes are stored and hashed; failures become row reasons, never a block.
+    ``forecastcard_page``/``forecastcard_fetch`` do the same for The Forecast Card (theforecastcard.com), Berg's
+    chosen live pregame external baseline (2026-12-25 decision); its own column (``Forecast Card EV``/``Status``)
+    never overwrites or relabels D&T, which stays wired for postgame/retrospective comparison only.
     ``bref_fallback`` extends the history from Basketball-Reference monthly schedules when the recorded ESPN finals
     leave it more than the scorer's 7-day limit behind; raw pages are stored and hashed in the run folder.
     """
@@ -384,6 +390,24 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                 "url": page["url"], "captured_utc": page["captured_utc"], "http_status": page["http_status"],
                 "sha256": page["sha256"], "error": page["error"], "games_parsed": len(page["games"]),
                 "rows": counts["rows"], "rows_with_dt_ev": counts["valid"], "by_reason": counts["by_reason"],
+                "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
+        if forecastcard_page is not None or forecastcard_fetch:
+            from gambling.pipeline import nba_forecastcard
+            if forecastcard_page is not None:
+                if not forecastcard_captured_utc:
+                    raise PipelineError("--forecastcard-page needs --forecastcard-captured-at (UTC time the page was saved)")
+                page = nba_forecastcard.load_page(Path(forecastcard_page).read_bytes(), forecastcard_captured_utc,
+                                                  forecastcard_url or nba_forecastcard.PAGE_URL.format(date=slate),
+                                                  http_status=200)
+            else:
+                page = (forecastcard_fetcher or nba_forecastcard.fetch_page)(slate)
+            (inputs / "forecastcard_page.html").write_bytes(page["bytes"])
+            events = {q.event_id: (q.away, q.home, q.start_utc) for q in quotes}
+            counts = nba_forecastcard.apply_page(fm_rows, page, events)
+            external["forecastcard_page"] = {
+                "url": page["url"], "captured_utc": page["captured_utc"], "http_status": page["http_status"],
+                "sha256": page["sha256"], "error": page["error"], "games_parsed": len(page["games"]),
+                "rows": counts["rows"], "rows_with_ev": counts["valid"], "by_reason": counts["by_reason"],
                 "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
         fmp.mark_groups(fm_rows)
         fmp.attach_windows(fm_rows, actual)
