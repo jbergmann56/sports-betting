@@ -1,3 +1,4 @@
+import importlib.util
 """NCAAFB sealed-run rows, ticket linking and 4W/YTD cash cells (synthetic fixtures only; no account data)."""
 import csv
 import hashlib
@@ -381,8 +382,9 @@ class RunSeal(unittest.TestCase):
 
 
 class RefreshErrorRecord(unittest.TestCase):
+    @unittest.skipUnless(__import__('importlib').util.find_spec('numpy'), 'numpy not installed (offline CI)')
     def test_failed_publication_leaves_the_cause_in_the_run_folder(self):
-        import argparse, tempfile
+        import argparse, importlib.util, tempfile
         from pathlib import Path as P
         from unittest import mock
         from gambling import cli
