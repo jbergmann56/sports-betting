@@ -1,5 +1,9 @@
 # Shared bet-sheet output contract
 
+## NFL full and inline delivery
+
+Use [one verified NFL run](nfl-inline-layout.md) for both presentations. Keep the full scheduled exports. The scheduled compact companion and on-demand chat board share one renderer, the original release and the same account evidence. A companion error must be visible and retried against that exact run. Never regenerate model values to resolve a display disagreement.
+
 ## NCAABB live daily sheet · December 23, 2026
 
 `python -m gambling daily NCAABB` writes the shared contract-v2 sheet through `assemble`. It has every quoted side × the V4 champion, in the same columns as NHL, without cash columns. Preparer blocks keep their reason (`PREPARER_BLOCKED: …`).

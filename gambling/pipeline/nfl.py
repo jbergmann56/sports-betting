@@ -335,25 +335,10 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
                     "games_quoted": len({q.event_id for q in quotes})},
     }
     from gambling.pipeline.nfl_v1 import write_v1
-    from gambling.pipeline.nfl_view import linked_accounts
-    from gambling.pipeline.nba_fullmarket import actual_attributable
+    from gambling.pipeline.nfl_view import account_snapshot
     actual = links = None
     if accounts_db and Path(accounts_db).is_file():
-        as_of_min = as_of[0] if as_of else None
-        actual = actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
-                                     settled_through_utc=as_of_min, sport="NFL")
-        links = linked_accounts(accounts_db, as_of_min)
-        if links and links["accounts_run_id"] != actual["run_id"]:
-            links = {}
-        # nfl/5: 4W/YTD cash windows (shared module) and per-contract bet status from the same link run
-        from gambling.accounts.sheet_links import signal_links
-        from gambling.pipeline.nfl_v1 import load_nfl_tickets
-        actual["sheet_links"] = signal_links(Path(accounts_db))
-        sl = actual["sheet_links"] or {}
-        if sl and not sl.get("blocked") and sl.get("accounts_run_id") == actual["run_id"]:
-            actual["nfl_tickets"] = load_nfl_tickets(Path(accounts_db), sl["link_run_id"])
-            spans = [hi for _, hi in sl.get("spans") or []]
-            actual["nfl_tickets_cutoff"] = max(spans) if spans else None
+        actual, links = account_snapshot(accounts_db, as_of[0] if as_of else None, scoring_db)
         manifest["accounts"] = {"link_run_id": links.get("link_run_id"), "run_id": actual["run_id"],
                                 "attribution_status": actual["attribution_status"],
                                 "nfl_placements_through": actual["coverage_last_placed_utc"],

@@ -492,7 +492,10 @@ def cmd_daily(args, paths: Paths) -> int:
         return 0
     rc = _record_run(paths, Path(m["run_dir"]))
     if args.sport == "NFL" and rc == EXIT_OK:
-        rc = _pin_nfl_run(paths, Path(m["run_dir"])) or rc
+        pin_rc = _pin_nfl_run(paths, Path(m["run_dir"]))
+        rc = pin_rc or rc
+        if pin_rc == EXIT_OK:  # companion only after a successful record and pin; never changes rc
+            _publish_nfl_inline(paths, Path(m["run_dir"]))
     return rc
 
 
@@ -511,6 +514,65 @@ def _pin_nfl_run(paths: Paths, run_dir: Path) -> int:
     except Exception as exc:  # the sheet and record already exist; the pin can be redone with the same run folder
         print(f"  PIN NOT WRITTEN: {type(exc).__name__}: {exc}", file=sys.stderr)
         return EXIT_CHECK_FAILED
+
+
+def _publish_nfl_inline(paths: Paths, run_dir: Path) -> None:
+    """Publish the compact HTML companion of one recorded, pinned NFL run (Claude/ChatGPT betsheet parity).
+
+    Reads week and run ID from that run's own manifest.json (no latest-run guessing, no rescoring) and writes
+    data/daily/NFL/inline/<week>/<run_id>.html, outside the sealed run folder. export_inline writes into a fresh
+    exclusive temporary directory; the finished file is then linked into place, which refuses to replace an
+    existing file, so a previous HTML is never clobbered and no partial file is ever visible. Never raises: like
+    the _current copy, a companion failure is reported separately and never changes the run's exit code."""
+    import re
+    import shutil
+    import tempfile
+    tmp_dir = None
+    try:
+        run_dir = Path(run_dir).resolve()
+        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+        run_id, week = manifest.get("run_id"), manifest.get("week")
+        v1_rows = ((manifest.get("outputs") or {}).get("v1") or {}).get("rows")
+        if (manifest.get("sport") != "NFL" or manifest.get("pipeline") != "gambling.pipeline.nfl/5"
+                or not (manifest.get("outputs") or {}).get("rows") or not v1_rows):
+            print(f"  NFL inline HTML skipped: {run_dir.name} is not a nonempty nfl/5 run with v1 rows",
+                  file=sys.stderr, flush=True)
+            return
+        if not (isinstance(run_id, str) and re.fullmatch(r"\d{8}T\d{6}Z", run_id) and run_id == run_dir.name):
+            raise ValueError(f"manifest run_id {run_id!r} does not match run folder {run_dir.name!r}")
+        if isinstance(week, bool) or not isinstance(week, int) or week < 1:
+            raise ValueError(f"manifest week {week!r} is not a week number")
+        slate = manifest.get("slate_date")
+        if (not isinstance(slate, str) or not re.fullmatch(r"\d{4}-W\d{2}", slate)
+                or slate != run_dir.parent.name or int(slate[-2:]) != week):
+            raise ValueError("manifest week does not match NFL run folder")
+        out_dir = (paths.data_dir / "daily" / "NFL" / "inline" / slate).resolve()
+        if out_dir == run_dir or run_dir in out_dir.parents:
+            raise ValueError(f"inline folder {out_dir} is inside the sealed run folder")
+        final = out_dir / f"{run_id}.html"
+        if final.exists():
+            raise FileExistsError(f"{final} already exists; previous HTML kept unchanged")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        tmp_dir = Path(tempfile.mkdtemp(prefix=f".{run_id}.", suffix=".tmp", dir=out_dir))  # exclusive, mode 0700
+        tmp = tmp_dir / f"{run_id}.html"
+        from scripts.nfl_inline import export_inline
+        export_inline(run_dir, paths.data_dir, tmp)
+        if not tmp.is_file() or tmp.stat().st_size == 0:
+            raise ValueError("export_inline produced no HTML")
+        try:
+            os.link(tmp, final)  # atomic; FileExistsError instead of overwriting
+        except FileExistsError:
+            raise
+        except OSError:
+            if os.name != "nt":
+                raise
+            os.rename(tmp, final)  # Windows rename is atomic on one volume and refuses an existing target
+        print(f"  NFL inline HTML: {final}", flush=True)
+    except Exception as exc:  # a convenience companion must never fail a run
+        print(f"  NFL inline HTML not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+    finally:
+        if tmp_dir is not None:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
