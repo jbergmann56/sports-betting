@@ -425,3 +425,11 @@ The Windows `.venv` is not the pinned stack (numpy 2.5.5, scipy 1.18.1, pandas 3
 - **Evidence:** on the Dec 14 run, the pinned rescore reproduced all 96 rows of `all_scored_with_pnl.csv` with a maximum difference of 2.2e-16, and no text mismatch.
 - **Scheduled task:** `morning_nhl.bat` runs the structural check after each scheduled run and logs to `data\logs\nhl-checks.log`. The rescore is done per run in the pinned environment during the watch week.
 - **No-game days:** `nhl morning` checks the official schedule first. A date with no games (for example the Dec 23–25 break) ends as `NO_GAMES` with exit 0. Nothing is scored or recorded.
+
+## Shared-capture intake: Bovada event status · December 26, 2026
+
+The 12/26 7:00 AM `nhl morning` was the first game day after the holiday break, with 11 games. It stopped with `ValueError: no fresh eligible captured games` (exit 1, certification FAIL), although the shared capture was `OK` with 11 of 11 games complete and all 66 quotes `OFFERED_PREGAME`.
+
+Cause: `capture_intake.prepare` required the Bovada event's own `status` to be `'O'`. In every shared-feed capture on the scheduler machine from 12/20 to 12/26, all sports, pregame events show `'U'`; `'O'` appears only on a few events close to start. Whether a price is open is carried by the market and outcome status `'O'`, which the shared parser already checks. The synthetic tests had used `'O'`, so the adapter had never met a real pregame board.
+
+Fix: `PREGAME_EVENT_STATUSES = {'U', 'O'}`; any other status is still refused. The live, started, stale, period, slot and price checks are unchanged. Regression test `test_real_shared_capture_2026_12_26` uses the real 12/26 board and official schedule (`tests/fixtures/nhl_capture_20261226/`, `board.json` SHA-256 `7e05a0c4…`) and accepts all 11 games. Scoring after the intake (`run_paste`, V11 CHALLENGER, $0) was not exercised here; the next scheduled run after a deploy is the first full game-day test.

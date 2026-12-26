@@ -11,6 +11,12 @@ from pathlib import Path
 from . import pasted_board as pb, run_paste
 
 SOURCE = 'Shared Bovada public-feed capture; timestamped saved-input research'
+# Bovada event-level status of a pregame NHL game. Every shared-feed capture on the scheduler machine from
+# 2026-12-20 to 2026-12-26 shows pregame events as 'U' (all sports), with 'O' on a few events close to start;
+# open prices are marked by the market/outcome status 'O', which the shared parser already checks
+# (OFFERED_PREGAME). Requiring the event itself to be 'O' rejected all 11 games on 2026-12-26, the first NHL game
+# day for this adapter ("no fresh eligible captured games"). Any other event status is still refused.
+PREGAME_EVENT_STATUSES = {'U', 'O'}
 FULL_PERIODS = {'game','full game','game (incl. overtime)','game (including overtime)','game (incl overtime)'}
 
 
@@ -52,7 +58,7 @@ def prepare(events, schedule, date, asof, max_age=300, tolerance=15):
             raise ValueError('unexpected or duplicate physical game')
         seen.add(k);ids.add(e['event_id'])
         try:
-            if e['live'] or e['event_status']!='O' or e.get('warnings'):raise ValueError('non-pregame or ambiguous event')
+            if e['live'] or e['event_status'] not in PREGAME_EVENT_STATUSES or e.get('warnings'):raise ValueError('non-pregame or ambiguous event')
             if abs((book-expected[k]).total_seconds())>tolerance*60:raise ValueError('schedule start mismatch')
             if book.second or book.microsecond:raise ValueError('book start not minute aligned')
             p=e['provenance']; snap=timestamp(p['snapshot_as_of_utc']); received=timestamp(p['received_utc'])

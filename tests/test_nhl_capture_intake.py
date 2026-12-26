@@ -63,4 +63,27 @@ class CaptureTests(unittest.TestCase):
         stale=event();stale['provenance']['snapshot_as_of_utc']='2026-11-28T20:00:00Z'
         with self.assertRaisesRegex(ValueError,'no fresh'):self.prepare([stale])
 
+    def test_event_status_u_is_pregame_other_statuses_refused(self):
+        u=event();u['event_status']='U'
+        raw,r=self.prepare([u,other()])
+        self.assertEqual((len(r['accepted']),r['rejected']),(2,[]))
+        for status in ('C','S',None,''):
+            e=event();e['event_status']=status
+            raw,r=self.prepare([e,other()])
+            self.assertEqual([x['reason'] for x in r['rejected']],['non-pregame or ambiguous event'])
+
+    def test_real_shared_capture_2026_12_26(self):
+        """The 7:00 AM capture of the first NHL game day after the break: 11 games, all events status 'U'."""
+        import json
+        from pathlib import Path
+        fix=Path(__file__).parent/'fixtures'/'nhl_capture_20261226'
+        events=json.loads((fix/'board.json').read_text());sch=json.loads((fix/'schedule.json').read_text())
+        self.assertEqual({e['event_status'] for e in events},{'U'})
+        asof=dt.datetime.fromisoformat('2026-12-26T13:10:23.500000+00:00')
+        raw,r=c.prepare(events,sch,'2026-12-26',asof)
+        self.assertEqual((len(r['accepted']),r['rejected'],r['missing_games']),(11,[],[]))
+        board,_=p.parse(raw,'2026-12-26',sch)
+        self.assertEqual(len(board),11)
+
+
 if __name__=='__main__':unittest.main()

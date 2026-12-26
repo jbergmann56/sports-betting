@@ -1,5 +1,10 @@
 # Migration roadmap — reproducibility before automation
 
+## NHL · shared-capture intake accepts Bovada pregame status 'U' · December 26, 2026
+
+- [x] The 12/26 7:00 AM `nhl morning` (first game day after the break, 11 games) failed with "no fresh eligible captured games": the intake required event status `'O'`, but real pregame events are `'U'` (all sports, 12/20–12/26). It now accepts `'U'` or `'O'` and still refuses any other status. Regression test on the real 12/26 board: 11 of 11 accepted. See `docs/sports/nhl.md`.
+- [ ] Deploy before the 4:30 PM NHL run; that run is the first full NHL game-day sheet (scoring after intake not yet exercised on live data).
+
 ## NBA · Shared Claude and Codex delivery · December 26, 2026
 
 - [x] Shared launcher, deployed-engine lookup, price audit and Forecast Card comparison with separate D&T evidence. See [verification](docs/betsheets/nba-shared.md).
