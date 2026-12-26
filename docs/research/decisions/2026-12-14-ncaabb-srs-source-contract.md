@@ -1,0 +1,17 @@
+# NCAABB A7/A8 SRS source contract — 2026-12-14
+
+**Classification:** source-code inspection and research handoff, not SRS reconstruction certification or model change.
+
+## Objective and finding
+
+The hypothesis is that the frozen V4/V5 scorer's effective SRS inputs can be specified precisely enough to design an independent reconstruction test. Inspection of current `main` at `56f331ba9cfe32a5d6b62df8930c87606850c64f` identifies the scorer-side routing contract, but not the upstream algorithm and timestamped ratings needed to certify source SRS values.
+
+`legacy_models/ncaabb_v4/ncaabb_models.py` lines 52–75 uses `model_early_season` when present, otherwise `model_week` or `season_week` `<8`. The `rating_input` helper selects prior-season SRS, OSRS and defensive allowance in that early regime and current pregame fields otherwise. `feature_table` forms `rating_gap = away_srs - home_srs`; `slope_gap = away_srs_slope_28d - home_srs_slope_28d` is masked in early weeks. `legacy_models/ncaabb_v5/score_ncaabb_v5_shadow.py` lines 58–67 likewise routes SRS by early status. This is a scorer input-selection specification, not proof that the supplied ratings were reconstructed correctly. The separately named `SRS_Projection` candidate is a fitted Ridge model in V4 (`ncaabb_models.py` lines 120–129); it must not be confused with the upstream SRS rating calculation.
+
+`docs/research/decisions/2026-11-29-ncaabb-plan-a.md` records three November 10 captures of the same 56-event population: prior SRS fields present on all 56 rows per capture, both 28-day slope fields missing on all rows, inferred week 2 on all rows, and no independent original `WEEK` source (0/56 verifiable week comparisons). These are descriptive coverage counts, not 168 independent games. The 94-game November 8–10 paired moneyline diagnostic on PR #78 is retrospective and is not an A7/A8 SRS reconstruction test. Original feature-build cutoffs and raw quote-native provenance remain unverified.
+
+## Independent test required
+
+Freeze a dated, hashed source containing D1 game results through each rating cutoff, team identity map, original source `WEEK`, season boundary, and the exact upstream SRS definition (opponent-strength adjustment, iteration/convergence, home-court and D1 inclusion rules). Recompute prior and current SRS from results strictly earlier than each game; compare saved `away/home_prior_srs` and `away/home_srs_pregame` event by event with a declared numeric tolerance. For A8, require two or more dated rating observations defining the 28-day slope and its missingness rule; compare away/home slopes and the scorer's masked slope gap. Stratify by early, established, week-8 boundary, and postseason regimes. Compare original feature timestamps, quote-native capture, and scheduled tip before joining outcomes. Save source hashes, row-level discrepancies and coverage, including exclusions.
+
+**Current certification coverage:** original-week 0/56 on the named November 10 population; independent SRS recomputation 0/56; slope comparison 0/56. Calibration, prediction error from this proposed reconstruction, return, prospective performance and actual cash metrics are unavailable. No candidate parameter, release role, tier, sizing rule or wagering authorization is proposed. Next task: locate the original upstream ratings definition and dated source snapshots; if unavailable, retain A7/A8 as blocked and continue source inventory rather than replacing archived evidence.
