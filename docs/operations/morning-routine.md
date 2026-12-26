@@ -4,7 +4,7 @@
 
 1. `results fetch` for the last 3 days (ESPN finals; already-recorded games are skipped). If it fails, the run continues, because the daily pipeline refuses stale history itself and falls back to Basketball-Reference.
 2. NBA only: rebuild the look-back cash report (`data\accounts\reports\retro-nba-<UTC time>`) from `data\accounts\accounts.sqlite`. It takes a few minutes. If it fails the run continues on the previous report. New wagers appear only after a new Bovada export is imported into the accounts database.
-   Then the sealed-slate sweep records any sealed NBA slate the database lacks, and when the latest link run is stale (made by an older linker, or before the latest passed import) or new slates were recorded, `accounts link` runs (append-only, latest passed import). Without a link run, or with `--no-record`, nothing is linked. A failure is reported and the sheet still runs; its cash columns then say why.
+   Then the sealed-slate sweep records any sealed NBA slate the database lacks, and when the latest link run is stale (made by an older linker, or before the latest passed import), or slates the import covers were recorded after it (by this run or an earlier one), `accounts link` runs (append-only, latest passed import). Without a link run, or with `--no-record`, nothing is linked. A failure is reported and the sheet still runs; its cash columns then say why.
 3. `fetch --sports NBA`: capture today's Bovada lines. If the capture fails the run stops, so no sheet is ever built from an old board. Then `ingest --all` loads every capture not yet in the database into the line-history tables (`quote_observations`, `line_movement`). An ingest error is reported but does not stop the sheet.
 4. `daily NBA`: score every market of every game in the capture from today onward (Central) and write **one sheet for the run** (user decision 2026-12-09). Lines are often posted only for tomorrow's games; they are on the same sheet with their game date. With `--date YYYY-MM-DD`, only that date is scored. If the capture has no games from today on, the run ends without a sheet and says so.
 
@@ -266,9 +266,9 @@ the failed run.
 
 ## Shared runtime worktree (December 22, 2026)
 
-The NBA morning, intraday and closing-observation tasks and the NHL overnight rehearsal used to run from the main checkout, whose code could fall behind `main` and which other sessions also edit. They now run from one locked worktree, `C:\Github\.worktrees\Sports-Betting\runtime-main-<date>`, at a reviewed `main` commit. NFL runs from its own worktree at the same commit. The runtime worktree omits the tracked `data\` folder and links `data` and `.venv` to the main checkout, so the database, logs, captures and environment are unchanged.
+The NBA morning, intraday and closing-observation tasks and the NHL overnight rehearsal used to run from the main checkout, whose code could fall behind `main` and which other sessions also edit. They now run from one locked worktree, `C:\Github\.worktrees\Sports-Betting\runtime-main-<date>`, at a reviewed `main` commit. Since 2026-12-24 NFL and the NHL morning task run from the same worktree; the NFL task keeps its `set GAMBLING_DATA_DIR=...` action and only its working folder moves. The runtime worktree omits the tracked `data\` folder and links `data` and `.venv` to the main checkout, so the database, logs, captures and environment are unchanged.
 
-Deploy: `powershell -ExecutionPolicy Bypass -File scripts\deploy_runtime_main.ps1 -Commit <sha>`. It stops before changing anything if a task is missing a file in that commit, the commit lacks a migration, or a worktree already exists. Task definitions are saved to `data\backups\runtime-<stamp>\`. Rollback: `-Rollback <that folder>`. Upgrade later by deploying a new commit under a new `-Name`. The NCAAFB morning task keeps its own immutable runtime and does not open `gambling.sqlite` for writing.
+Deploy: `powershell -ExecutionPolicy Bypass -File scripts\deploy_runtime_main.ps1 -Commit <sha>`. It stops before changing anything if a task is missing a file in that commit, the commit lacks a migration, or a worktree already exists. Task definitions are saved to `data\backups\runtime-<stamp>\`. Rollback: `-Rollback <that folder>`. Upgrade later by deploying a new commit under a new `-Name`. A task that has no working folder and whose program runs from a scheduled worktree (NBA morning after the 12/24 deploy) is moved from that worktree; before 12/25 such a task made a redeploy stop at the checks. The NCAAFB morning task keeps its own immutable runtime and does not open `gambling.sqlite` for writing.
 
 ## Bet-sheet schedule and `_current` copies (December 22, 2026)
 
@@ -280,9 +280,9 @@ Owner setting (see `docs/engineering-policy.md`, Authoritative project settings)
 | NHL | (none yet) | 7:00 AM and 4:30 PM | Sep 29 to Apr 10 |
 | NCAABB | (none yet) | 7:00 AM and 4:30 PM | Nov 1 to Mar 14 (through conference tournaments) |
 | NFL | Gambling NFL | 7:30 AM | Sep 9 to Jan 10 |
-| NCAAFB | Gambling NCAAFB morning | 7:30 AM | Aug 29 to Dec 12 (Army-Navy); **ended**, so the task is disabled |
+| NCAAFB | Gambling NCAAFB morning | 7:30 AM | Aug 29 to Jan 25 (regular season ended Dec 12 Army-Navy; bowls and CFP through the Jan 25 title game) |
 
-`Gambling NBA closing observations` (closing lines near tip-off) is not a bet sheet and is unchanged. `scripts\set_betsheet_schedule.ps1` applies the file: triggers stop at 11:59 PM on the last regular-season day, and a task whose season is over is disabled (kept, not deleted). For a new season, update the dates in the file and run it again. Postseason sheets (bowls, playoffs) are made by hand or on request in the chat.
+`Gambling NBA closing observations` (closing lines near tip-off) is not a bet sheet and is unchanged. `scripts\set_betsheet_schedule.ps1` applies the file: triggers stop at 11:59 PM on the last regular-season day, and a task whose season is over is disabled (kept, not deleted). For a new season, update the dates in the file and run it again. NCAAFB is the exception: its window runs through the CFP final so bowl-season sheets keep running. Other postseason sheets are made by hand or on request in the chat.
 
 Files for Tableau (overwritten by each new sheet; the timestamped run folder is unchanged):
 
@@ -295,3 +295,11 @@ Files for Tableau (overwritten by each new sheet; the timestamped run folder is 
 Point Tableau at the CSVs for the most stable schema. If a `_current` file is open (for example in Excel) when a run finishes, Windows will not let it be replaced: that file keeps the previous sheet and `<SPORT>_current.json` shows `LOCKED`; the next run updates it. Tableau extracts normally read the file without locking it.
 
 Apply on the PC, once (PowerShell, as yourself): `powershell -ExecutionPolicy Bypass -File scripts\apply_betsheet_update.ps1 -Commit <reviewed main sha>` (for 2026-12-22 a copy with the commit filled in is in `data\ops\20261223\`, outside Git). It deploys the reviewed `main` commit to the runtime worktrees (`deploy_runtime_main.ps1`, which also moves NFL), installs the NCAAFB runtime from that commit (`install_ncaafb_refresh.ps1`), then sets the triggers (`set_betsheet_schedule.ps1`). Each step saves the task definitions first and stops before changing anything if a check fails. Rollback: the `-Rollback <folder>` command each step prints.
+
+## NCAAFB scheduled run (2026-12-24)
+
+`scripts/morning_ncaafb.ps1` now follows the standard order: `results fetch --sport NCAAFB` for the last three days (a failure is logged and the run continues), then `ncaafb-refresh --include-phases` (captures the Bovada board; a failed capture writes `blocked.json` and no sheet), then `ingest --all` only after a successful run (a failure is logged, not fatal). Archive seal and `reproduce` for NCAAFB are not yet built; NCAAFB runs have no `run_archive.json`.
+
+NCAAFB run seal (2026-12-24): after the daily betsheet is published, `ncaafb-refresh` writes `run_archive.json` (path, size, SHA-256 of every file) in the run folder. `python -m gambling archive verify <run folder>` reports INTACT, MODIFIED or UNSEALED. Older runs stay UNSEALED; no backfill was made. `reproduce` for NCAAFB was added 2026-12-25: `python -m gambling reproduce <run folder>` re-runs the R13 worker on the run's stored inputs and compares within 1e-9 (see `docs/sports/ncaafb.md`).
+
+NCAAFB scheduled-run diagnostics (2026-12-25): the 12/24 and 12/25 scheduled runs stopped after the combined betsheet was published (23 files instead of 37: no `analysis_report.md`, no `run_archive.json`) and their logs hold no refresh output. The cause was not visible. `ncaafb-refresh` now writes `refresh_error.txt` in the run folder when the primary publication fails, and `morning_ncaafb.ps1` redirects through `cmd.exe` and logs the exit code.

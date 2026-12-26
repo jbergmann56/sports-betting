@@ -123,6 +123,21 @@ class NFLChecks(unittest.TestCase):
                     full.replace("20261218T133100Z", "20261217T133100Z"),
                     full.replace("20261218T133100Z", "20261219T133100Z")):
             self.assertTrue(inspect_log(bad, end)[1])
+        # Runs from the nfl/5 runtime pin the model-only view (NFL_LIVE_MO_<run>_<week>, C23); both names count.
+        mo = full.replace("pinned NFL_LIVE_", "pinned NFL_LIVE_MO_")
+        self.assertFalse(inspect_log(mo, end)[1])
+        self.assertTrue(inspect_log(mo.replace("pinned NFL_LIVE_MO_", "pinned NFL_OTHER_", 1), end)[1])
+
+    def test_model_only_pins_must_equal_the_rebuilt_view(self):
+        from scripts import verify_nfl_run as v
+        import hashlib
+        view = {"files": {"betsheet.csv": b"a", "manifest_model_only.json": b"b"}}
+        good = [(n, hashlib.sha256(d).hexdigest()) for n, d in view["files"].items()]
+        with patch("gambling.modeldata.nfl_exchange.build_view", return_value=view):
+            v.verify_model_only_pins(Path("."), good)
+            for bad in (good[:1], good + good[:1], [(good[0][0], "0" * 64), good[1]]):
+                with self.assertRaises(ValueError):
+                    v.verify_model_only_pins(Path("."), bad)
 
     def test_archive_must_match_logged_identity(self):
         pair = ("2026-W15", "20261218T133100Z")

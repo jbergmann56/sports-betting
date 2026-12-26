@@ -406,3 +406,22 @@ The V11 zip lives in the git-ignored `data/nhl_inline/v11/`. It is copied from t
 - **Bet Status (column 20).** Per contract: OPEN, SETTLED_<result> (with "bet at …" when the line or price differed), NOT_BET, or UNKNOWN with the reason.
 - **Accounts DB.** It is read-only. `nhl morning` uses `data/accounts/accounts.sqlite` when present (`--accounts-db` to override).
 - **What shows a dash, and why.** Without an accounts DB, or with a stale link run, the columns are a dash with the reason in the notes, never $0. Earlier NHL tickets have no sealed pre-bet run, so YTD cohort cash starts from the first sealed morning run. Reconciling to the cent follows the Tuesday account import.
+
+## F — certification watch (2026-12-24)
+
+`python -m scripts.nhl_certify_run <run folder> [--rescore]` checks one `nhl morning` run without changing it. It writes its report to `data/daily/NHL/certification/<run_id>.json`.
+
+Checks:
+- **Run status:** COMPLETE, or NO_GAMES.
+- **V11 output hashes:** every output still matches its recorded SHA-256.
+- **Seal:** the link receipt is INTACT.
+- **Standard sheet:** it exists and no failure file was written.
+- **`_current` copies:** each one equals its source.
+
+`--rescore` re-runs V11 `run_daily.py` on the run's own saved inputs, using the state and actual snapshots V11 kept, and compares every native CSV cell. Numbers must agree within 1e-12; text must be equal after decoding. Windows writes cp1252 and Linux UTF-8, so an encoding difference is reported but is not a mismatch.
+
+The Windows `.venv` is not the pinned stack (numpy 2.5.5, scipy 1.18.1, pandas 3.1.1, Python 3.12.7), so the rescore is run in the pinned environment (Python 3.13, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, scikit-learn 1.8.0, joblib 1.5.3).
+
+- **Evidence:** on the Dec 14 run, the pinned rescore reproduced all 96 rows of `all_scored_with_pnl.csv` with a maximum difference of 2.2e-16, and no text mismatch.
+- **Scheduled task:** `morning_nhl.bat` runs the structural check after each scheduled run and logs to `data\logs\nhl-checks.log`. The rescore is done per run in the pinned environment during the watch week.
+- **No-game days:** `nhl morning` checks the official schedule first. A date with no games (for example the Dec 23–25 break) ends as `NO_GAMES` with exit 0. Nothing is scored or recorded.

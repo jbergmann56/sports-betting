@@ -218,7 +218,9 @@ def enrich(row, links, scored_at):
     return row
 
 
-def run_frozen(members, out, observed):
+def run_frozen(members, out, observed, freeze=FREEZE):
+    """Run the R13 worker on out/model_input.csv + board_input.json. `freeze` defaults to this release's cutoff;
+    reproduce passes the cutoff a stored run recorded."""
     with tempfile.TemporaryDirectory(prefix="bowls-r13-") as tmp:
         for name, data in members.items():
             dest = Path(tmp) / name
@@ -231,7 +233,7 @@ def run_frozen(members, out, observed):
                 str(Path(__file__).with_name("bowl_worker.py").resolve()),
                 tmp,
                 str(out.resolve()),
-                FREEZE,
+                freeze,
                 observed,
             ],
             cwd=tmp,

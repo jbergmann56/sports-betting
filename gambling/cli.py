@@ -60,6 +60,16 @@ def _publish_current(paths, sport: str, run_dir: Path) -> None:
         print(f"  {sport} _current copy not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
+def _seal_ncaafb_run(run: Path) -> None:
+    """Write run_archive.json (path, bytes, SHA-256 of every file) once the run folder is complete. Never raises."""
+    try:
+        from .pipeline import run_archive
+        digest = run_archive.seal(run)
+        print(f"  NCAAFB run sealed: {run / run_archive.ARCHIVE_INDEX} sha256 {digest}", file=sys.stderr, flush=True)
+    except Exception as exc:  # a seal problem is reported, never a failed sheet
+        print(f"  NCAAFB run not sealed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
 def cmd_ncaafb_refresh(args, paths: Paths) -> int:
     import subprocess
     from .betsheets.ncaafb.bowls import refresh
@@ -76,13 +86,20 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
                 from .betsheets.ncaafb.morning_report import publish_primary
                 run = Path(result["output"])
                 daily = publish_daily(paths, run)
-                _publish_current(paths, "NCAAFB", run / "daily_betsheet")
                 primary = publish_primary(run, run)
+                _seal_ncaafb_run(run)
+                _publish_current(paths, "NCAAFB", run / "daily_betsheet")
                 result = {**primary, "positive_rows": daily["positive_rows"],
                           "positive_contracts": daily["positive_contracts"], "model_rows": daily["model_rows"],
                           "capture": daily["capture"], "selection_utc": daily["selection_utc"],
                           "production": "NO", "daily_betsheet": daily, "original_reference": result}
             except Exception as exc:
+                import traceback
+                try:  # the scheduled log can lose stderr; keep the cause with the run
+                    (Path(result["output"]) / "refresh_error.txt").write_text(
+                        f"{type(exc).__name__}: {exc}\n\n{traceback.format_exc()}", encoding="utf-8")
+                except OSError:
+                    pass
                 print(f"Original R13 reference preserved at {Path(result['output']) / 'original_r13'}", file=sys.stderr)
                 raise ValueError(f"Combined betsheet blocked: {exc}") from exc
         _emit(result)
@@ -712,8 +729,35 @@ def _refresh_lookback(paths: Paths) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _nba_runs_recorded_after_link(paths: Paths, accounts) -> int:
+    """NBA slates recorded after the latest link run whose run time is inside the latest import's coverage.
+
+    Such a slate can hold the pre-bet row of an imported ticket, so the link run no longer reflects the recorded
+    evidence (12/23: eight slates were recorded at 23:00 UTC by the 5 PM run, three hours after link run 7).
+    Slates run after the export's end cannot be attributed yet and do not count."""
+    import sqlite3
+    from contextlib import closing
+    with closing(sqlite3.connect(Path(accounts).resolve().as_uri() + "?mode=ro", uri=True)) as a:
+        link = a.execute("SELECT created_utc FROM link_runs ORDER BY link_run_id DESC LIMIT 1").fetchone()
+        end = a.execute("SELECT max(to_utc) FROM coverage_windows WHERE covers=1 AND status='COMPLETE'").fetchone()
+    if not link or not end or not end[0]:
+        return 0
+    with closing(sqlite3.connect(Path(paths.database).resolve().as_uri() + "?mode=ro", uri=True)) as g:
+        rows = g.execute("SELECT run_key FROM pipeline_runs WHERE sport='NBA' AND recorded_utc > ?", (link[0],)).fetchall()
+    from datetime import datetime, timezone
+
+    def run_time(key):
+        try:
+            return datetime.strptime(key.rsplit(":", 1)[1], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except (IndexError, ValueError):
+            return None
+    cutoff = datetime.fromisoformat(str(end[0]).replace("Z", "+00:00"))
+    return sum(1 for (k,) in rows if run_time(k) and run_time(k) < cutoff)
+
+
 def _refresh_links(paths: Paths) -> int:
-    """NBA morning: record sealed slates the database lacks, then relink when the latest link run is stale.
+    """NBA morning: record sealed slates the database lacks, then relink when the latest link run is stale or
+    older than a recorded slate that the latest import covers (``_nba_runs_recorded_after_link``).
 
     The sheet's cash columns read the latest link run and refuse one made by an older linker or before the latest
     passed import (``RELINK_REQUIRED``). Without this step the first run after a linker change, or after Tuesday's
@@ -730,13 +774,14 @@ def _refresh_links(paths: Paths) -> int:
         if state is None:
             print("[morning] NBA links: no link run yet; run `accounts link` once by hand", file=sys.stderr, flush=True)
             return EXIT_OK
-        if state.get("blocked") != "RELINK_REQUIRED" and not recorded:
+        late = _nba_runs_recorded_after_link(paths, accounts)
+        if state.get("blocked") != "RELINK_REQUIRED" and not recorded and not late:
             print(f"[morning] NBA links current (link run {state['link_run_id']})", file=sys.stderr, flush=True)
             return EXIT_OK
         r = link_tickets(accounts, paths.database, paths.data_dir)
         after = signal_links(accounts) or {}
         print(f"[morning] NBA links: new link run {after.get('link_run_id')} "
-              f"({'stale linker or newer import' if state.get('blocked') else f'{len(recorded)} slates recorded'}); "
+              f"({'stale linker or newer import' if state.get('blocked') else f'{len(recorded) or late} slates recorded since the last link run'}); "
               f"{after.get('blocked') or 'current'}; {len(after.get('links') or [])} settled signal links",
               file=sys.stderr, flush=True)
         _ = r
@@ -867,8 +912,14 @@ def _record_capture_status(paths: Paths, sport: str, capture_rc: int, since_utc:
 
 
 def cmd_reproduce(args, paths: Paths) -> int:
-    """Re-score a stored NBA or NFL run folder from its own inputs and compare with what it recorded."""
+    """Re-score a stored NBA, NFL or NCAAFB run folder from its own inputs and compare with what it recorded."""
     import json
+    from .pipeline.ncaafb_archive import is_ncaafb_run
+    if is_ncaafb_run(Path(args.run_dir)):
+        from .pipeline.ncaafb_archive import reproduce_ncaafb_run
+        report = reproduce_ncaafb_run(Path(args.run_dir), archive=Path(args.r13_archive) if args.r13_archive else None)
+        _emit(report)
+        return EXIT_OK if report.get("result") == "REPRODUCED" else EXIT_CHECK_FAILED
     manifest = json.loads((Path(args.run_dir) / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("sport") == "NFL":
         from .pipeline.nfl_archive import reproduce_nfl_run as reproduce
@@ -1099,9 +1150,12 @@ def build_parser() -> argparse.ArgumentParser:
                                           "(NBA, NFL only -- other sports were never run unsealed)")
     ab.add_argument("--sport", choices=["NBA", "NFL"], default="NBA")
     ar.set_defaults(handler=cmd_archive)
-    rp = commands.add_parser("reproduce", help="NBA, NFL: re-score a stored run folder from its inputs and compare "
-                                               "forecasts and model inputs with what it recorded")
-    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id> or data/daily/NFL/<season>-W<week>/<run id>")
+    rp = commands.add_parser("reproduce", help="NBA, NFL, NCAAFB: re-score a stored run folder from its inputs and "
+                                               "compare forecasts and model inputs with what it recorded")
+    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id>, data/daily/NFL/<season>-W<week>/<run id> or "
+                                    "data/daily/NCAAFB/<date>/<run id>")
+    rp.add_argument("--r13-archive", help="NCAAFB: the R13 model archive (default .local_archive/"
+                                          "NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip; checksum-verified)")
     rp.set_defaults(handler=cmd_reproduce)
     from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
     nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")

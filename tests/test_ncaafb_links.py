@@ -1,3 +1,4 @@
+import importlib.util
 """NCAAFB sealed-run rows, ticket linking and 4W/YTD cash cells (synthetic fixtures only; no account data)."""
 import csv
 import hashlib
@@ -350,6 +351,20 @@ class MasterSheet(unittest.TestCase):
                 dict(ledger_row(), ev="", numeric_score_status="EVALUATED_NO_PROBABILITY")]
         self.assertEqual(len(ms.table(rows, [], None)), 1)  # only the NOTE row
 
+    def test_combined_projection_rejects_reordered_quotes_and_handles_no_positive(self):
+        from gambling.betsheets.ncaafb import master_sheet as ms
+        source = dict(ledger_row(), quote_id="a", ev="-0.1", numeric_score_status="SCORED_EV")
+        row = dict(quote_id="b", EV=-0.1, model_version=source["model_version"])
+        export = dict(rows=[row], columns=["EV"], consensus_indices=[])
+        with self.assertRaisesRegex(ValueError, "ledger order"):
+            ms.combined([source], [], None, export)
+        row["quote_id"] = "a"
+        export["columns"] = ["EV"]
+        result = ms.combined([source], [], None, export)
+        self.assertEqual(len(result[ms.SHEET]), 1)
+        self.assertEqual(row[ms.CONSENSUS], "No")
+        self.assertEqual(row["Bet Status"], "UNKNOWN: ACCOUNTS_DB_NOT_FOUND")
+
     def test_signal_and_bet_status_rules(self):
         from gambling.betsheets.ncaafb import master_sheet as ms
         row = dict(event_id="e1", market="Moneyline", side="Away", model_version=P6, line="", odds="320",
@@ -361,6 +376,43 @@ class MasterSheet(unittest.TestCase):
         tickets = {("e1", "Moneyline", "Away"): [dict(ticket_status="SETTLED", result="LOSS", line_placed=None, price_placed=425.0)]}
         self.assertEqual(ms.bet_status(row, tickets, "2026-12-22T16:00:00+00:00", "x"), "SETTLED_LOSS (bet at +425)")
         self.assertEqual(ms.bet_status(row, {}, "2026-12-22T16:00:00+00:00", "x"), "NOT_BET")
+
+
+class RunSeal(unittest.TestCase):
+    def test_seal_detects_later_change_and_never_raises(self):
+        import tempfile
+        from pathlib import Path as P
+        from gambling import cli
+        from gambling.pipeline import run_archive
+        with tempfile.TemporaryDirectory() as d:
+            run = P(d)
+            (run / "daily_betsheet").mkdir()
+            (run / "daily_betsheet" / "all.csv").write_text("a\n1\n", encoding="utf-8")
+            cli._seal_ncaafb_run(run)
+            self.assertEqual(run_archive.verify(run)["status"], "INTACT")
+            (run / "daily_betsheet" / "all.csv").write_text("a\n2\n", encoding="utf-8")
+            self.assertEqual(run_archive.verify(run)["status"], "MODIFIED")
+        cli._seal_ncaafb_run(P(d) / "missing")  # must not raise
+
+
+class RefreshErrorRecord(unittest.TestCase):
+    @unittest.skipUnless(__import__('importlib').util.find_spec('numpy'), 'numpy not installed (offline CI)')
+    def test_failed_publication_leaves_the_cause_in_the_run_folder(self):
+        import argparse, importlib.util, tempfile
+        from pathlib import Path as P
+        from unittest import mock
+        from gambling import cli
+        with tempfile.TemporaryDirectory() as d:
+            run = P(d)
+            args = argparse.Namespace(replay=None, include_phases=True)
+            with mock.patch("gambling.betsheets.ncaafb.bowls.refresh", return_value={"output": str(run), "status": "OK"}), \
+                    mock.patch("gambling.betsheets.ncaafb.morning_phases.publish_daily", side_effect=ValueError("boom")):
+                try:
+                    rc = cli.cmd_ncaafb_refresh(args, None)
+                except ImportError as exc:
+                    self.skipTest(f"optional dependency missing: {exc}")
+            self.assertEqual(rc, cli.EXIT_CHECK_FAILED)
+            self.assertIn("boom", (run / "refresh_error.txt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

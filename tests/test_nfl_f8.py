@@ -119,8 +119,10 @@ class ShortSheet(unittest.TestCase):
                                                 "YTD Coverage", "Opening Line", "Opening Odds", "Opening Quote CT",
                                                 "Line From Open", "Price From Open (decimal)"])
         first = next(r for r in out if r["4W Bets"] != v1.DASH)
-        self.assertEqual((first["4W Cash P&L"], first["YTD Coverage"], first["Opening Quote CT"]),
-                         ("-3.0", "VERIFIED_TRACKED", "12/22 7:31 AM CT"))
+        self.assertEqual((first["4W Cash P&L"], first["YTD Coverage"], first["Opening Quote CT"], first["Opening Odds"]),
+                         ("-3.0", "VERIFIED_TRACKED", "12/22 7:31 AM CT", "-110"))
+        self.assertEqual((v1._american_text(270.0), v1._american_text("-110.0"), v1._american_text(None)),
+                         ("+270", "-110", None))
         other = next(r for r in out if r is not first)
         self.assertEqual({other[k] for k in v1.SHORT_LABELS[-11:]}, {v1.DASH})
 
