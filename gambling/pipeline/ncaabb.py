@@ -13,11 +13,11 @@
 
 Output and recording as for NBA/NHL (``gambling/pipeline/common.py``, ``record.py``).
 
-Known gaps, carried from the plan doc (``claude/2026-12-22-ncaabb-automated-betsheet-plan.md``):
-``season_week`` is a disclosed Claude-made convention, not a canonical source; cash/accounts
-columns are not yet wired (item D); no standard 24-column tab yet (item C) -- this produces
-the same shared-contract sheet every other sport's pipeline produces, not yet the
-``master_betsheet_pos_ev`` short sheet.
+Capture and manual research use the shared V4 executor with distinct pinned input
+profiles. The shared publisher writes the master and interactive views before the
+capture seal. Original linked cash requires an explicit history configuration.
+The season-week convention, prior bootstrap and lack of current slopes remain
+limitations of this capture adapter. See docs/sports/ncaabb.md.
 """
 from __future__ import annotations
 
@@ -28,9 +28,8 @@ from pathlib import Path
 from typing import Optional
 
 from gambling.betsheets.ncaabb import build_live_sheet
-from gambling.betsheets.ncaabb import master_sheet
 from gambling.features.ncaabb_current_srs import infer_season_labels, schedule_url
-from gambling.models.ncaabb.v4_live import MODEL_PATH, feature_inputs_for_capture
+from gambling.models.ncaabb.v4_live import MODEL_PATH, engine_record
 from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, finish, git_commit, new_run_dir, sha,
                                       write_slate_capture)
 from gambling.scoring.sheet import Authority
@@ -55,6 +54,18 @@ def pregame_check_time(slate_csv: Path, started: datetime) -> tuple[datetime, st
     return started, "RUN_STARTED_NO_QUOTE_TIME"
 
 
+def _add_cash(rows: list[dict], history_config: Optional[Path]) -> dict:
+    """Verified cash join, only when a history config is given; otherwise labelled unavailable."""
+    if history_config is None:
+        return {"status": "UNAVAILABLE", "reason": "no --ncaabb-history config given"}
+    from gambling.betsheets.ncaabb.verified_cash import add_cash     # lazy: only with the flag
+    try:
+        info = add_cash(rows, Path(history_config))                  # mutates rows in place
+    except Exception as exc:  # noqa: BLE001 -- an explicitly requested cash join must not fail silently
+        raise PipelineError(f"--ncaabb-history cash join failed: {type(exc).__name__}: {exc}") from exc
+    return {"status": "ADDED", **(info if isinstance(info, dict) else {"result": info})}
+
+
 def run_ncaabb_daily(
     slate: str,
     quotes_csv: Path,
@@ -68,6 +79,7 @@ def run_ncaabb_daily(
     python_executable: Optional[str] = None,
     model_path: Path = MODEL_PATH,
     now: Optional[datetime] = None,
+    history_config: Optional[Path] = None,
 ) -> dict:
     started = now or datetime.now(timezone.utc)
     slate_date = Date.fromisoformat(slate)
@@ -91,20 +103,24 @@ def run_ncaabb_daily(
     if authority is None and scoring_db:
         authority = Authority.from_sqlite(str(scoring_db))
     check_utc, check_basis = pregame_check_time(slate_csv, started)
+    # The scorer's own feature frame (SRS/OSRS/def-allowance, season_week, tip_time_source, etc.) is
+    # handed back through ``inputs_sink`` -- the features are never read or recomputed a second time.
+    # The positional ``None`` is build_live_sheet's ``previous``.
+    scored_inputs = []
     rows = build_live_sheet(
         slate_csv, current_schedule_path, prior_schedule_path, slate_date, check_utc,
         current_season_label, prior_season_label, authority, python_executable, model_path,
+        None, lambda frame: scored_inputs.append(frame.copy()),
     )
-    # Persist the per-game feature inputs (SRS/OSRS/def-allowance, season_week, tip_time_source,
-    # etc.) that build_live_sheet computes and discards after scoring -- item C's master sheet
-    # (below) joins them back in on event_id. Best-effort: a join failure here must never block
-    # the betsheet itself (features.csv is purely an enrichment, not part of the scored contract).
+    cash = _add_cash(rows, history_config)
+    # Persist those exact inputs -- item C's master sheet (below) joins them back in on event_id.
+    # Best-effort: a save failure here must never block the betsheet itself (features.csv is purely
+    # an enrichment, not part of the scored contract).
     features_csv = run_dir / "inputs" / "features.csv"
     try:
-        feature_inputs_for_capture(
-            slate_csv, current_schedule_path, prior_schedule_path, slate_date, check_utc,
-            current_season_label, prior_season_label,
-        ).to_csv(features_csv, index=False)
+        if not scored_inputs:
+            raise RuntimeError("scoring did not report its feature inputs")
+        scored_inputs[-1].to_csv(features_csv, index=False)
     except Exception as exc:  # noqa: BLE001 -- enrichment only, must not block the run
         features_csv = None
         features_error = str(exc)
@@ -125,7 +141,11 @@ def run_ncaabb_daily(
             "current_schedule_csv": str(current_schedule_path),
             "prior_schedule_csv": str(prior_schedule_path),
             "model_sha256": sha(model_path),
+            "engine": engine_record(model_path),
+            "features_csv_sha256": sha(features_csv) if features_csv else None,
+            "ncaabb_history_config_sha256": sha(history_config) if history_config else None,
         },
+        "cash": cash,
         "pregame_check": {"utc": check_utc.isoformat(), "basis": check_basis},
         "season_labels": {"current": current_season_label, "prior": prior_season_label},
         "known_gaps": [
@@ -134,21 +154,29 @@ def run_ncaabb_daily(
             "srs_slope_28d not computed.",
             "Prior-season anchor is a zero-prior bootstrap, not the original historical "
             "NCAABB_DB_CLEAN_REBUILT_2021_2025.csv reconstruction (not present in this checkout).",
-            "Cash/accounts columns (item D) are not yet wired into this pipeline's output.",
+            "Cash/accounts columns are only filled when --ncaabb-history CONFIG is given "
+            "(gambling.betsheets.ncaabb.verified_cash.add_cash); otherwise the manifest's "
+            "cash block says UNAVAILABLE.",
             "master_betsheet_pos_ev (item C) is a scoped-down first cut (2026-12-24): existing "
-            "betsheet rows reshaped into the standard 24-column layout, with T-Rank (col 11) and "
-            "cash (cols 12-15, 20, 22-24) as dash-with-reason placeholders. Run folders are now "
-            "sealed (run_archive.json, 2026-12-25, same shared gambling.pipeline.run_archive "
-            "module NBA/NFL/NCAAFB use) -- reproduce/verify CLI and interactive HTML are still "
-            "not built for NCAABB.",
+            "betsheet rows reshaped into the standard 24-column layout; T-Rank and any cash column "
+            "without a verified history config are dash-with-reason placeholders.",
+            "master_betsheet_pos_ev and inline.html/ledger.json are written by the one shared "
+            "gambling.betsheets.ncaabb.publish.publish, the same call the manual phase-4 "
+            "route (gambling.betsheets.ncaabb_operational.daily_score) uses. Run folders are "
+            "sealed (run_archive.json). features.csv is the exact feature frame the scorer was "
+            "run on (not recomputed); it is hashed, but the schedule bytes are not archived.",
         ],
         "outputs": {"games_quoted": len({r["event_id"] for r in rows if "event_id" in r})},
     }
     result = finish(run_dir, rows, manifest, now)
-    master_note = master_sheet.write(run_dir, rows, features_csv=features_csv, run_id=run_id)
+    from gambling.betsheets.ncaabb.publish import publish
+    published = publish(run_dir, rows, features_csv=features_csv, run_id=run_id,
+                        subtitle=f"NCAABB {slate} - V4 champion, live capture")
+    master_note = published["master_betsheet_pos_ev"]
     if features_error:
         master_note["features_join_error"] = features_error
     result["outputs"]["master_betsheet_pos_ev"] = master_note
+    result["outputs"]["inline"] = published["inline"]
     (run_dir / "manifest.json").write_bytes(json.dumps(result, indent=2, default=str).encode("utf-8"))
     from gambling.pipeline import run_archive
     result["archive_sha256"] = run_archive.seal(run_dir, started)     # last: every file of the run, hashed

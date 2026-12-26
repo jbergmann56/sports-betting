@@ -1,5 +1,28 @@
 # NCAABB — model and bet-sheet authority
 
+## Shared daily and manual betsheet • December 26, 2026
+
+Use [one daily command](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) for both assistants. This section supersedes the December 24 descriptions of the first master sheet and its missing integrations below. Use one saved run for a comparison. Switching the registry, account revision, quote type or feature source creates a different run.
+
+| Item | Saved capture | Manual research |
+|---|---|---|
+| Intake | Original Bovada quotes and IDs, saved quote clock | Original paste, archive or inferred cutoff, hashed source receipts |
+| Features | Existing current/prior schedule builder. Save the exact scored inputs once | Phase 4 pinned inputs and declared inferred-week assumptions |
+| V4 | Frozen joblib through v4_engine.run_v4 with strict capture helpers | Same binary, entry script and runner with separately pinned research helpers |
+| Extra scores | V4 only. No inferred shadow or benchmark | V5 shadow and supported T-Rank comparisons kept separate |
+| Authority | Preserve original registry and row-level eligibility | Research only. Official mode still blocks uncertified inputs |
+| Cash | Explicit reconciled --ncaabb-history configuration, otherwise unavailable | Reconciled history required. Optional versioned comparison review |
+| Outputs | Run directory before final archive seal | publication/ inside a completed daily.json delivery |
+
+The capture adapter requires verified timing. The research adapter accepts manual terms with unknown quote time, never for authorization. Do not route an unverified paste through capture, backfill a missing release from another price, or certify identical forecasts from different schedules. A positive EV alone confers no eligibility. The daily command uses the shared ledger for the interactive view and master workbook without another model invocation. V4 original full_segment joins through release and quote ID, never by matching team text. The original account version label NCAABB_V4_THROUGH2025 is kept distinct from the registry release ID NCAABB_V4_PROD_THROUGH2025. Only explicitly linked original tickets contribute to its cash.
+
+### Reconciliation plan
+
+1. Preserve both original archives and compare source keys, controls and frozen artifacts. Reject a switched model or helper.
+2. Use the shared publication and reporting paths. Compare every row for identity, probabilities, odds, EV, tier, Kelly, release and applicable cash. Exercise each input profile and the missing-evidence cases.
+3. Review the integration with the master-sheet branch. Recheck the installed version on a populated captured slate before cutover. A scheduled task, new release authority, a V5 capture adapter, and new benchmark acquisition are outside this candidate.
+4. Retain both historical routes for evidence. For rollback use the prior reviewed revision with its original source, account snapshot and registry in a fresh output directory. Keep completed deliveries immutable.
+
 ## Phase 4 · Season 2027 daily research candidate
 
 [Daily scoring](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) derives features from hashed ESPN receipts. The November 2 opening and two-conference-ID filter are research assumptions. Past results enter strictly before each target date. Through inferred week 7 use the frozen prior and mask slopes. From inferred week 8 use current ratings and 28-day changes. A missing required prior blocks that matchup even if the rating solver can include its earlier games. Only neutral courts permit reversed orientation.

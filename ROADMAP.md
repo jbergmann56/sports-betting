@@ -1,5 +1,13 @@
 # Migration roadmap — reproducibility before automation
 
+## NCAABB • shared publication and V4 execution • December 26, 2026
+
+- [x] Candidate built on PR 177 at 6e34884. [Both assistants](docs/sports/ncaabb.md#shared-daily-and-manual-betsheet--december-26-2026) use one daily command, one V4 runner, pinned input profiles and the same ledger, master workbook and eight-column display. Capture retains its exact feature frame with no second schedule read. Preserve the live wrapper classification and the manual research boundary.
+- [x] Wire ncaabb_history for exact original 4W and tracked YTD. Fix rejection of the verified September start. Preserve optional reviewed comparisons separately. Require row qualification, champion role and recorded permission together. A different registry is a different replay context.
+- [x] Audit and November 11 replay passed. Python 3.13 unittest discovery with pattern test*ncaabb*.py ran 429 tests with two external fixture skips. Operational discovery passed 29 tests. Offline private replays matched the December 18 and 21 ledgers (360 and 492 rows) and all 30 December 23 capture rows under the original registry context. Browser, workbook and CSV comparisons passed. Archive verify reported INTACT for ten files. No historical score, EV, tier, release permission, original link or actual net change.
+- [ ] Review and integrate the stacked candidate. Recheck a populated board on the installed revision. Keep original Week 8 certification, capture-specific V5 and T-Rank evidence, direct ticket status and release approval open. No scheduler change.
+
+
 ## NCAABB · live daily pipeline · December 23, 2026
 
 - [x] `python -m gambling daily NCAABB --date <d>`: capture → current-season ratings → unchanged frozen V4 scorer → shared sheet ([details](docs/sports/ncaabb.md#live-daily-pipeline--python--m-gambling-daily-ncaabb-2026-12-23)).

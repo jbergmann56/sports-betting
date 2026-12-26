@@ -1,5 +1,9 @@
 # Model authority registry and migration controls
 
+## NCAABB execution profiles • December 26, 2026
+
+The [shared runner](../gambling/models/ncaabb/v4_engine.py) executes V4 with one unchanged model binary (SHA-256 0f5f198fdc448755fd4dd0be48e32434097d14635aa9b868f093d1c402e4fd90). The entry script has the same LF-normalized digest in both profiles. Capture verifies the strict helper files. Manual research retains its separate [release bundle](../gambling/betsheets/ncaabb_operational/phase4_pins.json) and timing rules. Never exchange the helpers. Preserve the registry at quote time, the original action and the source status. The common views cannot confer qualification. V5 stays shadow and T-Rank stays external. No new predictive rule, release role, migration or staking approval is introduced.
+
 ## NFL weekly reporting candidate · December 18, 2026
 
 Pipeline v4 distinguishes the recorded release authorization from qualification of an individual moneyline. The binary REV2 and W8 releases provide no tie probability. For new outputs the NFL adapter reports decisive-outcome values and withholds production qualification when the tie probability is unknown. Frozen historical actions and recorded authorizations stay intact. No model, coefficient, release role, calibration, migration or deployment changed. NFL-B05 still requires verified tie evidence. See the [Phase 3 review](research/implementations/2026-12-18-nfl-phase3-reporting.md).

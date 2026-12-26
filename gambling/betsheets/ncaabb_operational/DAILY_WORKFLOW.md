@@ -1,5 +1,20 @@
 # NCAABB operational replay workflow
 
+## One NCAABB command for both assistants • December 26, 2026
+
+From the repository root use a pinned model interpreter and a private working data directory. Use the same completed run across assistants. These examples take paths to private local files. No odds fetch or wager submission is needed for replay.
+
+~~~sh
+python -m gambling daily NCAABB --date "$DAY" --capture "$QUOTES_CSV" --current-schedule "$CURRENT_CSV" --prior-schedule "$PRIOR_CSV" --ncaabb-history "$ACCOUNT_CONFIG" --no-record
+python -m gambling daily NCAABB --date "$DAY" --board "$PASTE" --ncaabb-mode inferred --ncaabb-sources "$RECEIPTS" --as-of "$OFFSET_TIMESTAMP" --ncaabb-root "$PINNED_ROOT" --ncaabb-history "$ACCOUNT_CONFIG" --ncaabb-out "$NEW_OUTPUT"
+~~~
+
+Capture uses the registry in GAMBLING_DATA_DIR when present, even with --no-record. Restore the original registry context for replay. Preserve both schedule files and their digests separately. Omit --ncaabb-history only for a capture without account columns. Use a private store separate from the read-only account and scoring databases. An account cutoff after the slate's first tip cannot supply pregame cash.
+
+Manual options include --ncaabb-mode archive for eligible earlier dates, official for the gated intake check, --ncaabb-retrospective for a matching private review, --ncaabb-previous for a prior positive CSV, and --ncaabb-payload-only for a run without Excel. Required receipts and root layout are below. Never mix a manual board with capture arguments. A stale review fails validation. Recheck the complete decision inventory and terms against that exact account revision before generating a new review.
+
+Use inline.html, ledger.json and master_betsheet_pos_ev files at the capture run root or in the manual publication/ folder. Check the capture with python -m gambling archive verify "$RUN_DIR". For a manual run verify the publication and delivery hashes in daily.json. The full manual board.xlsx and source board.json are preserved for audit. The earlier board.html is a compatibility export. Use publication/inline.html for cross-assistant comparisons. Older dated commands below remain available for evidence replay.
+
 ## Phase 4 · Daily research entry point
 
 Run from this directory with a new private output path, reconciled account configuration and verified Python and Node environments. No network fetch or model installation occurs.
