@@ -1101,3 +1101,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile live local NHL score and run tables with the shared snapshot. [Seven historical V11 registrations](docs/research/decisions/2026-12-26-nhl-local-run-registrations.md).
 - [x] Publish the [current NHL Plan A progress view](docs/research/decisions/nhl-plan-a-current-progress.md) with the December 26 enrollment and release gates.
 - [x] Recover native V11 run receipt timestamps and distinguish superseded editions. [Attempt-level chronology](docs/research/decisions/2026-12-26-nhl-v11-native-receipt-chronology.md).
+- [x] Reconcile the December 22 morning delivery and verify the registry inventory referenced by the other NHL research PR. [Evidence](docs/research/decisions/2026-12-26-nhl-morning-delivery-evidence.md).

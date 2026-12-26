@@ -17,3 +17,4 @@
 
 [Full research package](nhl-plan-a-research-package-v2.md) · [Prospective enrollment](2026-12-26-nhl-prospective-enrollment.md) · [Latest SQLite audit](2026-12-26-nhl-local-run-registrations.md) · [Five-game model comparison](2026-12-22-nhl-five-game-influence.md)
 V11 follow-up: seven registrations contain eleven verified execution receipts, including eight successful offline runs and three failures. Exact delivery times remain unverified. [Receipt chronology](2026-12-26-nhl-v11-native-receipt-chronology.md)
+The Dec 22 morning delivery requested fresh prices. Its timestamp verifies a pregame status message, with zero forecast pairs attached. [Delivery evidence](2026-12-26-nhl-morning-delivery-evidence.md)
