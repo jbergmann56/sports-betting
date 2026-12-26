@@ -1104,3 +1104,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile the December 22 morning delivery and verify the registry inventory referenced by the other NHL research PR. [Evidence](docs/research/decisions/2026-12-26-nhl-morning-delivery-evidence.md).
 - [x] Verify archived V11 forecast bytes and measure changes between delivered-labeled and superseded editions. [Forecast identity audit](docs/research/decisions/2026-12-26-nhl-v11-output-identities.md).
 - [x] Evaluate the verified V11 totals forecasts across five additional December dates with paired game scores and calendar-date sensitivity. [Retrospective results](docs/research/decisions/2026-12-26-nhl-v11-retrospective-totals.md).
+- [x] Measure Day-0/V15 score sensitivity to forecast refreshes on identical December 16–17 contracts. [Paired edition results](docs/research/decisions/2026-12-26-nhl-v11-same-line-revisions.md).
