@@ -1097,3 +1097,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Record the remaining original-release and forecast evidence needed for NHL frozen replay in the [research package](docs/research/decisions/nhl-plan-a-research-package-v2.md#december-22-follow-up-on-the-frozen-replay).
 - [x] Check which December 21 ML and PL comparisons survive omitting each physical game. [Paired Brier sensitivity](docs/research/decisions/2026-12-22-nhl-five-game-influence.md).
 - [x] Reconcile the December 22–26 prospective NHL totals schedule and record verified forecast enrollment before the December 26 slate. [Enrollment audit](docs/research/decisions/2026-12-26-nhl-prospective-enrollment.md).
+- [x] Verify the mounted shared-exchange SQLite snapshot and check NHL run, quote and forecast coverage. [Snapshot audit](docs/research/decisions/2026-12-26-nhl-shared-exchange-coverage.md).
