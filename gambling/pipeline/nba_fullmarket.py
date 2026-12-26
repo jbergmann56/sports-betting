@@ -50,6 +50,8 @@ DUNKS_STATUS = ("UNAVAILABLE: no contemporaneous Dunks & Threes forecast capture
                 "not built; margin/total projections are not probabilities)")
 HOOPS_STATUS = "UNAVAILABLE: no contemporaneous documented Hoops probabilities supplied"
 BPI_STATUS = "UNAVAILABLE: no ESPN BPI capture taken before this run"   # nba_espn_bpi.NOT_CAPTURED
+# Written only by runs that look for an ESPN BPI capture (the scheduled runs); the archived golden runs keep ORDER.
+OPTIONAL = ["ESPN BPI EV", "ESPN BPI Status"]
 SEG_OF = {("Spread", "B"): "Spread B", ("Total", "B"): "Total Under B", ("Moneyline", "B+"): "Moneyline B+",
           ("Moneyline", "Lean"): "Moneyline Lean"}
 
@@ -482,7 +484,6 @@ def build_rows(snap: dict, label: str, verification: str, note: str, v3, cfg, se
                                  "Full Kelly": fk, "Adjusted Kelly": ak, "Adjusted Kelly Status": ak_status,
                                  "Dunks & Threes EV": None, "Dunks & Threes Status": DUNKS_STATUS,
                                  "Hoops EV": None, "Hoops Status": HOOPS_STATUS,
-                                 "ESPN BPI EV": None, "ESPN BPI Status": BPI_STATUS,
                                  "Historical Sample Size": hist["n"] if hist else "UNAVAILABLE",
                                  "Historical Backtest Cash P&L ($)": "UNAVAILABLE",
                                  "Historical Backtest Cash P&L per Bet ($)": "UNAVAILABLE",
@@ -552,8 +553,7 @@ ORDER = ["Snapshot", "Evidence Category", "Tip CT", "Game", "Betline", "Model Na
          "Probability Basis", "P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)",
          "Probability Edge", "EV (per 1u risked)", "EV Basis", "EV | Decisive (conditional)",
          "Frozen Scorer EV (cond. non-push)", "Full Kelly", "Adjusted Kelly",
-         "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Hoops EV", "Hoops Status", "ESPN BPI EV", "ESPN BPI Status",
-         "Historical Sample Size",
+         "Adjusted Kelly Status", "Dunks & Threes EV", "Dunks & Threes Status", "Hoops EV", "Hoops Status", "Historical Sample Size",
          "Historical Backtest Cash P&L ($)", "Historical Backtest Cash P&L per Bet ($)",
          "Historical Hypothetical Bet Count", "Historical Evidence Basis", "Prospective Paper Bets (settled)",
          "Prospective Paper Cash P&L ($)", "Prospective Paper Basis", "Actual Attributable P&L ($)", "Actual Attributable P&L per Bet ($)", "Actual Wager Count",
@@ -617,7 +617,8 @@ def attach_windows(rows, actual):
 
 def delivery_columns(rows):
     from gambling.accounts.cash_windows import HEADERS
-    return ORDER + list(HEADERS) if rows and HEADERS[0] in rows[0] else ORDER
+    base = ORDER + [c for c in OPTIONAL if rows and c in rows[0]]
+    return base + list(HEADERS) if rows and HEADERS[0] in rows[0] else base
 
 
 def write_workbook(path: Path, rows, lines, changes, pnl_rows, status_rows) -> None:

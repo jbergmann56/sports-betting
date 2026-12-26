@@ -200,9 +200,13 @@ class SheetHandOff(unittest.TestCase):
     def test_bpi_columns_reach_the_v1_contract(self):
         from gambling.betsheets import contract as c
         from gambling.pipeline import nba_fullmarket as fm
-        self.assertEqual(c.RUNTIME_COLUMN_MAP["ESPN BPI EV"], ("ext", "nba_espn_bpi_ev"))
-        self.assertIn("nba_espn_bpi_status", c.NBA_EXTENSION_COLUMNS)
-        self.assertIn("ESPN BPI EV", fm.ORDER)
+        self.assertEqual(c.OPTIONAL_RUNTIME_COLUMN_MAP["ESPN BPI EV"], ("ext", "nba_espn_bpi_ev"))
+        self.assertEqual(list(c.OPTIONAL_RUNTIME_COLUMN_MAP), fm.OPTIONAL)
+        for _kind, dest in c.OPTIONAL_RUNTIME_COLUMN_MAP.values():
+            self.assertIn(dest, c.NBA_EXTENSION_COLUMNS)
+        self.assertFalse(set(fm.OPTIONAL) & set(fm.ORDER))     # archived golden runs keep their 66 columns
+        self.assertEqual(fm.delivery_columns([{"x": 1}]), fm.ORDER)
+        self.assertEqual(fm.delivery_columns([{"ESPN BPI EV": None, "ESPN BPI Status": "s"}])[-2:], fm.OPTIONAL)
         self.assertEqual(fm.BPI_STATUS, nb.NOT_CAPTURED)
         self.assertFalse(fm.BPI_STATUS.startswith(c._DEFAULT_BASELINE_STATUS))   # the specific reason is kept
 
@@ -293,7 +297,24 @@ class DailyRun(unittest.TestCase):
                               now=NOW, espn_bpi_root=root / "captures")
             self.assertNotIn("espn_bpi", m["inputs"]["external_baselines"] or {})
             rows = read(Path(m["run_dir"]) / "betsheet_v1.csv")
-            self.assertTrue(all(r["nba_espn_bpi_status"].startswith(("UNAVAILABLE", "NOT_SUPPLIED")) for r in rows))
+            want = {r["market"]: (nb.NOT_CAPTURED if r["market"] == "Moneyline" else nb.NO_CONVERSION) for r in rows}
+            self.assertTrue(rows and all(r["nba_espn_bpi_status"] == want[r["market"]] for r in rows))
+            fm_head = (Path(m["run_dir"]) / "fullmarket.csv").read_text(encoding="utf-8").splitlines()[0]
+            self.assertIn("ESPN BPI Status", fm_head)
+
+    def test_a_run_that_does_not_look_for_bpi_keeps_the_archived_columns(self):
+        from tests.test_nba_adapter import MODEL_ENV, registry_authority
+        if not MODEL_ENV:
+            self.skipTest("model environment not installed (requirements-models.txt)")
+        from gambling.pipeline.nba import run_nba_daily
+        from tests.test_nba_n6 import CAPTURE, HISTORY, NOW, read
+        with tempfile.TemporaryDirectory() as d:
+            m = run_nba_daily("2026-11-28", CAPTURE, Path(d), None, base_history=HISTORY,
+                              authority=registry_authority(), now=NOW)
+            fm_head = (Path(m["run_dir"]) / "fullmarket.csv").read_text(encoding="utf-8").splitlines()[0]
+            self.assertNotIn("ESPN BPI", fm_head)
+            rows = read(Path(m["run_dir"]) / "betsheet_v1.csv")
+            self.assertTrue(all(r["nba_espn_bpi_ev"] in ("", None) for r in rows))
 
 
 if __name__ == "__main__":

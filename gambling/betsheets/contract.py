@@ -140,8 +140,6 @@ RUNTIME_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "Adjusted Kelly Status": ("core", "adjusted_kelly_exposure_status"),
     "Dunks & Threes EV": ("ext", "nba_dunks_threes_ev"),
     "Dunks & Threes Status": ("ext", "nba_dunks_threes_status"),
-    "ESPN BPI EV": ("ext", "nba_espn_bpi_ev"),
-    "ESPN BPI Status": ("ext", "nba_espn_bpi_status"),
     "Hoops EV": ("removed", REMOVED_REASON),
     "Hoops Status": ("removed", REMOVED_REASON),
     "Historical Sample Size": ("removed", REMOVED_REASON),
@@ -174,6 +172,11 @@ RUNTIME_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "History SHA-256": ("core", "source_history_sha256_16"),
     "Quotes SHA-256": ("core", "source_quotes_sha256_16"),
     "Reason": ("ext", "nba_runtime_reason"),
+}
+# Runtime columns that only some runs write (nba_fullmarket.OPTIONAL): absent -> null, never a missing-column error.
+OPTIONAL_RUNTIME_COLUMN_MAP = {
+    "ESPN BPI EV": ("ext", "nba_espn_bpi_ev"),
+    "ESPN BPI Status": ("ext", "nba_espn_bpi_status"),
 }
 ORIGINAL, BROAD = "Original production tier", "Broad-market research"
 _SPLIT = {  # runtime column -> (original-row destination or None=check only, broad-row destination)
@@ -367,6 +370,9 @@ def merge_nba_runtime(daily_rows: Sequence[Mapping], runtime_rows: Sequence[Mapp
                     row[dest] = primary[col]   # a specific D&T reason (locked, not pregame, no conversion) is kept
                 else:
                     row[dest] = val
+        for col, (_kind, dest) in OPTIONAL_RUNTIME_COLUMN_MAP.items():
+            v = primary.get(col)
+            row[dest] = v if col.endswith("Status") and not _blank(v) else _clean(v)
         for col, (orig_dest, broad_dest) in _SPLIT.items():
             if orig_dest and original is not None:
                 row[orig_dest] = _clean(original[col])
