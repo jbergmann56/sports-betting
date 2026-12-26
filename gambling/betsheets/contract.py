@@ -52,7 +52,7 @@ QUOTE_FRESHNESS = ("CAPTURE_TIMESTAMPED", "USER_ASSERTED_PREGAME", "HISTORICAL_O
 NBA_EXTENSION_COLUMNS = [
     "nba_snapshot_label", "nba_betline", "nba_model_name", "nba_model_version", "nba_probability_framework",
     "nba_original_probability_basis", "nba_segment", "nba_segment_total_pnl", "nba_segment_pnl_per_bet",
-    "nba_dunks_threes_ev", "nba_dunks_threes_status",
+    "nba_dunks_threes_ev", "nba_dunks_threes_status", "nba_espn_bpi_ev", "nba_espn_bpi_status",
     "nba_actual_attributable_pnl", "nba_actual_attributable_pnl_per_bet", "nba_actual_wager_count",
     "nba_actual_attribution_basis", "nba_production_qualification", "nba_native_tier_check",
     "nba_same_opportunity_group", "nba_edge_metric", "nba_model_home_margin", "nba_model_total",
@@ -173,6 +173,11 @@ RUNTIME_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "Quotes SHA-256": ("core", "source_quotes_sha256_16"),
     "Reason": ("ext", "nba_runtime_reason"),
 }
+# Runtime columns that only some runs write (nba_fullmarket.OPTIONAL): absent -> null, never a missing-column error.
+OPTIONAL_RUNTIME_COLUMN_MAP = {
+    "ESPN BPI EV": ("ext", "nba_espn_bpi_ev"),
+    "ESPN BPI Status": ("ext", "nba_espn_bpi_status"),
+}
 ORIGINAL, BROAD = "Original production tier", "Broad-market research"
 _SPLIT = {  # runtime column -> (original-row destination or None=check only, broad-row destination)
     "Original Tier": (None, "research_tier"),
@@ -286,7 +291,7 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
             problems.append(f"QUALIFICATION_VOCABULARY {k}: {r['nba_qualification']!r}")
         if not _blank(r.get("nba_signal_status")) and r["nba_signal_status"] not in SIGNAL_STATUSES:
             problems.append(f"SIGNAL_STATUS_VOCABULARY {k}: {r['nba_signal_status']!r}")
-        for ext in ("nba_dunks_threes",):
+        for ext in ("nba_dunks_threes", "nba_espn_bpi"):
             if not _blank(r.get(f"{ext}_ev")) and _blank(r.get(f"{ext}_status")):
                 problems.append(f"BASELINE_EV_WITHOUT_STATUS {k}: {ext}")
     return problems
@@ -365,6 +370,9 @@ def merge_nba_runtime(daily_rows: Sequence[Mapping], runtime_rows: Sequence[Mapp
                     row[dest] = primary[col]   # a specific D&T reason (locked, not pregame, no conversion) is kept
                 else:
                     row[dest] = val
+        for col, (_kind, dest) in OPTIONAL_RUNTIME_COLUMN_MAP.items():
+            v = primary.get(col)
+            row[dest] = v if col.endswith("Status") and not _blank(v) else _clean(v)
         for col, (orig_dest, broad_dest) in _SPLIT.items():
             if orig_dest and original is not None:
                 row[orig_dest] = _clean(original[col])
