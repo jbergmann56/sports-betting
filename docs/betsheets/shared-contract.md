@@ -417,7 +417,7 @@ primary receipt validation. Consult the current manifest for per-file status.
 
 The optional View entry uses the same eight visible columns, chronology,
 details, role and status filters as Positive EV. Its membership is computed
-before display filtering. Retain exactly three original research signals on
+before display filtering. Retain exactly three original model signals on
 each qualifying moneyline. The [NCAAFB specification](../sports/ncaafb.md)
 defines the common quote and frozen release requirements. No average EV,
 new probability, promotion, new ticket attribution or new stake is implied.
@@ -491,3 +491,5 @@ NCAAFB run folders are sealed after publish (2026-12-24); no change to scoring o
 NCAAFB run reproduction (2026-12-25): `python -m gambling reproduce <run folder>` re-runs the frozen R13 worker on a stored run and compares features, frozen rows and the `all.csv` model values within 1e-9. `bowls.run_frozen` takes the feature cutoff as an optional argument (default unchanged). No change to scoring or sheet content.
 
 NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
+
+NCAAFB postseason roles (2026-12-25): rows scored from 2026-12-26 05:19 UTC take their role from `model_comparison.role(row)`. The W8 postseason model is "Postseason champion" (Production) and the regular-season models are challengers; earlier rows keep `ROLES`. Qualification, Model Role and Adjusted Kelly Basis follow; sealed ledger fields are never rewritten.

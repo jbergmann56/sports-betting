@@ -102,7 +102,10 @@ def write_workbook(chat, export, receipt, path):
         notes.extend([{"Field":"4W / YTD cash", "Value":"Cash bets and P&L of settled, reconciled original pre-bet tickets linked to the row's release, market and segment. 4W = latest four reconciled report weeks; YTD from the first reconciled export. A dash means no verified link or unsupported coverage, never zero. Hist. P&L and $/Bet repeat the YTD cell. Cohort values repeat on every row of a cohort and are not additive."},
                       {"Field":"Account cash sheets", "Value":"Account cash states each cohort window, status, cutoff, import and link run. Cash link coverage counts NCAAFB tickets by attribution class and reason, including those not credited to any model."}])
     notes += [{"Field":"Paper P&L", "Value":"Historical simulated flat-stake units; repeated cohort values are not additive."},
-              {"Field":"Authority", "Value":"Research only. Missing values are not zero."}]
+              {"Field":"Authority", "Value": (
+                  "W8 postseason champion on eligible moneylines. Adjusted Kelly unavailable. "
+                  "Use Model Role and Qualification for effective roles. Original release fields remain frozen."
+                  if receipt.get("postseason_champion") else "Research only. Missing values are not zero.")}]
     notes.append({"Field": "Conditional EV", "Value": "Expected return given a decisive outcome (excluding pushes)."})
     readme = sheet("Read me", ["Field", "Value"], notes)
     readme.column_dimensions["A"].width = 28

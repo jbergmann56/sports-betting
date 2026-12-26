@@ -10,6 +10,7 @@ from .bowl_inputs import stamp
 from .morning_challenger import TITLE
 from .morning_report import CONSENSUS_FILES, headline
 from . import cash_view
+from .model_comparison import OVERRIDE_RECORD, champion, display_override, overridden, role as current_role
 
 CENTRAL = ZoneInfo("America/Chicago")
 TEMPLATE = Path(__file__).resolve().parents[3] / "docs/betsheets/all-sports-inline.html"
@@ -43,11 +44,19 @@ def board_row(r, prior, phases, record=None):
     version = r["model_version"]
     label = (MODELS | phases)[version]
     role = "Research" if version in phases else label.split()[0]
+    is_champion = champion(r)
+    if overridden(r):
+        role = "Champion" if is_champion else "Challenger"
+    display = {"Model": label, "Tier": r["tier"], "Adj. Kelly": numeric(r["adjusted_kelly"])}
+    display_override(r, display)
     probs = [numeric(r.get(k)) for k in ("p_win", "p_push", "p_loss")]
     probability = " / ".join("—" if x is None else f"{x:.2%}" for x in probs)
     details = [f"{version} · {r.get('segment') or r['tier']} · {r['numeric_score_status']}",
-               f"Win / push / loss  {probability} · {r['status_reason']}",
+               f"Win / push / loss  {probability} · Original status {r['status_reason']}",
                f"Bovada event {r['event_id']} · quote {r['quote_id']} · {r['quote_as_of_utc']} · {r['quote_status']}"]
+    if overridden(r):
+        details.append(f"Role: {current_role(r)[0]} ({OVERRIDE_RECORD}). The sealed release record is unchanged"
+                       + ("; no validated sizing, so Adjusted Kelly is unavailable" if is_champion else ""))
     if prior.get("previous_utc"):
         def previous(key, fmt):
             x = numeric(prior[key])
@@ -63,11 +72,12 @@ def board_row(r, prior, phases, record=None):
         details.append(f"Cash coverage · {r[cash_view.CASH_STATUS]} · linked original pre-bet tickets only")
     return dict(utc=r["start_utc"], time=stamp(r["start_utc"]).astimezone(CENTRAL).strftime("%b %d · %I:%M %p"),
                 game=r["matchup"], contract="|".join((r["event_id"], r["market"], r["side"])),
-                bet=pick, market=r["market"], odds=numeric(r["odds"]), model=label, tier=r["tier"],
+                bet=pick, market=r["market"], odds=numeric(r["odds"]), model=display["Model"], tier=display["Tier"],
                 role=role, status=r["numeric_score_status"], signal=prior.get("signal") or "No signal",
                 movement=prior.get("change", "No prior comparison"), betStatus=record["Bet Status"] if record else "Unknown",
                 ev=numeric(r["ev"]), external=external, full=numeric(r["full_kelly"]),
-                adjusted=numeric(r["adjusted_kelly"]), diagnostic=version in phases and numeric(r["ev"]) is not None,
+                adjusted=display["Adj. Kelly"],
+                diagnostic=version in phases and not is_champion and numeric(r["ev"]) is not None,
                 four=four, year=year, details=details)
 
 
@@ -78,13 +88,13 @@ def outlook(game):
             f"Away margin {game['Away margin']:+.2f} pts")
 
 
-def panel(games, info):
+def panel(games, info, title=TITLE):
     items = []
     for g in games:
         when = stamp(g["Time CT"]).astimezone(CENTRAL).strftime("%b %d · %I:%M %p CT")
         items.append(f"<li><span>{when} · {escape(g['Matchup'])}</span><strong>{escape(outlook(g))}</strong></li>")
-    return (f'<details class="outlook"><summary>{TITLE} · {info["forecasts"]} of {len(games)} games'
-            f' · Research only</summary><p>Frozen win probabilities and away team margin in points. '
+    return (f'<details class="outlook"><summary>{title} · {info["forecasts"]} of {len(games)} games'
+            '</summary><p>Frozen win probabilities and away team margin in points. '
             'Positive margins favor the away team. Eligible moneyline EV appears in the table. This panel covers all listings.</p>'
             f'<ul>{"".join(items)}</ul><small>{info["release"]} · '
             f'Sealed {info.get("sealed_utc", "unverified")}</small></details>')
@@ -94,26 +104,31 @@ def write_board(dest, rows, changes, summary, phases, forecasts, consensus, proj
     history = {(c["event_id"], c["market"], c["side"], c["model"]): c for c in changes}
     board = [board_row(r, history.get((r["event_id"], r["market"], r["side"], r["model_version"]), {}), phases, record)
              for r, record in zip(rows, projected, strict=True)]
-    for item, record in zip(board, projected, strict=True):
+    for source, item, record in zip(rows, board, projected, strict=True):
         if record["Qualification"]:
-            item["role"] = record["Model Role"]
+            if not overridden(source):
+                item["role"] = record["Model Role"]
             item["signal"] = record["Signal Status"]
-            item["details"].extend([
-                f'{record["Model Role"]} · {record["Qualification"]} · {item["signal"]} · {item["betStatus"]}',
-                f'Portfolio Adjusted Kelly · {record["Adjusted Kelly Basis"]}',
-            ])
+            item["details"].append(
+                f'{record["Model Role"]} · {record["Qualification"]} · {item["signal"]} · {item["betStatus"]}')
+            if record["Adjusted Kelly Basis"]:
+                item["details"].append(f'Portfolio Adjusted Kelly · {record["Adjusted Kelly Basis"]}')
+    title = "Postseason champion" if summary.get("postseason_champion") else TITLE
     by_event = {g["event_id"]: g for g in forecasts}
     for r, item in zip(rows, board):
-        item["details"].append(f"{TITLE} · {outlook(by_event[r['event_id']])} · Research only, moneylines only")
+        item["details"].append(f"{title} · {outlook(by_event[r['event_id']])} · Moneylines only")
     for i in consensus:
         board[i]["consensus"] = True
     when = stamp(summary["selection_utc"]).astimezone(CENTRAL).strftime("%b %d, %Y · %I:%M %p CT")
+    override = (" Postseason champion: the W8 postseason model (moneyline), with the regular-season models as "
+                f"challengers ({OVERRIDE_RECORD}); its Adjusted Kelly is unavailable."
+                if any(overridden(r) for r in rows) else "")
     data = dict(title="NCAAFB · Combined morning betsheet", benchmark="SP+", rows=board,
                 subtitle=f"{when} · {summary['listed_events']} games · {summary['contracts']} market sides · "
-                         "Original models, Phase 6, Phase 7 and postseason challenger · " + headline(summary["positive_ev_summary"]),
-                note="Research only. * Full Kelly is diagnostic with zero allocation. "
+                         f"Original models, Phase 6, Phase 7 and {title.lower()} · " + headline(summary["positive_ev_summary"]),
+                note="* Research models have diagnostic Full Kelly and zero allocation. "
                      "SP+ is retrospective moneyline evidence with unverified timing. "
-                     "Dashes indicate unavailable data, including unverified cash history.")
+                     "Dashes indicate unavailable data, including unverified cash history." + override)
     template = TEMPLATE.read_text(encoding="utf-8").replace("sports-board", "ncaafb-daily")
 
     def publish(name, root_id, view, extra):
@@ -126,9 +141,9 @@ def write_board(dest, rows, changes, summary, phases, forecasts, consensus, proj
     label = "Three-model moneyline consensus"
     link = f'<a href="{CONSENSUS_FILES[1]}">{label} · {count} selections</a>'
     publish("betsheet.html", "ncaafb-daily", dict(data, consensusLabel=label),
-            link + panel(forecasts, summary[TITLE]))
+            link + panel(forecasts, summary[TITLE], title))
     subset = dict(data, title="NCAAFB · " + label, rows=[board[i] for i in consensus],
                   subtitle=f"{when} · {count} selections · {len(consensus)} model rows · "
-                           "Positive EV from Phase 6, Phase 7 and the postseason challenger at the same price")
+                           f"Positive EV from Phase 6, Phase 7 and the {title.lower()} at the same price")
     publish(CONSENSUS_FILES[1], "ncaafb-moneyline-consensus", subset,
             '<a href="betsheet.html">Full combined betsheet</a>')

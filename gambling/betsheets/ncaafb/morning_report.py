@@ -89,8 +89,9 @@ def report_text(summary, parent, reference, ledger):
     counts = summary["positive_ev_summary"]
     local = stamp(summary["selection_utc"]).astimezone(CENTRAL)
     outlook = summary[TITLE]
+    title = "Postseason champion" if summary.get("postseason_champion") else TITLE
     w8 = counts["models"].get(TITLE)
-    coverage = (f"{w8['scored']} moneylines scored. Diagnostic Full Kelly only. No spread or total pricing."
+    coverage = (f"{w8['scored']} moneylines scored. Adjusted Kelly unavailable for portfolio sizing. No spread or total pricing."
                 if w8 else "Outlooks only. No challenger prices on this snapshot.")
     lines = [
         "# NCAAFB combined morning betsheet", "",
@@ -106,23 +107,23 @@ def report_text(summary, parent, reference, ledger):
         count = summary["consensus_selections"]
         lines.extend(["", "## Three-model moneyline consensus", "",
                       f"{count} selections · {count * len(CONSENSUS_MODELS)} model rows. "
-                      "Requires positive EV from Phase 6, Phase 7 and the postseason challenger at the same price.",
+                      f"Requires positive EV from Phase 6, Phase 7 and the {title.lower()} at the same price.",
                       "[Open consensus](three_model_moneylines.html) · [Consensus CSV](three_model_moneylines.csv)",
                       "", "## Breakdown by model", ""])
     lines.extend(["", "| Model | Scored EV | Positive | Moneyline | Spread | Total |",
                   "|---|---:|---:|---:|---:|---:|"])
     for name, g in counts["models"].items():
-        lines.append(f"| {name} | {g['scored']} | {g['positive']} | "
+        lines.append(f"| {title if name == TITLE else name} | {g['scored']} | {g['positive']} | "
                      f"{g['Moneyline']} | {g['Spread']} | {g['Total']} |")
     lines.extend([
         "", "The market columns count positive signals. Each model can flag the same side. "
-        "Only unconditional EV above zero qualifies. Research only, with zero allocation.",
+        "Only unconditional EV above zero qualifies. Consensus does not change model authority or sizing.",
         "", "## Coverage", "",
         f"{summary['model_rows']} rows across {summary['contracts']} market sides. "
         f"{summary.get('SCORED_CONDITIONAL_EV', 0)} conditional only, "
         f"{summary.get('EVALUATED_NO_PROBABILITY', 0)} evaluated without probability and "
         f"{summary.get('UNSCORED', 0)} unscored.",
-        f"Postseason challenger · {outlook['forecasts']} frozen outlooks and {outlook['blocked']} blocked. "
+        f"{title} · {outlook['forecasts']} frozen outlooks and {outlook['blocked']} blocked. "
         f"{coverage}",
         "", f"Bovada capture `{summary['capture']}`. Quote window from {parent['first_quote_utc']} "
         f"to {parent['last_quote_utc']}. Feature cutoff {summary['feature_cutoff']}. "

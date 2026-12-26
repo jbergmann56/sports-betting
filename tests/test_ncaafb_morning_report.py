@@ -69,6 +69,55 @@ class PrimaryReport(unittest.TestCase):
                              ("odds", "0"), ("odds", ""), ("quote_status", "SUSPENDED")):
             self.assertEqual(report.consensus_indices([dict(r, **{field: value}) for r in group]), [])
 
+    def test_effective_roles_across_combined_and_consensus_views(self):
+        from gambling.betsheets.ncaafb import master_sheet, morning_view, model_comparison
+        from gambling.betsheets.ncaafb_daily import render_ledger
+        from gambling.betsheets.ncaafb_workbook import write_workbook
+        from openpyxl import load_workbook
+        from io import BytesIO
+
+        clock = model_comparison.OVERRIDE_UTC
+        rows = [dict(model_version=m, period="Full Game", market="Moneyline", side="Away", event_id="1",
+                     selection="Team A", start_utc="2026-12-27T20:00:00Z", tip="2026-12-27 14:00 CT",
+                     date="2026-12-27", matchup="Team A @ Team B", outcome_id="o", market_id="m", quote_id="q",
+                     source_attempt_id="a", quote_source="Bovada", quote_as_of_utc=clock, received_utc=clock,
+                     score_utc=clock, line="", odds="120", quote_status="OFFERED_PREGAME", status_reason="Frozen",
+                     numeric_score_status="SCORED_EV", production="NO", ev=".01", tier="Research only",
+                     adjusted_kelly="0.0", full_kelly=".01", segment="ML", p_win=".46", p_loss=".54", p_push="0")
+                for m in report.CONSENSUS_MODELS]
+        with TemporaryDirectory() as root:
+            dest = Path(root)
+            daily.write_csv(dest / "all.csv", rows)
+            chat, export, _ = render_ledger(dest / "all.csv", research_models=report.RESEARCH)
+            export["consensus_indices"] = indices = report.consensus_indices(rows)
+            self.assertEqual(indices, [0, 1, 2])
+            export["reports"] = master_sheet.combined(rows, [], None, export)
+            info = dict(selection_utc=clock, listed_events=1, contracts=1, consensus_selections=1,
+                        positive_ev_summary=report.positive_summary(rows, report.PHASES),
+                        postseason_champion=True)
+            info[report.TITLE] = dict(forecasts=1, release=report.W8)
+            games = [{"event_id": "1", "Time CT": rows[0]["start_utc"], "Matchup": rows[0]["matchup"],
+                      "Away win": .46, "Home win": .54, "Away margin": -1}]
+            morning_view.write_board(dest, rows, [], info, report.RESEARCH, games, indices, export["rows"])
+            for page in ("betsheet.html", "three_model_moneylines.html"):
+                payload = (dest / page).read_text(encoding="utf-8").split("data-source>")[1].split("</script>")[0]
+                w8 = json.loads(payload)["rows"][2]
+                self.assertEqual((w8["model"], w8["role"], w8["adjusted"]), ("Postseason champion", "Champion", None))
+            write_workbook(chat, export, info, dest / "out.xlsx")
+            wb = load_workbook(BytesIO((dest / "out.xlsx").read_bytes()), read_only=True)
+            try:
+                for tab in ("Moneyline consensus", "All records", "Positive EV", master_sheet.SHEET):
+                    values = wb[tab].values
+                    keys = next(values)
+                    record, = [dict(zip(keys, line)) for line in values if line[keys.index("Model")] == "Postseason champion"]
+                    self.assertIn("Production-qualified", record["Qualification"])
+                    if tab != master_sheet.SHEET:
+                        self.assertIsNone(record["Adj. Kelly"])
+                        self.assertEqual(float(record["adjusted_kelly"]), 0)
+                        self.assertEqual(record["Postseason challenger EV"], .01)
+            finally:
+                wb.close()
+
     def test_unique_sides_and_games(self):
         six, seven = daily.PHASES
 

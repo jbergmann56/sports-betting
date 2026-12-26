@@ -46,8 +46,8 @@ A manual invocation does not certify a scheduled run.
    join the original three fixed paths. The two 8 a.m. validations keep
    their own sealed inputs, schedule and revisions.
 
-For an update install a tested commit with `scripts/install_ncaafb_refresh.ps1
--Repository $repository`. Check the task's working directory and previous
+For a coordinated update follow the [morning routine](../operations/morning-routine.md)
+and use the reviewed main revision. Check the task's working directory and previous
 task XML, verify the installed replay, and compare schedule and validation
 hashes. To roll back, restore the previous task definition saved in the
 versioned runtime. Leave historical run folders and validators intact.
@@ -87,3 +87,39 @@ historical clock was used only in the offline replay.
 - A temporary merge with the separate role change at `d8136de` passed 58
   override, publication and account-link tests. This compatibility check
   applied no migration and granted no change in authority.
+
+## Deployment and handoff
+
+The version 16 installation at `6856d1e769fc299aec15acae5c41adb95475351f`
+uses the same migration set, runner and model inputs as the previous runtime.
+The NCAAFB installer saved the old task definition. The existing 07:30 CT
+trigger, settings, principal, frozen input hashes and 08:00 automation
+and validation revisions matched all 26 checks. The installed offline
+replay returned INTACT for all 63 files. The next fresh combined publication
+will populate the two additional current paths. No old publication was replaced.
+
+While reconciling, PR #184 merged to `8d233f1d47fdd56c363ceb1bd0ed67f11169b1c7`.
+The integrated version 17 build uses its effective role resolver for the
+master, combined workbook, HTML and consensus, including unavailable W8
+Adjusted Kelly after 05:19 UTC on December 26. An effective-time fixture
+exercises the three model rows through both HTML files and all four workbook
+views, while retaining the original zero in the sealed diagnostic field.
+The pre-decision replay matched all six CSVs between builds, including
+the master and consensus files. All 345 NCAAFB tests passed on the integrated
+build. The 38 current-copy, shared layout, college basketball delivery and
+postseason override tests passed together.
+
+The full offline Python 3.13 discovery on the version 16 worktree ran
+2,027 tests with 257 skips and five unrelated failures. Three Windows
+file-lock errors in modeldata delta and the NFL local-path mismatch
+reproduced on the unmodified base. The NBA exporter failed to resolve
+Git HEAD during discovery and passed in a separate 17-test run.
+The basketball blocked-board template regression found during integration
+was fixed before the final offline discovery.
+
+For the next release, include this branch in the reviewed main build
+before running `scripts/apply_betsheet_update.ps1`. Coordinate all consumers
+of the shared scoring database. Installing only the version 17 NCAAFB
+runner would let its ingest apply migration 0017 while older jobs still
+expect version 16. Verify all runtime commit IDs and the first fresh primary
+receipt after the update. Confirm both validation jobs remain unchanged.

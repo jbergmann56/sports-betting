@@ -242,13 +242,20 @@ model rows. Each selection has three rows, one per release. Counts overlap
 the full positive view. Never sum the two views or combine their Kelly values.
 
 Require positive, unconditional EV for the identical offered pregame full-game
-moneyline from Phase 6, Phase 7 and the frozen postseason challenger. Compare
+moneyline from Phase 6, Phase 7 and the frozen W8 postseason release. Compare
 the event, team, side, kickoff, price, market, outcome, quote and source
 attempt with its timestamps. Reject missing, blocked, duplicate, conditional
 and conflicting signals. A suspended game or repeat appearance cannot qualify.
 An empty intersection still produces the view and column headers. A results-only
-run has no board. Agreement is a research filter with zero allocation.
+run has no board. Agreement is a filter and has no allocation of its own.
 The frozen inputs, R13-only path and both 8 a.m. validations are unchanged.
+
+On the version 17 runtime, use the effective-time rule in the
+[December 25 decision](../research/decisions/2026-12-25-ncaafb-postseason-champion-override.md).
+The consensus tab and inline view use the same rule as the master. Display
+the W8 champion with unavailable Adjusted Kelly from the decision forward.
+Keep the original research fields and comparison column names for replay.
+The matching gate always uses the sealed release identifiers.
 
 ## Moneyline rule, internal-SRS gate (2026-12-22)
 
@@ -297,3 +304,12 @@ Run seal: `ncaafb-refresh` calls `run_archive.seal` on the finished run folder (
 Evidence (cloud, Python 3.13.18, pandas 3.1.1, numpy 2.5.5, on copies of the PC runs made on Windows): `20261223T130003Z_ea7ae6cb` (300 rows) and `20261224T133003Z_7b39a7cf` (260 rows) REPRODUCED; inputs HASHES_MATCH, model archive and worker IDENTICAL, features, frozen rows and sheet values WITHIN_1E-9 (last-digit differences only, for example P(win) 0.45260497696575586 vs 0.452604976965756), feature receipt IDENTICAL. Research only; no score, tier, release, authorization or sizing change.
 
 NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
+
+### Postseason champion by user override (2026-12-25)
+
+From 2026-12-26 05:19 UTC the postseason W8 model (`NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220`) is the 2026 postseason moneyline champion, and the regular-season spread model and ML rule are challengers (Berg, 2026-12-25 23:19 CT; migration 0017; decision `docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md`).
+- **Master sheet:** positive-EV champion rows read "Production-qualified (user override 2026-12-25)" with Adjusted Kelly unavailable. Regular-season rows read "Challenger (user override 2026-12-25)".
+- **Daily board:** the role is Champion or Challenger, with one detail line per row.
+- **Unchanged:** rows scored before the override, the sealed study receipt (`production: NO`) and the ledger values.
+- **Coverage:** only the 31 sealed first-appearance bowl games are priced.
+- **Evidence against:** the December 20 evaluation kept the model in research; it is summarized in the decision record.

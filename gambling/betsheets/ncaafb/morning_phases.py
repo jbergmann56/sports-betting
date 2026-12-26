@@ -187,6 +187,7 @@ def publish_daily(paths, run):
         group = [r for r in added if r["model_version"] == version]
         summary[label] = dict(release=version, scored=sum(r["ev"] != "" for r in group),
                               positive=sum((r["ev"] or 0) > 0 for r in group))
+    summary["postseason_champion"] = any(map(model_comparison.champion, rows))
     summary["cash_windows"] = cash
     summary["consensus_selections"] = len(consensus) // len(morning_report.CONSENSUS_MODELS)
     summary[challenger.TITLE] = study
