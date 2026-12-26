@@ -1,6 +1,7 @@
 """Private regression fixture for the December 25–26 NFL Phase 6 snapshots."""
 import json
 import os
+import re
 import sqlite3
 import unittest
 from collections import Counter
@@ -9,6 +10,13 @@ from pathlib import Path
 
 
 class OriginalCoverage(unittest.TestCase):
+    def test_published_evidence_digest_format(self):
+        report = Path(__file__).resolve().parents[1] / "docs/research/nfl/2026-12-25-phase6-inventory.md"
+        hashes = re.findall(r"\b[0-9a-fA-F]{41,}\b", report.read_text(encoding="utf-8"))
+        self.assertEqual(len(hashes), 3)
+        for value in hashes:
+            self.assertRegex(value, r"^[0-9a-f]{64}$")
+
     @unittest.skipUnless(os.environ.get("NFL_PHASE6_SNAPSHOT"), "Private December 25 NFL snapshot required")
     def test_original_contract_inventory(self):
         # Import research dependencies only when the private snapshot is available.

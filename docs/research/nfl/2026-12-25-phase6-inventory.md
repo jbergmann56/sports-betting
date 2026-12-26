@@ -40,7 +40,7 @@ Set NFL_PHASE6_SNAPSHOT and GAMBLING_DATA_DIR to the private data root. The snap
 python -m unittest tests.test_nfl_phase6_inventory scripts.research.test_nfl_phase6_training scripts.research.test_nfl_phase6_overlap scripts.research.test_nfl_phase6_refunds tests.test_nfl_phase6 tests.test_nfl_phase6_grades tests.test_nfl_phase9 tests.test_nfl_phase10 tests.test_nfl_phase5
 ~~~
 
-65 tests passed in 4.487 seconds with zero skips.
+After adding the timing and digest checks, 67 tests passed in 4.894 seconds with zero skips. All three published SHA-256 values matched the private source files. The offline format test checks length and syntax only.
 
 ## December 26 feature timing audit
 
@@ -58,4 +58,4 @@ All 34 schedules agreed within each week on the prior regular-season game identi
 
 The 40 schedule, slate feature and slate model-input pins had no dataset version ID. All seven NFL dataset versions lacked available_from_utc. Both release training cutoffs remained null. File registration time and timestamped filenames cannot replace missing source receipts. No new admission or change in frozen authority.
 
-For the private audit, audit.json SHA-256 is c4664cb06064798fb0c504860d0b7bd5648751ac94be9f8f4ad67bacccf3f036a and fields.json SHA-256 is 48bbff16a91ea4369a44ee4a9e6123f07911d44fde89b3cd9575633a337a34dd. Both snapshot tests passed with NFL_PHASE6_SNAPSHOT set using python -m unittest tests.test_nfl_phase6_inventory. The second test checks archived hashes, all five fields, legacy labels and the four timing exceptions.
+For the private audit, audit.json SHA-256 is c4664cb06064798fb0c504860d0b7bd5648751ac94be9f8f4ad67baccf3f036a and fields.json SHA-256 is 48bbff16a91ea4369a44ee4a9e6123f07911d44fde89b3cd9575633a337a34dd. Both snapshot tests passed with NFL_PHASE6_SNAPSHOT set using python -m unittest tests.test_nfl_phase6_inventory. The second test checks archived hashes, all five fields, legacy labels and the four timing exceptions.
