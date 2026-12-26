@@ -1,0 +1,18 @@
+# NHL model research plan and progress
+
+**December 26, 2026 · 06:01 UTC evidence check · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
+
+**Next deadline:** Capture paired Day-0 OU V1 and V15 Conditional Count V6 forecasts before each December 26 puck drop. All 11 games were pregame at the schedule check. First scheduled start is **5:00 p.m. Central**. The December 22 overnight automation window has ended.
+
+| Workstream | Progress | Next step |
+|---|---|---|
+| Historical results and prices | Audited 1,086 missing fields across 1,009 pre-2023 games. Recovered 30 complete market dates covering 168 games and 504 two-sided ML/PL/OU markets across 2022–25. | Fill original gaps only when the source identifies the exact field and quote. |
+| Individual game models | Five of 16 completed games in the prospective window have verified pairs, all on Dec 21. This includes the four requested games. Day-0 beat Week 8 on all five puck-line forecasts. MomentumNHL had the lowest mean moneyline Brier error that date. | Enroll additional dates. Evaluate V15 versus Day-0 after the Jan 17 window closes. Continue season weighting, recency and external comparisons on verified data. |
+| Grand Salami | Reconciled ten V14 example slates against 75 official finals. On eight archived direct totals the model closest to market differed by season. | Verify aggregate settlement rules and test spread, ML and totals distributions on independent dates. |
+| Frozen registry and segment discovery | **Blocked.** The original dated v0.1 definitions and dispatch order are missing. On 25 time-eligible complete dates, 270 historical contracts match the structural target, but forecast issuance at the quote remains unverified. | Recover original rules and eligible forecasts, replay unchanged, then run Champion-independent discovery with chronological holdout, calibration against market, game/date clustering and multiple-testing controls. Assign A/B+/B/Lean/Pass research tiers only after validation. |
+| Adjusted Kelly | V13 describes the joint method. Original uncertainty inputs, dependence assumptions and a numerical reference solution remain unverified. | Recover and replay the approved method, then test out-of-sample log growth and drawdowns before sizing certification. |
+| Release governance | Frozen releases and original authorizations preserved. No promotion or production change. | Version any statistical modification separately and hand off only after chronological validation and approval. |
+
+**Latest source check:** Local SQLite contains seven V11 research registrations beyond the shared snapshot. They cover Dec 14–18 and include superseded editions. They added zero verified Dec 22/26 Day-0/V15 pairs. The next V11 audit is to establish which editions were delivered before play.
+
+[Full research package](nhl-plan-a-research-package-v2.md) · [Prospective enrollment](2026-12-26-nhl-prospective-enrollment.md) · [Latest SQLite audit](2026-12-26-nhl-local-run-registrations.md) · [Five-game model comparison](2026-12-22-nhl-five-game-influence.md)
