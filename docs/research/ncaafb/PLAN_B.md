@@ -969,3 +969,21 @@ Opening priorities reconciled:manual writer/originalruntime recovery unresolved;
 ## Night beginning December25 — opening plan
 
 [December25 night plan](NIGHT_20261225.md) recorded before analysis. Current HEAD5994bdae8fbf8242ac0f6cfcbac463f2ded296a6 remains latest verified checkpoint; intervening nights not verified. N25-1 inspect exact saved December21 research ZIP for original writer/runtime/input receipts; N25-2 later saved observations/chronology; N25-3 supported incremental validation only on new eligible evidence; N25-4 tests/sync/hourly checkpoint and06:00 close. Existing completed finals/ledger/paired studies and31-forward/274-training diagnostics remain closed. BroadB1–B5/B8Partial,B6/B7Pending; frozen authority unchanged.
+
+
+## December25 night,22:00 opening — N25-1/2/3 evidence checkpoint
+
+[Opening research](OPENING_RESEARCH_20261225.md) resumes verified5994bda after plan e6e846612051d119961d862065fe78593d68aa49, recorded before analysis at22:08:16Central. Exact688377-byte saved research ZIP inspected:37members,21input-manifest matches,15receipt-bound copies;0of11runtime references(10unique pins) bundled. Original manual/P6runtime/fit identity blockers remain;packaged model-fitting and optimizer code not executed.
+
+NewDec24original receipt/source/body hashes agree. Saved observation2026-12-24T13:30:04.056071Z has47events/18finals. Locked34roster:8exact-startfinals admitted,25pending,1start-changequarantine(ArizonaState–Washington01:30→01:40UTC).24canonical market records/48quote sides are8games,notadditional samples. Same8active-study games scored separately atown frozenprices. P7 ML/spread/total decisive Brier0.242665/0.359249/0.229866 versusmarket0.175416/0.246558/0.249209;allthree paired Brierintervalsspan0. ActiveBrier0.233235 versusownmarket0.174162. Immature recorded-lock diagnostic,notindependentlycertifiedprospectivevalidation;no promotion/cash/authoritychange.
+
+13focusedtests pass,0skipped;hash/path/identity/clockcorruption,Decimaloracle,syntheticpushseparation andexactreplay included. Initialstrictkickoffcheck exposeddiscrepancy;quarantineimplementedwithoutsourcerepair. Automationenabled/active hourly22–06Central;previous24returnedrecords no_update,notverifiedresearchcompletion,historytruncated. Currentopeningwasin_progressatlookup;no futureterminalclaim.
+
+- [x] N25-1 exact saved research-package bounded recovery/inventory.
+- [x] N25-2a neworiginalDec24source chain/34dispositions andstrictquarantine.
+- [x] N25-3a new8-gamefrozenP6/P7andseparateactiveoutcomediagnostic.
+- [ ] N25-2 later/cross-snapshotoriginalevidence andschedule-changechronology.
+- [ ] N25-3 remainingcohortvalidation onlyasneweligibleinputspermit.
+- [ ] N25-4 hourlycheckpoint/test/sync andDecember26,06:00close.
+- [ ] Originalmanual/runtime/fulltuples/fitidentity/independenttiming/Texas–Wakecrosswalkremainopen. BroadB1–B5/B8Partial,B6/B7Pending.
+- [ ] NEXT N25-2b recoverDec21lateandDec22/23originalscoreboardreceipts/bodies;check8admittedfinalsforconflicts andlocate401874411startchange01:30→01:40. Preservequarantineuntilsupporteddisposition;thenaddonlynewuniqueeligiblefinalsfromlaterobservations. KeepDecember25planacrossmidnight. No userdecisioncurrentlyneeded.

@@ -1,0 +1,389 @@
+{
+  "archive_bytes": 688377,
+  "archive_sha256": "723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5",
+  "categories": {
+    "derived_result_not_adopted": 8,
+    "documentation_log_or_transcription": 5,
+    "local_manifest_only_input": 6,
+    "receipt_bound_copy": 15,
+    "separate_analysis_source_not_executed": 3
+  },
+  "crc_pass": true,
+  "input_manifest_matches": 21,
+  "inventory": [
+    {
+      "bytes": 14208,
+      "category": "separate_analysis_source_not_executed",
+      "functions": [
+        "check",
+        "read",
+        "sha",
+        "audit",
+        "save",
+        "ratings",
+        "gates",
+        "priced",
+        "screening",
+        "fit_support",
+        "tilt",
+        "classify",
+        "metrics",
+        "interval",
+        "history",
+        "archived_comparison"
+      ],
+      "member": "plan_b.py",
+      "sha256": "62a2be32078db14fabd996fc5ef022e4f6c165343fba62d8f938567dfc63c76e"
+    },
+    {
+      "bytes": 1953,
+      "category": "separate_analysis_source_not_executed",
+      "functions": [
+        "test_archives",
+        "test_clock",
+        "test_refund",
+        "test_support",
+        "test_bad_year",
+        "test_push_sizing",
+        "test_shared_outcome",
+        "test_existing",
+        "test_cap",
+        "test_unknown",
+        "test_invalid",
+        "test_no_edge"
+      ],
+      "member": "test_plan_b.py",
+      "sha256": "f73d1d2eadecaae577f0752762ff4683dda1e7ff8740630246e3671ca37b0e0f"
+    },
+    {
+      "bytes": 1712,
+      "category": "separate_analysis_source_not_executed",
+      "functions": [
+        "joint_log",
+        "value",
+        "grad",
+        "fun"
+      ],
+      "member": "risk_research.py",
+      "sha256": "f9f7038600447e9d07f23cb98de63f1ec04b4c6041053e439ef4d000e191b26b"
+    },
+    {
+      "bytes": 610,
+      "category": "documentation_log_or_transcription",
+      "member": "school_reports.json",
+      "sha256": "a62736c7ec4e5aefd8502973adba3da9b0e25e6a970a39479296b1ab9220afd6"
+    },
+    {
+      "bytes": 1899,
+      "category": "documentation_log_or_transcription",
+      "member": "input_hashes.json",
+      "sha256": "4bfc2379eefde3b46a188933e1bd2bf26bac54d1b85b2f423d65f5a9112d78ab"
+    },
+    {
+      "bytes": 785,
+      "category": "documentation_log_or_transcription",
+      "member": "tests.log",
+      "sha256": "451cebf299317ccd74410da2b410d9efa0f91cc4623b3d3960d9be533767f801"
+    },
+    {
+      "bytes": 3361,
+      "category": "documentation_log_or_transcription",
+      "member": "run.log",
+      "sha256": "01c1687748f7cbad7a516adbad009551547bd21c8a5f1c5b9f2a9ae90c982934"
+    },
+    {
+      "bytes": 9534,
+      "category": "documentation_log_or_transcription",
+      "member": "NCAAFB_Plan_B_2026-12-21.md",
+      "sha256": "7e6d81dca46a689e4a3b85a47e34f9048950a77161dafc33f19bc5d6eb2b2788"
+    },
+    {
+      "bytes": 12340,
+      "category": "local_manifest_only_input",
+      "member": "data/team_context.csv",
+      "sha256": "1b68b4cb7d19d529666a1ab3c4657ea662e5e92bc6cc21e1c44e09c97a58f11b"
+    },
+    {
+      "bytes": 91318,
+      "category": "local_manifest_only_input",
+      "member": "data/ALL_62_GAMES_BOTH_MODEL_TIERS.csv",
+      "sha256": "cc2585b14081675478675785f0305e8feebdce3da18b69bded6f5943f9692a78"
+    },
+    {
+      "bytes": 1098,
+      "category": "receipt_bound_copy",
+      "member": "data/ncaafb_p6_inputs.json",
+      "sha256": "1fe624ac1f185258d33ece38ddd7dc628d5f5e2f58ea3089c9d31824fb2c0217"
+    },
+    {
+      "bytes": 667863,
+      "category": "receipt_bound_copy",
+      "member": "data/p6_validation.csv",
+      "sha256": "adbeecf23f6985f73297839985332a118da82d6531459e5c239ff4631be3b581"
+    },
+    {
+      "bytes": 157322,
+      "category": "local_manifest_only_input",
+      "member": "data/schedule.csv",
+      "sha256": "ea1ead871008e3033215da20135481c4dc5d4841b222c6c3e29d1cd408b2d238"
+    },
+    {
+      "bytes": 25930,
+      "category": "local_manifest_only_input",
+      "member": "data/weekly_ratings.csv",
+      "sha256": "7e02f1acfaeefcbacabaf98ec55787b36166030fc61d0330573061be6f69ada3"
+    },
+    {
+      "bytes": 9325,
+      "category": "local_manifest_only_input",
+      "member": "data/dec15_features.csv",
+      "sha256": "ad36c3bb248a68737550b2a353af2669ef07d3019ba6136215690edfa704416d"
+    },
+    {
+      "bytes": 1333,
+      "category": "local_manifest_only_input",
+      "member": "data/w11.csv",
+      "sha256": "7a18f942abe088d0390e4904dc0d1663523cd89745833a9fafe3a1d91a11ba7d"
+    },
+    {
+      "bytes": 6140,
+      "category": "receipt_bound_copy",
+      "member": "data/p6verified_receipt.json",
+      "sha256": "03804f0ae0dc08335a9c24dd9e028ee104aa3f4acd2aebee0ab81f480890f257"
+    },
+    {
+      "bytes": 39121,
+      "category": "receipt_bound_copy",
+      "member": "data/training.csv",
+      "sha256": "d31aaf3a0cfa0be64e1d07a96807348543c4ba0c5e6227407fbaf38ae4bfd1cd"
+    },
+    {
+      "bytes": 839177,
+      "category": "receipt_bound_copy",
+      "member": "data/p7_season_tests.csv",
+      "sha256": "9e5551b2a5fa31dbf6b328230c2bb3bab8c48dd4bfb7cd1d5d6300cfbcdde672"
+    },
+    {
+      "bytes": 946,
+      "category": "receipt_bound_copy",
+      "member": "data/w8/parameters.json",
+      "sha256": "ffd560d67c42378ec1385fa12b986bf9d4cac4a43991d72458812ee35f6f2577"
+    },
+    {
+      "bytes": 2352,
+      "category": "receipt_bound_copy",
+      "member": "data/w8/december.csv",
+      "sha256": "664fa0b5d3031c04c7817180c1defd9471c72286ef2b502b0c81fb90ca2c06df"
+    },
+    {
+      "bytes": 1988,
+      "category": "receipt_bound_copy",
+      "member": "data/w8/receipt.json",
+      "sha256": "9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17"
+    },
+    {
+      "bytes": 1313,
+      "category": "receipt_bound_copy",
+      "member": "data/w8/excluded.csv",
+      "sha256": "ec2d2de5292502e83fbaf87b85d29510b21c45141c0fcb6ce81b6b8a20ae515a"
+    },
+    {
+      "bytes": 12065,
+      "category": "receipt_bound_copy",
+      "member": "data/w8/forward.csv",
+      "sha256": "2a216c8bf30b1c92e436cbcb9a0c4ad5d95c92064223dc68ace20db9739973d1"
+    },
+    {
+      "bytes": 56203,
+      "category": "receipt_bound_copy",
+      "member": "data/w8/historical.csv",
+      "sha256": "3c924fec4afdd8d2742368917dbc3fb206f40c95a27bcc21b33a3ffb375fbec0"
+    },
+    {
+      "bytes": 33340,
+      "category": "receipt_bound_copy",
+      "member": "data/p7/bowls.csv",
+      "sha256": "7833415783c0ff78cf704149895fc9c95fbdfa1234fc62055732c79b9fe33b13"
+    },
+    {
+      "bytes": 180847,
+      "category": "receipt_bound_copy",
+      "member": "data/p7/forward.csv",
+      "sha256": "4b8bf279c2e85e02ceea1aa51446713b9fbc862c5d50c75f98c8eafdd9b8b9c9"
+    },
+    {
+      "bytes": 1494,
+      "category": "receipt_bound_copy",
+      "member": "data/p7/lock.json",
+      "sha256": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b"
+    },
+    {
+      "bytes": 221693,
+      "category": "receipt_bound_copy",
+      "member": "data/p7/november.csv",
+      "sha256": "31dc760af9473759d3e880e9873e48524fc0cf4a70e7435dc19a84e647385727"
+    },
+    {
+      "bytes": 1470,
+      "category": "derived_result_not_adopted",
+      "member": "results/srs.csv",
+      "sha256": "9e4d7ff7ffb241b85acf2ee831cc7ef466d8e801ecdcccd566a1a9713bdd6078"
+    },
+    {
+      "bytes": 2024,
+      "category": "derived_result_not_adopted",
+      "member": "results/unofficial_school_comparison.csv",
+      "sha256": "711b16db80a2e22f8e14baf88729bacbfc25baac31491ea042b850c763b65cbc"
+    },
+    {
+      "bytes": 40741,
+      "category": "derived_result_not_adopted",
+      "member": "results/postseason_grid.csv",
+      "sha256": "99898fcbd18f4106ef56f829b38e1f2e549cad4b2317fe97212eb9885e127b47"
+    },
+    {
+      "bytes": 652,
+      "category": "derived_result_not_adopted",
+      "member": "results/archived_market.csv",
+      "sha256": "1e0f883235a1c03dc4105a278154e627b49c350967f6c46e609d5e71c221a7d0"
+    },
+    {
+      "bytes": 853,
+      "category": "derived_result_not_adopted",
+      "member": "results/paired_summary.csv",
+      "sha256": "cc094ad43732b4c839f10fb5074e67351921e21c2f2895b99e4d0bb8edf63425"
+    },
+    {
+      "bytes": 2454,
+      "category": "derived_result_not_adopted",
+      "member": "results/context.csv",
+      "sha256": "f44f4718fc668d97dcbdc61e55b7a79b912d7147d5ebd2fad5cf96ccc191c709"
+    },
+    {
+      "bytes": 361,
+      "category": "derived_result_not_adopted",
+      "member": "results/dependence.csv",
+      "sha256": "6e12785126cbd88298945b55838ae441e5ab3ab1eb713c1c8c53243387674510"
+    },
+    {
+      "bytes": 1193,
+      "category": "derived_result_not_adopted",
+      "member": "results/archived_quote_brier.csv",
+      "sha256": "689600cec53a242378cbbda9da677e89cc748c739447da832f35f477243eb987"
+    }
+  ],
+  "limits": [
+    "Package copy identity is not independent historical possession.",
+    "No packaged code, fitting, sizing or previous performance analysis executed.",
+    "School-report JSON is a transcription without an observation receipt; not admitted as original final evidence."
+  ],
+  "members": 37,
+  "missing_referenced_payloads": [
+    {
+      "member": "data/w8/quote_evidence.csv",
+      "sha256": "a26361ace687ca6923b3a00f0d12def2b6019dfa0c9c6f082c94f35100cd9d8e"
+    },
+    {
+      "member": "data/w8/review.json",
+      "sha256": "8fc772d0dea1f75d94a31c8510a66a3419e3bb12e1ebb271c31e8fa33314aaec"
+    },
+    {
+      "member": "data/p7/calibration.json",
+      "sha256": "a3b8ad757f73fd8412a58d61a0f6799bc7c2d4625e791ef8e9c083a1f6ce8a76"
+    },
+    {
+      "member": "data/p7/evaluation.json",
+      "sha256": "f3884c7aacf722fdabc842642b7e7b80c6553ccd08182b19d8b8b1aff21d92ab"
+    },
+    {
+      "member": "data/p7/excluded_board.csv",
+      "sha256": "f3dea1d9403a5c718b0b3fd0f6edb163c9ca659bd217770692f5c35a8ab96133"
+    },
+    {
+      "member": "data/p7/excluded_november.csv",
+      "sha256": "cb8cd623879b20e44d2afc402226aa4c775425a0311df1aa59a516adeb7a7030"
+    }
+  ],
+  "receipt_bound_members": 15,
+  "runtime_references": [
+    {
+      "exact_members": [],
+      "group": "P6",
+      "name": "ncaafb_p6.py",
+      "sha256": "37fe1feb9b15569f01e3159ea5cfd0d3576f2b4ca903e5612d3eb741b590a34c"
+    },
+    {
+      "exact_members": [],
+      "group": "P6",
+      "name": "ncaafb_p6_check.py",
+      "sha256": "79eca9784ae3f51728d796f5f9de7eead09514b249fb64abe34062d64d86ff37"
+    },
+    {
+      "exact_members": [],
+      "group": "P6",
+      "name": "ncaafb_p6_report.py",
+      "sha256": "07c4412a51b04d796907192d6a6271199145493df2c769d4511214f0d3ba2020"
+    },
+    {
+      "exact_members": [],
+      "group": "P7",
+      "name": "ncaafb_p7.py",
+      "sha256": "64f5f57e99d5095074f19fdc9fa87ff0c7d98e8f9330bfbe4c2dbf2d19ecdbb9"
+    },
+    {
+      "exact_members": [],
+      "group": "P7",
+      "name": "ncaafb_p7_forward.py",
+      "sha256": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a"
+    },
+    {
+      "exact_members": [],
+      "group": "P7",
+      "name": "ncaafb_p7_prices.py",
+      "sha256": "15649cf796677d0ff1a01a0f1fdfcde23568b5c50aab886306d7644805598a55"
+    },
+    {
+      "exact_members": [],
+      "group": "active",
+      "name": "bowl_candidates.py",
+      "sha256": "289944665c6a16503258bcecc512d8897a0de269278e13210222acfc1fe09e55"
+    },
+    {
+      "exact_members": [],
+      "group": "active",
+      "name": "ncaafb_p6.py",
+      "sha256": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b"
+    },
+    {
+      "exact_members": [],
+      "group": "active",
+      "name": "ncaafb_p6_report.py",
+      "sha256": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9"
+    },
+    {
+      "exact_members": [],
+      "group": "active",
+      "name": "ncaafb_p7_forward.py",
+      "sha256": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a"
+    },
+    {
+      "exact_members": [],
+      "group": "active",
+      "name": "producer",
+      "sha256": "bf5f8972dde480ac1429242c4f2e622bdeb19c4baac09243b174faafdcb2efd2"
+    }
+  ],
+  "unbundled_historical_parent_inputs": [
+    "holdout.csv",
+    "schedule_2015.csv",
+    "schedule_2016.csv",
+    "schedule_2017.csv",
+    "schedule_2018.csv",
+    "schedule_2019.csv",
+    "schedule_2021.csv",
+    "schedule_2022.csv",
+    "schedule_2023.csv",
+    "schedule_2024.csv",
+    "schedule_2025.csv"
+  ]
+}

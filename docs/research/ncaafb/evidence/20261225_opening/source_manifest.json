@@ -1,0 +1,66 @@
+{
+  "additional_leads": {
+    "daily_root": "1SZk8SBfj3OB-SzwR3L951sm5m1Sd-RNk",
+    "dec21_late_folder": "1CCAtQ65Mm3EK54DNKqxM5wEON3nxm0Y6",
+    "dec22_folder": "1j00dYh53twb-3E26aDElyKxl6CFuROzt",
+    "dec23_folder": "1B8-MCfJ8v1YnCLEA71U5xDr1k2PXdc-7",
+    "dec24_folder": "1MSiUrx4yuSQfv6t8gxfG2teqU6vOyWH4",
+    "dec25_direct_folder_found": false,
+    "direct_entries": 24,
+    "late_receipt_sha256": "b59afdb78d39dc64eba1e9c500cb493e25aa805b3c6978ecd8d99c825c8bcc9e",
+    "late_sources_sha256": "070d54e7d62fed0af8194c5fb991ce71be09b483e08050dc94bfbd1a26146496",
+    "limits": "Later source/review metadata identify future audit leads. Do not double-count reported two finals or adopt metrics without original observation admission.",
+    "review_id": "1DPiOQmBwN75ppMrhSPVVEIxZVKzHVK6k",
+    "review_metrics_adopted": false,
+    "review_observed": "2026-12-22T14:03:22.857003Z",
+    "review_reported_verified": 2,
+    "review_sha256": "dd77eb13b1fd51cefa33c35ef7730f9aea6fa3a3d4ea9b1830fc60b77fc24b66"
+  },
+  "baseline_commit": "5994bdae8fbf8242ac0f6cfcbac463f2ded296a6",
+  "code_hashes": {
+    "n25_forward_outcomes.py": "863032a0c558449d440b7ac7442ba930b84a5b4bb7d9d9f213bfa8d5731223fd",
+    "n25_package_audit.py": "7d07861b43fa5459275dcd58f07931c37105029e8baa0c621100d93f98e5710c",
+    "test_n25_evidence.py": "886ebcec6e51bd68ba1286dce508b7cf9ade47fb622ad1ee0c8517542a6e7704"
+  },
+  "night": "2026-12-25",
+  "observation_run": {
+    "folder_id": "19ogz-Orz7rZXlrDNBiygsWegj3YNvZ_f",
+    "receipt": {
+      "drive_id": "1i-HGvWV31OdgvSL2EiF0N2dzVcd62zL4",
+      "sha256": "929d8a2d4b29fc9fe3564c5ef7fe2e5d16cc7726407d940e64845fc28638e6b1"
+    },
+    "run": "20261224T133003Z_7b39a7cf",
+    "scoreboard": {
+      "bytes": 819884,
+      "drive_id": "1jEiW4tKxEZUmrMRUGupry5rOAVdcwUqd",
+      "observed": "2026-12-24T13:30:04.056071+00:00",
+      "sha256": "cbd0e5cab38ba14747de9ca2f3d54c22688b8878cbbc4095def9cc72255f2f04",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500"
+    },
+    "sources": {
+      "drive_id": "1fhg6R9VL3bbcYHWhn3IIXduy0txL_KVg",
+      "sha256": "085adcd59feb61d3fbcec99a47c593d61bb3b7f585a1007fc6a9cc04f65d8e6d"
+    }
+  },
+  "opening_commit": "e6e846612051d119961d862065fe78593d68aa49",
+  "privacy": "Original ZIP/data extracts, full runtime receipts with account fields, private URLs and account sources not committed. Only safe inventory, public event outcomes, research scores and selected provenance retained.",
+  "saved_package": {
+    "created_modified_at": "2026-12-22T06:01:08.012947Z",
+    "file_id": "file_0000000042b481f5a51d0a747ef66195",
+    "library_file_id": "libfile_9bb655dee1ac8191966ddcb899f0e8b9",
+    "limits": "Provider search version_id null; local downloader identity metadata version0. No independent creation/possession certification.",
+    "local_identity_version": 0,
+    "name": "NCAAFB_Plan_B_Research_2026-12-21.zip",
+    "search_version_id": null,
+    "sha256": "723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5",
+    "size_bytes": 688377
+  },
+  "tests": {
+    "command": "python3 -m unittest -v test_n25_evidence.py",
+    "focused_methods": 13,
+    "full_application_suite_run": false,
+    "passed": 13,
+    "skipped": 0,
+    "synthetic_tests_are_observations": false
+  }
+}

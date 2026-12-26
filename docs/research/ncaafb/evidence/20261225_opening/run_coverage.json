@@ -1,0 +1,14 @@
+{
+  "night": "2026-12-25",
+  "timezone": "America/Chicago",
+  "schedule_enabled": true,
+  "schedule_status": "active",
+  "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20261204T220000\nRRULE:FREQ=HOURLY;BYHOUR=22,23,0,1,2,3,4,5,6;BYMINUTE=0\nEND:VEVENT",
+  "current_opening_scheduled_for": "2026-12-26T04:00:00Z",
+  "current_opening_started_at": "2026-12-26T04:04:05.036858Z",
+  "current_opening_recorded_status": "in_progress",
+  "previous_records_returned": 24,
+  "previous_returned_no_update": 24,
+  "history_has_more": true,
+  "limits": "Only newest25 task records inspected. Prior no_update states are not verified research completion or proof of failure. Current opening was in_progress during lookup; later terminal state not claimed."
+}
