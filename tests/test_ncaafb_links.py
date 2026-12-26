@@ -365,6 +365,15 @@ class MasterSheet(unittest.TestCase):
         self.assertEqual(row[ms.CONSENSUS], "No")
         self.assertEqual(row["Bet Status"], "UNKNOWN: ACCOUNTS_DB_NOT_FOUND")
 
+    def test_removed_signal_is_listed_with_dashes(self):
+        from gambling.betsheets.ncaafb import master_sheet as ms
+        change = dict(event_id="e9", matchup="A @ B", market="Moneyline", side="Away", model=P6, change="PRICE",
+                      signal="DROPPED_POSITIVE", old_line="", line="", old_odds="300", odds="250", old_ev="0.2", ev="-0.01")
+        rows = ms.table([], [change], None)
+        self.assertEqual(len(rows), 2)  # REMOVED row and the NOTE row
+        self.assertEqual((rows[0]["Signal Status"], rows[0]["Adjusted Kelly"], rows[0]["Qualification"]), ("REMOVED", ms.DASH, "Pass"))
+        self.assertEqual(ms.removed_rows([change], {("e9", "Moneyline", "Away", P6)}), [])
+
     def test_signal_and_bet_status_rules(self):
         from gambling.betsheets.ncaafb import master_sheet as ms
         row = dict(event_id="e1", market="Moneyline", side="Away", model_version=P6, line="", odds="320",

@@ -1605,3 +1605,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - [x] Integrated #177 via #186 at 25081a5. All four checks passed. Replayed 30 capture rows and 852 manual rows from the isolated install with runtime assets. Verified 1,764 historical windows. No matching Established history for the December 23 control.
 - [x] Shared calendar across both paths. Checked 56 dates against the 2027 schedule. Added pinned capture evidence for V5 and T-Rank with a research worksheet. Ran python -m unittest with all tests/test_ncaabb*.py modules and tests.test_cli_morning on the pinned interpreter. 512 ran, 510 passed, 2 skipped.
 - [ ] Full feature certification needs original timed transition vectors and parity of prior and slope inputs. Live comparison coverage needs the original same-capture V5 and T-Rank receipts. See [NCAABB](docs/sports/ncaabb.md).
+
+- 2026-12-26: NCAAFB master sheet adds REMOVED rows (standard Signal Status); tests: NCAAFB subset 346 OK (5 skipped). Interactive filters (Role, Signal, Status, Bet status) come from the shared inline template.

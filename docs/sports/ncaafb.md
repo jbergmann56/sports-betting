@@ -313,3 +313,5 @@ From 2026-12-26 05:19 UTC the postseason W8 model (`NCAAFB_POSTSEASON_W8_ACTIVE_
 - **Unchanged:** rows scored before the override, the sealed study receipt (`production: NO`) and the ledger values.
 - **Coverage:** only the 31 sealed first-appearance bowl games are priced.
 - **Evidence against:** the December 20 evaluation kept the model in research; it is summarized in the decision record.
+
+NCAAFB master_betsheet_pos_ev lists signals positive in the previous run and not positive now as Signal Status REMOVED, values from the change record, other columns dashed (2026-12-26).

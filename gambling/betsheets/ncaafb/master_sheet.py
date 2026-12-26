@@ -12,7 +12,7 @@ from typing import Optional
 from zoneinfo import ZoneInfo
 
 from . import cash_view
-from .model_comparison import OVERRIDE_RECORD, champion, overridden, role
+from .model_comparison import OVERRIDE_RECORD, ROLES, champion, overridden, role
 
 SHEET = "master_betsheet_pos_ev"
 CT = ZoneInfo("America/Chicago")
@@ -151,8 +151,30 @@ def _project(rows, changes, accounts_db):
         })
         indexed[i] = out[-1]
     out.sort(key=lambda r: (r["Game Time CT"] or "", -(r["EV"] or 0)))
+    out.extend(removed_rows(changes, {(str(r.get("event_id")), r.get("market"), r.get("side"), r.get("model_version"))
+                                      for r in rows if (_num(r.get("ev")) or 0) > 0 and r.get("numeric_score_status") == "SCORED_EV"}))
     out.append({"Matchup": "NOTE", "Selection": " | ".join(f"{k}: {v}" for k, v in REASONS.items())})
     return out, indexed
+
+
+def removed_rows(changes: list[dict], still_positive: set) -> list[dict]:
+    """Signals positive in the previous run and not positive now (Signal Status REMOVED). Values are the previous
+    run's where the change record has them; every other column is a dash. Never counted as a current signal."""
+    out = []
+    for c in changes:
+        key = (str(c.get("event_id")), c.get("market"), c.get("side"), c.get("model"))
+        if c.get("signal") != "DROPPED_POSITIVE" or key in still_positive:
+            continue
+        label = ROLES.get(c.get("model"), (c.get("model"), "Research"))
+        line = c.get("line") or c.get("old_line")
+        row = {name: DASH for name in STANDARD + ADDITIONS}
+        row.update({"Matchup": c.get("matchup"), "Selection": f"{c.get('side')} {line}".strip(), "Market": c.get("market"),
+                    "Model": label[0], "Model Role": label[1], "EV": _num(c.get("ev")) if _num(c.get("ev")) is not None else DASH,
+                    "Qualification": "Not evaluated" if _num(c.get("ev")) is None else "Pass",
+                    "Signal Status": "REMOVED", "Line": line or DASH,
+                    "American Odds": _num(c.get("odds")) if _num(c.get("odds")) is not None else DASH})
+        out.append(row)
+    return out
 
 
 def table(rows: list[dict], changes: list[dict], accounts_db: Optional[Path]) -> list[dict]:
