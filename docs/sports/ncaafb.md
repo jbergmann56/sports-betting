@@ -147,7 +147,7 @@ model. R13 spread, moneyline and total decision rules are unchanged.
 
 ## Daily Phase 6 and Phase 7 comparison
 
-The 7 a.m. Central task runs `python -m gambling ncaafb-refresh --include-phases`.
+The 7:30 a.m. Central task runs `python -m gambling ncaafb-refresh --include-phases`.
 Fresh `ncaafb-refresh` runs now default to this same combined output.
 Open `betsheet.html`, `standardized_betsheet.xlsx` or `analysis_report.md` in
 the dated run directory. The morning report and JSON log lead with positive
@@ -181,7 +181,7 @@ Run the morning integration tests with the model dependencies installed
 and `NCAAFB_DATA` set to the private data root for the locked-board replay.
 The basic command and results-only tests also run without model libraries.
 
-### Frozen postseason challenger in the 7 a.m. view
+### Frozen postseason challenger in the 7:30 a.m. view
 
 The same `--include-phases` command also reads the [December 20 study](../research/decisions/2026-12-20-ncaafb-postseason-challenger.md)
 from `postseason_w8_active_20261220_v1`. The installer verifies the receipt,
@@ -212,3 +212,104 @@ workbook. Positive away margin means the away team is projected to win by
 that many points. Neither the 34-game Phase 7 validation nor the 31-game
 postseason validation consumes this presentation. Both retain their original
 8 a.m. Central monitoring, grading inputs and locked revisions.
+
+### One run for both assistants
+
+Claude and Codex use the same installed morning job and the same sealed board.
+For a request to show the existing sheet, resolve `NCAAFB_current.json` under
+`data/daily/NCAAFB`. Its `run_dir` points to `daily_betsheet`. Open the parent
+run's `analysis_report.md` and verify `primary_receipt.json` and the archive
+before displaying that run's eight-column board. Use the same capture and
+quote IDs for any comparison. Check the manifest for locked or stale copies.
+A missing board, unavailable model or incomplete publication must stay explicit.
+
+For a fresh board use the installed runner described in the
+[parity record](../reconciliation/2026-12-26-ncaafb-betsheet-parity.md).
+It preserves the results refresh, capture evidence, R13 worker, Phase 6,
+Phase 7, W8, account coverage, comparison tabs and line-history ingest.
+The master sheet, workbook, shared HTML and consensus projections all use
+the same combined ledger. Keep diagnostic allocation distinct from the
+master's unavailable portfolio sizing. No separate chat scorer is needed.
+
+### Three-model moneyline consensus
+
+Every combined 7:30 a.m. Central board opens on **Positive EV**. Choose
+**View → Three-model moneyline consensus** or open the link above the
+filters. The same selections appear in the **Moneyline consensus** workbook
+tab, `three_model_moneylines.html` and `three_model_moneylines.csv`.
+The morning report links both files and counts distinct selections and
+model rows. Each selection has three rows, one per release. Counts overlap
+the full positive view. Never sum the two views or combine their Kelly values.
+
+Require positive, unconditional EV for the identical offered pregame full-game
+moneyline from Phase 6, Phase 7 and the frozen W8 postseason release. Compare
+the event, team, side, kickoff, price, market, outcome, quote and source
+attempt with its timestamps. Reject missing, blocked, duplicate, conditional
+and conflicting signals. A suspended game or repeat appearance cannot qualify.
+An empty intersection still produces the view and column headers. A results-only
+run has no board. Agreement is a filter and has no allocation of its own.
+The frozen inputs, R13-only path and both 8 a.m. validations are unchanged.
+
+On the version 17 runtime, use the effective-time rule in the
+[December 25 decision](../research/decisions/2026-12-25-ncaafb-postseason-champion-override.md).
+The consensus tab and inline view use the same rule as the master. Display
+the W8 champion with unavailable Adjusted Kelly from the decision forward.
+Keep the original research fields and comparison column names for replay.
+The matching gate always uses the sealed release identifiers.
+
+## Moneyline rule, internal-SRS gate (2026-12-22)
+
+`python -m gambling.betsheets.ncaafb.ml_rule --board BOARD --schedule SCHEDULE --output OUT.json` scores the original W8+ moneyline rule with the favorite's SRS taken from the engine (`internal_srs.py`), per Berg's 2026-12-22 decision. Research only; not part of `ncaafb-refresh`. Cutoff 10 is not recalibrated on this scale. See the [decision record](../research/decisions/2026-12-22-ncaafb-internal-srs-moneyline-gate.md).
+## User-paste pre-bet links (linker /8, 2026-12-23)
+
+The 2026-12-15 pasted bowl board is read under the separate `user_paste_prebet` basis (attribution spec). Rows match on Bovada team names only, because the paste states no time zone. The board has no scored rows, so a link can only be `PASTE_MISSING_PROBABILITY`. No ticket on the 2026-12-22 import qualifies. These links never change the daily sheet's cash cells.
+
+
+The 4W and YTD columns of the shared eight-column view now read verified original pre-bet links (see the NCAAFB section of `docs/betsheets/attribution-spec.md`). Figures are research-cohort history by release, market and segment, and every row of a cohort shows the same figure. A dash means unavailable, with the reason in the row's detail and in `cash_window_status`. Run `accounts import` then `accounts link` before the daily refresh, or the cells stay empty.
+
+The YTD cash cell also accepts `VERIFIED_TRACKED` (complete from the first reconciled export date); the coverage text names the start.
+
+### Workbook cash datapoints (2026-12-22)
+
+The daily workbook now includes typed 4W/YTD cash columns and the `Account cash` and `Cash link coverage` sheets
+(`cash_view.report_tables`). Figures come only from the linked original pre-bet tickets of the private accounts database; when it
+is missing or has no link run the sheets state the status instead. No change to model scoring or tiers.
+
+### Model Comparison and SP+ Benchmark sheets (2026-12-22)
+
+`ncaafb/model_comparison.py` builds both sheets from sealed ledger rows; no rescoring, no change to tiers or permissions.
+
+SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
+
+### Standard short sheet (2026-12-22)
+
+`ncaafb/master_sheet.py` builds `master_betsheet_pos_ev` from sealed ledger rows and the read-only accounts database; no scoring change.
+
+### Scheduled run order (2026-12-24)
+
+Finals fetch, then capture and score, then `ingest --all`; see `docs/operations/morning-routine.md`. The seal and `reproduce` are below.
+
+Run seal: `ncaafb-refresh` calls `run_archive.seal` on the finished run folder (2026-12-24).
+
+### Run reproduction (2026-12-25)
+
+`python -m gambling reproduce <data/daily/NCAAFB/<date>/<run id>> [--r13-archive <zip>]` re-runs the frozen R13 worker on a stored run and writes nothing to it (`gambling/pipeline/ncaafb_archive.py`):
+
+1. `run_archive.verify`: INTACT, UNSEALED (runs before 12/24) or MODIFIED. MODIFIED fails.
+2. The run's inputs and outputs (`model_input.csv`, `board_input.json`, `playoff_input.csv`, `features.csv`, `playoff_features.csv`, `frozen_output.json`, `all.csv`) must match the SHA-256 in `run_receipt.json`. Any mismatch stops before rescoring.
+3. The R13 archive must be the one the run used (`archive_sha256`), and `bowl_worker.py` must match the recorded hash (LF or Windows CRLF form).
+4. The worker runs in a temporary folder with the run's own feature cutoff and observation time (`bowls.run_frozen(..., freeze=...)`; the default is unchanged).
+5. `features.csv`, `frozen_output.json` rows and the model values on `all.csv` (P(win), P(push), conditional values, EV, Full and Adjusted Kelly, keyed by tip, matchup, market, side and model) are compared with `run_archive.compare_rows`: IDENTICAL or WITHIN_1E-9 passes. A results-only run reports NOT_SCORED.
+
+Evidence (cloud, Python 3.13.18, pandas 3.1.1, numpy 2.5.5, on copies of the PC runs made on Windows): `20261223T130003Z_ea7ae6cb` (300 rows) and `20261224T133003Z_7b39a7cf` (260 rows) REPRODUCED; inputs HASHES_MATCH, model archive and worker IDENTICAL, features, frozen rows and sheet values WITHIN_1E-9 (last-digit differences only, for example P(win) 0.45260497696575586 vs 0.452604976965756), feature receipt IDENTICAL. Research only; no score, tier, release, authorization or sizing change.
+
+NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
+
+### Postseason champion by user override (2026-12-25)
+
+From 2026-12-26 05:19 UTC the postseason W8 model (`NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220`) is the 2026 postseason moneyline champion, and the regular-season spread model and ML rule are challengers (Berg, 2026-12-25 23:19 CT; migration 0017; decision `docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md`).
+- **Master sheet:** positive-EV champion rows read "Production-qualified (user override 2026-12-25)" with Adjusted Kelly unavailable. Regular-season rows read "Challenger (user override 2026-12-25)".
+- **Daily board:** the role is Champion or Challenger, with one detail line per row.
+- **Unchanged:** rows scored before the override, the sealed study receipt (`production: NO`) and the ledger values.
+- **Coverage:** only the 31 sealed first-appearance bowl games are priced.
+- **Evidence against:** the December 20 evaluation kept the model in research; it is summarized in the decision record.

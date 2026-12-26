@@ -195,6 +195,12 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   full_market: bool = True, board: Optional[dict] = None,
                   accounts_db: Optional[Path] = None, compare_previous: bool = True,
                   dunks_probabilities: Optional[Path] = None,
+                  dunks_page: Optional[Path] = None, dunks_captured_utc: Optional[str] = None, dunks_url: Optional[str] = None,
+                  dunks_fetch: bool = False, dunks_fetcher: Optional[Callable] = None,
+                  forecastcard_page: Optional[Path] = None, forecastcard_captured_utc: Optional[str] = None,
+                  forecastcard_url: Optional[str] = None, forecastcard_fetch: bool = False,
+                  forecastcard_fetcher: Optional[Callable] = None,
+                  espn_bpi_dir: Optional[Path] = None, espn_bpi_root: Optional[Path] = None,
                   bref_fallback: bool = False, bref_getter: Optional[Callable] = None,
                   run_dir: Optional[Path] = None, previous_dir: Optional[Path] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
@@ -213,6 +219,15 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
 
     N6: ``dunks_probabilities`` attaches documented external pregame probabilities (JSON
     records as in ``nba_fullmarket.apply_baseline_probabilities``; stored and hashed, never authorizing).
+    ``dunks_page`` (a D&T games page saved before the board, with ``dunks_captured_utc``) or ``dunks_fetch`` (a
+    best-effort fetch at run time) fill D&T moneyline EV from the published win probability
+    (``nba_dunks.apply_page``); the page bytes are stored and hashed; failures become row reasons, never a block.
+    ``forecastcard_page``/``forecastcard_fetch`` do the same for The Forecast Card (theforecastcard.com), Berg's
+    chosen live pregame external baseline (2026-12-25 decision); its own column (``Forecast Card EV``/``Status``)
+    never overwrites or relabels D&T, which stays wired for postgame/retrospective comparison only.
+    ``espn_bpi_dir`` (a folder written by ``nba_espn_bpi.capture``) or ``espn_bpi_root`` (the captures folder: the
+    newest BPI capture covering the slate that finished before this run starts) fill ESPN BPI moneyline EV
+    (``nba_espn_bpi.apply_capture``); comparison only, every file hash-checked; problems become row reasons.
     ``bref_fallback`` extends the history from Basketball-Reference monthly schedules when the recorded ESPN finals
     leave it more than the scorer's 7-day limit behind; raw pages are stored and hashed in the run folder.
     """
@@ -363,6 +378,71 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                     raise PipelineError(f"{name} probabilities: {exc}") from exc
                 external[name] = {"sha256": _sha(inputs / f"{name}_probabilities.json"), "rows_matched": matched,
                                   "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
+        if dunks_page is not None or dunks_fetch:
+            from gambling.pipeline import nba_dunks
+            if dunks_page is not None:
+                if not dunks_captured_utc:
+                    raise PipelineError("--dunks-page needs --dunks-captured-at (UTC time the page was saved)")
+                page = nba_dunks.load_page(Path(dunks_page).read_bytes(), dunks_captured_utc,
+                                           dunks_url or nba_dunks.PAGE_URL.format(date=slate), http_status=200)
+            else:
+                page = (dunks_fetcher or nba_dunks.fetch_page)(slate)
+            (inputs / "dunks_threes_page.html").write_bytes(page["bytes"])
+            events = {q.event_id: (q.away, q.home, q.start_utc) for q in quotes}
+            counts = nba_dunks.apply_page(fm_rows, page, events)
+            external["dunks_threes_page"] = {
+                "url": page["url"], "captured_utc": page["captured_utc"], "http_status": page["http_status"],
+                "sha256": page["sha256"], "error": page["error"], "games_parsed": len(page["games"]),
+                "rows": counts["rows"], "rows_with_dt_ev": counts["valid"], "by_reason": counts["by_reason"],
+                "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
+        from gambling.pipeline import nba_forecastcard
+        page = None
+        if forecastcard_page is not None or forecastcard_fetch:
+            if forecastcard_page is not None:
+                if not forecastcard_captured_utc:
+                    raise PipelineError("--forecastcard-page needs --forecastcard-captured-at (UTC time the page was saved)")
+                page = nba_forecastcard.load_page(Path(forecastcard_page).read_bytes(), forecastcard_captured_utc,
+                                                  forecastcard_url or nba_forecastcard.PAGE_URL.format(date=slate),
+                                                  http_status=200)
+            else:
+                page = (forecastcard_fetcher or nba_forecastcard.fetch_page)(slate)
+        else:
+            page = nba_forecastcard.recent_snapshot(out_root, slate, started)
+        if page is not None:
+            (inputs / "forecastcard_page.html").write_bytes(page["bytes"])
+            events = {q.event_id: (q.away, q.home, q.start_utc) for q in quotes}
+            counts = nba_forecastcard.apply_page(fm_rows, page, events)
+            external["forecastcard_page"] = {
+                "url": page["url"], "captured_utc": page["captured_utc"], "http_status": page["http_status"],
+                "sha256": page["sha256"], "error": page["error"], "games_parsed": len(page["games"]),
+                "rows": counts["rows"], "rows_with_ev": counts["valid"], "by_reason": counts["by_reason"],
+                "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
+        if espn_bpi_dir is not None or espn_bpi_root is not None:
+            from gambling.pipeline import nba_espn_bpi
+            bpi_dir = Path(espn_bpi_dir) if espn_bpi_dir is not None else \
+                nba_espn_bpi.latest_capture(espn_bpi_root, slate, started)
+            bpi = None              # none found: every row says "no ESPN BPI capture taken before this run"
+            if bpi_dir is not None:
+                try:
+                    bpi = nba_espn_bpi.load_capture(bpi_dir)
+                except (OSError, ValueError, KeyError) as exc:   # never blocks the sheet; every row says why
+                    bpi = dict(folder=str(bpi_dir), capture_sha256=None, started_utc=None, finished_utc=None,
+                               games=[], errors=[f"UNREADABLE: {type(exc).__name__}: {exc}"],
+                               error=f"UNREADABLE: {exc}")
+            bpi_counts = nba_espn_bpi.apply_capture(fm_rows, bpi, {q.event_id: (q.away, q.home, q.start_utc)
+                                                                   for q in quotes})
+            if bpi is not None:
+                external["espn_bpi"] = {
+                    "capture": str(bpi_dir), "capture_json_sha256": bpi["capture_sha256"],
+                    "started_utc": bpi["started_utc"], "finished_utc": bpi["finished_utc"],
+                    "games_parsed": len(bpi["games"]), "errors": bpi["errors"],
+                    "rows": bpi_counts["rows"], "rows_with_bpi_ev": bpi_counts["valid"],
+                    "by_reason": bpi_counts["by_reason"], "status": nba_espn_bpi.STATUS_LABEL}
+                dest = inputs / "espn_bpi"       # the files the EV came from, inside the sealed run folder
+                dest.mkdir()
+                for f in sorted(Path(bpi_dir).iterdir()) if Path(bpi_dir).is_dir() else []:
+                    if f.is_file():
+                        (dest / f.name).write_bytes(f.read_bytes())
         fmp.mark_groups(fm_rows)
         fmp.attach_windows(fm_rows, actual)
         _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.delivery_columns(fm_rows))

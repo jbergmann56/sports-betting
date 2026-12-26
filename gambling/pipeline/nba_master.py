@@ -27,17 +27,19 @@ from gambling.accounts.cash_windows import FIELDS, HEADERS
 
 NAME = "master_betsheet_pos_ev"
 COLUMNS = ["Date", "Game Time CT", "Matchup", "Selection", "American Odds", "Market", "Model", "Model Role", "Segment/Tier", "EV Basis",
-           "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "P&L Current To", "Full Kelly",
+           "EV", "Forecast Card EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count", "P&L Current To", "Full Kelly",
            "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status", "Signal Status",
-           *HEADERS, "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
-NOTE = ("4W covers the last four complete Monday–Sunday weeks in Central time. YTD starts January 1. "
+           *HEADERS, "D&T EV", "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)", "Look-back Bet Count (research)"]
+NOTE = ("4W covers the last four complete Monday–Sunday weeks in Central time. Tracked YTD begins "
+        "September 19, 2026 CT or September 20 where opening-day evidence is absent. "
+        "See YTD start CT for the verified period. Later years start January 1. "
         "Only reconciled original tickets count. Repeated cohorts overlap. A dash means unavailable. "
         "Adjusted Kelly: the release's recorded calculation where one exists (see Adjusted Kelly Basis); otherwise an "
         "uncalibrated shadow of 1/4 x Full Kelly. Neither is a recommended stake. Actual Cash P&L counts only wagers linked to this release, market and tier before they were placed, as of P&L Current To: the cutoff of the last weekly P&L summary (Tuesday Bovada export). "
         "Look-back columns are retrospective research: settled tickets the current release would qualify today, not "
         "the result of following these picks, and never added to actual cash.")
 MISSING = "—"
-SIGNED_PCT, PCT = ("EV", "D&T EV"), ("Full Kelly", "Adjusted Kelly")
+SIGNED_PCT, PCT = ("EV", "Forecast Card EV", "D&T EV"), ("Full Kelly", "Adjusted Kelly")
 MONEY = ("4W P&L ($)", "YTD P&L ($)", "Actual Cash P&L", "Cash P&L per Bet", "Look-back Cash P&L (research)", "Look-back P&L per Bet (research)")
 COUNT = ("4W bets", "YTD bets", "Historical Bet Count", "Look-back Bet Count (research)")
 
@@ -150,6 +152,7 @@ def _row(r: dict, *, off_board: bool = False) -> dict:
         "EV Basis": "Native tier (frozen)" if native else "Broad V3 calibrated (research)",
         "Evidence": "Provisional" if partial or r.get("source_kind") == "USER_PASTED" else (r.get("quote_freshness") or MISSING),
         "EV": _num(r.get("ev" if native else "research_ev")),
+        "Forecast Card EV": _num(r.get("nba_forecastcard_ev")),
         "D&T EV": _num(r.get("nba_dunks_threes_ev")),
         "Actual Cash P&L": _num(r.get("cash_pnl")), "Cash P&L per Bet": _num(r.get("cash_pnl_per_bet")),
         "Historical Bet Count": _num(r.get("cash_n_bets")),
@@ -171,25 +174,39 @@ def _is_research(r: dict) -> bool:
     return r.get("ev_signal_basis") not in (None, "", "ORIGINAL_MODEL")
 
 
+_STATUS_RANK = {"CHANGED": 3, "EXISTING": 2, "NEW": 1}
+
+
 def _merge_research(rows: list[dict]) -> list[dict]:
-    """A broad V3 research signal is one signal per contract, not one per frozen release: the R4 and R3 rows of the
-    same contract carry the same V3 probability. Show it once, as V3 research, with each release's frozen tier."""
-    out, seen = [], {}
+    """A broad V3 research signal is one signal per contract, not one per frozen release. Show it once, as V3
+    research, with each release's frozen tier.
+
+    The V3 probability can differ slightly by release (12/25: LAL -1 was +2.22% on the R3 row, +2.18% on R4), and the
+    per-release Signal Status can differ when only one release's row signalled before (R3 CHANGED, R4 NEW after the
+    line moved). Neither splits the contract: the champion (R4) row's values are shown when present, and the status is
+    the most informative one (CHANGED, then EXISTING, then NEW)."""
+    groups, order, out = {}, [], []
     for r in rows:
         if not _is_research(r):
-            out.append(r)
+            out.append(("row", r))
             continue
-        key = tuple(str(r.get(k)) for k in ("event_id", "market", "side", "line", "american_odds",
-                                            "nba_signal_status"))
-        tier = f"{r['model_release_id'].split('_')[1] if '_' in r['model_release_id'] else r['model_release_id']} " \
-               f"{r.get('research_tier') or r.get('original_tier') or 'NONE'}"
-        if key in seen:
-            seen[key]["_frozen_tiers"].append(tier)
+        key = tuple(str(r.get(k)) for k in ("event_id", "market", "side", "line", "american_odds"))
+        if key not in groups:
+            groups[key] = []
+            out.append(("group", key))
+        groups[key].append(r)
+    merged_rows = []
+    for kind, item in out:
+        if kind == "row":
+            merged_rows.append(item)
             continue
-        merged = {**r, "_frozen_tiers": [tier]}
-        seen[key] = merged
-        out.append(merged)
-    return out
+        members = groups[item]
+        tiers = [f"{m['model_release_id'].split('_')[1] if '_' in m['model_release_id'] else m['model_release_id']} "
+                 f"{m.get('research_tier') or m.get('original_tier') or 'NONE'}" for m in members]
+        rep = next((m for m in members if str(m.get("model_release_id", "")).startswith("NBA_R4")), members[0])
+        status = max((m.get("nba_signal_status") for m in members), key=lambda v: _STATUS_RANK.get(v, 0))
+        merged_rows.append({**rep, "nba_signal_status": status, "_frozen_tiers": tiers})
+    return merged_rows
 
 
 def master_rows(positive: list[dict], removed: Optional[list[dict]] = None,
@@ -211,7 +228,7 @@ def unavailable_reasons(rows: list[dict], v1_rows: list[dict]) -> list[str]:
         vals = sorted({str(r.get(col)) for r in v1_rows if r.get(col) not in (None, "")})
         return "; ".join(v[:160] for v in vals[:3]) or "not recorded"
     out = []
-    checks = [("D&T EV", "nba_dunks_threes_status"),
+    checks = [("Forecast Card EV", "nba_forecastcard_status"), ("D&T EV", "nba_dunks_threes_status"),
               ("Actual Cash P&L", "cash_coverage"),
               ("4W P&L ($)", "nba_cash_4w_status"), ("YTD P&L ($)", "nba_cash_ytd_status"),
               ("Look-back Cash P&L (research)", "cash_retro_basis")]
@@ -242,7 +259,7 @@ def _text(col: str, v) -> str:
 
 def _pair(row, label):
     n, pnl = row[label + " bets"], row[label + " P&L ($)"]
-    if row[label + " coverage"] == "VERIFIED" and n is not None and pnl is not None:
+    if row[label + " coverage"] in ("VERIFIED", "VERIFIED_TRACKED") and n is not None and pnl is not None:
         return dict(bets=n, pnl=pnl)
     return None
 
@@ -257,7 +274,7 @@ def write_inline(path, positive, all_rows):
               and (_num(r.get("research_ev")) or 0) <= 0]
     for r in active + others:
         v = _row(r)
-        external = v["D&T EV"]
+        external = v["Forecast Card EV"]
         details = [
             f"{v['Model']} · {v['EV Basis']} · {r.get('ev_basis') or MISSING}",
             f"{v['Qualification']} · original tier {r.get('original_tier')} · {v['Evidence']}",
@@ -270,7 +287,9 @@ def write_inline(path, positive, all_rows):
             f"YTD from {v['YTD start CT'] or MISSING} CT · {v['YTD coverage'] or MISSING}",
             f"Cash through {_current_to(v['Cash cutoff UTC']) or MISSING} · {v['Cash cohort'] or MISSING} "
             f"· import {v['Cash import']} · link run {v['Cash link run']}",
+            r.get("nba_forecastcard_status") or "Forecast Card unavailable for this run",
             r.get("nba_dunks_threes_status") or MISSING,
+            f"ESPN BPI EV {_text('EV', _num(r.get('nba_espn_bpi_ev')))} · {r.get('nba_espn_bpi_status') or MISSING}",
         ]
         rows.append(dict(utc=r.get("start_time_utc"), time=f"{v['Date']} {v['Game Time CT']} CT",
                          game=v["Matchup"], contract=v["_contract"], bet=v["Selection"], market=v["Market"],
@@ -279,11 +298,14 @@ def write_inline(path, positive, all_rows):
                          diagnostic=v["Adjusted Kelly"] is not None, role=v["Model Role"], status=v["Qualification"],
                          signal=v["Signal Status"], movement=r.get("new_vs_previous"), betStatus=v["Bet Status"],
                          four=_pair(v, "4W"), year=_pair(v, "YTD"), details=details,
-                         comparison="Positive D&T only" if external and external > 0 else "Other / unavailable"))
+                         comparison="Positive Forecast Card only" if external and external > 0 else "Other / unavailable"))
     rows.sort(key=lambda r: (r["utc"] or "~", r["game"]))
     dates = sorted({r["time"].split()[0] for r in rows})
-    meta = dict(title="NBA · " + " / ".join(dates), subtitle="Central time · American odds · original signals",
-                benchmark="Dunks & Threes", rows=rows, showRole=True, comparisonFilter=True,
+    starts = sorted({str(r["nba_cash_ytd_start_ct"]) for r in all_rows or positive
+                     if r.get("nba_cash_ytd_start_ct") and str(r["nba_cash_ytd_start_ct"]).startswith("2026-09-")})
+    coverage = " · Tracked YTD from " + ", ".join(starts) + " CT" if starts else ""
+    meta = dict(title="NBA · " + " / ".join(dates), subtitle="Central time · American odds · original signals" + coverage,
+                benchmark="Forecast Card", rows=rows, showRole=True, comparisonFilter=True,
                 note="* Diagnostic Kelly. " + NOTE)
     payload = json.dumps(meta, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     identity = "|".join(sorted({str(r.get("run_id") or r.get("start_time_utc")) for r in all_rows or positive}))
@@ -358,7 +380,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}.bar{display:flex;gap:14
 <label>Sort by <select id="sort"><option>Game Time CT</option><option>EV</option><option>Actual Cash P&amp;L</option>
 <option>4W P&amp;L ($)</option><option>YTD P&amp;L ($)</option><option>Cash P&amp;L per Bet</option></select></label>
 <label><input type="checkbox" id="new"> New signals only</label>
-<label><input type="checkbox" id="baseline"> Positive D&amp;T only</label>
+<label><input type="checkbox" id="baseline"> Positive Forecast Card only</label>
 <label><input type="checkbox" id="detail"> Show details</label>
 <label><input type="checkbox" id="cash" checked> Historical cash</label>
 <button id="reset">Reset filters</button></div>
@@ -379,7 +401,7 @@ function draw(){
  const columns=(el("detail").checked?Object.keys(ROWS[0]||{}).filter(c=>!c.startsWith("_")):COLS)
     .filter(c=>el("cash").checked||!/(P&L|Bet Count|^4W |^YTD |^Cash )/.test(c));
  const v=ROWS.filter(r=>Object.entries(filters).every(([id,c])=>!el(id).value||r[c]===el(id).value)
-   &&(!el("new").checked||r["Signal Status"]==="NEW")&&(!el("baseline").checked||r["D&T EV"]>0));
+   &&(!el("new").checked||r["Signal Status"]==="NEW")&&(!el("baseline").checked||r["Forecast Card EV"]>0));
  el("head").replaceChildren();
  for(const c of columns){
    const th=document.createElement("th");th.textContent=c;
@@ -411,7 +433,7 @@ def write_html(path: Path, rows: list[dict], notes: list[str], *, compact=False)
     columns = COLUMNS + ["Evidence"]
     if compact:
         columns = ["Date", "Game Time CT", "Matchup", "Selection", "American Odds", "Model", "Segment/Tier",
-                   "EV", "D&T EV", "Full Kelly", "Adjusted Kelly", "Actual Cash P&L", "Cash P&L per Bet",
+                   "EV", "Forecast Card EV", "Full Kelly", "Adjusted Kelly", "Actual Cash P&L", "Cash P&L per Bet",
                    "Qualification", "Evidence", "Signal Status"]
     page = (_HTML.replace("__COLS__", json.dumps(columns)).replace("__ROWS__", json.dumps(data).replace("</", "<\\/"))
             .replace("__NOTES__", json.dumps([NOTE] + notes).replace("</", "<\\/")).replace("__NUM__", json.dumps(kinds)))

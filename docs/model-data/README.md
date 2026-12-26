@@ -194,6 +194,7 @@ and `wager_links` row hashes unchanged. Full capture and score provenance is in
 - Rows store values as text in source order: lossless, but not typed. Typed projections (odds, features) are a later migration.
 - **Size:** each source is stored once as chunks and once as parsed rows. Importing the NCAABB externals (the 51.6 MB master plus the 29.6 MB schedule) grows the file by about 260 MB; the proof copy went from 42 MB to 304 MB. The user decided the master stays in the live database. Appends add only their delta.
 - The NCAABB master carries user-observation flags (`CONTAINS_USER_OBSERVATION_FLAGS`). A snapshot that includes it must not be shared publicly.
+- Owner decision D4 (2026-12-22): exchange snapshots **include** `CONTAINS_USER_OBSERVATION_FLAGS` sources (bet-status flags with zero stakes). They are private to the Drive exchange. Account tables, cash fields and private paths are still withheld.
 - `md_dataset_rows.game_key` is not a foreign key, because `events` is keyed by `(batch_id, sport, event_id)` and a game appears in many batches. Joins go through `md_rows_by_game`.
 
 ## NFL R2 candidate import (draft, 2026-11-28)

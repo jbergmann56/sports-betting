@@ -8,7 +8,22 @@ import re
 from scripts.verify_nfl_run import verify_saved
 
 
+# Owner setting 2026-12-22 (scripts/betsheet_schedule.json): from the day the setting was deployed, the Gambling NFL
+# task runs once a day at 7:30 AM CT, regular season only. Earlier days keep the triggers registered at the time.
+SETTING_FROM = date(2026, 12, 23)
+SETTING_FILE = Path(__file__).with_name("betsheet_schedule.json")
+
+
+def _setting_slots(day):
+    nfl = json.loads(SETTING_FILE.read_text(encoding="utf-8"))["sports"]["NFL"]
+    if not date.fromisoformat(nfl["season"]["start"]) <= day <= date.fromisoformat(nfl["season"]["end"]):
+        return []
+    return [datetime.strptime(f"{day} {t}", "%Y-%m-%d %I:%M %p") for t in nfl["tasks"]["Gambling NFL"]]
+
+
 def slots(day):
+    if day >= SETTING_FROM:
+        return _setting_slots(day)
     times = ["07:30"]
     if day.weekday() in (0, 3):
         times.append("18:15")
@@ -50,7 +65,8 @@ def inspect_log(log, end):
         if not stamp <= run_ct < next_slot[slot]:
             issues.append(f"{stamp} run {run} outside scheduled interval")
             continue
-        if f"recorded NFL:{week}:{run}:" not in block or f"pinned NFL_LIVE_{run}_{week}:" not in block:
+        pinned = (f"pinned NFL_LIVE_{run}_{week}:" in block or f"pinned NFL_LIVE_MO_{run}_{week}:" in block)
+        if f"recorded NFL:{week}:{run}:" not in block or not pinned:
             issues.append(f"{stamp} missing ledger or pin confirmation")
         expected[slot].append((week, run))
     for slot, matches in expected.items():
@@ -78,18 +94,29 @@ def check(data, end, commit=None):
                 issues.append(f"{run} missing, different or dirty reviewed revision")
             if result["source"] != "PUBLIC_FEED_CAPTURE":
                 issues.append(f"{run} source was not a captured feed")
-            if result["pipeline"] != "gambling.pipeline.nfl/4" or not (folder / "betsheet_interactive.html").is_file():
+            if result["pipeline"] not in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5") or not (folder / "betsheet_interactive.html").is_file():
                 issues.append(f"{run} does not demonstrate the v4 interactive candidate")
     return dict(through_ct=str(end), scheduled_completions=len(runs), issues=issues,
                 verified=verified, status="REVIEW_REQUIRED" if issues else "READY_FOR_OWNER_REVIEW")
 
 
+def _day(text):
+    if text == "yesterday":
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Chicago")).date() - timedelta(days=1)
+    return date.fromisoformat(text)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
-    parser.add_argument("--through", type=date.fromisoformat, required=True)
-    parser.add_argument("--commit", help="Full deployed Git SHA, required for readiness")
+    parser.add_argument("--through", type=_day, required=True, help="YYYY-MM-DD, or 'yesterday' (Central)")
+    parser.add_argument("--commit", help="Full deployed Git SHA, required for readiness; 'HEAD' = this checkout")
     args = parser.parse_args()
-    report = check(args.data, args.through, args.commit)
+    commit = args.commit
+    if commit == "HEAD":
+        import subprocess
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    report = check(args.data, args.through, commit)
     print(json.dumps(report, indent=2))
     raise SystemExit(int(bool(report["issues"])))

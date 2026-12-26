@@ -32,6 +32,19 @@ and goes through `docs/handoff/RESEARCH_TO_DEVELOPMENT.md`, not a code PR.
 
 Not committed because the repository is public and the master contains user-observation flags (`actual_bet_status`; stakes are zero). Source: `GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip` (SHA-256 `77d76377…c46a`, 18,786,561 bytes). Extract it and set `GOLDEN_EXTERNAL_DIR` to the extracted root; the harness verifies each external file's SHA-256 before use. These inputs move to the model-input database (`docs/model-data/`) once it is validated.
 
+### Recovered without the original package (2026-12-22)
+
+The original `GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip` was not found. Both external files were recovered by hash from other sources:
+
+| File | SHA-256 (matches the manifest) | Recovered from |
+| --- | --- | --- |
+| `NCAABB/basketball_audit/v4/NCAABB_DB_CLEAN_REBUILT_2021_2025.csv` (51,585,899 bytes) | `9d2e77c0…f179` | `G:\My Drive\Analytics\Gambling\backup_files\SAP_v06_Gambling_COMPLETE_2026-11-26.zip` (`0efe2724…1d8d`), member `…/originals/recovered_archives/`. The Dec 8 Drive inventory lists two more identical copies |
+| `NCAABB/nov01_v4_inputs/mbb_schedule_2026.csv` (29,557,108 bytes) | `4d3a8671…9ac6` | Public SportsDataverse release `sportsdataverse-data`, tag `espn_mens_college_basketball_schedules`, retrieved 2026-12-22. It covers the completed 2025–26 season, so the asset was unchanged since the Nov 1 run |
+
+`powershell -ExecutionPolicy Bypass -File scripts\recover_ncaabb_golden_inputs.ps1` rebuilds both into the git-ignored `data\archives\golden_external`. It removes any file whose hash does not match. With `GOLDEN_EXTERNAL_DIR` set there, `NCAABB_V4_20261101` **PASSED** on 2026-12-22 (Linux, Python 3.13.18, pinned environment): ratings 365×8 and inputs 13×62 exact, scored markets 35×60 with max difference 3.6e-15. All five golden fixtures now replay.
+
+Do not pass these externals to `python -m gambling.modeldata golden` on the live database yet. The master is registered `CONTAINS_USER_OBSERVATION_FLAGS`, and outbox redaction leaves `GOLDEN_FIXTURE` pins in place, so it would be copied into exchange snapshots. See the owner decision in ROADMAP (consolidated status, D4).
+
 ## Commands
 
 ```bash

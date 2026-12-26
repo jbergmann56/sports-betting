@@ -138,3 +138,7 @@ Phase 5 certificate, document the agreed recertification interval and integratio
 approved changes, and explicitly record operational acceptance with release, data and review
 identities. Record any unresolved Phase 6–9 restrictions without granting implicit approval.
 Neither passing CI nor a successful rehearsal constitutes owner acceptance.
+
+## December 22, 2026: nfl/5 runtime deploy
+
+`scripts/deploy_nfl_runtime.ps1 -Commit <sha>` creates a locked, detached worktree `nfl-v5-runtime-20261222` at the reviewed commit. It confirms where the runtime writes data (`GAMBLING_DATA_DIR`, or a data link in the old runtime) and stops if it can't tell. It shares the old runtime's `.venv` (v5 adds no dependencies), checks the pipeline is `gambling.pipeline.nfl/5`, runs smoke tests, saves the current task XML under `data\backups\`, and re-registers "Gambling NFL" from the new worktree. Settings are unchanged. The triggers come from the updated `register_nfl_task.ps1`, which adds Saturday 12/26 at 2:30 and 6:00 PM for the 3:30 and 7:00 PM games. Rollback: `scripts\deploy_nfl_runtime.ps1 -Rollback` re-registers from `nfl-v4-runtime-20261218` (`f9bbae6`). Week 18 kickoffs are still placeholders; recheck triggers around 2027-01-04. The deploy is a runtime change, so the seven-day clean window restarts after it.

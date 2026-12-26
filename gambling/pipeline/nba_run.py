@@ -50,6 +50,18 @@ def previous_for_slate(out_root: Path, slate: str, before_run_id: str) -> Option
     return max(cands, key=lambda p: p.parent.parent.name if p.parent.name == "slates" else p.name)
 
 
+SCHEDULE_SETTING = Path(__file__).resolve().parents[2] / "scripts" / "betsheet_schedule.json"
+POSTSEASON = "POSTSEASON_OUT_OF_SCOPE"
+
+
+def regular_season_end(setting: Path = SCHEDULE_SETTING) -> Optional[str]:
+    """The NBA regular season's last day (Central) from the bet-sheet timetable setting, or None if unreadable."""
+    try:
+        return json.loads(Path(setting).read_text(encoding="utf-8"))["sports"]["NBA"]["season"]["end"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], *,
                   dates: Optional[list[str]] = None, board: Optional[dict] = None,
                   now: Optional[datetime] = None, previous_lookup=previous_for_slate, **daily_kwargs) -> dict:
@@ -66,7 +78,14 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
     run_dir = Path(out_root) / RUNS / today / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     slates, rows, removed, problems, current_to = {}, [], [], {}, set()
+    season_end = regular_season_end()
     for slate in sorted(dates):
+        if season_end and slate > season_end:
+            # Owner decision 2026-12-25 ("same approach as NFL"): the frozen R4/R3 releases are regular-season models;
+            # play-in and playoff dates are outside their scope, so they are not scored, by schedule or by hand.
+            problems[slate] = (f"{POSTSEASON}: after the regular season (ends {season_end}, "
+                               f"scripts/betsheet_schedule.json); the frozen releases are regular-season only")
+            continue
         if board is None and not priced_games(Path(quotes_csv), "NBA", slate) and not any(
                 nba_partial.paired(_read_rows(Path(quotes_csv)), slate)):
             # A future date can be listed before any market has paired prices.
@@ -79,6 +98,9 @@ def run_nba_board(quotes_csv: Path, out_root: Path, scoring_db: Optional[Path], 
                               run_dir=sdir, previous_dir=prev, **daily_kwargs)
         except PipelineError as exc:
             problems[slate] = str(exc)
+            continue
+        except Exception as exc:  # noqa: BLE001 - one date's scorer failure never discards the dates already sealed
+            problems[slate] = f"SCORER_FAILED: {type(exc).__name__}: {str(exc)[-300:]}"
             continue
         slates[slate] = {"dir": f"slates/{slate}", "manifest_sha256": run_archive._sha(sdir / "manifest.json"),
                          "previous": str(prev) if prev else None, "rows": m["outputs"]["rows"],

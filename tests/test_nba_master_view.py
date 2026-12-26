@@ -31,10 +31,22 @@ RESEARCH = row(ev_signal_basis="RESEARCH_BROAD_V3", market="Total", selection="O
 
 
 class MasterView(unittest.TestCase):
+    def test_external_comparisons_stay_separate(self):
+        from gambling.pipeline.nba_master import write_inline
+        import json
+        data = [row(nba_forecastcard_ev=0.13, nba_dunks_threes_ev=-0.05)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "inline.html"
+            write_inline(path, data, data)
+            payload = json.loads(path.read_text(encoding="utf8").split("data-source>")[1].split("</script>")[0])
+        self.assertEqual(payload["benchmark"], "Forecast Card")
+        self.assertEqual(payload["rows"][0]["external"], 0.13)
+        self.assertEqual(master_rows(data)[0]["D&T EV"], -0.05)
+
     def test_required_fields_in_order(self):
         self.assertEqual(COLUMNS[:22], [
             "Date", "Game Time CT", "Matchup", "Selection", "American Odds", "Market", "Model", "Model Role", "Segment/Tier",
-            "EV Basis", "EV", "D&T EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
+            "EV Basis", "EV", "Forecast Card EV", "Actual Cash P&L", "Cash P&L per Bet", "Historical Bet Count",
             "P&L Current To", "Full Kelly", "Adjusted Kelly", "Adjusted Kelly Basis", "Qualification", "Bet Status",
             "Signal Status"])
         self.assertEqual(COLUMNS[22:26], ["4W bets", "4W P&L ($)", "YTD bets", "YTD P&L ($)"])
@@ -89,6 +101,16 @@ class MasterView(unittest.TestCase):
         rows = master_rows([r4, r3])
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["Segment/Tier"], "V3 broad Total (frozen tier: R4 Pass, R3 NONE)")
+
+    def test_research_signal_once_when_status_and_ev_differ(self):
+        """12/25: the line moved, so the R3 row was CHANGED and the R4 row NEW, with V3 EV 2.22% vs 2.18%."""
+        r3 = {**RESEARCH, "model_release_id": "NBA_R3_20261029", "release_role": "CHALLENGER", "research_tier": "Pass",
+              "nba_signal_status": "CHANGED", "research_ev": 0.0222}
+        r4 = {**RESEARCH, "research_tier": "Pass", "nba_signal_status": "NEW", "research_ev": 0.0218}
+        rows = master_rows([r3, r4])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["Signal Status"], rows[0]["EV"]), ("CHANGED", 0.0218))
+        self.assertEqual(rows[0]["Segment/Tier"], "V3 broad Total (frozen tier: R3 Pass, R4 Pass)")
 
     def test_removed_signals_are_listed(self):
         gone = row(nba_signal_status="REMOVED", ev=-0.01)

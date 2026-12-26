@@ -8,10 +8,10 @@ The owner's final Create NHL Betsheet decision on December 19, 2026 supersedes p
 2. **Bet** combines selection, line, market and signed American odds.
 3. **Model / Tier** combines the model and original tier. Preserve the exact release ID and tier in details.
 4. **Model EV** uses the verified model value and preserves its basis.
-5. **External EV** uses the named sport benchmark (NFL nfelo, NHL PuckCast, NBA Dunks & Threes, NCAABB T-Rank, NCAAFB approved comparison when available). Only use comparable sourced values.
+5. **External EV** uses the named sport benchmark (NFL nfelo, NHL PuckCast, NBA Forecast Card for pregame moneylines (Dunks & Threes retained separately for retrospective analysis), NCAABB T-Rank, NCAAFB approved comparison when available). Only use comparable sourced values.
 6. **Full Kelly** includes Adjusted Kelly beneath it with any diagnostic label.
 7. **4W Bets/P&L** combines verified ticket count and net dollars for the latest four available reconciled weeks, advancing with each new reconciled week.
-8. **YTD Bets/P&L** combines verified ticket count and net dollars from January 1 through the same evidence cutoff.
+8. **YTD Bets/P&L** combines verified ticket count and net dollars from the [tracked start](tracked-cash.md) through the same evidence cutoff. For 2026 label tracked YTD and state the verified start. September 19 is the earliest allowed Central date. Verified coverage currently begins September 20. Later years begin January 1.
 
 Use one row per original signal, positive model EV and all eligible model roles by default. Sort by UTC start and present Central time. Keep modest horizontal scrolling. Include Role and Status as filters along with model, tier, market and applicable signal, movement and bet status filters. Allow all rows, reset and sorting by start, EV, Kelly and cash. Expand the matchup for prior line, odds, EV, movement, scoring notes, model ID, basis and permissions. Keep weekly columns and P&L per bet out of the eight visible columns. NFL places the verified original segment count and P&L per bet in expanded details. Set showRole to true for an additional role and status line in the model cell.
 
@@ -24,3 +24,8 @@ Populate a private copy of [the shared template](all-sports-inline.html) from ve
 Check chronological order, eight headers, values, distinct contracts, role and status filters, row expansion, cash coverage and reset against the ledger. Deliver directly in chat with full exports available separately. Where interactive display is unavailable, disclose the limitation and show the same eight columns in chat.
 
 Optional NFL fields are edge (a short model EV annotation) and history (summary strings, optional closing text in close, and chronological ticks with trailing source identifiers). Build the detail panel on first expansion. Other sports can omit both fields.
+
+For combined NCAAFB boards, the optional `consensusLabel` adds the three-model
+moneyline consensus choice to View. Only rows marked `consensus: true` by
+the verified export and having positive model EV qualify. Keep Positive EV
+as the default. A dedicated consensus board already contains the subset.

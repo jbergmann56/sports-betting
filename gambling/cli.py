@@ -51,6 +51,25 @@ def cmd_parlays(args, paths: Paths) -> int:
 
 # -- capture -----------------------------------------------------------------
 
+def _publish_current(paths, sport: str, run_dir: Path) -> None:
+    """Copy a new sheet to data/daily/<SPORT>/<SPORT>_..._current.* (owner setting 2026-12-22). Never raises."""
+    try:
+        from .pipeline.current_copy import publish_quietly
+        publish_quietly(paths.data_dir / "daily", sport, run_dir)
+    except Exception as exc:  # a convenience copy must never fail a run
+        print(f"  {sport} _current copy not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
+def _seal_ncaafb_run(run: Path) -> None:
+    """Write run_archive.json (path, bytes, SHA-256 of every file) once the run folder is complete. Never raises."""
+    try:
+        from .pipeline import run_archive
+        digest = run_archive.seal(run)
+        print(f"  NCAAFB run sealed: {run / run_archive.ARCHIVE_INDEX} sha256 {digest}", file=sys.stderr, flush=True)
+    except Exception as exc:  # a seal problem is reported, never a failed sheet
+        print(f"  NCAAFB run not sealed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
 def cmd_ncaafb_refresh(args, paths: Paths) -> int:
     import subprocess
     from .betsheets.ncaafb.bowls import refresh
@@ -68,11 +87,19 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
                 run = Path(result["output"])
                 daily = publish_daily(paths, run)
                 primary = publish_primary(run, run)
+                _seal_ncaafb_run(run)
+                _publish_current(paths, "NCAAFB", run / "daily_betsheet")
                 result = {**primary, "positive_rows": daily["positive_rows"],
                           "positive_contracts": daily["positive_contracts"], "model_rows": daily["model_rows"],
                           "capture": daily["capture"], "selection_utc": daily["selection_utc"],
                           "production": "NO", "daily_betsheet": daily, "original_reference": result}
             except Exception as exc:
+                import traceback
+                try:  # the scheduled log can lose stderr; keep the cause with the run
+                    (Path(result["output"]) / "refresh_error.txt").write_text(
+                        f"{type(exc).__name__}: {exc}\n\n{traceback.format_exc()}", encoding="utf-8")
+                except OSError:
+                    pass
                 print(f"Original R13 reference preserved at {Path(result['output']) / 'original_r13'}", file=sys.stderr)
                 raise ValueError(f"Combined betsheet blocked: {exc}") from exc
         _emit(result)
@@ -90,8 +117,10 @@ def cmd_fetch(args, paths: Paths) -> int:
         run = replay_run(Path(args.replay))
     else:
         sports = [s.strip().upper() for s in args.sports.split(",")] if args.sports else list(LEAGUES)
+        from .config import stale_fallback_enabled
         config = FetchConfig(max_age_seconds=args.max_age, all_variants=not args.first_ok,
-                             recover_events=not args.no_recover)
+                             recover_events=not args.no_recover,
+                             stale_fallback=stale_fallback_enabled() and not args.no_stale_fallback)
         run = fetch_board(sports, Path(args.out) if args.out else paths.captures, config=config)
     manifest = run.manifest()
     manifest["run_dir"] = str(run.run_dir) if run.run_dir else None
@@ -343,6 +372,90 @@ def _nfl_accounts(args, paths):
     return accounts
 
 
+_NCAABB_MANUAL_ONLY = ("ncaabb_sources", "ncaabb_mode", "ncaabb_root", "ncaabb_out", "ncaabb_retrospective",
+                       "ncaabb_payload_only", "ncaabb_previous")
+_NCAABB_MANUAL_REQUIRED = ("date", "board", "ncaabb_sources", "ncaabb_mode", "as_of", "ncaabb_root",
+                           "ncaabb_history", "ncaabb_out")
+_NCAABB_COMPARISON_FLAGS = ("ncaabb_comparisons", "ncaabb_comparisons_sha256")
+_NCAABB_FLAG = {"date": "--date", "board": "--board", "as_of": "--as-of", "ncaabb_sources": "--ncaabb-sources",
+                "ncaabb_mode": "--ncaabb-mode", "ncaabb_root": "--ncaabb-root", "ncaabb_history": "--ncaabb-history",
+                "ncaabb_out": "--ncaabb-out"}
+
+
+def _ncaabb_route(args) -> bool:
+    """True for the manual phase-4 route (``--board`` + ``--ncaabb-*``); False for the capture route.
+
+    Fails closed (PipelineError) on another sport's use of NCAABB-only flags, on a mix of the
+    two routes, and on an incomplete manual command line. ``--ncaabb-history`` alone is the
+    capture route's optional verified-cash config.
+    """
+    from .pipeline.common import PipelineError
+    given = [name for name in _NCAABB_MANUAL_ONLY + ("ncaabb_history",) + _NCAABB_COMPARISON_FLAGS
+             if getattr(args, name, None)]
+    if args.sport != "NCAABB":
+        if given:
+            raise PipelineError("--ncaabb-* options are for the NCAABB sport only")
+        return False
+    manual = bool(args.board) or any(getattr(args, n, None) for n in _NCAABB_MANUAL_ONLY)
+    if not manual:
+        return False
+    comparison = [flag for flag, name in (("--ncaabb-comparisons", "ncaabb_comparisons"),
+                                          ("--ncaabb-comparisons-sha256", "ncaabb_comparisons_sha256"))
+                  if getattr(args, name, None)]
+    if comparison:
+        raise PipelineError(f"{', '.join(comparison)} are capture-route only; the manual board route cannot use them")
+    mixed = [flag for flag, value in (("--capture", args.capture), ("--current-schedule", args.current_schedule),
+                                      ("--prior-schedule", args.prior_schedule), ("--week", args.week),
+                                      ("--received-at", args.received_at)) if value]
+    if mixed:
+        raise PipelineError(f"NCAABB manual board route cannot be mixed with {', '.join(mixed)} (capture/NFL options)")
+    missing = [_NCAABB_FLAG[n] for n in _NCAABB_MANUAL_REQUIRED if not getattr(args, n, None)]
+    if missing:
+        raise PipelineError(f"NCAABB manual board route is incomplete; missing {', '.join(missing)}")
+    return True
+
+
+def _ncaabb_manual(args) -> int:
+    """Run the one shared phase-4 daily_score.py in a subprocess. No capture, no database, no recording."""
+    import subprocess
+    from datetime import date as _date
+    from .pipeline.common import PipelineError
+    try:
+        _date.fromisoformat(args.date)
+    except ValueError as exc:
+        raise PipelineError(f"--date must be YYYY-MM-DD: {exc}") from exc
+    repo = Path(__file__).resolve().parents[1]
+    script = repo / "gambling" / "betsheets" / "ncaabb_operational" / "daily_score.py"
+    if not script.is_file():
+        raise PipelineError(f"phase-4 scorer not found: {script}")
+    board, history = Path(args.board).resolve(), Path(args.ncaabb_history).resolve()
+    for label, path in (("--board", board), ("--ncaabb-history", history)):
+        if not path.is_file():
+            raise PipelineError(f"{label} file not found: {path}")
+    for label, value in (("--ncaabb-sources", args.ncaabb_sources), ("--ncaabb-root", args.ncaabb_root)):
+        if not Path(value).is_dir():
+            raise PipelineError(f"{label} folder not found: {value}")
+    cmd = [getattr(args, "python", None) or sys.executable, str(script),
+           "--day", args.date, "--mode", args.ncaabb_mode, "--paste", str(board),
+           "--sources", str(Path(args.ncaabb_sources).resolve()), "--cutoff", args.as_of,
+           "--root", str(Path(args.ncaabb_root).resolve()), "--out", str(Path(args.ncaabb_out).resolve()),
+           "--ncaabb-history", str(history)]
+    for flag, value in (("--retrospective", args.ncaabb_retrospective), ("--previous", args.ncaabb_previous)):
+        if value:
+            cmd += [flag, str(Path(value).resolve())]
+    if args.ncaabb_payload_only:
+        cmd.append("--payload-only")
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join([str(repo)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+    print(f"[daily] NCAABB manual phase-4 route ({args.ncaabb_mode}): not recorded in the database", file=sys.stderr)
+    rc = subprocess.run(cmd, env=env).returncode
+    if rc:
+        print(f"BLOCKED: NCAABB phase-4 daily_score exited {rc}")
+        return 1
+    print(f"  written to {Path(args.ncaabb_out).resolve()}")
+    return 0
+
+
 def cmd_daily(args, paths: Paths) -> int:
     from .pipeline.common import PipelineError, latest_capture
     try:
@@ -353,12 +466,15 @@ def cmd_daily(args, paths: Paths) -> int:
         if args.sport != "NFL" and getattr(args, "week", None) is not None:
             raise PipelineError("--week is for NFL only (NFL boards are a week, not a date)")
         if args.sport != "NBA" and not args.date and not nfl_week_mode:
-            raise PipelineError("--date is required for NHL and NFL (NFL may use --week instead)")
+            raise PipelineError("--date is required for NHL, NFL and NCAABB (NFL may use --week instead)")
         if args.sport == "NBA" and getattr(args, "board", None) and not args.date:
             raise PipelineError("a pasted board needs its game date (--date)")
         if getattr(args, "received_at", None) and not (args.sport == "NFL" and getattr(args, "board", None)
                                                         and not args.date):
             raise PipelineError("--received-at is for an NFL pasted board scored by week (--board with --week)")
+        ncaabb_manual = _ncaabb_route(args)
+        if ncaabb_manual:
+            return _ncaabb_manual(args)
         if nfl_week_mode and args.week == "auto":
             from datetime import datetime as _dt
             from zoneinfo import ZoneInfo
@@ -415,11 +531,29 @@ def cmd_daily(args, paths: Paths) -> int:
                                 allow_new_names=args.allow_new_names, r3_release_dir=r3_dir,
                                 full_market=not args.no_full_market, accounts_db=accounts,
                                 dunks_probabilities=Path(args.dunks_probabilities) if args.dunks_probabilities
-                                else None, bref_fallback=not args.no_bref_fallback)
+                                else None, dunks_page=Path(args.dunks_page) if args.dunks_page else None,
+                                dunks_captured_utc=args.dunks_captured_at, dunks_url=args.dunks_url, dunks_fetch=args.fetch_dunks,
+                                forecastcard_page=Path(args.forecastcard_page) if args.forecastcard_page else None,
+                                forecastcard_captured_utc=args.forecastcard_captured_at, forecastcard_url=args.forecastcard_url,
+                                forecastcard_fetch=args.fetch_forecastcard,
+                                espn_bpi_dir=Path(args.espn_bpi) if args.espn_bpi else None,
+                                espn_bpi_root=None if (args.no_espn_bpi or args.espn_bpi) else paths.captures,
+                                bref_fallback=not args.no_bref_fallback)
             return _report_nba_run(args, paths, db, run, capture)
         elif args.sport == "NHL":
             from .pipeline.nhl import run_nhl_daily
             m = run_nhl_daily(args.date, capture, paths.data_dir, db)
+        elif args.sport == "NCAABB":
+            from .pipeline.ncaabb import run_ncaabb_daily
+            m = run_ncaabb_daily(args.date, capture, paths.data_dir, db,
+                                 current_schedule_path=getattr(args, "current_schedule", None),
+                                 prior_schedule_path=getattr(args, "prior_schedule", None),
+                                 python_executable=getattr(args, "python", None),
+                                 history_config=Path(args.ncaabb_history) if getattr(args, "ncaabb_history", None)
+                                 else None,
+                                 comparisons_path=Path(args.ncaabb_comparisons)
+                                 if getattr(args, "ncaabb_comparisons", None) else None,
+                                 comparisons_sha256=getattr(args, "ncaabb_comparisons_sha256", None))
         else:
             from .pipeline.nfl import run_nfl_daily
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
@@ -434,6 +568,8 @@ def cmd_daily(args, paths: Paths) -> int:
         print(f"  history through {h['last_date']} (+{h['espn_rows_added']} ESPN finals)")
     print(f"  {m['outputs']['rows']} rows: {m['outputs']['sheet_status']}")
     print(f"  written to {m['run_dir']}")
+    if m["outputs"].get("rows"):
+        _publish_current(paths, args.sport, Path(m["run_dir"]))
     nb_ = (m.get("inputs") or {}).get("board") or {}
     if args.sport == "NFL" and nb_.get("exclusion_counts"):
         print(f"  excluded games (UNSCORED, audit rows kept): {nb_['exclusion_counts']}")
@@ -453,7 +589,10 @@ def cmd_daily(args, paths: Paths) -> int:
         return 0
     rc = _record_run(paths, Path(m["run_dir"]))
     if args.sport == "NFL" and rc == EXIT_OK:
-        rc = _pin_nfl_run(paths, Path(m["run_dir"])) or rc
+        pin_rc = _pin_nfl_run(paths, Path(m["run_dir"]))
+        rc = pin_rc or rc
+        if pin_rc == EXIT_OK:  # companion only after a successful record and pin; never changes rc
+            _publish_nfl_inline(paths, Path(m["run_dir"]))
     return rc
 
 
@@ -474,6 +613,65 @@ def _pin_nfl_run(paths: Paths, run_dir: Path) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _publish_nfl_inline(paths: Paths, run_dir: Path) -> None:
+    """Publish the compact HTML companion of one recorded, pinned NFL run (Claude/ChatGPT betsheet parity).
+
+    Reads week and run ID from that run's own manifest.json (no latest-run guessing, no rescoring) and writes
+    data/daily/NFL/inline/<week>/<run_id>.html, outside the sealed run folder. export_inline writes into a fresh
+    exclusive temporary directory; the finished file is then linked into place, which refuses to replace an
+    existing file, so a previous HTML is never clobbered and no partial file is ever visible. Never raises: like
+    the _current copy, a companion failure is reported separately and never changes the run's exit code."""
+    import re
+    import shutil
+    import tempfile
+    tmp_dir = None
+    try:
+        run_dir = Path(run_dir).resolve()
+        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+        run_id, week = manifest.get("run_id"), manifest.get("week")
+        v1_rows = ((manifest.get("outputs") or {}).get("v1") or {}).get("rows")
+        if (manifest.get("sport") != "NFL" or manifest.get("pipeline") != "gambling.pipeline.nfl/5"
+                or not (manifest.get("outputs") or {}).get("rows") or not v1_rows):
+            print(f"  NFL inline HTML skipped: {run_dir.name} is not a nonempty nfl/5 run with v1 rows",
+                  file=sys.stderr, flush=True)
+            return
+        if not (isinstance(run_id, str) and re.fullmatch(r"\d{8}T\d{6}Z", run_id) and run_id == run_dir.name):
+            raise ValueError(f"manifest run_id {run_id!r} does not match run folder {run_dir.name!r}")
+        if isinstance(week, bool) or not isinstance(week, int) or week < 1:
+            raise ValueError(f"manifest week {week!r} is not a week number")
+        slate = manifest.get("slate_date")
+        if (not isinstance(slate, str) or not re.fullmatch(r"\d{4}-W\d{2}", slate)
+                or slate != run_dir.parent.name or int(slate[-2:]) != week):
+            raise ValueError("manifest week does not match NFL run folder")
+        out_dir = (paths.data_dir / "daily" / "NFL" / "inline" / slate).resolve()
+        if out_dir == run_dir or run_dir in out_dir.parents:
+            raise ValueError(f"inline folder {out_dir} is inside the sealed run folder")
+        final = out_dir / f"{run_id}.html"
+        if final.exists():
+            raise FileExistsError(f"{final} already exists; previous HTML kept unchanged")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        tmp_dir = Path(tempfile.mkdtemp(prefix=f".{run_id}.", suffix=".tmp", dir=out_dir))  # exclusive, mode 0700
+        tmp = tmp_dir / f"{run_id}.html"
+        from scripts.nfl_inline import export_inline
+        export_inline(run_dir, paths.data_dir, tmp)
+        if not tmp.is_file() or tmp.stat().st_size == 0:
+            raise ValueError("export_inline produced no HTML")
+        try:
+            os.link(tmp, final)  # atomic; FileExistsError instead of overwriting
+        except FileExistsError:
+            raise
+        except OSError:
+            if os.name != "nt":
+                raise
+            os.rename(tmp, final)  # Windows rename is atomic on one volume and refuses an existing target
+        print(f"  NFL inline HTML: {final}", flush=True)
+    except Exception as exc:  # a convenience companion must never fail a run
+        print(f"  NFL inline HTML not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+    finally:
+        if tmp_dir is not None:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
     """Print and record a one-sheet-per-run NBA run (every scored date is recorded as its own slate run)."""
     print(f"NBA run {run['run_id']}: dates {', '.join(run['dates'])} (capture {capture})")
@@ -483,6 +681,8 @@ def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
     print(f"  sheet: {sheet.get('rows', 0)} rows, {sheet.get('positive_ev_rows', 0)} positive-EV "
           f"{sheet.get('positive_by_basis', {})}")
     print(f"  written to {run['run_dir']} (open master_betsheet_pos_ev.html)")
+    if run["dates"]:
+        _publish_current(paths, "NBA", Path(run["run_dir"]))
     if args.no_record or db is None:
         print("  not recorded in the database" + (" (--no-record)" if args.no_record else " (no gambling.sqlite)"))
         return 0
@@ -490,7 +690,43 @@ def _report_nba_run(args, paths: Paths, db, run: dict, capture: Path) -> int:
     for d in run["dates"]:
         rc = max(rc, _record_run(paths, Path(run["run_dir"]) / "slates" / d))
         rc = max(rc, _pin_nba_run(paths, Path(run["run_dir"]) / "slates" / d))
+    _record_unrecorded_nba_slates(paths)
     return rc
+
+
+def _record_unrecorded_nba_slates(paths: Paths) -> list[str]:
+    """Record every sealed NBA slate folder the database does not have yet.
+
+    A slate can be sealed on disk without a record when its run stopped on a later date (12/14: the 12/18 slate's
+    scorer failed after 12/14 was sealed) or a run was made without recording. The account linker reads recorded
+    runs only, so such a slate's bets could never be attributed. Only slates whose seal verifies INTACT are
+    recorded; a failure is reported and never stops the run."""
+    from . import db as dbm
+    from .accounts.sheet_links import ADMISSIBLE_SEAL, evidence_status
+    from .pipeline.record import RecordError, record_run
+    done = []
+    try:
+        con = dbm.open_database(paths)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  unrecorded-slate sweep skipped: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return done
+    try:
+        known = {k for (k,) in con.execute("SELECT run_key FROM pipeline_runs WHERE sport='NBA'")}
+        for sdir in sorted((paths.data_dir / "daily" / "NBA" / "runs").glob("*/*/slates/*")):
+            key = f"NBA:{sdir.name}:{sdir.parents[1].name}"
+            if key in known or not (sdir / "run_archive.json").is_file() or evidence_status(sdir) != ADMISSIBLE_SEAL:
+                continue
+            try:
+                r = record_run(con, sdir)
+            except (RecordError, Exception) as exc:  # noqa: BLE001
+                print(f"  NOT RECORDED (sweep) {key}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                continue
+            if r.get("recorded"):
+                done.append(r["run_key"])
+                print(f"  recorded earlier sealed slate {r['run_key']}: {r['rows']} sheet rows")
+    finally:
+        con.close()
+    return done
 
 
 def _pin_nba_run(paths: Paths, run_dir: Path) -> int:
@@ -570,6 +806,84 @@ def _refresh_lookback(paths: Paths) -> int:
         return EXIT_CHECK_FAILED
 
 
+def _nba_runs_recorded_after_link(paths: Paths, accounts) -> int:
+    """NBA slates recorded after the latest link run whose run time is inside the latest import's coverage.
+
+    Such a slate can hold the pre-bet row of an imported ticket, so the link run no longer reflects the recorded
+    evidence (12/23: eight slates were recorded at 23:00 UTC by the 5 PM run, three hours after link run 7).
+    Slates run after the export's end cannot be attributed yet and do not count."""
+    import sqlite3
+    from contextlib import closing
+    with closing(sqlite3.connect(Path(accounts).resolve().as_uri() + "?mode=ro", uri=True)) as a:
+        link = a.execute("SELECT created_utc FROM link_runs ORDER BY link_run_id DESC LIMIT 1").fetchone()
+        end = a.execute("SELECT max(to_utc) FROM coverage_windows WHERE covers=1 AND status='COMPLETE'").fetchone()
+    if not link or not end or not end[0]:
+        return 0
+    with closing(sqlite3.connect(Path(paths.database).resolve().as_uri() + "?mode=ro", uri=True)) as g:
+        rows = g.execute("SELECT run_key FROM pipeline_runs WHERE sport='NBA' AND recorded_utc > ?", (link[0],)).fetchall()
+    from datetime import datetime, timezone
+
+    def run_time(key):
+        try:
+            return datetime.strptime(key.rsplit(":", 1)[1], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except (IndexError, ValueError):
+            return None
+    cutoff = datetime.fromisoformat(str(end[0]).replace("Z", "+00:00"))
+    return sum(1 for (k,) in rows if run_time(k) and run_time(k) < cutoff)
+
+
+def _refresh_links(paths: Paths) -> int:
+    """NBA morning: record sealed slates the database lacks, then relink when the latest link run is stale or
+    older than a recorded slate that the latest import covers (``_nba_runs_recorded_after_link``).
+
+    The sheet's cash columns read the latest link run and refuse one made by an older linker or before the latest
+    passed import (``RELINK_REQUIRED``). Without this step the first run after a linker change, or after Tuesday's
+    import, showed no cash until ``accounts link`` was run by hand. Link runs are append-only and use the latest
+    passed import only; a failure is reported and the sheet still runs."""
+    accounts = paths.data_dir / "accounts" / "accounts.sqlite"
+    if not accounts.exists() or not paths.database.exists():
+        print("[morning] NBA links skipped: no accounts or scoring database", file=sys.stderr, flush=True)
+        return EXIT_OK
+    try:
+        from .accounts.sheet_links import link_tickets, signal_links
+        recorded = _record_unrecorded_nba_slates(paths)
+        state = signal_links(accounts)
+        if state is None:
+            print("[morning] NBA links: no link run yet; run `accounts link` once by hand", file=sys.stderr, flush=True)
+            return EXIT_OK
+        late = _nba_runs_recorded_after_link(paths, accounts)
+        if state.get("blocked") != "RELINK_REQUIRED" and not recorded and not late:
+            print(f"[morning] NBA links current (link run {state['link_run_id']})", file=sys.stderr, flush=True)
+            return EXIT_OK
+        r = link_tickets(accounts, paths.database, paths.data_dir)
+        after = signal_links(accounts) or {}
+        print(f"[morning] NBA links: new link run {after.get('link_run_id')} "
+              f"({'stale linker or newer import' if state.get('blocked') else f'{len(recorded) or late} slates recorded since the last link run'}); "
+              f"{after.get('blocked') or 'current'}; {len(after.get('links') or [])} settled signal links",
+              file=sys.stderr, flush=True)
+        _ = r
+        return EXIT_CHECK_FAILED if after.get("blocked") else EXIT_OK
+    except Exception as exc:  # noqa: BLE001 - the sheet still runs; its cash columns then say why
+        print(f"[morning] NBA links failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        return EXIT_CHECK_FAILED
+
+
+def _capture_espn_bpi(paths: Paths, today) -> int:
+    """NBA: capture ESPN BPI for today and tomorrow (Central) before the Bovada fetch. Never fatal."""
+    from datetime import timedelta
+    from .pipeline import nba_espn_bpi
+    try:
+        folder = nba_espn_bpi.capture([today.isoformat(), (today + timedelta(days=1)).isoformat()], paths.captures)
+        cap = nba_espn_bpi.load_capture(folder)
+        ok = sum(g["home_win_p"] is not None for g in cap["games"])
+        print(f"[morning] NBA ESPN BPI: {ok}/{len(cap['games'])} games with a forecast -> {folder}"
+              + (f"; {'; '.join(cap['errors'])}" if cap["errors"] else ""), file=sys.stderr, flush=True)
+    except Exception as exc:  # noqa: BLE001 - an outside comparison never stops the sheet
+        print(f"[morning] NBA ESPN BPI capture failed (sheet continues without it): {type(exc).__name__}: {exc}",
+              file=sys.stderr, flush=True)
+    return EXIT_OK
+
+
 def _central_today():
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -584,7 +898,8 @@ def cmd_morning(args, paths: Paths) -> int:
        A results error is reported and the run continues: the daily pipeline itself refuses stale history
        (and falls back to Basketball-Reference for NBA).
     2. NBA only: rebuild the look-back cash report from the accounts database (a failure is reported and the
-       run continues on the previous report).
+       run continues on the previous report); then record sealed slates the database lacks and relink when the
+       latest link run is stale (``_refresh_links``; skipped with ``--no-record``; never fatal).
     3. Lines: ``fetch --sports <sport>`` captures the Bovada board, unless ``--board FILE --as-of UTC`` supplies a
        pasted board instead. If the capture fails the routine stops: no sheet from an old board. ``ingest --all``
        then loads every not-yet-ingested capture into the line-history tables (an error is reported, not fatal).
@@ -608,11 +923,18 @@ def cmd_morning(args, paths: Paths) -> int:
                   ["results", "fetch", "--sport", sport, "--date", first.isoformat(), "--through", last.isoformat()])]
         if sport == "NBA":
             steps.append(("lookback", None))
+            if not args.no_record:
+                steps.append(("links", None))
         sheet = ["daily", sport, "--date", today.isoformat()] + (["--no-record"] if args.no_record else [])
         if args.board:
             steps.append(("sheet", sheet + ["--board", str(args.board), "--as-of", args.as_of]))
         else:
+            if sport == "NBA":      # an outside forecast is only comparable if taken before the board
+                steps.append(("espn_bpi", None))
             steps += [("capture", ["fetch", "--sports", sport]), ("ingest", ["ingest", "--all"]), ("sheets", None)]
+        from datetime import datetime as _dt, timezone as _tz
+        capture_started = _dt.now(_tz.utc).replace(microsecond=0).isoformat()
+        capture_rc = None
         for name, argv in steps:
             if name == "sheets" and sport == "NBA":     # one sheet per run, every date in the capture
                 argv = ["daily", "NBA"] + (["--date", today.isoformat()] if args.date else []) + \
@@ -648,23 +970,54 @@ def cmd_morning(args, paths: Paths) -> int:
                         print(f"[morning] {sport} sheet {slate} exited {rc}", file=sys.stderr, flush=True)
                         worst = rc
                 continue
-            if argv is None:
+            if name == "espn_bpi":
+                _capture_espn_bpi(paths, today)
+                continue
+            if argv is None and name == "links":
+                print(f"[morning] {sport} links: record sealed slates, relink if stale", file=sys.stderr, flush=True)
+                rc = _refresh_links(paths)
+            elif argv is None:
                 print(f"[morning] {sport} {name}: refresh the look-back cash report", file=sys.stderr, flush=True)
                 rc = _refresh_lookback(paths)
             else:
                 print(f"[morning] {sport} {name}: python -m gambling {' '.join(argv)}", file=sys.stderr, flush=True)
                 rc = main(argv, paths)
+            if name == "capture":
+                capture_rc = rc
             if rc != EXIT_OK:
                 print(f"[morning] {sport} {name} exited {rc}", file=sys.stderr, flush=True)
                 worst = rc
-                if name not in ("results", "lookback", "ingest"):
+                if name not in ("results", "lookback", "links", "ingest"):
                     break
+        if capture_rc is not None:
+            _record_capture_status(paths, sport, capture_rc, capture_started)
     return worst
 
 
+def _record_capture_status(paths: Paths, sport: str, capture_rc: int, since_utc: str) -> None:
+    """Write data/daily/<SPORT>/capture_status.{json,html} (and an incident line on failure). Never fatal."""
+    import os
+    from .pipeline import capture_status
+    try:
+        mode = os.environ.get("GAMBLING_RUN_MODE") or os.environ.get(f"{sport}_MODE") or "unknown"
+        capture = capture_status.newest_capture(paths.captures, sport, since_utc)
+        status = capture_status.record(paths.data_dir / "daily", sport, ok=capture_rc == EXIT_OK,
+                                       step="capture", exit_code=capture_rc, capture=capture, mode=mode)
+        print(f"[morning] {sport} capture status {status['state']}: "
+              f"{paths.data_dir / 'daily' / sport / 'capture_status.html'}", file=sys.stderr, flush=True)
+    except Exception as exc:  # the status page must never stop a run
+        print(f"[morning] {sport} capture status not written: {exc}", file=sys.stderr, flush=True)
+
+
 def cmd_reproduce(args, paths: Paths) -> int:
-    """Re-score a stored NBA or NFL run folder from its own inputs and compare with what it recorded."""
+    """Re-score a stored NBA, NFL or NCAAFB run folder from its own inputs and compare with what it recorded."""
     import json
+    from .pipeline.ncaafb_archive import is_ncaafb_run
+    if is_ncaafb_run(Path(args.run_dir)):
+        from .pipeline.ncaafb_archive import reproduce_ncaafb_run
+        report = reproduce_ncaafb_run(Path(args.run_dir), archive=Path(args.r13_archive) if args.r13_archive else None)
+        _emit(report)
+        return EXIT_OK if report.get("result") == "REPRODUCED" else EXIT_CHECK_FAILED
     manifest = json.loads((Path(args.run_dir) / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("sport") == "NFL":
         from .pipeline.nfl_archive import reproduce_nfl_run as reproduce
@@ -752,6 +1105,9 @@ def build_parser() -> argparse.ArgumentParser:
     grab.add_argument("--max-age", type=int, default=900, help="Reject CDN responses older than N seconds")
     grab.add_argument("--first-ok", action="store_true", help="Stop at the first usable URL variant per sport")
     grab.add_argument("--no-recover", action="store_true", help="Skip event-page recovery of incomplete games")
+    grab.add_argument("--no-stale-fallback", action="store_true",
+                      help="Skip the cache-key request when every board URL is stale (default: setting "
+                           "GAMBLING_STALE_FALLBACK, auto)")
     grab.add_argument("--replay", metavar="RUN_DIR", help="Rebuild a captured run offline instead of fetching")
     grab.set_defaults(handler=cmd_fetch)
 
@@ -814,8 +1170,8 @@ def build_parser() -> argparse.ArgumentParser:
     nh.add_argument("--allow-new-names", action="store_true")
     results.set_defaults(handler=cmd_results)
 
-    daily = commands.add_parser("daily", help="Daily pipeline: capture -> frozen scorer -> bet sheet (NBA, NHL, NFL)")
-    daily.add_argument("sport", choices=["NBA", "NHL", "NFL"])
+    daily = commands.add_parser("daily", help="Daily pipeline: capture -> frozen scorer -> bet sheet (NBA, NHL, NFL, NCAABB)")
+    daily.add_argument("sport", choices=["NBA", "NHL", "NFL", "NCAABB"])
     daily.add_argument("--schedule", help="NFL: nflverse games.csv (default <data>/nfl/nflverse_games.csv)")
     daily.add_argument("--date", help="game date (Central), YYYY-MM-DD. NBA: optional, default every date in the "
                                       "capture from today on, in one sheet; NHL: required; NFL: or use --week")
@@ -846,9 +1202,50 @@ def build_parser() -> argparse.ArgumentParser:
                        "pinned commit into <data>/nfl/nfelo/<utc>/ (URL, time and hash recorded)")
     daily.add_argument("--no-accounts", action="store_true", help="NBA and NFL: do not join the accounts database")
     daily.add_argument("--dunks-probabilities", help="NBA: JSON records of documented Dunks & Threes pregame probabilities")
+    daily.add_argument("--dunks-page", help="NBA: Dunks & Threes games page (dunksandthrees.com/games?date=...) saved "
+                       "from a browser BEFORE the board's quote time; fills D&T moneyline EV (comparison only)")
+    daily.add_argument("--dunks-captured-at", help="--dunks-page: UTC time the page was saved, e.g. 2026-12-23T16:00:00Z")
+    daily.add_argument("--dunks-url", help="--dunks-page: the URL the page was saved from (default the games page for "
+                       "the slate date)")
+    daily.add_argument("--fetch-dunks", action="store_true", help="NBA: try to fetch the D&T games page at run time "
+                       "(best effort; a refusal or locked cells become row reasons)")
+    daily.add_argument("--forecastcard-page", help="NBA: The Forecast Card NBA games page "
+                       "(theforecastcard.com/nba/...) saved from a browser BEFORE the board's quote time; fills "
+                       "Forecast Card moneyline EV (comparison only; Berg's live pregame baseline, 2026-12-25)")
+    daily.add_argument("--forecastcard-captured-at", help="--forecastcard-page: UTC time the page was saved, e.g. "
+                       "2026-12-26T16:00:00Z")
+    daily.add_argument("--forecastcard-url", help="--forecastcard-page: the URL the page was saved from (default "
+                       "the NBA page for the slate date)")
+    daily.add_argument("--fetch-forecastcard", action="store_true", help="NBA: try to fetch the Forecast Card NBA "
+                       "page at run time (best effort; a public page, no login needed; failures become row reasons)")
+    daily.add_argument("--espn-bpi", help="NBA: an ESPN BPI capture folder (written by `morning NBA` / the intraday "
+                       "refresh before the Bovada fetch). Default: the newest one covering the date that finished "
+                       "before this run, from <data>/captures/espn_bpi/. Comparison only")
+    daily.add_argument("--no-espn-bpi", action="store_true", help="NBA: leave the ESPN BPI columns out of this run")
     daily.add_argument("--no-bref-fallback", action="store_true",
                        help="NBA: do not fall back to Basketball-Reference when recorded ESPN finals are stale")
     daily.add_argument("--no-record", action="store_true", help="write the run folder only, not gambling.sqlite")
+    daily.add_argument("--current-schedule", help="NCAABB: current-season sportsdataverse schedule CSV or URL "
+                       "(default: fetched from the sportsdataverse GitHub release for the inferred season)")
+    daily.add_argument("--prior-schedule", help="NCAABB: prior-season sportsdataverse schedule CSV or URL (default: "
+                       "same source, inferred prior season)")
+    daily.add_argument("--python", help="NCAABB: interpreter with the pinned scikit-learn==1.8.0 to run the frozen "
+                       "scorer under (default: this interpreter -- only override if it isn't already pinned)")
+    daily.add_argument("--ncaabb-sources", help="NCAABB manual route: folder of verified ESPN/T-Rank receipts")
+    daily.add_argument("--ncaabb-mode", choices=["inferred", "archive", "official"],
+                       help="NCAABB manual route: phase-4 research mode (all research only)")
+    daily.add_argument("--ncaabb-root", help="NCAABB manual route: pinned model/release root")
+    daily.add_argument("--ncaabb-history", help="NCAABB: cash history config. Manual route: required. Capture "
+                       "route: optional, adds verified cash columns (absent = cash labelled unavailable)")
+    daily.add_argument("--ncaabb-comparisons", help="NCAABB capture route: optional research-only comparison "
+                       "evidence bundle (V5 shadow scores, T-Rank moneyline benchmark); needs "
+                       "--ncaabb-comparisons-sha256")
+    daily.add_argument("--ncaabb-comparisons-sha256", help="NCAABB capture route: operator-pinned SHA256 of the "
+                       "--ncaabb-comparisons bundle")
+    daily.add_argument("--ncaabb-out", help="NCAABB manual route: NEW output folder")
+    daily.add_argument("--ncaabb-retrospective", help="NCAABB manual route: retrospective file")
+    daily.add_argument("--ncaabb-payload-only", action="store_true", help="NCAABB manual route: no workbook")
+    daily.add_argument("--ncaabb-previous", help="NCAABB manual route: previous board CSV for signal status")
     daily.set_defaults(handler=cmd_daily)
     mo = commands.add_parser("morning", help="Record recent finals, refresh look-back cash, capture Bovada lines and "
                                              "write today's bet sheet (NBA, NHL) or this week's (NFL)")
@@ -859,16 +1256,22 @@ def build_parser() -> argparse.ArgumentParser:
     mo.add_argument("--board", help="NBA: score a pasted Bovada board instead of capturing (.txt/.md pipe table or .json)")
     mo.add_argument("--as-of", help="with --board: UTC time the lines were read, e.g. 2026-12-09T17:30:00Z")
     mo.set_defaults(handler=cmd_morning)
-    ar = commands.add_parser("archive", help="Run archive (NBA, NFL): verify a sealed run folder or backfill older runs")
+    ar = commands.add_parser("archive", help="Run archive: verify any sealed run folder, or backfill older "
+                                              "NBA/NFL runs made before the archive existed")
     ar_c = ar.add_subparsers(dest="archive_command", required=True)
-    av = ar_c.add_parser("verify", help="check every file of a run folder against its run_archive.json")
+    av = ar_c.add_parser("verify", help="check every file of a run folder against its run_archive.json "
+                                        "(any sealed sport: NBA, NFL, NCAAFB, NCAABB)")
     av.add_argument("run_dir")
-    ab = ar_c.add_parser("backfill", help="add features, context and the seal to runs made before the archive")
+    ab = ar_c.add_parser("backfill", help="add features, context and the seal to runs made before the archive "
+                                          "(NBA, NFL only -- other sports were never run unsealed)")
     ab.add_argument("--sport", choices=["NBA", "NFL"], default="NBA")
     ar.set_defaults(handler=cmd_archive)
-    rp = commands.add_parser("reproduce", help="NBA, NFL: re-score a stored run folder from its inputs and compare "
-                                               "forecasts and model inputs with what it recorded")
-    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id> or data/daily/NFL/<season>-W<week>/<run id>")
+    rp = commands.add_parser("reproduce", help="NBA, NFL, NCAAFB: re-score a stored run folder from its inputs and "
+                                               "compare forecasts and model inputs with what it recorded")
+    rp.add_argument("run_dir", help="data/daily/NBA/<slate>/<run id>, data/daily/NFL/<season>-W<week>/<run id> or "
+                                    "data/daily/NCAAFB/<date>/<run id>")
+    rp.add_argument("--r13-archive", help="NCAAFB: the R13 model archive (default .local_archive/"
+                                          "NCAAFB_R13_MODEL_ONLY_GITHUB_IMPORT.zip; checksum-verified)")
     rp.set_defaults(handler=cmd_reproduce)
     from .betsheets.nhl.commands import TOOLS as _NHL_TOOLS
     nhl = commands.add_parser("nhl", help="NHL V11 research tools (one entry point; no role or authority change)")
@@ -946,6 +1349,12 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "pull":
             sp.add_argument("--apply", action="store_true", help="write STAGED versions and receipts (default: check only)")
             sp.add_argument("--actor", default="exchange-pull")
+    rp = s_commands.add_parser("replay", help="Reconstruct a pinned run from an outbox snapshot (private copy) and "
+                                              "write hash evidence for independent verification")
+    rp.add_argument("snapshot", help="outbox/<UTC> folder")
+    rp.add_argument("--run", help="pinned run id, e.g. NBA_R4_20261112")
+    rp.add_argument("--list", action="store_true", help="list pinned runs in the snapshot")
+    rp.add_argument("--out", help="new work folder for the copy, materialized files and REPLAY_EVIDENCE.json")
     sync.set_defaults(handler=cmd_sync)
     return parser
 
@@ -996,6 +1405,22 @@ def cmd_sync(args, paths: Paths) -> int:
     repo = Path(__file__).resolve().parent.parent
     if args.sync_command in ("status", "pull", "push", "verify"):
         return _cmd_exchange(args, paths)
+    if args.sync_command == "replay":
+        from .sync import replay_evidence as rv
+        if args.list or not args.run:
+            _emit(rv.list_runs(Path(args.snapshot)))
+            return EXIT_OK
+        if not args.out:
+            print("--out is required with --run", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        try:
+            ev = rv.replay_from_snapshot(Path(args.snapshot), args.run, Path(args.out))
+        except rv.ReplayError as e:
+            print(f"replay: {e}", file=sys.stderr)
+            return EXIT_CHECK_FAILED
+        _emit({k: ev[k] for k in ("snapshot", "run")} | {"status": ev["replay"]["status"],
+                                                        "evidence": str(Path(args.out) / "REPLAY_EVIDENCE.json")})
+        return EXIT_OK if ev["replay"]["status"] == "PASSED" else EXIT_CHECK_FAILED
     db = Path(args.db) if args.db else paths.database
     if args.sync_command == "preflight":
         report = s.preflight(repo, db, hash_db=args.hash_db)

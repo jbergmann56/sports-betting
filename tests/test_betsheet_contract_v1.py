@@ -32,7 +32,7 @@ class ColumnMaps(unittest.TestCase):
 
     def test_every_runtime_column_has_exactly_one_documented_destination(self):
         from gambling.pipeline.nba_fullmarket import ORDER
-        self.assertEqual(len(ORDER), 66)
+        self.assertEqual(len(ORDER), 68)  # +2: Forecast Card EV/Status (2026-12-26, Berg decision)
         self.assertEqual(set(c.RUNTIME_COLUMN_MAP), set(ORDER), "a new runtime column needs a contract decision")
         for col, (kind, dest) in c.RUNTIME_COLUMN_MAP.items():
             self.assertIn(kind, c.MAP_KINDS, col)

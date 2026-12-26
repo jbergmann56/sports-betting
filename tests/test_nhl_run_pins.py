@@ -214,3 +214,25 @@ class NhlRecoveredBundle(unittest.TestCase):
         self.assertIn("account-like", nhl_runs.account_reason("r.json", json.dumps({"rows": [{"actual_pnl_usd": 5}]}).encode()))
         self.assertIn("account-like", nhl_runs.account_reason("r.json", json.dumps({"authorized_stake_usd": 25}).encode()))
         self.assertIn("unparseable", nhl_runs.account_reason("r.json", b"{not json"))
+
+    def test_guard_scans_display_and_log_text(self):
+        r = nhl_runs.account_reason
+        self.assertIn("text mentions", r("NHL_Interactive_Betsheet.html", b'<td>Actual cash sample</td>'))
+        self.assertIn("text mentions", r("book.xlsx.inspect.ndjson", b'{"v":"Actual segment P&L ($)"}'))
+        self.assertIn("text mentions", r("notes.md", b"Actual $/bet: -1.2"))
+        self.assertIn("text mentions", r("x.txt", b"ticket_id 26107620147912"))
+        # Not account data: a ledger-unchanged flag, public pages that say "bankroll", a Bovada paste.
+        self.assertIsNone(r("execution.log", b'"actual_ledger_unchanged": true'))
+        self.assertIsNone(r("puckcast.html", b"<p>Manage your bankroll</p>"))
+        self.assertIsNone(r("paste.txt", b"Toronto Maple Leafs -150 Boston Bruins +130"))
+
+    def test_guard_keeps_model_ledgers_and_public_links(self):
+        r = nhl_runs.account_reason
+        self.assertIsNone(r("run/scored/all_scored.csv", b"game,market,p_win,internal_ev,authorized_stake_usd,paper_units\n"))
+        self.assertIn("account column", r("x.csv", b"game,actual_pnl_usd\n"))
+        self.assertIn("account column", r("x.csv", b"game,stake_usd\n"))
+        self.assertIn("account column", r("NHL_BETSHEET.csv", b"Game,Actual segment P&L ($)\n"))
+        self.assertIsNone(r("b.json", json.dumps([{"authorized_stake_usd": "0"}]).encode()))
+        self.assertIn("account-like", r("b.json", json.dumps([{"authorized_stake_usd": "25"}]).encode()))
+        self.assertIsNone(r("official_raw.json", json.dumps({"games": [{"ticketsLink": "https://www.ticketmaster.com/x", "ticketsLinkFr": "https://www.ticketmaster.ca/x"}]}).encode()))
+        self.assertIn("account-like", r("x.json", json.dumps({"ticket_id": "26107620147912"}).encode()))

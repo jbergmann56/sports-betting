@@ -21,6 +21,22 @@ def value(k,v):
     if k.endswith('_utc') or k in {'actual_cutoff'}: return str(v)+' (source)'
     return str(v) if not str(v).startswith('=') else "'"+str(v)
 
+def add_tab(wb,name,fields,data):
+    sh=wb.worksheets.add(name); n=len(fields); m=len(data)
+    sh.get_range_by_indexes(0,0,1,n).values=[[h for h,k in fields]]
+    sh.get_range_by_indexes(0,0,1,n).format={'fill':'#18304B','font':{'bold':True,'color':'#FFFFFF'},'row_height':32,'wrap_text':True}
+    if m:
+        sh.get_range_by_indexes(1,0,m,n).values=[[value(k,r.get(k)) for h,k in fields] for r in data]
+        sh.tables.add(sh.get_range_by_indexes(0,0,m+1,n),True,'NHL'+''.join(c for c in name if c.isalnum()))
+    for j,(h,k) in enumerate(fields):
+        width=27 if k in {'game','model','tier','selection','scoring_status','segment','quote_source','quote_status','paper_coverage','gs_pnl_scope','forecast_version','Value'} else 16
+        if k=='Value': width=75
+        sh.get_range_by_indexes(0,j,max(2,m+1),1).format.column_width=width
+        if m and k in PERCENT: sh.get_range_by_indexes(1,j,m,1).set_number_format('0.00%;[Red](0.00%)')
+        elif m and (k.endswith('_usd') or 'pnl' in k or k in {'Staked','P&L','Flat Net Units'}): sh.get_range_by_indexes(1,j,m,1).set_number_format('0.00;[Red](0.00)')
+    sh.freeze_panes.freeze_rows(1)
+    return sh
+
 def build(scored, board_path, paste_receipt, daily_receipt, destination, blocked_rows=(), *, all_rows_path=None):
     from artifact_tool import Workbook, SpreadsheetFile
     scored=Path(scored); destination=Path(destination)
@@ -35,20 +51,7 @@ def build(scored, board_path, paste_receipt, daily_receipt, destination, blocked
     gs=[r for r in rows if r['market'].startswith('GS ')]
     wb=Workbook.create()
     def tab(name,fields,data):
-        sh=wb.worksheets.add(name); n=len(fields); m=len(data)
-        sh.get_range_by_indexes(0,0,1,n).values=[[h for h,k in fields]]
-        sh.get_range_by_indexes(0,0,1,n).format={'fill':'#18304B','font':{'bold':True,'color':'#FFFFFF'},'row_height':32,'wrap_text':True}
-        if m:
-            sh.get_range_by_indexes(1,0,m,n).values=[[value(k,r.get(k)) for h,k in fields] for r in data]
-            sh.tables.add(sh.get_range_by_indexes(0,0,m+1,n),True,'NHL'+''.join(c for c in name if c.isalnum()))
-        for j,(h,k) in enumerate(fields):
-            width=27 if k in {'game','model','tier','selection','scoring_status','segment','quote_source','quote_status','paper_coverage','gs_pnl_scope','forecast_version','Value'} else 16
-            if k=='Value': width=75
-            sh.get_range_by_indexes(0,j,max(2,m+1),1).format.column_width=width
-            if m and k in PERCENT: sh.get_range_by_indexes(1,j,m,1).set_number_format('0.00%;[Red](0.00%)')
-            elif m and (k.endswith('_usd') or 'pnl' in k or k in {'Staked','P&L','Flat Net Units'}): sh.get_range_by_indexes(1,j,m,1).set_number_format('0.00;[Red](0.00)')
-        sh.freeze_panes.freeze_rows(1)
-        return sh
+        return add_tab(wb,name,fields,data)
     tab('Inline Betsheet',FIELDS,positive); tab('Inline All Scored',FIELDS,rows)
     if gs: tab('Grand Salami',FIELDS,gs)
     else: tab('Grand Salami',[('Status','Status')],[{'Status':'NOT SUPPLIED'}])

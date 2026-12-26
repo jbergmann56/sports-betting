@@ -114,8 +114,12 @@ class DailyComparison(unittest.TestCase):
             read = daily.p6.read
             rows = read(Path(summary["ledger"]))
             key = lambda r: (*daily.report.key(r), r["model_version"])
-            self.assertEqual(sorted((r for r in rows if r["model_version"] not in daily.PHASES), key=key),
-                             sorted(read(source / "all.csv"), key=key))
+            from gambling.betsheets.ncaafb import cash_view
+            originals = sorted((r for r in rows if r["model_version"] not in daily.PHASES), key=key)
+            for new, old in zip(originals, sorted(read(source / "all.csv"), key=key), strict=True):
+                extra = {*cash_view.HEADERS, cash_view.CASH_STATUS}
+                self.assertEqual(new.keys() - old.keys(), extra)
+                self.assertEqual({k: v for k, v in new.items() if k not in extra}, old)
             fixed = {daily.report.key(r): r for r in read(lock)}
             for r in rows:
                 if r["model_version"] not in daily.PHASES:
@@ -134,6 +138,9 @@ class DailyComparison(unittest.TestCase):
             try:
                 self.assertEqual(book["Positive EV"].max_row, 169)
                 self.assertEqual(book["All records"].max_row, 771)
+                self.assertEqual(book["Moneyline consensus"].max_row, 1)
+                self.assertEqual(summary["consensus_selections"], 0)
+                self.assertEqual(read(run / "daily_betsheet/three_model_moneylines.csv"), [])
                 section = book["Postseason challenger"]
                 self.assertEqual(section.max_row, 36)
                 self.assertTrue(all(row[2:5] == (None, None, None) for row in list(section.values)[1:]))

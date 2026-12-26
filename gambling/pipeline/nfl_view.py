@@ -25,6 +25,25 @@ def _instant(value):
     return when
 
 
+def account_snapshot(accounts_db, as_of, scoring_db=None):
+    """Read strict NFL samples, cash windows and tickets for the same account import."""
+    from gambling.pipeline.nfl_v1 import load_nfl_tickets
+    from gambling.accounts.sheet_links import signal_links
+    from gambling.pipeline.nba_fullmarket import actual_attributable
+    actual = actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
+                                  settled_through_utc=as_of, sport="NFL")
+    links = linked_accounts(accounts_db, as_of)
+    if links and links["accounts_run_id"] != actual["run_id"]:
+        links = {}
+    actual["sheet_links"] = signal_links(Path(accounts_db))
+    sl = actual["sheet_links"] or {}
+    if sl and not sl.get("blocked") and sl.get("accounts_run_id") == actual["run_id"]:
+        actual["nfl_tickets"] = load_nfl_tickets(Path(accounts_db), sl["link_run_id"])
+        spans = [hi for _, hi in sl.get("spans") or []]
+        actual["nfl_tickets_cutoff"] = max(spans) if spans else None
+    return actual, links
+
+
 def linked_accounts(path, cutoff):
     """Read one reconciled import. No matching by team, day or price."""
     if not path or not cutoff:
@@ -91,7 +110,11 @@ def review_rows(rows, previous, accounts=None):
     result = []
     for r in sorted(current, key=_chrono):
         old = prior.get(_key(r), {})
+        v5 = "nfl_cash_4w_status" in r          # nfl/5 rows carry their own per-contract status and cash windows
+        recorded = r.get("nfl_bet_status")
         apply_links(r, accounts)
+        if v5:
+            r["nfl_bet_status"] = recorded
         release = r["model_release_id"]
         bet = r.get("nfl_bet_status") or "UNKNOWN"
         count, cash = r.get("cash_n_bets"), r.get("cash_pnl_per_bet")
@@ -108,6 +131,8 @@ def review_rows(rows, previous, accounts=None):
             "Model": release, "Tier": r["original_tier"], "Model P": p, "EV": r["ev"],
             "EV basis": r["ev_basis"], "Full Kelly": r["full_kelly"], "Adjusted Kelly": adj,
             "Kelly basis": method, "Segment P&L / bet": cash, "Bets": count, "Bet status": bet,
+            **({"4W Bets/P&L": _window(r, "4w"), "YTD Bets/P&L": _window(r, "ytd"),
+                "Opening": _opening_text(r), "From open": _from_open(r)} if v5 else {}),
             "Signal": r["nfl_signal_status"], "Qualification": r["nfl_qualification"],
             "nfelo P": r["nfl_baseline_p_win"], "nfelo EV": baseline_ev(r) if r.get("model_status") not in
             ("UNSCORED", "BLOCKED") else None, "nfelo status": r["nfl_baseline_status"],
@@ -116,6 +141,44 @@ def review_rows(rows, previous, accounts=None):
             "Reason": r["status_reason"], "Contract": r.get("contract_id") or contract_id(r),
         })
     return result
+
+
+def _window(r, label):
+    """'n / $pnl' for a verified cash window, else its coverage status (nfl/5)."""
+    bets, pnl = r.get(f"nfl_cash_{label}_bets"), r.get(f"nfl_cash_{label}_pnl")
+    if bets not in (None, "") and pnl not in (None, ""):
+        return f"{int(float(bets))} / ${float(pnl):,.2f}"
+    status = r.get(f"nfl_cash_{label}_status")
+    return None if status in (None, "", "NOT_APPLICABLE") else status.replace("_", " ").lower()
+
+
+def _opening_text(r):
+    odds = _number(r.get("nfl_open_odds"))
+    if odds is None:
+        return None
+    line = _number(r.get("nfl_open_line"))
+    at = r.get("nfl_open_as_of_utc") or ""
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        at = datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ZoneInfo("America/Chicago")).strftime("%a %m/%d %I:%M %p")
+    except ValueError:
+        pass
+    text = ("" if line is None else (f"{line:+g} " if r["market"] == "Spread" else f"{line:g} ")) + f"{odds:+g}"
+    return f"{text} · {at}"
+
+
+def _from_open(r):
+    """Signed line change, then decimal-odds change, from the opening quote to this sheet's quote."""
+    dl, dd = _number(r.get("nfl_open_line_change")), _number(r.get("nfl_open_decimal_change"))
+    if dl is None and dd is None:
+        return None
+    parts = []
+    if dl:
+        parts.append(f"line {dl:+g}")
+    if dd:
+        parts.append(f"price {dd:+.3f} dec")
+    return ", ".join(parts) or "unchanged"
 
 
 def render(rows, previous, accounts=None):

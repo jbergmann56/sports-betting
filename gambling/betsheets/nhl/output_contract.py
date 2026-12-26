@@ -58,12 +58,17 @@ def cell_value(c,shared):
     raise ValueError('unsupported score cell type: '+typ)
 
 def verify(path,headers,rows):
-    views=ordered_views(headers,rows)
+    return verify_views(path,ordered_views(headers,rows))
+
+
+def verify_views(path, views):
+    """Verify explicitly ordered workbook views using the native cell contract."""
     checked=0
     with zipfile.ZipFile(path) as z:
+        if z.testzip() is not None:raise ValueError('workbook CRC failure')
         book=ET.fromstring(z.read('xl/workbook.xml'))
         names=[n.get('name') for n in book.findall('m:sheets/m:sheet',NS)]
-        if names[:3]!=[name for name,_,_ in views]:raise ValueError('standard views missing')
+        if names[:len(views)]!=[name for name,_,_ in views]:raise ValueError('standard views missing')
         shared=[]
         if 'xl/sharedStrings.xml' in z.namelist():
             shared=[''.join(t.text or '' for t in si.findall('.//m:t',NS))

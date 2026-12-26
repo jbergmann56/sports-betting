@@ -96,7 +96,8 @@ def main(argv=None, *, capture_context=None):
     raw=a.paste.read_bytes(); sch=a.schedule.read_bytes()
     schedule=json.loads(sch)
     official_raw=None
-    if schedule.get('source')=='NHL official score API':
+    from .official_schedule import SCORE_SOURCE, SCHEDULE_SOURCE
+    if schedule.get('source') in (SCORE_SOURCE, SCHEDULE_SOURCE):
         from .official_schedule import verify_saved
         official_raw=a.schedule.with_name('official_raw.json').read_bytes()
         verify_saved(official_raw,schedule)
@@ -216,17 +217,36 @@ def main(argv=None, *, capture_context=None):
         delivery.write_new(out/'delivery_preparation_failure.json',
                            {'status':'DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
         return delivery.DELIVERY_FAILED
-    from . import display_delivery
-    # Display is a separate delivery product. Do not invalidate accepted scores.
+    return publish_products(out, csv_only=a.csv_only, excel_timeout=a.excel_timeout)
+
+
+def publish_products(out, *, csv_only, excel_timeout):
+    from . import delivery, display_delivery, readiness
+    # All products derive from the same accepted manifest. A failed diagnostic
+    # must not prevent an independent display or Excel delivery attempt.
+    failed = readiness.publish_for_delivery(out) != 0
     try:
         display_delivery.publish(out)
     except Exception as exc:
         delivery.write_new(out/'display_delivery_failure.json',
                            {'status':'DISPLAY_DELIVERY_FAILED','error':str(exc),'score_receipt_unchanged':True})
-        if not a.csv_only:
-            delivery.deliver(out,a.excel_timeout)
-        return delivery.DELIVERY_FAILED
-    if a.csv_only:return 0
-    return delivery.deliver(out,a.excel_timeout)
+        failed = True
+    try:
+        # Standard short sheet (master_betsheet_pos_ev) from the same accepted ledger.
+        import os
+        from . import master_sheet
+        master_sheet.publish(out, previous_dir=os.environ.get('NHL_PREVIOUS_RUN') or None,
+                             pnl_current_to=os.environ.get('NHL_PNL_CURRENT_TO') or None,
+                             accounts_db=os.environ.get('NHL_ACCOUNTS_DB') or None,
+                             quote_time_utc=os.environ.get('NHL_QUOTE_TIME_UTC') or None)
+    except Exception as exc:
+        delivery.write_new(out/'master_sheet_failure.json',
+                           {'status':'MASTER_SHEET_FAILED','error':str(exc),'score_receipt_unchanged':True})
+        failed = True
+    if not csv_only:
+        excel_status = delivery.deliver(out,excel_timeout)
+        if excel_status != 0:
+            failed = True
+    return delivery.DELIVERY_FAILED if failed else 0
 
 if __name__=='__main__':sys.exit(main())

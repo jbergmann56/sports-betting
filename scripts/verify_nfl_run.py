@@ -124,11 +124,25 @@ def verify_pins(folder, pins):
         require(digest(folder / name) == checksum, "scheduled pin hash mismatch " + name)
 
 
+def verify_model_only_pins(folder, pins):
+    """The model-only pins must be exactly the model-only view rebuilt from the sealed run folder."""
+    from gambling.modeldata.nfl_exchange import build_view
+    view = {name: hashlib.sha256(data).hexdigest() for name, data in build_view(folder)["files"].items()}
+    require(Counter(name for name, _ in pins) == Counter(view.keys()), "incomplete model-only pins")
+    for name, checksum in pins:
+        require(view[name] == checksum, "model-only pin hash mismatch " + name)
+
+
 def verify_certification(replay, has_previous):
+    previous = replay["previous"]
+    if has_previous:
+        previous_ok = previous["status"] == "EXACT" and previous.get("previous_run") is not None
+    else:  # first run of a week: no context file (older runs), or a context naming no previous sheet
+        previous_ok = (previous["status"] == "NO_PREVIOUS_RUN_CONTEXT" or
+                       (previous["status"] == "EXACT" and previous.get("previous_run") is None))
     require(replay["certification"]["status"] == "CERTIFIED" and
             replay["semantic"]["status"] == replay["v1_model_only"]["status"] == "EXACT" and
-            replay["views"]["status"] == "CONSERVED" and
-            replay["previous"]["status"] == ("EXACT" if has_previous else "NO_PREVIOUS_RUN_CONTEXT"),
+            replay["views"]["status"] == "CONSERVED" and previous_ok,
             "scheduled semantic replay not certified")
 
 
@@ -147,10 +161,11 @@ def verify_saved(folder, data, games=None, *, strict_scheduled=False):
     require(Counter(map(key, read(folder / "betsheet_v1_positive_ev.csv"))) ==
             Counter(key(r) for r in rows if float(r["ev"] or 0) > 0), "positive filter")
     run_key = f"NFL:{m['slate_date']}:{m['run_id']}"
-    pin = f"NFL_LIVE_{m['run_id']}_{m['slate_date']}"
+    legacy_pin = f"NFL_LIVE_{m['run_id']}_{m['slate_date']}"
+    model_only_pin = f"NFL_LIVE_MO_{m['run_id']}_{m['slate_date']}"
     with closing(sqlite3.connect((data.resolve() / "gambling.sqlite").as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
-        if m["pipeline"] == "gambling.pipeline.nfl/4":
+        if m["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5"):
             verify_authority(rows, v1, Authority.from_connection(db), datetime.fromisoformat(m["started_utc"]))
         stored = db.execute("SELECT betsheet_sha256,capture_sha256 FROM pipeline_runs WHERE run_key=?",
                             (run_key,)).fetchone()
@@ -159,18 +174,25 @@ def verify_saved(folder, data, games=None, *, strict_scheduled=False):
         dbrows = [json.loads(j) for j, in db.execute("SELECT row_json FROM pipeline_sheet_rows WHERE run_key=?",
                                                      (run_key,))]
         require(sorted(dbrows, key=key) == sorted(rows, key=key), "SQLite row mismatch")
+        # Runs are pinned either as the full run (NFL_LIVE_<run>_<week>, earlier runtimes) or, since the C23
+        # model-only exchange, as the model-only view (NFL_LIVE_MO_<run>_<week>); exactly one must exist.
+        named = [p for p in (model_only_pin, legacy_pin)
+                 if db.execute("SELECT 1 FROM md_run_releases WHERE run_id=? LIMIT 1", (p,)).fetchone()]
+        require(len(named) == 1, "model release pins")
+        pin = named[0]
         require({r for r, in db.execute("SELECT release_id FROM md_run_releases WHERE run_id=?", (pin,))}
                 == set(SHEET_RELEASES), "model release pins")
-        pins = db.execute("SELECT count(*) FROM md_run_inputs WHERE run_id=?", (pin,)).fetchone()[0]
-        require(pins > 0, "missing input pins")
-        if strict_scheduled:
-            verify_pins(folder, db.execute("SELECT stage_path,source_sha256 FROM md_run_inputs WHERE run_id=?",
-                                           (pin,)).fetchall())
+        pinned = db.execute("SELECT stage_path,source_sha256 FROM md_run_inputs WHERE run_id=?", (pin,)).fetchall()
+        require(len(pinned) > 0, "missing input pins")
+        if pin == model_only_pin:
+            verify_model_only_pins(folder, pinned)
+        elif strict_scheduled:
+            verify_pins(folder, pinned)
     replay = reproduce_nfl_run(folder)
     require(replay["result"] == "REPRODUCED", replay)
     if strict_scheduled:
         verify_certification(replay, bool(m.get("previous_run")))
-    return dict(**result, run=run_key, pipeline=m["pipeline"], pins=pins, sha256=stored[0],
+    return dict(**result, run=run_key, pipeline=m["pipeline"], pin=pin, pins=len(pinned), sha256=stored[0],
                 commit=m.get("code_commit"), dirty=m.get("code_uncommitted_changes"),
                 source=m["inputs"]["board"]["source_kind"], replay=replay["result"])
 
@@ -182,7 +204,7 @@ def write_overlay(folder, data, output):
     require(not output.is_relative_to(folder) and not output.is_relative_to((data / "daily").resolve()),
             "overlay destination must be outside archives")
     report = verify_saved(folder, data)
-    require(report["pipeline"] == "gambling.pipeline.nfl/4", "overlay requires v4")
+    require(report["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5"), "overlay requires v4 or v5")
     cutoff = datetime.now(timezone.utc).isoformat()
     accounts = nfl_view.linked_accounts(data / "accounts/accounts.sqlite", cutoff)
     require(accounts, "no reconciled link run")
@@ -191,11 +213,21 @@ def write_overlay(folder, data, output):
     source = read(folder / "betsheet_v1.csv")
     lookup = {(r["contract_id"], r["model_release_id"]): r for r in source}
     require(len(lookup) == len(payload["rows"]) == len(source), "overlay population")
+    from gambling.accounts.sheet_links import signal_links
+    from gambling.pipeline.nfl_v1 import bet_status, load_nfl_tickets
+    acc = data / "accounts/accounts.sqlite"
+    current = (signal_links(acc) or {}) if acc.is_file() else {}
+    spans = [hi for _, hi in current.get("spans") or []]
+    contract_status = (dict(nfl_tickets=load_nfl_tickets(acc, current["link_run_id"]),
+                            nfl_tickets_cutoff=max(spans) if spans else None)
+                       if current and not current.get("blocked") else None)
     for row in payload["rows"]:
         r = lookup.pop((row["Contract"], row["Model"]))
         require(report["run"] == f"NFL:2026-W{int(r['nfl_week']):02d}:{r['run_id']}"
                 and payload["run"] == r["run_id"], "overlay run identity")
         nfl_view.apply_links(r, accounts)
+        if contract_status is not None and "nfl_cash_4w_status" in r:     # nfl/5: per-contract status
+            r["nfl_bet_status"] = bet_status(contract_status, r)
         row.update({"Bet status": r["nfl_bet_status"], "Bets": r["cash_n_bets"],
                     "Segment P&L / bet": r["cash_pnl_per_bet"]})
     payload["links"] = (f"{accounts['link_run_id']} | retrospective | import "
@@ -207,13 +239,29 @@ def write_overlay(folder, data, output):
                 link_run_id=accounts["link_run_id"], accounts_run_id=accounts["accounts_run_id"])
 
 
+def latest_run(data):
+    """Newest sealed NFL run folder (data/daily/NFL/<week>/<YYYYMMDDTHHMMSSZ>/run_archive.json)."""
+    runs = sorted((p.parent for p in (Path(data) / "daily/NFL").glob("*-W*/*Z/run_archive.json")),
+                  key=lambda p: p.name)
+    if not runs:
+        raise SystemExit("no sealed NFL run found")
+    return runs[-1]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path)
+    parser.add_argument("folder", type=Path, nargs="?", help="run folder; omit with --latest")
     parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--latest", action="store_true", help="verify the newest sealed NFL run under <data>/daily/NFL")
     parser.add_argument("--games", type=int)
     parser.add_argument("--overlay", type=Path, help="New retrospective HTML outside the archive")
     args = parser.parse_args()
+    if args.latest:
+        if args.folder:
+            parser.error("use either a folder or --latest")
+        args.folder = latest_run(args.data)
+    elif not args.folder:
+        parser.error("pass a run folder or --latest")
     if args.overlay and args.games is not None:
         parser.error("use --games separately from --overlay")
     print(json.dumps(write_overlay(args.folder, args.data, args.overlay) if args.overlay else

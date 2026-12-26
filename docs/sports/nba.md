@@ -54,9 +54,11 @@ The [shared eight-column betsheet](../betsheets/all-sports-inline.md) takes prec
 - **Outputs:** `forecasts.csv` (R4), `forecasts_r3.csv`, `betsheet.csv/.xlsx` (canonical contract, R4+R3), `fullmarket.csv` (R4/R3 × original-tier and broad V3 bases, with `EV (per 1u risked)` push-aware, `EV | Decisive (conditional)`, frozen scorer EV, release IDs, registry role), manifest `r3_evidence`, `full_market`, `ev_convention`.
 - **Workbook:** `python -m gambling.pipeline.nba_fullmarket --run <run folder> --out <dir> --scoring-db data/gambling.sqlite` uses the run's own `forecasts_r3.csv` (hash-checked against the run manifest; older runs re-run the pinned R3), the same `build_rows`, and the registry for production status. Without `--scoring-db` no row is production (`QUALIFIED_REGISTRY_NOT_SUPPLIED`).
 - **Historical P&L:** V27 segment hypothetical P&L is shown for R4 only; R3 shows `UNAVAILABLE` (not assigned R4 performance).
+- **R3 shadow totals.** When the shared tier rule fires on an R3 total demoted to Shadow, keep the native tier and reason. Native probability, EV and Kelly stay blank. Publish only the broad V3 research basis for that side. The daily agreement checks still reject inconsistent native scores. See the [December 20 replay and rollout plan](../reconciliation/2026-12-20-nba-r3-shadow-total.md).
 - **Flags:** `--no-r3` (R3 placeholders as in the archived Nov 12 replay), `--no-full-market` (original R4-only probability basis), `--r3-release-dir <dir>` (other copy; must match the pin, failure stops the run). The archived Nov 12 regression sheet is reproduced with both `--no-*` flags.
 - **Golden fixture** `tests/fixtures/nba_consolidated_20261128` uses the verified native capture `20261128T154022Z_b11a20` and the Nov 27 history. It has 60 sheet rows, and 3 of them are PRODUCTION_QUALIFIED (all R4): Brooklyn +6.5 −115 (EV 2.06%), Milwaukee +12 −110 (push-aware EV 4.06%, conditional 4.21%) and Philadelphia +13 −115 (2.02% / 2.06%). R3 Philadelphia +13 is QUALIFIED_NOT_WAGER_AUTHORIZED. `fullmarket.csv` has 64 rows. Tests: `tests/test_nba_consolidated_golden.py`, `tests/test_nba_r3_integration.py`, `tests/test_migration_0010_nba_r3.py`.
-- **Portable offline package (2026-11-29):** `python -m gambling.pipeline.nba_export --out <dir> --scoring-db data/gambling.sqlite --through <D-1> --wheels <dir>` writes `NBA_SCORING_RUNTIME.zip` and its `.sha256`. Contents:
+- **Portable offline package (2026-11-29; retired 2026-12-08, N6):** kept for the record; the operational manual route is now `python -m gambling daily NBA --board <file> --as-of <UTC> [--date D] [--no-record]` on `main`.
+  The original package: `python -m gambling.pipeline.nba_export --out <dir> --scoring-db data/gambling.sqlite --through <D-1> --wheels <dir>` writes `NBA_SCORING_RUNTIME.zip` and its `.sha256`. Contents:
   - the frozen R4/R3/V3 release folders, byte-identical, including the historical masters and correction files;
   - the `gambling` source, with no data;
   - the current history, built by the pipeline's own functions;
@@ -115,7 +117,7 @@ For an older manual board, open NBA risk is calculated at the quote time from ra
 
 When account coverage reaches the board quote time, the status sheet reports open NBA ticket count and risk from the raw ticket ledger. Earlier account coverage leaves exposure `UNKNOWN_COVERAGE`.
 
-Run the repository manual scorer with `--history <modeldata export.csv> --results-db <initialized history.sqlite>` for the default ESPN operational refresh. An explicit alternative is `--history <modeldata export.csv> --basketball-reference`, which fetches every needed NBA monthly schedule from the history's last day through the day before the slate. Both paths validate final scores and matchups against the history's last covered day and write only to a new run-local history CSV. The BRef path preserves each raw monthly HTML body under `inputs/` and records source URL, retrieval time, byte count and SHA-256 in `run_manifest.json`; derived rows use BRef box-score IDs and source-hash labels. It does not insert BRef IDs into ESPN-keyed SQLite tables, update the user's modeldata database, or overwrite source history. Team spellings are kept in the raw capture; when appending Clippers rows, the most recently observed frozen-history spelling is used for the derived key and the alias correction is recorded. The old split remains reported and is not repaired by this adapter. The provider flags are mutually exclusive. Use `--offline` for a snapshot replay. The portable package defaults to offline.
+(Historical, before the N6 retirement of the portable runtime; today use `daily NBA --board`.) Run the repository manual scorer with `--history <modeldata export.csv> --results-db <initialized history.sqlite>` for the default ESPN operational refresh. An explicit alternative is `--history <modeldata export.csv> --basketball-reference`, which fetches every needed NBA monthly schedule from the history's last day through the day before the slate. Both paths validate final scores and matchups against the history's last covered day and write only to a new run-local history CSV. The BRef path preserves each raw monthly HTML body under `inputs/` and records source URL, retrieval time, byte count and SHA-256 in `run_manifest.json`; derived rows use BRef box-score IDs and source-hash labels. It does not insert BRef IDs into ESPN-keyed SQLite tables, update the user's modeldata database, or overwrite source history. Team spellings are kept in the raw capture; when appending Clippers rows, the most recently observed frozen-history spelling is used for the derived key and the alias correction is recorded. The old split remains reported and is not repaired by this adapter. The provider flags are mutually exclusive. Use `--offline` for a snapshot replay. The portable package defaults to offline.
 
 For the next history cutoff, an isolated ESPN result-store copy captured all eight December 1 finals with no conflicts. The derived history has 10,535 rows through December 1 (SHA-256 `8c94901a…`), and a published modeldata append reproduces that file byte-for-byte. This is available only after the December 1 games; the original 9:32 a.m. December 1 board keeps its earlier history pin. The split Clippers identity is still reported, and the affected matchup stays blocked under the frozen release.
 
@@ -164,6 +166,12 @@ for the frozen release correction joins. Replay is research only, with no EV, si
 authorization, ledger or release change. The production split-identity guard remains in place.
 Run the separate [intraday workflow](../operations/morning-routine.md) at noon and 5 PM CT.
 
+### Closing-line observations
+
+The [feed status audit](../operations/nba-clv.md#feed-status-audit) flags disputed live states independently of quote grading. Use the separate sensitivity counts for coverage without disputed games. A timestamp discrepancy does not establish actual tip time or authorize a substitute price.
+
+The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
+
 Use the [eight-column NBA chat view](../betsheets/nba-inline-layout.md) for pasted and captured boards.
 Intraday comparisons use only upcoming events at the scoring cutoff. An excluded event can appear
 as off board in the comparison without any new forecast. See the [refresh audit](../operations/morning-routine.md#nba-intraday-refresh-2026-12-18).
@@ -172,8 +180,6 @@ as off board in the comparison without any new forecast. See the [refresh audit]
 
 The [feed audit and recovery rules](../operations/nba-clv.md#feed-status-audit) track conflicting feed states separately from price changes. After a missed timer, use the latest intact report to identify outstanding tips across adjacent Central dates. Only upcoming games inside the ten-minute window trigger new observations. Leave unsupported closing prices blank.
 
-The [closing-line tracker](../operations/nba-clv.md) retains original public-feed rows and compares later verified same-line prices separately from line moves. It has its own schedule, evidence and coverage report. No live scoring or release changes.
-
 ## P0 cash attribution · December 21, 2026
 
 [Linker /5](../reconciliation/2026-12-21-nba-p0-verification.md) verifies pregame receipt integrity and both placement deadlines before crediting a release. A documented official start bound can resolve conflicting schedules for historical accounting only. Production R4, R3, V3 and scheduled research remain unchanged.
@@ -181,3 +187,87 @@ The [closing-line tracker](../operations/nba-clv.md) retains original public-fee
 ## NBA cash windows · December 21, 2026
 
 Morning, intraday and pasted-board runs use the same [reconciled cash windows](../reconciliation/2026-12-21-nba-cash-windows.md) on account-enabled sheets. Use the combined run’s `nba_inline.html` and V1 files. Check the import, link run, cutoff and coverage reason before interpreting a missing amount. R4, R3, V3 and RC1 keep their existing authority.
+
+## NBA closing reports · December 21, 2026
+
+[Closing report recovery](../operations/nba-clv.md#recovery-after-a-missed-tip) uses sealed report times across adjacent Central dates. Never backfill missed observations with a late quote.
+
+### Coverage follow-up
+
+Use [tracked YTD](../betsheets/tracked-cash.md) for 2026. Preserve the eight visible columns and show the effective start. The [prospective final sample](../operations/nba-clv.md#prospective-final-sample) uses the existing timer, independent of certification and research.
+## Linker /6 and unrecorded-slate sweep · December 22, 2026
+
+Two defects kept the automated sheet's Actual Cash, 4W and YTD columns nearly empty. Both are fixed; no score, tier, EV, release role or authorization changed.
+
+1. **R4 never credited.** Within one run, R4 and R3 rows carry score times a few seconds apart. The linker kept only rows at the single latest timestamp, so R3 (scored last) took every ticket. Linker /6 picks the latest pre-bet *run* and credits every release that signalled in it (`tests/test_sheet_links.py::test_every_release_in_the_latest_run_is_credited`, which fails on /5). The version bump makes sheets refuse /5 link runs (`RELINK_REQUIRED`) until `accounts link` runs again.
+2. **Sealed slates without a record.** The linker reads recorded runs only. On 12/14 the 7 AM run sealed the 12/14 slate, then the R4 scorer raised `RuntimeError` on an unpriced 12/18 slate; only `PipelineError` was caught, so nothing was recorded. Seven later sealed slates were also never recorded. A per-date scorer exception is now a `SCORER_FAILED` date problem, and every NBA run ends with a sweep that records any sealed (INTACT) slate the database lacks (`tests/test_nba_run.py::SlateFailureIsolation`, `::UnrecordedSlateSweep`).
+
+Effect on NBA tickets placed 12/8–12/22 (Bovada import 8, measured on database copies): signal links 6 → 14, R4 credited for the first time. Bets placed after the line moved stay unattributed.
+
+## YTD tracked start on `main` · December 22, 2026
+
+The 2026 tracked-YTD start (September 19, or September 20 where opening-day evidence is absent; see [tracked cash](../betsheets/tracked-cash.md)) had been deployed on the scheduler from local commit `af996cc` but was never on `main`, so `main` started YTD on January 1 and every YTD cell read `INCOMPLETE_COVERAGE`. This change ports only the cash-window part of `af996cc` (cash_windows, the NCAABB modules that share the start, the short sheet, tests, docs); its CLV changes stay with the D1 reconciliation. Verified on copies of the live databases with linker /6 (import 8): NBA YTD is `VERIFIED_TRACKED` from 2026-09-20, e.g. R4 Moneyline B+ YTD 4 bets / +$21.00.
+
+## Dunks & Threes EV from a games-page capture · December 22, 2026
+
+The D&T EV column (`Dunks & Threes EV` / `nba_dunks_threes_ev`, the inline External EV) is now filled from the D&T games page inside the existing `daily NBA` run. It is a comparison only: `gambling/pipeline/nba_dunks.py` writes the two D&T fields and nothing else (no probability, tier, authorization or Kelly change; `tests/test_nba_dunks.py::Apply::test_dt_never_changes_model_fields`, and a real run diff shows no other field changes).
+
+Source access, verified 2026-12-22 on `https://dunksandthrees.com/games?date=2026-12-23`, signed out:
+- every upcoming game's Win cell and predicted-margin cell is a lock icon linking to `/subscribe` ("Premium feature"); the page shows a public forecast update stamp (`Upd 7:11p`) but no value;
+- completed games show Win %, predicted and actual scores, but only after tip; those values are never used;
+- the server answers scripted HTTP clients with 403 (cloud and PC VM, after the proxy allowed the host); a browser loads the page;
+- no spread or total column exists; D&T predicted margin and score have no validated cover-probability conversion here.
+
+Missing without a subscription: the pregame home win probability, predicted score and predicted margin for upcoming games (Basic plan, $24.95/year per the 12/6 audit, also includes the REST API).
+
+How it works:
+- `--dunks-page FILE --dunks-captured-at UTC [--dunks-url URL]`: a games page saved from a browser before the board's quote time. `--fetch-dunks`: a best-effort fetch at run time (today it records HTTP 403 as the reason). The page bytes go to `inputs/dunks_threes_page.html`; URL, capture time, HTTP status, SHA-256, games parsed and counts by reason go to the slate manifest under `external_baselines.dunks_threes_page`.
+- Games are matched to Bovada events by the NBA team ids in D&T's `/teams/<id>` links and the board's team names; the D&T game id is kept in the status.
+- Moneyline: p = displayed Win % on that team's line (other side 1 − p); EV = b·p − (1 − p) at the row's exact Bovada odds. Spreads and totals: `UNAVAILABLE: no validated D&T margin/score -> cover probability conversion`.
+- Chronology: the page must be captured before the row's Bovada quote and before tip, and the game must still be upcoming on the page. Otherwise the reason is `UNAVAILABLE_CHRONOLOGY` or `UNAVAILABLE_NOT_PREGAME`; a locked cell is `UNAVAILABLE_SUBSCRIBER_ONLY`. A pasted board without a verified tip relies on the page's own not-started state and says so.
+- `betsheets.contract.merge_nba_runtime` now keeps these specific reasons; previously any runtime text beginning `UNAVAILABLE` was blanked and replaced by the generic `NOT_SUPPLIED`. Runs without D&T input are unchanged.
+
+Verification (real 12/22 5 PM board, 36 rows, real D&T page captured 2026-12-23T01:45:32Z): 3 games parsed, 0 rows with D&T EV. 4 moneylines `UNAVAILABLE_SUBSCRIBER_ONLY`, 8 `UNAVAILABLE_NOT_PREGAME`, 24 spread/total no conversion. `--fetch-dunks`: HTTP 403, 36 rows with that reason. A synthetic unlocked page (invented 60%, labelled as a test page) filled the four DAL @ GSW moneyline rows (+0.38 at +130, −0.333 at −150) in the betsheet and the inline External EV column.
+
+## Morning relink · December 23, 2026
+
+`morning NBA` now runs `_refresh_links` after the look-back report: it records sealed slates the database lacks (the 12/22 sweep), then runs `accounts link` when the latest link run is stale or new slates were recorded. Before this, the first sheet after a linker change or a Tuesday import showed `RELINK_REQUIRED` in every cash column until `accounts link` was run by hand. Link runs are append-only and use the latest passed import; with no link run yet or `--no-record`, nothing is written. Verified on scratch copies of the 12/22 databases: link run 4 (`/5`, `RELINK_REQUIRED`) became link run 5 (current), and a second call made no new run. Tests: `tests.test_cli_morning` (20 OK, including `RefreshLinks`).
+
+### Relink after slates recorded late · December 24, 2026
+
+The 12/23 5 PM run (old code) recorded the eight missing slates at 23:00 UTC, three hours after link run 7, so link run 7 missed their tickets: R4 Spread B 5 / −$5.36 instead of 7 / −$3.36, R3 ML B+ 2 / +$36.00 instead of 3 / +$26.00, R3 Spread B 3 / +$0.34 instead of 5 / +$2.34. `_refresh_links` relinked only when it recorded slates itself or the linker was stale. It now also relinks when an NBA slate was recorded after the latest link run and its run time is inside the latest import's coverage (`_nba_runs_recorded_after_link`); slates run after the export's end do not trigger it. Rehearsal on copies of the live 12/24 00:30 CT databases with this code: 8 late slates, new link run, every cohort equal to the verified 12/22 figures; a second call made no run. Tests: `tests.test_cli_morning` (`RecordedAfterLink`, `test_slates_recorded_after_the_link_run_relink`).
+
+## One research row per contract · December 25, 2026
+
+The 12/25 7:00 AM sheet showed LAL −1 twice as V3 research: the line had moved from −4, so the R3 row was `CHANGED` and the R4 row `NEW`, and the merge key included Signal Status. The V3 values also differed slightly by release (+2.22% on R3, +2.18% on R4). `nba_master._merge_research` now merges by contract alone (event, market, side, line, price). It shows the champion R4 row's values when present, lists every release's frozen tier, and takes the most informative status (CHANGED, then EXISTING, then NEW). On the real 12/25 run: one row, "V3 broad Spread (frozen tier: R3 Pass, R4 Pass)", +2.18%, CHANGED. Test: `tests.test_nba_master_view::test_research_signal_once_when_status_and_ev_differ`.
+
+## D2 seven-day sign-off · December 25, 2026
+
+Berg signed off the NBA scheduled betsheet as operational: seven consecutive clean daily runs, 12/19–12/25 (capture OK, archive `INTACT`, replay `REPRODUCED`). Record: [decision](../research/decisions/2026-12-25-nba-d2-seven-day-signoff.md). Model roles and permissions are unchanged.
+
+## Postseason out of scope · December 25, 2026
+
+Same approach as NFL (Berg, 12/25): R4 stays champion; play-in and playoff dates are outside the frozen releases' scope. `run_nba_board` refuses any date after the regular season's last day in `scripts/betsheet_schedule.json` (`POSTSEASON_OUT_OF_SCOPE`), so a hand-run board cannot score playoffs either. Record: [decision](../research/decisions/2026-12-25-nba-postseason-scope.md).
+
+
+## Shared delivery · December 26, 2026
+
+Follow [shared delivery](../betsheets/nba-shared.md) for Claude Code and Codex. Forecast Card is the pregame moneyline comparison. Dunks & Threes remains separate for retrospective work. Neither changes authorization or sizing.
+
+## ESPN BPI EV, a free pregame comparison · December 26, 2026
+
+Berg asked on 2026-12-25 for a free pregame source similar to Dunks & Threes, whose pregame values need a subscription. ESPN's BPI Matchup Predictor is public, so it is now captured and compared. It is a comparison only: `gambling/pipeline/nba_espn_bpi.py` writes `ESPN BPI EV` / `ESPN BPI Status` (v1 `nba_espn_bpi_ev` / `nba_espn_bpi_status`) and nothing else. No probability, tier, authorization or Kelly value changes (`tests/test_nba_espn_bpi.py::Apply::test_bpi_never_changes_model_fields`).
+
+Source, verified 2026-12-26 for the eight games of the 12/26 slate, all `pre`, read at 05:47:49Z:
+- `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD` lists event id, tip, state and the home/away teams.
+- `.../nba/summary?event=<id>` has `predictor.homeTeam.gameProjection` and `awayTeam.gameProjection`. These are win percentages with one decimal that sum to 100, e.g. POR @ WSH 68.7 / 31.3. No sign-in. ESPN removes the predictor once a game starts.
+
+How it runs:
+- The capture runs before the Bovada fetch. `morning NBA` runs the `espn_bpi` step just before `fetch`, and the intraday refresh calls `capture_bpi` just before `fetch_board`. Both capture today and tomorrow (Central). Each response keeps its original bytes, URL, HTTP status, SHA-256 and its own retrieval time in `<data>/captures/espn_bpi/<utc>/capture.json`. A failed or refused fetch is recorded and never stops the sheet.
+- `daily NBA` uses the newest capture that covers the slate and finished before the run started (`--espn-bpi DIR` picks one, `--no-espn-bpi` leaves it out). Every file is re-hashed on load. The files are copied into the run's `inputs/espn_bpi/` and sealed with the run. The slate manifest gets `external_baselines.espn_bpi`: folder, `capture.json` hash, times, games parsed, errors, and counts by reason.
+- Per row: moneyline only (`NO_CONVERSION` for spread and total). The game must match once by team name, abbreviation or nickname (Bovada "Los Angeles Clippers" = ESPN "LA Clippers"). Both the summary and the predictor must carry the scoreboard's home and away ids. The state must be `pre`, and the game's summary must have been retrieved before tip (`UNAVAILABLE_NOT_PREGAME`), before the row's Bovada quote (`UNAVAILABLE_CHRONOLOGY`), and no more than 2 hours before it (`UNAVAILABLE_STALE`). EV = b·p − (1 − p) at the exact Bovada price.
+- With no capture, the row reads `UNAVAILABLE: no ESPN BPI capture taken before this run`, and no manifest entry is written. An unreadable or changed capture becomes a row reason and never blocks the slate.
+- Columns: `fullmarket.csv` and the workbook add `ESPN BPI EV` / `ESPN BPI Status` after the 66 archived columns, only in runs that look for a capture (the archived golden runs are unchanged). `betsheet_v1.csv` always has `nba_espn_bpi_ev` / `nba_espn_bpi_status`.
+- The master board shows it in each row's details line. The `D&T EV` / External EV column and the shared eight-column inline table are unchanged.
+
+Why BPI: the D&T retrospective (`claude/2026-12-25-nba-dnt-retrospective-and-free-baselines.md` in the project) found D&T's near-tip values beat both the market and R4 on 107 games. That finding is an upper bound, because D&T publishes those values close to tip. BPI is the free pregame alternative, and it is captured before the board. Its own track record is built from these sealed captures. Evaluating it stays with ChatGPT.

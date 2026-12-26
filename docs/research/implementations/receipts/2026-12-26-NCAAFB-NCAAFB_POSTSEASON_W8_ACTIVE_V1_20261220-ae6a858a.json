@@ -1,0 +1,40 @@
+{
+  "approval_ref": "docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md (user override 2026-12-25 23:19 CT)",
+  "base_sha": "b4c8f4f3cf421d2fd503e00eb162a9338ff6c92c",
+  "blockers": [],
+  "decision_ref": "docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md ; docs/research/decisions/2026-12-20-ncaafb-postseason-challenger.md",
+  "implementation_sha": "4e626c2b9ba59fd02e08f62da2512df0a85a7971",
+  "inputs": [
+    {
+      "name": "gambling/db/migrations/0017_ncaafb_postseason_champion_override.sql",
+      "sha256": "40e2233cd841888796a8325a1d29efe64df7f15a811d4388fc64d61814e27e7a"
+    },
+    {
+      "name": "data/daily/NCAAFB/postseason_w8_active_20261220_v1/receipt.json (private)",
+      "sha256": "9965e0480e0686632fc46a49f397ba96372d6c58c06bea2f7dc610139bf4ab17"
+    },
+    {
+      "name": "data/daily/NCAAFB/postseason_w8_active_20261220_v1/forward.csv (private)",
+      "sha256": "2a216c8bf30b1c92e436cbcb9a0c4ad5d95c92064223dc68ace20db9739973d1"
+    }
+  ],
+  "kind": "implementation_receipt_v1",
+  "notes": "User override for the 2026 postseason against the 2026-12-20 evaluation (kept in research). Moneyline only, 31 sealed games; no tiers; Adjusted Kelly unavailable. Not yet deployed to the PC.",
+  "parity": {
+    "detail": "No rescoring: the sheet prices Bovada moneylines from the sealed forward win probabilities, byte-checked against receipt 9965e048 (morning_challenger.study) on every run",
+    "fixture": "data/daily/NCAAFB/postseason_w8_active_20261220_v1/receipt.json (private)",
+    "status": "EXACT"
+  },
+  "receipt_id": "2026-12-26-NCAAFB-NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220-ae6a858a",
+  "recorded_utc": "2026-12-26T05:44:19+00:00",
+  "registry_at_receipt": {
+    "role": "CHAMPION",
+    "scoring_authority": 1,
+    "sport": "NCAAFB",
+    "wagering_authorized": 1
+  },
+  "release_id": "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220",
+  "role": "CHAMPION",
+  "sport": "NCAAFB",
+  "workflow_state": "VALIDATED"
+}

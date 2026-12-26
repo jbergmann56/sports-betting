@@ -87,8 +87,20 @@ def split(rows: Sequence[dict]) -> tuple[list[dict], list[dict]]:
                 reasons[i].append("DUPLICATE_GAME_KEY")
     for idx in by_score.values():
         if len({rows[i]["date"] for i in idx}) > 1:
+            # Rows that carry distinct official game IDs are distinct games (a rematch with the same score).
+            ids = [rows[i].get("game_id") for i in idx]
+            if all(ids) and len(set(ids)) == len(ids):
+                continue
             for i in idx:
                 reasons[i].append("SAME_MATCHUP_AND_SCORE_ON_DIFFERENT_DATES")
+    by_id = defaultdict(list)
+    for i, r in enumerate(rows):
+        if r.get("game_id"):
+            by_id[r["game_id"]].append(i)
+    for idx in by_id.values():
+        if len(idx) > 1:
+            for i in idx:
+                reasons[i].append("DUPLICATE_GAME_ID")
     for idx in by_team_day.values():
         if len(idx) > 1:
             for i in idx:
@@ -192,6 +204,72 @@ def register(store: Store, data: bytes, original_name: str = "results.csv", prio
             "imported": len(clean), "quarantined": len(quarantined), "profile": rep}
 
 
+OFFICIAL_DATASET_ID = "NHL/GAME_RESULTS_OFFICIAL"
+OFFICIAL_COLUMNS = COLUMNS + ["game_id", "start_utc", "retrieved_utc", "response_sha256"]
+
+
+def official_rows(rows_text: str, receipts_text: str) -> list[dict]:
+    """Rows from NHL ``/v1/score/<date>`` extracts: ``date,gameId,gameType,gameState,startUTC,away,home,
+    awayScore,homeScore,lastPeriodType`` plus per-date receipts ``date,status,bytes,sha256,retrieved_utc,games``.
+    Only final regular-season games; every date's receipt must exist, be HTTP 200 and match its game count."""
+    receipts = {}
+    for line in receipts_text.splitlines():
+        if line.strip():
+            d, status, _bytes, digest, retrieved, games = line.split(",")
+            receipts[d] = dict(status=status, sha=digest, retrieved=retrieved, games=int(games))
+    out, per_day = [], Counter()
+    for line in rows_text.splitlines():
+        if not line.strip():
+            continue
+        d, gid, gtype, state, start, away, home, ag, hg, period = line.split(",")
+        if gtype != "2" or state not in ("OFF", "FINAL"):
+            raise ValueError(f"not a final regular-season game: {line}")
+        rec = receipts.get(d)
+        if not rec or rec["status"] != "200":
+            raise ValueError(f"no HTTP 200 retrieval receipt for {d}")
+        per_day[d] += 1
+        out.append({"date": d, "away": away, "home": home, "away_goals": ag, "home_goals": hg, "outcome": period,
+                    "source": f"https://api-web.nhle.com/v1/score/{d}", "game_id": gid, "start_utc": start,
+                    "retrieved_utc": rec["retrieved"], "response_sha256": rec["sha"]})
+    for d, n in per_day.items():
+        if n > receipts[d]["games"]:
+            raise ValueError(f"{d}: {n} rows but the response listed {receipts[d]['games']} games")
+    return out
+
+
+def register_official(store: Store, rows_bytes: bytes, receipts_bytes: bytes,
+                      rows_name: str = "nhl_official_score_rows.txt",
+                      receipts_name: str = "nhl_official_score_receipts.txt") -> dict:
+    """Register official NHL finals as a STAGED dataset version (point-in-time = latest retrieval). Idempotent."""
+    rows = official_rows(rows_bytes.decode("utf-8"), receipts_bytes.decode("utf-8"))
+    clean, quarantined = split(rows)
+    if quarantined:
+        raise ValueError(f"official rows failed checks: {[(q['date'], q['away'], q['home'], q['reason']) for q in quarantined]}")
+    rows_sha = store.register_source(rows_bytes, rows_name, "PUBLIC_MARKET",
+                                     "NHL official /v1/score finals (regular season), browser fetch", ACTOR)
+    rec_sha = store.register_source(receipts_bytes, receipts_name, "PUBLIC_MARKET",
+                                    "NHL official /v1/score per-date retrieval receipts", ACTOR)
+    data = _csv_bytes(OFFICIAL_COLUMNS, clean)
+    data_sha = store.register_source(data, f"NHL_results_official_{rows_sha[:12]}.csv", "PUBLIC_MARKET",
+                                     f"NHL official finals with game IDs; rows sha256={rows_sha}; receipts sha256={rec_sha}",
+                                     ACTOR, parent_sha256=rows_sha)
+    store.ensure_dataset(OFFICIAL_DATASET_ID, "results", "NHL",
+                         "NHL final scores from the official NHL score API, one row per official game ID")
+    label = f"official-{rows_sha[:12]}"
+    existing = store.fetchone("SELECT version_id FROM md_dataset_versions WHERE dataset_id = ? AND version_label = ?",
+                              (OFFICIAL_DATASET_ID, label))
+    cov = coverage(clean)
+    notes = (f"OFFICIAL. {len(clean)} final regular-season games {cov['first_date']} to {cov['last_date']} from "
+             f"api-web.nhle.com/v1/score; rows sha256={rows_sha}; receipts sha256={rec_sha}; zero-game days "
+             f"{cov['zero_game_days']}; low days {cov['low_game_days']}")
+    version_id = store.import_version(OFFICIAL_DATASET_ID, label, data_sha, "csv", ACTOR,
+                                      available_from_utc=max(r["retrieved_utc"] for r in clean), time_column="date",
+                                      key_columns=["game_id"], notes=notes)
+    return {"dataset_id": OFFICIAL_DATASET_ID, "version_id": version_id, "already_registered": bool(existing),
+            "status": store.status(version_id), "rows": len(clean), "rows_sha256": rows_sha,
+            "receipts_sha256": rec_sha, "csv_sha256": data_sha, "coverage": cov}
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m gambling.modeldata.nhl_results", description=__doc__.split("\n")[0])
     ap.add_argument("--db", help="SQLite file for `register` (use a copy until the single-writer steps are done)")
@@ -200,7 +278,20 @@ def main(argv: Optional[list[str]] = None) -> int:
         p = sub.add_parser(name)
         p.add_argument("results")
         p.add_argument("--prior", action="append", default=[], help="an earlier results file to compare against")
+    po = sub.add_parser("register-official", help="register official NHL score-API finals with game IDs")
+    po.add_argument("rows")
+    po.add_argument("receipts")
     a = ap.parse_args(argv)
+    if a.cmd == "register-official":
+        if not a.db:
+            ap.error("register-official needs --db")
+        store = open_store(Path(a.db), migrate=False)
+        try:
+            print(json.dumps(register_official(store, Path(a.rows).read_bytes(), Path(a.receipts).read_bytes(),
+                                               Path(a.rows).name, Path(a.receipts).name), indent=2))
+            return 0
+        finally:
+            store.con.close()
     data = Path(a.results).read_bytes()
     priors = [Path(p).read_bytes() for p in a.prior]
     if a.cmd == "profile":

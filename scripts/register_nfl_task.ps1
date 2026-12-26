@@ -2,20 +2,14 @@
 # Times are the PC's local time (Central). It scores and records only; it never places a wager.
 $bat = Join-Path (Split-Path -Parent $PSScriptRoot) 'scripts\morning_nfl.bat'
 if (-not (Test-Path $bat)) { throw "not found: $bat" }
-$end = '2027-01-11T23:59:00'    # the day after the last scheduled Week 18 game
+$end = '2027-01-10T23:59:59'    # last regular-season day (Week 18, Jan 9-10, 2027)
 
+# Owner setting 2026-12-22 (scripts\betsheet_schedule.json): NFL once a day at 7:30 AM Central, regular season only.
+# A scheduled run waits for a running NBA task (morning_nfl.bat). set_betsheet_schedule.ps1 applies the setting.
 $triggers = @(
-    New-ScheduledTaskTrigger -Daily -At '7:30 AM'                                 # after the 7:00 NBA run
-    New-ScheduledTaskTrigger -Weekly -DaysOfWeek Thursday, Monday -At '6:15 PM'   # 7:15 PM kickoff
-    New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At '11:00 AM'            # noon games
-    New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At '2:15 PM'             # 3:05 and 3:25 PM games
-    New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At '6:15 PM'             # 7:20 PM game
+    New-ScheduledTaskTrigger -Daily -At '7:30 AM'
 )
 foreach ($t in $triggers) { $t.EndBoundary = $end }
-# Saturday Week 15 and Christmas Day games
-foreach ($when in '2026-12-19 15:00', '2026-12-19 18:15', '2026-12-25 11:00', '2026-12-25 14:30', '2026-12-25 18:15') {
-    $triggers += New-ScheduledTaskTrigger -Once -At ([datetime]$when)
-}
 $action = New-ScheduledTaskAction -Execute $bat -Argument 'scheduled'
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -MultipleInstances IgnoreNew `
     -ExecutionTimeLimit (New-TimeSpan -Hours 1)

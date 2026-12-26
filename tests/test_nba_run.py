@@ -126,3 +126,56 @@ class PnlCurrentTo(unittest.TestCase):
 def rows_bom(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
+
+
+class SlateFailureIsolation(unittest.TestCase):
+    """A scorer failure on one date is reported for that date and never stops the run (12/14 incident)."""
+
+    def test_scorer_exception_is_a_date_problem_not_a_crash(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("gambling.pipeline.nba_run.run_nba_daily",
+                           side_effect=RuntimeError("R4 frozen scorer failed: Quotes must have twelve fields")):
+            with self.assertRaises(PipelineError) as ctx:          # every date failed, so nothing to combine
+                run_nba_board(r4.CAPTURE_20261112, Path(d), None, now=NOW)
+        self.assertIn("SCORER_FAILED: RuntimeError", str(ctx.exception))
+
+
+class PostseasonOutOfScope(unittest.TestCase):
+    """Owner decision 2026-12-25 ("same approach as NFL"): dates after the regular season are not scored."""
+
+    def test_season_end_comes_from_the_schedule_setting(self):
+        import json
+        from gambling.pipeline.nba_run import SCHEDULE_SETTING, regular_season_end
+        self.assertEqual(regular_season_end(),
+                         json.loads(SCHEDULE_SETTING.read_text(encoding="utf-8"))["sports"]["NBA"]["season"]["end"])
+        self.assertIsNone(regular_season_end(Path("/nonexistent/schedule.json")))
+
+    def test_playoff_date_is_refused_before_scoring(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("gambling.pipeline.nba_run.regular_season_end", return_value="2026-11-11"), \
+                mock.patch("gambling.pipeline.nba_run.run_nba_daily") as daily:
+            with self.assertRaises(PipelineError) as ctx:           # the only date is after the season: nothing scored
+                run_nba_board(r4.CAPTURE_20261112, Path(d), None, now=NOW, dates=["2026-11-12"])
+        daily.assert_not_called()
+        self.assertIn("POSTSEASON_OUT_OF_SCOPE", str(ctx.exception))
+
+
+@unittest.skipUnless(MODEL_ENV, "model environment not installed (requirements-models.txt)")
+class UnrecordedSlateSweep(unittest.TestCase):
+    """Sealed slates without a database record are recorded by the next run's sweep, once."""
+
+    def test_sweep_records_sealed_slates_once(self):
+        from gambling import db as dbm
+        from gambling.cli import _record_unrecorded_nba_slates
+        from gambling.config import Paths
+        with tempfile.TemporaryDirectory() as d:
+            paths = Paths(Path(d) / "data")
+            run = run_nba_board(r4.CAPTURE_20261112, paths.data_dir, None, now=NOW, authority=registry_authority())
+            con = dbm.connect(paths.database)                       # empty schema, no frozen import needed
+            dbm.apply_migrations(con)
+            con.close()
+            first = _record_unrecorded_nba_slates(paths)
+            self.assertEqual(first, [f"NBA:{date}:{run['run_id']}" for date in run["dates"]])
+            self.assertEqual(_record_unrecorded_nba_slates(paths), [])      # idempotent

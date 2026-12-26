@@ -44,7 +44,7 @@ from gambling.pipeline.common import (VALIDATION_STATUS, PipelineError, central_
                                       new_run_dir, runtime_environment, sha, write_slate_capture)
 from gambling.scoring.sheet import Authority, assemble, mark_new_vs_previous
 
-PIPELINE_ID = "gambling.pipeline.nfl/4"
+PIPELINE_ID = "gambling.pipeline.nfl/5"
 SHEET_RELEASES = (CHAMPION_SLATE, CHALLENGER_SLATE, CHAMPION, CHALLENGER)
 # feature cutoff -> what each column group of that run's frozen sheet is recorded as
 RUN_MAPPINGS = {
@@ -167,6 +167,16 @@ def _previous_run(out_root: Path, label: str, run_id: str) -> Optional[dict]:
         with open(candidate / name, newline="", encoding="utf-8") as f:
             out[key] = list(csv.DictReader(f))
     return out
+
+
+def _opening_prices(scoring_db, quotes, started) -> dict:
+    """nfl/5 display field: opening prices from SQLite (never model input); empty when unavailable."""
+    from gambling.pipeline.nfl_v1 import opening_prices
+    try:
+        return opening_prices(scoring_db, {q.event_id for q in quotes},
+                              started.isoformat() if hasattr(started, "isoformat") else str(started))
+    except Exception:          # display only: a history problem never blocks scoring
+        return {}
 
 
 def _nfelo_baseline(nfelo: Optional[dict], quotes, week: int) -> Optional[dict]:
@@ -325,16 +335,10 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
                     "games_quoted": len({q.event_id for q in quotes})},
     }
     from gambling.pipeline.nfl_v1 import write_v1
-    from gambling.pipeline.nfl_view import linked_accounts
-    from gambling.pipeline.nba_fullmarket import actual_attributable
+    from gambling.pipeline.nfl_view import account_snapshot
     actual = links = None
     if accounts_db and Path(accounts_db).is_file():
-        as_of_min = as_of[0] if as_of else None
-        actual = actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
-                                     settled_through_utc=as_of_min, sport="NFL")
-        links = linked_accounts(accounts_db, as_of_min)
-        if links and links["accounts_run_id"] != actual["run_id"]:
-            links = {}
+        actual, links = account_snapshot(accounts_db, as_of[0] if as_of else None, scoring_db)
         manifest["accounts"] = {"link_run_id": links.get("link_run_id"), "run_id": actual["run_id"],
                                 "attribution_status": actual["attribution_status"],
                                 "nfl_placements_through": actual["coverage_last_placed_utc"],
@@ -347,7 +351,8 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
         run_dir, rows, board=board_info, run_id=run_id, week=week, slate_boundary=wi["cutoff"],
         pairs={CHAMPION_SLATE: CHAMPION, CHALLENGER_SLATE: CHALLENGER},
         slate_releases={CHAMPION_SLATE, CHALLENGER_SLATE}, actual=actual, baseline=baseline,
-        previous=previous["v1_rows"] if previous else None, links=links)
+        previous=previous["v1_rows"] if previous else None, links=links,
+        opening=_opening_prices(scoring_db, quotes, started))
     manifest["previous_run"] = str(previous["run_dir"]) if previous else None
     from gambling.pipeline import nfl_archive, run_archive
     manifest["model_inputs"] = nfl_archive.store_features(

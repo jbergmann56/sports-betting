@@ -33,6 +33,12 @@ conversation history before declaring evidence missing:
 - Never infer model attribution from a settlement export by team, date, market,
   or price alone. Require an explicit verified prediction/ticket link; otherwise
   preserve cash P&L and model results as separate unlinked records.
+- Approved exception (2026-12-23): NHL and NCAAFB tickets may be linked to
+  user-pasted runs under the separate basis `user_paste_prebet`. These links
+  are research attribution only, stored apart from `original_prebet` links,
+  never primary, and never feed sheet cash, 4W or YTD columns. The quote time
+  stays unknown and is bounded by the run's ingest time. See the
+  [attribution spec](betsheets/attribution-spec.md#user-paste-pre-bet-links--user_paste_prebet-linker-8-2026-12-23).
 - If a pregame receipt is absent from both the betsheet chats and settlement
   evidence, do not hold the board open waiting for one: exclude that quote or
   wager from eligible scoring/attribution, retain an audit-only excluded row
@@ -88,7 +94,25 @@ If no analysis could be completed, state what was checked, why it was blocked, a
 
 ## Authoritative project settings
 
+### Bovada capture fallback and failure notice (all sports)
+
+User setting, December 22, 2026. Applies to every sport that captures Bovada prices in the app (NBA, NFL, NHL, NCAAFB, NCAABB) and to future sports.
+
+- **Automatic by default.** When every regular board URL is stale, the capture makes one extra request with a run-specific cache key (PR #84). Setting: `GAMBLING_STALE_FALLBACK=auto` (default) or `off`; `fetch --no-stale-fallback` turns it off for one run. The cache key and the setting are recorded in the capture manifest, so replay stays exact.
+- **Freshness rule unchanged.** If the extra request is also older than 900 seconds, the sport's capture fails and no sheet is made. No older quote or other book is substituted.
+- **Failure notice beside the sheets.** Each morning run writes `data/daily/<SPORT>/capture_status.html` and `.json` (FAILED or OK, feed detail, last good sheet, rerun command) and appends failures to `capture_incidents.jsonl`. Sealed run folders are never edited.
+- **Manual rerun.** Run `scripts\morning_<sport>.bat`, or ask Claude in the project chat to run it on the PC. A manual run is never counted as a scheduled run for certification.
+
+### Bet-sheet schedule and `_current` copies (all sports)
+
+User setting, December 22, 2026 (timetable revised the same evening). Applies to NBA, NFL, NHL, NCAAFB, NCAABB and future sports.
+
+- **Bet-sheet timetable (setting file `scripts/betsheet_schedule.json`).** Scheduled bet sheets run **only during each sport's regular season**. NFL and NCAAFB: once a day at **7:30 AM**. NBA, NHL and NCAABB: **7:00 AM and 4:30 PM** (NBA: morning task 7:00 AM, intraday task 4:30 PM). All times Central. 2026-27 regular seasons: NBA Oct 20 to Apr 11; NHL Sep 29 to Apr 10; NCAABB Nov 1 to Mar 14 (through conference tournaments); NFL Sep 9 to Jan 10; NCAAFB Aug 29 to Jan 25 (regular season plus bowls and the CFP final; changed from Dec 12 on request). `scripts/set_betsheet_schedule.ps1` applies the file: triggers end on the last regular-season day and a task whose season is over is disabled, not deleted. Update the dates each season; the installers and `tests/test_betsheet_schedule.py` must agree with the file. Closing-line observation (NBA, every 5 minutes near tip-off) is not a bet sheet and is unchanged. Hand-run or chat-requested sheets are not limited by this timetable.
+- **A `_current` copy of every new sheet.** After a sheet is written to its timestamped run folder, its files are also copied to the sport's base folder `data/daily/<SPORT>/` under fixed names for Tableau: `<SPORT>_betsheet_pos_ev_current.csv/.xlsx`, `<SPORT>_betsheet_all_current.csv/.xlsx` (NCAAFB: `NCAAFB_betsheet_current.xlsx` plus the two CSVs), and `<SPORT>_current.json` naming the source run with hashes. The copy is swapped in whole; a file open in another program keeps its previous version (`LOCKED` in the JSON). The run folder stays the sealed record; a copy never fails a run (`gambling/pipeline/current_copy.py`).
+
 ## Betsheet and modeling sessions
+
+NBA delivery follows the [shared run procedure](betsheets/nba-shared.md). Both assistants consume the deployed NBA engine, sealed run and official eight-column renderer. Compare pasted quotes separately, preserving original timestamps and authorization.
 
 Permanent user decision, December 19, 2026. Applies to NFL, NHL, NBA, NCAABB, NCAAFB and future sports. Route work by purpose even when a single roadmap includes both kinds of work.
 
@@ -131,3 +155,7 @@ python -m unittest discover -s tests -v
 User-approved setting, December 6, 2026. For every scheduled or overnight run, display a detailed analysis report in the originating chat, including blocked or unchanged runs. Applies to every sport and all model research, calibration, replay and implementation.
 
 Report run times, objective and model versions; sources/hashes/cutoffs/sample sizes/exclusions; methods, chronology, holdout, clustering and multiplicity controls; numerical results and uncertainty against baseline; changes since last run; actual commands/tests and failures; artifact paths and GitHub commit/PR; decision, authorization, blockers and next action. Use N/A with reasons when appropriate. Distinguish completed work from plans and exploratory results from independent validation. Save an append-only dated report when workspace access permits. Preserve task scope and pause state; this setting does not authorize promotion or resuming paused work.
+
+## NBA chat bet-sheet layout (approved December 19, 2026)
+
+The [shared eight-column layout](betsheets/all-sports-inline.md) supersedes this earlier display default. Keep the sport’s evidence and export rules.

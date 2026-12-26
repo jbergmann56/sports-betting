@@ -88,7 +88,7 @@ def _legacy(m: dict) -> bool:
     """Only pre-v4 archives use the original moneyline basis and Week 10 labels."""
     from gambling.pipeline.nfl import PIPELINE_ID
     version = m["pipeline"]
-    if version == PIPELINE_ID:
+    if version in (PIPELINE_ID, "gambling.pipeline.nfl/4"):   # nfl/5 adds account and display columns only
         return False
     if version in ("gambling.pipeline.nfl/1", "gambling.pipeline.nfl/2", "gambling.pipeline.nfl/3"):
         return True

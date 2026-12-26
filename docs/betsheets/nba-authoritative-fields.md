@@ -21,6 +21,7 @@ The daily sheet is `master_betsheet_pos_ev` (`.html` interactive, `.xlsx`, `.csv
 | Segment/Tier | Original frozen structural segment | `market` + `original_tier`; for a research row, also the broad V3 tier |
 | EV Basis | Native frozen-tier probability, or broad V3 calibrated (research) | `ev_signal_basis` |
 | EV | Return per $1 risked, push-aware: `p_win·b − p_loss`, with `p_loss = 1 − p_win − p_push` | `ev` (native) or `research_ev` |
+| Forecast Card EV | Pregame moneyline comparison at the exact signed Bovada odds, captured before or at the quote | `nba_forecastcard_ev` / `_status` |
 | D&T EV | Same formula with documented pregame Dunks & Threes probabilities on the same Bovada contract and price | `nba_dunks_threes_ev` / `_status` |
 | Actual Cash P&L | Settled cash of wagers linked before placement to this exact release, market and original tier | `cash_pnl` / `cash_coverage` |
 | Cash P&L per Bet | Actual Cash P&L ÷ attributable settled wagers | `cash_pnl_per_bet` |
@@ -44,12 +45,12 @@ An unavailable value is shown as a dash. The reason for each unavailable column 
    - R4 is champion and R3 is challenger. V3 is the full-market research framework.
    - Original segments and tiers are preserved, and native-tier probabilities stay distinct from broad V3 probabilities.
    - Nothing is promoted silently.
-2. **Dunks & Threes.**
+2. **Dunks & Threes (retrospective only).**
    - Only documented pregame forecasts with a timestamp are used.
    - Postgame or live values are never substituted.
    - Moneyline uses the published win probability. Spread and total need a validated margin-to-probability conversion.
    - Input: `--dunks-probabilities FILE`.
-3. **External research baselines.** The Forecast Card (see the audit) is a separately named research baseline. It is never labelled as D&T, and it is not a production field without approval.
+3. **External research baselines.** Forecast Card is the pregame comparison in the eight-column display. Missing, late or unverifiable values remain unavailable. See [shared delivery](nba-shared.md). It is never labelled as D&T, and it is not a production field without approval.
 4. **Removed 2026-12-08 (user decision).**
    - Hoops EV: provider never identified.
    - The hypothetical-unit backtest and paper columns (`Historical Sample Size`, `Historical Backtest Cash P&L`, `Historical Hypothetical Bet Count`, `Historical Evidence Basis`, `Prospective Paper *`).

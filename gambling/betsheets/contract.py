@@ -52,7 +52,8 @@ QUOTE_FRESHNESS = ("CAPTURE_TIMESTAMPED", "USER_ASSERTED_PREGAME", "HISTORICAL_O
 NBA_EXTENSION_COLUMNS = [
     "nba_snapshot_label", "nba_betline", "nba_model_name", "nba_model_version", "nba_probability_framework",
     "nba_original_probability_basis", "nba_segment", "nba_segment_total_pnl", "nba_segment_pnl_per_bet",
-    "nba_dunks_threes_ev", "nba_dunks_threes_status",
+    "nba_dunks_threes_ev", "nba_dunks_threes_status", "nba_espn_bpi_ev", "nba_espn_bpi_status",
+    "nba_forecastcard_ev", "nba_forecastcard_status",
     "nba_actual_attributable_pnl", "nba_actual_attributable_pnl_per_bet", "nba_actual_wager_count",
     "nba_actual_attribution_basis", "nba_production_qualification", "nba_native_tier_check",
     "nba_same_opportunity_group", "nba_edge_metric", "nba_model_home_margin", "nba_model_total",
@@ -78,7 +79,15 @@ NFL_EXTENSION_COLUMNS = [
     "nfl_baseline_source", "nfl_baseline_status", "nfl_baseline_p_win", "nfl_baseline_authorization",
     # three separate fields, never combined (claude/nba-authoritative-fields.md)
     "nfl_qualification", "nfl_bet_status", "nfl_signal_status",
+    # nfl/5 (2026-12-22): sheet data points. Account fields (cash windows) and display fields are excluded from the
+    # 93 model-only fields, so v4 archives and the research comparator are unchanged.
+    *("nfl_cash_" + f for f in CASH_FIELDS),
+    "nfl_baseline_ev",
+    # opening price: first public Bovada pregame quote for the contract's event, market and side before the run
+    "nfl_open_line", "nfl_open_odds", "nfl_open_as_of_utc", "nfl_open_line_change", "nfl_open_decimal_change",
 ]
+NFL_DISPLAY_FIELDS = ("nfl_baseline_ev", "nfl_open_line", "nfl_open_odds", "nfl_open_as_of_utc",
+                      "nfl_open_line_change", "nfl_open_decimal_change")
 NFL_QUALIFICATIONS = ("Production-qualified", "Challenger", "Research", "Shadow", "Pass", "Not evaluated")
 NFL_SIGNAL_STATUSES = ("NEW", "EXISTING", "CHANGED", "REMOVED", "NOT_A_SIGNAL", "NO_PREVIOUS_SHEET")
 NFL_V1_COLUMNS = list(CORE_COLUMNS) + ADDITIONS + NFL_EXTENSION_COLUMNS
@@ -132,6 +141,8 @@ RUNTIME_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "Adjusted Kelly Status": ("core", "adjusted_kelly_exposure_status"),
     "Dunks & Threes EV": ("ext", "nba_dunks_threes_ev"),
     "Dunks & Threes Status": ("ext", "nba_dunks_threes_status"),
+    "Forecast Card EV": ("ext", "nba_forecastcard_ev"),
+    "Forecast Card Status": ("ext", "nba_forecastcard_status"),
     "Hoops EV": ("removed", REMOVED_REASON),
     "Hoops Status": ("removed", REMOVED_REASON),
     "Historical Sample Size": ("removed", REMOVED_REASON),
@@ -164,6 +175,11 @@ RUNTIME_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "History SHA-256": ("core", "source_history_sha256_16"),
     "Quotes SHA-256": ("core", "source_quotes_sha256_16"),
     "Reason": ("ext", "nba_runtime_reason"),
+}
+# Runtime columns that only some runs write (nba_fullmarket.OPTIONAL): absent -> null, never a missing-column error.
+OPTIONAL_RUNTIME_COLUMN_MAP = {
+    "ESPN BPI EV": ("ext", "nba_espn_bpi_ev"),
+    "ESPN BPI Status": ("ext", "nba_espn_bpi_status"),
 }
 ORIGINAL, BROAD = "Original production tier", "Broad-market research"
 _SPLIT = {  # runtime column -> (original-row destination or None=check only, broad-row destination)
@@ -200,6 +216,10 @@ def _same(a, b, tol=_NUMERIC_TOL) -> bool:
         return abs(float(a) - float(b)) <= tol
     except (TypeError, ValueError):
         return str(a) == str(b)
+
+
+# the runtime's placeholder when no D&T input was given; v1 replaces it with nba_v1.DUNKS_NOT_SUPPLIED
+_DEFAULT_BASELINE_STATUS = "UNAVAILABLE: no contemporaneous Dunks & Threes forecast"
 
 
 def _clean(v):
@@ -274,7 +294,7 @@ def validate_v1(rows: Sequence[Mapping]) -> list[str]:
             problems.append(f"QUALIFICATION_VOCABULARY {k}: {r['nba_qualification']!r}")
         if not _blank(r.get("nba_signal_status")) and r["nba_signal_status"] not in SIGNAL_STATUSES:
             problems.append(f"SIGNAL_STATUS_VOCABULARY {k}: {r['nba_signal_status']!r}")
-        for ext in ("nba_dunks_threes",):
+        for ext in ("nba_dunks_threes", "nba_espn_bpi", "nba_forecastcard"):
             if not _blank(r.get(f"{ext}_ev")) and _blank(r.get(f"{ext}_status")):
                 problems.append(f"BASELINE_EV_WITHOUT_STATUS {k}: {ext}")
     return problems
@@ -348,8 +368,14 @@ def merge_nba_runtime(daily_rows: Sequence[Mapping], runtime_rows: Sequence[Mapp
                     if cert and not _blank(d["adjusted_kelly"]) and d["adjusted_kelly_certification"] != cert:
                         raise ContractError(f"Adjusted Kelly certification disagrees for {ident}")
                     row[dest] = exposure
+                elif kind == "ext" and col.endswith("Status") and not _blank(primary[col]) \
+                        and not str(primary[col]).startswith(_DEFAULT_BASELINE_STATUS):
+                    row[dest] = primary[col]   # a specific D&T reason (locked, not pregame, no conversion) is kept
                 else:
                     row[dest] = val
+        for col, (_kind, dest) in OPTIONAL_RUNTIME_COLUMN_MAP.items():
+            v = primary.get(col)
+            row[dest] = v if col.endswith("Status") and not _blank(v) else _clean(v)
         for col, (orig_dest, broad_dest) in _SPLIT.items():
             if orig_dest and original is not None:
                 row[orig_dest] = _clean(original[col])

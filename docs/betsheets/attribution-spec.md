@@ -137,3 +137,40 @@ Two deviations to confirm with ChatGPT:
 ## NBA pregame evidence · linker /5
 
 Require exact event ID, game period, market, side and line, a sealed scored artifact, original authorization, and an authenticated offered Bovada price received by score time. Placement must precede both recorded starts unless a separately reviewed official start bound applies to that exact event, matchup and pair of clocks. Exclude ties between latest runs and duplicated release rows. Preserve detailed exclusion reasons and raw cash. [Evidence checks and release gates](../reconciliation/2026-12-21-nba-p0-verification.md).
+
+## NCAAFB tickets and 4W / YTD cash · 2026-12-22
+
+Berg approved the build on 2026-12-22. The ticket linker now reads NCAAFB runs. It adds no new attribution rule.
+
+- **Rows.** NCAAFB runs are not in `pipeline_runs`. `gambling/accounts/ncaafb_rows.py` reads each run folder under `data/daily/NCAAFB/<CT date>/<run id>/`: `daily_betsheet/all.csv` sealed by `daily_betsheet/receipt.json`, otherwise `all.csv` sealed by `run_receipt.json`. A run is `INTACT` only when the receipt lists the ledger and every listed file beside it still matches its SHA-256. `MODIFIED` and `UNSEALED` runs give `SEAL_BROKEN`, never a strict link. Run folders are never edited.
+- **Same rules as every sport.** Ticket event ID = row event ID, market, side and line; quote ≤ score ≤ kickoff and score ≤ placement; latest run before placement; exact or different price (`SHEET_SIGNAL_EXACT` / `SHEET_SIGNAL_PRICE_DIFF`); each release view credited once; a row without a numeric EV is `MISSING_PROBABILITY`, not against the model. Tickets placed before the first sealed NCAAFB run are `PRE_ARCHIVE`.
+- **Cohort.** Release (`model_version`), market and segment (the ledger's segment label, else its tier). Phase 6, Phase 7 and the postseason challenger are research releases with zero allocation. Linked cash is reported as realized research-cohort history and does not authorize a bet.
+- **Cells.** `gambling/betsheets/ncaafb/cash_view.py` feeds the shared 4W and YTD windows (`cash_windows.windows`) from `signal_links`. Each cell is a cohort figure, so every positive-EV row of the same release, market and segment shows the same number. It is not per game. 4W is the latest four reconciled report weeks, so it excludes the current partial week. A dash with a coverage status replaces a figure whenever there is no link run, the link run is stale (`RELINK_REQUIRED`), coverage is incomplete, or no ticket is linked. Account-wide NCAAFB cash is never placed in a row.
+- **Ledger columns.** The daily `all.csv` gains the shared window columns (`4W bets` … `Cash cohort`) and `cash_window_status`. The legacy `cash_bets`, `cash_pnl` and `cash_pnl_per_bet` carry the YTD window, and `cash_attribution_status` becomes `VERIFIED_PREBET_LINK_WINDOWS`, only for rows whose window is VERIFIED.
+- **Not changed.** The linker revision string, the reviewed-link path in `bowl_cash.py`, frozen run evidence, and the pinned implementation hashes in earlier receipts. `morning_view.py` and `morning_phases.py` change, so new receipts record new hashes.
+- **Operation.** Tuesday import, then `python -m gambling accounts link`, then the next daily run reads the new link run. Until a link run exists after the account cutoff, every cell is a dash.
+
+**NCAAFB cash status update (2026-12-22).** The 4W and YTD cells accept `VERIFIED` and `VERIFIED_TRACKED`. `VERIFIED_TRACKED` is how the deployed local `cash_windows` reports a YTD window that is complete from the first reconciled export date (2026-09-20), not from Jan 1. The coverage text names the YTD start. `main`'s `cash_windows` does not yet have this status and reports `INCOMPLETE_COVERAGE`, so the YTD cell stays a dash on a `main`-only checkout.
+
+## NHL (linker /7, 2026-12-23)
+
+Under D5(a), NHL is added now that it adopts the standard. Rows come from sealed `nhl morning` run folders (`gambling/accounts/nhl_rows.py`).
+
+- **Seal:** `link_receipt.json` holds the `betsheet_v1.csv` SHA-256, the Bovada capture time and the scoring time.
+- **Matching:** V11 rows have no Bovada event id, so they are matched by Bovada team names and UTC game date.
+- **Releases:** each V11 model is its own cohort release (`NHL_V11:<model>`). Release 0015 is a CHALLENGER with $0 authorized, so these links are research attribution only.
+- **Earlier runs:** runs without a receipt (pasted boards, runs before D) never give a strict link. NHL tickets placed before the first recorded NHL run are `PRE_ARCHIVE`.
+- **Relink:** the linker version change (/6 → /7) makes the next morning run relink automatically (`RELINK_REQUIRED`).
+
+## User-paste pre-bet links · `user_paste_prebet` (linker /8, 2026-12-23)
+
+Berg approved a separate basis on 2026-12-23 for NHL and NCAAFB runs scored from boards the user pasted from Bovada. Those rows have no Bovada quote time, event ID or quote ID, so they never give an `original_prebet` link. Linker /8 links a ticket to them under its own label instead (`gambling/accounts/paste_links.py`).
+
+- **Separate table.** Links go to `ticket_paste_links` (accounts migration `0007`), never `ticket_sheet_links`. They are never primary and never in `signal_links`, so the sheets' Actual Cash, 4W and YTD columns, primary counts and `segment_pnl.csv` are unchanged. The weekly report writes them to `user_paste_links.csv` and `user_paste_segment_pnl.csv`. Research attribution only; they authorize nothing.
+- **When.** Only when the ticket's strict result is `PRE_ARCHIVE`, `MISSING_EVENT`, `SEAL_BROKEN`, `CHRONOLOGY_UNVERIFIED`, `SCORED_AFTER_PLACEMENT` or `MISMATCHED_LINE_OR_SIDE` (kept as `strict_reason_code`). Single, pregame, full-game, model markets only.
+- **Chronology `INGEST_BOUNDED`.** The quote time is unknown and stays NULL. The run's recorded time bounds it: the paste was ingested no later than that. The run time must be at or before placement, and placement before kickoff (the ticket's event date and, when present, the row's start).
+- **D1 across all evidence.** Use the latest paste run before placement, and only when no strict-path run of the same contract was scored after it and before placement. A strict row of that contract without a usable score time also blocks the link, because the order is unknown.
+- **D2–D4 as everywhere.** `PASTE_SIGNAL_EXACT` / `PASTE_SIGNAL_PRICE_DIFF` for a positive-EV row; `PASTE_SCORED_NOT_SIGNAL` with `PASTE_AGAINST_MODEL_*` or `PASTE_MISSING_PROBABILITY` otherwise; one link per release view.
+- **NHL source.** Research runs pinned in the modeldata store (`md_model_runs`, RESEARCH). Each ledger is rebuilt from its chunks and must match its SHA-256. Run time is the later of the variant's `daily_receipt.json` `started_utc` and `intake/receipt.json` `ingested_utc`; recovered runs use `input_cutoff_utc`. Runs with no time (four recovered Dec 7–10 runs) give no link.
+- **NCAAFB source.** Pasted-board folders with a `NCAAFB_PASTED_BOARD*` manifest; run time is `generated_at_utc`. The paste states no time zone, so rows match on Bovada team names, and only when that pair is one game on the board. The 2026-12-15 board has no scored rows, so any link is `PASTE_MISSING_PROBABILITY`. On the 2026-12-22 import no NCAAFB ticket qualifies: the three tickets on that board's games were placed after sealed runs covered them.
+- **Deployment order.** Migration `0007` must reach the scheduler checkout before any `accounts link` applies it to the live accounts DB, because older code refuses a database with unknown migrations.

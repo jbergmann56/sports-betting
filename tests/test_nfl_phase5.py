@@ -94,7 +94,13 @@ class NFLChecks(unittest.TestCase):
 
     def test_special_days(self):
         self.assertEqual(len(slots(date(2026, 12, 19))), 3)
-        self.assertEqual(len(slots(date(2026, 12, 25))), 4)
+        self.assertEqual(len(slots(date(2026, 12, 22))), 1)
+
+    def test_setting_file_timetable_from_december_23(self):
+        """Owner setting 2026-12-22: 7:30 AM CT only, regular season only (scripts/betsheet_schedule.json)."""
+        for day in (date(2026, 12, 23), date(2026, 12, 25), date(2026, 12, 26), date(2026, 12, 27), date(2027, 1, 10)):
+            self.assertEqual([s.strftime("%H:%M") for s in slots(day)], ["07:30"], day)
+        self.assertEqual(slots(date(2027, 1, 11)), [])
 
     def test_scheduled_proof_requires_every_slot(self):
         end = date(2026, 12, 24)
@@ -109,7 +115,7 @@ class NFLChecks(unittest.TestCase):
         full = "".join(records)
         runs, issues = inspect_log(full, end)
         self.assertFalse(issues)
-        self.assertEqual(len(runs), 14)
+        self.assertEqual(len(runs), 13)   # 12/18-12/22 game-day triggers, then 7:30 AM only
         for bad in (full + records[0], "".join(records[1:]), full.replace("exit 0", "exit 2", 1),
                     full.replace("pinned", "absent", 1),
                     full.replace(" NFL scheduled ", " NFL manual ", 1),
@@ -117,6 +123,21 @@ class NFLChecks(unittest.TestCase):
                     full.replace("20261218T133100Z", "20261217T133100Z"),
                     full.replace("20261218T133100Z", "20261219T133100Z")):
             self.assertTrue(inspect_log(bad, end)[1])
+        # Runs from the nfl/5 runtime pin the model-only view (NFL_LIVE_MO_<run>_<week>, C23); both names count.
+        mo = full.replace("pinned NFL_LIVE_", "pinned NFL_LIVE_MO_")
+        self.assertFalse(inspect_log(mo, end)[1])
+        self.assertTrue(inspect_log(mo.replace("pinned NFL_LIVE_MO_", "pinned NFL_OTHER_", 1), end)[1])
+
+    def test_model_only_pins_must_equal_the_rebuilt_view(self):
+        from scripts import verify_nfl_run as v
+        import hashlib
+        view = {"files": {"betsheet.csv": b"a", "manifest_model_only.json": b"b"}}
+        good = [(n, hashlib.sha256(d).hexdigest()) for n, d in view["files"].items()]
+        with patch("gambling.modeldata.nfl_exchange.build_view", return_value=view):
+            v.verify_model_only_pins(Path("."), good)
+            for bad in (good[:1], good + good[:1], [(good[0][0], "0" * 64), good[1]]):
+                with self.assertRaises(ValueError):
+                    v.verify_model_only_pins(Path("."), bad)
 
     def test_archive_must_match_logged_identity(self):
         pair = ("2026-W15", "20261218T133100Z")
@@ -133,3 +154,27 @@ class NFLChecks(unittest.TestCase):
             for sha in (None, "b"*40):
                 self.assertEqual(check(Path("."), date(2026, 12, 18), sha)["status"], "REVIEW_REQUIRED")
             self.assertEqual(check(Path("."), date(2026, 12, 18), "a"*40)["status"], "READY_FOR_OWNER_REVIEW")
+
+
+class DailyChecks(unittest.TestCase):
+    """morning_nfl.bat runs these after each scheduled run (2026-12-23)."""
+
+    def test_latest_sealed_run_is_chosen_by_run_id(self):
+        import tempfile
+        from scripts.verify_nfl_run import latest_run
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for week, run in (("2026-W16", "20261222T133110Z"), ("2026-W16", "20261223T133100Z"),
+                              ("2026-W17", "20261229T133100Z"), ("2026-W15", "20261218T133100Z")):
+                folder = root / "daily/NFL" / week / run
+                folder.mkdir(parents=True)
+                if run != "20261229T133100Z":        # unsealed folders are ignored
+                    (folder / "run_archive.json").write_text("{}")
+            self.assertEqual(latest_run(root).name, "20261223T133100Z")
+            with self.assertRaises(SystemExit):
+                latest_run(root / "empty")
+
+    def test_through_accepts_a_date_or_yesterday(self):
+        from scripts.verify_nfl_schedule import _day
+        self.assertEqual(_day("2026-12-29"), date(2026, 12, 29))
+        self.assertIsInstance(_day("yesterday"), date)

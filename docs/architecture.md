@@ -49,7 +49,10 @@ Register release and artifact hashes → fix feature cutoff/snapshot → compare
 ## Implemented shared scoring and bet-sheet layers (2026-11-25)
 
 - `gambling/pipeline/` — daily pipelines (`nba.py`, `nhl.py`, `nfl.py`, shared `common.py`): capture → unchanged frozen scorer → complete bet sheet, with a hashed run manifest in a new run folder. Status `UNVALIDATED_GENERALIZED_WRAPPER` until dual-run and validation. `record.py` appends each run to `pipeline_runs` / `pipeline_sheet_rows` (migration 0009).
-- `gambling/accounts/sheet_links.py` — links each ticket of the latest passed import to the sealed bet-sheet row it was bet from (`docs/betsheets/attribution-spec.md`; accounts migration `0005_ticket_sheet_links`, append-only link runs). Reads the scoring database and run folders read-only; feeds the sheets' Actual Cash P&L.
+- `gambling/accounts/cash_windows.py` — 4W and YTD settlement windows for the sheets' cash columns; 2026 YTD starts at the tracked start (September 19, or September 20 where opening-day evidence is absent), later years on January 1 (`docs/betsheets/tracked-cash.md`).
+- `gambling/accounts/sheet_links.py` (linker /8: the latest pre-bet run is credited for every release in it; /7 adds NHL; /8 adds the separate `user_paste_prebet` table) — links each ticket of the latest passed import to the sealed bet-sheet row it was bet from (`docs/betsheets/attribution-spec.md`; accounts migration `0005_ticket_sheet_links`, append-only link runs). Reads the scoring database and run folders read-only; feeds the sheets' Actual Cash P&L.
+- `gambling/accounts/paste_links.py` — linker /8 `user_paste_prebet` links: NHL runs pinned in the modeldata store and NCAAFB pasted-board folders, linked only when the strict result has no credit; written to `ticket_paste_links` (accounts migration `0007`), never primary and never sheet cash.
+- `gambling/accounts/nhl_rows.py` — sealed NHL V11 morning-run rows (`link_receipt.json`) in the linker's shape; V11 abbreviations mapped to Bovada names. `gambling/accounts/nhl_cash.py` — NHL master-sheet actual cash (YTD cohort) and per-contract Bet Status from the latest current link run (read-only).
 - `gambling/accounts/weekly_report.py` — weekly P&L package for ChatGPT (segment P&L for the Monday–Sunday CT report week and to date, links, unattributed, look-back, manifest reconciled to the import's raw tickets); written to Google Drive, never the repository.
 - `gambling/accounts/nonsports.py` — DQ-14 raw non-sports ledger; treatment per raw category learned from the baseline and verified to the cent (migration `0004_raw_non_sports`). Zero-P&L label disagreements in the baseline are logged, not gate failures.
 - `gambling/accounts/ledger.py` — DQ-13 raw ticket ledger (one row per bet reference from raw sportsbook transactions), cross-checked to the cent against the P&L baseline (migration `0003_raw_tickets`).
@@ -59,6 +62,8 @@ Register release and artifact hashes → fix feature cutoff/snapshot → compare
 - `gambling/reconcile/` — read-only replay of recorded `model_scores` batches through the frozen adapters with inputs rebuilt from the database (NHL, NBA); named history variants document explained differences.
 - `gambling/results/espn.py` — ESPN scoreboard collector (migration 0007): raw captures, per-event observations, first final recorded in `official_game_results` and never overwritten (later differences go to `espn_result_conflicts`); identical re-fetches recorded as retrievals only (0008); NBA history feed for the R4 scorer. The network fetch runs on the user machine.
 - `gambling/results/basketball_reference.py` — independent NBA monthly-schedule results adapter. It retains each raw monthly HTML capture in the new scoring run with URL, retrieval time, byte count and SHA-256; checks the base history's last-day scores/matchups before deriving new finals; labels rows with BRef box-score IDs and source hashes; and never writes BRef identifiers into ESPN-keyed SQLite tables or mutates base/modeldata history. Manual runtime use is selected explicitly with `--basketball-reference`; ESPN remains the default `--results-db` path. This is a distinct source lineage, not an ESPN database replacement.
+- `gambling/bovada/run.py` / `endpoints.py` — live board fetch for every sport. All-stale fallback (2026-12-17): when every regular board variant is `STALE`, one more request uses a run-specific `eventsLimit` (`cache_key_variant`, 1000 + start minute mod 9000) that the CDN edge has not cached. The key is stored as `config.cache_key` in the capture manifest so replay asks for the same URL; the 900 s freshness rule is unchanged and older captures replay as before. Setting (2026-12-22, all sports): `GAMBLING_STALE_FALLBACK=auto` (default) or `off` (`gambling.config.stale_fallback_enabled`; `fetch --no-stale-fallback`), recorded as `config.stale_fallback`.
+- `gambling/pipeline/capture_status.py` — failure notice beside each sport's sheets: `morning` writes `data/daily/<SPORT>/capture_status.{html,json}` (FAILED/OK, feed detail, last good sheet, rerun command) and appends failures to `capture_incidents.jsonl`; sealed run folders are never edited.
 - `gambling/core/bovada.py` — parser for archived Bovada coupon responses (main full-game Spread/Moneyline/Total, outcome price IDs as `quote_id`, `NOT_PREGAME` when captured at or after the start); shared by NCAAFB and NCAABB.
 - `gambling/core/quotes.py` — `QuoteSide` (selection-oriented lines), long-capture reader, `complete_board` (explicit `NOT_OFFERED` sides).
 - `gambling/models/base.py` — adapter contract v2 (`SCORED`, `CONDITIONAL_SCORED`, `EVALUATED`, `NOT_EVALUATED_BY_MODEL`, `UNSCORED`, `BLOCKED`); v1 positional construction unchanged.
@@ -111,6 +116,8 @@ Read-only handoff controls between research and the application, built on the ex
 
 ### One NBA sheet per run (2026-12-09)
 
+`gambling/pipeline/nba_dunks.py` parses a Dunks & Threes games-page capture (saved page or best-effort fetch) into D&T moneyline EV and per-row reasons on the full-market rows; comparison only, never authorizing.
+
 `gambling/pipeline/nba_run.py` wraps the per-date pipeline: one run folder per run time, per-date records under `slates/`, one combined `betsheet_v1` / `master_betsheet_pos_ev`, sealed with `run_archive`. `nba_v1.write_sheet_outputs` writes the sheet files for any set of v1 rows.
 
 ## NFL recovery checkpoint modules (2026-12-08)
@@ -120,6 +127,8 @@ Read-only handoff controls between research and the application, built on the ex
 ## Operational bet-sheet runtime: NBA reference and NFL (2026-12-09)
 
 NFL run archive (2026-12-10): `gambling/pipeline/nfl_archive.py` adds the NFL model files, reproduction and backfill to the shared seal in `run_archive.py`. The row comparison (`run_archive.compare_rows`) and `common.runtime_environment` are now shared by NBA and NFL. No tables changed.
+
+NCAAFB reproduction (2026-12-25): `gambling/pipeline/ncaafb_archive.py` re-runs the R13 worker on a stored NCAAFB run (`run_receipt.json` hashes, feature cutoff, observation time) and compares with `run_archive.compare_rows`. `python -m gambling reproduce` routes NCAAFB runs there. No tables changed.
 
 Shared operational pieces added over `main` for the single-owner bet-sheet workstream (see `docs/betsheets/shared-contract.md` and the bet-sheet standard adopted 2026-12-09):
 
@@ -141,6 +150,11 @@ NHL overnight rehearsal (2026-12-13): `gambling/modeldata/nhl_overnight.py` comp
 
 NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `Store.register_source`, `ensure_dataset` and `import_version`; no new table, no role change; versions stay STAGED.
 
+### Tracked cash periods
+
+The all-sport policy starts September 19, 2026 Central. The NBA delivery and NCAABB accounting adapters share `gambling.accounts.cash_windows.tracked_start`. Keep prior ledger rows immutable. Their period metadata retains the old interpretation. New results use the effective period start and require continuous coverage, including a full January start in later years.
+Registry migration 0016 (2026-12-15): one appended `model_release_status` row confirms the NCAABB V4 champion role as `USER_CONFIRMED`; the earlier `INFERRED` row is unchanged and `release_status_history` still resolves earlier quote times to it.
+
 ## NFL consolidation: attribution, semantic reproduction and model-only exchange (2026-12-14/15)
 
 - `gambling/accounts/sheet_links.py` (linker /3): original pre-bet links need an INTACT run folder whose `betsheet_v1.csv` is sealed, and explicit quote, score and kickoff times with quote ≤ score < kickoff and score ≤ placement (no run-start fallback). Unconditional and decisive-outcome probabilities are separate fields (accounts migration 0006); malformed probabilities (range, simplex, basis, conditional disagreement) give no expectation.
@@ -149,6 +163,8 @@ NHL results candidate (2026-12-13): `gambling/modeldata/nhl_results.py` uses `St
 - `gambling/pipeline/nfl_semantic.py` + `nfl_archive.py`: typed 53-field core comparison (numeric fields within 1e-9 and never NaN/inf; `model_signal` numeric only for REV2-CAL releases, exact for the W8 challenger; case-insensitive only on boolean authority fields; blank keys fail), `new_vs_previous` against the previous run's record, 93-field v1 model-only rebuild through the pipeline's own v1 writer, full CSV/JSON/XLSX/positive-EV cell conservation, and `certification`.
 - `gambling/modeldata/nfl_exchange.py`: the model-only view of a sealed run (allowlisted files, 93-field v1 projection, manifest without accounts or paths, previous run by id only, recorded features required, fail-closed guard over headers, keys and bodies); daily NFL pins use it; `prove_model_only_run` reproduces core, v1 and `new_vs_previous` from the store alone.
 - `gambling/sync/exchange.py` `push`: the snapshot is built and redacted in a private local folder (account-bearing model-data pins removed, run manifests stripped of the accounts block and paths, local paths reduced to names), VACUUMed, scanned whole (every text column, JSON values, NFL pins) and only then copied to the outbox, manifest last; `verify_outbox` repeats the whole-database scan. Since 2026-12-15 (personal app) scan findings are reported as warnings, not failures. The source database is never changed (owner decision 2026-12-14, option a).
+- `gambling/sync/replay_evidence.py` (`python -m gambling sync replay <snapshot> --run <id> --out <dir>`, 2026-12-21): copies an outbox snapshot's database into a private work folder (the snapshot is never written), re-hashes the run's pins, materializes the run, replays it with the unchanged scorer (golden runner, or the NBA/NFL live provers) and writes `REPLAY_EVIDENCE.json` with raw and normalized output hashes for the cross-assistant comparison. It never declares parity itself. See `docs/model-data/exchange.md`.
+- Outbox account redaction covers every sport (2026-12-21): `exchange.inventory_account_pins` checks all non-golden LIVE/RESEARCH pins. NFL uses `nfl_exchange.inventory_store`; other sports use `pin_account_findings`, which withholds run-context files by name, workbooks and pages, filled account columns and keys, and private paths. `push` refuses to publish if account data remains.
 
 ### Migration statement boundaries and NFL replay (2026-12-18)
 
@@ -159,6 +175,10 @@ The NFL archive replay dispatches by stored pipeline version. Versions 1–3 pre
 ## NBA attribution · linker /5
 
 The accounts linker checks the original Bovada response against fetch_attempts and quote_observations, then requires placement before both recorded starts or the event-specific reviewed official bound. The existing append-only schema stores detailed evidence in reason. No migration. See the [P0 verification](reconciliation/2026-12-21-nba-p0-verification.md).
+
+## NCAABB current-season features (in progress, 2026-12-23)
+
+`gambling/features/ncaabb_current_srs.py` computes point-in-time current-season SRS, OSRS and defensive-allowance ratings from the public SportsDataverse schedule feed. `gambling/features/ncaabb_feature_row.py` builds V4-scorer input rows from a parsed Bovada paste and those ratings. `gambling/models/ncaabb/v4_live.py` and `gambling/pipeline/ncaabb.py` call them from `python -m gambling daily NCAABB` ([live pipeline](sports/ncaabb.md#live-daily-pipeline--python--m-gambling-daily-ncaabb-2026-12-23)); no scheduler task runs it yet. The known gaps are listed in [NCAABB](sports/ncaabb.md#current-season-ratings-and-v4-feature-rows-in-progress-2026-12-23).
 
 ## NCAABB running history
 
@@ -171,3 +191,22 @@ The account linker takes a SQLite write lock only after evaluating the evidence.
 ### NBA private cash attribution
 
 The account reader verifies the current reconciliation, link run and settled ticket evidence before handing deduplicated cohorts to `gambling.accounts.cash_windows`. NBA delivery writers attach the same four-week and calendar-year windows and coverage reasons to local reports. The eight-column view reads the V1 ledger. The scoring recorder strips the private `nba_cash_` extension and the exchange guard rejects window counts and amounts. No schema or model release changes are required. See [verification and rollback](reconciliation/2026-12-21-nba-cash-windows.md).
+
+## Ticket linker inputs (2026-12-22)
+
+`gambling.accounts.sheet_links` reads recorded runs from the scoring database and, for NCAAFB, sealed run folders through `gambling.accounts.ncaafb_rows`. The NCAAFB daily sheet reads linked cash through `gambling.betsheets.ncaafb.cash_view`. The accounts database stays private and read-only on that path.
+
+NCAAFB workbook (2026-12-22): `morning_phases.publish_daily` passes `cash_view.report_tables(...)` into the export reports, and
+`ncaafb_workbook` writes cash columns as numbers. Read-only access to `accounts.sqlite`.
+
+`morning_phases.publish_daily` also adds `model_comparison.report_tables(rows)` to the workbook reports (2026-12-22).
+
+SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS is a comparison check only.
+
+`morning_phases.publish_daily` adds `master_sheet.report_tables(rows, changes, accounts_db)` as the first workbook report (2026-12-22).
+
+`scripts/morning_ncaafb.ps1` runs results fetch, `ncaafb-refresh` and `ingest --all` in that order (2026-12-24).
+
+`cmd_ncaafb_refresh` seals the run folder through `pipeline/run_archive` (2026-12-24).
+
+NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).

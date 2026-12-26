@@ -18,13 +18,13 @@ import json
 import random
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Protocol
 
 from .capture import CaptureStore, load_attempts, new_run_id
-from .endpoints import LEAGUES, Endpoint, event_variants, league_variants
+from .endpoints import LEAGUES, Endpoint, cache_key_variant, event_variants, league_variants
 from .parse import Event, parse_feed
 from ..timeutil import utcnow
 from .transport import (Classified, HttpResponse, Outcome, RetryPolicy, Transport,
@@ -67,6 +67,11 @@ class FetchConfig:
     all_variants: bool = True           # union every fresh variant (coverage) vs stop at first OK
     recover_events: bool = True         # refetch event pages for incomplete pregame events
     max_recoveries_per_sport: int = 40
+    # Run-specific cache key for the all-stale fallback (None: no fallback).
+    # fetch_board derives it from the run's start minute; the manifest keeps it
+    # so a replay asks for the same URL.
+    cache_key: int | None = None
+    stale_fallback: bool = True         # all-sport setting (GAMBLING_STALE_FALLBACK); off: never use cache_key
     policy: RetryPolicy = field(default_factory=RetryPolicy)
 
 
@@ -137,7 +142,9 @@ class RunResult:
                        "all_variants": self.config.all_variants,
                        "recover_events": self.config.recover_events,
                        "max_recoveries_per_sport": self.config.max_recoveries_per_sport,
-                       "max_attempts": self.config.policy.max_attempts},
+                       "max_attempts": self.config.policy.max_attempts,
+                       "cache_key": self.config.cache_key,
+                       "stale_fallback": self.config.stale_fallback},
             "note": "Prices are observations of Bovada's public feed at snapshot_as_of_utc "
                     "(response Date minus CDN Age); not guaranteed executable.",
             "sports": {s: r.summary() for s, r in self.sports.items()},
@@ -232,6 +239,14 @@ class Fetcher:
                 good.append(source)
                 if not self.config.all_variants:
                     break
+        if (not good and self.config.stale_fallback and self.config.cache_key is not None and verdicts
+                and all(v.outcome is Outcome.STALE for v in verdicts)):
+            endpoint = cache_key_variant(sport, self.config.cache_key)
+            source = self._get(endpoint, sport=sport, purpose="league_board",
+                               label=f"{sport}_{endpoint.variant}", attempts=attempts)
+            verdicts.append(source.verdict)
+            if source.verdict.outcome is Outcome.OK:
+                good.append(source)
 
         events: dict[str, Event] = {}
         provenance: dict[str, dict[str, Any]] = {}
@@ -317,6 +332,8 @@ def fetch_board(sports: Iterable[str], capture_root: Path, *, config: FetchConfi
     ``manifest.json``, ``board.json`` and ``quotes.csv`` for the run."""
     config = config or FetchConfig()
     started = clock()
+    if config.stale_fallback and config.cache_key is None:
+        config = replace(config, cache_key=int(started.timestamp() // 60))
     store = CaptureStore(Path(capture_root), new_run_id(started))
     fetcher = Fetcher(transport or UrllibTransport(), store, config, sleep=sleep, rand=rand)
     results = fetcher.fetch(list(sports))
@@ -359,6 +376,8 @@ def replay_run(run_dir: Path, config: FetchConfig | None = None) -> RunResult:
             all_variants=saved.get("all_variants", True),
             recover_events=saved.get("recover_events", True),
             max_recoveries_per_sport=saved.get("max_recoveries_per_sport", 40),
+            cache_key=saved.get("cache_key"),
+            stale_fallback=saved.get("stale_fallback", saved.get("cache_key") is not None),
             policy=RetryPolicy(max_attempts=saved.get("max_attempts", 3)))
     # The capture holds every original retry in order, so the same decisions replay exactly.
     fetcher = Fetcher(ReplayTransport(attempts), MemorySink(manifest["run_id"]), config,

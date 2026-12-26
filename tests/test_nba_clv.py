@@ -18,6 +18,16 @@ def quote(minute, **changes):
 
 
 class Close(unittest.TestCase):
+    def test_game_coverage_deduplicates_and_separates_disputes(self):
+        from gambling.pipeline.nba_clv import game_coverage
+        r = dict(source_kind="PUBLIC_FEED_CAPTURE", bookmaker="Bovada", event_id="A",
+                 status="MATCHED", feed_status="NO_CONFLICT")
+        rows = [r, r, dict(r, event_id="B", status="LINE_MOVED", feed_status="FEED_STATUS_CONFLICT"),
+                dict(r, event_id="C", status="PENDING"), dict(r, event_id="D", status="OUTSIDE_CLOSE_WINDOW"),
+                dict(r, event_id="E", source_kind="USER_PASTED")]
+        self.assertEqual(game_coverage(rows), dict(public_games=4, pending=1, covered=2,
+                                                  conflict_free=1, missing=["D"]))
+
     def test_last_by_observation_not_file_order(self):
         result = compare(quote(10), [quote(59, odds_american=-120), quote(56)], AFTER)
         self.assertEqual(result["status"], "MATCHED")
@@ -158,6 +168,40 @@ class Tracking(unittest.TestCase):
                 self.assertEqual(clv.tick(paths), 0)
                 fetch.assert_not_called()
                 self.assertFalse(paths.captures.exists())
+
+    def test_shared_final_sample_and_late_wake(self):
+        from datetime import timedelta
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from gambling.config import Paths
+        from gambling.pipeline import nba_clv as clv
+        tip = datetime.fromisoformat(TIP)
+        row = dict(source_kind="PUBLIC_FEED_CAPTURE", bookmaker="Bovada", quote_status="OFFERED_PREGAME",
+                   started_utc="2026-12-19T13:00:00+00:00", start_time_utc=TIP)
+        for lead, oversleep, expected in [(480, 0, 1), (180, 0, 2), (180, 90, 1), (80, 0, 1)]:
+            with self.subTest(lead=lead, oversleep=oversleep), TemporaryDirectory() as tmp:
+                paths = Paths(Path(tmp))
+                paths.database.touch()
+                now = tip - timedelta(seconds=lead)
+                def advance(seconds):
+                    nonlocal now
+                    now += timedelta(seconds=seconds + oversleep)
+                runs = [SimpleNamespace(run_id=str(i), ok=True, run_dir=Path(str(i))) for i in range(2)]
+                with patch.object(clv, "datetime", wraps=datetime) as clock, patch.object(
+                        clv, "originals", side_effect=lambda db, d: [row, row] if d == tip.date() else []), patch.object(
+                        clv, "fetch_board", side_effect=runs) as fetch, patch.object(
+                        clv, "report") as write, patch("gambling.cli.main", return_value=0) as ingest, patch(
+                        "time.sleep", side_effect=advance):
+                    clock.now.side_effect = lambda tz: now
+                    self.assertEqual(clv.tick(paths), 0)
+                    self.assertEqual(fetch.call_count, expected)
+                    self.assertEqual(ingest.call_count, expected)
+                    self.assertEqual(write.call_count, expected)
+                    if expected == 2:
+                        self.assertEqual(now, tip - timedelta(seconds=75))
+                        self.assertEqual(write.call_args.args[-1]["run_id"], "1")
 
     def test_resume_after_midnight_rechecks_only_unfinished_slate(self):
         from pathlib import Path

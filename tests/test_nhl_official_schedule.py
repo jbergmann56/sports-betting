@@ -83,3 +83,37 @@ class OfficialScheduleTests(unittest.TestCase):
                     "--nhl-db",str(root/"nhl.sqlite"),"--accounts-db",str(root/"accounts.sqlite"),
                     "--output",str(out),"--csv-only"])
             self.assertFalse(out.exists())
+
+    def test_schedule_endpoint_gameweek_schema(self):
+        body=json.dumps({"gameWeek":[{"date":DATE,"games":[game()]},
+                                     {"date":"2026-12-01","games":[game(2026020099,"OTT","NSH","2026-12-02T00:00:00Z")]}]}).encode()
+        url=f"https://api-web.nhle.com/v1/schedule/{DATE}"
+        result=normalize(body,DATE,CAPTURE,source_url=url)
+        self.assertEqual([g["official_game_id"] for g in result["games"]],[2026020001])
+        self.assertEqual(result["source"],"NHL official schedule API")
+        self.assertEqual(verify_saved(body,result),result)
+        with self.assertRaises(ValueError):
+            normalize(json.dumps({"gameWeek":[{"date":"2026-12-01","games":[game()]}]}).encode(),DATE,CAPTURE,source_url=url)
+        with self.assertRaises(ValueError):
+            normalize(json.dumps({"games":[game()]}).encode(),DATE,CAPTURE)
+
+    def test_capture_sends_browser_headers(self):
+        from unittest import mock
+        from gambling.betsheets.nhl import official_schedule as mod
+        seen={}
+        class Resp:
+            def __enter__(self): return self
+            def __exit__(self,*a): return False
+            def read(self,n): return raw(game())
+        def fake_urlopen(req,timeout):
+            seen["ua"]=req.get_header("User-agent"); seen["accept"]=req.get_header("Accept"); seen["url"]=req.full_url
+            return Resp()
+        with TemporaryDirectory() as d, mock.patch.object(mod,"urlopen",fake_urlopen), \
+             mock.patch.object(mod.dt,"datetime",wraps=mod.dt.datetime) as dtm:
+            dtm.now.return_value=mod.dt.datetime(2026,11,30,8,0,tzinfo=mod.dt.timezone.utc)
+            self.assertEqual(mod.main(["--date",DATE,"--output",str(Path(d)/"out")]),0)
+            saved=json.loads((Path(d)/"out"/"schedule.json").read_text())
+        self.assertTrue(seen["ua"] and "urllib" not in seen["ua"].lower())
+        self.assertEqual(seen["accept"],"application/json")
+        self.assertEqual(seen["url"],f"https://api-web.nhle.com/v1/score/{DATE}")
+        self.assertEqual(saved["source"],"NHL official score API")
