@@ -19,8 +19,12 @@ KEYS={'2W-12':('A','H'),'2W-HCAP':('A','H'),'2W-OU':('O','U')}
 def parse_event(raw, date, asof, meta, schedule, max_age):
     if not 0<max_age<=900:raise ValueError('invalid freshness limit')
     day=dt.date.fromisoformat(date)
-    title='NHL Grand Salami - '+day.strftime('%m/%d/%y')+' - All games must go official time'
-    if raw.get('description')!=title:
+    # The exact dated all-games-official-time rule, in the title (older feed) or in the event notes (Dec 2026 feed:
+    # description 'Away Goals @ Home Goals', notes 'NHL Grand Salami - 12/26/2026 - All games must go official time').
+    title='NHL Grand Salami - '+day.strftime('%m/%d/%y')+' - All games must go official time'   # V11 paste header
+    rules={title,'NHL Grand Salami - '+day.strftime('%m/%d/%Y')+' - All games must go official time'}
+    if raw.get('description') not in rules and not (
+            raw.get('description')=='Away Goals @ Home Goals' and str(raw.get('notes') or '').strip() in rules):
         raise ValueError('exact dated official-time rule not established')
     competitors=raw.get('competitors') or []
     if len(competitors)!=2 or {(c.get('home'),c.get('name')) for c in competitors}!={(False,'Away Goals'),(True,'Home Goals')}:

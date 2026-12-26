@@ -57,6 +57,18 @@ class GrandSalamiCaptureTests(unittest.TestCase):
         h,r=gs.extract([e],[capture(raw,m)],DATE,ASOF,SCHEDULE)
         self.assertIsNone(h)                                   # a suspended market still blocks the aggregate
 
+    def test_rule_in_notes_with_four_digit_year(self):
+        raw,m,e=fixture()
+        raw['description']='Away Goals @ Home Goals'; raw['notes']='NHL Grand Salami - 11/28/2026 - All games must go official time'
+        _,r=gs.extract([e],[capture(raw,m)],DATE,ASOF,SCHEDULE)
+        self.assertEqual(r['status'],'CAPTURED_COMPLETE_PAIRS_RESEARCH')
+        for notes in ('NHL Grand Salami - 11/27/2026 - All games must go official time',   # wrong date
+                      'NHL Grand Salami - 11/28/2026',                                      # rule missing
+                      None):
+            raw,m,e=fixture(); raw['description']='Away Goals @ Home Goals'; raw['notes']=notes
+            h,r=gs.extract([e],[capture(raw,m)],DATE,ASOF,SCHEDULE)
+            self.assertIsNone(h); self.assertEqual(r['reason'],'exact dated official-time rule not established')
+
     def test_shared_parser_placeholder_roundtrip(self):
         from gambling.bovada.parse import parse_feed
         raw,m,e=fixture()

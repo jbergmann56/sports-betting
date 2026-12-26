@@ -518,3 +518,4 @@ NCAAFB master_betsheet_pos_ev lists signals positive in the previous run and not
 
 NHL shared-capture intake (2026-12-26): a Bovada event whose own status is `U` (the normal pregame state on the feed) is accepted alongside `O`; any other event status stays refused. No column, field or row-status contract changes. See `docs/sports/nhl.md`.
 - NHL: one projection (`board.project`) feeds the master workbook and the eight-column inline board. Each delivery is sealed under `board/<revision>/receipt.json` and verified before display. From Week 8 (2026-12-20) the display roles put Week 8 Structural first; original roles, tiers and authorization are kept (2026-12-26).
+- NHL intake: shared-parser "duplicate main market" warnings for composite alternate or prop ids are not ambiguity when every kept quote has a numeric market id. Any other warning still blocks the event (2026-12-26).
