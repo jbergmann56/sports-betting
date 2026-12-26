@@ -1,0 +1,9 @@
+# Content search for v0.1 in the expanded local NHL source catalog
+
+PR #80 base bcbef1302305dd9af6cca766bdc9456beea91be9. The December 23 V11 registrations introduced previously unexamined, generically named inputs. In a read-only transaction on the live project data/gambling.sqlite, select md_source_files with sensitivity MODEL_INTERNAL or PUBLIC_MARKET whose SHA-256 is an input to any NHL run, or whose original_name contains NHL case-insensitively and excludes cash. This selects 360 model-internal and 51 public-market files. Two sources tagged CONTAINS_USER_OBSERVATION_FLAGS were outside this search.
+
+Reassemble every selected file in chunk_no order. Require its byte length and SHA-256 to match the source registration. All 411 passed (36,487,226 bytes). Of these, 361 have registered_utc after the December 22 05:02:52 UTC exchange cutoff. The sorted lowercase source digests, one per line with a trailing LF, hash to 99104af094e369df9cd3cafc575e60bd5d737f13e983e3ad0b1ec987b3e34d25.
+
+Search the assembled bytes case-insensitively for PL_EARLY_COMPOSITE, OU_LATE_OVER_CONSENSUS and SEGMENT_ROUTER in UTF-8, UTF-16LE and UTF-16BE. Each returned zero exact marker hits. None of the 411 files tested as a ZIP container. These bounds leave open compressed or differently named definitions and material outside the selected registrations. No content was treated as v0.1 based on numerical similarity. No outcomes, holdout scores, tier updates or sizing calculations entered this check.
+
+The dated original segment definitions and dispatch order remain necessary for unchanged replay. Reopen the local content search when the selected source inventory changes or a new historical identifier is documented. Ten scoped registry audit tests passed with python -m unittest discover -s tests -p 'test_nhl*registry*audit.py' -q. The live counts and hashes above derive from the source-chunk verification.
