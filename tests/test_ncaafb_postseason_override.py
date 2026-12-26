@@ -118,6 +118,7 @@ class Registry(unittest.TestCase):
         n = self.con.execute("SELECT COUNT(*) FROM model_release_status WHERE release_id = 'NCAAFB_SPREAD_PP_V2_20261028'").fetchone()[0]
         self.assertEqual(n, 2)
 
+    @unittest.skipUnless(__import__('importlib').util.find_spec('numpy'), 'numpy not installed (offline CI)')
     def test_identity_is_pinned_in_the_notes_not_as_artifact_rows(self):
         from gambling.betsheets.ncaafb.morning_challenger import PIN
         notes, = self.con.execute("SELECT artifact_notes FROM model_releases WHERE release_id = ?", (W8,)).fetchone()
@@ -131,10 +132,8 @@ class Registry(unittest.TestCase):
         self.assertEqual(when, mc.OVERRIDE_UTC)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
-
+@unittest.skipUnless(__import__('importlib').util.find_spec('numpy'), 'numpy not installed (offline CI)')
 class Board(unittest.TestCase):
     def board(self, r):
         from gambling.betsheets.ncaafb.morning_view import board_row
@@ -150,3 +149,7 @@ class Board(unittest.TestCase):
     def test_before_the_override_the_row_stays_research(self):
         item = self.board(row(W8, score=BEFORE))
         self.assertEqual((item["role"], item["adjusted"], item["diagnostic"]), ("Research", 0.0, True))
+
+
+if __name__ == "__main__":
+    unittest.main()
