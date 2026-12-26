@@ -1,5 +1,11 @@
 # Shared bet-sheet output contract
 
+## NCAABB shared publication • December 26, 2026
+
+For [both entry profiles](../sports/ncaabb.md#shared-daily-and-manual-betsheet--december-26-2026), read ledger.json once per delivery. Use inline.html and master_betsheet_pos_ev.csv or .xlsx in that same publication. Capture writes at the run root and manual research under publication/. Retain full exports separately. The ledger retains every unavailable, blocked, unevaluated and nonpositive row. The master positive subset preserves the first 24 standard columns plus sport fields and separate tracked windows. Verify the delivery hashes before consumption.
+
+The [shared table](all-sports-inline.md) and master use original linked settlement counts and net P&L. The [tracked period](tracked-cash.md) opens September 19 CT or the first verified September 20 CT boundary for the documented missing day. Unsupported periods remain blank. Report four complete weeks independently. Comparisons from an explicitly supplied retrospective review are labeled research, excluded from verified totals. No conversion creates ticket status, sizing or model permission. The older December 23 entry below describes the initial implementation.
+
 ## NCAABB live daily sheet · December 23, 2026
 
 `python -m gambling daily NCAABB` writes the shared contract-v2 sheet through `assemble`. It has every quoted side × the V4 champion, in the same columns as NHL, without cash columns. Preparer blocks keep their reason (`PREPARER_BLOCKED: …`).

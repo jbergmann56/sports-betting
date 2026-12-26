@@ -419,8 +419,16 @@ if "receipts.json" in hashes:
     )
 if history:
     start = args.history_start
-    if start is None and payload["boardDate"] >= "2026-09-20":
-        start = "2026-09-20"
+    if start is None:
+        # Shared tracked-cash rule (docs/betsheets/tracked-cash.md), verified against the
+        # account coverage windows. An interior gap never yields a guessed start: the
+        # YTD columns stay blank (history's own complete flag) and the reason is printed.
+        from gambling.betsheets.ncaabb.verified_cash import TrackedCoverageError, tracked_start
+
+        try:
+            start = tracked_start(history, history_config).date().isoformat()
+        except TrackedCoverageError as exc:
+            print("Tracked YTD withheld: " + str(exc), file=sys.stderr)
     apply_history(payload, history, history_config, start, board)
     if args.retrospective:
         from comparison_input import attach

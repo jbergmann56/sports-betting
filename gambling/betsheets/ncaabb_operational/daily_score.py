@@ -24,6 +24,11 @@ from intake import CHICAGO, SHA256, check_sources, parse_time
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+# Standalone script: sibling modules import by bare name, shared code by absolute ``gambling.*``.
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+SHARED = REPO / "gambling" / "betsheets" / "ncaabb"
+PUBLICATION = "publication"
 PINS = HERE / "phase4_pins.json"
 SEASON = 2027
 SEASON_START = date(2026, 11, 1)
@@ -288,6 +293,69 @@ def verify_delivery(output, report, payload_only):
     )
 
 
+def shared_code():
+    """SHA-256 of every shared NCAABB betsheet module (not tests) used by publication."""
+    return {
+        p.relative_to(REPO).as_posix(): sha(p)
+        for p in sorted(SHARED.glob("*.py"))
+        if not p.name.startswith("test_")
+    }
+
+
+def engine_digest(root):
+    """Hashes of the V4 files selected from ``root`` plus the shared engine, renderer and template.
+
+    The same shape the capture route records in its manifest. Pins stay the authority; this only
+    records what was run. A helper absent from the root is recorded as ``None``, not invented.
+    """
+    from gambling.models.ncaabb import v4_engine
+
+    root = Path(root)
+    return {
+        "profile": "research",
+        **v4_engine.describe(root / V4_SCORER, root / V4_MODEL),
+        **v4_engine.describe_render(),
+    }
+
+
+def publish_shared(out, output, delivery, run_id, subtitle, payload_only, previous=None):
+    """Publish the verified board once through the same shared call the live route uses.
+
+    Only ``board.json`` (re-hashed against the verified delivery manifest) and the run's
+    ``board.csv`` are read; nothing is refetched and no model or quote is touched. The optional
+    manual ``previous`` positive CSV is forwarded to the translation, which keys it like delivery.
+    """
+    from gambling.betsheets.ncaabb.from_research import translate
+    from gambling.betsheets.ncaabb.publish import publish
+
+    board_json = output.with_suffix(".json")
+    raw = board_json.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != delivery["files"].get(board_json.name):
+        raise ValueError("board.json changed after delivery verification")
+    board_csv = out / "run" / "board.csv"
+    payload = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique)
+    rows = translate(payload, board_csv, previous=previous) if previous else translate(payload, board_csv)
+    folder = out / PUBLICATION
+    folder.mkdir()
+    result = publish(
+        folder, rows, features_csv=board_csv, run_id=run_id, subtitle=subtitle,
+        payload_only=payload_only,
+    )
+    return dict(
+        dir=PUBLICATION,
+        rows=len(rows),
+        board_json=sha(board_json),
+        board_csv=sha(board_csv),
+        result=json.loads(json.dumps(result, default=str)),
+        files={
+            p.relative_to(out).as_posix(): sha(p)
+            for p in sorted(folder.rglob("*"))
+            if p.is_file()
+        },
+        code=shared_code(),
+    )
+
+
 def run(
     day,
     mode,
@@ -359,6 +427,13 @@ def run(
     )
     delivery = verify_delivery(output, report, payload_only)
     shutil.copyfile(PINS, out / PINS.name)
+    run_id = "NCAABB-" + day.isoformat() + "-" + mode + "-" + started.strftime("%Y%m%dT%H%M%SZ")
+    publication = publish_shared(
+        out, output, delivery, run_id,
+        "NCAABB " + day.isoformat() + " - " + report["mode"] + " (research only)",
+        payload_only,
+        previous=previous,
+    )
     optional = {"retrospective": retrospective, "previous": previous}
     record = dict(
         schema="ncaabb-daily-v1",
@@ -382,11 +457,13 @@ def run(
             **{k: sha(v) for k, v in optional.items() if v},
         ),
         releases=releases,
+        engine=engine_digest(root),
         code={name: sha(HERE / name) for name in CODE if (HERE / name).is_file()},
         events=report["events"],
         eligible=report["eligible"],
         blocked=report["blocked"],
         delivery=delivery,
+        publication=publication,
         payload_only=payload_only,
     )
     record["finished_at"] = datetime.now(timezone.utc).isoformat()

@@ -11,6 +11,8 @@ import math
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
+from gambling.accounts.cash_windows import FIRST_EXPORT, TRACKING_START
+
 CHICAGO = ZoneInfo("America/Chicago")
 V4_RELEASE = "NCAABB_V4_THROUGH2025"
 MARKETS = {"Moneyline", "Spread", "Total"}
@@ -178,8 +180,18 @@ def _validate_window(first, monday, year, end):
         )
     year, end = _aware(year, "year"), _aware(end, "end")
     year_ct = year.astimezone(CHICAGO)
-    if year_ct.replace(tzinfo=None) != datetime(year_ct.year, 1, 1):
-        raise ValueError("year must be January 1 00:00 America/Chicago")
+    # Allowed starts only: January 1 00:00 CT of the cutoff's year (frozen
+    # historical replay) or the owner's 2026 tracked-cash floor, which is either
+    # September 19 (opening day covered) or September 20 (first export) CT.
+    if (
+        year_ct.replace(tzinfo=None) != datetime(year_ct.year, 1, 1)
+        and year != TRACKING_START
+        and year != FIRST_EXPORT
+    ):
+        raise ValueError(
+            "year must be January 1 00:00 America/Chicago or the tracked-cash "
+            "start (2026-09-19 or 2026-09-20 00:00 CT)"
+        )
     if end < year or end.astimezone(CHICAGO).year != year_ct.year:
         raise ValueError("Coverage cutoff must fall in the YTD year")
     window_start = datetime.combine(first, time.min, CHICAGO)
