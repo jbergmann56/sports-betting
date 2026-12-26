@@ -2,6 +2,10 @@
 
 For NBA, use the [same sealed run and renderer](nba-shared.md) for Claude and Codex, including price comparison and full exports.
 
+## NFL full and inline delivery
+
+Use [one verified NFL run](nfl-inline-layout.md) for both presentations. Keep the full scheduled exports. The scheduled compact companion and on-demand chat board share one renderer, the original release and the same account evidence. A companion error must be visible and retried against that exact run. Never regenerate model values to resolve a display disagreement.
+
 ## NCAABB shared publication • December 26, 2026
 
 For [both entry profiles](../sports/ncaabb.md#shared-daily-and-manual-betsheet--december-26-2026), read ledger.json once per delivery. Use inline.html and master_betsheet_pos_ev.csv or .xlsx in that same publication. Capture writes at the run root and manual research under publication/. Retain full exports separately. The ledger retains every unavailable, blocked, unevaluated and nonpositive row. The master positive subset preserves the first 24 standard columns plus sport fields and separate tracked windows. Verify the delivery hashes before consumption.

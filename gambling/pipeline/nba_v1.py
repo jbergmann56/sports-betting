@@ -322,6 +322,8 @@ def build_v1(daily_rows: list[dict], fm_rows: list[dict], *, board: dict, run_id
         r["nba_bet_status"] = bet_status(r, actual)
         if _blank_text(r.get("nba_dunks_threes_status")):
             r["nba_dunks_threes_status"] = DUNKS_NOT_SUPPLIED
+        if _blank_text(r.get("nba_forecastcard_status")):
+            r["nba_forecastcard_status"] = "NOT_SUPPLIED: no verified pregame Forecast Card snapshot for this run"
         if _blank_text(r.get("nba_espn_bpi_status")):
             r["nba_espn_bpi_status"] = BPI_NOT_SUPPLIED
     problems = c.validate_v1(rows)

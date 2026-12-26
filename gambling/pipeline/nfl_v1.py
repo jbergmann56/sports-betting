@@ -199,6 +199,18 @@ def _cutoff_of(release_id: str, slate_releases: set) -> str:
     return "SLATE_BOUNDARY" if release_id in slate_releases else "FROZEN_ASOF_FALLBACK"
 
 
+def apply_account_fields(r, actual, links):
+    """Apply the same original-signal sample, contract ticket and cash windows to either NFL view."""
+    from gambling.pipeline.nfl_view import apply_links
+    from gambling.accounts.cash_windows import windows
+
+    apply_links(r, links)
+    r["nfl_bet_status"] = bet_status(actual, r)
+    if actual is not None:
+        seg = (r["model_release_id"], r["market"], r["original_tier"]) if r.get("original_tier") else None
+        r.update({"nfl_cash_" + k: v for k, v in windows(actual, seg, r.get("quote_as_of_utc")).items()})
+
+
 def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_boundary: Optional[str],
              pairs: Mapping[str, str], slate_releases: set, actual: Optional[dict] = None,
              retro: Optional[dict] = None, baseline: Optional[Mapping] = None,
@@ -206,7 +218,6 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
              opening: Optional[Mapping] = None) -> list[dict]:
     """``pairs`` maps each slate release id to its stale comparison release id; ``previous`` is the earlier run's
     betsheet_v1 rows for the same week (None: no previous sheet)."""
-    from gambling.pipeline.nfl_view import apply_links
     by_key = {(r["quote_id"], r["model_release_id"]): r for r in rows}
     exposure = _exposure(actual)
     per_game = board.get("games") or {}
@@ -227,12 +238,7 @@ def build_v1(rows: list[dict], *, board: Mapping, run_id: str, week: int, slate_
         rel = src["model_release_id"]
         r["nfl_week"] = week
         r["nfl_qualification"] = qualification(src)
-        apply_links(r, links)
-        r["nfl_bet_status"] = bet_status(actual, r)     # nfl/5: per contract; replaces the strict-link label
-        if actual is not None:
-            from gambling.accounts.cash_windows import windows
-            seg = (rel, r["market"], r["original_tier"]) if r.get("original_tier") else None
-            r.update({"nfl_cash_" + k: v for k, v in windows(actual, seg, r.get("quote_as_of_utc")).items()})
+        apply_account_fields(r, actual, links)
         r["nfl_feature_cutoff"] = _cutoff_of(rel, slate_releases)
         r["nfl_slate_boundary"] = slate_boundary if rel in slate_releases else None
         r["nfl_quote_freshness_game"] = g.get("freshness")

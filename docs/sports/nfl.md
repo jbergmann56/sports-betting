@@ -225,7 +225,7 @@ On Berg's instruction, every NFL data point goes into the scheduled sheet (`bets
 | Data point | v1 columns | HTML column | Source |
 |---|---|---|---|
 | Bet Status per contract | `nfl_bet_status` | Bet status | `nfl_v1.bet_status`: same rule as NBA, from the scoring-time link run's primary NFL ticket links on the linker-resolved Bovada event, market and side. No team, day or price matching; parlays and secondary links ignored |
-| 4W / YTD Bets and P&L | `nfl_cash_<FIELD>` (13 fields of `cash_windows.FIELDS`) | 4W Bets/P&L, YTD Bets/P&L | `gambling/accounts/cash_windows.windows` with `sheet_links.signal_links`; cohort = release, market, original tier; one settlement per ticket; INCOMPLETE_COVERAGE until coverage reaches the window start (YTD from Jan 1 Central) |
+| 4W / YTD Bets and P&L | `nfl_cash_<FIELD>` (13 fields of `cash_windows.FIELDS`) | 4W Bets/P&L, YTD Bets/P&L | `gambling/accounts/cash_windows.windows` with `sheet_links.signal_links`; cohort = release, market, original tier; one settlement per ticket; INCOMPLETE_COVERAGE until coverage reaches the window start (2026 tracking starts September 19 CT with September 20 first verified, then January 1 CT in later years) |
 | nfelo EV | `nfl_baseline_ev` | nfelo EV | `nfl_v1.baseline_ev` (unchanged rules) |
 | Opening price | `nfl_open_line`, `nfl_open_odds`, `nfl_open_as_of_utc`, `nfl_open_line_change`, `nfl_open_decimal_change` | Opening, From open | `nfl_v1.opening_prices`: first public Bovada pregame game quote for the contract's event, market and side received before the run (SQLite) |
 

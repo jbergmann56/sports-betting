@@ -25,6 +25,25 @@ def _instant(value):
     return when
 
 
+def account_snapshot(accounts_db, as_of, scoring_db=None):
+    """Read strict NFL samples, cash windows and tickets for the same account import."""
+    from gambling.pipeline.nfl_v1 import load_nfl_tickets
+    from gambling.accounts.sheet_links import signal_links
+    from gambling.pipeline.nba_fullmarket import actual_attributable
+    actual = actual_attributable(Path(accounts_db), Path(scoring_db) if scoring_db else None,
+                                  settled_through_utc=as_of, sport="NFL")
+    links = linked_accounts(accounts_db, as_of)
+    if links and links["accounts_run_id"] != actual["run_id"]:
+        links = {}
+    actual["sheet_links"] = signal_links(Path(accounts_db))
+    sl = actual["sheet_links"] or {}
+    if sl and not sl.get("blocked") and sl.get("accounts_run_id") == actual["run_id"]:
+        actual["nfl_tickets"] = load_nfl_tickets(Path(accounts_db), sl["link_run_id"])
+        spans = [hi for _, hi in sl.get("spans") or []]
+        actual["nfl_tickets_cutoff"] = max(spans) if spans else None
+    return actual, links
+
+
 def linked_accounts(path, cutoff):
     """Read one reconciled import. No matching by team, day or price."""
     if not path or not cutoff:
