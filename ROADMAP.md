@@ -223,6 +223,8 @@ The [market eligibility audit](docs/research/nfl/2026-12-19-phase6.md#full-game-
 
 **In progress.** The [December 21 outcome review](docs/research/nfl/2026-12-21-phase6-outcomes.md) provisionally graded all 22 originals and 15 separate joint games. The [December 25 inventory](docs/research/nfl/2026-12-25-phase6-inventory.md) found zero same-contract pairs across 1,133 repeated game-market observations in 33 public runs. Removing one duplicate capture leaves 1,094 observations and still no pair. Retain both roles. Original training membership, point-in-time input evidence and independent refund validation remain open. See the [paired export request](docs/research/decisions/2026-12-18-nfl-phase6-paired-export.md).
 
+The [December 26 timing audit](docs/research/nfl/2026-12-25-phase6-inventory.md#december-26-feature-timing-audit) found an earlier sealed copy of the team features for 30 of 34 public runs, predating each run’s earliest quote. Legacy v3 stored a constant Week 9 label. The feature values reconcile, but source availability and original training cutoffs remain unverified.
+
 - [ ] Validate prospective out-of-sample performance of the frozen champion and challenger on matched pregame contracts. Keep the original October protocol distinct from December slate releases.
 - [x] Assess available calibration by market and segment. Compare prior-only calibration with unchanged predictions, two-sided market prices and nfelo on eligible observations. Recheck on prospective data before changing calibration.
 - [ ] Resolve regular-season moneyline ties and validate integer spread and total push probabilities separately. Preserve conditional results and unknowns where evidence is missing.

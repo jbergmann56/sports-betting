@@ -41,3 +41,21 @@ python -m unittest tests.test_nfl_phase6_inventory scripts.research.test_nfl_pha
 ~~~
 
 65 tests passed in 4.487 seconds with zero skips.
+
+## December 26 feature timing audit
+
+This separate snapshot through 20261226T133107Z includes one more public run than the December 25 fixture. It adds 36 offered game-markets with no original pair, bringing the count to 1,169 across 34 public runs. Read-only audit against main 9d88fa7fcf198277de3f416ea2abf01cc77891e4. Only December slate inputs were checked. No December 26 outcomes were opened.
+
+| Pipeline | Public runs | Slate input rows | Recorded cutoff week | Team features through |
+|---|---:|---:|---|---|
+| v3 | 15 | 1,020 | 9 | 13 or 14 |
+| v4 | 16 | 1,056 | 14 or 15 | 14 or 15 |
+| v5 | 3 | 258 | 15 | 15 |
+
+The historical v3 driver assigned a literal 9. Recomputed the five input columns off, defense, rel, own and gap from the sealed team feature tables, sign, spread and total. All 11,670 values agreed within 1e-10. Preserve the archived labels as recorded. This tests input arithmetic only. No forecast was regenerated.
+
+All 34 schedules agreed within each week on the prior regular-season game identities, dates, teams and scores. The weekly populations were 193, 208 and 224 games. Each slate had one distinct team feature file hash. For 30 runs an earlier public run had already finished and sealed identical feature bytes before the earliest quote. The first December 10 run was backfilled and excluded as a witness. The remaining exceptions were the next December 10 run and the first runs on December 15 and 22. An earlier copy provides timing evidence for the derived file only. It does not identify which file was used at score time or authenticate the availability of each upstream source.
+
+The 40 schedule, slate feature and slate model-input pins had no dataset version ID. All seven NFL dataset versions lacked available_from_utc. Both release training cutoffs remained null. File registration time and timestamped filenames cannot replace missing source receipts. No new admission or change in frozen authority.
+
+For the private audit, audit.json SHA-256 is c4664cb06064798fb0c504860d0b7bd5648751ac94be9f8f4ad67bacccf3f036a and fields.json SHA-256 is 48bbff16a91ea4369a44ee4a9e6123f07911d44fde89b3cd9575633a337a34dd. Both snapshot tests passed with NFL_PHASE6_SNAPSHOT set using python -m unittest tests.test_nfl_phase6_inventory. The second test checks archived hashes, all five fields, legacy labels and the four timing exceptions.
