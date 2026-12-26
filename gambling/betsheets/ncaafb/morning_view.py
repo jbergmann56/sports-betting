@@ -10,6 +10,7 @@ from .bowl_inputs import stamp
 from .morning_challenger import TITLE
 from .morning_report import headline
 from . import cash_view
+from .model_comparison import OVERRIDE_RECORD, overridden, role as current_role
 
 CENTRAL = ZoneInfo("America/Chicago")
 TEMPLATE = Path(__file__).resolve().parents[3] / "docs/betsheets/all-sports-inline.html"
@@ -43,11 +44,19 @@ def board_row(r, prior, phases):
     version = r["model_version"]
     label = (MODELS | phases)[version]
     role = "Research" if version in phases else label.split()[0]
+    champion = False
+    if overridden(r):
+        name, kind = current_role(r)
+        champion = kind == "Production"
+        role = "Champion" if champion else "Challenger"
     probs = [numeric(r.get(k)) for k in ("p_win", "p_push", "p_loss")]
     probability = " / ".join("—" if x is None else f"{x:.2%}" for x in probs)
     details = [f"{version} · {r.get('segment') or r['tier']} · {r['numeric_score_status']}",
                f"Win / push / loss  {probability} · {r['status_reason']}",
                f"Bovada event {r['event_id']} · quote {r['quote_id']} · {r['quote_as_of_utc']} · {r['quote_status']}"]
+    if overridden(r):
+        details.append(f"Role: {current_role(r)[0]} ({OVERRIDE_RECORD}). The sealed release record is unchanged"
+                       + ("; no validated sizing, so Adjusted Kelly is unavailable" if champion else ""))
     if prior.get("previous_utc"):
         def previous(key, fmt):
             x = numeric(prior[key])
@@ -67,7 +76,8 @@ def board_row(r, prior, phases):
                 role=role, status=r["numeric_score_status"], signal=prior.get("signal") or "No signal",
                 movement=prior.get("change", "No prior comparison"), betStatus="Verified link" if four or year else "No verified link",
                 ev=numeric(r["ev"]), external=external, full=numeric(r["full_kelly"]),
-                adjusted=numeric(r["adjusted_kelly"]), diagnostic=version in phases and numeric(r["ev"]) is not None,
+                adjusted=None if champion else numeric(r["adjusted_kelly"]),
+                diagnostic=version in phases and not champion and numeric(r["ev"]) is not None,
                 four=four, year=year, details=details)
 
 
@@ -98,12 +108,15 @@ def write_board(dest, rows, changes, summary, phases, forecasts):
     for r, item in zip(rows, board):
         item["details"].append(f"{TITLE} · {outlook(by_event[r['event_id']])} · Research only, moneylines only")
     when = stamp(summary["selection_utc"]).astimezone(CENTRAL).strftime("%b %d, %Y · %I:%M %p CT")
+    override = (" Postseason champion: the W8 postseason model (moneyline), with the regular-season models as "
+                f"challengers ({OVERRIDE_RECORD}); its Adjusted Kelly is unavailable."
+                if any(overridden(r) for r in rows) else "")
     data = dict(title="NCAAFB · Combined morning betsheet", benchmark="SP+", rows=board,
                 subtitle=f"{when} · {summary['listed_events']} games · {summary['contracts']} market sides · "
                          "Original models, Phase 6, Phase 7 and postseason challenger · " + headline(summary["positive_ev_summary"]),
                 note="Research only. * Full Kelly is diagnostic with zero allocation. "
                      "SP+ is retrospective moneyline evidence with unverified timing. "
-                     "Dashes indicate unavailable data, including unverified cash history.")
+                     "Dashes indicate unavailable data, including unverified cash history." + override)
     template = TEMPLATE.read_text(encoding="utf-8").replace("sports-board", "ncaafb-daily")
     payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     page = template.replace("__PAYLOAD__", payload)

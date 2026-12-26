@@ -260,3 +260,12 @@ Run seal: `ncaafb-refresh` calls `run_archive.seal` on the finished run folder (
 Evidence (cloud, Python 3.13.18, pandas 3.1.1, numpy 2.5.5, on copies of the PC runs made on Windows): `20261223T130003Z_ea7ae6cb` (300 rows) and `20261224T133003Z_7b39a7cf` (260 rows) REPRODUCED; inputs HASHES_MATCH, model archive and worker IDENTICAL, features, frozen rows and sheet values WITHIN_1E-9 (last-digit differences only, for example P(win) 0.45260497696575586 vs 0.452604976965756), feature receipt IDENTICAL. Research only; no score, tier, release, authorization or sizing change.
 
 NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
+
+### Postseason champion by user override (2026-12-25)
+
+From 2026-12-26 05:19 UTC the postseason W8 model (`NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220`) is the 2026 postseason moneyline champion, and the regular-season spread model and ML rule are challengers (Berg, 2026-12-25 23:19 CT; migration 0017; decision `docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md`).
+- **Master sheet:** positive-EV champion rows read "Production-qualified (user override 2026-12-25)" with Adjusted Kelly unavailable. Regular-season rows read "Challenger (user override 2026-12-25)".
+- **Daily board:** the role is Champion or Challenger, with one detail line per row.
+- **Unchanged:** rows scored before the override, the sealed study receipt (`production: NO`) and the ledger values.
+- **Coverage:** only the 31 sealed first-appearance bowl games are priced.
+- **Evidence against:** the December 20 evaluation kept the model in research; it is summarized in the decision record.

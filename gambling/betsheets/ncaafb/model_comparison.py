@@ -23,6 +23,40 @@ RESEARCH = {"NCAAFB_JOINT_ANALOG_P6_20261219_V1": "Phase 6", "NCAAFB_P7_JOINT_TI
             "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220": "Postseason challenger"}
 ROLES.update({version: (label, "Research") for version, label in RESEARCH.items()})
 ORDER = list(ROLES)
+
+# Berg's override of 2026-12-25 23:19 CT (docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md,
+# migration 0017): for the 2026 postseason the W8 postseason model is champion (moneyline only) and the regular-season
+# models are challengers. It applies to rows scored at or after the decision; earlier runs keep the roles they had.
+OVERRIDE_UTC = "2026-12-26T05:19:00+00:00"
+OVERRIDE_RECORD = "user override 2026-12-25"
+POSTSEASON_ROLES = {
+    "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220": ("Postseason champion", "Production"),
+    "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028": ("Regular-season challenger", "Challenger"),
+    "EXISTING-W8PLUS-ML-UNCHANGED": ("ML rule (regular-season challenger)", "Challenger"),
+}
+
+
+def _utc(value):
+    from datetime import datetime, timezone
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
+
+
+def overridden(row: dict) -> bool:
+    """True when the row was scored at or after the postseason override and its model's role changed."""
+    scored = _utc(row.get("score_utc") or "")
+    return (row.get("model_version") in POSTSEASON_ROLES and scored is not None
+            and scored >= _utc(OVERRIDE_UTC))
+
+
+def role(row: dict) -> tuple:
+    """(label, kind) for a ledger row: the override for rows scored after it, otherwise the original role."""
+    if overridden(row):
+        return POSTSEASON_ROLES[row["model_version"]]
+    return ROLES.get(row.get("model_version"), (row.get("model_version"), "Research"))
 NOTE = ("Every value is copied from the sealed ledger row of that model for the same priced contract and quote. "
         "Blank = not priced by that model; the status column gives the reason. Research and challenger rows carry zero allocation. "
         "SP+ is an unverified external benchmark and is never mixed into native model values.")
