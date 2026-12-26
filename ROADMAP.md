@@ -1055,3 +1055,15 @@ ArizonaState–Washington401874411 retains01:30UTC inDecember22 13:00:04.442546U
 - [ ] N25-2 laterobservations/start-changepregameevidence;N25-3remainingcohortvalidation;N25-4ongoing/06:00closepending.
 - [ ] BroadB1–B5/B8Partial,B6/B7Pending;manual/runtime/fulltuples/fitidentity/independenttiming/Texas–Wakecrosswalkblockersunchanged.
 - [ ] NEXT N25-2c inspect savedoriginalviews/complete-sourceexports forpregame401874411changeobservationwithinboundedwindow. Preservequarantinewithoutone. Screennewdailyoriginalsforincrementaleligiblefinals;continueindependentmanual/runtime/chronologyrecoveryfromnewleads. No repeatedpairedanalysis orsampleinflation.
+
+
+## December25 night,midnight continuation — N25-2c saved exports
+
+[Saved export audit](docs/research/ncaafb/SAVED_EXPORT_AUDIT_20261226.md) finds top-levelDec22/23completeexports differ fromoriginalreceiptpins; separatelyarchivedoriginal_r13copiesmatchbothpins exactly. Original330/300rows span33/30events;all20-fieldprojections preserved in792/720rowpresentationvariants underexplicitmissing/null andnumeric-stringnormalization.462/420additionalpresentationrowsarenotnewgamesorvalidatedmodels. Noaccountfieldsadopted.
+
+Dec22original10targetrowsretain01:30UTC;Dec23contains0targetrows(finishedgameomitted). Earlierderivedview3targetrowsalsoretains01:30. No newpregamestart-change evidence,noquarantineclearance,noperformance rerun,0newadmittedgames.5newfocusedtests pass,0skipped,26unique methodsnight-to-date;earlier21notrerun. BroadB1–B5/B8Partial,B6/B7Pending,frozenauthorityunchanged.
+
+- [x] N25-2c bounded savedview/export search andoriginalprojection audit.
+- [ ] Start-change/independenttiming/manual/runtime/fulltuples/fitidentity/Texas–Wakecrosswalk/laterfinalblockersremain.
+- [ ] N25-3remainingeligiblevalidation,N25-4checkpoint/sync/06:00closeopen.
+- [ ] NEXT N25-1b inspect savedBetsheet_Data_2026-12-19(1).zip metadata/version andcomparepriorarchivebeforecontentrecovery;followonlyneworiginalruntime/manual/input-receiptleadswithhashverification. Independentlyscreennewscoreboards;retainquarantinewithoutneworiginaltiming. Do notrepeatexhaustedexportsorpairedstudies.

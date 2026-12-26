@@ -1,0 +1,60 @@
+{
+  "exports": [
+    {
+      "additional_presentation_rows": 462,
+      "day": "2026-12-22",
+      "normalization": "Only empty/missing to null and finite numeric-string probabilities/conditional EV to float; no missing probability filled.",
+      "original_events": 33,
+      "original_projection_sha256": "f1f0664707da10231155fb0f1462d7e8f7e9924390cf621e7c7cccbbb2a74454",
+      "original_rows": 330,
+      "original_rows_preserved": 330,
+      "original_sha256": "3e92f9d8300e74ce0556e4d9c97bd882685c51d45b79b1a8080f4bc824975cc4",
+      "presentation_is_pinned_original": false,
+      "presentation_rows": 792,
+      "presentation_sha256": "6725f9675123f729c8148b83833e46aa0370b29035302ec77c666305547250d9",
+      "receipt_sha256": "e2b6a96965ed3a38c3658e0c83b559f258691de821b702d3d7e90821541f160d",
+      "target_rows": 10,
+      "target_score_clocks": [
+        "2026-12-22T13:00:15.071719+00:00"
+      ],
+      "target_starts": [
+        "2026-12-23T01:30Z"
+      ]
+    },
+    {
+      "additional_presentation_rows": 420,
+      "day": "2026-12-23",
+      "normalization": "Only empty/missing to null and finite numeric-string probabilities/conditional EV to float; no missing probability filled.",
+      "original_events": 30,
+      "original_projection_sha256": "8382b42ea09c1c1f286ccedfa595bbc93b38c5da36e0fd8cb3d762f4ec25e019",
+      "original_rows": 300,
+      "original_rows_preserved": 300,
+      "original_sha256": "fe51eab792ec8952553175564503b66a5133a2e4b90d5062bce7899acafe3efb",
+      "presentation_is_pinned_original": false,
+      "presentation_rows": 720,
+      "presentation_sha256": "055d967d6db579ff77cd2d42d3c095994a032ab3e328fc9f60b130bde8b2034e",
+      "receipt_sha256": "0cab912bfa0d785fd89bfceb0f1b85549aa874b8857e22af27560095dc3a3b4f",
+      "target_rows": 0,
+      "target_score_clocks": [],
+      "target_starts": []
+    }
+  ],
+  "new_admitted_games": 0,
+  "night": "2026-12-25",
+  "performance_recomputed": false,
+  "quarantine": "RETAINED",
+  "task": "N25-2c",
+  "view": {
+    "limits": "Derived view, no separate body receipt recovered; not source-admitted.",
+    "receipt_bound": false,
+    "rows": 66,
+    "sha256": "7b287c9e3ee6b3b25e75d38cbb6801ca41733a339d85d8c59039a789c82fb568",
+    "target_rows": 3,
+    "target_score_clocks": [
+      "2026-12-22T05:18:37.895072+00:00"
+    ],
+    "target_starts": [
+      "2026-12-23T01:30Z"
+    ]
+  }
+}

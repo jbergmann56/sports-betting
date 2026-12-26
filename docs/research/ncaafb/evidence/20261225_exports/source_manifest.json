@@ -1,0 +1,48 @@
+{
+  "task": "N25-2c",
+  "night": "2026-12-25",
+  "parent": "85bfc50335a83bc1f1bc4c546466bedd218ab10a",
+  "sources": [
+    {
+      "key": "export22",
+      "drive_id": "13lGtzAcD2XiuU2HTcY1MWgGBaggdrQhd"
+    },
+    {
+      "key": "export23",
+      "drive_id": "1qi5YBzfK0G6aDe1cLsccPB4N6NCZdR6n"
+    },
+    {
+      "key": "view21",
+      "drive_id": "12yYtL5jou5CDJALIgYgZ_NiCOmRjMtpj"
+    },
+    {
+      "key": "orig22_receipt",
+      "drive_id": "1NR7-Iomr6oyMtgsbHnsdwIq4CPQ_4_JW"
+    },
+    {
+      "key": "orig22_export",
+      "drive_id": "1RKHHbS1jtBU46PQ6nbbZzbZIsJvQFPZp"
+    },
+    {
+      "key": "orig23_receipt",
+      "drive_id": "1AGlDq-bsk2_tyJr7ueymeOlNt7bTqwg4"
+    },
+    {
+      "key": "orig23_export",
+      "drive_id": "18kE2KRfCZei1VSbzpban124wU4byR3za"
+    }
+  ],
+  "daily_root": {
+    "entries": 24,
+    "pagination_complete": true,
+    "latest_dated_child": "2026-12-24"
+  },
+  "tests": {
+    "new_methods": 5,
+    "passed": 5,
+    "skipped": 0,
+    "night_unique_methods": 26,
+    "earlier_methods_rerun": false
+  },
+  "privacy": "Only safe aggregates and source identity; raw exports, financial fields and private download URLs excluded."
+}
