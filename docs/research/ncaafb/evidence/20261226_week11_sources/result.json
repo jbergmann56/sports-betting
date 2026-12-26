@@ -1,0 +1,211 @@
+{
+  "night": "2026-12-25",
+  "checkpoint": "2026-12-26 05:00 Central",
+  "library_sources": [
+    {
+      "name": "NCAAFB_WEEK11_COMPLETE_DUAL_SCORE_20261108.zip",
+      "library_id": "libfile_ecdbcfbb84ec8191931ac1d03ea68096",
+      "size_bytes": 1606444,
+      "sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb"
+    },
+    {
+      "name": "NCAAFB_WEEK11_LINES_20261108_2131CT.csv",
+      "library_id": "libfile_6c1ca39258e88191bc6e4491b0aab868",
+      "size_bytes": 11863,
+      "sha256": "c205319c09bcae77b849f192ce877d7b93cc2b8023d8df4578093126dfe152d8"
+    },
+    {
+      "name": "NCAAFB_WEEK11_MODEL_COMPARISON.md",
+      "library_id": "libfile_79b150a4ca008191bd61031ecb51d426",
+      "size_bytes": 6247,
+      "sha256": "a14be1940015a752be9516b6f6a70b7a6e1bc578e8cac20954e1fe39da5edbcc"
+    },
+    {
+      "name": "NCAAFB_WEEK11_ALL_67_GAMES_DUAL_SCORE.csv",
+      "library_id": "libfile_e531b25033708191b89274e283cd6b81",
+      "size_bytes": 123399,
+      "sha256": "fbe0b2650108bad70777d93d7b6f2c291ecb6792ca2eeea2fd7871641a0ab2f3"
+    },
+    {
+      "name": "NCAAFB_week11_complete_dual_score.zip",
+      "library_id": "libfile_b3c1caa636248191ad282b38546fa4cd",
+      "size_bytes": 1606444,
+      "sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb"
+    }
+  ],
+  "duplicate_zip_crc_pass": true,
+  "standalone_common_members": 44,
+  "member_matches": 43,
+  "member_differences": [
+    "results/week10_result_provenance.csv"
+  ],
+  "export_bytes_equal": true,
+  "line_projection_matches": 67,
+  "line_rows": 67,
+  "source_receipt": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=2&week=11&groups=80&limit=500",
+    "observed": "2026-12-20T04:43:13.776573+00:00",
+    "sha256": "5c210586eea4c2883e9b9c380df9f2743c7670a95e65b0fbbd38368491f8358d"
+  },
+  "source_body_bytes": 1087208,
+  "source_sha_matches_receipt": true,
+  "final_identity_matches": 67,
+  "listed_start_changes": [
+    {
+      "game_id": "401856886",
+      "quoted": "2026-11-14T11:00:00-06:00",
+      "observed_later_start": "2026-11-14T21:15Z",
+      "date_change": false,
+      "populated_markets": []
+    },
+    {
+      "game_id": "401862828",
+      "quoted": "2026-11-14T13:00:00-06:00",
+      "observed_later_start": "2026-11-14T21:30Z",
+      "date_change": false,
+      "populated_markets": []
+    },
+    {
+      "game_id": "401856857",
+      "quoted": "2026-11-14T14:30:00-06:00",
+      "observed_later_start": "2026-11-14T22:30Z",
+      "date_change": false,
+      "populated_markets": []
+    },
+    {
+      "game_id": "401856858",
+      "quoted": "2026-11-14T14:30:00-06:00",
+      "observed_later_start": "2026-11-15T00:00Z",
+      "date_change": false,
+      "populated_markets": [
+        "ML"
+      ]
+    },
+    {
+      "game_id": "401862826",
+      "quoted": "2026-11-14T14:30:00-06:00",
+      "observed_later_start": "2026-11-15T00:15Z",
+      "date_change": false,
+      "populated_markets": [
+        "Total"
+      ]
+    },
+    {
+      "game_id": "401856887",
+      "quoted": "2026-11-14T15:15:00-06:00",
+      "observed_later_start": "2026-11-15T18:00Z",
+      "date_change": true,
+      "populated_markets": []
+    },
+    {
+      "game_id": "401858521",
+      "quoted": "2026-11-14T15:15:00-06:00",
+      "observed_later_start": "2026-11-14T22:30Z",
+      "date_change": false,
+      "populated_markets": []
+    },
+    {
+      "game_id": "401856861",
+      "quoted": "2026-11-14T16:30:00-06:00",
+      "observed_later_start": "2026-11-14T20:30Z",
+      "date_change": false,
+      "populated_markets": []
+    },
+    {
+      "game_id": "401856864",
+      "quoted": "2026-11-14T18:30:00-06:00",
+      "observed_later_start": "2026-11-15T03:30Z",
+      "date_change": false,
+      "populated_markets": []
+    },
+    {
+      "game_id": "401860917",
+      "quoted": "2026-11-14T21:30:00-06:00",
+      "observed_later_start": "2026-11-15T03:45Z",
+      "date_change": false,
+      "populated_markets": []
+    }
+  ],
+  "status_counts": {
+    "Unscored \u2014 Week11 features require update": 201
+  },
+  "prior_report_contract_comparison": [
+    {
+      "game_id": "401869969",
+      "market": "ML",
+      "stored_probability_present": true,
+      "odds_match": true,
+      "line_match": true
+    },
+    {
+      "game_id": "401856862",
+      "market": "ML",
+      "stored_probability_present": true,
+      "odds_match": false,
+      "line_match": true
+    },
+    {
+      "game_id": "401862826",
+      "market": "Total",
+      "stored_probability_present": true,
+      "odds_match": true,
+      "line_match": true
+    },
+    {
+      "game_id": "401862827",
+      "market": "Total",
+      "stored_probability_present": true,
+      "odds_match": false,
+      "line_match": false
+    },
+    {
+      "game_id": "401864538",
+      "market": "ML",
+      "stored_probability_present": true,
+      "odds_match": false,
+      "line_match": true
+    },
+    {
+      "game_id": "401862825",
+      "market": "ML",
+      "stored_probability_present": true,
+      "odds_match": true,
+      "line_match": true
+    },
+    {
+      "game_id": "401858295",
+      "market": "ML",
+      "stored_probability_present": true,
+      "odds_match": false,
+      "line_match": true
+    },
+    {
+      "game_id": "401870769",
+      "market": "ML",
+      "stored_probability_present": true,
+      "odds_match": true,
+      "line_match": true
+    },
+    {
+      "game_id": "401870752",
+      "market": "ML",
+      "stored_probability_present": false,
+      "odds_match": false,
+      "line_match": true
+    },
+    {
+      "game_id": "401856863",
+      "market": "Total",
+      "stored_probability_present": false,
+      "odds_match": false,
+      "line_match": false
+    }
+  ],
+  "original_execution_receipt_found": false,
+  "new_performance_evaluations": 0,
+  "limits": [
+    "December20 receipt authenticates later archived source bytes, not pregame timing",
+    "Finalized report is a separate selected quote cohort; its performance not adopted or repeated",
+    "All original Unscored rows preserved; explicit timestamp changes not repaired"
+  ]
+}

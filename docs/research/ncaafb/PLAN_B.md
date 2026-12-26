@@ -1061,3 +1061,17 @@ Migration archive40418921 bytes/247members, four nested ZIPs/367members,601nondi
 - [ ] N25-2independenttiming/laterobservations;N25-3remainingmultiweekvalidation;N25-4ongoing/06:00close.
 - [ ] B1–B5/B8Partial,B6/B7Pending;originalmanual/P6runtime/fulltuples/Activefitidentity/Texas–Wake/start-changeblockerspersist.
 - [ ] NEXT N25-3c recover savedoriginaloutcome sources for67November8targetIDs andproducer/status evidence for201-rowexport before anyadditionalforecastevaluation. Preserve201Unscoredstatuses/missingprobabilities;no executioncertificationfrompopulatedcells. Continue new-onlytiming/source research,nomodel/policychange orrepeatedstudies.
+
+
+## December25 night,05:00 — N25-3c Week11 source reconciliation
+
+[Week11 source reconciliation](WEEK11_SOURCE_RECONCILIATION_20261226.md) recovers2identical44-memberZIPs andstandaloneexport/lines/report.43/44membersmatchmigrationvariant;oneprovenanceCSVdiffers. Standalone201-rowexportmatchespriorbytes;all201Unscoredstatusespersist. Receipt-matchedDecember20ESPNbody(1087208bytes) has67/67targetfinalIDs/participants.10listedstartchanges,1datechange;2changedgameshavepopulatedforecastrows. No pregamecertification.
+
+Existingfinalized7ML/3totalreportisadistinctquotecohort:4/10opportunitiesmatchthisexportline/pricewithnonmissingprobability,6differormissing;2lackprobability. Performance notadopted orrepeated. Originalexecutionreceipt/finalizedoutputbundleunrecoveredafterboundedsourcesearches.0newperformanceevaluations.
+
+5newtests pass,0skips;52unique focusedmethodsnight-to-date;earlier47notrerun. Source/date/cohortassertionspass. Nov2diagnostic/postseason8/25/1unchanged. Daily-root24entrieslatestDec24.
+
+- [x] N25-3c source/cohort/statusscreen;67archivedoutcomeidentitiesbound.
+- [ ] AdditionalWeek11performanceheldpendingproducer/statussourcebinding;independenttiming/4Nov2manifestvariants/finalizedbundle unresolved.
+- [ ] N25-2laterobservations/timing;N25-3multiweekvalidation;N25-4ongoing/06:00close. B1–B5/B8Partial,B6/B7Pending.
+- [ ] NEXT N25-4 at06:00 new-onlysaved-originalscreen andonce-countedDecember25nightopeningplanreconciliation. Verifycommits/tests/runrecords,flagmissing/failed/unverifiedslots,carrypreciseblockersforward. No repeatedcompletedanalyses,newodds,fit,promotionorpolicychange.
