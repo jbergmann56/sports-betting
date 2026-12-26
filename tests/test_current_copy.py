@@ -51,6 +51,15 @@ class CurrentCopy(unittest.TestCase):
         self.assertEqual((old / "master_betsheet_pos_ev.csv").read_text(), "old\n")
         self.assertFalse([p for p in (self.daily / "NFL").iterdir() if p.name.endswith(".tmp")])
 
+    def test_ncaafb_shared_views(self):
+        sources = ("master_betsheet_pos_ev.csv", "three_model_moneylines.csv")
+        run = run_folder(self.daily / "NCAAFB/snapshot/daily_betsheet", sources)
+        manifest = current_copy.publish(self.daily, "NCAAFB", run)
+        for name in sources:
+            target = "NCAAFB_" + Path(name).stem + "_current.csv"
+            self.assertEqual(manifest["files"][target]["status"], "UPDATED")
+            self.assertEqual((self.daily / "NCAAFB" / target).read_bytes(), (run / name).read_bytes())
+
     def test_ncaafb_names(self):
         run = run_folder(self.daily / "NCAAFB/2026-12-22/20261222T130003Z_x/daily_betsheet",
                          ["standardized_betsheet.xlsx", "positive_ev.csv", "all.csv"])

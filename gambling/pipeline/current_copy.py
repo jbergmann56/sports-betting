@@ -37,6 +37,8 @@ FILES = {
     "NBA": _STANDARD, "NFL": _STANDARD, "NHL": _STANDARD, "NCAABB": _STANDARD,
     "NCAAFB": (("standardized_betsheet.xlsx", "betsheet_current.xlsx"),
                ("positive_ev.csv", "betsheet_pos_ev_current.csv"),
+               ("master_betsheet_pos_ev.csv", "master_betsheet_pos_ev_current.csv"),
+               ("three_model_moneylines.csv", "three_model_moneylines_current.csv"),
                ("all.csv", "betsheet_all_current.csv")),
 }
 RETRIES = 5

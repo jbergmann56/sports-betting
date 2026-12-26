@@ -147,7 +147,7 @@ model. R13 spread, moneyline and total decision rules are unchanged.
 
 ## Daily Phase 6 and Phase 7 comparison
 
-The 7 a.m. Central task runs `python -m gambling ncaafb-refresh --include-phases`.
+The 7:30 a.m. Central task runs `python -m gambling ncaafb-refresh --include-phases`.
 Fresh `ncaafb-refresh` runs now default to this same combined output.
 Open `betsheet.html`, `standardized_betsheet.xlsx` or `analysis_report.md` in
 the dated run directory. The morning report and JSON log lead with positive
@@ -181,7 +181,7 @@ Run the morning integration tests with the model dependencies installed
 and `NCAAFB_DATA` set to the private data root for the locked-board replay.
 The basic command and results-only tests also run without model libraries.
 
-### Frozen postseason challenger in the 7 a.m. view
+### Frozen postseason challenger in the 7:30 a.m. view
 
 The same `--include-phases` command also reads the [December 20 study](../research/decisions/2026-12-20-ncaafb-postseason-challenger.md)
 from `postseason_w8_active_20261220_v1`. The installer verifies the receipt,
@@ -212,6 +212,50 @@ workbook. Positive away margin means the away team is projected to win by
 that many points. Neither the 34-game Phase 7 validation nor the 31-game
 postseason validation consumes this presentation. Both retain their original
 8 a.m. Central monitoring, grading inputs and locked revisions.
+
+### One run for both assistants
+
+Claude and Codex use the same installed morning job and the same sealed board.
+For a request to show the existing sheet, resolve `NCAAFB_current.json` under
+`data/daily/NCAAFB`. Its `run_dir` points to `daily_betsheet`. Open the parent
+run's `analysis_report.md` and verify `primary_receipt.json` and the archive
+before displaying that run's eight-column board. Use the same capture and
+quote IDs for any comparison. Check the manifest for locked or stale copies.
+A missing board, unavailable model or incomplete publication must stay explicit.
+
+For a fresh board use the installed runner described in the
+[parity record](../reconciliation/2026-12-26-ncaafb-betsheet-parity.md).
+It preserves the results refresh, capture evidence, R13 worker, Phase 6,
+Phase 7, W8, account coverage, comparison tabs and line-history ingest.
+The master sheet, workbook, shared HTML and consensus projections all use
+the same combined ledger. Keep diagnostic allocation distinct from the
+master's unavailable portfolio sizing. No separate chat scorer is needed.
+
+### Three-model moneyline consensus
+
+Every combined 7:30 a.m. Central board opens on **Positive EV**. Choose
+**View → Three-model moneyline consensus** or open the link above the
+filters. The same selections appear in the **Moneyline consensus** workbook
+tab, `three_model_moneylines.html` and `three_model_moneylines.csv`.
+The morning report links both files and counts distinct selections and
+model rows. Each selection has three rows, one per release. Counts overlap
+the full positive view. Never sum the two views or combine their Kelly values.
+
+Require positive, unconditional EV for the identical offered pregame full-game
+moneyline from Phase 6, Phase 7 and the frozen W8 postseason release. Compare
+the event, team, side, kickoff, price, market, outcome, quote and source
+attempt with its timestamps. Reject missing, blocked, duplicate, conditional
+and conflicting signals. A suspended game or repeat appearance cannot qualify.
+An empty intersection still produces the view and column headers. A results-only
+run has no board. Agreement is a filter and has no allocation of its own.
+The frozen inputs, R13-only path and both 8 a.m. validations are unchanged.
+
+On the version 17 runtime, use the effective-time rule in the
+[December 25 decision](../research/decisions/2026-12-25-ncaafb-postseason-champion-override.md).
+The consensus tab and inline view use the same rule as the master. Display
+the W8 champion with unavailable Adjusted Kelly from the decision forward.
+Keep the original research fields and comparison column names for replay.
+The matching gate always uses the sealed release identifiers.
 
 ## Moneyline rule, internal-SRS gate (2026-12-22)
 

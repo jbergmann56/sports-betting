@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from .ncaafb.r13_bridge import run
+from .ncaafb.model_comparison import display_override
 from .ncaafb.spplus_descriptive import attach_published
 from .ncaafb.r13_contract_audit import KEY, contract_key
 from .ncaafb_display_adapter import MODELS, translate
@@ -86,6 +87,7 @@ def render_ledger(ledger, *, published_spplus=None, spplus_aliases=None, researc
         record = translate(row)
         if research_models:
             record["Model"] = labels[row["model_version"]]
+            display_override(row, record)
             for p in ("p_win", "p_push", "p_loss"):
                 record[p] = numeric(row.get(p))
         if row.get("numeric_score_status"):
