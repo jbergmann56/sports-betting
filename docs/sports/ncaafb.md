@@ -258,3 +258,5 @@ Run seal: `ncaafb-refresh` calls `run_archive.seal` on the finished run folder (
 5. `features.csv`, `frozen_output.json` rows and the model values on `all.csv` (P(win), P(push), conditional values, EV, Full and Adjusted Kelly, keyed by tip, matchup, market, side and model) are compared with `run_archive.compare_rows`: IDENTICAL or WITHIN_1E-9 passes. A results-only run reports NOT_SCORED.
 
 Evidence (cloud, Python 3.13.18, pandas 3.1.1, numpy 2.5.5, on copies of the PC runs made on Windows): `20261223T130003Z_ea7ae6cb` (300 rows) and `20261224T133003Z_7b39a7cf` (260 rows) REPRODUCED; inputs HASHES_MATCH, model archive and worker IDENTICAL, features, frozen rows and sheet values WITHIN_1E-9 (last-digit differences only, for example P(win) 0.45260497696575586 vs 0.452604976965756), feature receipt IDENTICAL. Research only; no score, tier, release, authorization or sizing change.
+
+NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).

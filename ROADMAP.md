@@ -1477,3 +1477,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-25: `deploy_runtime_main.ps1` finds a task's runtime from its program path when it has no working folder (NBA morning), so a redeploy from `runtime-main-20261224` no longer stops at the checks. Simulated on the four real task definitions; `tests.test_deploy_runtime_detect` OK (PowerShell not run in CI).
 
 - 2026-12-25: NBA sheet shows one V3 research row per contract even when the per-release Signal Status or V3 EV differ (12/25 LAL −1 was listed twice). Real 12/25 run: one row. `tests.test_nba_master_view` OK.
+
+- 2026-12-25: NCAAFB 12/24 and 12/25 scheduled runs are incomplete (no primary publication, no seal); error visibility added (refresh_error.txt, cmd redirect). Cause not yet confirmed.
