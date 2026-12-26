@@ -81,3 +81,9 @@ The cash loader requires `cash_manifest.json` in PRIVATE_DATA_ROOT with `schema_
 Regression evidence: 45-game replay (44 scored) and 7-game replay (7 scored); prior numerical scorer parity 24,480 cells. Repeated evening export after Game ID fix: 4/4 existing, zero false new. Source acquisition remains external. The receipt-backed path validates the supplied responses. Prior raw paste fixtures were reconstructed, not independently archived.
 
 Repository acceptance: the exporter and replay interface must be tested together with the committed parser and cash loader before release. The pregame metadata gate is separate and does not authenticate sources. Do not consider a gate pass production authorization.
+
+## Saved capture comparisons
+
+Both assistants may add --ncaabb-comparisons FILE and --ncaabb-comparisons-sha256 DIGEST together to the capture command above. Use only an independently reviewed pregame bundle. See [schema and checks](../ncaabb/capture_comparisons.py). Verify the original provider and scorer receipts before pinning. The check validates the bundle against the capture and frozen V5 parameter identity. It cannot authenticate the external producer or recover missing scores. Retain the bundle with the capture. Do not populate it with forecasts retrieved later.
+
+Compare the same sealed ledger and run ID. V5 stays research only and T-Rank stays a separate moneyline benchmark. See inline details and the separate comparison worksheet in the master workbook. Missing comparisons never promote, suppress or replace a V4 signal. The calendar now starts November 1 for season 2027, with December 20 in week 8. Replaying the prior calendar requires its original application version.

@@ -8,7 +8,7 @@ Modes:
 * ``official`` - no original WEEK code or quote authority exists, so every row is
   blocked and no week or pregame rating is derived.
 * ``archive`` / ``inferred`` - week is inferred from the calendar (week 1 begins
-  2026-11-02). Weeks 1-7 use the frozen Early prior with masked slopes. From week 8
+  2026-11-01, the season's first scheduled game; week 8 begins 2026-12-20). Weeks 1-7 use the frozen Early prior with masked slopes. From week 8
   ``archive`` is blocked; ``inferred`` solves the original V1 ridge graph (prior
   weight 5) on strictly earlier D1 regular-season finals.
 """
@@ -17,6 +17,7 @@ import csv
 import hashlib
 import json
 import math
+import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -27,9 +28,14 @@ else:
     from intake import CHICAGO, check_sources, parse_time
     from receipts import key
 
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root, script mode
+from gambling.features.ncaabb_calendar import (  # noqa: E402 (pure; no pandas/numpy)
+    SEASON_2027_START,
+    season_week as _calendar_week,
+)
+
 SEASON = 2027
-SEASON_START = date(2026, 11, 1)
-WEEK1 = date(2026, 11, 2)
+SEASON_START = SEASON_2027_START  # first scheduled game; shared week-1 anchor
 ESTABLISHED_WEEK = 8
 PRIOR_WEIGHT = 5.0
 LAG_DAYS = 29
@@ -39,17 +45,17 @@ MODES = ("official", "inferred", "archive")
 SIDES = ("away", "home")
 RATINGS = ("srs", "osrs", "def_allowance")
 PRIOR_COLUMNS = ("team_id",) + RATINGS + ("league_baseline_per_team",)
-WEEK_SOURCE = "Calendar inference: week 1 begins 2026-11-02; no original WEEK code"
+WEEK_SOURCE = "Calendar inference: week 1 begins 2026-11-01; no original WEEK code"
 NO_WEEK_SOURCE = "No original WEEK code; week not derived"
 # A full ESPN scoreboard page may silently omit games; refuse it as truncated.
 ESPN_PAGE_LIMIT = 1000
 
 
 def season_week(day):
-    """Inferred season week; dates before 2026-11-02 belong to the opening week."""
+    """Inferred season week: 1 + whole weeks since 2026-11-01; earlier dates refused."""
     if day < SEASON_START:
         raise ValueError(f"{day} precedes the {SEASON} season history start")
-    return max(1, (day - WEEK1).days // 7 + 1)
+    return _calendar_week(day, SEASON_START)
 
 
 def _finite(value, what):

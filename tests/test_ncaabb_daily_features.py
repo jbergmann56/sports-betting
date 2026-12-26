@@ -140,12 +140,61 @@ class DailyFeatures(unittest.TestCase):
             now=datetime(2026, 12, 28, tzinfo=timezone.utc),
         )
 
-    def test_week_inference_starts_november_second(self):
+    def test_week_inference_anchored_on_first_scheduled_game_november_first(self):
+        self.assertEqual(daily_features.SEASON_START, date(2026, 11, 1))
+        self.assertFalse(hasattr(daily_features, "WEEK1"))
         self.assertEqual(season_week(date(2026, 11, 1)), 1)
-        self.assertEqual(season_week(date(2026, 11, 8)), 1)
-        self.assertEqual(season_week(date(2026, 11, 9)), 2)
-        self.assertEqual(season_week(date(2026, 12, 20)), 7)
+        self.assertEqual(season_week(date(2026, 11, 7)), 1)
+        self.assertEqual(season_week(date(2026, 11, 8)), 2)
+        self.assertEqual(season_week(date(2026, 12, 19)), 7)
+        self.assertEqual(season_week(date(2026, 12, 20)), 8)
         self.assertEqual(season_week(DAY8), 8)
+        with self.assertRaisesRegex(ValueError, "precedes"):
+            season_week(date(2026, 10, 31))
+
+    def test_week8_cutover_and_28_day_cutoff_on_december_twentieth(self):
+        # Dec 19 is still the frozen Early prior; Dec 20 is the first established day.
+        early = self.archive(self.early_events(), [], day=date(2026, 12, 19))
+        self.assertEqual(early, [])
+        (row,) = self.archive(
+            {"20261220.json": [event("300", "2026-12-21T01:00:00Z", "Alpha", "Beta")]},
+            [quote("Alpha", "Beta")],
+            day=date(2026, 12, 20),
+        )
+        self.assertEqual(row["season_week"], 8)
+        self.assertIn("week 8", row["block_reason"])  # archive stays fail-closed
+
+    @unittest.skipUnless(HAS_NUMPY, "numpy required for the ridge solve")
+    def test_inferred_dec20_week8_cutoff_includes_nov21_and_excludes_nov22(self):
+        day = date(2026, 12, 20)
+        self.assertEqual(day - timedelta(days=daily_features.LAG_DAYS), date(2026, 11, 21))
+        prior = dict(PRIOR)
+        prior["4"] = (0.0, 0.0, 0.0)
+        self.write_prior(prior)
+        events = {
+            "20261121.json": [
+                event("10", "2026-11-21T23:00:00Z", "Alpha", "Beta", (70, 60))
+            ],
+            "20261122.json": [
+                event("11", "2026-11-22T23:00:00Z", "Gamma", "Delta", (70, 60))
+            ],
+            "20261220.json": [
+                event("200", "2026-12-21T01:00:00Z", "Alpha", "Beta"),
+                event("201", "2026-12-21T02:00:00Z", "Gamma", "Delta"),
+            ],
+        }
+        a, g = build(
+            day,
+            [quote("Alpha", "Beta"), quote("Gamma", "Delta")],
+            self.sources(day, events),
+            self.prior,
+            "inferred",
+            now=datetime(2026, 12, 20, 18, tzinfo=timezone.utc),
+        )
+        self.assertEqual((a["season_week"], a["block_reason"]), (8, ""))
+        self.assertNotEqual(a["away_srs_slope_28d"], "")  # Nov 21 final is <= cutoff
+        self.assertIn("slope (away)", g["block_reason"])  # Nov 22 final is after cutoff
+        self.assertIn("slope (home)", g["block_reason"])
 
     def test_archive_early_uses_prior_and_masks_slopes(self):
         rows = self.archive(
