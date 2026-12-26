@@ -1,0 +1,162 @@
+{
+  "night": "2026-12-25",
+  "checkpoint": "2026-12-26 01:00 America/Chicago",
+  "betsheet_copies": [
+    {
+      "library_id": "libfile_7be59e97202c8191a784edd3aace9536",
+      "local_version": "0",
+      "size_bytes": 206204,
+      "sha256": "48585f7fc75daa24b3b3e36b6be922f334b291f944abe52bd8e090a289d07b3d",
+      "members": 18,
+      "ncaafb_named_members": 0,
+      "crc_pass": true
+    },
+    {
+      "library_id": "libfile_e598b28786808191b17a67dc9061c7c8",
+      "local_version": "0",
+      "size_bytes": 206204,
+      "sha256": "48585f7fc75daa24b3b3e36b6be922f334b291f944abe52bd8e090a289d07b3d",
+      "members": 18,
+      "ncaafb_named_members": 0,
+      "crc_pass": true
+    },
+    {
+      "library_id": "libfile_bc8ddc5f97848191b830160b5cae1eb6",
+      "local_version": "0",
+      "size_bytes": 206204,
+      "sha256": "48585f7fc75daa24b3b3e36b6be922f334b291f944abe52bd8e090a289d07b3d",
+      "members": 18,
+      "ncaafb_named_members": 0,
+      "crc_pass": true
+    }
+  ],
+  "migration": {
+    "library_id": "libfile_16badde2e2f08191bc7606e8799fcc7d",
+    "local_version": "0",
+    "bytes": 40418921,
+    "sha256": "dcb419a078af9848d80fb7da23146e410cfc8186fb1ee207d52b3697e23e2968",
+    "members": 247,
+    "crc_pass": true
+  },
+  "nested": [
+    {
+      "path": "sources/recovery/GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip",
+      "bytes": 18786561,
+      "sha256": "77d7637777806501e8bf47b62003e7d48864d85bf0a4cd63ee5e23287f2ac46a",
+      "members": 198,
+      "crc_pass": true,
+      "ncaafb_python": [
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov02_production_feature_rebuild/build_features.py",
+          "sha256": "d729d72f3778c76381414153c3c6540ca08e19681ca41178ea1d8905994228a0",
+          "bytes": 4135
+        },
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov02_production_feature_rebuild/inputs/evidence/replay.py",
+          "sha256": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015",
+          "bytes": 4405
+        },
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov02_production_feature_rebuild/score_both.py",
+          "sha256": "e9fde3457c18085d830ab637c81f8f0458d4ffaf248d8775fa7884736fa81400",
+          "bytes": 6445
+        },
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/build11.py",
+          "sha256": "aa0ea90f71b9c84698cbf461caccf29c111c072926ee652fb1490394332dea39",
+          "bytes": 2137
+        },
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/fetch_finals.py",
+          "sha256": "9309715efab3354f15481e85039f073e026fb4522b943e0500e70243d97dd557",
+          "bytes": 831
+        },
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/inputs/evidence/replay.py",
+          "sha256": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015",
+          "bytes": 4405
+        },
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/ratings_tail.py",
+          "sha256": "8c8ec06764f7157339502d061ee566db74e6f43ee45ddd13b3ee4cec55ae9809",
+          "bytes": 1340
+        },
+        {
+          "path": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/score_both.py",
+          "sha256": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6",
+          "bytes": 7101
+        }
+      ]
+    },
+    {
+      "path": "sources/recovery/GAMBLING_PROJECT_SETTINGS_EXPORT_20261128.zip",
+      "bytes": 205496,
+      "sha256": "9ced52e82c115d172e2542118c77a08167e84ac3a9850249cd9f7621f55b5138",
+      "members": 66,
+      "crc_pass": true,
+      "ncaafb_python": []
+    },
+    {
+      "path": "sources/recovery/Gambling_Python_Migration_Phase0_20261111.zip",
+      "bytes": 19730808,
+      "sha256": "4f5ea2281b307f6383e3c6d1d714a1ab6bd83cf82bb22375263d21446042a54f",
+      "members": 82,
+      "crc_pass": true,
+      "ncaafb_python": []
+    },
+    {
+      "path": "sources/recovery/SAP_v06_PROJECT_REPOSITORY_BOOTSTRAP_2026-11-26.zip",
+      "bytes": 192353,
+      "sha256": "ee219122c86155990caa4298bd732edc6bfb18866dc6e3b5bb1cec674833c888",
+      "members": 21,
+      "crc_pass": true,
+      "ncaafb_python": []
+    }
+  ],
+  "scanned_non_directory_entries_including_nested_containers": 601,
+  "runtime_pins": {
+    "p6": "37fe1feb9b15569f01e3159ea5cfd0d3576f2b4ca903e5612d3eb741b590a34c",
+    "check": "79eca9784ae3f51728d796f5f9de7eead09514b249fb64abe34062d64d86ff37",
+    "report": "07c4412a51b04d796907192d6a6271199145493df2c769d4511214f0d3ba2020"
+  },
+  "runtime_matches": [],
+  "historical_chronology_leads": [
+    {
+      "outer_member": "sources/recovery/GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip",
+      "inner_member": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov02_production_feature_rebuild/VERIFICATION.json",
+      "sha256": "a51766c9e18e8dee3dcbe56d5aaebbaba34675e1a1e1dcc1e1cdbef6c61dd85c",
+      "reported_games": 62,
+      "reported_markets": 186,
+      "reported_quote_capture": "2026-11-02 09:13:19 America/Chicago",
+      "reported_feature_cutoff": "Through completedWeek9 endingOct31",
+      "reported_refit": false,
+      "evidence_state": "archive self-report; independent observation not yet established"
+    },
+    {
+      "outer_member": "sources/recovery/GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip",
+      "inner_member": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112/NCAAFB/nov08_week11_rollforward/VERIFICATION.json",
+      "sha256": "39f8d81924c12bdade4b5c50ea8da35918dc0841547ac99922a6785625ce0134",
+      "reported_games": 67,
+      "reported_markets": 201,
+      "reported_quote_capture": "2026-11-08T21:31:31-06:00",
+      "reported_feature_cutoff": "All completed Week10 FBS-v-FBS games",
+      "reported_refit": false,
+      "evidence_state": "archive self-report; independent observation not yet established"
+    }
+  ],
+  "source_checks": {
+    "all_archive_crcs_pass": true,
+    "three_copies_identical": true,
+    "three_copies_expected_size_count_and_no_ncaafb_name": true,
+    "migration_247_four_nested": true,
+    "zero_pinned_runtime_matches": true,
+    "two_chronology_records": true
+  },
+  "new_games": 0,
+  "performance_recomputed": false,
+  "limits": [
+    "One nesting level only; no archived code executed",
+    "ZIP dates and verification prose do not certify pregame possession",
+    "Only archive metadata, code hashes and nonprivate chronology fields retained"
+  ]
+}

@@ -1067,3 +1067,16 @@ Dec22original10targetrowsretain01:30UTC;Dec23contains0targetrows(finishedgameomi
 - [ ] Start-change/independenttiming/manual/runtime/fulltuples/fitidentity/Texas–Wakecrosswalk/laterfinalblockersremain.
 - [ ] N25-3remainingeligiblevalidation,N25-4checkpoint/sync/06:00closeopen.
 - [ ] NEXT N25-1b inspect savedBetsheet_Data_2026-12-19(1).zip metadata/version andcomparepriorarchivebeforecontentrecovery;followonlyneworiginalruntime/manual/input-receiptleadswithhashverification. Independentlyscreennewscoreboards;retainquarantinewithoutneworiginaltiming. Do notrepeatexhaustedexportsorpairedstudies.
+
+
+## December 25 night, 01:00 — N25-1b/1c archive recovery
+
+[Archive recovery](docs/research/ncaafb/ARCHIVE_RECOVERY_20261226.md) completes the accessible December19 duplicate comparison and adds migration inventory within approved source recovery. Three copies are byte-identical,206204 bytes/18 members,zero NCAAFB-named entries. Earlier libfile_15a5ed05d3208191a3439d8f80709351 is not visible; accessible same-name copy has a distinct Library identity. No equivalence to the inaccessible object asserted.
+
+Migration archive40418921 bytes/247members, four nested ZIPs/367members,601nondirectory entries hashed with0matches to three P6runtimepins. Two historical reproduction verification records report62games/186markets(Nov2) and67/201(Nov8), with declared feature/quote clocks. These are unverified chronology leads,not new evaluated cohorts. Daily-root24entries stillthroughDec24.0new eligiblegames,8admitted/25pending/1quarantined unchanged. Sixsource assertiongroups pass;26uniqueunitmethodsnight-to-date unchanged. No performance rerun orauthoritychange.
+
+- [x] N25-1b accessible saved archive identity/hash comparison.
+- [x] N25-1c migration/nested inventory and historical chronology leads.
+- [ ] N25-2 independent timing/later observations;N25-3remaining incrementalvalidation;N25-4ongoing/06:00close.
+- [ ] BroadB1–B5/B8Partial,B6/B7Pending. Manualwriter/P6runtime/fulltuples/Activefitidentity/independenttiming/Texas–Wakecrosswalk/start-change blockersremain.
+- [ ] NEXT N25-1d inspect nov02_production_feature_rebuild and nov08_week11_rollforward in pinned GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip. Bind reported clocks to original raw-capture metadata,feature-file hashes andscorer construction read-only;check cohort overlap before any evaluation. No archived fetcher/fitter execution or repeatedpairedstudies. Independentlyscreennew savedscoreboards only.
