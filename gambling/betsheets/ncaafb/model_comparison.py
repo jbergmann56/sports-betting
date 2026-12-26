@@ -57,6 +57,21 @@ def role(row: dict) -> tuple:
     if overridden(row):
         return POSTSEASON_ROLES[row["model_version"]]
     return ROLES.get(row.get("model_version"), (row.get("model_version"), "Research"))
+def champion(row: dict) -> bool:
+    return overridden(row) and role(row)[1] == "Production"
+
+
+def display_override(row, record):
+    """Overlay effective labels on presentation fields only. Preserve sealed and comparison keys."""
+    if overridden(row):
+        record["Model"] = role(row)[0]
+        if champion(row):
+            if row.get("numeric_score_status") == "SCORED_EV":
+                record["Tier"] = "No tier"
+            record["Adj. Kelly"] = None
+            record["adjusted_kelly_null_reason"] = "NO_VALIDATED_POSTSEASON_SIZING"
+
+
 NOTE = ("Every value is copied from the sealed ledger row of that model for the same priced contract and quote. "
         "Blank = not priced by that model; the status column gives the reason. Research and challenger rows carry zero allocation. "
         "SP+ is an unverified external benchmark and is never mixed into native model values.")

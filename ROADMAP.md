@@ -5,6 +5,13 @@
 - [x] Shared launcher, deployed-engine lookup, price audit and Forecast Card comparison with separate D&T evidence. See [verification](docs/betsheets/nba-shared.md).
 - [ ] Verify deployment receipt and cross-client acceptance against one sealed scheduled run.
 
+## NBA · ESPN BPI free pregame comparison · December 26, 2026
+
+- [x] `gambling/pipeline/nba_espn_bpi.py`: captures ESPN's public BPI Matchup Predictor (scoreboard plus each event's summary) before the Bovada board, from `morning NBA` and the intraday refresh. Every response's bytes, URL, status, hash and own retrieval time are recorded. `daily NBA` uses the newest prior capture to fill `ESPN BPI EV` / `ESPN BPI Status` (v1 `nba_espn_bpi_*`) for moneylines, with pregame, before-quote, 2-hour-age and identity checks. Comparison only: no probability, tier, authorization or Kelly change. The files are sealed in the run's `inputs/espn_bpi/`.
+- [x] Fixtures trimmed from the real 12/26 responses (8 games). `tests/test_nba_espn_bpi.py`: capture, parse, refusals, tamper, missing/swapped predictor, chronology, staleness, post-tip, name matching, no-field-change, the morning order, and two end-to-end `run_nba_daily` runs (synthetic 40% value, labelled) through v1, manifest and seal.
+- [ ] Reaches the PC with the next deploy. The first real capture then comes from the 7:00 AM `morning NBA` run.
+- [ ] ChatGPT evaluates BPI against R4 and the market once enough sealed captures exist. The D&T one-month trial decision stays with Berg.
+
 ## NCAAFB · postseason champion by user override · December 25, 2026
 
 - [x] Berg (2026-12-25 23:19 CT): the postseason W8 model becomes the 2026 postseason moneyline champion and the regular-season models become challengers, effective 2026-12-26 05:19 UTC. Recorded against the 2026-12-20 evaluation, which kept it in research (decision `docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md`).
@@ -60,6 +67,54 @@
 - [ ] Score a real Bovada capture end to end. The 12/23 20:43 CT fetch returned `NO_EVENTS`.
 - [ ] Cash/accounts columns (D), the 24-column tab (C), a scheduler task (E), `srs_slope_28d`, and the prior-anchor rebuild.
 - Verification: `tests/test_ncaabb_live_pipeline.py` 13/13, plus the NCAABB suites (see the PR). No score, tier, release, authorization or sizing change.
+
+## NCAABB • shared publication and V4 execution • December 26, 2026
+
+- [x] Candidate built on PR 177 at 6e34884. [Both assistants](docs/sports/ncaabb.md#shared-daily-and-manual-betsheet--december-26-2026) use one daily command, one V4 runner, pinned input profiles and the same ledger, master workbook and eight-column display. Capture retains its exact feature frame with no second schedule read. Preserve the live wrapper classification and the manual research boundary.
+- [x] Wire ncaabb_history for exact original 4W and tracked YTD. Fix rejection of the verified September start. Preserve optional reviewed comparisons separately. Require row qualification, champion role and recorded permission together. A different registry is a different replay context.
+- [x] Audit and November 11 replay passed. Python 3.13 unittest discovery with pattern test*ncaabb*.py ran 429 tests with two external fixture skips. Operational discovery passed 29 tests. Offline private replays matched the December 18 and 21 ledgers (360 and 492 rows) and all 30 December 23 capture rows under the original registry context. Browser, workbook and CSV comparisons passed. Archive verify reported INTACT for ten files. No historical score, EV, tier, release permission, original link or actual net change.
+- [ ] Review and integrate the stacked candidate. Recheck a populated board on the installed revision. Keep original Week 8 certification, capture-specific V5 and T-Rank evidence, direct ticket status and release approval open. No scheduler change.
+
+
+## NCAABB · CLI entry point, live proof, master sheet first cut · December 24, 2026
+
+- [x] `python -m gambling daily NCAABB` wired into the shared CLI (`--current-schedule`, `--prior-schedule`, `--python` flags; season labels and schedule URLs default from the slate date).
+- [x] B2 live-capture proof, confirmed live by Berg: `fetch --sports NCAABB` reached Bovada for real on 12/23 23:43 CT and correctly returned `NO_EVENTS` (no NCAABB games left pregame that night); `daily NCAABB` correctly refused to score an empty capture (`BLOCKED: no capture with NCAABB quotes`). A populated-board proof is still open, due back on the next real slate (12/28–12/29 per the live sportsdataverse schedule).
+- [x] `master_betsheet_pos_ev` first cut (item C, scoped down): `gambling/betsheets/ncaabb/master_sheet.py` reshapes the existing shared-contract betsheet rows into the standard's 24-column layout (`claude/betsheet-standard.md`), filtered to positive EV. External baseline EV (T-Rank, col 11) and cash/accounts (cols 12–15, 20, 22–24, item D) are a dash with the reason in `master_betsheet_notes.json` — never fabricated, never $0. Signal Status is read from each row's own `new_vs_previous` field. NCAABB additions (SRS/OSRS/Def Allowance, D1 vs D1, Season Week, Rating As-Of Date, Tip Time Source) are joined from the per-game feature inputs, newly persisted to `inputs/features.csv` by the pipeline (`gambling.models.ncaabb.v4_live.feature_inputs_for_capture`, additive — `score_live_capture`'s own signature/tests are untouched) purely so this join has something to read; a join failure degrades to a dash sheet rather than blocking the run. NOT done: run-folder/archive sealing, `archive verify`/`reproduce` CLI, interactive filterable HTML — left for the full certification migration.
+- [ ] Cash/accounts columns (D) deliberately not started: real financial-reconciliation code (`gambling/accounts/ncaabb_history.py`, `gambling/betsheets/ncaabb/cash_reference.py`) with strict hash/evidence requirements and no shared cross-sport implementation to reuse (NFL's own wiring is bespoke, four modules). Needs Berg's call on approach before any code is written.
+- [ ] A scheduler task (E), `srs_slope_28d`, and the prior-anchor rebuild: unchanged from the prior entry.
+- Verification: `tests/test_ncaabb_master_sheet.py` (new, 14 tests) plus the full NCAABB suite, 56 passed / 2 skipped. No score, tier, release, authorization or sizing change; `master_betsheet_pos_ev.csv/.xlsx` and `master_betsheet_notes.json` are new outputs alongside the existing `betsheet.csv/.xlsx`.
+
+## NCAABB · run folders sealed (run_archive.json) · December 25, 2026
+
+- [x] `run_ncaabb_daily` now calls the shared `gambling.pipeline.run_archive.seal(run_dir, started)` as the last
+  step of every run -- the same module NBA, NFL and (as of 12/24) NCAAFB use, unmodified. Writes
+  `run_archive.json` (path, size, SHA-256 of every file in the run folder) after `manifest.json`'s final write,
+  so later tampering or silent edits are detectable with `run_archive.verify(run_dir)`. The returned
+  `archive_sha256` is informational only (not re-written into `manifest.json`, so the seal's own file list stays
+  accurate).
+- [x] No sport-specific code: NCAABB uses `run_archive.seal`/`run_archive.verify` directly, no new
+  `ncaabb_archive.py` module needed (NCAABB has no accounts/retro context yet (item D), so
+  `write_context`/`backfill_run` -- the NBA/NFL-specific parts of the module -- don't apply).
+- [ ] Still not done for NCAABB: `reproduce`/`archive verify` CLI subcommands (NBA/NFL/NCAAFB already have these
+  wired into `gambling/cli.py`'s `archive` command group) and the interactive filterable HTML. Both are
+  mechanical, no financial judgment involved -- reasonable next overnight steps.
+- Verification: `tests/test_ncaabb_master_sheet.py` (now 16 tests, 2 new: archive_sha256 present and matches
+  the on-disk `run_archive.json`, `run_archive.verify()` returns `INTACT`), full NCAABB suite still green. No
+  score, tier, release, authorization or sizing change; `run_archive.json` is a new output alongside
+  `betsheet.csv/.xlsx` and `master_betsheet_pos_ev.csv/.xlsx`.
+- [x] Confirmed `python -m gambling archive verify <run_dir>` already works against a sealed NCAABB run folder
+  with no code changes (`cmd_archive`/`run_archive.verify` are sport-agnostic, not NBA/NFL-specific as the old
+  help text implied). Updated the `archive`/`archive verify` CLI help text to say so, and added a test that
+  shells out to the real CLI subcommand against an NCAABB-sealed run and checks it reports `INTACT`
+  (`tests/test_ncaabb_master_sheet.py`, now 17 tests).
+- [ ] Still not built for NCAABB: the `reproduce` CLI subcommand (re-score a stored run from its own inputs and
+  diff against what it recorded). Unlike `archive verify`, this one is genuinely sport-specific in both NBA's
+  and NFL's implementations (`reproduce_nba_run`/`reproduce_nfl_run`), and NCAABB's run folders don't yet
+  locally archive the schedule CSVs the scorer reads (only referenced by path/URL, no stored hash) — building
+  `reproduce_ncaabb_run` without first deciding whether/how to archive those inputs would either silently widen
+  scope or produce a reproduce command that can't actually verify anything. Left as an open design question
+  for Berg rather than guessed at overnight.
 
 ## NFL · Tableau sheet columns, Drive copy and daily checks · December 23, 2026
 
@@ -1411,6 +1466,41 @@ Implemented an opt-in running account history store and independent 4W and calen
   Git only in line endings. All five `test_parlay_research_v3.py` tests
   passed in a separate copy using unconverted `git show d6d1c0c:<path>`
   bytes. Archived evidence was left untouched.
+
+### NCAAFB shared betsheet · December 26, 2026
+
+- [x] Install the reconciled version 16 task. Verify the same six historical
+  CSVs against the integrated version 17 build and the effective-time display
+  against the approved postseason role decision.
+- [ ] Include this reconciliation in the next coordinated main runtime
+  deployment with migration 0017. Verify the first fresh primary receipt.
+
+- [x] Reconcile the December 21 consensus work with the operational combined
+  refresh. Share ticket, signal and role evidence across the master, workbook
+  and eight-column views. Retain both 8 a.m. validators and the 7:30 a.m. task.
+- [x] Verify the original consensus and the later 24-game board. Record
+  [commands, releases and results](docs/reconciliation/2026-12-26-ncaafb-betsheet-parity.md).
+
+### NCAAFB three-model moneyline consensus · December 21, 2026
+
+- [x] Add an optional eight-column consensus view, linked HTML, workbook
+  tab, CSV and report count to combined morning runs. Keep Positive EV as
+  the default. Preserve original scoring, eligibility, EV, tier, allocation,
+  cash, the R13-only path and both 8 a.m. validations.
+- [x] Base `f670ddc8c4a4198fce3aa8fdadd75d31194e2cf6`. On a private copy
+  of `20261222T051819Z_de87e139` (Bovada 05:15:01 UTC on December 22,
+  original combined score 05:18:37 UTC), replayed the same frozen releases
+  through `publish_daily` and `publish_primary` at the archived scoring time.
+  22 selections, 66 rows, exact match to prior filtered CSV SHA-256
+  `7b287c9e3ee6b3b25e75d38cbb6801ca41733a339d85d8c59039a789c82fb568`.
+  The 792-row combined ledger, 179 positives, coverage and original R13
+  outputs matched. Old archives were left in place.
+- [x] With private data, `python -B -s -m unittest discover -s tests -p "test_ncaafb*.py" -v`
+  passed 265 tests. `node tests/inline_boards.cjs`, `python -m gambling audit`,
+  `python -m gambling replay --date 2026-11-11` and `python -B -s -m tests.golden.replay
+  --fixture NCAAFB_20261102 --require-execution` passed. Python 3.13 offline
+  `python -B -s -m unittest discover -s tests -v` with openpyxl and tzdata
+  ran 1,634 tests with 230 skips and no failures.
 
 ## NCAAFB moneyline internal-SRS gate (2026-12-22)
 

@@ -149,12 +149,24 @@ def pregame_input(quotes, out, now, report):
     return path
 
 
+def capture_bpi(paths, start):
+    """ESPN BPI for today and tomorrow (Central), taken before the board so it is comparable. Never fatal."""
+    from datetime import timedelta
+    from . import nba_espn_bpi
+    today = start.astimezone(CENTRAL).date()
+    try:
+        return nba_espn_bpi.capture([today.isoformat(), (today + timedelta(days=1)).isoformat()], paths.captures)
+    except Exception:  # noqa: BLE001 - the daily run records "no ESPN BPI capture" per row instead
+        return None
+
+
 def refresh(paths):
     start = datetime.now(timezone.utc)
     out = paths.data_dir / "reports" / "nba-intraday" / start.strftime("%Y%m%dT%H%M%S%fZ")
     out.mkdir(parents=True, exist_ok=False)
     result = dict(status="BLOCKED", started=start.isoformat(), commit=git_commit())
     try:
+        capture_bpi(paths, start)
         capture = fetch_board(["NBA"], paths.captures)
         cap = Path(capture.run_dir)
         quotes = cap / "quotes.csv"

@@ -53,6 +53,9 @@ HOOPS_STATUS = "UNAVAILABLE: no contemporaneous documented Hoops probabilities s
 # postgame/retrospective analysis only (docs/reconciliation/2026-12-04-outside-forecast-source-audit.md).
 FORECASTCARD_STATUS = ("UNAVAILABLE: no contemporaneous Forecast Card capture for this run (public "
                        "theforecastcard.com page; no page saved or fetched for this run)")
+BPI_STATUS = "UNAVAILABLE: no ESPN BPI capture taken before this run"   # nba_espn_bpi.NOT_CAPTURED
+# Written only by runs that look for an ESPN BPI capture (the scheduled runs); the archived golden runs keep ORDER.
+OPTIONAL = ["ESPN BPI EV", "ESPN BPI Status"]
 SEG_OF = {("Spread", "B"): "Spread B", ("Total", "B"): "Total Under B", ("Moneyline", "B+"): "Moneyline B+",
           ("Moneyline", "Lean"): "Moneyline Lean"}
 
@@ -568,7 +571,7 @@ HEADER_NOTE = {"Total Profit/Loss": "Total Profit/Loss (historical cash USD)",
                "EV (per 1u risked)": "EV (push-aware, per 1u risked)"}
 PCT = {"P(Win)", "P(Push)", "P(Loss)", "P(Win|Decisive)", "Break-even P(Win|Decisive)", "Probability Edge",
        "EV (per 1u risked)", "EV | Decisive (conditional)", "Frozen Scorer EV (cond. non-push)", "Full Kelly",
-       "Adjusted Kelly", "Structural Home Win P", "Dunks & Threes EV", "Forecast Card EV", "Hoops EV", "ROI"}
+       "Adjusted Kelly", "Structural Home Win P", "Dunks & Threes EV", "Forecast Card EV", "Hoops EV", "ESPN BPI EV", "ROI"}
 
 
 def _sheet(wb, title, rows, cols=None, headers=None):
@@ -619,7 +622,8 @@ def attach_windows(rows, actual):
 
 def delivery_columns(rows):
     from gambling.accounts.cash_windows import HEADERS
-    return ORDER + list(HEADERS) if rows and HEADERS[0] in rows[0] else ORDER
+    base = ORDER + [c for c in OPTIONAL if rows and c in rows[0]]
+    return base + list(HEADERS) if rows and HEADERS[0] in rows[0] else base
 
 
 def write_workbook(path: Path, rows, lines, changes, pnl_rows, status_rows) -> None:

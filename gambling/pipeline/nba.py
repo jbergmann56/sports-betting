@@ -200,6 +200,7 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   forecastcard_page: Optional[Path] = None, forecastcard_captured_utc: Optional[str] = None,
                   forecastcard_url: Optional[str] = None, forecastcard_fetch: bool = False,
                   forecastcard_fetcher: Optional[Callable] = None,
+                  espn_bpi_dir: Optional[Path] = None, espn_bpi_root: Optional[Path] = None,
                   bref_fallback: bool = False, bref_getter: Optional[Callable] = None,
                   run_dir: Optional[Path] = None, previous_dir: Optional[Path] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
@@ -224,6 +225,9 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
     ``forecastcard_page``/``forecastcard_fetch`` do the same for The Forecast Card (theforecastcard.com), Berg's
     chosen live pregame external baseline (2026-12-25 decision); its own column (``Forecast Card EV``/``Status``)
     never overwrites or relabels D&T, which stays wired for postgame/retrospective comparison only.
+    ``espn_bpi_dir`` (a folder written by ``nba_espn_bpi.capture``) or ``espn_bpi_root`` (the captures folder: the
+    newest BPI capture covering the slate that finished before this run starts) fill ESPN BPI moneyline EV
+    (``nba_espn_bpi.apply_capture``); comparison only, every file hash-checked; problems become row reasons.
     ``bref_fallback`` extends the history from Basketball-Reference monthly schedules when the recorded ESPN finals
     leave it more than the scorer's 7-day limit behind; raw pages are stored and hashed in the run folder.
     """
@@ -413,6 +417,32 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                 "sha256": page["sha256"], "error": page["error"], "games_parsed": len(page["games"]),
                 "rows": counts["rows"], "rows_with_ev": counts["valid"], "by_reason": counts["by_reason"],
                 "status": "SUPPLIED_UNCERTIFIED (comparison only; never authorizes)"}
+        if espn_bpi_dir is not None or espn_bpi_root is not None:
+            from gambling.pipeline import nba_espn_bpi
+            bpi_dir = Path(espn_bpi_dir) if espn_bpi_dir is not None else \
+                nba_espn_bpi.latest_capture(espn_bpi_root, slate, started)
+            bpi = None              # none found: every row says "no ESPN BPI capture taken before this run"
+            if bpi_dir is not None:
+                try:
+                    bpi = nba_espn_bpi.load_capture(bpi_dir)
+                except (OSError, ValueError, KeyError) as exc:   # never blocks the sheet; every row says why
+                    bpi = dict(folder=str(bpi_dir), capture_sha256=None, started_utc=None, finished_utc=None,
+                               games=[], errors=[f"UNREADABLE: {type(exc).__name__}: {exc}"],
+                               error=f"UNREADABLE: {exc}")
+            bpi_counts = nba_espn_bpi.apply_capture(fm_rows, bpi, {q.event_id: (q.away, q.home, q.start_utc)
+                                                                   for q in quotes})
+            if bpi is not None:
+                external["espn_bpi"] = {
+                    "capture": str(bpi_dir), "capture_json_sha256": bpi["capture_sha256"],
+                    "started_utc": bpi["started_utc"], "finished_utc": bpi["finished_utc"],
+                    "games_parsed": len(bpi["games"]), "errors": bpi["errors"],
+                    "rows": bpi_counts["rows"], "rows_with_bpi_ev": bpi_counts["valid"],
+                    "by_reason": bpi_counts["by_reason"], "status": nba_espn_bpi.STATUS_LABEL}
+                dest = inputs / "espn_bpi"       # the files the EV came from, inside the sealed run folder
+                dest.mkdir()
+                for f in sorted(Path(bpi_dir).iterdir()) if Path(bpi_dir).is_dir() else []:
+                    if f.is_file():
+                        (dest / f.name).write_bytes(f.read_bytes())
         fmp.mark_groups(fm_rows)
         fmp.attach_windows(fm_rows, actual)
         _write_rows(run_dir / "fullmarket.csv", fm_rows, fmp.delivery_columns(fm_rows))

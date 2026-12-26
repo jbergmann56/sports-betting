@@ -164,8 +164,16 @@ class MorningOutlook(unittest.TestCase):
                 patch.object(w8, "projections", side_effect=later):
             daily.publish_daily(paths, run)
         out = run / "daily_betsheet"
-        for name in ("all.csv", "positive_ev.csv", "coverage.csv"):
-            self.assertEqual(daily.p6.sha(out / name), old["files"][name])
+        from gambling.betsheets.ncaafb import cash_view
+        self.assertEqual(daily.p6.sha(out / "coverage.csv"), old["files"]["coverage.csv"])
+        for name in ("all.csv", "positive_ev.csv"):
+            # Recreate the pre-cash schema and compare its byte hash with the frozen receipt.
+            legacy = daily.p6.read(out / name)
+            for row in legacy:
+                for field in (*cash_view.HEADERS, cash_view.CASH_STATUS):
+                    row.pop(field)
+            daily.write_csv(self.root / name, legacy)
+            self.assertEqual(daily.p6.sha(self.root / name), old["files"][name])
         games = json.loads((out / "complete_export.json").read_bytes())["reports"][w8.TITLE]
         self.assertEqual(len(games), 35)
         html = (out / "betsheet.html").read_text(encoding="utf-8")

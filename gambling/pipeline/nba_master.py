@@ -289,6 +289,7 @@ def write_inline(path, positive, all_rows):
             f"· import {v['Cash import']} · link run {v['Cash link run']}",
             r.get("nba_forecastcard_status") or "Forecast Card unavailable for this run",
             r.get("nba_dunks_threes_status") or MISSING,
+            f"ESPN BPI EV {_text('EV', _num(r.get('nba_espn_bpi_ev')))} · {r.get('nba_espn_bpi_status') or MISSING}",
         ]
         rows.append(dict(utc=r.get("start_time_utc"), time=f"{v['Date']} {v['Game Time CT']} CT",
                          game=v["Matchup"], contract=v["_contract"], bet=v["Selection"], market=v["Market"],

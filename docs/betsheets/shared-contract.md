@@ -2,6 +2,12 @@
 
 For NBA, use the [same sealed run and renderer](nba-shared.md) for Claude and Codex, including price comparison and full exports.
 
+## NCAABB shared publication • December 26, 2026
+
+For [both entry profiles](../sports/ncaabb.md#shared-daily-and-manual-betsheet--december-26-2026), read ledger.json once per delivery. Use inline.html and master_betsheet_pos_ev.csv or .xlsx in that same publication. Capture writes at the run root and manual research under publication/. Retain full exports separately. The ledger retains every unavailable, blocked, unevaluated and nonpositive row. The master positive subset preserves the first 24 standard columns plus sport fields and separate tracked windows. Verify the delivery hashes before consumption.
+
+The [shared table](all-sports-inline.md) and master use original linked settlement counts and net P&L. The [tracked period](tracked-cash.md) opens September 19 CT or the first verified September 20 CT boundary for the documented missing day. Unsupported periods remain blank. Report four complete weeks independently. Comparisons from an explicitly supplied retrospective review are labeled research, excluded from verified totals. No conversion creates ticket status, sizing or model permission. The older December 23 entry below describes the initial implementation.
+
 ## NCAABB live daily sheet · December 23, 2026
 
 `python -m gambling daily NCAABB` writes the shared contract-v2 sheet through `assemble`. It has every quoted side × the V4 champion, in the same columns as NHL, without cash columns. Preparer blocks keep their reason (`PREPARER_BLOCKED: …`).
@@ -402,6 +408,33 @@ A configured export verifies current sources at export time. Its only cash cohor
 
 The NBA private delivery extension carries independent 4W and YTD ticket counts, net dollars and coverage metadata. Scoring records exclude the `nba_cash_` fields. Preserve the original model columns and the eight-column display. See [NBA window rules](../reconciliation/2026-12-21-nba-cash-windows.md).
 
+### NCAAFB shared publication
+
+The scheduled and on-demand combined views use one run. The master positive
+CSV is copied to the run root alongside the unmodified positive ledger.
+Use the master projection for Bet Status, Signal Status, Qualification,
+Model Role and portfolio sizing basis. Historical cohort coverage alone
+cannot identify a placed ticket. The first 24 master columns are unchanged.
+The added Three-model ML consensus flag identifies the selected model rows.
+The combined workbook, all and positive CSV paths remain stable. Two
+additional current files are NCAAFB_master_betsheet_pos_ev_current.csv and
+NCAAFB_three_model_moneylines_current.csv. Publish current copies only after
+primary receipt validation. Consult the current manifest for per-file status.
+
+### NCAAFB three-model moneyline consensus
+
+The optional View entry uses the same eight visible columns, chronology,
+details, role and status filters as Positive EV. Its membership is computed
+before display filtering. Retain exactly three original model signals on
+each qualifying moneyline. The [NCAAFB specification](../sports/ncaafb.md)
+defines the common quote and frozen release requirements. No average EV,
+new probability, promotion, new ticket attribution or new stake is implied.
+
+The combined and primary receipts include `consensus_selections` and hashes
+for the separate HTML and CSV. The primary publisher checks membership
+against the sealed all-record ledger. Existing archives without the view
+remain readable. Other sports keep their existing view choices.
+
 ### NCAAFB moneyline rule (`ml_rule`)
 
 Input: a Bovada board (`board_input.json` or paste-board CSV) and an R13-schema schedule. Output: one JSON row per full-game price pair with status `SCORED`, `NOT_MODEL_SELECTED`, `UNSCORED_SRS_GATE` or `UNSCORED_MISSING_PRICE`, `gate_version`, `adjusted_kelly` null with status `UNAVAILABLE`, `production` `NO`. A favorite with no engine rating is never filled from another source.
@@ -468,3 +501,7 @@ NCAAFB run reproduction (2026-12-25): `python -m gambling reproduce <run folder>
 NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
 
 NCAAFB postseason roles (2026-12-25): rows scored from 2026-12-26 05:19 UTC take their role from `model_comparison.role(row)`. The W8 postseason model is "Postseason champion" (Production) and the regular-season models are challengers; earlier rows keep `ROLES`. Qualification, Model Role and Adjusted Kelly Basis follow; sealed ledger fields are never rewritten.
+
+## NBA ESPN BPI extension fields · December 26, 2026
+
+`NBA_EXTENSION_COLUMNS` gains `nba_espn_bpi_ev` and `nba_espn_bpi_status`. Their runtime columns `ESPN BPI EV` / `ESPN BPI Status` are optional: they are listed in `nba_fullmarket.OPTIONAL` and mapped in `contract.OPTIONAL_RUNTIME_COLUMN_MAP` (kind `ext`), not in the 66-column `ORDER`/`RUNTIME_COLUMN_MAP`. Only runs that look for an ESPN BPI capture write them; scheduled `daily NBA` runs do this by default. The archived golden runs keep their 66 full-market columns byte for byte. When the columns are absent, the v1 fields are null and `nba_v1` fills the status with `NOT_SUPPLIED: no ESPN BPI capture taken before this run`. A specific status (`UNAVAILABLE…` or `SUPPLIED_UNCERTIFIED…`) is kept as written. `validate_v1` rejects a BPI EV without a status. They are an outside comparison like `nba_dunks_threes_*`: no core field, tier, authorization or Kelly value depends on them. Source and chronology are in `docs/sports/nba.md`, "ESPN BPI EV".

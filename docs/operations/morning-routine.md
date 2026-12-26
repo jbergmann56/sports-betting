@@ -303,3 +303,7 @@ Apply on the PC, once (PowerShell, as yourself): `powershell -ExecutionPolicy By
 NCAAFB run seal (2026-12-24): after the daily betsheet is published, `ncaafb-refresh` writes `run_archive.json` (path, size, SHA-256 of every file) in the run folder. `python -m gambling archive verify <run folder>` reports INTACT, MODIFIED or UNSEALED. Older runs stay UNSEALED; no backfill was made. `reproduce` for NCAAFB was added 2026-12-25: `python -m gambling reproduce <run folder>` re-runs the R13 worker on the run's stored inputs and compares within 1e-9 (see `docs/sports/ncaafb.md`).
 
 NCAAFB scheduled-run diagnostics (2026-12-25): the 12/24 and 12/25 scheduled runs stopped after the combined betsheet was published (23 files instead of 37: no `analysis_report.md`, no `run_archive.json`) and their logs hold no refresh output. The cause was not visible. `ncaafb-refresh` now writes `refresh_error.txt` in the run folder when the primary publication fails, and `morning_ncaafb.ps1` redirects through `cmd.exe` and logs the exit code.
+
+## NBA ESPN BPI capture (2026-12-26)
+
+`morning NBA` now runs one more step, `espn_bpi`, right before `fetch`. It captures ESPN's public BPI Matchup Predictor for today and tomorrow (Central) into `data/captures/espn_bpi/<utc>/`, and the 4:30 intraday refresh does the same before its board. The log shows `[morning] NBA ESPN BPI: N/M games with a forecast -> <folder>`. A failure prints one line and the morning continues. The daily sheet then fills `ESPN BPI EV` for moneylines from that capture. Comparison only; see `docs/sports/nba.md`.

@@ -222,7 +222,7 @@ def deliver(payload, board, output, history, previous):
         model = (
             "NCAABB_V4_PROD_THROUGH2025"
             if x[7] == "V4"
-            else "NCAABB_V5_PROSPECTIVE_FREEZE_2026"
+            else "NCAABB_V5_PROSPECTIVE_SHADOW"
         )
         detail = [
             desc,
@@ -360,7 +360,13 @@ def deliver(payload, board, output, history, previous):
 
 
 def apply_history(payload, history, config, report_start, board):
-    """Use one passed history snapshot for every window, including a requested partial year."""
+    """Use one passed history snapshot for every window, including a requested partial year.
+
+    ``history["span"][2]`` is the verified tracked start (January 1, or the
+    2026-09-19 / 2026-09-20 CT floor). A requested start never reaches before it,
+    the four-week columns keep their own window (it may cross January 1), and the
+    YTD column headers always name the start date actually applied.
+    """
     from contextlib import closing
     from datetime import date, time
 
@@ -370,45 +376,50 @@ def apply_history(payload, history, config, report_start, board):
     if history["span"][3] > min(stamp(x["start_time_utc"]) for x in board):
         raise ValueError("History cutoff after first tip")
     apply(payload, history)
-    if not report_start:
-        return
     first, stop, year, end, _ = history["span"]
-    start = max(year, datetime.combine(date.fromisoformat(report_start), time.min, CT))
-    cursor = start
-    cfg = json.loads(Path(config).read_text(encoding="utf-8-sig"))
-    with closing(read(cfg["accounts"])) as db:
-        if require_current(db) != history["dq"]:
-            raise ValueError("Account run changed")
-        for a, b in db.execute(
-            "select from_utc,to_utc from coverage_windows where covers=1 and status='COMPLETE' order by from_utc"
-        ):
-            if stamp(a) <= cursor:
-                cursor = max(cursor, stamp(b))
-    if cursor < end or start >= end:
-        raise ValueError("Requested reporting period not covered")
-    for item in history["rows"]:
-        item["year"] = bool(item["settled"] and start <= stamp(item["settled"]) <= end)
-    selected = dict(history, rows=[r for r in history["rows"] if r["year"]])
-    period = dict(
-        headers=list(payload["headers"]),
-        allContracts=[list(row) for row in payload["allContracts"]],
-    )
-    apply(period, selected)
-    for row, sub in zip(payload["allContracts"], period["allContracts"], strict=True):
-        row[28:30] = [sub[20], sub[25]]
-    history["span"] = (first, stop, start, end, True)
-    for item in payload["provenance"]:
-        if item[0] == "Verified windows":
-            item[1] = item[1].replace(
-                "YTD coverage complete", "Jan 1 calendar coverage complete"
+    start = year
+    requested = None
+    if report_start:
+        requested = datetime.combine(date.fromisoformat(report_start), time.min, CT)
+        start = max(year, requested)
+    if start != year:
+        cursor = start
+        cfg = json.loads(Path(config).read_text(encoding="utf-8-sig"))
+        with closing(read(cfg["accounts"])) as db:
+            if require_current(db) != history["dq"]:
+                raise ValueError("Account run changed")
+            for a, b in db.execute(
+                "select from_utc,to_utc from coverage_windows where covers=1 and status='COMPLETE' order by from_utc"
+            ):
+                if stamp(a) <= cursor:
+                    cursor = max(cursor, stamp(b))
+        if cursor < end or start >= end:
+            raise ValueError("Requested reporting period not covered")
+        for item in history["rows"]:
+            item["year"] = bool(
+                item["settled"] and start <= stamp(item["settled"]) <= end
             )
-    payload["headers"][28:] = [
+        selected = dict(history, rows=[r for r in history["rows"] if r["year"]])
+        period = dict(
+            headers=list(payload["headers"]),
+            allContracts=[list(row) for row in payload["allContracts"]],
+        )
+        # ``selected`` keeps the verified tracked start in its span; only the
+        # settlements on or after ``start`` are in its rows.
+        apply(period, selected)
+        for row, sub in zip(
+            payload["allContracts"], period["allContracts"], strict=True
+        ):
+            row[28:30] = [sub[20], sub[25]]
+        history["span"] = (first, stop, start, end, True)
+    payload["headers"][28:30] = [
         f"YTD bets from {start.date()}",
         f"YTD P&L ($) from {start.date()}",
     ]
-    payload["provenance"].append(
-        [
-            "Reporting start",
-            f"YTD from {start.date()} CT by request. Calendar coverage reported separately.",
-        ]
-    )
+    if requested is not None:
+        note = (
+            f"YTD from {start.date()} CT by request. Calendar coverage reported separately."
+            if requested >= year
+            else f"YTD from {start.date()} CT: requested {report_start} is before the tracked start."
+        )
+        payload["provenance"].append(["Reporting start", note])

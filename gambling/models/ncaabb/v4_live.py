@@ -15,12 +15,10 @@ quotes, not where they came from, so no re-implementation of the contract mappin
 from __future__ import annotations
 
 import csv
-import subprocess
-import sys
 import tempfile
 from datetime import date, datetime
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 import pandas as pd
 
@@ -28,12 +26,13 @@ from gambling.config import PACKAGE_ROOT
 from gambling.core.quotes import QuoteSide, from_capture_csv
 from gambling.features.ncaabb_current_srs import load_schedule
 from gambling.features.ncaabb_feature_row import build_feature_rows
+from gambling.models.ncaabb import v4_engine
 from gambling.models.ncaabb.v4_legacy import CHAMPION, RELEASES, adapt
 
 MODEL_PATH = PACKAGE_ROOT / "legacy_models" / "ncaabb_v4" / "NCAABB_V4_PRODUCTION_CANDIDATE.joblib"
 SCORER_SCRIPT = PACKAGE_ROOT / "legacy_models" / "ncaabb_v4" / "score_ncaabb_v4.py"
 
-__all__ = ["quotes_to_board", "run_score_ncaabb_v4", "score_live_capture"]
+__all__ = ["quotes_to_board", "run_score_ncaabb_v4", "score_live_capture", "engine_record"]
 
 
 def quotes_to_board(quotes: list[QuoteSide]) -> list[dict]:
@@ -82,13 +81,18 @@ def run_score_ncaabb_v4(inputs: pd.DataFrame, python_executable: Optional[str] =
         in_csv = Path(tmp) / "V4_scoring_inputs.csv"
         out_csv = Path(tmp) / "V4_scored_markets.csv"
         inputs.to_csv(in_csv, index=False)
-        subprocess.run(
-            [python_executable or sys.executable, str(SCORER_SCRIPT), str(in_csv),
-             "--model", str(model_path), "--output", str(out_csv)],
-            check=True, cwd=str(PACKAGE_ROOT),
-        )
+        # The shared execution function, with this route's own pinned files verified first.
+        v4_engine.run_v4(in_csv, out_csv, scorer=SCORER_SCRIPT, model=model_path,
+                         python_executable=python_executable, cwd=PACKAGE_ROOT,
+                         expect=v4_engine.CAPTURE_PROFILE)
         with open(out_csv, newline="", encoding="utf-8") as f:
             return list(csv.DictReader(f))
+
+
+def engine_record(model_path: Path = MODEL_PATH) -> dict:
+    """Hashes of the selected capture-route script, model and helpers plus the shared renderer/template."""
+    return {"profile": v4_engine.CAPTURE_PROFILE.name,
+            **v4_engine.describe(SCORER_SCRIPT, model_path), **v4_engine.describe_render()}
 
 
 def score_live_capture(
@@ -101,10 +105,14 @@ def score_live_capture(
     prior_season_label: int,
     python_executable: Optional[str] = None,
     model_path: Path = MODEL_PATH,
+    inputs_sink: Optional[Callable[[pd.DataFrame], None]] = None,
 ) -> tuple[list[QuoteSide], list]:
     """Quotes and ``ScoreRow`` list for a real capture, scored through the unchanged
     frozen V4 scorer with today's current-season SRS ratings. Mirrors
-    ``v4_legacy.score_frozen_board`` but for a live date instead of Nov 1."""
+    ``v4_legacy.score_frozen_board`` but for a live date instead of Nov 1.
+
+    ``inputs_sink``, if given, receives the exact feature frame (``result.inputs``) handed
+    to the scorer, so a caller can persist it without reading the schedules a second time."""
     quotes = [q for q in from_capture_csv(quotes_csv, sport="NCAABB")]
     board = quotes_to_board(quotes)
     current_schedule = load_schedule(current_schedule_path)
@@ -113,6 +121,8 @@ def score_live_capture(
         board, current_schedule, prior_schedule, as_of_date, captured_utc,
         current_season_label=current_season_label, prior_season_label=prior_season_label,
     )
+    if inputs_sink is not None:
+        inputs_sink(result.inputs)
     scored = run_score_ncaabb_v4(result.inputs, python_executable, model_path) if len(result.inputs) else []
     blocked = result.exceptions.rename(columns={"input_status": "input_status"}).to_dict("records")
     # adapt() expects blocked rows keyed by game_id with the same BOVADA_<event_id> shape as inputs.
