@@ -7,6 +7,12 @@
 - [x] `tests/test_ncaafb_reproduce.py` (11 tests, stub worker): pass, last-digit tolerance, changed probability, changed input (stops before rescoring), other model archive, changed worker text, modified seal, results-only run, nothing written, CLI routing.
 - [ ] Reaches the PC with the next deploy. Research only: no score, tier, release, authorization or sizing change.
 
+## NFL · weekly model-health notes (descriptive) · December 26, 2026
+
+- [x] `scripts/research/nfl_weekly_health.py`: distinct positive-EV contracts per release, role, market and tier across the scheduled NFL runs, plus the latest link run's primary NFL tickets by attribution class and sheet-linked cash per release. Read-only and descriptive: no grading, outcome comparison or recommendation (model evaluation stays with ChatGPT). Output goes to `data/reports/nfl-health/` (not in Git). Tests: `tests/test_nfl_weekly_health.py` (4).
+- [x] Preview on the PC (12/24–12/25 v5 runs, link run 8): 3 positive-EV contracts; 5 primary NFL tickets linked to sheet signals (net −$1.45). Saved at `data/reports/nfl-health/2026-12-25-preview.md`.
+- [ ] Run it in the 12/29 weekly package after the Tuesday import.
+
 ## NFL · daily check NameError · December 25, 2026
 
 - [x] After the 12/25 redeploy, `verify_nfl_run --latest` got past the pins and stopped with `NameError: pins` at the very end. #172 had renamed the variable, and its unit tests patch `verify_saved`, so they did not cover that line. Fixed: the result now records `pin` (name) and `pins` (count).
