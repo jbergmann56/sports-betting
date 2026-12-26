@@ -1,0 +1,282 @@
+{
+  "report_key": "nhl-gs|2026-12-25|PR94|02-CT",
+  "observed_utc": "2026-12-26 08:02:07 UTC",
+  "scope": "Grand Salami aggregates only A1/A2. Dec 26 CT. Existing Dec 25 night plan unchanged.",
+  "starting_head": "aaa9f76e789854c9e2bcabf4b082963c64791e4f",
+  "read_only_heads": {
+    "pr80": "62fc1788c9acc932d91ab997c851b818080eb578",
+    "pr99": "94154e1a59a025a2aa984b21c0ffb8429e3df76d"
+  },
+  "previous": {
+    "key": "nhl-gs|2026-12-25|PR94|01-CT",
+    "sha256": "3bb1deaf66d819f9b21f3cff2a8d9c1478c782dae411d4f49ec4115c8c0c3bcd",
+    "ci": "Both passed",
+    "delivery": "22, 23 and 01 verified previously. 00 missed. No backfill."
+  },
+  "sources": [
+    {
+      "pr": 99,
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "pr": 99,
+      "path": "ROADMAP.md",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": null
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "blob": "1f4ab0c84d13a9d3952faa7a0024dc84db3792a3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "blob": "6e68be2db32c110b6062ba226eb0dbaea2f9def9",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-06ct.md",
+      "blob": "92adddbfbb6e96813d656eb64f5e5405c580838c",
+      "sha256": "6f84f201e2abcd2e14641bedfd97940e136e741aa005ad9b1cacbfccf504e944"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-25-nhl-gs-night.md",
+      "blob": "bd7eaea2116c75e97cc4bb3d27fd8b6f424b924c",
+      "sha256": "6d18da37b2b9e0b40d569e1018a6e3b6dfaa713df1300b82d9f45057afb16732"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-26-nhl-gs-01ct.json",
+      "blob": "b43d0ee0d4fe473322563c2eee148a6365942bbb",
+      "sha256": "3bb1deaf66d819f9b21f3cff2a8d9c1478c782dae411d4f49ec4115c8c0c3bcd"
+    },
+    {
+      "pr": 94,
+      "path": "docs/engineering-policy.md",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-25-nhl-gs-23ct.json",
+      "blob": "3a5f87f9ecfb9ad3db943a8cb1c0b4eb5edd16e4",
+      "sha256": "69e15e67c635119a3716b9728c9a987f460b125a4475001a67c1e99b7c9284bc"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-00ct.md",
+      "blob": "da4234be9168759256c9961bb59543554f789cc7",
+      "sha256": "cf529810e342dbb623028c96fe55737749d44fd68f82c8ac5165591f7f25b8e1"
+    }
+  ],
+  "delta": {
+    "pr80": {
+      "count": 0,
+      "changes": [],
+      "new_comments": 0
+    },
+    "pr94": {
+      "count": 1,
+      "changes": [
+        "docs/research/results/2026-12-26-nhl-gs-01ct.json"
+      ],
+      "new_comments": 0
+    },
+    "pr99": {
+      "count": 1,
+      "changes": [
+        "docs/research/results/2026-12-26-nhl-plan-a-individual-01ct.json"
+      ],
+      "new_comments": 0
+    },
+    "drive_new_filename_metadata": {
+      "terms": [
+        "Grand Salami",
+        "nhl-gs",
+        "NHL",
+        "V15",
+        "20261025",
+        "20261226",
+        "2026-12-26",
+        "20261222"
+      ],
+      "since": "2026-12-26T07:00:00Z",
+      "n": 0,
+      "more": false
+    },
+    "classification": "Unchanged Dec 21 handoff. No new relevant file or comment identified. No archive rerun or overlapping sample added."
+  },
+  "A1_P2": {
+    "hypothesis": "Minute displays can obscure both a quote span exceeding 300 seconds and a capture at or after the scheduled first start.",
+    "class": "Synthetic sensitivity. Not empirical frequencies, model results or evidence of actual publisher rounding.",
+    "scheduled_first_exclusive_utc": "2026-12-26T23:00:00+00:00",
+    "date_ct": "2026-12-26",
+    "baseline": "Original quote times must have span <=300 seconds. Every quote and feature strictly before 17:00 CT. Keep ongoing book, settlement, official membership and release requirements.",
+    "design": "Use 11 prior scheduled starts. Model one direct and eleven constituent two-sided markets. For 24 synthetic side times fix 22 at latest displayed minute minus 120 seconds. For earliest and latest vary whole-second offsets independently in [0,59] for floor or [-30,29] for nearest with half-minute rounded up. Displayed gaps 4, 5, 6 minutes and latest displays 16:59 or 17:00 CT. All other gates assumed satisfied for timing isolation only.",
+    "columns": [
+      "format",
+      "latest_display_seconds_relative_to_cutoff",
+      "display_gap_minutes",
+      "timing_pass",
+      "late",
+      "stale",
+      "both_late_and_stale"
+    ],
+    "cases_per_row": 3600,
+    "rows": [
+      [
+        "floor",
+        -60,
+        4,
+        3600,
+        0,
+        0,
+        0
+      ],
+      [
+        "floor",
+        -60,
+        5,
+        1830,
+        0,
+        1770,
+        0
+      ],
+      [
+        "floor",
+        -60,
+        6,
+        0,
+        0,
+        3600,
+        0
+      ],
+      [
+        "floor",
+        0,
+        4,
+        0,
+        3600,
+        0,
+        0
+      ],
+      [
+        "floor",
+        0,
+        5,
+        0,
+        3600,
+        1770,
+        1770
+      ],
+      [
+        "floor",
+        0,
+        6,
+        0,
+        3600,
+        3600,
+        3600
+      ],
+      [
+        "nearest_half_up",
+        -60,
+        4,
+        3600,
+        0,
+        0,
+        0
+      ],
+      [
+        "nearest_half_up",
+        -60,
+        5,
+        1830,
+        0,
+        1770,
+        0
+      ],
+      [
+        "nearest_half_up",
+        -60,
+        6,
+        0,
+        0,
+        3600,
+        0
+      ],
+      [
+        "nearest_half_up",
+        0,
+        4,
+        1800,
+        1800,
+        0,
+        0
+      ],
+      [
+        "nearest_half_up",
+        0,
+        5,
+        1365,
+        1800,
+        1770,
+        1335
+      ],
+      [
+        "nearest_half_up",
+        0,
+        6,
+        0,
+        1800,
+        3600,
+        1800
+      ]
+    ],
+    "validation": "Python enumerated 43200 cases. Verified fixed extrema and union counts. Independent analytic counts in JavaScript matched all 12 rows. At five minutes sum 60-j over eligible latest second indices j starting at 0.",
+    "finding": "A 16:54 to 16:59 display permits true spans 241-359 seconds. 1830 pass and 1770 fail per format. A rounded 17:00 display with 5-minute gap admits 1365 timings, floor admits none. Preserve ambiguous receipts as unverified pending original evidence. No tolerance change.",
+    "required": {
+      "direct_pairs": 1,
+      "constituent_pairs": 11,
+      "sides": 24
+    },
+    "verified": {
+      "direct_pairs": 0,
+      "constituent_pairs": 0,
+      "sides": 0,
+      "feature_and_release_manifest": 0,
+      "verified_finals": 0,
+      "admitted_dates": 0
+    },
+    "prior_coverage": "Dec 22 remains unresolved. The new morning-delivery report establishes no board in that one message only. Dec 23–25 have no games. Dec 26 pending. Five earlier reviewed dates Dec 11, 12, 13, 19 and 21 cover 35 games, 0 primary dates. Dec 20 incomplete. No sample pooling.",
+    "new_dates": 0
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing",
+    "spread": "Original Oct 25 checkpoint already replayed. Original quote time, book coverage and void rules still missing. Recent V11 archived receipts label saved inputs unverified. They cannot establish direct original quote times or exact historical V15 issuance."
+  },
+  "P0": "No authenticated operational receipt and independent readback for these records.",
+  "P3_P4": "Registered equal-slate Over/Under/Push Brier. Hypothesis is lower loss for integer split than market-sum Poisson. Parity secondary, V14 audit only. No new fit, estimate or uncertainty interval. Keep retrospective samples separate.",
+  "P5": "No handoff or release change. Existing reporting standard confirmed.",
+  "unavailable": [
+    "Prospective Brier, log loss, calibration and uncertainty with zero admitted dates",
+    "Pricing, return and cash evidence"
+  ],
+  "next": "Review only new original same-book evidence. Require independent original timestamps, complete open pairs, explicit settlement and verified slate ID set. Check exact market, line, release and forecast snapshot. Freeze pre-outcome scores and feature cutoffs and await legal official finals. Revisit spread or V15 only on new evidence."
+}
