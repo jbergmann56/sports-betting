@@ -241,3 +241,7 @@ The 12/23 5 PM run (old code) recorded the eight missing slates at 23:00 UTC, th
 
 The 12/25 7:00 AM sheet showed LAL −1 twice as V3 research: the line had moved from −4, so the R3 row was `CHANGED` and the R4 row `NEW`, and the merge key included Signal Status. The V3 values also differed slightly by release (+2.22% on R3, +2.18% on R4). `nba_master._merge_research` now merges by contract alone (event, market, side, line, price). It shows the champion R4 row's values when present, lists every release's frozen tier, and takes the most informative status (CHANGED, then EXISTING, then NEW). On the real 12/25 run: one row, "V3 broad Spread (frozen tier: R3 Pass, R4 Pass)", +2.18%, CHANGED. Test: `tests.test_nba_master_view::test_research_signal_once_when_status_and_ev_differ`.
 
+## D2 seven-day sign-off · December 25, 2026
+
+Berg signed off the NBA scheduled betsheet as operational: seven consecutive clean daily runs, 12/19–12/25 (capture OK, archive `INTACT`, replay `REPRODUCED`). Record: [decision](../research/decisions/2026-12-25-nba-d2-seven-day-signoff.md). Model roles and permissions are unchanged.
+

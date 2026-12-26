@@ -1485,3 +1485,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-25: NBA sheet shows one V3 research row per contract even when the per-release Signal Status or V3 EV differ (12/25 LAL −1 was listed twice). Real 12/25 run: one row. `tests.test_nba_master_view` OK.
 
 - 2026-12-25: NCAAFB 12/24 and 12/25 scheduled runs are incomplete (no primary publication, no seal); error visibility added (refresh_error.txt, cmd redirect). Cause not yet confirmed.
+
+- 2026-12-25: **NBA D2 signed off** by Berg: seven clean daily runs 12/19–12/25 (archive INTACT, replay REPRODUCED). Record `docs/research/decisions/2026-12-25-nba-d2-seven-day-signoff.md`. Next NBA item: per-sport snapshot after NFL's.
