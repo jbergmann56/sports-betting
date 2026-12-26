@@ -1131,3 +1131,13 @@ Existingfinalized7ML/3totalreportisadistinctquotecohort:4/10opportunitiesmatchth
 - [ ] AdditionalWeek11performanceheldpendingproducer/statussourcebinding;independenttiming/4Nov2manifestvariants/finalizedbundle unresolved.
 - [ ] N25-2laterobservations/timing;N25-3multiweekvalidation;N25-4ongoing/06:00close. B1–B5/B8Partial,B6/B7Pending.
 - [ ] NEXT N25-4 at06:00 new-onlysaved-originalscreen andonce-countedDecember25nightopeningplanreconciliation. Verifycommits/tests/runrecords,flagmissing/failed/unverifiedslots,carrypreciseblockersforward. No repeatedcompletedanalyses,newodds,fit,promotionorpolicychange.
+
+
+## December25 night closed — December26 06:00
+
+[Once-counted overnight close](docs/research/ncaafb/OVERNIGHT_CLOSE_20261226.md) reconcilesopening e6e8466/baseline5994bda against8verifiedresearchcheckpoints. N25-1boundedarchive/chronology/quoteauditscompletewithunresolvedoriginals;N25-2postseason0→8admitted/25pending/1quarantined;N25-3new8-gamepostseasondiagnostic andseparate14-row/13-gameNovember2retrospectivecomplete,Week11source-only67identitieswithproducer/statusconflicts;N25-4nightclosecompleteuponpublication.52unique focusedmethods,0newtestmethods/experimentsrerunatclose. NineJSONresultsparse,sevencommittedtestfilessum52,eightpriorcommitsandcompletedhourlyrecordverified. No missing/failedpriornightcheckpoint;olderno-updatesnotcounted. Closingpublicationverifiedseparately,notprematureterminalstatusclaim.
+
+New-onlyscreensfind24dailyrootentrieslatestDec24,0newLibraryexacttitlematchesafter11:00Z. Noadditionaleligibleoutcomes. BroadB1–B5/B8Partial,B6/B7Pending. Manualwriter/P6runtime/fulltuples/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/start-change/laterfinalblockerscarryforward. Nopromotion,fit,authoritychange,cashorimportclaim.
+
+- [x] N25-4once-countedopening-planreconciliation,evidence/checkpoint/testinventoryandclose.
+- [ ] NEXT N26-1verify13existingNovember8ML/totalprobabilityvalues againstoriginalstoredfixed-ruleinputs/arithmetic,read-only. Preserve201Unscoredstatuses,missingvalues,eligibility andvariants. Source-bindingdiagnosticonexistingvalues only,noprobabilityfill/newforecast/scorerexecutioncertification/performance rerun. Independentlyseekneworiginalreceipts/manifestvariants/outcomeobservations.

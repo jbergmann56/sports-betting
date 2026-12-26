@@ -1,0 +1,190 @@
+{
+  "night": "2026-12-25",
+  "checkpoint": "2026-12-26 06:00 Central",
+  "baseline_commit": "5994bdae8fbf8242ac0f6cfcbac463f2ded296a6",
+  "opening_plan_commit": "e6e846612051d119961d862065fe78593d68aa49",
+  "preclose_head": "fa87607182f0f1fc2aa7d400eb600a373fc52afb",
+  "verified_research_commits": [
+    {
+      "sha": "d6c6f52929c3c037550ca225fee4844463eed551",
+      "message": "research(ncaafb): audit saved package and eight new frozen-cohort finals",
+      "created_at": "2026-12-26T04:17:36Z"
+    },
+    {
+      "sha": "85bfc50335a83bc1f1bc4c546466bedd218ab10a",
+      "message": "research(ncaafb): audit four saved snapshots and bracket start-change quarantine",
+      "created_at": "2026-12-26T05:08:00Z"
+    },
+    {
+      "sha": "c06c3ad09950c28f6f8bdb0f776bee2454c11e96",
+      "message": "research(ncaafb): distinguish saved presentation exports from pinned originals",
+      "created_at": "2026-12-26T06:02:38Z"
+    },
+    {
+      "sha": "714d6e42ba03a4d68cd97719fa704562b4e38970",
+      "message": "research(ncaafb): audit saved archives and recover historical chronology leads",
+      "created_at": "2026-12-26T06:59:56Z"
+    },
+    {
+      "sha": "1a7a77bd8b8141d09cde9d8980b32490c1d9f82d",
+      "message": "research(ncaafb): validate historical feature arithmetic and expose chronology conflicts",
+      "created_at": "2026-12-26T08:08:10Z"
+    },
+    {
+      "sha": "9bc24d8e398e01b12e619adc2d2fc7160e4a6c88",
+      "message": "research(ncaafb): verify historical quote normalization and preserve missing markets",
+      "created_at": "2026-12-26T09:08:51Z"
+    },
+    {
+      "sha": "eef182e95c1a0abbd145a9aa0502b6446cd931bd",
+      "message": "research(ncaafb): evaluate unchanged November2 forecasts retrospectively",
+      "created_at": "2026-12-26T10:07:57Z"
+    },
+    {
+      "sha": "fa87607182f0f1fc2aa7d400eb600a373fc52afb",
+      "message": "research(ncaafb): reconcile Week11 source variants and distinct quote cohorts",
+      "created_at": "2026-12-26T11:05:19Z"
+    }
+  ],
+  "prior_slots": [
+    {
+      "slot_central": "2026-12-26T06:00",
+      "status_at_close_lookup": "in_progress"
+    },
+    {
+      "slot_central": "2026-12-26T05:00",
+      "status_at_close_lookup": "completed"
+    },
+    {
+      "slot_central": "2026-12-26T04:00",
+      "status_at_close_lookup": "completed"
+    },
+    {
+      "slot_central": "2026-12-26T03:00",
+      "status_at_close_lookup": "completed"
+    },
+    {
+      "slot_central": "2026-12-26T02:00",
+      "status_at_close_lookup": "completed"
+    },
+    {
+      "slot_central": "2026-12-26T01:00",
+      "status_at_close_lookup": "completed"
+    },
+    {
+      "slot_central": "2026-12-26T00:00",
+      "status_at_close_lookup": "completed"
+    },
+    {
+      "slot_central": "2026-12-25T23:00",
+      "status_at_close_lookup": "completed"
+    },
+    {
+      "slot_central": "2026-12-25T22:00",
+      "status_at_close_lookup": "completed"
+    }
+  ],
+  "closing_lookup_note": "Current close in progress at lookup; closing publication verified separately, no premature terminal-status claim",
+  "test_method_inventory": [
+    {
+      "path": "docs/research/ncaafb/evidence/20261225_exports/test_n25_export_audit.py",
+      "methods": 5
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261225_opening/test_n25_evidence.py",
+      "methods": 13
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261225_snapshots/test_n25_snapshot_audit.py",
+      "methods": 8
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_chronology/test_n25e_chronology_audit.py",
+      "methods": 5
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_nov02_retrospective/test_n25g_retrospective.py",
+      "methods": 8
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_quote_parity/test_n25f_quote_audit.py",
+      "methods": 8
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_week11_sources/test_n25h_source_audit.py",
+      "methods": 5
+    }
+  ],
+  "unique_methods": 52,
+  "new_test_methods_at_close": 0,
+  "completed_experiments_rerun_at_close": 0,
+  "evidence_readback": [
+    {
+      "path": "docs/research/ncaafb/evidence/20261225_opening/outcomes.json",
+      "blob_sha": "99420c7b3d9cb2c9233e0ad575b527f1346a4f56",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261225_opening/package_inventory.json",
+      "blob_sha": "9224fdf2c1618f605275d63ef7011560f5061ec7",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261225_snapshots/result.json",
+      "blob_sha": "76ded40c188748365cd191f458d397de706cf9d8",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261225_exports/result.json",
+      "blob_sha": "885db2128d941ae412e208afd1793c8ca6640865",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_archives/result.json",
+      "blob_sha": "b914252b9e031deb23af8ab4ff0b72427c5bdade",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_chronology/result.json",
+      "blob_sha": "e3652e96441a40b51c9bbca61bf634c0bcdc2949",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_quote_parity/result.json",
+      "blob_sha": "13224b5ff4cd56d118185b0aff464b4fb3b564a6",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_nov02_retrospective/result.json",
+      "blob_sha": "b638f0c5804b4383314ba699e673826e2b025106",
+      "parse_ok": true
+    },
+    {
+      "path": "docs/research/ncaafb/evidence/20261226_week11_sources/result.json",
+      "blob_sha": "370e1e4244d89af5d33ad6a35630cd2449d73043",
+      "parse_ok": true
+    }
+  ],
+  "source_screen": {
+    "folder": "1SZk8SBfj3OB-SzwR3L951sm5m1Sd-RNk",
+    "entries": 24,
+    "latest_dated": "2026-12-24"
+  },
+  "library_new_source_screen": {
+    "modified_after": "2026-12-26T11:00:00Z",
+    "title_queries": [
+      "NCAAFB",
+      "football"
+    ],
+    "exact_results": 0,
+    "limit": 20,
+    "scope": "bounded saved-file metadata searches only"
+  },
+  "closing_assertions": {
+    "nine_result_jsons_parse": true,
+    "seven_test_files_sum52": true,
+    "eight_prior_research_commits_fetch": true,
+    "eight_prior_slots_completed": true
+  },
+  "next_task": "N26-1 verify only13 populated November8ML/total values against stored original fixed-rule inputs, preserving Unscored status and missing values; source-binding diagnostic only, no forecast execution certification or new model probabilities"
+}
