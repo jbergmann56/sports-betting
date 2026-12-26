@@ -16,9 +16,16 @@ from pathlib import Path
 from unittest import mock
 
 from gambling import cli
-from gambling.pipeline import ncaabb as pipeline
 from gambling.pipeline.common import PipelineError
 from tests import test_ncaabb_daily_score as base
+
+try:  # the capture pipeline imports the V4 scorer stack (numpy/pandas); absent in the slim offline CI
+    from gambling.pipeline import ncaabb as pipeline
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "pandas"}:
+        raise
+    pipeline = None
+needs_model_stack = unittest.skipIf(pipeline is None, "capture pipeline needs numpy/pandas (not in offline CI)")
 
 daily_score = base.daily_score
 REPO = Path(__file__).resolve().parents[1]
@@ -156,6 +163,7 @@ class ManualRunPublishesOnce(unittest.TestCase):
                 self.assertEqual(len(engine[key]["sha256"]), 64)
 
 
+@needs_model_stack
 class CaptureCash(unittest.TestCase):
     def test_without_flag_unavailable_and_never_imported(self):
         fake = types.SimpleNamespace(add_cash=mock.Mock())
@@ -310,6 +318,7 @@ class CliRoutes(unittest.TestCase):
             code = cli.main(["daily", "NCAABB", "--date", "2026-12-10", "--no-record", *extra], paths=self.paths)
         return code, run
 
+    @needs_model_stack
     def test_capture_route_history_optional(self):
         code, run = self.run_capture()
         self.assertEqual(code, 0)

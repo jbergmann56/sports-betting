@@ -17,9 +17,16 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest import mock
 
-import pandas as pd
+from gambling.models.ncaabb import v4_engine
 
-from gambling.models.ncaabb import v4_engine, v4_live
+try:  # v4_live pulls in the scorer stack (numpy/pandas); the slim offline CI has neither
+    import pandas as pd
+    from gambling.models.ncaabb import v4_live
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "pandas"}:
+        raise
+    pd = v4_live = None
+needs_model_stack = unittest.skipIf(v4_live is None, "needs numpy/pandas (not in offline CI)")
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / "legacy_models" / "ncaabb_v4"
@@ -46,6 +53,7 @@ class Hashing(unittest.TestCase):
 
 
 class RealFilesMatchProfiles(unittest.TestCase):
+    @needs_model_stack
     def test_capture_files_match_the_capture_profile(self):
         self.assertEqual(v4_engine.sha256_file(v4_live.MODEL_PATH, raw=True), RAW_MODEL_SHA)
         v4_engine.verify(v4_live.SCORER_SCRIPT, v4_live.MODEL_PATH, v4_engine.CAPTURE_PROFILE)
@@ -69,6 +77,7 @@ class RealFilesMatchProfiles(unittest.TestCase):
         for name, digest in v4_engine.CAPTURE_PROFILE.helpers:  # capture never uses the research helpers
             self.assertNotIn(digest, pins.values(), name)
 
+    @needs_model_stack
     def test_describe_records_script_model_helpers_and_render_hashes(self):
         d = v4_engine.describe(v4_live.SCORER_SCRIPT, v4_live.MODEL_PATH)
         self.assertEqual(d["model"]["sha256"], RAW_MODEL_SHA)
@@ -112,6 +121,7 @@ class RunV4(unittest.TestCase):
 
 
 class BothRoutesUseTheOneFunction(unittest.TestCase):
+    @needs_model_stack
     def test_capture_route_calls_engine_with_its_profile_and_cwd(self):
         calls = []
 
@@ -129,6 +139,7 @@ class BothRoutesUseTheOneFunction(unittest.TestCase):
         self.assertIs(kw["expect"], v4_engine.CAPTURE_PROFILE)
         self.assertEqual(Path(kw["cwd"]), ROOT)
 
+    @needs_model_stack
     def test_capture_route_rejects_a_different_model_without_running(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(v4_engine.subprocess, "run") as run:
             other = Path(d) / "other.joblib"
@@ -153,6 +164,7 @@ class BothRoutesUseTheOneFunction(unittest.TestCase):
         self.assertIn("--reference", out.stdout)
 
 
+@needs_model_stack
 class ScoredInputsCallback(unittest.TestCase):
     def test_sink_gets_the_exact_scored_frame_and_features_are_read_once(self):
         frame = pd.DataFrame({"game_id": ["BOVADA_E1"], "away_srs_pregame": [1.5]})

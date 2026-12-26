@@ -7,6 +7,7 @@ existing betsheet, features.csv failures never blocking the run).
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import tempfile
 import unittest
@@ -171,6 +172,8 @@ class Write(unittest.TestCase):
             self.assertNotIn("Signal Status", notes["unavailable_columns"])
 
 
+@unittest.skipUnless(importlib.util.find_spec("pandas") and importlib.util.find_spec("numpy"),
+                     "gambling.pipeline.ncaabb imports the V4 scorer stack (numpy/pandas); absent in offline CI")
 class PipelineWiring(unittest.TestCase):
     """run_ncaabb_daily also writes master_betsheet_pos_ev.csv, and a features.csv join
     failure (e.g. unreachable schedule) degrades to a dash sheet rather than blocking
