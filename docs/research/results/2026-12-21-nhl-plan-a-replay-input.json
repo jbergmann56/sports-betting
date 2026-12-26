@@ -1,0 +1,1193 @@
+{
+  "augmented_scores": {
+    "ML Day-0 Champion": {
+      "brier_3way": 0.42349938805349174,
+      "log_loss_3way": 0.6134291589031666,
+      "n": 88
+    },
+    "ML Week 8 Structural": {
+      "brier_3way": 0.41576792785891414,
+      "log_loss_3way": 0.60493551218926,
+      "n": 88
+    },
+    "OU Day-0 Champion": {
+      "brier_3way": 0.5530220490842157,
+      "log_loss_3way": 0.8565493721083545,
+      "n": 88
+    },
+    "OU V15 Conditional Count": {
+      "brier_3way": 0.5532599321403593,
+      "log_loss_3way": 0.8395849927688656,
+      "n": 88
+    },
+    "OU Week 8 Structural": {
+      "brier_3way": 0.5512770435004059,
+      "log_loss_3way": 0.8382977969738893,
+      "n": 88
+    },
+    "PL Day-0 Champion": {
+      "brier_3way": 0.48679101808471137,
+      "log_loss_3way": 0.6799444166004083,
+      "n": 88
+    },
+    "PL Week 8 Structural": {
+      "brier_3way": 0.4808631570830595,
+      "log_loss_3way": 0.6742821017271613,
+      "n": 88
+    }
+  },
+  "finals": [
+    {
+      "away": "PHI",
+      "away_goals": "4",
+      "game_id": "2026020576",
+      "home": "BOS",
+      "home_goals": "1",
+      "start_utc": "2026-12-20T18:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "OTT",
+      "away_goals": "5",
+      "game_id": "2026020577",
+      "home": "CHI",
+      "home_goals": "2",
+      "start_utc": "2026-12-20T13:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "TBL",
+      "away_goals": "1",
+      "game_id": "2026020578",
+      "home": "DET",
+      "home_goals": "4",
+      "start_utc": "2026-12-20T22:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "LAK",
+      "away_goals": "2",
+      "game_id": "2026020579",
+      "home": "BUF",
+      "home_goals": "5",
+      "start_utc": "2026-12-20T23:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "DAL",
+      "away_goals": "5",
+      "game_id": "2026020580",
+      "home": "WPG",
+      "home_goals": "3",
+      "start_utc": "2026-12-20T22:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "NSH",
+      "away_goals": "3",
+      "game_id": "2026020581",
+      "home": "NJD",
+      "home_goals": "2",
+      "start_utc": "2026-12-21T00:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "NYR",
+      "away_goals": "3",
+      "game_id": "2026020582",
+      "home": "NYI",
+      "home_goals": "4",
+      "start_utc": "2026-12-21T00:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "ANA",
+      "away_goals": "2",
+      "game_id": "2026020583",
+      "home": "EDM",
+      "home_goals": "3",
+      "start_utc": "2026-12-21T00:00:00Z",
+      "state": "OFF"
+    },
+    {
+      "away": "SEA",
+      "away_goals": "4",
+      "game_id": "2026020584",
+      "home": "COL",
+      "home_goals": "5",
+      "start_utc": "2026-12-21T01:00:00Z",
+      "state": "FINAL"
+    }
+  ],
+  "rows": [
+    {
+      "away_goals": 4,
+      "brier_3way": 0.4172024722270132,
+      "game": "PHI @ BOS",
+      "game_number": "0576",
+      "home_goals": 1,
+      "line": null,
+      "log_loss_3way": 0.6101467155390091,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200576.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5432711569065223,
+        0.0,
+        0.4567288430934777
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 1.0567625548397699,
+      "game": "PHI @ BOS",
+      "game_number": "0576",
+      "home_goals": 1,
+      "line": -1.5,
+      "log_loss_3way": 1.2979113754816862,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200576.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.27310160447289134,
+        0.0,
+        0.7268983955271087
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.630622724819892,
+      "game": "PHI @ BOS",
+      "game_number": "0576",
+      "home_goals": 1,
+      "line": 6.0,
+      "log_loss_3way": 0.9845208565834704,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200576.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.4582624116183759,
+        0.16811938762426273,
+        0.3736182007573614
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.48512076464544207,
+      "game": "PHI @ BOS",
+      "game_number": "0576",
+      "home_goals": 1,
+      "line": null,
+      "log_loss_3way": 0.67826683457056,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200576.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5074958047663746,
+        0.0,
+        0.49250419523362543
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.994787061098745,
+      "game": "PHI @ BOS",
+      "game_number": "0576",
+      "home_goals": 1,
+      "line": -1.5,
+      "log_loss_3way": 1.2216661482831495,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200576.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.2947386792476335,
+        0.0,
+        0.7052613207523666
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.5732371988484952,
+      "game": "PHI @ BOS",
+      "game_number": "0576",
+      "home_goals": 1,
+      "line": 6.0,
+      "log_loss_3way": 0.8710823310328327,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200576.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.4724386696847509,
+        0.10906298003072197,
+        0.41849835028452714
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.5712726634995909,
+      "game": "PHI @ BOS",
+      "game_number": "0576",
+      "home_goals": 1,
+      "line": 6.0,
+      "log_loss_3way": 0.906576453766762,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200576.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.43639173510612983,
+        0.1597036189484273,
+        0.40390464594544284
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    {
+      "away_goals": 5,
+      "brier_3way": 0.32912532712568443,
+      "game": "DAL @ WPG",
+      "game_number": "0580",
+      "home_goals": 3,
+      "line": null,
+      "log_loss_3way": 0.5203091827376779,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200580.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5943367608929271,
+        0.0,
+        0.4056632391070729
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 5,
+      "brier_3way": 0.9731651789481088,
+      "game": "DAL @ WPG",
+      "game_number": "0580",
+      "home_goals": 3,
+      "line": -1.5,
+      "log_loss_3way": 1.1958549153652873,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200580.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.3024452785092381,
+        0.0,
+        0.6975547214907619
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 5,
+      "brier_3way": 0.37197064167308863,
+      "game": "DAL @ WPG",
+      "game_number": "0580",
+      "home_goals": 3,
+      "line": 5.5,
+      "log_loss_3way": 0.5643321628957784,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200580.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5687398455264568,
+        0.0,
+        0.43126015447354316
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 5,
+      "brier_3way": 0.37359703789850446,
+      "game": "DAL @ WPG",
+      "game_number": "0580",
+      "home_goals": 3,
+      "line": null,
+      "log_loss_3way": 0.5659894557393784,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200580.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5677980576752897,
+        0.0,
+        0.4322019423247103
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 5,
+      "brier_3way": 0.9137293302842441,
+      "game": "DAL @ WPG",
+      "game_number": "0580",
+      "home_goals": 3,
+      "line": -1.5,
+      "log_loss_3way": 1.12675761868485,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200580.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.3240823532839803,
+        0.0,
+        0.6759176467160197
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 5,
+      "brier_3way": 0.4179895455181561,
+      "game": "DAL @ WPG",
+      "game_number": "0580",
+      "home_goals": 3,
+      "line": 5.5,
+      "log_loss_3way": 0.6109396687975664,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200580.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5428405390248627,
+        0.0,
+        0.45715946097513727
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 5,
+      "brier_3way": 0.3432937422500132,
+      "game": "DAL @ WPG",
+      "game_number": "0580",
+      "home_goals": 3,
+      "line": 5.5,
+      "log_loss_3way": 0.5349524722711555,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200580.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5856971263374986,
+        0.0,
+        0.4143028736625014
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    {
+      "away_goals": 1,
+      "brier_3way": 0.6563959894036567,
+      "game": "TBL @ DET",
+      "game_number": "0578",
+      "home_goals": 4,
+      "line": null,
+      "log_loss_3way": 0.8507035576225913,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200578.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.5728856733256893,
+        0.0,
+        0.4271143266743107
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 1,
+      "brier_3way": 0.17146563900064649,
+      "game": "TBL @ DET",
+      "game_number": "0578",
+      "home_goals": 4,
+      "line": -1.5,
+      "log_loss_3way": 0.34644413281876435,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200578.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.2928016726392171,
+        0.0,
+        0.7071983273607829
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 1,
+      "brier_3way": 0.651293555919255,
+      "game": "TBL @ DET",
+      "game_number": "0578",
+      "home_goals": 4,
+      "line": 6.0,
+      "log_loss_3way": 1.012035738439425,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200578.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.46583068170834946,
+        0.17069103910528322,
+        0.36347827918636727
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 1,
+      "brier_3way": 0.5967954264459523,
+      "game": "TBL @ DET",
+      "game_number": "0578",
+      "home_goals": 4,
+      "line": null,
+      "log_loss_3way": 0.790226344187871,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200578.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.5462579182245106,
+        0.0,
+        0.45374208177548936
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 1,
+      "brier_3way": 0.19774345175051936,
+      "game": "TBL @ DET",
+      "game_number": "0578",
+      "home_goals": 4,
+      "line": -1.5,
+      "log_loss_3way": 0.37751742936036137,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200578.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.3144387474139593,
+        0.0,
+        0.6855612525860407
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 1,
+      "brier_3way": 0.5937701203167923,
+      "game": "TBL @ DET",
+      "game_number": "0578",
+      "home_goals": 4,
+      "line": 6.0,
+      "log_loss_3way": 0.8944173868009546,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200578.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.48209129178625987,
+        0.10906298003072197,
+        0.4088457281830182
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 1,
+      "brier_3way": 0.5746231775838266,
+      "game": "TBL @ DET",
+      "game_number": "0578",
+      "home_goals": 4,
+      "line": 6.0,
+      "log_loss_3way": 0.9105469801380623,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200578.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.43806470843805606,
+        0.15963118007985852,
+        0.40230411148208545
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.28989579513938557,
+      "game": "LAK @ BUF",
+      "game_number": "0579",
+      "home_goals": 5,
+      "line": null,
+      "log_loss_3way": 0.4791981460490706,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200579.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.3807202353036844,
+        0.0,
+        0.6192797646963156
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.7620233295556001,
+      "game": "LAK @ BUF",
+      "game_number": "0579",
+      "home_goals": 5,
+      "line": 1.5,
+      "log_loss_3way": 0.960403090396206,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200579.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.6172614233676037,
+        0.0,
+        0.3827385766323963
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.4434256527626968,
+      "game": "LAK @ BUF",
+      "game_number": "0579",
+      "home_goals": 5,
+      "line": 6.5,
+      "log_loss_3way": 0.636509630543394,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200579.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5291360850719729,
+        0.0,
+        0.47086391492802715
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.3233794794527899,
+      "game": "LAK @ BUF",
+      "game_number": "0579",
+      "home_goals": 5,
+      "line": null,
+      "log_loss_3way": 0.5143428474679929,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200579.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.40210662730971614,
+        0.0,
+        0.5978933726902839
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.7968991281579529,
+      "game": "LAK @ BUF",
+      "game_number": "0579",
+      "home_goals": 5,
+      "line": 1.5,
+      "log_loss_3way": 0.997578379110895,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200579.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.6312286147498198,
+        0.0,
+        0.36877138525018016
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.5447476508445955,
+      "game": "LAK @ BUF",
+      "game_number": "0579",
+      "home_goals": 5,
+      "line": 6.5,
+      "log_loss_3way": 0.737923771962921,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200579.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.47810554187431936,
+        0.0,
+        0.5218944581256806
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.6512690139067258,
+      "game": "LAK @ BUF",
+      "game_number": "0579",
+      "home_goals": 5,
+      "line": 6.5,
+      "log_loss_3way": 0.8454687290219118,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200579.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.4293560593913549,
+        0.0,
+        0.5706439406086451
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.34700020837708373,
+      "game": "ANA @ EDM",
+      "game_number": "0583",
+      "home_goals": 3,
+      "line": null,
+      "log_loss_3way": 0.5387681331981312,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200583.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.4165334370594297,
+        0.0,
+        0.5834665629405703
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.2650263669460588,
+      "game": "ANA @ EDM",
+      "game_number": "0583",
+      "home_goals": 3,
+      "line": 1.5,
+      "log_loss_3way": 0.4525938278188712,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200583.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.6359763970934997,
+        0.0,
+        0.36402360290650027
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.5974238828343,
+      "game": "ANA @ EDM",
+      "game_number": "0583",
+      "home_goals": 3,
+      "line": 6.5,
+      "log_loss_3way": 0.7908602601779849,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200583.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.5465454614367866,
+        0.0,
+        0.4534545385632134
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.3480210622197236,
+      "game": "ANA @ EDM",
+      "game_number": "0583",
+      "home_goals": 3,
+      "line": null,
+      "log_loss_3way": 0.5398180300435796,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200583.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.4171456953030462,
+        0.0,
+        0.5828543046969539
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.2573115530298571,
+      "game": "ANA @ EDM",
+      "game_number": "0583",
+      "home_goals": 3,
+      "line": 1.5,
+      "log_loss_3way": 0.44423636480427997,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200583.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.6413138188960599,
+        0.0,
+        0.3586861811039401
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.4910700683950696,
+      "game": "ANA @ EDM",
+      "game_number": "0583",
+      "home_goals": 3,
+      "line": 6.5,
+      "log_loss_3way": 0.6842170099708446,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200583.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.49551491823913313,
+        0.0,
+        0.5044850817608668
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 2,
+      "brier_3way": 0.3481654237114333,
+      "game": "ANA @ EDM",
+      "game_number": "0583",
+      "home_goals": 3,
+      "line": 6.5,
+      "log_loss_3way": 0.5399664631568326,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200583.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.41723220376154646,
+        0.0,
+        0.5827677962384535
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.7670148539246481,
+      "game": "NSH @ NJD",
+      "game_number": "0581",
+      "home_goals": 2,
+      "line": null,
+      "log_loss_3way": 0.9656904641202916,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200581.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.3807202353036844,
+        0.0,
+        0.6192797646963156
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.27991479902884875,
+      "game": "NSH @ NJD",
+      "game_number": "0581",
+      "home_goals": 2,
+      "line": 1.5,
+      "log_loss_3way": 0.4685787361725915,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200581.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.6258911929472598,
+        0.0,
+        0.3741088070527402
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.5599699930505881,
+      "game": "NSH @ NJD",
+      "game_number": "0581",
+      "home_goals": 2,
+      "line": 6.5,
+      "log_loss_3way": 0.7531861546794177,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200581.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.5291360850719729,
+        0.0,
+        0.47086391492802715
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.7149529702139253,
+      "game": "NSH @ NJD",
+      "game_number": "0581",
+      "home_goals": 2,
+      "line": null,
+      "log_loss_3way": 0.9110379834696027,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200581.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.40210662730971614,
+        0.0,
+        0.5978933726902839
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.2719846691586736,
+      "game": "NSH @ NJD",
+      "game_number": "0581",
+      "home_goals": 2,
+      "line": 1.5,
+      "log_loss_3way": 0.46008717659047493,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200581.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.6312286147498198,
+        0.0,
+        0.36877138525018016
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.45716981834187315,
+      "game": "NSH @ NJD",
+      "game_number": "0581",
+      "home_goals": 2,
+      "line": 6.5,
+      "log_loss_3way": 0.6502898990408424,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200581.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.47810554187431936,
+        0.0,
+        0.5218944581256806
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.37802029423574346,
+      "game": "NSH @ NJD",
+      "game_number": "0581",
+      "home_goals": 2,
+      "line": 6.5,
+      "log_loss_3way": 0.5704924266142328,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200581.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.43475297252333045,
+        0.0,
+        0.5652470274766696
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.3958824699403625,
+      "game": "NYR @ NYI",
+      "game_number": "0582",
+      "home_goals": 4,
+      "line": null,
+      "log_loss_3way": 0.5886175796770983,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200582.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.44490587203382836,
+        0.0,
+        0.5550941279661716
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.22134797470465145,
+      "game": "NYR @ NYI",
+      "game_number": "0582",
+      "home_goals": 4,
+      "line": 1.5,
+      "log_loss_3way": 0.4044810947152081,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200582.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.6673229984619831,
+        0.0,
+        0.33267700153801694
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.4789410271660436,
+      "game": "NYR @ NYI",
+      "game_number": "0582",
+      "home_goals": 4,
+      "line": 6.0,
+      "log_loss_3way": 0.8021307318957527,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200582.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.44837258381852696,
+        0.16974340654154818,
+        0.38188400963992486
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.39702431208888417,
+      "game": "NYR @ NYI",
+      "game_number": "0582",
+      "home_goals": 4,
+      "line": null,
+      "log_loss_3way": 0.589773291145212,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200582.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.4455470301151631,
+        0.0,
+        0.5544529698848368
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.2143024009227711,
+      "game": "NYR @ NYI",
+      "game_number": "0582",
+      "home_goals": 4,
+      "line": 1.5,
+      "log_loss_3way": 0.39651465280873294,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200582.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.6726604202645431,
+        0.0,
+        0.3273395797354569
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.48380681943952475,
+      "game": "NYR @ NYI",
+      "game_number": "0582",
+      "home_goals": 4,
+      "line": 6.0,
+      "log_loss_3way": 0.7704904319493051,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200582.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.4627860475832419,
+        0.10906298003072197,
+        0.4281509723860361
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 3,
+      "brier_3way": 0.5427523356536894,
+      "game": "NYR @ NYI",
+      "game_number": "0582",
+      "home_goals": 4,
+      "line": 6.0,
+      "log_loss_3way": 0.8728888186781435,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200582.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.41774302063740476,
+        0.16032797242504035,
+        0.42192900693755486
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.13570205308649966,
+      "game": "SEA @ COL",
+      "game_number": "0584",
+      "home_goals": 5,
+      "line": null,
+      "log_loss_3way": 0.3017570566533807,
+      "market": "ML",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200584.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.2604822960265243,
+        0.0,
+        0.7395177039734757
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.4653893001587576,
+      "game": "SEA @ COL",
+      "game_number": "0584",
+      "home_goals": 5,
+      "line": 1.5,
+      "log_loss_3way": 0.6585222784307482,
+      "market": "PL",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200584.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5176156614489036,
+        0.0,
+        0.4823843385510964
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.3472065313312356,
+      "game": "SEA @ COL",
+      "game_number": "0584",
+      "home_goals": 5,
+      "line": 6.5,
+      "log_loss_3way": 0.538980361478432,
+      "market": "OU",
+      "model": "Week 8 Structural",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200584.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5833427479742879,
+        0.0,
+        0.41665725202571213
+      ],
+      "release": "Legacy SegmentChampion (research)"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.11206429576137338,
+      "game": "SEA @ COL",
+      "game_number": "0584",
+      "home_goals": 5,
+      "line": null,
+      "log_loss_3way": 0.2701186907535755,
+      "market": "ML",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200584.HTM",
+      "outcome": "loss",
+      "probabilities_win_push_loss": [
+        0.236711106373754,
+        0.0,
+        0.763288893626246
+      ],
+      "release": "NHL-ML-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.5242450480545823,
+      "game": "SEA @ COL",
+      "game_number": "0584",
+      "home_goals": 5,
+      "line": 1.5,
+      "log_loss_3way": 0.7173968964722571,
+      "market": "PL",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200584.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.4880209730591583,
+        0.0,
+        0.5119790269408417
+      ],
+      "release": "NHL-PL-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.43746374760178525,
+      "game": "SEA @ COL",
+      "game_number": "0584",
+      "home_goals": 5,
+      "line": 6.5,
+      "log_loss_3way": 0.6305251106863508,
+      "market": "OU",
+      "model": "Day-0 Champion",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200584.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.5323122047766345,
+        0.0,
+        0.46768779522336545
+      ],
+      "release": "NHL-OU-DAY0-V1-2026-10-25"
+    },
+    {
+      "away_goals": 4,
+      "brier_3way": 0.5999359084766527,
+      "game": "SEA @ COL",
+      "game_number": "0584",
+      "home_goals": 5,
+      "line": 6.5,
+      "log_loss_3way": 0.793394796239782,
+      "market": "OU",
+      "model": "V15 Conditional Count",
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS0200584.HTM",
+      "outcome": "win",
+      "probabilities_win_push_loss": [
+        0.4523066969203236,
+        0.0,
+        0.5476933030796765
+      ],
+      "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    }
+  ],
+  "source": {
+    "history_cutoff": "575 finals through Dec 19, Buffalo at Seattle corrected on Dec 6. No same-day games.",
+    "preserved_utc": "2026-12-20T13:55:25.918674+00:00",
+    "sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927"
+  }
+}

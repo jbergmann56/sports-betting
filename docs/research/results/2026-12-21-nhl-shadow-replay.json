@@ -1,0 +1,68 @@
+{
+  "metrics_abs_diff": {
+    "posterior_expected_log_growth_shadow": 2.0816681711721685e-17,
+    "sum_shadow_fractions": 1.1102230246251565e-16
+  },
+  "archives": {
+    "NHL_FORWARD_VALIDATION_ADJUSTED_KELLY_SHADOW_FROZEN_20261029.zip": "d30fd82fce5b87602219f73be3e7cb23d6d0e16e0c97a1e466a684f53cb7da92",
+    "NHL_OCT29_FROZEN_CONTINUATION_CORRECTED_2026.zip": "a8dd6b52368b1589da6f6150110d5ff3a7eec753b357d59d8ff2b1e10b94354e",
+    "NHL_FORWARD_SCORE_AND_FREEZE_2026_10_28.zip": "5fcfd939ea528a281ab315c03023e6e3db786bf35c96120021b95b05f09c8ddf",
+    "NHL_RESEARCH_UPGRADE_EXECUTED_2026_10_28.zip": "c60f3d741cd0886d14ac3b32205ffbb0579065910a4be3d5042a83431315a317",
+    "NHL_V15_JOINT_SCORE_ML_PL_RESEARCH_2026_10_27.zip": "744d8c91593d95b0f15c5fcbed5a01dd5b4544f09aa9661da2d5be1c10fe4f99"
+  },
+  "members": {
+    "nhl_rebuild/SOURCE/run.py": "e7f65687571197e61df7e8442fd7cd18a81c738ea5221e9aae267d8128f0c771",
+    "outputs/nhl_oct29_2026/FREEZE_2026_10_29_V2/FREEZE_ATTESTATION.json": "6fae1263d8ef960a8ca97bdd355f7057977014b76d3ba4b95cf2ccc76522ceb1",
+    "outputs/nhl_oct29_2026/SCORED_2026_10_29_V2/ALL_MARKET_RESEARCH_LEDGER.csv": "6e9f6b1c684bf6bdf46aa1f16383c7447c7cbdd40bedb4d313470dd6ed6c6be3",
+    "outputs/nhl_oct29_2026/SCORED_2026_10_29_V2/FROZEN_V15_UNMODIFIED_ENGINE_OUTPUT/matchup_feature_audit.csv": "2f4314c6953baf2a53af867db10ddca7680e7b45d5dc78ff175cd683a8009ab0",
+    "outputs/nhl_oct29_2026/SCORED_2026_10_29_V2/QUOTED_ALL_MARKETS.csv": "51ef77b674997a0baded9eb0fdb2d4c93324a28bfd01068cf9d0d9613e655992",
+    "outputs/nhl_oct29_2026/SETTLED_2026_10_28_V2.csv": "503eb77482c4e8ddc228ca339094b58b9b1337f78e8ac3131a32e4136a2a15b5",
+    "outputs/nhl_oct29_2026/inputs/OFFICIAL_FINALS_2026_10_28.csv": "8808ff24cb4d26fb1eb8f12581330a5f4c3ddc0311e55c3e4b9d2b896087d0c3",
+    "nhl_rebuild/prospective_validation/SETTLED_2026_10_27_V1/OFFICIAL_FINAL_GAME_RESULTS.csv": "09ab630c6629a88d26851888c107d77b4b737944c218d99a86e1c1db3fadf7e0",
+    "nhl_rebuild/prospective_validation/SETTLED_2026_10_27_V1/SETTLEMENT/SETTLED_MODEL_ONLY_CONTRACTS.json": "477fbc38d594d186ed65f51ca7027fde0b9b05e7b50731d9196ffc0118319753",
+    "nhl_rebuild/prospective_validation/2026_10_28_SCORED_V2/ALL_MARKET_RESEARCH_LEDGER.csv": "fe3d62d738548597ee7c13fb58a998c6ee55e04f37d0ca9444c0f3ceb703a6f7",
+    "nhl_rebuild/prospective_validation/2026_10_28_SCORED_V2/QUOTED_ALL_MARKETS.csv": "ebe70fe82ea07062669967a2a6d03cab5a413bb3c5fb538b27f8c767741ad949",
+    "nhl_rebuild/prospective_validation/2026_10_28_SCORED_V2/FROZEN_V15_UNMODIFIED_ENGINE_OUTPUT/matchup_feature_audit.csv": "471e864d4e2924083ba3ad90839f82e8ac7d742c81b1db5cf6df3e905e0b37f0",
+    "nhl_rebuild/prospective_validation/2026_10_28_FREEZE_V2/FREEZE_ATTESTATION.json": "1d378c673d1d72361630bf688255b6873ee829fe8ffa64aa92edba453aa20ecf",
+    "nhl_rebuild/v15_joint_score_research_2026_10_27/OCT27_FROZEN_V15_JOINT_SCORE_CANDIDATES.csv": "7d57c95ec2d84c35cc731da7c022c9ad17d76bd5529c9127b87dd96f5f66502f",
+    "nhl_rebuild/nhl_upgrade_2026_10_28/portfolio_kelly.py": "34ee1e6a9b21d1dadd57d065be6bfca8e82daac90d56557afe902ec10e354e74",
+    "nhl_rebuild/nhl_upgrade_2026_10_28/run_oct27_v2/ALL_MARKET_RESEARCH_LEDGER.csv": "e04fd288e715e7d786b60d045f044e94acdcc2438785438d73f30bc4c79c8218",
+    "nhl_rebuild/nhl_upgrade_2026_10_28/run_oct27_v2/FROZEN_V15_UNMODIFIED_ENGINE_OUTPUT/matchup_feature_audit.csv": "4f993dac8afb06d207f04fad6565662dbcf1cfb5b58f34a3dff3552be98f2629",
+    "nhl_rebuild/nhl_upgrade_2026_10_28/run_oct27_v2/QUOTED_ALL_MARKETS.csv": "a4d953dc0f6becc2d2c1722714266ad56b026c5d98d72f8a0a63759e7f38afb0",
+    "nhl_rebuild/v15_joint_score_challenger.py": "240db4cd6a868296a223148de7ce0bd4bc1f66b7b00020688267319bb6ca4472",
+    "nhl_rebuild/results/OCT27_FROZEN_V15_JOINT_SCORE_CANDIDATES.csv": "7d57c95ec2d84c35cc731da7c022c9ad17d76bd5529c9127b87dd96f5f66502f"
+  },
+  "sha256_archived_replay": {
+    "NHL_JOINT_KELLY_POSTERIOR_SHADOW.csv": [
+      "3152c461fdb52c207fd7e1e999f11757c2e3831a9397b0636c48afbd15b883a7",
+      "3152c461fdb52c207fd7e1e999f11757c2e3831a9397b0636c48afbd15b883a7"
+    ],
+    "NHL_KELLY_PORTFOLIO_PRIOR_SENSITIVITY.csv": [
+      "6d93fb8c4792ee48880d98e784f67d6b4d9e1a3bc037c631948b31f5790210d2",
+      "6d93fb8c4792ee48880d98e784f67d6b4d9e1a3bc037c631948b31f5790210d2"
+    ],
+    "NHL_FORWARD_CHAMPION_CHALLENGER_SCORECARD.csv": [
+      "c633f7226ce1640a745588b035e638b06d44995df6186eb170fabf2036f97b05",
+      "c633f7226ce1640a745588b035e638b06d44995df6186eb170fabf2036f97b05"
+    ],
+    "NHL_PORTFOLIO_RESEARCH_METRICS.json": [
+      "8b61a62b57470abc03cdd43c2d7ad774871083b21bd00545ec9bc8f02f5bc414",
+      "2bc90cfe2449c65b6bbed13ee24f9a0f165af12785a49aab9d620214665a6378"
+    ],
+    "NHL_POSTERIOR_CALIBRATION_RESEARCH.json": [
+      "cf2511fe440c6b3172d3342207bf2053f5abe573b93d2fde9b1603f01f008d81",
+      "cf2511fe440c6b3172d3342207bf2053f5abe573b93d2fde9b1603f01f008d81"
+    ]
+  },
+  "maximum_absolute_error": {
+    "posterior_ev_shadow": 0.0,
+    "posterior_full_kelly_shadow": 0.0,
+    "posterior_joint_fraction_shadow": 0.0,
+    "posterior_p_win": 0.0,
+    "posterior_p_push": 0.0
+  },
+  "release": "NHL_POSTERIOR_JOINT_KELLY_SHADOW_RESEARCH_V1_20261029",
+  "certified": false,
+  "cases": 14,
+  "scenarios": 2500
+}

@@ -1,0 +1,418 @@
+{
+  "added": [
+    "FLA @ DET",
+    "VAN @ LAK"
+  ],
+  "comparisons": {
+    "ML Day-0 Champion": {
+      "changed": 9,
+      "delta": [
+        -0.017713459102220122,
+        -0.018636396827363032,
+        0.0029404830496405176,
+        0.0
+      ],
+      "early": [
+        0.4520070345853167,
+        0.6435538365468112,
+        0.4912189083027616,
+        0.0
+      ],
+      "games": [
+        "ANA @ BUF",
+        "EDM @ OTT",
+        "MTL @ CBJ",
+        "NJD @ BOS",
+        "NSH @ SEA",
+        "PIT @ TBL",
+        "STL @ DAL",
+        "UTA @ CHI",
+        "VGK @ TOR",
+        "WPG @ MIN",
+        "WSH @ COL"
+      ],
+      "late": [
+        0.4342935754830966,
+        0.6249174397194482,
+        0.4941593913524021,
+        0.0
+      ],
+      "n": 11,
+      "omit_one_ranges": [
+        [
+          -0.022189879425618602,
+          -0.013731366224879476
+        ],
+        [
+          -0.023234525890232133,
+          -0.014531870881913295
+        ]
+      ],
+      "pushes": 0,
+      "wins": 7
+    },
+    "ML Week 8 Structural": {
+      "changed": 9,
+      "delta": [
+        -0.026720826780122203,
+        -0.02839011111670992,
+        0.006683569410402338,
+        0.0
+      ],
+      "early": [
+        0.44744607070578074,
+        0.6383555076419956,
+        0.4959428239018127,
+        0.0
+      ],
+      "games": [
+        "ANA @ BUF",
+        "EDM @ OTT",
+        "MTL @ CBJ",
+        "NJD @ BOS",
+        "NSH @ SEA",
+        "PIT @ TBL",
+        "STL @ DAL",
+        "UTA @ CHI",
+        "VGK @ TOR",
+        "WPG @ MIN",
+        "WSH @ COL"
+      ],
+      "late": [
+        0.4207252439256585,
+        0.6099653965252857,
+        0.502626393312215,
+        0.0
+      ],
+      "n": 11,
+      "omit_one_ranges": [
+        [
+          -0.03209134955061815,
+          -0.01894613416482597
+        ],
+        [
+          -0.03395764367579288,
+          -0.02041497011907234
+        ]
+      ],
+      "pushes": 0,
+      "wins": 7
+    },
+    "OU Day-0 Champion": {
+      "changed": 7,
+      "delta": [
+        -0.001563931737877253,
+        -0.0019120881268797569,
+        0.0017228657742660457,
+        0.0
+      ],
+      "early": [
+        0.4841585700078846,
+        0.6994008485903378,
+        0.4910017837757873,
+        0.02656559118316067
+      ],
+      "games": [
+        "ANA @ BUF",
+        "MTL @ CBJ",
+        "NJD @ BOS",
+        "NSH @ SEA",
+        "STL @ DAL",
+        "UTA @ CHI",
+        "VGK @ TOR",
+        "WPG @ MIN",
+        "WSH @ COL"
+      ],
+      "late": [
+        0.4825946382700073,
+        0.6974887604634581,
+        0.49272464955005335,
+        0.02656559118316067
+      ],
+      "n": 9,
+      "omit_one_ranges": [
+        [
+          -0.006273818056438556,
+          0.004518582987516333
+        ],
+        [
+          -0.006787475934159862,
+          0.00487660699885599
+        ]
+      ],
+      "pushes": 0,
+      "wins": 5
+    },
+    "OU V15 Conditional Count": {
+      "changed": 7,
+      "delta": [
+        -0.0006330868232076366,
+        -0.0006635556049646225,
+        0.0005094421527177416,
+        3.764714653407059e-05
+      ],
+      "early": [
+        0.46160064182346416,
+        0.6937775035538005,
+        0.4430853751077833,
+        0.05147518762816751
+      ],
+      "games": [
+        "ANA @ BUF",
+        "MTL @ CBJ",
+        "NJD @ BOS",
+        "NSH @ SEA",
+        "STL @ DAL",
+        "UTA @ CHI",
+        "VGK @ TOR",
+        "WPG @ MIN",
+        "WSH @ COL"
+      ],
+      "late": [
+        0.4609675550002565,
+        0.6931139479488359,
+        0.443594817260501,
+        0.05151283477470158
+      ],
+      "n": 9,
+      "omit_one_ranges": [
+        [
+          -0.0019414002609908845,
+          0.0014580225999704308
+        ],
+        [
+          -0.0020804838974228385,
+          0.0018520529843679828
+        ]
+      ],
+      "pushes": 0,
+      "wins": 5
+    },
+    "OU Week 8 Structural": {
+      "changed": 7,
+      "delta": [
+        -0.0020171185425714353,
+        -0.0019985320409757015,
+        0.0012656521653392544,
+        0.0
+      ],
+      "early": [
+        0.5075326746179236,
+        0.7445105330586491,
+        0.516060805145364,
+        0.056530746981061
+      ],
+      "games": [
+        "ANA @ BUF",
+        "MTL @ CBJ",
+        "NJD @ BOS",
+        "NSH @ SEA",
+        "STL @ DAL",
+        "UTA @ CHI",
+        "VGK @ TOR",
+        "WPG @ MIN",
+        "WSH @ COL"
+      ],
+      "late": [
+        0.5055155560753521,
+        0.7425120010176735,
+        0.5173264573107033,
+        0.056530746981061
+      ],
+      "n": 9,
+      "omit_one_ranges": [
+        [
+          -0.006499562517572666,
+          0.003406088816444844
+        ],
+        [
+          -0.007356595838060184,
+          0.0045214727612732375
+        ]
+      ],
+      "pushes": 0,
+      "wins": 5
+    },
+    "PL Day-0 Champion": {
+      "changed": 9,
+      "delta": [
+        -0.009732748511145112,
+        -0.010526563454367376,
+        0.005176745743476399,
+        0.0
+      ],
+      "early": [
+        0.4936774437742346,
+        0.6871749166047905,
+        0.5070956222360744,
+        0.0
+      ],
+      "games": [
+        "ANA @ BUF",
+        "EDM @ OTT",
+        "MTL @ CBJ",
+        "NJD @ BOS",
+        "NSH @ SEA",
+        "PIT @ TBL",
+        "STL @ DAL",
+        "UTA @ CHI",
+        "VGK @ TOR",
+        "WPG @ MIN",
+        "WSH @ COL"
+      ],
+      "late": [
+        0.4839446952630895,
+        0.6766483531504232,
+        0.5122723679795508,
+        0.0
+      ],
+      "n": 11,
+      "omit_one_ranges": [
+        [
+          -0.013514472499639343,
+          -0.00785614981177574
+        ],
+        [
+          -0.014460076278713213,
+          -0.008530630664434597
+        ]
+      ],
+      "pushes": 0,
+      "wins": 7
+    },
+    "PL Week 8 Structural": {
+      "changed": 9,
+      "delta": [
+        -0.013028977649047774,
+        -0.01385301798526572,
+        0.003753938263298133,
+        0.0
+      ],
+      "early": [
+        0.487989364057309,
+        0.682469992470834,
+        0.49909808323541444,
+        0.0
+      ],
+      "games": [
+        "ANA @ BUF",
+        "EDM @ OTT",
+        "MTL @ CBJ",
+        "NJD @ BOS",
+        "NSH @ SEA",
+        "PIT @ TBL",
+        "STL @ DAL",
+        "UTA @ CHI",
+        "VGK @ TOR",
+        "WPG @ MIN",
+        "WSH @ COL"
+      ],
+      "late": [
+        0.4749603864082612,
+        0.6686169744855682,
+        0.5028520214987126,
+        0.0
+      ],
+      "n": 11,
+      "omit_one_ranges": [
+        [
+          -0.015986759214563225,
+          -0.01138374735655868
+        ],
+        [
+          -0.017045781202678238,
+          -0.012001652992806516
+        ]
+      ],
+      "pushes": 0,
+      "wins": 7
+    }
+  },
+  "input_sha256": "85cf11e5a5684d6dd90e37e0ce556cf58bea087bf0cb397121f4e007d9adcd16",
+  "order": [
+    "Brier",
+    "log loss",
+    "mean win",
+    "mean push"
+  ],
+  "outcome_sha256": "e4d527d80ce320e4ba74f01aad265134198f2aa90e2a39fce3e640d704498745",
+  "releases": [
+    {
+      "forecast_version": "NHL-ML-DAY0-V1-2026-10-25",
+      "market": "ML",
+      "model": "Day-0 Champion"
+    },
+    {
+      "forecast_version": "NHL-PL-DAY0-V1-2026-10-25",
+      "market": "PL",
+      "model": "Day-0 Champion"
+    },
+    {
+      "forecast_version": "NHL-OU-DAY0-V1-2026-10-25",
+      "market": "OU",
+      "model": "Day-0 Champion"
+    },
+    {
+      "forecast_version": "Legacy SegmentChampion (research)",
+      "market": "ML",
+      "model": "Week 8 Structural"
+    },
+    {
+      "forecast_version": "Legacy SegmentChampion (research)",
+      "market": "PL",
+      "model": "Week 8 Structural"
+    },
+    {
+      "forecast_version": "Legacy SegmentChampion (research)",
+      "market": "OU",
+      "model": "Week 8 Structural"
+    },
+    {
+      "forecast_version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "market": "OU",
+      "model": "V15 Conditional Count"
+    }
+  ],
+  "runs": [
+    {
+      "archive": "NHL_RUN_EVIDENCE_2026-12-11_12.zip",
+      "archive_sha256": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1",
+      "date": "2026-12-12",
+      "latest_history": "2026-12-10",
+      "lead_minutes": 1349.0410955333332,
+      "member_sha256": {
+        "daily_receipt.json": "6c67298277ca2e361827eb55a000637e93e008108417247bbaf17fc3025f9ad0",
+        "run/scored/all_scored.csv": "ef8faca563800b7b8cacdb7621ca2913b7961b431971e075184fc0d7a92a7a3c",
+        "run/scored/pregame_features.csv": "8a833e8471d93852e170603ada7a107b29a986e66c3d21921b231c215b182c98",
+        "run/scored/v15_features.csv": "f6a1889685a52ea7060dc79858863e692b28a830c165c8b2172060236b68df19"
+      },
+      "quote_status": "SAVED_INPUT_UNVERIFIED",
+      "run_started_utc": "2026-12-11T19:30:57.534268+00:00"
+    },
+    {
+      "archive": "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip",
+      "archive_sha256": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba",
+      "date": "2026-12-12",
+      "first_game_start_utc": "2026-12-12T18:00:00+00:00",
+      "latest_history": "2026-12-11",
+      "lead_minutes": 17.60703446666667,
+      "live_certified": false,
+      "member_sha256": {
+        "daily_receipt.json": "bd2e4adcad11ed2d5cfb5ca5d56d36a249b69257c55da6c5f3c7efde2367bfb5",
+        "run/scored/all_scored.csv": "97356393a287d982e5c5b8bda543dbb7fbc06cf933b41cdc708fa340f55e3b06",
+        "run/scored/pregame_features.csv": "4db559cecbaa07b612767ace3cd37fa1960ba14c7394dc57f69afb4df725ad45",
+        "run/scored/v15_features.csv": "918dacee55f69266ceb9855180ba6255a37ba2a49ba05980862544045d575077"
+      },
+      "quote_source": "Bovada user pasted",
+      "quote_status": "SAVED_INPUT_UNVERIFIED",
+      "run_started_utc": "2026-12-12T17:42:23.577932+00:00"
+    }
+  ],
+  "totals_excluded": [
+    "EDM @ OTT",
+    "PIT @ TBL"
+  ],
+  "v15_changed_fields": {
+    "market_no_vig_over_p": 7
+  }
+}
