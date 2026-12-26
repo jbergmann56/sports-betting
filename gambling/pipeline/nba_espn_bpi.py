@@ -219,8 +219,22 @@ def _match(games: list[dict], away: str, home: str) -> Optional[dict]:
     return hits[0] if len(hits) == 1 else None
 
 
-def apply_capture(rows: list[dict], cap: Optional[dict], events: dict) -> dict:
-    """Write ESPN BPI EV/Status on full-market rows. ``events`` maps Bovada event id -> (away, home, start UTC)."""
+def board_started(capture_dir: Path) -> Optional[str]:
+    """When our first Bovada request of that capture was sent (``manifest.json`` ``started_utc``), or None."""
+    try:
+        return json.loads((Path(capture_dir) / "manifest.json").read_text(encoding="utf-8"))["started_utc"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def apply_capture(rows: list[dict], cap: Optional[dict], events: dict, board_started_utc: Optional[str] = None) -> dict:
+    """Write ESPN BPI EV/Status on full-market rows. ``events`` maps Bovada event id -> (away, home, start UTC).
+
+    Chronology reference: ``board_started_utc`` (when we sent our first Bovada request for the board) when known.
+    "Quote As-Of UTC" is the Bovada CDN snapshot time (server Date minus Age), which can precede our request by
+    seconds or minutes, so a BPI pull taken just before the board can be "after" it although both were in hand
+    together before any price was seen (2026-12-26 7:00 AM: snapshot 13:04:17, BPI 13:04:17.9-18.7, board request
+    13:04:21.3). Without a board time (pasted boards) the quote as-of time is the reference."""
     counts = dict(rows=0, valid=0, by_reason={})
 
     def mark(row, ev, status):
@@ -259,19 +273,23 @@ def apply_capture(rows: list[dict], cap: Optional[dict], events: dict) -> dict:
                             f"post-tip values are never used ({ref})")
             continue
         quote = _utc(row["Quote As-Of UTC"])
-        if got > quote:
-            mark(row, None, f"UNAVAILABLE_CHRONOLOGY: BPI retrieved {g['retrieved_utc']}, after the Bovada quote "
-                            f"{quote.isoformat()}; capture BPI before the board ({ref})")
+        board = _utc(board_started_utc) if board_started_utc else None
+        anchor, what = (board, "the Bovada board request") if board else (quote, "the Bovada quote")
+        if got > anchor:
+            mark(row, None, f"UNAVAILABLE_CHRONOLOGY: BPI retrieved {g['retrieved_utc']}, after {what} "
+                            f"{anchor.isoformat()}; capture BPI before the board ({ref})")
             continue
-        if quote - got > MAX_AGE:
+        if anchor - got > MAX_AGE:
             mark(row, None, f"UNAVAILABLE_STALE: BPI retrieved {g['retrieved_utc']}, more than "
-                            f"{MAX_AGE.total_seconds() / 3600:g} h before the Bovada quote {quote.isoformat()} ({ref})")
+                            f"{MAX_AGE.total_seconds() / 3600:g} h before {what} {anchor.isoformat()} ({ref})")
             continue
         odds = float(row["American Odds"])
         if abs(odds) < 100:
             raise ValueError("Invalid quoted American odds")
         p = g["home_win_p"] if row.get("Side") == "Home" else 1 - g["home_win_p"]
         ev = net_multiple(odds) * p - (1 - p)
-        mark(row, ev, f"SUPPLIED_UNCERTIFIED: {ref}; {METHOD}; p_win {p:.3f}; retrieved {g['retrieved_utc']}")
+        timing = (f"retrieved {g['retrieved_utc']}; board request {anchor.isoformat()}; Bovada snapshot "
+                  f"{quote.isoformat()}" if board else f"retrieved {g['retrieved_utc']}")
+        mark(row, ev, f"SUPPLIED_UNCERTIFIED: {ref}; {METHOD}; p_win {p:.3f}; {timing}")
         counts["valid"] += 1
     return counts

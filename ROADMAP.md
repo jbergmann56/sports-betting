@@ -5,6 +5,11 @@
 - [x] Shared launcher, deployed-engine lookup, price audit and Forecast Card comparison with separate D&T evidence. See [verification](docs/betsheets/nba-shared.md).
 - [ ] Verify deployment receipt and cross-client acceptance against one sealed scheduled run.
 
+## NBA · ESPN BPI chronology reference · December 26, 2026
+
+- [x] The first live BPI run (12/26 7:00 AM) produced no BPI EV: all 28 moneylines were `UNAVAILABLE_CHRONOLOGY`. The rule compared the BPI pull (13:04:17.9–18.7) with Bovada's CDN snapshot time (13:04:17), not with our board request (13:04:21.3). `apply_capture` now uses the capture manifest's `started_utc` when there is one, records it as `chronology_reference`, and names the request and snapshot times in each status. Pasted boards keep the quote as-of rule. Tests: `test_board_request_time_is_the_reference_when_known`, `test_board_started_reads_the_capture_manifest`, and an end-to-end run with a capture manifest.
+- [ ] The next scheduled NBA run after a deploy should show BPI EV on the moneylines.
+
 ## NBA · ESPN BPI free pregame comparison · December 26, 2026
 
 - [x] `gambling/pipeline/nba_espn_bpi.py`: captures ESPN's public BPI Matchup Predictor (scoreboard plus each event's summary) before the Bovada board, from `morning NBA` and the intraday refresh. Every response's bytes, URL, status, hash and own retrieval time are recorded. `daily NBA` uses the newest prior capture to fill `ESPN BPI EV` / `ESPN BPI Status` (v1 `nba_espn_bpi_*`) for moneylines, with pregame, before-quote, 2-hour-age and identity checks. Comparison only: no probability, tier, authorization or Kelly change. The files are sealed in the run's `inputs/espn_bpi/`.
