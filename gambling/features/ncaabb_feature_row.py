@@ -10,13 +10,12 @@ list), the same way the frozen Nov-1-2026 golden fixture's
 (``gambling/betsheets/ncaabb_operational/bovada_paste.py``) instead of the raw Bovada API
 JSON that fixture used, since that raw API isn't reachable from this session.
 
-Disclosed convention, not a canonical source: there is no existing NCAABB "week" code
-anywhere in this repo for real production dates (``check_week_boundaries.py`` only ever
-assigns synthetic week numbers in its own test harness). ``season_week`` here is defined
-as ``1 + weeks since the current season's first scheduled game date`` — a standard,
-reasonable definition, but a Claude-made one. It decides the week-8 early/late cutover in
-``legacy_models/ncaabb_v4/ncaabb_models.py::week_early``, so flag it for Berg to confirm
-rather than treat it as settled.
+Calendar convention, not an original WEEK code: no NCAABB week source exists in this repo
+for real production dates. ``season_week`` is ``1 + whole weeks since the current
+season's first scheduled game date`` (Berg confirmed 2026-12-23, docs/sports/ncaabb.md),
+computed by ``gambling.features.ncaabb_calendar`` -- the same arithmetic the manual
+``daily_features`` path uses, anchored 2026-11-01 for 2027. It decides the week-8
+early/late cutover in ``legacy_models/ncaabb_v4/ncaabb_models.py::week_early``.
 """
 from __future__ import annotations
 
@@ -28,6 +27,7 @@ from typing import Optional
 
 import pandas as pd
 
+from gambling.features.ncaabb_calendar import season_week as calendar_season_week
 from gambling.features.ncaabb_current_srs import (
     SeasonRatings,
     d1_final_games,
@@ -74,7 +74,7 @@ def season_start_date(schedule: pd.DataFrame) -> date:
 
 def season_week_for(schedule: pd.DataFrame, as_of_date: date) -> tuple[int, str]:
     start = season_start_date(schedule)
-    week = 1 + (as_of_date - start).days // 7
+    week = calendar_season_week(as_of_date, start)  # shared arithmetic; refuses pre-start dates
     reason = (
         f"Disclosed convention: 1 + weeks since the current season's first scheduled "
         f"game ({start.isoformat()}). No canonical NCAABB week code exists in this repo."

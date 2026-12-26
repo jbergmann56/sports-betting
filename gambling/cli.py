@@ -376,6 +376,7 @@ _NCAABB_MANUAL_ONLY = ("ncaabb_sources", "ncaabb_mode", "ncaabb_root", "ncaabb_o
                        "ncaabb_payload_only", "ncaabb_previous")
 _NCAABB_MANUAL_REQUIRED = ("date", "board", "ncaabb_sources", "ncaabb_mode", "as_of", "ncaabb_root",
                            "ncaabb_history", "ncaabb_out")
+_NCAABB_COMPARISON_FLAGS = ("ncaabb_comparisons", "ncaabb_comparisons_sha256")
 _NCAABB_FLAG = {"date": "--date", "board": "--board", "as_of": "--as-of", "ncaabb_sources": "--ncaabb-sources",
                 "ncaabb_mode": "--ncaabb-mode", "ncaabb_root": "--ncaabb-root", "ncaabb_history": "--ncaabb-history",
                 "ncaabb_out": "--ncaabb-out"}
@@ -389,7 +390,8 @@ def _ncaabb_route(args) -> bool:
     capture route's optional verified-cash config.
     """
     from .pipeline.common import PipelineError
-    given = [name for name in _NCAABB_MANUAL_ONLY + ("ncaabb_history",) if getattr(args, name, None)]
+    given = [name for name in _NCAABB_MANUAL_ONLY + ("ncaabb_history",) + _NCAABB_COMPARISON_FLAGS
+             if getattr(args, name, None)]
     if args.sport != "NCAABB":
         if given:
             raise PipelineError("--ncaabb-* options are for the NCAABB sport only")
@@ -397,6 +399,11 @@ def _ncaabb_route(args) -> bool:
     manual = bool(args.board) or any(getattr(args, n, None) for n in _NCAABB_MANUAL_ONLY)
     if not manual:
         return False
+    comparison = [flag for flag, name in (("--ncaabb-comparisons", "ncaabb_comparisons"),
+                                          ("--ncaabb-comparisons-sha256", "ncaabb_comparisons_sha256"))
+                  if getattr(args, name, None)]
+    if comparison:
+        raise PipelineError(f"{', '.join(comparison)} are capture-route only; the manual board route cannot use them")
     mixed = [flag for flag, value in (("--capture", args.capture), ("--current-schedule", args.current_schedule),
                                       ("--prior-schedule", args.prior_schedule), ("--week", args.week),
                                       ("--received-at", args.received_at)) if value]
@@ -538,7 +545,10 @@ def cmd_daily(args, paths: Paths) -> int:
                                  prior_schedule_path=getattr(args, "prior_schedule", None),
                                  python_executable=getattr(args, "python", None),
                                  history_config=Path(args.ncaabb_history) if getattr(args, "ncaabb_history", None)
-                                 else None)
+                                 else None,
+                                 comparisons_path=Path(args.ncaabb_comparisons)
+                                 if getattr(args, "ncaabb_comparisons", None) else None,
+                                 comparisons_sha256=getattr(args, "ncaabb_comparisons_sha256", None))
         else:
             from .pipeline.nfl import run_nfl_daily
             games = Path(args.schedule) if args.schedule else paths.data_dir / "nfl" / "nflverse_games.csv"
@@ -1126,6 +1136,11 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--ncaabb-root", help="NCAABB manual route: pinned model/release root")
     daily.add_argument("--ncaabb-history", help="NCAABB: cash history config. Manual route: required. Capture "
                        "route: optional, adds verified cash columns (absent = cash labelled unavailable)")
+    daily.add_argument("--ncaabb-comparisons", help="NCAABB capture route: optional research-only comparison "
+                       "evidence bundle (V5 shadow scores, T-Rank moneyline benchmark); needs "
+                       "--ncaabb-comparisons-sha256")
+    daily.add_argument("--ncaabb-comparisons-sha256", help="NCAABB capture route: operator-pinned SHA256 of the "
+                       "--ncaabb-comparisons bundle")
     daily.add_argument("--ncaabb-out", help="NCAABB manual route: NEW output folder")
     daily.add_argument("--ncaabb-retrospective", help="NCAABB manual route: retrospective file")
     daily.add_argument("--ncaabb-payload-only", action="store_true", help="NCAABB manual route: no workbook")

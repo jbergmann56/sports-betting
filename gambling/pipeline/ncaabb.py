@@ -16,8 +16,11 @@ Output and recording as for NBA/NHL (``gambling/pipeline/common.py``, ``record.p
 Capture and manual research use the shared V4 executor with distinct pinned input
 profiles. The shared publisher writes the master and interactive views before the
 capture seal. Original linked cash requires an explicit history configuration.
-The season-week convention, prior bootstrap and lack of current slopes remain
-limitations of this capture adapter. See docs/sports/ncaabb.md.
+Optional research comparisons (frozen V5 shadow scores, T-Rank moneyline benchmark) are attached
+only from an operator-pinned, hash-linked evidence bundle (``gambling.betsheets.ncaabb.capture_comparisons``);
+they never change V4 rows, cash or authority. The season-week convention (1 + whole weeks since the first
+scheduled game, confirmed 2026-12-23; independent feature certification pending), the prior bootstrap and the
+lack of current slopes remain limitations of this capture adapter. See docs/sports/ncaabb.md.
 """
 from __future__ import annotations
 
@@ -66,6 +69,22 @@ def _add_cash(rows: list[dict], history_config: Optional[Path]) -> dict:
     return {"status": "ADDED", **(info if isinstance(info, dict) else {"result": info})}
 
 
+def _load_comparisons(path: Optional[Path], pinned_sha256: Optional[str], quotes_csv: Path, slate: str):
+    """Optional research comparison bundle (capture_comparisons.py); None unless explicitly requested.
+
+    Needs both the file and the operator-pinned SHA256, and fails closed (PipelineError) otherwise.
+    """
+    if path is None and pinned_sha256 is None:
+        return None
+    if path is None or pinned_sha256 is None:
+        raise PipelineError("--ncaabb-comparisons and --ncaabb-comparisons-sha256 must be given together")
+    from gambling.betsheets.ncaabb.capture_comparisons import ComparisonError, load_bundle
+    try:
+        return load_bundle(Path(path), pinned_sha256, sha(quotes_csv), slate)
+    except ComparisonError as exc:
+        raise PipelineError(f"--ncaabb-comparisons rejected: {exc}") from exc
+
+
 def run_ncaabb_daily(
     slate: str,
     quotes_csv: Path,
@@ -80,10 +99,13 @@ def run_ncaabb_daily(
     model_path: Path = MODEL_PATH,
     now: Optional[datetime] = None,
     history_config: Optional[Path] = None,
+    comparisons_path: Optional[Path] = None,
+    comparisons_sha256: Optional[str] = None,
 ) -> dict:
     started = now or datetime.now(timezone.utc)
     slate_date = Date.fromisoformat(slate)
     quotes_csv = Path(quotes_csv)
+    comparison_bundle = _load_comparisons(comparisons_path, comparisons_sha256, quotes_csv, slate)
     # Season label and schedule default: inferred from the slate date and fetched
     # straight from the sportsdataverse GitHub release (reachable even where Bovada/
     # ESPN are not) when no local copy is given -- pandas.read_csv reads a URL directly.
@@ -113,6 +135,13 @@ def run_ncaabb_daily(
         None, lambda frame: scored_inputs.append(frame.copy()),
     )
     cash = _add_cash(rows, history_config)
+    comparisons = None
+    if comparison_bundle is not None:
+        from gambling.betsheets.ncaabb.capture_comparisons import ComparisonError, apply_comparisons
+        try:
+            comparisons = apply_comparisons(rows, comparison_bundle)   # all-or-nothing; research fields only
+        except ComparisonError as exc:
+            raise PipelineError(f"--ncaabb-comparisons rejected: {exc}") from exc
     # Persist those exact inputs -- item C's master sheet (below) joins them back in on event_id.
     # Best-effort: a save failure here must never block the betsheet itself (features.csv is purely
     # an enrichment, not part of the scored contract).
@@ -146,11 +175,13 @@ def run_ncaabb_daily(
             "ncaabb_history_config_sha256": sha(history_config) if history_config else None,
         },
         "cash": cash,
+        **({"comparisons": comparisons} if comparisons is not None else {}),
         "pregame_check": {"utc": check_utc.isoformat(), "basis": check_basis},
         "season_labels": {"current": current_season_label, "prior": prior_season_label},
         "known_gaps": [
-            "season_week is a disclosed, Claude-made convention (1 + weeks since the current "
-            "season's first scheduled game) -- not a canonical source in this repo.",
+            "season_week = 1 + whole weeks since the current season's first scheduled game "
+            "(whole 7-day weeks; convention confirmed by Berg on 2026-12-23). Independent feature "
+            "certification is pending; it is not a canonical source in this repo.",
             "srs_slope_28d not computed.",
             "Prior-season anchor is a zero-prior bootstrap, not the original historical "
             "NCAABB_DB_CLEAN_REBUILT_2021_2025.csv reconstruction (not present in this checkout).",

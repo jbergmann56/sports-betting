@@ -1,5 +1,5 @@
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import importlib.util
 
 HAS_DEPS = all(importlib.util.find_spec(m) is not None for m in ("numpy", "pandas", "scipy"))
@@ -80,6 +80,25 @@ class FeatureRows(unittest.TestCase):
         assert week == 7, week
         assert "disclosed" in reason.lower() or "convention" in reason.lower()
 
+    def test_season_week_for_refuses_dates_before_first_scheduled_game(self):
+        with self.assertRaisesRegex(ValueError, "precedes"):
+            season_week_for(_current_schedule(), date(2026, 11, 4))
+
+    def test_manual_and_capture_week_arithmetic_agree_for_56_days(self):
+        from gambling.betsheets.ncaabb_operational import daily_features
+
+        schedule = _schedule([
+            dict(id=1, date="2026-11-01T18:00:00Z", status_type_name="STATUS_SCHEDULED",
+                 away_id=101, home_id=102),
+        ])
+        for n in range(56):
+            day = date(2026, 11, 1) + timedelta(days=n)
+            manual = daily_features.season_week(day)
+            capture, _ = season_week_for(schedule, day)
+            self.assertEqual((day, capture), (day, manual))
+            self.assertEqual(manual, 1 + n // 7)
+        self.assertEqual(season_week_for(schedule, date(2026, 12, 19))[0], 7)
+        self.assertEqual(season_week_for(schedule, date(2026, 12, 20))[0], 8)
 
     def test_build_feature_rows_ready_game_has_full_v4_schema(self):
         board = [dict(
