@@ -2,6 +2,18 @@
 
 Use the [shared eight-column betsheet](all-sports-inline.md) directly in chat with nfelo in the external EV column. This replaces the earlier NFL review template for all new boards and refreshes.
 
+## NFL shared publication · December 26, 2026
+
+Use the exact recorded and pinned NFL run for both the full review and its compact companion. For nfl/5 the scheduled publisher and both assistants use the same command path, `scripts.nfl_inline.export_inline`. Open the matching `data/daily/NFL/inline/<season-Www>/<run_id>.html` or regenerate it to a new private location with the command below. Preserve the eight columns, ten filters, Central sort and expanded details. Never substitute a nearby run.
+
+~~~text
+python -m scripts.nfl_inline RUN_DIR DATA_DIR PRIVATE_HTML
+~~~
+
+Keep the sealed ticket status, strict sample, 4W and tracked YTD coverage, opening and change from open. Phase 8 inputs are refused for nfl/5. Only an explicit retrospective request may refresh account fields. The overlay uses the shared NFL snapshot and row functions and keeps the sealed values if the link runs disagree. See the [verification and rollout plan](../handoff/NFL_BETSHEET_PARITY_2026-12-26.md).
+
+## Historical nfl/4
+
 Verify the sealed v4 archive against the actual board. Keep user read time separate from the feed timestamp and report mismatches or exclusions. Read the verified review payload after `const data=` in betsheet_interactive.html. Match ledger entries by unique contract ID and release ID. Keep roles separate, including shadow. Preserve conditional probability, diagnostic Kelly, prior prices and verified settlement cutoffs. Retain the complete Excel, CSV and JSON exports.
 ## Phase 11 verification
 
@@ -14,7 +26,7 @@ node tests/nfl_phase11_browser.cjs PRIVATE_HTML
 
 Requires the NFL environment including openpyxl, and Node with Playwright and Chromium for browser checks. CHROME_PATH may point to a local Chrome installation. The browser fixture expects a mixed board with positive EV. Embed the generated section using the shared in-chat protocol. The board ID derives from the run ID. Saved filter and sort settings use host widget state. Reset restores positive EV, all roles and start time. Standalone files support filtering within the open page.
 
-The renderer verifies the archive, pinned inputs, replay, run identity and row parity. The full CSV, JSON and workbook retain the original Adjusted Kelly value, including null. Display the existing review diagnostic with an asterisk when applicable. Show original release permission separately from the individual signal status. Show the original segment sample and P&L per bet in expanded details, with its own coverage. The 4W column requires the last complete four-week settlement window. Use the Phase 8 cumulative window for YTD only when it starts January 1 Central of the cutoff year. Otherwise leave YTD unavailable. Match original signal cohorts by release, role, market, tier and segment. Never sum across overlapping groups.
+The renderer verifies the archive, pinned inputs, replay, run identity and row parity. The full CSV, JSON and workbook retain the original Adjusted Kelly value, including null. Display the existing review diagnostic with an asterisk when applicable. Show original release permission separately from the individual signal status. Show the original segment sample and P&L per bet in expanded details, with its own coverage. The 4W column requires the last complete four-week settlement window. Use the Phase 8 cumulative window only when its start matches the [tracked cash rule](tracked-cash.md). In subsequent years a complete calendar YTD window also qualifies. Otherwise leave YTD unavailable. Match original signal cohorts by release, role, market, tier and segment. Never sum across overlapping groups.
 
 ### December 19, 2026 evidence
 
@@ -73,6 +85,6 @@ The inline board now shows actual wager status per contract. It applies in both 
 
 Evidence: Week 16 `20261222T133110Z` on link run 4: 384 `NOT_BET` (no Week 16 NFL tickets by the 12/22 10:11 CT cutoff). Week 15 `20261219T011116Z`: NE ML `SETTLED_WIN` on all four releases, 356 `NOT_BET`. Browser checks passed. Tests: `tests/test_nfl_inline_bet_status.py` (8).
 
-## December 22, 2026: calendar YTD window
+## Historical December 22 calendar rule (superseded by tracked cash)
 
 Phase 8 now adds a `ytd` window, starting January 1 Central of the cutoff's year, but only when the reconciled export coverage reaches back to that date. The inline YTD column uses it. Before, YTD needed the export itself to start on January 1, and coverage starts 2026-09-20, so the column could never fill. 2026 boards are unchanged: the 12/22 board was rebuilt and its rows are identical. From the first reconciled export in 2027, YTD covers January 1 through the cutoff, and 4W keeps advancing with each complete Monday–Sunday week. Test: `CalendarYTD` in `tests/test_nfl_inline_bet_status.py`.

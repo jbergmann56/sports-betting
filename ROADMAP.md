@@ -271,6 +271,9 @@ Approved December 19, 2026. Apply the [permanent all-sport work split](docs/engi
 
 ### NFL Phase 11 — Betsheet completeness and usability
 
+- [x] [Reconcile the NFL full and compact views](docs/handoff/NFL_BETSHEET_PARITY_2026-12-26.md) on Week 15 and Week 16 archives. Use one compact renderer and shared ticket and cash logic.
+- [ ] After review and deployment, verify the first scheduled companion against its pinned run and the on-demand command. Keep the existing evidence gates unchanged.
+
 - [x] Verify the common eight-column NHL-style chat view, persistent board-specific filters and sorting, Central chronology, positive EV default and all rows.
 - [x] Distinguish release roles and permissions, Full and Adjusted Kelly, original segment sample and P&L per bet in details, prior values, missing data and blocked reasons.
 - [x] Verify desktop and mobile interaction and parity with the full HTML, CSV, JSON and Excel records.

@@ -192,12 +192,10 @@ def verify_receipt(db, receipt, quote, external):
 def local_capture(recorded, data):
     """A recorded capture path (often Windows) mapped onto this data folder; the caller still checks its hash."""
     path = Path(recorded)
-    if path.is_file():
-        return path
     parts = str(recorded).replace("\\", "/").split("/")
     if "captures" in parts:
         mapped = Path(data).joinpath(*parts[parts.index("captures"):])
-        if mapped.is_file():
+        if mapped.is_file() and mapped.resolve().is_relative_to((Path(data) / "captures").resolve()):
             return mapped
     return path
 
