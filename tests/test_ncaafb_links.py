@@ -1,3 +1,4 @@
+import importlib.util
 """NCAAFB sealed-run rows, ticket linking and 4W/YTD cash cells (synthetic fixtures only; no account data)."""
 import csv
 import hashlib
@@ -378,6 +379,26 @@ class RunSeal(unittest.TestCase):
             (run / "daily_betsheet" / "all.csv").write_text("a\n2\n", encoding="utf-8")
             self.assertEqual(run_archive.verify(run)["status"], "MODIFIED")
         cli._seal_ncaafb_run(P(d) / "missing")  # must not raise
+
+
+class RefreshErrorRecord(unittest.TestCase):
+    @unittest.skipUnless(__import__('importlib').util.find_spec('numpy'), 'numpy not installed (offline CI)')
+    def test_failed_publication_leaves_the_cause_in_the_run_folder(self):
+        import argparse, importlib.util, tempfile
+        from pathlib import Path as P
+        from unittest import mock
+        from gambling import cli
+        with tempfile.TemporaryDirectory() as d:
+            run = P(d)
+            args = argparse.Namespace(replay=None, include_phases=True)
+            with mock.patch("gambling.betsheets.ncaafb.bowls.refresh", return_value={"output": str(run), "status": "OK"}), \
+                    mock.patch("gambling.betsheets.ncaafb.morning_phases.publish_daily", side_effect=ValueError("boom")):
+                try:
+                    rc = cli.cmd_ncaafb_refresh(args, None)
+                except ImportError as exc:
+                    self.skipTest(f"optional dependency missing: {exc}")
+            self.assertEqual(rc, cli.EXIT_CHECK_FAILED)
+            self.assertIn("boom", (run / "refresh_error.txt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

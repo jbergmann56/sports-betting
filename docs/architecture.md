@@ -208,3 +208,5 @@ SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS 
 `scripts/morning_ncaafb.ps1` runs results fetch, `ncaafb-refresh` and `ingest --all` in that order (2026-12-24).
 
 `cmd_ncaafb_refresh` seals the run folder through `pipeline/run_archive` (2026-12-24).
+
+NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).

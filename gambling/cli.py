@@ -94,6 +94,12 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
                           "capture": daily["capture"], "selection_utc": daily["selection_utc"],
                           "production": "NO", "daily_betsheet": daily, "original_reference": result}
             except Exception as exc:
+                import traceback
+                try:  # the scheduled log can lose stderr; keep the cause with the run
+                    (Path(result["output"]) / "refresh_error.txt").write_text(
+                        f"{type(exc).__name__}: {exc}\n\n{traceback.format_exc()}", encoding="utf-8")
+                except OSError:
+                    pass
                 print(f"Original R13 reference preserved at {Path(result['output']) / 'original_r13'}", file=sys.stderr)
                 raise ValueError(f"Combined betsheet blocked: {exc}") from exc
         _emit(result)
