@@ -1109,3 +1109,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Compare Week 8 and Day-0 across 105 matched game-market pairs on December 14–18. [Five-date scorer evaluation](docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md).
 - [x] Hash-verify and search the expanded local NHL source catalog for the original segment identifiers. [Source coverage](docs/research/decisions/2026-12-26-nhl-live-catalog-registry-search.md).
 - [x] Check push support and calibration on 35 archived native NHL totals. [Whole-line analysis](docs/research/decisions/2026-12-26-nhl-native-push-calibration.md).
+- [x] Enroll all eleven December 26 PuckCast moneyline forecasts before puck drop. [Source receipts and ledger](docs/research/decisions/2026-12-26-nhl-puckcast-pregame-enrollment.md).
