@@ -7,6 +7,13 @@
 - [ ] Reaches the PC with the next deploy. The first real capture then comes from the 7:00 AM `morning NBA` run.
 - [ ] ChatGPT evaluates BPI against R4 and the market once enough sealed captures exist. The D&T one-month trial decision stays with Berg.
 
+## NCAAFB · postseason champion by user override · December 25, 2026
+
+- [x] Berg (2026-12-25 23:19 CT): the postseason W8 model becomes the 2026 postseason moneyline champion and the regular-season models become challengers, effective 2026-12-26 05:19 UTC. Recorded against the 2026-12-20 evaluation, which kept it in research (decision `docs/research/decisions/2026-12-25-ncaafb-postseason-champion-override.md`).
+- [x] Registry migration `0017_ncaafb_postseason_champion_override.sql`: registers the release with its four sealed files pinned (hashes checked against the PC copy) and appends CHAMPION and CHALLENGER rows. The 2026-10-28 rows are kept.
+- [x] Sheet: Model Role, Qualification and Adjusted Kelly Basis follow the override for rows scored after it (master sheet and daily board). No tiers; Adjusted Kelly unavailable; sealed fields unchanged. `tests/test_ncaafb_postseason_override.py`: 16 tests.
+- [ ] Reaches the PC with the next deploy. Migration 0017 applies on the first database open after it.
+
 ## NCAAFB · run reproduction · December 25, 2026
 
 - [x] `python -m gambling reproduce <NCAAFB run folder>` (`gambling/pipeline/ncaafb_archive.py`): checks the run's seal and every input/output hash in `run_receipt.json`, the R13 archive and worker identity, re-runs the frozen R13 worker on the stored inputs with the run's own feature cutoff and observation time, and compares features, frozen rows and `all.csv` model values within 1e-9. Writes nothing to the run. `bowls.run_frozen` gains an optional `freeze` argument; its default is unchanged.
