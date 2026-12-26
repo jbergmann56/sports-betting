@@ -24,3 +24,4 @@ On 11 games with the same total before and after refresh, edition choice preserv
 Across all 65 retrospective games on nine consecutive dates, V15 minus Day-0 ordered score averaged −.00299; the date-resampling interval crosses zero. [Pooled assessment](2026-12-26-nhl-nine-date-totals.md)
 Week 8 versus Day-0 on the five recovered dates favored Day-0 on ML/PL and Week 8 on totals. All three date-block intervals include zero. [Three-market comparison](2026-12-26-nhl-week8-three-market-loss.md)
 The expanded local SQLite search verified 411 NHL-linked source files, including 361 registered after the shared snapshot cutoff. None contained the three searched registry identifiers. [Catalog evidence](2026-12-26-nhl-live-catalog-registry-search.md)
+Whole-goal totals on Dec 14–18 produced one push in 14 games. Day-0 expected 1.44 and V15 expected 2.22. [Push calibration](2026-12-26-nhl-native-push-calibration.md)
