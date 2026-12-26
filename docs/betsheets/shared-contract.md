@@ -509,3 +509,7 @@ NCAAFB postseason roles (2026-12-25): rows scored from 2026-12-26 05:19 UTC take
 ## NBA ESPN BPI extension fields · December 26, 2026
 
 `NBA_EXTENSION_COLUMNS` gains `nba_espn_bpi_ev` and `nba_espn_bpi_status`. Their runtime columns `ESPN BPI EV` / `ESPN BPI Status` are optional: they are listed in `nba_fullmarket.OPTIONAL` and mapped in `contract.OPTIONAL_RUNTIME_COLUMN_MAP` (kind `ext`), not in the 66-column `ORDER`/`RUNTIME_COLUMN_MAP`. Only runs that look for an ESPN BPI capture write them; scheduled `daily NBA` runs do this by default. The archived golden runs keep their 66 full-market columns byte for byte. When the columns are absent, the v1 fields are null and `nba_v1` fills the status with `NOT_SUPPLIED: no ESPN BPI capture taken before this run`. A specific status (`UNAVAILABLE…` or `SUPPLIED_UNCERTIFIED…`) is kept as written. `validate_v1` rejects a BPI EV without a status. They are an outside comparison like `nba_dunks_threes_*`: no core field, tier, authorization or Kelly value depends on them. Source and chronology are in `docs/sports/nba.md`, "ESPN BPI EV".
+
+### NCAABB capture comparisons • December 26
+
+The [daily workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) accepts a reviewed, pinned comparison bundle. Both assistants read the same sealed rows. Preserve eight inline columns and the master positive set. Show capture comparisons in details and a separate research worksheet. No evidence means no comparison.

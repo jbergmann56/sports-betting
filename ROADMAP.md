@@ -1594,3 +1594,8 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-25: **NBA D2 signed off** by Berg: seven clean daily runs 12/19–12/25 (archive INTACT, replay REPRODUCED). Record `docs/research/decisions/2026-12-25-nba-d2-seven-day-signoff.md`. Next NBA item: per-sport snapshot after NFL's.
 
 - 2026-12-25: NBA postseason out of scope (same approach as NFL, Berg): `run_nba_board` refuses dates after the regular season end in `scripts/betsheet_schedule.json`. `tests.test_nba_run.PostseasonOutOfScope` OK; NBA run, intraday, data-gate, morning and schedule subsets 70 OK.
+
+### NCAABB shared calendar and captured comparisons • December 26
+- [x] Integrated #177 via #186 at 25081a5. All four checks passed. Replayed 30 capture rows and 852 manual rows from the isolated install with runtime assets. Verified 1,764 historical windows. No matching Established history for the December 23 control.
+- [x] Shared calendar across both paths. Checked 56 dates against the 2027 schedule. Added pinned capture evidence for V5 and T-Rank with a research worksheet. Ran python -m unittest with all tests/test_ncaabb*.py modules and tests.test_cli_morning on the pinned interpreter. 512 ran, 510 passed, 2 skipped.
+- [ ] Full feature certification needs original timed transition vectors and parity of prior and slope inputs. Live comparison coverage needs the original same-capture V5 and T-Rank receipts. See [NCAABB](docs/sports/ncaabb.md).

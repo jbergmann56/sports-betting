@@ -357,11 +357,64 @@ def build(rows: list[dict], features_by_event: Optional[dict[str, dict]] = None)
     return [row for _, row in keyed]
 
 
+COMPARISON_SHEET = "research_comparisons"
+COMPARISON_LABELS = [
+    "Research Only", "Authority", "Date", "Game Time CT", "Matchup", "Selection", "Market", "Side", "Line",
+    "American Odds", "Event ID", "Quote ID", "Quote As Of UTC", "Row Model", "Row EV",
+    "V5 Shadow Status", "V5 Shadow Release", "V5 Shadow Snapshot ID", "V5 Shadow Model SHA256",
+    "V5 Shadow Data Cutoff UTC", "V5 Shadow Tier", "V5 Shadow Probability", "V5 Shadow EV", "V5 Shadow Full Kelly",
+    "T-Rank Status", "T-Rank Probability", "T-Rank External EV", "T-Rank Forecast As-Of UTC",
+    "Comparison Bundle SHA256"]
+_HEX64 = frozenset("0123456789abcdef")
+
+
+def _bundle_sha(r: dict) -> Optional[str]:
+    """The row's verified comparison bundle digest: exactly 64 lowercase hex, else None (row not a comparison)."""
+    v = _text(r.get("comparison_bundle_sha256"))
+    return v if v is not None and len(v) == 64 and set(v) <= _HEX64 else None
+
+
+def build_comparisons(rows: list[dict]) -> list[dict]:
+    """Research-only comparison rows for EVERY captured side carrying a verified ``comparison_bundle_sha256``
+    (including V5-only positives and non-positive rows). Values are only the ``v5_shadow_*`` / ``trank_*`` /
+    ``external_ev`` fields exactly as attached by ``capture_comparisons`` -- nothing is derived, interpolated or
+    rescored, and absent values are dashes. No authority: this never feeds the master positive set or CSV."""
+    keyed = []
+    for r in rows:
+        sha = _bundle_sha(r)
+        if sha is None:
+            continue
+        game_time = start_ct(r)
+        trank_ok = _upper(r.get("trank_forecast_status")) == "AVAILABLE_RESEARCH_BENCHMARK"
+        values = {
+            "Research Only": "Research only", "Authority": "None: not wager-authorized, no V4 change",
+            "Date": game_time.split(" ")[0] if game_time else None, "Game Time CT": game_time,
+            "Matchup": f"{r.get('away')} @ {r.get('home')}", "Selection": r.get("selection"),
+            "Market": r.get("market"), "Side": r.get("side"), "Line": _line_value(r.get("line")),
+            "American Odds": r.get("american_odds"), "Event ID": r.get("event_id"), "Quote ID": r.get("quote_id"),
+            "Quote As Of UTC": r.get("quote_as_of_utc"), "Row Model": r.get("model_release_id"),
+            "Row EV": _f(r.get("ev")),
+            "V5 Shadow Status": r.get("v5_shadow_status"), "V5 Shadow Release": r.get("v5_shadow_release"),
+            "V5 Shadow Snapshot ID": r.get("v5_shadow_snapshot_id"),
+            "V5 Shadow Model SHA256": r.get("v5_shadow_model_sha256"),
+            "V5 Shadow Data Cutoff UTC": r.get("v5_shadow_data_cutoff_utc"), "V5 Shadow Tier": r.get("v5_shadow_tier"),
+            "V5 Shadow Probability": _f(r.get("v5_shadow_probability")), "V5 Shadow EV": _f(r.get("v5_shadow_ev")),
+            "V5 Shadow Full Kelly": _f(r.get("v5_shadow_full_kelly")),
+            "T-Rank Status": r.get("trank_forecast_status"),
+            "T-Rank Probability": _f(r.get("trank_probability")),
+            "T-Rank External EV": _f(r.get("external_ev")) if trank_ok else None,
+            "T-Rank Forecast As-Of UTC": r.get("trank_forecast_as_of_utc"), "Comparison Bundle SHA256": sha}
+        row = {k: (DASH if _blank(values[k]) else values[k]) for k in COMPARISON_LABELS}
+        keyed.append(((_utc_key(r), row["Matchup"], str(row["Market"]), str(row["Side"]), str(row["Quote ID"])), row))
+    keyed.sort(key=lambda kr: kr[0])
+    return [row for _, row in keyed]
+
+
 def _sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def _write_xlsx(path: Path, sheet: list[dict], notes: dict) -> str:
+def _write_xlsx(path: Path, sheet: list[dict], notes: dict, comparisons: Optional[list[dict]] = None) -> str:
     try:
         from openpyxl import Workbook
     except ImportError:
@@ -377,6 +430,12 @@ def _write_xlsx(path: Path, sheet: list[dict], notes: dict) -> str:
     nb.append(["Column", "Why a dash"])
     for k, v in notes.items():
         nb.append([k, v])
+    if comparisons:  # separate research-only sheet, added last; absent bundle => workbook is unchanged
+        cs = wb.create_sheet(COMPARISON_SHEET)
+        cs.append(COMPARISON_LABELS)
+        for r in comparisons:
+            cs.append([r[k] for k in COMPARISON_LABELS])
+        cs.freeze_panes = "A2"
     wb.save(path)
     return "written"
 
@@ -403,6 +462,6 @@ def write(run_dir: Path, rows: list[dict], *, features_csv: Optional[Path] = Non
                                    "decisive result; P(loss) is never derived as 1-P(win)-P(push) for them"},
         indent=2) + "\n", encoding="utf-8")
     xlsx_note = "skipped (payload_only)" if payload_only else _write_xlsx(
-        run_dir / "master_betsheet_pos_ev.xlsx", sheet, notes)
+        run_dir / "master_betsheet_pos_ev.xlsx", sheet, notes, build_comparisons(rows))
     return {"rows": len(sheet), "csv_sha256": _sha(csv_path) if sheet or csv_path.exists() else None,
             "xlsx": xlsx_note, "features_joined": len(features_by_event)}

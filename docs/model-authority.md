@@ -105,3 +105,7 @@ champion and the regular-season releases are challengers (migration 0017). This
 supersedes the 2026-12-21 "research only, no promotion" scope for rows scored
 after that time; earlier rows, the sealed receipt and both forward cohorts stay
 unchanged. No tiers and no validated sizing: Adjusted Kelly is unavailable.
+
+### NCAABB calendar and comparisons • December 26
+
+Calendar agreement on a December 20 week 8 boundary does not certify the full feature transition. V4 retains its original registry gates. V5 parameter verification only permits display of reviewed shadow results. T-Rank is a moneyline benchmark. Neither changes the V4 row, settlement attribution or authorization.

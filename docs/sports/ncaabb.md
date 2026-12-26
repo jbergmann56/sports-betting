@@ -9,7 +9,7 @@ Use [one daily command](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFL
 | Intake | Original Bovada quotes and IDs, saved quote clock | Original paste, archive or inferred cutoff, hashed source receipts |
 | Features | Existing current/prior schedule builder. Save the exact scored inputs once | Phase 4 pinned inputs and declared inferred-week assumptions |
 | V4 | Frozen joblib through v4_engine.run_v4 with strict capture helpers | Same binary, entry script and runner with separately pinned research helpers |
-| Extra scores | V4 only. No inferred shadow or benchmark | V5 shadow and supported T-Rank comparisons kept separate |
+| Extra scores | Optional pinned V5 shadow and T-Rank ML evidence. No inferred comparisons | V5 shadow and supported T-Rank comparisons kept separate |
 | Authority | Preserve original registry and row-level eligibility | Research only. Official mode still blocks uncertified inputs |
 | Cash | Explicit reconciled --ncaabb-history configuration, otherwise unavailable | Reconciled history required. Optional versioned comparison review |
 | Outputs | Run directory before final archive seal | publication/ inside a completed daily.json delivery |
@@ -20,12 +20,12 @@ The capture adapter requires verified timing. The research adapter accepts manua
 
 1. Preserve both original archives and compare source keys, controls and frozen artifacts. Reject a switched model or helper.
 2. Use the shared publication and reporting paths. Compare every row for identity, probabilities, odds, EV, tier, Kelly, release and applicable cash. Exercise each input profile and the missing-evidence cases.
-3. Review the integration with the master-sheet branch. Recheck the installed version on a populated captured slate before cutover. A scheduled task, new release authority, a V5 capture adapter, and new benchmark acquisition are outside this candidate.
+3. PR #186 integrated #177 into main at 25081a5. Use the optional comparison receipt described in the daily workflow. No scheduled deployment, model authorization change or benchmark acquisition is implied.
 4. Retain both historical routes for evidence. For rollback use the prior reviewed revision with its original source, account snapshot and registry in a fresh output directory. Keep completed deliveries immutable.
 
 ## Phase 4 · Season 2027 daily research candidate
 
-[Daily scoring](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) derives features from hashed ESPN receipts. The November 2 opening and two-conference-ID filter are research assumptions. Past results enter strictly before each target date. Through inferred week 7 use the frozen prior and mask slopes. From inferred week 8 use current ratings and 28-day changes. A missing required prior blocks that matchup even if the rating solver can include its earlier games. Only neutral courts permit reversed orientation.
+[Daily scoring](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) derives features from hashed ESPN receipts. New runs use the confirmed calendar below. The two-conference-ID filter remains a research assumption. Past results enter strictly before each target date. Through inferred week 7 use the frozen prior and mask slopes. From inferred week 8 use current ratings and 28-day changes. A missing required prior blocks that matchup even if the rating solver can include its earlier games. Only neutral courts permit reversed orientation.
 
 Independent replay matched all 198 prior values and 66 masked slopes on December 20 and all 320 numeric inputs on December 21 within 1e-9. The 2,102 matched final pairings include a cross-source date difference and a score difference. Their use for comparison gives no authority to revise source records. The original WEEK mapping, game eligibility and time-linked scoring snapshots are unverified. Official scoring remains blocked. V4 retains its frozen role. V5 remains shadow only. Neither replay nor file-level compatibility with November 26 certifies the missing December 1 standalone application.
 
@@ -234,3 +234,7 @@ The operational board exporter accepts --ncaabb-history pointing to the private 
 Verification on 2026-12-21 included python -m unittest discover -s tests -p "test_ncaabb*.py" and test_sheet_links.py, a private backup replay, an unchanged refresh, a synthetic additional settlement with ambiguous and exact links, and a full 396-row payload comparison. No model outputs or original cash amounts changed. Deployment requires reviewed integration and an approved private configuration.
 
 Review hardening includes rejecting imports newer than DQ, duplicate score drift and inconsistent market aliases. Archived dual batches predate the normalized production_authorized field. Only the immutable reviewed list can use the original V4 stake eligibility, V4 authoritative flag, exact raw offer and pre-bet timestamp from those hash-pinned files. New tickets must use normalized authorized scores. External wager IDs resolve through the NCAABB baseline. Account and model file hashes record the first publication of each logical result and are excluded from its identity so an unrelated shared link append cannot retrigger publication. A failed NCAABB evidence check blocks the cash export independently of other sports. The history view is the last successful snapshot only.
+
+### Calendar check and comparison evidence • December 26
+
+The 6,154-game schedule (SHA-256 e5bf626653ae1604d49f1624bea3a3096853128c34d168430041cdb830704c0a) starts on November 1, 2026. Both paths agree for all 56 dates through December 26. Week 8 begins December 20. The previous manual November 2 anchor shifted Sundays. Keep those archived runs unchanged. An inferred December 20 rerun produced 99 Established V4 market rows for 33 games. Calendar agreement alone does not establish parity of the prior bootstrap, game eligibility, 28-day slopes or original time-linked predictions. Keep official manual intake blocked.
