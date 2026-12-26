@@ -161,6 +161,32 @@ class Apply(unittest.TestCase):
         self.assertIsNone(row["ESPN BPI EV"])
         self.assertTrue(row["ESPN BPI Status"].startswith("UNAVAILABLE_CHRONOLOGY"))
 
+    def test_board_request_time_is_the_reference_when_known(self):
+        # 2026-12-26 7:00 AM on the PC: Bovada CDN snapshot 13:04:17, BPI pulled 13:04:17.9-18.7, board request
+        # 13:04:21.3. Against the snapshot every moneyline was refused; against the request they are in order.
+        late_snapshot = _row(quote="2026-12-26T05:47:49Z")        # snapshot a moment before the BPI pull
+        rows = [late_snapshot]
+        nb.apply_capture(rows, self.cap, EVENTS, "2026-12-26T05:48:30+00:00")
+        self.assertIsNotNone(rows[0]["ESPN BPI EV"])
+        self.assertIn("board request 2026-12-26T05:48:30+00:00; Bovada snapshot 2026-12-26T05:47:49+00:00",
+                      rows[0]["ESPN BPI Status"])
+        rows = [_row(quote="2026-12-26T05:47:49Z")]
+        nb.apply_capture(rows, self.cap, EVENTS)                   # no board time: the old, stricter reference
+        self.assertTrue(rows[0]["ESPN BPI Status"].startswith("UNAVAILABLE_CHRONOLOGY"))
+        rows = [_row()]
+        nb.apply_capture(rows, self.cap, EVENTS, "2026-12-26T05:47:50+00:00")   # BPI still running at the request
+        self.assertIn("after the Bovada board request", rows[0]["ESPN BPI Status"])
+        rows = [_row()]
+        nb.apply_capture(rows, self.cap, EVENTS, "2026-12-26T08:00:00+00:00")
+        self.assertTrue(rows[0]["ESPN BPI Status"].startswith("UNAVAILABLE_STALE"))
+
+    def test_board_started_reads_the_capture_manifest(self):
+        d = self.tmp / "cap"
+        d.mkdir()
+        self.assertIsNone(nb.board_started(d))
+        (d / "manifest.json").write_text(json.dumps({"started_utc": "2026-12-26T13:04:21.275271+00:00"}))
+        self.assertEqual(nb.board_started(d), "2026-12-26T13:04:21.275271+00:00")
+
     def test_capture_more_than_two_hours_before_the_quote_is_stale(self):
         (row,), _ = self.apply(_row(quote="2026-12-26T08:00:00Z"))
         self.assertTrue(row["ESPN BPI Status"].startswith("UNAVAILABLE_STALE"))
@@ -238,7 +264,7 @@ class Morning(unittest.TestCase):
 
 
 
-def _synthetic_capture(root):
+def _synthetic_capture(root, start=datetime(2026, 11, 28, 15, 0, tzinfo=timezone.utc)):
     """A SYNTHETIC test capture (invented 40% home value) for the 2026-11-28 fixture game ORL @ WSH."""
     sb = {"events": [{"id": "999", "date": "2026-11-28T22:00Z", "name": "Orlando Magic at Washington Wizards",
                       "status": {"type": {"state": "pre"}}, "competitions": [{"competitors": [
@@ -253,7 +279,7 @@ def _synthetic_capture(root):
     over = {nb.SCOREBOARD_URL.format(ymd="20261128"): json.dumps(sb).encode(),
             nb.SUMMARY_URL.format(event="999"): json.dumps(summ).encode()}
     return nb.capture(["2026-11-28"], root, opener=_opener(over),
-                      clock=_clock(datetime(2026, 11, 28, 15, 0, tzinfo=timezone.utc)))
+                      clock=_clock(start))
 
 
 class DailyRun(unittest.TestCase):
@@ -284,6 +310,31 @@ class DailyRun(unittest.TestCase):
             self.assertTrue(other and all(r["nba_espn_bpi_ev"] in ("", None) and r["nba_espn_bpi_status"] for r in other))
             self.assertTrue((run / "inputs" / "espn_bpi" / nb.CAPTURE_FILE).is_file())
             self.assertEqual(run_archive.verify(run)["status"], "INTACT")
+
+    def test_board_request_time_from_the_capture_manifest(self):
+        """BPI pulled after the Bovada CDN snapshot (15:39:29) but before our board request (15:45) is in order."""
+        from tests.test_nba_adapter import MODEL_ENV, registry_authority
+        if not MODEL_ENV:
+            self.skipTest("model environment not installed (requirements-models.txt)")
+        from gambling.pipeline.nba import run_nba_daily
+        from tests.test_nba_n6 import CAPTURE, HISTORY, NOW, read
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            board = root / "board"
+            board.mkdir()
+            shutil.copy(CAPTURE, board / "quotes.csv")
+            (board / "manifest.json").write_text(json.dumps({"started_utc": "2026-11-28T15:45:00+00:00"}))
+            _synthetic_capture(root / "captures", start=datetime(2026, 11, 28, 15, 40, tzinfo=timezone.utc))
+            m = run_nba_daily("2026-11-28", board / "quotes.csv", root, None, base_history=HISTORY,
+                              authority=registry_authority(), now=NOW, espn_bpi_root=root / "captures")
+            ext = m["inputs"]["external_baselines"]["espn_bpi"]
+            self.assertEqual(ext["chronology_reference"]["board_request_started_utc"], "2026-11-28T15:45:00+00:00")
+            self.assertGreaterEqual(ext["rows_with_bpi_ev"], 2)
+            self.assertNotIn("UNAVAILABLE_CHRONOLOGY", ext["by_reason"])
+            rows = [r for r in read(Path(m["run_dir"]) / "betsheet_v1.csv")
+                    if r["event_id"] == "33964625" and r["market"] == "Moneyline"]
+            self.assertTrue(rows and all("board request 2026-11-28T15:45:00+00:00" in r["nba_espn_bpi_status"]
+                                         for r in rows))
 
     def test_no_capture_leaves_a_reason_and_no_manifest_entry(self):
         from tests.test_nba_adapter import MODEL_ENV, registry_authority

@@ -429,15 +429,20 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                     bpi = dict(folder=str(bpi_dir), capture_sha256=None, started_utc=None, finished_utc=None,
                                games=[], errors=[f"UNREADABLE: {type(exc).__name__}: {exc}"],
                                error=f"UNREADABLE: {exc}")
+            board_start = None if pasted else nba_espn_bpi.board_started(Path(quotes_csv).parent)
             bpi_counts = nba_espn_bpi.apply_capture(fm_rows, bpi, {q.event_id: (q.away, q.home, q.start_utc)
-                                                                   for q in quotes})
+                                                                   for q in quotes}, board_start)
             if bpi is not None:
                 external["espn_bpi"] = {
                     "capture": str(bpi_dir), "capture_json_sha256": bpi["capture_sha256"],
                     "started_utc": bpi["started_utc"], "finished_utc": bpi["finished_utc"],
                     "games_parsed": len(bpi["games"]), "errors": bpi["errors"],
                     "rows": bpi_counts["rows"], "rows_with_bpi_ev": bpi_counts["valid"],
-                    "by_reason": bpi_counts["by_reason"], "status": nba_espn_bpi.STATUS_LABEL}
+                    "by_reason": bpi_counts["by_reason"], "status": nba_espn_bpi.STATUS_LABEL,
+                    "chronology_reference": (
+                        {"board_request_started_utc": board_start,
+                         "source": str(Path(quotes_csv).parent / "manifest.json")} if board_start else
+                        {"quote_as_of_utc": "per row (no board request time for this board)"})}
                 dest = inputs / "espn_bpi"       # the files the EV came from, inside the sealed run folder
                 dest.mkdir()
                 for f in sorted(Path(bpi_dir).iterdir()) if Path(bpi_dir).is_dir() else []:
