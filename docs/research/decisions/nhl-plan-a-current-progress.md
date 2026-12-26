@@ -26,3 +26,4 @@ Week 8 versus Day-0 on the five recovered dates favored Day-0 on ML/PL and Week 
 The expanded local SQLite search verified 411 NHL-linked source files, including 361 registered after the shared snapshot cutoff. None contained the three searched registry identifiers. [Catalog evidence](2026-12-26-nhl-live-catalog-registry-search.md)
 Whole-goal totals on Dec 14–18 produced one push in 14 games. Day-0 expected 1.44 and V15 expected 2.22. [Push calibration](2026-12-26-nhl-native-push-calibration.md)
 December 26 external ML: all 11 PuckCast probabilities captured and matched to official pregame IDs at 06:17 UTC. Outcomes pending. [Frozen ledger](2026-12-26-nhl-puckcast-pregame-enrollment.md)
+Across the 22 games with four matched ML forecasts on Dec 19–21, MomentumNHL had the lowest mean Brier (.23768). Dec 26 MomentumNHL had not yet published its slate at 06:18 UTC. [Comparison and source check](2026-12-26-nhl-three-date-external-ml.md)
