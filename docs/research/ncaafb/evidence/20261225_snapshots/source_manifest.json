@@ -1,0 +1,72 @@
+{
+  "files": [
+    {
+      "bytes": 821675,
+      "drive_id": "100zVBXj4_xyAv2_xkbF3amv2SpZBe3-5",
+      "key": "late_scoreboard",
+      "sha256": "968a09e6e196f7214ec304feb7b07841acb4dabac3d8f4fdddafadf2fda7d8b9"
+    },
+    {
+      "bytes": 4894,
+      "drive_id": "1OFtIix_g125RfV4ORzAOR0sO3GlcJ0Y9",
+      "key": "dec22_receipt",
+      "sha256": "e2b6a96965ed3a38c3658e0c83b559f258691de821b702d3d7e90821541f160d"
+    },
+    {
+      "bytes": 1253,
+      "drive_id": "1q7JpCQ-7G6QMJIbsqrzTp4NgL_i2X1sv",
+      "key": "dec22_sources",
+      "sha256": "1d6f345309818aefe89fcc832d64b92bba83cfbb3bf00a0b530dd63b67ab513f"
+    },
+    {
+      "bytes": 821683,
+      "drive_id": "1840Tv-mP8qfnPko9VcAf8J0g6SBSlrBD",
+      "key": "dec22_scoreboard",
+      "sha256": "a736e47ff821e8630de9e8fc2805a6ac42ceb3c080de3b7ea21af664519277b0"
+    },
+    {
+      "bytes": 4895,
+      "drive_id": "1Nc0n6qG6zD_Dou-5lnqW1u4VieD89mW5",
+      "key": "dec23_receipt",
+      "sha256": "0cab912bfa0d785fd89bfceb0f1b85549aa874b8857e22af27560095dc3a3b4f"
+    },
+    {
+      "bytes": 1253,
+      "drive_id": "1-SC4nH8bhT67yfl6_hGmyD2x-biuZWWY",
+      "key": "dec23_sources",
+      "sha256": "267fc644b2faad45fd2dbdb20d13cab9794a828ca8c6fe1647be6247012f8af8"
+    },
+    {
+      "bytes": 821760,
+      "drive_id": "1LHRWBXeD-ZvYB9FpdxW1YobDFFOwLic0",
+      "key": "dec23_scoreboard",
+      "sha256": "8a13407a11bdad666f777f9b0ca3644ca14c97be3f15d5adc2120388618372dc"
+    }
+  ],
+  "latest_daily_root_screen": {
+    "dec25_dec26_child_present": false,
+    "entries": 24,
+    "folder": "1SZk8SBfj3OB-SzwR3L951sm5m1Sd-RNk",
+    "latest_dated_child": "2026-12-24",
+    "limits": "Bounded direct-child inventory, not universal unavailability or current game status.",
+    "pagination_complete": true
+  },
+  "night": "2026-12-25",
+  "parent_commit": "d6c6f52929c3c037550ca225fee4844463eed551",
+  "previous_sources": {
+    "baseline_exact_github_content_match": true,
+    "baseline_result_sha256": "358fab9c7995cc1c471b9402a493d2139e138e05f0678ec94fb35baa76825cf6",
+    "dec24_manifest": "docs/research/ncaafb/evidence/20261225_opening/source_manifest.json",
+    "late_receipt_id": "1v-0Cf5VAP9wch64mfmcGb1O-wN_QfiNK",
+    "late_sources_id": "1ejybDgsWmdywSOmtqedBX2iGFSzW1o5E"
+  },
+  "privacy": "No raw private packages, full receipts/account fields, signed URLs or account sources published.",
+  "task": "N25-2b",
+  "tests": {
+    "command": "python3 -m unittest -v test_n25_snapshot_audit.py",
+    "methods": 8,
+    "passed": 8,
+    "prior13_methods_rerun": false,
+    "skipped": 0
+  }
+}

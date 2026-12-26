@@ -987,3 +987,15 @@ NewDec24original receipt/source/body hashes agree. Saved observation2026-12-24T1
 - [ ] N25-4 hourlycheckpoint/test/sync andDecember26,06:00close.
 - [ ] Originalmanual/runtime/fulltuples/fitidentity/independenttiming/Texas–Wakecrosswalkremainopen. BroadB1–B5/B8Partial,B6/B7Pending.
 - [ ] NEXT N25-2b recoverDec21lateandDec22/23originalscoreboardreceipts/bodies;check8admittedfinalsforconflicts andlocate401874411startchange01:30→01:40. Preservequarantineuntilsupporteddisposition;thenaddonlynewuniqueeligiblefinalsfromlaterobservations. KeepDecember25planacrossmidnight. No userdecisioncurrentlyneeded.
+
+
+## December25 night,23:00 — N25-2b cross-snapshot consistency
+
+[Cross-snapshot audit](CROSS_SNAPSHOT_AUDIT_20261225.md) recovers three original receipt/source/body chains and compares four observations throughDecember24.136game/snapshot records represent34lockedgames.18finalobservations reconcile to9uniquefinalstategames including1quarantine;9repeatedfinalobservations add0games. Eightadmittedgames have16consistentfinalobservations.0scoreconflicts,0finalregressions,0participantconflicts. Priorperformance metrics unchanged;no scoring rerun.
+
+ArizonaState–Washington401874411 retains01:30UTC inDecember22 13:00:04.442546UTCpendingobservation andfirstshows01:40UTC inDecember23 13:00:03.989391UTCfinalobservation. Change window86399.546845secondsspanskickoff;noindependentpregamechangereceiptrecovered. Quarantineretained,nohindsightcertification.8newfocusedtests pass,0skipped;nightunique focusedmethods21,earlier13notrerun. Latestdaily-root screen24entries,datedchildrenthroughDecember24only;boundedavailability result.
+
+- [x] N25-2b original cross-snapshot final consistency andstart-change bracketing.
+- [ ] N25-2 laterobservations/start-changepregameevidence;N25-3remainingcohortvalidation;N25-4ongoing/06:00closepending.
+- [ ] BroadB1–B5/B8Partial,B6/B7Pending;manual/runtime/fulltuples/fitidentity/independenttiming/Texas–Wakecrosswalkblockersunchanged.
+- [ ] NEXT N25-2c inspect savedoriginalviews/complete-sourceexports forpregame401874411changeobservationwithinboundedwindow. Preservequarantinewithoutone. Screennewdailyoriginalsforincrementaleligiblefinals;continueindependentmanual/runtime/chronologyrecoveryfromnewleads. No repeatedpairedanalysis orsampleinflation.

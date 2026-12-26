@@ -1,0 +1,1083 @@
+{
+  "baseline_admitted_final_observations": 16,
+  "baseline_admitted_games": 8,
+  "baseline_sha256": "358fab9c7995cc1c471b9402a493d2139e138e05f0678ec94fb35baa76825cf6",
+  "duplicate_final_observations": 9,
+  "final_observations_including_quarantine": 18,
+  "final_score_conflicts": 0,
+  "final_state_regressions": 0,
+  "game_snapshot_records": 136,
+  "limits": [
+    "Agreement is among saved ESPN observations, not independent provider corroboration.",
+    "Observed clocks are not precise game end times or schedule-change times.",
+    "Change window spans kickoff; independent pregame change not certified.",
+    "No model fitting, probability filling, authority change, cash/ROI or new prospective certification."
+  ],
+  "new_admitted_games": 0,
+  "night": "2026-12-25",
+  "performance_recomputed": false,
+  "roster_games": 34,
+  "snapshot_count": 4,
+  "snapshots": [
+    {
+      "hashes": {
+        "receipt": "b59afdb78d39dc64eba1e9c500cb493e25aa805b3c6978ecd8d99c825c8bcc9e",
+        "scoreboard": "968a09e6e196f7214ec304feb7b07841acb4dabac3d8f4fdddafadf2fda7d8b9",
+        "sources": "070d54e7d62fed0af8194c5fb991ce71be09b483e08050dc94bfbd1a26146496"
+      },
+      "observed": "2026-12-22T05:18:20.974351+00:00",
+      "roster_finals": 2,
+      "roster_pending": 32,
+      "rows": [
+        {
+          "away": 45,
+          "espn_id": "401874407",
+          "home": 10,
+          "original_start_utc": "2026-12-21T16:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T16:00Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 17,
+          "espn_id": "401874408",
+          "home": 65,
+          "original_start_utc": "2026-12-21T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T19:30Z",
+          "state": "FINAL"
+        },
+        {
+          "espn_id": "401874409",
+          "original_start_utc": "2026-12-22T18:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T18:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874410",
+          "original_start_utc": "2026-12-22T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T22:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874411",
+          "original_start_utc": "2026-12-23T01:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T01:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874412",
+          "original_start_utc": "2026-12-23T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874413",
+          "original_start_utc": "2026-12-23T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401915245",
+          "original_start_utc": "2026-12-24T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874414",
+          "original_start_utc": "2026-12-24T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T02:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874415",
+          "original_start_utc": "2026-12-24T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T19:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874416",
+          "original_start_utc": "2026-12-25T00:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-25T00:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874417",
+          "original_start_utc": "2026-12-26T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874418",
+          "original_start_utc": "2026-12-26T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874419",
+          "original_start_utc": "2026-12-26T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874420",
+          "original_start_utc": "2026-12-26T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874422",
+          "original_start_utc": "2026-12-27T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-27T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874423",
+          "original_start_utc": "2026-12-28T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401915453",
+          "original_start_utc": "2026-12-28T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T22:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874424",
+          "original_start_utc": "2026-12-29T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874425",
+          "original_start_utc": "2026-12-29T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874426",
+          "original_start_utc": "2026-12-30T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T02:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874427",
+          "original_start_utc": "2026-12-30T16:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T16:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874428",
+          "original_start_utc": "2026-12-30T20:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T20:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874429",
+          "original_start_utc": "2026-12-31T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874396",
+          "original_start_utc": "2026-12-31T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874430",
+          "original_start_utc": "2026-12-31T20:45:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T20:45Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874431",
+          "original_start_utc": "2027-01-01T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874320",
+          "original_start_utc": "2027-01-01T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874342",
+          "original_start_utc": "2027-01-01T21:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T21:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874321",
+          "original_start_utc": "2027-01-02T01:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T01:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874432",
+          "original_start_utc": "2027-01-02T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874433",
+          "original_start_utc": "2027-01-02T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401923399",
+          "original_start_utc": "2027-01-02T21:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T21:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874395",
+          "original_start_utc": "2027-01-03T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-03T00:30Z",
+          "state": "PENDING"
+        }
+      ],
+      "source_events": 47,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500"
+    },
+    {
+      "hashes": {
+        "receipt": "e2b6a96965ed3a38c3658e0c83b559f258691de821b702d3d7e90821541f160d",
+        "scoreboard": "a736e47ff821e8630de9e8fc2805a6ac42ceb3c080de3b7ea21af664519277b0",
+        "sources": "1d6f345309818aefe89fcc832d64b92bba83cfbb3bf00a0b530dd63b67ab513f"
+      },
+      "observed": "2026-12-22T13:00:04.442546+00:00",
+      "roster_finals": 2,
+      "roster_pending": 32,
+      "rows": [
+        {
+          "away": 45,
+          "espn_id": "401874407",
+          "home": 10,
+          "original_start_utc": "2026-12-21T16:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T16:00Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 17,
+          "espn_id": "401874408",
+          "home": 65,
+          "original_start_utc": "2026-12-21T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T19:30Z",
+          "state": "FINAL"
+        },
+        {
+          "espn_id": "401874409",
+          "original_start_utc": "2026-12-22T18:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T18:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874410",
+          "original_start_utc": "2026-12-22T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T22:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874411",
+          "original_start_utc": "2026-12-23T01:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T01:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874412",
+          "original_start_utc": "2026-12-23T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874413",
+          "original_start_utc": "2026-12-23T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401915245",
+          "original_start_utc": "2026-12-24T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874414",
+          "original_start_utc": "2026-12-24T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T02:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874415",
+          "original_start_utc": "2026-12-24T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T19:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874416",
+          "original_start_utc": "2026-12-25T00:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-25T00:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874417",
+          "original_start_utc": "2026-12-26T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874418",
+          "original_start_utc": "2026-12-26T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874419",
+          "original_start_utc": "2026-12-26T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874420",
+          "original_start_utc": "2026-12-26T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874422",
+          "original_start_utc": "2026-12-27T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-27T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874423",
+          "original_start_utc": "2026-12-28T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401915453",
+          "original_start_utc": "2026-12-28T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T22:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874424",
+          "original_start_utc": "2026-12-29T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874425",
+          "original_start_utc": "2026-12-29T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874426",
+          "original_start_utc": "2026-12-30T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T02:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874427",
+          "original_start_utc": "2026-12-30T16:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T16:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874428",
+          "original_start_utc": "2026-12-30T20:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T20:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874429",
+          "original_start_utc": "2026-12-31T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874396",
+          "original_start_utc": "2026-12-31T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874430",
+          "original_start_utc": "2026-12-31T20:45:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T20:45Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874431",
+          "original_start_utc": "2027-01-01T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874320",
+          "original_start_utc": "2027-01-01T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874342",
+          "original_start_utc": "2027-01-01T21:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T21:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874321",
+          "original_start_utc": "2027-01-02T01:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T01:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874432",
+          "original_start_utc": "2027-01-02T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874433",
+          "original_start_utc": "2027-01-02T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401923399",
+          "original_start_utc": "2027-01-02T21:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T21:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874395",
+          "original_start_utc": "2027-01-03T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-03T00:30Z",
+          "state": "PENDING"
+        }
+      ],
+      "source_events": 47,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500"
+    },
+    {
+      "hashes": {
+        "receipt": "0cab912bfa0d785fd89bfceb0f1b85549aa874b8857e22af27560095dc3a3b4f",
+        "scoreboard": "8a13407a11bdad666f777f9b0ca3644ca14c97be3f15d5adc2120388618372dc",
+        "sources": "267fc644b2faad45fd2dbdb20d13cab9794a828ca8c6fe1647be6247012f8af8"
+      },
+      "observed": "2026-12-23T13:00:03.989391+00:00",
+      "roster_finals": 5,
+      "roster_pending": 29,
+      "rows": [
+        {
+          "away": 45,
+          "espn_id": "401874407",
+          "home": 10,
+          "original_start_utc": "2026-12-21T16:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T16:00Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 17,
+          "espn_id": "401874408",
+          "home": 65,
+          "original_start_utc": "2026-12-21T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T19:30Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 9,
+          "espn_id": "401874409",
+          "home": 28,
+          "original_start_utc": "2026-12-22T18:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T18:30Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 13,
+          "espn_id": "401874410",
+          "home": 21,
+          "original_start_utc": "2026-12-22T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T22:00Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 23,
+          "espn_id": "401874411",
+          "home": 41,
+          "original_start_utc": "2026-12-23T01:30:00+00:00",
+          "start_matches": false,
+          "start_utc": "2026-12-23T01:40Z",
+          "state": "FINAL"
+        },
+        {
+          "espn_id": "401874412",
+          "original_start_utc": "2026-12-23T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874413",
+          "original_start_utc": "2026-12-23T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401915245",
+          "original_start_utc": "2026-12-24T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874414",
+          "original_start_utc": "2026-12-24T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T02:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874415",
+          "original_start_utc": "2026-12-24T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T19:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874416",
+          "original_start_utc": "2026-12-25T00:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-25T00:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874417",
+          "original_start_utc": "2026-12-26T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874418",
+          "original_start_utc": "2026-12-26T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874419",
+          "original_start_utc": "2026-12-26T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874420",
+          "original_start_utc": "2026-12-26T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874422",
+          "original_start_utc": "2026-12-27T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-27T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874423",
+          "original_start_utc": "2026-12-28T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401915453",
+          "original_start_utc": "2026-12-28T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T22:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874424",
+          "original_start_utc": "2026-12-29T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874425",
+          "original_start_utc": "2026-12-29T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874426",
+          "original_start_utc": "2026-12-30T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T02:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874427",
+          "original_start_utc": "2026-12-30T16:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T16:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874428",
+          "original_start_utc": "2026-12-30T20:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T20:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874429",
+          "original_start_utc": "2026-12-31T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874396",
+          "original_start_utc": "2026-12-31T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874430",
+          "original_start_utc": "2026-12-31T20:45:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T20:45Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874431",
+          "original_start_utc": "2027-01-01T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874320",
+          "original_start_utc": "2027-01-01T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874342",
+          "original_start_utc": "2027-01-01T21:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T21:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874321",
+          "original_start_utc": "2027-01-02T01:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T01:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874432",
+          "original_start_utc": "2027-01-02T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874433",
+          "original_start_utc": "2027-01-02T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401923399",
+          "original_start_utc": "2027-01-02T21:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T21:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874395",
+          "original_start_utc": "2027-01-03T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-03T00:30Z",
+          "state": "PENDING"
+        }
+      ],
+      "source_events": 47,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500"
+    },
+    {
+      "hashes": {
+        "receipt": "929d8a2d4b29fc9fe3564c5ef7fe2e5d16cc7726407d940e64845fc28638e6b1",
+        "scoreboard": "cbd0e5cab38ba14747de9ca2f3d54c22688b8878cbbc4095def9cc72255f2f04",
+        "sources": "085adcd59feb61d3fbcec99a47c593d61bb3b7f585a1007fc6a9cc04f65d8e6d"
+      },
+      "observed": "2026-12-24T13:30:04.056071+00:00",
+      "roster_finals": 9,
+      "roster_pending": 25,
+      "rows": [
+        {
+          "away": 45,
+          "espn_id": "401874407",
+          "home": 10,
+          "original_start_utc": "2026-12-21T16:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T16:00Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 17,
+          "espn_id": "401874408",
+          "home": 65,
+          "original_start_utc": "2026-12-21T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-21T19:30Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 9,
+          "espn_id": "401874409",
+          "home": 28,
+          "original_start_utc": "2026-12-22T18:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T18:30Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 13,
+          "espn_id": "401874410",
+          "home": 21,
+          "original_start_utc": "2026-12-22T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-22T22:00Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 23,
+          "espn_id": "401874411",
+          "home": 41,
+          "original_start_utc": "2026-12-23T01:30:00+00:00",
+          "start_matches": false,
+          "start_utc": "2026-12-23T01:40Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 31,
+          "espn_id": "401874412",
+          "home": 25,
+          "original_start_utc": "2026-12-23T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T19:00Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 7,
+          "espn_id": "401874413",
+          "home": 31,
+          "original_start_utc": "2026-12-23T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-23T22:30Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 50,
+          "espn_id": "401915245",
+          "home": 35,
+          "original_start_utc": "2026-12-24T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T00:30Z",
+          "state": "FINAL"
+        },
+        {
+          "away": 20,
+          "espn_id": "401874414",
+          "home": 34,
+          "original_start_utc": "2026-12-24T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T02:00Z",
+          "state": "FINAL"
+        },
+        {
+          "espn_id": "401874415",
+          "original_start_utc": "2026-12-24T19:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-24T19:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874416",
+          "original_start_utc": "2026-12-25T00:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-25T00:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874417",
+          "original_start_utc": "2026-12-26T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874418",
+          "original_start_utc": "2026-12-26T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874419",
+          "original_start_utc": "2026-12-26T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874420",
+          "original_start_utc": "2026-12-26T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-26T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874422",
+          "original_start_utc": "2026-12-27T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-27T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874423",
+          "original_start_utc": "2026-12-28T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401915453",
+          "original_start_utc": "2026-12-28T22:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-28T22:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874424",
+          "original_start_utc": "2026-12-29T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874425",
+          "original_start_utc": "2026-12-29T22:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-29T22:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874426",
+          "original_start_utc": "2026-12-30T02:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T02:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874427",
+          "original_start_utc": "2026-12-30T16:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T16:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874428",
+          "original_start_utc": "2026-12-30T20:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-30T20:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874429",
+          "original_start_utc": "2026-12-31T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874396",
+          "original_start_utc": "2026-12-31T19:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T19:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874430",
+          "original_start_utc": "2026-12-31T20:45:00+00:00",
+          "start_matches": true,
+          "start_utc": "2026-12-31T20:45Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874431",
+          "original_start_utc": "2027-01-01T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T00:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874320",
+          "original_start_utc": "2027-01-01T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874342",
+          "original_start_utc": "2027-01-01T21:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-01T21:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874321",
+          "original_start_utc": "2027-01-02T01:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T01:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874432",
+          "original_start_utc": "2027-01-02T17:00:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T17:00Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874433",
+          "original_start_utc": "2027-01-02T20:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T20:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401923399",
+          "original_start_utc": "2027-01-02T21:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-02T21:30Z",
+          "state": "PENDING"
+        },
+        {
+          "espn_id": "401874395",
+          "original_start_utc": "2027-01-03T00:30:00+00:00",
+          "start_matches": true,
+          "start_utc": "2027-01-03T00:30Z",
+          "state": "PENDING"
+        }
+      ],
+      "source_events": 47,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500"
+    }
+  ],
+  "start_changes": [
+    {
+      "change_window_seconds": 86399.546845,
+      "disposition": "QUARANTINE_RETAINED",
+      "espn_id": "401874411",
+      "first_changed_observed": "2026-12-23T13:00:03.989391+00:00",
+      "first_changed_start_utc": "2026-12-23T01:40Z",
+      "first_changed_state": "FINAL",
+      "independent_pregame_change_receipt_found": false,
+      "last_original_observed": "2026-12-22T13:00:04.442546+00:00",
+      "last_original_state": "PENDING",
+      "original_start_utc": "2026-12-23T01:30:00+00:00"
+    }
+  ],
+  "task": "N25-2b",
+  "unique_final_games_including_quarantine": 9
+}
