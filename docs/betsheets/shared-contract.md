@@ -400,6 +400,33 @@ A configured export verifies current sources at export time. Its only cash cohor
 
 The NBA private delivery extension carries independent 4W and YTD ticket counts, net dollars and coverage metadata. Scoring records exclude the `nba_cash_` fields. Preserve the original model columns and the eight-column display. See [NBA window rules](../reconciliation/2026-12-21-nba-cash-windows.md).
 
+### NCAAFB shared publication
+
+The scheduled and on-demand combined views use one run. The master positive
+CSV is copied to the run root alongside the unmodified positive ledger.
+Use the master projection for Bet Status, Signal Status, Qualification,
+Model Role and portfolio sizing basis. Historical cohort coverage alone
+cannot identify a placed ticket. The first 24 master columns are unchanged.
+The added Three-model ML consensus flag identifies the selected model rows.
+The combined workbook, all and positive CSV paths remain stable. Two
+additional current files are NCAAFB_master_betsheet_pos_ev_current.csv and
+NCAAFB_three_model_moneylines_current.csv. Publish current copies only after
+primary receipt validation. Consult the current manifest for per-file status.
+
+### NCAAFB three-model moneyline consensus
+
+The optional View entry uses the same eight visible columns, chronology,
+details, role and status filters as Positive EV. Its membership is computed
+before display filtering. Retain exactly three original research signals on
+each qualifying moneyline. The [NCAAFB specification](../sports/ncaafb.md)
+defines the common quote and frozen release requirements. No average EV,
+new probability, promotion, new ticket attribution or new stake is implied.
+
+The combined and primary receipts include `consensus_selections` and hashes
+for the separate HTML and CSV. The primary publisher checks membership
+against the sealed all-record ledger. Existing archives without the view
+remain readable. Other sports keep their existing view choices.
+
 ### NCAAFB moneyline rule (`ml_rule`)
 
 Input: a Bovada board (`board_input.json` or paste-board CSV) and an R13-schema schedule. Output: one JSON row per full-game price pair with status `SCORED`, `NOT_MODEL_SELECTED`, `UNSCORED_SRS_GATE` or `UNSCORED_MISSING_PRICE`, `gate_version`, `adjusted_kelly` null with status `UNAVAILABLE`, `production` `NO`. A favorite with no engine rating is never filled from another source.

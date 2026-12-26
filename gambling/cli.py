@@ -86,9 +86,9 @@ def cmd_ncaafb_refresh(args, paths: Paths) -> int:
                 from .betsheets.ncaafb.morning_report import publish_primary
                 run = Path(result["output"])
                 daily = publish_daily(paths, run)
-                _publish_current(paths, "NCAAFB", run / "daily_betsheet")
                 primary = publish_primary(run, run)
                 _seal_ncaafb_run(run)
+                _publish_current(paths, "NCAAFB", run / "daily_betsheet")
                 result = {**primary, "positive_rows": daily["positive_rows"],
                           "positive_contracts": daily["positive_contracts"], "model_rows": daily["model_rows"],
                           "capture": daily["capture"], "selection_utc": daily["selection_utc"],

@@ -8,7 +8,7 @@ from ..chat_display import numeric
 from ..ncaafb_display_adapter import MODELS
 from .bowl_inputs import stamp
 from .morning_challenger import TITLE
-from .morning_report import headline
+from .morning_report import CONSENSUS_FILES, headline
 from . import cash_view
 
 CENTRAL = ZoneInfo("America/Chicago")
@@ -35,7 +35,7 @@ padding:8px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular
 """
 
 
-def board_row(r, prior, phases):
+def board_row(r, prior, phases, record=None):
     line = numeric(r["line"])
     pick = r["selection"]
     if line is not None:
@@ -65,7 +65,7 @@ def board_row(r, prior, phases):
                 game=r["matchup"], contract="|".join((r["event_id"], r["market"], r["side"])),
                 bet=pick, market=r["market"], odds=numeric(r["odds"]), model=label, tier=r["tier"],
                 role=role, status=r["numeric_score_status"], signal=prior.get("signal") or "No signal",
-                movement=prior.get("change", "No prior comparison"), betStatus="Verified link" if four or year else "No verified link",
+                movement=prior.get("change", "No prior comparison"), betStatus=record["Bet Status"] if record else "Unknown",
                 ev=numeric(r["ev"]), external=external, full=numeric(r["full_kelly"]),
                 adjusted=numeric(r["adjusted_kelly"]), diagnostic=version in phases and numeric(r["ev"]) is not None,
                 four=four, year=year, details=details)
@@ -90,13 +90,23 @@ def panel(games, info):
             f'Sealed {info.get("sealed_utc", "unverified")}</small></details>')
 
 
-def write_board(dest, rows, changes, summary, phases, forecasts):
+def write_board(dest, rows, changes, summary, phases, forecasts, consensus, projected):
     history = {(c["event_id"], c["market"], c["side"], c["model"]): c for c in changes}
-    board = [board_row(r, history.get((r["event_id"], r["market"], r["side"], r["model_version"]), {}), phases)
-             for r in rows]
+    board = [board_row(r, history.get((r["event_id"], r["market"], r["side"], r["model_version"]), {}), phases, record)
+             for r, record in zip(rows, projected, strict=True)]
+    for item, record in zip(board, projected, strict=True):
+        if record["Qualification"]:
+            item["role"] = record["Model Role"]
+            item["signal"] = record["Signal Status"]
+            item["details"].extend([
+                f'{record["Model Role"]} · {record["Qualification"]} · {item["signal"]} · {item["betStatus"]}',
+                f'Portfolio Adjusted Kelly · {record["Adjusted Kelly Basis"]}',
+            ])
     by_event = {g["event_id"]: g for g in forecasts}
     for r, item in zip(rows, board):
         item["details"].append(f"{TITLE} · {outlook(by_event[r['event_id']])} · Research only, moneylines only")
+    for i in consensus:
+        board[i]["consensus"] = True
     when = stamp(summary["selection_utc"]).astimezone(CENTRAL).strftime("%b %d, %Y · %I:%M %p CT")
     data = dict(title="NCAAFB · Combined morning betsheet", benchmark="SP+", rows=board,
                 subtitle=f"{when} · {summary['listed_events']} games · {summary['contracts']} market sides · "
@@ -105,7 +115,20 @@ def write_board(dest, rows, changes, summary, phases, forecasts):
                      "SP+ is retrospective moneyline evidence with unverified timing. "
                      "Dashes indicate unavailable data, including unverified cash history.")
     template = TEMPLATE.read_text(encoding="utf-8").replace("sports-board", "ncaafb-daily")
-    payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
-    page = template.replace("__PAYLOAD__", payload)
-    page = page.replace("</header>", "</header>" + panel(forecasts, summary[TITLE]), 1)
-    (dest / "betsheet.html").write_text(HEADER + page + "</body></html>", encoding="utf-8")
+
+    def publish(name, root_id, view, extra):
+        payload = json.dumps(view, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+        page = template.replace("ncaafb-daily", root_id).replace("</header>", "</header>" + extra, 1)
+        (dest / name).write_text(HEADER + page.replace("__PAYLOAD__", payload) + "</body></html>", encoding="utf-8")
+
+    data["showRole"] = True
+    count = summary["consensus_selections"]
+    label = "Three-model moneyline consensus"
+    link = f'<a href="{CONSENSUS_FILES[1]}">{label} · {count} selections</a>'
+    publish("betsheet.html", "ncaafb-daily", dict(data, consensusLabel=label),
+            link + panel(forecasts, summary[TITLE]))
+    subset = dict(data, title="NCAAFB · " + label, rows=[board[i] for i in consensus],
+                  subtitle=f"{when} · {count} selections · {len(consensus)} model rows · "
+                           "Positive EV from Phase 6, Phase 7 and the postseason challenger at the same price")
+    publish(CONSENSUS_FILES[1], "ncaafb-moneyline-consensus", subset,
+            '<a href="betsheet.html">Full combined betsheet</a>')

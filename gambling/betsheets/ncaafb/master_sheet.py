@@ -93,15 +93,17 @@ def signal_status(row: dict, changes: list[dict]) -> str:
     return "NEW"
 
 
-def table(rows: list[dict], changes: list[dict], accounts_db: Optional[Path]) -> list[dict]:
+def _project(rows, changes, accounts_db):
     """Positive-EV rows (scored, EV above zero) in the standard layout; cash cells come from `cash_view.apply` fields."""
     actual, status = cash_view.load(accounts_db)
     link_run = ((actual or {}).get("sheet_links") or {}).get("link_run_id")
     tickets = cash_view.ticket_links(accounts_db, link_run) if actual is not None and link_run is not None else None
     out = []
-    for row in rows:
+    indexed = {}
+    for i, row in enumerate(rows):
         ev = _num(row.get("ev"))
         if row.get("numeric_score_status") != "SCORED_EV" or ev is None or ev <= 0:
+            indexed[i] = {"Bet Status": bet_status(row, tickets, row.get("Cash cutoff UTC") or None, status)}
             continue
         label, _ = ROLES.get(row.get("model_version"), (row.get("model_version"), "Research"))
         four, year = cash_view.cell(row, "four"), cash_view.cell(row, "year")
@@ -133,9 +135,34 @@ def table(rows: list[dict], changes: list[dict], accounts_db: Optional[Path]) ->
             "Quote Time CT": _ct(row.get("quote_as_of_utc")), "Score Time CT": _ct(row.get("score_utc")),
             "4W Cash P&L": four["pnl"] if four else DASH, "4W Bet Count": four["bets"] if four else DASH,
         })
+        indexed[i] = out[-1]
     out.sort(key=lambda r: (r["Game Time CT"] or "", -(r["EV"] or 0)))
     out.append({"Matchup": "NOTE", "Selection": " | ".join(f"{k}: {v}" for k, v in REASONS.items())})
-    return out
+    return out, indexed
+
+
+def table(rows: list[dict], changes: list[dict], accounts_db: Optional[Path]) -> list[dict]:
+    return _project(rows, changes, accounts_db)[0]
+
+
+CONSENSUS = "Three-model ML consensus"
+SHARED = ("Model Role", "Qualification", "Bet Status", "Signal Status", "Adjusted Kelly Basis")
+
+
+def combined(rows, changes, accounts_db, export):
+    """Project ticket and signal evidence once, before the master and workbook sort independently."""
+    master, indexed = _project(rows, changes, accounts_db)
+    selected = set(export["consensus_indices"])
+    export["columns"] = [*export["columns"], *SHARED, CONSENSUS]
+    for i, (source, display) in enumerate(zip(rows, export["rows"], strict=True)):
+        if any(str(source[k]) != str(display[k]) for k in ("quote_id", "model_version")):
+            raise ValueError("Combined workbook lost ledger order")
+        record = indexed[i]
+        if ((display["EV"] or 0) > 0) != ("EV" in record) or (i in selected and "EV" not in record):
+            raise ValueError("Master positive EV mismatch")
+        record[CONSENSUS] = "Yes" if i in selected else "No"
+        display.update({key: record.get(key) for key in (*SHARED, CONSENSUS)})
+    return {SHEET: master}
 
 
 def report_tables(rows, changes, accounts_db) -> dict:

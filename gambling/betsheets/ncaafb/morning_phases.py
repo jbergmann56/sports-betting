@@ -173,6 +173,7 @@ def publish_daily(paths, run):
     from . import cash_view, master_sheet, model_comparison
     rows, cash = cash_view.apply(rows, paths.data_dir / "accounts" / "accounts.sqlite")
     positive = [r for r in rows if (report.number(r["ev"]) or 0) > 0]
+    consensus = morning_report.consensus_indices(rows)
     changes = p6.read(run / "changes.csv") if "changes.csv" in receipt["files"] else []
     changes.extend(daily_changes(root, run, receipt["selection_utc"], added))
     summary = dict(mode="DAILY_RESEARCH", scope="R13_PLUS_PHASE_6_AND_7" + ("_W8_ML" if challenger.VERSION in models else ""), production="NO",
@@ -187,6 +188,7 @@ def publish_daily(paths, run):
         summary[label] = dict(release=version, scored=sum(r["ev"] != "" for r in group),
                               positive=sum((r["ev"] or 0) > 0 for r in group))
     summary["cash_windows"] = cash
+    summary["consensus_selections"] = len(consensus) // len(morning_report.CONSENSUS_MODELS)
     summary[challenger.TITLE] = study
     summary["positive_ev_summary"] = morning_report.positive_summary(rows, PHASES)
     with TemporaryDirectory(dir=run) as staging:
@@ -195,6 +197,7 @@ def publish_daily(paths, run):
         write_csv(dest / "postseason_challenger.csv", forecasts)
         write_csv(dest / "all.csv", rows)
         write_csv(dest / "positive_ev.csv", positive, list(rows[0]))
+        write_csv(dest / morning_report.CONSENSUS_FILES[0], [rows[i] for i in consensus], list(rows[0]))
         write_csv(dest / "coverage.csv", coverage)
         if changes:
             write_csv(dest / "changes.csv", changes)
@@ -202,19 +205,21 @@ def publish_daily(paths, run):
         if chat["eligible_records"] != len(positive) or len(export["rows"]) != len(rows):
             raise ValueError("Presentation parity failed")
         export["game_coverage"] = coverage
+        export["consensus_indices"] = consensus
         # Earlier sealed runs stored R13 views directly beside the ledger.
         original = "original_r13/complete_export.json"
         export_path = original if original in receipt["files"] else "complete_export.json"
         reports = json.loads((run / export_path).read_bytes())["reports"]
         reports["Changes"] = [r for r in changes if r["change"] != "UNCHANGED" or r["signal"]]
         accounts_db = paths.data_dir / "accounts" / "accounts.sqlite"
-        master = master_sheet.report_tables(rows, changes, accounts_db)
-        write_csv(dest / "master_betsheet_pos_ev.csv", master[master_sheet.SHEET][:-1])
+        master = master_sheet.combined(rows, changes, accounts_db, export)
+        write_csv(dest / "master_betsheet_pos_ev.csv", master[master_sheet.SHEET][:-1],
+                  [*master_sheet.STANDARD, *master_sheet.ADDITIONS, master_sheet.CONSENSUS])
         export["reports"] = {**master, challenger.TITLE: forecasts, **reports,
                              **model_comparison.report_tables(rows),
                              **cash_view.report_tables(rows, accounts_db)}
         write_views(dest, chat, export, summary | presentation, True)
-        write_board(dest, rows, changes, summary, models, forecasts)
+        write_board(dest, rows, changes, summary, models, forecasts, consensus, export["rows"])
         if p6.sha(run / "run_receipt.json") != parent or any(
                 p6.sha(run / f) != digest for f, digest in receipt["files"].items()):
             raise ValueError("Changed original evidence")
@@ -224,7 +229,8 @@ def publish_daily(paths, run):
         save(dest / "receipt.json", dict(summary, parent_sha256=parent,
              implementation={f.name: p6.sha(f) for f in (
                  Path(__file__), Path(challenger.__file__), Path(pricing.__file__), Path(__file__).with_name("morning_view.py"),
-                 Path(morning_report.__file__), Path(p6.__file__),
+                 Path(morning_report.__file__), Path(master_sheet.__file__), Path(cash_view.__file__),
+                 Path(model_comparison.__file__), Path(p6.__file__),
                  Path(report.__file__), Path(p7.__file__), Path(p7.__file__).with_name("ncaafb_p7_prices.py"))},
              phase6_sha256=p6.MODEL_SHA, phase7_sha256=CALIBRATION_SHA,
              feature_cutoff=receipt["feature_cutoff"], published_utc=published,
