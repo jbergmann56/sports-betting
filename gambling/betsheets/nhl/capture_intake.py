@@ -6,6 +6,7 @@ The general Bovada parser intentionally excludes aggregate specials.
 import argparse
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 from . import pasted_board as pb, run_paste
@@ -17,6 +18,25 @@ SOURCE = 'Shared Bovada public-feed capture; timestamped saved-input research'
 # (OFFERED_PREGAME). Requiring the event itself to be 'O' rejected all 11 games on 2026-12-26, the first NHL game
 # day for this adapter ("no fresh eligible captured games"). Any other event status is still refused.
 PREGAME_EVENT_STATUSES = {'U', 'O'}
+# The shared parser (gambling.bovada.parse) keeps the first main full-game market per type and warns about later ones.
+# Bovada's v2 feeds also list alternate-line ladders, team totals and props as "main" with composite ids
+# (for example 'G-2W-OU.Total Goals O/U.1191'). Ignoring those is not ambiguity. Any other warning, or a duplicate
+# with a plain numeric Bovada market id, still blocks the event. A benign duplicate is accepted only when every kept
+# quote comes from a numeric Bovada market id.
+BENIGN_DUPLICATE = re.compile(r'^duplicate main (Moneyline|Spread|Total) market (?P<id>\S.*) ignored$')
+
+
+def blocking_warnings(e):
+    """Warnings that make an event ambiguous (empty list: safe to use)."""
+    bad=[]
+    for w in e.get('warnings') or []:
+        m=BENIGN_DUPLICATE.match(w)
+        if not m or m.group('id').strip().isdigit():
+            bad.append(w)
+    if (e.get('warnings') and not bad
+            and not all(str(q.get('market_id') or '').isdigit() for q in e.get('quotes') or [])):
+        bad.append('benign duplicate claimed but a kept quote has no numeric Bovada market id')
+    return bad
 FULL_PERIODS = {'game','full game','game (incl. overtime)','game (including overtime)','game (incl overtime)'}
 
 
@@ -58,7 +78,7 @@ def prepare(events, schedule, date, asof, max_age=300, tolerance=15):
             raise ValueError('unexpected or duplicate physical game')
         seen.add(k);ids.add(e['event_id'])
         try:
-            if e['live'] or e['event_status'] not in PREGAME_EVENT_STATUSES or e.get('warnings'):raise ValueError('non-pregame or ambiguous event')
+            if e['live'] or e['event_status'] not in PREGAME_EVENT_STATUSES or blocking_warnings(e):raise ValueError('non-pregame or ambiguous event')
             if abs((book-expected[k]).total_seconds())>tolerance*60:raise ValueError('schedule start mismatch')
             if book.second or book.microsecond:raise ValueError('book start not minute aligned')
             p=e['provenance']; snap=timestamp(p['snapshot_as_of_utc']); received=timestamp(p['received_utc'])

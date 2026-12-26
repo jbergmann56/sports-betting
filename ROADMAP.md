@@ -1623,3 +1623,4 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
   - Instant ordering. Momentum note from capture status.
   - Grand Salami accepts pregame status `U`. Board check in certification.
   - Results: Dec 22 (198/37) and Dec 17 against ChatGPT (150/26), exact on identical inputs.
+- 2026-12-26 NHL intake: alternate-ladder warnings no longer reject every game, and the Grand Salami rule is read from the event notes. The real 4:30 PM capture replays to 11 games, 204 rows, 35 positive, board VERIFIED. Tests: capture intake and Grand Salami 18 OK.

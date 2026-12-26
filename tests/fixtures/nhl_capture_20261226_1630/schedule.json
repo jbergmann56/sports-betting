@@ -1,0 +1,99 @@
+{
+  "date_ct": "2026-12-26",
+  "full_slate_attested": true,
+  "source": "NHL official score API",
+  "source_url": "https://api-web.nhle.com/v1/score/2026-12-26",
+  "captured_utc": "2026-12-26T22:31:39.834729+00:00",
+  "raw_sha256": "fb9ced6243b8439158a5b51f7b2d92ba3f1b902d70ca34bf5a39e87ed0698c6e",
+  "games": [
+    {
+      "away": "TBL",
+      "home": "FLA",
+      "start_utc": "2026-12-26T23:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020601,
+      "source_game_state": "PRE"
+    },
+    {
+      "away": "NYI",
+      "home": "BOS",
+      "start_utc": "2026-12-27T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020602,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "NJD",
+      "home": "BUF",
+      "start_utc": "2026-12-27T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020603,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "TOR",
+      "home": "MTL",
+      "start_utc": "2026-12-27T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020604,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "PIT",
+      "home": "CAR",
+      "start_utc": "2026-12-27T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020606,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "DET",
+      "home": "NSH",
+      "start_utc": "2026-12-27T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020607,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "WPG",
+      "home": "MIN",
+      "start_utc": "2026-12-27T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020608,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "CBJ",
+      "home": "WSH",
+      "start_utc": "2026-12-27T01:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020605,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "VAN",
+      "home": "CGY",
+      "start_utc": "2026-12-27T03:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020609,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "UTA",
+      "home": "LAK",
+      "start_utc": "2026-12-27T03:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020610,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "VGK",
+      "home": "SJS",
+      "start_utc": "2026-12-27T03:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020611,
+      "source_game_state": "FUT"
+    }
+  ],
+  "partial_update": true
+}

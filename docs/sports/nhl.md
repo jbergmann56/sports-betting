@@ -475,3 +475,18 @@ This implements [the NHL betsheet parity decision](https://github.com/jbergmann5
   - The maximum difference in EV and Full Kelly is 0.
   - 48 PuckCast cells differ only because ChatGPT's `display.py` added PuckCast after scoring; the V11 ledger has none for that run. The app takes PuckCast only through V11's pregame external spec.
 - `check_views` itself needs the Dec 21 chat-export format and its private workflow ZIP (`bc1ed960…`), which are not on this machine.
+
+## Live intake fixes from the 12/26 game-day runs
+
+Both scheduled runs on 12/26 failed at intake, so no sheet was produced. #195 fixed the 7:00 AM cause (Bovada pregame event status `U`); the 4:30 PM run then exposed two more:
+
+- **Alternate-line warnings.** Bovada's v2 feeds list alternate-line ladders, team totals and props as "main" markets with composite ids (for example `G-2W-OU.Total Goals O/U.1191`). The shared parser keeps the first Game Lines market and warns about each later one: 248 warnings across the 11 games. NHL intake blocked any event with any warning, so it rejected every game.
+
+  `capture_intake.blocking_warnings` now accepts only `duplicate main <market> market <composite id> ignored`, and only when every kept quote has a numeric Bovada market id. A duplicate with a numeric id (two real main markets) or any other warning still blocks the event.
+- **Grand Salami rule text.** The aggregate's dated all-games-official-time rule is now in the event's `notes` field (`NHL Grand Salami - 12/26/2026 - All games must go official time`, four-digit year). The description is just `Away Goals @ Home Goals`. The rule is now accepted from the description or from the notes, with a two- or four-digit year. A wrong date or a missing rule still blocks, and the derived V11 header keeps the canonical title.
+
+**Evidence.** The real 4:30 PM capture is now the fixture `tests/fixtures/nhl_capture_20261226_1630`. Replayed end to end in the pinned stack (intake, V11, master sheet, board) on that run's own state:
+- all 11 games accepted;
+- Grand Salami `CAPTURED_COMPLETE_PAIRS_RESEARCH`;
+- 204 V11 rows, 35 positive (Week 8 Structural 21 Champion, Day-0 7, V15 5, Grand Salami 2 Research);
+- board VERIFIED, with cash read from account link run 8 (no sealed earlier NHL run, so no cash sample yet).

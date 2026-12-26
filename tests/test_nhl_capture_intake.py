@@ -84,6 +84,35 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual((len(r['accepted']),r['rejected'],r['missing_games']),(11,[],[]))
         board,_=p.parse(raw,'2026-12-26',sch)
         self.assertEqual(len(board),11)
+    def test_real_shared_capture_2026_12_26_1630_alternate_ladders(self):
+        """4:30 PM capture: v2 feeds add alternate ladders and props, so every game has 'duplicate main' warnings."""
+        import json
+        from pathlib import Path
+        fix=Path(__file__).parent/'fixtures'/'nhl_capture_20261226_1630'
+        events=json.loads((fix/'board.json').read_text());sch=json.loads((fix/'schedule.json').read_text())
+        self.assertTrue(all(e['warnings'] for e in events if e['physical_game']))
+        asof=dt.datetime.fromisoformat('2026-12-26T22:31:42.302663+00:00')
+        raw,r=c.prepare(events,sch,'2026-12-26',asof,300)
+        self.assertEqual((len(r['accepted']),r['rejected'],r['missing_games']),(11,[],[]))
+        board,_=p.parse(raw,'2026-12-26',sch)
+        tbl=[g for g in board if g['away']=='TBL' and g['home']=='FLA'][0]
+        # the Game Lines market (numeric id 555348442, 6.0 at -117/-103), not the alternate ladder
+        self.assertEqual((tbl['quote_away']['total_line'],tbl['quote_away']['total_price'],
+                          tbl['quote_home']['total_price']),(6.0,-117,-103))
+
+    def test_warning_rules(self):
+        e=event(); e['quotes']=[dict(q,market_id='555349521') for q in e['quotes']]
+        e['warnings']=['duplicate main Total market G-2W-OU.Total Goals O/U.1191 ignored']
+        self.assertEqual(c.blocking_warnings(e),[])
+        e['warnings']=['duplicate main Total market 555348443 ignored']           # two real main markets
+        self.assertTrue(c.blocking_warnings(e))
+        e['warnings']=['home/away competitors not identified']
+        self.assertTrue(c.blocking_warnings(e))
+        e=event(); e['warnings']=['duplicate main Spread market G-2W-HCAP.Handicap - Asian.1191 ignored']
+        self.assertTrue(c.blocking_warnings(e))                                    # kept quotes lack numeric ids
+        e=event(); e['warnings']=['duplicate main Total market 555 ignored']
+        with self.assertRaises(ValueError):
+            c.prepare([e],SCHEDULE,DATE,ASOF)
 
 
 if __name__=='__main__':unittest.main()
