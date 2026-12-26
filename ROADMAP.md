@@ -1020,3 +1020,8 @@ Opening priorities reconciled:manual writer/originalruntime recovery unresolved;
 - [x] N21-4 December21 night evidence/tests/synchronization and6AMonce-counted reconciliation.
 - [ ] Carrymanualnormalizer,distinctoriginalP6runtime/fulltuples,independenttiming,originalactivefitidentity,crosswalk andlaterfinals forward.
 - [ ] NEXT inspect saved NCAAFB_Plan_B_Research_2026-12-21.zip fororiginalwriter/runtime/input-receipt leads,verifybytes/version anddistinguishoriginalsfromdocumentation. Theninspectnewdaily originalreceipts forlater targetobservations andgradeonlynewauthenticatedeligiblefinals againstunchangedforecasts. No repeatedpairedanalysis ornewauthority.
+
+
+## Night beginning December25 — opening plan
+
+[December25 night plan](docs/research/ncaafb/NIGHT_20261225.md) recorded before analysis. Current HEAD5994bdae8fbf8242ac0f6cfcbac463f2ded296a6 remains latest verified checkpoint; intervening nights not verified. N25-1 inspect exact saved December21 research ZIP for original writer/runtime/input receipts; N25-2 later saved observations/chronology; N25-3 supported incremental validation only on new eligible evidence; N25-4 tests/sync/hourly checkpoint and06:00 close. Existing completed finals/ledger/paired studies and31-forward/274-training diagnostics remain closed. BroadB1–B5/B8Partial,B6/B7Pending; frozen authority unchanged.
