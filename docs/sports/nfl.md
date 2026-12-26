@@ -245,3 +245,7 @@ On Berg's instruction, every NFL data point goes into the scheduled sheet (`bets
 ### ChatGPT artifact reconciliation and postseason (2026-12-24)
 
 The field-by-field reconciliation of ChatGPT's Nov 18 workbook audit is in `docs/handoff/NFL_ARTIFACT_RECONCILIATION_2026-12-24.md`. Every historical scoring rule (exact handicap, no totals, unspecified tie mass, N/A not zero) is on main and tested. Opening price and move are on the sheet. Closing price and CLV stay in the retrospective overlay, and EV at the open or close is not adopted. Postseason games are outside the frozen release (`game_type` REG only), so the scheduled task ends 1/10 and playoff boards would be unscored.
+
+### Weekly model-health notes (2026-12-26)
+
+`python -m scripts.research.nfl_weekly_health --scoring data/gambling.sqlite --accounts data/accounts/accounts.sqlite --since <date> --out data/reports/nfl-health/<date>.md` writes descriptive counts: positive-EV contracts per release, role, market and tier, and sheet-linked cash per release from the latest link run. It opens both databases read-only and does not grade models; model evaluation stays with ChatGPT. The report holds account figures, so it stays under `data/reports/`, which is not in Git.
