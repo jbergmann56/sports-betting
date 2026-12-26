@@ -210,3 +210,5 @@ SRS roles (2026-12-22): internal SRS is the moneyline gate input; published SRS 
 `cmd_ncaafb_refresh` seals the run folder through `pipeline/run_archive` (2026-12-24).
 
 NCAAFB refresh records `refresh_error.txt` in the run folder when primary publication fails (2026-12-25).
+
+NCAAFB master_betsheet_pos_ev lists signals positive in the previous run and not positive now as Signal Status REMOVED, values from the change record, other columns dashed (2026-12-26).

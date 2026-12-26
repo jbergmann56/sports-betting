@@ -513,3 +513,5 @@ NCAAFB postseason roles (2026-12-25): rows scored from 2026-12-26 05:19 UTC take
 ### NCAABB capture comparisons • December 26
 
 The [daily workflow](../../gambling/betsheets/ncaabb_operational/DAILY_WORKFLOW.md) accepts a reviewed, pinned comparison bundle. Both assistants read the same sealed rows. Preserve eight inline columns and the master positive set. Show capture comparisons in details and a separate research worksheet. No evidence means no comparison.
+
+NCAAFB master_betsheet_pos_ev lists signals positive in the previous run and not positive now as Signal Status REMOVED, values from the change record, other columns dashed (2026-12-26).
