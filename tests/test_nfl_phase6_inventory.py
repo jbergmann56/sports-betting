@@ -7,13 +7,14 @@ from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
-from gambling.pipeline.run_archive import verify
-from scripts.research.nfl_phase6 import ID, december_coverage, digest, load_csv
-
 
 class OriginalCoverage(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("NFL_PHASE6_SNAPSHOT"), "Private December 25 NFL snapshot required")
     def test_original_contract_inventory(self):
+        # Import research dependencies only when the private snapshot is available.
+        from gambling.pipeline.run_archive import verify
+        from scripts.research.nfl_phase6 import ID, december_coverage, digest, load_csv
+
         data = Path(os.environ["NFL_PHASE6_SNAPSHOT"]).resolve()
         boards, sources, captures, events = [], {}, {}, set()
         weeks = Counter()
