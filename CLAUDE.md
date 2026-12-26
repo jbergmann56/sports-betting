@@ -73,6 +73,8 @@ Read the ownership amendment in `docs/migration/CLAUDE_CODE_MODEL_BETSHEET_INTEG
 
 ## Authoritative project settings
 
+For NBA, follow [shared delivery](docs/betsheets/nba-shared.md). Use `C:\Github\Sports-Betting\scripts\nba_shared.ps1` with the requested Central slate date and reuse the same sealed run ID across assistants. Use its inline payload and full ledger. Do not run an alternate scorer or build a separate chat renderer.
+
 Follow the [all-sport P&L tracking start](docs/betsheets/tracked-cash.md). Use September 19, 2026 Central forward only. Label the first verified date and never request earlier exports.
 
 For every sport and every betsheet request, apply the [shared eight-column inline table](docs/betsheets/all-sports-inline.md) under the [project policy](docs/engineering-policy.md). This supersedes earlier sport-specific chat layouts.

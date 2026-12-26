@@ -1,5 +1,7 @@
 # Shared bet-sheet output contract
 
+For NBA, use the [same sealed run and renderer](nba-shared.md) for Claude and Codex, including price comparison and full exports.
+
 ## NFL full and inline delivery
 
 Use [one verified NFL run](nfl-inline-layout.md) for both presentations. Keep the full scheduled exports. The scheduled compact companion and on-demand chat board share one renderer, the original release and the same account evidence. A companion error must be visible and retried against that exact run. Never regenerate model values to resolve a display disagreement.

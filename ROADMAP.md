@@ -1,5 +1,10 @@
 # Migration roadmap — reproducibility before automation
 
+## NBA · Shared Claude and Codex delivery · December 26, 2026
+
+- [x] Shared launcher, deployed-engine lookup, price audit and Forecast Card comparison with separate D&T evidence. See [verification](docs/betsheets/nba-shared.md).
+- [ ] Verify deployment receipt and cross-client acceptance against one sealed scheduled run.
+
 ## NBA · ESPN BPI free pregame comparison · December 26, 2026
 
 - [x] `gambling/pipeline/nba_espn_bpi.py`: captures ESPN's public BPI Matchup Predictor (scoreboard plus each event's summary) before the Bovada board, from `morning NBA` and the intraday refresh. Every response's bytes, URL, status, hash and own retrieval time are recorded. `daily NBA` uses the newest prior capture to fill `ESPN BPI EV` / `ESPN BPI Status` (v1 `nba_espn_bpi_*`) for moneylines, with pregame, before-quote, 2-hour-age and identity checks. Comparison only: no probability, tier, authorization or Kelly change. The files are sealed in the run's `inputs/espn_bpi/`.
