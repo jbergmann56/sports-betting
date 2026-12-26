@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta
 import json
 from pathlib import Path
 import re
+import subprocess
 
 from scripts.verify_nfl_run import verify_saved
 
@@ -89,15 +90,37 @@ def check(data, end, commit=None):
             verified.append(result)
             if result["run"] != f"NFL:{week}:{run}":
                 issues.append(f"{run} archive identity differs from scheduled log")
-            if (not commit or not re.fullmatch("[0-9a-f]{40}", commit)
-                    or result.get("commit") != commit or result.get("dirty") != []):
+            if not reviewed_revision(result, commit, data):
                 issues.append(f"{run} missing, different or dirty reviewed revision")
             if result["source"] != "PUBLIC_FEED_CAPTURE":
                 issues.append(f"{run} source was not a captured feed")
             if result["pipeline"] not in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5") or not (folder / "betsheet_interactive.html").is_file():
                 issues.append(f"{run} does not demonstrate the v4 interactive candidate")
     return dict(through_ct=str(end), scheduled_completions=len(runs), issues=issues,
+                commits=sorted({v.get("commit") for v in verified if v.get("commit")}),
                 verified=verified, status="REVIEW_REQUIRED" if issues else "READY_FOR_OWNER_REVIEW")
+
+
+MAIN = "MAIN"
+
+
+def reviewed_revision(result, commit, data):
+    """A run's code must be clean and reviewed.
+
+    commit = a full SHA: every run must come from that one deployed revision (the original rule).
+    commit = MAIN (decision 2026-12-26): each run may come from a different revision, provided every one is a full SHA,
+    clean, and on origin/main. Several sessions now redeploy the shared runtime, and every run is reproduced from its
+    own sealed inputs anyway, so a redeploy no longer restarts the seven-day window. The report lists the commits.
+    """
+    got = result.get("commit")
+    if result.get("dirty") != [] or not got or not re.fullmatch("[0-9a-f]{40}", got):
+        return False
+    if commit == MAIN:
+        # This checkout (the runtime) runs reviewed main code; a run's commit must be in its history or on origin/main.
+        repo = str(Path(__file__).resolve().parents[1])
+        return any(subprocess.run(["git", "-C", repo, "merge-base", "--is-ancestor", got, ref],
+                                  capture_output=True).returncode == 0 for ref in ("HEAD", "origin/main"))
+    return bool(commit) and re.fullmatch("[0-9a-f]{40}", commit) is not None and got == commit
 
 
 def _day(text):
@@ -111,11 +134,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--through", type=_day, required=True, help="YYYY-MM-DD, or 'yesterday' (Central)")
-    parser.add_argument("--commit", help="Full deployed Git SHA, required for readiness; 'HEAD' = this checkout")
+    parser.add_argument("--commit", help="Full deployed Git SHA, required for readiness; 'HEAD' = this checkout; "
+                                         "'MAIN' = each run's own clean commit must be on origin/main")
     args = parser.parse_args()
     commit = args.commit
     if commit == "HEAD":
-        import subprocess
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     report = check(args.data, args.through, commit)
     print(json.dumps(report, indent=2))

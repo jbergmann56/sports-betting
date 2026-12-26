@@ -14,7 +14,7 @@ SCRIPTS = ("scripts/verify_nfl_run.py", "scripts/verify_nfl_schedule.py")
 
 def undefined_names(path):
     tree = ast.parse(Path(path).read_text(encoding="utf-8"))
-    module = set(dir(builtins))
+    module = set(dir(builtins)) | {"__file__", "__name__", "__doc__", "__spec__", "__package__"}
     for node in tree.body:
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
             module.add(node.name)

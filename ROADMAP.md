@@ -26,6 +26,12 @@
 - [x] `tests/test_ncaafb_reproduce.py` (11 tests, stub worker): pass, last-digit tolerance, changed probability, changed input (stops before rescoring), other model archive, changed worker text, modified seal, results-only run, nothing written, CLI routing.
 - [ ] Reaches the PC with the next deploy. Research only: no score, tier, release, authorization or sizing change.
 
+## NFL · seven-day proof across redeploys · December 26, 2026
+
+- [x] 12/26 7:30 run `20261226T133107Z` (Saturday board, 288 rows, 3 positive EV): `verify_nfl_run --latest` passed (17 model-only pins, REPRODUCED) on the fixed check code.
+- [x] Decision: `verify_nfl_schedule --commit MAIN` accepts a different clean, reviewed commit for each run, because the shared runtime is redeployed by several sessions (four runtime worktrees on 12/26). Each run is still verified and reproduced from its own inputs, and the report lists the commits. `morning_nfl.bat` uses MAIN; an explicit SHA keeps the old rule. Documented in `docs/operations/nfl-phase10.md`.
+- [x] The static name guard knows module dunders (`__file__`).
+
 ## NFL · weekly model-health notes (descriptive) · December 26, 2026
 
 - [x] `scripts/research/nfl_weekly_health.py`: distinct positive-EV contracts per release, role, market and tier across the scheduled NFL runs, plus the latest link run's primary NFL tickets by attribution class and sheet-linked cash per release. Read-only and descriptive: no grading, outcome comparison or recommendation (model evaluation stays with ChatGPT). Output goes to `data/reports/nfl-health/` (not in Git). Tests: `tests/test_nfl_weekly_health.py` (4).
