@@ -1487,3 +1487,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
 - 2026-12-25: NCAAFB 12/24 and 12/25 scheduled runs are incomplete (no primary publication, no seal); error visibility added (refresh_error.txt, cmd redirect). Cause not yet confirmed.
 
 - 2026-12-25: **NBA D2 signed off** by Berg: seven clean daily runs 12/19–12/25 (archive INTACT, replay REPRODUCED). Record `docs/research/decisions/2026-12-25-nba-d2-seven-day-signoff.md`. Next NBA item: per-sport snapshot after NFL's.
+
+- 2026-12-25: NBA postseason out of scope (same approach as NFL, Berg): `run_nba_board` refuses dates after the regular season end in `scripts/betsheet_schedule.json`. `tests.test_nba_run.PostseasonOutOfScope` OK; NBA run, intraday, data-gate, morning and schedule subsets 70 OK.
