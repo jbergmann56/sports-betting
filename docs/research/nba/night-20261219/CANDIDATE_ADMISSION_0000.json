@@ -1,0 +1,1078 @@
+{
+  "schema_version": 1,
+  "classification": "RETAINED_RETROSPECTIVE_CANDIDATES_OOS_PENDING",
+  "database_sha256": "15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d",
+  "selection": "earliest timezone-aware input_cutoff_utc,run_id paired Date/Away/Home",
+  "identity_hash_encoding": "SHA256 of UTF8 json.dumps((Date,Away,Home),separators=(comma,colon))",
+  "candidate_count": 28,
+  "paired_observations": 59,
+  "repeated_observations_removed": 31,
+  "selected_runs": 6,
+  "verified_unique_source_pins": 63,
+  "candidates": [
+    {
+      "candidate_sha256": "207ba06a30ccd4fba5a653f95b6630c1fe71ef694982a45b1e9c9a0177aad1c5",
+      "game_date": "2026-12-08",
+      "run_id": "NBA_LIVE_20261208T155541Z_2026-12-08",
+      "input_cutoff_utc": "2026-12-08T15:49:59+00:00",
+      "producing_commit": "6bdc35b312fcf89399941ef14c7e85f51a5a8f95",
+      "source_sha256": {
+        "manifest": "c5db76acce74a106e35ef29ea2785ec5b3acf38529a08a3b0c67a455d3a44be8",
+        "r4_forecasts": "4912780a96a090953baaea44c5405fb6b7ddecb7884a14cbc9b1310683622145",
+        "r3_forecasts": "c5676e40efc716e502bef17499d9572ab9819d42afbad8bcaaae4a24bd3fcf34",
+        "history": "c82309b4ecfa80a44ee1d5c8b7156d82fafc391c0bc1b52c60e309ef85674b28",
+        "capture": null
+      },
+      "history_last_date": "2026-12-05",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "e71426fedaac27a3c59e113f9186f2c9431394a2f25d61c1d2f02faef62e6c10",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1e0d2cedd4cc868302ec5c2f59d9c61a8c581a834bb4d76530e76dc49055d141",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "UNAVAILABLE_IN_PIN",
+      "manifest_finish_contains_forecasts": null,
+      "external_receipt_reference": "night-20261218/CLOSE_0600.md; DEC8_SELECTED_RECEIPT_20261217.md",
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "34ce6de837b965dead8dc6928aef9f68a10c79670aec54e194ed83d1ac78d84c",
+      "game_date": "2026-12-08",
+      "run_id": "NBA_LIVE_20261208T155541Z_2026-12-08",
+      "input_cutoff_utc": "2026-12-08T15:49:59+00:00",
+      "producing_commit": "6bdc35b312fcf89399941ef14c7e85f51a5a8f95",
+      "source_sha256": {
+        "manifest": "c5db76acce74a106e35ef29ea2785ec5b3acf38529a08a3b0c67a455d3a44be8",
+        "r4_forecasts": "4912780a96a090953baaea44c5405fb6b7ddecb7884a14cbc9b1310683622145",
+        "r3_forecasts": "c5676e40efc716e502bef17499d9572ab9819d42afbad8bcaaae4a24bd3fcf34",
+        "history": "c82309b4ecfa80a44ee1d5c8b7156d82fafc391c0bc1b52c60e309ef85674b28",
+        "capture": null
+      },
+      "history_last_date": "2026-12-05",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "e71426fedaac27a3c59e113f9186f2c9431394a2f25d61c1d2f02faef62e6c10",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1e0d2cedd4cc868302ec5c2f59d9c61a8c581a834bb4d76530e76dc49055d141",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "UNAVAILABLE_IN_PIN",
+      "manifest_finish_contains_forecasts": null,
+      "external_receipt_reference": "night-20261218/CLOSE_0600.md; DEC8_SELECTED_RECEIPT_20261217.md",
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "57fd39580ec12c558fccde5deece27a018c538fe0858f5b16de98f02fd5d6946",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "8a767ed0c9c7ea5cae6f70ab5eb2083bd64663612753f40c0d44ca55c8894379",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "7ce71db5e6367f054231cc76f764d843a964ade53f2af546c13e7b05258486d2",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "dfaeeeb8974083d61349303beeddd212387091e884858a122e7b28badd6162d0",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "463661d3f90f1d04d88fe762e25cc7b48b4b637868c5c1b91ef38c82085a06d4",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261209T181311Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-09T18:10:48+00:00",
+      "producing_commit": "91d9f1bd697bf178192a2b2100d8cdb4ab0f3e3b",
+      "source_sha256": {
+        "manifest": "39188f3d407ad976ec9bf5932ade01a1b2df62d1039a6a7957efa11c56d9f3cd",
+        "r4_forecasts": "0ba2ca2461e50d164781d81929836a6746aecc3e47bb7f9482a658a904924ae8",
+        "r3_forecasts": "02934c59014b537f421835382f21144ac0c16c71881bfc32919fbb8b2412f477",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "b346c0a86c8cf3892746bb6ebd4d1abd51074a8af737a580a51b0b5b39979af6"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "bbd37e6354014267fcec0f10cacd7c32c54beea39f75cc1bc07113f0415f2f86",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "972c3e1d349e4f45ab8a23f5445c52411e7db83547f408dd88893c8d2cbe1115",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": true,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "65829b7b98b6885fe693c67a80a8b8b12cb0183d9d7c53df1ac1e7269ed71333",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "4fed0b300b87e1a6046b9d9fcae2a0c5f8ce06f9fea90d336f753367bcbe0304",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261209T181311Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-09T18:10:48+00:00",
+      "producing_commit": "91d9f1bd697bf178192a2b2100d8cdb4ab0f3e3b",
+      "source_sha256": {
+        "manifest": "39188f3d407ad976ec9bf5932ade01a1b2df62d1039a6a7957efa11c56d9f3cd",
+        "r4_forecasts": "0ba2ca2461e50d164781d81929836a6746aecc3e47bb7f9482a658a904924ae8",
+        "r3_forecasts": "02934c59014b537f421835382f21144ac0c16c71881bfc32919fbb8b2412f477",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "b346c0a86c8cf3892746bb6ebd4d1abd51074a8af737a580a51b0b5b39979af6"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "bbd37e6354014267fcec0f10cacd7c32c54beea39f75cc1bc07113f0415f2f86",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "972c3e1d349e4f45ab8a23f5445c52411e7db83547f408dd88893c8d2cbe1115",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": true,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "809964fc0ac6fbf132e41308646cc732c76036c46147553ab90db44ad672e661",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261209T181311Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-09T18:10:48+00:00",
+      "producing_commit": "91d9f1bd697bf178192a2b2100d8cdb4ab0f3e3b",
+      "source_sha256": {
+        "manifest": "39188f3d407ad976ec9bf5932ade01a1b2df62d1039a6a7957efa11c56d9f3cd",
+        "r4_forecasts": "0ba2ca2461e50d164781d81929836a6746aecc3e47bb7f9482a658a904924ae8",
+        "r3_forecasts": "02934c59014b537f421835382f21144ac0c16c71881bfc32919fbb8b2412f477",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "b346c0a86c8cf3892746bb6ebd4d1abd51074a8af737a580a51b0b5b39979af6"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "bbd37e6354014267fcec0f10cacd7c32c54beea39f75cc1bc07113f0415f2f86",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "972c3e1d349e4f45ab8a23f5445c52411e7db83547f408dd88893c8d2cbe1115",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": true,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "617d0a38c33acf09868d52ebac0f01ab07b526d82c1cb4c7bb3ccf3349073ba8",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261209T181311Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-09T18:10:48+00:00",
+      "producing_commit": "91d9f1bd697bf178192a2b2100d8cdb4ab0f3e3b",
+      "source_sha256": {
+        "manifest": "39188f3d407ad976ec9bf5932ade01a1b2df62d1039a6a7957efa11c56d9f3cd",
+        "r4_forecasts": "0ba2ca2461e50d164781d81929836a6746aecc3e47bb7f9482a658a904924ae8",
+        "r3_forecasts": "02934c59014b537f421835382f21144ac0c16c71881bfc32919fbb8b2412f477",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "b346c0a86c8cf3892746bb6ebd4d1abd51074a8af737a580a51b0b5b39979af6"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "bbd37e6354014267fcec0f10cacd7c32c54beea39f75cc1bc07113f0415f2f86",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "972c3e1d349e4f45ab8a23f5445c52411e7db83547f408dd88893c8d2cbe1115",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": true,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "5dc577f2ec2fd58bff03d84955e5ed1038ea4827caaeb3d307229bbd9a47f546",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "da15caf54adcab6a8b513b7e7fe9a305b989bed4076bca56ca60831527cb210a",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "e51784d86f1d189f49b57317151446c1d149cbf276a09e9cd6acd11a2cde879c",
+      "game_date": "2026-12-10",
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "producing_commit": "475904a7cab7f97503f84e6c14c6ac54c6c7a74f",
+      "source_sha256": {
+        "manifest": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c",
+        "r4_forecasts": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "r3_forecasts": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "91cbb440970d0e9d9f440d6b55063a813dc9aab0a8c72fd8cd7c5d393ee4e1b8"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "9dbdced05e0f1a34128891e90e1f365fbe3281e868048184fc936cd417285ecc",
+      "game_date": "2026-12-11",
+      "run_id": "NBA_LIVE_20261209T181326Z_2026-12-11",
+      "input_cutoff_utc": "2026-12-09T18:10:48+00:00",
+      "producing_commit": "91d9f1bd697bf178192a2b2100d8cdb4ab0f3e3b",
+      "source_sha256": {
+        "manifest": "db56c52e7b8874e0a59950109c84a3d1e1fa0f6f10a7bd2da437dacf1858e0ef",
+        "r4_forecasts": "ec08edb096cf8a5baa07f62d675f3e7a668cb79f7b13472dead201b07c17aca1",
+        "r3_forecasts": "47b387f48e5aa41d8566b6e9d959c105e14460de620103a05bd703ebb9d37317",
+        "history": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "capture": "b346c0a86c8cf3892746bb6ebd4d1abd51074a8af737a580a51b0b5b39979af6"
+      },
+      "history_last_date": "2026-12-08",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "6b5aa730400c321ebfcdf33907eba2c2db94a78fd3d1b14063be727858ef3761",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "df906532e1a9f1287b3265d525b1006e1c306101b147b899665ec4f3325dd975",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": true,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "9d719276b6c57ff526c6210b33effde1d192cf113a9c5618495682de49360d40",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "77bc38c7d85eba9ff2d09e1abdd9fea8849800b779d49dcf46375a28c66a7e83",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "37d30226a6727dd0207b65b9ca83245ba94c9159676a079bc020730fc4ae877a",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "f1883ea009cb4d5bb660e249bf3a74682525ddaba7750d624e7d80b17118fffb",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "6c59ceb5be0b79f9453c5addd50e0e65b64def6aa1f82756161434c597ce7d55",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "d02b2fc1849d5267d8eb6aba590db9af957be6979ba400db8a3d25a593beab6f",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "916605ec8d172ede46d1bcacfd2a3546e9937c3b429d6b21de880d3c232779a8",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "e96ba2a7edb4958a9af98cd7491c167dd98a0a1832e0638432c4f64ac1111dfe",
+      "game_date": "2026-12-12",
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3",
+        "r4_forecasts": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "r3_forecasts": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "history": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "capture": "c3480080065b8f821c3b53275e81c967ff02d133d5e74ae79e3ad50432e3ed7f"
+      },
+      "history_last_date": "2026-12-11",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "7559a1bd163adf61fe4d19c685aaf96a79f9779a029efdfa17ce648bb82cfca0",
+      "game_date": "2026-12-13",
+      "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+      "input_cutoff_utc": "2026-12-13T13:02:22+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "5c15f23e8b3bcb0702598b314de9e896c618714d35b73eb759fede69b36cb36d",
+        "r4_forecasts": "f72e46115324c2d31074a52b48306ede1ef6b3682a75b14977a78325cabcda87",
+        "r3_forecasts": "452adda26b8bab919cf6a3bc08ff2f3b3213a8c1f2d7e35442c90a9ea3f6bde9",
+        "history": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+        "capture": "a7d861be0eb79c167f9d9fd6883efeb94a7c04ffb2e0c9bf645c7e2b6593e7bd"
+      },
+      "history_last_date": "2026-12-12",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "0385d86b2cb72af17f16bd57aaaac2e626007817cb2fdc81b5197889d9565b14",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "4e720268db5bf494870ca7ea886c16de7c918e4b9fe9fdb26b31730563f1b1af",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "a6a3a9a61fb59b1f9d7f0ce50238f80eeabc56fc12f1070648cddc68c837e31d",
+      "game_date": "2026-12-13",
+      "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+      "input_cutoff_utc": "2026-12-13T13:02:22+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "5c15f23e8b3bcb0702598b314de9e896c618714d35b73eb759fede69b36cb36d",
+        "r4_forecasts": "f72e46115324c2d31074a52b48306ede1ef6b3682a75b14977a78325cabcda87",
+        "r3_forecasts": "452adda26b8bab919cf6a3bc08ff2f3b3213a8c1f2d7e35442c90a9ea3f6bde9",
+        "history": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+        "capture": "a7d861be0eb79c167f9d9fd6883efeb94a7c04ffb2e0c9bf645c7e2b6593e7bd"
+      },
+      "history_last_date": "2026-12-12",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "0385d86b2cb72af17f16bd57aaaac2e626007817cb2fdc81b5197889d9565b14",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "4e720268db5bf494870ca7ea886c16de7c918e4b9fe9fdb26b31730563f1b1af",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "ae3d9f93b987bc06426dd9b220af370609596c40ead4d333533fb12f7d2bc7bc",
+      "game_date": "2026-12-13",
+      "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+      "input_cutoff_utc": "2026-12-13T13:02:22+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "5c15f23e8b3bcb0702598b314de9e896c618714d35b73eb759fede69b36cb36d",
+        "r4_forecasts": "f72e46115324c2d31074a52b48306ede1ef6b3682a75b14977a78325cabcda87",
+        "r3_forecasts": "452adda26b8bab919cf6a3bc08ff2f3b3213a8c1f2d7e35442c90a9ea3f6bde9",
+        "history": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+        "capture": "a7d861be0eb79c167f9d9fd6883efeb94a7c04ffb2e0c9bf645c7e2b6593e7bd"
+      },
+      "history_last_date": "2026-12-12",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "0385d86b2cb72af17f16bd57aaaac2e626007817cb2fdc81b5197889d9565b14",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "4e720268db5bf494870ca7ea886c16de7c918e4b9fe9fdb26b31730563f1b1af",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "e73155c9de1aecddf934e386ab476e9cea6e790f3bf7e4b3063d464d3d033a00",
+      "game_date": "2026-12-13",
+      "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+      "input_cutoff_utc": "2026-12-13T13:02:22+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "5c15f23e8b3bcb0702598b314de9e896c618714d35b73eb759fede69b36cb36d",
+        "r4_forecasts": "f72e46115324c2d31074a52b48306ede1ef6b3682a75b14977a78325cabcda87",
+        "r3_forecasts": "452adda26b8bab919cf6a3bc08ff2f3b3213a8c1f2d7e35442c90a9ea3f6bde9",
+        "history": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+        "capture": "a7d861be0eb79c167f9d9fd6883efeb94a7c04ffb2e0c9bf645c7e2b6593e7bd"
+      },
+      "history_last_date": "2026-12-12",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "0385d86b2cb72af17f16bd57aaaac2e626007817cb2fdc81b5197889d9565b14",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "4e720268db5bf494870ca7ea886c16de7c918e4b9fe9fdb26b31730563f1b1af",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    },
+    {
+      "candidate_sha256": "ae860fca52267f5abd373161ee9a299511bd0bac3bd2fa18a05bab2b52205af8",
+      "game_date": "2026-12-13",
+      "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+      "input_cutoff_utc": "2026-12-13T13:02:22+00:00",
+      "producing_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+      "source_sha256": {
+        "manifest": "5c15f23e8b3bcb0702598b314de9e896c618714d35b73eb759fede69b36cb36d",
+        "r4_forecasts": "f72e46115324c2d31074a52b48306ede1ef6b3682a75b14977a78325cabcda87",
+        "r3_forecasts": "452adda26b8bab919cf6a3bc08ff2f3b3213a8c1f2d7e35442c90a9ea3f6bde9",
+        "history": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+        "capture": "a7d861be0eb79c167f9d9fd6883efeb94a7c04ffb2e0c9bf645c7e2b6593e7bd"
+      },
+      "history_last_date": "2026-12-12",
+      "history_prior_to_game": true,
+      "features": {
+        "r3": {
+          "source_sha256": "0385d86b2cb72af17f16bd57aaaac2e626007817cb2fdc81b5197889d9565b14",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        },
+        "r4": {
+          "source_sha256": "4e720268db5bf494870ca7ea886c16de7c918e4b9fe9fdb26b31730563f1b1af",
+          "matching_rows": 1,
+          "status": "PRESENT"
+        }
+      },
+      "recorded_quote_and_forecast_pregame": "PASS",
+      "manifest_finish_contains_forecasts": false,
+      "external_receipt_reference": null,
+      "retrospective_eligible": true,
+      "certified_oos": false,
+      "limitations": [
+        "EXACT_FIT_SELECTION_RECORD_UNRESOLVED",
+        "BASE_BRIDGE_PARTIAL_CORROBORATION",
+        "INDEPENDENT_CLOCK_AUTHENTICITY_UNVERIFIED"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "all_selected_hashes": 16,
+  "complete_retained_hashes": 16,
+  "database_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "exact_legacy_matches": 0,
+  "exact_run_input_matches": 0,
+  "exact_source_matches": 0,
+  "legacy_nba_history_sources": 0,
+  "nba_history_run_references": 21,
+  "nba_named_history_sources": 15,
+  "nba_runs_with_history": 21,
+  "nearby_run_input_matches": 0,
+  "nearby_source_matches": 0,
+  "new_certified_oos_games": 0,
+  "new_forecasts_reproduced": 0,
+  "new_games_admitted": 0,
+  "path_hash_groups": [
+    {
+      "references": 2,
+      "sha256": "a87fc4be237f4b6cf62736d49a36d4152ff8cc1acbf24dab76a7ae549ebd704e",
+      "stage_path": "inputs/nba_history_through_2026-11-27.csv"
+    },
+    {
+      "references": 3,
+      "sha256": "f078a724a407f4bc9af67b77cf9d705dc60233e88918ce3e0af63cf707f3c775",
+      "stage_path": "inputs/nba_history_through_2026-11-27.csv"
+    },
+    {
+      "references": 6,
+      "sha256": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+      "stage_path": "inputs/nba_history_through_2026-12-07.csv"
+    },
+    {
+      "references": 1,
+      "sha256": "c82309b4ecfa80a44ee1d5c8b7156d82fafc391c0bc1b52c60e309ef85674b28",
+      "stage_path": "inputs/nba_history_through_2026-12-07.csv"
+    },
+    {
+      "references": 3,
+      "sha256": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+      "stage_path": "inputs/nba_history_through_2026-12-09.csv"
+    },
+    {
+      "references": 1,
+      "sha256": "008b9e0a7ce0fb1128a90027afd25343bbe681fcbd59c1809b8a533db4b9b76d",
+      "stage_path": "inputs/nba_history_through_2026-12-10.csv"
+    },
+    {
+      "references": 3,
+      "sha256": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+      "stage_path": "inputs/nba_history_through_2026-12-10.csv"
+    },
+    {
+      "references": 1,
+      "sha256": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+      "stage_path": "inputs/nba_history_through_2026-12-11.csv"
+    },
+    {
+      "references": 1,
+      "sha256": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+      "stage_path": "inputs/nba_history_through_2026-12-12.csv"
+    }
+  ],
+  "payload_bytes_read": 0,
+  "referenced_history_hashes": 8,
+  "storage": [
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1711826,
+          "chunk_count": 2,
+          "original_name": "inputs/nba_history_through_2026-12-10.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "008b9e0a7ce0fb1128a90027afd25343bbe681fcbd59c1809b8a533db4b9b76d",
+      "stored_bytes": 1711826,
+      "stored_chunks": 2
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 773,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_nba-history-through-2026-12-07.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "1726c7ac88553d29db9821fb21520b67150ac251400920c5055ff0e04272918f",
+      "stored_bytes": 773,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 606,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_nba-history-through-2026-12-03.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "1cfa998d8c08f0a8bfd309e6297b1e14157ead1459f2b5699c6920897cccb6a3",
+      "stored_bytes": 606,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 455,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_nba-history-through-2026-12-05.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "1ead56c3d37b7b0d6b3a1f897014bd2f4b89f2fa896cc2b8273cb036c822db05",
+      "stored_bytes": 455,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1276,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_nba-history-through-2026-12-06.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "3959fdadfac266efcf8f75476feb424c7cd516cd8adfab34045d544b94602d6f",
+      "stored_bytes": 1276,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1711990,
+          "chunk_count": 2,
+          "original_name": "inputs/nba_history_through_2026-12-11.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+      "stored_bytes": 1711990,
+      "stored_chunks": 2
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1713329,
+          "chunk_count": 2,
+          "original_name": "inputs/nba_history_through_2026-12-12.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+      "stored_bytes": 1713329,
+      "stored_chunks": 2
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1944,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_nba-history-through-2026-12-02.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "762548520dd93b137beca855e4d439d83c56827603a7ce5de54ee92273197022",
+      "stored_bytes": 1944,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 447,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_nba-history-through-2026-12-04.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "a438ceb9b4f5f01e2967fb5d8230f9b358b804e6c90a887669a5d8a05cc78ae1",
+      "stored_bytes": 447,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1697674,
+          "chunk_count": 2,
+          "original_name": "inputs/nba_history_through_2026-11-27.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "a87fc4be237f4b6cf62736d49a36d4152ff8cc1acbf24dab76a7ae549ebd704e",
+      "stored_bytes": 1697674,
+      "stored_chunks": 2
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1709325,
+          "chunk_count": 2,
+          "original_name": "inputs/nba_history_through_2026-12-07.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+      "stored_bytes": 1709325,
+      "stored_chunks": 2
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1434,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_espn-through-dec01-available.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "b91dfc1496e29fc973a5300f3b8468521e3c5d373fbc80c13e3c476c78459fb9",
+      "stored_bytes": 1434,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 3793,
+          "chunk_count": 1,
+          "original_name": "nba-dec01-retrospective-history_espn-through-nov30.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "c7a59ab1ee9957ec37895d752984534e540673adc1077845467c4d6aa73fc85a",
+      "stored_bytes": 3793,
+      "stored_chunks": 1
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1707500,
+          "chunk_count": 2,
+          "original_name": "inputs/nba_history_through_2026-12-07.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "c82309b4ecfa80a44ee1d5c8b7156d82fafc391c0bc1b52c60e309ef85674b28",
+      "stored_bytes": 1707500,
+      "stored_chunks": 2
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1709653,
+          "chunk_count": 2,
+          "original_name": "inputs/nba_history_through_2026-12-09.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+      "stored_bytes": 1709653,
+      "stored_chunks": 2
+    },
+    {
+      "lengths_match": true,
+      "registrations": [
+        {
+          "bytes": 1699493,
+          "chunk_count": 2,
+          "original_name": "history-through-Nov27.csv",
+          "parent_member_path": null,
+          "parent_sha256": null
+        }
+      ],
+      "sha256": "f078a724a407f4bc9af67b77cf9d705dc60233e88918ce3e0af63cf707f3c775",
+      "stored_bytes": 1699493,
+      "stored_chunks": 2
+    }
+  ],
+  "target": "NBA_R4_history_through_20261105.csv",
+  "validation": {
+    "database_unchanged": true,
+    "deterministic": true,
+    "negative_filename_checks": 7,
+    "positive_filename_checks": 5
+  }
+}

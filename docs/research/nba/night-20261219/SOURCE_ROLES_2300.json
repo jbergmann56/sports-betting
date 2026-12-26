@@ -1,0 +1,41 @@
+{
+  "night": "2026-12-19",
+  "slot": "23:00",
+  "baseline": "2b3ffe29bb20503320ef6a5e7e3e5350cb07127b",
+  "plan_item": "N19-02",
+  "scope": "SOURCE_ROLE_CLASSIFICATION",
+  "sources": [
+    {
+      "name": "NBA_CANONICAL_BUILD_ENGINE.py",
+      "library_file_id": "libfile_9dfba7f11a208191a008e770f03e6e2f",
+      "lines_read": "1-90 of361",
+      "role": "canonical data/feature build engine per inspected documentation",
+      "limitation": "no original V27 coefficient exporter established by inspected section"
+    },
+    {
+      "name": "nba_v27_1_recovery_audit.py",
+      "library_file_id": "libfile_aad22b28a6648191a75ccb03e9c539f3",
+      "lines_read": "all27",
+      "role": "October24 source inventory/recovery audit",
+      "documented_missing": [
+        "original fold IDs in master",
+        "original game-level prediction ledger",
+        "original game-level selection ledger"
+      ],
+      "execution_this_run": false
+    },
+    {
+      "name": "nba_v27_1_retrospective_audit.py",
+      "library_file_id": "libfile_749d508db0208191acede66e2d0f003f",
+      "lines_read": "all56",
+      "role": "exploratory reconstruction replay",
+      "price_limitations": [
+        "spread/under assumed -110",
+        "moneyline historical median without timestamp"
+      ],
+      "execution_this_run": false
+    }
+  ],
+  "original_fitting_exporter_identified": false,
+  "interpretation": "Historical recovery limits do not by themselves establish leakage in December forecasts. Retained December accuracy remains available with its documented provenance limitations."
+}

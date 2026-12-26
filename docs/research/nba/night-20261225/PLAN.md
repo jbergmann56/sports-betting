@@ -1,0 +1,21 @@
+# Tonight's analysis plan — December 25, 2026
+
+Night ID20261225, opening22:00 Central. Preserve this plan across midnight. Latest verified checkpoint is night20261221/CLOSE_0600.md at5229b2748b0d38245ad44048a7250acb265a627c, existing draftPR60/research/nba-oos-metadata-20261208. No newer research head found. Runs for intervening nights are not inferred from schedule or conversation repetition; absent checkpoint evidence remains unverified. This opening is present, not reconstructed.
+
+## Completed work carried forward
+
+December14 fixed11 games have66forecast values and616features reproduced,11official finals with original receipt, paired retrospective comparison and deletion sensitivity. R3/R4marginMAE10.7453/10.8561,Brier0.19660/0.22421; R3MLloss ranking survives11deletions, margin ranking reverses3MAE/2RMSE. Earlier17November and28December cohorts stay separate.56retrospective identities total,certifieduntouchedOOS0. Bridge47inputs still14metadata matches/33exact gaps,0provider receipts verified in inspected snapshot. Consolidated archive17unique November forecasts have14–18prior games,0zero-day/first10coverage. No promotion.
+
+## Priorities
+
+1. **N25-01 Saved modeldata catalog inventory.** Opening actionable item. Hypothesis is that the already recovered private December15 snapshot contains model-run metadata earlier than the retained November22–23 archive. Source SHA2560e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f. Query NBA model-run/input metadata only, read-only/query_only; no account,environment,notes or broad row JSON. Report date range, run counts, earlier-than-Nov22 cohorts and source/history pointer coverage. Earliest metadata timestamp is a discovery lead, not a forecast date or authenticated availability. Deterministic replay, input hash, aware-time and whitelist guards required. Deliver function, safe aggregate and opening checkpoint.
+2. **N25-02 Recover one earliest eligible source group.** Based on catalog, choose earliest dated run with original forecast and point-in-time history references, without outcomes or model errors. Verify exact source bytes/pins, identity/date/release/timing and prior-team counts. Report missing files or ambiguity explicitly. Do not relabel training outputs or inherited modeldata cutoffs as contemporaneous forecasts.
+3. **N25-03 Conditional original feature/forecast validation.** If a genuine earlier cohort is supported, preregister model-specific reconstruction and chronology checks before computation. First establish actual zero-day/first10coverage. Performance metrics require separate official-final coverage and preregistered paired comparison. No refit, fake holdout or promotion.
+4. **N25-04 Independent remaining evidence.** If earlier-source recovery is blocked, advance a named final-fit/selection or bridge original-receipt discovery task using independently eligible sources. Avoid repeating closed builder/export and consolidated archive coverage checks. Record exact evidence needed and next action.
+5. **N25-05 Close06:00 December26.** Reconcile each verified slot against these priorities, count unique work once, flag missing/failed/unverified slots, preserve numerical results and full current status.
+
+## Decisions and scope
+
+Catalog coverage is descriptive source discovery. Candidate admission requires exact original rows/releases/history/quote chronology and authentic availability; metadata counts alone cannot certifyOOS. Keep earlier17/28/11 cohorts separate. No invented calibration/error/returns/Kelly/cash metrics. PreserveNBA_R3_20261029,NBA_R4_V27_20261030,NBA_V3_FULL_MARKET_20261122,PlanA scoring,roles,tiers,sizing and original evidence. Onlydocs/research andscripts/research writes on existing draft branch; no merge,CLI,runner,pipeline,DBwrite or account input. Raw/private data remain outsideGit.
+
+FormalPlanB unchanged MOD-01inprogress,FEAT-01partial;EXT-01–10,MOD-02–09,FEAT-02–11,SIZE-01–09pending. Blockers are originalfinal-fit/selection,33bridge exact-key gaps plus original receipts missing for47inspected rows, historicalinput/clockauthentication and realearly-seasoncoverage. Canonical all-run reporting already persists in docs/engineering-policy.md. No userfile-locationaction needed now.

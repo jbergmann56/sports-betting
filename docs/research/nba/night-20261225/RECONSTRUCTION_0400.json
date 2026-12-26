@@ -1,0 +1,45 @@
+{
+  "added_rows": 52,
+  "base_rows": 10295,
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "bytes": 1635338,
+      "original_fingerprint_match": false,
+      "rule": "csv_default_CRLF",
+      "sha256": "53ff8821c4c94380b5cafb7c4bc3824ab9f1101b70cae517f8ff775ff8b3d604"
+    },
+    {
+      "bytes": 1624990,
+      "original_fingerprint_match": false,
+      "rule": "LF_compatibility",
+      "sha256": "e1a4aca54b2a44c7f69fd1bbccabd0a786cf18a59595e2aa4d81a93052ff2929"
+    }
+  ],
+  "exact_matches": 0,
+  "input_pins": {
+    "base": "41ba946be54fc4b6203df0f799b891ebd3a6164014bf070a713e187ce00193d6",
+    "earlier": "09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef",
+    "later": "058914eb28849cedc4a376c1872622fd0b57bcb2864635d66691f76889ea7f2c"
+  },
+  "member_fingerprints": {
+    "NBA_R4_R3_SCORE/production/NBA_HISTORY_THROUGH_OCT28.csv": "f6be177725c5e5899fb53622b84781ac1604c47932871ab6455598537cc3bf3d",
+    "NBA_R4_R3_SCORE/production/run_manifest.json": "91ff967020ad1344ede8a85145b80ed3b1ded79884c4ed7cc46b1d24f50e7603",
+    "nba_previous_production_r4/production/data/history.csv": "a603842931998dfcbbfad3dd22bf9705de6f2770a14a8158ef1b29c190dbf607",
+    "nba_previous_production_r4/production/nba.py": "763ae48e734e5272a040466a3f09ab7fb63d75222351e8affe18c6466959be44",
+    "scripts/score_nba_current.py": "d68c763bc64ca65ee20151ada54b0da041d907675a22d7eb9bb729759ee7991d"
+  },
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_forecasts_reproduced": 0,
+  "original_Nov6_input_authenticated": false,
+  "provider_event_order_available": false,
+  "reconstructed_rows": 10347,
+  "target_original_sha256": "ff540ad573c71f04d05a7d18a32b8dd00747959080349522f53a4f4d9afe0700",
+  "tests": {
+    "deterministic": true,
+    "input_hashes_unchanged": true,
+    "negative_fixtures": 3,
+    "positive_fixtures": 2
+  }
+}

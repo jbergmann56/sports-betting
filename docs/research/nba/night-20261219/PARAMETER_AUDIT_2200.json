@@ -1,0 +1,38 @@
+{
+  "parsed_text_sha256": "4900003f617eb21c5ee0b2441bce269bae6251a118abbc0c49cf125e2f956c4c",
+  "absolute_tolerance": 1e-12,
+  "models": [
+    {
+      "model": "moneyline_structural",
+      "features": 11,
+      "numeric_values_checked": 45,
+      "max_absolute_difference": 0.0,
+      "feature_identity_and_order": "PASS",
+      "status": "PASS"
+    },
+    {
+      "model": "spread_structural",
+      "features": 11,
+      "numeric_values_checked": 45,
+      "max_absolute_difference": 0.0,
+      "feature_identity_and_order": "PASS",
+      "status": "PASS"
+    },
+    {
+      "model": "total_structural",
+      "features": 18,
+      "numeric_values_checked": 73,
+      "max_absolute_difference": 0.0,
+      "feature_identity_and_order": "PASS",
+      "status": "PASS"
+    }
+  ],
+  "total_features": 40,
+  "total_numeric_values": 163,
+  "validation_class": "PARSED_WORKBOOK_PARAMETER_CONSISTENCY",
+  "negative_tests": [
+    "coefficient mutation rejected",
+    "missing feature rejected",
+    "feature reorder rejected"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "baseline_0400_sha256": "25d25d55ad12f2cac531e4828e908c1020bc2288ff9040890330e5191d40202b",
+  "candidate_games": 17,
+  "database_sha256": "15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d",
+  "diagnostics": {
+    "full": {
+      "models": {
+        "r3": {
+          "margin_bias": -3.378756316327924,
+          "margin_mae": 7.843268070597639,
+          "margin_rmse": 11.076992008671393,
+          "ml_brier": 0.23119682915315087,
+          "ml_logloss": 0.644947985478962,
+          "total_bias": -2.5133038957668465,
+          "total_mae": 17.147401766099325,
+          "total_rmse": 23.73555580949244
+        },
+        "r4": {
+          "margin_bias": -3.2374582838595183,
+          "margin_mae": 8.328053623204005,
+          "margin_rmse": 10.41907290099686,
+          "ml_brier": 0.21464675095980254,
+          "ml_logloss": 0.6098557151895859,
+          "total_bias": -2.5133038957668465,
+          "total_mae": 17.147401766099325,
+          "total_rmse": 23.73555580949244
+        }
+      },
+      "n": 17,
+      "neutral_controls": {
+        "home_wins": 10,
+        "margin_mae": 10.352941176470589,
+        "margin_rmse": 12.314506032461448,
+        "ml_brier": 0.25,
+        "ml_logloss": 0.6931471805599453
+      },
+      "r3_margin_error_wins_ties_losses": [
+        11,
+        0,
+        6
+      ],
+      "r3_minus_r4": {
+        "margin_bias": -0.14129803246840567,
+        "margin_mae": -0.4847855526063656,
+        "margin_rmse": 0.6579191076745339,
+        "ml_brier": 0.016550078193348333,
+        "ml_logloss": 0.035092270289376115,
+        "total_bias": 0.0,
+        "total_mae": 0.0,
+        "total_rmse": 0.0
+      }
+    },
+    "leave_one_date_out": {
+      "comparisons": 2,
+      "results": {
+        "2026-11-22": {
+          "r3_minus_r4": {
+            "margin_mae": 0.041443746916879576,
+            "margin_rmse": 1.1397573759297686,
+            "ml_brier": 0.022110633551265912,
+            "ml_logloss": 0.04630789188596107
+          },
+          "remaining_n": 10
+        },
+        "2026-11-23": {
+          "r3_minus_r4": {
+            "margin_mae": -1.2365416947824261,
+            "margin_rmse": -0.05853552762167702,
+            "ml_brier": 0.008606427682037482,
+            "ml_logloss": 0.01906995372282605
+          },
+          "remaining_n": 7
+        }
+      }
+    },
+    "leave_one_game_out": {
+      "comparisons": 17,
+      "metrics": {
+        "margin_mae": {
+          "maximum_r3_minus_r4": -0.23021271040829916,
+          "minimum_r3_minus_r4": -0.8932428965601229,
+          "r3_lower": 17,
+          "r4_lower": 0,
+          "tied_within_1e_12": 0
+        },
+        "margin_rmse": {
+          "maximum_r3_minus_r4": 0.7878449779508703,
+          "minimum_r3_minus_r4": 0.024323078984195945,
+          "r3_lower": 0,
+          "r4_lower": 17,
+          "tied_within_1e_12": 0
+        },
+        "ml_brier": {
+          "maximum_r3_minus_r4": 0.02345174271355288,
+          "minimum_r3_minus_r4": 0.006030012120830236,
+          "r3_lower": 0,
+          "r4_lower": 17,
+          "tied_within_1e_12": 0
+        },
+        "ml_logloss": {
+          "maximum_r3_minus_r4": 0.05005699479475445,
+          "minimum_r3_minus_r4": 0.010499077764253961,
+          "r3_lower": 0,
+          "r4_lower": 17,
+          "tied_within_1e_12": 0
+        }
+      },
+      "remaining_n": 16
+    },
+    "maximum_additive_mean_residual": 8.881784197001252e-15,
+    "n": 17,
+    "paired_loss_contributions": {
+      "margin_mae": {
+        "largest_absolute_date": "2026-11-23",
+        "largest_absolute_delta": 6.050531950653763,
+        "largest_absolute_opaque_game": "b1e358ca61d4a7c892bcfddffe34ae0ee71d83dd5ff35057d85ade8929c33ad2",
+        "largest_positive_delta": 6.050531950653763,
+        "largest_positive_fraction_of_positive_sum": 0.47204000543473407,
+        "mean_r3_minus_r4": -0.4847855526063647,
+        "r3_lower_games": 11,
+        "r4_lower_games": 6,
+        "sum_negative_delta": -21.059191613595182,
+        "sum_positive_delta": 12.81783721928698,
+        "sum_r3_minus_r4": -8.2413543943082,
+        "ties_within_1e_12": 0
+      },
+      "margin_mse": {
+        "largest_absolute_date": "2026-11-23",
+        "largest_absolute_delta": 232.67413880592613,
+        "largest_absolute_opaque_game": "b1e358ca61d4a7c892bcfddffe34ae0ee71d83dd5ff35057d85ade8929c33ad2",
+        "largest_positive_delta": 232.67413880592613,
+        "largest_positive_fraction_of_positive_sum": 0.5962254540151487,
+        "mean_r3_minus_r4": 14.142671843882775,
+        "r3_lower_games": 11,
+        "r4_lower_games": 6,
+        "sum_negative_delta": -149.81980760058258,
+        "sum_positive_delta": 390.24522894658975,
+        "sum_r3_minus_r4": 240.42542134600717,
+        "ties_within_1e_12": 0
+      },
+      "ml_brier": {
+        "largest_absolute_date": "2026-11-23",
+        "largest_absolute_delta": 0.18487113535363786,
+        "largest_absolute_opaque_game": "b1e358ca61d4a7c892bcfddffe34ae0ee71d83dd5ff35057d85ade8929c33ad2",
+        "largest_positive_delta": 0.18487113535363786,
+        "largest_positive_fraction_of_positive_sum": 0.39752007428962055,
+        "mean_r3_minus_r4": 0.016550078193348316,
+        "r3_lower_games": 8,
+        "r4_lower_games": 9,
+        "sum_negative_delta": -0.183709801736481,
+        "sum_positive_delta": 0.46506113102340235,
+        "sum_r3_minus_r4": 0.28135132928692136,
+        "ties_within_1e_12": 0
+      },
+      "ml_logloss": {
+        "largest_absolute_date": "2026-11-23",
+        "largest_absolute_delta": 0.4285833506913306,
+        "largest_absolute_opaque_game": "b1e358ca61d4a7c892bcfddffe34ae0ee71d83dd5ff35057d85ade8929c33ad2",
+        "largest_positive_delta": 0.4285833506913306,
+        "largest_positive_fraction_of_positive_sum": 0.3993639993057617,
+        "mean_r3_minus_r4": 0.03509227028937605,
+        "r3_lower_games": 8,
+        "r4_lower_games": 9,
+        "sum_negative_delta": -0.47659611556117765,
+        "sum_positive_delta": 1.0731647104805706,
+        "sum_r3_minus_r4": 0.5965685949193928,
+        "ties_within_1e_12": 0
+      }
+    }
+  },
+  "evidence_class": "FIXED_NOVEMBER_RETROSPECTIVE_PAIRED_INFLUENCE",
+  "formal_confidence_intervals": "NOT_ESTIMATED_TWO_DATES",
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "passed": true,
+  "returns_kelly_actual_cash": "UNAVAILABLE",
+  "selection_manifest_sha256": "ee76fffe3d58fb9e5f259fe77a26e869c2cc2803361cdb1dd96c45daf6332846",
+  "tests": {
+    "additive_loss_checks": 4,
+    "altered_baseline_rejected": true,
+    "analytical_influence_checks": 3,
+    "baseline_exact_reproduction": true,
+    "database_unchanged": true,
+    "invalid_key_rejections": 2,
+    "repeatability": true
+  }
+}

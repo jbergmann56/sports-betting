@@ -1,0 +1,13 @@
+# NBA input recovery checkpoint — December 14, 2026
+
+Objective: continue remaining-fold V27.1 research reproduction with archived prediction hash. Hypothesis not evaluated: required private-inputs directory no longer exists after workspace maintenance. ls private-inputs exited 2. No model execution, fitting, scoring or numerical comparison occurred.
+
+GitHub FIRST_FOLD_REPRODUCTION_20261214.md fetched successfully from research/nba-oos-metadata-20261208. Prior evidence remains 1143 first-fold games / 3429 matching scalar predictions with zero differences, training 1312 games 2018-10-16–2019-06-13, testing 2019-10-22–2020-10-11. These are prior results, not rerun results. Full master prior population 8909 games 2018-10-16–2025-06-22, archived research predictions 7597 games. No fresh inclusion/exclusion or coverage computation.
+
+Recovery search of saved-file metadata located exact filenames: NBA_V27_1_INDEPENDENT_WALK_FORWARD_PREDICTIONS.csv (3419880 bytes), nba_v27_1_independent_wf.py (16781 bytes), NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv (5794202 bytes). No raw bytes recovered/executed this iteration. Private identifiers and data excluded from Git. Recovery remains feasible, so workstream is not fully blocked.
+
+Exact immediate blocker: local private input bytes removed; configuration recovery and byte-level hash validation also still needed. Next bounded step: recover these three located files plus NBA_MODEL_AUTHORITY_V2_V27_CONFIG.json; verify master f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485, config df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771 and source bc69831825dd78840c734c18afded00fef96ade1c93604913f1cae9ad802d653; hash archived predictions before remaining-fold fits. Do not reconstruct missing values from prior report.
+
+Recovered V27.1 remains a season-refitted research replay, distinct from frozen R3/R4. Separate frozen OOS gate still requires paired post-selection R3/R4 predictions with verified membership, feature/training cutoffs and contemporaneous quotes. Feature availability and quote timing unverified. No new calibration/error/EV/return/Kelly/prospective/actual cash metrics available; not calculated. No tests beyond existence check and GitHub/report/search retrieval; no repository suite.
+
+Full Plan B unchanged: MOD-01 in progress / frozen paired OOS blocked; FEAT-01 partial; EXT-01–10, MOD-02–09, FEAT-02–11, SIZE-01–09 pending. Reporting standard already persisted in authoritative engineering-policy. Research-only checkpoint; frozen R3/R4/V3, roles, sizing, Plan A and historical evidence unchanged. Draft PR #60; no merge/promotion.

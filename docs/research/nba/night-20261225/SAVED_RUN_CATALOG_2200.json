@@ -1,0 +1,1173 @@
+{
+  "all_references_retained_runs": 21,
+  "cutoff_date_counts": {
+    "2026-11-28": 5,
+    "2026-12-08": 7,
+    "2026-12-09": 2,
+    "2026-12-10": 4,
+    "2026-12-11": 1,
+    "2026-12-12": 1,
+    "2026-12-13": 1
+  },
+  "database_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "evidence_class": "NBA_SAVED_MODEL_RUN_METADATA_DISCOVERY_ONLY",
+  "limitations": [
+    "Cutoff metadata is not actual game date or authenticated feature availability",
+    "Recorded LIVE label is not a prospective certification",
+    "References and retained chunk lengths are not independent source-content SHA verification",
+    "Other model-score ledgers and source archives not included in this computed population"
+  ],
+  "nba_runs": 21,
+  "new_candidate_games_admitted": 0,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "paired_forecast_feature_reference_runs": 16,
+  "passed": true,
+  "recorded_cutoff_first": "2026-11-28T04:30:35+00:00",
+  "recorded_cutoff_last": "2026-12-13T13:02:22+00:00",
+  "recorded_kind_counts": {
+    "LIVE": 21
+  },
+  "registered_first": "2026-12-10T23:53:27.433590+00:00",
+  "registered_last": "2026-12-13T13:03:16.305918+00:00",
+  "run_inventory": [
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-11-28T04:30:35+00:00",
+      "paired_forecast_feature_references": false,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.433590+00:00",
+      "registration_lag_seconds": 1106572.43359,
+      "run_id": "NBA_LIVE_20261128T043919Z_2026-11-28",
+      "source_retention": {
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1994,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 6342,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-11-27.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1697674,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2073,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r4.csv": "b34a0729612ad76273faa5ae09577aaa65db2c548b530d694864c7345538d35b",
+        "forecasts.csv": "f1de52f3327011bc84f593ef8504c939b4bc9a94182dd5d9fb82d62649a750a6",
+        "inputs/nba_history_through_2026-11-27.csv": "a87fc4be237f4b6cf62736d49a36d4152ff8cc1acbf24dab76a7ae549ebd704e",
+        "manifest.json": "ac918ae2691220977aa0d08acaf030cf16241946dad478b6c276caa4808eb6eb"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-11-28T15:33:34+00:00",
+      "paired_forecast_feature_references": false,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.458095+00:00",
+      "registration_lag_seconds": 1066793.458095,
+      "run_id": "NBA_LIVE_20261128T154326Z_2026-11-28",
+      "source_retention": {
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2342,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7963,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-11-27.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1697674,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2123,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r4.csv": "4d0a89138501305e571c7af5fa687d15679f93368436cff5f443bddc1935a654",
+        "forecasts.csv": "b5d73ae5dd01e401023bd049c83e285a4002f983d7019f1ae5567e01a9f5c1df",
+        "inputs/nba_history_through_2026-11-27.csv": "a87fc4be237f4b6cf62736d49a36d4152ff8cc1acbf24dab76a7ae549ebd704e",
+        "manifest.json": "946ce5004c6639a1e695bb66f0e195402ec8ebcedbec73b0d6f63c6b1074870b"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-11-28T15:33:34+00:00",
+      "paired_forecast_feature_references": false,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.476890+00:00",
+      "registration_lag_seconds": 1066793.47689,
+      "run_id": "NBA_LIVE_20261128T154414Z_2026-11-28",
+      "source_retention": {
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2371,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 8208,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-11-27.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1699493,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2106,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r4.csv": "61441d8cb8916004bec807d82e1d6d95d34115f70691a04550147725ed39ec05",
+        "forecasts.csv": "aa1a6f1f3eabe3d21650fba9cf600070b3f211fdc61aebb6044eff03ca1cbfc0",
+        "inputs/nba_history_through_2026-11-27.csv": "f078a724a407f4bc9af67b77cf9d705dc60233e88918ce3e0af63cf707f3c775",
+        "manifest.json": "25014a7f953ba9196212b54f6fa40ccf4f06eea81626dd2f019010b7a5a29fff"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-11-28T15:33:34+00:00",
+      "paired_forecast_feature_references": false,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.495478+00:00",
+      "registration_lag_seconds": 1066793.495478,
+      "run_id": "NBA_LIVE_20261128T172020Z_2026-11-28",
+      "source_retention": {
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2371,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 8208,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-11-27.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1699493,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2115,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r4.csv": "61441d8cb8916004bec807d82e1d6d95d34115f70691a04550147725ed39ec05",
+        "forecasts.csv": "b2afb6f519fd246e2ce188c0d91dd2edbbe934f26efa980eabfaf30e4442a863",
+        "inputs/nba_history_through_2026-11-27.csv": "f078a724a407f4bc9af67b77cf9d705dc60233e88918ce3e0af63cf707f3c775",
+        "manifest.json": "03562644de17dcd98f0e43adfcbf4587032b3ad8912c0c6b75a423ab9e380a4d"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-11-28T17:17:00+00:00",
+      "paired_forecast_feature_references": false,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.518921+00:00",
+      "registration_lag_seconds": 1060587.518921,
+      "run_id": "NBA_LIVE_20261128T172138Z_2026-11-28",
+      "source_retention": {
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2371,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 8207,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-11-27.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1699493,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2113,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r4.csv": "61441d8cb8916004bec807d82e1d6d95d34115f70691a04550147725ed39ec05",
+        "forecasts.csv": "be8f6ba44079ed619644807de2d956df0b7661968099ebf418b346b4be2be510",
+        "inputs/nba_history_through_2026-11-27.csv": "f078a724a407f4bc9af67b77cf9d705dc60233e88918ce3e0af63cf707f3c775",
+        "manifest.json": "03dc8e93dadc27edad8c4d344670c9468e4acbbb52a665d1dc44afa3f484f7fc"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-08T15:49:59+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.557044+00:00",
+      "registration_lag_seconds": 201808.557044,
+      "run_id": "NBA_LIVE_20261208T155541Z_2026-12-08",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1247,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1260,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3488,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3412,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-07.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1707500,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3288,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "e71426fedaac27a3c59e113f9186f2c9431394a2f25d61c1d2f02faef62e6c10",
+        "features_r4.csv": "1e0d2cedd4cc868302ec5c2f59d9c61a8c581a834bb4d76530e76dc49055d141",
+        "forecasts.csv": "4912780a96a090953baaea44c5405fb6b7ddecb7884a14cbc9b1310683622145",
+        "forecasts_r3.csv": "c5676e40efc716e502bef17499d9572ab9819d42afbad8bcaaae4a24bd3fcf34",
+        "inputs/nba_history_through_2026-12-07.csv": "c82309b4ecfa80a44ee1d5c8b7156d82fafc391c0bc1b52c60e309ef85674b28",
+        "manifest.json": "c5db76acce74a106e35ef29ea2785ec5b3acf38529a08a3b0c67a455d3a44be8"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-08T16:00:27+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.587871+00:00",
+      "registration_lag_seconds": 201180.587871,
+      "run_id": "NBA_LIVE_20261208T160351Z_2026-12-08",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1246,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1259,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3483,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3407,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-07.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709325,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3314,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "af7c145d2f86be724bbe1c08a045403925b7ed253b7f9e5ca6842f8b7b7e0f74",
+        "features_r4.csv": "3ecdde1a29e42d84872176c6435831c015bb54b844a223031675a7df755222f1",
+        "forecasts.csv": "58038f60016df1b9827bb88dad2a441d7180f8efb8d3c7dc818bfd6aea9514b3",
+        "forecasts_r3.csv": "b7184515111b14e33aab27a550035dc860cdad6f20a5e3c046c697059298e051",
+        "inputs/nba_history_through_2026-12-07.csv": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+        "manifest.json": "1eef6f610eec41254044e610ef9d94c12b68a6be5ec53ec97afa3a42984bbcd5"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-08T22:21:00+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.616829+00:00",
+      "registration_lag_seconds": 178347.616829,
+      "run_id": "NBA_LIVE_20261208T222235Z_2026-12-08",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1246,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1259,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3489,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3413,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-07.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709325,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 5297,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "af7c145d2f86be724bbe1c08a045403925b7ed253b7f9e5ca6842f8b7b7e0f74",
+        "features_r4.csv": "3ecdde1a29e42d84872176c6435831c015bb54b844a223031675a7df755222f1",
+        "forecasts.csv": "45c2c6664e8d1807d319464245edfae5d22f4b6c06b6e9ff031b00ddc57a864e",
+        "forecasts_r3.csv": "b3f5f7329a7bc0519a63fb8bb3fa5e78e1e3ab6b7fe87fa2cc10259a02f206c0",
+        "inputs/nba_history_through_2026-12-07.csv": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+        "manifest.json": "aa1a9075a7431164680f53b5fc50f4eed6f6be5801e34b6a155050a52898f4a3"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-08T22:21:00+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.643835+00:00",
+      "registration_lag_seconds": 178347.643835,
+      "run_id": "NBA_LIVE_20261208T222310Z_2026-12-08",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1246,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1259,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3489,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3413,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-07.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709325,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 5183,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "af7c145d2f86be724bbe1c08a045403925b7ed253b7f9e5ca6842f8b7b7e0f74",
+        "features_r4.csv": "3ecdde1a29e42d84872176c6435831c015bb54b844a223031675a7df755222f1",
+        "forecasts.csv": "9bba1453e2fc423110724d54f6342130a15d1424682335327ff22a31b2b5a97a",
+        "forecasts_r3.csv": "613cbe785d17c833201de0a277cd4051acd7b48f2f33343a6d2e04c77c559596",
+        "inputs/nba_history_through_2026-12-07.csv": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+        "manifest.json": "98de246ae4bcd2f7071afcd0e430aa41a4b85ed67885ea4ceb65e6babfc1d849"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-08T22:31:47+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.675854+00:00",
+      "registration_lag_seconds": 177700.675854,
+      "run_id": "NBA_LIVE_20261208T223311Z_2026-12-08",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1246,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1259,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3489,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3413,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-07.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709325,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 5429,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "af7c145d2f86be724bbe1c08a045403925b7ed253b7f9e5ca6842f8b7b7e0f74",
+        "features_r4.csv": "3ecdde1a29e42d84872176c6435831c015bb54b844a223031675a7df755222f1",
+        "forecasts.csv": "cf81e1de45960d2808e6848733321f74f25f00f8e9457c7412529feadff26d33",
+        "forecasts_r3.csv": "f8de88b0ac1e762b09fded1d988b8c82c7fae9e78286a5991da77b47d4704141",
+        "inputs/nba_history_through_2026-12-07.csv": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+        "manifest.json": "18724b18ec2b20c4fc9d04998d63c3c43c0f070bb89dc2be641bdf62ea432ad3"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-08T22:45:17+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.705789+00:00",
+      "registration_lag_seconds": 176890.705789,
+      "run_id": "NBA_LIVE_20261208T224532Z_2026-12-08",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1246,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1259,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3490,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3414,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-07.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709325,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 5429,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "af7c145d2f86be724bbe1c08a045403925b7ed253b7f9e5ca6842f8b7b7e0f74",
+        "features_r4.csv": "3ecdde1a29e42d84872176c6435831c015bb54b844a223031675a7df755222f1",
+        "forecasts.csv": "e5c316f22ce1f1cf2ad707257562a4d136920969fc80ce9352ffd7baa5536dc7",
+        "forecasts_r3.csv": "7ce1e9d4c88de89637e9bcd4cd36af9d6b46a58948b41e0acf8076bcf5b6893c",
+        "inputs/nba_history_through_2026-12-07.csv": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+        "manifest.json": "408df3f204a69269d5dde3d38dc54f650da69c4ef6dbf0ca9417e3e0c8a746f6"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-08T23:10:39+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.733333+00:00",
+      "registration_lag_seconds": 175368.733333,
+      "run_id": "NBA_LIVE_20261208T231558Z_2026-12-08",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1246,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1259,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3487,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3411,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-07.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709325,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 5437,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "af7c145d2f86be724bbe1c08a045403925b7ed253b7f9e5ca6842f8b7b7e0f74",
+        "features_r4.csv": "3ecdde1a29e42d84872176c6435831c015bb54b844a223031675a7df755222f1",
+        "forecasts.csv": "ce797e3aaeb1e2df48bf62f75bfeb9f38cf2d412b59d4a27a7a82f16d9e5cccc",
+        "forecasts_r3.csv": "5201b204fcac14ae49c0dacbff76f29faea9fbd7340890b4f8b05db7e85fccae",
+        "inputs/nba_history_through_2026-12-07.csv": "b339182fd689b0951a429b7e8454f5e23950717e69db447c868cfa6d83278a19",
+        "manifest.json": "f958b095d6344a70050dad13eccfd92d2cc06c11e7a515f2d3197b75e5dae422"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-09T18:10:48+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.767242+00:00",
+      "registration_lag_seconds": 106959.767242,
+      "run_id": "NBA_LIVE_20261209T181311Z_2026-12-10",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1944,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1971,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 6389,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 6224,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-09.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709653,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7079,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "bbd37e6354014267fcec0f10cacd7c32c54beea39f75cc1bc07113f0415f2f86",
+        "features_r4.csv": "972c3e1d349e4f45ab8a23f5445c52411e7db83547f408dd88893c8d2cbe1115",
+        "forecasts.csv": "0ba2ca2461e50d164781d81929836a6746aecc3e47bb7f9482a658a904924ae8",
+        "forecasts_r3.csv": "02934c59014b537f421835382f21144ac0c16c71881bfc32919fbb8b2412f477",
+        "inputs/nba_history_through_2026-12-09.csv": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "manifest.json": "39188f3d407ad976ec9bf5932ade01a1b2df62d1039a6a7957efa11c56d9f3cd"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-09T18:10:48+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.796957+00:00",
+      "registration_lag_seconds": 106959.796957,
+      "run_id": "NBA_LIVE_20261209T181326Z_2026-12-11",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 868,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 873,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1877,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1842,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-10.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709653,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7055,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "6b5aa730400c321ebfcdf33907eba2c2db94a78fd3d1b14063be727858ef3761",
+        "features_r4.csv": "df906532e1a9f1287b3265d525b1006e1c306101b147b899665ec4f3325dd975",
+        "forecasts.csv": "ec08edb096cf8a5baa07f62d675f3e7a668cb79f7b13472dead201b07c17aca1",
+        "forecasts_r3.csv": "47b387f48e5aa41d8566b6e9d959c105e14460de620103a05bd703ebb9d37317",
+        "inputs/nba_history_through_2026-12-10.csv": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "manifest.json": "db56c52e7b8874e0a59950109c84a3d1e1fa0f6f10a7bd2da437dacf1858e0ef"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.830463+00:00",
+      "registration_lag_seconds": 69755.830463,
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 4799,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 4880,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 18299,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 17804,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-09.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709653,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7275,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+        "features_r4.csv": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+        "forecasts.csv": "76cbc3df9f1bab8dddd52241b86d8a1ec9310be34610e3de37d3ea44006f8bd4",
+        "forecasts_r3.csv": "81a5d647844aeaea48c9ab9bcdbf37258afdf447e20d052705f2c018f1073139",
+        "inputs/nba_history_through_2026-12-09.csv": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "manifest.json": "1371861e87087985fb18e90dd44ddb2c1024d6283ad3f0cd39537d886caca01c"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-10T04:30:52+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.867643+00:00",
+      "registration_lag_seconds": 69755.867643,
+      "run_id": "NBA_LIVE_20261210T043145Z_2026-12-11",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 868,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 873,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1877,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1843,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-10.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709653,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7242,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "6b5aa730400c321ebfcdf33907eba2c2db94a78fd3d1b14063be727858ef3761",
+        "features_r4.csv": "df906532e1a9f1287b3265d525b1006e1c306101b147b899665ec4f3325dd975",
+        "forecasts.csv": "2be7f45b1bd841f4bc0efdcd1ff2037873c936f710a39eb8cb7355fc08070a62",
+        "forecasts_r3.csv": "7ef93ea32f9cd856e8d0e9cc32d93beac0176af9d9fa8c85081fce44505870e1",
+        "inputs/nba_history_through_2026-12-10.csv": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "manifest.json": "341292044dd87bde42e2b6d40cc95cf2d7530337bd03b9cbc9e4c5ef14adde01"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-10T13:56:03+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.901186+00:00",
+      "registration_lag_seconds": 35844.901186,
+      "run_id": "NBA_LIVE_20261210T135832Z_2026-12-10",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 4799,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 4880,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 18280,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 17790,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-09.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709653,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7301,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "4e650e02a3f35ea74dc41e46ffb5cc85adbb7582230118d72da02e541a59786f",
+        "features_r4.csv": "793a4d6fb00d414ab5955a12146ba40a7efd67fc06cf8dab8380b9db1686e262",
+        "forecasts.csv": "1f5beb2e25472c1eebebbbc44eb519cc09cfba1d09dde02622231adab895f2ff",
+        "forecasts_r3.csv": "b83757c6c27f32c2769fa06df2281edb86e4b236117e9f890ce7f8bfb938462a",
+        "inputs/nba_history_through_2026-12-09.csv": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "manifest.json": "ccafc0809df1ae0d948dc54fa079601e0e1b0a4e90b414f5efdd6e5ee7a5c281"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-10T13:56:03+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-10T23:53:27.934903+00:00",
+      "registration_lag_seconds": 35844.934903,
+      "run_id": "NBA_LIVE_20261210T135832Z_2026-12-11",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 868,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 873,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1877,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1842,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-10.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1709653,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7268,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "6b5aa730400c321ebfcdf33907eba2c2db94a78fd3d1b14063be727858ef3761",
+        "features_r4.csv": "df906532e1a9f1287b3265d525b1006e1c306101b147b899665ec4f3325dd975",
+        "forecasts.csv": "c4005d4d13635e169fdcefb6528eef7423c3e21c78e400402ab7222aaf61e4d9",
+        "forecasts_r3.csv": "da76eec174f041c145b853b1b7c1ea9283b8d1292761b244343d1909bb1557d7",
+        "inputs/nba_history_through_2026-12-10.csv": "edc3616883b30300a4ba2fb1c013d6bbc1df81292ec9673d6c10e97c813f2402",
+        "manifest.json": "a7625781f2b4b73f808a27f080c0749e5150d0e2f6ad24e2a7caa456561cb65b"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-11T13:01:24+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-11T13:04:08.672342+00:00",
+      "registration_lag_seconds": 164.672342,
+      "run_id": "NBA_LIVE_20261211T130350Z_2026-12-11",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 869,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 874,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1879,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1844,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-10.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1711826,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7332,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "745d758798b5e105e7792f057aef885699a2877876a6c47e4a15049039a73d40",
+        "features_r4.csv": "f30e4ed156743537f92225ea971141c894268c922699df4a08b1c8c8a40a131d",
+        "forecasts.csv": "03868a80943468607083da6d044c0ee514546e97a4eef1b9f31c08a8ad6a9469",
+        "forecasts_r3.csv": "82743967946ee36e9e5d33d7ce684b56a2faa4707d2a63792bd4219b4a4fe86c",
+        "inputs/nba_history_through_2026-12-10.csv": "008b9e0a7ce0fb1128a90027afd25343bbe681fcbd59c1809b8a533db4b9b76d",
+        "manifest.json": "42e546aebbec9bf7136fc1d5b2a6fba6ebbb8f66ddf9754d0ee21dbb85ae16a4"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-12T12:56:48+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-12T13:03:10.103968+00:00",
+      "registration_lag_seconds": 382.103968,
+      "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3331,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 3375,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 12339,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 12031,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-11.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1711990,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7121,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "ede3f97efd39aba371bbc8a4a6408922992502dde41a8b0eaaee4ca730cf8205",
+        "features_r4.csv": "1c12b7f45d923fde3ec0383036bae755ae958da561cdf955b17cc7e9cfd4d96b",
+        "forecasts.csv": "0271a76fc40cae98437b3ae2c2185af385c5d6c62eb9c3d94e6d569733cb6241",
+        "forecasts_r3.csv": "a63479d4c20aca6bdc08dbe82d0c73343a472a4e2b8a3b788ea703b7035bee33",
+        "inputs/nba_history_through_2026-12-11.csv": "5be4768cb510707bd8695e653c18b7fbe4725ae18c248a6f7a68189d1e521965",
+        "manifest.json": "b075650c2dedd29c04e7a3831ea12d9a96a25fab7b984f9ea0bc74835260a5b3"
+      }
+    },
+    {
+      "all_whitelisted_references_retained": true,
+      "history_reference_count": 1,
+      "input_cutoff_utc": "2026-12-13T13:02:22+00:00",
+      "paired_forecast_feature_references": true,
+      "recorded_cutoff_before_2026_11_22": false,
+      "recorded_kind": "LIVE",
+      "registered_utc": "2026-12-13T13:03:16.305918+00:00",
+      "registration_lag_seconds": 54.305918,
+      "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+      "source_retention": {
+        "features_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2285,
+          "stored_chunks": 1
+        },
+        "features_r4.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 2322,
+          "stored_chunks": 1
+        },
+        "forecasts.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7953,
+          "stored_chunks": 1
+        },
+        "forecasts_r3.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7754,
+          "stored_chunks": 1
+        },
+        "inputs/nba_history_through_2026-12-12.csv": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 1713329,
+          "stored_chunks": 2
+        },
+        "manifest.json": {
+          "chunk_count_and_bytes_match": true,
+          "registered_source_rows": 1,
+          "stored_bytes": 7219,
+          "stored_chunks": 1
+        }
+      },
+      "source_sha256": {
+        "features_r3.csv": "0385d86b2cb72af17f16bd57aaaac2e626007817cb2fdc81b5197889d9565b14",
+        "features_r4.csv": "4e720268db5bf494870ca7ea886c16de7c918e4b9fe9fdb26b31730563f1b1af",
+        "forecasts.csv": "f72e46115324c2d31074a52b48306ede1ef6b3682a75b14977a78325cabcda87",
+        "forecasts_r3.csv": "452adda26b8bab919cf6a3bc08ff2f3b3213a8c1f2d7e35442c90a9ea3f6bde9",
+        "inputs/nba_history_through_2026-12-12.csv": "6ae846c50530b145b91d70f79119313e0ed736f6fde68b7102cac8c141b11935",
+        "manifest.json": "5c15f23e8b3bcb0702598b314de9e896c618714d35b73eb759fede69b36cb36d"
+      }
+    }
+  ],
+  "runs_recorded_before_2026_11_22": 0,
+  "single_history_reference_runs": 21,
+  "tests": {
+    "allowed_path_checks": 2,
+    "aware_timezone_equivalence_checks": 1,
+    "database_unchanged": true,
+    "invalid_timestamp_rejections": 2,
+    "rejected_nonmodel_paths": 4,
+    "repeatability": true
+  },
+  "unique_whitelisted_source_hashes": 85
+}

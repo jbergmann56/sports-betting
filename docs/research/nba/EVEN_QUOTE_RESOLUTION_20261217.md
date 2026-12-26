@@ -1,0 +1,13 @@
+# EVEN quote resolution — December17,2026
+
+Objective/hypothesis: isolate four prior quote-contract mismatches without outcomes. Baseline2eac3e89f99636dc85a2500e14b9acc0e2616515. Read same four private selected bodies and SHA-pinned CSVs from December14 modeldata SHA25615c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d; no new data selection.
+
+All four failures were validator ValueError from float('EVEN'), not unequal quote values. Original bodies encode American price EVEN, CSV encodes100; both decimal2.0. Affected contracts: Dec9 Pelicans@Nets away ML;Dec12 Timberwolves@Suns home ML;Dec13 Pistons@Pacers away ML and Pelicans@Kings home spread. No source bytes or prices changed. Correct research validator maps exact EVEN token to+100, then repeats all identifier/price/line/start comparisons. Result36/36,84/84,48/48,36/36 pass by Dec9,10,12,13 attempt; total204/204, zero remaining mismatch. Prior200/204 superseded as validator parsing diagnostic. These full-board contracts may include nonselected games; no game-level certification inferred.
+
+Code retained scripts/research/nba_quote_contract_check.py at4292945e6734948e3a71572c5fe846983c4893ae exposes check(db,rawdir); stdlib, read-only, no CLI/fitting/account reads. Reproduction: import module; call check(private_db,private_raw_directory). Body SHA and CSV pin assertions, percontract checks, final204pass/zero mismatch assertions exited0. Full operational suite not run. Caller must supply four expected bodies/metas; empty directory yields empty list and must not be treated as passing cohort certification.
+
+Population unchanged59 paired captures/28 unique games Dec8,10–13,31 repetitions removed by earliest recorded chronology without outcomes/prices. Dec8 selected12/12 contracts verified separately; combined216 board contracts now match retained source bytes. No new OOS games certified. Source authenticity, feature availability, forecast/scoring clock provenance and training/selection cutoffs remain open. Next bounded task inspect feature/forecast generation at pinned producing commits and establish cutoff evidence; selected quote contract mismatch blocker cleared. No user action required.
+
+Frozen NBA_R3_20261029,NBA_R4_V27_20261030,NBA_V3_FULL_MARKET_20261122 unchanged. MAE/Brier/logloss/calibration/EV/returns/Kelly/actual cash unavailable/not computed. This is provenance validation, not predictive/prospective performance; checkpoint1 remains retrospective. Raw/private data outsideGit.
+
+Full Plan B:MOD-01 in progress/admission and profitability pending;FEAT-01 partial;EXT-01–10,MOD-02–09,FEAT-02–11,SIZE-01–09 pending. Reporting contract already persisted. PR60 draft;no promotion or Plan A/scoring/role/tier/sizing changes.
