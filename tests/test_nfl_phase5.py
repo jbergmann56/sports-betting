@@ -156,6 +156,25 @@ class NFLChecks(unittest.TestCase):
             self.assertEqual(check(Path("."), date(2026, 12, 18), "a"*40)["status"], "READY_FOR_OWNER_REVIEW")
 
 
+class ReviewedRevision(unittest.TestCase):
+    """Decision 2026-12-26: with --commit MAIN each run may use its own clean commit if it is reviewed main code."""
+
+    def test_main_mode_accepts_clean_commits_in_this_checkouts_history(self):
+        import subprocess
+        from scripts.verify_nfl_schedule import MAIN, reviewed_revision
+        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        parent = subprocess.run(["git", "rev-parse", "HEAD~1"], capture_output=True, text=True).stdout.strip()
+        for sha in (head, parent):
+            self.assertTrue(reviewed_revision(dict(commit=sha, dirty=[]), MAIN, Path("data")), sha)
+        self.assertFalse(reviewed_revision(dict(commit=head, dirty=["x.py"]), MAIN, Path("data")))      # dirty
+        self.assertFalse(reviewed_revision(dict(commit="f" * 40, dirty=[]), MAIN, Path("data")))       # unknown
+        self.assertFalse(reviewed_revision(dict(commit=head[:12], dirty=[]), MAIN, Path("data")))      # not full
+        # The single-commit rule is unchanged.
+        self.assertTrue(reviewed_revision(dict(commit=head, dirty=[]), head, Path("data")))
+        self.assertFalse(reviewed_revision(dict(commit=parent, dirty=[]), head, Path("data")))
+        self.assertFalse(reviewed_revision(dict(commit=head, dirty=[]), None, Path("data")))
+
+
 class DailyChecks(unittest.TestCase):
     """morning_nfl.bat runs these after each scheduled run (2026-12-23)."""
 

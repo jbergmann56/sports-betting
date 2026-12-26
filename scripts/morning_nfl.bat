@@ -21,7 +21,7 @@ if "%NFL_MODE%"=="scheduled" (
   echo ==== %DATE% %TIME% NFL checks ==== >> "data\logs\nfl-checks.log"
   ".venv\Scripts\python.exe" -m scripts.verify_nfl_run --latest --data data >> "data\logs\nfl-checks.log" 2>&1
   call echo verify_run exit %%ERRORLEVEL%% >> "data\logs\nfl-checks.log"
-  ".venv\Scripts\python.exe" -m scripts.verify_nfl_schedule --data data --through yesterday --commit HEAD > "data\logs\nfl-phase10-latest.json" 2>&1
+  ".venv\Scripts\python.exe" -m scripts.verify_nfl_schedule --data data --through yesterday --commit MAIN > "data\logs\nfl-phase10-latest.json" 2>&1
   call echo verify_schedule exit %%ERRORLEVEL%% >> "data\logs\nfl-checks.log"
 )
 exit /b %RC%
