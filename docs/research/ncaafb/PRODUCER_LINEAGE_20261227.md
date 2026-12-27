@@ -71,3 +71,8 @@ N26-1fixed-rule audit complete. N26-3a two-game incremental scoring complete. N2
 Blockers remain original manual writer,P6 runtime/full ordered training tuples,Active fit identity,independent feature/quote/forecast possession,four historical manifest variants,Week11producer/status binding,Texas–Wake crosswalk and quarantine timing. The December26source folder still contains only the previously recovered run.
 
 NEXT N26-2b inspect the current P6 input manifest and caller references at the pinned main commit,read-only. Follow exact original dataset/runtime/ordered-input pointers,with source hashes checked before any adoption. Keep current-source definitions separate from original frozen execution. Continue new-only saved-outcome screening independently. No user decision is required for this bounded recovery.
+
+
+## Follow-up correction — December 26 night, 01:00
+
+[Explicit serialization audit](INPUT_SERIALIZATION_AUDIT_20261227.md) explains the archived manifest's LF/CRLF difference and reproduces four daily implementation pins using CRLF candidates at exact inspected Git versions. The earlier 0/8 raw fetched-UTF8 comparison remains an accurate raw-byte result, but must not be interpreted as unresolved content identity for those four selected daily paths. Original evidence is retained. None of the three distinct historical P6 runtime pins or independent execution/possession evidence is recovered by this follow-up. No performance results changed.

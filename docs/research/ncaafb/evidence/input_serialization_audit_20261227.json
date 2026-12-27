@@ -1,0 +1,183 @@
+{
+  "scope": "Retrospective source identity and declared membership only; no model execution, fitting, probability or performance calculation",
+  "manifest": {
+    "lf_bytes": 1084,
+    "crlf_bytes": 1098,
+    "lf_sha256": "6f1a3827d9cf78d66a0b0942c75411f055773733fae5ecd56e40d3293bc04662",
+    "crlf_sha256": "1fe624ac1f185258d33ece38ddd7dc628d5f5e2f58ea3089c9d31824fb2c0217",
+    "archived_crlf_count": 14,
+    "explicit_candidate_exact": true,
+    "input_hash_matches": 12
+  },
+  "code_candidates": [
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "c3f1e8ab8486995e9a8093bf3c643035ce410527",
+      "lf_sha256": "83cc5faa455a239d4650eeeeefc5315fa8186e05971ade051177878fdc8905a8",
+      "crlf_sha256": "85badba84dce1228f021d8cace627bf16810874ebe54b2ae19baec74b14c699d",
+      "daily_lf_match": false,
+      "daily_crlf_match": true,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "6856d1e769fc299aec15acae5c41adb95475351f",
+      "lf_sha256": "76bb0e702c3d2d69d1efdacf06595aee15e52c95082723bae07f5a3158b737c6",
+      "crlf_sha256": "1e224e66f34e0198d4c107c1e362912a993a0fde181dc0b8fc9a2dd497cf5528",
+      "daily_lf_match": false,
+      "daily_crlf_match": false,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "5cc9e598d4194591e62134030f780bfb32797baf",
+      "lf_sha256": "8875430932a6462ab234d8c473375847326ca9be8f285eea81eb51a0377df6af",
+      "crlf_sha256": "cfd07dc4b8943cf92f0fc8e899cbea1cb4bbc9bc8ae410917e746f1036cbc630",
+      "daily_lf_match": false,
+      "daily_crlf_match": false,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "cbb311b156c5df602a05ac93a38584cebceafa60",
+      "lf_sha256": "40c427a6b7067dc063a14162eba6574f49f470d28b7fac48d62e23ddf2d995db",
+      "crlf_sha256": "ae792f57205e6092e5c38a9a4e086b6c2e6e202693aaba7cb5dfea549d27d6e0",
+      "daily_lf_match": false,
+      "daily_crlf_match": false,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "114722d35a19872bb29dc0ab54c42a4b5e9a7613",
+      "lf_sha256": "eba2626e33dc733e24fd9f117ce7db6d56d73cba10f33052d98e37fe4fba67ac",
+      "crlf_sha256": "6d713d12aab4ace22e1a435f485506c3eb01d3aef48252c585d3b021e0acf644",
+      "daily_lf_match": false,
+      "daily_crlf_match": false,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    },
+    {
+      "path": "gambling/scoring/pricing.py",
+      "commit": "09994bc6b8cf241d5bf253a456db388e3e722eeb",
+      "lf_sha256": "5c73c1c3f0e85f86539618806957897508c4769076be354d1325e6d500f0be50",
+      "crlf_sha256": "fa0fcf326a478c732c3822d48628576225d0ab799be78568d303d932a957c4ff",
+      "daily_lf_match": false,
+      "daily_crlf_match": true,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    },
+    {
+      "path": "scripts/research/ncaafb_p6.py",
+      "commit": "f04459d7a9fbae989ac3e19ff287a7c7e6d7793c",
+      "lf_sha256": "24654ff6ec83300ba6b028b5dcad8f8fa47b491862b1cedb31949367a5f0787e",
+      "crlf_sha256": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+      "daily_lf_match": false,
+      "daily_crlf_match": true,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    },
+    {
+      "path": "scripts/research/ncaafb_p6_report.py",
+      "commit": "f04459d7a9fbae989ac3e19ff287a7c7e6d7793c",
+      "lf_sha256": "a9ce6b7ffe20017e6d5dcbbc37196efdc7c7cc0513fd2584a90989d8716dc169",
+      "crlf_sha256": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+      "daily_lf_match": false,
+      "daily_crlf_match": true,
+      "historical_lf_match": false,
+      "historical_crlf_match": false
+    }
+  ],
+  "daily_matched_paths": [
+    "gambling/betsheets/ncaafb/morning_report.py",
+    "gambling/scoring/pricing.py",
+    "scripts/research/ncaafb_p6.py",
+    "scripts/research/ncaafb_p6_report.py"
+  ],
+  "historical_runtime_matches": 0,
+  "training": {
+    "n": 2851,
+    "by_year": {
+      "2015": 401,
+      "2016": 399,
+      "2017": 409,
+      "2018": 408,
+      "2019": 433,
+      "2021": 401,
+      "2022": 400
+    },
+    "by_week": {
+      "8": 385,
+      "9": 369,
+      "10": 407,
+      "11": 408,
+      "12": 410,
+      "13": 435,
+      "14": 147,
+      "15": 16,
+      "16": 274
+    },
+    "ordered_keys_sha256": "2a13da8036f994e586fc08c49ad7ff6f614fefd1be833dab8050f058ff59903a"
+  },
+  "holdout": {
+    "n": 1306,
+    "by_year": {
+      "2023": 415,
+      "2024": 443,
+      "2025": 448
+    },
+    "by_week": {
+      "8": 172,
+      "9": 163,
+      "10": 162,
+      "11": 165,
+      "12": 175,
+      "13": 187,
+      "14": 144,
+      "15": 19,
+      "16": 119
+    },
+    "ordered_keys_sha256": "0a852d8b9cac88aaf04cfd342d9037061e1ee6e1bc5c0de69331b560d4499dad"
+  },
+  "train_holdout_overlap": 0,
+  "postseason": {
+    "train": {
+      "n": 274,
+      "membership_equal": true,
+      "order_equal": true,
+      "masked_schedule_rows": 274
+    },
+    "holdout": {
+      "n": 119,
+      "membership_equal": true,
+      "order_equal": true,
+      "masked_schedule_rows": 119
+    }
+  },
+  "validation": {
+    "rows": 3918,
+    "sha256": "adbeecf23f6985f73297839985332a118da82d6531459e5c239ff4631be3b581",
+    "markets": {
+      "Moneyline": {
+        "n": 1306,
+        "membership_equal": true,
+        "order_equal": true
+      },
+      "Spread": {
+        "n": 1306,
+        "membership_equal": true,
+        "order_equal": true
+      },
+      "Total": {
+        "n": 1306,
+        "membership_equal": true,
+        "order_equal": true
+      }
+    }
+  },
+  "independent_observation_timing_verified": false,
+  "original_full_feature_tuples_recovered": false
+}
