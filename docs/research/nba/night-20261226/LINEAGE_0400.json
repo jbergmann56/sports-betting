@@ -1,0 +1,39 @@
+{
+  "coefficient_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "dataset_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "evidence_class": "bounded catalog absence, not universal source absence",
+  "exact_dataset_name": "NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv",
+  "exact_md_source_files_rows": 0,
+  "exact_parent_links": 0,
+  "exact_run_input_links": 0,
+  "exact_source_files_rows": 0,
+  "filename_search": {
+    "md_source_files": {
+      "broad_filename_matches": 1,
+      "qualified_filename_matches": 0,
+      "rejected_substring_matches": 1
+    },
+    "source_files": {
+      "broad_filename_matches": 0,
+      "qualified_filename_matches": 0,
+      "rejected_substring_matches": 0
+    }
+  },
+  "metadata_populations": {
+    "md_run_inputs": 586,
+    "md_source_files": 555,
+    "source_files": 216
+  },
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "new_source_payloads_read": 0,
+  "original_fit_chronology_established": false,
+  "snapshot_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "tests": {
+    "deterministic": true,
+    "negative_filename_fixtures": 2,
+    "positive_filename_fixtures": 2,
+    "read_only": true,
+    "source_unchanged": true
+  }
+}
