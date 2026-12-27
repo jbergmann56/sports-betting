@@ -1,0 +1,273 @@
+{
+  "night": "2026-12-26",
+  "market_rows": 201,
+  "populated_pairs": 13,
+  "role_cells_checked": 26,
+  "missing_pairs_preserved": 188,
+  "status_matches_line_input": 201,
+  "max_absolute_error": 1.0253975815101983e-16,
+  "all_within_1e_12": true,
+  "rule_counts": {
+    "shared fixed54/99": 2,
+    "market anchor": 5,
+    "fixed log-odds uplift": 6
+  },
+  "fixed_log_odds_uplift_range": [
+    0.015969134052868234,
+    0.02002891262901706
+  ],
+  "rows": [
+    {
+      "game_id": "401869969",
+      "market": "ML",
+      "selection": "UL Monroe",
+      "rule_state": "fixed log-odds uplift",
+      "role_absolute_errors": {
+        "Champion": 6.920697026010036e-17,
+        "Challenger": 6.920697026010036e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": 0.017532528801796836,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401858526",
+      "market": "ML",
+      "selection": "Illinois",
+      "rule_state": "market anchor",
+      "role_absolute_errors": {
+        "Champion": 1.2149532710280373e-17,
+        "Challenger": 1.2149532710280373e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": -1.1962616822429907e-28,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "B descriptive",
+      "original_challenger_tier": "B descriptive",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856860",
+      "market": "ML",
+      "selection": "Colorado",
+      "rule_state": "market anchor",
+      "role_absolute_errors": {
+        "Champion": 8.123324396782842e-17,
+        "Challenger": 8.123324396782842e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": -7.158176943699732e-29,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "B descriptive",
+      "original_challenger_tier": "B descriptive",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401858522",
+      "market": "ML",
+      "selection": "Northwestern",
+      "rule_state": "market anchor",
+      "role_absolute_errors": {
+        "Champion": 4.0369393139841686e-17,
+        "Challenger": 4.0369393139841686e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": -4.1688654353562004e-29,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "B descriptive",
+      "original_challenger_tier": "B descriptive",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401862825",
+      "market": "ML",
+      "selection": "Charlotte",
+      "rule_state": "fixed log-odds uplift",
+      "role_absolute_errors": {
+        "Champion": 3.62937727217681e-17,
+        "Challenger": 3.62937727217681e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": 0.016715840699008225,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856862",
+      "market": "ML",
+      "selection": "Kansas State",
+      "rule_state": "fixed log-odds uplift",
+      "role_absolute_errors": {
+        "Champion": 2.452920519681576e-17,
+        "Challenger": 2.452920519681576e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": 0.019323065374926694,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401870769",
+      "market": "ML",
+      "selection": "Sam Houston State",
+      "rule_state": "fixed log-odds uplift",
+      "role_absolute_errors": {
+        "Champion": 7.116007569575773e-17,
+        "Challenger": 7.116007569575773e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": 0.02002891262901706,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856858",
+      "market": "ML",
+      "selection": "Baylor",
+      "rule_state": "market anchor",
+      "role_absolute_errors": {
+        "Champion": 5.385633896060907e-17,
+        "Challenger": 5.385633896060907e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": -9.093015557762331e-29,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "B descriptive",
+      "original_challenger_tier": "B descriptive",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401858295",
+      "market": "ML",
+      "selection": "California",
+      "rule_state": "fixed log-odds uplift",
+      "role_absolute_errors": {
+        "Champion": 1.0253975815101983e-16,
+        "Challenger": 1.0253975815101983e-16
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": 0.015969134052868234,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401862826",
+      "market": "Total",
+      "selection": "Under",
+      "rule_state": "shared fixed54/99",
+      "role_absolute_errors": {
+        "Champion": 5.45454545455e-17,
+        "Challenger": 5.45454545455e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": null,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "Lean",
+      "original_challenger_tier": "Lean",
+      "champion_model": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "challenger_model": "SHARED-OU-RESEARCH; no distinct current total challenger adopted"
+    },
+    {
+      "game_id": "401864538",
+      "market": "ML",
+      "selection": "San Jose State",
+      "rule_state": "fixed log-odds uplift",
+      "role_absolute_errors": {
+        "Champion": 3.123848384106595e-18,
+        "Challenger": 3.123848384106595e-18
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": 0.01727750473424376,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "A existing",
+      "original_challenger_tier": "A existing",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401856882",
+      "market": "ML",
+      "selection": "Arkansas",
+      "rule_state": "market anchor",
+      "role_absolute_errors": {
+        "Champion": 5.385633896060907e-17,
+        "Challenger": 5.385633896060907e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": -9.093015557762331e-29,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "B descriptive",
+      "original_challenger_tier": "B descriptive",
+      "champion_model": "EXISTING-W8PLUS-ML-UNCHANGED",
+      "challenger_model": "SHARED-ML-COMPONENT; no distinct ML challenger adopted"
+    },
+    {
+      "game_id": "401862827",
+      "market": "Total",
+      "selection": "Under",
+      "rule_state": "shared fixed54/99",
+      "role_absolute_errors": {
+        "Champion": 5.45454545455e-17,
+        "Challenger": 5.45454545455e-17
+      },
+      "within_1e_12": true,
+      "uplift_above_market_anchor": null,
+      "original_status": "Unscored \u2014 Week11 features require update",
+      "original_champion_tier": "Lean",
+      "original_challenger_tier": "Lean",
+      "champion_model": "EXISTING-OU-RESEARCH-UNCHANGED",
+      "challenger_model": "SHARED-OU-RESEARCH; no distinct current total challenger adopted"
+    }
+  ],
+  "sources": [
+    {
+      "path": "NCAAFB_WEEK11_ALL_67_GAMES_DUAL_SCORE.csv",
+      "bytes": 123399,
+      "sha256": "fbe0b2650108bad70777d93d7b6f2c291ecb6792ca2eeea2fd7871641a0ab2f3"
+    },
+    {
+      "path": "inputs/quoted_lines.csv",
+      "bytes": 13549,
+      "sha256": "18a9fa4069249314aa844ed0a1bc2a5bd14fc43494d562a39ae84d7576126a6c"
+    },
+    {
+      "path": "score_both.py",
+      "bytes": 7101,
+      "sha256": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6"
+    },
+    {
+      "path": "results/published_srs_gates.csv",
+      "bytes": 1394,
+      "sha256": "e944ffb2899b58a3ccd66ce0535e65eea3e81f8b636b8ad20969866d591d616d"
+    }
+  ],
+  "new_forecasts": 0,
+  "new_performance_evaluations": 0,
+  "original_execution_receipt": false,
+  "limits": [
+    "Agreement of existing values does not establish producer execution or independent pregame possession",
+    "All original Unscored statuses,tiers and missing values retained",
+    "No derived audit value is promoted to a new prediction or stored as a replacement",
+    "Stored SRS gate text/CSV agreement is not independent source-time verification"
+  ]
+}

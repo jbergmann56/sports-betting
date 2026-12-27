@@ -1092,3 +1092,14 @@ New-onlyscreensfind24dailyrootentrieslatestDec24,0newLibraryexacttitlematchesaft
 [Night plan](NIGHT_20261226.md) records priorities before analysis at baseline91d7e4223b37a9e70d447efe4727305f35d5f056. N26-1checks only13populatedNovember8ML/total values against originalfixed-rule inputs;N26-2producer/status/chronology evidence;N26-3new-onlysupportedvalidation;N26-4checkpoints/06:00close. Preserve201Unscoredstates,missingprobabilities,sourcevariants andallfrozenauthority. Previouscompletedstudiesstayclosed. BroadB1–B5/B8Partial,B6/B7Pending.
 
 - [ ] N26-1fixed-rule audit starts after this pre-analysis plan is published.
+
+
+## December26 opening checkpoint — N26-1 / N26-3 source lead
+
+[Opening analysis](OPENING_RESEARCH_20261226.md) follows pre-analysisplan efa9eddd0deda0639ccfdd4c7b83a782343c56a8. N26-1verifies13existingNovember8values/26rolecells within1.0254e-16:6MLfixedlog-odds,5marketanchors,2totals54/99.188missingpairs preserved;201statusesmatchlineinput andremainUnscored. No originalexecution/pregamecertification.6newtests pass,0skips;priornight52notrerun. Initialsyntheticprecisionassertioncorrected,then6pass.
+
+Newdailyroot29entrieslatestDec26. Recovered receipt-pinnedrun20261226T063139Z_8e552d69 bodyobservedDec26 06:31:40.852680Z,47events/20finals. Two newfinalcandidates:401874415Wyoming–Tulane34–26 and401874416SanDiegoState–UNLV25–47,bothoriginalstartsunchanged. Forecast/participant/contractjoinpending,noperformancecomputed,prior8/25/1retaineduntiladmission. Frozenauthorityunchanged.
+
+- [x] N26-1fixed-rule/valueaudit;N26-2boundedstatusinheritancecheck;N26-3newsourcechainrecovery.
+- [ ] N26-2producer/chronologyorigins;N26-3incrementalvalidation;N26-4ongoing/Dec27 06:00close. B1–B5/B8Partial,B6/B7Pending.
+- [ ] NEXT N26-3a verify/admitonlytwo newfinalIDs againstoriginalfrozenforecast/quote/participantrecords,thenincrementalevaluateonlynewrows andcombinewithstoredpriorresultswhereappropriate. Preservequarantine,missingstates andoriginalprobabilities;nooldcohortrerun orprospectivepossessionclaim. Continueoriginalreceiptrecoveryfromnewleads independently.

@@ -1,0 +1,75 @@
+{
+  "run_id": "20261226T063139Z_8e552d69",
+  "run_folder": "1Yh02DA6zrZKPoN3yYnzbeC8G1aoUDxeb",
+  "files": [
+    {
+      "kind": "receipt",
+      "drive_id": "1j9L270vgFX1Wt7T9HQHNyzBn9F74Kl1W",
+      "size_bytes": 4876,
+      "sha256": "197e8e8e7ebd0105d4c7e1da61b2611ec533d4a321c2dc6c355bcdefb36e6ece"
+    },
+    {
+      "kind": "sources",
+      "drive_id": "1g6xOQ3Si939spyE6ExaS9j9gNzOIFfFD",
+      "size_bytes": 1253,
+      "sha256": "a24f229d7134908f597be8ce6a2381ac3105183726146fa1b98fb36098131e59"
+    },
+    {
+      "kind": "bowls",
+      "drive_id": "18zfJbEmsgn6vQKDDw-bMvJzS261ymayi",
+      "size_bytes": 812973,
+      "sha256": "453ada717c85425caa1c7f73355bf8973ff7c946bf547d5800640b6758262660"
+    }
+  ],
+  "source": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+    "observed": "2026-12-26T06:31:40.852680+00:00",
+    "sha256": "453ada717c85425caa1c7f73355bf8973ff7c946bf547d5800640b6758262660"
+  },
+  "parent_score_utc": "2026-12-26T06:31:51.592794+00:00",
+  "events": 47,
+  "finals": 20,
+  "two_source_pins_match": true,
+  "new_final_candidates": [
+    {
+      "event_id": "401874415",
+      "original_matchup": "Wyoming @ Tulane",
+      "original_start": "2026-12-24T19:30:00+00:00",
+      "observed_start": "2026-12-24T19:30Z",
+      "participants": [
+        {
+          "homeAway": "home",
+          "name": "Tulane Green Wave",
+          "score": 26
+        },
+        {
+          "homeAway": "away",
+          "name": "Wyoming Cowboys",
+          "score": 34
+        }
+      ],
+      "state": "candidate new final; frozen-forecast join and incremental evaluation pending"
+    },
+    {
+      "event_id": "401874416",
+      "original_matchup": "San Diego State @ UNLV",
+      "original_start": "2026-12-25T00:00:00+00:00",
+      "observed_start": "2026-12-25T00:00Z",
+      "participants": [
+        {
+          "homeAway": "home",
+          "name": "UNLV Rebels",
+          "score": 47
+        },
+        {
+          "homeAway": "away",
+          "name": "San Diego State Aztecs",
+          "score": 25
+        }
+      ],
+      "state": "candidate new final; frozen-forecast join and incremental evaluation pending"
+    }
+  ],
+  "performance_evaluated": false,
+  "old_metrics_recomputed": false
+}
