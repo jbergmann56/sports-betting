@@ -1085,3 +1085,10 @@ New-onlyscreensfind24dailyrootentrieslatestDec24,0newLibraryexacttitlematchesaft
 
 - [x] N25-4once-countedopening-planreconciliation,evidence/checkpoint/testinventoryandclose.
 - [ ] NEXT N26-1verify13existingNovember8ML/totalprobabilityvalues againstoriginalstoredfixed-ruleinputs/arithmetic,read-only. Preserve201Unscoredstatuses,missingvalues,eligibility andvariants. Source-bindingdiagnosticonexistingvalues only,noprobabilityfill/newforecast/scorerexecutioncertification/performance rerun. Independentlyseekneworiginalreceipts/manifestvariants/outcomeobservations.
+
+
+## December26 night opening plan
+
+[Night plan](NIGHT_20261226.md) records priorities before analysis at baseline91d7e4223b37a9e70d447efe4727305f35d5f056. N26-1checks only13populatedNovember8ML/total values against originalfixed-rule inputs;N26-2producer/status/chronology evidence;N26-3new-onlysupportedvalidation;N26-4checkpoints/06:00close. Preserve201Unscoredstates,missingprobabilities,sourcevariants andallfrozenauthority. Previouscompletedstudiesstayclosed. BroadB1–B5/B8Partial,B6/B7Pending.
+
+- [ ] N26-1fixed-rule audit starts after this pre-analysis plan is published.
