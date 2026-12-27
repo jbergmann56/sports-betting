@@ -1,0 +1,568 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-26|PR99|01-CT",
+  "scheduled_ct": "2026-12-27T01:00:00-06:00",
+  "checked_utc": "2026-12-27 07:03:14 UTC",
+  "scope": "NHL individual games A3–A5. December 26 night plan continued.",
+  "starting_head": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_after_anchor": 21,
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-00ct.json",
+    "pr": 99,
+    "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+    "blob": "182ef19a22288a87744f4205ca22b23dd18a2522",
+    "sha256": "da495338022e2813c045b002fdd37ea6b1648591fa828bcd332f7474f9dcf55f",
+    "report_key": "nhl-plan-a-individual|2026-12-26|PR99|00-CT",
+    "ci": "Research path guard and Verify repository contracts both succeeded."
+  },
+  "read_only": {
+    "pr80": "62fc1788c9acc932d91ab997c851b818080eb578",
+    "pr94": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+    "pr94_state": "open"
+  },
+  "sources": {
+    "prev99": {
+      "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-00ct.json",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "182ef19a22288a87744f4205ca22b23dd18a2522",
+      "sha256": "da495338022e2813c045b002fdd37ea6b1648591fa828bcd332f7474f9dcf55f"
+    },
+    "last99": {
+      "path": "docs/research/results/2026-12-26-nhl-plan-a-individual-23ct.json",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "6e10fb3ed5df8502c4070215db7e967cd0d59d6c",
+      "sha256": "a32d7a6396048b6f9b8fca010b46291939360cbc5baf71d45072eaf42d52338e"
+    },
+    "opening99": {
+      "path": "docs/research/results/2026-12-26-nhl-plan-a-individual-22ct.json",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "eed57f0123bf7e4dc5b60bbc1e070e281d6aa862",
+      "sha256": "cc4f02690f614abcd9bd0c05bd4f6ce3878003f93056cdbd133ef408bfe313c3"
+    },
+    "plan99": {
+      "path": "docs/research/plans/2026-12-26-nhl-plan-a-individual-night.md",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "120106289ce412a7ace4d0bec462afbd7ce3009f",
+      "sha256": "fe3dac044c6e8697c6c73efc40133f189004e81958be822c04d18c9a72261a47"
+    },
+    "scope99": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "shared99": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "policy99": {
+      "path": "docs/engineering-policy.md",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "benchmark99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "c10d6425b8fe4ac96a56c84c51921ba64ff3792c",
+      "sha256": "815126bffe83c41291a3e580a19823955919e6bf356bffe9860347d97c12acce"
+    },
+    "enroll99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-prospective-enrollment.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "e632f2ff60798b858989f3ce872681152281f69f",
+      "sha256": "18c4508aae75b7a02eaf9ae052422ef3b273b361c6a2f093b45149f3d8ff2961"
+    },
+    "vintage99": {
+      "path": "docs/research/results/2026-12-26-nhl-plan-a-individual-06ct.json",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "9b4c5097e3d26b4c8fc8148b28127822d580f372",
+      "sha256": "c2524bd54c0092980abd1b7e3375d920e6c5a9e2fff6b0bc9557332a65eed4f6"
+    },
+    "puck99": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec26_pregame_ml.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "00d2418f4c8fc523e429bf19834659d38936e5c7",
+      "sha256": "71f9ead98323fe7f6f71cc7a060f2f2fcb893bfba22c02d3a43c53516c08b9a9"
+    },
+    "ext99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "9ffec3f8df71911e0078e4df91809115051630a9",
+      "sha256": "508a402de541d4bc57eef0a324b33e72d678583ab36b0a844970f149740be461"
+    },
+    "push99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-native-push-calibration.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "2642cd9e9e24861144dbb5b3deba2d709ca96d9c",
+      "sha256": "f1c74d7627fb03134b6f9f2fc85ce80427ccef72676c243361faf6d2742b48eb"
+    },
+    "reg99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-live-catalog-registry-search.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "40aa9c2a8328e48f3290449365082314aacb733e",
+      "sha256": "f44a4678ce67d2d44768f7854995c2456a2d85447f87f64ed00764ef995c943b"
+    },
+    "lead99": {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "25d5a0cffcb4dcc0e452f47dbfa897ff7fcdef73",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    "baseplan99": {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "6be79ab025c3699dcd5577802e9a5a2cd2e721e0",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    "res991": {
+      "path": "docs/research/results/2026-12-22-nhl-plan-a-individual-06ct.json",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "fbf32e4f134ead795d599af480beda893a061b53",
+      "sha256": "d872ec41c383a1b04808b5ee035e6f599d4769062fa6d681d821d19823fec59a"
+    },
+    "res992": {
+      "path": "docs/research/results/2026-12-26-nhl-plan-a-individual-03ct.json",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "f2a4a9f5ac02bf06d95509e2e0c37b04d9e63521",
+      "sha256": "3ceb1a95acf319692cab7258c4b4a1646267eb358c4d84345dd9a194f93407c4"
+    },
+    "road99": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "commit": "d00027fd04f6a5729c2b6a7e3178b15ab1dd6ce1",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    }
+  },
+  "cross_check": "PR 80 retained its prior head. Reviewed latest benchmark and enrollment, external, registry and push evidence. PR 94 status-only change. One separate receipt, zero individual-game credit. PR 99 midnight record verified. Checks of changes after 06:08:36Z found no later #80/#99 PR comments or new matching accessible Drive names for NHL, daily_receipt, all_scored, adjusted_kelly, segment_router, date or late-game IDs. All 18 pinned source files matched the midnight digest list. Reporting already specified by the authoritative engineering policy.",
+  "A3_11": {
+    "hypothesis": "Does the December 26 external probability loss ordering persist when late official results qualify? Re-evaluate omission and display precision sensitivity on the expanded matched subset.",
+    "population": "2026-12-26 regular-season home win, OT/SO included. 11 unique official game IDs, 11 paired early forecasts, 11 official finals, nine verified actual starts. Eight carried and one new 0611. Grade on both timing and final evidence. 0609 and 0610 remain unscored. Dec 21 fallback IDs 0588/0589 resolved in res991. No cross-date pooling.",
+    "chronology": {
+      "puckcast_frozen_at_utc": "2026-12-26T06:17:44.252917Z",
+      "momentum_observed_by_utc": "2026-12-26T08:59:41Z",
+      "momentum_display": "December 25 11:15 EST",
+      "first_scheduled_utc": "2026-12-26T23:00:00Z",
+      "first_verified_actual_utc": "2026-12-26T23:08:00Z",
+      "publisher_builds": null,
+      "publisher_feature_cutoffs": null,
+      "quote_cutoffs": null,
+      "puckcast_source": {
+        "url": "https://puckcast.ai/predictions/2026-12-26",
+        "captured_utc": "2026-12-26T06:17:44.252917Z",
+        "source": "PR 80 w16. Existing frozen forecast, zero additional games.",
+        "feature_cutoff": null,
+        "build": null
+      },
+      "momentum_source": {
+        "url": "https://www.renenunez.dev/nhl/games",
+        "snapshot": "Dec 26 early rendered game cards observed by 2026-12-26T08:59:41Z and reconfirmed by 09:00:02Z. Publisher label Dec 25, 11:15 AM EST. Decisions pending. Displayed probabilities and team goal estimates only. Same rendering on both reads may reflect caching.",
+        "display_precision": "0.1 percentage points and 0.01 goals",
+        "raw_html_sha256": null,
+        "feature_cutoff": null,
+        "build": null
+      }
+    },
+    "join": "Match NHL ID, date, ordered teams, scheduled UTC, moneyline without point handicap, exact publisher snapshot and probability. PuckCast #80 is the same edition, zero extra rows. Publisher builds, internal feature cutoffs and quote times unverified.",
+    "normalized_ledger_sha256": "76c47fdf472e0fbda0cd87fb71c6d99975a489adb1dec3684d7709f38d801512",
+    "digest_definition": "Compact JSON UTF-8 with scored then pending, field order as below. No trailing newline.",
+    "scored": [
+      {
+        "id": "2026020601",
+        "away": "TBL",
+        "home": "FLA",
+        "scheduled_start": "2026-12-26T23:00:00Z",
+        "actual_start": "2026-12-26T23:08:00Z",
+        "away_final": 1,
+        "home_final": 4,
+        "puckcast": 0.5042,
+        "momentum": 0.513,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020601.HTM"
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020602",
+        "away": "NYI",
+        "home": "BOS",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:08:00Z",
+        "official_end": "2026-12-27T02:39:00Z",
+        "away_final": 2,
+        "home_final": 5,
+        "puckcast": 0.5321,
+        "momentum": 0.57,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/RO020602.HTM"
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020603",
+        "away": "NJD",
+        "home": "BUF",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:08:00Z",
+        "away_final": 1,
+        "home_final": 5,
+        "puckcast": 0.4635,
+        "momentum": 0.449,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020603.HTM"
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020604",
+        "away": "TOR",
+        "home": "MTL",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:16:00Z",
+        "away_final": 2,
+        "home_final": 3,
+        "puckcast": 0.6464,
+        "momentum": 0.62,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/SS020604.HTM"
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020605",
+        "away": "CBJ",
+        "home": "WSH",
+        "scheduled_start": "2026-12-27T01:00:00Z",
+        "actual_start": "2026-12-27T01:08:00Z",
+        "official_end": "2026-12-27T03:39:00Z",
+        "away_final": 4,
+        "home_final": 6,
+        "puckcast": 0.6407,
+        "momentum": 0.626,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/PL020605.HTM"
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020606",
+        "away": "PIT",
+        "home": "CAR",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:08:00Z",
+        "away_final": 2,
+        "home_final": 8,
+        "puckcast": 0.7435,
+        "momentum": 0.75,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/SS020606.HTM",
+          "https://www.nhl.com/news/pittsburgh-penguins-carolina-hurricanes-game-recap-december-26-2026"
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020607",
+        "away": "DET",
+        "home": "NSH",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:08:00Z",
+        "away_final": 1,
+        "home_final": 3,
+        "puckcast": 0.5596,
+        "momentum": 0.595,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/RO020607.HTM",
+          "https://www.nhl.com/news/detroit-red-wings-nashville-predators-game-recap-december-26-2026"
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020608",
+        "away": "WPG",
+        "home": "MIN",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:15:00Z",
+        "away_final": 3,
+        "home_final": 2,
+        "puckcast": 0.663,
+        "momentum": 0.654,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020608.HTM",
+          "https://www.nhl.com/news/winnipeg-jets-minnesota-wild-game-recap-december-26-2026"
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020611",
+        "away": "VGK",
+        "home": "SJS",
+        "scheduled_start": "2026-12-27T03:00:00Z",
+        "actual_start": "2026-12-27T03:09:00Z",
+        "official_end": "2026-12-27T05:43:00Z",
+        "away_final": 3,
+        "home_final": 4,
+        "puckcast": 0.4128,
+        "momentum": 0.38,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020611.HTM",
+          "https://www.nhl.com/scores/htmlreports/20262027/SS020611.HTM"
+        ],
+        "y": 1
+      }
+    ],
+    "pending": [
+      {
+        "id": "2026020609",
+        "away": "VAN",
+        "home": "CGY",
+        "scheduled_start": "2026-12-27T03:00:00Z",
+        "actual_start": null,
+        "away_final": 1,
+        "home_final": 2,
+        "sources": [
+          "https://www.nhl.com/news/vancouver-canucks-calgary-flames-game-recap-december-26-2026",
+          "https://www.nhl.com/gamecenter/van-vs-cgy/2026/12/26/2026020609"
+        ],
+        "reason": "NHL final verified. Actual puck drop missing. Excluded."
+      },
+      {
+        "id": "2026020610",
+        "away": "UTA",
+        "home": "LAK",
+        "scheduled_start": "2026-12-27T03:00:00Z",
+        "actual_start": null,
+        "away_final": 0,
+        "home_final": 4,
+        "sources": [
+          "https://www.nhl.com/news/utah-mammoth-los-angeles-kings-game-recap-december-26-2026",
+          "https://www.nhl.com/gamecenter/uta-vs-lak/2026/12/26/2026020610"
+        ],
+        "reason": "NHL final verified. Actual puck drop missing. Excluded."
+      }
+    ],
+    "new_evidence": "NHL Game Summary 0611 indexed as Final, 7:09 PM to 9:43 PM PST on Dec 26. Shot Summary corroborates only the start. NHL recaps confirmed 0609 and 0610 scores. The Gamecenter pages, official GS, RO, SS, ES, PL and other report lookups and gamecenter feeds yielded no verified actual start for either of these. Scheduled starts excluded as substitutes.",
+    "metrics_order": [
+      "PuckCast",
+      "MomentumNHL",
+      "neutral 0.5"
+    ],
+    "method": "Unweighted game means, b = (p-y)^2, log = negative natural log probability of the observed winner. Correct counts use p>0.5. d is PuckCast minus MomentumNHL in Brier then log loss, lower preferred. Omit rows give ID and both deltas. Changes subtract prior eight-game differences. gain_erased divides the negative single added differential by the previous summed differential.",
+    "metrics": {
+      "b": [
+        0.22786966666666666,
+        0.22762077777777778,
+        0.25
+      ],
+      "log": [
+        0.6461744089348964,
+        0.6458386586782485,
+        0.6931471805599453
+      ],
+      "correct": [
+        6,
+        6,
+        null
+      ],
+      "d": [
+        0.00024888888888888183,
+        0.00033575025664789315
+      ]
+    },
+    "added": {
+      "b": [
+        0.3448038399999999,
+        0.3844,
+        0.25
+      ],
+      "log": [
+        0.8847920648147841,
+        0.9675840262617056,
+        0.6931471805599453
+      ],
+      "correct": [
+        0,
+        0,
+        null
+      ],
+      "d": [
+        -0.0395961600000001,
+        -0.08279196144692147
+      ]
+    },
+    "prior": {
+      "b": [
+        0.213252895,
+        0.208023375,
+        0.25
+      ],
+      "log": [
+        0.6163472019499106,
+        0.6056204877303164,
+        0.6931471805599453
+      ],
+      "correct": [
+        6,
+        6,
+        null
+      ],
+      "d": [
+        0.0052295199999999875,
+        0.010726714219594147
+      ]
+    },
+    "omit": [
+      [
+        "2026020601",
+        -0.0008010800000000096,
+        -0.0017851347633898174
+      ],
+      [
+        "2026020602",
+        -0.00397380125000002,
+        -0.008222895864555047
+      ],
+      [
+        "2026020603",
+        0.0022510937499999883,
+        0.004350656196685954
+      ],
+      [
+        "2026020604",
+        0.002700879999999989,
+        0.005590097684697537
+      ],
+      [
+        "2026020605",
+        0.0016274387499999876,
+        0.0032790887318385753
+      ],
+      [
+        "2026020606",
+        -0.00013153125000001098,
+        -0.0007103360400393388
+      ],
+      [
+        "2026020607",
+        -0.0034608950000000194,
+        -0.00728967630555899
+      ],
+      [
+        "2026020608",
+        -0.0012016250000000395,
+        -0.0029167615494413157
+      ],
+      [
+        "2026020611",
+        0.0052295199999999875,
+        0.010726714219594147
+      ]
+    ],
+    "changes": [
+      -0.004980631111111106,
+      -0.010390963962946254
+    ],
+    "gain_erased": [
+      0.9464578010983846,
+      0.9647870698336499
+    ],
+    "rounding": {
+      "input_half_width": [
+        0.00005,
+        0.0005
+      ],
+      "nine_game_difference_bounds": [
+        [
+          -0.0002588052777777461,
+          0.0007560880555555244
+        ],
+        [
+          -0.0007448662066945117,
+          0.0014153526699657798
+        ]
+      ],
+      "assumption": "Independent nearest-precision sensitivity for displayed probabilities. Directly evaluate four corners per game, average row extrema. Deterministic ranges only."
+    },
+    "validation": "Verified all 11 pregame identities against original 03 CT edition and #80 PuckCast, actual and scheduled chronology for scored games, winners and disjoint subsets. Independent Python recomputed four publisher means, 18 omission differences within 1e-12, and PST to UTC conversions. All probability comparisons limited to verified official finals and starts.",
+    "decision": "San Jose erases 94.65% and 96.48% of the prior summed Brier and log loss leads for MomentumNHL. Both metrics favor PuckCast in five of nine omissions. Both rounding intervals include zero. One incomplete date supports no general publisher preference."
+  },
+  "A3_12": {
+    "status": "Active. No new qualifying native pair verified.",
+    "enrollment": "Last verified Dec 21–25 native enrollment 5 of 16 games, one date. Dec 26 has zero new verified pairs in accessible changes. December 14–18 retrospective 35-game study already counted.",
+    "releases": {
+      "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+      "D": "NHL-OU-DAY0-V1-2026-10-25",
+      "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    "cutoffs": "Week 8 exclusive league-date feature cutoff. Original feature availability, quote timestamps and independent issuance for archived tests unverified.",
+    "holdout": "January 17 ordered totals and February 14 exact 6.5 endpoints sealed.",
+    "evidence_check": "No newly authenticated matching native forecast/quote receipts. #80 remains at prior verified head. Prior December 14–18 retrospective work and December 21–25 enrollment stay separate. No interim evaluation of either sealed window.",
+    "decisions": "Retain existing research comparison identities. Use Day-0 comparator and V15 for totals only. Separate push and direction by exact total. No independent validation of prior 6.5 finding.",
+    "retrospective_reference": {
+      "n_games": 35,
+      "n_dates": 5,
+      "week8_brier_minus_day0": {
+        "moneyline": 0.00394,
+        "puck_line": 0.001467,
+        "totals": -0.002131
+      },
+      "all_prior_descriptive_date_block_intervals_include_zero": true,
+      "native_whole_total_push_games": 14,
+      "native_whole_total_pushes": 1,
+      "v15_minus_day0_push_brier": 0.00679
+    }
+  },
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": null
+  },
+  "A5": {
+    "status": "Unchanged. Missing independently dated v0.1 rules and timely issued forecasts with original eligible prices.",
+    "eligible_holdout_rows": 0,
+    "evidence_funnel": {
+      "price_complete_dates": 30,
+      "price_complete_games": 168,
+      "history_safe_complete_dates": 25,
+      "history_safe_games": 135,
+      "outcome_contract_matches": 270,
+      "exact_line_and_both_prices": 2,
+      "independently_verified_issuance": 0,
+      "timely_complete_slate_rows": 0
+    },
+    "decision": "Holdout remains sealed. Price equality does not establish bookmaker, timestamp, release or forecast issuance."
+  },
+  "unavailable": [
+    "Eleven-game losses without two actual starts",
+    "Independent calibration and generalization",
+    "New paired native December 26 scores",
+    "Prospective sealed endpoint effects",
+    "Pricing-dependent returns, actual cash and modeldata synchronization"
+  ],
+  "next": "Recover official start times for Vancouver at Calgary and Utah at Los Angeles. Retain both NHL finals and verify before admitting. Recompute complete paired means and omission sensitivity if eligible. Continue new native receipt, original A4 and dated A5 evidence checks."
+}
