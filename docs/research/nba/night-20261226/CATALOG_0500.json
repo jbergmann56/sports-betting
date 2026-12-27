@@ -1,0 +1,39 @@
+{
+  "candidate_bytes_verified": false,
+  "catalog_created_range": [
+    "2026-10-08T00:20:27.000471Z",
+    "2026-10-21T22:20:03.882341Z"
+  ],
+  "classification": {
+    "authority_config_candidate": 4,
+    "authority_manifest_candidate": 2,
+    "authority_workbook_candidate": 4,
+    "exact_dataset_filename": 1
+  },
+  "cursor_exhausted": true,
+  "evidence_class": "catalog identity leads only; content and chronology unverified",
+  "exact_frozen_coefficient_filename_rows": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "original_fit_chronology_established": false,
+  "per_query_attribution_available": false,
+  "queries": [
+    "\"NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv\"",
+    "\"v27_coefficients.json\"",
+    "\"NBA_MODEL_AUTHORITY_V2_V27\"",
+    "\"NBA V27 authority\"",
+    "\"NBA final fit\""
+  ],
+  "returned_rows": 11,
+  "search_scope": "Library-only metadata filename/title",
+  "source_payloads_read": 0,
+  "tests": {
+    "deterministic": true,
+    "duplicate_identity_fixture": true,
+    "negative_name_fixtures": 2,
+    "positive_name_fixtures": 2,
+    "private_ids_excluded": true
+  },
+  "unique_file_identities": 11,
+  "warnings": []
+}
