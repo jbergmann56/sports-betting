@@ -1,0 +1,278 @@
+{
+  "report_key": "nhl-gs|2026-12-26|PR94|23-CT",
+  "checked_utc": "2026-12-27 05:01:30 UTC",
+  "scope": "Grand Salami aggregate A1/A2 only. December 26 night plan, independent synthetic check on the December 27 schedule.",
+  "starting_head": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+  "previous": {
+    "path": "docs/research/results/2026-12-26-nhl-gs-22ct.json",
+    "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+    "blob": "8764dcf8e5c4364b6f55a885c47a27ed628740a9",
+    "sha256": "dab0a5dbf8f5b806ff1364d7366046a4eef9a788facfc145491b16d5e9253200",
+    "report_key": "nhl-gs|2026-12-26|PR94|22-CT",
+    "ci": [
+      [
+        "Research path guard",
+        "success"
+      ],
+      [
+        "Verify repository contracts",
+        "success"
+      ]
+    ]
+  },
+  "read_only_heads": {
+    "pr80": "62fc1788c9acc932d91ab997c851b818080eb578",
+    "pr99": "04a953654bfd1c5bdc25977d7ab31497c19f62c4"
+  },
+  "evidence": {
+    "openingG": {
+      "path": "docs/research/results/2026-12-26-nhl-gs-22ct.json",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "8764dcf8e5c4364b6f55a885c47a27ed628740a9",
+      "sha256": "dab0a5dbf8f5b806ff1364d7366046a4eef9a788facfc145491b16d5e9253200"
+    },
+    "planG": {
+      "path": "docs/research/plans/2026-12-26-nhl-gs-night.md",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "2eb7bb9fd81066f3490134af3055bcbb618e3f38",
+      "sha256": "eb2b8f1c776ad4e942c3cf3364a9261b5c6e525cc1b90e1bdecf50375eb5920e"
+    },
+    "protocolG": {
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "6e68be2db32c110b6062ba226eb0dbaea2f9def9",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    "archiveG": {
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "1f4ab0c84d13a9d3952faa7a0024dc84db3792a3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    "closeG": {
+      "path": "docs/research/results/2026-12-22-nhl-gs-06ct.json",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "045f2d0fb4e2e8469d12b559edae399b0bc6b59f",
+      "sha256": "53580aca83aff3503e6428b73dd932a0335b29214d1c517c7dfdd02fa22076f5"
+    },
+    "scopeG": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "roadG": {
+      "path": "ROADMAP.md",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "dc35d5c9300b3ec40d11ee12c8b40c391442a3b1",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031"
+    },
+    "sharedG": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "04a953654bfd1c5bdc25977d7ab31497c19f62c4",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "policyG": {
+      "path": "docs/engineering-policy.md",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "validatorG": {
+      "path": "scripts/research/nhl_gs_protocol_manifest_gate_20261221.py",
+      "commit": "2e48214bc82576eef2c0f5d25784f4621528fbd2",
+      "blob": "7ec14448ee2648e1d992c81c818a219db4b8807b",
+      "sha256": "d618ba3c5ccdb271f5c86af219e453a9d98a3b14918488bfeab0675d84955f30"
+    },
+    "scheduleG": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "3437c82dd5368695c46ee81e9924157e257e9c20",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    }
+  },
+  "changes": {
+    "pr80": "Same head as opening",
+    "pr94": "Opening plan and result only",
+    "pr99": [
+      1,
+      [
+        "docs/research/results/2026-12-26-nhl-plan-a-individual-23ct.json"
+      ]
+    ],
+    "shared_checkpoint_unchanged": true,
+    "bounded_checks": [
+      [
+        80,
+        0
+      ],
+      [
+        94,
+        0
+      ],
+      [
+        99,
+        0
+      ],
+      [
+        0,
+        false,
+        false
+      ]
+    ],
+    "conclusion": "Zero newly modified matching Drive files and zero new PR comments in the checked window. The PR 99 change has individual results only. No new direct board, matched same-book constituent set, original spread source or exact V15 ledger found. No exhausted archive repeated."
+  },
+  "A1_P2": {
+    "question": "Can a self-consistent manifest supply its own mistaken first-start time or official game IDs and pass the existing consistency checks?",
+    "comparison": "Same pinned research validator with manifest-supplied fields versus the same checks after independently supplying official membership and first scheduled start from the verified Chicago-date schedule.",
+    "population": "Seven December 27 NHL regular-season games, IDs 2026020612–2026020618. Three scheduled UTC Dec 27 and four UTC Dec 28. First scheduled 14:00 CT (20:00 UTC) exclusive. Latest five hours later. December 26 eleven games, 17:00 CT exclusive, no eligible change.",
+    "class": "Synthetic timing and membership validation with official schedule keys. No real quote, model prediction, price, final or overlap added.",
+    "tests": {
+      "cutoff_utc": "2026-12-27T20:00:00+00:00",
+      "matrix": [
+        {
+          "case": "300-second span, latest quote one second before start",
+          "pinned_schedule": {
+            "blocked_reasons": [],
+            "eligible": true
+          },
+          "supplied_manifest": {
+            "blocked_reasons": [],
+            "eligible": true
+          }
+        },
+        {
+          "case": "301-second span",
+          "pinned_schedule": {
+            "blocked_reasons": [
+              "five_minute_capture_window_unverified"
+            ],
+            "eligible": false
+          },
+          "supplied_manifest": {
+            "blocked_reasons": [
+              "five_minute_capture_window_unverified"
+            ],
+            "eligible": false
+          }
+        },
+        {
+          "case": "300-second span, latest quote exactly at start",
+          "pinned_schedule": {
+            "blocked_reasons": [
+              "quote_capture_not_strictly_prepuck"
+            ],
+            "eligible": false
+          },
+          "supplied_manifest": {
+            "blocked_reasons": [
+              "quote_capture_not_strictly_prepuck"
+            ],
+            "eligible": false
+          }
+        },
+        {
+          "case": "feature at the start using equivalent CT offset",
+          "pinned_schedule": {
+            "blocked_reasons": [
+              "feature_cutoff_not_strictly_prepuck"
+            ],
+            "eligible": false
+          },
+          "supplied_manifest": {
+            "blocked_reasons": [
+              "feature_cutoff_not_strictly_prepuck"
+            ],
+            "eligible": false
+          }
+        },
+        {
+          "case": "latest game supplied as first, captures one second late",
+          "pinned_schedule": {
+            "blocked_reasons": [
+              "quote_capture_not_strictly_prepuck"
+            ],
+            "eligible": false
+          },
+          "supplied_manifest": {
+            "blocked_reasons": [],
+            "eligible": true
+          }
+        },
+        {
+          "case": "internally consistent UTC-date truncation",
+          "pinned_schedule": {
+            "blocked_reasons": [
+              "official_slate_membership_incomplete_or_extra",
+              "constituent_total_pairs_incomplete"
+            ],
+            "eligible": false
+          },
+          "supplied_manifest": {
+            "blocked_reasons": [],
+            "eligible": true
+          }
+        }
+      ],
+      "utc_date_counts": {
+        "2026-12-27": 3,
+        "2026-12-28": 4
+      },
+      "wrong_cutoff_lag_minutes": 300
+    },
+    "tests_sha256": "f9ab0bee890c58b8b37efb6f10c3c7aaae6ccc26eca318344791ac27623d3f4f",
+    "result": "The original validator passes the valid control and rejects a 301-second span, a quote at the cutoff and a feature timestamp at the cutoff. With supplied anchors alone, it accepts two coherent incorrect manifests: substituting the latest scheduled time for the earliest while all quotes are one second late, and restricting the official and capture lists to the first three UTC-date games. Independent pins reject both. In six cases the pinned schedule passes the sole valid control and rejects all five invalid cases. A 300-second span passes only when its latest quote precedes the start. Both quote and feature times equal to the start fail.",
+    "verification": "Executed pinned research function in memory without alteration, tested exact blocker sets and converted seven UTC schedule timestamps to one America/Chicago date. No external submission claimed. Book and settlement authenticity and pre-outcome issuance remain independent controls.",
+    "coverage": {
+      "dec26": {
+        "games": 11,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "dec27": {
+        "games": 7,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "prospective_added": 0,
+      "prospective_total": 0
+    },
+    "registered_baseline": "Integer split minus market-sum Poisson three-category Over/Under/Push Brier with equal slate weights. V14 original audit only, parity matched secondary. Exact V15 only upon original verification. Threshold and half-goal zero legal push controlled by settlement.",
+    "decision": "At intake derive the official roster and minimum scheduled timestamp independently and apply original timing, verified same-book, settlement, legal-final and pre-outcome release/feature gates."
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing",
+    "spread": "Original Oct 25 checkpoint already replayed. Original quote time, book coverage and void rules still missing. Recent V11 archived receipts label saved inputs unverified. They cannot establish direct original quote times or exact historical V15 issuance."
+  },
+  "P0": "No authenticated operational receipt and independent readback for these records.",
+  "P3_P4": {
+    "population": "Eight direct half-goal regular-season totals, 84 games, 2023-11-28 through 2025-01-16. Two playoff dates excluded. Four overlapping V13 spread dates add zero observations. Use hist03 per_date paired differences and reference event, market, line, response and game ID reconciliation. Each slate has one vote.",
+    "class": "Post hoc sensitivity of historical market agreement. No new enrollment. Distinct from registered prospective scoring.",
+    "prior_split_sensitivity": {
+      "mean": 0.0002779731586068309,
+      "first": 0.0020482585845378347,
+      "second": -0.0014923122673241728,
+      "negative": 31501,
+      "fraction_negative": 0.4806671142578125,
+      "central95": [
+        -0.005549049230455436,
+        0.007027675586875423
+      ]
+    },
+    "added_dates": 0
+  },
+  "P5": "Handoff awaits eligible paired evidence. Registered comparison is equal-slate integer split minus market-sum Poisson Over/Under/Push Brier, parity secondary and V14 audit only.",
+  "unavailable": [
+    "Prospective Brier, log loss, calibration, uncertainty interval and independent outcome performance",
+    "Price-dependent or actual cash results",
+    "Operational sync"
+  ],
+  "next": "Check new direct and seven same-book member pairs before the exclusive 14:00 CT scheduled cutoff. Retain release, feature and quote chronology and legal settlement. Audit October 25 spread or exact V15 if new originals arrive."
+}
