@@ -1,0 +1,11 @@
+# N26-03 • 1 AM paired retrospective comparison protocol
+
+Night 20261226, December 27 Central. Resume ffe20926d8e7977811a1bebe6ee8461b32b501c4 with both CI checks passed. Opening PLAN.md unchanged.
+
+Hypothesis is that R3 and R4 have different structural prediction errors on the same nine November 6 first-ten-game candidates. R4 is the baseline. This is a retrospective diagnostic on reconstructed processed references with original input availability and fit/selection provenance unresolved. No untouched OOS claim.
+
+Fix all nine keys and official IDs from IDENTITY_SOURCE_0000.json, SHA-256 2bc207c26ac260fef593899bfe33407239e63626b1c6548cc6ed4a9f5bc763a4. Official raw body SHA-256 a4e5d91aeb6f82606a57d6003c2a20887b15c447861892c982cfda4110ea6232, first retrieved retrospectively December 27. Forecast archive SHA-256 09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef. Both model forecast pins and labels remain those verified at opening. Include all nine complete paired identities, no outcome/error/EV/tier filtering or post-error exclusions. Require exact local date, away/home names, official IDs, final status and integer unequal scores. Stop on any identity/source drift.
+
+Metrics fixed before computation are margin and total MAE, RMSE and signed bias, using prediction minus actual home margin or actual total; structural home-win Brier and natural-log loss. Require 0<p<1 with no clipping. Report R3-minus-R4 paired metric differences, individual absolute-margin wins/ties and the zero-home-margin / 50% home-win controls. No total control is introduced without a justified pregame baseline. No calibration fitting, confidence interval, significance, threshold optimization or return metric in this bounded step.
+
+Keep this cohort separate from the earlier 17/28/11-game cohorts. Report sample size, effect magnitudes and limitations. Identical total predictions must yield identical total errors. Structural probabilities do not certify calibrated betting probabilities. No raw scores, private rows or accounts in public outputs. Deliver reproducible function, safe aggregate, tests and checkpoint. Sensitivity and independent arithmetic verification may follow on a later run.
