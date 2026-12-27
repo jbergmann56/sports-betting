@@ -1,0 +1,247 @@
+{
+  "night": "2026-12-26",
+  "run_id": "20261226T063139Z_8e552d69",
+  "receipt_files": [
+    {
+      "kind": "primary",
+      "bytes": 2545,
+      "sha256": "b94e15626e52497d2b4b05bc5f2242ff93c653d43e89273273b043e6c7e06da5"
+    },
+    {
+      "kind": "daily",
+      "bytes": 5355,
+      "sha256": "f92c28846326bdb0518fad53f6bbaf77eac5250583d38104f748e5f5393c2072"
+    },
+    {
+      "kind": "parent",
+      "bytes": 4876,
+      "sha256": "197e8e8e7ebd0105d4c7e1da61b2611ec533d4a321c2dc6c355bcdefb36e6ece"
+    },
+    {
+      "kind": "archive",
+      "bytes": 10192,
+      "sha256": "9c7814cddf6e8a5dbd7d8b7a6043461cd39580edb672493d64b739c0a6de1a3e"
+    }
+  ],
+  "archive_entries": 63,
+  "selected_receipt_pins_match": true,
+  "parent_daily_links_match": true,
+  "primary_output_refs": 14,
+  "primary_output_refs_matching_archive": 14,
+  "output_reference_matches": [
+    {
+      "name": "standardized_betsheet.xlsx",
+      "matching_paths": [
+        "standardized_betsheet.xlsx",
+        "daily_betsheet/standardized_betsheet.xlsx"
+      ]
+    },
+    {
+      "name": "positive_ev.csv",
+      "matching_paths": [
+        "positive_ev.csv",
+        "daily_betsheet/positive_ev.csv"
+      ]
+    },
+    {
+      "name": "coverage.csv",
+      "matching_paths": [
+        "coverage.csv",
+        "daily_betsheet/coverage.csv"
+      ]
+    },
+    {
+      "name": "betsheet.html",
+      "matching_paths": [
+        "betsheet.html",
+        "daily_betsheet/betsheet.html"
+      ]
+    },
+    {
+      "name": "chat_display.html",
+      "matching_paths": [
+        "chat_display.html",
+        "daily_betsheet/chat_display.html"
+      ]
+    },
+    {
+      "name": "all_records_display.html",
+      "matching_paths": [
+        "all_records_display.html",
+        "daily_betsheet/all_records_display.html"
+      ]
+    },
+    {
+      "name": "chat_display.json",
+      "matching_paths": [
+        "chat_display.json",
+        "daily_betsheet/chat_display.json"
+      ]
+    },
+    {
+      "name": "all_records_display.json",
+      "matching_paths": [
+        "all_records_display.json",
+        "daily_betsheet/all_records_display.json"
+      ]
+    },
+    {
+      "name": "complete_export.json",
+      "matching_paths": [
+        "complete_export.json",
+        "daily_betsheet/complete_export.json"
+      ]
+    },
+    {
+      "name": "presentation_receipt.json",
+      "matching_paths": [
+        "presentation_receipt.json",
+        "daily_betsheet/presentation_receipt.json"
+      ]
+    },
+    {
+      "name": "master_betsheet_pos_ev.csv",
+      "matching_paths": [
+        "master_betsheet_pos_ev.csv",
+        "daily_betsheet/master_betsheet_pos_ev.csv"
+      ]
+    },
+    {
+      "name": "three_model_moneylines.csv",
+      "matching_paths": [
+        "three_model_moneylines.csv",
+        "daily_betsheet/three_model_moneylines.csv"
+      ]
+    },
+    {
+      "name": "three_model_moneylines.html",
+      "matching_paths": [
+        "three_model_moneylines.html",
+        "daily_betsheet/three_model_moneylines.html"
+      ]
+    },
+    {
+      "name": "analysis_report.md",
+      "matching_paths": [
+        "analysis_report.md"
+      ]
+    }
+  ],
+  "output_payloads_not_downloaded": true,
+  "recorded_clocks": {
+    "source_observed": "2026-12-26T06:31:40.852680+00:00",
+    "selection": "2026-12-26T06:31:47.564119+00:00",
+    "parent_score": "2026-12-26T06:31:51.592794+00:00",
+    "daily_score": "2026-12-26T06:31:55.213437+00:00",
+    "published": "2026-12-26T06:31:59.345171+00:00",
+    "archive_sealed": "2026-12-26T06:32:01.068378+00:00"
+  },
+  "recorded_clock_order_pass": true,
+  "p6_parameter_pin": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461",
+  "known_p6_parameter_pin_matches": true,
+  "daily_implementation": {
+    "morning_phases.py": "7418139809ad690ae055f11a94bca780053b86c61b5e6b81e8a14ec66f5c3f64",
+    "morning_challenger.py": "71ef927f0f4269f160cb89cc831194915ab92e43ba5d2484a63877bf224d3bc1",
+    "pricing.py": "fa0fcf326a478c732c3822d48628576225d0ab799be78568d303d932a957c4ff",
+    "morning_view.py": "a4cdb5185fd4693d6ae4ddc4ee4a0f13d32810d6a6e1512a16249a3aba4e3a4b",
+    "morning_report.py": "85badba84dce1228f021d8cace627bf16810874ebe54b2ae19baec74b14c699d",
+    "master_sheet.py": "29f9cfa89f037a310fcf291a36601a1455c409eb3e17a9c2b94cc81be98720b2",
+    "cash_view.py": "dd42ff0c2317533d2a899c9fe4ee2f59a8d157908497db3c2931c54628420f01",
+    "model_comparison.py": "9d256155239018bd15ce88204d00ba7328e9a38c7f46a7ad7ee0bc78a4072a1a",
+    "ncaafb_p6.py": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+    "ncaafb_p6_report.py": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+    "ncaafb_p7.py": "64f5f57e99d5095074f19fdc9fa87ff0c7d98e8f9330bfbe4c2dbf2d19ecdbb9",
+    "ncaafb_p7_prices.py": "15649cf796677d0ff1a01a0f1fdfcde23568b5c50aab886306d7644805598a55"
+  },
+  "historical_runtime_comparison": [
+    {
+      "name": "ncaafb_p6.py",
+      "historical_sha256": "37fe1feb9b15569f01e3159ea5cfd0d3576f2b4ca903e5612d3eb741b590a34c",
+      "daily_sha256": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+      "matches": false
+    },
+    {
+      "name": "ncaafb_p6_report.py",
+      "historical_sha256": "07c4412a51b04d796907192d6a6271199145493df2c769d4511214f0d3ba2020",
+      "daily_sha256": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+      "matches": false
+    }
+  ],
+  "code_candidates": [
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "c3f1e8ab8486995e9a8093bf3c643035ce410527",
+      "sha256": "83cc5faa455a239d4650eeeeefc5315fa8186e05971ade051177878fdc8905a8",
+      "receipt_sha256": "85badba84dce1228f021d8cace627bf16810874ebe54b2ae19baec74b14c699d",
+      "matches_daily": false,
+      "historical_pin_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "6856d1e769fc299aec15acae5c41adb95475351f",
+      "sha256": "76bb0e702c3d2d69d1efdacf06595aee15e52c95082723bae07f5a3158b737c6",
+      "receipt_sha256": "85badba84dce1228f021d8cace627bf16810874ebe54b2ae19baec74b14c699d",
+      "matches_daily": false,
+      "historical_pin_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "5cc9e598d4194591e62134030f780bfb32797baf",
+      "sha256": "8875430932a6462ab234d8c473375847326ca9be8f285eea81eb51a0377df6af",
+      "receipt_sha256": "85badba84dce1228f021d8cace627bf16810874ebe54b2ae19baec74b14c699d",
+      "matches_daily": false,
+      "historical_pin_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "cbb311b156c5df602a05ac93a38584cebceafa60",
+      "sha256": "40c427a6b7067dc063a14162eba6574f49f470d28b7fac48d62e23ddf2d995db",
+      "receipt_sha256": "85badba84dce1228f021d8cace627bf16810874ebe54b2ae19baec74b14c699d",
+      "matches_daily": false,
+      "historical_pin_match": false
+    },
+    {
+      "path": "gambling/betsheets/ncaafb/morning_report.py",
+      "commit": "114722d35a19872bb29dc0ab54c42a4b5e9a7613",
+      "sha256": "eba2626e33dc733e24fd9f117ce7db6d56d73cba10f33052d98e37fe4fba67ac",
+      "receipt_sha256": "85badba84dce1228f021d8cace627bf16810874ebe54b2ae19baec74b14c699d",
+      "matches_daily": false,
+      "historical_pin_match": false
+    },
+    {
+      "path": "gambling/scoring/pricing.py",
+      "commit": "09994bc6b8cf241d5bf253a456db388e3e722eeb",
+      "sha256": "5c73c1c3f0e85f86539618806957897508c4769076be354d1325e6d500f0be50",
+      "receipt_sha256": "fa0fcf326a478c732c3822d48628576225d0ab799be78568d303d932a957c4ff",
+      "matches_daily": false,
+      "historical_pin_match": false
+    },
+    {
+      "path": "scripts/research/ncaafb_p6.py",
+      "commit": "f04459d7a9fbae989ac3e19ff287a7c7e6d7793c",
+      "sha256": "24654ff6ec83300ba6b028b5dcad8f8fa47b491862b1cedb31949367a5f0787e",
+      "receipt_sha256": "ee5b2cd89d155f00e9e1f8b7cbbc7f2d653515fce44d3b13e43b5e86d144506b",
+      "matches_daily": false,
+      "historical_pin_match": false
+    },
+    {
+      "path": "scripts/research/ncaafb_p6_report.py",
+      "commit": "f04459d7a9fbae989ac3e19ff287a7c7e6d7793c",
+      "sha256": "a9ce6b7ffe20017e6d5dcbbc37196efdc7c7cc0513fd2584a90989d8716dc169",
+      "receipt_sha256": "d7ec8fcb984277d4ca4bea6577ff7957cf7ad40b2234bedaef6a31bfdbb4cdd9",
+      "matches_daily": false,
+      "historical_pin_match": false
+    }
+  ],
+  "code_candidate_matches": 0,
+  "main_reference": "b08f6ca9811f500228a399fe3df498320abe4e81",
+  "new_model_scores": 0,
+  "new_performance_evaluations": 0,
+  "limits": [
+    "Receipt clocks are declarations, not independently attested file existence times",
+    "Output hash references checked against archive index only; payloads not retrieved",
+    "Main/history path search is bounded; no global code-absence claim",
+    "Same parameter artifact does not certify same runtime or historical execution",
+    "Private account/cash fields and archive references omitted from saved evidence"
+  ]
+}

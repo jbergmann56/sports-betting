@@ -1114,3 +1114,14 @@ Newdailyroot29entrieslatestDec26. Recovered receipt-pinnedrun20261226T063139Z_8e
 - [x] N26-3a two newfinal admissions/incremental scoring andstored-score aggregation.
 - [ ] N26-2source/producerchronology;N26-3furthernew-sourcevalidation;N26-4ongoing/Dec27close. BroadB1–B5/B8Partial,B6/B7Pending.
 - [ ] NEXT N26-2a inspect latestknownrun primary_receipt.json/run_archive.json for exact originalproducer/source pointers;follownewhash-pinnedmanual/runtime/feature receipt leads only. Keep currentimplementationdistinctfromfrozenP6/Active execution;excludeaccountartifacts/newodds. Independentlyscreennew savedoutcomes.
+
+
+## December26 night,midnight — N26-2a producer lineage
+
+[Producer receipt audit](PRODUCER_LINEAGE_20261227.md) binds3receiptpayloads to63-entryarchive,validatesparent/daily/reportlinks and14/14outputhashreferences in explicitroot/nestedscopes. Outputpayloadsnotdownloaded. Recordedsource→selection→score→publish→sealclocksinternallyordered,notindependenttemporalattestation. KnownP6parameterhashmatches;dailycodepinsdifferfromhistoricalruntimepins.4currentmainfiles and8presealpath-historyversions yield0selectedcodehashmatches. Boundedsearch only,no globalsourceabsenceclaim.
+
+5newtests pass,0skips;night18unique focusedmethods,earlier13notrerun. Initialnestedpathassumptioncorrectedforrootanalysis_report.md,no sourcechanges.0newperformanceevaluations;10final/23pending/1quarantined andmetricsunchanged. Othercompletedstudiesstayclosed.
+
+- [x] N26-2a selectedreceipt/source-pointeraudit;originalruntimecertification remainsunresolved.
+- [ ] N26-2furtherchronology/runtime/ordered-inputrecovery;N26-3new-onlyvalidation;N26-4ongoing/closepending. B1–B5/B8Partial,B6/B7Pending.
+- [ ] NEXT N26-2b inspect currentP6inputmanifest/caller references atpinnedmainb08f6ca9811f500228a399fe3df498320abe4e81,read-only;followonlyexacthash-pinnedoriginaldataset/runtime/ordered-inputpointers. Do nottreatcurrentdefinitionasoriginalexecution. Independentlyscreennew savedoutcomes.
