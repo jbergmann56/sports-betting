@@ -1,0 +1,481 @@
+{
+  "archive_pins": {
+    "base": "41ba946be54fc4b6203df0f799b891ebd3a6164014bf070a713e187ce00193d6",
+    "nov06": "09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef",
+    "nov07": "058914eb28849cedc4a376c1872622fd0b57bcb2864635d66691f76889ea7f2c"
+  },
+  "candidate_games": 9,
+  "evidence_class": "independent feature reconstruction against frozen code on processed references",
+  "feature_checks": 504,
+  "feature_groups": [
+    {
+      "checks": 9,
+      "feature": "away_3in4",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_4in6",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_b2b",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pa10",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pa5",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pf10",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pf5",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_rest",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "b2b_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "cum_margin_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "elo_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "ewma_margin_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "four6_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_3in4",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_4in6",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_b2b",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pa10",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pa5",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pf10",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pf5",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_rest",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "league_avg_total",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "margin10_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "margin5_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "prior_margin_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "rest_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "season_stage",
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "three4_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r3",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_3in4",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_4in6",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_b2b",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pa10",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pa5",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pf10",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_pf5",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "away_rest",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "b2b_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "cum_margin_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "elo_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "ewma_margin_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "four6_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_3in4",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_4in6",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_b2b",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pa10",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pa5",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pf10",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_pf5",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "home_rest",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "league_avg_total",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "margin10_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "margin5_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "prior_margin_diff_home",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "rest_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "season_stage",
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 9
+    },
+    {
+      "checks": 9,
+      "feature": "three4_diff_home",
+      "max_absolute_difference": 0,
+      "model": "r4",
+      "passed": 9
+    }
+  ],
+  "feature_tolerance": 1e-10,
+  "groups": [
+    {
+      "checks": 252,
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "passed": 252
+    },
+    {
+      "checks": 252,
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "passed": 252
+    }
+  ],
+  "model_game_pairs": 18,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "original_input_availability_authenticated": false,
+  "output_groups": [
+    {
+      "checks": 9,
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "model": "r4",
+      "output": "Model_Home_Margin",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "output": "Predicted_Total",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 1.1102230246251565e-16,
+      "model": "r4",
+      "output": "Structural_Home_Win_P",
+      "passed": 9,
+      "tolerance": 1e-12
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 3.552713678800501e-15,
+      "model": "r3",
+      "output": "Model_Home_Margin",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "output": "Predicted_Total",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 8.326672684688674e-17,
+      "model": "r3",
+      "output": "Structural_Home_Win_P",
+      "passed": 9,
+      "tolerance": 1e-12
+    }
+  ],
+  "partial_current_window_team_model_appearances": 36,
+  "passed_feature_checks": 504,
+  "tests": {
+    "deterministic": true,
+    "input_hashes_unchanged": true,
+    "negative_fixtures": 3,
+    "positive_fixtures": 12
+  }
+}
