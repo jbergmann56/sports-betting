@@ -1181,3 +1181,17 @@ Five new focused methods pass,0skips;night38unique methods,prior33notrerun. New-
 - [ ] N26-2remainingruntime/P7tuple/independentchronology;N26-3furtherdiagnostics/new-onlyvalidation;N26-4checkpoint/Dec27 06:00close.
 - [ ] BroadB1–B5/B8Partial,B6/B7Pending;manual/3historicalP6runtime/P7tuples-featureavailability/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/quarantine-laterfinal blockerspersist.P6supportpayloadrecovered.
 - [ ] NEXT N26-3c stored-feature local-density diagnostic:targetnearest distinct physicalsupportgame distances vs support leave-one-game-out baseline,with explicit strengthreflection and fixed5/5coordinate scaling. Quantiles/tails byseason/phase only;no kernelweight/probability/ESS,fitting,rescoring,eligibility/policychange orpregamecertification. Independentlyscreennew savedoutcomes.No user authority needed.
+
+
+## December 26 night, 05:00 — N26-3c stored-feature local geometry
+
+[Nearest-distance audit](FEATURE_DISTANCE_AUDIT_20261227.md) compares1278storedtargets with2851P6physical supportgames using fixed5/5scaled Euclidean distance andstrengthreflection. Supportbaseline excludes ownID inbothorientations. No weights/probabilities/ESS/fit/scoring computed.
+
+Support leave-one-game-out median/P95/P99/max0.049303/0.192324/0.376221/2.302787;targets0.045661/0.158626/0.286003/0.632111.33/1278(2.58%)above baselineP95,8/1278(0.63%)aboveP99,0abovebaselineMax. Alltailtargetsregular;6of8P99tails2025. Postseason78median0.034618,0abovebaselineP95. Geometry alone cannot certify model support,calibration,eligibility orpregamevalidity.
+
+Five new focused methods pass,0skips;6realdata scalaroracleassertions maxdifference6.9389e-18. Night43unique testmethods,prior38notrerun. New-onlyscreens still29rootentries/knownDec26run;10/23/1andpriorperformance unchanged.
+
+- [x] N26-3c distinct-game reflected nearest-distance descriptive diagnostic.
+- [ ] N26-2remainingruntime/P7tuples/independentchronology;N26-3new-onlyeligiblevalidation;N26-4December27 06:00close.
+- [ ] BroadB1–B5/B8Partial,B6/B7Pending;originalmanual/3historicalP6runtime/P7tuples-featureavailability/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/quarantine-laterfinalblockerspersist.P6supportpayloadrecovered.
+- [ ] NEXT N26-4at06:00:new-onlysaved-originalscreen,once-countedDecember26opening-planreconciliation,verifycheckpoints/testinventory/Gitchecks andflagmissing/failed/unverifiedslots. Carryexactunfinishedworkforward;nocompletedanalysisrerun. Recorddistincteligibleadvancesonlyifnewinputspermit.No userinputcurrentlyrequired.

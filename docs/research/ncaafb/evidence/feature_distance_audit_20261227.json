@@ -1,0 +1,238 @@
+{
+  "night": "2026-12-26",
+  "item": "N26-3c",
+  "scope": "Retrospective local feature geometry, not density estimate/model support/ESS/eligibility",
+  "coordinate_scale": [
+    5,
+    5
+  ],
+  "reflection": "strength only, both orientations per physical support game",
+  "baseline": "nearest other physical game, excluding own ID in both orientations",
+  "threshold_rule": "strict > pooled support leave-one-game-out empirical quantile",
+  "baseline_summary": {
+    "n": 2851,
+    "min": 0.0005872000000000099,
+    "median": 0.049303425451788396,
+    "p90": 0.1280199470020199,
+    "p95": 0.19232357923499643,
+    "p99": 0.3762210504413672,
+    "max": 2.3027871525709442,
+    "mean": 0.0685231090281053,
+    "above_support_p95": 142,
+    "above_support_p99": 29,
+    "above_support_max": 0
+  },
+  "baseline_by_phase": {
+    "regular": {
+      "n": 2577,
+      "min": 0.0005872000000000099,
+      "median": 0.05021164825018181,
+      "p90": 0.13403046220246853,
+      "p95": 0.19734340570154693,
+      "p99": 0.37874386854065356,
+      "max": 2.3027871525709442,
+      "mean": 0.07050070533296192,
+      "above_support_p95": 139,
+      "above_support_p99": 27,
+      "above_support_max": 0
+    },
+    "post": {
+      "n": 274,
+      "min": 0.00254000000000012,
+      "median": 0.0405590490356956,
+      "p90": 0.0856059396943746,
+      "p95": 0.09922263508954707,
+      "p99": 0.18381926164404264,
+      "max": 0.47711828423639363,
+      "mean": 0.049923599255785954,
+      "above_support_p95": 3,
+      "above_support_p99": 2,
+      "above_support_max": 0
+    }
+  },
+  "groups": {
+    "all": {
+      "n": 1278,
+      "min": 0.0010835903469475338,
+      "median": 0.0456614827429498,
+      "p90": 0.11066531895952827,
+      "p95": 0.15862593624029103,
+      "p99": 0.2860033290923139,
+      "max": 0.6321105141562828,
+      "mean": 0.06043998972296629,
+      "above_support_p95": 33,
+      "above_support_p99": 8,
+      "above_support_max": 0
+    },
+    "2024": {
+      "n": 443,
+      "min": 0.004897199999999912,
+      "median": 0.045713052487446254,
+      "p90": 0.10022129101819024,
+      "p95": 0.13452596614101459,
+      "p99": 0.22537751995742233,
+      "max": 0.5731592633387689,
+      "mean": 0.05778343382447797,
+      "above_support_p95": 7,
+      "above_support_p99": 1,
+      "above_support_max": 0
+    },
+    "2024_regular": {
+      "n": 404,
+      "min": 0.004897199999999912,
+      "median": 0.046137006417363166,
+      "p90": 0.10388462321242435,
+      "p95": 0.14607021512649412,
+      "p99": 0.23184292274371343,
+      "max": 0.5731592633387689,
+      "mean": 0.05931232916204192,
+      "above_support_p95": 7,
+      "above_support_p99": 1,
+      "above_support_max": 0
+    },
+    "2024_post": {
+      "n": 39,
+      "min": 0.006095742153339986,
+      "median": 0.035353452978174674,
+      "p90": 0.06877792034031077,
+      "p95": 0.07605027807008055,
+      "p99": 0.0915150790378424,
+      "max": 0.10057155490694056,
+      "mean": 0.04194564622509751,
+      "above_support_p95": 0,
+      "above_support_p99": 0,
+      "above_support_max": 0
+    },
+    "2025": {
+      "n": 448,
+      "min": 0.00380655974864448,
+      "median": 0.044872241371516866,
+      "p90": 0.1267463109859552,
+      "p95": 0.18218860390476113,
+      "p99": 0.4168705991020739,
+      "max": 0.6321105141562828,
+      "mean": 0.06507998326438619,
+      "above_support_p95": 20,
+      "above_support_p99": 6,
+      "above_support_max": 0
+    },
+    "2025_regular": {
+      "n": 409,
+      "min": 0.00380655974864448,
+      "median": 0.04607155285118942,
+      "p90": 0.14625107826337774,
+      "p95": 0.1874769046095068,
+      "p99": 0.427931692809768,
+      "max": 0.6321105141562828,
+      "mean": 0.06751555032176552,
+      "above_support_p95": 20,
+      "above_support_p99": 6,
+      "above_support_max": 0
+    },
+    "2025_post": {
+      "n": 39,
+      "min": 0.007406846951301164,
+      "median": 0.03420727425329329,
+      "p90": 0.0653938507803014,
+      "p95": 0.08735079701710952,
+      "p99": 0.10880205764019565,
+      "max": 0.11480205316979303,
+      "mean": 0.0395377543805874,
+      "above_support_p95": 0,
+      "above_support_p99": 0,
+      "above_support_max": 0
+    },
+    "2026": {
+      "n": 387,
+      "min": 0.0010835903469475338,
+      "median": 0.046342155196321407,
+      "p90": 0.11052857273709975,
+      "p95": 0.1416480677748165,
+      "p99": 0.2125742543658586,
+      "max": 0.5115291804506165,
+      "mean": 0.058109594778455204,
+      "above_support_p95": 6,
+      "above_support_p99": 1,
+      "above_support_max": 0
+    },
+    "2026_regular": {
+      "n": 387,
+      "min": 0.0010835903469475338,
+      "median": 0.046342155196321407,
+      "p90": 0.11052857273709975,
+      "p95": 0.1416480677748165,
+      "p99": 0.2125742543658586,
+      "max": 0.5115291804506165,
+      "mean": 0.058109594778455204,
+      "above_support_p95": 6,
+      "above_support_p99": 1,
+      "above_support_max": 0
+    },
+    "regular": {
+      "n": 1200,
+      "min": 0.0010835903469475338,
+      "median": 0.046137006417363166,
+      "p90": 0.11261190329531785,
+      "p95": 0.16105419406493468,
+      "p99": 0.29306280693124115,
+      "max": 0.6321105141562828,
+      "mean": 0.06172037853527434,
+      "above_support_p95": 33,
+      "above_support_p99": 8,
+      "above_support_max": 0
+    },
+    "post": {
+      "n": 78,
+      "min": 0.006095742153339986,
+      "median": 0.03461796918424284,
+      "p90": 0.06906926232898615,
+      "p95": 0.07813617143695593,
+      "p99": 0.10384456950739668,
+      "max": 0.11480205316979303,
+      "mean": 0.04074170030284246,
+      "above_support_p95": 0,
+      "above_support_p99": 0,
+      "above_support_max": 0
+    }
+  },
+  "largest_target_distances": [
+    {
+      "year": 2025,
+      "event": "401752877",
+      "phase": "regular",
+      "distance": 0.6321105141562828
+    },
+    {
+      "year": 2025,
+      "event": "401752776",
+      "phase": "regular",
+      "distance": 0.6084462079946594
+    },
+    {
+      "year": 2024,
+      "event": "401628545",
+      "phase": "regular",
+      "distance": 0.5731592633387689
+    },
+    {
+      "year": 2026,
+      "event": "401860926",
+      "phase": "regular",
+      "distance": 0.5115291804506165
+    },
+    {
+      "year": 2025,
+      "event": "401756933",
+      "phase": "regular",
+      "distance": 0.486248234144208
+    }
+  ],
+  "missing_or_nonfinite_features": 0,
+  "probabilities_or_weights_computed": false,
+  "independent_timing_verified": false,
+  "real_data_scalar_oracle": {
+    "points": 6,
+    "max_abs_error": 6.938893903907228e-18,
+    "passed": true
+  }
+}
