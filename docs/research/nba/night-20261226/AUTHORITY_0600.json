@@ -1,0 +1,58 @@
+{
+  "config_matches_frozen_coefficients": true,
+  "declared_structural_development": [
+    "- 7,588 pre-2024/25 physical development games",
+    "- 6,276 chronological OOS structural validation games",
+    "- 1,321 2024/25 validation games",
+    "- Full V27 physical chronology used for feature generation"
+  ],
+  "evidence_class": "original source byte identity and cohort declarations; execution chronology unresolved",
+  "explicit_original_execution_receipt_recovered": false,
+  "field_audit": {
+    "exact_field_paths": {
+      "final_fit": [],
+      "fit_completed_utc": [],
+      "fit_record": [],
+      "fit_started_utc": [],
+      "fit_timestamp": [],
+      "holdout_game_ids": [],
+      "selected_utc": [],
+      "selection_record": [],
+      "selection_timestamp": [],
+      "split_membership": [],
+      "trained_through": [],
+      "training_cutoff": [],
+      "training_end": [],
+      "training_game_ids": []
+    },
+    "other_training_fit_selection_key_paths": []
+  },
+  "manifest_contains_declared_dataset_hash": true,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "selected_authority": {
+    "chronological_oos_games": 6276,
+    "data_authority": "NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv",
+    "data_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+    "development_games": 7588,
+    "effective_date": "2026-10-07",
+    "holdout_games": 1321,
+    "model_version": "NBA_MODEL_AUTHORITY_V2_V27"
+  },
+  "source_bytes": {
+    "NBA_MODEL_AUTHORITY_V2_V27_CONFIG.json": 20581,
+    "NBA_MODEL_AUTHORITY_V2_V27_MANIFEST.txt": 1693
+  },
+  "source_sha256": {
+    "NBA_MODEL_AUTHORITY_V2_V27_CONFIG.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+    "NBA_MODEL_AUTHORITY_V2_V27_MANIFEST.txt": "48be9adc663de18e23c7df431d78ca52224e10cf4eaf358b0850bcfa7e4feb51"
+  },
+  "split_membership_verified": false,
+  "tests": {
+    "deterministic": true,
+    "negative_provenance_fixtures": 2,
+    "positive_provenance_fixtures": 2,
+    "source_unchanged": true
+  }
+}
