@@ -1,0 +1,113 @@
+{
+  "night": "2026-12-26",
+  "item": "N26-2c",
+  "scope": "Static retrospective source and calibration-metadata audit; no fitting/performance replay",
+  "lock_sha256": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b",
+  "calibration_sha256": "a3b8ad757f73fd8412a58d61a0f6799bc7c2d4625e791ef8e9c083a1f6ce8a76",
+  "source_checks": [
+    {
+      "path": "scripts/research/ncaafb_p6_check.py",
+      "commit": "f04459d7a9fbae989ac3e19ff287a7c7e6d7793c",
+      "lf_sha256": "b8d652903a823b408d06875207f1aed84eb0856255fa03c5dcaabcdbdfcd94d6",
+      "crlf_sha256": "81d6affc532cd4b654345ed2b148310840cc33661bcd35a609dda3fa39fd651e",
+      "daily_match": false,
+      "p7_lock_match": false,
+      "historical_p6_match": false
+    },
+    {
+      "path": "scripts/research/ncaafb_p7.py",
+      "commit": "dd6a9b423d7f824dbeef861bf25457bd3dd7574e",
+      "lf_sha256": "74637cb2e7155b87b7db1da87929c6981a09331385a8bf17a42967b7818c5a80",
+      "crlf_sha256": "64f5f57e99d5095074f19fdc9fa87ff0c7d98e8f9330bfbe4c2dbf2d19ecdbb9",
+      "daily_match": true,
+      "p7_lock_match": true,
+      "historical_p6_match": false
+    },
+    {
+      "path": "scripts/research/ncaafb_p7_prices.py",
+      "commit": "dd6a9b423d7f824dbeef861bf25457bd3dd7574e",
+      "lf_sha256": "536a6d79e9c3d3766492b1c2e5b19c4ef3f6fc45aec5fd3b20658b5fe1dfd872",
+      "crlf_sha256": "15649cf796677d0ff1a01a0f1fdfcde23568b5c50aab886306d7644805598a55",
+      "daily_match": true,
+      "p7_lock_match": true,
+      "historical_p6_match": false
+    },
+    {
+      "path": "scripts/research/ncaafb_p7_forward.py",
+      "commit": "dd6a9b423d7f824dbeef861bf25457bd3dd7574e",
+      "lf_sha256": "b6574a40c4cdc2879ba8fde0ca641c4e5a29ba7d236ef06efef2e226c51bea45",
+      "crlf_sha256": "f46a531c7226e4c37a7f3312f7f98f2609a8ca1bc9b7a6d74f3853626f301c7a",
+      "daily_match": false,
+      "p7_lock_match": true,
+      "historical_p6_match": false
+    }
+  ],
+  "p7_lock_matches": 3,
+  "new_daily_matches": 2,
+  "historical_checker_matches": 0,
+  "declared_folds": [
+    {
+      "target_year": 2024,
+      "train_years": [
+        2023
+      ],
+      "games": 415,
+      "training_sha256": "e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891",
+      "tuple_hash_reproduced": false
+    },
+    {
+      "target_year": 2025,
+      "train_years": [
+        2023,
+        2024
+      ],
+      "games": 858,
+      "training_sha256": "5a052a21bae1aceb09a2186ce48d67a600b4bdb39710b67e80706e9760a04eb0",
+      "tuple_hash_reproduced": false
+    },
+    {
+      "target_year": 2026,
+      "train_years": [
+        2023,
+        2024,
+        2025
+      ],
+      "games": 1306,
+      "training_sha256": "ab9c031e866ab7d98588aa6ae6c620c8b76719c4d99cb1f79b454a9c46200943",
+      "tuple_hash_reproduced": false
+    }
+  ],
+  "checker_grids": {
+    "Moneyline": [
+      0
+    ],
+    "Spread": [
+      -14,
+      -7,
+      -3,
+      3,
+      7,
+      14
+    ],
+    "Total": [
+      40,
+      45,
+      50,
+      55,
+      60,
+      65
+    ]
+  },
+  "external_fit_lead": {
+    "sha256": "d3fab7c2ee3da75bfe7d23ded5823a84d65234ed80a4f3fc47baac52fdfea66a",
+    "bytes": 1063,
+    "checked": "2026-12-26T07:00:42.974601+00:00",
+    "lock_reference_matches": true,
+    "calibration_reference_matches": true,
+    "checker_source_sha256": "020a84ba1f8616bf84c4776b9c9be4d68b8e91cd239f48bfc00b4dc12f69d73d",
+    "locally_replayed": false,
+    "findings_adopted": false
+  },
+  "independent_timing_verified": false,
+  "original_p6_runtime_recovered": false
+}
