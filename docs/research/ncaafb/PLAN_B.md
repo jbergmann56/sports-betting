@@ -1195,3 +1195,16 @@ Five new focused methods pass,0skips;6realdata scalaroracleassertions maxdiffere
 - [ ] N26-2remainingruntime/P7tuples/independentchronology;N26-3new-onlyeligiblevalidation;N26-4December27 06:00close.
 - [ ] BroadB1–B5/B8Partial,B6/B7Pending;originalmanual/3historicalP6runtime/P7tuples-featureavailability/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/quarantine-laterfinalblockerspersist.P6supportpayloadrecovered.
 - [ ] NEXT N26-4at06:00:new-onlysaved-originalscreen,once-countedDecember26opening-planreconciliation,verifycheckpoints/testinventory/Gitchecks andflagmissing/failed/unverifiedslots. Carryexactunfinishedworkforward;nocompletedanalysisrerun. Recorddistincteligibleadvancesonlyifnewinputspermit.No userinputcurrentlyrequired.
+
+
+## December 26 night closed — December 27, 06:00
+
+[Once-counted overnight close](OVERNIGHT_CLOSE_20261227.md) reconciles openingplanefa9eddd/baseline91d7e422 against eight verified hourly research commits. N26-1:13existingvalues/26rolecells verified,missing/statespreserved. N26-2:12inputpins,6selecteddailycodeidentities,3/3P7lockmodules,original2851P6supporttuples recovered;historicalruntime/P7tuples/independenttiming unresolved. N26-3:2newfinals take8/25/1→10/23/1;oldscore records reused;new1278target feature-shift/geometry diagnostics remainretrospective. N26-4nightclose publication/readbackcheckedseparately.
+
+Night43unique focused testmethods;8GitresultJSONs parse and8testfiles inventorysum43. Prior38notrerunat05:00;0methods/experiments rerunatclose. Sixdistance scalaroracleassertionsnotadditionalmethods. Gitcompareopeningplan→finalanalysisHEADaheadexactly8commits;openingplanpreservedasprefix. No missinghourlycheckpointidentified;initialcorrectedtest/pathassumptions andCRLFinterpretationdisclosed. CIworkflow/statuslists empty,notCIpassed.
+
+Closingnewsaved-source screenstill29dailyrootentries/latestDecember26/onlyknownrun20261226T063139Z_8e552d69;0neweligiblefinals. P7minusmarketspreadBrier+0.096066nominal95%[+0.006843,+0.195727],n10;allP7minusP6Brierintervalsspan0. Targetpointsmean52.884994vs56.046243(−0.479575SD),nearestmedian0.045661vs0.049303;notcalibration/prospective/promotionevidence. Frozenauthorityunchanged.
+
+- [x] N26-4once-countedopening-plan/checkpoint/test/evidenceclose,withGitpublicationverificationreportedafterpush.
+- [ ] BroadB1–B5/B8Partial,B6/B7Pending;overallPlanBunfinished. Originalmanual/3historicalP6runtime/P7tuples-featureavailability/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/quarantine-laterfinalblockerscarryforward. P6supportpayloadrecovered.
+- [ ] NEXT N27-1 inspect savedphase7_sources_20261219 and research_20261218/validation artifacttrees read-only for originalstored2023calibrationtupleexport matching e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891. Followexactreceipt/manifestpointers,nofeaturefit/regeneration. Ifabsent,documentboundedsearchandadvanceanotherneworiginallead. Independentlyscreennew savedoutcomes;nonewpolicy/modelauthority.No userinputcurrentlyrequired.
