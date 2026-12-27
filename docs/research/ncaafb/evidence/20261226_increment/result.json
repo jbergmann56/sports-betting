@@ -1,0 +1,1418 @@
+{
+  "night": "2026-12-26",
+  "source_hashes": {
+    "baseline": "358fab9c7995cc1c471b9402a493d2139e138e05f0678ec94fb35baa76825cf6",
+    "receipt": "197e8e8e7ebd0105d4c7e1da61b2611ec533d4a321c2dc6c355bcdefb36e6ece",
+    "sources": "a24f229d7134908f597be8ce6a2381ac3105183726146fa1b98fb36098131e59",
+    "body": "453ada717c85425caa1c7f73355bf8973ff7c946bf547d5800640b6758262660",
+    "package": "723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5"
+  },
+  "observed": "2026-12-26T06:31:40.852680+00:00",
+  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+  "new_finals": [
+    {
+      "espn_id": "401874415",
+      "matchup": "Wyoming @ Tulane",
+      "start_utc": "2026-12-24T19:30:00+00:00",
+      "state": "FINAL",
+      "away": 34,
+      "home": 26
+    },
+    {
+      "espn_id": "401874416",
+      "matchup": "San Diego State @ UNLV",
+      "start_utc": "2026-12-25T00:00:00+00:00",
+      "state": "FINAL",
+      "away": 25,
+      "home": 47
+    }
+  ],
+  "disposition_counts": {
+    "FINAL": 10,
+    "QUARANTINED_START_CHANGE": 1,
+    "PENDING": 23
+  },
+  "dispositions": [
+    {
+      "away": 45,
+      "espn_id": "401874407",
+      "home": 10,
+      "matchup": "Appalachian State @ Middle Tennessee State",
+      "start_utc": "2026-12-21T16:00:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "away": 17,
+      "espn_id": "401874408",
+      "home": 65,
+      "matchup": "Western Michigan @ Texas State",
+      "start_utc": "2026-12-21T19:30:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "away": 9,
+      "espn_id": "401874409",
+      "home": 28,
+      "matchup": "Delaware @ Miami Ohio",
+      "start_utc": "2026-12-22T18:30:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "away": 13,
+      "espn_id": "401874410",
+      "home": 21,
+      "matchup": "Toledo @ Georgia Southern",
+      "start_utc": "2026-12-22T22:00:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "espn_id": "401874411",
+      "matchup": "Arizona State @ Washington (#22)",
+      "observed_start_utc": "2026-12-23T01:40Z",
+      "start_utc": "2026-12-23T01:30:00+00:00",
+      "state": "QUARANTINED_START_CHANGE"
+    },
+    {
+      "away": 31,
+      "espn_id": "401874412",
+      "home": 25,
+      "matchup": "UL Lafayette @ Jacksonville State",
+      "start_utc": "2026-12-23T19:00:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "away": 7,
+      "espn_id": "401874413",
+      "home": 31,
+      "matchup": "UTSA @ Air Force",
+      "start_utc": "2026-12-23T22:30:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "away": 50,
+      "espn_id": "401915245",
+      "home": 35,
+      "matchup": "Stanford @ Oregon State",
+      "start_utc": "2026-12-24T00:30:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "away": 20,
+      "espn_id": "401874414",
+      "home": 34,
+      "matchup": "Liberty @ New Mexico",
+      "start_utc": "2026-12-24T02:00:00+00:00",
+      "state": "FINAL"
+    },
+    {
+      "espn_id": "401874415",
+      "matchup": "Wyoming @ Tulane",
+      "start_utc": "2026-12-24T19:30:00+00:00",
+      "state": "FINAL",
+      "away": 34,
+      "home": 26
+    },
+    {
+      "espn_id": "401874416",
+      "matchup": "San Diego State @ UNLV",
+      "start_utc": "2026-12-25T00:00:00+00:00",
+      "state": "FINAL",
+      "away": 25,
+      "home": 47
+    },
+    {
+      "espn_id": "401874417",
+      "matchup": "Virginia @ Northwestern",
+      "start_utc": "2026-12-26T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874418",
+      "matchup": "James Madison @ Pittsburgh",
+      "start_utc": "2026-12-26T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874419",
+      "matchup": "Illinois @ North Carolina",
+      "start_utc": "2026-12-26T20:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874420",
+      "matchup": "Marshall @ Central Michigan",
+      "start_utc": "2026-12-26T22:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874422",
+      "matchup": "Minnesota @ Central Florida",
+      "start_utc": "2026-12-27T00:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874423",
+      "matchup": "Army @ Virginia Tech",
+      "start_utc": "2026-12-28T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401915453",
+      "matchup": "Duke @ Arizona (#16)",
+      "start_utc": "2026-12-28T22:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874424",
+      "matchup": "East Carolina @ South Carolina",
+      "start_utc": "2026-12-29T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874425",
+      "matchup": "Oklahoma State @ Clemson",
+      "start_utc": "2026-12-29T22:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874426",
+      "matchup": "Houston (#18) @ Oregon (#17)",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874427",
+      "matchup": "Louisville @ Auburn (#23)",
+      "start_utc": "2026-12-30T16:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874428",
+      "matchup": "Penn State @ Kentucky (#24)",
+      "start_utc": "2026-12-30T20:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874429",
+      "matchup": "Florida (#19) @ Nebraska",
+      "start_utc": "2026-12-31T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874396",
+      "matchup": "SMU @ UCLA (#15)",
+      "start_utc": "2026-12-31T19:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874430",
+      "matchup": "USC (#12) @ Ole Miss (#21)",
+      "start_utc": "2026-12-31T20:45:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874431",
+      "matchup": "Baylor @ Missouri",
+      "start_utc": "2027-01-01T00:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874320",
+      "matchup": "Iowa  (#11) @ Notre Dame (#3)",
+      "start_utc": "2027-01-01T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874342",
+      "matchup": "BYU (#8) @ Georgia (#1)",
+      "start_utc": "2027-01-01T21:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874321",
+      "matchup": "Texas (#5) @ Wake Forest (#4)",
+      "start_utc": "2027-01-02T01:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874432",
+      "matchup": "Oklahoma (#14) @ Wisconsin (#25)",
+      "start_utc": "2027-01-02T17:00:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874433",
+      "matchup": "Memphis @ Louisiana Tech",
+      "start_utc": "2027-01-02T20:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401923399",
+      "matchup": "Ohio @ North Dakota State",
+      "start_utc": "2027-01-02T21:30:00+00:00",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874395",
+      "matchup": "Iowa State @ LSU",
+      "start_utc": "2027-01-03T00:30:00+00:00",
+      "state": "PENDING"
+    }
+  ],
+  "new_canonical_scores": [
+    {
+      "espn_id": "401874415",
+      "market": "Moneyline",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.245419669922102,
+      "P6_log3": 0.6839862623670394,
+      "P7_half_brier3": 0.24512898230175295,
+      "P7_log3": 0.6834048346749658,
+      "P6_brier": 0.24541966992210196,
+      "P6_log_loss": 0.6839862623670394,
+      "P7_brier": 0.24512898230175298,
+      "P7_log_loss": 0.6834048346749658,
+      "market_brier": 0.20017212628061112,
+      "market_log_loss": 0.5931317191471089
+    },
+    {
+      "espn_id": "401874415",
+      "market": "Spread",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.2942868796521987,
+      "P6_log3": 0.7819393717517058,
+      "P7_half_brier3": 0.29342355846131934,
+      "P7_log3": 0.7802004096903463,
+      "P6_brier": 0.29428687965219863,
+      "P6_log_loss": 0.7819393717517058,
+      "P7_brier": 0.2934235584613194,
+      "P7_log_loss": 0.7802004096903463,
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453
+    },
+    {
+      "espn_id": "401874415",
+      "market": "Total",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.18935571095307935,
+      "P6_log3": 0.5711954531641682,
+      "P7_half_brier3": 0.22811561055018065,
+      "P7_log3": 0.6493494577931774,
+      "P6_brier": 0.18935571095307932,
+      "P6_log_loss": 0.5711954531641682,
+      "P7_brier": 0.22811561055018065,
+      "P7_log_loss": 0.6493494577931774,
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453
+    },
+    {
+      "espn_id": "401874416",
+      "market": "Moneyline",
+      "outcome": "LOSS",
+      "P6_half_brier3": 0.22978977452348068,
+      "P6_log3": 0.6527039976490263,
+      "P7_half_brier3": 0.228037936699079,
+      "P7_log3": 0.6491937969429434,
+      "P6_brier": 0.2297897745234807,
+      "P6_log_loss": 0.6527039976490265,
+      "P7_brier": 0.22803793669907907,
+      "P7_log_loss": 0.6491937969429437,
+      "market_brier": 0.20545065221909667,
+      "market_log_loss": 0.6037940649309159
+    },
+    {
+      "espn_id": "401874416",
+      "market": "Spread",
+      "outcome": "LOSS",
+      "P6_half_brier3": 0.26303624305446627,
+      "P6_log3": 0.7439094929596647,
+      "P7_half_brier3": 0.26157756474481453,
+      "P7_log3": 0.741167799970293,
+      "P6_brier": 0.2629026543881298,
+      "P6_log_loss": 0.7189581114866175,
+      "P7_brier": 0.26139942145093215,
+      "P7_log_loss": 0.7159499087869061,
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038
+    },
+    {
+      "espn_id": "401874416",
+      "market": "Total",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.22462033475742996,
+      "P6_log3": 0.6720246241992908,
+      "P7_half_brier3": 0.2510876806096974,
+      "P7_log3": 0.7289654877330256,
+      "P6_brier": 0.2229790039822501,
+      "P6_log_loss": 0.6390502210967651,
+      "P7_brier": 0.2501843238016418,
+      "P7_log_loss": 0.6935158281799242,
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038
+    }
+  ],
+  "new_active_scores": [
+    {
+      "espn_id": "401874415",
+      "r1_brier": 0.24503087889777894,
+      "r1_log_loss": 0.6832086086768362,
+      "r1_absolute_margin_error": 7.911614149057391,
+      "strength_brier": 0.24545105603045286,
+      "strength_log_loss": 0.6840490398641853,
+      "strength_absolute_margin_error": 7.826534138996297,
+      "active_brier": 0.26017092049676105,
+      "active_log_loss": 0.7134917860257898,
+      "active_absolute_margin_error": 7.91474201963246,
+      "book_brier": 0.20017212628061112,
+      "book_log_loss": 0.5931317191471089,
+      "book_absolute_margin_error": 5.5
+    },
+    {
+      "espn_id": "401874416",
+      "r1_brier": 0.229561430998156,
+      "r1_log_loss": 0.6522465223093784,
+      "r1_absolute_margin_error": 21.23197826904904,
+      "strength_brier": 0.22966579104113852,
+      "strength_log_loss": 0.6524556049173338,
+      "strength_absolute_margin_error": 21.211335029777988,
+      "active_brier": 0.23457555594031812,
+      "active_log_loss": 0.6622882670684415,
+      "active_absolute_margin_error": 21.242550539699977,
+      "book_brier": 0.2054506522190966,
+      "book_log_loss": 0.6037940649309159,
+      "book_absolute_margin_error": 20.0
+    }
+  ],
+  "increment_summary": [
+    {
+      "market": "Moneyline",
+      "metric": "brier",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.23760472222279133,
+      "P7": 0.23658345950041604,
+      "market_reference": 0.2028113892498539,
+      "P7_minus_P6": -0.0010212627223753074,
+      "P7_minus_P6_interval": [
+        -0.0017518378244016364,
+        -0.0002906876203489783
+      ],
+      "P7_minus_market": 0.03377207025056213,
+      "P7_minus_market_interval": [
+        0.0225872844799824,
+        0.044956856021141856
+      ]
+    },
+    {
+      "market": "Moneyline",
+      "metric": "log_loss",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.668345130008033,
+      "P7": 0.6662993158089547,
+      "market_reference": 0.5984628920390125,
+      "P7_minus_P6": -0.002045814199078233,
+      "P7_minus_P6_interval": [
+        -0.0035102007060828777,
+        -0.0005814276920735884
+      ],
+      "P7_minus_market": 0.06783642376994231,
+      "P7_minus_market_interval": [
+        0.04539973201202774,
+        0.09027311552785688
+      ]
+    },
+    {
+      "market": "Moneyline",
+      "metric": "half_brier3",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.23760472222279133,
+      "P7": 0.23658345950041598,
+      "P7_minus_P6": -0.0010212627223753629,
+      "P7_minus_P6_interval": [
+        -0.0017518378244016641,
+        -0.0002906876203490616
+      ]
+    },
+    {
+      "market": "Moneyline",
+      "metric": "log3",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.6683451300080329,
+      "P7": 0.6662993158089546,
+      "P7_minus_P6": -0.002045814199078233,
+      "P7_minus_P6_interval": [
+        -0.0035102007060828777,
+        -0.0005814276920735884
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "brier",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.2785947670201642,
+      "P7": 0.27741148995612575,
+      "market_reference": 0.2478444963501688,
+      "P7_minus_P6": -0.0011832770640384516,
+      "P7_minus_P6_interval": [
+        -0.0015032329371976738,
+        -0.0008633211908792293
+      ],
+      "P7_minus_market": 0.02956699360595698,
+      "P7_minus_market_interval": [
+        0.015710428750594557,
+        0.0434235584613194
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "log_loss",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.7504487416191616,
+      "P7": 0.7480751592386262,
+      "market_reference": 0.6888360657331245,
+      "P7_minus_P6": -0.0023735823805354217,
+      "P7_minus_P6_interval": [
+        -0.00300820269971136,
+        -0.0017389620613594836
+      ],
+      "P7_minus_market": 0.05923909350550166,
+      "P7_minus_market_interval": [
+        0.03142495788060229,
+        0.08705322913040103
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "half_brier3",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.2786615613533325,
+      "P7": 0.2775005616030669,
+      "P7_minus_P6": -0.00116099975026554,
+      "P7_minus_P6_interval": [
+        -0.0014586783096517397,
+        -0.0008633211908793403
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "log3",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.7629244323556852,
+      "P7": 0.7606841048303197,
+      "P7_minus_P6": -0.0022403275253655708,
+      "P7_minus_P6_interval": [
+        -0.002741692989371658,
+        -0.0017389620613594836
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "brier",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.2061673574676647,
+      "P7": 0.23914996717591122,
+      "market_reference": 0.2478444963501688,
+      "P7_minus_P6": 0.03298260970824651,
+      "P7_minus_P6_interval": [
+        0.0272053198193917,
+        0.03875989959710133
+      ],
+      "P7_minus_market": -0.008694529174257573,
+      "P7_minus_market_interval": [
+        -0.021884389449819353,
+        0.004495331101304206
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "log_loss",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.6051228371304667,
+      "P7": 0.6714326429865508,
+      "market_reference": 0.6888360657331245,
+      "P7_minus_P6": 0.06630980585608415,
+      "P7_minus_P6_interval": [
+        0.05446560708315906,
+        0.07815400462900923
+      ],
+      "P7_minus_market": -0.01740342274657375,
+      "P7_minus_market_interval": [
+        -0.043797722766767855,
+        0.008990877273620357
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "half_brier3",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.20698802285525464,
+      "P7": 0.23960164557993902,
+      "P7_minus_P6": 0.03261362272468436,
+      "P7_minus_P6_interval": [
+        0.026467345852267427,
+        0.0387598995971013
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "log3",
+      "n": 2,
+      "pushes": 0,
+      "P6": 0.6216100386817295,
+      "P7": 0.6891574727631016,
+      "P7_minus_P6": 0.06754743408137204,
+      "P7_minus_P6_interval": [
+        0.05694086353373484,
+        0.07815400462900923
+      ]
+    }
+  ],
+  "combined_summary": [
+    {
+      "market": "Moneyline",
+      "metric": "brier",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.2405520977211247,
+      "P7": 0.24144856617265212,
+      "market_reference": 0.18089543394735752,
+      "P7_minus_P6": 0.0008964684515273408,
+      "P7_minus_P6_interval": [
+        -0.004491044546195911,
+        0.008427059747719828
+      ],
+      "P7_minus_market": 0.060553132225294556,
+      "P7_minus_market_interval": [
+        -0.008879118723110861,
+        0.13374969304916498
+      ]
+    },
+    {
+      "market": "Moneyline",
+      "metric": "log_loss",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.6750282456170869,
+      "P7": 0.6776291843646333,
+      "market_reference": 0.5405468118501343,
+      "P7_minus_P6": 0.0026009387475462386,
+      "P7_minus_P6_interval": [
+        -0.011068090996467566,
+        0.021967470764630445
+      ],
+      "P7_minus_market": 0.1370823725144989,
+      "P7_minus_market_interval": [
+        -0.012223117005377593,
+        0.29647445007953005
+      ]
+    },
+    {
+      "market": "Moneyline",
+      "metric": "half_brier3",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.24055209772112476,
+      "P7": 0.24144856617265206,
+      "P7_minus_P6": 0.0008964684515273033,
+      "P7_minus_P6_interval": [
+        -0.004491044546195927,
+        0.00842705974771977
+      ]
+    },
+    {
+      "market": "Moneyline",
+      "metric": "log3",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.675028245617087,
+      "P7": 0.677629184364633,
+      "P7_minus_P6": 0.002600938747546139,
+      "P7_minus_P6_interval": [
+        -0.011068090996467677,
+        0.021967470764630334
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "brier",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.3380147890767754,
+      "P7": 0.34288129752657553,
+      "market_reference": 0.2468149733295184,
+      "P7_minus_P6": 0.004866508449800156,
+      "P7_minus_P6_interval": [
+        -0.0010265161377035147,
+        0.011905138091845954
+      ],
+      "P7_minus_market": 0.09606632419705716,
+      "P7_minus_market_interval": [
+        0.006842601013777221,
+        0.19572684003814123
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "log_loss",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.8875299789136978,
+      "P7": 0.9005106438586422,
+      "market_reference": 0.6867755822801561,
+      "P7_minus_P6": 0.012980664944944504,
+      "P7_minus_P6_interval": [
+        -0.0017715590764944826,
+        0.030809984699370362
+      ],
+      "P7_minus_market": 0.21373506157848615,
+      "P7_minus_market_interval": [
+        0.01604284695337751,
+        0.4406864093610842
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "half_brier3",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.3355052518721957,
+      "P7": 0.34020109630503415,
+      "P7_minus_P6": 0.00469584443283845,
+      "P7_minus_P6_interval": [
+        -0.0009752348293601193,
+        0.011488987461346202
+      ]
+    },
+    {
+      "market": "Spread",
+      "metric": "log3",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.9187304735816337,
+      "P7": 0.9326872994750813,
+      "P7_minus_P6": 0.013956825893447433,
+      "P7_minus_P6_interval": [
+        -0.0007450122655428376,
+        0.03166237464517534
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "brier",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.22535607742391042,
+      "P7": 0.23172243135658083,
+      "market_reference": 0.24893581315686183,
+      "P7_minus_P6": 0.006366353932670421,
+      "P7_minus_P6_interval": [
+        -0.007852600526602933,
+        0.02017279042919277
+      ],
+      "P7_minus_market": -0.01721338180028099,
+      "P7_minus_market_interval": [
+        -0.04971616007986316,
+        0.021198382545153938
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "log_loss",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.6435548665542006,
+      "P7": 0.6564089616992115,
+      "market_reference": 0.6910184737254642,
+      "P7_minus_P6": 0.01285409514501069,
+      "P7_minus_P6_interval": [
+        -0.016211460461714584,
+        0.0409822481034512
+      ],
+      "P7_minus_market": -0.03460951202625292,
+      "P7_minus_market_interval": [
+        -0.10063551487362332,
+        0.04331927036849063
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "half_brier3",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.22523058477889085,
+      "P7": 0.23158104669393104,
+      "P7_minus_P6": 0.0063504619150401564,
+      "P7_minus_P6_interval": [
+        -0.00783149879470138,
+        0.02007247559725762
+      ]
+    },
+    {
+      "market": "Total",
+      "metric": "log3",
+      "n": 10,
+      "pushes": 0,
+      "P6": 0.6509876616881854,
+      "P7": 0.6643371900078769,
+      "P7_minus_P6": 0.01334952831969154,
+      "P7_minus_P6_interval": [
+        -0.015636882561423912,
+        0.04149920797280307
+      ]
+    }
+  ],
+  "combined_active_summary": {
+    "r1": {
+      "brier": 0.23886724345948068,
+      "log_loss": 0.6707862117938983,
+      "absolute_margin_error": 19.034148936168272
+    },
+    "strength": {
+      "brier": 0.23870901598879785,
+      "log_loss": 0.6704909862045326,
+      "absolute_margin_error": 19.01021715553194
+    },
+    "active": {
+      "brier": 0.23606279051142254,
+      "log_loss": 0.6624799278088879,
+      "absolute_margin_error": 19.040271359982235
+    },
+    "book": {
+      "brier": 0.17989227246732134,
+      "log_loss": 0.5384936362481646,
+      "absolute_margin_error": 16.35
+    }
+  },
+  "canonical_scores": [
+    {
+      "P6_brier": 0.23601345210160604,
+      "P6_half_brier3": 0.23601345210160607,
+      "P6_log3": 0.6651666274069433,
+      "P6_log_loss": 0.6651666274069433,
+      "P7_brier": 0.234731302354275,
+      "P7_half_brier3": 0.234731302354275,
+      "P7_log3": 0.6626000630094879,
+      "P7_log_loss": 0.6626000630094879,
+      "espn_id": "401874407",
+      "market": "Moneyline",
+      "market_brier": 0.0899027815355842,
+      "market_log_loss": 0.3564434356612776,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.47904006452182885,
+      "P6_half_brier3": 0.46711912552917617,
+      "P6_log3": 1.232732474675821,
+      "P6_log_loss": 1.1780685766353007,
+      "P7_brier": 0.4868493994601886,
+      "P7_half_brier3": 0.47404996804469407,
+      "P7_log3": 1.2531084246071063,
+      "P7_log_loss": 1.1964873633274367,
+      "espn_id": "401874407",
+      "market": "Spread",
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.21843014857912052,
+      "P6_half_brier3": 0.21843014857912052,
+      "P6_log3": 0.6299191040125787,
+      "P6_log_loss": 0.6299191040125787,
+      "P7_brier": 0.23937369070180683,
+      "P7_half_brier3": 0.2393736907018069,
+      "P7_log3": 0.6718913092002066,
+      "P7_log_loss": 0.6718913092002066,
+      "espn_id": "401874407",
+      "market": "Total",
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.08891832992241915,
+      "P6_half_brier3": 0.08891832992241915,
+      "P6_log3": 0.3540950846772028,
+      "P6_log_loss": 0.3540950846772028,
+      "P7_brier": 0.07865947134994489,
+      "P7_half_brier3": 0.07865947134994486,
+      "P7_log3": 0.32914727234315627,
+      "P7_log_loss": 0.32914727234315644,
+      "espn_id": "401874408",
+      "market": "Moneyline",
+      "market_brier": 0.03539407850783591,
+      "market_log_loss": 0.20841891824497358,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.39353343403507896,
+      "P6_half_brier3": 0.38862337774055905,
+      "P6_log3": 1.0252336691959256,
+      "P6_log_loss": 0.9870416628640744,
+      "P7_brier": 0.3857921631839283,
+      "P7_half_brier3": 0.3811218500712564,
+      "P7_log3": 1.0099252503893545,
+      "P7_log_loss": 0.9705402272140752,
+      "espn_id": "401874408",
+      "market": "Spread",
+      "market_brier": 0.2543485008402752,
+      "market_log_loss": 0.7018444001064842,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.2726813436494569,
+      "P6_half_brier3": 0.27268134364945684,
+      "P6_log3": 0.7385400059954784,
+      "P6_log_loss": 0.7385400059954784,
+      "P7_brier": 0.2785828327339555,
+      "P7_half_brier3": 0.27858283273395557,
+      "P7_log3": 0.7503727017936661,
+      "P7_log_loss": 0.7503727017936661,
+      "espn_id": "401874408",
+      "market": "Total",
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.27330410376283826,
+      "P6_half_brier3": 0.27330410376283826,
+      "P6_log3": 0.7397880507484548,
+      "P6_log_loss": 0.7397880507484548,
+      "P7_brier": 0.2756110976450236,
+      "P7_half_brier3": 0.2756110976450235,
+      "P7_log3": 0.7444126005885456,
+      "P7_log_loss": 0.7444126005885461,
+      "espn_id": "401874409",
+      "market": "Moneyline",
+      "market_brier": 0.3362050702633994,
+      "market_log_loss": 0.8671004876833832,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.19410321154544488,
+      "P6_half_brier3": 0.2010236465434189,
+      "P6_log3": 0.6503947033517886,
+      "P6_log_loss": 0.5808394809297802,
+      "P7_brier": 0.19404230812573117,
+      "P7_half_brier3": 0.20129553378832496,
+      "P7_log3": 0.6525466086054382,
+      "P7_log_loss": 0.5807159266068068,
+      "espn_id": "401874409",
+      "market": "Spread",
+      "market_brier": 0.2350468223967339,
+      "market_log_loss": 0.6632316981520794,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.21644644832377039,
+      "P6_half_brier3": 0.2164464483237704,
+      "P6_log3": 0.625933594740261,
+      "P6_log_loss": 0.625933594740261,
+      "P7_brier": 0.19883261042096498,
+      "P7_half_brier3": 0.19883261042096492,
+      "P7_log3": 0.5904218413567273,
+      "P7_log_loss": 0.5904218413567275,
+      "espn_id": "401874409",
+      "market": "Total",
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.07199125126084709,
+      "P6_half_brier3": 0.07199125126084713,
+      "P6_log3": 0.31240088652424824,
+      "P6_log_loss": 0.31240088652424797,
+      "P7_brier": 0.06261065493707921,
+      "P7_half_brier3": 0.06261065493707921,
+      "P7_log3": 0.2879770652974342,
+      "P7_log_loss": 0.2879770652974342,
+      "espn_id": "401874410",
+      "market": "Moneyline",
+      "market_brier": 0.04756486176829062,
+      "market_log_loss": 0.24602036596796434,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.19488983314971375,
+      "P6_half_brier3": 0.19599162218798835,
+      "P6_log3": 0.599652462955113,
+      "P6_log_loss": 0.5824349263733872,
+      "P7_brier": 0.2030847366717101,
+      "P7_half_brier3": 0.20412723880019862,
+      "P7_log3": 0.6171547371493473,
+      "P7_log_loss": 0.5990181326847525,
+      "espn_id": "401874410",
+      "market": "Spread",
+      "market_brier": 0.26095161686009055,
+      "market_log_loss": 0.7150538616458121,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.184480789006203,
+      "P6_half_brier3": 0.18534042567850947,
+      "P6_log3": 0.5736481260818017,
+      "P6_log_loss": 0.5612636151686317,
+      "P7_brier": 0.15392903292019094,
+      "P7_half_brier3": 0.15512554423079186,
+      "P7_log3": 0.5109252651145368,
+      "P7_log_loss": 0.4981363188725765,
+      "espn_id": "401874410",
+      "market": "Total",
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.21902049504575827,
+      "P6_half_brier3": 0.21902049504575824,
+      "P6_log3": 0.6311047508979458,
+      "P6_log_loss": 0.6311047508979458,
+      "P7_brier": 0.21635895924197504,
+      "P7_half_brier3": 0.21635895924197504,
+      "P7_log3": 0.625757764387085,
+      "P7_log_loss": 0.625757764387085,
+      "espn_id": "401874412",
+      "market": "Moneyline",
+      "market_brier": 0.17654120471718104,
+      "market_log_loss": 0.5450169885142702,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.2991252248395915,
+      "P6_half_brier3": 0.29885999850758355,
+      "P6_log3": 0.8563429778570416,
+      "P6_log_loss": 0.7916941119596232,
+      "P7_brier": 0.2977013187921188,
+      "P7_half_brier3": 0.29761892998220163,
+      "P7_log3": 0.8554898918024231,
+      "P7_log_loss": 0.7888216976689362,
+      "espn_id": "401874412",
+      "market": "Spread",
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.17272764827554382,
+      "P6_half_brier3": 0.17272764827554393,
+      "P6_log3": 0.5371784271836161,
+      "P6_log_loss": 0.5371784271836161,
+      "P7_brier": 0.19223901834948007,
+      "P7_half_brier3": 0.1922390183494801,
+      "P7_log3": 0.5770557122237076,
+      "P7_log_loss": 0.5770557122237076,
+      "espn_id": "401874412",
+      "market": "Total",
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.28091277945441345,
+      "P6_half_brier3": 0.28091277945441345,
+      "P6_log3": 0.755048235568621,
+      "P6_log_loss": 0.755048235568621,
+      "P7_brier": 0.2840253185548698,
+      "P7_half_brier3": 0.28402531855486973,
+      "P7_log3": 0.7612981022155226,
+      "P7_log_loss": 0.761298102215523,
+      "espn_id": "401874413",
+      "market": "Moneyline",
+      "market_brier": 0.05871019511201954,
+      "market_log_loss": 0.277470215065089,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.6282211037309845,
+      "P6_half_brier3": 0.6159126734193696,
+      "P6_log3": 1.6014657641016337,
+      "P6_log_loss": 1.5731252786422278,
+      "P7_brier": 0.6447672832687951,
+      "P7_half_brier3": 0.6316046897046964,
+      "P7_log3": 1.653285286176167,
+      "P7_log_loss": 1.624419701226768,
+      "espn_id": "401874413",
+      "market": "Spread",
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.2583454297915868,
+      "P6_half_brier3": 0.2583454297915868,
+      "P6_log3": 0.7098395712503986,
+      "P6_log_loss": 0.7098395712503986,
+      "P7_brier": 0.244178085997537,
+      "P7_half_brier3": 0.24417808599753701,
+      "P7_log3": 0.6815028216432457,
+      "P7_log_loss": 0.6815028216432455,
+      "espn_id": "401874413",
+      "market": "Total",
+      "market_brier": 0.2543485008402752,
+      "market_log_loss": 0.7018444001064842,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.5310825544852625,
+      "P6_half_brier3": 0.5310825544852626,
+      "P6_log3": 1.304729530472815,
+      "P6_log_loss": 1.304729530472815,
+      "P7_brier": 0.5616661660550551,
+      "P7_half_brier3": 0.5616661660550551,
+      "P7_log3": 1.3840724495623384,
+      "P7_log_loss": 1.3840724495623384,
+      "espn_id": "401915245",
+      "market": "Moneyline",
+      "market_brier": 0.2945705488737554,
+      "market_log_loss": 0.7825108611765438,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.48977570523317293,
+      "P6_half_brier3": 0.48592917241558653,
+      "P6_log3": 1.2178744010919687,
+      "P6_log_loss": 1.2034388506185854,
+      "P7_brier": 0.5188944880740813,
+      "P7_half_brier3": 0.5143333316758852,
+      "P7_log3": 1.2892340596823,
+      "P7_log_loss": 1.2741925447023585,
+      "espn_id": "401915245",
+      "market": "Spread",
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.3882364813982103,
+      "P6_half_brier3": 0.3844805875005283,
+      "P6_log3": 1.0047079486248855,
+      "P6_log_loss": 0.9757389113007336,
+      "P7_brier": 0.37553948355846933,
+      "P7_half_brier3": 0.37202576881331456,
+      "P7_log3": 0.9798905659475257,
+      "P7_log_loss": 0.9488468886559314,
+      "espn_id": "401915245",
+      "market": "Total",
+      "market_brier": 0.2543485008402752,
+      "market_log_loss": 0.7018444001064842,
+      "outcome": "WIN"
+    },
+    {
+      "P6_brier": 0.22906856673251993,
+      "P6_half_brier3": 0.22906856673251985,
+      "P6_log3": 0.6512590298585724,
+      "P6_log_loss": 0.6512590298585726,
+      "P7_brier": 0.22765577258746605,
+      "P7_half_brier3": 0.22765577258746605,
+      "P7_log3": 0.6484278946248512,
+      "P7_log_loss": 0.6484278946248512,
+      "espn_id": "401874414",
+      "market": "Moneyline",
+      "market_brier": 0.36444282019580126,
+      "market_log_loss": 0.9255610621098158,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.14426977967161023,
+      "P6_half_brier3": 0.1442697796716102,
+      "P6_log3": 0.477759417875675,
+      "P6_log_loss": 0.47775941787567516,
+      "P7_brier": 0.14285829777695064,
+      "P7_half_brier3": 0.14285829777695064,
+      "P7_log3": 0.47476052667803614,
+      "P7_log_loss": 0.47476052667803614,
+      "espn_id": "401874414",
+      "market": "Spread",
+      "market_brier": 0.2350468223967339,
+      "market_log_loss": 0.6632316981520794,
+      "outcome": "LOSS"
+    },
+    {
+      "P6_brier": 0.1298777702798831,
+      "P6_half_brier3": 0.12987777027988312,
+      "P6_log3": 0.446889761629375,
+      "P6_log_loss": 0.446889761629375,
+      "P7_brier": 0.15624962453158137,
+      "P7_half_brier3": 0.15624962453158137,
+      "P7_log3": 0.5029967372729507,
+      "P7_log_loss": 0.5029967372729507,
+      "espn_id": "401874414",
+      "market": "Total",
+      "market_brier": 0.23928314448739277,
+      "market_log_loss": 0.6717101324293401,
+      "outcome": "WIN"
+    },
+    {
+      "espn_id": "401874415",
+      "market": "Moneyline",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.245419669922102,
+      "P6_log3": 0.6839862623670394,
+      "P7_half_brier3": 0.24512898230175295,
+      "P7_log3": 0.6834048346749658,
+      "P6_brier": 0.24541966992210196,
+      "P6_log_loss": 0.6839862623670394,
+      "P7_brier": 0.24512898230175298,
+      "P7_log_loss": 0.6834048346749658,
+      "market_brier": 0.20017212628061112,
+      "market_log_loss": 0.5931317191471089
+    },
+    {
+      "espn_id": "401874415",
+      "market": "Spread",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.2942868796521987,
+      "P6_log3": 0.7819393717517058,
+      "P7_half_brier3": 0.29342355846131934,
+      "P7_log3": 0.7802004096903463,
+      "P6_brier": 0.29428687965219863,
+      "P6_log_loss": 0.7819393717517058,
+      "P7_brier": 0.2934235584613194,
+      "P7_log_loss": 0.7802004096903463,
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453
+    },
+    {
+      "espn_id": "401874415",
+      "market": "Total",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.18935571095307935,
+      "P6_log3": 0.5711954531641682,
+      "P7_half_brier3": 0.22811561055018065,
+      "P7_log3": 0.6493494577931774,
+      "P6_brier": 0.18935571095307932,
+      "P6_log_loss": 0.5711954531641682,
+      "P7_brier": 0.22811561055018065,
+      "P7_log_loss": 0.6493494577931774,
+      "market_brier": 0.25,
+      "market_log_loss": 0.6931471805599453
+    },
+    {
+      "espn_id": "401874416",
+      "market": "Moneyline",
+      "outcome": "LOSS",
+      "P6_half_brier3": 0.22978977452348068,
+      "P6_log3": 0.6527039976490263,
+      "P7_half_brier3": 0.228037936699079,
+      "P7_log3": 0.6491937969429434,
+      "P6_brier": 0.2297897745234807,
+      "P6_log_loss": 0.6527039976490265,
+      "P7_brier": 0.22803793669907907,
+      "P7_log_loss": 0.6491937969429437,
+      "market_brier": 0.20545065221909667,
+      "market_log_loss": 0.6037940649309159
+    },
+    {
+      "espn_id": "401874416",
+      "market": "Spread",
+      "outcome": "LOSS",
+      "P6_half_brier3": 0.26303624305446627,
+      "P6_log3": 0.7439094929596647,
+      "P7_half_brier3": 0.26157756474481453,
+      "P7_log3": 0.741167799970293,
+      "P6_brier": 0.2629026543881298,
+      "P6_log_loss": 0.7189581114866175,
+      "P7_brier": 0.26139942145093215,
+      "P7_log_loss": 0.7159499087869061,
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038
+    },
+    {
+      "espn_id": "401874416",
+      "market": "Total",
+      "outcome": "WIN",
+      "P6_half_brier3": 0.22462033475742996,
+      "P6_log3": 0.6720246241992908,
+      "P7_half_brier3": 0.2510876806096974,
+      "P7_log3": 0.7289654877330256,
+      "P6_brier": 0.2229790039822501,
+      "P6_log_loss": 0.6390502210967651,
+      "P7_brier": 0.2501843238016418,
+      "P7_log_loss": 0.6935158281799242,
+      "market_brier": 0.2456889927003376,
+      "market_log_loss": 0.6845249509063038
+    }
+  ],
+  "active_scores": [
+    {
+      "active_absolute_margin_error": 34.5991711229065,
+      "active_brier": 0.2585493202443137,
+      "active_log_loss": 0.7102474666614578,
+      "book_absolute_margin_error": 28.0,
+      "book_brier": 0.08990278153558413,
+      "book_log_loss": 0.35644343566127745,
+      "espn_id": "401874407",
+      "r1_absolute_margin_error": 34.308036346377605,
+      "r1_brier": 0.236789135417363,
+      "r1_log_loss": 0.6667191751344933,
+      "strength_absolute_margin_error": 34.46262137078631,
+      "strength_brier": 0.2360468732299962,
+      "strength_log_loss": 0.6652335233965271
+    },
+    {
+      "active_absolute_margin_error": 40.753299067177664,
+      "active_brier": 0.08956762475341443,
+      "active_log_loss": 0.35564477046698917,
+      "book_absolute_margin_error": 34.0,
+      "book_brier": 0.03539407850783592,
+      "book_log_loss": 0.20841891824497358,
+      "espn_id": "401874408",
+      "r1_absolute_margin_error": 40.966625390573135,
+      "r1_brier": 0.10302106718655984,
+      "r1_log_loss": 0.38708842419548345,
+      "strength_absolute_margin_error": 40.903456351072776,
+      "strength_brier": 0.10322959148611893,
+      "strength_log_loss": 0.3875666778205597
+    },
+    {
+      "active_absolute_margin_error": 19.809341117927637,
+      "active_brier": 0.2660820756827566,
+      "active_log_loss": 0.725322170815642,
+      "book_absolute_margin_error": 22.0,
+      "book_brier": 0.32617345546303794,
+      "book_log_loss": 0.8465687316636875,
+      "espn_id": "401874409",
+      "r1_absolute_margin_error": 20.34480782306771,
+      "r1_brier": 0.270302440047254,
+      "r1_log_loss": 0.733773743949325,
+      "strength_absolute_margin_error": 19.849223436183326,
+      "strength_brier": 0.27285772825490234,
+      "strength_log_loss": 0.7388934766448216
+    },
+    {
+      "active_absolute_margin_error": 0.351000367370256,
+      "active_brier": 0.06305273348883643,
+      "active_log_loss": 0.2891538664912988,
+      "book_absolute_margin_error": 3.0,
+      "book_brier": 0.04756486176829062,
+      "book_log_loss": 0.24602036596796434,
+      "espn_id": "401874410",
+      "r1_absolute_margin_error": 1.0412356798423827,
+      "r1_brier": 0.08827242658075751,
+      "r1_log_loss": 0.3525502615311052,
+      "strength_absolute_margin_error": 0.02305618479747995,
+      "strength_brier": 0.09084581386534607,
+      "strength_log_loss": 0.35868609810537094
+    },
+    {
+      "active_absolute_margin_error": 4.879818517643878,
+      "active_brier": 0.23456605811034983,
+      "active_log_loss": 0.6622692527210255,
+      "book_absolute_margin_error": 3.0,
+      "book_brier": 0.17654120471718104,
+      "book_log_loss": 0.5450169885142702,
+      "espn_id": "401874412",
+      "r1_absolute_margin_error": 3.816702491546332,
+      "r1_brier": 0.22341140679722565,
+      "r1_log_loss": 0.6399176631466714,
+      "strength_absolute_margin_error": 4.780006637761624,
+      "strength_brier": 0.21893368196095037,
+      "strength_log_loss": 0.63093040838207
+    },
+    {
+      "active_absolute_margin_error": 25.055902626505794,
+      "active_brier": 0.270854647561652,
+      "active_log_loss": 0.7348799595347886,
+      "book_absolute_margin_error": 14.0,
+      "book_brier": 0.058710195112019484,
+      "book_log_loss": 0.27747021506508884,
+      "espn_id": "401874413",
+      "r1_absolute_margin_error": 24.75185523693727,
+      "r1_brier": 0.281934831844737,
+      "r1_log_loss": 0.7570999724293358,
+      "strength_absolute_margin_error": 25.109458720051816,
+      "strength_brier": 0.2800477911003339,
+      "strength_log_loss": 0.7533121726137912
+    },
+    {
+      "active_absolute_margin_error": 22.60005418720669,
+      "active_brier": 0.45300567186318197,
+      "active_log_loss": 1.1179693139024496,
+      "book_absolute_margin_error": 16.5,
+      "book_brier": 0.2945705488737554,
+      "book_log_loss": 0.7825108611765438,
+      "espn_id": "401915245",
+      "r1_absolute_margin_error": 22.37180444080468,
+      "r1_brier": 0.48317070547237595,
+      "r1_log_loss": 1.187787221035738,
+      "strength_absolute_margin_error": 22.74702090633919,
+      "strength_brier": 0.4808971254137681,
+      "strength_log_loss": 1.18243138009926
+    },
+    {
+      "active_absolute_margin_error": 13.196834033751513,
+      "active_brier": 0.23020329697264125,
+      "active_log_loss": 0.6535324244009965,
+      "book_absolute_margin_error": 17.5,
+      "book_brier": 0.3644428201958011,
+      "book_log_loss": 0.9255610621098155,
+      "espn_id": "401874414",
+      "r1_absolute_margin_error": 13.596829534427131,
+      "r1_brier": 0.22717811135259894,
+      "r1_log_loss": 0.6474705255306155,
+      "strength_absolute_margin_error": 13.189458779552586,
+      "strength_brier": 0.22911470750497118,
+      "strength_log_loss": 0.6513514802014065
+    },
+    {
+      "espn_id": "401874415",
+      "r1_brier": 0.24503087889777894,
+      "r1_log_loss": 0.6832086086768362,
+      "r1_absolute_margin_error": 7.911614149057391,
+      "strength_brier": 0.24545105603045286,
+      "strength_log_loss": 0.6840490398641853,
+      "strength_absolute_margin_error": 7.826534138996297,
+      "active_brier": 0.26017092049676105,
+      "active_log_loss": 0.7134917860257898,
+      "active_absolute_margin_error": 7.91474201963246,
+      "book_brier": 0.20017212628061112,
+      "book_log_loss": 0.5931317191471089,
+      "book_absolute_margin_error": 5.5
+    },
+    {
+      "espn_id": "401874416",
+      "r1_brier": 0.229561430998156,
+      "r1_log_loss": 0.6522465223093784,
+      "r1_absolute_margin_error": 21.23197826904904,
+      "strength_brier": 0.22966579104113852,
+      "strength_log_loss": 0.6524556049173338,
+      "strength_absolute_margin_error": 21.211335029777988,
+      "active_brier": 0.23457555594031812,
+      "active_log_loss": 0.6622882670684415,
+      "active_absolute_margin_error": 21.242550539699977,
+      "book_brier": 0.2054506522190966,
+      "book_log_loss": 0.6037940649309159,
+      "book_absolute_margin_error": 20.0
+    }
+  ],
+  "prior_game_count": 8,
+  "new_game_count": 2,
+  "combined_game_count": 10,
+  "old_probabilities_rescored": 0,
+  "prior_score_records_reused": 24,
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261226,
+    "unit": "game within market",
+    "scope": "combined intervals resample stored scores, not forecasts"
+  },
+  "evidence_class": "Recorded-lock outcome diagnostic; independent pregame possession unestablished",
+  "limits": [
+    "Two new games only; three markets and Active overlap same physical games",
+    "No market three-category score without a push model",
+    "Pointwise intervals omit season, selection, multiplicity and parameter uncertainty",
+    "Quarantine retained and no model,policy,sizing,cash or import authority changed"
+  ]
+}

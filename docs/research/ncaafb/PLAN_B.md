@@ -1103,3 +1103,14 @@ Newdailyroot29entrieslatestDec26. Recovered receipt-pinnedrun20261226T063139Z_8e
 - [x] N26-1fixed-rule/valueaudit;N26-2boundedstatusinheritancecheck;N26-3newsourcechainrecovery.
 - [ ] N26-2producer/chronologyorigins;N26-3incrementalvalidation;N26-4ongoing/Dec27 06:00close. B1–B5/B8Partial,B6/B7Pending.
 - [ ] NEXT N26-3a verify/admitonlytwo newfinalIDs againstoriginalfrozenforecast/quote/participantrecords,thenincrementalevaluateonlynewrows andcombinewithstoredpriorresultswhereappropriate. Preservequarantine,missingstates andoriginalprobabilities;nooldcohortrerun orprospectivepossessionclaim. Continueoriginalreceiptrecoveryfromnewleads independently.
+
+
+## December26 night,23:00 — N26-3a incremental outcomes
+
+[Incremental outcome report](INCREMENTAL_OUTCOMES_20261226.md) admits401874415Wyoming–Tulane34–26 and401874416SanDiegoState–UNLV25–47 after frozenID/start/quote/chronology checks. Coverage10final/23pending/1quarantined. Only2newgames scored;24oldmarket and8oldActive score records reused unchanged.6newcanonicalrecords,12sides,notadditionalgames. CombinedP6/P7/marketBrier ML0.240552/0.241449/0.180895,spread0.338015/0.342881/0.246815,total0.225356/0.231722/0.248936,n10each. CombinedP7−marketspread+0.096066 nominal95[+0.006843,+0.195727];small recorded-lockdiagnostic,independentpregamepossessionunestablished. AllP7−P6Brierintervalsspan0. No model/policychange.
+
+7newtests pass,0skips;night13unique focusedmethods. Decimalweightedscore andpriorrecordimmutability assertionspass;nooldforecastrescoring. Historicalstudiesclosed. Existingblockerspersist. December26folderstillonlytheknownsavedrun.
+
+- [x] N26-3a two newfinal admissions/incremental scoring andstored-score aggregation.
+- [ ] N26-2source/producerchronology;N26-3furthernew-sourcevalidation;N26-4ongoing/Dec27close. BroadB1–B5/B8Partial,B6/B7Pending.
+- [ ] NEXT N26-2a inspect latestknownrun primary_receipt.json/run_archive.json for exact originalproducer/source pointers;follownewhash-pinnedmanual/runtime/feature receipt leads only. Keep currentimplementationdistinctfromfrozenP6/Active execution;excludeaccountartifacts/newodds. Independentlyscreennew savedoutcomes.
