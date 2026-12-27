@@ -1,0 +1,419 @@
+{
+  "report_key": "nhl-gs|2026-12-26|PR94|22-CT",
+  "checked_utc": "2026-12-27 04:04:04 UTC",
+  "scope": "NHL Grand Salami aggregate research A1/A2. December 26 opening.",
+  "starting_head": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+  "previous": {
+    "pr": 94,
+    "path": "docs/research/results/2026-12-26-nhl-gs-05ct.json",
+    "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+    "blob": "11795a6c3c00cbd41a934cc1a36273633e539bac",
+    "sha256": "289b81f8acc21fb6108796542d615b49ddba35e787830bef86252009911daaf4",
+    "report_key": "nhl-gs|2026-12-25|PR94|05-CT",
+    "most_recent_prior_close": {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-22-nhl-gs-06ct.json",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "sha256": "53580aca83aff3503e6428b73dd932a0335b29214d1c517c7dfdd02fa22076f5",
+      "blob": "045f2d0fb4e2e8469d12b559edae399b0bc6b59f",
+      "report_key": "nhl-gs|2026-12-21|PR94|06-CT"
+    },
+    "missing_prior_close": "No Dec 25 night 06 CT receipt, stand on verified 05 CT."
+  },
+  "plan": {
+    "path": "docs/research/plans/2026-12-26-nhl-gs-night.md",
+    "commit": "f86dbd6469499a916d291c774fbd04a74fb7622b",
+    "sha256": "eb2b8f1c776ad4e942c3cf3364a9261b5c6e525cc1b90e1bdecf50375eb5920e"
+  },
+  "read_only_heads": {
+    "pr80": "62fc1788c9acc932d91ab997c851b818080eb578",
+    "pr99": "038bd797f2223fe98548aaffb136c4ceb6dc898d"
+  },
+  "sources": {
+    "rules": {
+      "pr": 94,
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "road": {
+      "pr": 94,
+      "path": "ROADMAP.md",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "blob": "dc35d5c9300b3ec40d11ee12c8b40c391442a3b1",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031"
+    },
+    "policy": {
+      "pr": 94,
+      "path": "docs/engineering-policy.md",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "shared": {
+      "pr": 99,
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "038bd797f2223fe98548aaffb136c4ceb6dc898d",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "main": {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "blob": "1f4ab0c84d13a9d3952faa7a0024dc84db3792a3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    "pair": {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "blob": "6e68be2db32c110b6062ba226eb0dbaea2f9def9",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    "plan": {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-25-nhl-gs-night.md",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "blob": "bd7eaea2116c75e97cc4bb3d27fd8b6f424b924c",
+      "sha256": "6d18da37b2b9e0b40d569e1018a6e3b6dfaa713df1300b82d9f45057afb16732"
+    },
+    "enroll": {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-prospective-enrollment.md",
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "e632f2ff60798b858989f3ce872681152281f69f",
+      "sha256": "18c4508aae75b7a02eaf9ae052422ef3b273b361c6a2f093b45149f3d8ff2961"
+    },
+    "frozen_sch": {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082",
+      "blob": "3437c82dd5368695c46ee81e9924157e257e9c20"
+    },
+    "frozen_ref": {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-22-nhl-prospective-window-schedule.md",
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "sha256": "ea920a82b4a4acb2c8a53abc93826cdf170485edc9a266bd60c72722770a6a3a",
+      "blob": "3e1ee61ab48ecc9eff3bc46474d6a984f1a0a9e2"
+    },
+    "realclose": {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-06ct.md",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "sha256": "6f84f201e2abcd2e14641bedfd97940e136e741aa005ad9b1cacbfccf504e944",
+      "blob": "92adddbfbb6e96813d656eb64f5e5405c580838c"
+    },
+    "sourceindex": {
+      "pr": 94,
+      "path": "docs/research/nhl-grand-salami-source-index.json",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "sha256": "4f771102dfbd13b46b4c6552c82496a43acca60746e2db35963049438b3ebdac",
+      "blob": "9b73eb9a3a9de158a135b129739023a924720f73"
+    },
+    "spread": {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-20-nhl-gs-oct25.json",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "sha256": "7862c78f2c9d18526cc3e1e5c5848808a16139f07f66efe1c491a4968bd0c305",
+      "blob": "acaafd491414d9c568ae432b9c0ce3092d723493"
+    },
+    "gate": {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-21-nhl-gs-protocol-manifest-gate.json",
+      "commit": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20",
+      "blob": "fc5b37c185737d3c55f85ce2998912f91e63b053",
+      "sha256": "f4c398f039da2a76a3839be4b6783c154955ce2639267d1f9203bbb7a6bafcda"
+    },
+    "r1": {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-25-nhl-gs-23ct.json",
+      "blob": "3a5f87f9ecfb9ad3db943a8cb1c0b4eb5edd16e4",
+      "sha256": "69e15e67c635119a3716b9728c9a987f460b125a4475001a67c1e99b7c9284bc"
+    },
+    "dec26_schedule": {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_enrollment_check_20261226T055952Z.csv",
+      "blob": "a418414f6a36900772036a62e554ed8fe6b53222",
+      "sha256": "7090f77cebbb3e1f2835c0858730a57c6e8f529651ac98cd858eac7b4eed0066"
+    }
+  },
+  "delta": {
+    "pr80": "No changes since 05 CT",
+    "pr99_paths": [
+      "docs/research/plans/2026-12-26-nhl-plan-a-individual-night.md",
+      "docs/research/results/2026-12-26-nhl-plan-a-individual-06ct.json",
+      "docs/research/results/2026-12-26-nhl-plan-a-individual-22ct.json"
+    ],
+    "shared_handoff_sha256_verified": true,
+    "pr_comments_new": [
+      0,
+      0,
+      0
+    ],
+    "drive_metadata": {
+      "total": 1,
+      "safe": [
+        [
+          "20261226T133107Z.html",
+          "2026-12-26T13:31:18.854Z"
+        ]
+      ],
+      "paged": false
+    },
+    "html": {
+      "filename": "20261226T133107Z.html",
+      "chars": 769089,
+      "sha256": "1f5b1434b466df19a7f86901aa7f82554dd4c7d36a25cf92de6eaab211e0c458",
+      "diagnostic": {
+        "gs": 0,
+        "gsSpread": 0,
+        "bovada": 1,
+        "run": 0,
+        "offers": 0,
+        "nhl": 0
+      }
+    },
+    "public_search": "Date-specific Dec 26/27 queries found no independently verifiable original direct board. Official NHL schedule and Gamecenter pages corroborated schedule identity. Direct current schedule/score API reads unavailable.",
+    "conclusion": "No new original Grand Salami board, same-book constituents, spread provenance or exact V15 ledger in checked sources. The new HTML candidate had no NHL or Grand Salami markers in the parsed text. Unavailable raw bytes and exact original capture time limit this negative check. No exhausted archive search repeated."
+  },
+  "A1_P2": {
+    "hypothesis": "Fresh source changes can supply a fully paired same-book slate before the first scheduled start. The alternative schedule-only result improves coverage tracking but contributes zero prospective outcomes.",
+    "timing": "America/Chicago slate date. All quotes and features strictly before earliest scheduled puck even for late games. Original quote span at most 300 seconds. Reject ambiguous book, membership, settlement, void or pre-outcome release/forecast identity. Score only legal official aggregate finals after admission.",
+    "dec26": {
+      "games": 11,
+      "first": "2026-12-26T23:00:00Z",
+      "minute_groups": {
+        "0": 1,
+        "60": 6,
+        "120": 1,
+        "240": 3
+      },
+      "latest_minus_first_min": 240,
+      "later_games": 10,
+      "rows": [
+        {
+          "date": "2026-12-26",
+          "id": "2026020601",
+          "away": "TBL",
+          "home": "FLA",
+          "start": "2026-12-26T23:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020602",
+          "away": "NYI",
+          "home": "BOS",
+          "start": "2026-12-27T00:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020603",
+          "away": "NJD",
+          "home": "BUF",
+          "start": "2026-12-27T00:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020604",
+          "away": "TOR",
+          "home": "MTL",
+          "start": "2026-12-27T00:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020605",
+          "away": "CBJ",
+          "home": "WSH",
+          "start": "2026-12-27T01:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020606",
+          "away": "PIT",
+          "home": "CAR",
+          "start": "2026-12-27T00:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020607",
+          "away": "DET",
+          "home": "NSH",
+          "start": "2026-12-27T00:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020608",
+          "away": "WPG",
+          "home": "MIN",
+          "start": "2026-12-27T00:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020609",
+          "away": "VAN",
+          "home": "CGY",
+          "start": "2026-12-27T03:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020610",
+          "away": "UTA",
+          "home": "LAK",
+          "start": "2026-12-27T03:00:00Z"
+        },
+        {
+          "date": "2026-12-26",
+          "id": "2026020611",
+          "away": "VGK",
+          "home": "SJS",
+          "start": "2026-12-27T03:00:00Z"
+        }
+      ],
+      "sha256": "ed6aea4a43c68ee9662af76ffef8f0b9da4e4981d2d4a61dcdb6e89606138afd",
+      "required": {
+        "direct_pairs": 1,
+        "constituent_pairs": 11,
+        "total_sides": 24
+      },
+      "verified": {
+        "direct_pairs": 0,
+        "constituent_pairs": 0,
+        "total_sides": 0,
+        "releases": 0,
+        "admitted_slates": 0
+      },
+      "cutoff": "2026-12-26 17:00 CT exclusive",
+      "status": "Cutoff passed. Missing original pre-cutoff direct and constituent quotes, verified same-book scope, rule, pre-outcome release/feature manifest. Legal book aggregate settlement unverified."
+    },
+    "dec27": {
+      "games": 7,
+      "first": "2026-12-27T20:00:00Z",
+      "minute_groups": {
+        "0": 1,
+        "120": 1,
+        "180": 1,
+        "240": 3,
+        "300": 1
+      },
+      "latest_minus_first_min": 300,
+      "later_games": 6,
+      "rows": [
+        {
+          "date": "2026-12-27",
+          "id": "2026020612",
+          "away": "PHI",
+          "home": "CHI",
+          "start": "2026-12-27T20:00:00Z",
+          "official_gamecenter": "https://www.nhl.com/gamecenter/phi-vs-chi/2026/12/27/2026020612"
+        },
+        {
+          "date": "2026-12-27",
+          "id": "2026020613",
+          "away": "EDM",
+          "home": "CBJ",
+          "start": "2026-12-27T23:00:00Z",
+          "official_gamecenter": "https://www.nhl.com/gamecenter/edm-vs-cbj/2026/12/27/2026020613"
+        },
+        {
+          "date": "2026-12-27",
+          "id": "2026020614",
+          "away": "NYR",
+          "home": "STL",
+          "start": "2026-12-27T22:00:00Z",
+          "official_gamecenter": "https://www.nhl.com/gamecenter/nyr-vs-stl/2026/12/27/2026020614"
+        },
+        {
+          "date": "2026-12-27",
+          "id": "2026020615",
+          "away": "DAL",
+          "home": "MTL",
+          "start": "2026-12-28T00:00:00Z",
+          "official_gamecenter": "https://www.nhl.com/gamecenter/dal-vs-mtl/2026/12/27/2026020615"
+        },
+        {
+          "date": "2026-12-27",
+          "id": "2026020616",
+          "away": "BOS",
+          "home": "NJD",
+          "start": "2026-12-28T00:00:00Z",
+          "official_gamecenter": "https://www.nhl.com/gamecenter/bos-vs-njd/2026/12/27/2026020616"
+        },
+        {
+          "date": "2026-12-27",
+          "id": "2026020617",
+          "away": "OTT",
+          "home": "NYI",
+          "start": "2026-12-28T00:00:00Z",
+          "official_gamecenter": "https://www.nhl.com/gamecenter/ott-vs-nyi/2026/12/27/2026020617"
+        },
+        {
+          "date": "2026-12-27",
+          "id": "2026020618",
+          "away": "COL",
+          "home": "ANA",
+          "start": "2026-12-28T01:00:00Z",
+          "official_gamecenter": "https://www.nhl.com/gamecenter/col-vs-ana/2026/12/27/2026020618"
+        }
+      ],
+      "sha256": "3eaaf406130e4a80eb6abcfd163aee7740eeb3d4f958eb33d3d26138027786e6",
+      "required": {
+        "direct_pairs": 1,
+        "constituent_pairs": 7,
+        "total_sides": 16
+      },
+      "verified": {
+        "direct_pairs": 0,
+        "constituent_pairs": 0,
+        "total_sides": 0,
+        "releases": 0,
+        "admitted_slates": 0
+      },
+      "cutoff": "2026-12-27 14:00 CT exclusive",
+      "status": "Pregame coverage only, time controlled by pinned NHL schedule corroborated by official previews. Reconfirm on qualifying receipt.",
+      "schedule_announcement": "https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-21-2026"
+    },
+    "prior_review": {
+      "dates": 5,
+      "games": 35,
+      "period": "December 11–21, 2026 (five reviewed dates)",
+      "admitted": 0
+    },
+    "primary_comparison": "Integer split minus market-sum Poisson three-category Over/Under/Push Brier with equal slate weights. V14 original audit only, parity matched secondary. Exact V15 only upon original verification. Threshold and half-goal zero legal push controlled by settlement."
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing",
+    "spread": "Original Oct 25 checkpoint already replayed. Original quote time, book coverage and void rules still missing. Recent V11 archived receipts label saved inputs unverified. They cannot establish direct original quote times or exact historical V15 issuance."
+  },
+  "P0": "No authenticated operational receipt and independent readback for these records.",
+  "P3_P4": {
+    "population": "Eight direct half-goal regular-season totals, 84 games, 2023-11-28 through 2025-01-16. Two playoff dates excluded. Four overlapping V13 spread dates add zero observations. Use hist03 per_date paired differences and reference event, market, line, response and game ID reconciliation. Each slate has one vote.",
+    "class": "Post hoc sensitivity of historical market agreement. No new enrollment. Distinct from registered prospective scoring.",
+    "prior_split_sensitivity": {
+      "mean": 0.0002779731586068309,
+      "first": 0.0020482585845378347,
+      "second": -0.0014923122673241728,
+      "negative": 31501,
+      "fraction_negative": 0.4806671142578125,
+      "central95": [
+        -0.005549049230455436,
+        0.007027675586875423
+      ]
+    },
+    "added_dates": 0
+  },
+  "P5": "Handoff awaits eligible paired evidence. Registered comparison is equal-slate integer split minus market-sum Poisson Over/Under/Push Brier, parity secondary and V14 audit only.",
+  "unavailable": [
+    "Prospective Brier, log loss, calibration, intervals and independent outcome performance",
+    "Price-dependent returns and actual cash results"
+  ],
+  "validation": "11/11 exact schedule joins on Dec 26, 7/7 official Gamecenter date/IDs/ordered-team path joins on Dec 27, unique IDs across both dates, all times convert to expected Chicago date. Earliest start confirmed separately for Dec 27. Recomputed start groups and quote-side denominators. No real manifest available for executing the 12 historical negative controls on a new candidate.",
+  "next": "Recheck newly issued original Grand Salami direct and complete same-book Dec 27 slate before 14:00 CT, preserving original timestamps and pre-outcome forecast manifest. Accept late arrivals for Dec 26 only with provable original pre-cutoff chronology. Reopen the October 25 spread or exact V15 docket only on new originals. Reporting rule already in engineering policy."
+}
