@@ -1,0 +1,82 @@
+{
+  "night": "2026-12-26",
+  "item": "N26-2d",
+  "checker_sha256": "020a84ba1f8616bf84c4776b9c9be4d68b8e91cd239f48bfc00b4dc12f69d73d",
+  "checker_bytes": 4376,
+  "checker_imports_p6_sample": true,
+  "checker_imports_p7": false,
+  "report_tolerance_constants_present_in_checker": false,
+  "checker_executed": false,
+  "model_bytes": 132430,
+  "support": {
+    "n": 2851,
+    "by_year": {
+      "2015": 401,
+      "2016": 399,
+      "2017": 409,
+      "2018": 408,
+      "2019": 433,
+      "2021": 401,
+      "2022": 400
+    },
+    "ordered_keys_sha256": "2a13da8036f994e586fc08c49ad7ff6f614fefd1be833dab8050f058ff59903a",
+    "full_tuple_payload_recovered": true,
+    "feature_values_independently_rebuilt": false
+  },
+  "season_tests": {
+    "bytes": 839177,
+    "rows": 3834,
+    "coverage": {
+      "2024": {
+        "targets": 443,
+        "market_rows": 1329
+      },
+      "2025": {
+        "targets": 448,
+        "market_rows": 1344
+      },
+      "2026": {
+        "targets": 387,
+        "market_rows": 1161
+      }
+    }
+  },
+  "reported_scalar_checks": [
+    {
+      "year": 2024,
+      "train": 415,
+      "targets": 443,
+      "market_rows": 1329,
+      "gradient_norm": 3.003548246068417e-07,
+      "parameter_error_bound": 1.2014192984273668e-08,
+      "max_metric_error": 5.440092820663267e-15,
+      "reported_scalar_tolerances_pass": true,
+      "computation_replayed": false
+    },
+    {
+      "year": 2025,
+      "train": 858,
+      "targets": 448,
+      "market_rows": 1344,
+      "gradient_norm": 1.8890390710930694e-06,
+      "parameter_error_bound": 7.556156284372278e-08,
+      "max_metric_error": 4.9404924595819466e-15,
+      "reported_scalar_tolerances_pass": true,
+      "computation_replayed": false
+    },
+    {
+      "year": 2026,
+      "train": 1306,
+      "targets": 387,
+      "market_rows": 1161,
+      "gradient_norm": 9.250067180723523e-06,
+      "parameter_error_bound": 3.7000268722894095e-07,
+      "max_metric_error": 4.773959005888173e-15,
+      "reported_scalar_tolerances_pass": true,
+      "computation_replayed": false
+    }
+  ],
+  "metrics_independently_replayed": false,
+  "original_p7_training_tuple_hashes_reproduced": false,
+  "independent_timing_verified": false
+}
