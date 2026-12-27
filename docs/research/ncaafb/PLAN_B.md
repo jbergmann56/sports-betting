@@ -1167,3 +1167,17 @@ Five new focused methods pass,0skips;night33unique methods,prior28notrerun. Save
 - [ ] N26-2 independent chronology/runtime/P7calibrationtuples;N26-3 further supported diagnostics/new-onlyvalidation;N26-4 checkpoints/Dec27 06:00close.
 - [ ] B1–B5/B8 Partial,B6/B7 Pending. Remaining manual/3historicalP6runtime/P7tuples-featureavailability/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/quarantine-laterfinal blockers persist;P6support payload gap resolved.
 - [ ] NEXT N26-3b descriptive feature-support coverage/shift audit comparing stored2851P6support strength/points to1278P7storedtargets, deduplicated byseason/event and stratifiedyear/regular-postseason. Reportfinite/missing,ranges/quantiles/out-of-range counts without fitting,probabilitygeneration,rescoring,gate/policychange orpregamecertification. Independently screen new savedoutcomes/timing. No user authority needed.
+
+
+## December 26 night, 04:00 — N26-3b stored-feature support and shift
+
+[Feature support audit](FEATURE_SUPPORT_AUDIT_20261227.md) uses exact original2851P6support tuples and3834P7market rows deduplicated to1278targets. Allfeaturesfinite/consistent,0support-target event overlap. 0/1278outside raw/reflected strength orpoints ranges. Range inclusion is not density,model-support,eligibility or calibration certification.
+
+Targetpoints mean52.884994vs support56.046243,difference−3.161250(−0.479575supportSD);median52.577381vs55.875. Targetseason2024/25/26points means53.591421/52.754945/52.226890,n443/448/387. Regular/post medians52.516667/53.454545vs support55.857143/56.147727,n1200/78targets. Strengthmean shift−0.019014supportSD. Newdescriptive feature differences only,no attribution/fit/probability/performance claim.
+
+Five new focused methods pass,0skips;night38unique methods,prior33notrerun. New-only source screen still29rootentries/knownDec26run;postseason10/23/1andpriormetricsunchanged.
+
+- [x] N26-3b descriptive feature coverage/ranges/quantiles/shift byseason/phase.
+- [ ] N26-2remainingruntime/P7tuple/independentchronology;N26-3furtherdiagnostics/new-onlyvalidation;N26-4checkpoint/Dec27 06:00close.
+- [ ] BroadB1–B5/B8Partial,B6/B7Pending;manual/3historicalP6runtime/P7tuples-featureavailability/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/quarantine-laterfinal blockerspersist.P6supportpayloadrecovered.
+- [ ] NEXT N26-3c stored-feature local-density diagnostic:targetnearest distinct physicalsupportgame distances vs support leave-one-game-out baseline,with explicit strengthreflection and fixed5/5coordinate scaling. Quantiles/tails byseason/phase only;no kernelweight/probability/ESS,fitting,rescoring,eligibility/policychange orpregamecertification. Independentlyscreennew savedoutcomes.No user authority needed.
