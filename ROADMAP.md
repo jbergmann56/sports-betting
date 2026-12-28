@@ -1120,3 +1120,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Freeze the complete December 28 PuckCast moneyline slate before play. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Pair seven MomentumNHL and PuckCast forecasts before December 28 play. [Analysis](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Verify all seven NHL enrollment cutoffs ahead of the December 28 afternoon start. [Latest check](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Check original NHL forecast delivery immediately ahead of the Vegas–Minnesota scheduled start. [Pregame evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).

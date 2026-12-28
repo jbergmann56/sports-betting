@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · December 28, 12:23 p.m. Central.** All seven native enrollment cutoffs remain open. Zero of seven Day-0/V15 pairs verified today. Next scheduled start is **Vegas at Minnesota at 1 p.m. Central**. Both external moneyline forecasts are frozen for every game. [Latest checks and ledger](2026-12-28-nhl-prospective-watch.md).
+**Current run · December 28, 12:53 p.m. Central.** Vegas at Minnesota was still pregame at the last scheduled check before its **1 p.m. Central** start. No complete native totals pair was verified. Today’s coverage is 0/7; the next five games start at 6 p.m. Central. [Per-game ledger and analysis](2026-12-28-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 

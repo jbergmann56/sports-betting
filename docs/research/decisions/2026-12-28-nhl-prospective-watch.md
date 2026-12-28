@@ -67,3 +67,13 @@ All seven games are pregame. Vegas at Minnesota is FUT and scheduled for 19:00 U
 No additional pair qualified. The same live database filters matched zero of two NHL pipeline runs, 17 native model runs and 558 scores. Dated filenames under repository data, Gambling and Downloads yielded no new export. Drive returned zero matches and the recent betsheet turns exposed zero attachments. The seven-game external moneyline comparison remains frozen. Native totals coverage stays at 0/7 today and five overall. All seven enrollment cutoffs remain open. Recheck the original Day-0 OU V1 and V15 Conditional Count V6 distributions and their delivery receipt before 19:00 UTC. No interim performance test. Historical v0.1 replay remains blocked.
 
 All seven schedule identity checks and all 34 scoped NHL research tests passed.
+
+## Final scheduled check before the afternoon start · 18:53 UTC
+
+Vegas at Minnesota was PRE at the [official schedule check](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T185354Z), before its 19:00 UTC start. All seven IDs, ordered teams and scheduled starts matched. The [per-game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T185354Z.csv) preserves first and last checks. Raw response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T185354Z; SHA-256 7664f93899320e773e7cae937bd76efd668bbbb0b49ea064eca3b2979704e0d9, retrieved 2026-12-28T18:53:55.302947+00:00. Research base c621562.
+
+No new Day-0 OU V1/V15 Conditional Count V6 export was found in the dated Gambling, Downloads and repository-data paths or Drive. Recent betsheet turns exposed zero attachments. The live read-only catalog again matched zero entries among 2 NHL pipeline runs, 17 NHL model runs and 558 NHL score rows. The pregame delivery summary does not expose the complete paired probability distributions.
+
+All seven games were still open at this observation. Verified pairs remain 0/7 today and five overall. At the next check, verify whether the afternoon game has started and record its cutoff disposition before considering any later evidence. The next five games are scheduled for 00:00 UTC. No interim scoring or inference. The historical v0.1 replay remains blocked.
+
+All seven schedule identity checks and all 34 scoped NHL research tests passed.
