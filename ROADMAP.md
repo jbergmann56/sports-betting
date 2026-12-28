@@ -1121,3 +1121,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Pair seven MomentumNHL and PuckCast forecasts before December 28 play. [Analysis](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Verify all seven NHL enrollment cutoffs ahead of the December 28 afternoon start. [Latest check](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Check original NHL forecast delivery immediately ahead of the Vegas–Minnesota scheduled start. [Pregame evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Record the Vegas–Minnesota native totals cutoff and six remaining December 28 enrollment windows. [Cutoff analysis](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).

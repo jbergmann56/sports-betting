@@ -77,3 +77,13 @@ No new Day-0 OU V1/V15 Conditional Count V6 export was found in the dated Gambli
 All seven games were still open at this observation. Verified pairs remain 0/7 today and five overall. At the next check, verify whether the afternoon game has started and record its cutoff disposition before considering any later evidence. The next five games are scheduled for 00:00 UTC. No interim scoring or inference. The historical v0.1 replay remains blocked.
 
 All seven schedule identity checks and all 34 scoped NHL research tests passed.
+
+## First cutoff confirmed · 19:23 UTC
+
+Vegas at Minnesota (2026020619) moved from PRE at 18:53:55 UTC to LIVE at 19:23:58 UTC. It closed without a verified same-run Day-0 OU V1 and V15 Conditional Count V6 pair and is UNSCORED. The observed transition brackets puck drop; its exact time is unverified. Six games remain pregame. Five start at 00:00 UTC and Los Angeles at Vancouver at 02:30 UTC. The [ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T192357Z.csv) preserves the last pregame check separately from the live status check. No start time or team pairing changed.
+
+Native enrollment remains 0/7 today and five overall. No new eligible export in dated repository data, Gambling, Downloads or Drive. Recent delivery turns returned no attachments. Identical live read-only catalog queries found zero matching slate records among 2 NHL pipeline runs, 17 NHL model runs and 558 NHL scores. The posted EV summary cannot supply the complete ordered probability vectors. No native outcome or interim statistic was inspected. Historical v0.1 replay remains blocked.
+
+Base 68a91eb. [Official status source](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T192357Z), retrieved 2026-12-28T19:23:58.066757+00:00, SHA-256 24814f6bf36bb2f03ba26598e8f77e5b7576b35f15d11bfd89a04092c108e99e. Full body and independent receipt retained in Gambling/outputs/NHL_WINDOW_CHECK_20261228T192357Z. Next enrollment deadline is 6 p.m. Central. Continue searching for issued native pairs for the remaining games before play.
+
+Seven identity and status checks and all 34 scoped NHL research tests passed.
