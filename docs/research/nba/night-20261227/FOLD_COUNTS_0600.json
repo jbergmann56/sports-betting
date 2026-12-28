@@ -1,0 +1,52 @@
+{
+  "config_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "evidence_class": "original fold declaration/source count consistency only",
+  "exact_season_mapping_verified": false,
+  "fields_interpreted": [
+    "season",
+    "n"
+  ],
+  "fold_execution_verified": false,
+  "matches_authority_declared_6276": null,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "performance_values_interpreted": 0,
+  "raw_fold_declarations": [
+    {
+      "n": 1143,
+      "season": 2019
+    },
+    {
+      "n": 1171,
+      "season": 2020
+    },
+    {
+      "n": 1323,
+      "season": 2021
+    },
+    {
+      "n": 1320,
+      "season": 2022
+    },
+    {
+      "n": 1319,
+      "season": 2023
+    }
+  ],
+  "raw_season_types": [
+    "int"
+  ],
+  "source_aggregate_sha256": "10fa06651b54d70d28413e4ee6a7d71c0363f8238a0f73a823324c868fd2014c",
+  "source_count_comparison_performed": false,
+  "status": "blocked_season_encoding",
+  "tests": {
+    "deterministic": true,
+    "invalid_or_missing_fixtures": 4,
+    "matching_counts": true,
+    "mismatch_detected": true,
+    "performance_excluded": true,
+    "sources_unchanged": true
+  },
+  "training_membership_verified": false
+}
