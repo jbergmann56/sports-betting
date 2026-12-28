@@ -1112,3 +1112,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Enroll all eleven December 26 PuckCast moneyline forecasts before puck drop. [Source receipts and ledger](docs/research/decisions/2026-12-26-nhl-puckcast-pregame-enrollment.md).
 - [x] Reconcile four native and external ML forecasts on 22 games and check December 26 MomentumNHL enrollment. [Three-date comparison](docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md).
 - [x] Resolve the remaining two NHL SQLite source identities against the original archive and finish the bounded registry marker search. [Catalog reconciliation](docs/research/decisions/2026-12-26-nhl-complete-catalog-marker-scope.md).
+- [x] Grade 11 frozen Dec 26 PuckCast ML forecasts and audit native enrollment. [Analysis](docs/research/decisions/2026-12-28-nhl-dec26-forecast-review.md).

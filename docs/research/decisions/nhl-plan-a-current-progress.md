@@ -1,8 +1,10 @@
 # NHL model research plan and progress
 
-**December 26, 2026 · 06:01 UTC evidence check · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
+**December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Next deadline:** Capture paired Day-0 OU V1 and V15 Conditional Count V6 forecasts before each December 26 puck drop. All 11 games were pregame at the schedule check. First scheduled start is **5:00 p.m. Central**. The December 22 overnight automation window has ended.
+**December 26 closeout.** All 11 games are final. No native pregame pair was verified for this date. PuckCast favored the winner in 8/11 games. Mean home-win Brier was 0.22071 versus 0.25000 for a fixed 50% forecast. Mean natural log loss was 0.63197 versus 0.69315. [Run analysis and per-game evidence](2026-12-28-nhl-dec26-forecast-review.md)
+
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -25,6 +27,6 @@ Across all 65 retrospective games on nine consecutive dates, V15 minus Day-0 ord
 Week 8 versus Day-0 on the five recovered dates favored Day-0 on ML/PL and Week 8 on totals. All three date-block intervals include zero. [Three-market comparison](2026-12-26-nhl-week8-three-market-loss.md)
 The expanded local SQLite search verified 411 NHL-linked source files, including 361 registered after the shared snapshot cutoff. None contained the three searched registry identifiers. [Catalog evidence](2026-12-26-nhl-live-catalog-registry-search.md)
 Whole-goal totals on Dec 14–18 produced one push in 14 games. Day-0 expected 1.44 and V15 expected 2.22. [Push calibration](2026-12-26-nhl-native-push-calibration.md)
-December 26 external ML: all 11 PuckCast probabilities captured and matched to official pregame IDs at 06:17 UTC. Outcomes pending. [Frozen ledger](2026-12-26-nhl-puckcast-pregame-enrollment.md)
+December 26 external ML: all 11 PuckCast probabilities captured and matched to official pregame IDs at 06:17 UTC. Graded December 28. [Results](2026-12-28-nhl-dec26-forecast-review.md). [Frozen ledger](2026-12-26-nhl-puckcast-pregame-enrollment.md)
 Across the 22 games with four matched ML forecasts on Dec 19–21, MomentumNHL had the lowest mean Brier (.23768). Dec 26 MomentumNHL had not yet published its slate at 06:18 UTC. [Comparison and source check](2026-12-26-nhl-three-date-external-ml.md)
 The final two NHL-linked SQLite sources match known archive members byte for byte. The original-marker search now covers all 413 selected source identities. [Complete catalog scope](2026-12-26-nhl-complete-catalog-marker-scope.md)
