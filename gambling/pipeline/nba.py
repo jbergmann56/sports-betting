@@ -201,6 +201,7 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                   forecastcard_url: Optional[str] = None, forecastcard_fetch: bool = False,
                   forecastcard_fetcher: Optional[Callable] = None,
                   espn_bpi_dir: Optional[Path] = None, espn_bpi_root: Optional[Path] = None,
+                  espn_bpi_board_started: Optional[str] = None,
                   bref_fallback: bool = False, bref_getter: Optional[Callable] = None,
                   run_dir: Optional[Path] = None, previous_dir: Optional[Path] = None) -> dict:
     """Run the pipeline for one slate date; return the manifest.
@@ -429,7 +430,8 @@ def run_nba_daily(slate: str, quotes_csv: Path, out_root: Path, scoring_db: Opti
                     bpi = dict(folder=str(bpi_dir), capture_sha256=None, started_utc=None, finished_utc=None,
                                games=[], errors=[f"UNREADABLE: {type(exc).__name__}: {exc}"],
                                error=f"UNREADABLE: {exc}")
-            board_start = None if pasted else nba_espn_bpi.board_started(Path(quotes_csv).parent)
+            board_start = espn_bpi_board_started or (
+                None if pasted else nba_espn_bpi.board_started(Path(quotes_csv).parent))
             bpi_counts = nba_espn_bpi.apply_capture(fm_rows, bpi, {q.event_id: (q.away, q.home, q.start_utc)
                                                                    for q in quotes}, board_start)
             if bpi is not None:

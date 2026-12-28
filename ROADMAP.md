@@ -1,5 +1,41 @@
 # Migration roadmap — reproducibility before automation
 
+## Consolidated migration status · 2026-12-28 (Claude Code)
+
+This is the single current status. It replaces the 2026-12-25 table; the dated sections are the detailed log. Definitions:
+- **Implemented:** code and tests exist.
+- **Merged:** on `main`.
+- **Deployed:** the PC scheduler runs it.
+- **Certified:** passed its stated operating gate.
+- **Blocked:** waiting on evidence, the calendar, the machine or an owner decision.
+
+Recording this changed no model authorization, champion/challenger role or historical record. `main` was at `b08f6ca` (#197) before this entry.
+
+PC scheduler, read from the task backups and run logs:
+- NBA, NFL and NHL run `4ef94f5` from the locked worktree `runtime-main-20261226-195`, deployed 2026-12-26 2:47 PM CT. NCAAFB runs the `.local_archive\ncaafb-scheduled\4ef94f5…` copy.
+- #196, #197 and this entry are not deployed.
+- **The C: drive is full** (1.3 GB free of 454 GB on 12/28). The project folder's `.worktrees`, `.git` and `.venv` hold under 1 GB, so the space is used elsewhere on C:.
+
+| Sport | Implemented | Merged to `main` | Deployed (PC scheduler) | Certified | Blocked / open |
+| --- | --- | --- | --- | --- | --- |
+| **NBA** | Runtime N0–N8; shared Claude/Codex delivery (#190); Forecast Card and ESPN BPI comparisons (#187, #190, #194). This entry adds BPI to the 4:30 PM intraday run, with the board request time taken from the capture | Yes | Yes, `4ef94f5`. The 7:00 AM runs on 12/26, 12/27 and 12/28 exited 0 with archives INTACT. Forecast Card filled the moneylines every day. BPI filled none on 12/26 (the bug fixed in #194), then 45 rows on 12/27 and 16 on 12/28. 4:30 PM runs have no BPI until this entry is deployed | Seven-day gate met 12/16–12/22; owner sign-off D2 on 12/25 (#182) | Since 12/22 the certification report shows BLOCKED: frozen replays cannot run because the disk is full ("[WinError 112] not enough space"). Sheets are unaffected so far. Postseason out of scope (#183). D&T trial deferred by the owner on 12/26 |
+| **NFL** | nfl/5 sheet; shared engine and compact board (#185); seven-day proof across redeploys (#192); Phase 6 coverage to 12/25 (#129) | Yes | Yes, `4ef94f5`. 7:30 AM runs exited 0 on 12/24–12/27. **12/28 exited 1**: the sheet was written (24 rows) but the input pin was not ("database or disk is full"), and the Drive copy failed with ERROR 112. `gambling.sqlite` quick_check is `ok` | Phase 10 seven-day proof: `verify_schedule` exit 1 on 12/26 and 12/27, and `verify_run` exit 0 | Disk; Phase 10 window restarts after 12/28; Phase 15 window to 1/11 (`docs/operations/nfl-phase15.md`). Postseason needs a new approved release; the task ends 1/10 |
+| **NHL** | Official results and state (#158); `nhl morning` (#160); certification (#171); intake accepts pregame status `U` (#195); one delivery for every view (#196); intake accepts alternate-ladder warnings and the Grand Salami rule in notes (#197) | Yes | `4ef94f5` only: #195 yes, #196 and #197 no. **Every game-day run since the break failed**: 12/26 7:00 AM and 4:30 PM, 12/27 7:00 AM and 12/28 7:00 AM with "no fresh eligible captured games". On `b08f6ca` this morning's capture accepts 7 of 7 games. 12/27 4:30 PM failed differently ("invalid/non-pregame schedule", see last column) | Dec 14 re-score 96/96 within 1e-12; Dec 22 parity 198/198 (#196). V11 stays CHALLENGER at $0 | Deploy `b08f6ca` or later. Once a game has started, the 4:30 PM run refuses the whole slate by design ("requires the full slate before first tipoff"), so afternoon games mean no 4:30 PM sheet. PuckCast needs `PUCKAPI_KEY`; MomentumNHL has no automated source; three sealed priced runs, then the Dec 22 reproduction |
+| **NCAABB** | Current SRS and features (#163, #164); `daily NCAABB` (#170); master sheet first cut and seal (#177); shared V4 runner and views (#186, #191). Phase 1/3/4 (#123, #124, #128) and the V4 USER_CONFIRMED record (#82) merged 12/22 | Yes | **No scheduled task**; run folders for 12/23 and 12/25 only | Golden `NCAABB_V4_20261101` passes with both external inputs recovered by hash on 12/22, including `mbb_schedule_2026.csv` (`4d3a8671…`) from the public SportsDataverse release (`docs/golden-fixtures.md`) | Owner decision: register a scheduled task. Cash columns (decision 2, option c) with the NCAABB session; V5/T-Rank receipts; populated-board proof |
+| **NCAAFB** | Standard sheet (#155); run seal (#167); `reproduce` (#175); postseason champion by owner override (#184); one ledger for all views (#188); REMOVED signals (#193) | Yes | Yes, `4ef94f5` copy. The 7:30 AM runs on 12/26, 12/27 and 12/28 completed and were sealed. The 12/24–12/25 stops did not recur | Golden `NCAAFB_20261102`; 12/23–12/24 runs REPRODUCED within 1e-9 | Postseason through the 1/25 CFP final; ChatGPT Adjusted Kelly and the original W8 review |
+| **Exchange (S3)** | `sync status/pull/push/verify/replay`; all-sport account redaction | Yes (#117, merged 12/22) | Snapshot `20261222T050251632671Z` in the Drive outbox | Accepted by Codex 12/22 (`claude/2026-12-21-exchange-acceptance-receipt.md`) | Per-sport snapshots after certification |
+| **Accounts** | Import, cleanse, linker /6–/8, weekly report, cash windows for NBA, NFL, NCAABB, NCAAFB and NHL | Yes | Manual Tuesday step | Import run 5: through 12/22 15:13 UTC (DQ run 8). No newer export on the PC | Next export Tuesday 12/29, through the same backup, import, cleanse and reconcile steps, with `accounts.sqlite` kept separate from `gambling.sqlite` |
+
+Owner steps, in order:
+1. **Free space on C:.** Retiring the old runtime worktrees alone won't be enough.
+2. **Deploy `b08f6ca` or later:** `powershell -ExecutionPolicy Bypass -File scripts\deploy_runtime_main.ps1 -Commit <sha> -Name runtime-main-20261228`. This brings NHL #196/#197 and the intraday BPI fix.
+3. **Decide whether to register an NCAABB scheduled task.**
+4. **Set `PUCKAPI_KEY`** if PuckCast should appear on the NHL sheet.
+5. **Tuesday 12/29:** export the Bovada transactions.
+
+Standing decision:
+- **D4 (privacy): decided 2026-12-22, include.** Berg: "include bet status notes." Exchange snapshots keep sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash), so NHL research runs that pin them stay replayable from a snapshot. The same applies when the NCAABB master is registered. Account data, cash fields and private paths stay withheld. Snapshots stay private (Drive exchange only).
+
 ## NHL · shared-capture intake accepts Bovada pregame status 'U' · December 26, 2026
 
 - [x] The 12/26 7:00 AM `nhl morning` (first game day after the break, 11 games) failed with "no fresh eligible captured games": the intake required event status `'O'`, but real pregame events are `'U'` (all sports, 12/20–12/26). It now accepts `'U'` or `'O'` and still refuses any other status. Regression test on the real 12/26 board: 11 of 11 accepted. See `docs/sports/nhl.md`.
@@ -147,35 +183,6 @@
 - [x] Added `scripts/deploy_runtime_main.ps1`: one locked worktree at a reviewed `main` commit (without `data\`, linked to the main checkout's data and `.venv`) for the NBA morning, intraday, closing-observation and NHL overnight tasks, then NFL from the same commit. It checks everything before changing anything, saves every task definition and restores them if any step fails. All jobs that open `gambling.sqlite` then know migration 0016 together.
 - [ ] Run the deploy on the PC, then verify the first NBA and NFL scheduled runs on December 23.
 - Verification: full suite 1,849 tests, 2 failures before the fix: one expected-status update now matching #146, and the known environment-only golden NBA hash (fails on `main` in this container; CI is authoritative). PowerShell 7.4 parser: 0 errors.
-
-## Consolidated migration status · 2026-12-25 (Claude Code)
-
-This is the single current status (updated from 2026-12-22). The dated sections above and below are the detailed log. Definitions:
-- **Implemented:** code and tests exist.
-- **Merged:** on `main`.
-- **Deployed:** the PC scheduler runs it.
-- **Certified:** passed its stated operating gate.
-- **Blocked:** waiting on evidence, the calendar or an owner decision.
-
-No model authorization, champion/challenger role or historical record was changed to produce this table. `main` is at `c6fd66f` (#175); the PC runs `3423ac2` (deployed 2026-12-24 00:10 CT from the locked worktree `runtime-main-20261224`).
-
-| Sport | Implemented | Merged to `main` | Deployed (PC scheduler) | Certified | Blocked / open |
-| --- | --- | --- | --- | --- | --- |
-| **NBA** | Runtime N0–N8; sealed runs and pins; linker /6 with sweep and morning relink (#141, #156, #169); tracked YTD (#146); D&T EV column (#147) | Yes; D1 reconciled the scheduler branch (#149) | Yes, `3423ac2`: 7:00 AM and 4:30 PM through 4/11. 12/24 runs `20261224T130350Z` and `20261224T223003Z` exit 0. #169 waits for the next deploy | Seven-day gate met 12/16–12/22; betsheet audit 12/23 (pasted board = scheduler on 36/36 rows; 4W/YTD reproduce) | Owner sign-off (D2); D&T values need the Basic subscription; 10 line-moved tickets (about −$15) stay uncredited |
-| **NFL** | nfl/5 sheet; Tableau short sheet, Drive copy and daily checks (#157); reconciliation matrix (#168); check accepts model-only pins (#172) | Yes | Yes, `3423ac2`: 7:30 AM through 1/10. First v5 run `20261224T133106Z`: 384 rows, 3 positive EV, sealed, exit 0. Its daily check failed on pin names; fixed in #172, not yet deployed | Phase 10: seven scheduled v5 days 12/24–12/30, sign-off about 12/31 | Frozen release scores the regular season only; playoffs need a new approved release |
-| **NHL** | Official results and state continuation (#158); standard short sheet (#159); `nhl morning` and task script (#160); linker /7 (#161); certification checker, NO_GAMES days (#171) | Yes | **No:** `Gambling NHL morning` is not registered (owner step; checklist in the project docs, 2026-12-25) | Dec 14 run re-scored on the pinned stack: 96/96 rows within 1e-12 | Task registration; three sealed scheduled runs; Dec 22 reproduction; Grand Salami has no release |
-| **NCAABB** | Current-season SRS and feature rows (#163, #164); live pipeline and `daily NCAABB` (#170) | Yes | No scheduled task | Golden `NCAABB_V4_20261101` passes with recovered inputs | Populated-board proof 12/28–29; standard tab and seal on an unpushed branch (`feature/core-ncaabb-cd-build-20261224b`, another session); cash columns paused for an owner decision on approach; scheduled task |
-| **NCAAFB** | Standard 24-column sheet (#155); pasted pre-bet links /8 (#162); schedule through the 1/25 CFP final (#154); finals before capture (#166); run seal (#167); `reproduce` (#175) | Yes | Yes, `3423ac2`: 7:30 AM through 1/25; 12/24 run exit 0. #166, #167 and #175 wait for the next deploy | Golden `NCAAFB_20261102` replays from pins; 12/23 and 12/24 runs REPRODUCED within 1e-9 (#175) | Real accounts link (owner approval); Adjusted Kelly optimizer and Phase 6/7/W8 originals (ChatGPT request 12/24) |
-| **Exchange (S3)** | `sync status/pull/push/verify/replay`; all-sport account redaction | Yes (#117) | Snapshot `20261222T050251632671Z` in the Drive outbox | Accepted 12/22 (Codex) | Per-sport snapshots after NFL certification |
-| **Accounts** | Import, cleanse, linker /6–/8, weekly report, cash windows for NBA, NFL, NCAABB, NCAAFB and NHL | Yes | Manual Tuesday step | Imported through 12/22 15:13 UTC (DQ run 8) | Next export 12/29 |
-
-Owner decisions and steps:
-- **Deploy:** register the NHL task, then `apply_betsheet_update.ps1 -Commit c6fd66f44eeb9c52c622a70f1c70c00df7ff6c7d -Name runtime-main-20261225` (project doc `claude/2026-12-25-redeploy-and-nhl-checklist.md`).
-- **D2 (NBA certification):** D1 is done, so nothing holds the sign-off.
-- **NCAAFB accounts link:** approve the real link after the scratch review.
-- **NCAABB cash columns:** choose the approach (mirror NFL's modules or wire `ncaabb_history.py`).
-- **D1 (done):** the scheduler branch was reconciled into `main` (#149) and deployed from one locked worktree (#165, 2026-12-24).
-- **D4 (privacy): decided 2026-12-22, include.** Berg: "include bet status notes." Exchange snapshots keep sources registered `CONTAINS_USER_OBSERVATION_FLAGS` (bet-status flags, zero stakes, no cash), so NHL research runs that pin them stay replayable from a snapshot. The same applies when the NCAABB master is registered. Account data, cash fields and private paths stay withheld. Snapshots stay private (Drive exchange only).
 
 ## Phase 4 · NCAABB daily scoring candidate · December 21, 2026
 
