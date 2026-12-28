@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · December 28, 2:53 p.m. Central.** The six evening games are still pregame. No new qualifying pair was found. Vegas–Minnesota remains UNSCORED. Verified coverage is 0/7 today and five pairs overall. The next five starts are at **6 p.m. Central**. [Run analysis and per-game ledger](2026-12-28-nhl-prospective-watch.md).
+**Current run · December 28, 3:23 p.m. Central.** All six evening games remain open. Searching recently modified native export and receipt filenames also yielded zero pairs. Coverage remains 0/7 today and five verified pairs overall. Five games start at **6 p.m. Central**. [Source checks and per-game ledger](2026-12-28-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 

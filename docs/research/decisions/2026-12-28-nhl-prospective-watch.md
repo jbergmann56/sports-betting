@@ -111,3 +111,11 @@ The [official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261
 No new complete Day-0 OU V1 and V15 Conditional Count V6 pair surfaced. The dated local and Drive searches found no export, recent betsheet turns returned zero attachments, and prior date and event filters matched zero of 2 NHL pipeline runs, 17 NHL model registrations and 558 NHL score rows. Coverage remains 0/7 today and five verified pairs overall. No interim holdout scoring or model change. Continue checking the six open games before their starts. The v0.1 replay stays blocked.
 
 All seven identity and status checks and all 34 scoped NHL research tests passed.
+
+## Undated export search · 21:23 UTC
+
+The six evening games remain pregame, with five starts at 6 p.m. Central and Los Angeles–Vancouver at 8:30 p.m. All seven IDs, ordered teams and start times matched the prior ledger. Vegas–Minnesota remains UNSCORED. The [game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T212357Z.csv) retains its pregame cutoff. [Official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T212357Z) retrieved 2026-12-28T21:23:58.005018+00:00, SHA-256 8367eb4478184981ba8b9fea7b66a8bab838720864f67c9a7ee65b4ecb1537ba. Source and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T212357Z. Base 6c5cc88.
+
+Expanded the local search to filenames containing all_scored, NHL_Run_Evidence, daily_receipt, Day0 or V15 modified since midnight UTC on December 28, regardless of date in the path. No match under repository data, Gambling or Downloads. Drive returned zero matches, and recent betsheet turns exposed zero attachments. The established SQLite queries matched zero of two NHL pipeline runs, 17 NHL model registrations and 558 scores. Verified Day-0 OU V1/V15 Conditional Count V6 coverage remains 0/7 today and five pairs overall. No interim scoring. Continue seeking the original exports before the five 6 p.m. starts. The historical v0.1 replay remains blocked.
+
+All seven schedule identity and status checks and all 34 scoped NHL research tests passed.
