@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · December 28, 1:23 p.m. Central.** Vegas–Minnesota is underway and closed without a verified Day-0/V15 pair. Six games remain open. Five start at **6 p.m. Central**, followed by Los Angeles–Vancouver at **8:30 p.m. Central**. Coverage is 0/7 today and five verified pairs overall. [Cutoff evidence and ledger](2026-12-28-nhl-prospective-watch.md).
+**Current run · December 28, 1:53 p.m. Central.** Six games remain open and no new native forecast pair qualified. Vegas–Minnesota stays UNSCORED. Coverage is 0/7 today and five verified pairs overall. The next five starts are at **6 p.m. Central**. [Latest check and ledger](2026-12-28-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 

@@ -87,3 +87,11 @@ Native enrollment remains 0/7 today and five overall. No new eligible export in 
 Base 68a91eb. [Official status source](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T192357Z), retrieved 2026-12-28T19:23:58.066757+00:00, SHA-256 24814f6bf36bb2f03ba26598e8f77e5b7576b35f15d11bfd89a04092c108e99e. Full body and independent receipt retained in Gambling/outputs/NHL_WINDOW_CHECK_20261228T192357Z. Next enrollment deadline is 6 p.m. Central. Continue searching for issued native pairs for the remaining games before play.
 
 Seven identity and status checks and all 34 scoped NHL research tests passed.
+
+## Evening slate check · 19:53 UTC
+
+All six remaining games were pregame. Scheduled starts, team pairs and IDs matched the preceding [cutoff ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T192357Z.csv). The [latest ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T195355Z.csv) carries the original Vegas–Minnesota pregame check forward and updates each open game's receipt time. [Official status](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T195355Z) retrieved at 2026-12-28T19:53:55.480129+00:00, SHA-256 d705c5d02bab7ade5e45e9c661e9e3b03f8f3bc214a92e35ed9eb7dd328e0efc. Full response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T195355Z. Base 2649cff.
+
+No new eligible Day-0 OU V1/V15 Conditional Count V6 pair surfaced in the dated local paths, Drive search or recent betsheet delivery. The live SQLite filters matched zero of 2 NHL pipeline runs, 17 NHL model registrations and 558 NHL scores. Verified totals coverage is 0/7 today and five overall. Vegas–Minnesota stays UNSCORED. Five games start at 6 p.m. Central and Los Angeles–Vancouver at 8:30 p.m. Central. Continue checking for original pregame distributions. No holdout scoring or authority decision. The historical v0.1 replay remains blocked.
+
+Seven identity and status checks and all 34 scoped NHL research tests passed.
