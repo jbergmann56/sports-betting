@@ -1,0 +1,722 @@
+{
+  "report_key": "nhl-gs|2026-12-27|PR94|04-CT",
+  "scheduled_ct": "2026-12-28T04:00:00-06:00",
+  "checked_utc": "2026-12-28 10:04:20 UTC",
+  "scope": "A1/A2 Grand Salami only. December 27 plan active and unchanged.",
+  "starting_head": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+  "heads": {
+    "80": {
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "state": "open",
+      "draft": true
+    },
+    "94": {
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "state": "open",
+      "draft": true
+    },
+    "99": {
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "05daf2b44b549a884880511d682d2f93e776d81c",
+      "state": "open",
+      "draft": true
+    }
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-28-nhl-gs-03ct.json",
+    "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+    "blob": "c1e019b4e7910576393e0b0b6036c9a2a8af79fd",
+    "sha256": "d1a91a3a22172a73689696e822b0387566bfa49e852393ca9dbd73e4d9091015",
+    "key": "nhl-gs|2026-12-27|PR94|03-CT",
+    "ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52261715035
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52261715039
+      ]
+    ]
+  },
+  "missing_slots": [
+    "00-CT"
+  ],
+  "plan": {
+    "path": "docs/research/plans/2026-12-27-nhl-gs-night.md",
+    "key": "nhl-gs|2026-12-27|PR94|22-CT",
+    "commit": "2d29ce024704b8075ab01cb58af793814427b4f1",
+    "blob": "605e4fb5f094ffbbe234206183eeaec8e58957f8",
+    "sha256": "45c1ed45b1bd9f8747f532cc9d916f1b3385e9845c722aec45b141d313884260"
+  },
+  "evidence": {
+    "road": {
+      "path": "ROADMAP.md",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "dc35d5c9300b3ec40d11ee12c8b40c391442a3b1",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031",
+      "basis": "Same Git blob as last receipt, inherited SHA-256."
+    },
+    "road99": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "commit": "05daf2b44b549a884880511d682d2f93e776d81c",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48",
+      "basis": "Same Git blob as last receipt, inherited SHA-256."
+    },
+    "rules99": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 99,
+      "commit": "05daf2b44b549a884880511d682d2f93e776d81c",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "identity": {
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-00ct-identity.md",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "f3bed33af3dd1a92c608cd2748bb71f224d3915a",
+      "sha256": "7cd6b2dec51b92cd720e5120e576ec6fba6ddf7d5295143b0ac37554dc02a1eb"
+    },
+    "shared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "commit": "05daf2b44b549a884880511d682d2f93e776d81c",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "schedule": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "3437c82dd5368695c46ee81e9924157e257e9c20",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    },
+    "rules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "latestClose": {
+      "path": "docs/research/results/2026-12-27-nhl-gs-06ct.json",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "a9ce23afdef0c0c191d9499bf139c6aa8e0f14f2",
+      "sha256": "04eea78987c216195d5cc9f835c061001a1133209954fb1eb7e95b9e060d3383"
+    },
+    "night": {
+      "path": "docs/research/plans/2026-12-27-nhl-gs-night.md",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "605e4fb5f094ffbbe234206183eeaec8e58957f8",
+      "sha256": "45c1ed45b1bd9f8747f532cc9d916f1b3385e9845c722aec45b141d313884260"
+    },
+    "protocol": {
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "6e68be2db32c110b6062ba226eb0dbaea2f9def9",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    "check": {
+      "path": "scripts/research/nhl_gs_protocol_manifest_gate_20261221.py",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "7ec14448ee2648e1d992c81c818a219db4b8807b",
+      "sha256": "d618ba3c5ccdb271f5c86af219e453a9d98a3b14918488bfeab0675d84955f30"
+    },
+    "policy": {
+      "path": "docs/engineering-policy.md",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "plan": {
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "pr": 94,
+      "commit": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+      "blob": "1f4ab0c84d13a9d3952faa7a0024dc84db3792a3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    "schedule_source": {
+      "path": "docs/research/decisions/2026-12-22-nhl-prospective-window-schedule.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "3e1ee61ab48ecc9eff3bc46474d6a984f1a0a9e2",
+      "sha256": "ea920a82b4a4acb2c8a53abc93826cdf170485edc9a266bd60c72722770a6a3a"
+    }
+  },
+  "cross_check": {
+    "changes_since_prior_pins": {
+      "80": {
+        "base": "62fc1788c9acc932d91ab997c851b818080eb578",
+        "status": "identical",
+        "ahead": 0,
+        "files": [],
+        "comments": 0
+      },
+      "94": {
+        "base": "c4753f43483356f0ca2e134dd1afba640a398431",
+        "status": "ahead",
+        "ahead": 1,
+        "files": [
+          "docs/research/results/2026-12-28-nhl-gs-03ct.json"
+        ],
+        "comments": 0
+      },
+      "99": {
+        "base": "b78959dcbb50d0fc6182e3325df3f1bf12c4cc49",
+        "status": "ahead",
+        "ahead": 2,
+        "files": [
+          "docs/research/results/2026-12-28-nhl-plan-a-individual-03ct.json",
+          "docs/research/results/2026-12-28-nhl-plan-a-individual-04ct.json"
+        ],
+        "comments": 0
+      }
+    },
+    "changed_99": [
+      {
+        "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-03ct.json",
+        "sha256": "cf68dde3c316625bd51b3e359dcd5416c294dd8cb766abdb0b6eced16758d855"
+      },
+      {
+        "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-04ct.json",
+        "sha256": "e8a55432d2aa8d959460c0e002de3b90411510ff6989f3cf346c390370a4875d"
+      }
+    ],
+    "review": "All 14 source blobs match. Recalculated 12 SHA-256 values and used prior hashes for the two identical ROADMAP blobs. Standing reporting policy present in engineering policy and GS plan. The December 21 handoff matches. Neither new PR 99 record adds original GS quotes, spread terms or issued V15 evidence. PR 80 supplied only the schedule baseline. No qualifying matches by official ID, market, line, release and snapshot. No related new Drive or Library metadata or new PR comments. No archive rescan.",
+    "metadata_since": "2026-12-28T09:00:21Z"
+  },
+  "A1_P2": {
+    "population": "Regular season Chicago-date slates from December 5 after registration. Five earlier December 11–21 dates cover 35 games and zero eligible slates.",
+    "cutoffs": "December 26 strictly before 17:00 CT. December 27 strictly before 14:00 CT. December 28 strictly before 13:00 CT (19:00 UTC), first scheduled VGK at MIN.",
+    "eligibility": "Require stable complete roster, original active two-sided direct and constituent pairs from one verified book, explicit settlement and void rules, span <=300 seconds, frozen pre-outcome release and scoring manifest, then legal official aggregate finals. No proxy or late substitution.",
+    "coverage": {
+      "dec26": {
+        "games": 11,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "dec27": {
+        "games": 7,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "prospective_added": 0,
+      "prospective_total": 0,
+      "dec28": {
+        "games": 7,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      }
+    },
+    "chronology": "Original active pairs and as-of features strictly before scheduled first start. Score as of latest eligible input with individual timestamps, release and digest manifest frozen before outcomes. December 27 prior official finals only. No verified price or feature times for a new paired date.",
+    "dec28": {
+      "ids": [
+        "2026020619",
+        "2026020620",
+        "2026020621",
+        "2026020622",
+        "2026020623",
+        "2026020624",
+        "2026020625"
+      ],
+      "source": "https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-28",
+      "normalized": [
+        "2026-12-28",
+        "VGK",
+        "MIN",
+        "2026-12-28T19:00:00Z"
+      ],
+      "sha256": "d5bc1ffb2fde6f912390e7bede10f343bcc2c5e988e90b12c867e216abfc5131",
+      "basis": "Compact JSON normalized array, UTF-8, no newline. NHL television guide confirms 2 pm Eastern. Full roster from schedule and prior receipt, reconfirm independently at admission."
+    },
+    "question": "Does availability tied to each member's own start concentrate exclusions on long slates under the exclusive scheduled first start?",
+    "design": "Use the Dec 22 05:39 UTC schedule freeze for Dec 28 through Jan 17. Reconfirm all dates before actual admission. Define H as a hypothetical lead in minutes. Assume each constituent pair first becomes available H minutes before its own start, remains active and can be observed again, and a direct pair and all other conditions are available. Allow simultaneous observations within the 300-second span. Timing permits a slate exactly when latest start minus earliest start is strictly below H. These idealized assumptions bound opportunity only. H values are analyst-selected stress scenarios, not estimated issue times.",
+    "methods": "Compute CT first and last starts independently from all game times. Count unavailable pairs at first scheduled start with equality excluded. Compare to the previous uniform loss baseline conditional on exactly m missing constituent pairs among 157 with every direct pair assumed available. Each n-game date survives random loss with probability C(157-n,m)/C(157,m). Sum these probabilities over dates and weight them by n for retained games. At m=10 count allocations leaving at least 18 complete dates using exact integer recurrence over lost pairs and affected dates. Independently use inclusion-exclusion over affected date sets of size 1 to 3. All combinations are equally likely only in the uniform baseline.",
+    "span_columns": [
+      "games",
+      "scheduled first CT",
+      "scheduled last CT",
+      "span minutes",
+      "latest scheduled IDs"
+    ],
+    "result_columns": [
+      "H minutes",
+      "missing constituents",
+      "complete dates",
+      "games in complete dates",
+      "available constituent pairs on excluded dates",
+      "uniform expected complete dates for same missing count",
+      "dates exactly at boundary",
+      "excluded dates"
+    ],
+    "test": {
+      "spans": {
+        "2026-12-28": [
+          7,
+          "13:00",
+          "20:30",
+          450,
+          [
+            "2026020625"
+          ]
+        ],
+        "2026-12-29": [
+          11,
+          "18:00",
+          "21:00",
+          180,
+          [
+            "2026020636"
+          ]
+        ],
+        "2026-12-30": [
+          5,
+          "15:00",
+          "21:00",
+          360,
+          [
+            "2026020641"
+          ]
+        ],
+        "2026-12-31": [
+          8,
+          "13:00",
+          "20:00",
+          420,
+          [
+            "2026020649"
+          ]
+        ],
+        "2027-01-01": [
+          5,
+          "13:00",
+          "17:00",
+          240,
+          [
+            "2026020654"
+          ]
+        ],
+        "2027-01-02": [
+          14,
+          "12:00",
+          "21:00",
+          540,
+          [
+            "2026020666",
+            "2026020667",
+            "2026020668"
+          ]
+        ],
+        "2027-01-03": [
+          5,
+          "14:00",
+          "19:00",
+          300,
+          [
+            "2026020672",
+            "2026020673"
+          ]
+        ],
+        "2027-01-04": [
+          7,
+          "18:30",
+          "21:00",
+          150,
+          [
+            "2026020679",
+            "2026020680"
+          ]
+        ],
+        "2027-01-05": [
+          9,
+          "18:00",
+          "21:00",
+          180,
+          [
+            "2026020689"
+          ]
+        ],
+        "2027-01-06": [
+          4,
+          "18:30",
+          "21:00",
+          150,
+          [
+            "2026020692",
+            "2026020693"
+          ]
+        ],
+        "2027-01-07": [
+          10,
+          "18:00",
+          "20:30",
+          150,
+          [
+            "2026020703"
+          ]
+        ],
+        "2027-01-08": [
+          5,
+          "18:00",
+          "21:00",
+          180,
+          [
+            "2026020707",
+            "2026020708"
+          ]
+        ],
+        "2027-01-09": [
+          13,
+          "11:00",
+          "21:00",
+          600,
+          [
+            "2026020719",
+            "2026020720",
+            "2026020721"
+          ]
+        ],
+        "2027-01-10": [
+          3,
+          "14:30",
+          "19:00",
+          270,
+          [
+            "2026020723"
+          ]
+        ],
+        "2027-01-11": [
+          3,
+          "18:30",
+          "21:00",
+          150,
+          [
+            "2026020727"
+          ]
+        ],
+        "2027-01-12": [
+          10,
+          "18:00",
+          "21:00",
+          180,
+          [
+            "2026020737"
+          ]
+        ],
+        "2027-01-13": [
+          5,
+          "18:00",
+          "21:00",
+          180,
+          [
+            "2026020742"
+          ]
+        ],
+        "2027-01-14": [
+          11,
+          "18:00",
+          "21:00",
+          180,
+          [
+            "2026020753"
+          ]
+        ],
+        "2027-01-15": [
+          4,
+          "18:00",
+          "20:00",
+          120,
+          [
+            "2026020757"
+          ]
+        ],
+        "2027-01-16": [
+          14,
+          "11:00",
+          "21:00",
+          600,
+          [
+            "2026020769",
+            "2026020770",
+            "2026020771"
+          ]
+        ],
+        "2027-01-17": [
+          4,
+          "16:00",
+          "18:00",
+          120,
+          [
+            "2026020775"
+          ]
+        ]
+      },
+      "results": [
+        [
+          180,
+          64,
+          6,
+          32,
+          61,
+          1.20097,
+          [
+            "2026-12-29",
+            "2027-01-05",
+            "2027-01-08",
+            "2027-01-12",
+            "2027-01-13",
+            "2027-01-14"
+          ],
+          [
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-05",
+            "2027-01-08",
+            "2027-01-09",
+            "2027-01-10",
+            "2027-01-12",
+            "2027-01-13",
+            "2027-01-14",
+            "2027-01-16"
+          ]
+        ],
+        [
+          240,
+          51,
+          12,
+          83,
+          23,
+          2.153532,
+          [
+            "2027-01-01"
+          ],
+          [
+            "2026-12-28",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-09",
+            "2027-01-10",
+            "2027-01-16"
+          ]
+        ],
+        [
+          300,
+          46,
+          14,
+          91,
+          20,
+          2.676803,
+          [
+            "2027-01-03"
+          ],
+          [
+            "2026-12-28",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          360,
+          38,
+          15,
+          96,
+          23,
+          3.777726,
+          [
+            "2026-12-30"
+          ],
+          [
+            "2026-12-28",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-02",
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          420,
+          28,
+          16,
+          101,
+          28,
+          5.815957,
+          [
+            "2026-12-31"
+          ],
+          [
+            "2026-12-28",
+            "2026-12-31",
+            "2027-01-02",
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          450,
+          13,
+          17,
+          109,
+          35,
+          11.345453,
+          [
+            "2026-12-28"
+          ],
+          [
+            "2026-12-28",
+            "2027-01-02",
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          451,
+          12,
+          18,
+          116,
+          29,
+          11.879425,
+          [],
+          [
+            "2027-01-02",
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          480,
+          12,
+          18,
+          116,
+          29,
+          11.879425,
+          [],
+          [
+            "2027-01-02",
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          540,
+          10,
+          18,
+          116,
+          31,
+          13.032418,
+          [
+            "2027-01-02"
+          ],
+          [
+            "2027-01-02",
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          600,
+          6,
+          19,
+          130,
+          21,
+          15.727662,
+          [
+            "2027-01-09",
+            "2027-01-16"
+          ],
+          [
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        ],
+        [
+          720,
+          0,
+          21,
+          157,
+          0,
+          21,
+          [],
+          []
+        ]
+      ]
+    },
+    "validation": {
+      "controls": {
+        "exact_rejected": 21,
+        "one_minute_earlier_accepted": 21,
+        "one_minute_later_rejected": 21,
+        "wrongbook": 21,
+        "norule": 21,
+        "missing": 21,
+        "latefeature": 21,
+        "boundary": 21,
+        "stale": 21
+      },
+      "mean": 13.032418126722837,
+      "mean_games": 86.90824321052149,
+      "ratio": 6.668619926513641,
+      "subsets": 1871392332785690,
+      "at_least_18_count": 20377605061,
+      "at_least_18_fraction": 0.000010889007453966962,
+      "only_three_largest_dates_lost_count": 1091106016,
+      "only_three_largest_dates_lost_fraction": 5.830450391852451e-7
+    },
+    "checks": "21 dates, 157 unique regular-season IDs in the CT window match the 03 receipt. Verified spans both by UTC elapsed minutes and CT clock differences. Every H scenario matched the per-member check. All 63 synthetic simultaneous capture controls near the boundary behaved as expected. Across 126 additional checks, valid 300-second captures passed. A mismatched book, absent settlement rule, missing member, feature at first start and span of 301 seconds each failed. Rule text still needs source verification. Exact inclusion-exclusion and dynamic programming agreed for 10 losses. Uniform expectation reproduces 03 CT within rounding.",
+    "finding": "At H=540, ten missing constituents exclude Jan 2, 9 and 16, all 13–14 game dates. This leaves 18/21 dates, 116/157 games and 31 otherwise available pairs on excluded dates. Uniform ten-pair loss averages 13.0324 dates and 86.9082 games. Mean retained size for the lead scenario is 6.444 versus full 7.476. This is conditional design sensitivity with zero added observations.",
+    "decision": "Track coverage by scheduled span and size alongside complete dates. Retain equal date scoring and strict first scheduled start. For Dec 28 the late game starts 450 minutes after the earliest. A 450-minute lead misses the cutoff exactly. A 451-minute lead gives a one-minute opportunity under ideal conditions. Actual original timestamps and all gates are required."
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing",
+    "spread": "Original Oct 25 checkpoint already replayed. Original quote time, book coverage and void rules still missing. Recent V11 archived receipts label saved inputs unverified. They cannot establish direct original quote times or exact historical V15 issuance.",
+    "spread_release": "NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25",
+    "source_tag": "GS_SPREAD_DAY0_V1_RESEARCH",
+    "ledger_requirements": "Original per-game predictions with release digest, event joins, as-of features and golden parity verified before outcomes."
+  },
+  "P0": "No authenticated operational receipt and independent readback for these records.",
+  "P3_P4": {
+    "primary": "Integer split minus market-sum Poisson three-category Over/Under/Push Brier with equal slate weights. V14 original audit only, parity matched secondary. Exact V15 only upon original verification. Threshold and half-goal zero legal push controlled by settlement.",
+    "decision": "A negative matched mean favors split. Only legal settlement counts. Use 10000 paired date bootstrap draws with seed 20261204 for a 95% interval when supported. No release comparison possible this slot.",
+    "historical": "Prior 728 season-forward slates (2022–25) at constituent sums, descriptive. Brier 0.544280 Poisson, 0.544422 split, 0.546364 parity, 0.547164 V14 audit. Split minus baseline +0.000142. Separate 536-slate clone and eight historical boards excluded from prospective evidence. No new model fit, independent holdout or performance observation."
+  },
+  "P5": "No application handoff supported. Await paired evidence.",
+  "unavailable": [
+    "Prospective Brier, log loss, calibration, uncertainty interval and independent outcome performance",
+    "Price-dependent or actual cash results",
+    "Operational sync"
+  ],
+  "next": "Verify a December 28 original same-book direct pair and seven two-sided constituent pairs for 2026020619–2026020625, all before 19:00Z with at most 300 seconds between captures, explicit rules and pre-outcome digest manifest. Review earlier dates only on new original evidence. Continue original October 25 terms and exact issued V15 provenance."
+}
