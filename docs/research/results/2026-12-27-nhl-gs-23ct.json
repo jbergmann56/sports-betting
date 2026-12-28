@@ -1,0 +1,391 @@
+{
+  "report_key": "nhl-gs|2026-12-27|PR94|23-CT",
+  "scheduled_ct": "2026-12-27T23:00:00-06:00",
+  "checked_utc": "2026-12-28 05:08:57 UTC",
+  "scope": "A1/A2 Grand Salami slate aggregates only. Active. Opening plan unchanged.",
+  "starting_head": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+  "heads": {
+    "80": {
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-26T06:20:41Z"
+    },
+    "94": {
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-28T04:03:34Z"
+    },
+    "99": {
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "bda204cf055053398c341a23256ab7dd1d367e07",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-28T04:59:28Z"
+    }
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-27-nhl-gs-22ct.json",
+    "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+    "pr": 94,
+    "blob": "957c0afb367ac710faf853f57f4ee46d7e3ac240",
+    "sha256": "6376f4b26822cdd3af2afeec0157505c8ffb26e5af995c645269a15bc577489d",
+    "key": "nhl-gs|2026-12-27|PR94|22-CT",
+    "ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52221315904
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52221315866
+      ]
+    ]
+  },
+  "plan": {
+    "path": "docs/research/plans/2026-12-27-nhl-gs-night.md",
+    "key": "nhl-gs|2026-12-27|PR94|22-CT",
+    "commit": "2d29ce024704b8075ab01cb58af793814427b4f1",
+    "blob": "605e4fb5f094ffbbe234206183eeaec8e58957f8",
+    "sha256": "45c1ed45b1bd9f8747f532cc9d916f1b3385e9845c722aec45b141d313884260"
+  },
+  "evidence": {
+    "road": {
+      "path": "ROADMAP.md",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "dc35d5c9300b3ec40d11ee12c8b40c391442a3b1",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031",
+      "basis": "Same Git blob as opening, inherited SHA-256."
+    },
+    "check": {
+      "path": "scripts/research/nhl_gs_protocol_manifest_gate_20261221.py",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "7ec14448ee2648e1d992c81c818a219db4b8807b",
+      "sha256": "d618ba3c5ccdb271f5c86af219e453a9d98a3b14918488bfeab0675d84955f30"
+    },
+    "road99": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "commit": "bda204cf055053398c341a23256ab7dd1d367e07",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48",
+      "basis": "Same Git blob as opening, inherited SHA-256."
+    },
+    "identity": {
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-00ct-identity.md",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "f3bed33af3dd1a92c608cd2748bb71f224d3915a",
+      "sha256": "7cd6b2dec51b92cd720e5120e576ec6fba6ddf7d5295143b0ac37554dc02a1eb"
+    },
+    "night": {
+      "path": "docs/research/plans/2026-12-27-nhl-gs-night.md",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "605e4fb5f094ffbbe234206183eeaec8e58957f8",
+      "sha256": "45c1ed45b1bd9f8747f532cc9d916f1b3385e9845c722aec45b141d313884260"
+    },
+    "rules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "schedule": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "3437c82dd5368695c46ee81e9924157e257e9c20",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    },
+    "protocol": {
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "6e68be2db32c110b6062ba226eb0dbaea2f9def9",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    "policy": {
+      "path": "docs/engineering-policy.md",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "shared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "commit": "bda204cf055053398c341a23256ab7dd1d367e07",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "plan": {
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "1f4ab0c84d13a9d3952faa7a0024dc84db3792a3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    "latestClose": {
+      "path": "docs/research/results/2026-12-27-nhl-gs-06ct.json",
+      "pr": 94,
+      "commit": "3ec2df895ff1f27e4ec737e8e6fe3e83266e33c4",
+      "blob": "a9ce23afdef0c0c191d9499bf139c6aa8e0f14f2",
+      "sha256": "04eea78987c216195d5cc9f835c061001a1133209954fb1eb7e95b9e060d3383"
+    },
+    "rules99": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 99,
+      "commit": "bda204cf055053398c341a23256ab7dd1d367e07",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    }
+  },
+  "cross_check": {
+    "changes_from_opening_pins": {
+      "80": {
+        "base": "62fc1788c9acc932d91ab997c851b818080eb578",
+        "status": "identical",
+        "ahead": 0,
+        "files": [],
+        "comments": 0
+      },
+      "94": {
+        "base": "1b9f717d3c6d4ea8e73412fed1031866564f42ed",
+        "status": "ahead",
+        "ahead": 2,
+        "files": [
+          "docs/research/plans/2026-12-27-nhl-gs-night.md",
+          "docs/research/results/2026-12-27-nhl-gs-22ct.json"
+        ],
+        "comments": 0
+      },
+      "99": {
+        "base": "5fb7832bb0b95a9faf0d20240c1a91df90fe1ad3",
+        "status": "ahead",
+        "ahead": 1,
+        "files": [
+          "docs/research/results/2026-12-27-nhl-plan-a-individual-23ct.json"
+        ],
+        "comments": 0
+      }
+    },
+    "intake": "PR 94 open draft with research label. No new PR comments or changes to the December 21 aggregate handoff. No files returned in accessible Drive metadata modified after 2026-12-28T04:03:31Z through check. No exhausted archive rescan. No sample from other PRs. Reporting requirements verified in existing project policy and research plan.",
+    "overlap": "Use official ID, market, exact line, release and forecast snapshot for any comparison. Only schedule and final identities joined. Zero direct forecast joins and no pooling."
+  },
+  "A1_P2": {
+    "question": "Do the seven scheduled members have verifiable finals and would trusting a later supplied start admit inputs at the actual scheduled boundary?",
+    "population": "Regular season Chicago-date slates from December 5 after registration. Five earlier December 11–21 dates cover 35 games and zero eligible slates.",
+    "cutoffs": "December 26 strictly before 17:00 CT. December 27 strictly before 14:00 CT. December 28 strictly before 13:00 CT (19:00 UTC), first scheduled VGK at MIN.",
+    "eligibility": "Require stable complete roster, original active two-sided direct and constituent pairs from one verified book, explicit settlement and void rules, span <=300 seconds, frozen pre-outcome release and scoring manifest, then legal official aggregate finals. No proxy or late substitution.",
+    "coverage": {
+      "dec26": {
+        "games": 11,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "dec27": {
+        "games": 7,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "prospective_added": 0,
+      "prospective_total": 0,
+      "dec28": {
+        "games": 7,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      }
+    },
+    "chronology": "Every original capture and as-of feature must be strictly before the earliest scheduled start. Use the latest eligible input as score time and freeze release and source digests before outcomes. No verified paired quote, feature snapshot or pre-outcome manifest. December 27 outcomes observed only after the intake exclusion. Do not use to select, reconstruct or tune forecasts.",
+    "official_sources": [
+      "https://www.nhl.com/scores/2026-12-28",
+      "https://www.nhl.com/wild/info/broadcast-schedule"
+    ],
+    "finals": {
+      "date_ct": "2026-12-27",
+      "verified": 7,
+      "away": 19,
+      "home": 18,
+      "total": 37,
+      "regulation": 35,
+      "overtime": 2,
+      "finish_counts": {
+        "REG": 5,
+        "OT": 2,
+        "SO": 0
+      },
+      "sha256": "a4e8a0da5c2a20e90c3e1920e6b9b517e93c15a3c9b44dae85a4b31c24eac21f",
+      "columns": [
+        "official_id",
+        "away",
+        "home",
+        "scheduled_start_utc",
+        "away_goals",
+        "home_goals",
+        "finish",
+        "official_source"
+      ],
+      "rows": [
+        [
+          "2026020612",
+          "PHI",
+          "CHI",
+          "2026-12-27T20:00:00Z",
+          1,
+          3,
+          "REG",
+          "https://www.nhl.com/news/philadelphia-flyers-chicago-blackhawks-game-recap-december-27-2026"
+        ],
+        [
+          "2026020613",
+          "EDM",
+          "CBJ",
+          "2026-12-27T23:00:00Z",
+          4,
+          3,
+          "OT",
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020613.HTM"
+        ],
+        [
+          "2026020614",
+          "NYR",
+          "STL",
+          "2026-12-27T22:00:00Z",
+          4,
+          2,
+          "REG",
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020614.HTM"
+        ],
+        [
+          "2026020615",
+          "DAL",
+          "MTL",
+          "2026-12-28T00:00:00Z",
+          2,
+          3,
+          "OT",
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020615.HTM"
+        ],
+        [
+          "2026020616",
+          "BOS",
+          "NJD",
+          "2026-12-28T00:00:00Z",
+          4,
+          1,
+          "REG",
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020616.HTM"
+        ],
+        [
+          "2026020617",
+          "OTT",
+          "NYI",
+          "2026-12-28T00:00:00Z",
+          1,
+          2,
+          "REG",
+          "https://www.nhl.com/fr/news/senateurs-islanders-resume-match-27-dec-2026"
+        ],
+        [
+          "2026020618",
+          "COL",
+          "ANA",
+          "2026-12-28T01:00:00Z",
+          3,
+          4,
+          "REG",
+          "https://www.nhl.com/avalanche/news/game-recap-12-27-26"
+        ]
+      ],
+      "hash_basis": "UTF-8 compact JSON rows array, no newline. Hash covers normalized evidence, not source pages.",
+      "verification": "Matched seven unique IDs to the pinned CT schedule, verified four NHL game summaries by number, final and goal sequence and three official NHL or team recaps by date and matchup where numbered summaries were inaccessible. Ottawa used the NHL French recap excerpt. Cross-foot by game and by side. Two overtime winners. No book treatment assumed.",
+      "disposition": "Administrative final coverage only. The two-goal difference between regulation and final totals makes the missing terms material. No market settlement, direction, push or outcome score assigned."
+    },
+    "cutoff_test": {
+      "source": "Pinned check and schedule under evidence. Python in memory twice, identical outputs.",
+      "method": "On each date convert scheduled UTC to Chicago, take all seven members and vary the supplied first_puck_utc over each member start once, including repeated times. In the pinned synthetic baseline replace official IDs, captured IDs and cloned constituent IDs with the complete roster. Set all quote and feature times to minimum minus one second. Separately move only direct capture or only feature to the exact scheduled minimum. Run validate_manifest as supplied and again with first_puck_utc recomputed from the complete schedule.",
+      "by_date": {
+        "2026-12-27": {
+          "first": "2026-12-27T20:00:00+00:00",
+          "trials_per_mode": 7,
+          "outcomes": {
+            "valid": {
+              "supplied_start_accepts": 7,
+              "scheduled_minimum_accepts": 7
+            },
+            "quote_at_cutoff": {
+              "supplied_start_accepts": 6,
+              "scheduled_minimum_accepts": 0
+            },
+            "feature_at_cutoff": {
+              "supplied_start_accepts": 6,
+              "scheduled_minimum_accepts": 0
+            }
+          }
+        },
+        "2026-12-28": {
+          "first": "2026-12-28T19:00:00+00:00",
+          "trials_per_mode": 7,
+          "outcomes": {
+            "valid": {
+              "supplied_start_accepts": 7,
+              "scheduled_minimum_accepts": 7
+            },
+            "quote_at_cutoff": {
+              "supplied_start_accepts": 6,
+              "scheduled_minimum_accepts": 0
+            },
+            "feature_at_cutoff": {
+              "supplied_start_accepts": 6,
+              "scheduled_minimum_accepts": 0
+            }
+          }
+        }
+      },
+      "valid_accepts_both": 14,
+      "invalid_cases": 28,
+      "invalid_accepts_supplied": 24,
+      "invalid_accepts_scheduled_min": 0,
+      "interpretation": "The synthetic checker trusts its input time. Derive the minimum independently and reject discrepancies before admission. Repeated positions are deterministic controls, not independent observations, real violations or an incidence estimate. No production assessment or change."
+    },
+    "delta": "New final coverage documented for one previously blocked date. Eligible dates unchanged at zero. No December 28 original package located yet."
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing",
+    "spread": "Original Oct 25 checkpoint already replayed. Original quote time, book coverage and void rules still missing. Recent V11 archived receipts label saved inputs unverified. They cannot establish direct original quote times or exact historical V15 issuance.",
+    "spread_release": "NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25",
+    "source_tag": "GS_SPREAD_DAY0_V1_RESEARCH",
+    "ledger_requirements": "Original per-game predictions with release digest, event joins, as-of features and golden parity verified before outcomes."
+  },
+  "P0": "No authenticated operational receipt and independent readback for these records.",
+  "P3_P4": {
+    "primary": "Integer split minus market-sum Poisson three-category Over/Under/Push Brier with equal slate weights. V14 original audit only, parity matched secondary. Exact V15 only upon original verification. Threshold and half-goal zero legal push controlled by settlement.",
+    "decision": "A negative matched mean favors split. Only legal settlement counts. Use 10000 paired date bootstrap draws with seed 20261204 for a 95% interval when supported. No release comparison possible this slot.",
+    "historical": "Prior 728 season-forward slates (2022–25) at constituent sums, descriptive. Brier 0.544280 Poisson, 0.544422 split, 0.546364 parity, 0.547164 V14 audit. Split minus baseline +0.000142. Separate 536-slate clone and eight historical boards excluded from prospective evidence. No new model fit, independent holdout or performance observation."
+  },
+  "P5": "No application handoff supported. Await paired evidence.",
+  "unavailable": [
+    "Prospective Brier, log loss, calibration, uncertainty interval and independent outcome performance",
+    "Price-dependent or actual cash results",
+    "Operational sync"
+  ],
+  "next": "Verify a December 28 original same-book direct pair and seven two-sided constituent pairs for 2026020619–2026020625, all before 19:00Z with at most 300 seconds between captures, explicit rules and pre-outcome digest manifest. Review earlier dates only on new original evidence. Continue original October 25 terms and exact issued V15 provenance."
+}
