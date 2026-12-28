@@ -1,0 +1,53 @@
+{
+  "date_alias_gate_passed": true,
+  "date_stats": {
+    "Date": {
+      "format": {
+        "iso_date": 8909
+      },
+      "maximum": "2025-06-22",
+      "minimum": "2018-10-16",
+      "outer_whitespace": 0,
+      "status": {
+        "valid": 8909
+      }
+    },
+    "_date": {
+      "format": {
+        "iso_date": 8909
+      },
+      "maximum": "2025-06-22",
+      "minimum": "2018-10-16",
+      "outer_whitespace": 0,
+      "status": {
+        "valid": 8909
+      }
+    }
+  },
+  "evidence_class": "date-column integrity, no model or fit validation",
+  "exact_positions_one_based": [
+    2,
+    59
+  ],
+  "fit_chronology_established": false,
+  "header_sha256": "7c8dd930f10c3c91c273afb58ef18fcf010c9d1e744d4d16b72dba86623550cb",
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "noncomparable_pairs": 0,
+  "preferred_column_not_selected_by_outcomes": true,
+  "raw_value_pairs_equal": 8909,
+  "records_framed": 8909,
+  "semantic_columns": [
+    "Date",
+    "_date"
+  ],
+  "source_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "tests": {
+    "date_semantic_fixtures": 6,
+    "deterministic": true,
+    "source_unchanged": true
+  },
+  "valid_date_pairs_different": 0,
+  "valid_date_pairs_equal": 8909
+}
