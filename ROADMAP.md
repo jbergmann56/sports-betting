@@ -1130,3 +1130,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check the six remaining NHL forecast windows at 22:23 UTC. [December 28 evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Verify the six NHL evening forecast windows at the 22:53 UTC checkpoint. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Verify the five 6 p.m. NHL starts and late game at the 23:23 UTC checkpoint. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Record the final scheduled pregame check before five December 28 evening starts. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).

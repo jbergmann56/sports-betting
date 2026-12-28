@@ -151,3 +151,11 @@ Detroit–Buffalo, Nashville–Florida, Edmonton–Washington, Tampa Bay–Carol
 No new complete Day-0 OU V1/V15 Conditional Count V6 pair was verified. Dated local paths and Drive yielded no matching export, recent betsheet turns exposed zero attachments, and live catalog filters matched zero of 2 NHL pipeline runs, 17 NHL model runs and 558 NHL scores. Coverage remains 0/7 today and five overall. Recheck the five early games immediately before the scheduled starts. No interim holdout scoring or change in model authority. The historical v0.1 replay remains blocked.
 
 All seven game identity and status checks and all 34 scoped NHL research tests passed.
+
+## Last scheduled check before five evening starts · 23:53 UTC
+
+The [NHL feed](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T235357Z) listed Detroit–Buffalo, Nashville–Florida, Edmonton–Washington, Tampa Bay–Carolina and San Jose–Winnipeg as pregame at 23:53:57 UTC. Each was scheduled for 00:00 UTC. Los Angeles–Vancouver was also pregame, scheduled for 02:30 UTC. Vegas–Minnesota remains UNSCORED. All IDs, ordered teams and starts matched. The [per-game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T235357Z.csv) preserves each last pregame check. Raw response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T235357Z. SHA-256 a6d3ef89e195255b88c52c36efa17ca7d9699a15581c59f04c0bb7c442e64807. Base 2f04d96.
+
+No newly verified Day-0 OU V1/V15 Conditional Count V6 pair. Date and event searches matched zero of 2 NHL pipeline runs, 17 native registrations and 558 scores. Local dated export paths and Drive yielded no eligible file. Recent betsheet turns exposed zero attachments. Coverage remains 0/7 today and five pairs overall. At the next check record the cutoff individually for any game confirmed underway and continue watching any delayed starts and the late game. No native outcome scoring. Historical v0.1 replay remains blocked.
+
+Seven game identity and status checks and all 34 scoped NHL research tests passed.
