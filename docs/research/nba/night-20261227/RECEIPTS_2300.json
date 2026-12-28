@@ -1,0 +1,79 @@
+{
+  "authority_value_cells_read": 7,
+  "evidence_class": "bounded workbook authority declarations; chronology unresolved",
+  "explicit_execution_receipt_recovered": false,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "selected_authority": {
+    "chronological_oos_games": 6276,
+    "data_authority": "NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv",
+    "data_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+    "development_games": 7588,
+    "effective_date": "2026-10-07",
+    "holdout_games": 1321,
+    "model_version": "NBA_MODEL_AUTHORITY_V2_V27"
+  },
+  "sheet_scans": {
+    "AUTHORITATIVE_STATUS": {
+      "dimension_present": false,
+      "formula_elements": 0,
+      "max_row": 200,
+      "nonempty_a1_a40_labels": 17,
+      "performance_value_cells_read": 0,
+      "provenance_label_rows": {
+        "final_fit": [],
+        "fit_completed_utc": [],
+        "fit_record": [],
+        "fit_started_utc": [],
+        "fit_timestamp": [],
+        "holdout_game_ids": [],
+        "selected_utc": [],
+        "selection_record": [],
+        "selection_timestamp": [],
+        "split_membership": [],
+        "trained_through": [],
+        "training_cutoff": [],
+        "training_end": [],
+        "training_game_ids": []
+      },
+      "serialized_cell_elements": 2200,
+      "xml_sha256": "b7ea461072ef17825ee0f401c4b73fea5e72d221e2fbe3a5d47920cdd72c97e9"
+    },
+    "VALIDATION": {
+      "dimension_present": false,
+      "formula_elements": 0,
+      "max_row": 200,
+      "nonempty_a1_a40_labels": 15,
+      "performance_value_cells_read": 0,
+      "provenance_label_rows": {
+        "final_fit": [],
+        "fit_completed_utc": [],
+        "fit_record": [],
+        "fit_started_utc": [],
+        "fit_timestamp": [],
+        "holdout_game_ids": [],
+        "selected_utc": [],
+        "selection_record": [],
+        "selection_timestamp": [],
+        "split_membership": [],
+        "trained_through": [],
+        "training_cutoff": [],
+        "training_end": [],
+        "training_game_ids": []
+      },
+      "serialized_cell_elements": 2200,
+      "xml_sha256": "b18f956f5c5047f509b0e2973648592de67d0f7b7bb90316519c09e4c1a0bf3c"
+    }
+  },
+  "split_membership_verified": false,
+  "tests": {
+    "deterministic": true,
+    "effective_date_not_fit": true,
+    "positive_field_fixtures": 2,
+    "rejected_cell_type_fixtures": 2,
+    "source_unchanged": true
+  },
+  "validation_value_cells_read": 0,
+  "workbook_sha256": "3a19e8ac08734764237cecde64738dc190b72325686c47b9dee4045da0ec0588"
+}
