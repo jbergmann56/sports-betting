@@ -143,3 +143,11 @@ The six evening games remain pregame. The [ledger](../reproduction/nhl-2026-12-0
 No complete new Day-0 OU V1/V15 Conditional Count V6 pair surfaced. The live database filters matched zero of 2 NHL pipeline runs, 17 NHL model runs and 558 NHL scores. The dated local export and Drive searches returned no matching native file. The recent betsheet turns returned zero attachments. Verified coverage remains 0/7 today and five overall. The next deadline is the 6 p.m. group. Native outcomes remain sealed and the v0.1 replay remains blocked.
 
 All seven game identity and status checks and all 34 scoped NHL research tests passed.
+
+## Pre-start check · 23:23 UTC
+
+Detroit–Buffalo, Nashville–Florida, Edmonton–Washington, Tampa Bay–Carolina and San Jose–Winnipeg were still pregame for their 6 p.m. Central starts. Los Angeles–Vancouver remains scheduled for 8:30 p.m. Vegas–Minnesota remains closed and UNSCORED. All seven game IDs, ordered teams and scheduled starts matched. The [per-game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T232356Z.csv) preserves each last pregame check. [Official status](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T232356Z) retrieved 2026-12-28T23:23:57.340291+00:00, SHA-256 0b5ecb32809d850a93edf0515e67d242835b14200caa0e779aa88b2411fc71f7. Raw response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T232356Z. Base ef4699b.
+
+No new complete Day-0 OU V1/V15 Conditional Count V6 pair was verified. Dated local paths and Drive yielded no matching export, recent betsheet turns exposed zero attachments, and live catalog filters matched zero of 2 NHL pipeline runs, 17 NHL model runs and 558 NHL scores. Coverage remains 0/7 today and five overall. Recheck the five early games immediately before the scheduled starts. No interim holdout scoring or change in model authority. The historical v0.1 replay remains blocked.
+
+All seven game identity and status checks and all 34 scoped NHL research tests passed.
