@@ -1126,3 +1126,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Recheck the six open NHL totals windows at the December 28 afternoon checkpoint. [Run analysis](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Refresh NHL evening pregame source coverage at the 20:53 UTC checkpoint. [Run record](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Check recently modified NHL native export and receipt filenames independent of date naming. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Verify December 28 evening NHL enrollment status at the 21:53 UTC check. [Evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
