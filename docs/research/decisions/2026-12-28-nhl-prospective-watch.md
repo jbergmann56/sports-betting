@@ -59,3 +59,11 @@ The [external comparison ledger](../reproduction/nhl-2026-12-04/momentum_dec28_p
 Base a919c5d. Reproduce with the [December 19 extractor](2026-12-19-nhl-momentum-pregame-paired.md), switching the date, PuckCast filename and expected count to December 28 and seven. Remove the check for pending publisher decisions because the page already displays selections. Keep every pregame time, team, identity and probability check. Full responses and per-source receipts reside in Gambling/outputs/NHL_WINDOW_CHECK_20261228T175337Z. The [publisher page](https://www.renenunez.dev/nhl/games) was saved at 17:53:40.966813 UTC, SHA-256 bf867269356bcfed545939fd71b84cdc8a5189600f26834cb95cfc7567fa8262. The [official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T175337Z) was saved at 17:53:41.462324 UTC, SHA-256 31dad465dd3b28e11cf28bbfdf6b75681363bb20fb57ca528d7501270da43b12.
 
 All seven external forecasts passed identity, pregame and probability checks. All 34 scoped NHL research tests passed.
+
+## Pregame check · 18:23 UTC
+
+All seven games are pregame. Vegas at Minnesota is FUT and scheduled for 19:00 UTC. The [game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T182351Z.csv) preserves first and latest checks. All IDs, ordered teams and starts matched the prior ledger. [Official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T182351Z) retrieved at 2026-12-28T18:23:52.045350+00:00, SHA-256 67b8e0b1451208f9c2c62f2be9d5b4b8e53225f9ece8025cca5689e9af18b657. Full response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T182351Z. Base 27eb91e.
+
+No additional pair qualified. The same live database filters matched zero of two NHL pipeline runs, 17 native model runs and 558 scores. Dated filenames under repository data, Gambling and Downloads yielded no new export. Drive returned zero matches and the recent betsheet turns exposed zero attachments. The seven-game external moneyline comparison remains frozen. Native totals coverage stays at 0/7 today and five overall. All seven enrollment cutoffs remain open. Recheck the original Day-0 OU V1 and V15 Conditional Count V6 distributions and their delivery receipt before 19:00 UTC. No interim performance test. Historical v0.1 replay remains blocked.
+
+All seven schedule identity checks and all 34 scoped NHL research tests passed.
