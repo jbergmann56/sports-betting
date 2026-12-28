@@ -1124,3 +1124,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Record the Vegas–Minnesota native totals cutoff and six remaining December 28 enrollment windows. [Cutoff analysis](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Confirm six evening NHL enrollment windows and preserve the afternoon cutoff. [Coverage ledger](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Recheck the six open NHL totals windows at the December 28 afternoon checkpoint. [Run analysis](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Refresh NHL evening pregame source coverage at the 20:53 UTC checkpoint. [Run record](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).

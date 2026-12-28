@@ -103,3 +103,11 @@ Six games remain pregame. Five start at 6 p.m. Central and Los Angeles at Vancou
 No complete, newly issued Day-0 OU V1 and V15 Conditional Count V6 pair was found. The date and event filters matched zero rows among 2 NHL pipeline runs, 17 model registrations and 558 scores. Dated local and Drive searches found no new native export, and recent betsheet turns exposed zero attachments. Coverage remains 0/7 today and five verified overall. Continue checking the six open games for original paired distributions and receipts. No holdout results accessed or scored. Historical v0.1 replay remains blocked.
 
 Seven game identity and status checks and all 34 scoped NHL research tests passed.
+
+## Pregame coverage · 20:53 UTC
+
+The [official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T205353Z) confirms six games are pregame. Every ID, ordered team pair and scheduled start matches the previous check. Five games start at 6 p.m. Central and Los Angeles at Vancouver starts at 8:30 p.m. Central. Vegas at Minnesota remains closed and UNSCORED. The [game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T205353Z.csv) retains its last pregame receipt and refreshes the other six. Schedule retrieved 2026-12-28T20:53:54.102611+00:00, SHA-256 73e309b78466863611d13ec768c6cc067717e52c358e4c456ce9b1d7f7057938. Raw response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T205353Z. Base 904f1bb.
+
+No new complete Day-0 OU V1 and V15 Conditional Count V6 pair surfaced. The dated local and Drive searches found no export, recent betsheet turns returned zero attachments, and prior date and event filters matched zero of 2 NHL pipeline runs, 17 NHL model registrations and 558 NHL score rows. Coverage remains 0/7 today and five verified pairs overall. No interim holdout scoring or model change. Continue checking the six open games before their starts. The v0.1 replay stays blocked.
+
+All seven identity and status checks and all 34 scoped NHL research tests passed.
