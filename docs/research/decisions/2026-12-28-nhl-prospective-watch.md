@@ -29,3 +29,13 @@ The refreshed betsheet conversation discusses cash attribution and still exposes
 New verified native pairs 0; today 0/7; window total five. No missed cutoff for today's slate. The first deadline remains VGK at MIN at 19:00 UTC. Continue seeking the complete paired release probabilities and independent receipt. No interim holdout score or model change. The historical v0.1 replay remains blocked.
 
 Verification passed seven identity checks and all 34 scoped NHL research tests.
+
+## Pregame recheck · 20261228T165354Z
+
+Base 76bbde0. Seven of seven [schedule entries](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T165354Z) matched by ID, teams and start time, all FUT. The [ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T165354Z.csv) records each game's first and latest check. Raw response at Gambling/outputs/NHL_WINDOW_CHECK_20261228T165354Z/schedule.json, SHA-256 74ADBF79552F09E29DF8358490AF2310C23BE9B755531547DE14B9A88AAC8BB3.
+
+The live source catalog contained 442 records with NHL in the original filename, archive member path or provenance. The latest registration in that subset was December 23 at 05:23:37 UTC. None were registered on December 28. This checks source registrations in addition to the prior read-only queries, which again found zero slate matches among 2 NHL pipeline runs, 17 native model runs and 558 scores. The recent betsheet turns exposed zero attachments. Drive and dated local filename searches yielded no new NHL forecast export.
+
+Still 0/7 qualifying pairs for the slate, five verified across the window. The 98-score delivery summary lacks the complete Day-0 OU V1 and V15 Conditional Count V6 distributions and source receipts. No game has missed its cutoff today. Next deadline is Vegas at Minnesota, 19:00 UTC. No interim outcome comparison. The v0.1 replay remains blocked.
+
+Verification passed seven game identity checks and all 34 scoped NHL research tests.

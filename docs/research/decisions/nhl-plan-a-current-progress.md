@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · 20261228T162402Z.** Seven games remain pregame. The betsheet delivery, its linked status page and the live run catalog yielded zero complete Day-0/V15 pairs. Next deadline is **Vegas at Minnesota at 1 p.m. Central**. [Latest evidence and per-game checks](2026-12-28-nhl-prospective-watch.md).
+**Current run · 20261228T165354Z.** All seven games remain pregame. The live database has 442 NHL-tagged source records, the latest registered December 23. No complete December 28 pair was verified. Next deadline is **Vegas at Minnesota at 1 p.m. Central**. [Source check and per-game ledger](2026-12-28-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
