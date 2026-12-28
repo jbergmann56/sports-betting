@@ -1,0 +1,69 @@
+# December 27 night opening — original input scope
+
+N27-1/N27-3source lead follows preanalysisplan b53e0baa48a9183d8d52476576e7534a5d7c8ee0,baseline c0b5bfb252195bbee0ffbbd9ef907d1b390d9295. December27 22:00America/Chicago opening;keep nightidentity throughDecember28 06:00. Required evaluator,latestPLAN_B finalitem,probabilitycontract andreportinginstructions readfirst. PR26closed/unmerged,historical only. Planrecorded andverifiedbeforeanalysis;noopeninggap.
+
+## Objective, hypothesis and method
+
+Seek original415stored2023P7calibration tuples matching trainingSHA e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891. Hypothesis:savedoriginaltrees contain an exacttupleexport oritsproducerpointer. Inspect connected-source inventories andreceipt-bound model/input scope,without fitting/regeneratingfeatures. Distinguish R1postseasonexports fromP7regular+postseason tuples. BaselineP7tuplehashunreproduced;P6support2851alreadyrecovered. No repeated119pairedperformance orcompletedfeaturediagnostics.
+
+## Exact sources and bounded coverage
+
+|Saved tree|Drivefolder|Complete listed scope|
+|---|---|---:|
+|phase7_sources_20261219|1EjKIbX-TRLDBKiAIejngjzfRWLUuugLE|2files:week11receipt/body|
+|research_20261218|1kNqPYGyFAaxna0g1HjNdhnmuLIYeYQnr|3children:sources,validation,evaluation1|
+|validation|1TOunn88yC7YV99w9NCrPUpSHz7ocUk5w|15files|
+|evaluation1|1TOd3DuAEDQTzV7cAyFZLY_lPRnVzXvui|15files,metadataonly|
+|sources|1MnMvhr3tDAKrYrynHqrDSoBvZlDam8lc|352entries across2pages:176receipts/176gzipfiles|
+
+Pagination completed before any boundedabsence statement. No dedicated tupleexport appears among listednames. Compressedsourcebodies were not searchedinternally;no globalabsence claim. Metadata inventory and13file/160sourcereceipt pointers are preserved safely. Do not equate352listedentries with352downloaded/verifiedpayloads.
+
+Downloaded originalvalidation research_receipt.json1-wWGfz2vPR7DRnjeKpFIl5_o0UOBbPHm:19037bytes/SHA2565d1f6df9ed21e282c7f95b28acfe560adb426ad3a2d1936c471e60a8e26fff03;parameters.json1MpIlOhZG6AhmoynIpjKb4qbljk1E2SIn:477bytes/SHA256c24438cbf5e3bc4e5eee7f15e53016cc8a5abf42dd551a53fb2dd0f54766981e;independent_check.json1wXIEWyNUxiXcFVbgSmBid_rcpitWejbR:626bytes/SHA256cc204b06d377c219d9fa9eeab0381996364131c473eee846a6cca7d433271506. Originalholdout.csv reused fromrecoveredinputs afterexactreceiptpin e8575ace5a7895e7ce473e756d065d04dcfdabb6e343180c9730ebd453d06c3a verified.
+
+## Input-scope findings
+
+|Comparison|Verified result|Interpretation|
+|---|---|---|
+|Parameteridentity|NCAAFB_BOWLS_SRS_PFPA_20261218_R1,productionNO|NotP7calibrationtupleexport|
+|R1training/holdout|274/119rows|Existingpostseasonstudy,notnewvalidation|
+|2023holdoutIDrows|41|374fewer than415P7targetrecords;not41verifiedP7tuples|
+|Holdoutfeatures|srs/slope/z/pfpa,notP6strength/pointsseven-fieldtuples|No fieldsubstitution orregeneration|
+|Original2023P7tupleexportrecovered|No|Exacttuple/hashgap remains|
+
+ReceiptdeclaresfinishedDecember18 20:04:39.236744UTC andscopeOUTCOME_ONLY_RETROSPECTIVE_NO_HISTORICAL_BOVADA_PRICES. ItsmodelSHA andparametersfilepinmatch. Numericalperformance inthisoldR1receipt wasnotadopted orrerun.
+
+Sampled2023_8.json.receipt1Wj8U9rVOAQd9bboBC2ovgpEL_OOSY8I9:270bytes/SHA256e492f73a6cbe237f36eecb6cb5fd3b888fd8841f7c3a5f852b86ee3a1abc8bb9 matchesresearchreceipt sourcepin. It declaresobserved2026-12-18T19:55:01.996775UTC for2023week8ESPNendpoint;bodypin47b57012ecd22e7b09f64f32ad02b6ca60bddc8fb91510d2a60aea6c7a88f5c1. Thisisretrospectivesourcecapture,not2023pregameavailability. Bodyitselfnotdownloaded. Phase7week11receipt9457632cb36eb024e7f405d38f3f8928411bca0bd7c2e2a947f9062fd30c5dbc declaresDecember20 04:43:13.776573UTC observation for2026week11;no2023tuplepointerthere.
+
+## New outcome-source lead, not admission
+
+Dailyrootnow31entries(previous29),includinglaterActive reviewfolders20261226T140443230326Z and20261226T204149885840Z. December26datedfoldernow2runs(previous1),new20261226T133003Z_a75c6d95 atDrive1XL8hkF401QFNOYm60XGPHA3KC21zIVfQ. NoDecember27datedchildlisted.
+
+Recoveredlatestreview.json1x0X7jK6vPRMvo_tHkqIeSQSuHA3oiu8n:6012bytes/SHA256d450f654f22592b5e44c93fc2cf28705645836d30650ec86cf8f67d4c0f8a0cb;checkedDecember26 20:41:51.861424UTC. ItdeclaresActiveNCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220,10verified/20pending/1identity-startchange across31reportedstates. Do notreplace34gamePlanBdenominatorwiththis31statesummary. No gradesadopted.
+
+Latestsourcepointer:observed2026-12-26T13:30:04.234626UTC,ESPNpostseason2026week1,bodySHA2dfcd3b99fb437b4010e444da8505cc23ac9398482c2aeebaf33c73d2f401a21,parentreceiptSHA dfa3129e38120e3cfbf22324c5a59f0e9d2cfffb9ab8e39f03a220a50b43475e. Sourcebody/receiptchainand34gameroster joinsnotyetverified. Newrunfoldermetadata inspected,accountartifactsnotopened.0newgamesadmitted/0newperformancescores;candidatefinalcoverage remainsunavailable untiloriginalbodyrecovery. Existing10admitted/23pending/1quarantine unchanged,notanassertionthatnewbodyhasnonewfinals.
+
+## Identity, timing, numerical baseline and uncertainty
+
+P6NCAAFB_JOINT_ANALOG_P6_20261219_V1,P7NCAAFB_P7_JOINT_TILT_20261219_V1 frozen. DeclaredpostseasonfeaturecutoffDecember15 22:18:26UTC,manualquoteDecember20 03:41:49UTC,P7forecast04:48:28.347240/seal04:48:29.002828UTC. Activeretainsseparate13:45:26UTCquote/17:56:59.454892UTCfreeze. Independentfeature/training/quote/forecastpossession unresolved;scheduledstartsnotobservations.
+
+Priorrecorded-lockdecisiveBrier,n10each,notrescored:
+
+|Market|P6|P7|Same-price market|
+|---|---:|---:|---:|
+|ML|0.240552|0.241449|0.180895|
+|Spread|0.338015|0.342881|0.246815|
+|Total|0.225356|0.231722|0.248936|
+
+P7−marketspread+0.096066nominal95%[+0.006843,+0.195727];allP7−P6Brierintervalsspan0. Smallrecorded-locksample/dependence/timinglimits. Newcalibration/error/return/prospectivevalidation/actualcashmetrics unavailable. Deterministicidentityandcoverageaudit isretrospectivesourceevidence,notnewperformance orpromotion support. Probabilityeligibility/statuses unchanged;nofill,fit,newodds,wager,cashP&Linference ormodeldataimportclaim.
+
+## Tests, full plan and next action
+
+Threefocusedmethods pass,0skips:wrongparameterbinding/modelidentity rejection;41postseasonrowsnotpromotedto415tupleexport;duplicateIDrejection. Real-inputauditpassesoriginalreceipt/parameter/holdout/sample-source/reviewhashchecks andbindsR1scope. Night3unique methods;previousnight43notrerun. Safecode/evidence/docs synchronized;exactreadback/HEAD andavailablechecks inspectedafterpublication. Emptyworkflow/statuslistsnotCIpassed.
+
+N27-1boundednamed-treeinventory/scopeauditcomplete,butoriginalP7tuplesunrecovered. N27-2independentchronology/runtimeopen. N27-3neworiginalsourceleadfound,body/rosteradmissionpending. N27-4openingplanpublished/checkpointongoing/December28closepending. BroadB1segmentation/B2spread/B3ML/B4totals/B5validation/B8probability-eligibility Partial;B6portfolio/sizing/B7promotion Pending.
+
+Existingblockers:originalmanualwriter;3historicalP6runtimepins;P7calibrationtuples/independentfeatureavailability;Activefitidentity;independenttiming;4Nov2manifestvariants;Week11producer/status/finalizedbundle;Texas–Wakecrosswalk;quarantine401874411startchange01:30→01:40UTC. P6supportpayloadrecovered. No userinputrequiredfornextboundedtask.
+
+NEXT N27-3a recovernewrun run_receipt.json1fevaZVezswAZUaG_bCv5umbJZ3HcdlQZ andsources.json1_D-RoXNfNtYr9gZZ7yu-faRneI4mBNOQ,followexactoriginalespn_bowls body1L5VBS2iRBWboTqum1xVxJCWWqBWvcNyi/hashpins;verifyreceiptreference/archivebindingbefore34gameidentity/start/finalscreen. Admitonlyneweligiblefinals;do notuseActive31summaryasrosterorrescoreprior10. Keepquarantinewithoutindependenttiming. No featurefit/regeneration orpolicychange.
+
+[Safe result](evidence/input_scope_20261227.json) · [Inventory](evidence/recovery_inventory_20261227.json) · [Auditor](../../../scripts/research/n27_input_scope_audit.py) · [Tests](../../../scripts/research/test_n27_input_scope_audit.py)

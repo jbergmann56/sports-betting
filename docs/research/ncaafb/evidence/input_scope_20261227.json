@@ -1,0 +1,68 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-1",
+  "model_scope": {
+    "version": "NCAAFB_BOWLS_SRS_PFPA_20261218_R1",
+    "training_rows": 274,
+    "holdout_rows": 119,
+    "is_p7_tuple_export": false
+  },
+  "holdout_scope": {
+    "total_rows": 119,
+    "year2023_rows": 41,
+    "columns": [
+      "year",
+      "id",
+      "start",
+      "cutoff",
+      "srs",
+      "slope",
+      "z",
+      "pfpa",
+      "total",
+      "margin",
+      "pred_margin",
+      "pred_win",
+      "pred_total",
+      "win",
+      "margin_baseline",
+      "margin_candidate",
+      "total_baseline",
+      "total_candidate",
+      "win_baseline",
+      "win_candidate"
+    ],
+    "target_p7_2023_rows": 415,
+    "dedicated_p7_seven_field_tuple_export": false,
+    "missing_target_rows_if_only_these_ids_used": 374
+  },
+  "research_finished": "2026-12-18T20:04:39.236744+00:00",
+  "receipt_source_count": 160,
+  "receipt_file_count": 13,
+  "sampled2023_source_observed": "2026-12-18T19:55:01.996775+00:00",
+  "sampled2023_source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2023&seasontype=2&week=8&groups=80&limit=500",
+  "sampled2023_source_body_sha256": "47b57012ecd22e7b09f64f32ad02b6ca60bddc8fb91510d2a60aea6c7a88f5c1",
+  "sampled_source_pin_matches_research": true,
+  "newer_review": {
+    "version": "NCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220",
+    "checked": "2026-12-26T20:41:51.861424+00:00",
+    "reported_verified": 10,
+    "reported_states": {
+      "FINAL": 10,
+      "IDENTITY_OR_START_CHANGED": 1,
+      "PENDING": 20
+    },
+    "latest_source": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-26T13:30:04.234626+00:00",
+      "sha256": "2dfcd3b99fb437b4010e444da8505cc23ac9398482c2aeebaf33c73d2f401a21",
+      "receipt": "dfa3129e38120e3cfbf22324c5a59f0e9d2cfffb9ab8e39f03a220a50b43475e",
+      "run": "20261226T133003Z_a75c6d95"
+    },
+    "cohort_adopted": false,
+    "source_body_recovered": false
+  },
+  "p7_tuple_export_recovered": false,
+  "features_regenerated": false,
+  "new_performance_computed": false
+}

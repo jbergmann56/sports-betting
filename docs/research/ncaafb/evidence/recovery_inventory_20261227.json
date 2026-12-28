@@ -1,0 +1,209 @@
+{
+  "folders": [
+    {
+      "id": "1EjKIbX-TRLDBKiAIejngjzfRWLUuugLE",
+      "files": [
+        {
+          "id": "1bciV0jm8xqrnBkmsNGfWRxXdnRe__MVp",
+          "name": "week11_receipt.json",
+          "type": "file"
+        },
+        {
+          "id": "1pHET4wlktf1_EviuZWG4xeLCKAqW3DyO",
+          "name": "week11.json",
+          "type": "file"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "id": "1kNqPYGyFAaxna0g1HjNdhnmuLIYeYQnr",
+      "files": [
+        {
+          "id": "1MnMvhr3tDAKrYrynHqrDSoBvZlDam8lc",
+          "name": "sources",
+          "type": "folder"
+        },
+        {
+          "id": "1TOunn88yC7YV99w9NCrPUpSHz7ocUk5w",
+          "name": "validation",
+          "type": "folder"
+        },
+        {
+          "id": "1TOd3DuAEDQTzV7cAyFZLY_lPRnVzXvui",
+          "name": "evaluation1",
+          "type": "folder"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "id": "1TOunn88yC7YV99w9NCrPUpSHz7ocUk5w",
+      "files": [
+        {
+          "id": "1wXIEWyNUxiXcFVbgSmBid_rcpitWejbR",
+          "name": "independent_check.json",
+          "type": "file"
+        },
+        {
+          "id": "1-wWGfz2vPR7DRnjeKpFIl5_o0UOBbPHm",
+          "name": "research_receipt.json",
+          "type": "file"
+        },
+        {
+          "id": "1WHMScy3qt4VCXIbNbk6uz4dzYjbzTSnD",
+          "name": "holdout.csv",
+          "type": "file"
+        },
+        {
+          "id": "1313I9dy8NoYHJFV6KSpnwjwkG1My8g2g",
+          "name": "schedule_2025.csv",
+          "type": "file"
+        },
+        {
+          "id": "1H5dGbwh2HUyDlF9_aDWKmpTnDqKOhZ7d",
+          "name": "schedule_2024.csv",
+          "type": "file"
+        },
+        {
+          "id": "1oJ2rlagN3mMAfjZYlm8WEhLRSZO43Q4o",
+          "name": "schedule_2023.csv",
+          "type": "file"
+        },
+        {
+          "id": "1MpIlOhZG6AhmoynIpjKb4qbljk1E2SIn",
+          "name": "parameters.json",
+          "type": "file"
+        },
+        {
+          "id": "1jr7I2Z8AZykEJkEC6hg8S_WKTtYM21_D",
+          "name": "training.csv",
+          "type": "file"
+        },
+        {
+          "id": "1js24n_HiTX7oVZYLm7o3eJPih2vhCaiH",
+          "name": "schedule_2022.csv",
+          "type": "file"
+        },
+        {
+          "id": "1z_fCRdHd2r1hpAwz_FAv5dKZw2ZI_nl5",
+          "name": "schedule_2021.csv",
+          "type": "file"
+        },
+        {
+          "id": "1OFMRgQY4j-FP9AIaPG3jWla-qKNDm0BN",
+          "name": "schedule_2019.csv",
+          "type": "file"
+        },
+        {
+          "id": "1bnCHaOHW4xevLmcEvADr7lBqoDQtBUXf",
+          "name": "schedule_2018.csv",
+          "type": "file"
+        },
+        {
+          "id": "1P2TZbPGXh85tYfpGlY2XrQ-iNrPUBUuy",
+          "name": "schedule_2017.csv",
+          "type": "file"
+        },
+        {
+          "id": "1eM3_gPDy_3qJ54KwY7dTDjIjur_Ips7l",
+          "name": "schedule_2016.csv",
+          "type": "file"
+        },
+        {
+          "id": "141LuuaIlOtU1J3Rup7PpCla_wRaK5FdC",
+          "name": "schedule_2015.csv",
+          "type": "file"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "id": "1TOd3DuAEDQTzV7cAyFZLY_lPRnVzXvui",
+      "files": [
+        {
+          "id": "1xb3OAa5ZMr1l_65rwoWHh71eAw_bIR8b",
+          "name": "independent_check.json",
+          "type": "file"
+        },
+        {
+          "id": "1WIWZSaBjfOPQdHMF81_pDf2xe1yqWC9S",
+          "name": "research_receipt.json",
+          "type": "file"
+        },
+        {
+          "id": "13VwW6Hfx7hIl0PdlbDLt7UgsZudzPE2R",
+          "name": "holdout.csv",
+          "type": "file"
+        },
+        {
+          "id": "1KFLsAQ0y2gQblIxItzjLH0VkD-wiJa5h",
+          "name": "schedule_2025.csv",
+          "type": "file"
+        },
+        {
+          "id": "10bFwGyYTou7QTIReqD1FexeDQGWazI53",
+          "name": "schedule_2024.csv",
+          "type": "file"
+        },
+        {
+          "id": "1ADf_5MKtvUWUMx7QYgCw-a4_8KuK4B0n",
+          "name": "schedule_2023.csv",
+          "type": "file"
+        },
+        {
+          "id": "1KMjrIn0b1JvMfv6WnW3Jk3edqGgJJ6Q8",
+          "name": "parameters.json",
+          "type": "file"
+        },
+        {
+          "id": "1D1Y9wWdDomYZrNPVUmppAyBp9wsI5riC",
+          "name": "training.csv",
+          "type": "file"
+        },
+        {
+          "id": "1QsE5CCXU6_z5Qetm56HZty-T1gvYHgLi",
+          "name": "schedule_2022.csv",
+          "type": "file"
+        },
+        {
+          "id": "156GD_Ixz7r4reF2APk7IAjOs0vyq50AB",
+          "name": "schedule_2021.csv",
+          "type": "file"
+        },
+        {
+          "id": "1qg-AZxrOZF-KOy20uelJmESwC7JUxcgi",
+          "name": "schedule_2019.csv",
+          "type": "file"
+        },
+        {
+          "id": "1FbQEvNlJ2OH0Psd_00lnXXla1spHoc1W",
+          "name": "schedule_2018.csv",
+          "type": "file"
+        },
+        {
+          "id": "1gOCglzTSanLeEF82awbGl5oCLSA52Gxg",
+          "name": "schedule_2017.csv",
+          "type": "file"
+        },
+        {
+          "id": "1mzIANYh-hcBb4vCyhTXr_dE8FWpEhdwm",
+          "name": "schedule_2016.csv",
+          "type": "file"
+        },
+        {
+          "id": "15pqChBw4VhoGFTw573t3FfJ96T1R_Tc6",
+          "name": "schedule_2015.csv",
+          "type": "file"
+        }
+      ],
+      "complete": true
+    }
+  ],
+  "source_pages": 2,
+  "source_entries": 352,
+  "source_receipts": 176,
+  "source_gzip": 176,
+  "source_other": [],
+  "source_pagination_complete": true
+}
