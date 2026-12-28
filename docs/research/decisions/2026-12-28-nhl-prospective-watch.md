@@ -39,3 +39,13 @@ The live source catalog contained 442 records with NHL in the original filename,
 Still 0/7 qualifying pairs for the slate, five verified across the window. The 98-score delivery summary lacks the complete Day-0 OU V1 and V15 Conditional Count V6 distributions and source receipts. No game has missed its cutoff today. Next deadline is Vegas at Minnesota, 19:00 UTC. No interim outcome comparison. The v0.1 replay remains blocked.
 
 Verification passed seven game identity checks and all 34 scoped NHL research tests.
+
+## December 28 · 17:24 UTC
+
+Seven games remain FUT and all identity and start checks passed. [Per-game native ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T172344Z.csv). The latest betsheet thread exposed no attachments. Dated Drive and local file searches yielded no qualifying export. The live catalog again had zero slate matches among two NHL pipeline runs, 17 model runs and 558 scores. Verified Day-0 OU V1/V15 Conditional Count V6 pairs remain 0/7 today and five overall. No cutoff missed today. Vegas at Minnesota starts at 19:00 UTC. Continue checking for the original distributions and receipts. Historical v0.1 remains blocked.
+
+New external comparison data: froze [seven PuckCast moneyline forecasts](../reproduction/nhl-2026-12-04/puckcast_dec28_pregame_ml.csv) before the earliest start. The dated publisher URL returned HTTP 404. The [current predictions page](https://puckcast.ai/predictions) contained seven December 28 records. Each matched the [official slate](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T172344Z) by NHL ID, league date, both teams and start. All probability pairs sum to one within 1e-7. The publisher version is unavailable. Grade one home-win Brier and log loss per game against the fixed 50% benchmark after official finals. No interim native holdout result or inference.
+
+Base 3bdb804. Reproduce with the [December 19 extractor](2026-12-19-nhl-puckcast-nine-pregame.md), setting the date to December 28 and count to seven. Raw responses and separate receipts are in Gambling/outputs/NHL_WINDOW_CHECK_20261228T172344Z. Schedule saved 17:23:44.880601 UTC, SHA-256 4262453180dc0dabdb819450da741073cfacc1b79cf01ace68ad554775a8fbb1. Publisher saved 17:23:59.579113 UTC, SHA-256 cca93a89325ae9d91fa5e5e4d26db54824d6f63b835d9ca0e16f7cf52fd23bd9.
+
+Verification passed both seven-game reconciliations and all 34 scoped NHL research tests.
