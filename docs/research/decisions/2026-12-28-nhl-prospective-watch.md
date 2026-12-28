@@ -19,3 +19,13 @@ The live SQLite catalog was readable in a read-only transaction. Of 2 NHL pipeli
 Zero new verified Day-0 OU V1/V15 Conditional Count V6 pairs. All seven remain open; cumulative verified count five. No deadline missed on this slate at this check. No outcome inspection or interim scoring. Keep the historical v0.1 replay blocked. Next priority is the original native ledger before VGK at MIN, 19:00 UTC. Previous-night coverage remains as documented above.
 
 Verification passed seven schedule identity checks and all 34 scoped NHL research tests.
+
+## Pregame recheck · 20261228T162402Z
+
+Seven official games remain FUT. Start times, IDs and ordered teams match the last check. The [game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T162402Z.csv) preserves first and latest checks. [Official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T162402Z), SHA-256 9B90468EF99280D27EB3C0BD00FE9ED105B1EA0538F2791F30E704C38DCD9131, archived at Gambling/outputs/NHL_WINDOW_CHECK_20261228T162402Z/schedule.json. Base 9dbfad2.
+
+The refreshed betsheet conversation discusses cash attribution and still exposes zero attachments through the thread reader. A search of files indexed on its [linked status page](https://chatgpt.com/space/page_0906d98d5f708191830d7d17c951f276) returned zero matching passages. The dated Drive and local filename checks found no new NHL forecast export. The live read-only database again had zero slate matches across two NHL pipeline runs, 17 model registrations and 558 model scores using the prior check's filters.
+
+New verified native pairs 0; today 0/7; window total five. No missed cutoff for today's slate. The first deadline remains VGK at MIN at 19:00 UTC. Continue seeking the complete paired release probabilities and independent receipt. No interim holdout score or model change. The historical v0.1 replay remains blocked.
+
+Verification passed seven identity checks and all 34 scoped NHL research tests.

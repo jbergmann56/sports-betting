@@ -1115,3 +1115,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Grade 11 frozen Dec 26 PuckCast ML forecasts and audit native enrollment. [Analysis](docs/research/decisions/2026-12-28-nhl-dec26-forecast-review.md).
 - [x] Resume the prospective NHL watch through the January 17 slate and report the previous night after each run. [December 28 pregame check](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Reconcile December 28 pregame scoring delivery with the live NHL run catalog. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Check December 28 NHL delivery references and refresh the seven pregame dispositions. [Checkpoint](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
