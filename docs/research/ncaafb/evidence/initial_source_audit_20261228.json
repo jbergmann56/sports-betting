@@ -1,0 +1,303 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-2a",
+  "run": "20261220T045207Z_e6b16565",
+  "source_files": [
+    {
+      "name": "initial_games",
+      "bytes": 2025,
+      "sha256": "c7c20a3361dc440f1979188a554030d584dc33f72450f169d8e23432082b6384"
+    },
+    {
+      "name": "first_games",
+      "bytes": 2442,
+      "sha256": "81c2bd545ec84d5e21feb09d3b98b4b633f9385a7849b238bb83d51529e4110f"
+    },
+    {
+      "name": "receipt",
+      "bytes": 4733,
+      "sha256": "beb5bfcdfe8e0b7041982f9de7de5877949fb9687ad7e66d05095cd5060a5775"
+    },
+    {
+      "name": "manifest",
+      "bytes": 1253,
+      "sha256": "9cf3d06aa03f30d61f561b1141d0508446856716bdd4f819a7b62f98d3f60e23"
+    },
+    {
+      "name": "body",
+      "bytes": 801418,
+      "sha256": "21909974720059987df107d6dcf44e9c84ccac969d0b02269ee45fc1bf219bd2"
+    }
+  ],
+  "initial_table": {
+    "rows": 34,
+    "matched_ids": 34,
+    "matched_names": 34,
+    "state": "AWAITING_NEW_SNAPSHOT",
+    "participant_start_columns_present": false
+  },
+  "first_table": {
+    "rows": 34,
+    "matched_ids": 34,
+    "matched_names": 34,
+    "state": "PENDING",
+    "participant_start_columns_present": false
+  },
+  "source_events": 47,
+  "source_final_events": 8,
+  "roster_participant_matches": 34,
+  "roster_start_matches": 34,
+  "roster_final_events": 0,
+  "checks": [
+    {
+      "espn_id": "401874407",
+      "event_date": "2026-12-21T16:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874408",
+      "event_date": "2026-12-21T19:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874409",
+      "event_date": "2026-12-22T18:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874410",
+      "event_date": "2026-12-22T22:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874411",
+      "event_date": "2026-12-23T01:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874412",
+      "event_date": "2026-12-23T19:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874413",
+      "event_date": "2026-12-23T22:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401915245",
+      "event_date": "2026-12-24T00:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874414",
+      "event_date": "2026-12-24T02:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874415",
+      "event_date": "2026-12-24T19:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874416",
+      "event_date": "2026-12-25T00:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874417",
+      "event_date": "2026-12-26T17:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874418",
+      "event_date": "2026-12-26T19:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874419",
+      "event_date": "2026-12-26T20:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874420",
+      "event_date": "2026-12-26T22:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874422",
+      "event_date": "2026-12-27T00:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874423",
+      "event_date": "2026-12-28T19:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401915453",
+      "event_date": "2026-12-28T22:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874424",
+      "event_date": "2026-12-29T19:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874425",
+      "event_date": "2026-12-29T22:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874426",
+      "event_date": "2026-12-30T02:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874427",
+      "event_date": "2026-12-30T16:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874428",
+      "event_date": "2026-12-30T20:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874429",
+      "event_date": "2026-12-31T17:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874396",
+      "event_date": "2026-12-31T19:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874430",
+      "event_date": "2026-12-31T20:45Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874431",
+      "event_date": "2027-01-01T00:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874320",
+      "event_date": "2027-01-01T17:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874342",
+      "event_date": "2027-01-01T21:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874321",
+      "event_date": "2027-01-02T01:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874432",
+      "event_date": "2027-01-02T17:00Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874433",
+      "event_date": "2027-01-02T20:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401923399",
+      "event_date": "2027-01-02T21:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874395",
+      "event_date": "2027-01-03T00:30Z",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    }
+  ],
+  "declared_chronology": {
+    "lock_sealed": "2026-12-20T04:48:29.002828+00:00",
+    "source_observed": "2026-12-20T04:52:09.429051+00:00",
+    "run_score": "2026-12-20T04:52:20.880832+00:00",
+    "review_checked": "2026-12-20T04:52:33.890181+00:00",
+    "first_roster_start": "2026-12-21T16:00:00+00:00"
+  },
+  "quarantine_game_earlier_start": "2026-12-23T01:30Z",
+  "archive_index_listed": false,
+  "independent_possession_verified": false,
+  "new_outcomes_admitted": 0,
+  "new_probabilities_or_performance": false
+}

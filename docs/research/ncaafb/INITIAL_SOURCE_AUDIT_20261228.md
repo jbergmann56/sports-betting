@@ -1,0 +1,81 @@
+# Initial P7 source binding — December 27 night, 02:00
+
+N27-2a resumes research/ncaafb-plan-b-20261129 at1d579ac65926326d277d84b7ed31276daf569e50. December28 02:00America/Chicago retainsDecember27night/openingplanb53e0baa48a9183d8d52476576e7534a5d7c8ee0. PR26closed/unmerged,historical only. Required evaluator,latestPLAN_Bfinalitem,probabilitycontract/reporting instructionsreadfirst. No plan replacement.
+
+## Objective, hypothesis and baseline
+
+Bind newly recoveredinitial-reviewtables andfirstpost-locksourcebody tooriginalfrozen34gameroster. Hypothesis:originalpayloads cansupportrecordedpre-finalidentity/startconsistency,butcannotaloneproveindependentpossessionattheirdeclaredclocks. Baselinereviewmetadataidentified34awaiting→34pendingandbody/receiptpinswithoutunderlyingpayloadjoins. Newstaticidentity/sourcebinding only;no model/feature/scorerexecution,probabilitygeneration orperformance replay.
+
+## Exact originals and recovery
+
+|Source|DriveID|Bytes|SHA256|
+|---|---|---:|---|
+|initial_review/games.csv|1tcWW0BxOKFZsTMd4v3C3uKR-XP5iwZah|2025|c7c20a3361dc440f1979188a554030d584dc33f72450f169d8e23432082b6384|
+|firstreview/games.csv|1cIWKj3gIpg-WeE6SmqDMaUxUF8fdUX5B|2442|81c2bd545ec84d5e21feb09d3b98b4b633f9385a7849b238bb83d51529e4110f|
+|run_receipt.json|1f_VWAq-vsmjBDwajBaOV8wxUAHbWIj3c|4733|beb5bfcdfe8e0b7041982f9de7de5877949fb9687ad7e66d05095cd5060a5775|
+|sources.json|1f2vtt22QMXK7QxxlEk0LeuksOvG34nD0|1253|9cf3d06aa03f30d61f561b1141d0508446856716bdd4f819a7b62f98d3f60e23|
+|espn_bowls.json|1WG5d_DuldB0fO0fi1LQ-OkBYYKggXaKY|801418|21909974720059987df107d6dcf44e9c84ccac969d0b02269ee45fc1bf219bd2|
+
+VerifiedCSVpinsagainstinitial/firstreviewJSONpins recoveredpreviouscheckpoint. Parentreceiptmatchesreviewobservationpin;manifestmatchesreceiptfilepin;bodymatchesreceipt,manifestandreviewpins. KnownpackageSHA723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5,P7lockSHA c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b,frozenforward.csvverifiedagainstlock.
+
+December20localfolderlistingcontainedonlytwolater13:00/13:50UTCruns. Target20261220T045207Z_e6b16565wasfoundunderDecember19localfolder(1MhOKt1hq3iDlW7ZuOo_XkrDGcQBLtYWy),runfolder1exqYNLH1SHeIhM_0452wWndLrYzRlVtc. Itscompletelistinghasreceipt/manifest/bodybutnorun_archive.json. Initialarchive-fileinspectionthereforefailedwithFileNotFoundError;noarchivebindingasserted. Receipt-chainchecksremainvalidwithoutinventinganarchiveindex. Thisisaboundedmissingartifact,notglobalsourceabsence. Accountpayloadsnotopened;onlysafereview/sourceevidencecommitted.
+
+## Population, inclusion and new findings
+
+Frozenforward204sidecontractsrepresent34games,not204independentobservations. Eachreviewtablehas34uniqueIDswithmatchingmatchupnames. Initialcolumnsareespn_id/matchup/state;firstreviewaddsevidence. Neithercontainsaway/homeparticipantIDsorstartUTC. Thosevaluesareverifiedonlyfromsourcebodyagainstfrozenforward;theyarenotinferredfromCSVnames.
+
+Source47events/8finalevents;all8finalsoutsidefixedroster. Includeonly34lockedESPNIDswithexactaway/homeparticipantIDsandavailableeventdate/competitiondate/startDate. Rejectduplicates,missingIDs,ambiguouscompetitions/sides,changedparticipant/startorunexpectedfinalwithininitialcohort. No rawpricechangesorprobabilityfieldsused. Unchangedhashesbindfrozenquotes/forecasts,butdonotcertifyhistoricalpossession.
+
+|Check|Verifiedresult|
+|---|---:|
+|InitialtableIDs/namesmatchroster|34/34|
+|FirstreviewIDs/namesmatchroster|34/34|
+|Initialstates|34AWAITING_NEW_SNAPSHOT|
+|Firstreviewstates|34PENDING|
+|Firstreviewevidencepointer|34/34sameoriginalrun|
+|Sourceparticipant-IDjoins|34/34|
+|Sourcestartjoins|34/34|
+|Rosterfinals/newsettlements|0/0|
+|Archiveindexlisted|No|
+
+Availabledatefields(event+competition+startDate)matchfrozenstarts,including401874411ArizonaState–Washington2026-12-23T01:30Z. Later01:40UTCdiscrepancyremainsquarantined. Earlier01:30snapshotdoesnotestablishwhenlaterchangebecameknown;existingDec22→Dec23changebracketnotrepeatedorcleared. No neweligiblegamesorperformance.
+
+## Declared chronology and identity
+
+|Recordedstage|UTC|
+|---|---|
+|P7lockseal|Dec20 04:48:29.002828|
+|Sourcesnapshotobserved|Dec20 04:52:09.429051|
+|Runscore|Dec20 04:52:20.880832|
+|Firstreviewchecked|Dec20 04:52:33.890181|
+|Earliestlockedgamestart|Dec21 16:00:00|
+
+Allselecteddeclaredclocksareordered. Thesearecontentstatements,notindependenttimestampattestations. No providerrevision/creation-hashbindingperformedhere. Scheduledstartisnotobservationtime. SourceURLhttps://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500readfromsavedmanifest;no livefetch.
+
+P6NCAAFB_JOINT_ANALOG_P6_20261219_V1,P7NCAAFB_P7_JOINT_TILT_20261219_V1remainfrozen. DeclaredfeaturecutoffDecember15 22:18:26UTC,manualquoteDecember20 03:41:49UTC,P7forecast04:48:28.347240UTC. OriginalP6supportpayloadrecovered;P7calibrationtuplehashesunreproduced;3verifiedhistoricalP6runtimepinsunresolved. ActiveNCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220retainsseparate13:45:26UTCquote/17:56:59.454892UTCfreeze. No model,promotion,role,tier,eligibility,sizingoroperationalauthoritychange,wager,newodds,cashinferenceorimportclaim.
+
+## Evidence limits and unchanged baseline
+
+Newresultisretrospectivelineage/recordedpre-finalconsistency,notnewcalibration/error/return/prospectiveperformanceoractualcash evidence. Exactcountsneednosamplinginterval;multiplelinkedpayloadsarenotindependentreplications. Originalindependentfeature/training/quote/forecastpossessionremainsunverified. No forecastreconstruction,repeatedpairedanalysisoroldoutcomerescoring.
+
+Freshrootstill31entries/latestdatedchildDecember26,with2knownruns;noDec27/28datedchildlisted. Current10admitted/23pending/1quarantinedunchanged. Earlierinitialpendingstatesarenotcurrentstatuses. Priorrecorded-lockdecisiveBrier,n10each,notrescored:
+
+|Market|P6|P7|Same-price market|
+|---|---:|---:|---:|
+|ML|0.240552|0.241449|0.180895|
+|Spread|0.338015|0.342881|0.246815|
+|Total|0.225356|0.231722|0.248936|
+
+P7−marketspread+0.096066nominal95%[+0.006843,+0.195727];allP7−P6Brierintervalsspan0. Smallcohort/dependence/multiplelooks/timinglimits. No superiority/promotiondecisionfromthisaudit. Probabilitysupportandeligibilityremainseparate.
+
+## Tests, full status and next task
+
+Threefocusedmethods pass,0skips:sparseCSVcannotassertabsentstart/participantfields;missing/duplicateIDsrejected;wrongname/state/evidencepointerrejected. Real-inputauditverifies5newfilefingerprintsandtheirreceipt/review/locklinks,68CSVrowidentityjoinsand34sourceparticipant/startjoins. Night19uniquemethods,prior16notrerun,previousnight43excluded. No fullmodelregressionorCI-passclaim. Safeauditcode/tests/evidence/docs synchronized;exactGitreadback/HEAD/checkavailabilityinspectedafterpublication.
+
+N27-1boundedtuplepointertaskscompletebuttuplegapopen. N27-2afirstpost-lockchain/rosterbindingcompletewithinavailableartifacts;independenttimingopen. N27-3alatestoutcomescreencomplete;furthernew-onlyvalidationawaitsevidence. N27-4checkpoint/syncongoing,Dec28 06:00closepending. B1segmentation/B2spread/B3ML/B4totals/B5validation/B8probability-eligibility Partial;B6portfolio/sizing/B7promotion Pending.
+
+Blockers:originalmanualwriter;3verifiedhistoricalP6runtimepins;P7calibrationtuples/independentfeatureavailability;Activefitidentity;independenttiming;4Nov2manifestvariants;Week11producer/status/finalizedbundle;Texas–Wakecrosswalk;quarantinetiming/latereligiblefinals. Firstsnapshotarchiveindexnotlisted;donotclaimarchiveverification. No userinputneededfornextreadonlystep.
+
+NEXT N27-2b inspectprovider-managedmetadata/revisionavailabilityforfirstsnapshotbody,firstreviewandP7lock;bindanyaccessiblehistoricalrevisionbytes toknownhashesbeforeusingitsproviderclock. Filecreationorcurrentmodificationtimealonecannotestablishcurrentbytesexistedthen. Reportexactindependentboundorprecisemissingrevisionevidence;neverupgradecontentdeclaredclocks. Continue new-onlyoutcomescreens;nofit/scoring/quarantinechange.
+
+[Safe result](evidence/initial_source_audit_20261228.json) · [Auditor](../../../scripts/research/n27_initial_source_audit.py) · [Tests](../../../scripts/research/test_n27_initial_source_audit.py)
