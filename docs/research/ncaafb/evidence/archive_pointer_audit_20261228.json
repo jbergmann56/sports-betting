@@ -1,0 +1,104 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-1b",
+  "scope": "New targeted field/pointer inspection using prior inventories; no repeated global inventory",
+  "target_2023_events": 415,
+  "target_training_sha256": "e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891",
+  "selected_exports": {
+    "data/p6_validation.csv": {
+      "bytes": 667863,
+      "sha256": "adbeecf23f6985f73297839985332a118da82d6531459e5c239ff4631be3b581",
+      "rows": 3918,
+      "years": [
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "year2023_rows": 1245,
+      "year2023_unique_ids": 415,
+      "required_tuple_fields_present": false,
+      "missing_tuple_fields": [
+        "margin",
+        "points",
+        "strength",
+        "total"
+      ],
+      "has_strength": false,
+      "has_points": false
+    },
+    "data/p7_season_tests.csv": {
+      "bytes": 839177,
+      "sha256": "9e5551b2a5fa31dbf6b328230c2bb3bab8c48dd4bfb7cd1d5d6300cfbcdde672",
+      "rows": 3834,
+      "years": [
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "year2023_rows": 0,
+      "year2023_unique_ids": 0,
+      "required_tuple_fields_present": true,
+      "missing_tuple_fields": [],
+      "has_strength": true,
+      "has_points": true
+    },
+    "data/w8/historical.csv": {
+      "bytes": 56203,
+      "sha256": "3c924fec4afdd8d2742368917dbc3fb206f40c95a27bcc21b33a3ffb375fbec0",
+      "rows": 119,
+      "years": [
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "year2023_rows": 41,
+      "year2023_unique_ids": 41,
+      "required_tuple_fields_present": false,
+      "missing_tuple_fields": [
+        "points",
+        "strength",
+        "week"
+      ],
+      "has_strength": false,
+      "has_points": false
+    }
+  },
+  "legacy_candidates": [
+    {
+      "member": "sources/attachments/NCAAFB_DB_CLEAN(3).csv",
+      "bytes": 903752,
+      "sha256": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23",
+      "rows": 4572,
+      "year2023_rows": 0,
+      "year2023_nonblank_source_ids": 0,
+      "exact_source_id_overlap": 0,
+      "has_strength": false,
+      "has_points": false,
+      "identifier_normalization": "none; exact stored string equality only",
+      "wagering_values_retained": false
+    },
+    {
+      "member": "sources/attachments/NCAAFB_MASTER_RECONSTRUCTION_STAGING(2).csv",
+      "bytes": 2568178,
+      "sha256": "28f8e165afd35560ac9e32ad4e0919bea35f6f2c061e98c65f49d32e6d627784",
+      "rows": 6079,
+      "year2023_rows": 101,
+      "year2023_nonblank_source_ids": 0,
+      "exact_source_id_overlap": 0,
+      "has_strength": false,
+      "has_points": false,
+      "identifier_normalization": "none; exact stored string equality only",
+      "wagering_values_retained": false
+    }
+  ],
+  "static_archive_script_references": [
+    "local={'season_tests.csv':'p7_season_tests.csv','validation.csv':'p6_validation.csv'}.get(name, str(Path(path).parent/name))",
+    "check(sha(D/\"training.csv\")==json.loads(pins.read_bytes())[\"training.csv\"],\"training digest\")",
+    "t=read(\"training.csv\");hist=read('w8/historical.csv')",
+    "p7=read('p7_season_tests.csv').query('week==16')"
+  ],
+  "original_2023_tuple_export_recovered": false,
+  "feature_values_regenerated": false,
+  "training_hash_reproduced": false,
+  "performance_recomputed": false
+}

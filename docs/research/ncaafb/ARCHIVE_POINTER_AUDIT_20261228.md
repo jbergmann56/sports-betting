@@ -1,0 +1,69 @@
+# Targeted tuple pointers — December 27 night, midnight checkpoint
+
+N27-1b resumes research/ncaafb-plan-b-20261129 at71a99cf30e4ec3113617796a57f06b3b2e995aab. CheckpointDecember28 00:00America/Chicago retains December27 night andopeningplanb53e0baa48a9183d8d52476576e7534a5d7c8ee0. PR26closed/unmerged,historical only. Required evaluator,latestPLAN_B finalpendingitem,probabilitycontract/reportinginstructions readfirst. No plan replacement.
+
+## Objective and hypothesis
+
+Use existing savedarchive inventories to locate original2023P7calibration tuple/cacheexport pointers. Hypothesis: indexedhistorical exports mayretain exact inputfields evenwhenruntimeexportsaremissing. Baseline415target2023events,trainingSHA e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891 remainsunreproduced. Test originalfieldavailability/IDcoverage without rebuildingfeatures,executingarchivecode,fittingorrescoring. Newtargetedcontentinspection differsfrompreviousarchive/runtimehashinventories;thosecompletedscansnotrepeated.
+
+## Exact sources and inclusion
+
+Reuse n25_package_result.json inventory of37memberNCAAFB_Plan_B_Research_2026-12-21.zip and n25d_result.json migration/nestedmetadata. Read five selected originalCSVmembers andstaticplan_b.pyreferences only. AnchorZIPbytehashes:research688377bytes/SHA256723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5;migration40418921bytes/SHA256dcb419a078af9848d80fb7da23146e410cfc8186fb1ee207d52b3697e23e2968. Archives alreadyrecoveredfromsavedprojectartifacts;notGit-onlysearch. Integrityrecheckdoesnotrescan601membersforruntimepins. No new nested/globalinventory orclaimofglobalabsence.
+
+Selectedsourcepins:
+
+|Originalmember|Bytes|SHA256|
+|---|---:|---|
+|data/p6_validation.csv|667863|adbeecf23f6985f73297839985332a118da82d6531459e5c239ff4631be3b581|
+|data/p7_season_tests.csv|839177|9e5551b2a5fa31dbf6b328230c2bb3bab8c48dd4bfb7cd1d5d6300cfbcdde672|
+|data/w8/historical.csv|56203|3c924fec4afdd8d2742368917dbc3fb206f40c95a27bcc21b33a3ffb375fbec0|
+|sources/attachments/NCAAFB_DB_CLEAN(3).csv|903752|271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23|
+|sources/attachments/NCAAFB_MASTER_RECONSTRUCTION_STAGING(2).csv|2568178|28f8e165afd35560ac9e32ad4e0919bea35f6f2c061e98c65f49d32e6d627784|
+
+Include onlystoredyear/ID andrequiredtuplefieldavailability. Sevenrequiredfields:year,week,eventID,strength,points,margin,total. Historicalidfieldisrecognizedonlyforcoveragecounts,notfeatureequivalence. Marketduplicatescollapse foruniqueeventcounts. Legacycandidateprojectionretains onlyyear/SourceGameIDcounts andstrength/pointspresence;wager/accountvaluesarenotused,reportedorexported. ExactrawSourceGameIDstringequalityonly,noinferredIDcrosswalk. No rawCSVpayloadcommitted.
+
+## New quantitative availability findings
+
+|Candidate|Totalrows|2023rows|Unique2023IDs|Hasstoredstrength/points|Canbind415originaltuples?|
+|---|---:|---:|---:|---|---|
+|P6validation|3918|1245|415|No/No|No;also lacksrawmargin/total|
+|P7season-tests|3834|0|0|Yes/Yes|No2023records|
+|Activehistorical|119|41|41|No/No|No;also lacksweek|
+|DB_CLEAN|4572|0|0sourceIDs|No/No|No2023rows|
+|MASTERstaging|6079|101|0nonblankSourceGameIDs|No/No|Noidentity/fieldbinding|
+
+P6validation415IDs span2023weeks8–16;1245marketrowsarenot1245games. P7season-tests contain2024–2026,including2024/2025targetrecordsbutno2023featuretuples. Activehistorical41postseasonrecordsarenotthefull415inputpopulation. Staging101year-labeledrecordsarenot101verifiedmatches;allsourceIDfieldsblankandrequiredfeaturesabsent. No seasonrelabeling orSRS/slope/totalOFFsubstitutionperformed. Theseareselected-candidatecoveragecounts,notnewmodelperformance samples.
+
+Staticplan_b.pyreferences alreadyknowntraining.csv,w8/historical.csv,p7_season_tests.csv andp6_validation.csv. Itdoesnotprovideanadditional2023tuple/cacheexportpointerintheseinspectedreferences. Sourcewasread,notexecuted. RecordedP7traininghashremainsunreproduced;0original2023tuplesnewlybound. Thisdoesnotproveoriginaltuplescannotberecoveredelsewhere.
+
+## Interpretation and chronology
+
+Thepreciseblockerisstored2023P6strength/points(+rawoutcome/ordering/type)tuplesfor415events,notunknownIDcoverage. Reconstructingfeaturesfromscheduleswouldfitratingsandwouldnotestablishoriginalinputidentity;notperformed. Olderfeature/outcometablescannotfillprobabilitiesorcertifypregameavailability. MissingtuplehashstillblocksreproductionoforiginalP7calibrationinputs,butdoesnotinvalidateexistingexplicitlyretrospectivediagnostics.
+
+P6NCAAFB_JOINT_ANALOG_P6_20261219_V1,P7NCAAFB_P7_JOINT_TILT_20261219_V1 remainfrozen. DeclaredpostseasonfeaturecutoffDecember15 22:18:26UTC,manualquoteDecember20 03:41:49UTC,P7forecast04:48:28.347240/seal04:48:29.002828UTC;independentpossessionunverified. ActiveNCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220 separate13:45:26UTCquote/17:56:59.454892UTCfreeze. Candidatesarehistoricalstoredrecordscoveringvarious2018–2026labels,notindependentobservationtimestamps. Scheduledstartsnotobservationclocks.
+
+## Unchanged validation and source screen
+
+Freshconnected-source screens:dailyroot31entries;latestdatedchildDecember26with2knownruns20261226T063139Z_8e552d69and20261226T133003Z_a75c6d95. No newDec27/28datedchildlisted. Latestsourcebodywasalreadyverifiedlastcheckpoint;notrescreened/rescored.0newadmissions/performance;10admitted/23pending/1quarantinedunchanged.401874411retainsunresolved01:30→01:40UTCpregamechangeevidence.
+
+Priorrecorded-lockdecisiveBrier,n10each,notrescored:
+
+|Market|P6|P7|Same-price market|
+|---|---:|---:|---:|
+|ML|0.240552|0.241449|0.180895|
+|Spread|0.338015|0.342881|0.246815|
+|Total|0.225356|0.231722|0.248936|
+
+P7−marketspread+0.096066nominal95%[+0.006843,+0.195727];allP7−P6Brierintervalsspan0. Smallcohort/dependence/multiplelooks/timinglimits. Newcalibration,error,return,portfolio,held-out/prospectiveandactualcashmetricsunavailablefromthissourceaudit. No statisticalintervalneededforexactfield/IDcounts. No sourcecoverageclaimconvertedintopromotionorsuperiorityevidence. Probability/eligibilityseparationandallmodel/role/tier/sizing/operationalauthoritypreserved;nowager,newodds,cashinferenceorimportclaim.
+
+## Tests, full plan and exact next task
+
+Fivefocusedmethods pass,0skips:missingfeaturesnotinferred;marketduplicatesnottriplegames;lateryearfeaturesnotcover2023;legacyprojectionomitsprivatevaluesandpreservesexactIDs;hashcorruptionrejection. Real-inputauditpasses2archive/5selectedmemberhashchecksandfield/IDcoverageassertions. Night13unique methods,prior8notrerun,previousnight43excluded. Safecode/tests/evidence/docs synchronized;Gitreadback/HEAD/checkavailabilityinspectedafterpublication. No fullmodelregressionorCI-passclaim.
+
+N27-1namedtreeauditand1btargetedarchivepointersearchcompletewithinbounds;originalP7tuplegapopen. N27-2runtime/independentchronologyopen. N27-3alatersourceverificationcomplete,furthernew-onlyvalidationawaitseligibleinputs. N27-4checkpoint/syncongoing,December28 06:00closepending. B1segmentation/B2spread/B3ML/B4totals/B5validation/B8probability-eligibility Partial;B6portfolio/sizing/B7promotion Pending.
+
+Remainingblockers:originalmanualwriter;3historicalP6runtimepins;originalP7calibrationtuples/independentfeatureavailability;Activefitidentity;independenttiming;4Nov2manifestvariants;Week11producer/status/finalizedbundle;Texas–Wakecrosswalk;quarantine/latereligiblefinals. OriginalP6supportpayloadrecovered. No userinputneededfornextboundedrecovery.
+
+NEXT N27-1c inspect savedearlierphase6_20261219folder1AdcBAMSt4mJal6Gtzu37dANi4e-bRfNm andP7initial-review metadata forpreviouslyuninspectedoriginalhistory/feature/cacheexportpointers. Do notredownloadknownverifiedsupportormetricsjusttorepeatchecks. Followonlynewcandidatepayloadpinsandcompareoriginalstoredschema/IDs/bytes;nofit/regeneration orprobabilityfill. Independentlyscreennew savedoutcomes/timing;retainquarantine.
+
+[Safe result](evidence/archive_pointer_audit_20261228.json) · [Auditor](../../../scripts/research/n27_archive_pointer_audit.py) · [Tests](../../../scripts/research/test_n27_archive_pointer_audit.py)
