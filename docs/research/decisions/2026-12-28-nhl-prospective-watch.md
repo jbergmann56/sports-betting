@@ -127,3 +127,11 @@ Six games remain open. All seven IDs, ordered teams and scheduled starts matched
 Zero new verified Day-0 OU V1/V15 Conditional Count V6 pairs. The live catalog found zero slate matches among two NHL pipeline runs, 17 NHL registrations and 558 NHL scores. Dated local and Drive searches found no matching export. Recent betsheet turns exposed zero attachments. Coverage is 0/7 today and five verified pairs overall. Keep the outcome holdout sealed and the v0.1 replay blocked. The next enrollment deadline is 6 p.m. Central.
 
 All seven identity and status checks and all 34 scoped NHL research tests passed.
+
+## Evening enrollment · 22:23 UTC
+
+Six games remain pregame. The next five starts are at 6 p.m. Central, followed by Los Angeles–Vancouver at 8:30 p.m. Vegas–Minnesota remains closed and UNSCORED. All seven game IDs, teams and scheduled starts matched. The [ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T222355Z.csv) retains each game's first and latest checks and preserves the closed game's pregame timestamp. [Official status](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T222355Z) retrieved 2026-12-28T22:23:56.301525+00:00, SHA-256 869fba096c58f65855f711bf7fd285e8a6dafd022fb862c20b59f78c4c757257. Source and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261228T222355Z. Base 20e29c5.
+
+No new complete Day-0 OU V1/V15 Conditional Count V6 pair qualified. The existing date and event filters matched zero of 2 NHL pipeline runs, 17 model registrations and 558 scores. Dated local paths and Drive yielded no export. Recent betsheet turns exposed zero attachments. Verified coverage is 0/7 today and five pairs overall. Continue pregame checks before the evening cutoffs. No native holdout scoring. The historical v0.1 replay remains blocked.
+
+All seven identity and status checks and all 34 scoped NHL research tests passed.
