@@ -1291,3 +1291,12 @@ ReportedDecember20UTC modification times:lock04:48:29.125/source04:52:09.431/rev
 - [x] N27-2c bounded follow-up source binding/comparison.
 - [ ] N27-1original2023tuples,N27-2independenttiming/runtime,N27-3new-onlyvalidation,N27-4December28 06:00closeopen.B1–B5/B8Partial,B6/B7Pending;existingblockers/frozenauthorityunchanged.
 - [ ] NEXT N27-2d recover05:30run board_input.json1-NzDNavJ2p6KHKii4Eq1RMHinYh_QBJQ andcohort.csv1fcjH1lHw-616U3vQy7DcMt_DeJwa4Vot;verifyreceiptpins,inspect35vs34population and05:27:39manualquoteprovenance without adoptingquotes/probabilities. Independentlyscreennewoutcomes;nofit/featuregeneration/rescoring/policychange.No userinputneeded.
+
+
+## December 27 night, December28 04:58 — N27-2d saved board/cohort
+[Board scope audit](BOARD_SCOPE_AUDIT_20261228.md) recoversboard17627bytes/SHAad5b1760…b9c4c andcohort3595bytes/SHA1bc4d982…958f,bothreceiptpinsmatch.35board/48cohortrows:35listedconfirmed,9excludedstarted-special,4unresolved.34/34frozenESPNIDspresent;oneextra401874299Miami–Utah,notaddedtofrozenroster.35/35boardreference/namejoinsbutBYU–Georgia401874342cohortreference34935995differsfromevent_id35146798;unresolved,notrewritten.
+All35rowscitearchivedbookmakerAPIURL;0rowcapture/manualfields. Receipt05:27:39quoteisdeclarationonly,160.212298secbeforedeclaredsource;manualprovenanceunverified. quotes_sha256differsrawboardand8testedserializations;digestinput/writerunresolved,notcorruptionclaim.0newforecasts/admissions/performance;freshroot31entries/December26two-knownruns;10/23/1unchanged.
+4newfocusedmethodspass,0skips;night31unique methods,prior27notrerun. Initialreference-equalityassumptionfailedrealdata;auditornowexposesmappingconflictwithoutadoption;tests/finalauditpass,countmethods once. Frozenauthorityunchanged.
+- [x] N27-2d boundedboard/cohortscope/provenanceinspection.
+- [ ] N27-1tuples,N27-2independenttiming/runtime/manualwriter-quotedigest/BYU–Georgiacrosswalk,N27-3new-onlyvalidation,N27-4closeopen.B1–B5/B8Partial,B6/B7Pending.
+- [ ] NEXT N27-4December28 06:00: freshnew-onlysource screen,once-countedopeningplan/eightanalysischeckpoint/testinventoryreconciliation,Gitpublicationchecks,flagmissing/failed/unverifiedslots;carryexactblockersforward,nocompletedexperimentreplay.No userinputrequired.

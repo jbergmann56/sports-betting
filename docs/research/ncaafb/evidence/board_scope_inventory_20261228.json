@@ -1,0 +1,33 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-2d",
+  "baseline": "a01af27c4e50938ef94a2cac7c1ec8b49a78abaf",
+  "retrieved_utc_window": [
+    "2026-12-28T10:56:18Z",
+    "2026-12-28T10:58:18Z"
+  ],
+  "folder_id": "1WCcGdfuVYRAxDPZ8jq85zMY5LTTevc78",
+  "selected_files": [
+    {
+      "name": "board_input.json",
+      "id": "1-NzDNavJ2p6KHKii4Eq1RMHinYh_QBJQ",
+      "bytes": 17627
+    },
+    {
+      "name": "cohort.csv",
+      "id": "1fcjH1lHw-616U3vQy7DcMt_DeJwa4Vot",
+      "bytes": 3595
+    }
+  ],
+  "source_screen": {
+    "root_entries": 31,
+    "root_next_page_token": null,
+    "latest_dated_folder": "2026-12-26",
+    "dec26_runs": [
+      "20261226T133003Z_a75c6d95",
+      "20261226T063139Z_8e552d69"
+    ],
+    "dec26_next_page_token": null,
+    "new_runs": 0
+  }
+}

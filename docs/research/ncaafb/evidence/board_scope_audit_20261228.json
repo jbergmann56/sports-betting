@@ -1,0 +1,80 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-2d",
+  "files": [
+    {
+      "name": "receipt",
+      "bytes": 4732,
+      "sha256": "613e0d0b2abe427863593daaa0063e57c4aa0f282fb906feb456b308c81422a6"
+    },
+    {
+      "name": "board",
+      "bytes": 17627,
+      "sha256": "ad5b1760ea0a0a3c12587b5314770343f9521b14ec70b0f96a74df9b593b9c4c"
+    },
+    {
+      "name": "cohort",
+      "bytes": 3595,
+      "sha256": "1bc4d982f95745799913ecbc7204a13df23fd7005224804f9b47b7c17d9e958f"
+    }
+  ],
+  "receipt_scope": "R13_2026_BOWL_RESEARCH_V1",
+  "capture": "20261220T053024Z_ccbee9",
+  "declared_quote": "2026-12-20T05:27:39+00:00",
+  "declared_quote_last": "2026-12-20T05:27:39+00:00",
+  "declared_observed": "2026-12-20T05:30:19.212298+00:00",
+  "declared_score": "2026-12-20T05:30:31.354565+00:00",
+  "quotes_sha256": "7d075e52be9fb7fda7a95902e9ba031f6a20bf98c0f7e5841680a30134af8220",
+  "quote_digest_raw_board_match": false,
+  "quote_digest_serialization_candidates": [],
+  "declared_quote_to_source_seconds": 160.212298,
+  "board_rows": 35,
+  "cohort_rows": 48,
+  "listed_confirmed": 35,
+  "state_counts": [
+    {
+      "listing": "LISTED",
+      "matchup_status": "CONFIRMED",
+      "rows": 35
+    },
+    {
+      "listing": "NOT_LISTED",
+      "matchup_status": "EXCLUDED_STARTED_OR_SPECIAL",
+      "rows": 9
+    },
+    {
+      "listing": "NOT_LISTED",
+      "matchup_status": "SCHEDULE_UNRESOLVED",
+      "rows": 4
+    }
+  ],
+  "frozen_ids": 34,
+  "frozen_ids_present": 34,
+  "missing_frozen_ids": [],
+  "reference_event_matches": 34,
+  "reference_event_conflicts": [
+    {
+      "espn_id": "401874342",
+      "reference_id": "34935995",
+      "event_id": "35146798",
+      "matchup": "BYU (#8) @ Georgia (#1)"
+    }
+  ],
+  "extra_games": [
+    {
+      "espn_id": "401874299",
+      "reference_id": "34683635",
+      "matchup": "Miami Florida (#7) @ Utah (#2)",
+      "scheduled_tip": "2026-12-30 18:30 CT"
+    }
+  ],
+  "source_counts": {
+    "https://www.bovada.lv/services/sports/event/v2/events/A/description/football/college-football?lang=en": 35
+  },
+  "row_capture_fields": [],
+  "manual_intake_verified": false,
+  "independent_quote_timing_verified": false,
+  "new_forecasts_adopted": 0,
+  "new_outcomes_admitted": 0,
+  "new_performance_computed": false
+}
