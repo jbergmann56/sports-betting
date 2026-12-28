@@ -2,6 +2,10 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
+**Current run · December 28.** Seven games are still pregame. Zero Day-0/V15 pairs verified for today's slate at 20261228T152328Z. First scheduled start is **1 p.m. Central**. The watch is active every 30 minutes through the January 17 slate and its January 18 morning recap. [Game list and evidence](2026-12-28-nhl-prospective-watch.md).
+
+**Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
+
 **December 26 closeout.** All 11 games are final. No native pregame pair was verified for this date. PuckCast favored the winner in 8/11 games. Mean home-win Brier was 0.22071 versus 0.25000 for a fixed 50% forecast. Mean natural log loss was 0.63197 versus 0.69315. [Run analysis and per-game evidence](2026-12-28-nhl-dec26-forecast-review.md)
 
 **Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. The v0.1 replay stays blocked.
@@ -9,7 +13,7 @@
 | Workstream | Progress | Next step |
 |---|---|---|
 | Historical results and prices | Audited 1,086 missing fields across 1,009 pre-2023 games. Recovered 30 complete market dates covering 168 games and 504 two-sided ML/PL/OU markets across 2022–25. | Fill original gaps only when the source identifies the exact field and quote. |
-| Individual game models | Five of 16 completed games in the prospective window have verified pairs, all on Dec 21. This includes the four requested games. Day-0 beat Week 8 on all five puck-line forecasts. MomentumNHL had the lowest mean moneyline Brier error that date. | Enroll additional dates. Evaluate V15 versus Day-0 after the Jan 17 window closes. Continue season weighting, recency and external comparisons on verified data. |
+| Individual game models | Five verified pairs, all on Dec 21. The Dec 26 closeout added zero across 11 games. This includes the four requested games. Day-0 beat Week 8 on all five puck-line forecasts. MomentumNHL had the lowest mean moneyline Brier error that date. | Enroll additional dates. Evaluate V15 versus Day-0 after the Jan 17 window closes. Continue season weighting, recency and external comparisons on verified data. |
 | Grand Salami | Reconciled ten V14 example slates against 75 official finals. On eight archived direct totals the model closest to market differed by season. | Verify aggregate settlement rules and test spread, ML and totals distributions on independent dates. |
 | Frozen registry and segment discovery | **Blocked.** The original dated v0.1 definitions and dispatch order are missing. On 25 time-eligible complete dates, 270 historical contracts match the structural target, but forecast issuance at the quote remains unverified. | Recover original rules and eligible forecasts, replay unchanged, then run Champion-independent discovery with chronological holdout, calibration against market, game/date clustering and multiple-testing controls. Assign A/B+/B/Lean/Pass research tiers only after validation. |
 | Adjusted Kelly | V13 describes the joint method. Original uncertainty inputs, dependence assumptions and a numerical reference solution remain unverified. | Recover and replay the approved method, then test out-of-sample log growth and drawdowns before sizing certification. |
