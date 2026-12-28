@@ -1,0 +1,168 @@
+{
+  "actual_training_membership_verified": false,
+  "evidence_class": "source season/eligibility metadata only",
+  "excluded_records": 0,
+  "fit_execution_verified": false,
+  "header_sha256": "7c8dd930f10c3c91c273afb58ef18fcf010c9d1e744d4d16b72dba86623550cb",
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "raw_flag_counts": {
+    "Holdout_2024_25": {
+      "False": 7588,
+      "True": 1321
+    },
+    "Holdout_Flag": {
+      "False": 7588,
+      "True": 1321
+    },
+    "Training_Eligible": {
+      "False": 1321,
+      "True": 7588
+    }
+  },
+  "raw_flag_groups": [
+    {
+      "Holdout_2024_25": "False",
+      "Holdout_Flag": "False",
+      "Training_Eligible": "True",
+      "maximum": "2024-06-17",
+      "minimum": "2018-10-16",
+      "records": 7588
+    },
+    {
+      "Holdout_2024_25": "True",
+      "Holdout_Flag": "True",
+      "Training_Eligible": "False",
+      "maximum": "2025-06-22",
+      "minimum": "2024-10-22",
+      "records": 1321
+    }
+  ],
+  "records": 8909,
+  "season_flag_groups": [
+    {
+      "Holdout_2024_25": "False",
+      "Holdout_Flag": "False",
+      "Season": "2018/2019",
+      "Training_Eligible": "True",
+      "maximum": "2019-06-13",
+      "minimum": "2018-10-16",
+      "records": 1312
+    },
+    {
+      "Holdout_2024_25": "False",
+      "Holdout_Flag": "False",
+      "Season": "2019/2020",
+      "Training_Eligible": "True",
+      "maximum": "2020-10-11",
+      "minimum": "2019-10-22",
+      "records": 1143
+    },
+    {
+      "Holdout_2024_25": "False",
+      "Holdout_Flag": "False",
+      "Season": "2020/2021",
+      "Training_Eligible": "True",
+      "maximum": "2021-07-20",
+      "minimum": "2020-12-22",
+      "records": 1171
+    },
+    {
+      "Holdout_2024_25": "False",
+      "Holdout_Flag": "False",
+      "Season": "2021/2022",
+      "Training_Eligible": "True",
+      "maximum": "2022-06-16",
+      "minimum": "2021-10-19",
+      "records": 1323
+    },
+    {
+      "Holdout_2024_25": "False",
+      "Holdout_Flag": "False",
+      "Season": "2022/2023",
+      "Training_Eligible": "True",
+      "maximum": "2023-06-12",
+      "minimum": "2022-10-18",
+      "records": 1320
+    },
+    {
+      "Holdout_2024_25": "False",
+      "Holdout_Flag": "False",
+      "Season": "2023/2024",
+      "Training_Eligible": "True",
+      "maximum": "2024-06-17",
+      "minimum": "2023-10-24",
+      "records": 1319
+    },
+    {
+      "Holdout_2024_25": "True",
+      "Holdout_Flag": "True",
+      "Season": "2024/2025",
+      "Training_Eligible": "False",
+      "maximum": "2025-06-22",
+      "minimum": "2024-10-22",
+      "records": 1321
+    }
+  ],
+  "seasons": [
+    {
+      "Season": "2018/2019",
+      "maximum": "2019-06-13",
+      "minimum": "2018-10-16",
+      "records": 1312
+    },
+    {
+      "Season": "2019/2020",
+      "maximum": "2020-10-11",
+      "minimum": "2019-10-22",
+      "records": 1143
+    },
+    {
+      "Season": "2020/2021",
+      "maximum": "2021-07-20",
+      "minimum": "2020-12-22",
+      "records": 1171
+    },
+    {
+      "Season": "2021/2022",
+      "maximum": "2022-06-16",
+      "minimum": "2021-10-19",
+      "records": 1323
+    },
+    {
+      "Season": "2022/2023",
+      "maximum": "2023-06-12",
+      "minimum": "2022-10-18",
+      "records": 1320
+    },
+    {
+      "Season": "2023/2024",
+      "maximum": "2024-06-17",
+      "minimum": "2023-10-24",
+      "records": 1319
+    },
+    {
+      "Season": "2024/2025",
+      "maximum": "2025-06-22",
+      "minimum": "2024-10-22",
+      "records": 1321
+    }
+  ],
+  "semantic_columns": [
+    "Season",
+    "Date",
+    "Holdout_2024_25",
+    "Training_Eligible",
+    "Holdout_Flag"
+  ],
+  "source_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "tests": {
+    "category_bound_fixtures": 2,
+    "deterministic": true,
+    "invalid_category_fixtures": 2,
+    "mismatched_blank_flags_preserved": true,
+    "source_unchanged": true,
+    "synthetic_group_dates": true
+  }
+}
