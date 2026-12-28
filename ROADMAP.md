@@ -1128,3 +1128,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check recently modified NHL native export and receipt filenames independent of date naming. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Verify December 28 evening NHL enrollment status at the 21:53 UTC check. [Evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Check the six remaining NHL forecast windows at 22:23 UTC. [December 28 evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Verify the six NHL evening forecast windows at the 22:53 UTC checkpoint. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).

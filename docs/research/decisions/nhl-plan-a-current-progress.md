@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · December 28, 4:23 p.m. Central.** Six games remain open and zero new pairs qualified. Day-0/V15 coverage is 0/7 today and five overall. Five games start at **6 p.m. Central** and Los Angeles–Vancouver at 8:30 p.m. [Latest run and game ledger](2026-12-28-nhl-prospective-watch.md).
+**Current run · December 28, 4:53 p.m. Central.** Six games are still pregame. No new Day-0/V15 pair qualified. Coverage is 0/7 today and five verified pairs overall. Five games start at **6 p.m. Central**, followed by Los Angeles–Vancouver at 8:30 p.m. [Source checks and per-game ledger](2026-12-28-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
