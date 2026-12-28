@@ -1,0 +1,81 @@
+{
+  "candidate_receipt_sections": 2,
+  "evidence_class": "original workbook identity and sheet metadata only",
+  "explicit_fit_train_selection_named_sheets": 0,
+  "external_worksheet_relationships": 0,
+  "hidden_sheets": 0,
+  "metadata_member_sha256": {
+    "xl/_rels/workbook.xml.rels": "ef031b2178c61c51290c55d319d6df8223ff7ae601798602cf4afc8ffed5f144",
+    "xl/workbook.xml": "5bc89ed79a995548efe0d33b3f8d018903af989dfc3b93a38bcc5bdf51ceef98"
+  },
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "original_fit_chronology_established": false,
+  "sheet_count": 10,
+  "sheets": [
+    {
+      "candidate_for_later_scoped_inspection": true,
+      "name": "AUTHORITATIVE_STATUS",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "SCORING_RULES",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": true,
+      "name": "VALIDATION",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "SEGMENT_EVIDENCE",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "FEATURE_ENGINEERING",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "ML_PARAMETERS",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "SPREAD_PARAMETERS",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "TOTAL_PARAMETERS",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "FOLD_METRICS",
+      "state": "visible"
+    },
+    {
+      "candidate_for_later_scoped_inspection": false,
+      "name": "SCORING_PROTOCOL",
+      "state": "visible"
+    }
+  ],
+  "tests": {
+    "deterministic": true,
+    "metadata_only": true,
+    "negative_name_fixtures": 2,
+    "positive_name_fixtures": 2,
+    "source_unchanged": true
+  },
+  "visible_sheets": 10,
+  "workbook_bytes": 66411,
+  "workbook_child_elements": [
+    "sheets"
+  ],
+  "workbook_sha256": "3a19e8ac08734764237cecde64738dc190b72325686c47b9dee4045da0ec0588",
+  "worksheet_cells_read": 0
+}
