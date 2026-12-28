@@ -1,0 +1,116 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-1c",
+  "source_files": [
+    {
+      "name": "earlier_receipt",
+      "bytes": 6140,
+      "sha256": "4c013c8395d7674669dc2cf37ee65a623437854a76d613e490877a03978bbea3"
+    },
+    {
+      "name": "initial_review",
+      "bytes": 429,
+      "sha256": "0c7065ae8c768c59a44477970361b7efa1e150fd9e2767892402f33dc2656a17"
+    },
+    {
+      "name": "later_review",
+      "bytes": 852,
+      "sha256": "6caed8e0339d9e7b3864119c97d57417a0837c6b0041692931f50f1deacc1d52"
+    },
+    {
+      "name": "audit_prose",
+      "bytes": 1284,
+      "sha256": "577c813a78edc515115f3fa56e3a978f84b26502b5bd012968ce52971f2fa416"
+    }
+  ],
+  "p6_declared_clocks": {
+    "earlier_started": "2026-12-20T04:19:51.572704+00:00",
+    "earlier_finished": "2026-12-20T04:19:53.604538+00:00",
+    "verified_started": "2026-12-20T04:25:54.785760+00:00",
+    "verified_finished": "2026-12-20T04:25:56.845874+00:00"
+  },
+  "receipt_comparison": {
+    "inputs": {
+      "ncaafb_p6.py": {
+        "earlier": "510f57ea80fafbe13cb2cd83058b81726245eaf6ff6f120ab78d08da9ed4fb33",
+        "verified": "37fe1feb9b15569f01e3159ea5cfd0d3576f2b4ca903e5612d3eb741b590a34c",
+        "same": false
+      },
+      "ncaafb_p6_check.py": {
+        "earlier": "2622938eec11b4e54412a284334668eb6b86587194eb7396a9a0abdcedf8a9b0",
+        "verified": "79eca9784ae3f51728d796f5f9de7eead09514b249fb64abe34062d64d86ff37",
+        "same": false
+      },
+      "ncaafb_p6_inputs.json": {
+        "earlier": "1fe624ac1f185258d33ece38ddd7dc628d5f5e2f58ea3089c9d31824fb2c0217",
+        "verified": "1fe624ac1f185258d33ece38ddd7dc628d5f5e2f58ea3089c9d31824fb2c0217",
+        "same": true
+      },
+      "ncaafb_p6_report.py": {
+        "earlier": "4cf2368ff436afe60537debb3376edbca55d04d8eb4e05338ce095a354cd83d6",
+        "verified": "07c4412a51b04d796907192d6a6271199145493df2c769d4511214f0d3ba2020",
+        "same": false
+      }
+    },
+    "outputs": {
+      "comparison.csv": {
+        "earlier": "f960f754b8dbde4419663675a92d1c9008b25bd77681b80e4e12b80ea35491cd",
+        "verified": "6521248a3883b8ae47e52aafb9b408edff2163837a42e35480f477f0f623b456",
+        "same": false
+      },
+      "model.json": {
+        "earlier": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461",
+        "verified": "916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461",
+        "same": true
+      },
+      "paper.csv": {
+        "earlier": "dd10c619d21b8ac7c2d05aadf3526fa5ee8719068c706fe1e3cb401c053ea58f",
+        "verified": "dd10c619d21b8ac7c2d05aadf3526fa5ee8719068c706fe1e3cb401c053ea58f",
+        "same": true
+      },
+      "positive_research.csv": {
+        "earlier": "06faf48c12a68b17e0693426bedfade79da02d951cb50e0e4f3734449dc9ba11",
+        "verified": "e1f3675f513670f10d2173c46ed00a24a6e6693ca15e6ee1623d2919fd9c1e79",
+        "same": false
+      },
+      "research.csv": {
+        "earlier": "94c680128addff73650c26acf6de021e771c62bd88b57a6c17d74871d2f4e9d1",
+        "verified": "e9e0718891cfbb18773f384adefe553e815552eca9797ef36450c5b37821e359",
+        "same": false
+      },
+      "validation.csv": {
+        "earlier": "adbeecf23f6985f73297839985332a118da82d6531459e5c239ff4631be3b581",
+        "verified": "adbeecf23f6985f73297839985332a118da82d6531459e5c239ff4631be3b581",
+        "same": true
+      }
+    }
+  },
+  "p7_reviews": {
+    "initial_checked": "2026-12-20T04:48:29.264468+00:00",
+    "initial_states": {
+      "AWAITING_NEW_SNAPSHOT": 34
+    },
+    "initial_observations": 0,
+    "later_checked": "2026-12-20T04:52:33.890181+00:00",
+    "later_states": {
+      "PENDING": 34
+    },
+    "settled_sides": 0,
+    "observation_pointer": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+      "observed": "2026-12-20T04:52:09.429051+00:00",
+      "sha256": "21909974720059987df107d6dcf44e9c84ccac969d0b02269ee45fc1bf219bd2",
+      "run": "20261220T045207Z_e6b16565",
+      "receipt": "beb5bfcdfe8e0b7041982f9de7de5877949fb9687ad7e66d05095cd5060a5775"
+    },
+    "games_pins": [
+      "c7c20a3361dc440f1979188a554030d584dc33f72450f169d8e23432082b6384",
+      "81c2bd545ec84d5e21feb09d3b98b4b633f9385a7849b238bb83d51529e4110f"
+    ],
+    "independent_possession_verified": false
+  },
+  "source_observation_body_recovered": false,
+  "original2023_tuples_recovered": false,
+  "model_or_metrics_payloads_redownloaded": false,
+  "performance_recomputed": false
+}

@@ -1,0 +1,74 @@
+# Earlier P6 and initial P7 receipts — December 27 night, 01:00
+
+N27-1c resumes research/ncaafb-plan-b-20261129 at288322d269bd8abd1617342dbebc0a914fcab609. December28 01:00America/Chicago retains December27 night/openingplanb53e0baa48a9183d8d52476576e7534a5d7c8ee0. PR26closed/unmerged,historical only. Required evaluator,latestPLAN_B finalitem,probabilitycontract/reportinginstructionsreadfirst. No plan replacement.
+
+## Objective, hypothesis and method
+
+Seek previouslyuninspectedoriginalhistory/cache pointers in earlierP6andinitialP7reviewmetadata. Hypothesis: theseearlier records maynameoriginalinputexportsorclarifyruntime/observationlineage. Baseline415P7year2023tuplesunrecovered,3verifiedP6runtimepinsunresolved,originalP6supportalreadyrecovered. Inventorythreefolders,readfournewmetadata/prosepayloads,compareexactreceiptfingerprintsandinitialreviewstates. Do notredownloadknownmodel/metricCSVpayloads,execute archivedcode,fitratings,reconstructfeatures orrescore.
+
+## Exact saved originals and scope
+
+|Source|DriveID|Bytes|SHA256|
+|---|---|---:|---|
+|EarlierP6receipt.json|18vTO3V5jjV-Eryfr2-Qi6WfL5R9w4Q3Y|6140|4c013c8395d7674669dc2cf37ee65a623437854a76d613e490877a03978bbea3|
+|P7initial_review/review.json|1ttMGycV_4s4UgW82YR2jT6AOvMCM2bJe|429|0c7065ae8c768c59a44477970361b7efa1e150fd9e2767892402f33dc2656a17|
+|P7review_20261220T045207Z/review.json|1SbqaxniYiS34B3g2bfaE1dkxMLX2hAkw|852|6caed8e0339d9e7b3864119c97d57417a0837c6b0041692931f50f1deacc1d52|
+|P7first-reviewaudit.md|1HAbyu5_rCcpyM5j5B0mWyQWj5XkoD8fs|1284|577c813a78edc515115f3fa56e3a978f84b26502b5bd012968ce52971f2fa416|
+
+Completefolderlistings:phase6_20261219(1AdcBAMSt4mJal6Gtzu37dANi4e-bRfNm)7files;P7initial_review(1kvFi9gBlI3gPxn003HjHTIYGSu9NEQat)2files;P7firstreview(1_1Byh7eHwbjmXhOQPFftCs1ZCetmuVmg)3files. No tuple/cachefilenameoradditionalinputpointerinselectedmetadata. Listedmodel/validation/researchCSVfilesnotdownloadedmerelytorepeatpriorchecks. No globalabsenceclaim.
+
+Comparisonanchor:savedNCAAFB_Plan_B_Research_2026-12-21.zipSHA723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5;verifiedP6receiptmember data/p6verified_receipt.jsonSHA03804f0ae0dc08335a9c24dd9e028ee104aa3f4acd2aebee0ab81f480890f257;P7lockSHA c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b. Exactoriginalbytescheckedbeforecomparison. No accountpayloadsreadorpublished.
+
+## New receipt-lineage results
+
+|Comparison earlierP6vsverifiedP6|Same pins|Different pins|
+|---|---:|---:|
+|Inputreferences|1manifest|3runtimePythonmodules|
+|Outputreferences|3:model.json,validation.csv,paper.csv|3:comparison.csv,research.csv,positive_research.csv|
+
+BothreceiptsnameNCAAFB_JOINT_ANALOG_P6_20261219_V1,productionNO,andmodelSHA916c190201ca7d639aaf1ab519c94ead071d2b24283e419aae3a8ec4beb2a461. EarlierreceiptdeclaresDecember20 04:19:51.572704–04:19:53.604538UTC;verifiedreceipt04:25:54.785760–04:25:56.845874UTC. Sameparameterandvalidationoutputreferences do not establish identicalsourceexecution/caller/reportbehavior. Theseare referencecomparisons,notnewoutputpayloadverification orperformance.
+
+Earlierruntimepins:core510f57ea80fafbe13cb2cd83058b81726245eaf6ff6f120ab78d08da9ed4fb33;checker2622938eec11b4e54412a284334668eb6b86587194eb7396a9a0abdcedf8a9b0;report4cf2368ff436afe60537debb3376edbca55d04d8eb4e05338ce095a354cd83d6. Theydifferfromallthreeverifiedruntimepins,whichremainunrecovered. No earlierPythonsourcebodyrecoveredhere. Do notreplaceverifiedreceiptwiththeearlieroneorchangeauthority.
+
+## Initial-review chronology and population
+
+|Recordedstage|DeclaredUTC|States|Originalsourceobservations|Settledsides|
+|---|---|---|---:|---:|
+|Initialreview|Dec20 04:48:29.264468|34AWAITING_NEW_SNAPSHOT|0|0|
+|Firstpost-lockreview|Dec20 04:52:33.890181|34PENDING|1|0|
+
+BothreferenceP7NCAAFB_P7_JOINT_TILT_20261219_V1,productionNO,exactlockc469dcf1…c10b,andnomarketmetrics. Initialgames.csvpin c7c20a3361dc440f1979188a554030d584dc33f72450f169d8e23432082b6384;first-reviewgames.csvpin81c2bd545ec84d5e21feb09d3b98b4b633f9385a7849b238bb83d51529e4110f. CSVpayloadsnotyetrecoveredinthisrun. Theirchangedhashdoesnotitselfprovearoster/startchange;stateupdatescanalsochangebytes.
+
+Newpointer:run20261220T045207Z_e6b16565,sourceobservedDecember20 04:52:09.429051UTC,ESPNpostseason2026week1endpoint,bodySHA21909974720059987df107d6dcf44e9c84ccac969d0b02269ee45fc1bf219bd2,parentreceiptSHA beb5bfcdfe8e0b7041982f9de7de5877949fb9687ad7e66d05095cd5060a5775. Thisdeclaredpost-lockobservation is anoriginal-sourcelead;body/receiptchainnotrecovered/verifiedhere. Initialreview'semptyobservationlistdoesnotestablishforecastpossession.
+
+Auditproseclaimsfirstsnapshotmatched34games/204sides,nofinals,andindependentsyntheticchecks;thoseclaimsarenotadoptedwithoutoriginalpayload/testevidence. Prosealsoasserts204estimatechecksbutdoesnotcontaintheunderlyingreplayreceipt. No syntheticoutcomesorreportedunitreturnsaddedtoactualevidence.
+
+## Timing, uncertainty and decision impact
+
+DeclaredpostseasonfeaturecutoffDecember15 22:18:26UTC,manualquoteDecember20 03:41:49UTC,P7forecast04:48:28.347240/seal04:48:29.002828UTC unchanged. MatchingGitP7codecommit04:51:33UTC isafterseal. Laterinitial-review/observationstatementsdonotindependentlyestablishfilepossessionorfeatureavailability. Scheduledstartsarenotobservationtimes. ActiveNCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220 separate13:45:26UTCquote/17:56:59.454892UTCfreezeunchanged.
+
+Newfindingsaredeterministicretrospectivesource/declaredchronologycomparisons. Countsarenotstatisticalsamples;nosamplingintervalforreferenceequality. No newheld-out/prospectivevalidation,calibration/error/return/sizingoractualcashmetrics.0original2023tuplesrecovered;trainingSHA e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891 remainsunreproduced. No fitting,probabilityfill,newodds,wagers,promotion,role/tier/eligibility/sizing/operationalbetsheetchangeorimportclaim.
+
+## Unchanged outcome baseline
+
+Freshdailyroot31entries,latestdatedchildDecember26with2knownruns;nonewDec27/28datedchild. LatestbodyalreadyverifiedN27-3a,notreplayed.10admitted/23pending/1quarantinedunchanged;401874411retains01:30→01:40UTCpregamechangegap. Priorrecorded-lockdecisiveBrier,n10each,notrescored:
+
+|Market|P6|P7|Same-price market|
+|---|---:|---:|---:|
+|ML|0.240552|0.241449|0.180895|
+|Spread|0.338015|0.342881|0.246815|
+|Total|0.225356|0.231722|0.248936|
+
+P7−marketspread+0.096066nominal95%[+0.006843,+0.195727];allP7−P6Brierintervalsspan0.Smallcohort/dependence/multiplelooks/independenttiminglimits. Probabilitycoverageandeligibilityremainseparate.
+
+## Tests, full status and next task
+
+Threefocusedmethods pass,0skips:identicalmodelpinmustnothidechangedinputpins;emptyinitialobservationcannotcertifypossessionandwrongpopulationrejected;settledresultsrejectedasinitialstate. Real-inputauditchecks4newmetadata/prosefingerprints,comparisonanchorandP7lockidentity,4input/6outputreferencecomparisons,34staterecordcounts. Night16unique methods,prior13notrerun,previousnight43excluded. Nofullregression/CI-passclaim. Safeauditor/tests/evidence/docs synchronized;exactreadback/HEAD/checkavailabilityinspectedafterpublication.
+
+N27-1cselectedearlierfolder/reviewpointerauditcompletebutP7tuplegapopen. N27-2newfirstpost-locksourcepointeravailable,fullchainpending. N27-3alatestoutcomescreencomplete,furthernew-onlyvalidationawaitsevidence. N27-4checkpoint/syncongoing,Dec28 06:00closepending. B1segmentation/B2spread/B3ML/B4totals/B5validation/B8probability-eligibility Partial;B6portfolio/sizing/B7promotion Pending.
+
+Blockers:originalmanualwriter;3verifiedhistoricalP6runtimepins;P7calibrationtuples/independentfeatureavailability;Activefitidentity;independenttiming;4Nov2manifestvariants;Week11producer/status/finalizedbundle;Texas–Wakecrosswalk;quarantinetiming/latereligiblefinals. OriginalP6supportpayloadrecovered. No userinputneededfornextboundedtask.
+
+NEXT N27-2a recovertwoinitial-reviewgames.csvpayloads1tcWW0BxOKFZsTMd4v3C3uKR-XP5iwZah and1cIWKj3gIpg-WeE6SmqDMaUxUF8fdUX5B,verifytheirpins,andbindthe34IDs/participants/starts/statuses to frozenforwardroster. Locate saved20261220T045207Z_e6b16565originalreceipt/sourcebodythroughDecember20foldermetadata;verifyexactpinsbeforeanychronologyclaim. No metrics/scorerreplay,featurefit orquarantineclearancefromhindsight.
+
+[Safe result](evidence/early_receipt_audit_20261228.json) · [Auditor](../../../scripts/research/n27_early_receipt_audit.py) · [Tests](../../../scripts/research/test_n27_early_receipt_audit.py)
