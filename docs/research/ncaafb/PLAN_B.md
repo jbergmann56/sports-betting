@@ -1208,3 +1208,10 @@ Closingnewsaved-source screenstill29dailyrootentries/latestDecember26/onlyknownr
 - [x] N26-4once-countedopening-plan/checkpoint/test/evidenceclose,withGitpublicationverificationreportedafterpush.
 - [ ] BroadB1–B5/B8Partial,B6/B7Pending;overallPlanBunfinished. Originalmanual/3historicalP6runtime/P7tuples-featureavailability/Activefitidentity/independenttiming/4Nov2variants/Week11producerstatus-finalizedbundle/Texas–Wake/quarantine-laterfinalblockerscarryforward. P6supportpayloadrecovered.
 - [ ] NEXT N27-1 inspect savedphase7_sources_20261219 and research_20261218/validation artifacttrees read-only for originalstored2023calibrationtupleexport matching e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891. Followexactreceipt/manifestpointers,nofeaturefit/regeneration. Ifabsent,documentboundedsearchandadvanceanotherneworiginallead. Independentlyscreennew savedoutcomes;nonewpolicy/modelauthority.No userinputcurrentlyrequired.
+
+
+## December 27 night opening plan
+
+[Night plan](NIGHT_20261227.md) recorded beforeanalysis at c0b5bfb. N27-1original2023P7calibrationtuple recovery;N27-2newchronology/runtimeleads;N27-3new-onlysupportedvalidation;N27-4checkpoints/December28 06:00close. Baseline10/23/1;previousnight43methods/8checkpointsclosed. Completedstudiesstayclosed,frozenauthorityunchanged. B1–B5/B8Partial,B6/B7Pending.
+
+- [ ] N27-1starts afterpreanalysisplanpublication;target415stored2023tuple records matching e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891. No featurefit/regeneration.
