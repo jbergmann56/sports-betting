@@ -1,0 +1,74 @@
+# Later saved-source screen — December 27 night, 23:00
+
+N27-3a resumes research/ncaafb-plan-b-20261129 at3a03aec7a0bacf054aec8f1672cfcb4971cf6b80. Preserve December27 night acrossmidnight,openingplanb53e0baa48a9183d8d52476576e7534a5d7c8ee0. PR26closed/unmerged,historical only. Read evaluator,latestPLAN_B finalpendingitem,probabilitycontract andreporting instructions first. No plan replacement orcompletedperformance rerun.
+
+## Objective, hypothesis and comparison baseline
+
+Test whether newly located run20261226T133003Z_a75c6d95 adds eligiblefinals to the34gamefrozenroster,orinvalidatesprior10admittedfinals. Hypothesis:lateroriginalobservation may advancependingstates,butrepeatedfinalobservations cannotincreasegames. Compare exactoriginalreceipt/body andfrozenID/participant/start contracts,then priorstoredfinalscores. No newodds,featurefit,modelscorer orprobabilitygeneration. Onlyneweligiblegames wouldpermitincrementalevaluation;nonefound.
+
+## Sources and integrity
+
+Allfourrawfiles recovered fromsavedDrivefolder1XL8hkF401QFNOYm60XGPHA3KC21zIVfQ. No externallyfetchedscoreboardoraccountpayloadused.
+
+|Originalsource|DriveID|Bytes|SHA256|
+|---|---|---:|---|
+|run_receipt.json|1fevaZVezswAZUaG_bCv5umbJZ3HcdlQZ|4876|dfa3129e38120e3cfbf22324c5a59f0e9d2cfffb9ab8e39f03a220a50b43475e|
+|sources.json|1_D-RoXNfNtYr9gZZ7yu-faRneI4mBNOQ|1253|2f31627842da73dbc74b22106f068441d58b89e2c2167bff0a9784f00ce9dcba|
+|espn_bowls.json|1L5VBS2iRBWboTqum1xVxJCWWqBWvcNyi|812975|2dfcd3b99fb437b4010e444da8505cc23ac9398482c2aeebaf33c73d2f401a21|
+|run_archive.json|1hpObfZwSJWodctCe_qxMFx5RzUO0pV5O|10192|ff5b069dd9570757dfffbc675f236ecd9fd7006090cccc78c6caab4726cc536b|
+
+Receiptpinmatchespriorrecoveredreviewsourcepointer. Verify source-manifesthashagainstreceipt,bodyhashagainstbothreceiptandmanifest,andselectedreceipt/manifest/bodybytecounts+hashesagainstarchiveindex. All3selectedarchivebindingspass;63archiveentriesnotallpayloadsdownloadedorverified. Onlyselectedsafeprovenance andoutcomes retainedinGit,notprivateaccountreferences/payloads.
+
+FrozenpackageNCAAFB_Plan_B_Research_2026-12-21.zipSHA723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5;P7lockSHA c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b;forward.csvverifiedagainstlock. Priorverified10games/scorecache n26_increment_result.jsonSHA4556914f84f827cecde11cf52f352abac1eeb12116bba6d7e4fdc4139ddf39a2. Itisreadforstoredstates/finals,no scorecalculations.
+
+## Population, inclusion and method
+
+Source47events/20finalevents. Fixedforward204sidecontractsrepresent34uniquegames. Includeall34exactESPNIDswithaway/homeparticipantIDs,startUTCandpriorstate. RejectduplicateIDs,ambiguouscompetitions/sides,participantconflicts,malformedfinalstates/scores,priorfinalregressions/scoreconflicts. Compareavailableeventdate,competitiondateandcompetitionstartDatewithfrozenstartwithoutinventingtolerance. Keepquarantinewhenchanged. Pendingrowsadmitonlywithvalidfinalanddeclaredsealed<start<sourceobservedorder. Repeatobservationsnotnewgames. Exclude9sourcefinaleventsoutsidefrozenrosterandanyquarantinedresultfromevaluation. No missingprobabilityfills orActive31summarysubstitution.
+
+## Numerical findings
+
+|Check|Result|
+|---|---:|
+|FrozenrosterIDs found|34/34|
+|ParticipantIDjoins|34/34|
+|Rosterfinalobservations|11|
+|Previouslyadmittedfinals reconfirmed|10/10|
+|Priorfinalscoreconflicts/regressions|0/0|
+|Pendinggames newlyfinal|0/23|
+|Changed-start games|1,existingquarantine|
+|Neweligibleadmissions|0|
+|Newperformanceevaluations / oldforecastrescoring|0/0|
+
+All10admittedfinalsstillfinalwithsameparticipants,startsandscores. The11throsterfinalis401874411ArizonaState–Washington,23–41. Eventdate,competitiondateandcompetitionstartDateallremain2026-12-23T01:40Zvsfrozen01:30UTC. Thislaterfinalobservationcannotestablishwhenthechangebecameknown;retainquarantineandall34originalrosterentries. No newpendingstartorparticipantconflictwasfound. Evaluationcoverage10admitted/23pending/1quarantinedunchanged. Elevenfinalobservationsarenot11admittedgames.
+
+## Chronology, model identity and uncertainty
+
+NewsourceobservedDecember26 13:30:04.234626UTC;runscore13:30:13.270970UTC;archivesealed13:30:20.041817UTC. Selectedclocksareinternallyordered,butnotindependentavailabilityattestations. SourceURLhttps://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500,readfromsavedmanifest;no livefetch.
+
+P6NCAAFB_JOINT_ANALOG_P6_20261219_V1 andP7NCAAFB_P7_JOINT_TILT_20261219_V1 remainfrozen. DeclaredpostseasonfeaturecutoffDecember15 22:18:26UTC,manualquoteDecember20 03:41:49UTC,P7forecast04:48:28.347240/seal04:48:29.002828UTC. ActiveNCAAFB_POSTSEASON_W8_ACTIVE_V1_20261220retains separate13:45:26UTCquote/17:56:59.454892UTCfreeze. Originalindependentfeature/training/quote/forecastpossessionstillunverified;scheduledstartsnotobservations.
+
+Thisisdescriptivesourceconsistency,notnewretrospectiveperformance,certifiedheld-out/prospectivevalidation orcash evidence. Repeatedobservationsshareprovider/eventhistoriesanddonotindependentlyincreasesamplesize. No confidenceintervalforcompleteenumeratedidentitycounts. Newcalibration/error/return/sizingmetricsunavailablebecause0neweligiblegames. Thisdoesnotmeanallprovenancegapsresolved.
+
+## Unchanged performance baseline
+
+Priorrecorded-lockdecisiveBrier,n10permarket,notrescored:
+
+|Market|P6|P7|Same-price market|
+|---|---:|---:|---:|
+|ML|0.240552|0.241449|0.180895|
+|Spread|0.338015|0.342881|0.246815|
+|Total|0.225356|0.231722|0.248936|
+
+P7−marketspread+0.096066nominal95%[+0.006843,+0.195727];allP7−P6Brierintervalsspan0. Smallcohort,dependence,multiplelooks/timinglimits. No model/promotion/role/tier/eligibility/sizing/operationalbetsheetchange,wager,inferredcashP&Lorimportclaim. Probabilitysupportandeligibilitystayseparate.
+
+## Tests, status and next task
+
+Fivefocusedmethods pass,0skips:participant/scorejoin;changedstartpreservation;invalidfinalstate;duplicateevent;timezone/bytecorruption. Realinputauditpasses4sourcefingerprints,3archivebindings,34rosterjoins and10priorfinalcomparisons. Night8unique methods(3opening+5new),prior3notrerun;previousnight43excluded. No fullmodelregressionorCI-passclaim. Safeauditcode/tests/evidence/docs synchronized;exactGitreadback/HEAD/checkavailabilityinspectedafterpublication.
+
+Freshmetadata screenstill31dailyrootentries,latestdatedchildDecember26with2knownruns.NoDecember27datedchildlisted. N27-1boundedinputscopeinventorycompletebutoriginalP7tuplesunrecovered. N27-2chronology/runtimeopen. N27-3alater-sourcebinding/rosterscreencomplete;furthernew-onlyvalidationawaitseligibleinputs. N27-4checkpoint/syncongoing,December28 06:00closepending. B1segmentation/B2spread/B3ML/B4totals/B5validation/B8probability-eligibility Partial;B6portfolio/sizing/B7promotion Pending.
+
+Remainingblockers:originalmanualwriter;3historicalP6runtimepins;P7calibrationtuples/independentfeatureavailability;Activefitidentity;independenttiming;4Nov2manifestvariants;Week11producer/status/finalizedbundle;Texas–Wakecrosswalk;quarantinetiming/latereligiblefinals. P6supportpayloadrecovered. No userinputcurrentlyneeded.
+
+NEXT N27-1b reuseexisting savedprojectarchive inventories/manifestindexes tolocateoriginal2023P7tuple/cacheexport references for415records matching e20882892f823d816dcc6ccc2fb3926d162bacc5cd9ab6abe7fb55d527ce6891. Thisisnewtargetedcontent/pointerresearch,notrepetitionofpriorarchive/runtimehashinventories. Inspectonlynewcandidatepayloadsread-only,neverregeneratefeatures/fitratings. Independentlyscreennewsavedsourceobservations;donotrescoreprior10orclearquarantinewithoutnewtimingevidence.
+
+[Safe result](evidence/later_source_screen_20261227.json) · [Auditor](../../../scripts/research/n27_source_screen.py) · [Tests](../../../scripts/research/test_n27_source_screen.py)

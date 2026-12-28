@@ -1,0 +1,340 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-3a",
+  "run": "20261226T133003Z_a75c6d95",
+  "selected_sources": [
+    {
+      "name": "receipt",
+      "bytes": 4876,
+      "sha256": "dfa3129e38120e3cfbf22324c5a59f0e9d2cfffb9ab8e39f03a220a50b43475e"
+    },
+    {
+      "name": "sources",
+      "bytes": 1253,
+      "sha256": "2f31627842da73dbc74b22106f068441d58b89e2c2167bff0a9784f00ce9dcba"
+    },
+    {
+      "name": "body",
+      "bytes": 812975,
+      "sha256": "2dfcd3b99fb437b4010e444da8505cc23ac9398482c2aeebaf33c73d2f401a21"
+    },
+    {
+      "name": "archive",
+      "bytes": 10192,
+      "sha256": "ff5b069dd9570757dfffbc675f236ecd9fd7006090cccc78c6caab4726cc536b"
+    }
+  ],
+  "archive_entries": 63,
+  "selected_archive_bindings": 3,
+  "observed": "2026-12-26T13:30:04.234626+00:00",
+  "score_utc": "2026-12-26T13:30:13.270970+00:00",
+  "sealed_utc": "2026-12-26T13:30:20.041817+00:00",
+  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+  "source_events": 47,
+  "source_final_events": 20,
+  "roster_games": 34,
+  "roster_final_observations": 11,
+  "prior_admitted_final_matches": 10,
+  "prior_disposition_counts": {
+    "FINAL": 10,
+    "QUARANTINED_START_CHANGE": 1,
+    "PENDING": 23
+  },
+  "new_eligible_final_ids": [],
+  "start_changed_games": [
+    {
+      "espn_id": "401874411",
+      "prior_state": "QUARANTINED_START_CHANGE",
+      "final": true,
+      "start_changes": {
+        "event_date": "2026-12-23T01:40Z",
+        "competition_date": "2026-12-23T01:40Z",
+        "competition_startDate": "2026-12-23T01:40Z"
+      },
+      "scores": [
+        23,
+        41
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "espn_id": "401874407",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        45,
+        10
+      ]
+    },
+    {
+      "espn_id": "401874408",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        17,
+        65
+      ]
+    },
+    {
+      "espn_id": "401874409",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        9,
+        28
+      ]
+    },
+    {
+      "espn_id": "401874410",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        13,
+        21
+      ]
+    },
+    {
+      "espn_id": "401874411",
+      "prior_state": "QUARANTINED_START_CHANGE",
+      "final": true,
+      "start_changes": {
+        "event_date": "2026-12-23T01:40Z",
+        "competition_date": "2026-12-23T01:40Z",
+        "competition_startDate": "2026-12-23T01:40Z"
+      },
+      "scores": [
+        23,
+        41
+      ]
+    },
+    {
+      "espn_id": "401874412",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        31,
+        25
+      ]
+    },
+    {
+      "espn_id": "401874413",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        7,
+        31
+      ]
+    },
+    {
+      "espn_id": "401915245",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        50,
+        35
+      ]
+    },
+    {
+      "espn_id": "401874414",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        20,
+        34
+      ]
+    },
+    {
+      "espn_id": "401874415",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        34,
+        26
+      ]
+    },
+    {
+      "espn_id": "401874416",
+      "prior_state": "FINAL",
+      "final": true,
+      "start_changes": {},
+      "scores": [
+        25,
+        47
+      ]
+    },
+    {
+      "espn_id": "401874417",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874418",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874419",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874420",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874422",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874423",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401915453",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874424",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874425",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874426",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874427",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874428",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874429",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874396",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874430",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874431",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874320",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874342",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874321",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874432",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874433",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401923399",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    {
+      "espn_id": "401874395",
+      "prior_state": "PENDING",
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    }
+  ],
+  "new_performance_computed": false,
+  "old_forecasts_rescored": 0,
+  "independent_pregame_possession_verified": false
+}
