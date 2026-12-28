@@ -156,6 +156,34 @@ class PregameCutoff(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(n.PipelineError):
                 self.select(dict(self.future, **{key: ""}))
 
+    def test_refresh_hands_the_capture_board_time_to_espn_bpi(self):
+        """The scored quotes are a filtered copy in the report folder, so the BPI chronology reference (our Bovada
+        request time) must come from the capture's own manifest (2026-12-27: the 4:30 PM run had no BPI at all)."""
+        import csv
+        import json
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from gambling.config import Paths
+        from gambling.pipeline import nba_intraday as n
+        root = self.folder / "bpi"
+        root.mkdir()
+        with (root / "quotes.csv").open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(self.future))
+            writer.writeheader()
+            writer.writerow(dict(self.future, snapshot_as_of_utc="2026-12-19T22:59:50+00:00"))
+        (root / "manifest.json").write_text(json.dumps({"started_utc": "2026-12-19T22:59:55+00:00"}))
+        cap = SimpleNamespace(run_dir=root, ok=True, run_id="bpi", config=SimpleNamespace(max_age_seconds=900))
+        fake = {"run_id": "r", "run_dir": str(root), "dates_not_scored": {}}
+        with patch.object(n, "capture_bpi", return_value=None), patch.object(n, "fetch_board", return_value=cap), \
+                patch.object(n.cli, "main", return_value=0), patch.object(n, "run_nba_board", return_value=fake) as score, \
+                patch.object(n, "write_changes", return_value={}), patch.object(n.cli, "_report_nba_run", return_value=0), \
+                patch.object(n, "datetime", wraps=n.datetime) as clock:
+            clock.now.return_value = self.now
+            self.assertEqual(n.refresh(Paths(root)), 0)
+        kw = score.call_args.kwargs
+        self.assertEqual(kw["espn_bpi_root"], Paths(root).captures)
+        self.assertEqual(kw["espn_bpi_board_started"], "2026-12-19T22:59:55+00:00")
+
     def test_refresh_no_started_games_or_invalid_upcoming_prices(self):
         import csv
         import json

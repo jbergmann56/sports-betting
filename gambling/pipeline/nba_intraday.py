@@ -149,6 +149,11 @@ def pregame_input(quotes, out, now, report):
     return path
 
 
+def board_started(cap):
+    from . import nba_espn_bpi
+    return nba_espn_bpi.board_started(cap)
+
+
 def capture_bpi(paths, start):
     """ESPN BPI for today and tomorrow (Central), taken before the board so it is comparable. Never fatal."""
     from datetime import timedelta
@@ -196,7 +201,10 @@ def refresh(paths):
             return 0
         accounts = paths.data_dir / "accounts" / "accounts.sqlite"
         run = run_nba_board(quotes, paths.data_dir, paths.database, dates=dates, now=now, previous_lookup=previous,
-                            accounts_db=accounts if accounts.is_file() else None, bref_fallback=True)
+                            accounts_db=accounts if accounts.is_file() else None, bref_fallback=True,
+                            # the capture_bpi() taken just before the board; the scored quotes are a filtered copy
+                            # in the report folder, so the board request time comes from the capture itself
+                            espn_bpi_root=paths.captures, espn_bpi_board_started=board_started(cap))
         result.update(run=run["run_id"], folder=run["run_dir"], skipped=run["dates_not_scored"])
         result.update(write_changes(run, out))
         if cli._report_nba_run(SimpleNamespace(no_record=False), paths, paths.database, run, quotes):
