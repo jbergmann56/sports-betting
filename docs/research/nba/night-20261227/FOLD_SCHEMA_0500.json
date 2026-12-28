@@ -1,0 +1,247 @@
+{
+  "candidate_value_fields": [
+    "n",
+    "season"
+  ],
+  "config_key_paths": [
+    {
+      "key": "season",
+      "path": "[0].season",
+      "type": "int"
+    },
+    {
+      "key": "n",
+      "path": "[0].n",
+      "type": "int"
+    },
+    {
+      "key": "ml_brier",
+      "path": "[0].ml_brier",
+      "type": "float"
+    },
+    {
+      "key": "ml_logloss",
+      "path": "[0].ml_logloss",
+      "type": "float"
+    },
+    {
+      "key": "spread_mae",
+      "path": "[0].spread_mae",
+      "type": "float"
+    },
+    {
+      "key": "spread_rmse",
+      "path": "[0].spread_rmse",
+      "type": "float"
+    },
+    {
+      "key": "total_mae",
+      "path": "[0].total_mae",
+      "type": "float"
+    },
+    {
+      "key": "total_rmse",
+      "path": "[0].total_rmse",
+      "type": "float"
+    },
+    {
+      "key": "season",
+      "path": "[1].season",
+      "type": "int"
+    },
+    {
+      "key": "n",
+      "path": "[1].n",
+      "type": "int"
+    },
+    {
+      "key": "ml_brier",
+      "path": "[1].ml_brier",
+      "type": "float"
+    },
+    {
+      "key": "ml_logloss",
+      "path": "[1].ml_logloss",
+      "type": "float"
+    },
+    {
+      "key": "spread_mae",
+      "path": "[1].spread_mae",
+      "type": "float"
+    },
+    {
+      "key": "spread_rmse",
+      "path": "[1].spread_rmse",
+      "type": "float"
+    },
+    {
+      "key": "total_mae",
+      "path": "[1].total_mae",
+      "type": "float"
+    },
+    {
+      "key": "total_rmse",
+      "path": "[1].total_rmse",
+      "type": "float"
+    },
+    {
+      "key": "season",
+      "path": "[2].season",
+      "type": "int"
+    },
+    {
+      "key": "n",
+      "path": "[2].n",
+      "type": "int"
+    },
+    {
+      "key": "ml_brier",
+      "path": "[2].ml_brier",
+      "type": "float"
+    },
+    {
+      "key": "ml_logloss",
+      "path": "[2].ml_logloss",
+      "type": "float"
+    },
+    {
+      "key": "spread_mae",
+      "path": "[2].spread_mae",
+      "type": "float"
+    },
+    {
+      "key": "spread_rmse",
+      "path": "[2].spread_rmse",
+      "type": "float"
+    },
+    {
+      "key": "total_mae",
+      "path": "[2].total_mae",
+      "type": "float"
+    },
+    {
+      "key": "total_rmse",
+      "path": "[2].total_rmse",
+      "type": "float"
+    },
+    {
+      "key": "season",
+      "path": "[3].season",
+      "type": "int"
+    },
+    {
+      "key": "n",
+      "path": "[3].n",
+      "type": "int"
+    },
+    {
+      "key": "ml_brier",
+      "path": "[3].ml_brier",
+      "type": "float"
+    },
+    {
+      "key": "ml_logloss",
+      "path": "[3].ml_logloss",
+      "type": "float"
+    },
+    {
+      "key": "spread_mae",
+      "path": "[3].spread_mae",
+      "type": "float"
+    },
+    {
+      "key": "spread_rmse",
+      "path": "[3].spread_rmse",
+      "type": "float"
+    },
+    {
+      "key": "total_mae",
+      "path": "[3].total_mae",
+      "type": "float"
+    },
+    {
+      "key": "total_rmse",
+      "path": "[3].total_rmse",
+      "type": "float"
+    },
+    {
+      "key": "season",
+      "path": "[4].season",
+      "type": "int"
+    },
+    {
+      "key": "n",
+      "path": "[4].n",
+      "type": "int"
+    },
+    {
+      "key": "ml_brier",
+      "path": "[4].ml_brier",
+      "type": "float"
+    },
+    {
+      "key": "ml_logloss",
+      "path": "[4].ml_logloss",
+      "type": "float"
+    },
+    {
+      "key": "spread_mae",
+      "path": "[4].spread_mae",
+      "type": "float"
+    },
+    {
+      "key": "spread_rmse",
+      "path": "[4].spread_rmse",
+      "type": "float"
+    },
+    {
+      "key": "total_mae",
+      "path": "[4].total_mae",
+      "type": "float"
+    },
+    {
+      "key": "total_rmse",
+      "path": "[4].total_rmse",
+      "type": "float"
+    }
+  ],
+  "config_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "evidence_class": "fold metadata schema only; execution chronology unresolved",
+  "explicit_chronology_execution_fields": [],
+  "fold_container": "list",
+  "fold_records": 5,
+  "fold_scalar_values_read": 0,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "performance_values_read": 0,
+  "serialized_sheet_cells": 2200,
+  "tests": {
+    "depth_bound": true,
+    "deterministic": true,
+    "nested_schema_recognition": true,
+    "performance_not_execution": true,
+    "scalar_exclusion": true,
+    "sources_unchanged": true
+  },
+  "unique_fold_keys": [
+    "ml_brier",
+    "ml_logloss",
+    "n",
+    "season",
+    "spread_mae",
+    "spread_rmse",
+    "total_mae",
+    "total_rmse"
+  ],
+  "workbook_later_row_values_read": 0,
+  "workbook_layout_status": "title_only_requires_new_scope",
+  "workbook_row1_headers": [
+    {
+      "cell": "A1",
+      "text": "CHRONOLOGICAL OOS FOLD METRICS"
+    }
+  ],
+  "workbook_sha256": "3a19e8ac08734764237cecde64738dc190b72325686c47b9dee4045da0ec0588",
+  "workbook_sheet_xml_sha256": "4c5b5aaa313975fc34e90911f24cf52434602c50f723099f9a39998296220603"
+}
