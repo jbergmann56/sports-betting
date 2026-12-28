@@ -1118,3 +1118,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check December 28 NHL delivery references and refresh the seven pregame dispositions. [Checkpoint](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Check native source registrations for the December 28 NHL watch. [Coverage and ledger](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Freeze the complete December 28 PuckCast moneyline slate before play. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Pair seven MomentumNHL and PuckCast forecasts before December 28 play. [Analysis](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).

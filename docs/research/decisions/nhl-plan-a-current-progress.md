@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · December 28, 11:24 a.m. Central.** All seven PuckCast moneyline forecasts are frozen for later grading. All seven games are still pregame. Today's verified Day-0/V15 totals count remains 0/7. First start is **Vegas at Minnesota at 1 p.m. Central**. [Run analysis and both ledgers](2026-12-28-nhl-prospective-watch.md).
+**Current run · December 28, 11:54 a.m. Central.** MomentumNHL and PuckCast forecasts are frozen for all seven games. They agree on all seven favorites. Today's Day-0/V15 totals coverage remains 0/7. Next deadline is **Vegas at Minnesota at 1 p.m. Central**. [Run evidence and ledgers](2026-12-28-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
