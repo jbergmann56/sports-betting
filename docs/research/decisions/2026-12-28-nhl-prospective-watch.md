@@ -7,3 +7,15 @@ A dated filename check of Gambling and repository data, plus top-level Downloads
 The previous schedule expired December 22. No overnight research completion was verified on this PR between 10 p.m. December 27 and 6 a.m. December 28 Central. The new thread schedule was saved and verified active every 30 minutes, covering daytime starts and overnight work through the January 18 morning summary. Each run updates the same progress document with its own analysis and a separately dated previous-night recap.
 
 Verification passed all 34 tests with the scoped NHL research unittest suite.
+
+## Pregame recheck · 20261228T155434Z
+
+Research base e92d48c. Seven of seven [official game IDs](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T155434Z), ordered teams and scheduled starts match the earlier check. All are FUT. The [seven-game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261228T155434Z.csv) records first and last checks. Raw schedule SHA-256 FAAA46F13BC138C46958783E5756DD6A2979771334FDC57D9BF27719E5A0F119, saved at Gambling/outputs/NHL_WINDOW_CHECK_20261228T155434Z/schedule.json.
+
+New delivery evidence: the [December 28 game betsheet conversation](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) reported a frozen V11 offline run of 98 scores on seven games. The game-level message completed at 15:08:51.791 UTC, before the first start. The available message contains selected EV summaries and content references, with zero accessible attachments in the thread response. It lacks the full paired Under/Push/Over probabilities, release and hash evidence. The later Grand Salami addition covers aggregates. Preserve this delivery lead; seek the original full ledger and receipt before puck drop.
+
+The live SQLite catalog was readable in a read-only transaction. Of 2 NHL pipeline runs, 17 NHL model runs and 558 NHL score rows, zero matched the slate date in the pipeline, either date format in run IDs, or either date format in game keys or the scheduled NHL IDs in score event IDs. Dated filename checks under Gambling, repository data and Downloads and the dated NHL/all_scored Drive search yielded no eligible export. The morning delivery had requested prices; the separate game betsheet subsequently reported scoring.
+
+Zero new verified Day-0 OU V1/V15 Conditional Count V6 pairs. All seven remain open; cumulative verified count five. No deadline missed on this slate at this check. No outcome inspection or interim scoring. Keep the historical v0.1 replay blocked. Next priority is the original native ledger before VGK at MIN, 19:00 UTC. Previous-night coverage remains as documented above.
+
+Verification passed seven schedule identity checks and all 34 scoped NHL research tests.

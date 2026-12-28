@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · December 28.** Seven games are still pregame. Zero Day-0/V15 pairs verified for today's slate at 20261228T152328Z. First scheduled start is **1 p.m. Central**. The watch is active every 30 minutes through the January 17 slate and its January 18 morning recap. [Game list and evidence](2026-12-28-nhl-prospective-watch.md).
+**Current run · 20261228T155434Z.** The December 28 game betsheet reported 98 scores before play. Its accessible summary lacks the complete Day-0/V15 probability pairs. The live catalog had zero matching rows. All seven games are still open, with Vegas at Minnesota first at **1 p.m. Central**. Next check the original game-level ledger and receipt. [Checks and per-game evidence](2026-12-28-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
