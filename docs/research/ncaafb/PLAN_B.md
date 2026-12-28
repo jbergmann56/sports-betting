@@ -1270,3 +1270,15 @@ Run20261220T045207Z_e6b16565foundinDecember19localfolder,notDecember20folder. Re
 3newfocusedmethods pass,0skips;night19methods,prior16notrerun,previousnight43excluded. Currentcoverage10/23/1andpriormetricsunchanged;0newprobabilities/performance/admissions. Rootstill31entries/latestDec26two-knownruns. N27-2aboundedbindingcomplete,independenttiming/N27-1tuples/N27-3new-onlyvalidation/N27-4Dec28closeopen.B1–B5/B8Partial,B6/B7Pending;existingblockers/frozenauthorityunchanged.
 
 - [ ] NEXT N27-2b inspectprovider-managedmetadata/revisionavailabilityforfirstsnapshotbody,firstreviewandP7lock. Bindhistoricalrevisionbytes toknownhashesbeforeusingproviderclock;creation/currentmodificationtimealonenotproofcurrentbytesexistedthen. Reportexactindependentboundormissingrevisionevidence,notcontentclockcertification. Continue new-onlyoutcomescreens;nofit/scoring/quarantinechange.No userinputrequired.
+
+
+## December 27 night, 03:00 — N27-2b provider revision availability
+
+[Provider revision audit](PROVIDER_REVISION_AUDIT_20261228.md) checks exactly firstbody/firstreview/P7lock. Current raw SHA-256, provider SHA-256/MD5 and size match3/3 originals. Three current revision metadata rows returned, no previous revision IDs; keepForever false. All3 revision-content reads fail INVALID_ARGUMENT: No supported mimetype returned for revision. Historical revision bytes/checksums unavailable through exposed read;0historical hash bindings/0new independent pregame bounds. Current file metadata is not historical-byte certification.
+
+ReportedDecember20UTC modification times:lock04:48:29.125/source04:52:09.431/review04:52:33.901, ordered, respective embedded-time differences+122.172/+1.949/+10.819ms. These are external metadata consistency comparisons only; feature/training/quote chronology unverified. Current-source screen31rootentries/latestDecember26two-knownruns/noDecember27/28datedchild;0newadmissions/performance,10/23/1unchanged;quarantine retained.
+
+4new focused methods pass,0skips;night23unique methods,prior19notrerun,previousnight43excluded. Realdata three-artifact audit succeeds with failed-content states;previous evidence exactGit/local match. Temporary orchestration helper error corrected beforetests;not an experiment. N27-2bboundedinspectioncomplete,independenttiming/N27-1tuples/N27-3new-onlyvalidation/N27-4December28closeopen. B1–B5/B8Partial,B6/B7Pending;existingblockers/frozenauthorityunchanged.
+
+- [x] N27-2b current byte/provider-checksum and revision metadata inspection.
+- [ ] NEXT N27-2c inspect previously uninspected05:30UTC runfolder1WCcGdfuVYRAxDPZ8jq85zMY5LTTevc78 underDecember19localfolder. Recoverexactreceipt/manifest/bodypins andcompare34participant/startfieldsagainst bound04:52body,focusing401874411. Reportonlyboundeddeclaredobservationwindow;noindependentpregamecertification/quarantineclearancefromcontentclocks. Independentlyscreennewoutcomes;nofit/featuregeneration/probabilityfill/rescoring/policychange.No userinputrequired.

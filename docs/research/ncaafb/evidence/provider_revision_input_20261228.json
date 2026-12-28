@@ -1,0 +1,129 @@
+{
+  "night": "2026-12-27",
+  "slot": "2026-12-28T03:00:00-06:00",
+  "item": "N27-2b",
+  "baseline_commit": "0d313c6de261f6e69393e39ff7ad1abb44b6cb43",
+  "files": [
+    {
+      "label": "first_source",
+      "file_id": "1WG5d_DuldB0fO0fi1LQ-OkBYYKggXaKY",
+      "current_metadata": {
+        "created_time": "2026-12-20T04:52:09.430Z",
+        "modified_time": "2026-12-20T04:52:09.431Z",
+        "size": "801418",
+        "mime_type": "application/json",
+        "md5_checksum": "4a4fdfc2474ae5c760e832e4715ac595",
+        "sha256_checksum": "21909974720059987df107d6dcf44e9c84ccac969d0b02269ee45fc1bf219bd2"
+      },
+      "revision_list": {
+        "currentRevisionId": "0B_qq7DdGA9QtdVM0MXF0Yzhtbk9EUU5nTzZ5WE1lSWllQ0RVPQ",
+        "previousRevisionId": null,
+        "revisions": [
+          {
+            "id": "0B_qq7DdGA9QtdVM0MXF0Yzhtbk9EUU5nTzZ5WE1lSWllQ0RVPQ",
+            "modifiedTime": "2026-12-20T04:52:09.431Z",
+            "size": "801418",
+            "mimeType": "application/json",
+            "keepForever": false
+          }
+        ],
+        "pagination_status": "connector schema exposes no continuation field; one returned revision, no global history-completeness claim"
+      },
+      "revision_fetch": {
+        "is_error": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "No supported mimetype returned for revision: 0B_qq7DdGA9QtdVM0MXF0Yzhtbk9EUU5nTzZ5WE1lSWllQ0RVPQ"
+      },
+      "local_path": "n27e_first_source_current.json"
+    },
+    {
+      "label": "first_review",
+      "file_id": "1SbqaxniYiS34B3g2bfaE1dkxMLX2hAkw",
+      "current_metadata": {
+        "created_time": "2026-12-20T04:52:33.900Z",
+        "modified_time": "2026-12-20T04:52:33.901Z",
+        "size": "852",
+        "mime_type": "application/json",
+        "md5_checksum": "ea9a542f963e26037588f621370aa917",
+        "sha256_checksum": "6caed8e0339d9e7b3864119c97d57417a0837c6b0041692931f50f1deacc1d52"
+      },
+      "revision_list": {
+        "currentRevisionId": "0B_qq7DdGA9QtTVpLSG9rUVdWWFB0azlWRzJXQnR3SzdYZFRVPQ",
+        "previousRevisionId": null,
+        "revisions": [
+          {
+            "id": "0B_qq7DdGA9QtTVpLSG9rUVdWWFB0azlWRzJXQnR3SzdYZFRVPQ",
+            "modifiedTime": "2026-12-20T04:52:33.901Z",
+            "size": "852",
+            "mimeType": "application/json",
+            "keepForever": false
+          }
+        ],
+        "pagination_status": "connector schema exposes no continuation field; one returned revision, no global history-completeness claim"
+      },
+      "revision_fetch": {
+        "is_error": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "No supported mimetype returned for revision: 0B_qq7DdGA9QtTVpLSG9rUVdWWFB0azlWRzJXQnR3SzdYZFRVPQ"
+      },
+      "local_path": "n27e_first_review_current.json"
+    },
+    {
+      "label": "p7_lock",
+      "file_id": "1DaGabTDtC3g8j2z2WozeSlbL0iy-vWyh",
+      "current_metadata": {
+        "created_time": "2026-12-20T04:48:29.125Z",
+        "modified_time": "2026-12-20T04:48:29.125Z",
+        "size": "1494",
+        "mime_type": "application/json",
+        "md5_checksum": "36fa6d98f59e1182eb5b6a1c2c0183d0",
+        "sha256_checksum": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b"
+      },
+      "revision_list": {
+        "currentRevisionId": "0B_qq7DdGA9QtMitkVmZFai9MZGIrRS9KUDg0VUoxMkx2UW5rPQ",
+        "previousRevisionId": null,
+        "revisions": [
+          {
+            "id": "0B_qq7DdGA9QtMitkVmZFai9MZGIrRS9KUDg0VUoxMkx2UW5rPQ",
+            "modifiedTime": "2026-12-20T04:48:29.125Z",
+            "size": "1494",
+            "mimeType": "application/json",
+            "keepForever": false
+          }
+        ],
+        "pagination_status": "connector schema exposes no continuation field; one returned revision, no global history-completeness claim"
+      },
+      "revision_fetch": {
+        "is_error": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "No supported mimetype returned for revision: 0B_qq7DdGA9QtMitkVmZFai9MZGIrRS9KUDg0VUoxMkx2UW5rPQ"
+      },
+      "local_path": "n27e_p7_lock_current.json"
+    }
+  ],
+  "source_screen": {
+    "daily_root_count": 31,
+    "daily_root_next_page_token": null,
+    "latest_dated_folder": "2026-12-26",
+    "dec26_runs": [
+      {
+        "id": "1XL8hkF401QFNOYm60XGPHA3KC21zIVfQ",
+        "title": "20261226T133003Z_a75c6d95",
+        "modified_time": "2026-12-26T13:30:20.042Z"
+      },
+      {
+        "id": "1Yh02DA6zrZKPoN3yYnzbeC8G1aoUDxeb",
+        "title": "20261226T063139Z_8e552d69",
+        "modified_time": "2026-12-26T06:32:01.070Z"
+      }
+    ],
+    "dec26_next_page_token": null,
+    "new_runs": 0
+  },
+  "retrieval_window_utc": {
+    "not_before": "2026-12-28T09:06:27Z",
+    "not_after": "2026-12-28T09:08:45Z"
+  },
+  "previous_result_path": "n27d_result.json",
+  "previous_result_sha256": "7fd87e072e95282568af3bebf3c2f9f6113dd01c75754ab861c8ff56c668003b"
+}

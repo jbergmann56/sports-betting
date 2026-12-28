@@ -1,0 +1,140 @@
+{
+  "night": "2026-12-27",
+  "slot": "2026-12-28T03:00:00-06:00",
+  "item": "N27-2b",
+  "baseline_commit": "0d313c6de261f6e69393e39ff7ad1abb44b6cb43",
+  "retrieval_window_utc": {
+    "not_before": "2026-12-28T09:06:27Z",
+    "not_after": "2026-12-28T09:08:45Z"
+  },
+  "files": [
+    {
+      "label": "first_source",
+      "file_id": "1WG5d_DuldB0fO0fi1LQ-OkBYYKggXaKY",
+      "current_bytes": 801418,
+      "current_sha256": "21909974720059987df107d6dcf44e9c84ccac969d0b02269ee45fc1bf219bd2",
+      "current_provider_checksums_match": true,
+      "created_time": "2026-12-20T04:52:09.430Z",
+      "modified_time": "2026-12-20T04:52:09.431Z",
+      "returned_revisions": [
+        {
+          "id": "0B_qq7DdGA9QtdVM0MXF0Yzhtbk9EUU5nTzZ5WE1lSWllQ0RVPQ",
+          "modifiedTime": "2026-12-20T04:52:09.431Z",
+          "size": "801418",
+          "mimeType": "application/json",
+          "keepForever": false
+        }
+      ],
+      "current_revision_id": "0B_qq7DdGA9QtdVM0MXF0Yzhtbk9EUU5nTzZ5WE1lSWllQ0RVPQ",
+      "previous_revision_id": null,
+      "revision_fetch": {
+        "is_error": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "No supported mimetype returned for revision: 0B_qq7DdGA9QtdVM0MXF0Yzhtbk9EUU5nTzZ5WE1lSWllQ0RVPQ"
+      },
+      "historical_revision_bytes_retrieved": false,
+      "historical_revision_hash_bound": false,
+      "independent_pregame_possession_verified": false,
+      "evidence_level": "PROVIDER_CURRENT_CHECKSUM_AND_REVISION_METADATA_ONLY",
+      "declared_time": "2026-12-20T04:52:09.429051+00:00",
+      "reported_revision_minus_declared_ms": 1.949,
+      "reported_revision_before_first_locked_start_hours": 35.130713611
+    },
+    {
+      "label": "first_review",
+      "file_id": "1SbqaxniYiS34B3g2bfaE1dkxMLX2hAkw",
+      "current_bytes": 852,
+      "current_sha256": "6caed8e0339d9e7b3864119c97d57417a0837c6b0041692931f50f1deacc1d52",
+      "current_provider_checksums_match": true,
+      "created_time": "2026-12-20T04:52:33.900Z",
+      "modified_time": "2026-12-20T04:52:33.901Z",
+      "returned_revisions": [
+        {
+          "id": "0B_qq7DdGA9QtTVpLSG9rUVdWWFB0azlWRzJXQnR3SzdYZFRVPQ",
+          "modifiedTime": "2026-12-20T04:52:33.901Z",
+          "size": "852",
+          "mimeType": "application/json",
+          "keepForever": false
+        }
+      ],
+      "current_revision_id": "0B_qq7DdGA9QtTVpLSG9rUVdWWFB0azlWRzJXQnR3SzdYZFRVPQ",
+      "previous_revision_id": null,
+      "revision_fetch": {
+        "is_error": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "No supported mimetype returned for revision: 0B_qq7DdGA9QtTVpLSG9rUVdWWFB0azlWRzJXQnR3SzdYZFRVPQ"
+      },
+      "historical_revision_bytes_retrieved": false,
+      "historical_revision_hash_bound": false,
+      "independent_pregame_possession_verified": false,
+      "evidence_level": "PROVIDER_CURRENT_CHECKSUM_AND_REVISION_METADATA_ONLY",
+      "declared_time": "2026-12-20T04:52:33.890181+00:00",
+      "reported_revision_minus_declared_ms": 10.819,
+      "reported_revision_before_first_locked_start_hours": 35.123916389
+    },
+    {
+      "label": "p7_lock",
+      "file_id": "1DaGabTDtC3g8j2z2WozeSlbL0iy-vWyh",
+      "current_bytes": 1494,
+      "current_sha256": "c469dcf1ce1498920bdef2797ac95e05f7403af9fc574581e34aa3d50be3c10b",
+      "current_provider_checksums_match": true,
+      "created_time": "2026-12-20T04:48:29.125Z",
+      "modified_time": "2026-12-20T04:48:29.125Z",
+      "returned_revisions": [
+        {
+          "id": "0B_qq7DdGA9QtMitkVmZFai9MZGIrRS9KUDg0VUoxMkx2UW5rPQ",
+          "modifiedTime": "2026-12-20T04:48:29.125Z",
+          "size": "1494",
+          "mimeType": "application/json",
+          "keepForever": false
+        }
+      ],
+      "current_revision_id": "0B_qq7DdGA9QtMitkVmZFai9MZGIrRS9KUDg0VUoxMkx2UW5rPQ",
+      "previous_revision_id": null,
+      "revision_fetch": {
+        "is_error": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "No supported mimetype returned for revision: 0B_qq7DdGA9QtMitkVmZFai9MZGIrRS9KUDg0VUoxMkx2UW5rPQ"
+      },
+      "historical_revision_bytes_retrieved": false,
+      "historical_revision_hash_bound": false,
+      "independent_pregame_possession_verified": false,
+      "evidence_level": "PROVIDER_CURRENT_CHECKSUM_AND_REVISION_METADATA_ONLY",
+      "declared_time": "2026-12-20T04:48:29.002828+00:00",
+      "reported_revision_minus_declared_ms": 122.172,
+      "reported_revision_before_first_locked_start_hours": 35.191909722
+    }
+  ],
+  "current_sha256_matches": 3,
+  "returned_revision_count": 3,
+  "revision_content_failures": 3,
+  "historical_revision_hash_bindings": 0,
+  "reported_times_ordered": true,
+  "independent_pregame_possession_verified": false,
+  "missing_evidence": [
+    "Revision media bytes or revision checksum binding",
+    "Independent immutable capture or audit-log evidence covering original bytes and timing",
+    "Historical feature/training/quote availability"
+  ],
+  "source_screen": {
+    "daily_root_count": 31,
+    "daily_root_next_page_token": null,
+    "latest_dated_folder": "2026-12-26",
+    "dec26_runs": [
+      {
+        "id": "1XL8hkF401QFNOYm60XGPHA3KC21zIVfQ",
+        "title": "20261226T133003Z_a75c6d95",
+        "modified_time": "2026-12-26T13:30:20.042Z"
+      },
+      {
+        "id": "1Yh02DA6zrZKPoN3yYnzbeC8G1aoUDxeb",
+        "title": "20261226T063139Z_8e552d69",
+        "modified_time": "2026-12-26T06:32:01.070Z"
+      }
+    ],
+    "dec26_next_page_token": null,
+    "new_runs": 0
+  },
+  "new_outcomes_admitted": 0,
+  "new_probabilities_or_performance": false
+}
