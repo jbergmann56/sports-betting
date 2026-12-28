@@ -1,0 +1,29 @@
+{
+  "authority_declared_dataset_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "csv_decoded": false,
+  "csv_header_read": false,
+  "dates_or_seasons_inspected": false,
+  "evidence_class": "original dataset byte lineage only",
+  "fit_chronology_established": false,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "original_and_packaged_bytes_equal": true,
+  "original_dataset_bytes": 5794202,
+  "original_dataset_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "original_matches_authority": true,
+  "package_sha256": "41ba946be54fc4b6203df0f799b891ebd3a6164014bf070a713e187ce00193d6",
+  "packaged_member": "nba_previous_production_r4/production/data/previous_historical_master.csv",
+  "packaged_member_bytes": 5794202,
+  "packaged_member_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "rows_parsed": 0,
+  "tests": {
+    "archive_unchanged": true,
+    "changed_byte_fixture": true,
+    "changed_size_fixture": true,
+    "deterministic": true,
+    "identical_byte_fixture": true,
+    "original_unchanged": true
+  },
+  "training_membership_verified": false
+}
