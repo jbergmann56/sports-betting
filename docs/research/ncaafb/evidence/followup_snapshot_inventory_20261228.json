@@ -1,0 +1,40 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-2c",
+  "baseline": "9b57ecf54838504a38a26086a83937fd87cbdbfb",
+  "retrieved_utc_window": [
+    "2026-12-28T09:56:24Z",
+    "2026-12-28T09:58:11Z"
+  ],
+  "run_folder": "1WCcGdfuVYRAxDPZ8jq85zMY5LTTevc78",
+  "listed_entries": 32,
+  "next_page_token": null,
+  "selected_files": [
+    {
+      "label": "receipt",
+      "id": "1d1VNPGd9f3oYXkAik8dpertOCxB38b3f",
+      "bytes": 4732
+    },
+    {
+      "label": "sources",
+      "id": "1IkOOq3gs7amFwJIlVZ6S6GRmIhTT9MFD",
+      "bytes": 1253
+    },
+    {
+      "label": "body",
+      "id": "1XHNQTuhxYX3koaIF3qvS6JdSPP99AoB_",
+      "bytes": 819291
+    }
+  ],
+  "source_screen": {
+    "daily_root_count": 31,
+    "root_next_page_token": null,
+    "latest_dated_child": "2026-12-26",
+    "dec26_runs": [
+      "20261226T133003Z_a75c6d95",
+      "20261226T063139Z_8e552d69"
+    ],
+    "dec26_next_page_token": null,
+    "new_runs": 0
+  }
+}

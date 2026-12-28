@@ -1,0 +1,620 @@
+{
+  "night": "2026-12-27",
+  "item": "N27-2c",
+  "source_files": [
+    {
+      "name": "receipt",
+      "bytes": 4732,
+      "sha256": "613e0d0b2abe427863593daaa0063e57c4aa0f282fb906feb456b308c81422a6"
+    },
+    {
+      "name": "sources",
+      "bytes": 1253,
+      "sha256": "729e212ec75a29db3a8bb1b0b67cf30eb3f9e137c5f98c2ae751a78942d4d639"
+    },
+    {
+      "name": "body",
+      "bytes": 819291,
+      "sha256": "3221a460b83b0cbecb1febb94f0e9b82c9985cd6b49010613e3f873652c404fb"
+    }
+  ],
+  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+  "capture": "20261220T053024Z_ccbee9",
+  "observed": "2026-12-20T05:30:19.212298+00:00",
+  "selection_utc": "2026-12-20T05:30:26.532462+00:00",
+  "score_utc": "2026-12-20T05:30:31.354565+00:00",
+  "previous_score": "2026-12-20T04:52:20.880832+00:00",
+  "receipt_declared_quote": "2026-12-20T05:27:39+00:00",
+  "receipt_scheduled_games": 35,
+  "receipt_model_rows": 350,
+  "earlier_source_events": 47,
+  "later_source_events": 47,
+  "earlier_all_finals": 8,
+  "later_all_finals": 9,
+  "roster_games": 34,
+  "participant_matches": 34,
+  "unchanged_roster_records": 34,
+  "later_roster_start_matches": 34,
+  "later_roster_finals": 0,
+  "outside_roster_finals": [
+    "401874403",
+    "401874404",
+    "401932016",
+    "401874295",
+    "401874406",
+    "401874405",
+    "401874297",
+    "401874296",
+    "401874298"
+  ],
+  "new_outside_roster_finals": [
+    "401874298"
+  ],
+  "checks": [
+    {
+      "espn_id": "401874407",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-21T16:00Z",
+      "later_date": "2026-12-21T16:00Z"
+    },
+    {
+      "espn_id": "401874408",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-21T19:30Z",
+      "later_date": "2026-12-21T19:30Z"
+    },
+    {
+      "espn_id": "401874409",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-22T18:30Z",
+      "later_date": "2026-12-22T18:30Z"
+    },
+    {
+      "espn_id": "401874410",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-22T22:00Z",
+      "later_date": "2026-12-22T22:00Z"
+    },
+    {
+      "espn_id": "401874411",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-23T01:30Z",
+      "later_date": "2026-12-23T01:30Z"
+    },
+    {
+      "espn_id": "401874412",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-23T19:00Z",
+      "later_date": "2026-12-23T19:00Z"
+    },
+    {
+      "espn_id": "401874413",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-23T22:30Z",
+      "later_date": "2026-12-23T22:30Z"
+    },
+    {
+      "espn_id": "401915245",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-24T00:30Z",
+      "later_date": "2026-12-24T00:30Z"
+    },
+    {
+      "espn_id": "401874414",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-24T02:00Z",
+      "later_date": "2026-12-24T02:00Z"
+    },
+    {
+      "espn_id": "401874415",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-24T19:30Z",
+      "later_date": "2026-12-24T19:30Z"
+    },
+    {
+      "espn_id": "401874416",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-25T00:00Z",
+      "later_date": "2026-12-25T00:00Z"
+    },
+    {
+      "espn_id": "401874417",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-26T17:00Z",
+      "later_date": "2026-12-26T17:00Z"
+    },
+    {
+      "espn_id": "401874418",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-26T19:00Z",
+      "later_date": "2026-12-26T19:00Z"
+    },
+    {
+      "espn_id": "401874419",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-26T20:30Z",
+      "later_date": "2026-12-26T20:30Z"
+    },
+    {
+      "espn_id": "401874420",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-26T22:30Z",
+      "later_date": "2026-12-26T22:30Z"
+    },
+    {
+      "espn_id": "401874422",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-27T00:30Z",
+      "later_date": "2026-12-27T00:30Z"
+    },
+    {
+      "espn_id": "401874423",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-28T19:00Z",
+      "later_date": "2026-12-28T19:00Z"
+    },
+    {
+      "espn_id": "401915453",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-28T22:00Z",
+      "later_date": "2026-12-28T22:00Z"
+    },
+    {
+      "espn_id": "401874424",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-29T19:00Z",
+      "later_date": "2026-12-29T19:00Z"
+    },
+    {
+      "espn_id": "401874425",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-29T22:30Z",
+      "later_date": "2026-12-29T22:30Z"
+    },
+    {
+      "espn_id": "401874426",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-30T02:00Z",
+      "later_date": "2026-12-30T02:00Z"
+    },
+    {
+      "espn_id": "401874427",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-30T16:30Z",
+      "later_date": "2026-12-30T16:30Z"
+    },
+    {
+      "espn_id": "401874428",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-30T20:00Z",
+      "later_date": "2026-12-30T20:00Z"
+    },
+    {
+      "espn_id": "401874429",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-31T17:00Z",
+      "later_date": "2026-12-31T17:00Z"
+    },
+    {
+      "espn_id": "401874396",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-31T19:00Z",
+      "later_date": "2026-12-31T19:00Z"
+    },
+    {
+      "espn_id": "401874430",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2026-12-31T20:45Z",
+      "later_date": "2026-12-31T20:45Z"
+    },
+    {
+      "espn_id": "401874431",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-01T00:30Z",
+      "later_date": "2027-01-01T00:30Z"
+    },
+    {
+      "espn_id": "401874320",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-01T17:00Z",
+      "later_date": "2027-01-01T17:00Z"
+    },
+    {
+      "espn_id": "401874342",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-01T21:00Z",
+      "later_date": "2027-01-01T21:00Z"
+    },
+    {
+      "espn_id": "401874321",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-02T01:00Z",
+      "later_date": "2027-01-02T01:00Z"
+    },
+    {
+      "espn_id": "401874432",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-02T17:00Z",
+      "later_date": "2027-01-02T17:00Z"
+    },
+    {
+      "espn_id": "401874433",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-02T20:30Z",
+      "later_date": "2027-01-02T20:30Z"
+    },
+    {
+      "espn_id": "401923399",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-02T21:30Z",
+      "later_date": "2027-01-02T21:30Z"
+    },
+    {
+      "espn_id": "401874395",
+      "earlier": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "later": {
+        "final": false,
+        "start_changes": {},
+        "scores": null
+      },
+      "changed": false,
+      "earlier_date": "2027-01-03T00:30Z",
+      "later_date": "2027-01-03T00:30Z"
+    }
+  ],
+  "quarantine": {
+    "espn_id": "401874411",
+    "earlier": {
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    "later": {
+      "final": false,
+      "start_changes": {},
+      "scores": null
+    },
+    "changed": false,
+    "earlier_date": "2026-12-23T01:30Z",
+    "later_date": "2026-12-23T01:30Z"
+  },
+  "archive_index_listed": false,
+  "independent_pregame_possession_verified": false,
+  "new_outcomes_admitted": 0,
+  "old_forecasts_rescored": 0,
+  "new_performance_computed": false
+}
