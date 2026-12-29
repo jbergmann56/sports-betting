@@ -1,0 +1,286 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:28:12.474Z",
+  "type": "A3.12 same-slot historical early-season exact-line eligibility and fit independence crosswalk.",
+  "verified_head_before": "0c5a2c7811434829f775c5ba342f9e226c5fa9e1",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 136,
+  "reference_heads": {
+    "PR80": "0085338da5b64f6832fb96339465948ccd990e83",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Resolve what the original October 7 V2 exact-6.5 archive and the October 8 V13 current-season history reconstruction can support when matched to the same preserved boards and later Day-0 and V15 fit memberships.",
+  "source_files": [
+    {
+      "commit": "0c5a2c7811434829f775c5ba342f9e226c5fa9e1",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec29-team-history-cutoff.json",
+      "sha256": "acaad52edcd22d358b6ed71601433e42c7f0cce5e01da919ce0c80074b444095"
+    },
+    {
+      "commit": "0c5a2c7811434829f775c5ba342f9e226c5fa9e1",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "0c5a2c7811434829f775c5ba342f9e226c5fa9e1",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "0c5a2c7811434829f775c5ba342f9e226c5fa9e1",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "0c5a2c7811434829f775c5ba342f9e226c5fa9e1",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "0c5a2c7811434829f775c5ba342f9e226c5fa9e1",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "aefaa47ac62eba9d4a2d5487a68565bf3567d50eaf00c59dad731508bbc37720"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/decisions/2026-12-29-nhl-v13-window-protocol.md",
+      "sha256": "7e3f8f590dfd541cfcd59e57b5b8847b723db716fda85613878ccc03f9e62467"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/decisions/2026-12-29-nhl-v13-window-results.md",
+      "sha256": "d8cc21824cf5098969fd5da01e9c0d3ced1586077b543e7d074c39cc9bbdc1b2"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T141258Z.csv",
+      "sha256": "9d87ac88f0210f1c53b62c98a0bb8e1f36cc4d3d83941cc4dd7b798dfc982054"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/test_v13_window.py",
+      "sha256": "e9781313660b5a30b3fa8ff3cee3e2cbac0c45ad1dc4036cd79fc3a7ad36ba68"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/v13_window.py",
+      "sha256": "8d48904c0f62db54438508e736a9dbc4849331152f2c9d981913c4d4e03a45d7"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/v13_window_inputs.csv",
+      "sha256": "828bebabb4d2025f3ec6ffc72af795ba5eb4bf2b3b39c0a7ef0edb566d135725"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/v13_window_matches.csv",
+      "sha256": "40585ba595a2a89edc702a3c7c0df44253834b4fa3dfe186a1942c4632bf0ea9"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/v13_window_receipts.csv",
+      "sha256": "9de41357449faf414ee59dbeebed1354bcc46eea0332cf5a61816ef24cafa85b"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/v13_window_reports.csv",
+      "sha256": "ff5090ab5de5c409317eeffb2f6e15914553cc81490126d692a40c706c8fb261"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/v13_window_summary.csv",
+      "sha256": "25717c8da78c778baaa2023e2a815fb8f33de65715ac201206d61fa65123ed8f"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_v2.csv",
+      "sha256": "809411620f23dad7222141dff58715b57934f9a6da879104a8cde85e430bf1e5"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-price-lineage.md",
+      "sha256": "6f689e8c2deed8dab15a32a17cf0637e64bdf51bf8610598acd1ab04b229c669"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_training.csv",
+      "sha256": "e2c0b282303aa3416d9e057cc7e4826b2cf9dc96b3b567f994cfb9294de7d753"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/decisions/2026-12-29-nhl-original-v2-totals.md",
+      "sha256": "c6ef0881acf3e38aa47f7683292ab2a33f64aeee15975fd27b7e397af0c50541"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/original_v2_contracts.csv",
+      "sha256": "130d8a24a00a57d92a4bdb920868dfad1edba457ab93f0e0943120bbb38616ab"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/original_v2_fields.csv",
+      "sha256": "a77f50ed5ccb710c1082766a22720639c0a6d3305aa7a340a03e9b11016c0fef"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_overlap.csv",
+      "sha256": "0fe2e26fef63ebe82bc8484b7cb12d6224860ec7acd22883f5530baaffb92078"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_v2_boards.csv",
+      "sha256": "a15a67a5fde4f31d7c43ab71d55fa87d15c10fae39fdfc776290f3e04f63b653"
+    }
+  ],
+  "release_identity": "NHL-OU-AUTH-V2-2026-10-07 frozen fixed previous-season Over at 6.5; NHL-OU-DAY0-AUTH-V5-2026-10-08 V13 reconstructed current-season ten-game rates; later NHL-OU-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 fit membership. Current Week 8 Structural lead and all historical roles are preserved.",
+  "population": "Original V2 historical test October 4 2024–June 17 2025, 1,398 unique games with 59 archived priced rows from Oct 8–23. Compare 104 archived selected boards, including 31 exact 6.5 board lines. The collections overlap and are never added. V13 current-season inputs are compared on 58 of 59 originally priced IDs, with row 9.5 unavailable as an observed V13 board.",
+  "methods": "One-to-one reconcile physical game ID, game date, recorded line, archived capture time, market and release identity. Check the 104 archive line and capture projections separately from the 59 original V2 priced rows. For the exact same line and both-side values subset, retain fixed prior, adaptive week group, current-season team history counts and actual end precedence as separate eligibility checks. For current-season rate history use the provided V13 window 10 audit. Verify original issue independently of historical input availability.",
+  "chronology": "At the three exact 6.5 original-board matches the V2 fixed prior season through June 2024 is complete; the adaptive forecast still uses only that prior through Week 7. Two contemporaneous boards precede required short current-season results; the third is an opener on both sides. All three lack a verified original forecast receipt. Later full-history training excludes every exact match from independent scoring for the two later binaries.",
+  "findings": {
+    "checks": 334,
+    "strata": {
+      "all_raw": {
+        "games": 59,
+        "lines": {
+          "5.5": 5,
+          "6.0": 28,
+          "6.5": 25,
+          "9.5": 1
+        },
+        "later_day0_fit": 59,
+        "later_v15_fit": 59,
+        "window10": {
+          "matched": 58,
+          "short": 58,
+          "empty_side": 18,
+          "empty_both": 11,
+          "paired_carryover": 38
+        },
+        "original_issue_verified": 0
+      },
+      "exact_6_5": {
+        "games": 25,
+        "lines": {
+          "6.5": 25
+        },
+        "later_day0_fit": 25,
+        "later_v15_fit": 25,
+        "window10": {
+          "matched": 25,
+          "short": 25,
+          "empty_side": 8,
+          "empty_both": 5,
+          "paired_carryover": 15
+        },
+        "original_issue_verified": 0
+      },
+      "other_lines": {
+        "games": 34,
+        "lines": {
+          "5.5": 5,
+          "6.0": 28,
+          "9.5": 1
+        },
+        "later_day0_fit": 34,
+        "later_v15_fit": 34,
+        "window10": {
+          "matched": 33,
+          "short": 33,
+          "empty_side": 10,
+          "empty_both": 6,
+          "paired_carryover": 23
+        },
+        "original_issue_verified": 0
+      }
+    },
+    "board_cutoffs": {
+      "n": 104,
+      "exact_fixed_target": 31,
+      "exact_raw_line_and_price": 3,
+      "earlier_team_clock_pass_same_exact_raw": 1,
+      "exact_raw_both_histories_and_completed": 0,
+      "fixed_prior_complete_exact_targets": 31,
+      "adaptive_history_pass_exact_targets": 30,
+      "exact_target_in_full_later_day0_fit": 9,
+      "exact_target_full_later_v15_fit": 31,
+      "original_receipts": 0
+    },
+    "exact_raw_identites": [
+      {
+        "game_id": "2024020014",
+        "date": "2024-10-10",
+        "capture_taken_utc": "20241009181116",
+        "line": 6.5,
+        "prior_season_complete": true,
+        "recorded_team_clock_pass": false,
+        "current_season_away_n": 1,
+        "current_season_home_n": 0,
+        "unfinished_source_ids": [
+          "2024020007"
+        ],
+        "both_histories_populated": false,
+        "fixed_prior_only_at_capture": true,
+        "original_receipt_verified": false,
+        "later_day0_fit": true,
+        "later_v15_fit": true
+      },
+      {
+        "game_id": "2024020015",
+        "date": "2024-10-10",
+        "capture_taken_utc": "20241009181116",
+        "line": 6.5,
+        "prior_season_complete": true,
+        "recorded_team_clock_pass": false,
+        "current_season_away_n": 1,
+        "current_season_home_n": 2,
+        "unfinished_source_ids": [
+          "2024020006"
+        ],
+        "both_histories_populated": true,
+        "fixed_prior_only_at_capture": true,
+        "original_receipt_verified": false,
+        "later_day0_fit": true,
+        "later_v15_fit": true
+      },
+      {
+        "game_id": "2024020020",
+        "date": "2024-10-11",
+        "capture_taken_utc": "20241009181116",
+        "line": 6.5,
+        "prior_season_complete": true,
+        "recorded_team_clock_pass": true,
+        "current_season_away_n": 0,
+        "current_season_home_n": 0,
+        "unfinished_source_ids": [],
+        "both_histories_populated": false,
+        "fixed_prior_only_at_capture": true,
+        "original_receipt_verified": false,
+        "later_day0_fit": true,
+        "later_v15_fit": true
+      }
+    ]
+  },
+  "interpretation": "The three same-line and same-price rows can support narrowly defined archive identity checks. None supplies an independently issued forecast. V13 current-season input availability cannot be transferred to V2 prior-only eligibility, and prior-only sufficiency cannot establish timely issuance. Later Day-0 and V15 training membership is a separate restriction from quote capture.",
+  "validation": "334 checks passed on each of two identical calculations. Validate both-fit membership for all 59, reconcile 58 V13 current-season observed IDs with the original rows, recover the separate 9.5 field omission, and match all 104 archive captures to their adaptive evidence. All three selected exact raw 6.5 values reconcile with the original frozen release archive timing and membership. No quoted odds values, official outcomes, scores or monetary figures copied into this record.",
+  "evidence_recovery": "Read-only Drive metadata searches for the selected Dec 16 run suffix and the three outstanding exact digests by indexed name or content yielded zero results. This is an index check only. No original bytes were recovered and the existing source availability records remain controlling.",
+  "status": {
+    "A3_historical": "Archive source and input-gate reconciliation complete for this subset. Zero eligible new outsider comparisons. Missing exact Dec 15–16 Week 8 original scores and Dec 21 feature bytes.",
+    "A3_external": "Dec 26–28 25/25 graded; Dec 21 requested IDs separately resolved. December 29 publisher cohort frozen and ungraded.",
+    "A3_native": "11/11 Dec 29 frozen, six exact 6.5, 16 total frozen candidates and ten exact 6.5. Dec 21 actual starts are all verified. Last check 08:13:01 CT. First scheduled start at 18:00 CT. January 17 ordered and February 14 fixed-6.5 endpoints remain sealed.",
+    "A4": "Original approval, exposure, timing and independent validation outstanding.",
+    "A5": "Dated v0.1 records, dispatch and matched timely evidence outstanding. Holdout sealed."
+  },
+  "unavailable": "No new sourced original forecast receipts, eligible external scores for Dec 29, native calibration, returns, actual cash or modeldata synchronization.",
+  "next": "Verify official actual puck drops after the Dec 29 starts and separate publisher finals when available. Retain original archive evidence and seals. Resume original-byte search when new source evidence appears."
+}
