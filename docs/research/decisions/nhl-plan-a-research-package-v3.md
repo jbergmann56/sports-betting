@@ -31,6 +31,10 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **V13 input comparison.** [Thirteen historical dates](2026-12-29-nhl-gs-bovada-results.md) showed lower average loss for the pooled comparator than either input edition. Eight of 86 games changed bins. Only seven weeks represented.
+
+- **Original model and Kelly evidence.** [Ten October 27, 2026 archived pairs](2026-12-29-nhl-oct27-authority.md) match the merged board and separate model outputs. The quoted source was BetUS with no independent timestamp. Zero new prospective records. Adjusted Kelly remains uncertified.
+
 - **V13 margin errors.** [Checked 5,563 game pairs on 178 dates](2026-12-29-nhl-gs-dependence-results.md). All three intervals included zero. No bias or dependence adjustment. [Price-source sensitivity protocol](2026-12-29-nhl-gs-bovada-protocol.md)
 
 - **V13 Grand Salami.** [Reconstructed the margin distribution on 178 dates](2026-12-29-nhl-gs-margin-results.md) and verified both clubs for every training and evaluation game. Ranked loss was 3.570 versus 3.621 pooled. All three adjusted p-values exceeded .40. Market timing remains unverified. [Bias and dependence protocol](2026-12-29-nhl-gs-dependence-protocol.md)
