@@ -119,3 +119,21 @@ Using the CSV's primitive `Away Prior SRS`, `Home Prior SRS`, `Away Model SRS` a
 | Weeks 8–18 | 164 | 0/164 | 0/164 | 0 |
 
 The source file therefore shows a clean prior-season handoff through Week 7 and a changed current-season model rating from Week 8 onward. This is a direct internal consistency check of the stored fields. It does not establish that the changed ratings were computed without future information, and it does not admit the file's derived Spread grading fields.
+
+
+## Recovered master CSV inventory for 2024
+
+A complete chunked read of the original NFL Model master CSV was possible for its 2,808 data rows. The 2024 slice contains:
+
+| Field | Count |
+|---|---:|
+| Quote/game observations | 470 |
+| Unique game keys | 235 |
+| Repeated game keys | 233 |
+| Repeated observations beyond first | 235 |
+| Rows with populated Date | 144 |
+| Rows with populated Time | 144 |
+| Rows with nonblank Away Line | 470 |
+| Rows marked recorded `My Bet=1` and `Bet Type=SPREAD` | 203 |
+
+All 2024 rows identify the record source as the original dataset. The file contains repeated observations and incomplete timestamp coverage, so it is useful for provenance and line-population inventory but does not establish an authenticated original selection ledger or quote cutoff. Its recorded rows were not admitted as a new performance sample and were not used to replace the corrected-orientation audit.
