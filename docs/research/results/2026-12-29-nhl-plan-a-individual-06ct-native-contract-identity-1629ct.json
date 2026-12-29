@@ -1,0 +1,306 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T22:29:23.311Z",
+  "checkpoint_ct": "2026-12-29 16:29 America/Chicago",
+  "verified_head_before": "05792dd382f2a87137b7b7208a33e953c4094536",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "892545f1779836f1c280b2dd9270686f772b9a79",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3.12 NHL individual full-game totals. Frozen provider identifier and receipt checks.",
+  "objective_and_hypothesis": "Verify whether December 29 frozen totals uniquely map each NHL fixture to an original provider event and exact betting-market pair identity, and distinguish the count of physical games from the count of independently observed response files. Compare against the archived December 21 board's original-provider identity coverage.",
+  "source_refs": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v11-runtime-archive-location-1622ct.json",
+      "commit": "05792dd382f2a87137b7b7208a33e953c4094536",
+      "sha256": "548e0a6a37202bd92c6dc774799e5c35dadd0e591cd58df7d5373715ee38b949"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "05792dd382f2a87137b7b7208a33e953c4094536",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "05792dd382f2a87137b7b7208a33e953c4094536",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "05792dd382f2a87137b7b7208a33e953c4094536",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "05792dd382f2a87137b7b7208a33e953c4094536",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-price-support-results.md",
+      "commit": "892545f1779836f1c280b2dd9270686f772b9a79",
+      "sha256": "4452b4365d72a649bb180850b45a04be4f6543d2a023c41f2a1025aaa18f502b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "892545f1779836f1c280b2dd9270686f772b9a79",
+      "sha256": "e6031724f76312c33c6c1bd8a060027985560dd6709484a6188c3267f4f3f6fc"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T221913Z.csv",
+      "commit": "892545f1779836f1c280b2dd9270686f772b9a79",
+      "sha256": "651777157063b501a2b5763a0cee8bed4b4621f4539f64a688f938e7243dba17"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "commit": "892545f1779836f1c280b2dd9270686f772b9a79",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_sources.csv",
+      "commit": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+      "sha256": "499ab2ded5f6097b281ed346bd8791ae2958b906af90181261c9ad9ded18d45d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-native-freeze.md",
+      "commit": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+      "sha256": "8032bb77c0940af53124d752b8e62dfa683782ebe63adc7cf0cd00a4f537dab9"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-original-display-covariate-1423ct.json",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "a740446ea535e6e1763a443018f098838eaa080c48442c406d44c5700df1085a"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    }
+  ],
+  "release_identity": {
+    "lead": "Week 8 Structural in existing Week 8+ regular-season research under archived label Legacy SegmentChampion (research).",
+    "native_comparator": "NHL-OU-DAY0-V1-2026-10-25",
+    "native_totals": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+  },
+  "population": {
+    "december_21": [
+      {
+        "games": 5,
+        "exact_65": 4,
+        "source_type": "One byte-verified saved forecast export. Earlier workbook and CSV versions represent the same display group."
+      }
+    ],
+    "december_29": [
+      {
+        "games": 11,
+        "exact_65": 6,
+        "source_type": "One retained manifest and one upstream book response, as identified in the frozen native ledger."
+      }
+    ],
+    "distinct_NHL_games": 16,
+    "distinct_exact65_games": 10,
+    "physical_game_overlap": 0,
+    "new_games": 0
+  },
+  "chronology": {
+    "old_archive_original_sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+    "old_archive_saved_time_utc": "2026-12-21T16:04:29.373357Z",
+    "old_quote_observation_clock": "No event modification clock is present in the saved board. No original quote timestamp is recovered in this audit.",
+    "december_29_ledger_capture_as_of": "2026-12-29T13:13:14+00:00",
+    "december_29_ledger_received": "2026-12-29T13:13:35.475268+00:00",
+    "december_29_existing_remote_readback_utc": "2026-12-29T13:29:08.617Z",
+    "december_29_official_watch_utc": "2026-12-29T22:19:14.484444Z",
+    "december_29_scheduled_first_start_ct": "2026-12-29T18:00:00-06:00",
+    "december_29_actual_starts_verified": 0,
+    "feature_cutoff": "NHL league date December 29, exclusive. Authority of underlying date evidence verified in the prior 22-team official history check."
+  },
+  "methods": [
+    "Read the unchanged December 29 native research ledger and exact open PR references. Confirm an injective mapping within the tracked response from each NHL game ID to one provider event ID and one provider market ID. Verify both outcome IDs and price IDs distinguish displayed Over and Under sides at the recorded exact total.",
+    "Verify all 11 records reference the same frozen capture attempt, response digest, run, manifest and pair of exact release identities. Compare recorded capture and receipt chronology to the independently pinned previous remote readback. This verifies the committed lineage fields. Independent raw response rehashing remains upstream work.",
+    "Inspect the exact December 21 saved JSON's board and side objects. Separate unique official NHL game IDs from the team-derived saved display event keys and from missing book-side identifiers and clock fields. Count December 21 and December 29 physical games in exclusive date groups. Marketing or source labels alone do not establish clock eligibility.",
+    "Run six synthetic identity-failure checks for duplicate events, duplicate markets, duplicate outcome IDs, duplicate price IDs, swapped response digest and swapped release. Confirm the live frozen ledger passes while all six synthetic cases fail the targeted checks.",
+    "Keep the scheduled start and independently observed actual start as separate fields. No future actual-start inference or sealed-outcome reads."
+  ],
+  "results": {
+    "new_capture_lineage": {
+      "date": "2026-12-29",
+      "run": "NHL_V11_RESEARCH_2026-12-29_6796531045f2",
+      "manifest": "a97dfe6a8e1e4f85df5351da0d8f195d051e6d6abc892408379ad843c1886844",
+      "response_sha256": "9b040a78b957493e1bfb3c235ae01719e1cfd68768c36fa294d93958a3e92ea3",
+      "attempt": "20261229T131333Z_7e4d7f:0004",
+      "as_of": "2026-12-29T13:13:14+00:00",
+      "received": "2026-12-29T13:13:35.475268+00:00",
+      "registered": "2026-12-29T13:13:54.025243+00:00"
+    },
+    "dec29_unique_game_ids": 11,
+    "dec29_provider_events": 11,
+    "dec29_provider_markets": 11,
+    "dec29_outcome_ids": 22,
+    "dec29_price_ids": 22,
+    "dec29_raw_response_clusters": 1,
+    "dec29_freeze_manifests": 1,
+    "dec29_exact65_games": 6,
+    "dec29_actuals": 0,
+    "old_dec21": [
+      {
+        "id": "2026020585",
+        "teams": "WSH @ TOR",
+        "has_official_id": true,
+        "provider_event_id_available": false,
+        "provider_side_id_fields_present": false,
+        "book_timestamp_present": false,
+        "verified_saved_display_vectors": true
+      },
+      {
+        "id": "2026020587",
+        "teams": "CBJ @ PHI",
+        "has_official_id": true,
+        "provider_event_id_available": false,
+        "provider_side_id_fields_present": false,
+        "book_timestamp_present": false,
+        "verified_saved_display_vectors": true
+      },
+      {
+        "id": "2026020586",
+        "teams": "STL @ FLA",
+        "has_official_id": true,
+        "provider_event_id_available": false,
+        "provider_side_id_fields_present": false,
+        "book_timestamp_present": false,
+        "verified_saved_display_vectors": true
+      },
+      {
+        "id": "2026020588",
+        "teams": "UTA @ VAN",
+        "has_official_id": true,
+        "provider_event_id_available": false,
+        "provider_side_id_fields_present": false,
+        "book_timestamp_present": false,
+        "verified_saved_display_vectors": true
+      },
+      {
+        "id": "2026020589",
+        "teams": "CAR @ VGK",
+        "has_official_id": true,
+        "provider_event_id_available": false,
+        "provider_side_id_fields_present": false,
+        "book_timestamp_present": false,
+        "verified_saved_display_vectors": true
+      }
+    ],
+    "dec21_book_event_ids": 0,
+    "dec21_book_clock_fields": 0,
+    "dec21_original_provider_side_id_fields": 0,
+    "dec21_saved_forecast_archive_clusters": 1,
+    "dec21_official_ids": 5,
+    "overlap": 0,
+    "combined_physical_games": 16,
+    "combined_exact65_games": 10,
+    "clocks": {
+      "provider_as_of_to_received_seconds": 21.475,
+      "received_to_registration_seconds": 18.55,
+      "verified_remote_readback_utc": "2026-12-29T13:29:08.617Z",
+      "remote_readback_before_first_scheduled_seconds": 37851.383
+    },
+    "projection_sha256": "7af2c770fa41f9cf8bd7aecbfeaec84829b3a0ebe7e8832762c68a26ace118d8",
+    "projection_schema": [
+      "NHL game ID",
+      "provider event ID",
+      "provider market ID",
+      "exact total",
+      "Over provider outcome ID",
+      "Under provider outcome ID",
+      "Over provider price ID",
+      "Under provider price ID",
+      "capture attempt",
+      "response SHA-256",
+      "manifest SHA-256",
+      "Day-0 release",
+      "V15 release"
+    ],
+    "projection_encoding": "UTF-8 compact JSON nested record arrays in frozen ledger order, then one LF.",
+    "synthetic": [
+      {
+        "name": "two official games reuse a provider event",
+        "expected_issue": "physical_or_provider_id:event_id",
+        "matched": true
+      },
+      {
+        "name": "two games reuse a provider market",
+        "expected_issue": "physical_or_provider_id:market_id",
+        "matched": true
+      },
+      {
+        "name": "one outcome identifier appears on opposite sides",
+        "expected_issue": "paired_side_id:over_outcome",
+        "matched": true
+      },
+      {
+        "name": "one book price identifier appears on two games",
+        "expected_issue": "paired_side_id:over_price_id",
+        "matched": true
+      },
+      {
+        "name": "one game silently swaps to a later snapshot",
+        "expected_issue": "immutable_capture_field:response_sha256",
+        "matched": true
+      },
+      {
+        "name": "one output silently uses a different release",
+        "expected_issue": "immutable_capture_field:v15_release",
+        "matched": true
+      }
+    ]
+  },
+  "source_limits": {
+    "december_29_original_source": "Referenced by a committed SHA-256 and record identifiers from PR #80's pinned prior source work. Raw book response bytes were not reread in this checkpoint.",
+    "december_21_original_source": "Verified saved JSON bytes support the forecast display, release IDs, exact line and both displayed prices, with no original book event or side IDs demonstrated in its board or book clock field.",
+    "timing_dependence": "Eleven rows from one retained original response constitute one receipt cluster. The game counts are a coverage statistic only; representation across captures does not add independent observations.",
+    "pricing": "Provider identifiers and saved input dates alone do not certify comparable book prices, executable market returns or separate forecast delivery times."
+  },
+  "interpretation": {
+    "descriptive": "December 29 retains 11 distinct provider events and 11 distinct markets, and each of 22 outcome and 22 price identifiers is unique within the frozen response. December 21 contributes five distinct physical games in the saved display, with no original provider-native event and side IDs identified.",
+    "retrospective": "No performance metric recalculated.",
+    "out_of_sample": "Unavailable in this lineage audit.",
+    "prospective": "Six exact 6.5 on December 29; ten through both candidate dates. Confirm actual starts and preserve both registered outcome seals.",
+    "actual_cash": "Unavailable and excluded."
+  },
+  "comparative_PR_status": "Read PR #80's historical price-support results and official watch at the pinned head. No overlaps enter from its separate archived moneyline study. PR #94 state checked only.",
+  "plan_update": {
+    "A3_archive": "December 21 raw feature member and original provider receipt, selected Week 8 scorings, and active V11 assembly bytes remain pending. The archive candidate is already located. Last verified executor state is offline.",
+    "A3_retrospective": "Keep the 65-game same-frame result and record both exact-line and club-omission limits. Do not add already seen physical IDs.",
+    "A3_external": "December 26–28 still has 25/25 existing external grades. Independent actual-start clock conversion reproduced all 25. December 29 finals remain pending.",
+    "A3_native": "Immutable current snapshot identity and the 11×2 provider-side key structure verified against the pinned ledger. Verify actual starts from 18:00 CT. Keep ordered and exact-6.5 outcomes sealed.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Verify official actual-start evidence for each frozen candidate at or after tonight's first scheduled start. Recover exact original archive bytes as access permits. Only grade the separately frozen publisher panel once eligible official finals are complete."
+  },
+  "validation": {
+    "original_forecast_display_identity_verified": true,
+    "same_capture_in_all_dec29_records": true,
+    "distinct_candidate_ids": 16,
+    "synthetic_collision_cases_detected": 6,
+    "actual_starts_opened": 0,
+    "native_outcomes_opened": 0,
+    "checked_watch_all_future": 11
+  },
+  "accounting": {
+    "night_20261228_verified_receipts": 9,
+    "preceding_dec28_morning_06CT": "Missing remote receipt",
+    "new_slot_count": 0,
+    "scored_games_added": 0
+  },
+  "delivery": "Save and verify one additive PR #99 result record. Report CI separately.",
+  "commits_ahead_before": 198
+}
