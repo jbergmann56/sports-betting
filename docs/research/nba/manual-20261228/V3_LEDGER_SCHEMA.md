@@ -1,0 +1,7 @@
+# MOD-07 • Ledger schema interpretation before metric comparison
+
+The pinned ledger has 8,439 unique game/market observations across 2,854 games, dated 2019-10-22 through 2024-12-14. Markets are Spread (home cover), Total_Under and Moneyline_Home. Outcome encodings W/L/P map to 1/0/push. Holdout True corresponds to 2024/2025. Development spans 2019/2020–2023/2024. Market coverage is a subset of the full score history; do not describe the reserved market sample as the entire 1,321-game holdout season.
+
+Spread edge is structural home margin minus Market_Line; total-under edge is Market_Line minus structural total. These equations agree exactly. Frozen probability formulas reproduce spread p exactly and total p within 1.12e-16. ML Market_Line is blank in every row. Its stored broad p agrees with Structural_Forecast minus Edge, which is internal residual consistency only. The ledger lacks raw two-sided ML prices; no independent reconstruction of original no-vig quotes or profitability is possible from this file alone.
+
+Before calculating errors, use all nonpush rows per market and explicit holdout flag, no edge/tier filter. Recompute Brier/log loss from stored broad conditional p and W/L labels, compare exact declared population metrics, and report ten-bin calibration. Count all pushes. Stored full-development probability records do not substitute for missing nested out-of-fold predictions. All analyses are retrospective and independent of the prospective Dec29–Jan25 cohort.
