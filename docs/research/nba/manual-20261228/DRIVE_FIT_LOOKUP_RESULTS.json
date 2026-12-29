@@ -1,0 +1,169 @@
+{
+  "night_id": "20261228",
+  "run_class": "MANUAL_AFTER_SCHEDULED_5AM",
+  "checked_at_utc": "2026-12-29T11:12:35Z",
+  "plan_commit": "66f2d94f633f14129a14e75774cf84b727a51c27",
+  "refinement_commit": "5fe9edfea50c32f5913676db3feedc1892e7a7ec",
+  "drive_queries": [
+    {
+      "filter": "trashed = false and (name contains 'nba' or name contains 'NBA') and (name contains '.py' or name contains '.ipynb') and (name contains 'fit' or name contains 'train' or name contains 'v27' or name contains 'V27' or name contains 'authority' or name contains 'AUTHORITY')",
+      "metadata_only": true,
+      "returned_files": 0,
+      "has_cursor": false
+    },
+    {
+      "filter": "trashed = false and (name contains 'nba' or name contains 'NBA') and (name contains '.py' or name contains '.ipynb')",
+      "metadata_only": true,
+      "returned_files": 0,
+      "has_cursor": false
+    }
+  ],
+  "library_continuation": {
+    "query_strings": [
+      "NBA_V27 LogisticRegression",
+      "NBA_MODEL_AUTHORITY_V2_V27 fit"
+    ],
+    "page": "SECOND_UNFILTERED_PAGE_ONLY_NOT_INITIAL_BATCH_REPEAT",
+    "returned_snippets": 20,
+    "unique_files": 5,
+    "continuation_remaining": true,
+    "concrete_code_candidates_read": 2,
+    "other_bodies_read": 0
+  },
+  "source_references": [
+    {
+      "name": "ablation.py",
+      "library_file_id": "libfile_0f3a2568e37c8191afb055363d2aff5a",
+      "version": "3",
+      "created_at_utc": "2026-11-27T16:50:07.724840Z",
+      "sha256": "a557e9ee04e5e6029438c58162840dc673752b02a66d714847010314ad216e15",
+      "bytes": 3177
+    },
+    {
+      "name": "reduced.py",
+      "library_file_id": "libfile_27b171f967788191891b266ff61fef66",
+      "version": "1",
+      "created_at_utc": "2026-11-27T18:03:47.340290Z",
+      "sha256": "2f8453b4333bc926a7656d027d9ea3903bd21937598c74888c8e8c935b0cc78b",
+      "bytes": 3612
+    }
+  ],
+  "static_audit": {
+    "candidate_source_files": 2,
+    "certified_untouched_pairs": 0,
+    "data_rows_read": 0,
+    "frozen_config_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+    "frozen_configuration": {
+      "LogisticRegression_C": 10,
+      "margin_Ridge_alpha": 10,
+      "total_Ridge_alpha": 1000
+    },
+    "limitation": "Code declarations differ from the frozen configuration. Neither source code nor storage timestamps certify original executed training membership or model-selection chronology.",
+    "models_fit": 0,
+    "new_model_evaluations": 0,
+    "original_execution_records_verified": 0,
+    "source_code_imported_or_executed": false,
+    "sources": [
+      {
+        "bytes": 3177,
+        "classification": "DIFFERENT_RESEARCH_CONFIGURATION_NOT_ORIGINAL_EXECUTION_PROOF",
+        "configuration_differences": {
+          "LogisticRegression_C": {
+            "candidate": 0.1,
+            "frozen": 10
+          },
+          "margin_Ridge_alpha": {
+            "candidate": 100,
+            "frozen": 10
+          },
+          "total_Ridge_alpha": {
+            "candidate": 100,
+            "frozen": 1000
+          }
+        },
+        "constructors": [
+          {
+            "constructor": "LogisticRegression",
+            "keywords": {
+              "C": 0.1,
+              "max_iter": 1000
+            }
+          },
+          {
+            "constructor": "Ridge",
+            "keywords": {
+              "alpha": 100
+            }
+          }
+        ],
+        "input_member_suffixes": [
+          "corrected_prior_day_features.csv"
+        ],
+        "name": "ablation.py",
+        "original_execution_verified": false,
+        "sha256": "a557e9ee04e5e6029438c58162840dc673752b02a66d714847010314ad216e15",
+        "static_fit_call_sites_not_executions": 1
+      },
+      {
+        "bytes": 3612,
+        "classification": "DIFFERENT_RESEARCH_CONFIGURATION_NOT_ORIGINAL_EXECUTION_PROOF",
+        "configuration_differences": {
+          "LogisticRegression_C": {
+            "candidate": 0.1,
+            "frozen": 10
+          },
+          "margin_Ridge_alpha": {
+            "candidate": 100,
+            "frozen": 10
+          },
+          "total_Ridge_alpha": {
+            "candidate": 100,
+            "frozen": 1000
+          }
+        },
+        "constructors": [
+          {
+            "constructor": "LogisticRegression",
+            "keywords": {
+              "C": 0.1,
+              "max_iter": 1000
+            }
+          },
+          {
+            "constructor": "Ridge",
+            "keywords": {
+              "alpha": 100
+            }
+          }
+        ],
+        "input_member_suffixes": [
+          "corrected_prior_day_features.csv"
+        ],
+        "name": "reduced.py",
+        "original_execution_verified": false,
+        "sha256": "2f8453b4333bc926a7656d027d9ea3903bd21937598c74888c8e8c935b0cc78b",
+        "static_fit_call_sites_not_executions": 1
+      }
+    ],
+    "status": "STATIC_SOURCE_AUDIT_COMPLETE",
+    "target_finals_read": 0
+  },
+  "reproduction": {
+    "source_commit": "3243b6e6fca0ba8ef62b0b8ef7874ed0cded14fd",
+    "exact_GitHub_source_repeat": true,
+    "candidate_fitting_code_imported_or_executed": false,
+    "previous_suites_repeated": 0,
+    "actual_data_rows_read": 0
+  },
+  "decision": "TWO_RESEARCH_CANDIDATES_DIFFER_FROM_FROZEN_AUTHORITY_ORIGINAL_EXECUTION_GATE_OPEN",
+  "actual_populations": {
+    "historical_pairs": 2632,
+    "graded_retrospective": 154,
+    "unpooled": [
+      65,
+      89
+    ],
+    "pending_Dec28": 4,
+    "certified_untouched": 0
+  }
+}
