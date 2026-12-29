@@ -137,3 +137,14 @@ A complete chunked read of the original NFL Model master CSV was possible for it
 | Rows marked recorded `My Bet=1` and `Bet Type=SPREAD` | 203 |
 
 All 2024 rows identify the record source as the original dataset. The file contains repeated observations and incomplete timestamp coverage, so it is useful for provenance and line-population inventory but does not establish an authenticated original selection ledger or quote cutoff. Its recorded rows were not admitted as a new performance sample and were not used to replace the corrected-orientation audit.
+
+
+## 2024 week-level cutoff coverage
+
+The recovered 2024 slice covers Weeks 1–16. Its timestamp and outcome coverage is uneven:
+
+- Weeks 1–11: 328 observations, 164 unique games, zero populated Date/Time fields.
+- Weeks 12–14: 83 observations, 41 unique games, all 83 rows have Date/Time and recorded scores.
+- Weeks 15–16: 59 observations, 31 unique games, all 59 rows have Date/Time but zero recorded scores.
+
+This week-level pattern further separates source inventory from admissible validation. It leaves no cutoff-complete, outcome-complete 2024 ledger for an authenticated Champion-versus-slope comparison.
