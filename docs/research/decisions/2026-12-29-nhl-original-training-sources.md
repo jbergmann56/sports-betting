@@ -231,3 +231,7 @@ Rechecked the Gambling cleanup (25 turns), progress (2), archived NHL Model (27)
 ## December 29, complete-slate totals calibration
 
 Consulted the Gambling cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24). Kept original season roles and V13 game identity separate from later direct moneyline repairs. The [complete-slate comparison](2026-12-29-nhl-complete-clock-totals-results.md) uses the fixed expanding and seasonal count reconstructions fitted through prior seasons. The three-day calibration gap and each Bovada capture's input checks were reapplied. Season ending 2023 provided history only. No final V15 binary evaluated on its own training rows.
+
+## December 29, October 29 delivery and input history
+
+Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27) and NHL Bet Model Old (24). Used Gambling Model overview (98 turns) for the actual October 29 claims. [Verified the available game history and separate price editions](2026-12-29-nhl-oct29-forecast-results.md). The original 202 completed games can be accounted for. Neither a later reconstruction nor the reported pooled score supplies the missing 198 October 29 records. Preserve separate V15 joint, total, ML V3 and unscored PL V1 roles.

@@ -437,3 +437,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified single-response NHL slates](decisions/2026-12-29-nhl-slate-receipt-results.md). Thirty complete dates, 17 within 24 hours of every reported start with historical inputs available. Next [evaluate complete-slate totals sensitivity](decisions/2026-12-29-nhl-complete-clock-totals-protocol.md).
 
 [Compared four count forecasts on 117 games from 16 complete slates](decisions/2026-12-29-nhl-complete-clock-totals-results.md). No reliable improvement over market. Next [reconcile the October 29 model and quote evidence](decisions/2026-12-29-nhl-oct29-forecast-protocol.md).
+
+[Reconciled October 29 displays against two price editions and verified 202 prior games](decisions/2026-12-29-nhl-oct29-forecast-results.md). No new eligible rows. Next [audit subsequent feature revisions](decisions/2026-12-29-nhl-feature-vintage-protocol.md).

@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[October 29 forecast delivery and prior games](2026-12-29-nhl-oct29-forecast-results.md). All 57 printed selections with prices matched the corresponding user message. Of those, 37 fail against the other edition. No original receipts or forecast ledger recovered. The 25-game totals summary is consistent with earlier scores within rounding.
+
 [Whole-slate historical count comparison](2026-12-29-nhl-complete-clock-totals-results.md). Across 16 dates, EXP minus market conditional log loss was −.002806 with a clustered 95% interval from −.023103 to +.017490. None of four fixed variants justified a change. Historical forecast issuance remains unverified.
 
 [Thirty complete dates in a single response per slate](2026-12-29-nhl-slate-receipt-results.md). [Reconstructed ML, PL and OU ledger](../reproduction/nhl-2026-12-04/slate_receipt_latest_sides.csv) contains 1,008 sides across 168 games. Within 24 hours of every reported start, 17 dates passed the full input checks. Neither of the two matching totals has verified forecast issuance and the two prices were observed in separate captures.
