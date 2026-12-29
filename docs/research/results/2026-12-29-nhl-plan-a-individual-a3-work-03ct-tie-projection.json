@@ -1,0 +1,264 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:09:36.607Z",
+  "record_kind": "Supplement to the verified 03 CT receipt. Count the slot once.",
+  "scope": "NHL individual games A3.12 exact totals. A3.11, A4 and A5 status only.",
+  "starting_head": "c6ff9c3a614eaa515d7faafa2fe4598c0727a2be",
+  "heads": {
+    "PR99": "c6ff9c3a614eaa515d7faafa2fe4598c0727a2be",
+    "PR80": "e645cd3e9503dee1fa803d81b403af802a66477c",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-03ct-exact-line-push.json",
+    "commit": "c6ff9c3a614eaa515d7faafa2fe4598c0727a2be",
+    "sha256": "a90d8c8f7dec9a87fc845560096be26fadc66969fc678fed298846f92aad211b"
+  },
+  "sources": [
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "c6ff9c3a614eaa515d7faafa2fe4598c0727a2be",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "c6ff9c3a614eaa515d7faafa2fe4598c0727a2be",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-tie-results.md",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "7a2bf86d951c861491671b5e50ad9906bf494b5260a8d85d41f14be44ab0cf8e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-tie-market-protocol.md",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "33bf56e76e86976b0da236e6668747a898738710baee0c4d958286a0bd62f3e7"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "a548a560ed4739b2b67ced6ffa8e3d2e20ffb3505bd768037848fa9282ae9f04"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_tie_predictions.csv",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "fa1d3878bca82c87f28dd709c5e0e35d4c4ff00a23691a6b037463c8198f2c78"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_tie_tests.csv",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "22373dd3f6e7353d81f8e4b20899ab5f1a5e78e529b73136ea544507e6500bf4"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T090321Z.csv",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "74383c75549cfbbd5968e0cc400004acfeb24ab7339de4703cac88d04330214e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_predictions.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "5fc6bc93486d45f36913c17b1beb5348a8c8248d6f3e33cdb1a4709181451d86"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_screen.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "f80b1b9fec0249b8d9b86bee7832d24b3301e3eca6411f1678c7716ea2683026"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_metrics.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "a17d4d249c0ed8a4c9ccf5f311d896c85a94bd1fca12d5ec31db3cea81f8a199"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_fits.json",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "7ef5b924075f95c3de63cc49f2ad94c866b926eacc1da0ffb477e5daaf72986b"
+    }
+  ],
+  "objective": "Test whether moving the tied regulation share to the next integer total, at an unchanged forecast mean, improves descriptive push calibration on the exact archived lines and quantify any directional probability shift. Bound the push Brier comparison at 6.0 without inferring the missing identities of the six push games.",
+  "population": {
+    "full_score_dates": [
+      "2022-10-07",
+      "2025-06-17"
+    ],
+    "full_score_games": 4198,
+    "matched_archived_dates": [
+      "2022-10-20",
+      "2025-06-04"
+    ],
+    "archived_board_count": 218,
+    "clock_exclusions": 43,
+    "eligible": 175,
+    "primary_season_ends": [
+      2024,
+      2025
+    ],
+    "primary": 163,
+    "primary_dates": 30,
+    "primary_weeks": 19,
+    "distinct_new_games": 0,
+    "phase": "Regular season and playoffs as in the registered historical board screen. Season end 2023 descriptive only."
+  },
+  "models": {
+    "exp": [
+      "NHL-COUNT-STRUCT-EXP-v1",
+      "NHL-COUNT-TIE-EXP-v1"
+    ],
+    "one": [
+      "NHL-COUNT-STRUCT-ONE-v1",
+      "NHL-COUNT-TIE-ONE-v1"
+    ],
+    "baseline": "Each adjusted forecast's unmodified same-mean Poisson parent. A two-way market does not provide a push probability. The new market-direction scoring protocol is separate.",
+    "calibration_status": "Research specifications. Prior inspected seasons, no forecast issuance, live metrics or validation of any frozen NHL release."
+  },
+  "method": [
+    "Require one physical NHL game ID, league date, season, week, exact archived totals line and same parent mean across both pinned ledgers. Retain the original quote editions, first scheduled slate starts on complete dates, individual scheduled starts on partial dates and #80 prior-team and strength cutoff screens.",
+    "For each frozen regulation mean r, explicitly enumerate independent home/away Poisson(r/2) probabilities for scores 0 through 80 per team. Add one official goal to tied pairs and sum probability by exact final total. Reproduce the original parent probabilities with a separate Poisson recurrence. Preserve means; derive conditional Over as Over divided by one minus Push.",
+    "At exact 6.0 use the verified three pushes in each primary season. Expand adjusted minus parent binary push Brier as a fixed sum of p_adjusted^2 minus p_parent^2 plus the sum of -2(p_adjusted-p_parent) over the push games. Within each season choose the three smallest and then three largest coefficients for sharp lower and upper assignment bounds. At exact 7.0 use the verified one push among five identified NHL games. Check half-line push probabilities separately. Bounds are not sampling confidence intervals."
+  ],
+  "calculations": {
+    "checked_board_count": 175,
+    "frozen_parameter_rows": 4198,
+    "primary_count": 163,
+    "archive_dates": 30,
+    "errors": {
+      "parent": 5.551115123125783e-16,
+      "mean": 6.217248937900877e-15,
+      "mass": 6.661338147750939e-16,
+      "tie": 1.3877787807814457e-16,
+      "six_seven": 3.608224830031759e-16,
+      "join_rate": 0
+    },
+    "summary": {
+      "6": {
+        "n": 68,
+        "by_model": {
+          "EXP": {
+            "parent_mean_push": 0.1596581418069616,
+            "adjusted_mean_push": 0.11027736066971111,
+            "conditional_over_mean_shift": -0.0021431620432525193,
+            "conditional_over_shift_range": [
+              -0.00309723093162384,
+              -0.0013277439144807057
+            ],
+            "observed_push": 0.08823529411764706,
+            "paired_push_brier_delta_bounds": [
+              -0.004763345238094841,
+              -0.004501419600179129
+            ]
+          },
+          "ONE": {
+            "parent_mean_push": 0.1598014352680189,
+            "adjusted_mean_push": 0.11029017611278634,
+            "conditional_over_mean_shift": -0.001997649723306978,
+            "conditional_over_shift_range": [
+              -0.0033982684863914647,
+              -0.0009299648896648471
+            ],
+            "observed_push": 0.08823529411764706,
+            "paired_push_brier_delta_bounds": [
+              -0.004802304989881017,
+              -0.004518096690116345
+            ]
+          }
+        }
+      },
+      "7": {
+        "n": 5,
+        "by_model": {
+          "EXP": {
+            "parent_mean_push": 0.14404671349888531,
+            "adjusted_mean_push": 0.1912898733265756,
+            "conditional_over_mean_shift": -0.008145828175173286,
+            "conditional_over_shift_range": [
+              -0.009852685783000414,
+              -0.006369124827310613
+            ],
+            "observed_push": 0.2,
+            "paired_push_brier_delta": -0.003002257097291626
+          },
+          "ONE": {
+            "parent_mean_push": 0.1439390514812759,
+            "adjusted_mean_push": 0.19116834293479906,
+            "conditional_over_mean_shift": -0.008242896389900656,
+            "conditional_over_shift_range": [
+              -0.009806149467108227,
+              -0.006787310754232945
+            ],
+            "observed_push": 0.2,
+            "paired_push_brier_delta": -0.0029987547137466644
+          }
+        }
+      },
+      "6.5": {
+        "n": 57,
+        "by_model": {
+          "EXP": {
+            "parent_mean_push": 0,
+            "adjusted_mean_push": 0,
+            "conditional_over_mean_shift": 0.02375182136302906,
+            "conditional_over_shift_range": [
+              0.02333887360289766,
+              0.024048733445548143
+            ]
+          },
+          "ONE": {
+            "parent_mean_push": 0,
+            "adjusted_mean_push": 0,
+            "conditional_over_mean_shift": 0.02373177126587855,
+            "conditional_over_shift_range": [
+              0.02321721379573627,
+              0.02412873844368907
+            ]
+          }
+        }
+      },
+      "5.5": {
+        "n": 33,
+        "by_model": {
+          "EXP": {
+            "parent_mean_push": 0,
+            "adjusted_mean_push": 0,
+            "conditional_over_mean_shift": -0.026017431881787123,
+            "conditional_over_shift_range": [
+              -0.02723559079361304,
+              -0.024452615226711716
+            ]
+          },
+          "ONE": {
+            "parent_mean_push": 0,
+            "adjusted_mean_push": 0,
+            "conditional_over_mean_shift": -0.026323615716123586,
+            "conditional_over_shift_range": [
+              -0.027710035103940656,
+              -0.024484683689390718
+            ]
+          }
+        }
+      }
+    }
+  },
+  "independent_full_count_study": {
+    "primary_games": 2798,
+    "primary_weeks": 75,
+    "adjusted_minus_parent_log_loss": {
+      "expanding": -0.06086,
+      "prior_season": -0.06086
+    },
+    "interval_expanding": [
+      -0.07221,
+      -0.04951
+    ],
+    "scope": "Previously inspected unconditional final-count cohort. No additional games added to the quoted study and no market result implied."
+  },
+  "decision": "The descriptive push Brier difference at 6.0 is negative for both variants across every possible assignment of the six verified pushes within season. Directional shifts vary with the line. The full market-direction score, prospective calibration, return and actual cash metrics are unavailable in this analysis. No standalone evidence of an independent improvement or reason to change a release.",
+  "plan": {
+    "A3_11": "11/11 frozen external December 29 pairs; compare original editions with 50% after official finals.",
+    "A3_12": "Native Day-0 OU V1 vs V15 Conditional Count V6 still 0/11 at 03:03:30 CT. First starts 18 CT. Through Dec 28 5/41 total, four exact 6.5. January 17 and February 14 endpoints sealed. Original Dec 16 6.0 push for game 2026020547, Dec 15 direction vectors and Dec 21 exact feature bytes remain missing. 2026020588 and 2026020589 were resolved in the verified opening plan.",
+    "A4": "Approval, exposure, price timing and independent validation evidence outstanding.",
+    "A5": "Dated v0.1 rules, dispatch and contemporaneous issuance evidence outstanding."
+  },
+  "next": "Preserve both same-line native windows and enroll original evidence before December 29 starts. Reconcile #80's locked archived adjusted-vs-parent direction and joint score comparison when posted."
+}
