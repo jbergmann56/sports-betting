@@ -1,0 +1,45 @@
+{
+  "classification": "MANUAL_SYNTHETIC_SOURCE_AND_SEAL_PRODUCERS",
+  "night": "20261228",
+  "latest_scheduled_slot": "2026-12-29 01:00 America/Chicago",
+  "tests": {
+    "check_groups_passed": 53,
+    "synthetic_games": 1,
+    "new_report_categories": 2,
+    "model_artifacts": 8,
+    "core_seal_entries": 7,
+    "chunks_verified": 16,
+    "original_copy_matches": 3,
+    "other_reports_in_integration": "FOUR_FICTIONAL",
+    "sqlite_fixtures_created": 0,
+    "real_reports": 0,
+    "real_games": 0,
+    "target_game_results_read": 0,
+    "certified_untouched_pairs": 0
+  },
+  "github_source_repeat": {
+    "github_source_repeat": "PASS",
+    "groups": 53,
+    "reports": 2,
+    "real_reports": 0,
+    "target_game_results": 0
+  },
+  "producer_commit": "9f83b55e1243c757189d906dbe54bb2ad721f109",
+  "tests_commit": "3d519a54ff5b92b0220c98389caf915450e771d2",
+  "source_schema_reference": {
+    "commit": "6f416ac9e1ce03d72e17db5478cc1f5323a0eb4e",
+    "path": "gambling/modeldata/store.py",
+    "chunk_numbering": "zero_based_contiguous"
+  },
+  "real_source_reports": 0,
+  "new_real_admissions": 0,
+  "real_model_evaluations": 0,
+  "target_game_results_read": 0,
+  "certified_untouched_pairs": 0,
+  "limits": [
+    "Mocked source catalogs and opaque snapshot fixture only",
+    "Supplied originals match content; independent archival existence is external",
+    "Recorded application timestamps do not certify independent wall time",
+    "Four other report bodies in integration are fictional"
+  ]
+}
