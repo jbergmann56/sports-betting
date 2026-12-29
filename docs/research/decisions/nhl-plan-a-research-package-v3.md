@@ -31,6 +31,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **PuckCast horizon correction.** [Separate the original preliminary December 29 forecasts from the newly frozen game-day edition](2026-12-29-nhl-puckcast-editions.md). All 11 changed. Comparing game-day forecasts on all 41 games gives 3.82 points mean absolute difference against MomentumNHL. Seven projected scores were missing from the visible cards despite having embedded values. Keep display-only grading separate.
+
 - **External forecasts.** [December 19, 20, 21, 28 and 29](2026-12-29-nhl-momentum-editions.md) have 41 matched pregame games. All MomentumNHL editions report nhl-poisson-v2.2. The seven December 28 games carry publisher market inputs. Preserve the original display for grading and distinguish that date in any interpretation of market independence.
 
 - **October delivery update.** [The pregame chat](2026-12-29-nhl-oct27-delivery.md) dates both the ten-game BetUS summary and a separate eleven-game comparison. All 66 displayed selections matched the preceding user message. No independent bookmaker receipt or new prospective admission. The October 29 posterior was described as experimental.
