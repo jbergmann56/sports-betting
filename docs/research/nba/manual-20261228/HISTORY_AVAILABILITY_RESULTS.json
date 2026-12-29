@@ -1,0 +1,45 @@
+{
+  "night": "20261228",
+  "run_kind": "MANUAL_GOAL_CONTINUATION_AFTER_2AM",
+  "latest_verified_scheduled_slot": "2026-12-29T01:00:00-06:00",
+  "run_started": "2026-12-29T02:10:10-06:00",
+  "new_metadata_refresh": false,
+  "last_metadata_refresh": "after 2026-12-29T02:02:32-06:00",
+  "test_result": {
+    "certified_untouched_pairs": 0,
+    "check_groups_passed": 81,
+    "fictional_target_games": 1,
+    "other_integration_reports": "FIVE_FICTIONAL",
+    "raw_and_observation_matches": 3,
+    "real_admissions": 0,
+    "real_reports": 0,
+    "source_adapter": "ESPN_SCOREBOARD_ONLY",
+    "sqlite_fixtures_created": 0,
+    "synthetic_original_captures": 2,
+    "synthetic_prior_history_rows": 3,
+    "target_game_results_read": 0,
+    "unsupported_base_sources": "FAIL_CLOSED"
+  },
+  "saved_source_repeat": {
+    "github_source_repeat": "PASS",
+    "groups": 81,
+    "modules": 13,
+    "real_reports": 0,
+    "target_game_results": 0
+  },
+  "producer_coverage": {
+    "before": 4,
+    "after": 5,
+    "total": 6,
+    "scope": "synthetic producer paths; history adapter is ESPN-only, mixed base sources remain unsupported"
+  },
+  "actual_history_rows_read": 0,
+  "actual_csv_headers_read": 1,
+  "actual_cohorts": {
+    "historical_pairs": 2632,
+    "retrospective_graded_captures": 154,
+    "pending_Dec28_finals": 4,
+    "certified_untouched_pairs": 0
+  },
+  "next": "feature_parity producer plus unresolved base provenance; actual source admission before finals"
+}
