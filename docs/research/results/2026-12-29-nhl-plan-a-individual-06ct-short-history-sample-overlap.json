@@ -1,0 +1,286 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:44:45.820Z",
+  "type": "A3.12 closing-slot supplement. Cross-release sample overlap, short-window diagnostics and open evidence checkpoint.",
+  "verified_head_before": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 139,
+  "reference_heads": {
+    "PR80": "49395eb8fce37ca1242873977aae22a887b1686f",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "question": "Do #80's early-season scoring-window results supply new independent V15 validation, and what accounts for the same-panel tie-adjusted 6.5 Brier improvement?",
+  "sources": [
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v2-alternate-capture-eligibility.json",
+      "sha256": "07bd7e3600e97c39929fbe5601a16604274b0a1482fcdea2899d26ede2da550c"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+      "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-archive-edition-crosswalk.json",
+      "sha256": "269b0b0da544aa6c6d7615b760ef083206be476586b2013e6558012517cf225c"
+    },
+    {
+      "commit": "4e3977f573935271aca3ebc491d97c9302dd58f9",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-issuance-audit.json",
+      "sha256": "edfdc8aaa4b9f26378e217b8c1d99e92ee6ecbe818b05cbded3f6ad91b219084"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "d835d7e1225971f4c482ea65ba9e76c4537f7287dee18bd480881d7ed5db2f66"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/decisions/2026-12-29-nhl-short-history-protocol.md",
+      "sha256": "9b90d8906ed7c75c9cc58533622716e450c9723bc9f363f86375be951a349c2d"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/decisions/2026-12-29-nhl-short-history-results.md",
+      "sha256": "1e89113587cde2361c51ba86a75f30661a275fb3d7a93da72498be1f74dc0ae4"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T143229Z.csv",
+      "sha256": "122b15f1cf8a387125cd8e098dd24d4eeaf3b117d92f8f5c4e7b0875967fea03"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/short_history_lineage.csv",
+      "sha256": "b3c2a0cbe1332c615724016070ec6b1f4ac6721f4723b8264bd5532e1745f59d"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/short_history_metrics.csv",
+      "sha256": "6d66cec515a9e6d99dea03f4479ef5e42ca1b3ba4b503cb5704c85b2918bb608"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/short_history_tests.csv",
+      "sha256": "e99de63ad967d43980343da0e936bd8257bec27be839219e64aa252ecba762f2"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/short_history_rates.csv",
+      "sha256": "1865832d7b45a90a635e6a71686bf4fb7218fc084d81cd9f5f3af853586ab0bc"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/short_history_finishes.csv",
+      "sha256": "716f381a9c78e6c6df4701f84f5d5883a9cd95bef6d6c60d72e5e93933bd7f50"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_v2.csv",
+      "sha256": "809411620f23dad7222141dff58715b57934f9a6da879104a8cde85e430bf1e5"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/original_v2_contracts.csv",
+      "sha256": "130d8a24a00a57d92a4bdb920868dfad1edba457ab93f0e0943120bbb38616ab"
+    },
+    {
+      "commit": "49395eb8fce37ca1242873977aae22a887b1686f",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/decisions/2026-12-29-nhl-original-training-sources.md",
+      "sha256": "334ca27cfd0e1f9495b92130a80fbc8218d3d535b22413d833160a98661800cf"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "1483f144b7fe5b20e15ca36ea9b6425f03aad5d5fd6a0096e46f33cc0a33ad2e"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    }
+  ],
+  "population": "438 distinct historical regular-season short-history games with at least one game in each team's current history. Hold 150 development games apart. Primary sample contains 147 games in 2023–24 and 141 in the previously examined 2024–25 holdout, 288 games across 49 dates and 9 weeks, Oct 12 2023–Nov 3 2024. Exact 6.5 is a binary diagnostic threshold, not an original market price. No December 29 outcomes.",
+  "releases_and_cutoffs": "Use #80's goals-only NHL-COUNT-STRUCT-EXP-v1, NHL-COUNT-CARRY-FIXED-v1 and NHL-COUNT-CARRY-REFIT-v1 plus prior-season league mean and supplemental NHL-COUNT-TIE-EXP-v1. Per-season fits end before the target season. Inputs must precede target league date, with distinct same-team abbreviation. Original market/forecast issuance times remain unresolved. The final NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 membership overlaps this sample. Preserve historical holdout labels and Week 8 Structural regular-season Week 8+ lead.",
+  "method": "Join by physical game ID, league date and season to the V15 fit, original V2 priced history and archived selected boards. Preserve existing comparison roles. Read mean errors and tests from the pinned #80 record. Independently verify the exact 6.5 regulation/OT/SO outcome count. Decompose Brier change into squared mean forecast-error change and centered squared error. This arithmetic does not imply discrimination or verify a second forecast delivery.",
+  "results": {
+    "checks": 7,
+    "overlap": {
+      "short_history_all": 438,
+      "short_history_primary": 288,
+      "primary_by_season": {
+        "2024": 147,
+        "2025": 141
+      },
+      "exact_v2_65_original_prices": 15,
+      "all_v2_original_prices": 39,
+      "selected_archive_104": 4,
+      "selected_archive_31_at_65": 1,
+      "later_V15_fit": 288,
+      "later_V15_fit_in_primary": 288,
+      "v2_original_price_ids_not_in_scope": [
+        "2024020003",
+        "2024020004",
+        "2024020005",
+        "2024020006",
+        "2024020007",
+        "2024020008",
+        "2024020009",
+        "2024020010",
+        "2024020012",
+        "2024020013",
+        "2024020016",
+        "2024020014",
+        "2024020017",
+        "2024020018",
+        "2024020019",
+        "2024020020",
+        "2024020022",
+        "2024020037",
+        "2024020060",
+        "2024020104"
+      ]
+    },
+    "sums": [
+      {
+        "model": "PRIOR",
+        "mae": 1.9346825396825398,
+        "poisson_nll": 2.2825765170971426,
+        "brier_65": 0.2539401240375923,
+        "mean_over65": 0.4379077179580152,
+        "observed_over65": 0.4965277777777778
+      },
+      {
+        "model": "EXP",
+        "mae": 1.9189801718450512,
+        "poisson_nll": 2.2809947640978643,
+        "brier_65": 0.2518730485980089,
+        "mean_over65": 0.4349904438832185,
+        "observed_over65": 0.4965277777777778
+      },
+      {
+        "model": "FIXED",
+        "mae": 1.9248605258923916,
+        "poisson_nll": 2.2808398046985214,
+        "brier_65": 0.25295163987144875,
+        "mean_over65": 0.4339374645494765,
+        "observed_over65": 0.4965277777777778
+      },
+      {
+        "model": "REFIT",
+        "mae": 1.9241538055740683,
+        "poisson_nll": 2.28111397826798,
+        "brier_65": 0.25288132342055214,
+        "mean_over65": 0.43392212030432703,
+        "observed_over65": 0.4965277777777778
+      }
+    ],
+    "holdout_check": [
+      {
+        "pair": "FIXED-EXP",
+        "n": 288,
+        "low": -0.006776401083117169,
+        "high": 0.006466482284431559,
+        "mean": -0.000154959399342805,
+        "holm": 1
+      },
+      {
+        "pair": "REFIT-EXP",
+        "n": 288,
+        "low": -0.006931115643729687,
+        "high": 0.007169543983960996,
+        "mean": 0.00011921417011565479,
+        "holm": 1
+      },
+      {
+        "pair": "REFIT-FIXED",
+        "n": 288,
+        "low": -0.00042384286559243753,
+        "high": 0.000972190004509357,
+        "mean": 0.0002741735694584598,
+        "holm": 1
+      }
+    ],
+    "tie_sensitivity": {
+      "n": 288,
+      "reg_over": 122,
+      "OT_3_3": 17,
+      "SO_3_3": 4,
+      "final_over": 143,
+      "observed": 0.4965277777777778,
+      "parent_p": 0.4349904438832185,
+      "adjusted_p": 0.45861578263591063,
+      "brier_change": -0.0023679698095031287,
+      "bias_square_delta": -0.002349524087213516,
+      "centered_error_delta": -0.00001844572228961285,
+      "brier_parent": 0.2518730485980089,
+      "brier_adjusted": 0.24950507878850578
+    }
+  },
+  "implications": [
+    "All 288 primary games and all 150 development games reappear in the later Count V6 fit. The original V2 priced archive overlaps on 39 IDs, 15 at exact 6.5. Only four of the selected 104 board IDs overlap, including one exact 6.5. Do not add these overlaps to the sample or count any of the 288 as independent current V15 validation.",
+    "At 6.5, the 143 final Overs comprise 122 after regulation plus 17 overtime and four shootout goals following 3–3. Supplemental tie-aware Brier falls by 0.00236797. The squared mean-bias contribution is -0.00234952 and the remaining centered-error contribution is -0.00001845. This accounts arithmetically for the effect in an already examined cohort.",
+    "All three declared short-window carryover contrast intervals include zero and Holm p-values are 1.00. Keep the original window choice and existing authority. No price or cash conclusions."
+  ],
+  "verification": "Reproduced all seven source and population assertions twice. Checked all 438 IDs against later fit by date and season, exactly 288 primary rows, the overlap identity, 6.5 regulation to final accounting and original Brier parity. Default-branch GitHub exact digest/identifier queries returned zero file matches. Do not infer repository-wide or archive-wide evidence absence.",
+  "missing_originals": {
+    "outstanding_sha256": {
+      "dec15_week8": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+      "dec16_week8": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+      "dec21_original_features": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+    },
+    "source_routes": "December 15 selected run output, December 16 selected refresh16 run (not the earlier edition), and exact December 21 pregame feature member. Pinned historical receipt explains why these objects cannot be substituted."
+  },
+  "plan": {
+    "A3_native": "December 21 actual start timing verified 5/5; December 29 frozen pairs 11/11 with 6 at 6.5 and pending actual starts. Overall 16 pregame candidates and 10 exact 6.5. No grades. January 17 ordered and February 14 fixed-6.5 remain sealed.",
+    "A3_external": "25 of 25 prior Dec 26–28 outside ML results; December 21 fallback IDs already resolved separately. December 29 external goal and ML closeouts await actual puck drops and eligible NHL finals.",
+    "A3_forecasts": "Short-window historical evidence assessed with its sample intersections, no independent addition. Original Dec 15–16 Week 8 forecasts and Dec 21 feature receipt still missing.",
+    "A4": "Original approval, exposure, quote timing and independent validation outstanding.",
+    "A5": "Dated rules, dispatch, matched timely issuance and pricing outstanding. Holdout sealed."
+  },
+  "current_native_watch": {
+    "observed_utc": "2026-12-29T14:32:35.310582+00:00",
+    "pregame_frozen": 11,
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00"
+  },
+  "next": "Verify actual starts when the slate starts and grade the separate external panel after verified finals. Preserve both native study seals. Recover original missing files only when a source changes.",
+  "unavailable": "New independent native scores, price-dependent returns and cash, original December forecast bytes, and modeldata synchronization unavailable."
+}
