@@ -107,3 +107,15 @@ Parsing the 272 game rows in the original 2025 CSV, using only the stored `SRS S
 | Total | 272 |
 
 Every Week 1–7 row uses the prior-season label: 108 rows total. Every Week 8–18 row uses the current-season-through-previous-week label: 164 rows total. This supports the chronology rule at the source-label level. It does not validate the underlying SRS computation, quote timing, or the excluded derived Spread fields.
+
+
+## Primitive SRS handoff consistency
+
+Using the CSV's primitive `Away Prior SRS`, `Home Prior SRS`, `Away Model SRS` and `Home Model SRS` columns:
+
+| Scope | Rows | Away model equals prior | Home model equals prior | Missing primitive SRS values |
+|---|---:|---:|---:|---:|
+| Weeks 1–7 | 108 | 108/108 | 108/108 | 0 |
+| Weeks 8–18 | 164 | 0/164 | 0/164 | 0 |
+
+The source file therefore shows a clean prior-season handoff through Week 7 and a changed current-season model rating from Week 8 onward. This is a direct internal consistency check of the stored fields. It does not establish that the changed ratings were computed without future information, and it does not admit the file's derived Spread grading fields.
