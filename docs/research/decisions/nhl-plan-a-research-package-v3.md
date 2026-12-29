@@ -27,6 +27,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Historical V3 moneyline.** All 5,596 MarketAnchor and SegmentChampion forecasts per path reproduced. None of seven challengers reliably improved on the market in 2023–24. Only 10/217 pairs matched both verified Bovada prices. [Original source roles, replay and validation](2026-12-29-nhl-v3-ml-validation.md)
+
 - **Individual games.** All 32 prior-season strength ratings reproduced from 1,312 games. Five pregame Day-0 OU V1/V15 Conditional Count V6 pairs are verified for the fixed window through January 17. Keep native outcomes sealed until closeout. At the latest documented December 29 slate check, all 11 PuckCast moneylines were frozen and native enrollment was 0/11. Continue checking before the first December 29 starts at 6 p.m. Central. [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Study protocol](2026-12-20-nhl-prospective-ordered-totals.md) · [Enrollment evidence](2026-12-29-nhl-prospective-watch.md)
 - **Grand Salami.** Direct aggregate quote coverage remains sparse. The closest totals method changed by season on eight direct totals. Preserve the direct-price and constituent-line cohorts separately and verify settlement rules before assigning aggregate tiers. [Direct-cohort evaluation](2026-12-22-nhl-grand-salami-direct-cohorts.md)
 - **Adjusted Kelly.** The recovered V13 objective documents the method. Certifying sizing still requires calibrated uncertainty, dependence and prospective portfolio validation. Historical hypothetical results provide no cash P&L. [Method recovery](2026-12-06-nhl-adjusted-kelly-method-recovery.md)
