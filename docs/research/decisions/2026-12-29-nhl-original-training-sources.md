@@ -111,3 +111,7 @@ Revisited the original three conversations. [Four-season replication](2026-12-29
 ## Market fields across the original, V3 and V13
 
 [Full gap ledger and two contract exceptions](2026-12-29-nhl-gap-editions.md). Consulted the three named chats. All 53 hybrid V15 Count V6 training games have a blank original Over price. The 2021 Montreal at Tampa Bay mismatch is outside the fit. Seattle at Vegas in November 2021 contributed to the fit with a mixed-source V13 market. Retain its separate Bovada board.
+
+## October 8 market-completion rules and October 22 model weights
+
+[Checked all 53 hybrid inputs and the Seattle mixed pair](2026-12-29-nhl-count-input-results.md). The settings export contains the V4 market-completion description. Later V13 rows retain its identity. The V5 registry's 292 reported observed selections came from discovery and selection. V15 Count V6 reproduces with equal weights. The October 8 generator and its original training window remain unverified.
