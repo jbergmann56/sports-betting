@@ -87,3 +87,7 @@ Reopened the three conversations above. [V2 comparison and training attribution]
 ## October 7 V2 champion and prior season
 
 Rechecked Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model thread. [Original V2 targets and challenger comparisons](2026-12-29-nhl-original-v2-totals.md) tie the clean master to the archived 1,400-game prior including 88 playoff games. Keep the 2023 schema selection and 2025 historical holdout labels. The October 7 value registry contains four rows and belongs to this separate historical authority. Its three fully matching 6.5 examples share one October 9, 2024 Bovada capture. No forecast receipt recovered.
+
+## Original adaptive league weighting
+
+Reopened the three historical chats listed above. The Gambling settings export 14_NHL_TOTAL_MODEL_SPEC_V1.json supplies the missing rule for the V2 adaptive shadow. Both V2 export copies equal the packaged specification after JSON parsing. [The documented prior of 100 games reproduces the 2025 archive](2026-12-29-nhl-adaptive-v2.md) using completed lower analysis weeks and separate playoff rounds. Preserve each original historical role when testing earlier seasons. This league model is distinct from the Week 8 team structural challenger.

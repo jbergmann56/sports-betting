@@ -365,3 +365,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reconcile 1,635 totals controls against the original workbook and V2 validation roles](decisions/2026-12-29-nhl-day0-totals-attribution.md). Trace push and conditional adjustments separately. No new issued forecasts.
 
 [Verify the prior-season champion, push field and four original V2 challenger rules](decisions/2026-12-29-nhl-original-v2-totals.md). Three matching prices share one historical response. No verified forecast time or promotion.
+
+[Recover adaptive totals weights from the V1 specification](decisions/2026-12-29-nhl-adaptive-v2.md), verify all V2 historical probabilities and [define the earlier-season comparison](decisions/2026-12-29-nhl-adaptive-earlier-protocol.md).
