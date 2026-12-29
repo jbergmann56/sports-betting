@@ -49,7 +49,12 @@
         "7:00 AM",
         "4:30 PM"
       ],
-      "tasks": {}
+      "tasks": {
+        "Gambling NCAABB": [
+          "7:00 AM",
+          "4:30 PM"
+        ]
+      }
     },
     "NFL": {
       "season": {
