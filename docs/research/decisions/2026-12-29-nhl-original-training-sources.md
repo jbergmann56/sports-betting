@@ -99,3 +99,7 @@ Revisited the original three conversations. [Four-season replication](2026-12-29
 ## Original workbook week definitions
 
 [Tracked 149 conflicting inputs](2026-12-29-nhl-week-source.md) through the original workbook and the source map to archived base features. Preserve recorded weeks, separate the 370 other phase-sensitive cases for weighting research and keep existing chronology exclusions. The three conversations listed above guided the archive review. None supplies pregame timestamps for the historical workbook markets.
+
+## Prior-season input coverage
+
+[Prior and current inputs for the 370 games](2026-12-29-nhl-week-inputs.md) match the original base history. Keep the 2020–21 disconnected schedule and the missing Seattle prior explicit. The validation and historical test seasons receive all 370 through base fitting and earlier forecast calibration. Only 29 enter their archived totals price adjustment.

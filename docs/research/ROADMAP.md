@@ -373,3 +373,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Preserve the first 11 December 29 native totals pairs before puck drop](decisions/2026-12-29-nhl-native-freeze.md). Outcomes remain sealed.
 
 [Verified the December 29 pregame file on GitHub and traced 149 conflicting games to the original workbook](decisions/2026-12-29-nhl-week-source.md). Preserve the original phase definitions.
+
+[Mapped historical week choices to five annual fits](decisions/2026-12-29-nhl-week-inputs.md) and [fixed a separate elapsed-week comparison](decisions/2026-12-29-nhl-elapsed-phase-protocol.md).
