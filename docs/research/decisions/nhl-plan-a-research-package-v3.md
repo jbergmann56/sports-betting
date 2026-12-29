@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Earlier adaptive totals.** [Compared four seasons and reviewed 218 historical boards](2026-12-29-nhl-adaptive-earlier.md). The fixed comparison favored adaptation after Week 7. The market comparison did not support promotion. [Seven evidence tables](../reproduction/nhl-2026-12-04/test_adaptive_earlier.py) track 344 excluded targets and 82 matching 6.5 totals.
+
 - **Adaptive league distribution.** [Recovered the V1 weight and reproduced V2](2026-12-29-nhl-adaptive-v2.md). Late regular-season calibration improved, playoff loss worsened and market coverage after activation was 13 games. [Four tables checked](../reproduction/nhl-2026-12-04/test_adaptive_v2.py). No authorized changes.
 
 - **October 7 V2 historical authority.** [Matched the previous-season calculation across 1,398 games](2026-12-29-nhl-original-v2-totals.md) and reproduced all eight historical challenger comparisons. Separate empirical champion and price-model push fields. Four new [ledger checks](../reproduction/nhl-2026-12-04/test_original_v2_totals.py). No prospective admissions.

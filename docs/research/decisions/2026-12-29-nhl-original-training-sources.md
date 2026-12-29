@@ -91,3 +91,7 @@ Rechecked Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the arch
 ## Original adaptive league weighting
 
 Reopened the three historical chats listed above. The Gambling settings export 14_NHL_TOTAL_MODEL_SPEC_V1.json supplies the missing rule for the V2 adaptive shadow. Both V2 export copies equal the packaged specification after JSON parsing. [The documented prior of 100 games reproduces the 2025 archive](2026-12-29-nhl-adaptive-v2.md) using completed lower analysis weeks and separate playoff rounds. Preserve each original historical role when testing earlier seasons. This league model is distinct from the Week 8 team structural challenger.
+
+## Earlier adaptive replication and conflicts
+
+Revisited the original three conversations. [Four-season replication](2026-12-29-nhl-adaptive-earlier.md) checked the V1 validation roles, the 6,551-game master and the official schedule. The original 2025 V2 archive remains separate from the 2022-24 specification-based results. All 149 conflicting inputs in the season ending 2022 carry recorded week labels. A separate reconstructed playoff round in 2024 starts on a date shared with the preceding round. Keep the original inputs as recorded.
