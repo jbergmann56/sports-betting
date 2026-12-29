@@ -261,3 +261,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Replay ML/PL forecasts and reconcile six-book selections and training populations](decisions/2026-12-29-nhl-ml-pl-editions-replay.md).
 
 [Trace all selected workbook markets to original cells and document moneyline-derived puck lines](decisions/2026-12-29-nhl-workbook-market-origins.md).
+
+[Check the October 14, 15 and 23 market evidence and test inferred handicaps on 218 verified boards](decisions/2026-12-29-nhl-october-market-checks.md).
