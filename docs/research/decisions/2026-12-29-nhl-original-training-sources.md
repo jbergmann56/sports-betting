@@ -263,3 +263,7 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, bookmaker fixture verification
 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The cleanup describes six books and the need to distinguish exact Bovada prices. The separate [Bovada identity check](2026-12-29-nhl-schedule-id-results.md) found 15 live games in 2023-24 and 2024-25. These are fixture references only. No change to original development samples, holdout assignments or model inputs. The old v0.2 router mention does not establish the v0.1 dispatcher.
+
+## December 29, reconstructed puck-line training sample
+
+Revisited Gambling's Cleanup NHL Dataset Modeling (25 turns) and Continue NHL Model Progress (2), and archived NHL Model (27). The [cohort audit](2026-12-29-nhl-live-identity-results.md) matches the five seasons in message ad6fe3b2-38bf-45bc-aa3c-43f787b25de8. This reconciles the reported counts only. Message df3eae86-bc8c-4f66-ab9b-c7a2a9675d2b describes 4,195 earlier-season-trained forecasts. Message 0ad394d5-bef5-4b63-bcfa-683fed213127 describes a later structural challenger. Message ef30bdf1-2e8c-4c4b-af39-cf873d576581 describes 110 and 118 selections across 192 unique games. Their deployment labels remain historical claims. No original V2/V3 prediction arrays or dated selection files verified. Keep the direct V3 market master separate from either puck-line scorer.
