@@ -278,3 +278,16 @@ The optional approved raw history-reference payload now enables mixed-source res
 Latest scheduled slot remains4AM,2AMunverified;manual verification at04:29:44 isnot5AM. No newsource inventory after4AM. Nextscheduledslot refresh targetmetadata;with genuine candidates execute all required raw/source/history/feature andeligibility checks,bind/private-lock before any admitted unique finals. Do not certify untouched orcloseMOD-01 fromsourcePASS alone;originalfit/selection/nested provenance remains open. Ifno targets,advance a bounded original execution-record reference check,not repeated inventories/cohorts.
 
 All39statuses remain0complete/1inprogress/7partial/31pending. Preserve2632historical/154retrospective(65+89unpooled)/fourpendingDec28/zerountouched separately. Source evidence10295base/99extension/24bodies remainscounted once. FrozenR3/R4/V3 andPlanA unchanged.
+
+
+## December 29 manual original execution references — two freeze targets resolved
+
+The [bounded execution-reference review](manual-20261228/EXECUTION_REFERENCE_REVIEW.md) at 465448a0bb0e47bfa52272088a92bc668a75986b resolves chronology_sha256 and prior_replay_sha256 from the October24 freeze. Four private artifacts match exact SHA-256 pins; AST-only producer inspection binds both references to their original filenames. Chronology is 10,252 unique historical-result rows, 2018-10-16–2026-10-23, with 1,321 declared holdouts. Replay is 48 market rows/eight game labels: 24 rebuilt-frozen V27 and24 research-expanding-fit rows. Neither is an original per-fold fit/selection execution ledger. The replay is not R3/R4 prospective evaluation and is not pooled with any existing cohort.
+
+Five negative controls reject altered/missing source bytes. Exact GitHub-source repeat matches complete safe results. Archived producer code was never executed; no scoring/refitting/accuracy/return calculation or target-final query. Freeze retains original-feature-parity=false and quotes-untimestamped=true. CONFIG's market-selection rule fields are not model-selection execution clocks. Original execution/nested folds/historical availability remain open; zero new untouched pairs.
+
+Named Gambling chats were not inspected: prior-context tool unavailable and live interface signed out. This is an access limit, not proof original records do not exist. The concrete Library reference lookup succeeded; the two resolved references must not be repeated without changed evidence/failure.
+
+Manual04:45Central,night20261228;latest verified scheduled4AM,2AMunverified,no5AMcredit. Source inventory unchanged sinceactual4AM refresh,not rescanned here. Nextscheduledslot refresh targetmetadata;genuine candidates require all source/registration/history/features/eligibility/binding/private locks before admitted unique finals. Ifunchanged,follow one accessible original execution-record reference oradvance independent eligible gate,not inventories/cohorts.
+
+All39statuses remain0complete/1inprogress/7partial/31pending. N28-02originalexecution andactualN28-04prospectivegatesopen;syntheticcompositioncomplete;N28-05due6AM. Preserve2632historical/154retrospective(65+89unpooled)/fourpendingDec28/zerountouched,allfrozenreleases andPlanA. No promotion oroperationalchanges.
