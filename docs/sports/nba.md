@@ -272,3 +272,8 @@ How it runs:
 - The master board shows it in each row's details line. The `D&T EV` / External EV column and the shared eight-column inline table are unchanged.
 
 Why BPI: the D&T retrospective (`claude/2026-12-25-nba-dnt-retrospective-and-free-baselines.md` in the project) found D&T's near-tip values beat both the market and R4 on 107 games. That finding is an upper bound, because D&T publishes those values close to tip. BPI is the free pregame alternative, and it is captured before the board. Its own track record is built from these sealed captures. Evaluating it stays with ChatGPT.
+
+## Intraday relink · December 28, 2026
+
+The 4:30 PM intraday run (`nba_intraday.refresh`) now runs the same links step as `morning NBA` before scoring. Before, a Tuesday import made after 7:00 AM left the 4:30 PM sheet's cash columns at `RELINK_REQUIRED` until the next morning. Test: `tests.test_nba_intraday::test_refresh_relinks_before_scoring`.
+

@@ -200,6 +200,9 @@ def refresh(paths):
             result.update(status="NO_PRICES", reason="No main markets offered pregame")
             return 0
         accounts = paths.data_dir / "accounts" / "accounts.sqlite"
+        # Same step as `morning NBA`: the weekly Bovada import usually lands after the 7:00 run, so without it the
+        # 4:30 PM sheet showed RELINK_REQUIRED in every cash column on import day. Never fatal.
+        result["links_rc"] = cli._refresh_links(paths)
         run = run_nba_board(quotes, paths.data_dir, paths.database, dates=dates, now=now, previous_lookup=previous,
                             accounts_db=accounts if accounts.is_file() else None, bref_fallback=True,
                             # the capture_bpi() taken just before the board; the scored quotes are a filtered copy
