@@ -1,0 +1,65 @@
+{
+  "classification": "MANUAL_SYNTHETIC_PROVIDER_REPORT",
+  "night": "20261228",
+  "latest_scheduled_slot": "2026-12-29 01:00 America/Chicago",
+  "tests": {
+    "check_groups_passed": 81,
+    "synthetic_games": 1,
+    "contracts_verified": 6,
+    "receipt_fields_compared": 10,
+    "pinned_byte_sources": 3,
+    "reports_generated": 1,
+    "other_reports_in_integration": "FIVE_FICTIONAL_FIXTURES",
+    "multi_attempt_case": "DEFERRED_UNSUPPORTED",
+    "real_games": 0,
+    "target_outcomes_read": 0,
+    "certified_untouched_pairs": 0
+  },
+  "github_source_repeat": {
+    "github_source_repeat": "PASS",
+    "check_groups": 81,
+    "reports_generated": 1,
+    "real_games": 0,
+    "target_outcomes": 0
+  },
+  "producer_commit": "0a0926450fdf4754be0978821b810922f9ee7ea2",
+  "tests_commit": "f26616828e9c53267af53d6e2c27d6dfc3675c25",
+  "capture_schema_reference": {
+    "stage_path": "inputs/capture_quotes.csv",
+    "sha256": "2d6b3f8f0e5b69750ce4bf09e559037aabd4d93c0a03d1ee0b66041c7d656278",
+    "header": [
+      "sport",
+      "event_id",
+      "description",
+      "start_utc",
+      "live",
+      "physical_game",
+      "market",
+      "side",
+      "selection",
+      "line",
+      "odds_american",
+      "odds_decimal",
+      "quote_status",
+      "status_detail",
+      "market_id",
+      "outcome_id",
+      "price_id",
+      "snapshot_as_of_utc",
+      "cdn_age_seconds",
+      "source_attempt_id",
+      "source_variant"
+    ]
+  },
+  "real_source_verifications": 0,
+  "real_reports_produced": 0,
+  "real_admissions": 0,
+  "target_game_results_read": 0,
+  "certified_untouched_pairs": 0,
+  "limits": [
+    "Projected receipt row origin must be independently authenticated",
+    "Only provider_contracts report produced; other five typed producers not provided here",
+    "Multiple source attempts explicitly deferred",
+    "Original archive and clock authenticity remain separate"
+  ]
+}
