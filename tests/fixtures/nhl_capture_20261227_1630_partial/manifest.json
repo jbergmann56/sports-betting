@@ -1,0 +1,43 @@
+{
+  "run_id": "20261227T223141Z_4827ab",
+  "source": "BOVADA_PUBLIC_EVENT_FEED",
+  "started_utc": "2026-12-27T22:31:41.095817+00:00",
+  "finished_utc": "2026-12-27T22:31:43.096784+00:00",
+  "all_sports_ok": true,
+  "snapshot_skew_seconds": 0.0,
+  "config": {
+    "max_age_seconds": 300,
+    "all_variants": true,
+    "recover_events": true,
+    "max_recoveries_per_sport": 40,
+    "max_attempts": 3,
+    "cache_key": 29973511,
+    "stale_fallback": true
+  },
+  "note": "Prices are observations of Bovada's public feed at snapshot_as_of_utc (response Date minus CDN Age); not guaranteed executable.",
+  "sports": {
+    "NHL": {
+      "sport": "NHL",
+      "status": "OK",
+      "detail": "3/4 variants usable",
+      "events": 14,
+      "pregame_events": 12,
+      "pregame_with_any_line": 12,
+      "pregame_complete": 12,
+      "special_non_games": 0,
+      "recovered_from_event_page": 0,
+      "still_incomplete": [],
+      "attempt_outcomes": {
+        "STALE": 1,
+        "OK": 3
+      },
+      "variant_event_counts": {
+        "coupon_prematch_nolimit": 12,
+        "v2_league": 14,
+        "v2_league_prematch": 12
+      },
+      "snapshot_as_of_min_utc": "2026-12-27T22:31:22+00:00",
+      "snapshot_as_of_max_utc": "2026-12-27T22:31:22+00:00"
+    }
+  }
+}

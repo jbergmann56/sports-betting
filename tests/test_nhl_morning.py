@@ -93,6 +93,16 @@ class Morning(unittest.TestCase):
         (rec,) = self.root.glob("daily/NHL/runs/2026-12-24/*/morning_receipt.json")
         self.assertEqual(json.loads(rec.read_text())["status"], "NO_GAMES")
 
+    def test_no_eligible_pregame_games_is_exit_zero(self):
+        orig = mo.run
+        mo.run = lambda a: {"run_id": "r", "date": "2026-12-27", "status": "NO_ELIGIBLE_PREGAME_GAMES"}
+        try:
+            self.assertEqual(mo.main(["--date", "2026-12-27"]), 0)
+            mo.run = lambda a: {"run_id": "r", "date": "2026-12-27", "status": "FAILED", "error": "x"}
+            self.assertEqual(mo.main(["--date", "2026-12-27"]), 1)
+        finally:
+            mo.run = orig
+
     def test_unreadable_schedule_does_not_short_circuit(self):
         orig = mo.fetch_score
         def boom(day):

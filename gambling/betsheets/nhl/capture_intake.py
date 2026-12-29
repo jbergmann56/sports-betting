@@ -37,6 +37,19 @@ def blocking_warnings(e):
             and not all(str(q.get('market_id') or '').isdigit() for q in e.get('quotes') or [])):
         bad.append('benign duplicate claimed but a kept quote has no numeric Bovada market id')
     return bad
+# Owner decision 2026-12-28 (Codex recommendation 12/28 1F): when the official schedule is a partial update
+# (``partial_update: true``, written by ``official_schedule --allow-partial``), games already started are excluded
+# from fresh scoring and the remaining pregame games are scored with fresh verified quotes. Earlier runs are never
+# touched; Grand Salami is never freshly scored on a partial slate (see main). No pregame game left is an explicit
+# NO_ELIGIBLE_PREGAME_GAMES receipt, not a failure.
+NO_ELIGIBLE = 'NO_ELIGIBLE_PREGAME_GAMES'
+EXIT_NO_ELIGIBLE = 4
+
+
+class NoEligiblePregameGames(ValueError):
+    pass
+
+
 FULL_PERIODS = {'game','full game','game (incl. overtime)','game (including overtime)','game (incl overtime)'}
 
 
@@ -53,15 +66,22 @@ def prepare(events, schedule, date, asof, max_age=300, tolerance=15):
     day=dt.date.fromisoformat(date)
     if schedule['date_ct']!=date or schedule['full_slate_attested'] is not True or not schedule.get('source'):
         raise ValueError('attested schedule required')
-    expected={}
+    expected={}; started={}
+    partial=schedule.get('partial_update') is True
     names={code:name for name,code in pb.TEAMS.items()}
     for g in schedule['games']:
         k=(g['away'],g['home']); t=timestamp(g['start_utc'])
-        if k in expected or k[0]==k[1] or not set(k)<=set(names) or g['state']!='PRE' or t.astimezone(pb.CT).date()!=day:
+        if k in expected or k in started or k[0]==k[1] or not set(k)<=set(names) or t.astimezone(pb.CT).date()!=day:
             raise ValueError('invalid/non-pregame schedule')
-        if t<=asof: raise ValueError('this adapter requires the full slate before first tipoff')
+        if g['state']=='STARTED' and partial:
+            started[k]=(t,'OFFICIAL_SCHEDULE_STARTED');continue
+        if g['state']!='PRE':raise ValueError('invalid/non-pregame schedule')
+        if t<=asof:
+            if not partial:raise ValueError('this adapter requires the full slate before first tipoff')
+            started[k]=(t,'SCHEDULED_START_BEFORE_CAPTURE');continue
         expected[k]=t
-    if not expected: raise ValueError('empty schedule')
+    if not expected and not started: raise ValueError('empty schedule')
+    if not expected: raise NoEligiblePregameGames('every scheduled game has started; no pregame game to score')
     seen=set(); ids=set(); accepted=[]; rejected=[]; lines=[]; specials=[]
     def code(v):
         if v in names:return v
@@ -74,6 +94,8 @@ def prepare(events, schedule, date, asof, max_age=300, tolerance=15):
         book=timestamp(e['start_utc'])
         if book.astimezone(pb.CT).date()!=day:continue
         k=(code(e['away']),code(e['home']))
+        if k in started and k not in seen:   # a started game is excluded evidence, never freshly scored
+            seen.add(k);ids.add(e['event_id']);continue
         if k not in expected or k in seen or e['event_id'] in ids:
             raise ValueError('unexpected or duplicate physical game')
         seen.add(k);ids.add(e['event_id'])
@@ -118,9 +140,22 @@ def prepare(events, schedule, date, asof, max_age=300, tolerance=15):
             rejected.append({'game':' @ '.join(k),'event_id':e['event_id'],'reason':str(ex)})
     if not accepted:raise ValueError('no fresh eligible captured games')
     return ('\n'.join(lines)+'\n').encode(),dict(source=SOURCE,accepted=accepted,rejected=rejected,
+        slate_mode='PARTIAL' if started else 'FULL',
+        excluded_started=[dict(game=' @ '.join(k),start_utc=pb.iso(t),reason=why) for k,(t,why) in sorted(started.items(),key=lambda x:(x[1][0],x[0]))],
         missing_games=[' @ '.join(k) for k in sorted(set(expected)-seen)],special_event_ids=specials,
         grand_salami_status='NOT_PARSED_BY_SHARED_FEED_ADAPTER',as_of_utc=pb.iso(asof),
         max_age_seconds=max_age,live_certified=False)
+
+
+def grand_salami(evidence,events,run_dir,date,asof,schedule,max_age):
+    """Grand Salami header and evidence. Never freshly scored on a partial slate (after first puck or with any game
+    excluded); earlier Grand Salami records stay as issued, with no repricing."""
+    if evidence['slate_mode']=='PARTIAL':
+        return None,{'status':'BLOCKED_PARTIAL_SLATE_AFTER_FIRST_PUCK','live_certified':False,
+                     'reason':'partial-slate refresh: the aggregate needs every game pregame'}
+    from gambling.bovada.capture import load_attempts
+    from .capture_grand_salami import extract
+    return extract(events,load_attempts(run_dir),date,asof,schedule,max_age)
 
 
 def main(argv=None):
@@ -146,10 +181,11 @@ def main(argv=None):
         asof=dt.datetime.now(dt.timezone.utc) if a.live else run.finished_utc
         sch=a.schedule.read_bytes()
         events=run.board(); schedule=json.loads(sch)
-        raw,evidence=prepare(events,schedule,a.date,asof,a.max_age)
-        from gambling.bovada.capture import load_attempts
-        from .capture_grand_salami import extract
-        header,gs=extract(events,load_attempts(run.run_dir),a.date,asof,schedule,a.max_age)
+        try:
+            raw,evidence=prepare(events,schedule,a.date,asof,a.max_age)
+        except NoEligiblePregameGames as ex:
+            receipt.update(status=NO_ELIGIBLE,detail=str(ex),slate_mode='PARTIAL');save();return EXIT_NO_ELIGIBLE
+        header,gs=grand_salami(evidence,events,run.run_dir,a.date,asof,schedule,a.max_age)
         evidence['grand_salami']=gs
         evidence['grand_salami_status']=gs['status']
         if header is not None:raw=header+raw
@@ -169,6 +205,7 @@ def main(argv=None):
             now=dt.datetime.now(dt.timezone.utc)
             if any(not 0<=(now-timestamp(e['snapshot_as_of_utc'])).total_seconds()<=a.max_age or now>=min(timestamp(e['book_start_utc']),timestamp(e['schedule_start_utc'])) for e in evidence['accepted']+([gs] if header is not None else [])):
                 receipt['status']='BLOCKED_STALE_OR_STARTED_DURING_SCORE';save();return 3
+        receipt['slate_mode']=evidence['slate_mode']
         receipt['status']='COMPLETE_SAVED_INPUT_RESEARCH';save();return status
     except Exception as ex:
         receipt.update(status='FAILED',error=str(ex));save();raise

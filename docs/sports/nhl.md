@@ -490,3 +490,41 @@ Both scheduled runs on 12/26 failed at intake, so no sheet was produced. #195 fi
 - Grand Salami `CAPTURED_COMPLETE_PAIRS_RESEARCH`;
 - 204 V11 rows, 35 positive (Week 8 Structural 21 Champion, Day-0 7, V15 5, Grand Salami 2 Research);
 - board VERIFIED, with cash read from account link run 8 (no sealed earlier NHL run, so no cash sample yet).
+
+## Partial-slate 4:30 PM refresh · owner decision 2026-12-28
+
+On 12/27 and 12/28 the 4:30 PM `nhl morning` failed with "invalid/non-pregame schedule". Afternoon games (PHI @ CHI and NYR @ STL on 12/27) had started, and the shared-capture intake required the whole slate to be pregame. On 2026-12-28 Berg approved Codex's recommendation (12/28 §1F) to score the games that are still pregame.
+
+**Intake (`capture_intake.prepare`).**
+- **Which schedules count as partial.** When the official schedule is a partial update (`partial_update: true`; `nhl morning` always passes `--allow-partial`), a game counts as excluded when the schedule marks it `STARTED`, or when it is `PRE` but its start is at or before the capture time. Its Bovada event (often live) is skipped and never freshly scored.
+- **What is recorded.** Each excluded game goes in `excluded_started` (game, start, reason `OFFICIAL_SCHEDULE_STARTED` or `SCHEDULED_START_BEFORE_CAPTURE`). The evidence and the capture receipt carry `slate_mode` `FULL` or `PARTIAL`.
+- **Unchanged.** Every other check (freshness, identity, periods, prices, pairing) is the same. A schedule without `partial_update` keeps the old full-slate rule.
+
+**Grand Salami.** On a `PARTIAL` slate it is not extracted (`BLOCKED_PARTIAL_SLATE_AFTER_FIRST_PUCK`), so it is never freshly scored after first puck. `partial_board` also blocks it on any incomplete slate. Earlier Grand Salami records stay as issued, with no repricing.
+
+**No eligible games.** When every game has started, the intake writes `NO_ELIGIBLE_PREGAME_GAMES` in its capture receipt (exit 4). `nhl morning` ends with that status and exit 0, and earlier runs of the date are untouched.
+
+**Scoring.** Unchanged: the V11 paste runner with `--allow-partial`. Started games' slots are kept as `BLOCKED_GAME_ALREADY_STARTED` rows; nothing is fabricated. One sealed delivery serves every view (#196).
+
+**Certification.** `scripts/nhl_certify_run.py` accepts `NO_ELIGIBLE_PREGAME_GAMES` and reports `slate_mode` (`FULL`, `PARTIAL` or `NONE`), so full-slate and partial-slate runs are counted apart. V11 stays CHALLENGER at $0.
+
+**Evidence.** On the real 12/27 4:30 PM capture and schedule (`tests/fixtures/nhl_capture_20261227_1630_partial/`), 5 of 7 games are accepted, 2 are excluded, 0 are rejected, and `partial_board` gives 5 complete games, no Grand Salami spec and 36 blocked slot rows. Tests are in `tests/test_nhl_capture_intake.py` (6 new), `tests/test_nhl_morning.py` and `tests/test_nhl_certify.py`.
+
+## MomentumNHL automated pregame capture · owner decision 2026-12-28
+
+Berg approved automated acquisition on 2026-12-28 (Codex §1D). `www.renenunez.dev/nhl/games` is server-rendered: a plain GET returns every game card, including the "Pregame win probability" blocks and the "Updated" publication stamp, without running scripts. The site's `robots.txt` allows `/nhl/games`.
+
+When no `--momentum-html` is given, `nhl morning` now calls `momentum.fetch`. It sends one GET with an identifying user agent and keeps the raw response as `momentum/games.html`. `momentum/capture.json` records the URL, final URL, HTTP status, retrieval time, SHA-256, size and method. The unchanged parser then builds the V11 external spec.
+- **Unchanged rules.** The page date must equal the slate date, and only complementary pregame moneyline probabilities are taken. V11 refuses any forecast published at or after puck drop.
+- **Failures.** A wrong date, an HTTP error or a parse failure becomes `MomentumNHL: UNAVAILABLE: …`, and scoring continues without it. A saved page (`--momentum-html`) is still the fallback.
+- **Comparison only.** MomentumNHL never authorizes or sizes a bet.
+- **7:00 AM runs.** The 12/28 page was "Updated Dec 28, 12:00 PM EST", so the 7:00 AM run will usually find the previous day's page and report UNAVAILABLE. The 4:30 PM run gets the current slate.
+- The site's `/data` page also publishes downloadable tables. That may help Codex's historical evaluation; nothing here uses it.
+
+**Tests.** `tests/test_nhl_momentum_fetch.py` uses a fixture derived from the real 12/28 server response (`tests/fixtures/nhl_momentum_server_20261228/`, with scripts, styles and attributes removed; the raw SHA-256 is in its header). It covers 7 games published 17:00 UTC, the raw-byte receipt, the HTTP error path and the wrong-date refusal.
+
+## PuckCast website: not scraped
+
+On 2026-12-28 Berg asked to "scrape info from website" instead of setting `PUCKAPI_KEY`. PuckCast's Terms of Service, §8 Acceptable use, say users agree not to "scrape, harvest, resell, or redistribute PuckCast data or predictions without written permission". Their `robots.txt` also disallows `/api/`. So no website capture was built.
+
+PuckCast stays `UNAVAILABLE: PUCKAPI_KEY not set`. It can come back through their official PuckAPI with a key Berg sets, or through written permission from PuckCast. The December post-scoring join stays historical display evidence only (Codex §1B).

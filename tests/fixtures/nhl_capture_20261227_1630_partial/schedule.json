@@ -1,0 +1,67 @@
+{
+  "date_ct": "2026-12-27",
+  "full_slate_attested": true,
+  "source": "NHL official score API",
+  "source_url": "https://api-web.nhle.com/v1/score/2026-12-27",
+  "captured_utc": "2026-12-27T22:31:41.064943+00:00",
+  "raw_sha256": "1911df49e96039517a9e559b7b2f8d918d4712f181a2215869d6e85b8aa073c0",
+  "games": [
+    {
+      "away": "PHI",
+      "home": "CHI",
+      "start_utc": "2026-12-27T20:00:00Z",
+      "state": "STARTED",
+      "official_game_id": 2026020612,
+      "source_game_state": "CRIT"
+    },
+    {
+      "away": "NYR",
+      "home": "STL",
+      "start_utc": "2026-12-27T22:00:00Z",
+      "state": "STARTED",
+      "official_game_id": 2026020614,
+      "source_game_state": "LIVE"
+    },
+    {
+      "away": "EDM",
+      "home": "CBJ",
+      "start_utc": "2026-12-27T23:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020613,
+      "source_game_state": "PRE"
+    },
+    {
+      "away": "DAL",
+      "home": "MTL",
+      "start_utc": "2026-12-28T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020615,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "BOS",
+      "home": "NJD",
+      "start_utc": "2026-12-28T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020616,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "OTT",
+      "home": "NYI",
+      "start_utc": "2026-12-28T00:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020617,
+      "source_game_state": "FUT"
+    },
+    {
+      "away": "COL",
+      "home": "ANA",
+      "start_utc": "2026-12-28T01:00:00Z",
+      "state": "PRE",
+      "official_game_id": 2026020618,
+      "source_game_state": "FUT"
+    }
+  ],
+  "partial_update": true
+}

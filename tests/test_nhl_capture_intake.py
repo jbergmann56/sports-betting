@@ -63,6 +63,55 @@ class CaptureTests(unittest.TestCase):
         stale=event();stale['provenance']['snapshot_as_of_utc']='2026-11-28T20:00:00Z'
         with self.assertRaisesRegex(ValueError,'no fresh'):self.prepare([stale])
 
+    def test_partial_slate_scores_remaining_pregame_games(self):
+        """Owner decision 2026-12-28: a partial-update schedule excludes started games instead of refusing."""
+        sch=deepcopy(SCHEDULE);sch['partial_update']=True;sch['games'][0]['state']='STARTED'
+        sch['captured_utc']='2026-11-28T20:29:30Z'
+        live=event();live['live']=True
+        raw,r=self.prepare([live,other()],sch)
+        self.assertEqual((r['slate_mode'],[x['game'] for x in r['accepted']],r['rejected']),('PARTIAL',['BOS @ NYR'],[]))
+        self.assertEqual(r['excluded_started'],[{'game':'MTL @ VGK','start_utc':'2026-11-28T21:00:00Z','reason':'OFFICIAL_SCHEDULE_STARTED'}])
+        board,spec,blocked,coverage=partial.parse(raw,DATE,sch)
+        self.assertEqual(([g['game_id'] for g in board] and len(board),spec),(1,None))
+        self.assertEqual({x['status'] for x in coverage},{'BLOCKED_GAME_ALREADY_STARTED','COMPLETE_GAME'})
+
+    def test_partial_slate_scheduled_start_passed_is_excluded(self):
+        sch=deepcopy(SCHEDULE);sch['partial_update']=True
+        late=other();late['provenance'].update(snapshot_as_of_utc='2026-11-28T21:03:00Z',received_utc='2026-11-28T21:04:00Z')
+        raw,r=self.prepare([event(),late],sch,asof=dt.datetime.fromisoformat('2026-11-28T21:05:00+00:00'))
+        self.assertEqual(r['excluded_started'][0]['reason'],'SCHEDULED_START_BEFORE_CAPTURE')
+        self.assertEqual([x['game'] for x in r['accepted']],['BOS @ NYR'])
+
+    def test_partial_slate_with_every_game_started_is_no_eligible(self):
+        sch=deepcopy(SCHEDULE);sch['partial_update']=True
+        for g in sch['games']:g['state']='STARTED'
+        with self.assertRaises(c.NoEligiblePregameGames):self.prepare([event(),other()],sch)
+
+    def test_full_slate_mode_and_strict_rule_without_partial_update(self):
+        raw,r=self.prepare([event(),other()])
+        self.assertEqual((r['slate_mode'],r['excluded_started']),('FULL',[]))
+        sch=deepcopy(SCHEDULE);sch['games'][0]['state']='STARTED'
+        with self.assertRaisesRegex(ValueError,'non-pregame schedule'):self.prepare([other()],sch)
+
+    def test_grand_salami_never_freshly_scored_on_partial_slate(self):
+        from unittest import mock
+        with mock.patch('gambling.betsheets.nhl.capture_grand_salami.extract',side_effect=AssertionError('called')):
+            header,gs=c.grand_salami({'slate_mode':'PARTIAL'},[],None,DATE,ASOF,SCHEDULE,300)
+        self.assertEqual((header,gs['status']),(None,'BLOCKED_PARTIAL_SLATE_AFTER_FIRST_PUCK'))
+
+    def test_real_shared_capture_2026_12_27_1630_partial(self):
+        """The 12/27 4:30 PM run failed "invalid/non-pregame schedule": PHI @ CHI and NYR @ STL had started."""
+        import json
+        from pathlib import Path
+        fix=Path(__file__).parent/'fixtures'/'nhl_capture_20261227_1630_partial'
+        events=json.loads((fix/'board.json').read_text());sch=json.loads((fix/'schedule.json').read_text())
+        asof=dt.datetime.fromisoformat(json.loads((fix/'manifest.json').read_text())['finished_utc'])+dt.timedelta(seconds=0.5)
+        raw,r=c.prepare(events,sch,'2026-12-27',asof)
+        self.assertEqual((r['slate_mode'],len(r['accepted']),r['rejected'],r['missing_games']),('PARTIAL',5,[],[]))
+        self.assertEqual([x['game'] for x in r['excluded_started']],['PHI @ CHI','NYR @ STL'])
+        board,spec,blocked,coverage=partial.parse(raw,'2026-12-27',sch)
+        self.assertEqual((len(board),spec,len(blocked)),(5,None,36))
+
     def test_event_status_u_is_pregame_other_statuses_refused(self):
         u=event();u['event_status']='U'
         raw,r=self.prepare([u,other()])

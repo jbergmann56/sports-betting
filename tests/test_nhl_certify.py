@@ -72,6 +72,18 @@ class Structure(unittest.TestCase):
             (run / "morning_receipt.json").write_text(json.dumps({"status": "NO_GAMES"}))
             self.assertEqual(cert.check(run)["status"], "PASS")
 
+    def test_no_eligible_pregame_games_passes_and_is_counted_apart(self):
+        """Owner decision 2026-12-28: a refresh whose games have all started is an explicit clean receipt."""
+        with tempfile.TemporaryDirectory() as d:
+            run = Path(d) / "daily" / "NHL" / "runs" / "2026-12-27" / "20261227T223133Z"
+            run.mkdir(parents=True)
+            (run / "morning_receipt.json").write_text(json.dumps({"status": "NO_ELIGIBLE_PREGAME_GAMES",
+                                                                  "slate_mode": "PARTIAL"}))
+            rep = cert.check(run)
+            self.assertEqual((rep["status"], rep["slate_mode"]), ("PASS", "PARTIAL"))
+            (run / "morning_receipt.json").write_text(json.dumps({"status": "NO_GAMES"}))
+            self.assertEqual(cert.check(run)["slate_mode"], "NONE")
+
 
 if __name__ == "__main__":
     unittest.main()

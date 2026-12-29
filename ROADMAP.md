@@ -1,5 +1,11 @@
 # Migration roadmap — reproducibility before automation
 
+## NHL · partial-slate 4:30 PM refresh (owner decision 2026-12-28) · December 28, 2026
+
+- [x] The intake now scores the games still pregame when the official schedule is a partial update. Started games are excluded and recorded, Grand Salami is blocked on a partial slate, `NO_ELIGIBLE_PREGAME_GAMES` is a clean exit, and certification reports `slate_mode`. On the real 12/27 4:30 PM board, which failed live, 5/7 games are accepted and 2 excluded. See `docs/sports/nhl.md`.
+- [ ] Deploy; then the first partial-slate scheduled run on a day with afternoon games.
+- [x] MomentumNHL: automated pregame capture of the server-rendered games page (raw bytes and receipt kept; never blocks scoring; saved-page fallback). PuckCast website not scraped: its terms forbid scraping without written permission; PuckAPI key or permission needed. Tests: `tests/test_nhl_momentum_fetch.py`.
+
 ## NCAABB · scheduled task (owner decision 2026-12-28) · December 28, 2026
 
 - [x] `scripts/morning_ncaabb.bat` (waits for the other database writers; capture, then ingest, then `daily NCAABB`), `scripts/register_ncaabb_task.ps1` (7:00 AM and 4:30 PM Central through 2027-03-14, from `betsheet_schedule.json`). `deploy_runtime_main.ps1` now moves `Gambling NCAABB` too. Tests: `tests/test_betsheet_schedule.py`.

@@ -10,9 +10,12 @@ scoring step is an existing tool; this module only chains them and records the r
    the saved bytes instead (V11 labels that evidence user-supplied; Grand Salami then stays ungraded).
    Paper and Grand Salami snapshots are settled.
 2. Schedule: the official NHL schedule for today (started games kept as excluded evidence, so the 4:30 PM run
-   scores the remaining games).
+   scores the remaining games: owner decision 2026-12-28; the receipt says ``slate_mode`` FULL or PARTIAL, and a day
+   whose games have all started ends NO_ELIGIBLE_PREGAME_GAMES, exit 0).
 3. External baselines: PuckCast through PuckAPI when ``PUCKAPI_KEY`` is set; MomentumNHL from the saved page in
-   ``--momentum-html`` when given. A failed baseline is a dash with a reason, never a stop.
+   ``--momentum-html`` when given, otherwise captured automatically (owner decision 2026-12-28: one GET of the
+   server-rendered games page, raw bytes and receipt kept under ``momentum/``). A failed baseline is a dash with a
+   reason, never a stop.
 4. Lines and scoring: ``capture_intake --live`` (shared Bovada capture, stop on a failed capture; then the V11
    paste runner, which writes the 18-tab workbook and the standard ``master_betsheet_pos_ev``). Signal Status is
    compared with the newest earlier NHL run.
@@ -236,8 +239,17 @@ def run(a) -> dict:
                 base["MomentumNHL"] = "PARSED"
             except Exception as exc:
                 base["MomentumNHL"] = f"UNAVAILABLE: {exc}"[:300]
-        else:
-            base["MomentumNHL"] = "UNAVAILABLE: no saved page supplied (the page renders in a browser)"
+        else:   # owner decision 2026-12-28: automated pregame capture; a saved page (--momentum-html) stays the fallback
+            try:
+                from . import momentum
+                cap = momentum.fetch(out / "momentum")
+                spec = out / "momentum_spec.json"
+                momentum.main(["--html", str(out / "momentum" / "games.html"), "--date", date, "--output", str(spec)])
+                specs.append(spec)
+                base["MomentumNHL"] = f"PARSED (automated capture {cap['retrieved_utc']}, sha256 {cap['sha256'][:16]})"
+            except Exception as exc:
+                base["MomentumNHL"] = (f"UNAVAILABLE: automated capture {type(exc).__name__}: {exc}; "
+                                       "a saved page can be given with --momentum-html")[:300]
         receipt["steps"]["baselines"] = base
         save()
         # 4. Capture and score
@@ -254,8 +266,15 @@ def run(a) -> dict:
             args += ["--external-spec", str(s)]
         status = capture_intake.main(args)
         capture_ok = True
+        if status == capture_intake.EXIT_NO_ELIGIBLE:   # every game has started: an explicit, clean receipt
+            receipt["steps"]["score"] = {"status": capture_intake.NO_ELIGIBLE, "slate_mode": "PARTIAL"}
+            receipt.update(status=capture_intake.NO_ELIGIBLE,
+                           detail="every scheduled game has started; earlier runs of this date are unchanged")
+            return receipt
         scored = out / "capture" / "scored"
-        receipt["steps"]["score"] = {"status": status, "previous_run": str(prev) if prev else None,
+        slate_mode = json.loads((out / "capture" / "capture_receipt.json").read_text(encoding="utf-8")).get("slate_mode")
+        receipt["slate_mode"] = slate_mode
+        receipt["steps"]["score"] = {"status": status, "slate_mode": slate_mode, "previous_run": str(prev) if prev else None,
                                      "paste_receipt": json.loads((scored / "paste_run_receipt.json").read_text())["status"]}
         save()
         # 5. Record
@@ -316,7 +335,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     r = run(a)
     print(json.dumps({k: r[k] for k in ("run_id", "date", "status")} | ({"error": r["error"]} if "error" in r else {})))
-    return 0 if r["status"].startswith("COMPLETE") or r["status"] == "NO_GAMES" else 1
+    return 0 if r["status"].startswith("COMPLETE") or r["status"] in ("NO_GAMES", "NO_ELIGIBLE_PREGAME_GAMES") else 1
 
 
 if __name__ == "__main__":
