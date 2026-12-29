@@ -1,0 +1,683 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:57:33.040Z",
+  "type": "Closing-slot A3 sensitivity record for individual-game totals. Keep one scheduled slot.",
+  "verified_head_before": "aea6cb6628214f3d3b3ff81d475d149b40ee9283",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 153,
+  "reference_heads": {
+    "PR80": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-whole-board-results.md",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "f1b6e0317f3a673cf0617f83a81f44711de24d1c699e69cb30c89fd391e620da"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-capture-range-protocol.md",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "0d0ed19eb151fd06e0791d4e0afedefb96ec64aa3f3912d850d75259d0aca3f3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/capture_range_alternatives.csv",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "5f0cb8debe8e87204039ecac5f46bd0c3d93ef860d67ebd966ac0c1b0ef11fe1"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/capture_range_fixed.csv",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "aa38c2e11e5a5e74c6c9b12bf3e5a249929f8cd10cac316b54023ba7e7ff4204"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/capture_range_scenarios.csv",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "223fc9254ad84da56207dcf410e2910bac826fb3f7ee5051bdc4046a42c5bdd2"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T153253Z.csv",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "17fa542abc275eb16be5dd96fc58e9e46fdd1fa84ac7f02b4372287130749a8a"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "aea6cb6628214f3d3b3ff81d475d149b40ee9283",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "aea6cb6628214f3d3b3ff81d475d149b40ee9283",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "aea6cb6628214f3d3b3ff81d475d149b40ee9283",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-repository-object-audit-0952ct.json",
+      "commit": "aea6cb6628214f3d3b3ff81d475d149b40ee9283",
+      "sha256": "cddc087776eada86076ef4f3810de31529bf662afab8790676ee3d304bdbc20b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-complete-board-push-direction-0941ct.json",
+      "commit": "aea6cb6628214f3d3b3ff81d475d149b40ee9283",
+      "sha256": "5469be2aa78d2f0a266a56bd3450b8335bb3132b3571c0b403354906eab2cead"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-native-11-pregame-readback.json",
+      "commit": "aea6cb6628214f3d3b3ff81d475d149b40ee9283",
+      "sha256": "98cc3ec5a9cc96290fbaa3af4fbab55255d7920f5086ae76536bda6c79da8454"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_forecasts.csv",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "5fc9f6423d79683fe1200e9e7f0aa90bb6019af8ccdeed6a977ade8ec1acc2dd"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "8f5c9573afafd3681965b70cc80acdd7f7452323a14f2667279826a2d13a8bc3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T151923Z.csv",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "868da3da41ee247363655cc15023fa02b0cec14cdab1233e8c6ef1afb9050a33"
+    }
+  ],
+  "objective": "Verify whether exact-total push and conditional-direction conclusions change across the observed complete pregame board editions for the same historical games. The prior-season mean adjustment is compared with the unadjusted historical tie-offset model.",
+  "models": {
+    "offset": "NHL-COUNT-TIE-OFFSET-v1",
+    "ratio": "NHL-COUNT-MEAN-RATIO-v1",
+    "market": "Normalized two-way market probability from the original selected same-line quote when no push occurred",
+    "prior_training_clock": "1,400 prior-season training games per year. Original cutoffs 2023-06-14T02:56:00Z and 2024-06-25T02:54:00Z. All admissible archived alternatives follow those cutoffs and precede scheduled, reported and book starts per #80. Contemporary model issuance is unverified.",
+    "native_comparison_lead": "Week 8 Structural for regular-season Week 8+, Day-0 as comparator, V15 game totals only."
+  },
+  "population": {
+    "cohort": "The same 126 unique evaluated game IDs across 21 dates, November 28, 2023 to June 4, 2025. There are 117 unaffected games and nine affected games, with 21 alternative rows on three dates. Alternative edition changes can change the line and therefore the outcome label, but never create a new physical game.",
+    "alternate_dates": [
+      "2024-10-04",
+      "2024-10-08",
+      "2024-10-09"
+    ],
+    "scenarios": 36,
+    "time_ordered": 27,
+    "new_independent_games": 0,
+    "native_scores_opened": 0
+  },
+  "methods": "Within each scenario select the original or one observed alternative complete response for each affected date. Keep the original response on all other dates. Verify identical original membership for each date and at most one response digest per date. Derive Over, Under or push from the official final and that edition's exact line. Joint outcome score is negative log probability of the three-way event. Conditional direction excludes pushes. The binary push score and the conditional score weighted by decisions reconcile to joint loss. The same unchanged primary original selection remains the comparison of record.",
+  "results": {
+    "variable_days": [
+      "2024-10-04",
+      "2024-10-08",
+      "2024-10-09"
+    ],
+    "unique_games": 126,
+    "alternative_rows": 21,
+    "alternative_physical_games": 9,
+    "comparisons": 36,
+    "time_ordered": 27,
+    "full_ranges": {
+      "5.5": {
+        "games": [
+          28,
+          29
+        ],
+        "decisions": [
+          28,
+          29
+        ],
+        "pushes": [
+          0,
+          0
+        ],
+        "ratio_minus_offset_direction": [
+          -0.00013801472504093582,
+          0.0012587036038198551
+        ],
+        "ratio_minus_offset_joint": [
+          -0.00013801472504104684,
+          0.0012587036038197441
+        ],
+        "offset_minus_market": [
+          0.01721662149962111,
+          0.020043756426335824
+        ]
+      },
+      "6.0": {
+        "games": [
+          48,
+          49
+        ],
+        "decisions": [
+          44,
+          46
+        ],
+        "pushes": [
+          3,
+          4
+        ],
+        "ratio_minus_offset_direction": [
+          0.007704446238225748,
+          0.009440468964311388
+        ],
+        "ratio_minus_offset_joint": [
+          0.007021175875930985,
+          0.008781517201999045
+        ],
+        "offset_minus_market": [
+          -0.00527993871191812,
+          -0.003224577516500071
+        ]
+      },
+      "6.5": {
+        "games": [
+          44,
+          44
+        ],
+        "decisions": [
+          44,
+          44
+        ],
+        "pushes": [
+          0,
+          0
+        ],
+        "ratio_minus_offset_direction": [
+          0.0036296822394756845,
+          0.005233639355502584
+        ],
+        "ratio_minus_offset_joint": [
+          0.0036296822394756845,
+          0.005233639355502584
+        ],
+        "offset_minus_market": [
+          -0.010556141787467666,
+          -0.008170345320304251
+        ]
+      },
+      "7.0": {
+        "games": [
+          5,
+          5
+        ],
+        "decisions": [
+          4,
+          4
+        ],
+        "pushes": [
+          1,
+          1
+        ],
+        "ratio_minus_offset_direction": [
+          -0.006672099189866221,
+          -0.006672099189866221
+        ],
+        "ratio_minus_offset_joint": [
+          -0.005444787831633713,
+          -0.005444787831633713
+        ],
+        "offset_minus_market": [
+          0.011487166170773944,
+          0.011487166170773944
+        ]
+      }
+    },
+    "ordered_ranges": {
+      "5.5": {
+        "games": [
+          28,
+          29
+        ],
+        "decisions": [
+          28,
+          29
+        ],
+        "pushes": [
+          0,
+          0
+        ],
+        "ratio_minus_offset_direction": [
+          -0.00013801472504093582,
+          0.0012587036038198551
+        ],
+        "ratio_minus_offset_joint": [
+          -0.00013801472504104684,
+          0.0012587036038197441
+        ],
+        "offset_minus_market": [
+          0.01721662149962111,
+          0.020043756426335824
+        ]
+      },
+      "6.0": {
+        "games": [
+          48,
+          49
+        ],
+        "decisions": [
+          44,
+          46
+        ],
+        "pushes": [
+          3,
+          4
+        ],
+        "ratio_minus_offset_direction": [
+          0.007704446238225748,
+          0.009440468964311388
+        ],
+        "ratio_minus_offset_joint": [
+          0.007021175875930985,
+          0.008781517201999045
+        ],
+        "offset_minus_market": [
+          -0.00527993871191812,
+          -0.003224577516500071
+        ]
+      },
+      "6.5": {
+        "games": [
+          44,
+          44
+        ],
+        "decisions": [
+          44,
+          44
+        ],
+        "pushes": [
+          0,
+          0
+        ],
+        "ratio_minus_offset_direction": [
+          0.0036296822394756845,
+          0.005233639355502584
+        ],
+        "ratio_minus_offset_joint": [
+          0.0036296822394756845,
+          0.005233639355502584
+        ],
+        "offset_minus_market": [
+          -0.010556141787467666,
+          -0.008170345320304251
+        ]
+      },
+      "7.0": {
+        "games": [
+          5,
+          5
+        ],
+        "decisions": [
+          4,
+          4
+        ],
+        "pushes": [
+          1,
+          1
+        ],
+        "ratio_minus_offset_direction": [
+          -0.006672099189866221,
+          -0.006672099189866221
+        ],
+        "ratio_minus_offset_joint": [
+          -0.005444787831633713,
+          -0.005444787831633713
+        ],
+        "offset_minus_market": [
+          0.011487166170773944,
+          0.011487166170773944
+        ]
+      }
+    },
+    "earliest": {
+      "ordered": true,
+      "earliest": true,
+      "latest": false,
+      "snapshots": {
+        "2024-10-04": "20240830183136",
+        "2024-10-08": "20240830183136",
+        "2024-10-09": "20241007181130"
+      },
+      "all": {
+        "games": 126,
+        "decisions": 122,
+        "pushes": 4,
+        "conditional": [
+          0.6968988978745172,
+          0.695863951030132,
+          0.7004038147732833
+        ],
+        "joint": [
+          0.7872154885774726,
+          0.7915805082445239
+        ],
+        "pushLoss": [
+          0.11344245662766257,
+          0.11341173521007519
+        ],
+        "pushBrier": [
+          0.029347191605506234,
+          0.02934127091154749
+        ],
+        "ratio_minus_offset_direction": 0.004539863743151296,
+        "ratio_minus_offset_joint": 0.004365019667051273,
+        "offset_minus_market": -0.0010349468443852095,
+        "ratio_minus_market": 0.003504916898766086
+      },
+      "groups": {
+        "5.5": {
+          "games": 28,
+          "decisions": 28,
+          "pushes": 0,
+          "conditional": [
+            0.6971673180587947,
+            0.7143839395584158,
+            0.7156426431622357
+          ],
+          "joint": [
+            0.7143839395584158,
+            0.7156426431622356
+          ],
+          "pushLoss": [
+            0,
+            0
+          ],
+          "pushBrier": [
+            0,
+            0
+          ],
+          "ratio_minus_offset_direction": 0.0012587036038198551,
+          "ratio_minus_offset_joint": 0.0012587036038197441,
+          "offset_minus_market": 0.01721662149962111,
+          "ratio_minus_market": 0.018475325103440965
+        },
+        "6.0": {
+          "games": 49,
+          "decisions": 46,
+          "pushes": 3,
+          "conditional": [
+            0.6959697687170142,
+            0.6918435221292105,
+            0.7002261754766043
+          ],
+          "joint": [
+            0.8899924924075072,
+            0.8977938535863401
+          ],
+          "pushLoss": [
+            0.24050673693926886,
+            0.24043866844503817
+          ],
+          "pushBrier": [
+            0.059091323048093024,
+            0.059079584811269535
+          ],
+          "ratio_minus_offset_direction": 0.008382653347393743,
+          "ratio_minus_offset_joint": 0.0078013611788329,
+          "offset_minus_market": -0.004126246587803695,
+          "ratio_minus_market": 0.004256406759590048
+        },
+        "6.5": {
+          "games": 44,
+          "decisions": 44,
+          "pushes": 0,
+          "conditional": [
+            0.697296759157858,
+            0.6867406173703904,
+            0.6903702996098661
+          ],
+          "joint": [
+            0.6867406173703904,
+            0.6903702996098661
+          ],
+          "pushLoss": [
+            0,
+            0
+          ],
+          "pushBrier": [
+            0,
+            0
+          ],
+          "ratio_minus_offset_direction": 0.0036296822394756845,
+          "ratio_minus_offset_joint": 0.0036296822394756845,
+          "offset_minus_market": -0.010556141787467666,
+          "ratio_minus_market": -0.006926459547991981
+        },
+        "7.0": {
+          "games": 5,
+          "decisions": 4,
+          "pushes": 1,
+          "conditional": [
+            0.7013284677791084,
+            0.7128156339498823,
+            0.7061435347600161
+          ],
+          "joint": [
+            1.0720363921721678,
+            1.0665916043405341
+          ],
+          "pushLoss": [
+            0.501783885012262,
+            0.5016767765325213
+          ],
+          "pushBrier": [
+            0.1604542625874454,
+            0.16042009582055544
+          ],
+          "ratio_minus_offset_direction": -0.006672099189866221,
+          "ratio_minus_offset_joint": -0.005444787831633713,
+          "offset_minus_market": 0.011487166170773944,
+          "ratio_minus_market": 0.004815066980907723
+        }
+      }
+    },
+    "latest": {
+      "ordered": true,
+      "earliest": false,
+      "latest": true,
+      "snapshots": {
+        "2024-10-04": "20241002162329",
+        "2024-10-08": "20241007181130",
+        "2024-10-09": "20241009181116"
+      },
+      "all": {
+        "games": 126,
+        "decisions": 121,
+        "pushes": 5,
+        "conditional": [
+          0.6983493038955908,
+          0.6983414200744316,
+          0.7031803327850965
+        ],
+        "joint": [
+          0.8005673146864166,
+          0.8051890409666661
+        ],
+        "pushLoss": [
+          0.12993785572605004,
+          0.12991268964129596
+        ],
+        "pushBrier": [
+          0.03559773340362041,
+          0.035592822210237705
+        ],
+        "ratio_minus_offset_direction": 0.004838912710664944,
+        "ratio_minus_offset_joint": 0.004621726280249483,
+        "offset_minus_market": -0.000007883821159238025,
+        "ratio_minus_market": 0.004831028889505706
+      },
+      "groups": {
+        "5.5": {
+          "games": 29,
+          "decisions": 29,
+          "pushes": 0,
+          "conditional": [
+            0.6980920750299235,
+            0.7181358314562594,
+            0.7179978167312184
+          ],
+          "joint": [
+            0.7181358314562594,
+            0.7179978167312183
+          ],
+          "pushLoss": [
+            0,
+            0
+          ],
+          "pushBrier": [
+            0,
+            0
+          ],
+          "ratio_minus_offset_direction": -0.00013801472504093582,
+          "ratio_minus_offset_joint": -0.00013801472504104684,
+          "offset_minus_market": 0.020043756426335824,
+          "ratio_minus_market": 0.019905741701294888
+        },
+        "6.0": {
+          "games": 48,
+          "decisions": 44,
+          "pushes": 4,
+          "conditional": [
+            0.697072479457363,
+            0.6917925407454448,
+            0.7005634300666735
+          ],
+          "joint": [
+            0.9229608789420952,
+            0.9309459569807154
+          ],
+          "pushLoss": [
+            0.2888177165921041,
+            0.28876281275293103
+          ],
+          "pushBrier": [
+            0.07673006449831139,
+            0.07672073165389949
+          ],
+          "ratio_minus_offset_direction": 0.008770889321228714,
+          "ratio_minus_offset_joint": 0.007985078038620141,
+          "offset_minus_market": -0.00527993871191812,
+          "ratio_minus_market": 0.0034909506093105946
+        },
+        "6.5": {
+          "games": 44,
+          "decisions": 44,
+          "pushes": 0,
+          "conditional": [
+            0.699524832460416,
+            0.6905281451858075,
+            0.6957617845413101
+          ],
+          "joint": [
+            0.6905281451858075,
+            0.6957617845413101
+          ],
+          "pushLoss": [
+            0,
+            0
+          ],
+          "pushBrier": [
+            0,
+            0
+          ],
+          "ratio_minus_offset_direction": 0.005233639355502584,
+          "ratio_minus_offset_joint": 0.005233639355502584,
+          "offset_minus_market": -0.00899668727460845,
+          "ratio_minus_market": -0.0037630479191058663
+        },
+        "7.0": {
+          "games": 5,
+          "decisions": 4,
+          "pushes": 1,
+          "conditional": [
+            0.7013284677791084,
+            0.7128156339498823,
+            0.7061435347600161
+          ],
+          "joint": [
+            1.0720363921721678,
+            1.0665916043405341
+          ],
+          "pushLoss": [
+            0.501783885012262,
+            0.5016767765325213
+          ],
+          "pushBrier": [
+            0.1604542625874454,
+            0.16042009582055544
+          ],
+          "ratio_minus_offset_direction": -0.006672099189866221,
+          "ratio_minus_offset_joint": -0.005444787831633713,
+          "offset_minus_market": 0.011487166170773944,
+          "ratio_minus_market": 0.004815066980907723
+        }
+      }
+    },
+    "checks": {
+      "max_abs_replay_error": 4.440892098500626e-16,
+      "redistribution_same_physical_games": 36
+    },
+    "schedule": {
+      "rows": 11,
+      "unique": 11,
+      "future": 11,
+      "mismatches": 0,
+      "checked_utc": "2026-12-29T15:32:57.448162+00:00",
+      "first_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "interpretation": "Across all 36 choices, the mean correction worsened conditional direction at 6.0 and 6.5. At 5.5 the sign changes. Exact 7.0 is invariant with only four decisions. The observed bounds reflect capture sensitivity within the same historical cohort. The nine varying games share a linked set of responses. There is no new inference across 36 trials, new price optimization, or result on an independent holdout.",
+  "validation": {
+    "matrix": "Recomputed game membership, settlement and raw losses in all 36 scenarios, with maximum absolute discrepancy 4.45e-16 against the published aggregate scores. Rechecked the 27 temporally ordered cases separately. Exact line groups are disjoint within one scenario and reused across scenario choices.",
+    "prior_receipt_sha_verified": "cddc087776eada86076ef4f3810de31529bf662afab8790676ee3d304bdbc20b",
+    "prior_ci": [
+      [
+        "Research path guard",
+        "success",
+        52557141384
+      ],
+      [
+        "Verify repository contracts",
+        "success",
+        52557141361
+      ]
+    ]
+  },
+  "plan": {
+    "a3_archival": "Three originals remain missing. Dec 15 and 16 Week 8 forecast bytes and original Dec 21 feature file. No eligible new original was exposed.",
+    "a3_external": "Dec 26–28 graded 25/25. The separate Dec 21 close includes 2026020588 and 2026020589. Dec 29 publisher panel at 11 frozen matches, awaiting verified actual starts and eligible official results.",
+    "a3_native": {
+      "models": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "cutoff_utc": "2026-12-29T13:13:14Z",
+      "watch": {
+        "rows": 11,
+        "unique": 11,
+        "future": 11,
+        "mismatches": 0,
+        "checked_utc": "2026-12-29T15:32:57.448162+00:00",
+        "first_utc": "2026-12-30T00:00:00Z"
+      },
+      "dec29_frozen": 11,
+      "dec29_exact65": 6,
+      "combined_frozen": 16,
+      "combined_exact65": 10,
+      "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_endpoint": "2027-01-17",
+      "exact_65_endpoint": "2027-02-14"
+    },
+    "a4": "Original approval, exposure, market chronology and independent validation still required.",
+    "a5": "The new #80 version-name references do not resolve the dated original registry rules, dispatcher, or original timing-eligible forecast receipt."
+  },
+  "limits": "Retrospective only. No new prospective calibration or scores, time-matched market edge, pricing-dependent return, cash or modeldata synchronization claims.",
+  "overnight": {
+    "nine_receipts_verified": true,
+    "previous_night_06_ct": "Missed receipt",
+    "next_configured_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Verify actual December 29 puck drops after the 18:00 CT scheduled start, then grade the separate publishers after eligible official finals. Retain both prospective endpoint seals and seek only genuinely new original archive evidence."
+}
