@@ -1,3 +1,5 @@
+**Current resolution — 12/29/2026, 07:00:24 Central:** the executor recovered after the recorded interruption. Exact GitHub bytes were copied and hash-verified before execution; all four bounded repeat outputs matched prior authorities. Byte-exact post-publication repeat is now **VERIFIED**, with no new games/control credit. Earlier failed-to-return probes remain historical, not retroactive passes. [Recovery evidence](https://github.com/jbergmann56/sports-betting/blob/1b5425df67469fb6600b05f3ddb0ebd2d83cbb7b/docs/research/nba/manual-20261229/EXACT_BYTE_RECOVERY_REVIEW.md).
+
 # Manual recovery checkpoint G03 — blocked handoff
 
 **12/29/2026, 06:57:47 America/Chicago, December29,2026.** Manual continuation after night20261228's close. No scheduled-slot credit. Resume [G02](https://github.com/jbergmann56/sports-betting/blob/528b9d61ac4af7abbc87821a94b1950e3eb81b61/docs/research/nba/manual-20261229/RECOVERY_CHECKPOINT_G02.md) and [source correction](https://github.com/jbergmann56/sports-betting/blob/13168c651905536baddad6f3c0e4c22a36a9c9e5/docs/research/nba/manual-20261229/SOURCE_BYTE_TRANSPORT_CORRECTION.md).
@@ -41,3 +43,8 @@ Full39taskstatus:0complete/1inprogress/7partial/31pending.MOD-01inprogress;MOD-0
 **Unblock:** restore executor access,then inspectexistingfiles/effects. Require exact authoritative source hashes,copybytesdirectly into newprivatecaches,readbackhash,repeatonly newlyaffectedchecks/results andcompare savedauthorities. No old65/89cohort,93audit,structuralmetric orunchangedsuite replay. Original execution records or new authenticated target inputs would independently advance substantive gates.
 
 Preserve allcompletedresearch,private/raw/accountdataoutsideGit,frozenR3/R4/V3,PlanAandoperations. No refit,promotion,threshold,registry/runtime/capture/tier/sizingchange. SamePage must show blockedcurrentwork while retaining bothheadings,lastcompletednight,manualnotes/all39tasks. Programmaticstopremainsunconfirmed becausecontrolunavailable.
+
+
+## Dated recovery resolution
+
+The recovery above closes REC-01 only. Original fit/selection/nested/availability and actual prospective gates remain open; all39formalstatuses and sample counts are unchanged. The old newline-cache checksums/blocked attempts remain evidence of what happened then. No programmatic goal stop was issued; external recovery restored meaningful work. Do not repeat the now verified bounded checks without another changed input or new failure.
