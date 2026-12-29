@@ -4,11 +4,11 @@
   "files": {
     "selected_game_boards.csv": {
       "rows": 1308,
-      "sha256": "acedf988836348457dbc0b163eae00f20bd5951567d27c76407d99df2ab22661"
+      "sha256": "11a4f17b90cf8e6d68317e279fc4b329c710a0ff1d4946c5b827c6357cfe65c5"
     },
     "pre2023_official_result_audit.csv": {
       "rows": 1009,
-      "sha256": "190c3f820aa59701cb4176407485b2e3d98ccd19ee1e18df85548e2918bb86d8"
+      "sha256": "7c971fbd44d1e90c196ba47d7aaac3e7f4124413ad0f19ab2458798d195a34f6"
     },
     "pre2023_original_field_disposition.csv": {
       "rows": 1086,
@@ -20,19 +20,20 @@
     },
     "excluded_complete_date_contracts.csv": {
       "rows": 99,
-      "sha256": "8485d860cbaaa346ff7f6353d9fd533d9d36f1bfc42583f55db607f7a6866f0b"
+      "sha256": "8b3a40ab688340ffefc2600318f0864876ea9ac9478174834c918bbfc945495f"
     },
     "partial_date_forecast_contracts.csv": {
       "rows": 150,
-      "sha256": "c646c116329b44ceb092111eae248e5a0b5a7eb287c1014ad9036598b5fd3bc7"
+      "sha256": "a0be50731a197a90f123b08f6dac02567a7649386ab31308947358b5997e9bd5"
     },
     "all_available_price_tracks.csv": {
       "rows": 28,
-      "sha256": "64cb6cf70ca8e4e72cb28bbbf5115579ceb9688457d08822f2df0189ddbe2982"
+      "sha256": "e045051d54964df5bf9250e8ca3f5cc877829ff78602274f1911b1d89b840612"
     },
     "early_season_srs_replay.csv": {
       "rows": 32,
-      "sha256": "5ddcb424ca11ff132df4ea7cc58c8637160074aaa116a96ac3217561c4d8f8cc"
+      "sha256": "261b376d3def46102fed6cc4be71869748fad4102720aceeabcb3dc1b54be40f"
     }
-  }
+  },
+  "hash_basis": "Exact committed Git blob bytes at base; use git show <base>:<path> without text conversion."
 }
