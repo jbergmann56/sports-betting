@@ -1,0 +1,673 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:21:35.152Z",
+  "record_kind": "Additional verified 03 CT work. Count the hourly receipt once.",
+  "scope": "A3.11 NHL individual-game external moneyline benchmark sensitivity. A3.12 completion gates and A4/A5 status only.",
+  "heads": {
+    "PR99": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+    "PR80": "393d01636d29aa1739c0ad0b229c999fd8ead9c7",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-tie-market-exact-lines.json",
+    "commit": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+    "sha256": "78a24a85f276443cea6b8c3c4e920e0801a1435facc08b0b341b708948c9d972"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0216ct-external.json",
+      "commit": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+      "sha256": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0229ct-publisher-editions.json",
+      "commit": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+      "sha256": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-individual-validation.md",
+      "commit": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+      "sha256": "b84cdb1146be126502779a64d22b5575b777d8c98140e488679ddb4cea96d8a1"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "88ec8f876cef7d11a68c86ba511f0d1d4db69ca7",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "393d01636d29aa1739c0ad0b229c999fd8ead9c7",
+      "sha256": "c55adadc2a5c04ec0423e69ac14e5dcd49001ca9e75272fbfebf1b1ef6b8f65d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T090821Z.csv",
+      "commit": "393d01636d29aa1739c0ad0b229c999fd8ead9c7",
+      "sha256": "f337ad10aced4d0c6eb5bb9b311b4f4f5c272efaf540fc044d294456d8c1f8d8"
+    }
+  ],
+  "objective": "Quantify how replacing the earlier PuckCast edition with its later game-day edition could change the paired external ranking, without using outcomes, and verify robust advisories for partial finals. The primary question remains whether the first MomentumNHL forecast reduces Brier and natural log loss relative to preliminary PuckCast and fixed 50%.",
+  "population": {
+    "league": "NHL regular season",
+    "date": "2026-12-29 America/Chicago",
+    "market": "Binary home-win moneyline including official overtime and shootout winner, no handicap.",
+    "physical_games": 11,
+    "quotes_used": 0,
+    "observed_finals_read": 0,
+    "distinct_games_added": 0,
+    "first_scheduled_start_utc": "2026-12-30T00:00:00Z",
+    "primary": "First MomentumNHL rounded public home probability and original preliminary PuckCast home probability. Both were frozen before the scheduled starts. Forecast vendor version IDs unavailable.",
+    "sensitivity": "First game-day PuckCast edition only; no replacement of primary forecast. No overlap with the separate December 26–28 series.",
+    "forecasts": [
+      {
+        "id": "2026020626",
+        "away": "CBJ",
+        "home": "MTL",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "preliminary_home": 0.5533,
+        "game_day_home": 0.5613,
+        "momentum_home": 0.589
+      },
+      {
+        "id": "2026020627",
+        "away": "DAL",
+        "home": "OTT",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "preliminary_home": 0.4573,
+        "game_day_home": 0.4929,
+        "momentum_home": 0.563
+      },
+      {
+        "id": "2026020628",
+        "away": "NSH",
+        "home": "TBL",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "preliminary_home": 0.5226,
+        "game_day_home": 0.5535,
+        "momentum_home": 0.532
+      },
+      {
+        "id": "2026020629",
+        "away": "DET",
+        "home": "NYR",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "preliminary_home": 0.5123,
+        "game_day_home": 0.5832,
+        "momentum_home": 0.648
+      },
+      {
+        "id": "2026020630",
+        "away": "CAR",
+        "home": "PIT",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "preliminary_home": 0.2957,
+        "game_day_home": 0.3673,
+        "momentum_home": 0.362
+      },
+      {
+        "id": "2026020631",
+        "away": "VGK",
+        "home": "CHI",
+        "scheduled_utc": "2026-12-30T01:00:00Z",
+        "preliminary_home": 0.3868,
+        "game_day_home": 0.4809,
+        "momentum_home": 0.38
+      },
+      {
+        "id": "2026020632",
+        "away": "SJS",
+        "home": "CGY",
+        "scheduled_utc": "2026-12-30T01:00:00Z",
+        "preliminary_home": 0.5354,
+        "game_day_home": 0.618,
+        "momentum_home": 0.546
+      },
+      {
+        "id": "2026020633",
+        "away": "STL",
+        "home": "COL",
+        "scheduled_utc": "2026-12-30T02:00:00Z",
+        "preliminary_home": 0.6746,
+        "game_day_home": 0.6915,
+        "momentum_home": 0.642
+      },
+      {
+        "id": "2026020634",
+        "away": "NJD",
+        "home": "UTA",
+        "scheduled_utc": "2026-12-30T02:00:00Z",
+        "preliminary_home": 0.472,
+        "game_day_home": 0.4826,
+        "momentum_home": 0.464
+      },
+      {
+        "id": "2026020635",
+        "away": "PHI",
+        "home": "SEA",
+        "scheduled_utc": "2026-12-30T02:40:00Z",
+        "preliminary_home": 0.4833,
+        "game_day_home": 0.4961,
+        "momentum_home": 0.446
+      },
+      {
+        "id": "2026020636",
+        "away": "TOR",
+        "home": "ANA",
+        "scheduled_utc": "2026-12-30T03:00:00Z",
+        "preliminary_home": 0.5904,
+        "game_day_home": 0.5726,
+        "momentum_home": 0.629
+      }
+    ],
+    "receipt_metadata": {
+      "game_day_puckcast_utc": "2026-12-29T08:20:18.312127Z",
+      "game_day_puckcast_source_sha256": "b95d0739289f07f4f34c257e042d24a79a7db43343ecc6e81f42724dd571986d",
+      "first_editions": {
+        "puckcast_received_utc": "2026-12-29T03:23:51.244072+00:00",
+        "puckcast_raw_receipt_sha256": "33a349fef8fc91f4ac8dc9a083aa9709683998a75ffa45fa54dfd17bd5123758",
+        "momentum_last_prior_date_utc": "2026-12-29T07:48:36.055754+00:00",
+        "momentum_received_utc": "2026-12-29T08:01:12.841408+00:00",
+        "momentum_raw_receipt_sha256": "a0642042ed216f2c7931934a38e7ec4c4598f0631d10ffcde8d192c810024691",
+        "nhl_received_utc": "2026-12-29T08:01:08.535832+00:00",
+        "nhl_raw_receipt_sha256": "6916370cd5c13b8a9acdf97be4fbc5a0853c5e336104cc78c0d7796a6d26368c",
+        "first_start_utc": "2026-12-30T00:00:00Z",
+        "first_start_ct": "2026-12-29 18:00 CT",
+        "original_receipt_source": "Timestamped source manifests pinned in PR #80. The public indexed Momentum page consulted later returned the earlier rendering and was not used to replace the identified capture.",
+        "release": "Publisher-reported nhl-poisson-v2.2. Binary and features unverified. PuckCast release identifier unavailable.",
+        "eligibility": "Official remaining FUT status at the receipt. Original observations precede official scheduled starts. At grading verify official completed finals and actual start chronology. The publisher’s previous-day internal as-of field is not a publication time. Neither independent feature timestamps nor equally timed observations are established."
+      }
+    }
+  },
+  "method": [
+    "Join eligible frozen bookmaker-free publisher rows to the newest verified watch on unique official game ID, ordered teams and exact scheduled UTC start. Verify all 11 are FUT in the pinned watch.",
+    "For every mathematically possible vector of 11 binary home-win indicators, calculate equal-game Brier and natural log loss for the original two publishers, later PuckCast edition and fixed 50%. Count sign reversals in MomentumNHL minus PuckCast when substituting the later edition. Outcome vectors have no assumed probabilities.",
+    "For partial final coverage by schedule-start prefix, add the smallest and largest remaining admissible contributions to the known sum, divided by 11. Count sign-resolved and unresolved theoretical prefixes. Scheduled prefix does not imply final ordering. Even when both limits are one-sided, use verified official finals before issuing a complete grade."
+  ],
+  "analysis": {
+    "physical_games": 11,
+    "patterns": 2048,
+    "stats": {
+      "Brier": {
+        "reversal": 606,
+        "tie": 0,
+        "vs50": {
+          "M": 762,
+          "P": 785,
+          "G": 794
+        },
+        "ranks": {
+          "H<P<M<G": 115,
+          "P<H<M<G": 39,
+          "M<P<H<G": 40,
+          "M<H<P<G": 35,
+          "H<M<P<G": 113,
+          "H<M<G<P": 167,
+          "H<P<G<M": 199,
+          "M<H<G<P": 61,
+          "H<G<P<M": 218,
+          "H<G<M<P": 176,
+          "P<H<G<M": 65,
+          "P<M<H<G": 26,
+          "M<P<G<H": 96,
+          "P<M<G<H": 89,
+          "M<G<H<P": 47,
+          "M<G<P<H": 99,
+          "G<H<M<P": 54,
+          "P<G<H<M": 48,
+          "P<G<M<H": 93,
+          "G<P<H<M": 52,
+          "G<P<M<H": 69,
+          "G<M<H<P": 38,
+          "G<M<P<H": 69,
+          "G<H<P<M": 40
+        },
+        "deltas": {
+          "M-P": {
+            "min": -0.04328703,
+            "max": 0.04520387909090912,
+            "leftBetter": 995,
+            "rightBetter": 1053,
+            "tie": 0
+          },
+          "M-G": {
+            "min": -0.04665969727272728,
+            "max": 0.050958484545454444,
+            "leftBetter": 927,
+            "rightBetter": 1121,
+            "tie": 0
+          },
+          "P-G": {
+            "min": -0.03988175818181817,
+            "max": 0.04226369636363633,
+            "leftBetter": 958,
+            "rightBetter": 1090,
+            "tie": 0
+          },
+          "M-H": {
+            "min": -0.08050954545454546,
+            "max": 0.10076318181818184,
+            "leftBetter": 762,
+            "rightBetter": 1286,
+            "tie": 0
+          },
+          "P-H": {
+            "min": -0.06296797,
+            "max": 0.08130475727272722,
+            "leftBetter": 785,
+            "rightBetter": 1263,
+            "tie": 0
+          },
+          "G-H": {
+            "min": -0.06114075727272728,
+            "max": 0.07709560636363642,
+            "leftBetter": 794,
+            "rightBetter": 1254,
+            "tie": 0
+          }
+        },
+        "by_prefix": {
+          "5": {
+            "M-P": {
+              "leftFixed": 7,
+              "rightFixed": 9,
+              "unresolved": 16
+            },
+            "M-G": {
+              "leftFixed": 0,
+              "rightFixed": 0,
+              "unresolved": 32
+            },
+            "M-H": {
+              "leftFixed": 0,
+              "rightFixed": 1,
+              "unresolved": 31
+            },
+            "P-H": {
+              "leftFixed": 0,
+              "rightFixed": 0,
+              "unresolved": 32
+            },
+            "G-H": {
+              "leftFixed": 0,
+              "rightFixed": 1,
+              "unresolved": 31
+            }
+          },
+          "7": {
+            "M-P": {
+              "leftFixed": 34,
+              "rightFixed": 39,
+              "unresolved": 55
+            },
+            "M-G": {
+              "leftFixed": 14,
+              "rightFixed": 27,
+              "unresolved": 87
+            },
+            "M-H": {
+              "leftFixed": 5,
+              "rightFixed": 23,
+              "unresolved": 100
+            },
+            "P-H": {
+              "leftFixed": 5,
+              "rightFixed": 32,
+              "unresolved": 91
+            },
+            "G-H": {
+              "leftFixed": 4,
+              "rightFixed": 24,
+              "unresolved": 100
+            }
+          },
+          "9": {
+            "M-P": {
+              "leftFixed": 177,
+              "rightFixed": 193,
+              "unresolved": 142
+            },
+            "M-G": {
+              "leftFixed": 120,
+              "rightFixed": 166,
+              "unresolved": 226
+            },
+            "M-H": {
+              "leftFixed": 88,
+              "rightFixed": 210,
+              "unresolved": 214
+            },
+            "P-H": {
+              "leftFixed": 131,
+              "rightFixed": 251,
+              "unresolved": 130
+            },
+            "G-H": {
+              "leftFixed": 150,
+              "rightFixed": 263,
+              "unresolved": 99
+            }
+          },
+          "10": {
+            "M-P": {
+              "leftFixed": 426,
+              "rightFixed": 455,
+              "unresolved": 143
+            },
+            "M-G": {
+              "leftFixed": 345,
+              "rightFixed": 442,
+              "unresolved": 237
+            },
+            "M-H": {
+              "leftFixed": 228,
+              "rightFixed": 490,
+              "unresolved": 306
+            },
+            "P-H": {
+              "leftFixed": 283,
+              "rightFixed": 522,
+              "unresolved": 219
+            },
+            "G-H": {
+              "leftFixed": 304,
+              "rightFixed": 534,
+              "unresolved": 186
+            }
+          },
+          "11": {
+            "M-P": {
+              "leftFixed": 995,
+              "rightFixed": 1053,
+              "unresolved": 0
+            },
+            "M-G": {
+              "leftFixed": 927,
+              "rightFixed": 1121,
+              "unresolved": 0
+            },
+            "M-H": {
+              "leftFixed": 762,
+              "rightFixed": 1286,
+              "unresolved": 0
+            },
+            "P-H": {
+              "leftFixed": 785,
+              "rightFixed": 1263,
+              "unresolved": 0
+            },
+            "G-H": {
+              "leftFixed": 794,
+              "rightFixed": 1254,
+              "unresolved": 0
+            }
+          }
+        }
+      },
+      "log_loss": {
+        "reversal": 612,
+        "tie": 0,
+        "vs50": {
+          "M": 760,
+          "P": 780,
+          "G": 788
+        },
+        "ranks": {
+          "H<P<M<G": 111,
+          "P<H<M<G": 41,
+          "M<P<H<G": 41,
+          "M<H<P<G": 37,
+          "H<M<P<G": 114,
+          "H<M<G<P": 176,
+          "H<P<G<M": 194,
+          "M<H<G<P": 64,
+          "H<G<P<M": 213,
+          "H<G<M<P": 183,
+          "P<H<G<M": 59,
+          "P<M<H<G": 27,
+          "M<P<G<H": 92,
+          "P<M<G<H": 86,
+          "M<G<P<H": 94,
+          "G<H<M<P": 53,
+          "M<G<H<P": 42,
+          "P<G<H<M": 51,
+          "P<G<M<H": 99,
+          "G<P<H<M": 52,
+          "G<P<M<H": 67,
+          "G<M<P<H": 71,
+          "G<M<H<P": 40,
+          "G<H<P<M": 41
+        },
+        "deltas": {
+          "M-P": {
+            "min": -0.09088673976377735,
+            "max": 0.0937708315224155,
+            "leftBetter": 1007,
+            "rightBetter": 1041,
+            "tie": 0
+          },
+          "M-G": {
+            "min": -0.09682132442678873,
+            "max": 0.10527625574993857,
+            "leftBetter": 925,
+            "rightBetter": 1123,
+            "tie": 0
+          },
+          "P-G": {
+            "min": -0.08261807740315573,
+            "max": 0.08818891696766756,
+            "leftBetter": 952,
+            "rightBetter": 1096,
+            "tie": 0
+          },
+          "M-H": {
+            "min": -0.16384055092530977,
+            "max": 0.20574654415404864,
+            "leftBetter": 760,
+            "rightBetter": 1288,
+            "tie": 0
+          },
+          "P-H": {
+            "min": -0.12908029882813388,
+            "max": 0.1681022002982346,
+            "leftBetter": 780,
+            "rightBetter": 1268,
+            "tie": 0
+          },
+          "G-H": {
+            "min": -0.12471751096356182,
+            "max": 0.158168572869151,
+            "leftBetter": 788,
+            "rightBetter": 1260,
+            "tie": 0
+          }
+        },
+        "by_prefix": {
+          "5": {
+            "M-P": {
+              "leftFixed": 7,
+              "rightFixed": 9,
+              "unresolved": 16
+            },
+            "M-G": {
+              "leftFixed": 0,
+              "rightFixed": 0,
+              "unresolved": 32
+            },
+            "M-H": {
+              "leftFixed": 0,
+              "rightFixed": 1,
+              "unresolved": 31
+            },
+            "P-H": {
+              "leftFixed": 0,
+              "rightFixed": 0,
+              "unresolved": 32
+            },
+            "G-H": {
+              "leftFixed": 0,
+              "rightFixed": 0,
+              "unresolved": 32
+            }
+          },
+          "7": {
+            "M-P": {
+              "leftFixed": 35,
+              "rightFixed": 39,
+              "unresolved": 54
+            },
+            "M-G": {
+              "leftFixed": 14,
+              "rightFixed": 26,
+              "unresolved": 88
+            },
+            "M-H": {
+              "leftFixed": 5,
+              "rightFixed": 23,
+              "unresolved": 100
+            },
+            "P-H": {
+              "leftFixed": 5,
+              "rightFixed": 32,
+              "unresolved": 91
+            },
+            "G-H": {
+              "leftFixed": 4,
+              "rightFixed": 23,
+              "unresolved": 101
+            }
+          },
+          "9": {
+            "M-P": {
+              "leftFixed": 184,
+              "rightFixed": 194,
+              "unresolved": 134
+            },
+            "M-G": {
+              "leftFixed": 118,
+              "rightFixed": 168,
+              "unresolved": 226
+            },
+            "M-H": {
+              "leftFixed": 89,
+              "rightFixed": 213,
+              "unresolved": 210
+            },
+            "P-H": {
+              "leftFixed": 133,
+              "rightFixed": 255,
+              "unresolved": 124
+            },
+            "G-H": {
+              "leftFixed": 152,
+              "rightFixed": 267,
+              "unresolved": 93
+            }
+          },
+          "10": {
+            "M-P": {
+              "leftFixed": 435,
+              "rightFixed": 452,
+              "unresolved": 137
+            },
+            "M-G": {
+              "leftFixed": 343,
+              "rightFixed": 442,
+              "unresolved": 239
+            },
+            "M-H": {
+              "leftFixed": 228,
+              "rightFixed": 492,
+              "unresolved": 304
+            },
+            "P-H": {
+              "leftFixed": 284,
+              "rightFixed": 528,
+              "unresolved": 212
+            },
+            "G-H": {
+              "leftFixed": 305,
+              "rightFixed": 541,
+              "unresolved": 178
+            }
+          },
+          "11": {
+            "M-P": {
+              "leftFixed": 1007,
+              "rightFixed": 1041,
+              "unresolved": 0
+            },
+            "M-G": {
+              "leftFixed": 925,
+              "rightFixed": 1123,
+              "unresolved": 0
+            },
+            "M-H": {
+              "leftFixed": 760,
+              "rightFixed": 1288,
+              "unresolved": 0
+            },
+            "P-H": {
+              "leftFixed": 780,
+              "rightFixed": 1268,
+              "unresolved": 0
+            },
+            "G-H": {
+              "leftFixed": 788,
+              "rightFixed": 1260,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "ordered_start_group_game_counts": [
+      5,
+      7,
+      9,
+      10,
+      11
+    ],
+    "first_start": "2026-12-30T00:00:00Z",
+    "unstated_probabilities": true
+  },
+  "validation": {
+    "independent_counts": {
+      "Brier": {
+        "reversed": 606,
+        "ties": 0
+      },
+      "log_loss": {
+        "reversed": 612,
+        "ties": 0
+      }
+    },
+    "patterns": 2048,
+    "reversal_in_both": 588,
+    "reversal_in_either": 630
+  },
+  "new_analysis": "Substituting the game-day PuckCast edition reverses the publisher ranking in 606 of 2,048 Brier scenarios and 612 log-loss scenarios, including 588 on both metrics. If only the five 18 CT games are final, 16 of 32 possible partial outcome patterns still leave the primary publisher ranking unresolved on either metric individually. All 32 leave the game-day comparison unresolved on both metrics. These are possible scenario counts and do not estimate the probability of a reversal.",
+  "original_evidence_recovery": {
+    "priority": "2026020547 original 6.0 push probability from selected NHL_V11_RESEARCH_2026-12-16_bb08fff7b892, scored-16/week8_all.csv",
+    "pinned_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+    "repository_search": "No indexed results for exact run suffix, exact hash or filename qualifier in scoped code search. Existing research receipts are not the original file. Search coverage does not prove absence.",
+    "recent_library_title_search": "Zero matches for the targeted filenames or run since 07:30 UTC. Previous archive review not rerun.",
+    "conversation_source": "Personal context returned INVALID_ARGUMENT, so that source was not verified in this continuation."
+  },
+  "plan": {
+    "A3_11": "11/11 frozen external pairs across primary and sensitivity editions. Grade first editions against 50% after verified official finals and actual-start checks. No prospective error or return metrics.",
+    "A3_12": "0/11 December 29 native pairs at latest published 03:08:32 CT. First starts 18 CT. 5/41 native through December 28, four exact 6.5. Original December 15–16 forecasts and December 21 feature bytes remain missing. Jan 17 ordered and Feb 14 exact 6.5 endpoints sealed. December 21 named IDs were confirmed in the opening plan.",
+    "A4": "Approval, exposure, quote timing and independent validation pending.",
+    "A5": "Original dated v0.1 rules, dispatch and timely issuance pending."
+  },
+  "next": "Prioritize first original native receipts with exact release, line and snapshot before the December 29 starts. Keep the primary publisher comparison fixed and only show later-edition paired sensitivity after official finals. Resume original historical artifact recovery when a verifiable source appears."
+}
