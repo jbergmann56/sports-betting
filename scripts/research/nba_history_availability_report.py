@@ -40,7 +40,7 @@ def score(value):
     require(n.is_finite() and n>=0 and n==n.to_integral_value(),"noninteger/nonfinite/negative score")
     return int(n)
 
-def parse_history(candidate,raw):
+def parse_common_history(candidate,raw):
     require(isinstance(raw,bytes) and hashlib.sha256(raw).hexdigest()==candidate["evidence"]["history"],"history byte pin")
     reader=csv.reader(io.StringIO(raw.decode("utf-8-sig")))
     try:header=next(reader)
@@ -55,7 +55,7 @@ def parse_history(candidate,raw):
         require(row["game_key"]==row["date"]+"|"+row["away"]+"|"+row["home"],"history game key")
         start=day.year if day.month>=8 else day.year-1
         require(row["season"]==f"{start}/{start+1}","history season")
-        require(row["holdout_flag"]=="False" and row["market_model_eligible"]=="False","unsupported ESPN history flags")
+        require(row["holdout_flag"] in {"True","False"} and row["market_model_eligible"] in {"True","False"},"history flag encoding")
         score(row["away_score"]);score(row["home_score"])
         records.append(row)
     require(bool(records),"empty history")
@@ -63,15 +63,32 @@ def parse_history(candidate,raw):
         len({(row["date"],team(row["away"]),team(row["home"])) for row in records})==len(records),"duplicate history identities")
     last=max(row["date"] for row in records)
     require(last==candidate["history_last"] and 0<(date.fromisoformat(candidate["slate_date"])-date.fromisoformat(last)).days<=7,"history recency")
-    if any(not re.fullmatch(r"ESPN_SCOREBOARD:([0-9a-f]{16}|[0-9a-f]{64})",row["source"]) for row in records):
-        raise UnsupportedHistory("non-ESPN or unsupported history source needs its own original-source adapter; no full-history report")
-    require(all(re.fullmatch(r"ESPN-[0-9]+",row["original_game_id"]) for row in records),"ESPN game identifier")
-    require(len({row["original_game_id"] for row in records})==len(records),"duplicate ESPN history IDs")
     return records
 
-def produce(candidate,snapshot,history_bytes,verifier_sha256):
-    ctx=b.context(candidate);require(a.digest(verifier_sha256),"verifier digest")
-    records=parse_history(candidate,history_bytes)
+def require_scoreboard_rows(records):
+    if any(not re.fullmatch(r"ESPN_SCOREBOARD:([0-9a-f]{16}|[0-9a-f]{64})",row["source"]) for row in records):
+        raise UnsupportedHistory("non-ESPN or unsupported history source needs its own original-source adapter; no full-history report")
+    require(all(row["holdout_flag"]=="False" and row["market_model_eligible"]=="False" for row in records),"unsupported ESPN history flags")
+    require(all(re.fullmatch(r"ESPN-[0-9]+",row["original_game_id"]) for row in records),"ESPN game identifier")
+    require(len({row["original_game_id"] for row in records})==len(records),"duplicate ESPN history IDs")
+
+
+def parse_history(candidate,raw):
+    records=parse_common_history(candidate,raw)
+    require_scoreboard_rows(records)
+    return records
+
+def verify_scoreboard_subset(candidate,snapshot,history_bytes,records):
+    """Verify selected ESPN rows against the ORIGINAL complete history pin. No audit report."""
+    b.context(candidate)
+    full=parse_common_history(candidate,history_bytes)
+    require(isinstance(records,list),"selected scoreboard row collection")
+    original={row["game_key"]:row for row in full}
+    require(all(isinstance(row,dict) and set(row)==set(HEADERS) for row in records),"selected scoreboard row schema")
+    require(len({row["game_key"] for row in records})==len(records),"duplicate selected scoreboard rows")
+    require(all(row["game_key"] in original and row==original[row["game_key"]] for row in records),
+            "selected scoreboard row not in original full history")
+    require_scoreboard_rows(records)
     path=Path(snapshot);expected=candidate["evidence"]["snapshot"]
     require(path.is_file() and origin.file_sha256(path)==expected,"snapshot fingerprint")
     db=sqlite3.connect(path.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)
@@ -136,6 +153,16 @@ def produce(candidate,snapshot,history_bytes,verifier_sha256):
     finally:
         db.close()
     require(origin.file_sha256(path)==expected,"snapshot changed during history verification")
+    return dict(captures=captures,matched=matched,full_history_sha256=candidate["evidence"]["history"],
+                full_history_rows=len(full),selected_scoreboard_rows=len(records),
+                scope="SELECTED_ESPN_SOURCE_CHECKS",produces_history_report=False)
+
+def produce(candidate,snapshot,history_bytes,verifier_sha256):
+    ctx=b.context(candidate);require(a.digest(verifier_sha256),"verifier digest")
+    records=parse_history(candidate,history_bytes)
+    checked=verify_scoreboard_subset(candidate,snapshot,history_bytes,records)
+    captures,matched=checked["captures"],checked["matched"]
+    expected=candidate["evidence"]["snapshot"]
     proof=a.canonical(dict(protocol=PROTOCOL,context_sha256=b.digest(ctx),snapshot_sha256=expected,
         history_sha256=candidate["evidence"]["history"],history_first=min(x["date"] for x in records),
         history_last=candidate["history_last"],rows=len(records),captures=captures,
