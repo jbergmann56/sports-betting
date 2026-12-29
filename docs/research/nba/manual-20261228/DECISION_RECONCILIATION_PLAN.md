@@ -1,0 +1,10 @@
+# MOD-01 decision and closing-record reconciliation plan
+
+Manual continuation after the05:49four-game supplement,night20261228,same nightly plan. No6AMslot credit beforeitsverifiedcheckpoint.
+
+1. Refresh theexistingMOD01_DECISION.md withthefour-gamefeedsourceclass,immutablepre-outcome selection,actual158unpooledcapturecount andremainingprospective/originalexecutiongates. Preserveexistinghistoricalquantitativetablesandcitations byte-for-byte;no cohort/error/citation-suite rerun.
+2. Check expected10PM–5AMGitHubcheckpoint documents andscheduledrun records. Missing2AM remainsunverified unlessactualevidenceisfound;manualrecordsarenotsubstitutes.
+3. Preparethe6AMreconciliation index;do notclaimcloseorreplaceLastcompletednight before6AMscheduledwork/sourcecheck isverified.
+4. Publishsafe decision/record,updatePage/manualnotes/all39tasks andhandoff,checkfinalheadCI.
+
+Question:doesnewN4retrospectiveresultsfeed change theagreedprospectivedecision? Criterionremains fixedDec29–Jan25authenticatedpairedcohort/primaryintervalatwindowclose;certifieduntouchedN0meansnoprospectivedecision orpromotion. NewN4marginadvantage/probability/ECEtradeoffisdescriptiveonly. No refit,newscore/returns/accounts oroperationalchange. Allfrozenreleases/PlanA preserved.
