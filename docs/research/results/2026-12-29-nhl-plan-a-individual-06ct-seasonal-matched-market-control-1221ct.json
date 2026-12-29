@@ -1,0 +1,242 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T18:21:35.107Z",
+  "type": "Closing-slot verification of the matched historical Day-0 moneyline calibration control.",
+  "verified_head_before": "f4bb525795849ae8faed08312e9f38d3d81f183f",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 171,
+  "reference_heads": {
+    "PR80": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "f4bb525795849ae8faed08312e9f38d3d81f183f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "f4bb525795849ae8faed08312e9f38d3d81f183f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "f4bb525795849ae8faed08312e9f38d3d81f183f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-seasonal-home-calibration-chronology-1214ct.json",
+      "commit": "f4bb525795849ae8faed08312e9f38d3d81f183f",
+      "sha256": "9c452fabaa99e0951c4e1052d9c4e693fd87a865317b9661ace15ad565433a42"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-market-control-results.md",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "23770b6aee107341034353866e4446daf0c1280e5cc6c6d2c9e109ded69c04a4"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-week8-editions-protocol.md",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "04b1eef71e02727c668f9bf5cff58dbfc790f20268cc79dcc67b4ed5817e8358"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "3ed52f484b2b7062926ee2e4a90493cf933fa518c95aa1a32d3148242dfb53e8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_market_control_games.csv",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "e6da3a686a469b6dc5090ee75d7e66ac0a1ce3ea87c3e597ce2d84f3fc6bcd56"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_market_control_contrasts.csv",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "9edfabd37d59c076f7ddbe8c8eab9b27010f4d5475c52d04cfb2943d5ef54d92"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_market_control_decomposition.csv",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "9586a901b76c37405e9d70269af2665489e06a3f0c06b7737de7d55db2a557e8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_market_control_history.csv",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "15e24de472534b70d71c1dc31d4983d9ce6d39bd25703b2bbcb0d65f58b86efd"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T181318Z.csv",
+      "commit": "80902bfedf4acc34e467da6a53d2a19be76ad22c",
+      "sha256": "72829856f65ab5c01d1c80b2ef8d0300ddf67286b4cce3ad695b08d99962c80e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_seasonal_games.csv",
+      "commit": "121fe7482e8463accc6fd2cf72ede31d45b9b704",
+      "sha256": "657bc1fc8cce9910c4c42eb435775a610fff85ea911f8b637f447e7e2f5e44f6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_seasonal_history.csv",
+      "commit": "121fe7482e8463accc6fd2cf72ede31d45b9b704",
+      "sha256": "77778360dd7e1f7acdf435d780b07818ad597ec8423a258fcff31eb7c3d6f7b3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_pair_games.csv",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "629f7a552766472b729b4cf7f7ec444c1359f99241bb462658fb2fd85f8efa2a"
+    }
+  ],
+  "objective": "Check whether Day-0's previous weekly calibration advantage against the raw market survives when the market gets the same calibration and permitted training history. Independently verify input identity and published arithmetic.",
+  "population": "2,622 unique regular-season NHL moneylines from October 2023 to April 2025. 1,310 development games ending 2024 and 1,312 games from previously inspected test ending 2025. Same as prior seasonal study. The 1,311 games ending 2023 are eligible as prior training only. Exclude playoffs, other markets, pushes and all native prospective outcomes.",
+  "models_and_cutoffs": "Archived normalized Day-0 and SportsbookReview/V13 no-vig market use an intercept-only seasonal fit. A and M-A use only the preceding season. B and M-B use the same prior plus all current-season team outcomes available by league date strictly before the previous Monday. Same history, week boundaries and slope one. Archive ordering does not authenticate original forecast issuance. Keep all native comparison labels unchanged.",
+  "method": "Match market and the two original Day-0 loss columns against the previously verified seasonal ledger by physical ID, date, season and week. Rebuild the 112 published A/B ordered ID-list hashes directly from the original prior and current historical rows, using sorted IDs joined by LF with no trailing LF. Independently decompose each historic Day-0 minus raw market contrast into Day-0 minus matching calibrated market plus calibrated-market minus raw market. Recompute pooled and season means against the source's four prespecified week-block tests. No fit or score on new outcomes.",
+  "findings": {
+    "same_physical_games": 2622,
+    "weekly_histories": 56,
+    "reconstructed_input_id_sha256_matches": 112,
+    "published_source_pair_values_match": true,
+    "common_weeks": 56,
+    "mean_decomposition": [
+      {
+        "period": "2024",
+        "fit": "A",
+        "n": 1310,
+        "total": 0.0018082302280152652,
+        "incremental": 0.0007679056683206098,
+        "control_vs_original": 0.0010403245596946515,
+        "max_delta": 5.305348391507203e-12
+      },
+      {
+        "period": "2024",
+        "fit": "B",
+        "n": 1310,
+        "total": 0.0009497214475572476,
+        "incremental": 0.0002819202726717532,
+        "control_vs_original": 0.0006678011748854946,
+        "max_delta": 6.614505384389124e-12
+      },
+      {
+        "period": "2025",
+        "fit": "A",
+        "n": 1312,
+        "total": -0.0010818371469512214,
+        "incremental": -0.0003024226018292638,
+        "control_vs_original": -0.000779414545121953,
+        "max_delta": 6.9512212826083886e-12
+      },
+      {
+        "period": "2025",
+        "fit": "B",
+        "n": 1312,
+        "total": -0.0011577744492378035,
+        "incremental": -0.0002218551314024382,
+        "control_vs_original": -0.0009359193178353655,
+        "max_delta": 4.237803467518897e-12
+      },
+      {
+        "period": "pooled",
+        "fit": "A",
+        "n": 2622,
+        "total": 0.0003620943027841319,
+        "incremental": 0.00023233332261632486,
+        "control_vs_original": 0.00012976098016780494,
+        "max_delta": 4.732195050313054e-12
+      },
+      {
+        "period": "pooled",
+        "fit": "B",
+        "n": 2622,
+        "total": -0.00010483027501907118,
+        "incremental": 0.00002984043661327073,
+        "control_vs_original": -0.0001346707116323413,
+        "max_delta": 5.03234129714536e-12
+      }
+    ],
+    "contrast": [
+      {
+        "first": "A",
+        "second": "M-A",
+        "n": 2622,
+        "weeks": 56,
+        "mean": 0.00023233332261632486,
+        "lower": -0.001361392542,
+        "upper": 0.001826059185,
+        "holm": 1,
+        "error": 9.163248501989352e-13
+      },
+      {
+        "first": "B",
+        "second": "M-B",
+        "n": 2622,
+        "weeks": 56,
+        "mean": 0.00002984043661327073,
+        "lower": -0.001527563725,
+        "upper": 0.001587244593,
+        "holm": 1,
+        "error": 2.6532707305651666e-12
+      },
+      {
+        "first": "M-A",
+        "second": "market",
+        "n": 2622,
+        "weeks": 56,
+        "mean": 0.00012976098016780494,
+        "lower": -0.0008127977146,
+        "upper": 0.001072319684,
+        "holm": 1,
+        "error": 4.732195050313054e-12
+      },
+      {
+        "first": "M-B",
+        "second": "market",
+        "n": 2622,
+        "weeks": 56,
+        "mean": -0.0001346707116323413,
+        "lower": -0.0008920772931,
+        "upper": 0.0006227358799,
+        "holm": 1,
+        "error": 5.03234129714536e-12
+      }
+    ],
+    "max_game_identity_error": 0,
+    "clock": {
+      "rows": 11,
+      "unique": 11,
+      "future": 11,
+      "changes": 0,
+      "utc": "2026-12-29T18:13:21.274098+00:00",
+      "first_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "interpretation": "The previous B minus raw-market contrast is −0.000105, which decomposes into +0.000030 against the identically calibrated market, plus −0.000135 from the market's own weekly adjustment. The matched difference changes sign across seasons and its interval crosses zero. None of the four Holm-adjusted contrasts passes the prespecified threshold. This establishes neither a distinct model gain nor equivalence on independent evidence. The comparison setup and research-only controls are retained.",
+  "validation": "2,622 rows exactly match earlier stored Day-0 and raw market scores. All 112 expected training source-list digests match across 56 weekly histories. Game-level loss decomposition closes exactly on read CSV float values, and six summary rows and four contrasts reconcile within 6.96e-12. Latest official schedule watch matches all 11 frozen IDs, ordered teams and scheduled starts. Previous #99 readback and both CI checks passed.",
+  "plan": {
+    "a3_archival": "Original Dec 15 and 16 Week 8 forecast files and the Dec 21 feature object still missing.",
+    "a3_external": "Dec 26–28 graded 25/25; the separate Dec 21 close includes 2026020588 and 2026020589. Dec 29 has 11 first-edition publisher matches awaiting official actual starts and eligible finals.",
+    "a3_native": "11 Dec 29 Day-0 OU V1/V15 Conditional Count V6 pairs FUT at 12:13 CT, six exact 6.5. Combined two-date candidates 16 and exact 6.5 count ten. Inputs as of 13:13:14 UTC. Scheduled first start 18:00 CT. Ordered Jan 17 and exact 6.5 Feb 14 endpoint seals preserved. Zero newly admitted outcomes.",
+    "a4": "Original approval, exposure, market timing and independent validation outstanding.",
+    "a5": "Dated original v0.1 rules, dispatch, matched forecast issuance and qualifying quotes outstanding."
+  },
+  "unavailable": "No new prospective loss, validation games, pricing edge, returns, cash or synchronization. Historical pricing and archived fold identities do not imply an original forecast timestamp.",
+  "delivery": {
+    "verified_nine": true,
+    "preceding_06_ct": "Missed",
+    "next_scheduled_run_ct": "2026-12-29T22:00:00-06:00",
+    "prior_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52583512600
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52583512527
+      ]
+    ]
+  },
+  "next": "Verify official actual starts after the scheduled 18:00 CT first puck drop. Score only the separate frozen publisher panel after eligible official finals. Preserve both native seals and admit original archive files only on byte and provenance match."
+}
