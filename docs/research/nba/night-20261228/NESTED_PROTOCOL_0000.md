@@ -1,0 +1,9 @@
+# NBA Plan B • December 29 00:00 Central • night 20261228
+
+N28-04 / MOD-07, same December 28 opening plan. Resume V3_RESEARCH_HANDOFF.md at cfbb8e51abbb3e54970842862602058173d51005. Manual formula and ledger reconciliation are completed and must not be rerun as new work. The scheduled slot is midnight even though preparation begins before the boundary.
+
+Hypothesis: the original NBA_MODEL_AUTHORITY_V3_FULL_MARKET_PACKAGE.zip contains nested-fold prediction or build records omitted from the public flat ledger. Baseline: twelve full-fit/holdout error values reproduced; nested summary claims not independently reproduced. The workbook and manifest contain aggregate Watch decisions. Existing source coverage 93/93 and prospective preflight unchanged.
+
+Retrieve the exact identified November 22 package, measure its SHA256 before inspecting members, then inventory member names, types, sizes and relevant CSV/JSON/Python schemas. Read only validation, fitting and provenance fields where supported. If nested original forecasts or executable fold definitions exist, record their identity and fit/test schema before a separate bounded comparison; do not refit or fabricate missing records. If absent, report the exact inspected contents and next eligible source. Do not repeat whole-project searches or imply all original records are missing.
+
+Executor has recovered for this attempt. Reconcile former offline limitations accurately. No account data, operational scoring, model promotion, role, tier, sizing, registry, ingestion or schedule change. Keep R4, R3, V3 frozen. Publish safe metadata/checkpoint on PR60 and refresh/read back existing Page with both headings, all manual notes and 39 tasks. No new target outcomes.
