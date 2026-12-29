@@ -29,8 +29,12 @@ def key(row):
 def lock_index(bundle, receipts, asof):
     if bundle.get("summary",{}).get("window_first")!=str(FIRST) or bundle["summary"].get("window_last")!=str(LAST):
         raise ValueError("changed window")
+    if admission.has_outcomes_or_accounts(bundle):
+        raise ValueError("outcomes or accounts embedded in admission lock")
     decisions={}
     for row in bundle["private_decisions"]:
+        if row.get("outcome_status")!="PENDING":
+            raise ValueError("admission outcome status changed")
         ident=tuple(row["identity"])
         if len(ident)!=3 or ident in decisions or row["status"] not in ("ADMITTED","REJECTED"):
             raise ValueError("invalid or duplicate decision")
