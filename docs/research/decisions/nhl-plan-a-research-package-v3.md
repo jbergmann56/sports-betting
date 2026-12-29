@@ -29,6 +29,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Historical totals.** All 12 qualifying games matched the two archived forecasts without using test-season goals. Maximum absolute conditional Over error was 4.83e-11. Dated issuance remains unverified for all 12. [Replay and receipt search](2026-12-29-nhl-totals-receipt-replay.md)
+
 - **Current strength transition v1.** Using the regularized current rating from opening day or phasing it in over 49 days gave no reliable improvement. Of 42 early boards, 27 passed the stricter team and league clocks for these alternatives. Frozen coverage is unchanged. [Protocol](2026-12-29-nhl-v3-strength-protocol.md) · [Comparison, attribution and quote timing](2026-12-29-nhl-v3-strength-transition.md)
 
 - **V3 phase calibration.** OffsetLinear minus MarketAnchor log loss was +.002046 early, +.000399 later and −.007569 in the playoffs. All three intervals included zero. The playoff result persisted after removing individual series but remains exploratory. [Protocol](2026-12-29-nhl-v3-phase-protocol.md) · [Results and influence checks](2026-12-29-nhl-v3-phase-calibration.md)
