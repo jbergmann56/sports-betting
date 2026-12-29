@@ -8,3 +8,8 @@ Manual continuation after the05:49four-game supplement,night20261228,same nightl
 4. Publishsafe decision/record,updatePage/manualnotes/all39tasks andhandoff,checkfinalheadCI.
 
 Question:doesnewN4retrospectiveresultsfeed change theagreedprospectivedecision? Criterionremains fixedDec29–Jan25authenticatedpairedcohort/primaryintervalatwindowclose;certifieduntouchedN0meansnoprospectivedecision orpromotion. NewN4marginadvantage/probability/ECEtradeoffisdescriptiveonly. No refit,newscore/returns/accounts oroperationalchange. Allfrozenreleases/PlanA preserved.
+
+
+## Implementation validation refinement
+
+The supplement uses a newly written JavaScriptmetrichelper afterexecutordisconnection. Ifexecutionhasrecovered,compareitsalreadyfixedN4results withtheexistingPythonpuremetricsfunction ontheexactsamepinnedfourrecords. No admission/evaluator61suite,oldercohort oroutcomesource query rerun. This is independentimplementation validation ofnewcode,notnewmodel/gamecredit. Keep158unique captures andallsourceclasses unchanged. Ifcommandcannotstart,recordunverifiedcheck andcontinueconnectedclosingwork.
