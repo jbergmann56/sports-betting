@@ -13,7 +13,9 @@ scoring step is an existing tool; this module only chains them and records the r
    scores the remaining games: owner decision 2026-12-28; the receipt says ``slate_mode`` FULL or PARTIAL, and a day
    whose games have all started ends NO_ELIGIBLE_PREGAME_GAMES, exit 0).
 3. External baselines: PuckCast through PuckAPI when ``PUCKAPI_KEY`` is set; MomentumNHL from the saved page in
-   ``--momentum-html`` when given. A failed baseline is a dash with a reason, never a stop.
+   ``--momentum-html`` when given, otherwise captured automatically (owner decision 2026-12-28: one GET of the
+   server-rendered games page, raw bytes and receipt kept under ``momentum/``). A failed baseline is a dash with a
+   reason, never a stop.
 4. Lines and scoring: ``capture_intake --live`` (shared Bovada capture, stop on a failed capture; then the V11
    paste runner, which writes the 18-tab workbook and the standard ``master_betsheet_pos_ev``). Signal Status is
    compared with the newest earlier NHL run.
@@ -237,8 +239,17 @@ def run(a) -> dict:
                 base["MomentumNHL"] = "PARSED"
             except Exception as exc:
                 base["MomentumNHL"] = f"UNAVAILABLE: {exc}"[:300]
-        else:
-            base["MomentumNHL"] = "UNAVAILABLE: no saved page supplied (the page renders in a browser)"
+        else:   # owner decision 2026-12-28: automated pregame capture; a saved page (--momentum-html) stays the fallback
+            try:
+                from . import momentum
+                cap = momentum.fetch(out / "momentum")
+                spec = out / "momentum_spec.json"
+                momentum.main(["--html", str(out / "momentum" / "games.html"), "--date", date, "--output", str(spec)])
+                specs.append(spec)
+                base["MomentumNHL"] = f"PARSED (automated capture {cap['retrieved_utc']}, sha256 {cap['sha256'][:16]})"
+            except Exception as exc:
+                base["MomentumNHL"] = (f"UNAVAILABLE: automated capture {type(exc).__name__}: {exc}; "
+                                       "a saved page can be given with --momentum-html")[:300]
         receipt["steps"]["baselines"] = base
         save()
         # 4. Capture and score

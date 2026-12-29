@@ -95,6 +95,39 @@ def parse(text: str, expected_date: Optional[str] = None) -> dict:
             "source_url": SOURCE_URL, "source_kind": "RENDERED_TEXT_UNAUTHENTICATED", "forecasts": rows}
 
 
+USER_AGENT = "Sports-Betting/1.0 (personal research; pregame comparison only)"
+MAX_BYTES = 5_000_000
+
+
+def fetch(output: Path, *, opener=None, clock=None) -> dict:
+    """Owner decision 2026-12-28: automated pregame capture of the games page (one plain GET; robots.txt allows
+    ``/nhl/games``). The page is server-rendered, so the raw bytes parse like a saved page. Writes ``games.html``
+    (raw response, unchanged) and ``capture.json`` (URL, final URL, HTTP status, retrieval time, SHA-256, size).
+    Raises on any failure; the caller records the reason and continues without MomentumNHL."""
+    from datetime import timezone
+    from urllib.request import Request, urlopen
+    opener = opener or urlopen
+    clock = clock or (lambda: datetime.now(timezone.utc))
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    retrieved = clock()
+    req = Request(SOURCE_URL, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+    with opener(req, timeout=25) as resp:
+        raw = resp.read(MAX_BYTES + 1)
+        status = getattr(resp, "status", 200)
+        final = getattr(resp, "url", SOURCE_URL)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("MomentumNHL page too large")
+    (output / "games.html").write_bytes(raw)
+    receipt = {"source_url": SOURCE_URL, "final_url": final, "http_status": status,
+               "retrieved_utc": retrieved.isoformat(), "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+               "user_agent": USER_AGENT, "method": "AUTOMATED_HTTP_GET"}
+    (output / "capture.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    if status != 200:
+        raise ValueError(f"HTTP {status}")
+    return receipt
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m gambling nhl momentum", description=__doc__.split("\n")[0])
     ap.add_argument("--html", required=True, type=Path, help="saved rendered MomentumNHL games page")

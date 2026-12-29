@@ -4,6 +4,7 @@
 
 - [x] The intake now scores the games still pregame when the official schedule is a partial update. Started games are excluded and recorded, Grand Salami is blocked on a partial slate, `NO_ELIGIBLE_PREGAME_GAMES` is a clean exit, and certification reports `slate_mode`. On the real 12/27 4:30 PM board, which failed live, 5/7 games are accepted and 2 excluded. See `docs/sports/nhl.md`.
 - [ ] Deploy; then the first partial-slate scheduled run on a day with afternoon games.
+- [x] MomentumNHL: automated pregame capture of the server-rendered games page (raw bytes and receipt kept; never blocks scoring; saved-page fallback). PuckCast website not scraped: its terms forbid scraping without written permission; PuckAPI key or permission needed. Tests: `tests/test_nhl_momentum_fetch.py`.
 
 ## Operations · disk-capacity preflight · December 28, 2026
 
