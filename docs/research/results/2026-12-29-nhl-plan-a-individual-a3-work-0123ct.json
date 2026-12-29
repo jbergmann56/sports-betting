@@ -1,0 +1,2176 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+  "checkpoint": "Supplement to the December 29 01 CT slot. A3.11 paired team omission and A3 checklist. One slot receipt. Earlier history retained.",
+  "checked_utc": "2026-12-29T07:23:32.362Z",
+  "starting_head": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_since_anchor_before_record": 60,
+  "heads": {
+    "80": "3f8302a66555b2a787648bfac715e5044faf43d4",
+    "94": "65e00ad6547642bd34f6db3c7b279af98947de45",
+    "99": "0f069439bca95eeb1f9080146ea6bbded8e92d51"
+  },
+  "previous": {
+    "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0117ct.json",
+    "sha256": "c8bcedbb47e766616987bd8f3ee5130681e2e0419e43eb5402cb8c587204ea82"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-23ct.json",
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "sha256": "b3d1250f0fb04e51d4a3074289898f1f19731b4f71cdcf1de68ad85e80cfb420"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-00ct.json",
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "sha256": "8d5acf8007804f43dd6502f7bb85f2020768f47e22f20d7444b703f1c9ef41bf"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-00ct.json",
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "sha256": "ec22617c7ba65ddfea0aebb28ba36bf22d7acce7b98ed5a2265d89ced669dc61"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0117ct.json",
+      "sha256": "c8bcedbb47e766616987bd8f3ee5130681e2e0419e43eb5402cb8c587204ea82"
+    },
+    {
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0026ct.json",
+      "sha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c"
+    },
+    {
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2316ct.json",
+      "sha256": "1d70a961e2dd7b192fbd96d7f3a1a7bd56c461009dd1073eb415ac49e7968713"
+    },
+    {
+      "commit": "0f069439bca95eeb1f9080146ea6bbded8e92d51",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-01ct.json",
+      "sha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "9ffec3f8df71911e0078e4df91809115051630a9",
+      "sha256": "508a402de541d4bc57eef0a324b33e72d678583ab36b0a844970f149740be461"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec19_final_publisher_scores.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "9985abe490fadf8c9f13e3f1d2e081c98d8a7136",
+      "sha256": "ae5ba23091064c02d29a96b0a2369e1d1db9950e257f16a33c38f9deaa72bb71"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec20_official_finals.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "6820a7fe7fe3637d5a9b95a7269e93da344fd265",
+      "sha256": "961d5f890d944c5d4a2c63fce221d9dcb5f69ebc780b6cdaf59035bf3687959c"
+    },
+    {
+      "path": "docs/research/results/2026-12-22-nhl-full-slate-paired-loss.csv",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "b0be845c8b4dcf540af2a68091bfb53f697b57b5",
+      "sha256": "b9374e7a91833910d809c33010d1cdf608ba2b97ee78d950577ae4be1dbe056e"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "5bdb47f10dfd780b7a1dced2c834ad19b2a10bb1",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-common-ml-results.md",
+      "commit": "b675e42282b3ff4ec7025d4d29ff8753d56cb3ac",
+      "sha256": "c9417621732b77d1d059c08a061d0cc94aff7ca60bbd493de8140594478ca615"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-ml-replication-protocol.md",
+      "commit": "b675e42282b3ff4ec7025d4d29ff8753d56cb3ac",
+      "sha256": "dda287a4cf945b2c8f8f4975f9559114a6b8dc9f079f901c12f8664df2ec413b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "b675e42282b3ff4ec7025d4d29ff8753d56cb3ac",
+      "sha256": "e2a7d68eb613a9eb09a276686fbe6665cad23ed86d6e7543736efb28d59b6a03"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "b675e42282b3ff4ec7025d4d29ff8753d56cb3ac",
+      "sha256": "5333f01f2394c2d7d9f405c36b17c17213d3e30dbee2f1d5ce3af4c208979f46"
+    },
+    {
+      "commit": "b675e42282b3ff4ec7025d4d29ff8753d56cb3ac",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T071049Z.csv",
+      "sha256": "f656ef5783fa7dd3ddfaacf7ccb11a8eba2cb04d8a9064be771801202d267ae8"
+    },
+    {
+      "commit": "b675e42282b3ff4ec7025d4d29ff8753d56cb3ac",
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    },
+    {
+      "commit": "3f8302a66555b2a787648bfac715e5044faf43d4",
+      "path": "docs/research/decisions/2026-12-29-nhl-ml-replication-results.md",
+      "sha256": "222c5e69c93337c403c2ffebb3a8327e6b9be385f2fca6fe526073f8583073de"
+    },
+    {
+      "commit": "3f8302a66555b2a787648bfac715e5044faf43d4",
+      "path": "docs/research/decisions/2026-12-29-nhl-ml-source-mix-protocol.md",
+      "sha256": "4bbd46ba76d27d89c64241ce99144b781fc5cfc968ad851f60a43e458160c031"
+    },
+    {
+      "commit": "3f8302a66555b2a787648bfac715e5044faf43d4",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "a355d604cea978ebc81ea945e1f465c1618302f25a68729566634508a4bf045b"
+    },
+    {
+      "commit": "3f8302a66555b2a787648bfac715e5044faf43d4",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "795fcaef1a4f744eb16488296647745d2daf87a9495ec98e690243dc986c787f"
+    },
+    {
+      "commit": "3f8302a66555b2a787648bfac715e5044faf43d4",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T071711Z.csv",
+      "sha256": "3db6805e1ca04d91022bb3757b456c8a6843c95e2729d10c04cfbc58b55a1531"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "3f8302a66555b2a787648bfac715e5044faf43d4",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    }
+  ],
+  "objective": "Test whether moneyline rankings on two existing paired panels survive excluding all games involving one or two teams, and verify current evidence against the A3 checklist. Recheck archive leads for the original forecast recovery.",
+  "contrasts": "Lower Brier and log loss are better. Historical archived December 19–21 compares exact Day-0 and Week 8 ML against PuckCast, MomentumNHL and 50%. Separate December 26–28 evaluation compares early matched PuckCast, early matched MomentumNHL and 50%. Preserve all original model labels and score chronologies.",
+  "coverage": {
+    "historical": "December 19–21, 22/23 scheduled, 9+8+5, 29 franchises. Exclude 2026020577 absent from native snapshot. All are the previously verified archive cases. Actual delivery and quote hold times unverified. Both external ML forecasts and native ML probabilities align to previously verified official IDs, sides and finals.",
+    "publisher": "December 26–28, 25/25 previously admitted, 11+7+7, 31 franchises. Take the original Dec 26 snapshots, Dec 27 dated edition and Dec 28 early pair; exclude the Dec 28 later sensitivity editions from this comparison. One record per ID and original home-side moneyline snapshot. Reuse official outcomes including OT/SO. No pooling.",
+    "teams": "No shared physical games between panels. Max two games per franchise in either panel. DAL–WPG repeats twice in Dec 19–21 and is retained as two unique dated games. Pair omissions remove each physical game at most once.",
+    "new_eligible_games": 0
+  },
+  "releases": {
+    "day0": "NHL-ML-DAY0-V1-2026-10-25",
+    "week8": "Legacy SegmentChampion (research)",
+    "publisher": "Publisher builds unavailable. Dated publication snapshots pinned by the earlier receipts. V15 applies only to totals and is excluded."
+  },
+  "timing": {
+    "archived": {
+      "dec19": "PuckCast 14:56:29 UTC, MomentumNHL 15:52:46.801266 UTC, all before 17:00 UTC. Features exclusive Dec 19, frozen Week 8 as-of Dec 18. All 9 history cutoffs strictly earlier. Match league date, physical ID via ordered teams, official scheduled UTC first, side, exact line, release and export hash. Native displayed times differ from the official schedule. Official time governs eligibility.",
+      "dec20": {
+        "native_cutoffs": {
+          "archive_sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927",
+          "preserved_utc": "2026-12-20T13:55:25.918674+00:00",
+          "first_start_utc": "2026-12-20T18:00:00+00:00",
+          "history_cutoff": "2026-12-19 inclusive"
+        },
+        "publisher_observation_utc": "2026-12-20 08:16 UTC per the pinned deliveries",
+        "first_supported_start_utc": "2026-12-20T18:00:00Z",
+        "verified_games": 8
+      },
+      "dec21": {
+        "native_cutoffs": {
+          "archive_sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+          "preserved_utc": "2026-12-21T16:04:29.373357Z",
+          "history_cutoff": "2026-12-20 inclusive"
+        },
+        "puckcast_observed_utc": "2026-12-21T15:08:06.326314Z",
+        "momentum_observed_utc": "2026-12-21T08:00:13.312345Z",
+        "first_scheduled_start_utc": "2026-12-21T19:00:00Z",
+        "verified_games": 5
+      }
+    },
+    "publisher": "Publisher builds, internal feature cutoffs and original issue times are unavailable. Use only observed snapshot times, verified strictly earlier than both scheduled first starts for the date and each game's actual start. No prices used. December 28 early and later editions differ by publisher. December 27 dated matchup edition is primary there. Do not mix the early schedule preseason reference into that pairing.",
+    "published_observation_by_game": "See cutoff UTC fields of the 25-game pinned source; exact feature availability is unavailable for either publisher."
+  },
+  "method": [
+    "Use one home-win forecast per game, binary Brier (p−y)^2 and natural log loss. Take the equal-weight reference means, then remove all games involving each single observed team or each unordered pair of observed teams.",
+    "Compute Brier and log loss differences for the listed first model minus comparator. Negative means lower loss. Count scenarios in which both losses are strictly lower or both higher using 1e-12 tolerance. Ranges and these counts describe overlapping sensitivity scenarios. No p-values, uncertainty intervals, real returns or independent test power inferred.",
+    "Keep 22 and 25 panels separate, with no sample increase across markets or PRs. Leave all registered native totals endpoints sealed."
+  ],
+  "results": {
+    "archived_native_external": {
+      "original": {
+        "omit": [],
+        "n": 22,
+        "removed": 0,
+        "y": 12,
+        "m": [
+          [
+            0.24845403412604394,
+            0.6892890786914543
+          ],
+          [
+            0.25866186954164705,
+            0.7130303650648252
+          ],
+          [
+            0.24613097727272726,
+            0.6846702729077973
+          ],
+          [
+            0.2376798181818182,
+            0.6675502905401395
+          ],
+          [
+            0.25,
+            0.6931471805599453
+          ]
+        ]
+      },
+      "team_count": 29,
+      "counts_by_date": [
+        [
+          "2026-12-19",
+          9
+        ],
+        [
+          "2026-12-20",
+          8
+        ],
+        [
+          "2026-12-21",
+          5
+        ]
+      ],
+      "multiplicity": [
+        [
+          "ANA",
+          1
+        ],
+        [
+          "BOS",
+          2
+        ],
+        [
+          "BUF",
+          1
+        ],
+        [
+          "CAR",
+          1
+        ],
+        [
+          "CBJ",
+          2
+        ],
+        [
+          "CGY",
+          1
+        ],
+        [
+          "COL",
+          1
+        ],
+        [
+          "DAL",
+          2
+        ],
+        [
+          "DET",
+          1
+        ],
+        [
+          "EDM",
+          2
+        ],
+        [
+          "FLA",
+          2
+        ],
+        [
+          "LAK",
+          2
+        ],
+        [
+          "MIN",
+          1
+        ],
+        [
+          "MTL",
+          1
+        ],
+        [
+          "NJD",
+          2
+        ],
+        [
+          "NSH",
+          1
+        ],
+        [
+          "NYI",
+          1
+        ],
+        [
+          "NYR",
+          1
+        ],
+        [
+          "PHI",
+          2
+        ],
+        [
+          "SEA",
+          1
+        ],
+        [
+          "SJS",
+          1
+        ],
+        [
+          "STL",
+          2
+        ],
+        [
+          "TBL",
+          2
+        ],
+        [
+          "TOR",
+          2
+        ],
+        [
+          "UTA",
+          2
+        ],
+        [
+          "VAN",
+          2
+        ],
+        [
+          "VGK",
+          1
+        ],
+        [
+          "WPG",
+          2
+        ],
+        [
+          "WSH",
+          2
+        ]
+      ],
+      "max_repeats": 2,
+      "links_repeated_twice": [
+        [
+          [
+            "DAL",
+            "WPG"
+          ],
+          2
+        ]
+      ],
+      "gaps": [
+        {
+          "contrast": [
+            "Week 8",
+            "Day-0"
+          ],
+          "baseline": [
+            0.010207835415603106,
+            0.023741286373370918
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 29,
+              "remaining_range": [
+                20,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": 0.006646114660025765,
+                  "min_teams": [
+                    "UTA"
+                  ],
+                  "max": 0.013678612091951814,
+                  "max_teams": [
+                    "BOS"
+                  ],
+                  "negative": 0,
+                  "positive": 29
+                },
+                {
+                  "min": 0.014657088727013767,
+                  "min_teams": [
+                    "UTA"
+                  ],
+                  "max": 0.031169440358573275,
+                  "max_teams": [
+                    "BOS"
+                  ],
+                  "negative": 0,
+                  "positive": 29
+                }
+              ],
+              "joint_negative": 0,
+              "joint_positive": 29
+            },
+            {
+              "k": 2,
+              "cases": 406,
+              "remaining_range": [
+                18,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": 0.00428677864963653,
+                  "min_teams": [
+                    "STL",
+                    "UTA"
+                  ],
+                  "max": 0.01746328009041792,
+                  "max_teams": [
+                    "BOS",
+                    "TOR"
+                  ],
+                  "negative": 0,
+                  "positive": 406
+                },
+                {
+                  "min": 0.00944063657296823,
+                  "min_teams": [
+                    "STL",
+                    "UTA"
+                  ],
+                  "max": 0.03941182329920567,
+                  "max_teams": [
+                    "BOS",
+                    "TOR"
+                  ],
+                  "negative": 0,
+                  "positive": 406
+                }
+              ],
+              "joint_negative": 0,
+              "joint_positive": 406
+            }
+          ]
+        },
+        {
+          "contrast": [
+            "PuckCast",
+            "Day-0"
+          ],
+          "baseline": [
+            -0.002323056853316685,
+            -0.004618805783657032
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 29,
+              "remaining_range": [
+                20,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.006957307756551512,
+                  "min_teams": [
+                    "CBJ"
+                  ],
+                  "max": 0.0018948418318798788,
+                  "max_teams": [
+                    "TBL"
+                  ],
+                  "negative": 26,
+                  "positive": 3
+                },
+                {
+                  "min": -0.013913888668981467,
+                  "min_teams": [
+                    "CBJ"
+                  ],
+                  "max": 0.004159899044910653,
+                  "max_teams": [
+                    "TBL"
+                  ],
+                  "negative": 26,
+                  "positive": 3
+                }
+              ],
+              "joint_negative": 26,
+              "joint_positive": 3
+            },
+            {
+              "k": 2,
+              "cases": 406,
+              "remaining_range": [
+                18,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.009358794241715623,
+                  "min_teams": [
+                    "CBJ",
+                    "CGY"
+                  ],
+                  "max": 0.006804343316908351,
+                  "max_teams": [
+                    "STL",
+                    "TBL"
+                  ],
+                  "negative": 328,
+                  "positive": 78
+                },
+                {
+                  "min": -0.019447379371678175,
+                  "min_teams": [
+                    "CBJ",
+                    "CGY"
+                  ],
+                  "max": 0.014675912535888402,
+                  "max_teams": [
+                    "STL",
+                    "TBL"
+                  ],
+                  "negative": 323,
+                  "positive": 83
+                }
+              ],
+              "joint_negative": 323,
+              "joint_positive": 78
+            }
+          ]
+        },
+        {
+          "contrast": [
+            "MomentumNHL",
+            "Day-0"
+          ],
+          "baseline": [
+            -0.010774215944225757,
+            -0.021738788151314803
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 29,
+              "remaining_range": [
+                20,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.014123075939453528,
+                  "min_teams": [
+                    "NYI"
+                  ],
+                  "max": 0.0010090746146892704,
+                  "max_teams": [
+                    "STL"
+                  ],
+                  "negative": 28,
+                  "positive": 1
+                },
+                {
+                  "min": -0.028464600508263938,
+                  "min_teams": [
+                    "NYI"
+                  ],
+                  "max": 0.0027959062136998503,
+                  "max_teams": [
+                    "STL"
+                  ],
+                  "negative": 28,
+                  "positive": 1
+                }
+              ],
+              "joint_negative": 28,
+              "joint_positive": 1
+            },
+            {
+              "k": 2,
+              "cases": 406,
+              "remaining_range": [
+                18,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.017873925215083464,
+                  "min_teams": [
+                    "CBJ",
+                    "NYI"
+                  ],
+                  "max": 0.004838790647044761,
+                  "max_teams": [
+                    "STL",
+                    "UTA"
+                  ],
+                  "negative": 388,
+                  "positive": 18
+                },
+                {
+                  "min": -0.03599655063889329,
+                  "min_teams": [
+                    "CBJ",
+                    "NYI"
+                  ],
+                  "max": 0.011026978058326975,
+                  "max_teams": [
+                    "STL",
+                    "UTA"
+                  ],
+                  "negative": 386,
+                  "positive": 20
+                }
+              ],
+              "joint_negative": 386,
+              "joint_positive": 18
+            }
+          ]
+        },
+        {
+          "contrast": [
+            "MomentumNHL",
+            "PuckCast"
+          ],
+          "baseline": [
+            -0.008451159090909072,
+            -0.01711998236765777
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 29,
+              "remaining_range": [
+                20,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.012586722999999966,
+                  "min_teams": [
+                    "TOR"
+                  ],
+                  "max": -0.0006646299999999716,
+                  "max_teams": [
+                    "STL"
+                  ],
+                  "negative": 29,
+                  "positive": 0
+                },
+                {
+                  "min": -0.025827887990351406,
+                  "min_teams": [
+                    "TOR"
+                  ],
+                  "max": -0.0011718296616662904,
+                  "max_teams": [
+                    "STL"
+                  ],
+                  "negative": 29,
+                  "positive": 0
+                }
+              ],
+              "joint_negative": 29,
+              "joint_positive": 0
+            },
+            {
+              "k": 2,
+              "cases": 406,
+              "remaining_range": [
+                18,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.016399758947368365,
+                  "min_teams": [
+                    "NYI",
+                    "TOR"
+                  ],
+                  "max": 0.0019838084210526408,
+                  "max_teams": [
+                    "STL",
+                    "VGK"
+                  ],
+                  "negative": 397,
+                  "positive": 9
+                },
+                {
+                  "min": -0.033509827987126206,
+                  "min_teams": [
+                    "NYI",
+                    "TOR"
+                  ],
+                  "max": 0.004426576230045054,
+                  "max_teams": [
+                    "STL",
+                    "VGK"
+                  ],
+                  "negative": 397,
+                  "positive": 9
+                }
+              ],
+              "joint_negative": 397,
+              "joint_positive": 9
+            }
+          ]
+        },
+        {
+          "contrast": [
+            "MomentumNHL",
+            "50%"
+          ],
+          "baseline": [
+            -0.012320181818181813,
+            -0.025596890019805807
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 29,
+              "remaining_range": [
+                20,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.020352300000000018,
+                  "min_teams": [
+                    "VAN"
+                  ],
+                  "max": -0.004147285714285687,
+                  "max_teams": [
+                    "SEA"
+                  ],
+                  "negative": 29,
+                  "positive": 0
+                },
+                {
+                  "min": -0.042620479619420504,
+                  "min_teams": [
+                    "VAN"
+                  ],
+                  "max": -0.007954458768579031,
+                  "max_teams": [
+                    "SEA"
+                  ],
+                  "negative": 29,
+                  "positive": 0
+                }
+              ],
+              "joint_negative": 29,
+              "joint_positive": 0
+            },
+            {
+              "k": 2,
+              "cases": 406,
+              "remaining_range": [
+                18,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.02862789473684213,
+                  "min_teams": [
+                    "MIN",
+                    "VAN"
+                  ],
+                  "max": 0.00450431578947369,
+                  "max_teams": [
+                    "SEA",
+                    "TOR"
+                  ],
+                  "negative": 390,
+                  "positive": 16
+                },
+                {
+                  "min": -0.05958544711531644,
+                  "min_teams": [
+                    "MIN",
+                    "VAN"
+                  ],
+                  "max": 0.0096012525250454,
+                  "max_teams": [
+                    "SEA",
+                    "TOR"
+                  ],
+                  "negative": 388,
+                  "positive": 18
+                }
+              ],
+              "joint_negative": 388,
+              "joint_positive": 16
+            }
+          ]
+        },
+        {
+          "contrast": [
+            "PuckCast",
+            "50%"
+          ],
+          "baseline": [
+            -0.0038690227272727418,
+            -0.008476907652148036
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 29,
+              "remaining_range": [
+                20,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.016322070000000022,
+                  "min_teams": [
+                    "STL"
+                  ],
+                  "max": 0.007668273000000003,
+                  "max_teams": [
+                    "TOR"
+                  ],
+                  "negative": 21,
+                  "positive": 8
+                },
+                {
+                  "min": -0.03387135954457676,
+                  "min_teams": [
+                    "STL"
+                  ],
+                  "max": 0.015144680574366243,
+                  "max_teams": [
+                    "TOR"
+                  ],
+                  "negative": 21,
+                  "positive": 8
+                }
+              ],
+              "joint_negative": 21,
+              "joint_positive": 8
+            },
+            {
+              "k": 2,
+              "cases": 406,
+              "remaining_range": [
+                18,
+                21
+              ],
+              "by_loss": [
+                {
+                  "min": -0.0267635316666667,
+                  "min_teams": [
+                    "STL",
+                    "UTA"
+                  ],
+                  "max": 0.01773453526315788,
+                  "max_teams": [
+                    "SEA",
+                    "TOR"
+                  ],
+                  "negative": 267,
+                  "positive": 139
+                },
+                {
+                  "min": -0.05600586778203742,
+                  "min_teams": [
+                    "STL",
+                    "UTA"
+                  ],
+                  "max": 0.0367388940625597,
+                  "max_teams": [
+                    "SEA",
+                    "TOR"
+                  ],
+                  "negative": 273,
+                  "positive": 133
+                }
+              ],
+              "joint_negative": 267,
+              "joint_positive": 133
+            }
+          ]
+        }
+      ]
+    },
+    "publisher_eval": {
+      "original": {
+        "omit": [],
+        "n": 25,
+        "removed": 0,
+        "y": 18,
+        "m": [
+          [
+            0.24849220360000007,
+            0.6891065978815188
+          ],
+          [
+            0.25027712,
+            0.6925198352206724
+          ],
+          [
+            0.25,
+            0.6931471805599452
+          ]
+        ]
+      },
+      "team_count": 31,
+      "counts_by_date": [
+        [
+          "2026-12-26",
+          11
+        ],
+        [
+          "2026-12-27",
+          7
+        ],
+        [
+          "2026-12-28",
+          7
+        ]
+      ],
+      "multiplicity": [
+        [
+          "ANA",
+          1
+        ],
+        [
+          "BOS",
+          2
+        ],
+        [
+          "BUF",
+          2
+        ],
+        [
+          "CAR",
+          2
+        ],
+        [
+          "CBJ",
+          2
+        ],
+        [
+          "CGY",
+          1
+        ],
+        [
+          "CHI",
+          1
+        ],
+        [
+          "COL",
+          1
+        ],
+        [
+          "DAL",
+          1
+        ],
+        [
+          "DET",
+          2
+        ],
+        [
+          "EDM",
+          2
+        ],
+        [
+          "FLA",
+          2
+        ],
+        [
+          "LAK",
+          2
+        ],
+        [
+          "MIN",
+          2
+        ],
+        [
+          "MTL",
+          2
+        ],
+        [
+          "NJD",
+          2
+        ],
+        [
+          "NSH",
+          2
+        ],
+        [
+          "NYI",
+          2
+        ],
+        [
+          "NYR",
+          1
+        ],
+        [
+          "OTT",
+          1
+        ],
+        [
+          "PHI",
+          1
+        ],
+        [
+          "PIT",
+          1
+        ],
+        [
+          "SJS",
+          2
+        ],
+        [
+          "STL",
+          1
+        ],
+        [
+          "TBL",
+          2
+        ],
+        [
+          "TOR",
+          1
+        ],
+        [
+          "UTA",
+          1
+        ],
+        [
+          "VAN",
+          2
+        ],
+        [
+          "VGK",
+          2
+        ],
+        [
+          "WPG",
+          2
+        ],
+        [
+          "WSH",
+          2
+        ]
+      ],
+      "max_repeats": 2,
+      "links_repeated_twice": [],
+      "gaps": [
+        {
+          "contrast": [
+            "MomentumNHL",
+            "PuckCast"
+          ],
+          "baseline": [
+            0.0017849163999999473,
+            0.003413237339153552
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 31,
+              "remaining_range": [
+                23,
+                24
+              ],
+              "by_loss": [
+                {
+                  "min": -0.0020972120833332997,
+                  "min_teams": [
+                    "CHI"
+                  ],
+                  "max": 0.006675287916666606,
+                  "max_teams": [
+                    "DAL"
+                  ],
+                  "negative": 5,
+                  "positive": 26
+                },
+                {
+                  "min": -0.004585946036769539,
+                  "min_teams": [
+                    "CHI"
+                  ],
+                  "max": 0.013654863792309735,
+                  "max_teams": [
+                    "DAL"
+                  ],
+                  "negative": 5,
+                  "positive": 26
+                }
+              ],
+              "joint_negative": 5,
+              "joint_positive": 26
+            },
+            {
+              "k": 2,
+              "cases": 465,
+              "remaining_range": [
+                21,
+                24
+              ],
+              "by_loss": [
+                {
+                  "min": -0.0056033750000000215,
+                  "min_teams": [
+                    "CHI",
+                    "VGK"
+                  ],
+                  "max": 0.010170287272727285,
+                  "max_teams": [
+                    "BOS",
+                    "DAL"
+                  ],
+                  "negative": 121,
+                  "positive": 344
+                },
+                {
+                  "min": -0.011863786349594063,
+                  "min_teams": [
+                    "CHI",
+                    "VGK"
+                  ],
+                  "max": 0.020940903451505566,
+                  "max_teams": [
+                    "BOS",
+                    "DAL"
+                  ],
+                  "negative": 134,
+                  "positive": 331
+                }
+              ],
+              "joint_negative": 121,
+              "joint_positive": 331
+            }
+          ]
+        },
+        {
+          "contrast": [
+            "PuckCast",
+            "50%"
+          ],
+          "baseline": [
+            -0.0015077963999999278,
+            -0.00404058267842633
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 31,
+              "remaining_range": [
+                23,
+                24
+              ],
+              "by_loss": [
+                {
+                  "min": -0.015136735217391228,
+                  "min_teams": [
+                    "WPG"
+                  ],
+                  "max": 0.013732906086956598,
+                  "max_teams": [
+                    "CAR"
+                  ],
+                  "negative": 19,
+                  "positive": 12
+                },
+                {
+                  "min": -0.032236533629013575,
+                  "min_teams": [
+                    "WPG"
+                  ],
+                  "max": 0.028470355176339668,
+                  "max_teams": [
+                    "CAR"
+                  ],
+                  "negative": 19,
+                  "positive": 12
+                }
+              ],
+              "joint_negative": 19,
+              "joint_positive": 12
+            },
+            {
+              "k": 2,
+              "cases": 465,
+              "remaining_range": [
+                21,
+                24
+              ],
+              "by_loss": [
+                {
+                  "min": -0.026780293333333288,
+                  "min_teams": [
+                    "NJD",
+                    "WPG"
+                  ],
+                  "max": 0.026699095238095272,
+                  "max_teams": [
+                    "CAR",
+                    "VAN"
+                  ],
+                  "negative": 256,
+                  "positive": 209
+                },
+                {
+                  "min": -0.056310728826615586,
+                  "min_teams": [
+                    "NJD",
+                    "WPG"
+                  ],
+                  "max": 0.05514807436417668,
+                  "max_teams": [
+                    "CAR",
+                    "VAN"
+                  ],
+                  "negative": 268,
+                  "positive": 197
+                }
+              ],
+              "joint_negative": 256,
+              "joint_positive": 197
+            }
+          ]
+        },
+        {
+          "contrast": [
+            "MomentumNHL",
+            "50%"
+          ],
+          "baseline": [
+            0.00027712000000001957,
+            -0.0006273453392727779
+          ],
+          "sensitivity": [
+            {
+              "k": 1,
+              "cases": 31,
+              "remaining_range": [
+                23,
+                24
+              ],
+              "by_loss": [
+                {
+                  "min": -0.011742130434782533,
+                  "min_teams": [
+                    "WPG"
+                  ],
+                  "max": 0.01556486956521741,
+                  "max_teams": [
+                    "CAR"
+                  ],
+                  "negative": 17,
+                  "positive": 14
+                },
+                {
+                  "min": -0.025423734748942772,
+                  "min_teams": [
+                    "WPG"
+                  ],
+                  "max": 0.031947331030321324,
+                  "max_teams": [
+                    "CAR"
+                  ],
+                  "negative": 17,
+                  "positive": 14
+                }
+              ],
+              "joint_negative": 17,
+              "joint_positive": 14
+            },
+            {
+              "k": 2,
+              "cases": 465,
+              "remaining_range": [
+                21,
+                24
+              ],
+              "by_loss": [
+                {
+                  "min": -0.022408095238095227,
+                  "min_teams": [
+                    "NJD",
+                    "WPG"
+                  ],
+                  "max": 0.028560952380952465,
+                  "max_teams": [
+                    "CAR",
+                    "CBJ"
+                  ],
+                  "negative": 228,
+                  "positive": 237
+                },
+                {
+                  "min": -0.04730648584235919,
+                  "min_teams": [
+                    "NJD",
+                    "WPG"
+                  ],
+                  "max": 0.058623027471294886,
+                  "max_teams": [
+                    "CAR",
+                    "CBJ"
+                  ],
+                  "negative": 240,
+                  "positive": 225
+                }
+              ],
+              "joint_negative": 228,
+              "joint_positive": 225
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "historical_moneyline": [
+      {
+        "date": "2026-12-20",
+        "id": "2026020576",
+        "away": "PHI",
+        "home": "BOS",
+        "y": 0,
+        "p": [
+          0.49250419523362543,
+          0.4567288430934777,
+          0.5052,
+          0.477,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "id": "2026020578",
+        "away": "TBL",
+        "home": "DET",
+        "y": 1,
+        "p": [
+          0.45374208177548936,
+          0.4271143266743107,
+          0.4936,
+          0.498,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "id": "2026020579",
+        "away": "LAK",
+        "home": "BUF",
+        "y": 1,
+        "p": [
+          0.5978933726902839,
+          0.6192797646963156,
+          0.6084,
+          0.595,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "id": "2026020580",
+        "away": "DAL",
+        "home": "WPG",
+        "y": 0,
+        "p": [
+          0.4322019423247103,
+          0.4056632391070729,
+          0.433,
+          0.499,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "id": "2026020581",
+        "away": "NSH",
+        "home": "NJD",
+        "y": 0,
+        "p": [
+          0.5978933726902839,
+          0.6192797646963156,
+          0.5871,
+          0.553,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "id": "2026020582",
+        "away": "NYR",
+        "home": "NYI",
+        "y": 1,
+        "p": [
+          0.5544529698848368,
+          0.5550941279661716,
+          0.5548,
+          0.492,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "id": "2026020583",
+        "away": "ANA",
+        "home": "EDM",
+        "y": 1,
+        "p": [
+          0.5828543046969539,
+          0.5834665629405703,
+          0.593,
+          0.556,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "id": "2026020584",
+        "away": "SEA",
+        "home": "COL",
+        "y": 1,
+        "p": [
+          0.763288893626246,
+          0.7395177039734757,
+          0.7423,
+          0.743,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "id": "2026020585",
+        "away": "WSH",
+        "home": "TOR",
+        "y": 0,
+        "p": [
+          0.3934396241278382,
+          0.3670611732360387,
+          0.3802,
+          0.411,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "id": "2026020586",
+        "away": "STL",
+        "home": "FLA",
+        "y": 0,
+        "p": [
+          0.6521834666782569,
+          0.6735146156854529,
+          0.6039,
+          0.517,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "id": "2026020587",
+        "away": "CBJ",
+        "home": "PHI",
+        "y": 0,
+        "p": [
+          0.5009191788966227,
+          0.5166803432687448,
+          0.5516,
+          0.536,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "id": "2026020588",
+        "away": "UTA",
+        "home": "VAN",
+        "y": 1,
+        "p": [
+          0.3108660996973641,
+          0.24689736199123308,
+          0.3224,
+          0.329,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "id": "2026020589",
+        "away": "CAR",
+        "home": "VGK",
+        "y": 1,
+        "p": [
+          0.37279335089361176,
+          0.34650025643712296,
+          0.3664,
+          0.408,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020567",
+        "away": "BOS",
+        "home": "NJD",
+        "y": 1,
+        "p": [
+          0.6370285117842882,
+          0.6583750817475752,
+          0.6289,
+          0.622,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020568",
+        "away": "CGY",
+        "home": "FLA",
+        "y": 1,
+        "p": [
+          0.7263248923660887,
+          0.7027571722261493,
+          0.663,
+          0.649,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020569",
+        "away": "UTA",
+        "home": "EDM",
+        "y": 1,
+        "p": [
+          0.5377790497968558,
+          0.5384371744604957,
+          0.5571,
+          0.586,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020570",
+        "away": "TBL",
+        "home": "TOR",
+        "y": 0,
+        "p": [
+          0.4049831282752272,
+          0.3785569538861243,
+          0.342,
+          0.398,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020571",
+        "away": "STL",
+        "home": "WSH",
+        "y": 0,
+        "p": [
+          0.6328988614765254,
+          0.6542496335741316,
+          0.6137,
+          0.549,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020572",
+        "away": "LAK",
+        "home": "CBJ",
+        "y": 1,
+        "p": [
+          0.49250419523362543,
+          0.4567288430934778,
+          0.4594,
+          0.486,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020573",
+        "away": "MTL",
+        "home": "MIN",
+        "y": 0,
+        "p": [
+          0.5915791417044378,
+          0.6129719587694329,
+          0.62,
+          0.622,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020574",
+        "away": "DAL",
+        "home": "WPG",
+        "y": 1,
+        "p": [
+          0.4049831282752272,
+          0.3785569538861243,
+          0.4338,
+          0.499,
+          0.5
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "id": "2026020575",
+        "away": "SJS",
+        "home": "VAN",
+        "y": 0,
+        "p": [
+          0.3804333073094365,
+          0.3541086275184814,
+          0.4184,
+          0.431,
+          0.5
+        ]
+      }
+    ],
+    "publisher_moneyline": [
+      {
+        "id": "2026020601",
+        "date": "2026-12-26",
+        "away": "TBL",
+        "home": "FLA",
+        "y": 1,
+        "p": [
+          0.5042,
+          0.513,
+          0.5
+        ],
+        "sched": "2026-12-26T23:00:00Z",
+        "actual": "2026-12-26T23:08:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020602",
+        "date": "2026-12-26",
+        "away": "NYI",
+        "home": "BOS",
+        "y": 1,
+        "p": [
+          0.5321,
+          0.57,
+          0.5
+        ],
+        "sched": "2026-12-27T00:00:00Z",
+        "actual": "2026-12-27T00:08:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020603",
+        "date": "2026-12-26",
+        "away": "NJD",
+        "home": "BUF",
+        "y": 1,
+        "p": [
+          0.4635,
+          0.449,
+          0.5
+        ],
+        "sched": "2026-12-27T00:00:00Z",
+        "actual": "2026-12-27T00:08:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020604",
+        "date": "2026-12-26",
+        "away": "TOR",
+        "home": "MTL",
+        "y": 1,
+        "p": [
+          0.6464,
+          0.62,
+          0.5
+        ],
+        "sched": "2026-12-27T00:00:00Z",
+        "actual": "2026-12-27T00:16:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020605",
+        "date": "2026-12-26",
+        "away": "CBJ",
+        "home": "WSH",
+        "y": 1,
+        "p": [
+          0.6407,
+          0.626,
+          0.5
+        ],
+        "sched": "2026-12-27T01:00:00Z",
+        "actual": "2026-12-27T01:08:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020606",
+        "date": "2026-12-26",
+        "away": "PIT",
+        "home": "CAR",
+        "y": 1,
+        "p": [
+          0.7435,
+          0.75,
+          0.5
+        ],
+        "sched": "2026-12-27T00:00:00Z",
+        "actual": "2026-12-27T00:08:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020607",
+        "date": "2026-12-26",
+        "away": "DET",
+        "home": "NSH",
+        "y": 1,
+        "p": [
+          0.5596,
+          0.595,
+          0.5
+        ],
+        "sched": "2026-12-27T00:00:00Z",
+        "actual": "2026-12-27T00:08:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020608",
+        "date": "2026-12-26",
+        "away": "WPG",
+        "home": "MIN",
+        "y": 0,
+        "p": [
+          0.663,
+          0.654,
+          0.5
+        ],
+        "sched": "2026-12-27T00:00:00Z",
+        "actual": "2026-12-27T00:15:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020609",
+        "date": "2026-12-26",
+        "away": "VAN",
+        "home": "CGY",
+        "y": 1,
+        "p": [
+          0.6228,
+          0.575,
+          0.5
+        ],
+        "sched": "2026-12-27T03:00:00Z",
+        "actual": "2026-12-27T03:13:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020610",
+        "date": "2026-12-26",
+        "away": "UTA",
+        "home": "LAK",
+        "y": 1,
+        "p": [
+          0.5155,
+          0.514,
+          0.5
+        ],
+        "sched": "2026-12-27T03:00:00Z",
+        "actual": "2026-12-27T03:08:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020611",
+        "date": "2026-12-26",
+        "away": "VGK",
+        "home": "SJS",
+        "y": 1,
+        "p": [
+          0.4128,
+          0.38,
+          0.5
+        ],
+        "sched": "2026-12-27T03:00:00Z",
+        "actual": "2026-12-27T03:09:00Z",
+        "cutoffs": [
+          "2026-12-26T06:17:44.252917Z",
+          "2026-12-26T08:59:41Z"
+        ]
+      },
+      {
+        "id": "2026020612",
+        "date": "2026-12-27",
+        "away": "PHI",
+        "home": "CHI",
+        "y": 1,
+        "p": [
+          0.462,
+          0.38,
+          0.5
+        ],
+        "sched": "2026-12-27T20:00:00Z",
+        "actual": "2026-12-27T20:10:00Z",
+        "cutoffs": [
+          "2026-12-27T10:59:37Z",
+          "2026-12-27T10:59:37Z"
+        ]
+      },
+      {
+        "id": "2026020613",
+        "date": "2026-12-27",
+        "away": "EDM",
+        "home": "CBJ",
+        "y": 0,
+        "p": [
+          0.386,
+          0.344,
+          0.5
+        ],
+        "sched": "2026-12-27T23:00:00Z",
+        "actual": "2026-12-27T23:08:00Z",
+        "cutoffs": [
+          "2026-12-27T10:59:37Z",
+          "2026-12-27T10:59:37Z"
+        ]
+      },
+      {
+        "id": "2026020614",
+        "date": "2026-12-27",
+        "away": "NYR",
+        "home": "STL",
+        "y": 0,
+        "p": [
+          0.567,
+          0.552,
+          0.5
+        ],
+        "sched": "2026-12-27T22:00:00Z",
+        "actual": "2026-12-27T22:08:00Z",
+        "cutoffs": [
+          "2026-12-27T10:59:37Z",
+          "2026-12-27T10:59:37Z"
+        ]
+      },
+      {
+        "id": "2026020615",
+        "date": "2026-12-27",
+        "away": "DAL",
+        "home": "MTL",
+        "y": 1,
+        "p": [
+          0.35,
+          0.446,
+          0.5
+        ],
+        "sched": "2026-12-28T00:00:00Z",
+        "actual": "2026-12-28T00:08:00Z",
+        "cutoffs": [
+          "2026-12-27T10:59:37Z",
+          "2026-12-27T10:59:37Z"
+        ]
+      },
+      {
+        "id": "2026020616",
+        "date": "2026-12-27",
+        "away": "BOS",
+        "home": "NJD",
+        "y": 0,
+        "p": [
+          0.653,
+          0.63,
+          0.5
+        ],
+        "sched": "2026-12-28T00:00:00Z",
+        "actual": "2026-12-28T00:08:00Z",
+        "cutoffs": [
+          "2026-12-27T10:59:37Z",
+          "2026-12-27T10:59:37Z"
+        ]
+      },
+      {
+        "id": "2026020617",
+        "date": "2026-12-27",
+        "away": "OTT",
+        "home": "NYI",
+        "y": 1,
+        "p": [
+          0.432,
+          0.383,
+          0.5
+        ],
+        "sched": "2026-12-28T00:00:00Z",
+        "actual": "2026-12-28T00:08:00Z",
+        "cutoffs": [
+          "2026-12-27T10:59:37Z",
+          "2026-12-27T10:59:37Z"
+        ]
+      },
+      {
+        "id": "2026020618",
+        "date": "2026-12-27",
+        "away": "COL",
+        "home": "ANA",
+        "y": 1,
+        "p": [
+          0.38,
+          0.406,
+          0.5
+        ],
+        "sched": "2026-12-28T01:00:00Z",
+        "actual": "2026-12-28T01:08:00Z",
+        "cutoffs": [
+          "2026-12-27T10:59:37Z",
+          "2026-12-27T10:59:37Z"
+        ]
+      },
+      {
+        "id": "2026020619",
+        "date": "2026-12-28",
+        "away": "VGK",
+        "home": "MIN",
+        "y": 1,
+        "p": [
+          0.592,
+          0.553,
+          0.5
+        ],
+        "sched": "2026-12-28T19:00:00Z",
+        "actual": "2026-12-28T19:08:00.000Z",
+        "cutoffs": [
+          "2026-12-28T04:59:01Z",
+          "2026-12-28T09:56:31Z"
+        ]
+      },
+      {
+        "id": "2026020620",
+        "date": "2026-12-28",
+        "away": "DET",
+        "home": "BUF",
+        "y": 0,
+        "p": [
+          0.609,
+          0.595,
+          0.5
+        ],
+        "sched": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "cutoffs": [
+          "2026-12-28T04:59:01Z",
+          "2026-12-28T09:56:31Z"
+        ]
+      },
+      {
+        "id": "2026020621",
+        "date": "2026-12-28",
+        "away": "NSH",
+        "home": "FLA",
+        "y": 1,
+        "p": [
+          0.587,
+          0.536,
+          0.5
+        ],
+        "sched": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "cutoffs": [
+          "2026-12-28T04:59:01Z",
+          "2026-12-28T09:56:31Z"
+        ]
+      },
+      {
+        "id": "2026020622",
+        "date": "2026-12-28",
+        "away": "EDM",
+        "home": "WSH",
+        "y": 1,
+        "p": [
+          0.557,
+          0.544,
+          0.5
+        ],
+        "sched": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "cutoffs": [
+          "2026-12-28T04:59:01Z",
+          "2026-12-28T09:56:31Z"
+        ]
+      },
+      {
+        "id": "2026020623",
+        "date": "2026-12-28",
+        "away": "TBL",
+        "home": "CAR",
+        "y": 1,
+        "p": [
+          0.716,
+          0.706,
+          0.5
+        ],
+        "sched": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "cutoffs": [
+          "2026-12-28T04:59:01Z",
+          "2026-12-28T09:56:31Z"
+        ]
+      },
+      {
+        "id": "2026020624",
+        "date": "2026-12-28",
+        "away": "SJS",
+        "home": "WPG",
+        "y": 0,
+        "p": [
+          0.609,
+          0.591,
+          0.5
+        ],
+        "sched": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:12:00.000Z",
+        "cutoffs": [
+          "2026-12-28T04:59:01Z",
+          "2026-12-28T09:56:31Z"
+        ]
+      },
+      {
+        "id": "2026020625",
+        "date": "2026-12-28",
+        "away": "LAK",
+        "home": "VAN",
+        "y": 0,
+        "p": [
+          0.336,
+          0.366,
+          0.5
+        ],
+        "sched": "2026-12-29T02:30:00Z",
+        "actual": "2026-12-29T02:44:00.000Z",
+        "cutoffs": [
+          "2026-12-28T04:59:01Z",
+          "2026-12-28T09:56:31Z"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    "Day-0 beat Week 8 in both losses on all 29 one-team and all 406 two-team omissions in the 22-game archive. Week 8 minus Day-0 Brier stays between +.004287 and +.017463 under two-team omissions. This is a robustness check on known results, with no inference to the full season.",
+    "On that archive MomentumNHL beats PuckCast in both losses in all 29 single-team omissions and 397 of 406 two-team omissions. PuckCast and MomentumNHL beat Day-0 on both losses in 26/29 and 28/29 single-team omissions. Both external advantages reverse on at least one omission.",
+    "On the separate 25-game publisher panel, early PuckCast leads by .001785 Brier and .003413 log loss. Keeping the original forecast editions, leaving out all games involving any of five franchises reverses both differences. The two-team Brier difference spans −.005603 to +.010170 for MomentumNHL minus PuckCast. Neither baseline dominance nor publisher ordering is durable."
+  ],
+  "validation": "Reconciled all 22 grade inputs to the three existing verified final-score sources by NHL ID and teams. Independently computed loss differences with the observed-side probability identity and NumPy franchise/game incidence matrix. Verified 90 numerical extrema and baseline means and all strict sign counts and remaining cohort sizes. No external outcome grade or eligibility change.",
+  "archive_recovery": {
+    "checked": [
+      {
+        "name": "NHL_Claude_Handoff_2026-12-26.md",
+        "sha256": "8042adb6bdd6925aff7bb866830d31988a7609d89cc7f74461c6c01057aa079b",
+        "matches": 0
+      },
+      {
+        "name": "NHL_Parity_2026-12-26.patch",
+        "sha256": "499e15dac9f330d0c505c7cb52a54618710d578d1aa1159fe0b4c293871a4a8a",
+        "matches": 4
+      }
+    ],
+    "hash_type": "SHA-256 of connected Library text projection, not an original source-file hash.",
+    "result": "Handoff and parity text contain no matching December 15 or 16 run or exact input archive. Existing original source digests are pinned in the 01 CT receipts. No original inferred. Fourteen vectors remain missing."
+  },
+  "A3_checklist": [
+    {
+      "item": "Forecast comparison for the frozen releases",
+      "status": "Retrospective synthesis complete for available matches. Prospective validation open.",
+      "readout": "Day-0 ML/PL/OU V1 versus Week 8 Structural as the regular-season Week 8+ lead. V15 Conditional Count V6 for totals only. Exact-line push and conditional splits in the prior 23 CT references and supplement. Keep 35 games matched over five dates, overlapping 65-game ordered sample and 88 descriptive history separate. Require timestamped, release-specific original matches to extend.",
+      "current": "Retrospective status sustained; earlier exact 6.0 scenario and two archived sides-market analyses add diagnostics on previously known games. Exact December 15 and 16 inputs remain missing."
+    },
+    {
+      "item": "Seasonal weights, recency and calibration",
+      "status": "Two reproducible day-50+ sensitivity studies complete",
+      "readout": "Same 2,937 games from 2023–24 through 2025–26. Home-win Brier improvement from prior-season strength 0.000780 pooled, with a reversal in 2025–26. Home margin by two improvement 0.000596, same sign all three folds. No clear totals shift. Generalization uncertain. Original Week 8 and archive labels preserved.",
+      "current": "Same frozen 2,937 historical games and three seasonal folds. The historical comparisons remain reproducible. No new chronological season evidence in this run."
+    },
+    {
+      "item": "External benchmarks",
+      "status": "Dec 26–28 ML closed 25 of 25. Dec 29 enrollment open.",
+      "readout": "Earlier 22-game native/external comparison restricted to matched ML data. External total-goal projection comparison available as point MAE. Matched publisher PL and exact-total probability vectors unavailable for this panel.",
+      "current": "December 26–28 panel reconciled. This run adds omission robustness, zero observations. Pinnable publisher totals probabilities, puck line and December 29 native matches pending."
+    },
+    {
+      "item": "Prospective native, ordered totals and 6.5",
+      "status": "Open and sealed",
+      "readout": "Dec 21–28 native coverage 5/41, four at 6.5. January 17 ordered Day-0/V15 window and February 14 exact-6.5 window. Later closure and original versioned evidence required. Apply protocol sparse-window rules. No new scoring.",
+      "current": "Through Dec 28 5/41 native ordered pairs, four at 6.5. Dec 29 1:17:17 CT 11/11 frozen PuckCast, zero matching MomentumNHL, zero native totals pairs. First starts 18 CT. Jan 17 and Feb 14 evaluation endings remain sealed."
+    },
+    {
+      "item": "Research disposition",
+      "status": "Retain existing comparison lead. A3 evidence gates open.",
+      "readout": "Independent holdout, original exact-line forecast timestamps and actual market cutoffs remain needed for a new release decision. The #80 source audit reinforces blocking worksheet-derived puck-line quotes for pricing evaluation.",
+      "current": "Keep existing lead, release labels and absence of independent prospective evidence. #80 latest 2023–24 market comparison read-only. #94 read-only status, no overlap credit."
+    }
+  ],
+  "A4_A5": "No change to original approval, exposure, independent validation, v0.1 rules, dispatch and issuance blockers.",
+  "next": "Recover December 15 and 16 original Week 8 files by pinned SHA-256. Verify December 29 native and publisher eligibility before the 18 CT scheduled cutoff. Evidence gates remain open.",
+  "cross_check": "PR #80's new 2024–25 historical replication on 1,312 games is read-only. None of four contrasts repeated the early-to-late change, with all eight intervals covering zero. The 1:17:17 CT Dec 29 watch still matched all 11 PuckCast IDs, teams and starts, and no MomentumNHL or native totals. No work from #80 or #94 counted as a #99 result."
+}
