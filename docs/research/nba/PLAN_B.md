@@ -291,3 +291,12 @@ Named Gambling chats were not inspected: prior-context tool unavailable and live
 Manual04:45Central,night20261228;latest verified scheduled4AM,2AMunverified,no5AMcredit. Source inventory unchanged sinceactual4AM refresh,not rescanned here. Nextscheduledslot refresh targetmetadata;genuine candidates require all source/registration/history/features/eligibility/binding/private locks before admitted unique finals. Ifunchanged,follow one accessible original execution-record reference oradvance independent eligible gate,not inventories/cohorts.
 
 All39statuses remain0complete/1inprogress/7partial/31pending. N28-02originalexecution andactualN28-04prospectivegatesopen;syntheticcompositioncomplete;N28-05due6AM. Preserve2632historical/154retrospective(65+89unpooled)/fourpendingDec28/zerountouched,allfrozenreleases andPlanA. No promotion oroperationalchanges.
+
+
+## December29 manual synthetic admission-to-evaluation interface
+
+The [new bridge review](manual-20261228/EVALUATION_BRIDGE_REVIEW.md) at 5c9c05104bd4847d922df897e3ac90f6b468d5f9 verifies an actual synthetic raw-source flow output wired directly into the conditional final-score evaluator without rewriting normalized sources,private decisions orreceipts.24newcontrol groups passed;exactGitHub-source repeat matches completeJSON.31retrieved source files/29importedmodules;no priorunchangedsuites/cohorts rerun.
+
+OnefictionalDecember29game uses21fictionalhistoryrows/3routes/6generatedreports/5readonlymocks. Thefictional105–100final followslock;normalizedfrozenfixture predictions give marginMAE1.298864vs2.463925,Brier0.170702vs0.100956. These are arithmeticfixtures,notNBAperformance. Allendpointdeltas retained;incrementaldecision descriptiveonly,fictionalend-window decision insufficientclusters. Rejectedrawsource cannotacceptafinal;changedforecast/report/receipt andprematureaccessreject;duplicatescountonce/conflictsungraded. Fourfrozenreferences unchanged. No production/researchimplementation changed,onlynewtest/evidence.
+
+Manual04:53Central,night20261228;not5AM. Next5AMmetadata refresh,actualauthentication/eligibility/private-lock beforeadmittedfinals. Actualoriginalfit/selection/nested/historicaltime andprospectiveinputgates remainopen. Same39statuses and2632historical/154retrospective(65+89unpooled)/fourpending/zerountouched;noactualmetrics/promotions/operationalchanges. Lastsourceinventory4AMunchanged,2AMunverified. Preservepriornight/manualnotes andall39tasks onPage.
