@@ -1,0 +1,63 @@
+{
+  "night": "20261228",
+  "run_kind": "MANUAL_GOAL_CONTINUATION_AFTER_2AM",
+  "latest_verified_scheduled_slot": "2026-12-29T01:00:00-06:00",
+  "scheduled_2AM": "UNVERIFIED",
+  "run_started_after": "2026-12-29T02:30:25-06:00",
+  "last_metadata_refresh": "after 2026-12-29T02:02:32-06:00",
+  "new_source_metadata_refresh": false,
+  "integration_result": {
+    "certified_untouched_pairs": 0,
+    "check_groups_passed": 47,
+    "checked_private_proofs": 6,
+    "code_versions": "EXECUTING_SOURCE_MANIFEST",
+    "fictional_target_games": 1,
+    "fixture_report_bodies": 0,
+    "generated_audit_reports": 6,
+    "placeholder_reports_returned": 0,
+    "real_admissions": 0,
+    "real_reports": 0,
+    "scope": "ESPN_ONLY_HISTORY_AND_TEN_PLUS_FEATURES",
+    "shared_contexts": 1,
+    "snapshot_connections": 5,
+    "source_artifacts_reconstructed": 8,
+    "synthetic_graded_games": 0,
+    "synthetic_locked_admitted": 1,
+    "synthetic_pending_finals": 1,
+    "synthetic_prior_history_rows": 21,
+    "target_game_results_read": 0
+  },
+  "changed_API_repeat": {
+    "certified_untouched_pairs": 0,
+    "check_groups_passed": 53,
+    "new_report_categories": 1,
+    "other_integration_reports": "FIVE_FICTIONAL",
+    "real_admissions": 0,
+    "real_reports": 0,
+    "registration_records": 8,
+    "source_and_seal_reports_executed": 2,
+    "sqlite_fixtures_created": 0,
+    "synthetic_games": 1,
+    "target_game_results_read": 0
+  },
+  "github_source_repeat": {
+    "github_source_repeat": "PASS",
+    "modules": 22,
+    "integration_groups": 47,
+    "changed_registration_API_repeat_groups": 53,
+    "real_admissions": 0,
+    "target_game_results": 0
+  },
+  "technical_blocks": "UNSUPPORTED_SCOPE_OR_UNAVAILABLE_EXECUTION_CREATE_NO_LOCK",
+  "content_failures": "EARLIEST_CAPTURE_REJECTED_WITH_NO_LATER_SUBSTITUTION",
+  "actual_evidence": {
+    "historical_pairs": 2632,
+    "retrospective_graded": 154,
+    "pending_Dec28_finals": 4,
+    "certified_untouched": 0,
+    "new_real_reports": 0,
+    "new_real_admissions": 0,
+    "new_actual_evaluations": 0
+  },
+  "next": "original mixed/base history provenance and source adapter, plus scheduled newer-source refresh before actual admission/outcomes"
+}
