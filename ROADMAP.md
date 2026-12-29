@@ -1141,3 +1141,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Check December 29 MomentumNHL availability and refresh native enrollment for all eleven games. [Run evidence](docs/research/decisions/2026-12-29-nhl-prospective-watch.md).
 - [x] Reconcile 1,008 historical NHL side observations to full receipt identities across editions. [Audit](docs/research/decisions/2026-12-29-nhl-historical-quote-identity.md).
 - [x] Verify same-edition ML/PL/OU capture timing for 50 games on 17 incomplete NHL dates. [Timing audit](docs/research/decisions/2026-12-29-nhl-partial-date-quote-timing.md).
+- [x] Match structural forecast contracts to 50 partial-date NHL games and verify both team history clocks. [Audit](docs/research/decisions/2026-12-29-nhl-partial-date-forecast-contracts.md).
