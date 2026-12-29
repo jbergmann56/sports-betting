@@ -1,0 +1,134 @@
+{
+  "interpretation": "Stored score consistency only. Training membership and pregame timing unverified.",
+  "results": {
+    "early_2022": {
+      "counts": {
+        "archive_agrees_source_flag": 485,
+        "changed_keys": 9,
+        "conflicting_scores": 1,
+        "covered_binary_flags": 485,
+        "covered_keys": 470,
+        "covered_records": 485,
+        "exact_repeats_removed": 255,
+        "grade_disagreements": 9,
+        "raw_rows": 741,
+        "unique_forecast_records": 486
+      },
+      "matrix": {
+        "-1->-1": 243,
+        "-1->0": 7,
+        "-1->1": 0,
+        "0->-1": 0,
+        "0->0": 0,
+        "0->1": 0,
+        "1->-1": 0,
+        "1->0": 2,
+        "1->1": 233
+      }
+    },
+    "early_2024": {
+      "counts": {
+        "archive_agrees_source_flag": 328,
+        "changed_keys": 6,
+        "conflicting_scores": 4,
+        "covered_binary_flags": 328,
+        "covered_keys": 303,
+        "covered_records": 328,
+        "exact_repeats_removed": 241,
+        "grade_disagreements": 6,
+        "raw_rows": 573,
+        "unique_forecast_records": 332
+      },
+      "matrix": {
+        "-1->-1": 155,
+        "-1->0": 0,
+        "-1->1": 0,
+        "0->-1": 0,
+        "0->0": 0,
+        "0->1": 0,
+        "1->-1": 0,
+        "1->0": 6,
+        "1->1": 167
+      }
+    },
+    "late_2021": {
+      "counts": {
+        "archive_agrees_source_flag": 331,
+        "changed_keys": 6,
+        "covered_binary_flags": 331,
+        "covered_keys": 331,
+        "covered_records": 331,
+        "exact_repeats_removed": 38,
+        "grade_disagreements": 6,
+        "missing_scores": 2,
+        "raw_rows": 371,
+        "unique_forecast_records": 333
+      },
+      "matrix": {
+        "-1->-1": 174,
+        "-1->0": 3,
+        "-1->1": 0,
+        "0->-1": 0,
+        "0->0": 0,
+        "0->1": 0,
+        "1->-1": 0,
+        "1->0": 3,
+        "1->1": 151
+      }
+    },
+    "late_2022": {
+      "counts": {
+        "archive_agrees_source_flag": 370,
+        "changed_keys": 2,
+        "covered_binary_flags": 370,
+        "covered_keys": 285,
+        "covered_records": 370,
+        "exact_repeats_removed": 192,
+        "grade_disagreements": 3,
+        "raw_rows": 562,
+        "unique_forecast_records": 370
+      },
+      "matrix": {
+        "-1->-1": 174,
+        "-1->0": 0,
+        "-1->1": 0,
+        "0->-1": 0,
+        "0->0": 0,
+        "0->1": 0,
+        "1->-1": 0,
+        "1->0": 3,
+        "1->1": 193
+      }
+    },
+    "late_2024": {
+      "counts": {
+        "archive_agrees_source_flag": 162,
+        "changed_keys": 2,
+        "covered_binary_flags": 162,
+        "covered_keys": 152,
+        "covered_records": 162,
+        "exact_repeats_removed": 336,
+        "grade_disagreements": 2,
+        "missing_scores": 256,
+        "raw_rows": 754,
+        "unique_forecast_records": 418
+      },
+      "matrix": {
+        "-1->-1": 79,
+        "-1->0": 0,
+        "-1->1": 0,
+        "0->-1": 0,
+        "0->0": 0,
+        "0->1": 0,
+        "1->-1": 0,
+        "1->0": 2,
+        "1->1": 81
+      }
+    }
+  },
+  "sha256": {
+    "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224"
+  }
+}
