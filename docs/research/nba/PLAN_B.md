@@ -401,3 +401,10 @@ Connected MOD-01/PLAN_B/job reads found no independent eligible empirical step s
 ## Manual recovery G02 — still no execution
 
 [G02checkpoint](https://github.com/jbergmann56/sports-betting/blob/528b9d61ac4af7abbc87821a94b1950e3eb81b61/docs/research/nba/manual-20261229/RECOVERY_CHECKPOINT_G02.md) records a second consecutive goalturn without meaningful analysis progress. One read-only connection probe returned no result;cell758terminated. No repair/control/dataanalysis/repeat/newsourceinventory/outcomequery. Byte-exact repeat remainsunverified;prior verifiednumericresults remainunchanged. All39statuses and158unpooledcaptures/2632historical/0untouched unchanged. Goal/jobremainactive;nextREC-01guarded recoveryorneworiginalevidence. Preserveclosednight8/9with2AMgap/manual-scheduleddistinction;do notreplayfixtures/cohorts asprogress.
+
+
+## Manual recovery G03 — external blocker, no new analysis
+
+[Blocked handoff](https://github.com/jbergmann56/sports-betting/blob/1c12ad86bd0901bc55974eda342e9a03bbb47e82/docs/research/nba/manual-20261229/RECOVERY_CHECKPOINT_G03_BLOCKED.md) records the third consecutive goalturn without meaningful analysis progress:briefconnectionprobe764returnednoresult,waitingcellterminated. No repair,dataread,controls,repeat,newinventory oroutcomes. Currentautomaticworkrequires externalexecutor recovery orneweligibleevidence;do notcontinueblindprobes/replayedfixtures. No stop_goalcontrolisavailable,so programmaticgoalstopcouldnotbeissuedorconfirmed. This limitation is explicit;do notclaim a successfulpause. The separatelyauthorized nightlyjob staysenabled/unchanged,nextDec29 22:00Central.
+
+Prior research remainsverifiedwithinitsrecordedscope;byte-exactpost-publicationrepeatsunverified. All39statuses,N158unpooled/2632historicalseparate/0untouched unchanged. Originalexecution/selection/nested/historicalavailability/prospectivegatesopen. Onrecovery useguardedexact-bytecopy/hash/repeatrecipebeforeclaimingpass; nooldcohort/audit/structuralmetricreplay. SamePage preservesbothheadings,closednight8/9with2AMgap,manualnotes/all39tasks. Frozenreleases/PlanAunchanged.
