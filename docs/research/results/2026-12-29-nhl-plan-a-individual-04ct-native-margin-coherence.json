@@ -1,0 +1,641 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "slot_ct": "2026-12-29T04:00:00-06:00",
+  "run_type": "04 CT work-mode addendum, native cross-market probability consistency",
+  "scope": "Individual NHL A3.12. Original A3.11 and A4–A5 status only.",
+  "heads": {
+    "PR99": "64bf3ccdd78b6a81f1e06c16990b5fb158d769d5",
+    "PR80_read_only": "4b637506479684bea15c2e011bfe552264a9b206",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "anchor": {
+    "commit": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "ahead": 91
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-21-nhl-plan-a-replay-input.json",
+      "commit": "64bf3ccdd78b6a81f1e06c16990b5fb158d769d5",
+      "sha256": "d1eff82951e921289c52bb7853f00c5ce4291c681c37e93b2cac53d3da78734c"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "64bf3ccdd78b6a81f1e06c16990b5fb158d769d5",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "64bf3ccdd78b6a81f1e06c16990b5fb158d769d5",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "51ed4850240fb6a25a9a75f3d72ff12481af08d3543c6e354576694891f8d258"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "2a20e18a72d5a73a210a8ccb642e2a9a7eb707deb81385ffff4ac43f8e658dfa"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-calendar-audit.json",
+      "commit": "64bf3ccdd78b6a81f1e06c16990b5fb158d769d5",
+      "sha256": "c1795644027456d761d2e7f9169483739f6a8e35f6b40f2c73c0654b3b79087b"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-plan-a-reconciled.json",
+      "commit": "64bf3ccdd78b6a81f1e06c16990b5fb158d769d5",
+      "sha256": "df71cca640f144de0246980437fefaa023bb51c5ae78f767680ec9be673153ac"
+    }
+  ],
+  "objective": "Check whether the same archived model snapshot's moneyline and main puck-line probabilities admit a nonnegative joint distribution over the puck-line favorite winning by two or more, winning by exactly one, and losing. Test whether mixed ML/PL performance on the preserved slate can be attributed to winning-margin probabilities.",
+  "population": {
+    "date_first": "2026-12-20",
+    "date_last": "2026-12-20",
+    "league_dates": 1,
+    "schedule_games": 9,
+    "unique_matched_games": 8,
+    "moneyline_puckline_model_vectors": 32,
+    "derived_distributions": 16,
+    "already_in_native_88_game_reconciliation": 8,
+    "additional_unique_games": 0,
+    "excluded": {
+      "game_id": "2026020577",
+      "rule": "Ottawa at Chicago has no eligible paired rows on the preserved later archive, and its scheduled start preceded this archive receipt. Do not mix it with another snapshot."
+    },
+    "observed_puck_line_favorite_2_plus_1_loss": [
+      3,
+      3,
+      2
+    ]
+  },
+  "identity_and_timing": {
+    "archive_sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927",
+    "preserved_utc": "2026-12-20T13:55:25.918674+00:00",
+    "earliest_included_scheduled_utc": "2026-12-20T18:00:00Z",
+    "history": "575 finals through December 19 as pinned in the replay fixture",
+    "line": "The magnitude is 1.5. The archived signed away line identifies one side laying 1.5 per game. Same final NHL score including OT or the NHL shootout goal. Away-positive line means the home team lays the goals.",
+    "comparator": "Historical Day-0 Champion label, exact NHL-ML-DAY0-V1-2026-10-25 and NHL-PL-DAY0-V1-2026-10-25",
+    "lead": "Week 8 Structural, exact V11 Legacy SegmentChampion (research) track for both markets. It remains the regular-season Week 8+ research lead.",
+    "totals": "V15 Conditional Count is a totals-only model and has no corresponding markets here. Both registered prospective totals endpoints remained sealed.",
+    "price_availability": "Original eligible price and issuance receipts for pricing-dependent analysis were not established. This is a retrospective archive-only probability check."
+  },
+  "methods": [
+    "Join same snapshot by physical NHL ID, ordered teams, date, model track, market and signed handicap. Verify both games and outcomes against the fixture's joined official finals; coerce the stored score strings to integers for comparison.",
+    "For side laying 1.5, let M be its moneyline win probability and S its cover probability. The ordered margin probabilities are S, M minus S, and one minus M. Require integer official margin, M at least S, complementary model probabilities on both sides of the ML and PL vectors, zero push and unit mass. No market price fields used.",
+    "Use summed three-category Brier, natural log loss and normalized ranked probability score. RPS is the mean of binary Brier for the ML and PL thresholds, equal to one-quarter the sum of the original three-state source Briers. Weight games equally. Recompute after omitting each game.",
+    "The joint log loss equals binary winner log loss plus conditional favorite-winning-margin loss on games where the favorite wins. Report the latter both divided by eight total games and by six favorite wins. Small sample and one date mean scores and omission ranges are descriptive only."
+  ],
+  "results": {
+    "coherent_distributions": 16,
+    "logical_violations": 0,
+    "minimum_derived_category_mass": 0.2127571255187411,
+    "metrics_day0": {
+      "favWins": 0.5897418367818474,
+      "favCovers": 0.3586009172782715,
+      "threeBrier": 0.7230226950860519,
+      "logLoss": 1.1757499841749965,
+      "oneGoalBrier": 0.2529003206370555,
+      "rps": 0.23506118722449815,
+      "oneGoal": 0.2311409195035759
+    },
+    "metrics_week8": {
+      "favWins": 0.6033914394247484,
+      "favCovers": 0.3505351102877621,
+      "threeBrier": 0.7356390268747656,
+      "logLoss": 1.206073431965542,
+      "oneGoalBrier": 0.26480688234934213,
+      "rps": 0.23541607226271175,
+      "oneGoal": 0.2528563291369864
+    },
+    "delta_week8_minus_day0": {
+      "favWins": 0.013649602642900938,
+      "favCovers": -0.008065806990509405,
+      "threeBrier": 0.012616331788713686,
+      "logLoss": 0.03032344779054541,
+      "oneGoalBrier": 0.011906561712286656,
+      "rps": 0.0003548850382135982,
+      "oneGoal": 0.02171540963341051
+    },
+    "game_omission_delta_ranges": {
+      "brier": [
+        0.008508908531506654,
+        0.01880793532077163
+      ],
+      "logLoss": [
+        0.02376319358940382,
+        0.03996612443415004
+      ],
+      "rps": [
+        -0.0017369890127879595,
+        0.002846993004949727
+      ],
+      "oneGoalBrier": [
+        0.009646643013586031,
+        0.014848367521748534
+      ]
+    },
+    "game_omission_deltas": [
+      {
+        "id": "2026020576",
+        "brier": 0.010882294435031747,
+        "logLoss": 0.02376319358940382,
+        "rps": 0.000617825710722858,
+        "oneGoalBrier": 0.009646643013586031
+      },
+      {
+        "id": "2026020580",
+        "brier": 0.00966361320614173,
+        "logLoss": 0.02478432652056073,
+        "rps": -0.00012885059529318954,
+        "oneGoalBrier": 0.009921314396728276
+      },
+      {
+        "id": "2026020578",
+        "brier": 0.008508908531506654,
+        "logLoss": 0.026015766984234467,
+        "rps": -0.0007845153208927147,
+        "oneGoalBrier": 0.010077939173292083
+      },
+      {
+        "id": "2026020579",
+        "brier": 0.01880793532077163,
+        "logLoss": 0.03996612443415004,
+        "rps": 0.002846993004949727,
+        "oneGoalBrier": 0.013113949310872175
+      },
+      {
+        "id": "2026020583",
+        "brier": 0.012889926011677266,
+        "logLoss": 0.03161194225890385,
+        "rps": 0.0001665128981883368,
+        "oneGoalBrier": 0.012556900215300537
+      },
+      {
+        "id": "2026020581",
+        "brier": 0.009046104882270978,
+        "logLoss": 0.026847871667667667,
+        "rps": -0.0017369890127879595,
+        "oneGoalBrier": 0.012520082907846897
+      },
+      {
+        "id": "2026020582",
+        "brier": 0.012956767843881,
+        "logLoss": 0.0316703914593397,
+        "rps": 0.000194735342481267,
+        "oneGoalBrier": 0.012567297158918411
+      },
+      {
+        "id": "2026020584",
+        "brier": 0.01817510407842937,
+        "logLoss": 0.03792796541010257,
+        "rps": 0.001663368278340488,
+        "oneGoalBrier": 0.014848367521748534
+      }
+    ],
+    "log_loss_decomposition": {
+      "d": {
+        "Day-0 Champion": {
+          "binary_ml_log_loss": 0.6074466846722215,
+          "conditional_margin_log_per_winner": 0.7577377326703667,
+          "conditional_margin_log_per_game": 0.568303299502775,
+          "conditional_margin_brier_per_winner": 0.280670062489806,
+          "conditional_fav_win_by_one_mean": 0.3925235846106152,
+          "conditional_winner_count": 6,
+          "by_realized_category_mean_probability": [
+            0.3291974725939313,
+            0.23419712680926597,
+            0.42792435454260275
+          ]
+        },
+        "Week 8 Structural": {
+          "binary_ml_log_loss": 0.6068988544496563,
+          "conditional_margin_log_per_winner": 0.7988994366878472,
+          "conditional_margin_log_per_game": 0.5991745775158854,
+          "conditional_margin_brier_per_winner": 0.30138707230727463,
+          "conditional_fav_win_by_one_mean": 0.41581240038134787,
+          "conditional_winner_count": 6,
+          "by_realized_category_mean_probability": [
+            0.31942848653817524,
+            0.23299781729486801,
+            0.40391728098899754
+          ]
+        }
+      },
+      "dif": {
+        "binary_ml_log_loss": -0.0005478302225652154,
+        "conditional_margin_log_per_winner": 0.04116170401748054,
+        "conditional_margin_log_per_game": 0.030871278013110404,
+        "conditional_margin_brier_per_winner": 0.0207170098174686,
+        "conditional_fav_win_by_one_mean": 0.023288815770732663,
+        "conditional_winner_count": 0
+      }
+    },
+    "rows": [
+      {
+        "game_id": "2026020576",
+        "date": "2026-12-20",
+        "match": "PHI @ BOS",
+        "scheduled_start_utc": "2026-12-20T18:00:00Z",
+        "final": [
+          4,
+          1
+        ],
+        "signed_away_pl": -1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.5432711569065223,
+            "awayPL": 0.27310160447289134,
+            "favWins": 0.5432711569065223,
+            "favCovers": 0.27310160447289134,
+            "bucket": 0,
+            "prob": [
+              0.27310160447289134,
+              0.27016955243363094,
+              0.4567288430934777
+            ],
+            "threeBrier": 0.80997410059558,
+            "logLoss": 1.2979113754816862,
+            "oneGoalBrier": 0.07299158706218846,
+            "rps": 0.36849125676669575
+          },
+          "Day-0 Champion": {
+            "awayML": 0.5074958047663746,
+            "awayPL": 0.2947386792476335,
+            "favWins": 0.5074958047663746,
+            "favCovers": 0.2947386792476335,
+            "bucket": 0,
+            "prob": [
+              0.2947386792476335,
+              0.2127571255187411,
+              0.49250419523362543
+            ],
+            "threeBrier": 0.7852195073310909,
+            "logLoss": 1.2216661482831495,
+            "oneGoalBrier": 0.04526559445899735,
+            "rps": 0.3699769564360468
+          }
+        }
+      },
+      {
+        "game_id": "2026020580",
+        "date": "2026-12-20",
+        "match": "DAL @ WPG",
+        "scheduled_start_utc": "2026-12-20T22:00:00Z",
+        "final": [
+          5,
+          3
+        ],
+        "signed_away_pl": -1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.5943367608929271,
+            "awayPL": 0.3024452785092381,
+            "favWins": 0.5943367608929271,
+            "favCovers": 0.3024452785092381,
+            "bucket": 0,
+            "prob": [
+              0.3024452785092381,
+              0.291891482383689,
+              0.4056632391070729
+            ],
+            "threeBrier": 0.7363458905250441,
+            "logLoss": 1.1958549153652873,
+            "oneGoalBrier": 0.08520063748814743,
+            "rps": 0.3255726265184483
+          },
+          "Day-0 Champion": {
+            "awayML": 0.5677980576752897,
+            "awayPL": 0.3240823532839803,
+            "favWins": 0.5677980576752897,
+            "favCovers": 0.3240823532839803,
+            "bucket": 0,
+            "prob": [
+              0.3240823532839803,
+              0.2437157043913094,
+              0.4322019423247103
+            ],
+            "threeBrier": 0.7030605286583264,
+            "logLoss": 1.12675761868485,
+            "oneGoalBrier": 0.05939734456695211,
+            "rps": 0.3218315920456871
+          }
+        }
+      },
+      {
+        "game_id": "2026020578",
+        "date": "2026-12-20",
+        "match": "TBL @ DET",
+        "scheduled_start_utc": "2026-12-20T22:00:00Z",
+        "final": [
+          1,
+          4
+        ],
+        "signed_away_pl": -1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.5728856733256893,
+            "awayPL": 0.2928016726392171,
+            "favWins": 0.5728856733256893,
+            "favCovers": 0.2928016726392171,
+            "bucket": 2,
+            "prob": [
+              0.2928016726392171,
+              0.2800840006864722,
+              0.4271143266743107
+            ],
+            "threeBrier": 0.4923778616426914,
+            "logLoss": 0.8507035576225913,
+            "oneGoalBrier": 0.07844704744053976,
+            "rps": 0.2069654071010758
+          },
+          "Day-0 Champion": {
+            "awayML": 0.5462579182245106,
+            "awayPL": 0.3144387474139593,
+            "favWins": 0.5462579182245106,
+            "favCovers": 0.3144387474139593,
+            "bucket": 2,
+            "prob": [
+              0.3144387474139593,
+              0.23181917081055137,
+              0.45374208177548936
+            ],
+            "threeBrier": 0.4510095670535274,
+            "logLoss": 0.790226344187871,
+            "oneGoalBrier": 0.05374012795529159,
+            "rps": 0.1986347195491179
+          }
+        }
+      },
+      {
+        "game_id": "2026020579",
+        "date": "2026-12-20",
+        "match": "LAK @ BUF",
+        "scheduled_start_utc": "2026-12-20T23:00:00Z",
+        "final": [
+          2,
+          5
+        ],
+        "signed_away_pl": 1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.3807202353036844,
+            "awayPL": 0.6172614233676037,
+            "favWins": 0.6192797646963156,
+            "favCovers": 0.3827385766323963,
+            "bucket": 0,
+            "prob": [
+              0.3827385766323963,
+              0.23654118806391933,
+              0.3807202353036844
+            ],
+            "threeBrier": 0.5819112959981834,
+            "logLoss": 0.960403090396206,
+            "oneGoalBrier": 0.05595173365069045,
+            "rps": 0.26297978117374643
+          },
+          "Day-0 Champion": {
+            "awayML": 0.40210662730971614,
+            "awayPL": 0.6312286147498198,
+            "favWins": 0.5978933726902839,
+            "favCovers": 0.36877138525018016,
+            "bucket": 0,
+            "prob": [
+              0.36877138525018016,
+              0.2291219874401037,
+              0.40210662730971614
+            ],
+            "threeBrier": 0.6126361889338745,
+            "logLoss": 0.997578379110895,
+            "oneGoalBrier": 0.05249688512850304,
+            "rps": 0.28006965190268573
+          }
+        }
+      },
+      {
+        "game_id": "2026020583",
+        "date": "2026-12-20",
+        "match": "ANA @ EDM",
+        "scheduled_start_utc": "2026-12-21T00:00:00Z",
+        "final": [
+          2,
+          3
+        ],
+        "signed_away_pl": 1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.4165334370594297,
+            "awayPL": 0.6359763970934997,
+            "favWins": 0.5834665629405703,
+            "favCovers": 0.36402360290650027,
+            "bucket": 1,
+            "prob": [
+              0.36402360290650027,
+              0.21944296003407004,
+              0.4165334370594297
+            ],
+            "threeBrier": 0.9152825803019456,
+            "logLoss": 1.516662943407719,
+            "oneGoalBrier": 0.6092692926403743,
+            "rps": 0.15300664383078563
+          },
+          "Day-0 Champion": {
+            "awayML": 0.4171456953030462,
+            "awayPL": 0.6413138188960599,
+            "favWins": 0.5828543046969539,
+            "favCovers": 0.3586861811039401,
+            "bucket": 1,
+            "prob": [
+              0.3586861811039401,
+              0.22416812359301375,
+              0.4171456953030461
+            ],
+            "threeBrier": 0.9045814080739756,
+            "logLoss": 1.4953589568956833,
+            "oneGoalBrier": 0.6019151004491852,
+            "rps": 0.15133315381239518
+          }
+        }
+      },
+      {
+        "game_id": "2026020581",
+        "date": "2026-12-20",
+        "match": "NSH @ NJD",
+        "scheduled_start_utc": "2026-12-21T00:00:00Z",
+        "final": [
+          3,
+          2
+        ],
+        "signed_away_pl": 1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.3807202353036844,
+            "awayPL": 0.6258911929472598,
+            "favWins": 0.6192797646963156,
+            "favCovers": 0.3741088070527402,
+            "bucket": 2,
+            "prob": [
+              0.3741088070527402,
+              0.24517095764357544,
+              0.3807202353036844
+            ],
+            "threeBrier": 0.5835736249486163,
+            "logLoss": 0.9656904641202916,
+            "oneGoalBrier": 0.06010879847186786,
+            "rps": 0.2617324132383742
+          },
+          "Day-0 Champion": {
+            "awayML": 0.40210662730971614,
+            "awayPL": 0.6312286147498198,
+            "favWins": 0.5978933726902839,
+            "favCovers": 0.36877138525018016,
+            "bucket": 2,
+            "prob": [
+              0.36877138525018016,
+              0.2291219874401037,
+              0.40210662730971614
+            ],
+            "threeBrier": 0.5459657048148026,
+            "logLoss": 0.9110379834696027,
+            "oneGoalBrier": 0.05249688512850304,
+            "rps": 0.24673440984314973
+          }
+        }
+      },
+      {
+        "game_id": "2026020582",
+        "date": "2026-12-20",
+        "match": "NYR @ NYI",
+        "scheduled_start_utc": "2026-12-21T00:00:00Z",
+        "final": [
+          3,
+          4
+        ],
+        "signed_away_pl": 1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.44490587203382836,
+            "awayPL": 0.6673229984619831,
+            "favWins": 0.5550941279661716,
+            "favCovers": 0.33267700153801694,
+            "bucket": 1,
+            "prob": [
+              0.33267700153801694,
+              0.2224171264281547,
+              0.44490587203382836
+            ],
+            "threeBrier": 0.9132503475947553,
+            "logLoss": 1.5032007122497817,
+            "oneGoalBrier": 0.6046351252722484,
+            "rps": 0.1543076111612535
+          },
+          "Day-0 Champion": {
+            "awayML": 0.4455470301151631,
+            "awayPL": 0.6726604202645431,
+            "favWins": 0.5544529698848368,
+            "favCovers": 0.3273395797354569,
+            "bucket": 1,
+            "prob": [
+              0.3273395797354569,
+              0.22711339014937992,
+              0.44554703011516317
+            ],
+            "threeBrier": 0.9030170681922123,
+            "logLoss": 1.482305870140796,
+            "oneGoalBrier": 0.5973537116863846,
+            "rps": 0.15283167825291383
+          }
+        }
+      },
+      {
+        "game_id": "2026020584",
+        "date": "2026-12-20",
+        "match": "SEA @ COL",
+        "scheduled_start_utc": "2026-12-21T01:00:00Z",
+        "final": [
+          4,
+          5
+        ],
+        "signed_away_pl": 1.5,
+        "forecasts": {
+          "Week 8 Structural": {
+            "awayML": 0.2604822960265243,
+            "awayPL": 0.5176156614489036,
+            "favWins": 0.7395177039734757,
+            "favCovers": 0.4823843385510964,
+            "bucket": 1,
+            "prob": [
+              0.4823843385510964,
+              0.2571333654223793,
+              0.2604822960265243
+            ],
+            "threeBrier": 0.852396513391309,
+            "logLoss": 1.3581603970807707,
+            "oneGoalBrier": 0.5518508367686803,
+            "rps": 0.15027283831131433
+          },
+          "Day-0 Champion": {
+            "awayML": 0.236711106373754,
+            "awayPL": 0.4880209730591583,
+            "favWins": 0.763288893626246,
+            "favCovers": 0.5119790269408417,
+            "bucket": 1,
+            "prob": [
+              0.5119790269408417,
+              0.2513098666854042,
+              0.23671110637375403
+            ],
+            "threeBrier": 0.878691587630605,
+            "logLoss": 1.3810685726271248,
+            "oneGoalBrier": 0.5605369157226272,
+            "rps": 0.15907733595398893
+          }
+        }
+      }
+    ],
+    "day_level_uncertainty_interval": null,
+    "priced_return_metrics": null,
+    "new_prospective_scores": 0
+  },
+  "validation": {
+    "same_archive_matchups": 8,
+    "verified_model_market_rows": 32,
+    "deduplicate_by_game": true,
+    "complement_and_no_push": true,
+    "official_finals_numerically_verified": true,
+    "threshold_rps_and_binary_log_loss_max_replay_error": 2.7755575615628914e-17,
+    "conditional_log_loss_additivity_1e_12": true,
+    "prior_four_am_receipt_verified_by_commit": true,
+    "prior_four_am_ci": "Research path guard and Verify repository contracts succeeded"
+  },
+  "finding": "The frozen ML and PL vectors are logically coherent across this slate. Day-0's lower margin log loss persists in all eight leave-one-game-out checks. Week 8 slightly lowers binary winner log loss, but conditional winning-margin error more than offsets it. The RPS difference is small and reverses under omission. One slate and already studied games support a diagnosis only.",
+  "plan": {
+    "A3_11": "Previously graded seven Dec 28 external pairs. December 29 11-game external panel remains frozen awaiting verified actual starts and official finals.",
+    "A3_12": "Cross-market consistency established for eight historic games only. December 29 still 0 of 11 native at the latest #80 snapshot 03:46:04 CT. Until December 28, 5 of 41 native ordered pairs, four at exact 6.5, one occupied week each. December 15 and 16 original refresh16 output digests and December 21 original feature bytes remain open. Requested Dec 21 games resolved in the prior plan.",
+    "A4": "Still requires original approval, exposure state, chronology and independent validation.",
+    "A5": "Still requires dated v0.1 rules, dispatch order, original market evidence and timely issuance before replay."
+  },
+  "decision": "Keep Week 8 lead and historical roles. Record narrower single-date evidence of conditional margin error. The existing scores and model roles require no revision.",
+  "next": "Check newly available original Dec 29 same-line native Day-0/V15 pairs and timestamps before each start, beginning with scheduled 6 PM CT start. Verify official starts and finals before grading the 11-game publisher panel. Continue only new historical source recovery."
+}
