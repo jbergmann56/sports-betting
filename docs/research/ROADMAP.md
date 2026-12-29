@@ -257,3 +257,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Replay all 4,198 historical structural totals and distinguish market-specific timing from common challenger coverage](decisions/2026-12-29-nhl-structural-totals-replay.md).
 
 [Verify price-specific totals, push handling and two-sided training provenance across the original and V3 archives](decisions/2026-12-29-nhl-price-totals-replay.md).
+
+[Replay ML/PL forecasts and reconcile six-book selections and training populations](decisions/2026-12-29-nhl-ml-pl-editions-replay.md).
