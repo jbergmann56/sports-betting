@@ -1,0 +1,4095 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T21:52:25.851Z",
+  "checkpoint_ct": "2026-12-29 15:52 America/Chicago",
+  "verified_head_before": "b677c2a4af6c3235779cc2a5be9550fff6b41df0",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "10f62184c06c85fb63880d16daa210f007f3661a",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 individual NHL totals. Within-cohort club-omission sensitivity. No A4 or A5 evaluation.",
+  "hypothesis": "The previously observed December 11–19 totals comparisons may depend on recurring clubs. Test whether each paired model contrast persists when every game involving one NHL club is removed, without adding any forecast or result.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec29-official-feature-history-1544ct.json",
+      "commit": "b677c2a4af6c3235779cc2a5be9550fff6b41df0",
+      "sha256": "48e4f25b5f9c95958c663028736d3f0789e688f8651908d4b3a67d8c25891c8f"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "b677c2a4af6c3235779cc2a5be9550fff6b41df0",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "b677c2a4af6c3235779cc2a5be9550fff6b41df0",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "b677c2a4af6c3235779cc2a5be9550fff6b41df0",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "b677c2a4af6c3235779cc2a5be9550fff6b41df0",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-pl-v1-timing-results.md",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "04181413ed65e62949ac804b80c331a833ea00d422b2aa9b53fc1727dbce6906"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-schema-market-results.md",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "7a474c90914f0a434e2cda752629eb15c7806efeb171899c2a8236306ded5af2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "71ddbf2ed498c0636ffe4019dd13ed7d4cf9283cf9a3439f90d28f144d305d0e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T212942Z.csv",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "8307ddc26efe87b37ccd3d8c2ceff57f229505b229a770a679af19f431a47e97"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-workbook-forecast-results.md",
+      "commit": "10f62184c06c85fb63880d16daa210f007f3661a",
+      "sha256": "2618aaa477a09ea664237b035b2f0edafd11a45673968d2c1903d716d32ac7b0"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "10f62184c06c85fb63880d16daa210f007f3661a",
+      "sha256": "24b72ee7d4f93939b4f41adab8d990002dee239e375e9decb3685b66f0a7936e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T214139Z.csv",
+      "commit": "10f62184c06c85fb63880d16daa210f007f3661a",
+      "sha256": "dd1e21ebdaf6d1eff01574f425d0f4a14e6f335aaa7aae0668b7643ab705459b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-december-65-push-direction-1251ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "c0ca9464904fab3834d53f84e1c80f4230c41a983bdac56825e8f53428ed513a"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-official-start-and-settlement-1322ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "613717875ee420003a61ffe3d98b69100b28f0438271d13879cacc3de32e0c58"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-conditional-score-identification-1244ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "00d9cc39009bd2a124946984d9ba470948e683136b85f62657d583852e74f8ee"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_games.csv",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "d3c8781748cff92b0c3e36284ee7c60ffa908fc4b2a12930c1a9d0928e09e9e3"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-exact-total-date-weight-sensitivity-1516ct.json",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "78414186a02e979c72197ab2038e60fbbdab06507053abbe5df4b4c7f1a09261"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-exact-line-push-variation-1524ct.json",
+      "commit": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+      "sha256": "b0d0cdf9771a94fe683dc8c806512d8037bd14b1b06f1e09e1ad027cc7b0af56"
+    }
+  ],
+  "releases": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25 as the common baseline",
+    "week8": "Week 8 Structural under historical archive label Legacy SegmentChampion (research), the user-selected Week 8+ individual comparison lead",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, individual totals only"
+  },
+  "dates_and_coverage": {
+    "start": "2026-12-11",
+    "end": "2026-12-19",
+    "scheduled": 66,
+    "paired": 65,
+    "league_dates": 9,
+    "clubs": 32,
+    "common_games_already_in_previous_evaluation": 65,
+    "exact_total_counts": {
+      "5.5": 6,
+      "6.0": 25,
+      "6.5": 31,
+      "7.0": 3
+    },
+    "conditional_decisions_exact_6": 23,
+    "exact_7_pushes": 1,
+    "excluded": "Chicago at Ottawa, Dec 18, ID 2026020560 lacks archived forecasts. Use only matched original lines and exclude alternate totals, superseded editions and prospective outcomes. The four source ZIPs for 30 Git fixture games are unavailable. These fixtures are archived presence evidence.",
+    "new_scored_games": 0
+  },
+  "chronology": {
+    "original_cutoff_by_date": {
+      "2026-12-11": {
+        "run_start_utc": "2026-12-11T19:30:48.532570+00:00",
+        "first_scheduled_start_utc": "2026-12-12T00:00:00Z",
+        "n": 4
+      },
+      "2026-12-12": {
+        "run_start_utc": "2026-12-12T17:42:23.577932+00:00",
+        "first_scheduled_start_utc": "2026-12-12T18:00:00Z",
+        "n": 13
+      },
+      "2026-12-13": {
+        "run_start_utc": "2026-12-13T17:35:24.797740+00:00",
+        "first_scheduled_start_utc": "2026-12-13T18:00:00Z",
+        "n": 4
+      },
+      "2026-12-14": {
+        "run_start_utc": "2026-12-14T17:41:22.727560+00:00",
+        "first_scheduled_start_utc": "2026-12-14T19:00:00Z",
+        "n": 5
+      },
+      "2026-12-15": {
+        "run_start_utc": "2026-12-15T22:26:44.496527+00:00",
+        "first_scheduled_start_utc": "2026-12-16T00:00:00Z",
+        "n": 11
+      },
+      "2026-12-16": {
+        "run_start_utc": "2026-12-16T14:25:57.696024+00:00",
+        "first_scheduled_start_utc": "2026-12-17T00:30:00Z",
+        "n": 4
+      },
+      "2026-12-17": {
+        "run_start_utc": "2026-12-17T18:24:03.310764+00:00",
+        "first_scheduled_start_utc": "2026-12-18T00:00:00Z",
+        "n": 8
+      },
+      "2026-12-18": {
+        "run_start_utc": "2026-12-18T19:18:41.947854+00:00",
+        "first_scheduled_start_utc": "2026-12-19T00:00:00Z",
+        "n": 7
+      },
+      "2026-12-19": {
+        "run_start_utc": "2026-12-19T15:47:44.187240+00:00",
+        "first_scheduled_start_utc": "2026-12-19T17:00:00Z",
+        "n": 9
+      }
+    },
+    "feature_edition": "Use the original receipt-selected edition per league date, with no later forecast substitutions. The same forecast snapshot is used in each deletion for each game.",
+    "quote_and_issuance": "Archive run clocks precede verified actual starts. Original independently timed quote observation and release issuance remain unavailable."
+  },
+  "method": [
+    "Reuse the 65 official finals and unchanged primary per-game probability vectors. Confirm game ID, exact line, ordered clubs, league date, recorded archive run, observed start chronology and settled label. Include the verified official shootout settlement.",
+    "Calculate mean paired model loss minus Day-0 on the same rows for each full cohort. For every club present in a cohort, remove all games involving it, across home and away appearances, and recalculate the paired difference. No re-estimation of the underlying probability models.",
+    "Separate push log loss from conditional Over/Under log loss by exact total. Conditional direction excludes pushes. Report ordered loss and joint log alongside those components. Record the one exact-line omission that leaves no conditional observations; that estimate is unavailable.",
+    "Cross-check every retained difference against full sum minus omitted sum divided by the kept denominator. Match the existing game-weighted baselines at numerical precision. Count a sign reversal only if both signs are nonzero at tolerance 1e-12."
+  ],
+  "results": {
+    "summary": {
+      "all": {
+        "ordered": {
+          "n": 65,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.24683506661631435,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.000923950490136849,
+              "minimum": {
+                "club": "UTA",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": -0.0011462356846586562,
+                "change": -0.0020701861747955052,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "BOS",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": 0.002660353391883836,
+                "change": 0.0017364029017469871,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 4,
+                  "delta": -0.000551747443791812
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 5,
+                  "delta": -0.0007046016946139035
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 4,
+                  "delta": -0.0002565556842968003
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 5,
+                  "delta": -0.0000073216459600534505
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 4,
+                  "delta": -0.0009015031640848266
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 5,
+                  "delta": -0.0004983236951944525
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 5,
+                  "delta": -0.0011462356846586562
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 4,
+                  "delta": -0.0009617423055239649
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 3,
+                  "delta": -0.0003056560315555288
+                }
+              ],
+              "n_favorable": 9,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.00298581742584987,
+              "minimum": {
+                "club": "SEA",
+                "deleted": 4,
+                "remaining": 61,
+                "delta": -0.005385163145948424,
+                "change": -0.0023993457200985535,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "ANA",
+                "deleted": 4,
+                "remaining": 61,
+                "delta": 0.0010468197693735382,
+                "change": 0.004032637195223408,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 4,
+                  "delta": 0.0010468197693735382
+                }
+              ],
+              "n_favorable": 31,
+              "n_tied": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 65,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.1691544736022613,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": -0.015758466166508677,
+              "minimum": {
+                "club": "DET",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": -0.022962192786682458,
+                "change": -0.007203726620173781,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": 0.02142951502007683,
+                "change": 0.037187981186585506,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 4,
+                  "delta": 0.011707588223746596
+                },
+                {
+                  "club": "TOR",
+                  "n_removed": 5,
+                  "delta": 0.02142951502007683
+                }
+              ],
+              "n_favorable": 30,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.016504282456371935,
+              "minimum": {
+                "club": "DET",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": -0.022753752730470058,
+                "change": -0.006249470274098123,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": 0.017597265634467688,
+                "change": 0.03410154809083962,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 4,
+                  "delta": 0.009509591842544405
+                },
+                {
+                  "club": "TOR",
+                  "n_removed": 5,
+                  "delta": 0.017597265634467688
+                }
+              ],
+              "n_favorable": 30,
+              "n_tied": 0
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 62,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.6885259206508207,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.0033125071301164646,
+              "minimum": {
+                "club": "ANA",
+                "deleted": 3,
+                "remaining": 59,
+                "delta": -0.0017192843425662568,
+                "change": -0.005031791472682722,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "BOS",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.007437803065827307,
+                "change": 0.004125295935710842,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 3,
+                  "delta": -0.0017192843425662568
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 4,
+                  "delta": -0.00021371923913698527
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 4,
+                  "delta": -0.00019941003629136213
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 5,
+                  "delta": -0.0010544847493579594
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 4,
+                  "delta": -0.00044322547293520743
+                }
+              ],
+              "n_favorable": 5,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.00789332654923,
+              "minimum": {
+                "club": "SEA",
+                "deleted": 4,
+                "remaining": 58,
+                "delta": -0.013086299397317026,
+                "change": -0.0051929728480870265,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "ANA",
+                "deleted": 3,
+                "remaining": 59,
+                "delta": 0.0007594618690333197,
+                "change": 0.00865278841826332,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 3,
+                  "delta": 0.0007594618690333197
+                }
+              ],
+              "n_favorable": 31,
+              "n_tied": 0
+            }
+          }
+        },
+        "joint_log": {
+          "n": 65,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.8259022748384287,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": -0.012598843980859116,
+              "minimum": {
+                "club": "VAN",
+                "deleted": 4,
+                "remaining": 61,
+                "delta": -0.019887601905388515,
+                "change": -0.007288757924529399,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": 0.02392623182643112,
+                "change": 0.03652507580729024,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 4,
+                  "delta": 0.010044673859625139
+                },
+                {
+                  "club": "TOR",
+                  "n_removed": 5,
+                  "delta": 0.02392623182643112
+                }
+              ],
+              "n_favorable": 30,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.02403330162640669,
+              "minimum": {
+                "club": "CBJ",
+                "deleted": 5,
+                "remaining": 60,
+                "delta": -0.033724110333490744,
+                "change": -0.009690808707084053,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "ANA",
+                "deleted": 4,
+                "remaining": 61,
+                "delta": 0.010244153322429101,
+                "change": 0.034277454948835794,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 4,
+                  "delta": 0.010244153322429101
+                },
+                {
+                  "club": "TOR",
+                  "n_removed": 5,
+                  "delta": 0.01003740631713746
+                }
+              ],
+              "n_favorable": 30,
+              "n_tied": 0
+            }
+          }
+        }
+      },
+      "excluding_7": {
+        "ordered": {
+          "n": 62,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.24789497237003646,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.0003398059108235921,
+              "minimum": {
+                "club": "UTA",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": -0.0018905781836377512,
+                "change": -0.0022303840944613434,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "BUF",
+                "deleted": 3,
+                "remaining": 59,
+                "delta": 0.0021434056390569355,
+                "change": 0.0018035997282333433,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 1,
+                  "delta": -0.000551747443791812
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 5,
+                  "delta": -0.0014257002993801173
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 4,
+                  "delta": -0.0009420467608609877
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 5,
+                  "delta": -0.0006917213007971171
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 4,
+                  "delta": -0.001620353593051843
+                },
+                {
+                  "club": "NSH",
+                  "n_removed": 3,
+                  "delta": -0.0006018414871076818
+                },
+                {
+                  "club": "NYI",
+                  "n_removed": 4,
+                  "delta": -0.00033322392592566834
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 5,
+                  "delta": -0.001208565563149116
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 5,
+                  "delta": -0.0018905781836377512
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 3,
+                  "delta": -0.0007576694462227945
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 3,
+                  "delta": -0.0009820252431233095
+                },
+                {
+                  "club": "WSH",
+                  "n_removed": 4,
+                  "delta": -0.0004031002810737252
+                }
+              ],
+              "n_favorable": 12,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.000036473379965931157,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 3,
+                "remaining": 59,
+                "delta": -0.003253349863212524,
+                "change": -0.003216876483246593,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "UTA",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.0033465143829706986,
+                "change": 0.0033829877629366297,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 1,
+                  "delta": 0.0010468197693735382
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 5,
+                  "delta": 0.000860350235652778
+                },
+                {
+                  "club": "DAL",
+                  "n_removed": 4,
+                  "delta": 0.0020857333628396084
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 4,
+                  "delta": 0.0013904634435968598
+                },
+                {
+                  "club": "FLA",
+                  "n_removed": 4,
+                  "delta": 0.0003775478736141318
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 5,
+                  "delta": 0.001201669533349528
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 4,
+                  "delta": 0.0016239043024086645
+                },
+                {
+                  "club": "NSH",
+                  "n_removed": 3,
+                  "delta": 0.0002604000881161581
+                },
+                {
+                  "club": "NYI",
+                  "n_removed": 4,
+                  "delta": 0.0009726674126433422
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 5,
+                  "delta": 0.0014005381115217966
+                },
+                {
+                  "club": "PHI",
+                  "n_removed": 4,
+                  "delta": 0.0008927753617527124
+                },
+                {
+                  "club": "PIT",
+                  "n_removed": 4,
+                  "delta": 0.000596394283442622
+                },
+                {
+                  "club": "TOR",
+                  "n_removed": 4,
+                  "delta": 0.0004682903344750621
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 5,
+                  "delta": 0.0033465143829706986
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 3,
+                  "delta": 0.0007217295104455305
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 3,
+                  "delta": 0.001666475060300718
+                },
+                {
+                  "club": "WSH",
+                  "n_removed": 4,
+                  "delta": 0.0007171937272649739
+                }
+              ],
+              "n_favorable": 15,
+              "n_tied": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 62,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.11431830516181271,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.01151875615562165,
+              "minimum": {
+                "club": "DET",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.006328624829309793,
+                "change": -0.0051901313263118575,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TBL",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.017925004639301047,
+                "change": 0.006406248483679397,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": 0.00935621132895498,
+              "minimum": {
+                "club": "DET",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.005046285933880367,
+                "change": -0.004309925395074612,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "NYR",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.014890999412168206,
+                "change": 0.005534788083213227,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 60,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.6906350863082237,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.00014498473121255887,
+              "minimum": {
+                "club": "UTA",
+                "deleted": 5,
+                "remaining": 55,
+                "delta": -0.004668763434688563,
+                "change": -0.004813748165901122,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "BUF",
+                "deleted": 3,
+                "remaining": 57,
+                "delta": 0.004198815720975486,
+                "change": 0.004053830989762927,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 1,
+                  "delta": -0.0017192843425662568
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 5,
+                  "delta": -0.0031968108185976233
+                },
+                {
+                  "club": "COL",
+                  "n_removed": 4,
+                  "delta": -0.00030684260417777686
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 4,
+                  "delta": -0.002665508947399372
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 5,
+                  "delta": -0.001891100577606274
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 4,
+                  "delta": -0.0037334298940073646
+                },
+                {
+                  "club": "NSH",
+                  "n_removed": 3,
+                  "delta": -0.001835161265686814
+                },
+                {
+                  "club": "NYI",
+                  "n_removed": 4,
+                  "delta": -0.0015049281949733654
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 4,
+                  "delta": -0.003718609648202969
+                },
+                {
+                  "club": "OTT",
+                  "n_removed": 2,
+                  "delta": -0.00019660951766970107
+                },
+                {
+                  "club": "PIT",
+                  "n_removed": 4,
+                  "delta": -0.00004632464951451991
+                },
+                {
+                  "club": "TOR",
+                  "n_removed": 3,
+                  "delta": -0.0008223394704072165
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 5,
+                  "delta": -0.004668763434688563
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 3,
+                  "delta": -0.002184736373706178
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 3,
+                  "delta": -0.0026146403362769686
+                },
+                {
+                  "club": "WSH",
+                  "n_removed": 4,
+                  "delta": -0.0016489540346288575
+                }
+              ],
+              "n_favorable": 16,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.0014654610192357531,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 3,
+                "remaining": 57,
+                "delta": -0.008283592076631315,
+                "change": -0.006818131057395562,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "UTA",
+                "deleted": 5,
+                "remaining": 55,
+                "delta": 0.005824577550804067,
+                "change": 0.0072900385700398205,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 1,
+                  "delta": 0.0007594618690333197
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 5,
+                  "delta": 0.0002901406658032987
+                },
+                {
+                  "club": "DAL",
+                  "n_removed": 4,
+                  "delta": 0.00303243419436944
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 4,
+                  "delta": 0.0017171385424712316
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 5,
+                  "delta": 0.0012730677945721025
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 4,
+                  "delta": 0.0021844142766220464
+                },
+                {
+                  "club": "NYI",
+                  "n_removed": 4,
+                  "delta": 0.001105463625801047
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 4,
+                  "delta": 0.0007108918533594716
+                },
+                {
+                  "club": "PIT",
+                  "n_removed": 4,
+                  "delta": 0.0001249600727976185
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 5,
+                  "delta": 0.005824577550804067
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 3,
+                  "delta": 0.00004447827752866266
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 3,
+                  "delta": 0.002024166478421273
+                },
+                {
+                  "club": "WSH",
+                  "n_removed": 4,
+                  "delta": 0.0003239016201284183
+                }
+              ],
+              "n_favorable": 19,
+              "n_tied": 0
+            }
+          }
+        },
+        "joint_log": {
+          "n": 62,
+          "observed_dates": 9,
+          "clubs": 32,
+          "admissible_omissions": 32,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.7826748402988032,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.011659063960020904,
+              "minimum": {
+                "club": "MIN",
+                "deleted": 4,
+                "remaining": 58,
+                "delta": 0.0062668848692237844,
+                "change": -0.005392179090797119,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TBL",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.0204254825582161,
+                "change": 0.008766418598195196,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": 0.007938023245823612,
+              "minimum": {
+                "club": "CBJ",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.0005416741569834114,
+                "change": -0.007396349088840201,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "NYR",
+                "deleted": 5,
+                "remaining": 57,
+                "delta": 0.015589419478626649,
+                "change": 0.007651396232803037,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            }
+          }
+        }
+      },
+      "6.0": {
+        "ordered": {
+          "n": 25,
+          "observed_dates": 9,
+          "clubs": 24,
+          "admissible_omissions": 24,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.25458056597568907,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.0032633516625644498,
+              "minimum": {
+                "club": "CGY",
+                "deleted": 2,
+                "remaining": 23,
+                "delta": 0.001773980043600869,
+                "change": -0.0014893716189635807,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "PHI",
+                "deleted": 3,
+                "remaining": 22,
+                "delta": 0.004457273094889435,
+                "change": 0.0011939214323249854,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.001690311999887999,
+              "minimum": {
+                "club": "CBJ",
+                "deleted": 4,
+                "remaining": 21,
+                "delta": -0.005727725353820228,
+                "change": -0.004037413353932229,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "NYI",
+                "deleted": 2,
+                "remaining": 23,
+                "delta": 0.0012796933446527093,
+                "change": 0.002970005344540708,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "NYI",
+                  "n_removed": 2,
+                  "delta": 0.0012796933446527093
+                },
+                {
+                  "club": "PIT",
+                  "n_removed": 1,
+                  "delta": 0.00010420643371249899
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 1,
+                  "delta": 0.000019806105139461478
+                }
+              ],
+              "n_favorable": 21,
+              "n_tied": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 25,
+          "observed_dates": 9,
+          "clubs": 24,
+          "admissible_omissions": 24,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.28350939680129555,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.028566515265941693,
+              "minimum": {
+                "club": "DET",
+                "deleted": 5,
+                "remaining": 20,
+                "delta": 0.01803658076353291,
+                "change": -0.010529934502408782,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TBL",
+                "deleted": 3,
+                "remaining": 22,
+                "delta": 0.04644205747455272,
+                "change": 0.017875542208611025,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": 0.023203404095808348,
+              "minimum": {
+                "club": "DET",
+                "deleted": 5,
+                "remaining": 20,
+                "delta": 0.014381914911559046,
+                "change": -0.008821489184249302,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "NYR",
+                "deleted": 3,
+                "remaining": 22,
+                "delta": 0.038581225749708535,
+                "change": 0.015377821653900187,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 23,
+          "observed_dates": 8,
+          "clubs": 24,
+          "admissible_omissions": 24,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.7079391165470237,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.005733311590272692,
+              "minimum": {
+                "club": "NYI",
+                "deleted": 2,
+                "remaining": 21,
+                "delta": 0.0018829269836883415,
+                "change": -0.0038503846065843506,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "CBJ",
+                "deleted": 4,
+                "remaining": 19,
+                "delta": 0.010618272635269944,
+                "change": 0.004884961044997252,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.0071356598250764585,
+              "minimum": {
+                "club": "CBJ",
+                "deleted": 4,
+                "remaining": 19,
+                "delta": -0.01636130918953969,
+                "change": -0.009225649364463233,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "NYI",
+                "deleted": 2,
+                "remaining": 21,
+                "delta": 0.0006353616258658443,
+                "change": 0.007771021450942303,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "NYI",
+                  "n_removed": 2,
+                  "delta": 0.0006353616258658443
+                }
+              ],
+              "n_favorable": 23,
+              "n_tied": 0
+            }
+          }
+        },
+        "joint_log": {
+          "n": 25,
+          "observed_dates": 9,
+          "clubs": 24,
+          "admissible_omissions": 24,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.9348133840245574,
+          "min_removed": 1,
+          "max_removed": 5,
+          "models": {
+            "week8": {
+              "full": 0.03384116192899256,
+              "minimum": {
+                "club": "DET",
+                "deleted": 5,
+                "remaining": 20,
+                "delta": 0.025843245750366554,
+                "change": -0.007997916178626004,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "PHI",
+                "deleted": 3,
+                "remaining": 22,
+                "delta": 0.05203684714145212,
+                "change": 0.01819568521245956,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": 0.016638597056738025,
+              "minimum": {
+                "club": "CBJ",
+                "deleted": 4,
+                "remaining": 21,
+                "delta": 0.0016581191557665772,
+                "change": -0.01498047790097145,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TBL",
+                "deleted": 3,
+                "remaining": 22,
+                "delta": 0.031742493797029155,
+                "change": 0.015103896740291129,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            }
+          }
+        }
+      },
+      "6.5": {
+        "ordered": {
+          "n": 31,
+          "observed_dates": 9,
+          "clubs": 26,
+          "admissible_omissions": 26,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.24768483885847892,
+          "min_removed": 1,
+          "max_removed": 4,
+          "models": {
+            "week8": {
+              "full": 0.0008305102923184233,
+              "minimum": {
+                "club": "CAR",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": -0.003127955528350562,
+                "change": -0.0039584658206689854,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "BOS",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": 0.00443205035532353,
+                "change": 0.0036015400630051066,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 1,
+                  "delta": -0.0009659580493497373
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 4,
+                  "delta": -0.003127955528350562
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 1,
+                  "delta": -0.0008186438641309533
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 3,
+                  "delta": -0.0009902310894667735
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 2,
+                  "delta": -0.0027563835472339624
+                },
+                {
+                  "club": "NSH",
+                  "n_removed": 3,
+                  "delta": -0.0011010998267337432
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 2,
+                  "delta": -0.00273355430769199
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 4,
+                  "delta": -0.003078796178400674
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 3,
+                  "delta": -0.0014294515977263023
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 2,
+                  "delta": -0.0026417465409270145
+                }
+              ],
+              "n_favorable": 10,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": 0.005435780370281816,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 2,
+                "remaining": 29,
+                "delta": 0.0007484348733995174,
+                "change": -0.004687345496882298,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "UTA",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": 0.011806989420200252,
+                "change": 0.006371209049918436,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 31,
+          "observed_dates": 9,
+          "clubs": 26,
+          "admissible_omissions": 26,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0,
+          "min_removed": 1,
+          "max_removed": 4,
+          "models": {
+            "week8": {
+              "full": 0,
+              "minimum": {
+                "club": "WSH",
+                "deleted": 2,
+                "remaining": 29,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "WSH",
+                "deleted": 2,
+                "remaining": 29,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 26
+            },
+            "v15": {
+              "full": 0,
+              "minimum": {
+                "club": "WSH",
+                "deleted": 2,
+                "remaining": 29,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "WSH",
+                "deleted": 2,
+                "remaining": 29,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 26
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 31,
+          "observed_dates": 9,
+          "clubs": 26,
+          "admissible_omissions": 26,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.6885194369869008,
+          "min_removed": 1,
+          "max_removed": 4,
+          "models": {
+            "week8": {
+              "full": 0.0016732001327056764,
+              "minimum": {
+                "club": "CAR",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": -0.0062599292081463144,
+                "change": -0.007933129340851991,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "BOS",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": 0.008919367493303798,
+                "change": 0.007246167360598122,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 1,
+                  "delta": -0.001942255199009557
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 4,
+                  "delta": -0.0062599292081463144
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 1,
+                  "delta": -0.0016282149814390097
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 3,
+                  "delta": -0.0019645837553808926
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 2,
+                  "delta": -0.005526516535134217
+                },
+                {
+                  "club": "NSH",
+                  "n_removed": 3,
+                  "delta": -0.0021940739965366418
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 2,
+                  "delta": -0.005470516948348899
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 4,
+                  "delta": -0.006193502107914468
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 3,
+                  "delta": -0.0029057090378617756
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 2,
+                  "delta": -0.005276840520124873
+                }
+              ],
+              "n_favorable": 10,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": 0.010901160460672226,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 2,
+                "remaining": 29,
+                "delta": 0.0014684250811812908,
+                "change": -0.009432735379490935,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "UTA",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": 0.02375036488761431,
+                "change": 0.012849204426942085,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            }
+          }
+        },
+        "joint_log": {
+          "n": 31,
+          "observed_dates": 9,
+          "clubs": 26,
+          "admissible_omissions": 26,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.6885194369869008,
+          "min_removed": 1,
+          "max_removed": 4,
+          "models": {
+            "week8": {
+              "full": 0.0016732001327056764,
+              "minimum": {
+                "club": "CAR",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": -0.0062599292081463144,
+                "change": -0.007933129340851991,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "BOS",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": 0.008919367493303798,
+                "change": 0.007246167360598122,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "ANA",
+                  "n_removed": 1,
+                  "delta": -0.001942255199009557
+                },
+                {
+                  "club": "CAR",
+                  "n_removed": 4,
+                  "delta": -0.0062599292081463144
+                },
+                {
+                  "club": "EDM",
+                  "n_removed": 1,
+                  "delta": -0.0016282149814390097
+                },
+                {
+                  "club": "LAK",
+                  "n_removed": 3,
+                  "delta": -0.0019645837553808926
+                },
+                {
+                  "club": "MIN",
+                  "n_removed": 2,
+                  "delta": -0.005526516535134217
+                },
+                {
+                  "club": "NSH",
+                  "n_removed": 3,
+                  "delta": -0.0021940739965366418
+                },
+                {
+                  "club": "NYR",
+                  "n_removed": 2,
+                  "delta": -0.005470516948348899
+                },
+                {
+                  "club": "UTA",
+                  "n_removed": 4,
+                  "delta": -0.006193502107914468
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 3,
+                  "delta": -0.0029057090378617756
+                },
+                {
+                  "club": "WPG",
+                  "n_removed": 2,
+                  "delta": -0.005276840520124873
+                }
+              ],
+              "n_favorable": 10,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": 0.010901160460672226,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 2,
+                "remaining": 29,
+                "delta": 0.0014684250811812908,
+                "change": -0.009432735379490935,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "UTA",
+                "deleted": 4,
+                "remaining": 27,
+                "delta": 0.02375036488761431,
+                "change": 0.012849204426942085,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            }
+          }
+        }
+      },
+      "5.5": {
+        "ordered": {
+          "n": 6,
+          "observed_dates": 5,
+          "clubs": 9,
+          "admissible_omissions": 9,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.22112402215619809,
+          "min_removed": 1,
+          "max_removed": 3,
+          "models": {
+            "week8": {
+              "full": -0.01437694069248661,
+              "minimum": {
+                "club": "OTT",
+                "deleted": 1,
+                "remaining": 5,
+                "delta": -0.022942248844300617,
+                "change": -0.008565308151814008,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "DAL",
+                "deleted": 3,
+                "remaining": 3,
+                "delta": -0.005706306503503271,
+                "change": 0.00867063418898334,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 9,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.021418790173237345,
+              "minimum": {
+                "club": "EDM",
+                "deleted": 2,
+                "remaining": 4,
+                "delta": -0.03468767301010636,
+                "change": -0.013268882836869018,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "DAL",
+                "deleted": 3,
+                "remaining": 3,
+                "delta": -0.0055051811989476895,
+                "change": 0.015913608974289655,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 9,
+              "n_tied": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 6,
+          "observed_dates": 5,
+          "clubs": 9,
+          "admissible_omissions": 9,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0,
+          "min_removed": 1,
+          "max_removed": 3,
+          "models": {
+            "week8": {
+              "full": 0,
+              "minimum": {
+                "club": "WPG",
+                "deleted": 1,
+                "remaining": 5,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "WPG",
+                "deleted": 1,
+                "remaining": 5,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 9
+            },
+            "v15": {
+              "full": 0,
+              "minimum": {
+                "club": "WPG",
+                "deleted": 1,
+                "remaining": 5,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "WPG",
+                "deleted": 1,
+                "remaining": 5,
+                "delta": 0,
+                "change": 0,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 9
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 6,
+          "observed_dates": 5,
+          "clubs": 9,
+          "admissible_omissions": 9,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.6352338252196592,
+          "min_removed": 1,
+          "max_removed": 3,
+          "models": {
+            "week8": {
+              "full": -0.029172714469565725,
+              "minimum": {
+                "club": "OTT",
+                "deleted": 1,
+                "remaining": 5,
+                "delta": -0.046501682451552104,
+                "change": -0.01732896798198638,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "DAL",
+                "deleted": 3,
+                "remaining": 3,
+                "delta": -0.011673049342040831,
+                "change": 0.017499665127524894,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 9,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.04362390990970427,
+              "minimum": {
+                "club": "EDM",
+                "deleted": 2,
+                "remaining": 4,
+                "delta": -0.07058311247890042,
+                "change": -0.02695920256919615,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "DAL",
+                "deleted": 3,
+                "remaining": 3,
+                "delta": -0.011314613476396026,
+                "change": 0.032309296433308245,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 9,
+              "n_tied": 0
+            }
+          }
+        },
+        "joint_log": {
+          "n": 6,
+          "observed_dates": 5,
+          "clubs": 9,
+          "admissible_omissions": 9,
+          "nonestimable_empty_cohorts": [],
+          "day0": 0.6352338252196592,
+          "min_removed": 1,
+          "max_removed": 3,
+          "models": {
+            "week8": {
+              "full": -0.029172714469565725,
+              "minimum": {
+                "club": "OTT",
+                "deleted": 1,
+                "remaining": 5,
+                "delta": -0.046501682451552104,
+                "change": -0.01732896798198638,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "DAL",
+                "deleted": 3,
+                "remaining": 3,
+                "delta": -0.011673049342040831,
+                "change": 0.017499665127524894,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 9,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.04362390990970427,
+              "minimum": {
+                "club": "EDM",
+                "deleted": 2,
+                "remaining": 4,
+                "delta": -0.07058311247890042,
+                "change": -0.02695920256919615,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "DAL",
+                "deleted": 3,
+                "remaining": 3,
+                "delta": -0.011314613476396026,
+                "change": 0.032309296433308245,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 9,
+              "n_tied": 0
+            }
+          }
+        }
+      },
+      "7.0": {
+        "ordered": {
+          "n": 3,
+          "observed_dates": 3,
+          "clubs": 4,
+          "admissible_omissions": 3,
+          "nonestimable_empty_cohorts": [
+            "ANA"
+          ],
+          "day0": 0.22493034770605683,
+          "min_removed": 1,
+          "max_removed": 3,
+          "models": {
+            "week8": {
+              "full": 0.012996271795944156,
+              "minimum": {
+                "club": "VAN",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.0069818916549084925,
+                "change": -0.019978163450852647,
+                "sign_flipped": true
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": 0.05284279545448689,
+                "change": 0.039846523658542736,
+                "sign_flipped": false
+              },
+              "reversals": [
+                {
+                  "club": "BUF",
+                  "n_removed": 1,
+                  "delta": -0.0068720884117459274
+                },
+                {
+                  "club": "VAN",
+                  "n_removed": 1,
+                  "delta": -0.0069818916549084925
+                }
+              ],
+              "n_favorable": 2,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.06393892770745128,
+              "minimum": {
+                "club": "TOR",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.07634529120759168,
+                "change": -0.012406363500140391,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "BUF",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.05760189950522043,
+                "change": 0.006337028202230852,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 3,
+              "n_tied": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 3,
+          "observed_dates": 3,
+          "clubs": 4,
+          "admissible_omissions": 3,
+          "nonestimable_empty_cohorts": [
+            "ANA"
+          ],
+          "day0": 1.302435288038198,
+          "min_removed": 1,
+          "max_removed": 3,
+          "models": {
+            "week8": {
+              "full": -0.5794877274905353,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.9515062603123967,
+                "change": -0.37201853282186137,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": 0.163842838064291,
+                "change": 0.7433305655548264,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "TOR",
+                  "n_removed": 1,
+                  "delta": 0.163842838064291
+                }
+              ],
+              "n_favorable": 2,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.5509544873531281,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.8933402290878751,
+                "change": -0.342385741734747,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": 0.1334764169513724,
+                "change": 0.6844309043045005,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "TOR",
+                  "n_removed": 1,
+                  "delta": 0.1334764169513724
+                }
+              ],
+              "n_favorable": 2,
+              "n_tied": 0
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 2,
+          "observed_dates": 2,
+          "clubs": 3,
+          "admissible_omissions": 2,
+          "nonestimable_empty_cohorts": [
+            "ANA"
+          ],
+          "day0": 0.6252509509287352,
+          "min_removed": 1,
+          "max_removed": 2,
+          "models": {
+            "week8": {
+              "full": 0.09833817909723364,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 1,
+                "remaining": 1,
+                "delta": 0.09785346232345715,
+                "change": -0.0004847167737764835,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "VAN",
+                "deleted": 1,
+                "remaining": 1,
+                "delta": 0.09882289587101012,
+                "change": 0.0004847167737764835,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 0,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.20072929244905743,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 1,
+                "remaining": 1,
+                "delta": -0.20080753034471627,
+                "change": -0.00007823789565883366,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "VAN",
+                "deleted": 1,
+                "remaining": 1,
+                "delta": -0.2006510545533986,
+                "change": 0.00007823789565883366,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 2,
+              "n_tied": 0
+            }
+          }
+        },
+        "joint_log": {
+          "n": 3,
+          "observed_dates": 3,
+          "clubs": 4,
+          "admissible_omissions": 3,
+          "nonestimable_empty_cohorts": [
+            "ANA"
+          ],
+          "day0": 1.7192692553240214,
+          "min_removed": 1,
+          "max_removed": 3,
+          "models": {
+            "week8": {
+              "full": -0.5139289414257128,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.902579529150668,
+                "change": -0.3886505877249552,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": 0.26218101716152475,
+                "change": 0.7761099585872375,
+                "sign_flipped": true
+              },
+              "reversals": [
+                {
+                  "club": "TOR",
+                  "n_removed": 1,
+                  "delta": 0.26218101716152475
+                }
+              ],
+              "n_favorable": 2,
+              "n_tied": 0
+            },
+            "v15": {
+              "full": -0.6847740156524998,
+              "minimum": {
+                "club": "BUF",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.9937439942602333,
+                "change": -0.30896997860773345,
+                "sign_flipped": false
+              },
+              "maximum": {
+                "club": "TOR",
+                "deleted": 1,
+                "remaining": 2,
+                "delta": -0.067252875497685,
+                "change": 0.6175211401548149,
+                "sign_flipped": false
+              },
+              "reversals": [],
+              "n_favorable": 3,
+              "n_tied": 0
+            }
+          }
+        }
+      }
+    },
+    "selected_omission_details": {
+      "all": {
+        "metric": "joint_log",
+        "data": {
+          "week8": [
+            {
+              "club": "ANA",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": 0.010044673859625139,
+              "change": 0.022643517840484254,
+              "sign_flipped": true
+            },
+            {
+              "club": "BOS",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.011104892405690946,
+              "change": 0.0014939515751681703,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.015107700842243109,
+              "change": -0.002508856861383992,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.017903405578613637,
+              "change": -0.0053045615977545205,
+              "sign_flipped": false
+            },
+            {
+              "club": "CBJ",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.015554196981688268,
+              "change": -0.002955353000829152,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.013958829029130922,
+              "change": -0.001359985048271806,
+              "sign_flipped": false
+            },
+            {
+              "club": "CHI",
+              "deleted": 1,
+              "remaining": 64,
+              "delta": -0.011211104958391583,
+              "change": 0.0013877390224675337,
+              "sign_flipped": false
+            },
+            {
+              "club": "COL",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.013849297187910682,
+              "change": -0.0012504532070515655,
+              "sign_flipped": false
+            },
+            {
+              "club": "DAL",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.012770344494367064,
+              "change": -0.00017150051350794775,
+              "sign_flipped": false
+            },
+            {
+              "club": "DET",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.019134816532888753,
+              "change": -0.0065359725520296365,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.017197419387885878,
+              "change": -0.004598575407026762,
+              "sign_flipped": false
+            },
+            {
+              "club": "FLA",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.015685637114792546,
+              "change": -0.0030867931339334295,
+              "sign_flipped": false
+            },
+            {
+              "club": "LAK",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.017822889746747134,
+              "change": -0.005224045765888018,
+              "sign_flipped": false
+            },
+            {
+              "club": "MIN",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.019316516423969823,
+              "change": -0.006717672443110707,
+              "sign_flipped": false
+            },
+            {
+              "club": "MTL",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.01489700769248093,
+              "change": -0.002298163711621814,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.013888392380658615,
+              "change": -0.0012895483997994988,
+              "sign_flipped": false
+            },
+            {
+              "club": "NSH",
+              "deleted": 3,
+              "remaining": 62,
+              "delta": -0.01503593765762491,
+              "change": -0.002437093676765794,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYI",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.017280984812288225,
+              "change": -0.004682140831429109,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYR",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.012234300308071168,
+              "change": 0.0003645436727879488,
+              "sign_flipped": false
+            },
+            {
+              "club": "OTT",
+              "deleted": 2,
+              "remaining": 63,
+              "delta": -0.014427513737667897,
+              "change": -0.0018286697568087804,
+              "sign_flipped": false
+            },
+            {
+              "club": "PHI",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.0077688136579584545,
+              "change": 0.004830030322900662,
+              "sign_flipped": false
+            },
+            {
+              "club": "PIT",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.014785900016804212,
+              "change": -0.0021870560359450956,
+              "sign_flipped": false
+            },
+            {
+              "club": "SEA",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.010487985245619585,
+              "change": 0.002110858735239531,
+              "sign_flipped": false
+            },
+            {
+              "club": "SJS",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.010814637395736043,
+              "change": 0.0017842065851230732,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.011894223170446158,
+              "change": 0.0007046208104129585,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.006292238640980346,
+              "change": 0.00630660533987877,
+              "sign_flipped": false
+            },
+            {
+              "club": "TOR",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": 0.02392623182643112,
+              "change": 0.03652507580729024,
+              "sign_flipped": true
+            },
+            {
+              "club": "UTA",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.019269675445480573,
+              "change": -0.006670831464621456,
+              "sign_flipped": false
+            },
+            {
+              "club": "VAN",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.019887601905388515,
+              "change": -0.007288757924529399,
+              "sign_flipped": false
+            },
+            {
+              "club": "VGK",
+              "deleted": 3,
+              "remaining": 62,
+              "delta": -0.01413045264841906,
+              "change": -0.0015316086675599434,
+              "sign_flipped": false
+            },
+            {
+              "club": "WPG",
+              "deleted": 3,
+              "remaining": 62,
+              "delta": -0.015752555512844886,
+              "change": -0.0031537115319857697,
+              "sign_flipped": false
+            },
+            {
+              "club": "WSH",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.01725355086326716,
+              "change": -0.004654706882408042,
+              "sign_flipped": false
+            }
+          ],
+          "v15": [
+            {
+              "club": "ANA",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": 0.010244153322429101,
+              "change": 0.034277454948835794,
+              "sign_flipped": true
+            },
+            {
+              "club": "BOS",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.03040302894982573,
+              "change": -0.00636972732341904,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.031785036028483496,
+              "change": -0.007751734402076806,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.025283027057131643,
+              "change": -0.0012497254307249524,
+              "sign_flipped": false
+            },
+            {
+              "club": "CBJ",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.033724110333490744,
+              "change": -0.009690808707084053,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.030100258488004305,
+              "change": -0.0060669568615976145,
+              "sign_flipped": false
+            },
+            {
+              "club": "CHI",
+              "deleted": 1,
+              "remaining": 64,
+              "delta": -0.026152133346503924,
+              "change": -0.0021188317200972334,
+              "sign_flipped": false
+            },
+            {
+              "club": "COL",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.025633626456600136,
+              "change": -0.0016003248301934454,
+              "sign_flipped": false
+            },
+            {
+              "club": "DAL",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.02233726557420599,
+              "change": 0.0016960360522007,
+              "sign_flipped": false
+            },
+            {
+              "club": "DET",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.03038108305761462,
+              "change": -0.006347781431207931,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.023559192178553463,
+              "change": 0.00047410944785322706,
+              "sign_flipped": false
+            },
+            {
+              "club": "FLA",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.0272524337451275,
+              "change": -0.0032191321187208105,
+              "sign_flipped": false
+            },
+            {
+              "club": "LAK",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.025343708631028364,
+              "change": -0.0013104070046216741,
+              "sign_flipped": false
+            },
+            {
+              "club": "MIN",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.024097506717866292,
+              "change": -0.00006420509145960152,
+              "sign_flipped": false
+            },
+            {
+              "club": "MTL",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.03157754755497734,
+              "change": -0.007544245928570649,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.027112284396429816,
+              "change": -0.003078982770023126,
+              "sign_flipped": false
+            },
+            {
+              "club": "NSH",
+              "deleted": 3,
+              "remaining": 62,
+              "delta": -0.024624047433042758,
+              "change": -0.0005907458066360671,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYI",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.025092649333471693,
+              "change": -0.0010593477070650024,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYR",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.019428752277929676,
+              "change": 0.004604549348477014,
+              "sign_flipped": false
+            },
+            {
+              "club": "OTT",
+              "deleted": 2,
+              "remaining": 63,
+              "delta": -0.02847158334287639,
+              "change": -0.004438281716469698,
+              "sign_flipped": false
+            },
+            {
+              "club": "PHI",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.019955485660331035,
+              "change": 0.0040778159660756555,
+              "sign_flipped": false
+            },
+            {
+              "club": "PIT",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.025023417259389717,
+              "change": -0.0009901156329830268,
+              "sign_flipped": false
+            },
+            {
+              "club": "SEA",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.030029241388664963,
+              "change": -0.005995939762258273,
+              "sign_flipped": false
+            },
+            {
+              "club": "SJS",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.02863556991964919,
+              "change": -0.004602268293242499,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.030220716814864542,
+              "change": -0.006187415188457852,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.022292296050387524,
+              "change": 0.0017410055760191667,
+              "sign_flipped": false
+            },
+            {
+              "club": "TOR",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": 0.01003740631713746,
+              "change": 0.03407070794354415,
+              "sign_flipped": true
+            },
+            {
+              "club": "UTA",
+              "deleted": 5,
+              "remaining": 60,
+              "delta": -0.0202200527266565,
+              "change": 0.0038132488997501893,
+              "sign_flipped": false
+            },
+            {
+              "club": "VAN",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.02301688508499703,
+              "change": 0.0010164165414096593,
+              "sign_flipped": false
+            },
+            {
+              "club": "VGK",
+              "deleted": 3,
+              "remaining": 62,
+              "delta": -0.02936738130059598,
+              "change": -0.00533407967418929,
+              "sign_flipped": false
+            },
+            {
+              "club": "WPG",
+              "deleted": 3,
+              "remaining": 62,
+              "delta": -0.021917087988585115,
+              "change": 0.0021162136378215755,
+              "sign_flipped": false
+            },
+            {
+              "club": "WSH",
+              "deleted": 4,
+              "remaining": 61,
+              "delta": -0.02578332197879512,
+              "change": -0.001750020352388429,
+              "sign_flipped": false
+            }
+          ]
+        }
+      },
+      "excluding_7": {
+        "metric": "joint_log",
+        "data": {
+          "week8": [
+            {
+              "club": "ANA",
+              "deleted": 1,
+              "remaining": 61,
+              "delta": 0.010044673859625139,
+              "change": -0.0016143901003957649,
+              "sign_flipped": false
+            },
+            {
+              "club": "BOS",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.015359531226941791,
+              "change": 0.003700467266920887,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.014976089947873002,
+              "change": 0.0033170259878520982,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.008203201571233675,
+              "change": -0.0034558623887872286,
+              "sign_flipped": false
+            },
+            {
+              "club": "CBJ",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.010676052725891963,
+              "change": -0.0009830112341289408,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.011901694025864691,
+              "change": 0.00024263006584378764,
+              "sign_flipped": false
+            },
+            {
+              "club": "CHI",
+              "deleted": 1,
+              "remaining": 61,
+              "delta": 0.013512723064591437,
+              "change": 0.0018536591045705333,
+              "sign_flipped": false
+            },
+            {
+              "club": "COL",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.012016891307148048,
+              "change": 0.00035782734712714453,
+              "sign_flipped": false
+            },
+            {
+              "club": "DAL",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.013151651898633585,
+              "change": 0.0014925879386126807,
+              "sign_flipped": false
+            },
+            {
+              "club": "DET",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.006906979514101978,
+              "change": -0.004752084445918926,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.008495590372691375,
+              "change": -0.0031634735873295287,
+              "sign_flipped": false
+            },
+            {
+              "club": "FLA",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.01008556828059989,
+              "change": -0.0015734956794210136,
+              "sign_flipped": false
+            },
+            {
+              "club": "LAK",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.008287955078461586,
+              "change": -0.003371108881559318,
+              "sign_flipped": false
+            },
+            {
+              "club": "MIN",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.0062668848692237844,
+              "change": -0.005392179090797119,
+              "sign_flipped": false
+            },
+            {
+              "club": "MTL",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.010914988879927612,
+              "change": -0.0007440750800932917,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.01197577394925798,
+              "change": 0.000316709989237076,
+              "sign_flipped": false
+            },
+            {
+              "club": "NSH",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.010331503211938882,
+              "change": -0.0013275607480820219,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYI",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.008407702598750962,
+              "change": -0.0032513613612699423,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYR",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.014170680803383653,
+              "change": 0.002511616843362749,
+              "sign_flipped": false
+            },
+            {
+              "club": "OTT",
+              "deleted": 2,
+              "remaining": 60,
+              "delta": 0.010547557646734351,
+              "change": -0.001111506313286553,
+              "sign_flipped": false
+            },
+            {
+              "club": "PHI",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.01841188260589092,
+              "change": 0.006752818645870018,
+              "sign_flipped": false
+            },
+            {
+              "club": "PIT",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.011031843504346234,
+              "change": -0.0006272204556746694,
+              "sign_flipped": false
+            },
+            {
+              "club": "SEA",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.015552064211971448,
+              "change": 0.0038930002519505444,
+              "sign_flipped": false
+            },
+            {
+              "club": "SJS",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.015208516260986904,
+              "change": 0.003549452300966,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.014528656737725775,
+              "change": 0.0028695927777048717,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.0204254825582161,
+              "change": 0.008766418598195196,
+              "sign_flipped": false
+            },
+            {
+              "club": "TOR",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.015710549573496844,
+              "change": 0.004051485613475941,
+              "sign_flipped": false
+            },
+            {
+              "club": "UTA",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.006765022764005337,
+              "change": -0.004894041196015567,
+              "sign_flipped": false
+            },
+            {
+              "club": "VAN",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.009993778107581189,
+              "change": -0.001665285852439715,
+              "sign_flipped": false
+            },
+            {
+              "club": "VGK",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.011283029831782325,
+              "change": -0.00037603412823857853,
+              "sign_flipped": false
+            },
+            {
+              "club": "WPG",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.009578447160690763,
+              "change": -0.0020806167993301407,
+              "sign_flipped": false
+            },
+            {
+              "club": "WSH",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.008436555545135203,
+              "change": -0.003222508414885701,
+              "sign_flipped": false
+            }
+          ],
+          "v15": [
+            {
+              "club": "ANA",
+              "deleted": 1,
+              "remaining": 61,
+              "delta": 0.010244153322429101,
+              "change": 0.0023061300766054893,
+              "sign_flipped": false
+            },
+            {
+              "club": "BOS",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.004037549297683418,
+              "change": -0.0039004739481401937,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.0008237422166605588,
+              "change": -0.007114281029163053,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.009427024974203519,
+              "change": 0.001489001728379907,
+              "sign_flipped": false
+            },
+            {
+              "club": "CBJ",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.0005416741569834114,
+              "change": -0.007396349088840201,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.0037621772274006333,
+              "change": -0.004175846018422979,
+              "sign_flipped": false
+            },
+            {
+              "club": "CHI",
+              "deleted": 1,
+              "remaining": 61,
+              "delta": 0.006239106766905704,
+              "change": -0.001698916478917908,
+              "sign_flipped": false
+            },
+            {
+              "club": "COL",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.008459841950084332,
+              "change": 0.0005218187042607195,
+              "sign_flipped": false
+            },
+            {
+              "club": "DAL",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.01192670425742989,
+              "change": 0.003988681011606278,
+              "sign_flipped": false
+            },
+            {
+              "club": "DET",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.004060650236853004,
+              "change": -0.003877373008970608,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.010641574552857549,
+              "change": 0.0027035513070339367,
+              "sign_flipped": false
+            },
+            {
+              "club": "FLA",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.006757303250081415,
+              "change": -0.0011807199957421972,
+              "sign_flipped": false
+            },
+            {
+              "club": "LAK",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.00936314963325959,
+              "change": 0.001425126387435978,
+              "sign_flipped": false
+            },
+            {
+              "club": "MIN",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.010075416158063014,
+              "change": 0.002137392912239402,
+              "sign_flipped": false
+            },
+            {
+              "club": "MTL",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.0022084766569634754,
+              "change": -0.005729546588860136,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.006904701703022065,
+              "change": -0.001033321542801547,
+              "sign_flipped": false
+            },
+            {
+              "club": "NSH",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.0089429001035398,
+              "change": 0.001004876857716188,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYI",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.009028800648546997,
+              "change": 0.0010907774027233853,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYR",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.015589419478626649,
+              "change": 0.007651396232803037,
+              "sign_flipped": false
+            },
+            {
+              "club": "OTT",
+              "deleted": 2,
+              "remaining": 60,
+              "delta": 0.004343538272604772,
+              "change": -0.00359448497321884,
+              "sign_flipped": false
+            },
+            {
+              "club": "PHI",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.014431679684091491,
+              "change": 0.006493656438267879,
+              "sign_flipped": false
+            },
+            {
+              "club": "PIT",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.009101613691978034,
+              "change": 0.0011635904461544215,
+              "sign_flipped": false
+            },
+            {
+              "club": "SEA",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.003836867624981665,
+              "change": -0.004101155620841948,
+              "sign_flipped": false
+            },
+            {
+              "club": "SJS",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.005302625549291353,
+              "change": -0.002635397696532259,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.0042294568081688855,
+              "change": -0.0037085664376547266,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.012575162876039426,
+              "change": 0.004637139630215814,
+              "sign_flipped": false
+            },
+            {
+              "club": "TOR",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.012702588448683064,
+              "change": 0.004764565202859452,
+              "sign_flipped": false
+            },
+            {
+              "club": "UTA",
+              "deleted": 5,
+              "remaining": 57,
+              "delta": 0.01475647163786157,
+              "change": 0.006818448392037957,
+              "sign_flipped": false
+            },
+            {
+              "club": "VAN",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.009874921427361745,
+              "change": 0.0019368981815381329,
+              "sign_flipped": false
+            },
+            {
+              "club": "VGK",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.003958379768144884,
+              "change": -0.003979643477678728,
+              "sign_flipped": false
+            },
+            {
+              "club": "WPG",
+              "deleted": 3,
+              "remaining": 59,
+              "delta": 0.011787501553647823,
+              "change": 0.0038494783078242105,
+              "sign_flipped": false
+            },
+            {
+              "club": "WSH",
+              "deleted": 4,
+              "remaining": 58,
+              "delta": 0.00830240355605167,
+              "change": 0.00036438031022805774,
+              "sign_flipped": false
+            }
+          ]
+        }
+      },
+      "6.0": {
+        "metric": "conditional_log",
+        "data": {
+          "week8": [
+            {
+              "club": "BOS",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.0073405355025400465,
+              "change": 0.0016072239122673542,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.007692538914501904,
+              "change": 0.001959227324229212,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.00764680820065798,
+              "change": 0.001913496610385288,
+              "sign_flipped": false
+            },
+            {
+              "club": "CBJ",
+              "deleted": 4,
+              "remaining": 19,
+              "delta": 0.010618272635269944,
+              "change": 0.004884961044997252,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.0019759029636717035,
+              "change": -0.003757408626600989,
+              "sign_flipped": false
+            },
+            {
+              "club": "DAL",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.004305907341609031,
+              "change": -0.001427404248663661,
+              "sign_flipped": false
+            },
+            {
+              "club": "DET",
+              "deleted": 5,
+              "remaining": 18,
+              "delta": 0.008674072207592927,
+              "change": 0.0029407606173202346,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.0038854024884315904,
+              "change": -0.001847909101841102,
+              "sign_flipped": false
+            },
+            {
+              "club": "FLA",
+              "deleted": 3,
+              "remaining": 20,
+              "delta": 0.007722651581783774,
+              "change": 0.0019893399915110813,
+              "sign_flipped": false
+            },
+            {
+              "club": "LAK",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.0060016238190340136,
+              "change": 0.00026831222876132124,
+              "sign_flipped": false
+            },
+            {
+              "club": "MIN",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.006011104393898774,
+              "change": 0.0002777928036260813,
+              "sign_flipped": false
+            },
+            {
+              "club": "MTL",
+              "deleted": 3,
+              "remaining": 20,
+              "delta": 0.008125773839106338,
+              "change": 0.0023924622488336452,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.003853810911635896,
+              "change": -0.0018795006786367962,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYI",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.0018829269836883415,
+              "change": -0.0038503846065843506,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYR",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.005973292286673627,
+              "change": 0.00023998069640093506,
+              "sign_flipped": false
+            },
+            {
+              "club": "OTT",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.007692538914501904,
+              "change": 0.001959227324229212,
+              "sign_flipped": false
+            },
+            {
+              "club": "PHI",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.006054655997087639,
+              "change": 0.00032134440681494663,
+              "sign_flipped": false
+            },
+            {
+              "club": "PIT",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.0038538109062711268,
+              "change": -0.0018795006840015656,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.0076595901842628315,
+              "change": 0.0019262785939901392,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.005782317019784531,
+              "change": 0.000049005429511838824,
+              "sign_flipped": false
+            },
+            {
+              "club": "TOR",
+              "deleted": 3,
+              "remaining": 20,
+              "delta": 0.003814686644515353,
+              "change": -0.0019186249457573395,
+              "sign_flipped": false
+            },
+            {
+              "club": "UTA",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": 0.003885402491964275,
+              "change": -0.0018479090983084174,
+              "sign_flipped": false
+            },
+            {
+              "club": "VGK",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.005823447252034002,
+              "change": 0.00009013566176130968,
+              "sign_flipped": false
+            },
+            {
+              "club": "WSH",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.002302030937593397,
+              "change": -0.0034312806526792953,
+              "sign_flipped": false
+            }
+          ],
+          "v15": [
+            {
+              "club": "BOS",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.008655682344417437,
+              "change": -0.0015200225193409784,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.011500255284728034,
+              "change": -0.004364595459651575,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.010978302732180933,
+              "change": -0.0038426429071044743,
+              "sign_flipped": false
+            },
+            {
+              "club": "CBJ",
+              "deleted": 4,
+              "remaining": 19,
+              "delta": -0.01636130918953969,
+              "change": -0.009225649364463233,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.004396419781330805,
+              "change": 0.0027392400437456534,
+              "sign_flipped": false
+            },
+            {
+              "club": "DAL",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.006098900862134649,
+              "change": 0.0010367589629418092,
+              "sign_flipped": false
+            },
+            {
+              "club": "DET",
+              "deleted": 5,
+              "remaining": 18,
+              "delta": -0.00735409719739854,
+              "change": -0.0002184373723220813,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.0036427010968524713,
+              "change": 0.003492958728223987,
+              "sign_flipped": false
+            },
+            {
+              "club": "FLA",
+              "deleted": 3,
+              "remaining": 20,
+              "delta": -0.007843698951813199,
+              "change": -0.0007080391267367406,
+              "sign_flipped": false
+            },
+            {
+              "club": "LAK",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.005990133344553291,
+              "change": 0.0011455264805231673,
+              "sign_flipped": false
+            },
+            {
+              "club": "MIN",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.006572397209388038,
+              "change": 0.0005632626156884205,
+              "sign_flipped": false
+            },
+            {
+              "club": "MTL",
+              "deleted": 3,
+              "remaining": 20,
+              "delta": -0.00878733339408072,
+              "change": -0.0016516735690042623,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.0049160965008500845,
+              "change": 0.002219563324226374,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYI",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": 0.0006353616258658443,
+              "change": 0.007771021450942303,
+              "sign_flipped": true
+            },
+            {
+              "club": "NYR",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.009287062841036283,
+              "change": -0.0021514030159598243,
+              "sign_flipped": false
+            },
+            {
+              "club": "OTT",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.011500255284728034,
+              "change": -0.004364595459651575,
+              "sign_flipped": false
+            },
+            {
+              "club": "PHI",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.007269816868029855,
+              "change": -0.00013415704295339625,
+              "sign_flipped": false
+            },
+            {
+              "club": "PIT",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.0024975521936528855,
+              "change": 0.004638107631423573,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.01168482516404934,
+              "change": -0.004549165338972881,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.0070424821853662094,
+              "change": 0.00009317763971024903,
+              "sign_flipped": false
+            },
+            {
+              "club": "TOR",
+              "deleted": 3,
+              "remaining": 20,
+              "delta": -0.006416274448215647,
+              "change": 0.0007193853768608111,
+              "sign_flipped": false
+            },
+            {
+              "club": "UTA",
+              "deleted": 1,
+              "remaining": 22,
+              "delta": -0.002689301236960777,
+              "change": 0.004446358588115682,
+              "sign_flipped": false
+            },
+            {
+              "club": "VGK",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.007561019415303526,
+              "change": -0.0004253595902270679,
+              "sign_flipped": false
+            },
+            {
+              "club": "WSH",
+              "deleted": 2,
+              "remaining": 21,
+              "delta": -0.0036995496018038636,
+              "change": 0.003436110223272595,
+              "sign_flipped": false
+            }
+          ]
+        }
+      },
+      "6.5": {
+        "metric": "conditional_log",
+        "data": {
+          "week8": [
+            {
+              "club": "ANA",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": -0.001942255199009557,
+              "change": -0.0036154553317152335,
+              "sign_flipped": true
+            },
+            {
+              "club": "BOS",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.008919367493303798,
+              "change": 0.007246167360598122,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.008452859544619143,
+              "change": 0.006779659411913467,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": -0.0062599292081463144,
+              "change": -0.007933129340851991,
+              "sign_flipped": true
+            },
+            {
+              "club": "CBJ",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.004996307801561076,
+              "change": 0.0033231076688554,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.008548595309647885,
+              "change": 0.006875395176942209,
+              "sign_flipped": false
+            },
+            {
+              "club": "CHI",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.0051094448510885775,
+              "change": 0.003436244718382901,
+              "sign_flipped": false
+            },
+            {
+              "club": "COL",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.0009624790521172937,
+              "change": -0.0007107210805883827,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": -0.0016282149814390097,
+              "change": -0.003301415114144686,
+              "sign_flipped": true
+            },
+            {
+              "club": "LAK",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": -0.0019645837553808926,
+              "change": -0.003637783888086569,
+              "sign_flipped": true
+            },
+            {
+              "club": "MIN",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": -0.005526516535134217,
+              "change": -0.007199716667839893,
+              "sign_flipped": true
+            },
+            {
+              "club": "MTL",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.004903763228699961,
+              "change": 0.0032305630959942847,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": 0.004969841288010535,
+              "change": 0.0032966411553048583,
+              "sign_flipped": false
+            },
+            {
+              "club": "NSH",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": -0.0021940739965366418,
+              "change": -0.003867274129242318,
+              "sign_flipped": true
+            },
+            {
+              "club": "NYI",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.00176616693935968,
+              "change": 0.00009296680665400367,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYR",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": -0.005470516948348899,
+              "change": -0.007143717081054575,
+              "sign_flipped": true
+            },
+            {
+              "club": "PIT",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.0014280217163231766,
+              "change": -0.00024517841638249985,
+              "sign_flipped": false
+            },
+            {
+              "club": "SEA",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.008556554180997178,
+              "change": 0.006883354048291502,
+              "sign_flipped": false
+            },
+            {
+              "club": "SJS",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.007818562286289632,
+              "change": 0.006145362153583956,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": 0.005223363275164404,
+              "change": 0.003550163142458728,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.004996307801561076,
+              "change": 0.0033231076688554,
+              "sign_flipped": false
+            },
+            {
+              "club": "UTA",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": -0.006193502107914468,
+              "change": -0.007866702240620145,
+              "sign_flipped": true
+            },
+            {
+              "club": "VAN",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": -0.0029057090378617756,
+              "change": -0.004578909170567452,
+              "sign_flipped": true
+            },
+            {
+              "club": "VGK",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.00478046511073259,
+              "change": 0.0031072649780269136,
+              "sign_flipped": false
+            },
+            {
+              "club": "WPG",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": -0.005276840520124873,
+              "change": -0.006950040652830549,
+              "sign_flipped": true
+            },
+            {
+              "club": "WSH",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.001184559006507483,
+              "change": -0.0004886411261981933,
+              "sign_flipped": false
+            }
+          ],
+          "v15": [
+            {
+              "club": "ANA",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.015689062856931668,
+              "change": 0.004787902396259442,
+              "sign_flipped": false
+            },
+            {
+              "club": "BOS",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.0059089390738715445,
+              "change": -0.004992221386800682,
+              "sign_flipped": false
+            },
+            {
+              "club": "BUF",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.0014684250811812908,
+              "change": -0.009432735379490935,
+              "sign_flipped": false
+            },
+            {
+              "club": "CAR",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.019230513192051393,
+              "change": 0.008329352731379167,
+              "sign_flipped": false
+            },
+            {
+              "club": "CBJ",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.008593279471172732,
+              "change": -0.0023078809894994945,
+              "sign_flipped": false
+            },
+            {
+              "club": "CGY",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.003773540296505451,
+              "change": -0.007127620164166775,
+              "sign_flipped": false
+            },
+            {
+              "club": "CHI",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.007545468194034099,
+              "change": -0.003355692266638127,
+              "sign_flipped": false
+            },
+            {
+              "club": "COL",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.01246108763498764,
+              "change": 0.0015599271743154137,
+              "sign_flipped": false
+            },
+            {
+              "club": "EDM",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.015287721080824834,
+              "change": 0.0043865606201526075,
+              "sign_flipped": false
+            },
+            {
+              "club": "LAK",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": 0.0163412495855468,
+              "change": 0.005440089124874575,
+              "sign_flipped": false
+            },
+            {
+              "club": "MIN",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.018003137942972727,
+              "change": 0.0071019774823005005,
+              "sign_flipped": false
+            },
+            {
+              "club": "MTL",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.005429895806976981,
+              "change": -0.0054712646536952455,
+              "sign_flipped": false
+            },
+            {
+              "club": "NJD",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": 0.008874436358601178,
+              "change": -0.0020267241020710484,
+              "sign_flipped": false
+            },
+            {
+              "club": "NSH",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": 0.013336058541022267,
+              "change": 0.0024348980803500404,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYI",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.010700235460686259,
+              "change": -0.0002009249999859672,
+              "sign_flipped": false
+            },
+            {
+              "club": "NYR",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.017123507686486825,
+              "change": 0.006222347225814599,
+              "sign_flipped": false
+            },
+            {
+              "club": "PIT",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.009422058875556354,
+              "change": -0.0014791015851158724,
+              "sign_flipped": false
+            },
+            {
+              "club": "SEA",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.00253025389958191,
+              "change": -0.008370906561090316,
+              "sign_flipped": false
+            },
+            {
+              "club": "SJS",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.005678919070321241,
+              "change": -0.005222241390350985,
+              "sign_flipped": false
+            },
+            {
+              "club": "STL",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": 0.005822894567010517,
+              "change": -0.005078265893661709,
+              "sign_flipped": false
+            },
+            {
+              "club": "TBL",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.0076581738484570025,
+              "change": -0.0032429866122152236,
+              "sign_flipped": false
+            },
+            {
+              "club": "UTA",
+              "deleted": 4,
+              "remaining": 27,
+              "delta": 0.02375036488761431,
+              "change": 0.012849204426942085,
+              "sign_flipped": false
+            },
+            {
+              "club": "VAN",
+              "deleted": 3,
+              "remaining": 28,
+              "delta": 0.015299960616218498,
+              "change": 0.004398800155546272,
+              "sign_flipped": false
+            },
+            {
+              "club": "VGK",
+              "deleted": 1,
+              "remaining": 30,
+              "delta": 0.0063822360960632245,
+              "change": -0.0045189243646090015,
+              "sign_flipped": false
+            },
+            {
+              "club": "WPG",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.015588573280414025,
+              "change": 0.004687412819741799,
+              "sign_flipped": false
+            },
+            {
+              "club": "WSH",
+              "deleted": 2,
+              "remaining": 29,
+              "delta": 0.012330085924941317,
+              "change": 0.0014289254642690912,
+              "sign_flipped": false
+            }
+          ]
+        }
+      }
+    },
+    "full_joint_flips_both_models": [
+      "ANA",
+      "TOR"
+    ],
+    "shared_game": "Anaheim at Toronto on December 13, the sole push at 7.0, is removed in both of those omissions. Each club deletion also removes other games. All three historical 7.0 games involved Anaheim, so the Anaheim omission also removes both 7.0 non-pushes.",
+    "exact65_week8_flip_count": 10,
+    "exact65_v15_flip_count": 0,
+    "no_seven_joint_flips": 0
+  },
+  "evidence_class": {
+    "descriptive": "This is deterministic club deletion sensitivity for a selected archive subset.",
+    "retrospective": "The 65 original forecasts were compared with already verified finals. Deletion sets overlap heavily. A range across deletions is not a sampling interval or a set of independent validation runs.",
+    "out_of_sample": "No new out-of-sample evidence.",
+    "prospective": "No native December 21 or December 29 outcome opened.",
+    "calibration_and_cash": "No new calibration fit, probability change, price-relative return or cash measurement."
+  },
+  "decision": "The small exact-6.5 Week 8 conditional-loss gap is sensitive to individual clubs. V15 has higher conditional loss than Day-0 in every exact-6.5 club omission. Pooled joint-loss improvement reverses when either club in the historical 7.0 push is removed. Excluding all three 7.0 games, both models have higher joint log loss under every club omission. Do not revise the registered prospective comparison or historical labels on this sensitivity.",
+  "pregame_status": {
+    "watch_utc": "2026-12-29T21:41:39.676999Z",
+    "frozen_regular_game_pairs": 11,
+    "future": 11,
+    "exact_65": 6,
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "new_actual_starts": 0,
+    "watch_identity_changes": 0,
+    "prior_history_chronology_matches": 22
+  },
+  "cross_pr": "PR #80's new workbook study found no verified 2022 forecast issuance. The independently pinned current FUT watch is used for timing status only. Its historical PL results and #94 status add zero individual NHL totals games here.",
+  "plan": {
+    "A3_archive": "Exact Week 8 runtime package and December 15–16 forecast originals and December 21 feature member or bookmaker/issuance clocks remain unresolved. Archive exists as a Library candidate; last confirmed workspace state is offline.",
+    "A3_retrospective": "Keep the 65-game same-frame result and record both exact-line and club-omission limits. Do not add already seen physical IDs.",
+    "A3_external": "December 26–28 stays 25/25 graded. Grade December 29 only under the existing same-slate and official-finals rules.",
+    "A3_native": "All 11 December 29 candidates remain FUT. Verify actual starts from 18:00 CT and preserve January 17 and February 14 native outcome seals.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Official actual-start verification begins at the first scheduled group. Continue source recovery when the authorized original bytes become available."
+  },
+  "accounting": {
+    "night_20261228_verified_slots": 9,
+    "preceding_dec28_06ct": "Missing remote receipt",
+    "added_slots": 0,
+    "added_evaluation_games": 0
+  },
+  "validation": {
+    "original_matched_games": 65,
+    "max_baseline_delta_tolerance": 2e-14,
+    "max_subtraction_identity_tolerance": 1e-12,
+    "all_active_source_clubs": 32,
+    "exact_65_active_source_clubs": 26,
+    "artificial_empty_denominator_handled": true
+  },
+  "delivery": "One additive record. Verify exact PR readback, key and SHA-256 and report CI separately.",
+  "commits_ahead_before": 194
+}
