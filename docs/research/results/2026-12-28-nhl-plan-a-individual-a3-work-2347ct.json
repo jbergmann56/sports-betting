@@ -1,0 +1,529 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+  "checkpoint": "A3 work-mode supplement to the 23 CT receipt. New provenance check using the independent #80 replay. Preserve all previous results.",
+  "checked_utc": "2026-12-29T05:47:50.797Z",
+  "scope": "Individual NHL A3 moneyline archive and pregame availability. No A4, A5, aggregate or prospective outcome grading.",
+  "starting_head": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+  "heads": {
+    "80": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "updated_at": "2026-12-29T05:40:59Z"
+    },
+    "94": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "e442d9cf36d3cc426bd085b2f262160d2547567a",
+      "updated_at": "2026-12-29T05:02:30Z"
+    },
+    "99": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+      "updated_at": "2026-12-29T05:40:42Z"
+    }
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2340ct.json",
+    "commit": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+    "blob": "09a14affa742a623546dbb4ed071da702917aab6",
+    "sha256": "cc178b2997af1ad73d32f16ad0cf49180bfd84413e624d8e9cb6c191495fffdd"
+  },
+  "sources": {
+    "klast": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2340ct.json",
+      "commit": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+      "blob": "09a14affa742a623546dbb4ed071da702917aab6",
+      "sha256": "cc178b2997af1ad73d32f16ad0cf49180bfd84413e624d8e9cb6c191495fffdd"
+    },
+    "kscope0": {
+      "path": "ROADMAP.md",
+      "commit": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    "kscope1": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "kscope2": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "knews": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "d67c8aac8cc2d2533fb42dc1d5e0ea204148aad2",
+      "sha256": "048e6296302f823ee9a43913c007d2f344ce67993c4be48b43e0a5cdf3ca61c6"
+    },
+    "kwatch": {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "6cea207dd3b983c9e17a6832103880fe6865f00a",
+      "sha256": "30a875cc50b97caa9a1428658af54cbb93f4e8ffeac14723e7ce3e1f53116bcb"
+    },
+    "koffset": {
+      "path": "docs/research/decisions/2026-12-29-nhl-v3-offset-replay.md",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "d61e953d6d7d80da89158226d59de5f0ec4c1119",
+      "sha256": "393a5f71645b9758b9329688a7a201d4095c9eb755f1dcccbe735e6b9e027176"
+    },
+    "koffsetcsv": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_offset_replay.csv",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "5dd7c40bd51d3e466cc2f7ec50bd02c80fc0086e",
+      "sha256": "e2ccdfdfb7f6383108ee09ddefe3e28809879890d2c03782b47eae495a7cf596"
+    },
+    "kvcsv": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_ml_validation_check.csv",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "fd78530e822170be585e9e1c38dfdbb0d60d5761",
+      "sha256": "cc8c1339d5463dfd434f95a7d0ec097a5d37aef3b3ea9b0d3e3d5bcc89036766"
+    },
+    "kvboard": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_board_comparison.csv",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "b68da1c9e4fe2f63dde34b3cccf43f7fbdd51a56",
+      "sha256": "a8586a52f8dde300c26c2fac69eeb776fd830679ec45fb2192709a0299b3315c"
+    },
+    "kvvalid": {
+      "path": "docs/research/decisions/2026-12-29-nhl-v3-ml-validation.md",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "be3146f67f42be1cc9fd560821aaa7874ed487b0",
+      "sha256": "d27d6f4e9f1b9f60077942cbdebd6e5b3967bd6d78818a9f95f2d5ed5b0dfdc8"
+    },
+    "kclock": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/league_srs_clock.csv",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "4e86a7c585dc708168efdd4edd63e173e086f139",
+      "sha256": "48ec025d74b04e8448101036f4e288bcf56ea53eb6c98ae21ec808c35453247b"
+    },
+    "ksrs": {
+      "path": "docs/research/decisions/2026-12-29-nhl-league-srs-clock.md",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "85d40a35484f1dd9e18cb07a1f39b6625c6a185a",
+      "sha256": "642ea2a69240ab948b0daddd433927289173680848290cb8213e6736a5371633"
+    },
+    "kboards": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/selected_game_boards.csv",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "251e2aee6a53d880e39a6458be99807bf33c17a1",
+      "sha256": "11a4f17b90cf8e6d68317e279fc4b329c710a0ff1d4946c5b827c6357cfe65c5"
+    },
+    "kboardsnotes": {
+      "path": "docs/research/decisions/2026-12-29-nhl-selected-game-boards.md",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "c94e50aa6a7e4a7fa41a21af1a301b46b0989f87",
+      "sha256": "96a2cc3d0611f8c259a4ed987285883b501097bb60614e7447e5939dc445e540"
+    },
+    "kdec29": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T053714Z.csv",
+      "commit": "d8026ebea6c7eeb8098a88c227bb1a6b60336193",
+      "blob": "4c967fd5c383accd05a7e64570a637717007f3a2",
+      "sha256": "1f9c19e4edde1becd0536877f1526fdd4235a15be33a95d4489a0020dd04155e"
+    },
+    "ordered_protocol": {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    "exact_6_5_protocol": {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    "dec29_external": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "7b8d6bbad9fbe9f41ba366284ec78e7cac51e966",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    }
+  },
+  "A3": {
+    "question": "Can the newly reproduced historical V3 moneyline paths be used as a source-specific benchmark at the original Bovada quote time?",
+    "frozen_models": {
+      "archive_release": "NHL-ML-MARKET-V3-2026-10-07",
+      "archive_baseline": "V3 no-vig MarketAnchor, prior archive identity only",
+      "daily_baseline": "NHL-ML-DAY0-V1-2026-10-25",
+      "daily_lead": "Week 8 Structural, exact V11 Legacy SegmentChampion (research) per approved regular-season Week 8+ decision",
+      "totals": "V15 Conditional Count V6 for totals only, prior cohort unchanged"
+    },
+    "population": "Historical selected Bovada 1,308 sides on 218 boards over 47 league dates from 2022–23 through 2024–25. One home moneyline pair per game for this audit. 217 games with available V3 observations. Three of those seasons cover original V3 schema selection, forward validation and historical test, respectively. Preserve separate cross-archive labels development/holdout_2025 and distinguish regular season from playoffs. 205 of 218 are regular-season games. These dates precede 2026–27 and are outside the prospective study.",
+    "replay": {
+      "folds": [
+        {
+          "predicted_season_end": 2022,
+          "fit_through": 2021,
+          "full_training": 2152,
+          "paired_price_training": 949,
+          "forecast_rows_per_path": 1401,
+          "maximum_probability_residual": 4.997324776e-11
+        },
+        {
+          "predicted_season_end": 2023,
+          "fit_through": 2022,
+          "full_training": 3553,
+          "paired_price_training": 2350,
+          "forecast_rows_per_path": 1399,
+          "maximum_probability_residual": 4.998446101e-11
+        },
+        {
+          "predicted_season_end": 2024,
+          "fit_through": 2023,
+          "full_training": 4953,
+          "paired_price_training": 3749,
+          "forecast_rows_per_path": 1398,
+          "maximum_probability_residual": 4.99973396e-11
+        },
+        {
+          "predicted_season_end": 2025,
+          "fit_through": 2024,
+          "full_training": 6353,
+          "paired_price_training": 5147,
+          "forecast_rows_per_path": 1398,
+          "maximum_probability_residual": 4.999967107e-11
+        }
+      ],
+      "reproduced_paths": [
+        "MarketAnchor",
+        "SegmentChampion",
+        "BaseStructural",
+        "OffsetLinear",
+        "MarketPlatt",
+        "MarketIsotonic"
+      ],
+      "total_forecasts_per_path": 5596,
+      "notes": "PR #80 reports six of eight matches and 5,596 archived forecasts per path across four chronological folds. The 1,398-game 2023–24 V3 validation remains the original validation population. There are 38 ISO weeks in that published check. BaseStructural log loss was .666632 versus .656759 MarketAnchor (Holm p=.036), and no challenger significantly beat MarketAnchor. These are independent #80 results from a different release and population. Do not treat original training rows, the 218-board overlap, or reproduced predictions as independent new games. The two boosted paths and original executable remain unverified."
+    },
+    "key_and_cutoff": "Link #80 V3 comparison row to the selected original game board by game ID, date, home/away ML, sportsbook event ID, archive capture UTC and raw response SHA-256. Link previous feature timing screen on game ID, archive role, league date and quote capture. This compares original quote pairs and historical structural-feature availability at the Bovada time. The league and team timing fields come from the previous structural timing audit. Those flags cannot establish actual V3 feature posting, as-of odds or issuance. V3 selected book, observation label and original release are kept separate. A complete date uses a pre-first scheduled game quote cutoff. Partial dates use the individual scheduled start. No V3 observation is assigned a new quote timestamp. Prices were compared numerically, treating EVEN as +100. No raw pricing in this receipt.",
+    "verification": "All 218 board IDs joined uniquely to 6 original sides and 1 previous timing row. Moneyline away/home prices in the two independent source ledgers agree; each line-free ML pair keeps ordered team identity. All 217 V3 numerical counts reproduced (172 zero, 35 one, 10 two). Exactly one archived board has no V3 record. Original quote board URLs were Bovada. Among the ten numeric matches, three came from partial dates and seven from complete dates. No sportsbook join passes. Independently reconcile the six-model #80 latest replay population and fit cutoffs from its fold CSV. Published study retains original labels.",
+    "results": {
+      "overall": {
+        "boards": 218,
+        "v3": 217,
+        "two_sides": 10,
+        "one_side": 35,
+        "both_teams_timely_among_two_sides": 10,
+        "league_timely_among_two_sides": 8,
+        "league_timely_v3": 175,
+        "same_book_among_two_sides": 0,
+        "cell_changes": 34,
+        "role_changes": 7,
+        "band_changes": 30
+      },
+      "season": {
+        "2022-23": {
+          "boards": 21,
+          "v3": 21,
+          "two_sides": 2,
+          "one_side": 5,
+          "both_teams_timely_among_two_sides": 2,
+          "league_timely_among_two_sides": 1,
+          "league_timely_v3": 12,
+          "same_book_among_two_sides": 0,
+          "cell_changes": 1,
+          "role_changes": 1,
+          "band_changes": 1
+        },
+        "2023-24": {
+          "boards": 93,
+          "v3": 92,
+          "two_sides": 4,
+          "one_side": 14,
+          "both_teams_timely_among_two_sides": 4,
+          "league_timely_among_two_sides": 3,
+          "league_timely_v3": 73,
+          "same_book_among_two_sides": 0,
+          "cell_changes": 13,
+          "role_changes": 2,
+          "band_changes": 11
+        },
+        "2024-25": {
+          "boards": 104,
+          "v3": 104,
+          "two_sides": 4,
+          "one_side": 16,
+          "both_teams_timely_among_two_sides": 4,
+          "league_timely_among_two_sides": 4,
+          "league_timely_v3": 90,
+          "same_book_among_two_sides": 0,
+          "cell_changes": 20,
+          "role_changes": 4,
+          "band_changes": 18
+        }
+      },
+      "regular_season": {
+        "boards": 205,
+        "v3": 204,
+        "two_sides": 10,
+        "one_side": 32,
+        "both_teams_timely_among_two_sides": 10,
+        "league_timely_among_two_sides": 8,
+        "league_timely_v3": 162,
+        "same_book_among_two_sides": 0,
+        "cell_changes": 33,
+        "role_changes": 6,
+        "band_changes": 28
+      },
+      "exact_matches": [
+        {
+          "id": "2022020980",
+          "date": "2023-03-02",
+          "season": "2022-23",
+          "regular": true,
+          "archive_role": "development",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "11569910",
+          "capture": "20230303015922",
+          "response_sha256": "278b81de55a3e14dfff17ae6eea897bb7b9e70473f1c832dbe5c00cb0ccc344f",
+          "source_book": "Bovada",
+          "v3_book": "betmgm",
+          "archived_v3_observation": "MO-SBRWEB-269514-BETMGM-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "partial_date"
+        },
+        {
+          "id": "2022021096",
+          "date": "2023-03-18",
+          "season": "2022-23",
+          "regular": true,
+          "archive_role": "development",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": false,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "11584302",
+          "capture": "20230318034342",
+          "response_sha256": "98692b18b6ff702534b3ab6821d9257a2e3ec4f1cc6d1c684c19fda5250d8ae1",
+          "source_book": "Bovada",
+          "v3_book": "betmgm",
+          "archived_v3_observation": "MO-SBRWEB-269631-BETMGM-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "partial_date"
+        },
+        {
+          "id": "2023020597",
+          "date": "2024-01-04",
+          "season": "2023-24",
+          "regular": true,
+          "archive_role": "development",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "12834418",
+          "capture": "20240105004856",
+          "response_sha256": "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d",
+          "source_book": "Bovada",
+          "v3_book": "betmgm",
+          "archived_v3_observation": "MO-SBRWEB-287286-BETMGM-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "partial_date"
+        },
+        {
+          "id": "2023020688",
+          "date": "2024-01-16",
+          "season": "2023-24",
+          "regular": true,
+          "archive_role": "development",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "12834523",
+          "capture": "20240116232204",
+          "response_sha256": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+          "source_book": "Bovada",
+          "v3_book": "betmgm",
+          "archived_v3_observation": "MO-SBRWEB-287376-BETMGM-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "complete_date"
+        },
+        {
+          "id": "2023020694",
+          "date": "2024-01-18",
+          "season": "2023-24",
+          "regular": true,
+          "archive_role": "development",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": false,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "12834529",
+          "capture": "20240117233125",
+          "response_sha256": "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2",
+          "source_book": "Bovada",
+          "v3_book": "betmgm",
+          "archived_v3_observation": "MO-SBRWEB-287382-BETMGM-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "complete_date"
+        },
+        {
+          "id": "2023020820",
+          "date": "2024-02-12",
+          "season": "2023-24",
+          "regular": true,
+          "archive_role": "development",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "12960121",
+          "capture": "20240212033039",
+          "response_sha256": "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e",
+          "source_book": "Bovada",
+          "v3_book": "bet365",
+          "archived_v3_observation": "MO-SBRWEB-287509-BET365-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "complete_date"
+        },
+        {
+          "id": "2024020462",
+          "date": "2024-12-12",
+          "season": "2024-25",
+          "regular": true,
+          "archive_role": "holdout_2025",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "14451386",
+          "capture": "20241212234311",
+          "response_sha256": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+          "source_book": "Bovada",
+          "v3_book": "betmgm",
+          "archived_v3_observation": "MO-SBRWEB-311626-BETMGM-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "complete_date"
+        },
+        {
+          "id": "2024020562",
+          "date": "2024-12-27",
+          "season": "2024-25",
+          "regular": true,
+          "archive_role": "holdout_2025",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "14451404",
+          "capture": "20241227215946",
+          "response_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+          "source_book": "Bovada",
+          "v3_book": "betmgm",
+          "archived_v3_observation": "MO-SBRWEB-311725-BETMGM-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "complete_date"
+        },
+        {
+          "id": "2024020710",
+          "date": "2025-01-16",
+          "season": "2024-25",
+          "regular": true,
+          "archive_role": "holdout_2025",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "14583011",
+          "capture": "20250116225628",
+          "response_sha256": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+          "source_book": "Bovada",
+          "v3_book": "draftkings",
+          "archived_v3_observation": "MO-SBRWEB-311870-DRAFTKINGS-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "complete_date"
+        },
+        {
+          "id": "2024020718",
+          "date": "2025-01-16",
+          "season": "2024-25",
+          "regular": true,
+          "archive_role": "holdout_2025",
+          "paired_v3": true,
+          "equal_sides": 2,
+          "series_clock": true,
+          "league_clock": true,
+          "role_change": false,
+          "band_change": false,
+          "cell_change": false,
+          "source_book_equal": false,
+          "relative_quote_receipt_verified": false,
+          "board_event": "14583053",
+          "capture": "20250116225628",
+          "response_sha256": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+          "source_book": "Bovada",
+          "v3_book": "draftkings",
+          "archived_v3_observation": "MO-SBRWEB-311881-DRAFTKINGS-MONEYLINE",
+          "v3_snapshot_label": "historical_latest_pregame_consistent",
+          "board_population": "complete_date"
+        }
+      ],
+      "full_classification_sha256": "575cb76616f845ce80dcb48ad87c306ff164b2007d3cf75c779595e7d00a7b31"
+    },
+    "interpretation": "Ten of 217 V3 records match both prices numerically. Eight also pass the league SRS timing proxy. Every numeric match selects a different sportsbook in V3. Three of four exact numerical pairs in the 2023–24 V3 validation season pass the timing proxy, with zero identical sportsbook matches. No original same-book, same-snapshot, issued comparison admitted. The earlier 34 changed effective market cells can reflect differing inputs. Do not recompute performance of a V3 forecast against a substituted price feed. Current Week 8 and Day-0 evaluations are unaffected.",
+    "uncertainty": "This is deterministic identity and eligibility reconciliation. No interval from the ten overlap candidates, no performance or calibration estimate for the newly tested book match, and no assumptions about unofficial pregame clock synchronization."
+  },
+  "A3_11": "Earlier strict native/publisher ML set stays 13 pregame-verified games and 22 archived games. December 26–28 publisher-only set stays 25.",
+  "A3_12": "Five verified ordered pairs, four at 6.5, before the next start. Existing December 29 check at 23:37 CT shows all 11 IDs FUT, preserved PuckCast forecasts 11, matching MomentumNHL 0 and matching native totals 0. First scheduled start 18 CT Dec 29. January 17 and February 14 endpoints remain sealed.",
+  "next": "Retain original V3 research labels, keep authority and live release use out of this comparison. Seek original release-specific forecasts, market snapshots and independently timestamped issuance. Next qualifying advance is original pregame evidence on December 29, then both registered study closes.",
+  "unavailable": "Same-book V3 quote match, original timestamped delivery, prospective totals performance, price-based metrics and cash evidence. A3 remains active."
+}
