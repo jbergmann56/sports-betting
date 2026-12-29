@@ -255,3 +255,7 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, postseason fits against Bovada
 
 Rechecked Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The historical cleanup and model history distinguish no-vig benchmarking from original delivery. [Verified 298 historical comparisons](2026-12-29-nhl-postseason-market-results.md) using the October 6 base and the separate regular-only diagnostic. Both series are reconstructions. The 2024–25 outcomes had been inspected and original forecast issuance remains unknown.
+
+## December 29, mixed-league schedules
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The cleanup distinguishes a multi-book archive from Bovada. The [new schedule evidence](2026-12-29-nhl-archive-residual-results.md) is provider-specific. The 522 unlinked event IDs have no validated teams or market pairs from these schedules. Do not use them to train or grade a model.
