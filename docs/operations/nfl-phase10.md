@@ -146,3 +146,7 @@ Neither passing CI nor a successful rehearsal constitutes owner acceptance.
 ## Seven-day proof across redeploys (decision 2026-12-26)
 
 Several sessions now redeploy the shared scheduled runtime, sometimes more than once a day. Under the original rule (one deployed commit for all seven days), every redeploy restarted the window, so it could never complete. From 2026-12-26 the daily check runs `verify_nfl_schedule --commit MAIN`. Each scheduled run may come from its own commit if that commit is a full SHA, clean (no uncommitted changes) and in the runtime's history or on `origin/main`. Every run must still pass `verify_nfl_run`: seal, SQLite rows, model-only pins against the rebuilt view, and `reproduce` from its own sealed inputs. The report lists the commits used. Passing an explicit SHA keeps the old single-commit rule.
+
+## Redo a missed pin
+
+When a scheduled run logs `PIN NOT WRITTEN` (for example, disk full on 2026-12-28), its sheet, record and seal already exist. Free the cause, then run `python -m gambling.modeldata nfl-pin data\daily\NFL\<week>\<run>` from the runtime. Pins are written in one transaction and the command is idempotent, so running it again changes nothing. The run's exit code in `morning_nfl.log` stays 1. The seven-day proof reads that log, so a day with exit 1 still counts as an incident to review at sign-off.

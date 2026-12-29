@@ -103,6 +103,8 @@ def main(argv=None) -> int:
     ga.add_argument("--sport", choices=["NBA", "NHL", "NCAAFB", "NCAABB", "NFL"])
     ga.add_argument("--dataset", action="append", default=[])
     ga.add_argument("--out", help="directory for gate_<sport>_<utc>.json and .md (never overwritten)")
+    npn = sub.add_parser("nfl-pin", help="pin a sealed NFL run folder whose pin was not written (idempotent)")
+    npn.add_argument("run_dir")
     go = sub.add_parser("golden")
     go.add_argument("--external", default=os.environ.get("GOLDEN_EXTERNAL_DIR"))
     args = ap.parse_args(argv)
@@ -125,6 +127,15 @@ def main(argv=None) -> int:
     if args.cmd == "golden":
         return golden_main(["--db", str(_db(args))] + (["--external", args.external] if args.external else []))
     s = _store(args)
+    if args.cmd == "nfl-pin":
+        # Redo a pin that a scheduled run reported as "PIN NOT WRITTEN" (e.g. disk full, 2026-12-28). The run folder
+        # is sealed and unchanged; existing pins are kept, so running it twice changes nothing.
+        from gambling.modeldata.nfl_authority import pin_daily_run
+        try:
+            print(json.dumps(pin_daily_run(s, Path(args.run_dir)), indent=2, default=str))
+        finally:
+            s.con.close()
+        return 0
     if args.cmd == "migrate":
         print(json.dumps({"applied": s.migrate()}))
     elif args.cmd == "import":
