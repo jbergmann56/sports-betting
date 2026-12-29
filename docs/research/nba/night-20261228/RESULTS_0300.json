@@ -1,0 +1,215 @@
+{
+  "night": "20261228",
+  "scheduled_slot": "2026-12-29T03:00:00-06:00",
+  "plan_commit": "dfc1259bf985c53ba54a859c8c329750eb051f57",
+  "scoped_refresh": [
+    {
+      "scope": "backup_folders",
+      "count": 16,
+      "latest": "db_backup_20261228T160646Z",
+      "next_page_token": null
+    },
+    {
+      "scope": "NBA_run_date_folders",
+      "count": 23,
+      "latest": "2026-12-28",
+      "next_page_token": null
+    },
+    {
+      "scope": "newer_capture_folders",
+      "count": 0,
+      "latest": null,
+      "next_page_token": null
+    }
+  ],
+  "manual_evidence_carried_not_recounted": {
+    "checkpoint": "fc967a50a614fae51b861d327e320c7cca7a87f0",
+    "value_matched_base_rows": 10295,
+    "non_ESPN_rows": 10394,
+    "extension_gap_rows": 99,
+    "synthetic_groups": 32
+  },
+  "input_history_sha256": "6142d46b3330aea92e23794d8a15277ca4031d30c105cbbd83b540550328fa61",
+  "R3_candidate": {
+    "commit": "b20b5cbc80ec68cb9698a1297a8f8628790260ed",
+    "recorded_commit_utc": "2026-11-28T17:40:17Z",
+    "blob_sha": "2818dce8f9ecc5c1f8919cbaf754e3b740273293",
+    "bytes": 1625419,
+    "sha256": "1ef416304f687bd731cb9f6529b3a79feb076e5ac70c42364231e80a4c3bf09a"
+  },
+  "original_archive": {
+    "library_file_id": "libfile_1419ee17373481919b416e7261e861d7",
+    "version": 1,
+    "name": "NBA_V414_CONSOLIDATED_OFFLINE.zip",
+    "bytes": 27164314,
+    "sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+    "member": "platform/live_platform/runs/0507e090db46448dbee606da/HISTORY_ASOF.csv",
+    "member_sha256": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "member_bytes": 3124753,
+    "manifest_commit": "8ceb700acdf2add2c035c233ca45ed2bebc58752",
+    "manifest_recorded_utc": "2026-12-21T06:05:11Z",
+    "availability_limit": "Recorded source pin before prospective Dec29 window;not independent original Nov22 first-source attestation."
+  },
+  "actual_identity_metadata": {
+    "R3_dated_history": {
+      "ambiguous_rows": 0,
+      "candidate_first": "2018-10-16",
+      "candidate_last": "2026-10-28",
+      "candidate_rows": 10292,
+      "candidate_source_label_empty": 0,
+      "certified_untouched": 0,
+      "conflicting_identity_rows": 0,
+      "distinct_receipt_sha256": 0,
+      "documented_alias_matches": 0,
+      "exact_key_matches": 0,
+      "matched_identity_metadata": 0,
+      "matching_source_labels": 0,
+      "model_games_evaluated": 0,
+      "observed_utc_invalid": 0,
+      "observed_utc_present": 0,
+      "provenance_present": 0,
+      "provider_event_id_present": 0,
+      "receipt_bodies_authenticated": 0,
+      "receipt_sha256_valid": 0,
+      "recorded_observed_by_associated_run": null,
+      "recorded_observed_first": null,
+      "recorded_observed_last": null,
+      "requested_extension_rows": 99,
+      "score_comparisons": 0,
+      "source_groups": {
+        "2026-11-11_CROSS_VERIFIED_KP_SPORTS_AND_WHYNBA": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 0,
+          "exact_key": 0,
+          "rows": 10,
+          "unmatched": 10
+        },
+        "ARCHIVED_ESPN_20261110_FINALS": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 0,
+          "exact_key": 0,
+          "rows": 6,
+          "unmatched": 6
+        },
+        "ESPN_GAME_URL": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 0,
+          "exact_key": 0,
+          "rows": 52,
+          "unmatched": 52
+        },
+        "FROZEN_NOV11_SCRIPT_MANUAL_FINALS": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 0,
+          "exact_key": 0,
+          "rows": 31,
+          "unmatched": 31
+        }
+      },
+      "source_sha256_valid": 0,
+      "status": "PARTIAL_IDENTITY_COVERAGE",
+      "unmatched_rows": 99
+    },
+    "actual_model_evaluations": 0,
+    "pinned_archive_history": {
+      "ambiguous_rows": 0,
+      "candidate_first": "2018-10-16",
+      "candidate_last": "2026-11-21",
+      "candidate_rows": 10466,
+      "candidate_source_label_empty": 99,
+      "certified_untouched": 0,
+      "conflicting_identity_rows": 0,
+      "distinct_receipt_sha256": 24,
+      "documented_alias_matches": 5,
+      "exact_key_matches": 94,
+      "matched_identity_metadata": 99,
+      "matching_source_labels": 0,
+      "model_games_evaluated": 0,
+      "observed_utc_invalid": 0,
+      "observed_utc_present": 99,
+      "provenance_present": 99,
+      "provider_event_id_present": 99,
+      "receipt_bodies_authenticated": 0,
+      "receipt_sha256_valid": 99,
+      "recorded_observed_by_associated_run": 99,
+      "recorded_observed_first": "2026-11-22T19:41:48.160574+00:00",
+      "recorded_observed_last": "2026-11-22T19:42:04.076835+00:00",
+      "requested_extension_rows": 99,
+      "score_comparisons": 0,
+      "source_groups": {
+        "2026-11-11_CROSS_VERIFIED_KP_SPORTS_AND_WHYNBA": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 0,
+          "exact_key": 10,
+          "rows": 10,
+          "unmatched": 0
+        },
+        "ARCHIVED_ESPN_20261110_FINALS": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 1,
+          "exact_key": 5,
+          "rows": 6,
+          "unmatched": 0
+        },
+        "ESPN_GAME_URL": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 4,
+          "exact_key": 48,
+          "rows": 52,
+          "unmatched": 0
+        },
+        "FROZEN_NOV11_SCRIPT_MANUAL_FINALS": {
+          "ambiguous": 0,
+          "conflicting_identity": 0,
+          "documented_alias": 0,
+          "exact_key": 31,
+          "rows": 31,
+          "unmatched": 0
+        }
+      },
+      "source_sha256_valid": 0,
+      "status": "IDENTITIES_COVERED_CONTENT_AND_RECEIPTS_UNVERIFIED",
+      "unmatched_rows": 0
+    },
+    "score_comparisons": 0
+  },
+  "tests": {
+    "certified_untouched": 0,
+    "check_groups_passed": 23,
+    "model_games_evaluated": 0,
+    "receipt_bodies_authenticated": 0,
+    "score_comparisons": 0,
+    "synthetic_metadata_rows": 1
+  },
+  "saved_source_repeat": {
+    "github_source_repeat": "PASS",
+    "new_groups": 23,
+    "modules": 2,
+    "actual_metadata_repeat": "MATCH",
+    "score_comparisons": 0,
+    "receipt_bodies_authenticated": 0,
+    "model_games_evaluated": 0
+  },
+  "interruptions": {
+    "executor": "Recovered at02:58:48Central;prior manual passes preserved.",
+    "missing_scratch": "Old snapshot/history cache absent after recovery;known history restored from Drive and verified to original hash;database not needed for this slot.",
+    "rejected_archive_candidate": "Different local package SHA77d7637777806501e8bf47b62003e7d48864d85bf0a4cd63ee5e23287f2ac46a rejected before member read;exact NBA_V414 version1 recovered/verified."
+  },
+  "actual_cohorts": {
+    "historical_pairs": 2632,
+    "graded_retrospective_captures": 154,
+    "pending_Dec28_finals": 4,
+    "certified_untouched": 0,
+    "new_admissions": 0,
+    "new_evaluations": 0,
+    "target_results_read": 0
+  },
+  "next": "Authenticate24referenced receipts and compare99scores under documented alias before full history adapter."
+}
