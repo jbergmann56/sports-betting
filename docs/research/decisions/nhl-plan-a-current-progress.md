@@ -4,7 +4,7 @@
 
 **Current run · December 28, 9:53 p.m. Central.** All 11 December 29 games remain pregame. MomentumNHL still displays December 28. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
-**Historical forecast contracts.** Of 28 price-specific forecasts across the 218 recovered games, ten totals match the line and both prices. Four also meet the team-history clock rule, subject to season initialization. All lack verified issuance times. [Source rows and ledger](2026-12-29-nhl-all-price-track-reconciliation.md).
+**Historical workbook delivery.** The original Excel cells confirm all four timing-candidate total lines and prices. None has a verified forecast delivery before the corresponding quote. The bounded mail and Drive checks found no new qualifying source. [Four-row audit](2026-12-29-nhl-four-workbook-delivery-leads.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
