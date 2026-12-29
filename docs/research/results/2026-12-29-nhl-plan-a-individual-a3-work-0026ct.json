@@ -1,0 +1,1534 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|00-CT",
+  "checkpoint": "A3.11/12 work-mode supplement. Same scheduled midnight slot. Retain prior receipts.",
+  "checked_utc": "2026-12-29T06:26:37.030Z",
+  "heads": {
+    "80": "37cc9e3ac5525590448f13ed019143aaddcfa8a2",
+    "94": "c8dfca91cf94bd38b955abc184315ba24e9c1168",
+    "99": "1b31c1f9a4f18222a8fd930d36e4def52a55f730"
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_after_anchor": 54,
+  "scope": "NHL individual games only. Retrospective verification of pregame preservation without recoding historical releases.",
+  "previous": {
+    "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0019ct.json",
+    "sha256": "438eedeba171b4c013eda0ebf27c2cad879a3ae9ba858970a8e06d87518e00e7"
+  },
+  "source_pins": [
+    {
+      "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0019ct.json",
+      "sha256": "438eedeba171b4c013eda0ebf27c2cad879a3ae9ba858970a8e06d87518e00e7"
+    },
+    {
+      "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-00ct.json",
+      "sha256": "ec22617c7ba65ddfea0aebb28ba36bf22d7acce7b98ed5a2265d89ced669dc61"
+    },
+    {
+      "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2340ct.json",
+      "sha256": "cc178b2997af1ad73d32f16ad0cf49180bfd84413e624d8e9cb6c191495fffdd"
+    },
+    {
+      "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-direction.json",
+      "sha256": "71351a48280ad3ec322b6a37188e2a869fb152918fb21a958637c208e70290c0"
+    },
+    {
+      "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion-input.json",
+      "sha256": "364e6f4af3cc93b5b4b0ad77307df0582df4308fa241f3c6820e02e10d06deb2"
+    },
+    {
+      "commit": "58a5c7e4f2a0600f4c4ef547d1e52903e99b2c65",
+      "path": "docs/research/decisions/2026-12-19-nhl-momentum-pregame-paired.md",
+      "sha256": "d828939195b00b43b557c55df629802ac8f070297d96734761628af174e081aa"
+    },
+    {
+      "commit": "58a5c7e4f2a0600f4c4ef547d1e52903e99b2c65",
+      "path": "docs/research/decisions/2026-12-19-nhl-puckcast-nine-pregame.md",
+      "sha256": "f5123b1995857620fb581c32adbb4e1c47ef63ce6c7ca45d6b8121d24b093421"
+    },
+    {
+      "commit": "37cc9e3ac5525590448f13ed019143aaddcfa8a2",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "cd4d80f3fb32a27e3a827f075dd9cac3358d97ddefb1fa66a7f26e5eda759554"
+    },
+    {
+      "commit": "37cc9e3ac5525590448f13ed019143aaddcfa8a2",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "30b7901c74799a719978f90b1db941be90ba4d8c7906b35bb8a24c3b96707698"
+    }
+  ],
+  "prior_sources": {
+    "j3dates": {
+      "path": "docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "9ffec3f8df71911e0078e4df91809115051630a9",
+      "sha256": "508a402de541d4bc57eef0a324b33e72d678583ab36b0a844970f149740be461"
+    },
+    "jpuckcast_dec19_pregame_ml": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec19_pregame_ml.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "0be201b1b2238b8c5b515a313535690a9803dc22",
+      "sha256": "21f00f8054a1652b4c5d10f2abf20cefd04986dd1ee6e5613eb33cdb5f31576b"
+    },
+    "jmomentum_dec19_pregame_ml": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/momentum_dec19_pregame_ml.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "9464056bc52e8bb6ae8248fcc163aa1013fd809c",
+      "sha256": "967a13e65d76f146ba1dec79ae3ae4786ea36615129afde09357279faf7177b2"
+    },
+    "jdec19_final_publisher_scores": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec19_final_publisher_scores.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "9985abe490fadf8c9f13e3f1d2e081c98d8a7136",
+      "sha256": "ae5ba23091064c02d29a96b0a2369e1d1db9950e257f16a33c38f9deaa72bb71"
+    },
+    "j20native": {
+      "path": "docs/research/results/2026-12-21-nhl-plan-a-dec20.json",
+      "commit": "d559a59a12e55652b5cc4fc986d52f79aea3f170",
+      "blob": "67f08be83f75dda41ad1694c5c35fa1968dbd84c",
+      "sha256": "e1891bb191b0b98efd0f436d1c586a571e53d1bb4b86b7b4524eda7d34d170e9"
+    },
+    "j21pairs": {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "5bdb47f10dfd780b7a1dced2c834ad19b2a10bb1",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    "j21": {
+      "path": "docs/research/results/2026-12-22-nhl-full-slate-paired-loss.csv",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "b0be845c8b4dcf540af2a68091bfb53f697b57b5",
+      "sha256": "b9374e7a91833910d809c33010d1cdf608ba2b97ee78d950577ae4be1dbe056e"
+    },
+    "jdec20_official_finals": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec20_official_finals.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "6820a7fe7fe3637d5a9b95a7269e93da344fd265",
+      "sha256": "961d5f890d944c5d4a2c63fce221d9dcb5f69ebc780b6cdaf59035bf3687959c"
+    },
+    "j21proof": {
+      "path": "docs/research/decisions/2026-12-22-nhl-full-slate-paired-loss.md",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "0bb4f8139403198c087477c7807eee15412c101a",
+      "sha256": "dfaaad4839c00d6305a4a5180ce0280e35fcaf01fe5ffdcdd7b583cb39ebf4a3"
+    },
+    "j20": {
+      "path": "docs/research/decisions/2026-12-21-nhl-dec20-native-external-ml.md",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "392e961deedf94e00fe0f15225e8e4840a4bf658",
+      "sha256": "6238556cc1e7810face2cfa04d93fc381cd361de7a955a3d523fe2237ac5327f"
+    },
+    "ordered_protocol": {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    "exact_6_5_protocol": {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    }
+  },
+  "question": "Was the completed December 19 native forecast snapshot independently preserved before scheduled starts? If so, does including the nine previously excluded matches change comparison results?",
+  "finding": "Yes for preservation. Supersede the earlier absence of an independent completed-export clock. The 13-game post-decision sensitivity remains valid. 22 of 23 scheduled games have pregame-preserved native ML and PL forecasts over Dec 19–21. All 22 match both publisher ML snapshots. This adds nine timing verifications and zero physical games relative to the archive. Actual user receipt, quote freshness, publication order and publisher builds remain unverified.",
+  "archive": {
+    "name": "NHL_Run_Evidence_2026-12-19.zip",
+    "bytes": 242930,
+    "sha256": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+    "created_and_modified_utc": "2026-12-19T15:51:33.338357Z",
+    "started_utc": "2026-12-19T15:47:44.187240Z",
+    "official_first_utc": "2026-12-19T17:00:00Z",
+    "lead_seconds": 4106.661643,
+    "checks": "Private saved-file listing and independent search metadata agree on the same file ID, size and identical create/modified time. Provider version ID absent. Read exact content in memory. ZIP integrity passed and whole-file SHA-256 matches both #99 expansion input and direction file. Original receipt, features and all_scored SHA-256 match the pinned input manifest. Use the earlier scheduled time rather than the 17:08 display. Separate JSON/CSV exports have later modification times and were not used.",
+    "internal_sha256": {
+      "daily_receipt.json": "16acb51c36648971571f8482bb622b5659a384aada5cefdcfe5cc54519f77732",
+      "run/scored/all_scored.csv": "7352d04b5c78f46068518bad8ce183929e4de13cd4b98690bd3be9faaa1dcec7",
+      "run/scored/day0_all.csv": "836e252376d51f03092fd642e04abfd0b18758d4d33e901ebefad21f0fdab8ec",
+      "run/scored/week8_all.csv": "cf090613f1c7bb0ab1aab7578487c2f38b42e2bfe9faf0f537684152dfaf96b6",
+      "run/scored/v15_all.csv": "444d3dceefac08ba931b679c7fa8752559fab83b9c9550da7e22bca0a2d585e8",
+      "run/scored/pregame_features.csv": "05dd2a55e7a4b5d64aadd1b75c7b69ff8680c5b3589b7f5586b0350b6e9ca152"
+    }
+  },
+  "timing": {
+    "dec19": "PuckCast 14:56:29 UTC, MomentumNHL 15:52:46.801266 UTC, all before 17:00 UTC. Features exclusive Dec 19, frozen Week 8 as-of Dec 18. All 9 history cutoffs strictly earlier. Match league date, physical ID via ordered teams, official scheduled UTC first, side, exact line, release and export hash. Native displayed times differ from the official schedule. Official time governs eligibility.",
+    "dec20": {
+      "native_cutoffs": {
+        "archive_sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927",
+        "preserved_utc": "2026-12-20T13:55:25.918674+00:00",
+        "first_start_utc": "2026-12-20T18:00:00+00:00",
+        "history_cutoff": "2026-12-19 inclusive"
+      },
+      "publisher_observation_utc": "2026-12-20 08:16 UTC per the pinned deliveries",
+      "first_supported_start_utc": "2026-12-20T18:00:00Z",
+      "verified_games": 8
+    },
+    "dec21": {
+      "native_cutoffs": {
+        "archive_sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+        "preserved_utc": "2026-12-21T16:04:29.373357Z",
+        "history_cutoff": "2026-12-20 inclusive"
+      },
+      "puckcast_observed_utc": "2026-12-21T15:08:06.326314Z",
+      "momentum_observed_utc": "2026-12-21T08:00:13.312345Z",
+      "first_scheduled_start_utc": "2026-12-21T19:00:00Z",
+      "verified_games": 5
+    }
+  },
+  "population": "Dec 19–21 2026 NHL regular season ML and PL 9+8+5. Exclude Dec 20 OTT at CHI 2026020577 absent from native export. Pregame preservation of the 9 verified now is independent of outcome. Evaluation is retrospective after seeing prior scores. Restrict OU to Dec 19–20, 17 of 18 scheduled games, before either sealed window. No addition across overlapping markets or other PRs.",
+  "releases": {
+    "D": "NHL-ML-DAY0-V1-2026-10-25, NHL-PL-DAY0-V1-2026-10-25, NHL-OU-DAY0-V1-2026-10-25",
+    "W": "Week 8 Structural, V11 Legacy SegmentChampion (research). Dec 19 challenger as archived. Lead for regular-season Week 8+ research from Dec 20. Dec 19 model package SHA-256 88002c603be3a74feb3b0f3e3d5b1fa891a0a45b7c369ee72a8ddb347c19f3e0.",
+    "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22. Totals only."
+  },
+  "method": [
+    "Check 126 supported Dec 19 sides against day0_all, week8_all and v15_all. Filter exact versions. Both sides reverse win/loss and share push. Require valid vectors and pair identity. Compare pregame ML home probabilities with two archived publishers and final NHL winners including OT/SO in the official results already verified by #80 and #99. Reuse the 13 matched side pairs in source_pins[1]. Confirm Dec 20 totals from pinned OU triples and final scores. No new score data from later games.",
+    "Score one ML home win and one away signed PL cover per ID using binary Brier and natural log loss. Equal games. Omit one date at a time. OU ordered score is half the sum of squared errors for Over and Under indicators. Score push against exact equality separately. Conditional Brier uses Over/(1-push) on decisions only. Frozen snapshots, no model selection. Sensitivities with only 2 or 3 dates cannot establish durable advantage."
+  ],
+  "columns": "ML and PL scores [Brier, log loss], arrays D, W then ML only PuckCast, MomentumNHL, 50%. Daily and omit in Dec 19,20,21 order. OU [games, pushes, D/W/V triples of ordered RPS, push Brier, conditional Brier]. OU daily Dec 19,20. Events d=December day, m=market, h=signed away handicap (0 for ML), p=model array, y=indicator. Totals [ID, day, line, final, D/W/V vectors Over/push/Under].",
+  "results": {
+    "hashes": {
+      "daily_receipt.json": "16acb51c36648971571f8482bb622b5659a384aada5cefdcfe5cc54519f77732",
+      "run/scored/all_scored.csv": "7352d04b5c78f46068518bad8ce183929e4de13cd4b98690bd3be9faaa1dcec7",
+      "run/scored/day0_all.csv": "836e252376d51f03092fd642e04abfd0b18758d4d33e901ebefad21f0fdab8ec",
+      "run/scored/week8_all.csv": "cf090613f1c7bb0ab1aab7578487c2f38b42e2bfe9faf0f537684152dfaf96b6",
+      "run/scored/v15_all.csv": "444d3dceefac08ba931b679c7fa8752559fab83b9c9550da7e22bca0a2d585e8",
+      "run/scored/pregame_features.csv": "05dd2a55e7a4b5d64aadd1b75c7b69ff8680c5b3589b7f5586b0350b6e9ca152"
+    },
+    "matched_sides": 126,
+    "ML": {
+      "all": [
+        [
+          0.24845403412604392,
+          0.6892890786914541
+        ],
+        [
+          0.25866186954164705,
+          0.7130303650648252
+        ],
+        [
+          0.24613097727272726,
+          0.6846702729077973
+        ],
+        [
+          0.2376798181818182,
+          0.6675502905401394
+        ],
+        [
+          0.25,
+          0.6931471805599453
+        ]
+      ],
+      "daily": [
+        [
+          [
+            0.23235103637236562,
+            0.6554048706375074
+          ],
+          [
+            0.24132351417021225,
+            0.6743326979552405
+          ],
+          [
+            0.23481396333333332,
+            0.6613363592768975
+          ],
+          [
+            0.22056977777777778,
+            0.6331989752899468
+          ],
+          [
+            0.25,
+            0.6931471805599453
+          ]
+        ],
+        [
+          [
+            0.2094347092954122,
+            0.6074466846722215
+          ],
+          [
+            0.20863869807652086,
+            0.6068988544496563
+          ],
+          [
+            0.20343191249999998,
+            0.5960262825225935
+          ],
+          [
+            0.214952125,
+            0.619273941757851
+          ],
+          [
+            0.25,
+            0.6931471805599453
+          ]
+        ],
+        [
+          [
+            0.3398703498116755,
+            0.88122848361933
+          ],
+          [
+            0.36990798355443166,
+            0.9524965828463479
+          ],
+          [
+            0.33482010599999995,
+            0.8685017020597426
+          ],
+          [
+            0.30484220000000006,
+            0.8066248160421474
+          ],
+          [
+            0.25,
+            0.6931471805599453
+          ]
+        ]
+      ],
+      "omit": [
+        [
+          [
+            0.25960226334012887,
+            0.7127473765749556
+          ],
+          [
+            0.2706653463372558,
+            0.7398210576791531
+          ],
+          [
+            0.25396583307692305,
+            0.7008245208061123
+          ],
+          [
+            0.24952523076923078,
+            0.6913319703287342
+          ],
+          [
+            0.25,
+            0.6931471805599453
+          ]
+        ],
+        [
+          [
+            0.27075079117211914,
+            0.7360561609881584
+          ],
+          [
+            0.2872465389502906,
+            0.7736769425592075
+          ],
+          [
+            0.27053044285714284,
+            0.7353239816993422
+          ],
+          [
+            0.2506670714285714,
+            0.6951367755585899
+          ],
+          [
+            0.25,
+            0.6931471805599453
+          ]
+        ],
+        [
+          [
+            0.22156688245379932,
+            0.6328363125361964
+          ],
+          [
+            0.22594242424376926,
+            0.642599124540848
+          ],
+          [
+            0.2200459394117647,
+            0.6306022055101662
+          ],
+          [
+            0.21792617647058823,
+            0.6266460183336664
+          ],
+          [
+            0.25,
+            0.6931471805599453
+          ]
+        ]
+      ]
+    },
+    "PL": {
+      "all": [
+        [
+          0.22253248164155015,
+          0.6368220005932
+        ],
+        [
+          0.2226873273942723,
+          0.6377383330642997
+        ]
+      ],
+      "daily": [
+        [
+          [
+            0.19832874260535882,
+            0.5854650636761884
+          ],
+          [
+            0.18788257046970086,
+            0.5630408121784829
+          ]
+        ],
+        [
+          [
+            0.2606876651535841,
+            0.7177193332643751
+          ],
+          [
+            0.26219344644890263,
+            0.7230986813999204
+          ]
+        ],
+        [
+          [
+            0.20505091828744026,
+            0.599828754769941
+          ],
+          [
+            0.22212609937109234,
+            0.6356173133217767
+          ]
+        ]
+      ],
+      "omit": [
+        [
+          [
+            0.2392889163589134,
+            0.6723768030742081
+          ],
+          [
+            0.2467829283420525,
+            0.6894520013698651
+          ]
+        ],
+        [
+          [
+            0.20072951963467361,
+            0.5905949533525287
+          ],
+          [
+            0.20011240222019783,
+            0.5889609911582308
+          ]
+        ],
+        [
+          [
+            0.2276741179221707,
+            0.6477023670118057
+          ],
+          [
+            0.22285239445991345,
+            0.6383621624003358
+          ]
+        ]
+      ]
+    },
+    "OU": [
+      17,
+      1,
+      [
+        [
+          0.24618000412812363,
+          0.050890422072401624,
+          0.24857425993850754
+        ],
+        [
+          0.24484886089670607,
+          0.05052629355267121,
+          0.24767244667928745
+        ],
+        [
+          0.24167691938904096,
+          0.05051138893071555,
+          0.24390647361679452
+        ]
+      ]
+    ],
+    "by_line": {
+      "5.5": [
+        2,
+        0,
+        [
+          [
+            0.2120131259490819,
+            0,
+            0.2120131259490819
+          ],
+          [
+            0.18883389352141816,
+            0,
+            0.18883389352141816
+          ],
+          [
+            0.17139561248766547,
+            0,
+            0.17139561248766544
+          ]
+        ]
+      ],
+      "6.0": [
+        7,
+        1,
+        [
+          [
+            0.2561331321080294,
+            0.12359102503297538,
+            0.2641766689323708
+          ],
+          [
+            0.2561779797591343,
+            0.12270671291363007,
+            0.26559572832308936
+          ],
+          [
+            0.25130843653462603,
+            0.1226705159745949,
+            0.25885916733289976
+          ]
+        ]
+      ],
+      "6.5": [
+        8,
+        0,
+        [
+          [
+            0.24601273669046653,
+            0,
+            0.2460127366904665
+          ],
+          [
+            0.24893962373590334,
+            0,
+            0.24893962373590334
+          ],
+          [
+            0.2508196686119979,
+            0,
+            0.2508196686119979
+          ]
+        ]
+      ]
+    },
+    "daily": [
+      [
+        9,
+        1,
+        [
+          [
+            0.24480829843830315,
+            0.0921614415990314,
+            0.24975546337522725
+          ],
+          [
+            0.24056775801784633,
+            0.08585940077834253,
+            0.24652718551964148
+          ],
+          [
+            0.23802083990058634,
+            0.08688902150236968,
+            0.2435285881409699
+          ]
+        ]
+      ],
+      [
+        8,
+        0,
+        [
+          [
+            0.24772317302917168,
+            0.004460525104943122,
+            0.24739305650178783
+          ],
+          [
+            0.24966510163542327,
+            0.010776547923790967,
+            0.24881770783893342
+          ],
+          [
+            0.24579000881355237,
+            0.009586552287604648,
+            0.24428435909261917
+          ]
+        ]
+      ]
+    ],
+    "dec15_line_diff": [
+      [
+        "2026020540",
+        "6",
+        5.5
+      ]
+    ],
+    "events": [
+      {
+        "id": "2026020576",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.49250419523362543,
+          0.4567288430934777,
+          0.5052,
+          0.477,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020576",
+        "d": 20,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.2947386792476335,
+          0.27310160447289134
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020578",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.45374208177548936,
+          0.4271143266743107,
+          0.4936,
+          0.498,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020578",
+        "d": 20,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.3144387474139593,
+          0.2928016726392171
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020579",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.5978933726902839,
+          0.6192797646963156,
+          0.6084,
+          0.595,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020579",
+        "d": 20,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.6312286147498198,
+          0.6172614233676037
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020580",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.4322019423247103,
+          0.4056632391070729,
+          0.433,
+          0.499,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020580",
+        "d": 20,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.3240823532839803,
+          0.3024452785092381
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020581",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.5978933726902839,
+          0.6192797646963156,
+          0.5871,
+          0.553,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020581",
+        "d": 20,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.6312286147498198,
+          0.6258911929472598
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020582",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.5544529698848368,
+          0.5550941279661716,
+          0.5548,
+          0.492,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020582",
+        "d": 20,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.6726604202645431,
+          0.6673229984619831
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020583",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.5828543046969539,
+          0.5834665629405703,
+          0.593,
+          0.556,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020583",
+        "d": 20,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.6413138188960599,
+          0.6359763970934997
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020584",
+        "d": 20,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.763288893626246,
+          0.7395177039734757,
+          0.7423,
+          0.743,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020584",
+        "d": 20,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.4880209730591583,
+          0.5176156614489036
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020585",
+        "d": 21,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.3934396241278382,
+          0.3670611732360387,
+          0.3802,
+          0.411,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020585",
+        "d": 21,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.37055569759194534,
+          0.3489186228172031
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020586",
+        "d": 21,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.6521834666782569,
+          0.6735146156854529,
+          0.6039,
+          0.517,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020586",
+        "d": 21,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.5845964147389089,
+          0.5792589929363487
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020587",
+        "d": 21,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.5009191788966227,
+          0.5166803432687448,
+          0.5516,
+          0.536,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020587",
+        "d": 21,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.7110896299482284,
+          0.7057522081456684
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020588",
+        "d": 21,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.3108660996973641,
+          0.24689736199123308,
+          0.3224,
+          0.329,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020588",
+        "d": 21,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.4763764263159573,
+          0.5070725885941414
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020589",
+        "d": 21,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.37279335089361176,
+          0.34650025643712296,
+          0.3664,
+          0.408,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020589",
+        "d": 21,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.38221802872504035,
+          0.4074262743142193
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020567",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.6370285117842882,
+          0.6583750817475752,
+          0.6289,
+          0.622,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020567",
+        "d": 19,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.5845964147389089,
+          0.5792589929363487
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020568",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.7263248923660887,
+          0.7027571722261493,
+          0.663,
+          0.649,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020568",
+        "d": 19,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.5292912813697697,
+          0.4996732077055924
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020569",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.5377790497968558,
+          0.5384371744604957,
+          0.5571,
+          0.586,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020569",
+        "d": 19,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.682594922777301,
+          0.677257500974741
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020570",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.4049831282752272,
+          0.3785569538861243,
+          0.342,
+          0.398,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020570",
+        "d": 19,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.35262341095073557,
+          0.37783165653991446
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020571",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.6328988614765254,
+          0.6542496335741316,
+          0.6137,
+          0.549,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020571",
+        "d": 19,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.6011606608586514,
+          0.5958232390560912
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020572",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.49250419523362543,
+          0.4567288430934778,
+          0.4594,
+          0.486,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020572",
+        "d": 19,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.28675786886098775,
+          0.26512079408624556
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020573",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.5915791417044378,
+          0.6129719587694329,
+          0.62,
+          0.622,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020573",
+        "d": 19,
+        "m": "PL",
+        "h": 1.5,
+        "p": [
+          0.6457127912300348,
+          0.6317455998478186
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020574",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.4049831282752272,
+          0.3785569538861243,
+          0.4338,
+          0.499,
+          0.5
+        ],
+        "y": 1
+      },
+      {
+        "id": "2026020574",
+        "d": 19,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.34845747085965767,
+          0.3268203960849154
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020575",
+        "d": 19,
+        "m": "ML",
+        "h": 0,
+        "p": [
+          0.3804333073094365,
+          0.3541086275184814,
+          0.4184,
+          0.431,
+          0.5
+        ],
+        "y": 0
+      },
+      {
+        "id": "2026020575",
+        "d": 19,
+        "m": "PL",
+        "h": -1.5,
+        "p": [
+          0.39366114184213985,
+          0.37202406706739766
+        ],
+        "y": 0
+      }
+    ],
+    "totals": [
+      [
+        "2026020567",
+        19,
+        6.5,
+        7,
+        [
+          [
+            0.5259312575708217,
+            0,
+            0.4740687424291783
+          ],
+          [
+            0.5769618007684751,
+            0,
+            0.42303819923152486
+          ],
+          [
+            0.4455274820744633,
+            0,
+            0.5544725179255368
+          ]
+        ]
+      ],
+      [
+        "2026020568",
+        19,
+        6,
+        5,
+        [
+          [
+            0.48209129178625987,
+            0.10906298003072197,
+            0.4088457281830181
+          ],
+          [
+            0.4669179504081941,
+            0.16875539658303715,
+            0.3643266530087687
+          ],
+          [
+            0.43938332830985577,
+            0.15957220244739628,
+            0.4010444692427482
+          ]
+        ]
+      ],
+      [
+        "2026020569",
+        19,
+        6.5,
+        5,
+        [
+          [
+            0.4673771398415695,
+            0,
+            0.5326228601584305
+          ],
+          [
+            0.5184076830392229,
+            0,
+            0.4815923169607771
+          ],
+          [
+            0.3990514926944177,
+            0,
+            0.6009485073055822
+          ]
+        ]
+      ],
+      [
+        "2026020570",
+        19,
+        6,
+        6,
+        [
+          [
+            0.48209129178625987,
+            0.10906298003072197,
+            0.4088457281830181
+          ],
+          [
+            0.4655081320625456,
+            0.17126526772976436,
+            0.36322660020769004
+          ],
+          [
+            0.4228223637236134,
+            0.16019152656125407,
+            0.41698610971513234
+          ]
+        ]
+      ],
+      [
+        "2026020571",
+        19,
+        6.5,
+        7,
+        [
+          [
+            0.49551491823913313,
+            0,
+            0.5044850817608668
+          ],
+          [
+            0.5465454614367866,
+            0,
+            0.4534545385632134
+          ],
+          [
+            0.42885463070304214,
+            0,
+            0.5711453692969579
+          ]
+        ]
+      ],
+      [
+        "2026020572",
+        19,
+        6,
+        11,
+        [
+          [
+            0.44351214306237174,
+            0.10906298003072197,
+            0.4474248769069062
+          ],
+          [
+            0.43103921624169483,
+            0.1685323533118196,
+            0.4004284304464856
+          ],
+          [
+            0.42821116445259516,
+            0.1600191247099895,
+            0.4117697108374152
+          ]
+        ]
+      ],
+      [
+        "2026020573",
+        19,
+        6,
+        7,
+        [
+          [
+            0.4589109287195326,
+            0.10906298003072197,
+            0.4320260912497454
+          ],
+          [
+            0.4443850617743146,
+            0.17044592264218422,
+            0.38516901558350125
+          ],
+          [
+            0.42364169399577856,
+            0.16016714205774657,
+            0.41619116394647465
+          ]
+        ]
+      ],
+      [
+        "2026020574",
+        19,
+        5.5,
+        6,
+        [
+          [
+            0.5362851316389717,
+            0,
+            0.46371486836102827
+          ],
+          [
+            0.5621844381405658,
+            0,
+            0.43781556185943415
+          ],
+          [
+            0.5863040321077273,
+            0,
+            0.41369596789227275
+          ]
+        ]
+      ],
+      [
+        "2026020575",
+        19,
+        6.5,
+        3,
+        [
+          [
+            0.552438675164885,
+            0,
+            0.447561324835115
+          ],
+          [
+            0.6034692183625383,
+            0,
+            0.3965307816374617
+          ],
+          [
+            0.4743133235584041,
+            0,
+            0.525686676441596
+          ]
+        ]
+      ],
+      [
+        "2026020576",
+        20,
+        6,
+        5,
+        [
+          [
+            0.4724386696847509,
+            0.10906298003072197,
+            0.41849835028452714
+          ],
+          [
+            0.4582624116183759,
+            0.16811938762426273,
+            0.3736182007573614
+          ],
+          [
+            0.43639173510612983,
+            0.1597036189484273,
+            0.40390464594544284
+          ]
+        ]
+      ],
+      [
+        "2026020578",
+        20,
+        6,
+        5,
+        [
+          [
+            0.48209129178625987,
+            0.10906298003072197,
+            0.4088457281830182
+          ],
+          [
+            0.46583068170834946,
+            0.17069103910528322,
+            0.36347827918636727
+          ],
+          [
+            0.43806470843805606,
+            0.15963118007985852,
+            0.40230411148208545
+          ]
+        ]
+      ],
+      [
+        "2026020579",
+        20,
+        6.5,
+        7,
+        [
+          [
+            0.47810554187431936,
+            0,
+            0.5218944581256806
+          ],
+          [
+            0.5291360850719729,
+            0,
+            0.47086391492802715
+          ],
+          [
+            0.4293560593913549,
+            0,
+            0.5706439406086451
+          ]
+        ]
+      ],
+      [
+        "2026020580",
+        20,
+        5.5,
+        8,
+        [
+          [
+            0.5428405390248627,
+            0,
+            0.45715946097513727
+          ],
+          [
+            0.5687398455264568,
+            0,
+            0.43126015447354316
+          ],
+          [
+            0.5856971263374986,
+            0,
+            0.4143028736625014
+          ]
+        ]
+      ],
+      [
+        "2026020581",
+        20,
+        6.5,
+        5,
+        [
+          [
+            0.47810554187431936,
+            0,
+            0.5218944581256806
+          ],
+          [
+            0.5291360850719729,
+            0,
+            0.47086391492802715
+          ],
+          [
+            0.43475297252333045,
+            0,
+            0.5652470274766696
+          ]
+        ]
+      ],
+      [
+        "2026020582",
+        20,
+        6,
+        7,
+        [
+          [
+            0.4627860475832419,
+            0.10906298003072197,
+            0.4281509723860361
+          ],
+          [
+            0.44837258381852696,
+            0.16974340654154818,
+            0.38188400963992486
+          ],
+          [
+            0.41774302063740476,
+            0.16032797242504035,
+            0.42192900693755486
+          ]
+        ]
+      ],
+      [
+        "2026020583",
+        20,
+        6.5,
+        5,
+        [
+          [
+            0.49551491823913313,
+            0,
+            0.5044850817608668
+          ],
+          [
+            0.5465454614367866,
+            0,
+            0.4534545385632134
+          ],
+          [
+            0.41723220376154646,
+            0,
+            0.5827677962384535
+          ]
+        ]
+      ],
+      [
+        "2026020584",
+        20,
+        6.5,
+        9,
+        [
+          [
+            0.5323122047766345,
+            0,
+            0.46768779522336545
+          ],
+          [
+            0.5833427479742879,
+            0,
+            0.41665725202571213
+          ],
+          [
+            0.4523066969203236,
+            0,
+            0.5476933030796765
+          ]
+        ]
+      ]
+    ]
+  },
+  "validation": "Independent recalculation from winning-side probabilities and complementary CDFs for all pooled side metrics and exact-line OU results, and all 22 archived ML means vs earlier receipt. Maximum discrepancy 2.220446049250313e-16. All 9 publisher ID/team/start matches and both publishers' grade inputs agree with prior verified finals. Dec 19 count 54 Day-0, 54 Week 8 and 18 V15 supported sides.",
+  "interpretation": "ML Week 8 minus Day-0 +0.010208, both publishers lower than Day-0 after each date omission. PL difference narrows from +0.007494 to +0.000155 and changes sign excluding either Dec 20 or Dec 21. V15 ordered RPS lower on both pre-window dates combined and individually, but trails at 6.5. Only one push. These are descriptive, with no recoding, fit or authority change.",
+  "separate_dec15_check": {
+    "name": "NHL_20261215_DAY0_PARTIAL_RESEARCH.csv",
+    "sha256": "508221359644beebd12cb4b3716350c2882fae987263d2d5905099f60f681b43",
+    "created_utc": "2026-12-15T16:23:19.997239Z",
+    "result": "All 22 Week 8 OU sides had blank win and push fields. TBL at PIT 2026020540 was 6 here vs 5.5 selected. Only 2 of 10 same-line Day-0 ordered scores agreed at 1e-12. Exclude this partial edition. No recovery of the 14 integer vectors."
+  },
+  "plan": "A3 remains open. Prior native comparisons, seasonal weights and partial identification retained. #80 current and prior strength work is a separate archive. #94 status unchanged. 25 Dec 26–28 publisher games separate. Dec 29 11 PuckCast, zero matched Momentum and native pairs as of 06:19:55 UTC. Saved-file metadata since Dec 21 through 06:22 UTC Dec 29 found no later named NHL forecast CSV/ZIP/JSON/XLSX. Ordered 5/41 including four at 6.5. No scoring of sealed windows through Jan 17 and Feb 14. No returns, synchronization or actual cash results. A4 approval and validation, A5 dated dispatch remain unresolved.",
+  "next": "Verify Dec 29 publisher snapshots and original same-line Day-0 OU V1 and V15 V6 native pairs before scheduled starts beginning 18 CT. Recover the original Dec 14–18 Week 8 vectors by exact output hash if available."
+}
