@@ -173,3 +173,7 @@ Rechecked Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambli
 ## December 29, archived training and transfer receipts
 
 Consulted Gambling's Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. Matched [2,621 V3 observations and all five V11 margin groups](2026-12-29-nhl-v11-boards.md) with the V13 reconstruction using pinned runtime provenance. Keep the reconstructed margin and independent Poisson sum distinct from original empirical totals authority. The R4 transfers on December 23 identify the directory saved on December 14 and the December 16 and 17 refreshes. The summaries provide no bookmaker observation timestamp. No additional pregame eligibility follows.
+
+## December 29, December forecast inputs and earlier workbook revisions
+
+Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. [The Count V6 audit](2026-12-29-nhl-v11-features.md) uses the verified 5,599-game training reconstruction. All 2025 holdout rows entered that final binary. The dated replay reproduces 104 saved sides across 52 game instances and verifies the rolling histories, including 11 earlier games added in the December 16 refresh. The 35 transfer-selected physical games have no independent quote clock. Three restricted June 2022 workbook projections agree with all 461 mapped source rows. Ten older versions remain unavailable for reproducible comparison.

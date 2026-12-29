@@ -411,3 +411,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [One-year versus two-year training across 536 historical dates](decisions/2026-12-29-nhl-gs-window-results.md) produced no adjusted advantage. [Checked 630 individual scores and 24 aggregate rows](decisions/2026-12-29-nhl-v11-selection.md). Next [verify contract and game identity on four earlier GS boards](decisions/2026-12-29-nhl-v11-gs-contract-protocol.md). No authority change. Keep v0.1 blocked.
 
 [Reproduced four V11 aggregate boards and verified 27 more historical source files](decisions/2026-12-29-nhl-v11-boards.md). Keep the partial December 18 slate separate. Next [check V15 feature and edition history](decisions/2026-12-29-nhl-v11-feature-protocol.md). Keep v0.1 and dependent discovery blocked.
+
+[Verified V15 features, 558 earlier results and three more workbook revisions](decisions/2026-12-29-nhl-v11-features.md). Next [match the original 12 source imports and market receipts](decisions/2026-12-29-nhl-v11-history-protocol.md). No change to frozen authority or the blocked v0.1 replay.

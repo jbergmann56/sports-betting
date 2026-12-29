@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Three June 2022 workbook projections](../reproduction/nhl-2026-12-04/june_revisions.csv) matched the same 461 mapped rows and yielded zero fills. Ten listed revisions have no retained projection.
+
 [Earlier ML normalization and updated registry search](2026-12-29-nhl-early-normalization.md). All 2,353 official results verified. Seven research-only normalized pairs in a separate ledger, zero new quotes. No exact name hits among 452 registered sources.
 
 [Complete slate and input checks](2026-12-29-nhl-complete-lines-results.md) narrow the coverage below to 23 dates and 130 games with 390 [archived two-sided markets](../reproduction/nhl-2026-12-04/complete_lines_pairs.csv). Only 126 games fall outside the first training season. No reliable advantage on 121 totals decisions under the [fixed protocol](2026-12-29-nhl-complete-lines-protocol.md). [October 2022 revisions](2026-12-29-nhl-october-drive-fields.md) left all 1,086 missing market fields unresolved.
@@ -43,7 +45,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
-- **Grand Salami reproduction.** [Verified the archived editions and reproduced four boards](2026-12-29-nhl-v11-boards.md). All 125 margin cells agree with the two-season reconstruction. No authenticated quote clock or original empirical total distribution. The registry search now covers 479 files. [Next V15 feature checks](2026-12-29-nhl-v11-feature-protocol.md).
+- **V15 frozen inputs.** [Replayed eight December files and matched 558 previous results](2026-12-29-nhl-v11-features.md). User-supplied prior results enter all 35 selected games. The 12 edition comparisons isolate the contribution of market inputs and rolling history. [Original result and market receipts](2026-12-29-nhl-v11-history-protocol.md) remain the next check.
+
+- **Grand Salami reproduction.** [Verified the archived editions and reproduced four boards](2026-12-29-nhl-v11-boards.md). All 125 margin cells agree with the two-season reconstruction. No authenticated quote clock or original empirical total distribution. The registry search now covers 479 files. [V15 feature protocol](2026-12-29-nhl-v11-feature-protocol.md).
 
 - **Training duration.** [Three seasonal window tests across 536 dates and 3,911 games](2026-12-29-nhl-gs-window-results.md). The two-year fit reproduces V13. No adjusted advantage for either duration. [V11 snapshot audit](2026-12-29-nhl-v11-selection.md) verifies the earlier 35-game comparison against full exports and four aggregate boards. [Contract verification design](2026-12-29-nhl-v11-gs-contract-protocol.md).
 
