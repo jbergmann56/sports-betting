@@ -15,3 +15,17 @@ Base b0a56f7. Raw responses and receipts in Gambling/outputs/NHL_WINDOW_CHECK_20
 [current.html](https://puckcast.ai/predictions) captured 2026-12-29T03:23:52.242474+00:00, SHA-256 d0f275691db87dc71f11028fe5b62343fddf2c32438677f060a5e328dd102e4c.
 
 All 11 forecast identity and probability checks and all 34 scoped NHL research tests passed.
+
+## December 28, 9:53 p.m. Central
+
+All eleven games remain pregame, with unchanged NHL IDs, teams and starts. The [latest ledger](../reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T035347Z.csv) preserves the first and latest checks. No complete native Day-0 OU V1/V15 Conditional Count V6 pair surfaced in the dated local paths, recent betsheet turns or Drive. The live SQLite event and date queries matched zero of 2 NHL pipeline runs, 17 NHL model registrations and 558 scores. Coverage remains 0/11 for December 29 and five verified pairs overall. First starts are at 6 p.m. Central on December 29.
+
+MomentumNHL still displayed December 28 with seven pregame probability cards. Zero December 29 cards qualified for comparison with the eleven frozen PuckCast forecasts. Reproduce the publisher check by extracting visible text from the saved HTML and counting game cards labeled “Pregame win probability” under the displayed date. Check again after the publisher advances its slate. No outcomes accessed or statistical comparisons performed. The historical v0.1 replay remains blocked.
+
+Base f2f852d. Full bodies and separate receipts in Gambling/outputs/NHL_WINDOW_CHECK_20261229T035347Z.
+
+[score.json](https://api-web.nhle.com/v1/score/2026-12-29?check=20261229T035347Z) captured 2026-12-29T03:53:47.403298+00:00, SHA-256 c5d90436a695239ee2bddbc1ba041d14e24ef2407f1292c7a667fb6e6e53e32a.
+
+[momentum.html](https://www.renenunez.dev/nhl/games) captured 2026-12-29T03:53:50.127254+00:00, SHA-256 6874b541acec3aaacc0f7e360ca6838083a6ee3d0a0a16d887f53ae36bdf1b0b.
+
+All 11 schedule identity checks and all 34 scoped NHL research tests passed.
