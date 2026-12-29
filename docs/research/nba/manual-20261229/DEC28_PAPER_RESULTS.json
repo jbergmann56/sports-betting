@@ -1,0 +1,266 @@
+{
+  "result": {
+    "actual_cash_PnL": null,
+    "certified_untouched": 0,
+    "classification": "KNOWN_OUTCOME_FOUR_GAME_PAPER_SUPPLEMENT",
+    "date_clusters": 1,
+    "decision": "DESCRIPTIVE_PAPER_ONLY_NO_PROMOTION",
+    "final_feed_sha256": "a9641602f4b1032da7efa57240a6a1819320ba4abb867bd46e6416aa90317537",
+    "new_finals_queried": 0,
+    "new_game_credit": 0,
+    "portfolios": [
+      {
+        "available_rows": 8,
+        "expected_paper_net": null,
+        "hypothetical_ROI": null,
+        "hypothetical_risk": 0,
+        "interval": null,
+        "labels": [
+          "R3",
+          "BROAD_V3",
+          "Moneyline",
+          "Shadow"
+        ],
+        "losses": 0,
+        "pushes": 0,
+        "realized_paper_net": null,
+        "selected_contracts": 0,
+        "selected_games": 0,
+        "wins": 0
+      },
+      {
+        "available_rows": 8,
+        "expected_paper_net": 0.18337062295343265,
+        "hypothetical_ROI": 0.9523809523809522,
+        "hypothetical_risk": 100,
+        "interval": null,
+        "labels": [
+          "R3",
+          "BROAD_V3",
+          "Spread",
+          "Shadow"
+        ],
+        "losses": 0,
+        "pushes": 0,
+        "realized_paper_net": 95.23809523809523,
+        "selected_contracts": 1,
+        "selected_games": 1,
+        "wins": 1
+      },
+      {
+        "available_rows": 8,
+        "expected_paper_net": null,
+        "hypothetical_ROI": null,
+        "hypothetical_risk": 0,
+        "interval": null,
+        "labels": [
+          "R3",
+          "BROAD_V3",
+          "Total",
+          "Shadow"
+        ],
+        "losses": 0,
+        "pushes": 0,
+        "realized_paper_net": null,
+        "selected_contracts": 0,
+        "selected_games": 0,
+        "wins": 0
+      },
+      {
+        "available_rows": 8,
+        "expected_paper_net": null,
+        "hypothetical_ROI": null,
+        "hypothetical_risk": 0,
+        "interval": null,
+        "labels": [
+          "R4",
+          "BROAD_V3",
+          "Moneyline",
+          "Shadow"
+        ],
+        "losses": 0,
+        "pushes": 0,
+        "realized_paper_net": null,
+        "selected_contracts": 0,
+        "selected_games": 0,
+        "wins": 0
+      },
+      {
+        "available_rows": 8,
+        "expected_paper_net": 3.876918978544086,
+        "hypothetical_ROI": 0.9523809523809522,
+        "hypothetical_risk": 100,
+        "interval": null,
+        "labels": [
+          "R4",
+          "BROAD_V3",
+          "Spread",
+          "Shadow"
+        ],
+        "losses": 0,
+        "pushes": 0,
+        "realized_paper_net": 95.23809523809523,
+        "selected_contracts": 1,
+        "selected_games": 1,
+        "wins": 1
+      },
+      {
+        "available_rows": 8,
+        "expected_paper_net": null,
+        "hypothetical_ROI": null,
+        "hypothetical_risk": 0,
+        "interval": null,
+        "labels": [
+          "R4",
+          "BROAD_V3",
+          "Total",
+          "Shadow"
+        ],
+        "losses": 0,
+        "pushes": 0,
+        "realized_paper_net": null,
+        "selected_contracts": 0,
+        "selected_games": 0,
+        "wins": 0
+      },
+      {
+        "available_rows": 1,
+        "expected_paper_net": 6.142426933563804,
+        "hypothetical_ROI": 0.9523809523809522,
+        "hypothetical_risk": 100,
+        "interval": null,
+        "labels": [
+          "R4",
+          "ORIGINAL_TIER",
+          "Spread",
+          "B"
+        ],
+        "losses": 0,
+        "pushes": 0,
+        "realized_paper_net": 95.23809523809523,
+        "selected_contracts": 1,
+        "selected_games": 1,
+        "wins": 1
+      }
+    ],
+    "previous_89_or_65_recomputed": false,
+    "private_normalized_sha256": "a38ad30d010da00c345d3084f782f6e6dc485b4dedc419919dce59251838ff1e",
+    "rows_checked": 49,
+    "selected_contracts_across_separate_portfolios": 3,
+    "selected_unique_games": 1,
+    "selected_unique_underlying_contracts": 1,
+    "source_admission_sha256": "2c514e668bcb79b56118dfb077657d63a8c62f33c8bab7ce9ea88bcbf18c89f0",
+    "source_class": "NBA_RESULTS_TOOL_FEED_SUPPLEMENT",
+    "threshold": "fixed EV>0;no optimization",
+    "uncertainty": "No meaningful clustered interval with one slate;endpoint plan followed known outcomes.",
+    "week_clusters": 1
+  },
+  "source_controls": {
+    "new_game_credit": 0,
+    "new_source_rejection_controls": 22,
+    "settlement_regressions": 8,
+    "source_rejections": [
+      {
+        "case": "quote_price_changed",
+        "rejected": "unique_quote_match"
+      },
+      {
+        "case": "unknown_event",
+        "rejected": "unique_quote_match"
+      },
+      {
+        "case": "unknown_price",
+        "rejected": "unique_quote_match"
+      },
+      {
+        "case": "quote_live",
+        "rejected": "quote_scope"
+      },
+      {
+        "case": "quote_not_physical",
+        "rejected": "quote_scope"
+      },
+      {
+        "case": "quote_not_offered",
+        "rejected": "quote_scope"
+      },
+      {
+        "case": "after_tip_registration",
+        "rejected": "forecast_registration_clock"
+      },
+      {
+        "case": "invalid_probability",
+        "rejected": "nonfinite_number"
+      },
+      {
+        "case": "changed_EV",
+        "rejected": "recorded_EV"
+      },
+      {
+        "case": "changed_release",
+        "rejected": "release_identity"
+      },
+      {
+        "case": "changed_manifest_pin",
+        "rejected": "manifest_output_pin"
+      },
+      {
+        "case": "changed_archive_pin",
+        "rejected": "archive_pin"
+      },
+      {
+        "case": "missing_quote",
+        "rejected": "endpoint_population"
+      },
+      {
+        "case": "duplicate_contract",
+        "rejected": "duplicate_contract"
+      },
+      {
+        "case": "provider_id_namespace_conflict",
+        "rejected": "unique_provider_game_mapping"
+      },
+      {
+        "case": "changed_tip",
+        "rejected": "quote_game_tip"
+      },
+      {
+        "case": "late_score_marker",
+        "rejected": "quote_recorded_clock"
+      },
+      {
+        "case": "negative_probability",
+        "rejected": "probability_vector"
+      },
+      {
+        "case": "original_tier_changed",
+        "rejected": "original_tier"
+      },
+      {
+        "case": "original_tier_probability_changed",
+        "rejected": "original_tier_probability_price"
+      },
+      {
+        "case": "manifest_run_alias_changed",
+        "rejected": "run_identity"
+      },
+      {
+        "case": "unknown_probability_basis",
+        "rejected": "probability_basis"
+      }
+    ],
+    "valid_source_endpoint": true
+  },
+  "verification": {
+    "exact_source_evaluation_repeat": true,
+    "prior_endpoint_metrics_unchanged_after_overlap_field": true,
+    "source_sha256": "55e473949e024beb3ee3e9c21546508c33f0cee2e3bac7554b2914f2b26ef451",
+    "independent_fraction_settlements": 3,
+    "bound_input_rejections": 3,
+    "selected_unique_contracts": 1,
+    "final_saved_source_all_three_objects_match": true
+  },
+  "source_commit": "49f20df04cb85a50f3ac2abe7fd50af02dd1c290",
+  "source_admission_commit": "0ee92339497b46ea9f00a258704412e8ae7e9d17",
+  "endpoint_plan_commit": "1d81cc929c65203dafe2f2620f5b15fd9a4c7736"
+}
