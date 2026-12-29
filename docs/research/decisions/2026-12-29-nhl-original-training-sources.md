@@ -151,3 +151,9 @@ The [October 5 rebuild and conventions code](2026-12-29-nhl-earlier-league.md) c
 ## October revision checks and full-date eligibility
 
 Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model above. Compared [two 2022 workbook revisions](2026-12-29-nhl-october-drive-fields.md) with 484 mapped rows per revision from the original payload. Neither supplies missing terms or a forecast receipt. The [complete slate comparison](2026-12-29-nhl-complete-lines-results.md) preserves 2022-23 as the training season. The subsequent 126 eligible games are historical validation only. All reconstructed probabilities remain distinct from issued forecasts.
+
+## Can the October 2024 workbook matches identify a capture?
+
+The [complete-response study](2026-12-29-nhl-whole-board-results.md) checked all 21 eligible earlier observations after revisiting the three conversations above. Row 2599 matches the same price IDs on four dates. Row 2601 matches two different sets of price IDs, with different terms in between. Neither identifies the forecast time. Retain the original holdout designation and record its previous inspection.
+
+[The October 6-7 message index](2026-12-29-nhl-version-mentions.md) keeps seven earlier candidate names separate from the two later composites. A common version suffix cannot establish the release or timing of the complete rule set.

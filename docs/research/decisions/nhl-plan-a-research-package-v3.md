@@ -41,6 +41,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Complete-board timing.** [Results and source audit](2026-12-29-nhl-whole-board-results.md) under the [movement design](2026-12-29-nhl-whole-board-protocol.md) and [36-scenario comparison](2026-12-29-nhl-capture-range-protocol.md). The reference model changes places with the market. The 27 scenarios ordered by date have the same bounds. [Next Grand Salami spread study](2026-12-29-nhl-gs-handicap-protocol.md).
+
 - **Market coverage.** [Why the prior-season adjustment scored worse at archived totals](2026-12-29-nhl-mean-attribution-results.md). Sample restriction accounts for 76% of the log-loss difference in this comparison order. [Design](2026-12-29-nhl-mean-attribution-protocol.md). Historical sample only.
 
 - **Season calibration.** [Prior-season ratio](2026-12-29-nhl-mean-ratio-results.md) reduced pooled mean error but performed worse at the selected quotes. [Design](2026-12-29-nhl-mean-ratio-protocol.md). No promotion.
