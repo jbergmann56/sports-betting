@@ -413,3 +413,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reproduced four V11 aggregate boards and verified 27 more historical source files](decisions/2026-12-29-nhl-v11-boards.md). Keep the partial December 18 slate separate. Next [check V15 feature and edition history](decisions/2026-12-29-nhl-v11-feature-protocol.md). Keep v0.1 and dependent discovery blocked.
 
 [Verified V15 features, 558 earlier results and three more workbook revisions](decisions/2026-12-29-nhl-v11-features.md). Next [match the original 12 source imports and market receipts](decisions/2026-12-29-nhl-v11-history-protocol.md). No change to frozen authority or the blocked v0.1 replay.
+
+[Matched all 12 result imports and 210 historical market sides](decisions/2026-12-29-nhl-v11-history.md). No new verified bookmaker quotes. Next [check the three-season schedule for coverage differences](decisions/2026-12-29-nhl-slate-composition-protocol.md). Keep v0.1 blocked.

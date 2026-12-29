@@ -45,7 +45,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
-- **V15 frozen inputs.** [Replayed eight December files and matched 558 previous results](2026-12-29-nhl-v11-features.md). User-supplied prior results enter all 35 selected games. The 12 edition comparisons isolate the contribution of market inputs and rolling history. [Original result and market receipts](2026-12-29-nhl-v11-history-protocol.md) remain the next check.
+- **December result and quote receipts.** [Matched all 12 original imports and 210 individual market sides](2026-12-29-nhl-v11-history.md). Separate local receipts cover 16 of 79 supplied results. The remaining 63 and all 384 staged results have only import times. Zero new timed quotes. Next [assess schedule coverage](2026-12-29-nhl-slate-composition-protocol.md).
+
+- **V15 frozen inputs.** [Replayed eight December files and matched 558 previous results](2026-12-29-nhl-v11-features.md). User-supplied prior results enter all 35 selected games. The 12 edition comparisons isolate the contribution of market inputs and rolling history. [Original result and market receipt protocol](2026-12-29-nhl-v11-history-protocol.md).
 
 - **Grand Salami reproduction.** [Verified the archived editions and reproduced four boards](2026-12-29-nhl-v11-boards.md). All 125 margin cells agree with the two-season reconstruction. No authenticated quote clock or original empirical total distribution. The registry search now covers 479 files. [V15 feature protocol](2026-12-29-nhl-v11-feature-protocol.md).
 

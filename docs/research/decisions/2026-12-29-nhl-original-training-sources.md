@@ -177,3 +177,7 @@ Consulted Gambling's Cleanup NHL Dataset Modeling, Continue NHL Model Progress a
 ## December 29, December forecast inputs and earlier workbook revisions
 
 Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. [The Count V6 audit](2026-12-29-nhl-v11-features.md) uses the verified 5,599-game training reconstruction. All 2025 holdout rows entered that final binary. The dated replay reproduces 104 saved sides across 52 game instances and verifies the rolling histories, including 11 earlier games added in the December 16 refresh. The 35 transfer-selected physical games have no independent quote clock. Three restricted June 2022 workbook projections agree with all 461 mapped source rows. Ten older versions remain unavailable for reproducible comparison.
+
+## December 29, result source receipts
+
+Rechecked Gambling cleanup, progress and the archived NHL Model. [Recovered the 12 original result imports](2026-12-29-nhl-v11-history.md) in the V11 archive and Gambling outputs. The December 5 receipts corroborate retrieval of 16 games. Preserve all original source classifications. No independent book clock or new pricing cohort.
