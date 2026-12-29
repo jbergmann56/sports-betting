@@ -1,60 +1,77 @@
 # NBA Plan B — connected mixed-history composition review
 
-December29,2026,manual continuation after the03:36source-map checkpoint;night20261228. Latest verified scheduled3AM;2AMunverified. Same nightlyplan,N28-04/MOD-01. ReadPage/noAgentInstructions andPR60first. [Plan](MIXED_COMPOSITION_PLAN.md) at **7e1b834d787f5e455e8f16044b15466b5211c492** recorded before review. Resume testedpartition checkpointd4ef353de7a298c3b18aad9ef86522fd05f03b3c andtransport notea67274f26b37e45c44668ef6c2dbc357a7826c18.
+December 29, 2026, manual continuation after the verified 03:36 Central source-map checkpoint; night **20261228**. Latest verified scheduled slot: **3 AM**. The **2 AM slot remains unverified**.
+
+Resume [mixed-history review](MIXED_HISTORY_REVIEW.md) at d4ef353de7a298c3b18aad9ef86522fd05f03b3c and [transport note](MIXED_HISTORY_TRANSPORT_NOTE.md) at a67274f26b37e45c44668ef6c2dbc357a7826c18. The live Page and PR #60 were read first; no Page Agent Instructions were present. [This run's plan](MIXED_COMPOSITION_PLAN.md), commit 7e1b834d787f5e455e8f16044b15466b5211c492, was recorded before review.
 
 ## Objective, hypothesis and baseline
 
-Determine the exact interface/source-evidence conditions needed to compose a full mixed-history producer without weakening raw source orchronology checks. Baseline:existing46-group partition helper returns PARTITION_MAPPED_NOT_AUTHENTICATED,not a history audit. Hypothesis:bounded source-code review identifies the needed integration guards andmakes the next implementation/test task reproducible even while local execution is unavailable.
+Specify the source checks and interfaces required for a full mixed-history producer. The hypothesis was that connected code review could resolve the implementation contract while execution was unavailable, without weakening existing source or chronology requirements.
 
-FrozenR4 NBA_PREVIOUS_PRODUCTION_R4_20261030 baseline,R3 NBA_AUTHORITATIVE_R3_20261029 challenger,V3 NBA_V3_FULL_MARKET_20261122 separate. No model scoring/features/quote refresh,fit/refit,promotion,registry/runtime/capture/tier/sizing orPlanAchange.
+The baseline is the tested 46-group partition helper. It returns **PARTITION_MAPPED_NOT_AUTHENTICATED** and creates no history audit or admission. Frozen R4 **NBA_PREVIOUS_PRODUCTION_R4_20261030** remains the model baseline; R3 **NBA_AUTHORITATIVE_R3_20261029** is the challenger, and V3 **NBA_V3_FULL_MARKET_20261122** stays separate. No model scoring, feature or quote refresh, fitting, promotion or Plan A change occurred.
 
-## Sources and coverage
+## Sources, coverage and method
 
-Nine current source modules/scripts reviewed:history producer,partition helper,partition tests,binder,source/seal producer,registration producer,combined flow,frozen-base lineage checker,extension-receipt checker. Exact source paths andimplementation policy are in[specification](MIXED_COMPOSITION_SPEC.md) at **f8ab04e18262ab4802ee1c882f4349209d2105bc**. Read research-head andPR-merge verify.yml,anddecoded successfulcontract-job162397992291 logs fromworkflow52493704256 onheada67274f26b37e45c44668ef6c2dbc357a7826c18. This is code/schema/log coverage,not anNBApopulation.
+Reviewed nine source modules/scripts from GitHub: the history producer, partition helper and tests, binder, source/seal producer, registration producer, combined flow, frozen-base lineage checker and extension-receipt checker. The [composition specification](MIXED_COMPOSITION_SPEC.md) records their paths, interface requirements and approved reference pins.
 
-Only numerical inspection beyondstaticcontracts was date subtraction in the already verified fictional three-row partition fixture. Its priorrows areDecember27–28,withfictionalDecember29target. No new rawCSVrows,receiptbodies,forecastpairs,prices,accounts,sourceinventories orofficialtargetfinals. Existingactualsource counts10295base/99extension/226scoreboard carried,notrecomputed.
+Also read verify.yml on the research head and PR merge ref, plus decoded contract-job **162397992291** logs from successful workflow **52493704256**, head a67274f26b37e45c44668ef6c2dbc357a7826c18. These are code/schema/log sources, not an NBA sample.
 
-## New findings and method
+No actual history rows, provider bodies, forecasts, prices, accounts, target finals or new source inventory were read. The only new numerical inspection was calendar-date subtraction in the existing fictional fixture: three prior rows dated December 27–28 for a fictional December 29 target.
 
-Static call/pin/version review andexplicit proposed acceptance cases foundthree integration requirements:
-1. Keep full originalhistory path/SHA boundto selectedsnapshot/run. Reusing anESPNsubset must not fabricate a replacement artifact orhistorydigest.
-2. Include newlyexecuted mixed/partition/identity/base/receipt helpers andapprovedreferencepolicy inverifier/context binding. Currentflowversionmanifest has14modules;itdoesnot yetexecute/version-bind the proposednewcomposition.
-3. The currentpositive routingfixture isnotpositivefullsourceeligibility evidence. Itsbase artifact'sdeclaredNovember12availability precedesitsfictionalDecember27scoredateby **45calendar days**;extensionDecember21availability precedesitsDecember28scoredateby **7days**. Earlier46passes remainvalidfornon-authenticating routing. Fullsourcecomposition needs anegativeimpossible-chronologycase andconsistent post-game/pre-scoringpositivefixturetimes.
+The method was static inspection of source pins, function calls, report assertions, verifier versions and fixtures, followed by a registered acceptance matrix. No new Python execution result is claimed.
 
-The implementationsequence,payload authority,approvedbase/archivepins,per-routeevidenceclasses,exactoutputgate and **28acceptancecases MC-01–MC-28** are nowregistered. All28are **NOT_RUN**,withnoexecution evidence. [Acceptance manifest](MIXED_COMPOSITION_ACCEPTANCE.json) at **0a5a6890a32ebd9669726128b163633161925895**.
+## New findings
 
-|This continuation|New verified quantity|
+1. **Preserve the original full-history pin.** The existing producer checks the selected snapshot's exact history path and SHA. Reusing scoreboard checks for an ESPN subset must not create a replacement CSV or invented history hash. The final checked union must cover the original full input exactly.
+2. **Bind new dependencies and reference policy.** Current flow versions cover 14 executed modules. The new mixed producer and its partition, identity, base-lineage and receipt dependencies must participate in verifier-version binding. Approved reference policy must also be bound to the candidate context and proof.
+3. **Routing fixtures are not source-eligibility fixtures.** The current positive routing fixture declares base availability on November 12 for a fictional December 27 score: **45 calendar days before the game date**. Its extension availability on December 21 precedes its December 28 score by **7 days**. This is acceptable for testing a non-authenticating mapper, which emits no audit. It cannot become a positive full-source-availability fixture. Composition must reject impossible chronology and use consistent post-game, pre-scoring times in positive eligibility fixtures.
+
+These date gaps were calculated from the existing fictional values in connected JavaScript orchestration. They are not Python test passes, actual game evidence or a failure of the earlier mapper's explicitly limited contract.
+
+The implementation sequence, raw payload, approved source authority, per-route evidence classes and **28 proposed acceptance cases, MC-01–MC-28**, are saved. Every case is **NOT_RUN** with no execution evidence in the [acceptance manifest](MIXED_COMPOSITION_ACCEPTANCE.json).
+
+| New work in this continuation | Quantity |
 |---|---:|
-|Source modules/scripts reviewed|9|
-|Integration requirements identified|3|
-|Proposed acceptance cases|28|
-|New Python cases executed/passed|**0/0**|
-|Actual source rows/bodies rechecked|**0/0**|
-|New history reports/admissions/model evaluations|**0/0/0**|
-|Target results read/certified untouched added|**0/0**|
+| Source modules/scripts reviewed | 9 |
+| Integration requirements identified | 3 |
+| Proposed acceptance cases | 28 |
+| New Python cases executed / passed | **0 / 0** |
+| Actual source rows / bodies rechecked | **0 / 0** |
+| New history reports / admissions / model evaluations | **0 / 0 / 0** |
+| Target results read / certified untouched pairs added | **0 / 0** |
 
-Do not interpret28proposed cases as28passes. Green repositoryCI also doesnot establishresearch-suiteexecution:mergedworkflow/joblog explicitlyruns python -m unittest discover -s tests -v;thereisnoexplicitinvocationofthenew scripts/research/test_nba_history_source_partition.py. Its46localexact-sourcepassesareseparatepriorverifiedevidence. No workflowwaschangedandnoauthorizationoutsideresearchpathswasused.
+## Execution blocker and CI boundary
 
-## Blocker and execution status
+The executor was last reported offline. A read-only pwd probe after a brief wait returned no result within ten seconds. No local command output, analysis, retry pass or interrupted analysis replay is claimed. Connected GitHub review advanced independently.
 
-Executorwaslastreportedoffline. Aread-onlypwdprobeafterabriefwaitreturnednoresultwithinten seconds;notest/analysis/retrypassisclaimed. No interruptedanalysiscommandwasrepeated. ConnectedGitHubcontractreviewadvancedindependently.
+Green repository CI does not establish execution of these research scripts. The merged workflow and job log explicitly run **python -m unittest discover -s tests -v**; there is no explicit invocation of scripts/research/test_nba_history_source_partition.py. Its earlier 46-group local saved-source pass remains separate verified evidence. No workflow was changed.
 
-No new implementationcodewaswrittenorclassifiedastested. Exactnexttask:whenconnected,implementthespecifiedcomposerand28cases;refactoredhistory/changedflowAPIswarrantrelevant81history/47flowregressionrepeatsplusexactsaved-sourcerepeat. Unchangedoldcohorts/standalonesremaincompleteandshouldnotbererunwithoutchanges/failure.
+No new implementation code was written or classified as tested. After implementation changes, the relevant 81-group history and 47-group flow regressions, new composition cases and exact GitHub-source repeat must run. Unchanged cohorts and unrelated completed suites must not be repeated without changed inputs or a new failure.
 
-## Decision and limits
+## Decision and uncertainty
 
-Close onlytheconnectedimplementation-contractreview. Fullmixed-historyproducerremainsunimplemented/unverified;existingUnsupportedHistoryscopeblockandnon-authenticatingpartitionstatusremain. No permanentcandidate rejectionorlockfromunavailableexecution. Recordedscoring-startcriteriaandexternalarchival/clocklimitsarepreserved;no newtrusted-timerequirement.
+Close only this connected implementation-contract review. The full mixed-history producer remains unimplemented and unverified. The existing UnsupportedHistory technical block remains; a complete partition cannot replace source checks. Unavailable execution creates no permanent candidate rejection or admission lock.
 
-No newMAE/RMSE,Brier/logloss,calibration,return/ROI,KellyoractualcashP&L;unavailableforaneweligiblecohort. Noprofitability/promotiondecisionchanged. Actualoriginalfitting/selectionexecution,nestedfoldforecasts,historicalavailabilityandprospectiveadmissionremainopen.
+Recorded scoring-start criteria and external archival/clock limits are preserved. No new trusted-time requirement is introduced. Original fitting/selection execution, nested fold forecasts, historical availability and prospective admission remain open.
 
-Keep2632historicalpairs,154gradedretrospectivecaptures(65earlier+89Dec15–27unpooled),fourpendingDec28finals,zerocertifieduntouched separate. Lastactualsourceinventoryremains3AM:16backups/latestDec28T160646Z,23NBAdatefolders/latestDec28,zero newercaptures;prior57LIVE/zerotargetrecordscarried,notrescanned.
+No new MAE, RMSE, Brier score, log loss, calibration, return, ROI, Kelly or actual cash P&L is available for a new eligible cohort. No accuracy, profitability or promotion decision changed.
 
-## Full plan status and handoff
+Preserve **2,632 historical pairs**, **154 graded retrospective captures** (65 earlier plus 89 December 15–27, unpooled), **four pending December 28 finals**, and **zero certified untouched pairs**. Earlier 10,295 base matches, 99 extension score pairs and 24 digest-bound receipt bodies are carried evidence, not recomputed here.
 
-N28-01discovery/N28-03syntheticeligibilitycomplete;N28-02originalexecutionopen;N28-04source/prospectivegateinprogress,withsource-partitionandcomposition-specificationpreparationcomplete;N28-05due6AM. Latest scheduled3AM;2AMunverified;manualreviewisnot4AM.
+The last actual source inventory remains scheduled 3 AM: 16 backups, latest Dec28T160646Z; 23 NBA date folders, latest December 28; zero newer captures. The earlier 57 LIVE manifests and zero target records are carried, not rescanned.
 
-All39tasks:**0complete,1inprogress,7partial,31pending**. MOD-01inprogress;MOD-02–05/MOD-07–08/FEAT-01partial;MOD-06/MOD-09,FEAT-02–11,EXT-01–10,SIZE-01–09pending.
+## Full plan status and exact next task
 
-Nextscheduledslotrefreshscopedlatesttargetmetadata.Withactualeligiblecandidates,fullsource/index/receipt/registration/history/features,normalize/bind/private-lockbeforeadmitteduniquefinals. Recheckexecutorbeforelocalcomposition;connectedcontractworkmaycontinueifstilloffline.Nouserinputneededforimplementationwhenconnectionrecovers.
+N28-01 discovery and N28-03 synthetic eligibility are complete substeps. N28-02 original execution is open. N28-04 source/prospective validation is in progress; partition and composition-specification preparation are complete. N28-05 reconciliation is due at 6 AM. This manual review does not create a 4 AM run or verify 2 AM.
 
-UpdatePR60/PLAN_B/activehandoffandrefresh/readbacksamePage,bothheadings/lastcompletednight/manualnotes/all39tasks.PreservefrozenreleasesandPlanA.
+Formal tracker: **39 tasks — 0 complete, 1 in progress, 7 partial, 31 pending**.
+
+- MOD-01: in progress.
+- MOD-02–05, MOD-07–08 and FEAT-01: partial.
+- MOD-06, MOD-09, FEAT-02–11, EXT-01–10 and SIZE-01–09: pending.
+
+**Next:** recheck the executor, implement the specified mixed-history composer and 28 acceptance cases, then run the relevant changed-code regressions and saved-source repeat. Retain the scope block until execution is verified. Connected contract work can continue if execution remains unavailable; no user input is needed for implementation once the connection recovers.
+
+At the next scheduled slot refresh scoped target-source metadata. Actual candidates still require source/index/receipt/registration/history/features, normalization, binding and private admission locks before admitted unique finals.
+
+Update PR #60, PLAN_B, the active handoff and the same Page. Preserve both Page headings, the last completed night, dated manual notes and all 39 tasks. Frozen releases and Plan A remain unchanged.
