@@ -1,0 +1,239 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:57:38.512Z",
+  "type": "A3.12 supplemental cross-release training provenance for 53 V15 hybrid totals and one mixed Day-0 control.",
+  "verified_head_before": "e97a85ce2c6e21d677635261ef7268e63c6cbda1",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 131,
+  "reference_heads": {
+    "PR80": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Determine whether any of the 53 historical V15 hybrid totals inputs had an original complete raw line and two prices, or an eligible independent timed control, and bound direct fit membership without changing a released model.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-v15-common-ordered-totals.json",
+      "commit": "e97a85ce2c6e21d677635261ef7268e63c6cbda1",
+      "sha256": "8b6aceb3bca6e8f37840474710e27f992bd92156c768eed895b66648018556c9"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "e97a85ce2c6e21d677635261ef7268e63c6cbda1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "e97a85ce2c6e21d677635261ef7268e63c6cbda1",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "e97a85ce2c6e21d677635261ef7268e63c6cbda1",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "e97a85ce2c6e21d677635261ef7268e63c6cbda1",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "e97a85ce2c6e21d677635261ef7268e63c6cbda1",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-gap-editions.md",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "6cc5a4b0dc8663f5587024a6cbdf9df85834b524b2e2764bf14c3b7afb5966f0"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "890a479910b46e40ada736ae603a367862a5e43a3d435bc41d82cbb3d6f0f23e"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "f48e83305d95d368f212ed74502aa9bb4afe139f223fe75461ccb554a9c75779"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T134402Z.csv",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "a1321de79aae73d7165c609b6d1920f44a10d73024c69281bdddca228235af36"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gap_edition.py",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "b3a21db0e843ad9bb8ad01d0784ae9eae67d355e8fb3dc8ec392d8f0a2060734"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gap_edition_fields.csv",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "a45fa4a9122634d4e2f923b816ee40b80a79f7b5871f0d1eab5c1f319a12c3ac"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/test_gap_edition.py",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "f3379aea9a6682f5b408feba7a0061aa49ac61b10ef53cb051016aca3914a75f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_training.csv",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "e2c0b282303aa3416d9e057cc7e4826b2cf9dc96b3b567f994cfb9294de7d753"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v15-count-training.md",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "dbd64b2b552d702b26d3757ef77ce602d4202aa73f25fd8862e6dc359ef35252"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/pre2023_original_field_disposition.csv",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "dc38e3994705f0bcf0df6fde6531d9c69e8933c720768be9daae9a595c0b6974"
+    }
+  ],
+  "identities": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "historical_input": "Original October 6 gap dispositions, direct V3 and raw V13 fields as pinned in the cross-edition ledger",
+    "comparison_lead": "Week 8 Structural for regular-season Week 8+ research. Day-0 comparator and V15 only for totals."
+  },
+  "population": "1,086 unique original missing cells on 1,009 games from season ends 2021–22, matched by physical ID, date, ordered teams and final in the upstream ledger. Join to 5,599 V15 Count V6 training games (October 12 2021 through June 17 2025) and 1,635 original Day-0 totals controls. The 53 hybrid games span December 16 2021 through June 15 2022. Separate evidence for the November 9 mixed-edition input. No native 2026 outcomes or prices used.",
+  "method": "Read the committed gap, fit-membership and Day-0 control ledgers. Match one raw field per game and one game per model training list. Distinguish X source archive line values and raw fields from calculated market proxy fields. Classify whether original total line and raw Under were already retained, and whether any raw Over and timed observation exist. Keep later source editions separate. Freeze all source labels and existing fit parameters.",
+  "evidence_outcome": {
+    "checks": 64,
+    "gap_counts": {
+      "fields": 1086,
+      "unique_games": 1009,
+      "raw_over_blanks_late": 1005,
+      "raw_under_original_blanks": 16,
+      "filled_low_provenance": 57,
+      "pairs_in_day0_all_markets": 14
+    },
+    "hybrid": {
+      "n": 53,
+      "season_end": 2022,
+      "date_range": [
+        "2021-12-16",
+        "2022-06-15"
+      ],
+      "original_line_counts": {
+        "6": 18,
+        "7": 1,
+        "5.5": 11,
+        "6.5": 18,
+        "null": 5
+      },
+      "later_archive_total_counts": {
+        "6": 19,
+        "7": 1,
+        "5.5": 13,
+        "6.5": 20
+      },
+      "originally_empty_both_sides_and_line": [
+        {
+          "id": "2021020777",
+          "raw_total": 5.5,
+          "under_populated_later": true,
+          "line_populated_later": true,
+          "under_review": "archive_only",
+          "line_review": "archive_only"
+        },
+        {
+          "id": "2021020902",
+          "raw_total": 6.5,
+          "under_populated_later": true,
+          "line_populated_later": true,
+          "under_review": "archive_only",
+          "line_review": "archive_only"
+        },
+        {
+          "id": "2021020918",
+          "raw_total": 5.5,
+          "under_populated_later": true,
+          "line_populated_later": true,
+          "under_review": "archive_only",
+          "line_review": "archive_only"
+        },
+        {
+          "id": "2021021245",
+          "raw_total": 6,
+          "under_populated_later": true,
+          "line_populated_later": true,
+          "under_review": "archive_only",
+          "line_review": "archive_only"
+        },
+        {
+          "id": "2021021179",
+          "raw_total": 6.5,
+          "under_populated_later": true,
+          "line_populated_later": true,
+          "under_review": "archive_only",
+          "line_review": "archive_only"
+        }
+      ],
+      "classes": {
+        "no_separate_over": 53
+      },
+      "seasonal_candidate": 0,
+      "imputed": 0,
+      "n_timed": 0,
+      "n_day0_control": 0,
+      "sha": "3a96035168b169cae24e42c027e48e45500175eeb3b75e9e8085be948f470d6e"
+    },
+    "mixed": {
+      "id": "2021020191",
+      "date": "2021-11-09",
+      "line": 5.5,
+      "v15_class": "observed",
+      "day0_clock": "capture_time_unknown",
+      "separate_timed_exists": true,
+      "original_row_repair": false,
+      "day0_control": true
+    },
+    "coverage": {
+      "unique_high_priority_v15_inputs": 54,
+      "full_v15_fit": 5599,
+      "season_2022_fit": 1401,
+      "day0_total_controls": 1635,
+      "full_fit_fraction": 0.00964457938917664,
+      "season_2022_fraction": 0.03854389721627409
+    },
+    "note": "The 54 are uniquely overlapping inputs for a bounded provenance check, not a new eligible or performance cohort. No value was used to fill a blank. Slot timing and native results remain separate."
+  },
+  "key_findings": [
+    "All 53 hybrid games had blank original raw Over and remain without a raw Over in V3 and V13. None is a Day-0 two-sided totals control or possesses a separate timed observation in the gap ledger.",
+    "Forty-eight already had the original line and raw Under, with the line matching the subsequent archive. Five originally lacked the line and both sides. Later raw records supplied their line and Under only, via archive-only sources.",
+    "The additional Nov 9 SEA at VGK 5.5 game is a distinct mixed-source archived Day-0 control and V15 input. It is recorded as observed in the V15 fit membership. The timed board belongs to a separate source edition and cannot supply the missing original side.",
+    "The 54 distinct inputs account for 0.9645% of the full V15 fit and 3.8544% of season end 2022. This bounds the directly traced population only. No preview of a refit or general claims about other inputs."
+  ],
+  "cutoff": "Historical original issuance and contemporaneous quote cutoffs are unavailable for the hybrid rows and mixed control. No market-relative comparison is admissible from those rows. The verified native remote receipt remains 07:27:28 CT on December 29 and applies only to the modern frozen slate.",
+  "validation": "Two identical runs. 64 data checks per run, unique game-field and fit keys, all 53 V15 hybrid IDs reconciled to date and V13 class, exactly five original line and Under gaps subsequently filled together, all 53 raw Overs absent, no Day-0 total control overlaps with the 53 and one distinct archived mixed control verified. All 11 frozen Dec 29 schedule identities, ordered teams and scheduled starts unchanged. Both workflows passed on the previous #99 receipt.",
+  "prospective": {
+    "last_pinned_check_utc": "2026-12-29T13:44:04.579313+00:00",
+    "observed_fut": 11,
+    "dec29_frozen": 11,
+    "dec29_fixed65": 6,
+    "cumulative_native_candidates": 16,
+    "cumulative_fixed65_candidates": 10,
+    "new_enrollments": 0,
+    "new_grades": 0,
+    "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+    "actual_start_settlement": "PENDING"
+  },
+  "plan": {
+    "A3_forecast": "Historical source gap is bounded and close for this specific join. Complete outstanding Dec 15 and 16 Week 8 original forecast recovery and Dec 21 exact feature recovery when source evidence changes.",
+    "A3_external": "Dec 26–28 panel 25/25, including 2026020588 and 2026020589. Dec 29 external cohort awaits actual starts and official finals.",
+    "A3_native": "January 17 ordered totals and February 14 exact 6.5 remain sealed. First pregame slate starts December 29 at 18 CT. Preserve 11 pairs pending actual-start and settlement qualification.",
+    "A4": "Original approval, exposure, quote chronology and independent validation pending.",
+    "A5": "Dated v0.1 rules and dispatch, original timed prices and forecasts pending. Holdout sealed."
+  },
+  "unavailable": "No original or replacement eligible pricing recovered. No refit, calibration, score inference, returns, cash or synchronization metrics were computed. Cannot infer the performance impact of the 54 rows from membership counts.",
+  "next": "Prioritize Dec 29 actual-start verification and eligible official finals for the separate publisher benchmark. Keep historical raw field blanks and current native endpoints sealed. Consider source-dependence sensitivity only after provenance of the calculated V15 inputs is documented."
+}
