@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 3:02 a.m. Central · Full-schedule totals.** [Verified all 4,198 games](2026-12-29-nhl-count-distribution-results.md). Across 2,798 primary games, both structural fits overpredicted six goals by 4.4 percentage points and underpredicted seven by 5.1. Neither reliably improved exact count log loss over a constant rate. No promotion.
+**December 29, 3:07 a.m. Central · Regulation ties.** [Both adjusted models reduced final goal count log loss by 0.06086](2026-12-29-nhl-count-tie-results.md) over 2,798 games. Six- and seven-goal errors fell below 0.5 percentage points, but the models underestimated regulation ties by about 4.2 points. No promotion.
 
-**Latest prospective check · December 29, 2:56:52 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 3:03:30 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Regulation ties.** [Tested two research variants](2026-12-29-nhl-count-tie-results.md) without changing expected goals. Both improved historical count predictions in every season. Fixed the [archived Bovada comparison](2026-12-29-nhl-count-tie-market-protocol.md). The November 23 workbook had no earlier accessible revision.
 - **Final goal distributions.** [Checked 75 weeks of primary results](2026-12-29-nhl-count-distribution-results.md). Of 542 seven-goal games, 182 ended in overtime or shootouts. Fixed the [tie adjustment study](2026-12-29-nhl-count-tie-protocol.md). The November 23 workbook supplied no v0.1 definitions.
 - **Historical totals.** [Verified 175 of 218 boards for the two structural fits](2026-12-29-nhl-count-forward-results.md). Excluded 43 with pending results. Fixed the [full-schedule calibration protocol](2026-12-29-nhl-count-distribution-protocol.md).
 - **V15 training.** [Verified the Count V6 fit](2026-12-29-nhl-v15-count-training.md). The archive classifies 3,826 of 5,599 totals inputs as inferred. Fixed the [forward structural comparison](2026-12-29-nhl-count-forward-protocol.md) with verified Bovada evaluation boards.
@@ -36,7 +37,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Test whether resolving tied regulation scores improves the final goal distribution while preserving each forecast mean. Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Compare both tie adjustments with their parents and matched Bovada totals prices on the 175 previously eligible games. Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -50,6 +51,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 3:02 a.m. Central · Full-schedule totals.** [Verified all 4,198 games](2026-12-29-nhl-count-distribution-results.md). Across 2,798 primary games, both structural fits overpredicted six goals by 4.4 percentage points and underpredicted seven by 5.1. Neither reliably improved exact count log loss over a constant rate. No promotion.
 
 **December 29, 2:55 a.m. Central · Historical totals.** [Neither training window reliably beat Bovada](2026-12-29-nhl-count-forward-results.md) over 156 decisive games and 19 weeks. The expanding fit had lower error than the prior-season fit. Both predicted about 16% pushes on whole-number lines versus 7 of 73 observed. No promotion.
 

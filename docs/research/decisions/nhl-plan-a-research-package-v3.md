@@ -31,6 +31,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Regulation ties.** [Two adjusted distributions](2026-12-29-nhl-count-tie-results.md) reduced exact goal count log loss by 0.06086 on the primary sample but underestimated regulation ties. The [Bovada comparison](2026-12-29-nhl-count-tie-market-protocol.md) will test whether the improvement carries over to actual posted lines.
+
 - **Full-schedule goal counts.** [Reproduced 4,198 forecasts per method](2026-12-29-nhl-count-distribution-results.md) and checked 175 overlap games. Both methods overpredict six goals and underpredict seven in 2024 and 2025. The [tie adjustment protocol](2026-12-29-nhl-count-tie-protocol.md) preserves the mean and tests final-count calibration separately.
 
 - **Structural totals.** [Season-forward results](2026-12-29-nhl-count-forward-results.md) on 156 decisive games in 19 calendar weeks give log loss of 0.69526 for market, 0.69601 expanding and 0.69791 prior-season. No reliable gain. [Full-schedule follow-up](2026-12-29-nhl-count-distribution-protocol.md) fixed before comparison.
