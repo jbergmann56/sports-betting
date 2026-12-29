@@ -1,0 +1,122 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:29:36.348Z",
+  "scope": "A3.12 NHL individual-game evidence recovery. Same-slot correction to an archive pointer and bounded nested archive audit.",
+  "heads": {
+    "PR99": "153d3eb3b2779eec21f3a803d61b6dd51484331d",
+    "PR80": "507e66eaede42a85bce912dd20398ae5d982f37d",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-archive-edition-crosswalk.json",
+    "commit": "153d3eb3b2779eec21f3a803d61b6dd51484331d",
+    "sha256": "269b0b0da544aa6c6d7615b760ef083206be476586b2013e6558012517cf225c"
+  },
+  "corrects": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-publisher-ranking-sensitivity.json",
+    "commit": "7b0219cc9197f23542889898605eb81428913c66",
+    "field": "original_evidence_recovery.priority",
+    "statement": "The selected December 16 run has its native receipt below refresh16/run/scoring. The earlier scored-16 directory identifies a superseded run. Use the Week 8 output digest from the selected game record. The exact relative filename of the selected Week 8 output is not established by the native receipt path."
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2322ct.json",
+      "commit": "153d3eb3b2779eec21f3a803d61b6dd51484331d",
+      "sha256": "6773b45b6b7cbf4ac17cf9ffb605ef798e21649a3470cd5eacd11c1c5bc82430"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "commit": "5443a49118e5605245a41f1c77f304a5dde188fa",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0236ct-joint-six-goal-bounds.json",
+      "commit": "153d3eb3b2779eec21f3a803d61b6dd51484331d",
+      "sha256": "6a4fe104fa6c9347fc3e69dbae71a9cdf5dbc7878089d9c694e1eacdf6c48f06"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "2dde6bf6586776c863ec64daa0e2c6e4b32b75e9a779c052fd4c7db9f27e4c24"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T091530Z.csv",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "2c33903adec13864f475c52fc69e934bf5049822a5028caf8b7055557774660c"
+    }
+  ],
+  "objective": "Bind the missing original 6.0 Week 8 push probability to the exact selected December 16 run and determine whether newly inspected nested packages contain any of the three missing evidence objects. Keep the archived score-comparison hypothesis fixed: whether Week 8 can match Day-0 and V15 jointly on push and conditional direction Brier.",
+  "selected_dec16": {
+    "game_id": "2026020547",
+    "game_total": 6,
+    "market": "OU",
+    "role": "Week 8 Structural research lead; Day-0 comparator and V15 totals only. Archive labels preserved.",
+    "run": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892",
+    "receipt_path": "refresh16/run/scoring/native/daily_receipt.json",
+    "receipt_sha256": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0",
+    "audit_sha256": "8a7ae63e897a934b630d7772b31ca78fdb75049fdecdedd1e5380a8c2250371a",
+    "started_utc": "2026-12-16T14:25:57.696024+00:00",
+    "quote_status": "SAVED_INPUT_UNVERIFIED",
+    "delivery_label": "delivered",
+    "original_independent_issuance_verified": false,
+    "seconds_before_first_scheduled_start": 36242.304,
+    "recorded_games": "4",
+    "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+    "day0_csv_sha256": "4319de2c60057a4a16979af2f54a23ca16175b3e3c31771a24f968df076f0f15",
+    "v15_csv_sha256": "8f0715a23426ccf7f27849a7cfa7b8d3ef91af11f65a6e1293541d0de75cedc2"
+  },
+  "superseded": {
+    "run_id": "NHL_V11_RESEARCH_2026-12-16_c15f442ab1f0",
+    "receipt_path": "scored-16/native/daily_receipt.json",
+    "receipt_sha256": "7724845bd173f1dea886117a7fc5eceb79e852d099bec598e67ddd9f45beff74",
+    "audit_sha256": "61d441a7671a2a8e9f67a900443c467a12d71bfa966ac25ee58236c42692ef12",
+    "day0_csv_sha256": "7f5966f5788ca364614bd320465782f5b3f4f0a69076333bf89bcf39f77b71bd",
+    "v15_csv_sha256": "bc8019823e06e883bdcfeb46df0176cd6a10dd52ec901d3017efabb081a10a64",
+    "audit_games": "4",
+    "audit_day0_rows": "48",
+    "audit_v15_rows": "8",
+    "started_utc": "2026-12-15T22:26:44.495483+00:00",
+    "seconds_before_selected_run_start": 57553.201,
+    "evidence": "Same date, different run, receipt and Day-0/V15 outputs. Keep it out of the selected historical comparison."
+  },
+  "archive_audit": {
+    "searched_unique_zip_digests": 9,
+    "nested_zip_digests": 4,
+    "exact_candidate_member_hashes": 175,
+    "targets": {
+      "dec15_week8": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+      "dec16_week8": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+      "dec21_original_features": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+    },
+    "matches": 0,
+    "method": "Read plausible score/feature/stated date members in five unique authorized local archives and four distinct nested packages up to two levels deep. Compute SHA-256 directly on exact member bytes. Keep sensitive-name exclusions, do not materialize payloads, score, query SQLite or open sealed outcomes. Selected Directory and run-suffix title and indexed code searches found zero matches. Bound nonavailability to inspected sources.",
+    "dec21": {
+      "features_reference": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31",
+      "pregame_export_matches_original": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+      "embedded_feature_payload_found": false,
+      "history_and_raw_forecast_status": "Previously verified; the original feature member remains absent."
+    }
+  },
+  "comparison_status": {
+    "population": "Existing Dec 14–18, 2026 pregame reconstruction at exact 6.0 only. 13 games, one push and 12 decisive outcomes, no added forecasts or games.",
+    "prior_joint_threshold_percent_both": [
+      30.4295,
+      30.4475
+    ],
+    "interpretation": "Earlier bounds only. The missing original value below that narrow transition would rule out joint parity with both baselines under that analysis. A recovered value above the threshold could make joint parity possible, subject to the other exact probabilities. No score or value is filled in.",
+    "unavailable": "New performance, conditional direction calibration, prospective approval, ROI or actual cash unavailable in this evidence-only check."
+  },
+  "plan": {
+    "A3_11": "11/11 earlier frozen publisher pairs, fixed neutral 50% comparison pending official finals.",
+    "A3_12": "December 29 0/11 native as of 03:15:41 CT. First starts 18 CT. Overall 5/41 through Dec 28 with four at 6.5. Preserve Jan 17 ordered and Feb 14 exact 6.5 outcomes sealed. December 21 named individual IDs are resolved. Exact original Dec 15–16 and Dec 21 artifacts remain outstanding.",
+    "A4": "Approval, exposure, quote timing and independent validation evidence pending.",
+    "A5": "Dated v0.1 instructions, dispatch and original timely issuance pending."
+  },
+  "next": "Search newly available original December 16 artifacts by selected refresh16 tree, run ID and exact Week 8 digest. Verify same-line native December 29 receipt availability before scheduled game starts. Do not substitute whichever archived edition appears first."
+}
