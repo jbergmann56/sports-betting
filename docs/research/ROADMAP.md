@@ -451,3 +451,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reverified 1,308 Bovada sides and compared both training samples at 298 matched markets](decisions/2026-12-29-nhl-postseason-market-results.md). Next [reconcile entries outside the historical URL filter](decisions/2026-12-29-nhl-archive-residual-protocol.md).
 
 [Reconciled five years of event indexes and recovered 636 NHL schedule IDs](decisions/2026-12-29-nhl-archive-residual-results.md). Next [check the 522 unlinked IDs against independent retained sources](decisions/2026-12-29-nhl-schedule-id-protocol.md).
+
+[Matched all 114 control IDs and identified 15 additional live games](decisions/2026-12-29-nhl-schedule-id-results.md). No new pregame prices. Next [check remaining archived live feeds for fixture identity only](decisions/2026-12-29-nhl-live-identity-protocol.md).

@@ -259,3 +259,7 @@ Rechecked Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, mixed-league schedules
 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The cleanup distinguishes a multi-book archive from Bovada. The [new schedule evidence](2026-12-29-nhl-archive-residual-results.md) is provider-specific. The 522 unlinked event IDs have no validated teams or market pairs from these schedules. Do not use them to train or grade a model.
+
+## December 29, bookmaker fixture verification
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The cleanup describes six books and the need to distinguish exact Bovada prices. The separate [Bovada identity check](2026-12-29-nhl-schedule-id-results.md) found 15 live games in 2023-24 and 2024-25. These are fixture references only. No change to original development samples, holdout assignments or model inputs. The old v0.2 router mention does not establish the v0.1 dispatcher.
