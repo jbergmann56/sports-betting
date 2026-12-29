@@ -283,3 +283,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, game coverage and training eligibility
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact title NHL Data Clean remains unconfirmed. Rechecked the original October 6 training base and two registry copies against the [development-season gap ledger](2026-12-29-nhl-gap-training-support.md), keeping the later V3/V13 repairs separate. Reproduced all four October 7 PL V1 comparison outputs before the [earlier quote analysis](2026-12-29-nhl-pl-v1-timing-results.md). Retained the 2023 specification year, 2024 validation and 2025 inspected test roles. No original issuance timestamps recovered.
+
+## December 29, original 2022–23 price selection
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Retained the original 2021–22 season-end training labels, 2023 schema selection, 2024 forward validation and previously inspected 2025 test role. [All 902 workbook pairs and 22 earlier editions](2026-12-29-nhl-schema-market-results.md) were checked against the October 6 package. Fourteen priced totals pushes were excluded from selection. The dated October 24 and November 25 workbook versions cover every game before the first scheduled starts. Both still lack authenticated bookmaker and model issuance.
