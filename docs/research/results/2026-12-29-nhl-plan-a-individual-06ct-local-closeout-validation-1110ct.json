@@ -1,0 +1,185 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T17:10:05.986Z",
+  "type": "A3 closing-slot local validation on pinned exact research source. Synthetic inputs only.",
+  "verified_head_before": "3b868afff1be4a58e1405a3c2d69de634b418508",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 163,
+  "reference_heads": {
+    "PR80": "db670e768d4b74a143c269126045dd2ae8273410",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-feature-edition-evidence-guard-1101ct.json",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "e10f88473f2a556b6d552066cfceb6487749b9ed4cfc73ef487fedacebb0ef5b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0229ct-publisher-editions.json",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff",
+      "bytes": 29518
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0216ct-external.json",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76",
+      "bytes": 18010
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38",
+      "bytes": 26145
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-publisher-goal-closeout-readiness.json",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "da58e14f199d6ac865dcc8e386f18114ba1af350373321a7edcc918bf7b36ab2",
+      "bytes": 8449
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_publisher_goal_closeout_20261229.mjs",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "bb1630bb8093387d614f7d31134978d5a201b3d32a25bc37a99570ccc8c76d7c",
+      "bytes": 5323
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_publisher_closeout_20261229.py",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "1a421d49cbd017cb61058de67b9ca68560cf201428964e99a8f57d3979488295",
+      "bytes": 6025
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_windows_20261221.py",
+      "commit": "3b868afff1be4a58e1405a3c2d69de634b418508",
+      "sha256": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T164319Z.csv",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "b576f57c27eda76c43373c1fc5e3a1abf15332417c12badc9972ee2539f3f41c"
+    }
+  ],
+  "objective": "Close the native-runtime verification gap for the three existing A3 closeout functions. Check exact frozen input hashes, all-or-nothing publisher coverage, eligibility rejections and prospective endpoint guards without reading any actual future outcomes.",
+  "runs": {
+    "publisher_goals": {
+      "process": "Node v24.24.0, import the original unmodified source as a module with its standard node:crypto implementation.",
+      "fixture": "Use the 11 original pregame forecast rows, synthetic home goals i % 3 + 4 and away goals i % 2 + 1, hypothetical timing eight minutes after schedule, placeholder hashes for synthetic cases only.",
+      "coverage": "11 primary, eight display sensitivity. Empty and partial panels did not score. Reversed order is identical. Tampered bytes, duplicates, changed team, tied or live result, receipt at actual-start boundary and bad hash were rejected.",
+      "test_result": {
+        "interpreter": "v24.24.0",
+        "checks": 15,
+        "hash_source": "bb1630bb8093387d614f7d31134978d5a201b3d32a25bc37a99570ccc8c76d7c",
+        "hash_frozen": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38",
+        "primary": 11,
+        "display": 8,
+        "missing_fixture_refused": true,
+        "scope": "synthetic labels only"
+      }
+    },
+    "publisher_moneyline": {
+      "process": "CPython 3.12.16, compile and load the exact unmodified original module in memory.",
+      "fixture": "Use the 11 original pregame forecast rows, synthetic alternating home wins 4–2 and 2–4, hypothetical starts eight minutes after schedule, placeholder hashes for synthetic cases only.",
+      "coverage": "11 primary, six synthetic home wins, neutral Brier sanity check 0.25, reversed order invariant. Empty and partial panels did not score. Corrupted inputs, duplicate row, invalid timing, live or tied score, and invalid digest fail. A game-day receipt exactly on the synthetic boundary excludes that sensitivity without dropping the primary panel.",
+      "test_result": {
+        "interpreter": "3.12.16",
+        "checks": 17,
+        "hash_source": "1a421d49cbd017cb61058de67b9ca68560cf201428964e99a8f57d3979488295",
+        "hash_panel": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff",
+        "hash_receipt": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76",
+        "primary": 11,
+        "missing_fixture_refused": true,
+        "late_sensitivity_excluded": true,
+        "scope": "synthetic labels only"
+      }
+    },
+    "native_seal": {
+      "process": "CPython 3.12.16, compile and load the original native window source in memory.",
+      "fixture": "Four invented IDs across ordered blocks commencing December 21, December 28, January 4 and January 11, assigned totals 6.5, 6.0, 5.5 and 7.0 with synthetic final totals 7, 6, 4 and 8. Use two artificial exact-6.5 rows in separate weeks for the fixed endpoint.",
+      "coverage": "Refused early or incomplete closure. Verified ordered normalized RPS formula and 256 four-week resamples, exact-6.5 paired Brier and fixed 10,000-draw bootstrap, sparse-window interval suppression, duplicate rejection, wrong-line rejection, nonzero half-line push rejection and out-of-window rejection.",
+      "test_result": {
+        "interpreter": "3.12.16",
+        "checks": 15,
+        "source_sha256": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383",
+        "scope": "synthetic labels and IDs only",
+        "official_outcomes_read": 0,
+        "ordered_enumerations": 256,
+        "fixed65_bootstrap_draws": 10000,
+        "both_pre_endpoint_attempts_refused": true,
+        "coverage_closure_required": true
+      }
+    },
+    "assertions_passed": 47,
+    "all_process_exit_codes": 0,
+    "external_outcomes_read": 0,
+    "local_files_created": 0
+  },
+  "evidence_scope": "Synthetic final labels are verification fixtures only. Placeholder receipt digests demonstrate format handling and are never official evidence. No new scripts, application changes, database reads or writes, replayed native outcomes, production metrics or assessment based on synthetic results.",
+  "current_state": {
+    "a3_archival": "Dec 15 and 16 original Week 8 forecasts and Dec 21 original features remain required. Last V15 historical feature audit covers 52 rows on 35 existing games, nine market-input-only changes, two history changes, one unchanged. No fresh original files.",
+    "a3_external": "Dec 26–28 publisher cohort 25/25 complete. The separate Dec 21 close includes 2026020588 and 2026020589. Dec 29 has 11 frozen primary publisher matches, with eight displayed goals in fixed sensitivity. Eligible actual starts and official finals still required.",
+    "a3_native": {
+      "method_releases": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "feature_asof_utc": "2026-12-29T13:13:14Z",
+      "last_watch": {
+        "n": 11,
+        "unique": 11,
+        "future": 11,
+        "changes": 0,
+        "utc": "2026-12-29T16:43:24.956281+00:00",
+        "start": "2026-12-30T00:00:00Z"
+      },
+      "dec29_pairs": 11,
+      "dec29_exact_65": 6,
+      "overall_pairs": 16,
+      "overall_exact_65": 10,
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_outcomes_sealed_through": "2027-01-17",
+      "exact_65_outcomes_sealed_through": "2027-02-14"
+    },
+    "a4": "Original approval, exposure, market timing and independent validation still required.",
+    "a5": "Original dated rules and dispatch, timely issued forecasts and eligible quotes remain required."
+  },
+  "interpretation": "Native code execution readiness is now verified with exact current byte identities. Actual forecast scoring or evidence-gate closure still requires independent actual starts, admissible finals and native endpoint closure. New admitted games, releases, pricing-dependent results, returns and cash are zero or unavailable as applicable.",
+  "overnight": {
+    "nine_scheduled_receipts_verified": true,
+    "earlier_06_ct_receipt": "Missed",
+    "next_active_ct": "2026-12-29T22:00:00-06:00",
+    "previous_CI": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52570025566
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52570025563
+      ]
+    ]
+  },
+  "next": "Verify actual December 29 starts after the first scheduled puck drop at 18:00 CT. Use the tested publication scorers only after eligible official finals. Preserve native endpoint seals and original archival SHA-256 requirements."
+}
