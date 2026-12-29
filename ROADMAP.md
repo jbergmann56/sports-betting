@@ -1148,3 +1148,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify original Excel cells and search for dated delivery evidence for the four historical NHL totals leads. [Audit](docs/research/decisions/2026-12-29-nhl-four-workbook-delivery-leads.md).
 - [x] Recompute prior-season goal rates and verify strength input selection for four historical NHL totals candidates. [Audit](docs/research/decisions/2026-12-29-nhl-four-total-initialization.md).
 - [x] Reconstruct the full league's 2024–25 early-season SRS inputs from prior-season results. [Independent replay](docs/research/decisions/2026-12-29-nhl-early-season-srs-replay.md).
+- [x] Trace the October 6 challenger registry delivery and distinguish it from the October 7 composite proposal. [Chronology](docs/research/decisions/2026-12-29-nhl-october-registry-delivery.md).

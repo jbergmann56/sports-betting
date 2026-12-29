@@ -4,6 +4,8 @@
 
 **Current run · December 28, 9:53 p.m. Central.** All 11 December 29 games remain pregame. MomentumNHL still displays December 28. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
+**Registry recovery.** A dated October 6 delivery identifies the 12-row challenger registry more than 12 hours before the October 7 composite proposal. The full v0.1 dispatch remains missing. [Delivery chronology](2026-12-29-nhl-october-registry-delivery.md).
+
 **Historical initialization.** All 32 early-season team strength ratings reproduce from 1,312 prior-season games. Across 628 team/game observations the largest discrepancy was below 0.000000001 goals. The four price-match candidates still lack issuance receipts. [Replay and ledger](2026-12-29-nhl-early-season-srs-replay.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
