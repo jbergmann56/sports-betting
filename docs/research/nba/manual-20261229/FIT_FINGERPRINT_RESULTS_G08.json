@@ -1,0 +1,76 @@
+{
+  "classification": "BOUNDED_LIBRARY_DISCOVERY_NO_NEW_ORIGINAL_EXECUTION",
+  "observed_at_utc": "2026-12-29T13:45:01.464Z",
+  "plan_commit": "337d843360a05fdf67eaaec8bf29c118964ac003",
+  "query": "NBA LogisticRegression C=10 Ridge alpha=1000 train fit",
+  "surface": "library",
+  "top_k": 20,
+  "result_snippets": 20,
+  "distinct_files": 10,
+  "relevant_model_file_names": 4,
+  "other_distinct_files_excluded": 6,
+  "continuation_cursor_present": true,
+  "pagination_performed": false,
+  "warnings": [],
+  "external_connectors_accessed": false,
+  "relevant_leads": [
+    {
+      "name": "nba_v27_1_independent_wf.py",
+      "library_file_id": "libfile_855d9e8d800c819195b9e6f850ee1721",
+      "returned_version_id": "1",
+      "reported_bytes": 16781,
+      "body_read": false,
+      "classification": "ALREADY_REVIEWED_RESEARCH_RECONSTRUCTION_NAME_ROLE;NO_NEW_BYTE_AUTHENTICATION"
+    },
+    {
+      "name": "reduced.py",
+      "library_file_id": "libfile_27b171f967788191891b266ff61fef66",
+      "returned_version_id": "1",
+      "reported_bytes": 3612,
+      "body_read": false,
+      "classification": "ALREADY_QUALIFIED_DIFFERENT_RESEARCH_CONFIGURATION"
+    },
+    {
+      "name": "ablation.py",
+      "library_file_id": "libfile_0f3a2568e37c8191afb055363d2aff5a",
+      "returned_version_id": "3",
+      "reported_bytes": 3177,
+      "body_read": false,
+      "classification": "ALREADY_QUALIFIED_DIFFERENT_RESEARCH_CONFIGURATION"
+    },
+    {
+      "name": "freeze.py",
+      "library_file_id": "libfile_f7072d0007e881918de6114425e730d9",
+      "returned_version_id": "1",
+      "reported_bytes": 3046,
+      "body_read": false,
+      "classification": "UNEXAMINED_RESEARCH_ONLY_SEARCH_LEAD;NOT_ORIGINAL_EXECUTION_PROOF"
+    }
+  ],
+  "prior_deduplication_sources": [
+    "docs/research/nba/manual-20261228/DRIVE_FIT_LOOKUP_REVIEW.md",
+    "docs/research/nba/manual-20261228/FIT_CONTINUATION_REVIEW.md",
+    "docs/research/nba/manual-20261228/TRAINING_EVIDENCE.md",
+    "docs/research/nba/ALL_FOLD_REPRODUCTION_20261214.md"
+  ],
+  "new_candidate_body_reads": 0,
+  "new_original_execution_records": 0,
+  "local_materialization_or_execution": false,
+  "new_model_tests": 0,
+  "new_outcome_queries": 0,
+  "new_game_credit": 0,
+  "absence_claim": false,
+  "goal_blocker_unchanged": true,
+  "no_progress_counter_reset": false,
+  "actual_populations": {
+    "unique_retrospective_captures_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "total": 158,
+    "historical_pairs_separate": 2632,
+    "certified_untouched": 0
+  },
+  "next_task": "Recover original-chat/source access;do not repeat this parameter query or paginate unchanged results as progress."
+}
