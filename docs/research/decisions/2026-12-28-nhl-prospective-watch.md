@@ -201,3 +201,17 @@ The [official feed](https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T
 No complete Day-0 OU V1/V15 Conditional Count V6 pair was available in the checked sources. The dated local search found an archived schedule. Drive returned zero matches and recent betsheet turns exposed zero attachments. Live SQLite date and event filters matched zero of two NHL pipeline runs, 17 model registrations and 558 scores. Coverage remains 0/7 today and five verified pairs overall. Keep the late game's enrollment open until the official feed confirms play. On the next run record its cutoff or recheck any delay. No native outcome scoring. The historical v0.1 replay remains blocked.
 
 All seven game identity and status checks and all 34 scoped NHL research tests passed.
+
+## December 28 enrollment closed · December 29, 02:54 UTC
+
+Los Angeles–Vancouver moved from PRE at 02:24:04 UTC to LIVE at the closing check. Each December 28 game had a documented pregame check. All seven are UNSCORED because the available sources yielded no complete same-run Day-0 OU V1/V15 Conditional Count V6 probability pair with pregame provenance. The [closing ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261229T025409Z.csv) retains all last pregame timestamps. Five pairs remain verified across the study. Native outcomes stayed sealed. The v0.1 replay remains blocked.
+
+The [December 29 opening ledger](../reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T025409Z.csv) lists 11 distinct pregame games. The earliest start is 6:00 PM Central on December 29. Dated local paths and Drive yielded no eligible exports. Recent betsheet turns exposed zero attachments. Date and event filters found zero matches among two NHL pipeline runs, 17 registrations and 558 scores. Next check the upcoming slate for original issued forecasts.
+
+Base de1fbbe. Full responses and receipts are in Gambling/outputs/NHL_WINDOW_CHECK_20261229T025409Z.
+
+[2026-12-28 official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T025409Z) saved 2026-12-29T02:54:09.721512+00:00, SHA-256 d83f8f76eaaa3314ac82674c2505aca559cbd7e1dd513bbee6ee2e29697b7a3f.
+
+[2026-12-29 official schedule](https://api-web.nhle.com/v1/score/2026-12-29?check=20261229T025409Z) saved 2026-12-29T02:54:46.460706+00:00, SHA-256 ba3ef41828e8b2384f0615bae7cae9ae03d8741f214350cb31b6fbd4de1b1e9f.
+
+Verification passed both slate checks and all 34 scoped NHL research tests.
