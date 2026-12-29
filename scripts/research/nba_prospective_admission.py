@@ -202,3 +202,30 @@ def inventory(snapshot, expected_sha256):
     finally:
         db.close()
     return dict(counts=dict(counts),private_candidates=selected,outcomes_read=0)
+
+
+def extend_locked(previous, fresh):
+    """Append decisions. Never replace an earlier admission or rejection after a snapshot refresh."""
+    if previous["summary"]["window_first"]!=fresh["summary"]["window_first"] or previous["summary"]["window_last"]!=fresh["summary"]["window_last"]:
+        raise ValueError("window changed")
+    decisions={tuple(d["identity"]):deepcopy(d) for d in previous["private_decisions"]}
+    if len(decisions)!=len(previous["private_decisions"]):
+        raise ValueError("duplicate locked identity")
+    conflicts={canonical(x):deepcopy(x) for x in previous.get("selection_conflicts",[])}
+    for row in fresh["private_decisions"]:
+        key=tuple(row["identity"])
+        if key not in decisions:
+            decisions[key]=deepcopy(row)
+        elif canonical(decisions[key])!=canonical(row):
+            conflict=dict(identity=key,locked_run=decisions[key]["source_run"],new_run=row["source_run"],
+                          reason="CHANGED_SOURCE_AFTER_SELECTION_LOCK")
+            conflicts[canonical(conflict)]=conflict
+    rows=[decisions[k] for k in sorted(decisions)]
+    summary=dict(fresh["summary"])
+    summary.update(candidate_games=len(rows),admitted=sum(d["status"]=="ADMITTED" for d in rows),
+        rejected=sum(d["status"]=="REJECTED" for d in rows),
+        reasons=dict(sorted(Counter(k for d in rows for k in d["reasons"]).items())),
+        locked_source_conflicts=len(conflicts))
+    return dict(summary=summary,private_decisions=rows,
+        selection_conflicts=[conflicts[k] for k in sorted(conflicts)],
+        limitation=fresh["limitation"])
