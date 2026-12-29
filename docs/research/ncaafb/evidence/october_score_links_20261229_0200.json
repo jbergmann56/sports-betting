@@ -1,0 +1,32 @@
+{
+  "audit_rows": 219,
+  "evidence_state": "Archived source-reference and exact audit week/line link; source bodies not reverified",
+  "feature_rows": 1898,
+  "grade_transitions": {
+    "1->-1": 2,
+    "1->1": 11
+  },
+  "linked_keys": 11,
+  "sha256": {
+    "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+    "NCAAFB_DB_MASTER_FINAL_AUDITED_2026.csv": "608decd9dd5a10bb8030d18acdeac5b19d0099b574f5186818738e9d2af8bbe0",
+    "NCAAFB_HISTORICAL_FIXTURE_RECONCILIATION_20261118.zip": "285871d69b705dfeabc0e49779844887e36d520ae55084f5752a3c5c8cf1972e",
+    "NCAAFB_LATE_SEASON_CALIBRATION_RECONCILIATION_20261023.zip": "08f99bc2072fbece611586d3cd6aec35371fa80ec40ef943b5d3fee6a065f368",
+    "October/audit.py": "dba3bc5b88597afdffd8b0d2d65c19df2b4910c61f3c301d3bc319aa28c5fcec",
+    "October/finalize.py": "9c07ff20ec33ece89411d6d8d147944939839c3dc5c16762474ec9240d522953",
+    "October/game_grade_audit.csv": "6b5d6f4a0cd33734764c65e3be591b0f5754388660767235b806f503575c2469",
+    "October/recovered_2024_scores_sources.csv": "8e0b2125e4c5b1f98cca8ff3ad43a66d26cfb10aaa9750a0f61893e7cd01fea8",
+    "October/source_features.csv": "36623139cde42382e9ea2a555a4cd7a662eea8b4af682c77a9ab77ed0937caa2",
+    "October/source_hashes.csv": "1fb27afa1c8ece31bda290ada56c8adc4fa9596605befefa5820ce1eeb64c841"
+  },
+  "source_table_rows": 16,
+  "status": {
+    "no_exact_audit_line_week": 1,
+    "no_source_pair": 129,
+    "reference_linked": 13
+  },
+  "target_keys": 125,
+  "target_records": 143
+}
