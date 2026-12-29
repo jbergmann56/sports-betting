@@ -27,6 +27,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Current strength transition v1.** Using the regularized current rating from opening day or phasing it in over 49 days gave no reliable improvement. Of 42 early boards, 27 passed the stricter team and league clocks for these alternatives. Frozen coverage is unchanged. [Protocol](2026-12-29-nhl-v3-strength-protocol.md) · [Comparison, attribution and quote timing](2026-12-29-nhl-v3-strength-transition.md)
+
 - **V3 phase calibration.** OffsetLinear minus MarketAnchor log loss was +.002046 early, +.000399 later and −.007569 in the playoffs. All three intervals included zero. The playoff result persisted after removing individual series but remains exploratory. [Protocol](2026-12-29-nhl-v3-phase-protocol.md) · [Results and influence checks](2026-12-29-nhl-v3-phase-calibration.md)
 
 - **Historical training sensitivity v1.** On the 1,398-game 2023–24 forward season, changing the 2020–21 week convention brought OffsetLinear within 0.000081 log loss of the market. No difference survived the 36-test adjustment. Same-date controls show that even an ordinary single-game removal can move boosted forecasts substantially. Retain archived weeks and flag the Net $ formula. [Protocol](2026-12-29-nhl-v3-training-protocol.md) · [Evidence and reproduction](2026-12-29-nhl-v3-training-sensitivity.md)
