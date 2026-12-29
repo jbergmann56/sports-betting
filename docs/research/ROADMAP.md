@@ -337,3 +337,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reproduce five NHL training folds and compare the structural adjustment against both original baselines](decisions/2026-12-29-nhl-structural-anchor-results.md). [Check totals and finals across all 2,353 pre-2023 games](decisions/2026-12-29-nhl-publisher-orientation.md). [Fix the seasonal calibration comparison](decisions/2026-12-29-nhl-anchor-season-protocol.md).
 
 [Compare prior-only and seven-day-lagged NHL recalibration](decisions/2026-12-29-nhl-anchor-season-results.md). [Audit shared archive responses and the input clocks](decisions/2026-12-29-nhl-edition-blocks.md). [Fix the historical market comparison](decisions/2026-12-29-nhl-anchor-market-protocol.md).
+
+[Compare three historical forecasts with the original Bovada markets](decisions/2026-12-29-nhl-anchor-market-results.md). [Verify the six-track historical champion registry](decisions/2026-12-29-nhl-champion-registry-lineage.md). [Fix the capture sensitivity study](decisions/2026-12-29-nhl-capture-sensitivity-protocol.md).
