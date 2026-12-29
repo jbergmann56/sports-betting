@@ -1,16 +1,21 @@
 # NHL model research plan and progress
 
-**December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
+**December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 28, 11:59 p.m. Central · Training history.** Matched 301,346 recorded fields across 6,551 games. Using elapsed week alone would change the strength source on 370 games and reverse the higher-rated team in 88. One workbook week depends on a Net $ cell. Four exact-price matches meet the October 6 shadow description and timing screens. All lack forecast receipts. [Feature and source audit](2026-12-29-nhl-v3-history-inputs.md)
+**December 29, 12:06 a.m. Central · Training sensitivity.** Across 1,398 historical games, no change reliably beat the paired market after 36 comparisons. Removing the flagged Winnipeg game moved boosted forecasts about as much as removing other games that day. Keep the original weeks for replay. [Results and controls](2026-12-29-nhl-v3-training-sensitivity.md)
 
-**Latest prospective check · December 28, 11:55 p.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 12:03 a.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
-**Night to date · December 28–29.** Rebuilt pregame strength, rest and rolling form from the schedule. Traced all 2,654 workbook week entries. Reproduced all eight V3 moneyline paths and checked all seven challengers against the market. Compared all 16 October target games with publisher cards. Traced 5,799 market entries to 2,133 original worksheet rows. All had blank time fields. Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times. Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
+**Night to date · December 28–29.**
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. The v0.1 replay stays blocked.
+- **Training.** [Tested four changes](2026-12-29-nhl-v3-training-sensitivity.md) and eight same-date controls. Rebuilt pregame strength, rest and rolling form from the schedule. Traced all 2,654 workbook week entries. Reproduced all eight V3 moneyline paths and checked all seven challengers against the market.
+- **Source checks.** Compared all 16 October target games with publisher cards. Traced 5,799 market entries to 2,133 original worksheet rows. All had blank time fields.
+- **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
+- **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
+
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Compare historical calibration by season phase. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -24,6 +29,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 28, 11:59 p.m. Central · Training history.** Matched 301,346 recorded fields across 6,551 games. Using elapsed week alone would change the strength source on 370 games and reverse the higher-rated team in 88. One workbook week depends on a Net $ cell. Four exact-price matches meet the October 6 shadow description and timing screens. All lack forecast receipts. [Feature and source audit](2026-12-29-nhl-v3-history-inputs.md)
 
 **December 28, 11:49 p.m. Central · All eight historical V3 moneyline models reproduced.** Matched 44,768 archived probabilities across 5,596 games. Rounded input columns caused 8,269 boosted forecasts to miss tolerance. Eight exact-price games cleared both timing screens. None had verified forecast issuance. [Full results and clock checks](2026-12-29-nhl-v3-full-replay.md)
 

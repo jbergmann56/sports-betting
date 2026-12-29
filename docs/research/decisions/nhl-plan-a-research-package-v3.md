@@ -27,6 +27,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Historical training sensitivity v1.** On the 1,398-game 2023–24 forward season, changing the 2020–21 week convention brought OffsetLinear within 0.000081 log loss of the market. No difference survived the 36-test adjustment. Same-date controls show that even an ordinary single-game removal can move boosted forecasts substantially. Retain archived weeks and flag the Net $ formula. [Protocol](2026-12-29-nhl-v3-training-protocol.md) · [Evidence and reproduction](2026-12-29-nhl-v3-training-sensitivity.md)
+
 - **Training inputs.** Rebuilt 46 fields per game across 6,551 games. Preserve recorded weeks and flag the week linked to Net $ for independent review. Four October 6 shadow games match both prices and input clocks. No original forecast receipt was verified. [Source history, dates and group membership](2026-12-29-nhl-v3-history-inputs.md)
 
 - **Historical V3 moneyline.** All eight historical models reproduced across 5,596 forecasts each. [Complete replay and input timing](2026-12-29-nhl-v3-full-replay.md) · [Training reconstruction](2026-12-29-nhl-v3-offset-replay.md). None of seven challengers reliably improved on the market in 2023–24. Only 10/217 pairs matched both verified Bovada prices. [Original source roles, replay and validation](2026-12-29-nhl-v3-ml-validation.md)
