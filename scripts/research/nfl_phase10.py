@@ -87,6 +87,9 @@ def scheduled_scope(games, quotes, day, week, started):
     return {eid: starts[pair] for eid, pair in events.items()}
 
 
+from scripts.verify_nfl_schedule import RUNTIME_RULE, reviewed_runtime  # noqa: E402  (rule shared with Phase 15)
+
+
 def verify_board(folder, data, day):
     manifest = json.loads((folder/"manifest.json").read_bytes())
     started = instant(manifest["started_utc"])
@@ -94,7 +97,7 @@ def verify_board(folder, data, day):
     quotes = read(folder/"inputs/board_capture.csv")
     starts = scheduled_scope(read(folder/"inputs/games_snapshot.csv"), quotes, day, folder.parent.name, started)
     run = verify_saved(folder, data, len(starts), strict_scheduled=True)
-    require(run["commit"] == DEPLOYED and run["dirty"] == [] and run["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5")
+    require(reviewed_runtime(run) and run["pipeline"] in ("gambling.pipeline.nfl/4", "gambling.pipeline.nfl/5")
             and run["source"] == "PUBLIC_FEED_CAPTURE" and run["run"] == f"NFL:{folder.parent.name}:{folder.name}",
             "unexpected scheduled identity")
     board = manifest["inputs"]["board"]
@@ -143,7 +146,7 @@ def monitor(data, day, phase6):
     now = datetime.now(CENTRAL)
     require(date(2026, 12, 19) <= day <= date(2027, 1, 11) and
             slots(day)[-1] <= now.replace(tzinfo=None), "outside completed registration")
-    result = dict(day=str(day), expected=len(slots(day)), runtime=DEPLOYED, runs=[], issues=[],
+    result = dict(day=str(day), expected=len(slots(day)), runtime=RUNTIME_RULE, runs=[], issues=[],
                   started=now.isoformat(), acceptance=False, authority_change=False)
     try:
         path = data/"logs/morning_nfl.log"

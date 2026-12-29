@@ -95,6 +95,13 @@ Standing decision:
 - [x] `tests/test_ncaafb_reproduce.py` (11 tests, stub worker): pass, last-digit tolerance, changed probability, changed input (stops before rescoring), other model archive, changed worker text, modified seal, results-only run, nothing written, CLI routing.
 - [ ] Reaches the PC with the next deploy. Research only: no score, tier, release, authorization or sizing change.
 
+## NFL · Phase 15 daily audits for v5 and the season closeout · December 28, 2026
+
+- [x] Phase 10/15 tools accepted only the v4 runtime SHA (`f9bbae6`), so every v5 day would fail and the 1/11 closeout would reject its reports. They now accept the v4 SHA or any clean, reviewed commit on main (same rule as #192). Reports record `DEPLOYED_OR_REVIEWED_MAIN_PER_RUN`.
+- [x] `python -m scripts.nfl_operations daily DATA ROOT` backfills and keeps the per-day audits and the closeout index. `morning_nfl.bat` runs it into `%USERPROFILE%\Sports-Betting-Archives\nfl-phase15`. Skipped below 2 GB free.
+- [x] Tests: `tests/test_nfl_phase15.py` (+3): closeout accepts v4 and per-run reports and rejects others; runtime rule; daily backfill indexes once, never re-audits, leaves stray folders, skips on low disk.
+- [ ] Reaches the PC with the next redeploy; first backfill covers 12/19 to yesterday.
+
 ## NFL · disk-full run on 12/28 and re-pin command · December 28, 2026
 
 - [x] On 12/28 the PC's C: drive had about 299 MB free. The 7:30 NFL run (`20261228T135334Z`, started 7:53, 24 rows) wrote, sealed and recorded its sheet, but its model-only pin failed with `database or disk is full`, so it exited 1. The pin runs in one transaction, so nothing partial was written.

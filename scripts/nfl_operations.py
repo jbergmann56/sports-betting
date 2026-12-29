@@ -1,4 +1,4 @@
-"""Private, read-only NFL v4 operations audit and isolated board recovery."""
+"""Private, read-only NFL operations audit (v4 and v5 runs) and isolated board recovery."""
 import argparse
 from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from gambling.models.nfl.live import auto_week
 from gambling.pipeline.nfl_board import schedule_games, schedule_start_utc, team_code
-from scripts.verify_nfl_schedule import inspect_log, slots
+from scripts.verify_nfl_schedule import RUNTIME_RULE, inspect_log, slots
 from scripts.verify_nfl_run import SIDES, digest, read, require
 
 CENTRAL = ZoneInfo("America/Chicago")
@@ -139,7 +139,7 @@ def audit(data, day, output):
     output.mkdir()
     now = datetime.now(timezone.utc)
     issues, boards = [], {}
-    report = dict(day=str(day), checked=now.isoformat(), runtime=DEPLOYED, issues=issues, boards=boards,
+    report = dict(day=str(day), checked=now.isoformat(), runtime=RUNTIME_RULE, issues=issues, boards=boards,
                   recertification="OWNER_REQUIRED", releases=ROLES)
     runs = []
     try:
@@ -210,7 +210,8 @@ def closeout(index, through, output):
             path, sha = days[day]
             path = Path(path)
             record = pinned(path, sha)
-            require(record["day"] == day and record["runtime"] == DEPLOYED, "wrong report")
+            # Reports from the v4 runtime carry its SHA; from 2026-12-28 they carry the per-run rule (#192).
+            require(record["day"] == day and record["runtime"] in (DEPLOYED, RUNTIME_RULE), "wrong report")
             dest = output / day
             dest.mkdir()
             with (dest / "report.json").open("xb") as out:
@@ -229,21 +230,62 @@ def closeout(index, through, output):
                              postseason="HOLD", new_season="HOLD"))
 
 
+MIN_FREE_BYTES = 2_000_000_000
+
+
+def daily(data, root, today=None):
+    """Audit every finished day from FIRST through yesterday (Central) that has no report yet, into root/<day>, and
+    keep root/index.json (the closeout index: day -> [report path, SHA-256]). Existing days are never re-audited or
+    overwritten; a folder without an index entry is reported for review, not replaced. Returns 1 if any day needs
+    review. morning_nfl.bat runs this after each scheduled run (2026-12-28)."""
+    root.mkdir(parents=True, exist_ok=True)
+    free = shutil.disk_usage(root).free
+    if free < MIN_FREE_BYTES:            # each day copies ~20 MB of boards and captures (2026-12-28 disk-full incident)
+        print(f"skipped: {free / 1e9:.1f} GB free on the archive drive, below {MIN_FREE_BYTES / 1e9:.0f} GB")
+        return 1
+    index_path = root / "index.json"
+    index = json.loads(index_path.read_bytes()) if index_path.exists() else {}
+    today = today or datetime.now(CENTRAL).date()
+    worst = 0
+    for offset in range((min(today - timedelta(days=1), LAST) - FIRST).days + 1):
+        day = FIRST + timedelta(days=offset)
+        key, folder = str(day), root / str(day)
+        if key in index:
+            continue
+        if folder.exists():
+            print(f"{key} folder exists without an index entry; left for review")
+            worst = 1
+            continue
+        worst = max(worst, audit(data, day, folder))
+        report = folder / "report.json"
+        if report.is_file():
+            index[key] = [str(report.resolve()), digest(report)]
+            tmp = index_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(index, indent=2, sort_keys=True), encoding="utf8")
+            tmp.replace(index_path)
+    return worst
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    daily = sub.add_parser("audit")
-    daily.add_argument("data", type=Path)
+    one_day = sub.add_parser("audit")
+    one_day.add_argument("data", type=Path)
     restore = sub.add_parser("recover")
     restore.add_argument("report", type=Path)
     restore.add_argument("sha")
     restore.add_argument("run")
     season = sub.add_parser("closeout")
     season.add_argument("index", type=Path)
-    for p in (daily, restore, season):
+    every = sub.add_parser("daily", help="audit each finished day that has no report yet; keep index.json")
+    every.add_argument("data", type=Path)
+    every.add_argument("root", type=Path)
+    for p in (one_day, restore, season):
         p.add_argument("day", type=date.fromisoformat)
         p.add_argument("output", type=Path)
     args = parser.parse_args()
+    if args.command == "daily":
+        return daily(args.data, args.root)
     if args.command == "audit":
         return audit(args.data, args.day, args.output)
     if args.command == "recover":

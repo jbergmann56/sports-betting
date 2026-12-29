@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import timedelta, date, datetime, timezone
 import json
 import sqlite3
 from pathlib import Path
@@ -86,6 +86,63 @@ class Operations(unittest.TestCase):
         result = json.loads((self.root / "summary/report.json").read_bytes())
         self.assertEqual(len(result["issues"]), 2)
         self.assertEqual(result["postseason"], "HOLD")
+
+    def test_closeout_accepts_v4_and_per_run_reports(self):
+        """Decision 2026-12-26 (#192): v5 daily reports carry the per-run runtime rule, v4 reports the v4 SHA."""
+        index, days = self.root / "index.json", {}
+        for runtime, offset in ((ops.DEPLOYED, 0), (ops.RUNTIME_RULE, 1), ("0" * 40, 2)):
+            day = ops.FIRST + timedelta(days=offset)
+            folder = self.root / f"day-{offset}"
+            folder.mkdir()
+            report = folder / "report.json"
+            report.write_text(json.dumps(dict(day=str(day), runtime=runtime, boards={}, issues=[],
+                                              status="VERIFIED_DAY")))
+            days[str(day)] = [str(report), ops.digest(report)]
+        index.write_text(json.dumps(days))
+        self.assertEqual(ops.closeout(index, ops.FIRST + timedelta(days=2), self.root / "season"), 1)
+        result = json.loads((self.root / "season/report.json").read_bytes())
+        wrong = [i for i in result["issues"] if "wrong report" in i]
+        self.assertEqual(len(wrong), 1)
+        self.assertTrue(wrong[0].startswith(str(ops.FIRST + timedelta(days=2))))
+        self.assertEqual(sorted(result["days"]), [str(ops.FIRST), str(ops.FIRST + timedelta(days=1))])
+
+    def test_runtime_rule_accepts_v4_or_clean_reviewed_main(self):
+        import subprocess
+        from scripts.verify_nfl_schedule import reviewed_runtime
+        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        self.assertTrue(reviewed_runtime(dict(commit=ops.DEPLOYED, dirty=[])))  # the v4 runtime SHA
+        self.assertTrue(reviewed_runtime(dict(commit=head, dirty=[])))
+        self.assertFalse(reviewed_runtime(dict(commit=head, dirty=["a.py"])))
+        self.assertFalse(reviewed_runtime(dict(commit="e" * 40, dirty=[])))
+
+    def test_daily_audits_each_missing_day_once_and_indexes_it(self):
+        from unittest.mock import patch
+        calls = []
+
+        def fake_audit(data, day, output):
+            calls.append(day)
+            output.mkdir()
+            (output / "report.json").write_text(json.dumps(dict(day=str(day))))
+            return 0 if day != ops.FIRST + timedelta(days=1) else 1
+
+        root = self.root / "phase15"
+        today = ops.FIRST + timedelta(days=3)
+        with patch.object(ops, "audit", side_effect=fake_audit):
+            self.assertEqual(ops.daily(self.root, root, today), 1)            # one day needed review
+            self.assertEqual(calls, [ops.FIRST + timedelta(days=d) for d in range(3)])   # through yesterday
+            index = json.loads((root / "index.json").read_bytes())
+            self.assertEqual(sorted(index), [str(ops.FIRST + timedelta(days=d)) for d in range(3)])
+            path, sha = index[str(ops.FIRST)]
+            self.assertEqual(ops.digest(Path(path)), sha)
+            calls.clear()
+            self.assertEqual(ops.daily(self.root, root, today), 0)            # nothing re-audited
+            self.assertEqual(calls, [])
+            (root / str(today)).mkdir()                                        # stray folder, no index entry
+            self.assertEqual(ops.daily(self.root, root, today + timedelta(days=1)), 1)
+            self.assertEqual(calls, [])
+            with patch.object(ops, "MIN_FREE_BYTES", 10 ** 18):              # low disk: nothing is written
+                self.assertEqual(ops.daily(self.root, root, today + timedelta(days=5)), 1)
+            self.assertEqual(calls, [])
 
     def test_missing_registry_blocks(self):
         self.assertEqual(ops.audit(self.root / "none", DAY, self.root / "audit"), 1)
