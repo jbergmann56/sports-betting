@@ -1146,3 +1146,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Complete structural contract and history-clock coverage for all 218 recovered NHL games. [Reconciliation](docs/research/decisions/2026-12-29-nhl-five-excluded-date-contracts.md).
 - [x] Reconcile all 28 price-specific forecasts to selected historical NHL quotes and isolate four time-evidence leads. [Audit](docs/research/decisions/2026-12-29-nhl-all-price-track-reconciliation.md).
 - [x] Verify original Excel cells and search for dated delivery evidence for the four historical NHL totals leads. [Audit](docs/research/decisions/2026-12-29-nhl-four-workbook-delivery-leads.md).
+- [x] Recompute prior-season goal rates and verify strength input selection for four historical NHL totals candidates. [Audit](docs/research/decisions/2026-12-29-nhl-four-total-initialization.md).
