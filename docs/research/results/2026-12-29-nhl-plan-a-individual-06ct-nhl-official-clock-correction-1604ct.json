@@ -1,0 +1,998 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checkpoint_utc": "2026-12-29T22:04:40.007Z",
+  "checkpoint_ct": "2026-12-29 16:04 America/Chicago",
+  "verified_head_before": "935520067ec3bb4b2e111e3ac7018b06982da266",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "a355864f1e4fa7b1cd3058c00a0523c6b823bca3",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 individual NHL clock integrity and prospective actual-start verification preparation.",
+  "objective": "Test whether the NHL Game Summary clock strings reproduce the 25 already-graded external publisher actual-start minutes under official December 2026 time-zone rules. Correct any uses of legacy winter offsets in the 65-game archived NHL totals audit and recheck eligibility under the scheduled and actual cutoffs.",
+  "source_refs": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-club-omission-totals-1552ct.json",
+      "commit": "935520067ec3bb4b2e111e3ac7018b06982da266",
+      "sha256": "e1bb29e36d14ba9b4db0fbe5a40273224e26c1bfa7622be32f27343eddf470a5"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "935520067ec3bb4b2e111e3ac7018b06982da266",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "935520067ec3bb4b2e111e3ac7018b06982da266",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "935520067ec3bb4b2e111e3ac7018b06982da266",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "935520067ec3bb4b2e111e3ac7018b06982da266",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-workbook-lookup-results.md",
+      "commit": "a355864f1e4fa7b1cd3058c00a0523c6b823bca3",
+      "sha256": "18d32ebc85ae3058427dc6e67be1330b58d41315e8d42ebd8eff8eb933d4c1b2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "a355864f1e4fa7b1cd3058c00a0523c6b823bca3",
+      "sha256": "9f120d9e13f46693845c4c5b8468dfa28178eef3db964e4456ba31645fa90feb"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T215038Z.csv",
+      "commit": "a355864f1e4fa7b1cd3058c00a0523c6b823bca3",
+      "sha256": "184b2e42186624061ba64f57abac5e1ba8660059c22baa23be987dc336578871"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-official-start-and-settlement-1322ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "613717875ee420003a61ffe3d98b69100b28f0438271d13879cacc3de32e0c58"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0123ct.json",
+      "commit": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+      "sha256": "ed5cc31a96efe3f89e9940d115eea10cd120285d4bd4225ef4f3653e6e114e3b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "commit": "8e3ef82f576d45af8cbc55f7b7e914add7168b95",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    }
+  ],
+  "source_authority": {
+    "federal": "https://nrc.canada.ca/en/certifications-evaluations-standards/canadas-official-time/time-zones-daylight-saving-time",
+    "provincial": [
+      {
+        "jurisdiction": "Alberta",
+        "report_code": "ABT",
+        "utc_offset_hours": -6,
+        "applies_in_december_2026": true,
+        "authority": "https://www.alberta.ca/albertas-new-time-system-abt",
+        "effective_transition_date": "2026-11-01"
+      },
+      {
+        "jurisdiction": "Manitoba",
+        "report_code": "MBT",
+        "utc_offset_hours": -5,
+        "applies_in_december_2026": true,
+        "authority": "https://www.gov.mb.ca/timechange/",
+        "effective_transition_date": "2026-11-01"
+      },
+      {
+        "jurisdiction": "British Columbia Pacific Time",
+        "report_code": "PCT",
+        "utc_offset_hours": -7,
+        "applies_in_december_2026": true,
+        "authority": "https://news.gov.bc.ca/releases/2026AG0013-000209",
+        "daylight_offset_began": "2026-03-08",
+        "first_fall_clock_change_skipped": "2026-11-01"
+      }
+    ],
+    "normalized_table_sha256": "41d9a291682f61c19010e037b401fcdd809b2713ca92fb3e3ee7005d52470f25",
+    "hash_encoding": "UTF-8 of compact JSON table in declared order plus one trailing LF."
+  },
+  "population": {
+    "publisher_external": {
+      "coverage": "25/25 already scored physical games December 26–28.",
+      "match": "Frozen original publisher home-moneyline editions with the 50% comparator. Recorded publication receipt times and official finals are pinned in the earlier report. No additional grades."
+    },
+    "native_retrospective": {
+      "coverage": "65/66 original physical game totals December 11–19. Four printed zone codes require conversion correction.",
+      "releases": "Week 8 Structural, Day-0 NHL-OU-DAY0-V1-2026-10-25 comparator, V15 NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 totals only."
+    },
+    "native_prospective": {
+      "date": "2026-12-29",
+      "n": 11,
+      "exact_65": 6,
+      "new_actual_starts": 0,
+      "native_outcomes_read": 0
+    },
+    "sample_overlap": "Reuse previous graded observations exactly once per named analysis. No change to physical game, model release, forecast snapshot, main line or official settlement. No new evaluation games."
+  },
+  "methods": [
+    "Reopen the exact NHL schedule report for each physical game ID. Extract the local start clock and printed zone. Recover the four otherwise unavailable publisher headers from search excerpts of their official NHL Game Summary or Event Summary; verify that the source path identifies the same physical game.",
+    "Convert the printed clock on its NHL league date using the declared 2026 zone label and federal/provincial authority for ABT, MBT and PCT. Retain EST UTC−5, CST UTC−6, MST UTC−7 and PST UTC−8 for reports that actually print those codes. If AM/PM is omitted, require exactly one plausible clock value within the existing 90-minute schedule crosswalk. Do not replace the scheduled cutoff.",
+    "For each publisher game test both observed receipt clocks against the date's first scheduled start, game scheduled start, and independently decoded actual start. Test native archive run time against game scheduled and actual starts. Pin factual clock projections. No changes to role, selection, bookmaker quote eligibility or performance cohorts.",
+    "Preserve the 65-game earlier official score record. Record corrected UTC clock projections as an additive decision aid. Check each prior normalized fact digest before deriving the corrected digest. Confirm the December 21 clock evidence already used the correct PCT convention for game 2026020588 and the printed PST convention for 2026020589."
+  ],
+  "checks": {
+    "authority_offsets_hours_behind_utc": {
+      "EST": 5,
+      "CST": 6,
+      "MST": 7,
+      "PST": 8,
+      "ABT": 6,
+      "MBT": 5,
+      "PCT": 7
+    },
+    "external": {
+      "exact_prior_matches": 25,
+      "clock_fallback_count": 4,
+      "legacy_errors_resolved": 3,
+      "start_difference_minutes": [
+        8,
+        16
+      ],
+      "publisher_later_receipt_minimum_headroom_seconds": 32423,
+      "publisher_later_receipt_maximum_of_required_heads_seconds": 50419,
+      "rows": [
+        {
+          "id": "2026020601",
+          "date": "2026-12-26",
+          "away": "TBL",
+          "home": "FLA",
+          "printed": {
+            "time": "6:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-26T23:00:00Z",
+          "official_actual_utc": "2026-12-26T23:08:00.000Z",
+          "prior_actual_utc": "2026-12-26T23:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020601.HTM",
+              "ref": "turn515789624view0"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-26T23:08:00.000Z"
+        },
+        {
+          "id": "2026020602",
+          "date": "2026-12-26",
+          "away": "NYI",
+          "home": "BOS",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-27T00:00:00Z",
+          "official_actual_utc": "2026-12-27T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T00:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020602.HTM",
+              "ref": "turn515789624view1"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T00:08:00.000Z"
+        },
+        {
+          "id": "2026020603",
+          "date": "2026-12-26",
+          "away": "NJD",
+          "home": "BUF",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-27T00:00:00Z",
+          "official_actual_utc": "2026-12-27T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T00:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020603.HTM",
+              "ref": "turn515789624view2"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T00:08:00.000Z"
+        },
+        {
+          "id": "2026020604",
+          "date": "2026-12-26",
+          "away": "TOR",
+          "home": "MTL",
+          "printed": {
+            "time": "7:16",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-27T00:00:00Z",
+          "official_actual_utc": "2026-12-27T00:16:00.000Z",
+          "prior_actual_utc": "2026-12-27T00:16:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 16,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020604.HTM",
+              "ref": "turn515789624view3"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T00:16:00.000Z"
+        },
+        {
+          "id": "2026020605",
+          "date": "2026-12-26",
+          "away": "CBJ",
+          "home": "WSH",
+          "printed": {
+            "time": "8:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-27T01:00:00Z",
+          "official_actual_utc": "2026-12-27T01:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T01:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020605.HTM",
+              "ref": "turn515789624view4"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T01:08:00.000Z"
+        },
+        {
+          "id": "2026020606",
+          "date": "2026-12-26",
+          "away": "PIT",
+          "home": "CAR",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-27T00:00:00Z",
+          "official_actual_utc": "2026-12-27T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T00:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020606.HTM",
+              "ref": "turn648818511search0"
+            },
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020606.HTM",
+              "ref": "turn648818511search1"
+            }
+          ],
+          "recovered_via_search_excerpt": true,
+          "legacy_venue_assumed_utc": "2026-12-27T00:08:00.000Z"
+        },
+        {
+          "id": "2026020607",
+          "date": "2026-12-26",
+          "away": "DET",
+          "home": "NSH",
+          "printed": {
+            "time": "6:08",
+            "meridiem": null,
+            "zone": "CST"
+          },
+          "schedule_utc": "2026-12-27T00:00:00Z",
+          "official_actual_utc": "2026-12-27T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T00:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020607.HTM",
+              "ref": "turn467826511view1"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T00:08:00.000Z"
+        },
+        {
+          "id": "2026020608",
+          "date": "2026-12-26",
+          "away": "WPG",
+          "home": "MIN",
+          "printed": {
+            "time": "6:15",
+            "meridiem": null,
+            "zone": "CST"
+          },
+          "schedule_utc": "2026-12-27T00:00:00Z",
+          "official_actual_utc": "2026-12-27T00:15:00.000Z",
+          "prior_actual_utc": "2026-12-27T00:15:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 15,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020608.HTM",
+              "ref": "turn467826511view2"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T00:15:00.000Z"
+        },
+        {
+          "id": "2026020609",
+          "date": "2026-12-26",
+          "away": "VAN",
+          "home": "CGY",
+          "printed": {
+            "time": "9:13",
+            "meridiem": null,
+            "zone": "ABT"
+          },
+          "schedule_utc": "2026-12-27T03:00:00Z",
+          "official_actual_utc": "2026-12-27T03:13:00.000Z",
+          "prior_actual_utc": "2026-12-27T03:13:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 13,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020609.HTM",
+              "ref": "turn467826511view3"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T04:13:00.000Z"
+        },
+        {
+          "id": "2026020610",
+          "date": "2026-12-26",
+          "away": "UTA",
+          "home": "LAK",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "PST"
+          },
+          "schedule_utc": "2026-12-27T03:00:00Z",
+          "official_actual_utc": "2026-12-27T03:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T03:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020610.HTM",
+              "ref": "turn467826511view4"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T03:08:00.000Z"
+        },
+        {
+          "id": "2026020611",
+          "date": "2026-12-26",
+          "away": "VGK",
+          "home": "SJS",
+          "printed": {
+            "time": "7:09",
+            "meridiem": null,
+            "zone": "PST"
+          },
+          "schedule_utc": "2026-12-27T03:00:00Z",
+          "official_actual_utc": "2026-12-27T03:09:00.000Z",
+          "prior_actual_utc": "2026-12-27T03:09:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 9,
+          "daily_first_scheduled_utc": "2026-12-26T23:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-26T08:59:41.000Z",
+          "minimum_required_cutoff_margin_seconds": 50419,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020611.HTM",
+              "ref": "turn705031595view0"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T03:09:00.000Z"
+        },
+        {
+          "id": "2026020612",
+          "date": "2026-12-27",
+          "away": "PHI",
+          "home": "CHI",
+          "printed": {
+            "time": "2:10",
+            "meridiem": null,
+            "zone": "CST"
+          },
+          "schedule_utc": "2026-12-27T20:00:00Z",
+          "official_actual_utc": "2026-12-27T20:10:00.000Z",
+          "prior_actual_utc": "2026-12-27T20:10:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 10,
+          "daily_first_scheduled_utc": "2026-12-27T20:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-27T10:59:37.000Z",
+          "minimum_required_cutoff_margin_seconds": 32423,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020612.HTM",
+              "ref": "turn859669000search0"
+            },
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020612.HTM",
+              "ref": "turn859669000search1"
+            }
+          ],
+          "recovered_via_search_excerpt": true,
+          "legacy_venue_assumed_utc": "2026-12-27T20:10:00.000Z"
+        },
+        {
+          "id": "2026020613",
+          "date": "2026-12-27",
+          "away": "EDM",
+          "home": "CBJ",
+          "printed": {
+            "time": "6:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-27T23:00:00Z",
+          "official_actual_utc": "2026-12-27T23:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T23:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-27T20:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-27T10:59:37.000Z",
+          "minimum_required_cutoff_margin_seconds": 32423,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020613.HTM",
+              "ref": "turn705031595view2"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T23:08:00.000Z"
+        },
+        {
+          "id": "2026020614",
+          "date": "2026-12-27",
+          "away": "NYR",
+          "home": "STL",
+          "printed": {
+            "time": "4:08",
+            "meridiem": null,
+            "zone": "CST"
+          },
+          "schedule_utc": "2026-12-27T22:00:00Z",
+          "official_actual_utc": "2026-12-27T22:08:00.000Z",
+          "prior_actual_utc": "2026-12-27T22:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-27T20:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-27T10:59:37.000Z",
+          "minimum_required_cutoff_margin_seconds": 32423,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020614.HTM",
+              "ref": "turn705031595view3"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-27T22:08:00.000Z"
+        },
+        {
+          "id": "2026020615",
+          "date": "2026-12-27",
+          "away": "DAL",
+          "home": "MTL",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-28T00:00:00Z",
+          "official_actual_utc": "2026-12-28T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-28T00:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-27T20:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-27T10:59:37.000Z",
+          "minimum_required_cutoff_margin_seconds": 32423,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020615.HTM",
+              "ref": "turn705031595view4"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-28T00:08:00.000Z"
+        },
+        {
+          "id": "2026020616",
+          "date": "2026-12-27",
+          "away": "BOS",
+          "home": "NJD",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-28T00:00:00Z",
+          "official_actual_utc": "2026-12-28T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-28T00:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-27T20:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-27T10:59:37.000Z",
+          "minimum_required_cutoff_margin_seconds": 32423,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020616.HTM",
+              "ref": "turn332603357view0"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-28T00:08:00.000Z"
+        },
+        {
+          "id": "2026020617",
+          "date": "2026-12-27",
+          "away": "OTT",
+          "home": "NYI",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-28T00:00:00Z",
+          "official_actual_utc": "2026-12-28T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-28T00:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-27T20:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-27T10:59:37.000Z",
+          "minimum_required_cutoff_margin_seconds": 32423,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020617.HTM",
+              "ref": "turn332603357view1"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-28T00:08:00.000Z"
+        },
+        {
+          "id": "2026020618",
+          "date": "2026-12-27",
+          "away": "COL",
+          "home": "ANA",
+          "printed": {
+            "time": "5:08",
+            "meridiem": null,
+            "zone": "PST"
+          },
+          "schedule_utc": "2026-12-28T01:00:00Z",
+          "official_actual_utc": "2026-12-28T01:08:00.000Z",
+          "prior_actual_utc": "2026-12-28T01:08:00Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-27T20:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-27T10:59:37.000Z",
+          "minimum_required_cutoff_margin_seconds": 32423,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020618.HTM",
+              "ref": "turn332603357view2"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-28T01:08:00.000Z"
+        },
+        {
+          "id": "2026020619",
+          "date": "2026-12-28",
+          "away": "VGK",
+          "home": "MIN",
+          "printed": {
+            "time": "1:08",
+            "meridiem": null,
+            "zone": "CST"
+          },
+          "schedule_utc": "2026-12-28T19:00:00Z",
+          "official_actual_utc": "2026-12-28T19:08:00.000Z",
+          "prior_actual_utc": "2026-12-28T19:08:00.000Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-28T19:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-28T09:56:31.000Z",
+          "minimum_required_cutoff_margin_seconds": 32609,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020619.HTM",
+              "ref": "turn332603357view3"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-28T19:08:00.000Z"
+        },
+        {
+          "id": "2026020620",
+          "date": "2026-12-28",
+          "away": "DET",
+          "home": "BUF",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-29T00:00:00Z",
+          "official_actual_utc": "2026-12-29T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-29T00:08:00.000Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-28T19:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-28T09:56:31.000Z",
+          "minimum_required_cutoff_margin_seconds": 32609,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020620.HTM",
+              "ref": "turn332603357view4"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-29T00:08:00.000Z"
+        },
+        {
+          "id": "2026020621",
+          "date": "2026-12-28",
+          "away": "NSH",
+          "home": "FLA",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-29T00:00:00Z",
+          "official_actual_utc": "2026-12-29T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-29T00:08:00.000Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-28T19:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-28T09:56:31.000Z",
+          "minimum_required_cutoff_margin_seconds": 32609,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020621.HTM",
+              "ref": "turn560986654search0"
+            },
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020621.HTM",
+              "ref": "turn560986654search2"
+            }
+          ],
+          "recovered_via_search_excerpt": true,
+          "legacy_venue_assumed_utc": "2026-12-29T00:08:00.000Z"
+        },
+        {
+          "id": "2026020622",
+          "date": "2026-12-28",
+          "away": "EDM",
+          "home": "WSH",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-29T00:00:00Z",
+          "official_actual_utc": "2026-12-29T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-29T00:08:00.000Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-28T19:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-28T09:56:31.000Z",
+          "minimum_required_cutoff_margin_seconds": 32609,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020622.HTM",
+              "ref": "turn386682171view1"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-29T00:08:00.000Z"
+        },
+        {
+          "id": "2026020623",
+          "date": "2026-12-28",
+          "away": "TBL",
+          "home": "CAR",
+          "printed": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "EST"
+          },
+          "schedule_utc": "2026-12-29T00:00:00Z",
+          "official_actual_utc": "2026-12-29T00:08:00.000Z",
+          "prior_actual_utc": "2026-12-29T00:08:00.000Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 8,
+          "daily_first_scheduled_utc": "2026-12-28T19:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-28T09:56:31.000Z",
+          "minimum_required_cutoff_margin_seconds": 32609,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020623.HTM",
+              "ref": "turn386682171view2"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-29T00:08:00.000Z"
+        },
+        {
+          "id": "2026020624",
+          "date": "2026-12-28",
+          "away": "SJS",
+          "home": "WPG",
+          "printed": {
+            "time": "7:12",
+            "meridiem": null,
+            "zone": "MBT"
+          },
+          "schedule_utc": "2026-12-29T00:00:00Z",
+          "official_actual_utc": "2026-12-29T00:12:00.000Z",
+          "prior_actual_utc": "2026-12-29T00:12:00.000Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 12,
+          "daily_first_scheduled_utc": "2026-12-28T19:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-28T09:56:31.000Z",
+          "minimum_required_cutoff_margin_seconds": 32609,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020624.HTM",
+              "ref": "turn803321130search0"
+            }
+          ],
+          "recovered_via_search_excerpt": true,
+          "legacy_venue_assumed_utc": "2026-12-29T01:12:00.000Z"
+        },
+        {
+          "id": "2026020625",
+          "date": "2026-12-28",
+          "away": "LAK",
+          "home": "VAN",
+          "printed": {
+            "time": "7:44",
+            "meridiem": null,
+            "zone": "PCT"
+          },
+          "schedule_utc": "2026-12-29T02:30:00Z",
+          "official_actual_utc": "2026-12-29T02:44:00.000Z",
+          "prior_actual_utc": "2026-12-29T02:44:00.000Z",
+          "actual_delta_seconds": 0,
+          "official_minus_scheduled_minutes": 14,
+          "daily_first_scheduled_utc": "2026-12-28T19:00:00.000Z",
+          "later_first_publisher_observation_utc": "2026-12-28T09:56:31.000Z",
+          "minimum_required_cutoff_margin_seconds": 32609,
+          "official_clock_sources": [
+            {
+              "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+              "ref": "turn386682171view4"
+            }
+          ],
+          "recovered_via_search_excerpt": false,
+          "legacy_venue_assumed_utc": "2026-12-29T03:44:00.000Z"
+        }
+      ]
+    },
+    "retrospective": {
+      "game_count": 65,
+      "clock_updates": 4,
+      "all_recorded_runs_pregame": 65,
+      "minimum_run_before_actual_seconds": 1536.423,
+      "corrected_official_clock_projection_sha256": "2e635f0199e1618a90a1a59a4cb648c744ee7ccfae7e186cdd1eba0c1125b6a5",
+      "rows": [
+        {
+          "id": "2026020557",
+          "date": "2026-12-17",
+          "match": "DAL @ EDM",
+          "clock": {
+            "time": "7:08",
+            "meridiem": null,
+            "zone": "ABT"
+          },
+          "old_utc": "2026-12-18T02:08:00.000Z",
+          "corrected_utc": "2026-12-18T01:08:00.000Z",
+          "delta_min": -60,
+          "official_minus_scheduled_after_min": 8,
+          "archived_forecast_lead_after_seconds": 24236.69,
+          "archived_run_before_both": true,
+          "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020557.HTM",
+          "observed_ref": "turn958121017view0",
+          "old_projection_sha256": "f15f393e7e63ab3724651b821b1baa1d05caf451019c021ba1a7d8062cad3bac",
+          "corrected_projection_sha256": "0f39eda7386032d11adb334cb38083d098cc41e8fcea4791486f7b0df85c64c7"
+        },
+        {
+          "id": "2026020569",
+          "date": "2026-12-19",
+          "match": "UTA @ EDM",
+          "clock": {
+            "time": "2:45",
+            "meridiem": null,
+            "zone": "ABT"
+          },
+          "old_utc": "2026-12-19T21:45:00.000Z",
+          "corrected_utc": "2026-12-19T20:45:00.000Z",
+          "delta_min": -60,
+          "official_minus_scheduled_after_min": 15,
+          "archived_forecast_lead_after_seconds": 17835.813,
+          "archived_run_before_both": true,
+          "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020569.HTM",
+          "observed_ref": "turn958121017view1",
+          "old_projection_sha256": "00e039a25a498ad5dc651d1fdaf00acb7ced13e323673846ebc0a6b6fb773857",
+          "corrected_projection_sha256": "3483b6150c1423c651406fb072fdd7c73f50fc1dfaf5a447207fcad9772c6490"
+        },
+        {
+          "id": "2026020574",
+          "date": "2026-12-19",
+          "match": "DAL @ WPG",
+          "clock": {
+            "time": "7:16",
+            "meridiem": null,
+            "zone": "MBT"
+          },
+          "old_utc": "2026-12-20T01:16:00.000Z",
+          "corrected_utc": "2026-12-20T00:16:00.000Z",
+          "delta_min": -60,
+          "official_minus_scheduled_after_min": 16,
+          "archived_forecast_lead_after_seconds": 30495.813,
+          "archived_run_before_both": true,
+          "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020574.HTM",
+          "observed_ref": "turn958121017view2",
+          "old_projection_sha256": "604ff7e8493d7a6615036b42a082ed947ca89978d5c410c7db5b8ae4b10edb67",
+          "corrected_projection_sha256": "7006642c211c07c2289d839e1ccdf54f2539a1eff948eca851d664ce40661d5e"
+        },
+        {
+          "id": "2026020575",
+          "date": "2026-12-19",
+          "match": "SJS @ VAN",
+          "clock": {
+            "time": "8:10",
+            "meridiem": null,
+            "zone": "PCT"
+          },
+          "old_utc": "2026-12-20T04:10:00.000Z",
+          "corrected_utc": "2026-12-20T03:10:00.000Z",
+          "delta_min": -60,
+          "official_minus_scheduled_after_min": 10,
+          "archived_forecast_lead_after_seconds": 40935.813,
+          "archived_run_before_both": true,
+          "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020575.HTM",
+          "observed_ref": "turn958121017view3",
+          "old_projection_sha256": "d2a126278b36de3301c5aeaff5833f3bb6271e4f581fd33f6e9d150541a5d54b",
+          "corrected_projection_sha256": "8e46bd076d2d7968942447513efa08dbfd604d6f3ae9d4d37d25b06ac66293e3"
+        }
+      ]
+    },
+    "dec21_checked": [
+      {
+        "id": "2026020588",
+        "reported_clock": "7:12 PCT",
+        "accepted_utc": "2026-12-22T02:12:00.000Z",
+        "existing_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020588.HTM"
+      },
+      {
+        "id": "2026020589",
+        "reported_clock": "7:08 PST",
+        "accepted_utc": "2026-12-22T03:08:00.000Z",
+        "existing_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020589.HTM"
+      }
+    ]
+  },
+  "results": {
+    "publisher_actual_matches": "25/25. Three one-hour differences from a legacy winter-offset diagnostic resolve when the printed provincial codes use their current official offsets.",
+    "retro_clock_corrections": "Four archived totals clocks are corrected exactly one hour earlier. All 65 archived forecasts remain pregame under the retained original scheduled and corrected actual starts. No settlement or paired score changes.",
+    "dec21_two_games": "Existing PCT/PST conversions remain verified against the printed code and the applicable offset."
+  },
+  "observed_clock_limits": {
+    "publisher_shortest_lead_before_required_cutoff_seconds": 32423,
+    "publisher_actual_lag_minutes": [
+      8,
+      16
+    ],
+    "retrospective_shortest_archive_run_lead_before_actual_seconds": 1536.423,
+    "bookmaker_original_time": "Unavailable for the archived native cohort. This audit does not verify original issuance.",
+    "raw_web_evidence": "Tracked NHL HTML URLs and the normalized start-clock fields. No claim to raw HTTP body identity."
+  },
+  "prospective_watch": {
+    "watch_received_utc": "2026-12-29T21:50:39.266974Z",
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "future_games": 11,
+    "exact_65": 6,
+    "schedule_identity_changes": 0,
+    "latest_watch_bookkeeping_only": true,
+    "feature_feed_as_of_utc": "2026-12-29T13:13:14Z"
+  },
+  "decision": "Use the printed official NHL zone code with the applicable dated offsets for the December 29 actual-start checks. Take the existing scheduled start cutoff independently of the corrected actual clock. Carry forward the pre-registered settlement and score definitions.",
+  "evidence_classes": {
+    "descriptive": "Clock conversion validation and eligibility margins only.",
+    "retrospective": "Four factual clock corrections and independent reproduction of 25 already verified publisher timing gates. Previous official settlements and scoring inputs are carried forward.",
+    "out_of_sample": "No new evaluation observations or calibration scores.",
+    "prospective": "Scheduled start and clock handling are ready; no frozen outcome opened.",
+    "actual_cash": "Unavailable and outside scope. No return or account data."
+  },
+  "cross_reference": "PR #80's latest workbook lookup audit is separate from this clock correction and supplies no scored rows here. Its official watch is pinned read-only. PR #94 checked for routing only.",
+  "plan_update": {
+    "A3_archive": "Original Week 8 package and December 15–16 Week 8 forecasts, December 21 source feature CSV and native original market/issuance clocks remain open. The selected executor again returned offline.",
+    "A3_retrospective": "Keep the 65-game same-frame result and record both exact-line and club-omission limits. Do not add already seen physical IDs.",
+    "A3_external": "December 26–28 still has 25/25 existing external grades. Independent actual-start clock conversion reproduced all 25. December 29 finals remain pending.",
+    "A3_native": "The four corrected pregame UTC entries within the older 65 totals stay eligible. December 29 actual starts are still pending. Preserve the January 17 and February 14 native seals.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "At the scheduled first start verify official actual-start clocks under the established label rules, then evaluate only the separate external publisher panel once all eligible finals qualify."
+  },
+  "accounting": {
+    "night_20261228_verified_receipts": 9,
+    "previous_dec28_morning_06ct": "Missing remote receipt",
+    "additional_slots": 0,
+    "additional_evaluation_games": 0
+  },
+  "validation": {
+    "exact_final_clock_reproduction": 25,
+    "official_reports_via_search_fallback": 4,
+    "corrected_legacy_offsets_in_older_audit": 4,
+    "independent_nhl_official_report_reads_confirmed": true,
+    "archived_totals_continued_eligibility": 65
+  },
+  "delivery": "Additive current-slot PR #99 evidence. Verify remote bytes, job key and digest, then record CI separately.",
+  "commits_ahead_before": 195
+}
