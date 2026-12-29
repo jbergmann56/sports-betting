@@ -397,3 +397,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified early rest and rolling history on 3,936 team records](decisions/2026-12-29-nhl-october-rest.md). [Tested prior-season regulation scoring frequencies](decisions/2026-12-29-nhl-regulation-shape-results.md) using the [fixed design](decisions/2026-12-29-nhl-regulation-shape-protocol.md). No reliable improvement. Keep v0.1 blocked and Day-0 unchanged.
 
 [Verified 20 earlier games and separate receipts for 120 Bovada sides](decisions/2026-12-29-nhl-early-boards.md). [Tested prior-season mean calibration](decisions/2026-12-29-nhl-mean-ratio-results.md) using the [fixed design](decisions/2026-12-29-nhl-mean-ratio-protocol.md). No promotion or v0.1 replay.
+
+[Checked league-wide inputs for 20 earlier archived games](decisions/2026-12-29-nhl-earlier-league.md). [Separated sample and line changes in the 2,798-game scoring comparison](decisions/2026-12-29-nhl-mean-attribution-results.md) under a [fixed attribution design](decisions/2026-12-29-nhl-mean-attribution-protocol.md). No v0.1 replay or promotion.

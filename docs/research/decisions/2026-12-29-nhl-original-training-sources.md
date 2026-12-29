@@ -143,3 +143,7 @@ The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows 
 ## October 5 workbook and the 2021-22 archive
 
 [All 14 previously skipped large entries](2026-12-29-nhl-early-boards.md) resolve to two unique files. The October 5 payload has no verified capture time for any of the 5,806 workbook market records. Keep the four historical responses and 20 games separate from the original master. The [prior-season mean test](2026-12-29-nhl-mean-ratio-results.md) retains the later three-season development and previously inspected holdout roles.
+
+## Regular-season strength and playoff form
+
+The [October 5 rebuild and conventions code](2026-12-29-nhl-earlier-league.md) confirms that prior playoff scores update team form while the strength calculation uses regular-season results only. Verified both inputs on the earlier 20 games. The [attribution study](2026-12-29-nhl-mean-attribution-results.md) shows why schedule-wide and archived-price comparisons must retain separate labels and coverage.
