@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Coverage of all 12,594 game and market combinations](2026-12-29-nhl-market-coverage.md). Of 1,010 original price forecasts, 28 coincide with a paired Bovada observation. Four selected totals and 12 across all editions passed the input and price checks, all within the week of October 7, 2024. No issuance evidence. Ten V3 moneyline prices matched both sides numerically at other books. No substitution.
+
 [Forecast timing and original quote evidence](2026-12-29-nhl-early-quotes.md). Of 272 observations, 219 cleared the historical input screen. Of those, 22 matched totals prices and lines on 12 games. Only two games matched within 24 hours and neither has a verified forecast receipt. An expanded pre-2023 search reproduced all 120 previous sides and excluded 54 conflicting sides. No change to original data or authorization.
 
 [Added eight August observations](2026-12-29-nhl-slate-composition.md) for four existing games. Combined inventory of 272 snapshots from 41 qualifying responses, 816 markets and 1,632 sides. Only six weekend games fall on complete dates. All early-season complete dates are in 2024-25. Use the original 218 boards for existing comparisons. Keep the [48 new sides](../reproduction/nhl-2026-12-04/summer_coupons_sides.csv) separate per the [forecast timing protocol](2026-12-29-nhl-early-quote-protocol.md).

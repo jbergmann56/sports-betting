@@ -191,3 +191,9 @@ Revisited Gambling cleanup, progress and the archived NHL Model. [Reconciled 4,1
 Rechecked 78 turns across Cleanup NHL Dataset Modeling (25), Continue NHL Model Progress (2), archived NHL Model (27) and NHL Bet Model Old (24), with a 20,000-character limit per message. Searched for game IDs 2024020001, 2024020003, 2024020004 and 2024020005, events 13792049, 13792050, 13792053 and 13792054, August 3 and 21 and October 4 and 8, 2024, and segment_router. The router reference was a v0.2 proposal. No original v0.1 dispatcher or dated issuance recovered in the returned material or targeted Drive search. The 479-file registry screen was unchanged.
 
 [Downloaded and verified the original cleanup workbook](2026-12-29-nhl-early-quotes.md) against its exact archive hash. Reproduced the prior-year inputs for the four season openers and distinguished blank source cells from later formulas. The wider 2020-22 book archive search produced no additional eligible game. Keep original training, later reconstruction and prospective records separate.
+
+## December 29, original tracks versus direct repairs
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The cleanup handoff documents an ML-only authority update and separates the 2025 retrospective test. The progress record preserves the physical game and observation distinction. The archived model record still asks for the missing frozen v0.1 definitions.
+
+[Checked original and repaired editions](2026-12-29-nhl-market-coverage.md) against all three seasons. The October 7 direct V3 master has 4,195 ML pairs in 4,198 games versus 338 ML price forecasts in the original segment package. The 217 overlapping V3 pairs come from six other books. Three are opening fallbacks. Do not treat the 10 numeric matches as proof of contemporaneous Bovada issuance. No new source found in targeted Drive or dated local filename checks.

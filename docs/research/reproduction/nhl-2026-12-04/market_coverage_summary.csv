@@ -1,0 +1,25 @@
+season,role,stage,monday,market,cohort,games,original_games,tracks,observed,observed_track,p_first_no_quote,p_first_inputs,p_first_no_track,p_first_line,p_first_prices,p_first_issuance,s_first_no_quote,s_first_inputs,s_first_line,s_first_issuance,clock_failed,no_track,struct_line_failed,price_line_failed,price_failed,exact_terms,v3_equal,issuance_unverified
+2022-23,development,Schema selection,all,ML,selected,1400,304,301,21,2,1379,9,10,0,2,0,1379,9,0,12,9,1099,0,0,2,0,2,21
+2022-23,development,Schema selection,all,ML,any,1400,304,301,21,2,1379,9,10,0,2,0,1379,9,0,12,9,1099,0,0,2,0,2,21
+2022-23,development,Schema selection,all,OU,selected,1400,304,301,21,2,1379,9,10,0,2,0,1379,9,5,7,9,1099,11,0,2,0,0,21
+2022-23,development,Schema selection,all,OU,any,1400,304,301,21,2,1379,9,10,0,2,0,1379,9,5,7,9,1099,11,0,2,0,0,21
+2022-23,development,Schema selection,all,PL,selected,1400,304,300,21,2,1379,9,10,1,1,0,1379,9,3,9,9,1100,8,1,1,0,0,21
+2022-23,development,Schema selection,all,PL,any,1400,304,300,21,2,1379,9,10,1,1,0,1379,9,3,9,9,1100,8,1,1,0,0,21
+2023-24,development,Forward validation,all,ML,selected,1400,0,0,93,0,1307,20,73,0,0,0,1307,20,0,73,20,1400,0,0,0,0,4,93
+2023-24,development,Forward validation,all,ML,any,1400,0,0,93,0,1307,20,73,0,0,0,1307,20,0,73,22,1400,0,0,0,0,4,93
+2023-24,development,Forward validation,all,OU,selected,1400,0,0,93,0,1307,20,73,0,0,0,1307,20,42,31,20,1400,51,0,0,0,0,93
+2023-24,development,Forward validation,all,OU,any,1400,0,0,93,0,1307,20,73,0,0,0,1307,20,42,31,22,1400,51,0,0,0,0,93
+2023-24,development,Forward validation,all,PL,selected,1400,0,0,93,0,1307,20,73,0,0,0,1307,20,32,41,20,1400,36,0,0,0,0,93
+2023-24,development,Forward validation,all,PL,any,1400,0,0,93,0,1307,20,73,0,0,0,1307,20,32,41,22,1400,36,0,0,0,0,93
+2024-25,holdout_2025,2025 final test,all,ML,selected,1398,59,37,104,0,1294,14,90,0,0,0,1294,14,0,90,14,1361,0,0,0,0,4,104
+2024-25,holdout_2025,2025 final test,all,ML,any,1398,59,37,104,0,1294,14,90,0,0,0,1294,14,0,90,15,1361,0,0,0,0,4,104
+2024-25,holdout_2025,2025 final test,all,OU,selected,1398,59,59,104,22,1294,14,75,3,8,4,1294,14,64,26,14,1339,73,3,9,10,0,104
+2024-25,holdout_2025,2025 final test,all,OU,any,1398,59,59,104,22,1294,14,75,0,3,12,1294,14,63,27,15,1339,74,4,10,20,0,104
+2024-25,holdout_2025,2025 final test,all,PL,selected,1398,59,12,104,0,1294,14,90,0,0,0,1294,14,36,54,14,1386,39,0,0,0,0,104
+2024-25,holdout_2025,2025 final test,all,PL,any,1398,59,12,104,0,1294,14,90,0,0,0,1294,14,34,56,15,1386,39,0,0,0,0,104
+all,mixed,mixed,all,ML,selected,4198,363,338,218,2,3980,43,173,0,2,0,3980,43,0,175,43,3860,0,0,2,0,10,218
+all,mixed,mixed,all,ML,any,4198,363,338,218,2,3980,43,173,0,2,0,3980,43,0,175,46,3860,0,0,2,0,10,218
+all,mixed,mixed,all,OU,selected,4198,363,360,218,24,3980,43,158,3,10,4,3980,43,111,64,43,3838,135,3,11,10,0,218
+all,mixed,mixed,all,OU,any,4198,363,360,218,24,3980,43,158,0,5,12,3980,43,110,65,46,3838,136,4,12,20,0,218
+all,mixed,mixed,all,PL,selected,4198,363,312,218,2,3980,43,173,1,1,0,3980,43,71,104,43,3886,83,1,1,0,0,218
+all,mixed,mixed,all,PL,any,4198,363,312,218,2,3980,43,173,1,1,0,3980,43,69,106,46,3886,83,1,1,0,0,218
