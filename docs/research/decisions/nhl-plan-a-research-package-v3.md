@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Opener treatment.** [V2 and V15 dependencies and training comparison](2026-12-29-nhl-opener-results.md) under the [fixed design](2026-12-29-nhl-opener-protocol.md). Verified all 264 snapshots. The 147 eligible games had full histories. Excluding opener training rows showed no advantage. No change to authority.
+
 - **Season boundaries.** [Reproduced V13 history inputs](2026-12-29-nhl-v13-window-results.md) under the [window design](2026-12-29-nhl-v13-window-protocol.md). Prior-season carryover changed combined five-game goals allowed by 1.81 goals on average on two short-window selections. No forecast or tier change.
 
 - **V13 totals selection history.** [Reconciled all 16 validation rows](2026-12-29-nhl-v13-selections.md). The 292 workbook selections belong to development. Four later observed selections include one push. None establishes timed issuance.

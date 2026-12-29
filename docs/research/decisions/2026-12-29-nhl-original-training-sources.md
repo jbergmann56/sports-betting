@@ -123,3 +123,7 @@ Revisited the original three conversations. [Four-season replication](2026-12-29
 ## V13 team history and October control records
 
 The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows and October windows](2026-12-29-nhl-v13-window-results.md) to the pinned workbook in the audit bundle. All 58 V13 observed totals in the season ending 2025 are worksheet controls. The 59th raw Day-0 pair belongs to a model-inferred V13 game. The retrospective page could not be independently recovered. No training labels or quote clocks transferred across versions.
+
+## October 7 V2 distribution and October 22 V15 scoring boundary
+
+[Original inputs, V15 daily history guard and alternate quotes](2026-12-29-nhl-opener-results.md). The three original conversations informed source selection. The archived scorer requires each team to have a result in supplied history. The binary training transform used medians on 81 games. Expanding the search to all 264 totals snapshots found 20 games with an exact V2 price pair, nine at 6.5. The earlier selected-quote counts were ten and three. No forecast timestamp was recovered.

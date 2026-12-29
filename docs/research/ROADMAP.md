@@ -387,3 +387,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reconciled V13 validation counts and all 296 observed selections](decisions/2026-12-29-nhl-v13-selections.md). Only four belong to later seasons. Preserved conflicting source rows and separate capture clocks. No replay or change to authority.
 
 [Verified V13 historical rolling inputs and checked prior-season sensitivity](decisions/2026-12-29-nhl-v13-window-results.md). None of ten value matches had two nonempty and timely team histories. Four later selections still lack authenticated price receipts.
+
+[Checked V2 and V15 opener behavior and tested excluding openers from training](decisions/2026-12-29-nhl-opener-results.md) under the [fixed design](decisions/2026-12-29-nhl-opener-protocol.md). The 46 earlier quotes did not resolve any team-history gap. No model change.
