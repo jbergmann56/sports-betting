@@ -1,0 +1,565 @@
+market,sample,block,group,n,qualified,test_records,blocks,largest,minimum,empty_cases,worst_blocks,crossing_cases,crossing_blocks,equivalent
+ML,original,date,Playoffs,171,1,0,86,5,166,0,2021-05-24,0,,63.70588
+ML,original,date,Playoffs | Home favorite,116,1,0,64,4,112,0,2021-05-19 2021-05-20 2022-05-02 2022-05-03 2022-05-04 2022-05-05 2022-05-10,0,,49.10949
+ML,original,date,Playoffs | Home favorite | Favorite -100 to -149,53,1,0,32,3,50,0,2021-05-20 2022-05-02 2022-05-04 2022-05-06 2022-05-08 2022-05-10 2022-05-12,0,,25.77064
+ML,original,date,Playoffs | Home favorite | Favorite -150 to -249,56,1,0,43,2,54,0,2021-05-16 2021-05-19 2021-05-21 2021-05-31 2021-06-07 2022-05-03 2022-05-05 2022-05-11 2022-05-17 2022-05-18 2022-05-19 2022-05-20 2022-05-26,0,,38.2439
+ML,original,date,Playoffs | Home favorite | Favorite -250 or shorter,7,0,0,5,2,5,0,2022-05-03 2022-05-05,0,,4.45455
+ML,original,date,Playoffs | Home underdog,55,1,0,39,4,51,0,2021-05-23 2022-05-09,0,,28.27103
+ML,original,date,Playoffs | Home underdog | Dog +100-149,38,0,0,31,3,35,0,2021-05-23 2021-05-24 2022-05-13,0,,24.89655
+ML,original,date,Playoffs | Home underdog | Dog +150-249,12,0,0,10,2,10,0,2022-05-07 2022-05-09,0,,9
+ML,original,date,Playoffs | Home underdog | Favorite -100 to -149,5,0,0,3,3,2,0,2022-05-22,0,,2.27273
+ML,original,date,Week 8+ regular,1189,1,0,174,15,1174,0,2022-04-29,0,,140.18057
+ML,original,date,Week 8+ regular | Home favorite,735,1,0,168,12,723,0,2022-04-16,0,,129.14774
+ML,original,date,Week 8+ regular | Home favorite | Favorite -100 to -149,261,1,0,130,6,255,0,2022-03-22 2022-04-16,0,,98.58321
+ML,original,date,Week 8+ regular | Home favorite | Favorite -150 to -249,305,1,0,146,6,299,0,2022-01-15,0,,113.03159
+ML,original,date,Week 8+ regular | Home favorite | Favorite -250 or shorter,169,1,0,98,5,164,0,2022-04-14,0,,73.80103
+ML,original,date,Week 8+ regular | Home underdog,454,1,0,159,8,446,0,2021-12-07,0,,126.14198
+ML,original,date,Week 8+ regular | Home underdog | Dog +100-149,239,1,0,129,7,232,0,2021-12-07,0,,97.31005
+ML,original,date,Week 8+ regular | Home underdog | Dog +150-249,168,1,0,104,5,163,0,2022-04-24,0,,81.57225
+ML,original,date,Week 8+ regular | Home underdog | Dog +250-399,21,0,0,20,2,19,0,2022-04-23,0,,19.17391
+ML,original,date,Week 8+ regular | Home underdog | Favorite -100 to -149,26,0,0,24,2,24,0,2022-03-17 2022-04-05,0,,22.53333
+ML,original,date,Weeks 1-7,1284,1,0,186,15,1269,0,2021-05-01 2022-11-19 2022-11-23,0,,144.61895
+ML,original,date,Weeks 1-7 | Home favorite,791,1,0,177,13,778,0,2022-11-23,0,,133.37902
+ML,original,date,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,1,12,143,7,336,0,2022-11-17,0,,108.43226
+ML,original,date,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,1,9,141,7,343,0,2021-11-27,0,,102.08333
+ML,original,date,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,1,3,75,4,94,0,2021-05-01 2021-05-06,0,,60.025
+ML,original,date,Weeks 1-7 | Home underdog,493,1,1,166,10,483,0,2021-05-03,0,,122.07383
+ML,original,date,Weeks 1-7 | Home underdog | Dog +100-149,312,1,9,137,7,305,0,2021-02-27 2022-11-19,0,,100.35464
+ML,original,date,Weeks 1-7 | Home underdog | Dog +150-249,136,1,3,91,4,132,0,2021-05-03 2021-05-04,0,,72.8189
+ML,original,date,Weeks 1-7 | Home underdog | Dog +250-399,11,0,0,10,2,9,0,2021-04-20,0,,9.30769
+ML,original,date,Weeks 1-7 | Home underdog | Dog +400+,1,0,0,1,1,0,1,2022-11-22,0,,1
+ML,original,date,Weeks 1-7 | Home underdog | Favorite -100 to -149,33,0,0,28,3,30,0,2022-11-15,0,,24.2
+ML,original,week,Playoffs,171,1,0,17,28,143,0,2022-05-02,0,,10.09355
+ML,original,week,Playoffs | Home favorite,116,1,0,16,23,93,0,2022-05-02,0,,9.29282
+ML,original,week,Playoffs | Home favorite | Favorite -100 to -149,53,1,0,10,13,40,0,2022-05-02,5,2021-05-17 2021-05-31 2022-05-02 2022-05-09 2022-05-23,6.28412
+ML,original,week,Playoffs | Home favorite | Favorite -150 to -249,56,1,0,16,8,48,0,2021-05-17 2022-05-16,3,2021-05-17 2021-05-24 2022-05-16,10.96503
+ML,original,week,Playoffs | Home favorite | Favorite -250 or shorter,7,0,0,3,4,3,0,2022-05-02,0,,2.33333
+ML,original,week,Playoffs | Home underdog,55,1,0,15,9,46,0,2021-05-17,3,2021-05-17 2021-05-24 2022-05-09,10.25424
+ML,original,week,Playoffs | Home underdog | Dog +100-149,38,0,0,15,6,32,0,2022-05-09,0,,10.77612
+ML,original,week,Playoffs | Home underdog | Dog +150-249,12,0,0,7,2,10,0,2021-05-17 2021-05-24 2021-06-14 2022-05-02 2022-05-09,0,,6.54545
+ML,original,week,Playoffs | Home underdog | Favorite -100 to -149,5,0,0,2,3,2,0,2022-05-16,0,,1.92308
+ML,original,week,Week 8+ regular,1189,1,0,31,57,1132,0,2022-04-18,0,,24.97255
+ML,original,week,Week 8+ regular | Home favorite,735,1,0,30,42,693,0,2022-03-21,0,,24.57914
+ML,original,week,Week 8+ regular | Home favorite | Favorite -100 to -149,261,1,0,28,17,244,0,2021-12-06,0,,23.66134
+ML,original,week,Week 8+ regular | Home favorite | Favorite -150 to -249,305,1,0,29,22,283,0,2021-03-08,0,,23.76117
+ML,original,week,Week 8+ regular | Home favorite | Favorite -250 or shorter,169,1,0,27,16,153,0,2022-04-11,0,,18.70399
+ML,original,week,Week 8+ regular | Home underdog,454,1,0,31,25,429,0,2021-03-08,0,,24.05088
+ML,original,week,Week 8+ regular | Home underdog | Dog +100-149,239,1,0,29,19,220,0,2021-12-06,0,,22.4444
+ML,original,week,Week 8+ regular | Home underdog | Dog +150-249,168,1,0,27,14,154,0,2022-02-21,0,,20.93769
+ML,original,week,Week 8+ regular | Home underdog | Dog +250-399,21,0,0,14,6,15,0,2022-04-18,0,,8.01818
+ML,original,week,Week 8+ regular | Home underdog | Favorite -100 to -149,26,0,0,16,3,23,0,2021-03-01 2022-03-14 2022-04-04,0,,13
+ML,original,week,Weeks 1-7,1284,1,0,30,57,1227,0,2021-05-03,0,,27.71596
+ML,original,week,Weeks 1-7 | Home favorite,791,1,0,30,35,756,0,2021-10-25 2022-10-31,0,,27.60317
+ML,original,week,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,1,12,30,19,324,0,2021-04-26,0,,25.88537
+ML,original,week,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,1,9,30,22,328,0,2022-10-31,0,,25.17468
+ML,original,week,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,1,3,25,10,88,0,2021-05-03,0,,18.25856
+ML,original,week,Weeks 1-7 | Home underdog,493,1,1,30,28,465,0,2021-04-05,0,,26.16525
+ML,original,week,Weeks 1-7 | Home underdog | Dog +100-149,312,1,9,29,21,291,0,2021-02-22,0,,25.44276
+ML,original,week,Weeks 1-7 | Home underdog | Dog +150-249,136,1,3,30,12,124,0,2021-04-12 2021-05-03,0,,19.76068
+ML,original,week,Weeks 1-7 | Home underdog | Dog +250-399,11,0,0,6,4,7,0,2021-04-19,0,,4.48148
+ML,original,week,Weeks 1-7 | Home underdog | Dog +400+,1,0,0,1,1,0,1,2022-11-21,0,,1
+ML,original,week,Weeks 1-7 | Home underdog | Favorite -100 to -149,33,0,0,18,5,28,0,2021-04-05,0,,13.12048
+ML,original,season,Playoffs,171,1,0,2,89,82,0,2022,0,,1.99665
+ML,original,season,Playoffs | Home favorite,116,1,0,2,66,50,0,2022,0,,1.96266
+ML,original,season,Playoffs | Home favorite | Favorite -100 to -149,53,1,0,2,35,18,0,2022,2,2021 2022,1.81343
+ML,original,season,Playoffs | Home favorite | Favorite -150 to -249,56,1,0,2,29,27,0,2021,2,2021 2022,1.99745
+ML,original,season,Playoffs | Home favorite | Favorite -250 or shorter,7,0,0,2,4,3,0,2022,0,,1.96
+ML,original,season,Playoffs | Home underdog,55,1,0,2,32,23,0,2021,2,2021 2022,1.94784
+ML,original,season,Playoffs | Home underdog | Dog +100-149,38,0,0,2,22,16,0,2021,0,,1.95135
+ML,original,season,Playoffs | Home underdog | Dog +150-249,12,0,0,2,8,4,0,2021,0,,1.8
+ML,original,season,Playoffs | Home underdog | Favorite -100 to -149,5,0,0,2,3,2,0,2022,0,,1.92308
+ML,original,season,Week 8+ regular,1189,1,0,3,985,204,0,2022,0,,1.39993
+ML,original,season,Week 8+ regular | Home favorite,735,1,0,3,625,110,0,2022,0,,1.34357
+ML,original,season,Week 8+ regular | Home favorite | Favorite -100 to -149,261,1,0,3,224,37,0,2022,1,2022,1.32343
+ML,original,season,Week 8+ regular | Home favorite | Favorite -150 to -249,305,1,0,3,243,62,0,2022,0,,1.48197
+ML,original,season,Week 8+ regular | Home favorite | Favorite -250 or shorter,169,1,0,3,158,11,0,2022,1,2022,1.13948
+ML,original,season,Week 8+ regular | Home underdog,454,1,0,3,360,94,0,2022,0,,1.49286
+ML,original,season,Week 8+ regular | Home underdog | Dog +100-149,239,1,0,3,182,57,0,2022,0,,1.57998
+ML,original,season,Week 8+ regular | Home underdog | Dog +150-249,168,1,0,2,139,29,0,2022,1,2022,1.39986
+ML,original,season,Week 8+ regular | Home underdog | Dog +250-399,21,0,0,2,18,3,0,2022,0,,1.32432
+ML,original,season,Week 8+ regular | Home underdog | Favorite -100 to -149,26,0,0,2,21,5,0,2022,0,,1.45064
+ML,original,season,Weeks 1-7,1284,1,0,3,667,617,0,2021,0,,2.59408
+ML,original,season,Weeks 1-7 | Home favorite,791,1,0,3,386,405,0,2021,0,,2.70678
+ML,original,season,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,1,12,3,180,163,0,2021,0,,2.56043
+ML,original,season,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,1,9,3,152,198,0,2021,0,,2.86791
+ML,original,season,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,1,3,3,54,44,0,2021,1,2021,2.44128
+ML,original,season,Weeks 1-7 | Home underdog,493,1,1,3,281,212,0,2021,0,,2.3954
+ML,original,season,Weeks 1-7 | Home underdog | Dog +100-149,312,1,9,3,172,140,0,2021,0,,2.4473
+ML,original,season,Weeks 1-7 | Home underdog | Dog +150-249,136,1,3,3,84,52,0,2021,0,,2.16682
+ML,original,season,Weeks 1-7 | Home underdog | Dog +250-399,11,0,0,2,10,1,0,2021,0,,1.19802
+ML,original,season,Weeks 1-7 | Home underdog | Dog +400+,1,0,0,1,1,0,1,2023,0,,1
+ML,original,season,Weeks 1-7 | Home underdog | Favorite -100 to -149,33,0,0,3,15,18,0,2021,0,,2.79949
+ML,union,date,Playoffs,170,1,0,85,5,165,0,2021-05-24,0,,63.10044
+ML,union,date,Playoffs | Home favorite,115,1,0,63,4,111,0,2021-05-19 2021-05-20 2022-05-02 2022-05-03 2022-05-04 2022-05-05 2022-05-10,0,,48.44322
+ML,union,date,Playoffs | Home favorite | Favorite -100 to -149,53,1,0,32,3,50,0,2021-05-20 2022-05-02 2022-05-04 2022-05-06 2022-05-08 2022-05-10 2022-05-12,0,,25.77064
+ML,union,date,Playoffs | Home favorite | Favorite -150 to -249,56,1,0,43,2,54,0,2021-05-16 2021-05-19 2021-05-21 2021-05-31 2021-06-07 2022-05-03 2022-05-05 2022-05-11 2022-05-17 2022-05-18 2022-05-19 2022-05-20 2022-05-26,0,,38.2439
+ML,union,date,Playoffs | Home favorite | Favorite -250 or shorter,6,0,0,4,2,4,0,2022-05-03 2022-05-05,0,,3.6
+ML,union,date,Playoffs | Home underdog,55,1,0,39,4,51,0,2021-05-23 2022-05-09,0,,28.27103
+ML,union,date,Playoffs | Home underdog | Dog +100-149,38,0,0,31,3,35,0,2021-05-23 2021-05-24 2022-05-13,0,,24.89655
+ML,union,date,Playoffs | Home underdog | Dog +150-249,12,0,0,10,2,10,0,2022-05-07 2022-05-09,0,,9
+ML,union,date,Playoffs | Home underdog | Favorite -100 to -149,5,0,0,3,3,2,0,2022-05-22,0,,2.27273
+ML,union,date,Week 8+ regular,1177,1,0,174,15,1162,0,2022-04-29,0,,140.42869
+ML,union,date,Week 8+ regular | Home favorite,724,1,0,168,12,712,0,2022-04-16,0,,130.06849
+ML,union,date,Week 8+ regular | Home favorite | Favorite -100 to -149,258,1,0,130,6,252,0,2022-04-16,0,,99.64671
+ML,union,date,Week 8+ regular | Home favorite | Favorite -150 to -249,301,1,0,146,6,295,0,2022-01-15,0,,113.10986
+ML,union,date,Week 8+ regular | Home favorite | Favorite -250 or shorter,165,1,0,97,5,160,0,2022-04-14,0,,73.38275
+ML,union,date,Week 8+ regular | Home underdog,453,1,0,159,8,445,0,2021-12-07,0,,125.8179
+ML,union,date,Week 8+ regular | Home underdog | Dog +100-149,238,1,0,129,7,231,0,2021-12-07,0,,96.99315
+ML,union,date,Week 8+ regular | Home underdog | Dog +150-249,168,1,0,104,5,163,0,2022-04-24,0,,81.57225
+ML,union,date,Week 8+ regular | Home underdog | Dog +250-399,21,0,0,20,2,19,0,2022-04-23,0,,19.17391
+ML,union,date,Week 8+ regular | Home underdog | Favorite -100 to -149,26,0,0,24,2,24,0,2022-03-17 2022-04-05,0,,22.53333
+ML,union,date,Weeks 1-7,1267,1,0,184,15,1252,0,2021-05-01 2022-11-23,0,,144.01085
+ML,union,date,Weeks 1-7 | Home favorite,776,1,0,175,13,763,0,2022-11-23,0,,132.52113
+ML,union,date,Weeks 1-7 | Home favorite | Favorite -100 to -149,340,1,12,141,7,333,0,2022-11-17,0,,107.43494
+ML,union,date,Weeks 1-7 | Home favorite | Favorite -150 to -249,343,1,9,140,6,337,0,2021-04-15 2021-04-17 2021-05-08 2021-11-16 2022-10-15 2022-10-20 2022-11-05 2022-11-12,0,,103.11043
+ML,union,date,Weeks 1-7 | Home favorite | Favorite -250 or shorter,93,1,3,71,4,89,0,2021-05-01 2021-05-06,0,,56.52941
+ML,union,date,Weeks 1-7 | Home underdog,491,1,1,166,10,481,0,2021-05-03,0,,122.31405
+ML,union,date,Weeks 1-7 | Home underdog | Dog +100-149,311,1,9,137,7,304,0,2021-02-27,0,,101.06688
+ML,union,date,Weeks 1-7 | Home underdog | Dog +150-249,136,1,3,91,4,132,0,2021-05-03 2021-05-04,0,,72.8189
+ML,union,date,Weeks 1-7 | Home underdog | Dog +250-399,11,0,0,10,2,9,0,2021-04-20,0,,9.30769
+ML,union,date,Weeks 1-7 | Home underdog | Dog +400+,1,0,0,1,1,0,1,2022-11-22,0,,1
+ML,union,date,Weeks 1-7 | Home underdog | Favorite -100 to -149,32,0,0,28,3,29,0,2022-11-15,0,,24.38095
+ML,union,week,Playoffs,170,1,0,17,28,142,0,2022-05-02,0,,10.0208
+ML,union,week,Playoffs | Home favorite,115,1,0,16,23,92,0,2022-05-02,0,,9.16493
+ML,union,week,Playoffs | Home favorite | Favorite -100 to -149,53,1,0,10,13,40,0,2022-05-02,5,2021-05-17 2021-05-31 2022-05-02 2022-05-09 2022-05-23,6.28412
+ML,union,week,Playoffs | Home favorite | Favorite -150 to -249,56,1,0,16,8,48,0,2021-05-17 2022-05-16,3,2021-05-17 2021-05-24 2022-05-16,10.96503
+ML,union,week,Playoffs | Home favorite | Favorite -250 or shorter,6,0,0,3,4,2,0,2022-05-02,0,,2
+ML,union,week,Playoffs | Home underdog,55,1,0,15,9,46,0,2021-05-17,3,2021-05-17 2021-05-24 2022-05-09,10.25424
+ML,union,week,Playoffs | Home underdog | Dog +100-149,38,0,0,15,6,32,0,2022-05-09,0,,10.77612
+ML,union,week,Playoffs | Home underdog | Dog +150-249,12,0,0,7,2,10,0,2021-05-17 2021-05-24 2021-06-14 2022-05-02 2022-05-09,0,,6.54545
+ML,union,week,Playoffs | Home underdog | Favorite -100 to -149,5,0,0,2,3,2,0,2022-05-16,0,,1.92308
+ML,union,week,Week 8+ regular,1177,1,0,31,57,1120,0,2022-04-18,0,,24.98745
+ML,union,week,Week 8+ regular | Home favorite,724,1,0,30,39,685,0,2022-03-21,0,,24.67175
+ML,union,week,Week 8+ regular | Home favorite | Favorite -100 to -149,258,1,0,28,17,241,0,2021-12-06,0,,23.63778
+ML,union,week,Week 8+ regular | Home favorite | Favorite -150 to -249,301,1,0,29,22,279,0,2021-03-08,0,,23.73618
+ML,union,week,Week 8+ regular | Home favorite | Favorite -250 or shorter,165,1,0,27,16,149,0,2022-04-11,0,,18.9986
+ML,union,week,Week 8+ regular | Home underdog,453,1,0,31,25,428,0,2021-03-08,0,,24.06579
+ML,union,week,Week 8+ regular | Home underdog | Dog +100-149,238,1,0,29,19,219,0,2021-12-06,0,,22.38893
+ML,union,week,Week 8+ regular | Home underdog | Dog +150-249,168,1,0,27,14,154,0,2022-02-21,0,,20.93769
+ML,union,week,Week 8+ regular | Home underdog | Dog +250-399,21,0,0,14,6,15,0,2022-04-18,0,,8.01818
+ML,union,week,Week 8+ regular | Home underdog | Favorite -100 to -149,26,0,0,16,3,23,0,2021-03-01 2022-03-14 2022-04-04,0,,13
+ML,union,week,Weeks 1-7,1267,1,0,30,57,1210,0,2021-05-03,0,,27.65975
+ML,union,week,Weeks 1-7 | Home favorite,776,1,0,30,35,741,0,2021-10-25,0,,27.57721
+ML,union,week,Weeks 1-7 | Home favorite | Favorite -100 to -149,340,1,12,30,19,321,0,2021-04-26,0,,25.84973
+ML,union,week,Weeks 1-7 | Home favorite | Favorite -150 to -249,343,1,9,30,19,324,0,2021-04-12 2022-10-31,0,,25.36085
+ML,union,week,Weeks 1-7 | Home favorite | Favorite -250 or shorter,93,1,3,25,10,83,0,2021-05-03,0,,17.98129
+ML,union,week,Weeks 1-7 | Home underdog,491,1,1,30,27,464,0,2021-04-05 2022-10-24,0,,26.20161
+ML,union,week,Weeks 1-7 | Home underdog | Dog +100-149,311,1,9,29,21,290,0,2021-02-22,0,,25.40609
+ML,union,week,Weeks 1-7 | Home underdog | Dog +150-249,136,1,3,30,12,124,0,2021-04-12 2021-05-03,0,,19.76068
+ML,union,week,Weeks 1-7 | Home underdog | Dog +250-399,11,0,0,6,4,7,0,2021-04-19,0,,4.48148
+ML,union,week,Weeks 1-7 | Home underdog | Dog +400+,1,0,0,1,1,0,1,2022-11-21,0,,1
+ML,union,week,Weeks 1-7 | Home underdog | Favorite -100 to -149,32,0,0,18,4,28,0,2021-04-05,0,,13.83784
+ML,union,season,Playoffs,170,1,0,2,89,81,0,2022,0,,1.99558
+ML,union,season,Playoffs | Home favorite,115,1,0,2,66,49,0,2022,1,2022,1.95723
+ML,union,season,Playoffs | Home favorite | Favorite -100 to -149,53,1,0,2,35,18,0,2022,2,2021 2022,1.81343
+ML,union,season,Playoffs | Home favorite | Favorite -150 to -249,56,1,0,2,29,27,0,2021,2,2021 2022,1.99745
+ML,union,season,Playoffs | Home favorite | Favorite -250 or shorter,6,0,0,2,4,2,0,2022,0,,1.8
+ML,union,season,Playoffs | Home underdog,55,1,0,2,32,23,0,2021,2,2021 2022,1.94784
+ML,union,season,Playoffs | Home underdog | Dog +100-149,38,0,0,2,22,16,0,2021,0,,1.95135
+ML,union,season,Playoffs | Home underdog | Dog +150-249,12,0,0,2,8,4,0,2021,0,,1.8
+ML,union,season,Playoffs | Home underdog | Favorite -100 to -149,5,0,0,2,3,2,0,2022,0,,1.92308
+ML,union,season,Week 8+ regular,1177,1,0,3,973,204,0,2022,0,,1.40449
+ML,union,season,Week 8+ regular | Home favorite,724,1,0,3,614,110,0,2022,0,,1.34939
+ML,union,season,Week 8+ regular | Home favorite | Favorite -100 to -149,258,1,0,3,221,37,0,2022,1,2022,1.32762
+ML,union,season,Week 8+ regular | Home favorite | Favorite -150 to -249,301,1,0,3,239,62,0,2022,0,,1.48909
+ML,union,season,Week 8+ regular | Home favorite | Favorite -250 or shorter,165,1,0,3,154,11,0,2022,1,2022,1.14309
+ML,union,season,Week 8+ regular | Home underdog,453,1,0,3,359,94,0,2022,0,,1.49407
+ML,union,season,Week 8+ regular | Home underdog | Dog +100-149,238,1,0,3,181,57,0,2022,0,,1.58268
+ML,union,season,Week 8+ regular | Home underdog | Dog +150-249,168,1,0,2,139,29,0,2022,1,2022,1.39986
+ML,union,season,Week 8+ regular | Home underdog | Dog +250-399,21,0,0,2,18,3,0,2022,0,,1.32432
+ML,union,season,Week 8+ regular | Home underdog | Favorite -100 to -149,26,0,0,2,21,5,0,2022,0,,1.45064
+ML,union,season,Weeks 1-7,1267,1,0,3,663,604,0,2021,0,,2.57855
+ML,union,season,Weeks 1-7 | Home favorite,776,1,0,3,383,393,0,2021,0,,2.68558
+ML,union,season,Weeks 1-7 | Home favorite | Favorite -100 to -149,340,1,12,3,179,161,0,2021,0,,2.55109
+ML,union,season,Weeks 1-7 | Home favorite | Favorite -150 to -249,343,1,9,3,151,192,0,2021,0,,2.85203
+ML,union,season,Weeks 1-7 | Home favorite | Favorite -250 or shorter,93,1,3,3,53,40,0,2021,1,2021,2.38462
+ML,union,season,Weeks 1-7 | Home underdog,491,1,1,3,280,211,0,2021,0,,2.39403
+ML,union,season,Weeks 1-7 | Home underdog | Dog +100-149,311,1,9,3,172,139,0,2021,0,,2.43845
+ML,union,season,Weeks 1-7 | Home underdog | Dog +150-249,136,1,3,3,84,52,0,2021,0,,2.16682
+ML,union,season,Weeks 1-7 | Home underdog | Dog +250-399,11,0,0,2,10,1,0,2021,0,,1.19802
+ML,union,season,Weeks 1-7 | Home underdog | Dog +400+,1,0,0,1,1,0,1,2023,0,,1
+ML,union,season,Weeks 1-7 | Home underdog | Favorite -100 to -149,32,0,0,3,14,18,0,2021,0,,2.84444
+PL,original,date,Playoffs,171,1,0,86,5,166,0,2021-05-24,0,,63.70588
+PL,original,date,Playoffs | Home favorite,114,1,0,65,4,110,0,2021-05-19 2022-05-02 2022-05-03 2022-05-04 2022-05-05 2022-05-10,0,,49.60305
+PL,original,date,Playoffs | Home favorite | -1 to <-0.5,16,0,0,11,3,13,0,2022-05-03 2022-05-05,0,,8.53333
+PL,original,date,Playoffs | Home favorite | <-1,98,1,0,62,4,94,0,2021-05-19 2022-05-02 2022-05-04 2022-05-10,0,,46.62136
+PL,original,date,Playoffs | Home underdog,57,1,0,41,4,53,0,2021-05-23 2022-05-09,0,,29.80734
+PL,original,date,Playoffs | Home underdog | -0.5 to <0.5,3,0,0,3,1,2,0,2021-06-18 2021-06-20 2021-06-24,0,,3
+PL,original,date,Playoffs | Home underdog | 0.5 to <1,17,0,0,11,3,14,0,2021-05-23,0,,9.32258
+PL,original,date,Playoffs | Home underdog | >=1,37,0,0,31,3,34,0,2022-05-07 2022-05-22,0,,25.83019
+PL,original,date,Week 8+ regular,1186,1,0,174,15,1171,0,2022-04-29,0,,140.23888
+PL,original,date,Week 8+ regular | Home favorite,724,1,0,168,12,712,0,2022-04-16,0,,129.55413
+PL,original,date,Week 8+ regular | Home favorite | -0.5 to <0.5,188,1,0,108,5,183,0,2022-01-13 2022-01-22,0,,81.43779
+PL,original,date,Week 8+ regular | Home favorite | -1 to <-0.5,245,1,0,134,5,240,0,2022-03-15,0,,106.61634
+PL,original,date,Week 8+ regular | Home favorite | 0.5 to <1,6,0,0,6,1,5,0,2022-01-14 2022-01-30 2022-02-01 2022-03-25 2022-03-29 2022-04-08,0,,6
+PL,original,date,Week 8+ regular | Home favorite | <-1,285,1,0,131,7,278,0,2022-03-22,0,,97.27545
+PL,original,date,Week 8+ regular | Home underdog,462,1,0,157,8,454,0,2021-12-07,0,,126
+PL,original,date,Week 8+ regular | Home underdog | -0.5 to <0.5,60,1,0,57,2,58,0,2021-03-14 2022-01-28 2022-03-03,0,,54.54545
+PL,original,date,Week 8+ regular | Home underdog | 0.5 to <1,128,1,0,92,3,125,0,2021-03-06 2021-12-07 2022-02-20 2022-02-27 2022-04-23 2022-04-24,0,,77.28302
+PL,original,date,Week 8+ regular | Home underdog | >=1,274,1,0,130,7,267,0,2021-03-13,0,,96.00512
+PL,original,date,Weeks 1-7,1284,1,0,186,15,1269,0,2021-05-01 2022-11-19 2022-11-23,0,,144.61895
+PL,original,date,Weeks 1-7 | Home favorite,781,1,1,175,13,768,0,2022-11-23,0,,132.5714
+PL,original,date,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,1,3,110,5,183,0,2022-11-03 2022-11-05,0,,86.62745
+PL,original,date,Weeks 1-7 | Home favorite | -1 to <-0.5,291,1,3,133,7,284,0,2021-04-03 2021-04-17,0,,96.11918
+PL,original,date,Weeks 1-7 | Home favorite | 0.5 to <1,12,0,0,12,1,11,0,2021-02-03 2021-02-05 2021-04-03 2021-04-04 2021-10-29 2022-10-15 2022-10-17 2022-10-29 2022-11-01 2022-11-02 2022-11-06 2022-11-23,0,,12
+PL,original,date,Weeks 1-7 | Home favorite | <-1,289,1,2,140,7,282,0,2021-04-08,0,,104.27091
+PL,original,date,Weeks 1-7 | Home favorite | >=1,1,0,0,1,1,0,1,2022-10-19,0,,1
+PL,original,date,Weeks 1-7 | Home underdog,503,1,0,165,10,493,0,2021-05-03,0,,119.73923
+PL,original,date,Weeks 1-7 | Home underdog | -0.5 to <0.5,26,0,0,24,2,24,0,2022-10-17 2022-10-25,0,,22.53333
+PL,original,date,Weeks 1-7 | Home underdog | 0.5 to <1,86,1,0,62,4,82,0,2021-11-24,0,,49.30667
+PL,original,date,Weeks 1-7 | Home underdog | >=1,391,1,3,147,10,381,0,2021-05-03,0,,104.92862
+PL,original,week,Playoffs,171,1,0,17,28,143,0,2022-05-02,0,,10.09355
+PL,original,week,Playoffs | Home favorite,114,1,0,16,23,91,0,2022-05-02,0,,9.36311
+PL,original,week,Playoffs | Home favorite | -1 to <-0.5,16,0,0,6,6,10,0,2022-05-02,0,,4.26667
+PL,original,week,Playoffs | Home favorite | <-1,98,1,0,16,17,81,0,2022-05-02,0,,9.56574
+PL,original,week,Playoffs | Home underdog,57,1,0,15,10,47,0,2021-05-17,3,2021-05-17 2021-05-24 2022-05-09,9.99692
+PL,original,week,Playoffs | Home underdog | -0.5 to <0.5,3,0,0,2,2,1,0,2021-06-14,0,,1.8
+PL,original,week,Playoffs | Home underdog | 0.5 to <1,17,0,0,4,7,10,0,2021-05-17,0,,3.17582
+PL,original,week,Playoffs | Home underdog | >=1,37,0,0,15,5,32,0,2022-05-02,0,,12.11504
+PL,original,week,Week 8+ regular,1186,1,0,31,57,1129,0,2022-04-18,0,,24.96443
+PL,original,week,Week 8+ regular | Home favorite,724,1,0,30,42,682,0,2022-03-21,0,,24.61382
+PL,original,week,Week 8+ regular | Home favorite | -0.5 to <0.5,188,1,0,27,14,174,0,2022-02-28 2022-03-21,0,,21.31725
+PL,original,week,Week 8+ regular | Home favorite | -1 to <-0.5,245,1,0,26,18,227,0,2022-03-14,0,,23.11321
+PL,original,week,Week 8+ regular | Home favorite | 0.5 to <1,6,0,0,6,1,5,0,2022-01-10 2022-01-24 2022-01-31 2022-03-21 2022-03-28 2022-04-04,0,,6
+PL,original,week,Week 8+ regular | Home favorite | <-1,285,1,0,29,19,266,0,2022-04-18,0,,23.56397
+PL,original,week,Week 8+ regular | Home underdog,462,1,0,31,26,436,0,2021-03-08 2021-12-06,0,,24.03107
+PL,original,week,Week 8+ regular | Home underdog | -0.5 to <0.5,60,1,0,25,5,55,0,2022-02-21 2022-02-28,0,,20.68966
+PL,original,week,Week 8+ regular | Home underdog | 0.5 to <1,128,1,0,26,10,118,0,2022-02-21 2022-04-18,0,,21.33333
+PL,original,week,Week 8+ regular | Home underdog | >=1,274,1,0,30,22,252,0,2021-03-08,0,,21.93922
+PL,original,week,Weeks 1-7,1284,1,0,30,57,1227,0,2021-05-03,0,,27.71969
+PL,original,week,Weeks 1-7 | Home favorite,781,1,1,30,35,746,0,2021-03-29 2022-10-31,0,,27.43494
+PL,original,week,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,1,3,29,16,172,0,2022-10-31,0,,22.95065
+PL,original,week,Weeks 1-7 | Home favorite | -1 to <-0.5,291,1,3,29,19,272,0,2021-03-29,0,,24.27085
+PL,original,week,Weeks 1-7 | Home favorite | 0.5 to <1,12,0,0,8,3,9,0,2022-10-31,0,,6.54545
+PL,original,week,Weeks 1-7 | Home favorite | <-1,289,1,2,30,20,269,0,2021-04-05 2021-11-01,0,,25.3478
+PL,original,week,Weeks 1-7 | Home favorite | >=1,1,0,0,1,1,0,1,2022-10-17,0,,1
+PL,original,week,Weeks 1-7 | Home underdog,503,1,0,30,26,477,0,2021-02-22 2022-10-24,0,,26.49032
+PL,original,week,Weeks 1-7 | Home underdog | -0.5 to <0.5,26,0,0,10,6,20,0,2022-10-24,0,,8.04762
+PL,original,week,Weeks 1-7 | Home underdog | 0.5 to <1,86,1,0,22,10,76,0,2021-11-08,0,,16.14847
+PL,original,week,Weeks 1-7 | Home underdog | >=1,391,1,3,28,25,366,0,2021-05-03,0,,23.98886
+PL,original,season,Playoffs,171,1,0,2,89,82,0,2022,0,,1.99665
+PL,original,season,Playoffs | Home favorite,114,1,0,2,64,50,0,2022,0,,1.97029
+PL,original,season,Playoffs | Home favorite | -1 to <-0.5,16,0,0,2,13,3,0,2022,0,,1.4382
+PL,original,season,Playoffs | Home favorite | <-1,98,1,0,2,51,47,0,2022,1,2022,1.99667
+PL,original,season,Playoffs | Home underdog,57,1,0,2,32,25,0,2021,2,2021 2022,1.97029
+PL,original,season,Playoffs | Home underdog | -0.5 to <0.5,3,0,0,1,3,0,1,2021,0,,1
+PL,original,season,Playoffs | Home underdog | 0.5 to <1,17,0,0,2,13,4,0,2021,0,,1.56216
+PL,original,season,Playoffs | Home underdog | >=1,37,0,0,2,21,16,0,2022,0,,1.96413
+PL,original,season,Week 8+ regular,1186,1,0,3,982,204,0,2022,0,,1.40106
+PL,original,season,Week 8+ regular | Home favorite,724,1,0,3,614,110,0,2022,0,,1.34866
+PL,original,season,Week 8+ regular | Home favorite | -0.5 to <0.5,188,1,0,3,166,22,0,2022,1,2022,1.26238
+PL,original,season,Week 8+ regular | Home favorite | -1 to <-0.5,245,1,0,2,208,37,0,2022,1,2022,1.34486
+PL,original,season,Week 8+ regular | Home favorite | 0.5 to <1,6,0,0,1,6,0,1,2022,0,,1
+PL,original,season,Week 8+ regular | Home favorite | <-1,285,1,0,3,234,51,0,2022,0,,1.4186
+PL,original,season,Week 8+ regular | Home underdog,462,1,0,3,368,94,0,2022,0,,1.4852
+PL,original,season,Week 8+ regular | Home underdog | -0.5 to <0.5,60,1,0,2,51,9,0,2022,1,2022,1.34228
+PL,original,season,Week 8+ regular | Home underdog | 0.5 to <1,128,1,0,3,112,16,0,2022,1,2022,1.28562
+PL,original,season,Week 8+ regular | Home underdog | >=1,274,1,0,3,205,69,0,2022,0,,1.60935
+PL,original,season,Weeks 1-7,1284,1,0,3,667,617,0,2021,0,,2.59387
+PL,original,season,Weeks 1-7 | Home favorite,781,1,1,3,383,398,0,2021,0,,2.69907
+PL,original,season,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,1,3,3,72,116,0,2021,0,,2.95914
+PL,original,season,Weeks 1-7 | Home favorite | -1 to <-0.5,291,1,3,3,175,116,0,2021,0,,2.26269
+PL,original,season,Weeks 1-7 | Home favorite | 0.5 to <1,12,0,0,3,7,5,0,2023,0,,2.18182
+PL,original,season,Weeks 1-7 | Home favorite | <-1,289,1,2,3,132,157,0,2021,0,,2.794
+PL,original,season,Weeks 1-7 | Home favorite | >=1,1,0,0,1,1,0,1,2023,0,,1
+PL,original,season,Weeks 1-7 | Home underdog,503,1,0,3,284,219,0,2021,0,,2.41603
+PL,original,season,Weeks 1-7 | Home underdog | -0.5 to <0.5,26,0,0,3,21,5,0,2023,0,,1.48899
+PL,original,season,Weeks 1-7 | Home underdog | 0.5 to <1,86,1,0,3,44,42,0,2022,1,2022,2.6079
+PL,original,season,Weeks 1-7 | Home underdog | >=1,391,1,3,3,264,127,0,2021,0,,1.96452
+PL,union,date,Playoffs,170,1,0,85,5,165,0,2021-05-24,0,,63.10044
+PL,union,date,Playoffs | Home favorite,113,1,0,64,4,109,0,2021-05-19 2022-05-02 2022-05-03 2022-05-04 2022-05-05 2022-05-10,0,,48.92337
+PL,union,date,Playoffs | Home favorite | -1 to <-0.5,15,0,0,10,3,12,0,2022-05-03 2022-05-05,0,,7.75862
+PL,union,date,Playoffs | Home favorite | <-1,98,1,0,62,4,94,0,2021-05-19 2022-05-02 2022-05-04 2022-05-10,0,,46.62136
+PL,union,date,Playoffs | Home underdog,57,1,0,41,4,53,0,2021-05-23 2022-05-09,0,,29.80734
+PL,union,date,Playoffs | Home underdog | -0.5 to <0.5,3,0,0,3,1,2,0,2021-06-18 2021-06-20 2021-06-24,0,,3
+PL,union,date,Playoffs | Home underdog | 0.5 to <1,17,0,0,11,3,14,0,2021-05-23,0,,9.32258
+PL,union,date,Playoffs | Home underdog | >=1,37,0,0,31,3,34,0,2022-05-07 2022-05-22,0,,25.83019
+PL,union,date,Week 8+ regular,1177,1,0,174,15,1162,0,2022-04-29,0,,140.59972
+PL,union,date,Week 8+ regular | Home favorite,715,1,0,168,12,703,0,2022-04-16,0,,130.38128
+PL,union,date,Week 8+ regular | Home favorite | -0.5 to <0.5,186,1,0,108,5,181,0,2022-01-13 2022-01-22,0,,81.21127
+PL,union,date,Week 8+ regular | Home favorite | -1 to <-0.5,243,1,0,134,5,238,0,2022-03-15,0,,106.39459
+PL,union,date,Week 8+ regular | Home favorite | 0.5 to <1,6,0,0,6,1,5,0,2022-01-14 2022-01-30 2022-02-01 2022-03-25 2022-03-29 2022-04-08,0,,6
+PL,union,date,Week 8+ regular | Home favorite | <-1,280,1,0,131,6,274,0,2022-03-22 2022-04-16 2022-04-29,0,,98.24561
+PL,union,date,Week 8+ regular | Home underdog,462,1,0,157,8,454,0,2021-12-07,0,,126
+PL,union,date,Week 8+ regular | Home underdog | -0.5 to <0.5,60,1,0,57,2,58,0,2021-03-14 2022-01-28 2022-03-03,0,,54.54545
+PL,union,date,Week 8+ regular | Home underdog | 0.5 to <1,128,1,0,92,3,125,0,2021-03-06 2021-12-07 2022-02-20 2022-02-27 2022-04-23 2022-04-24,0,,77.28302
+PL,union,date,Week 8+ regular | Home underdog | >=1,274,1,0,130,7,267,0,2021-03-13,0,,96.00512
+PL,union,date,Weeks 1-7,1272,1,0,184,15,1257,0,2021-05-01 2022-11-19 2022-11-23,0,,143.74414
+PL,union,date,Weeks 1-7 | Home favorite,770,1,1,174,13,757,0,2022-11-23,0,,132.16674
+PL,union,date,Weeks 1-7 | Home favorite | -0.5 to <0.5,185,1,3,109,5,180,0,2022-11-03 2022-11-05,0,,85.77694
+PL,union,date,Weeks 1-7 | Home favorite | -1 to <-0.5,288,1,3,132,7,281,0,2021-04-03 2021-04-17,0,,96.44651
+PL,union,date,Weeks 1-7 | Home favorite | 0.5 to <1,12,0,0,12,1,11,0,2021-02-03 2021-02-05 2021-04-03 2021-04-04 2021-10-29 2022-10-15 2022-10-17 2022-10-29 2022-11-01 2022-11-02 2022-11-06 2022-11-23,0,,12
+PL,union,date,Weeks 1-7 | Home favorite | <-1,284,1,2,139,7,277,0,2021-04-08,0,,103.14066
+PL,union,date,Weeks 1-7 | Home favorite | >=1,1,0,0,1,1,0,1,2022-10-19,0,,1
+PL,union,date,Weeks 1-7 | Home underdog,502,1,0,164,10,492,0,2021-05-03,0,,119.32008
+PL,union,date,Weeks 1-7 | Home underdog | -0.5 to <0.5,26,0,0,24,2,24,0,2022-10-17 2022-10-25,0,,22.53333
+PL,union,date,Weeks 1-7 | Home underdog | 0.5 to <1,86,1,0,62,4,82,0,2021-11-24,0,,49.30667
+PL,union,date,Weeks 1-7 | Home underdog | >=1,390,1,3,146,10,380,0,2021-05-03,0,,104.46429
+PL,union,week,Playoffs,170,1,0,17,28,142,0,2022-05-02,0,,10.0208
+PL,union,week,Playoffs | Home favorite,113,1,0,16,23,90,0,2022-05-02,0,,9.23283
+PL,union,week,Playoffs | Home favorite | -1 to <-0.5,15,0,0,6,6,9,0,2022-05-02,0,,3.94737
+PL,union,week,Playoffs | Home favorite | <-1,98,1,0,16,17,81,0,2022-05-02,0,,9.56574
+PL,union,week,Playoffs | Home underdog,57,1,0,15,10,47,0,2021-05-17,3,2021-05-17 2021-05-24 2022-05-09,9.99692
+PL,union,week,Playoffs | Home underdog | -0.5 to <0.5,3,0,0,2,2,1,0,2021-06-14,0,,1.8
+PL,union,week,Playoffs | Home underdog | 0.5 to <1,17,0,0,4,7,10,0,2021-05-17,0,,3.17582
+PL,union,week,Playoffs | Home underdog | >=1,37,0,0,15,5,32,0,2022-05-02,0,,12.11504
+PL,union,week,Week 8+ regular,1177,1,0,31,57,1120,0,2022-04-18,0,,24.97753
+PL,union,week,Week 8+ regular | Home favorite,715,1,0,30,39,676,0,2022-03-21,0,,24.7076
+PL,union,week,Week 8+ regular | Home favorite | -0.5 to <0.5,186,1,0,27,14,172,0,2022-02-28,0,,21.38195
+PL,union,week,Week 8+ regular | Home favorite | -1 to <-0.5,243,1,0,26,18,225,0,2022-03-14,0,,23.16556
+PL,union,week,Week 8+ regular | Home favorite | 0.5 to <1,6,0,0,6,1,5,0,2022-01-10 2022-01-24 2022-01-31 2022-03-21 2022-03-28 2022-04-04,0,,6
+PL,union,week,Week 8+ regular | Home favorite | <-1,280,1,0,29,19,261,0,2022-04-18,0,,23.52941
+PL,union,week,Week 8+ regular | Home underdog,462,1,0,31,26,436,0,2021-03-08 2021-12-06,0,,24.03107
+PL,union,week,Week 8+ regular | Home underdog | -0.5 to <0.5,60,1,0,25,5,55,0,2022-02-21 2022-02-28,0,,20.68966
+PL,union,week,Week 8+ regular | Home underdog | 0.5 to <1,128,1,0,26,10,118,0,2022-02-21 2022-04-18,0,,21.33333
+PL,union,week,Week 8+ regular | Home underdog | >=1,274,1,0,30,22,252,0,2021-03-08,0,,21.93922
+PL,union,week,Weeks 1-7,1272,1,0,30,57,1215,0,2021-05-03,0,,27.65312
+PL,union,week,Weeks 1-7 | Home favorite,770,1,1,30,35,735,0,2021-03-29,0,,27.40847
+PL,union,week,Weeks 1-7 | Home favorite | -0.5 to <0.5,185,1,3,29,14,171,0,2022-10-31,0,,23.45785
+PL,union,week,Weeks 1-7 | Home favorite | -1 to <-0.5,288,1,3,29,19,269,0,2021-03-29,0,,24.16783
+PL,union,week,Weeks 1-7 | Home favorite | 0.5 to <1,12,0,0,8,3,9,0,2022-10-31,0,,6.54545
+PL,union,week,Weeks 1-7 | Home favorite | <-1,284,1,2,30,20,264,0,2021-04-05 2021-11-01,0,,25.09521
+PL,union,week,Weeks 1-7 | Home favorite | >=1,1,0,0,1,1,0,1,2022-10-17,0,,1
+PL,union,week,Weeks 1-7 | Home underdog,502,1,0,30,26,476,0,2021-02-22 2022-10-24,0,,26.49884
+PL,union,week,Weeks 1-7 | Home underdog | -0.5 to <0.5,26,0,0,10,6,20,0,2022-10-24,0,,8.04762
+PL,union,week,Weeks 1-7 | Home underdog | 0.5 to <1,86,1,0,22,10,76,0,2021-11-08,0,,16.14847
+PL,union,week,Weeks 1-7 | Home underdog | >=1,390,1,3,28,25,365,0,2021-05-03,0,,23.97541
+PL,union,season,Playoffs,170,1,0,2,89,81,0,2022,0,,1.99558
+PL,union,season,Playoffs | Home favorite,113,1,0,2,64,49,0,2022,1,2022,1.96537
+PL,union,season,Playoffs | Home favorite | -1 to <-0.5,15,0,0,2,13,2,0,2022,0,,1.30058
+PL,union,season,Playoffs | Home favorite | <-1,98,1,0,2,51,47,0,2022,1,2022,1.99667
+PL,union,season,Playoffs | Home underdog,57,1,0,2,32,25,0,2021,2,2021 2022,1.97029
+PL,union,season,Playoffs | Home underdog | -0.5 to <0.5,3,0,0,1,3,0,1,2021,0,,1
+PL,union,season,Playoffs | Home underdog | 0.5 to <1,17,0,0,2,13,4,0,2021,0,,1.56216
+PL,union,season,Playoffs | Home underdog | >=1,37,0,0,2,21,16,0,2022,0,,1.96413
+PL,union,season,Week 8+ regular,1177,1,0,3,973,204,0,2022,0,,1.40449
+PL,union,season,Week 8+ regular | Home favorite,715,1,0,3,605,110,0,2022,0,,1.35355
+PL,union,season,Week 8+ regular | Home favorite | -0.5 to <0.5,186,1,0,3,164,22,0,2022,1,2022,1.26549
+PL,union,season,Week 8+ regular | Home favorite | -1 to <-0.5,243,1,0,2,206,37,0,2022,1,2022,1.348
+PL,union,season,Week 8+ regular | Home favorite | 0.5 to <1,6,0,0,1,6,0,1,2022,0,,1
+PL,union,season,Week 8+ regular | Home favorite | <-1,280,1,0,3,229,51,0,2022,0,,1.42696
+PL,union,season,Week 8+ regular | Home underdog,462,1,0,3,368,94,0,2022,0,,1.4852
+PL,union,season,Week 8+ regular | Home underdog | -0.5 to <0.5,60,1,0,2,51,9,0,2022,1,2022,1.34228
+PL,union,season,Week 8+ regular | Home underdog | 0.5 to <1,128,1,0,3,112,16,0,2022,1,2022,1.28562
+PL,union,season,Week 8+ regular | Home underdog | >=1,274,1,0,3,205,69,0,2022,0,,1.60935
+PL,union,season,Weeks 1-7,1272,1,0,3,666,606,0,2021,0,,2.5777
+PL,union,season,Weeks 1-7 | Home favorite,770,1,1,3,382,388,0,2021,0,,2.67847
+PL,union,season,Weeks 1-7 | Home favorite | -0.5 to <0.5,185,1,3,3,72,113,0,2021,0,,2.95527
+PL,union,season,Weeks 1-7 | Home favorite | -1 to <-0.5,288,1,3,3,175,113,0,2021,0,,2.2375
+PL,union,season,Weeks 1-7 | Home favorite | 0.5 to <1,12,0,0,3,7,5,0,2023,0,,2.18182
+PL,union,season,Weeks 1-7 | Home favorite | <-1,284,1,2,3,131,153,0,2021,0,,2.77684
+PL,union,season,Weeks 1-7 | Home favorite | >=1,1,0,0,1,1,0,1,2023,0,,1
+PL,union,season,Weeks 1-7 | Home underdog,502,1,0,3,284,218,0,2021,0,,2.41115
+PL,union,season,Weeks 1-7 | Home underdog | -0.5 to <0.5,26,0,0,3,21,5,0,2023,0,,1.48899
+PL,union,season,Weeks 1-7 | Home underdog | 0.5 to <1,86,1,0,3,44,42,0,2022,1,2022,2.6079
+PL,union,season,Weeks 1-7 | Home underdog | >=1,390,1,3,3,264,126,0,2021,0,,1.95738
+OU,original,date,Playoffs,85,1,0,40,4,81,0,2022-05-02 2022-05-03 2022-05-04 2022-05-05 2022-05-06 2022-05-07 2022-05-08 2022-05-09 2022-05-12,0,,30.23013
+OU,original,date,Playoffs | -0.5 to <0.5,24,0,0,20,2,22,0,2022-05-02 2022-05-03 2022-05-04 2022-05-05,0,,18
+OU,original,date,Playoffs | -0.5 to <0.5 | <=5.5,24,0,0,20,2,22,0,2022-05-02 2022-05-03 2022-05-04 2022-05-05,0,,18
+OU,original,date,Playoffs | -1 to <-0.5,13,0,0,13,1,12,0,2022-05-02 2022-05-04 2022-05-07 2022-05-09 2022-05-11 2022-05-12 2022-05-18 2022-05-23 2022-06-18 2022-06-20 2022-06-22 2022-06-24 2022-06-26,0,,13
+OU,original,date,Playoffs | -1 to <-0.5 | 6-6.5,12,0,0,12,1,11,0,2022-05-02 2022-05-04 2022-05-07 2022-05-09 2022-05-11 2022-05-12 2022-05-18 2022-06-18 2022-06-20 2022-06-22 2022-06-24 2022-06-26,0,,12
+OU,original,date,Playoffs | -1 to <-0.5 | <=5.5,1,0,0,1,1,0,1,2022-05-23,0,,1
+OU,original,date,Playoffs | 0.5 to <1,1,0,0,1,1,0,1,2022-05-08,0,,1
+OU,original,date,Playoffs | 0.5 to <1 | <=5.5,1,0,0,1,1,0,1,2022-05-08,0,,1
+OU,original,date,Playoffs | <-1,47,0,0,28,3,44,0,2022-05-06 2022-05-07 2022-05-08 2022-05-09 2022-05-10 2022-05-12,0,,22.7732
+OU,original,date,Playoffs | <-1 | 6-6.5,43,0,0,25,3,40,0,2022-05-06 2022-05-07 2022-05-08 2022-05-09 2022-05-10 2022-05-12,0,,20.31868
+OU,original,date,Playoffs | <-1 | >=7,4,0,0,4,1,3,0,2022-05-22 2022-05-31 2022-06-02 2022-06-04,0,,4
+OU,original,date,Week 8+ regular,894,1,0,137,14,880,0,2022-04-16 2022-04-29,0,,111.87514
+OU,original,date,Week 8+ regular | -0.5 to <0.5,580,1,0,132,10,570,0,2022-01-15,0,,105.85274
+OU,original,date,Week 8+ regular | -0.5 to <0.5 | 6-6.5,288,1,0,118,7,281,0,2022-03-24,0,,90.55022
+OU,original,date,Week 8+ regular | -0.5 to <0.5 | <=5.5,292,1,0,111,10,282,0,2022-01-15,0,,77.79562
+OU,original,date,Week 8+ regular | -1 to <-0.5,253,1,0,105,7,246,0,2022-04-19 2022-04-24,0,,79.12114
+OU,original,date,Week 8+ regular | -1 to <-0.5 | 6-6.5,253,1,0,105,7,246,0,2022-04-19 2022-04-24,0,,79.12114
+OU,original,date,Week 8+ regular | 0.5 to <1,2,0,0,2,1,1,0,2021-12-09 2022-02-09,0,,2
+OU,original,date,Week 8+ regular | 0.5 to <1 | <=5.5,2,0,0,2,1,1,0,2021-12-09 2022-02-09,0,,2
+OU,original,date,Week 8+ regular | <-1,59,1,0,41,5,54,0,2022-04-09 2022-04-29,0,,28.7686
+OU,original,date,Week 8+ regular | <-1 | 6-6.5,45,0,0,34,5,40,0,2022-04-29,0,,25
+OU,original,date,Week 8+ regular | <-1 | >=7,14,0,0,13,2,12,0,2022-04-09,0,,12.25
+OU,original,date,Weeks 1-7,591,1,6,88,15,576,0,2022-11-19 2022-11-23,0,,64.78965
+OU,original,date,Weeks 1-7 | -0.5 to <0.5,558,1,0,88,15,543,0,2022-11-19 2022-11-23,0,,63.88264
+OU,original,date,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,1,53,81,15,345,0,2022-11-19 2022-11-23,0,,47.47253
+OU,original,date,Weeks 1-7 | -0.5 to <0.5 | <=5.5,197,1,0,44,11,186,0,2021-11-13,0,,32.15327
+OU,original,date,Weeks 1-7 | -0.5 to <0.5 | >=7,1,0,0,1,1,0,1,2022-11-12,0,,1
+OU,original,date,Weeks 1-7 | -1 to <-0.5,21,0,0,15,3,18,0,2021-10-16 2021-10-23,0,,11.91892
+OU,original,date,Weeks 1-7 | -1 to <-0.5 | 6-6.5,19,0,0,13,3,16,0,2021-10-16 2021-10-23,0,,10.31429
+OU,original,date,Weeks 1-7 | -1 to <-0.5 | >=7,2,0,0,2,1,1,0,2022-10-18 2022-11-08,0,,2
+OU,original,date,Weeks 1-7 | 0.5 to <1,11,0,0,10,2,9,0,2022-11-25,0,,9.30769
+OU,original,date,Weeks 1-7 | 0.5 to <1 | 6-6.5,4,0,0,3,2,2,0,2022-11-25,0,,2.66667
+OU,original,date,Weeks 1-7 | 0.5 to <1 | <=5.5,7,0,0,7,1,6,0,2021-10-12 2021-11-17 2021-11-26 2022-10-11 2022-10-15 2022-10-18 2022-10-29,0,,7
+OU,original,date,Weeks 1-7 | <-1,1,0,0,1,1,0,1,2022-11-22,0,,1
+OU,original,date,Weeks 1-7 | <-1 | >=7,1,0,0,1,1,0,1,2022-11-22,0,,1
+OU,original,week,Playoffs,85,1,0,8,28,57,0,2022-05-02,0,,4.6463
+OU,original,week,Playoffs | -0.5 to <0.5,24,0,0,6,9,15,0,2022-05-02,0,,4.5
+OU,original,week,Playoffs | -0.5 to <0.5 | <=5.5,24,0,0,6,9,15,0,2022-05-02,0,,4.5
+OU,original,week,Playoffs | -1 to <-0.5,13,0,0,6,4,9,0,2022-06-20,0,,4.56757
+OU,original,week,Playoffs | -1 to <-0.5 | 6-6.5,12,0,0,5,4,8,0,2022-06-20,0,,4
+OU,original,week,Playoffs | -1 to <-0.5 | <=5.5,1,0,0,1,1,0,1,2022-05-23,0,,1
+OU,original,week,Playoffs | 0.5 to <1,1,0,0,1,1,0,1,2022-05-02,0,,1
+OU,original,week,Playoffs | 0.5 to <1 | <=5.5,1,0,0,1,1,0,1,2022-05-02,0,,1
+OU,original,week,Playoffs | <-1,47,0,0,6,15,32,0,2022-05-02 2022-05-09,0,,4.02368
+OU,original,week,Playoffs | <-1 | 6-6.5,43,0,0,5,15,28,0,2022-05-02 2022-05-09,0,,3.5219
+OU,original,week,Playoffs | <-1 | >=7,4,0,0,2,3,1,0,2022-05-30,0,,1.6
+OU,original,week,Week 8+ regular,894,1,0,24,53,841,0,2021-12-06 2022-03-28,0,,20.73245
+OU,original,week,Week 8+ regular | -0.5 to <0.5,580,1,0,24,43,537,0,2021-11-29,0,,19.96202
+OU,original,week,Week 8+ regular | -0.5 to <0.5 | 6-6.5,288,1,0,23,22,266,0,2022-03-21,0,,19.34328
+OU,original,week,Week 8+ regular | -0.5 to <0.5 | <=5.5,292,1,0,23,28,264,0,2021-11-29 2022-01-17,0,,16.79086
+OU,original,week,Week 8+ regular | -1 to <-0.5,253,1,0,21,27,226,0,2022-04-18,0,,17.38902
+OU,original,week,Week 8+ regular | -1 to <-0.5 | 6-6.5,253,1,0,21,27,226,0,2022-04-18,0,,17.38902
+OU,original,week,Week 8+ regular | 0.5 to <1,2,0,0,2,1,1,0,2021-12-06 2022-02-07,0,,2
+OU,original,week,Week 8+ regular | 0.5 to <1 | <=5.5,2,0,0,2,1,1,0,2021-12-06 2022-02-07,0,,2
+OU,original,week,Week 8+ regular | <-1,59,1,0,15,10,49,0,2022-04-25,1,2022-04-25,9.33244
+OU,original,week,Week 8+ regular | <-1 | 6-6.5,45,0,0,14,8,37,0,2022-04-25,0,,9.3318
+OU,original,week,Week 8+ regular | <-1 | >=7,14,0,0,7,4,10,0,2022-03-28,0,,5.44444
+OU,original,week,Weeks 1-7,591,1,6,14,50,541,0,2021-11-08 2022-10-24,0,,13.62304
+OU,original,week,Weeks 1-7 | -0.5 to <0.5,558,1,0,14,49,509,0,2021-11-08,0,,13.4708
+OU,original,week,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,1,53,14,48,312,0,2022-10-24,0,,10.68249
+OU,original,week,Weeks 1-7 | -0.5 to <0.5 | <=5.5,197,1,0,7,37,160,0,2021-11-08,0,,6.63288
+OU,original,week,Weeks 1-7 | -0.5 to <0.5 | >=7,1,0,0,1,1,0,1,2022-11-07,0,,1
+OU,original,week,Weeks 1-7 | -1 to <-0.5,21,0,0,8,7,14,0,2021-10-18,0,,4.54639
+OU,original,week,Weeks 1-7 | -1 to <-0.5 | 6-6.5,19,0,0,6,7,12,0,2021-10-18,0,,3.8
+OU,original,week,Weeks 1-7 | -1 to <-0.5 | >=7,2,0,0,2,1,1,0,2022-10-17 2022-11-07,0,,2
+OU,original,week,Weeks 1-7 | 0.5 to <1,11,0,0,8,2,9,0,2022-10-10 2022-10-24 2022-11-21,0,,7.11765
+OU,original,week,Weeks 1-7 | 0.5 to <1 | 6-6.5,4,0,0,3,2,2,0,2022-11-21,0,,2.66667
+OU,original,week,Weeks 1-7 | 0.5 to <1 | <=5.5,7,0,0,6,2,5,0,2022-10-10,0,,5.44444
+OU,original,week,Weeks 1-7 | <-1,1,0,0,1,1,0,1,2022-11-21,0,,1
+OU,original,week,Weeks 1-7 | <-1 | >=7,1,0,0,1,1,0,1,2022-11-21,0,,1
+OU,original,season,Playoffs,85,1,0,1,85,0,1,2022,1,2022,1
+OU,original,season,Playoffs | -0.5 to <0.5,24,0,0,1,24,0,1,2022,0,,1
+OU,original,season,Playoffs | -0.5 to <0.5 | <=5.5,24,0,0,1,24,0,1,2022,0,,1
+OU,original,season,Playoffs | -1 to <-0.5,13,0,0,1,13,0,1,2022,0,,1
+OU,original,season,Playoffs | -1 to <-0.5 | 6-6.5,12,0,0,1,12,0,1,2022,0,,1
+OU,original,season,Playoffs | -1 to <-0.5 | <=5.5,1,0,0,1,1,0,1,2022,0,,1
+OU,original,season,Playoffs | 0.5 to <1,1,0,0,1,1,0,1,2022,0,,1
+OU,original,season,Playoffs | 0.5 to <1 | <=5.5,1,0,0,1,1,0,1,2022,0,,1
+OU,original,season,Playoffs | <-1,47,0,0,1,47,0,1,2022,0,,1
+OU,original,season,Playoffs | <-1 | 6-6.5,43,0,0,1,43,0,1,2022,0,,1
+OU,original,season,Playoffs | <-1 | >=7,4,0,0,1,4,0,1,2022,0,,1
+OU,original,season,Week 8+ regular,894,1,0,2,889,5,0,2022,1,2022,1.01125
+OU,original,season,Week 8+ regular | -0.5 to <0.5,580,1,0,2,575,5,0,2022,1,2022,1.01739
+OU,original,season,Week 8+ regular | -0.5 to <0.5 | 6-6.5,288,1,0,2,283,5,0,2022,1,2022,1.03532
+OU,original,season,Week 8+ regular | -0.5 to <0.5 | <=5.5,292,1,0,1,292,0,1,2022,1,2022,1
+OU,original,season,Week 8+ regular | -1 to <-0.5,253,1,0,1,253,0,1,2022,1,2022,1
+OU,original,season,Week 8+ regular | -1 to <-0.5 | 6-6.5,253,1,0,1,253,0,1,2022,1,2022,1
+OU,original,season,Week 8+ regular | 0.5 to <1,2,0,0,1,2,0,1,2022,0,,1
+OU,original,season,Week 8+ regular | 0.5 to <1 | <=5.5,2,0,0,1,2,0,1,2022,0,,1
+OU,original,season,Week 8+ regular | <-1,59,1,0,1,59,0,1,2022,1,2022,1
+OU,original,season,Week 8+ regular | <-1 | 6-6.5,45,0,0,1,45,0,1,2022,0,,1
+OU,original,season,Week 8+ regular | <-1 | >=7,14,0,0,1,14,0,1,2022,0,,1
+OU,original,season,Weeks 1-7,591,1,6,2,309,282,0,2022,0,,1.99583
+OU,original,season,Weeks 1-7 | -0.5 to <0.5,558,1,0,2,287,271,0,2022,0,,1.99836
+OU,original,season,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,1,53,2,270,90,0,2023,0,,1.6
+OU,original,season,Weeks 1-7 | -0.5 to <0.5 | <=5.5,197,1,0,1,197,0,1,2022,1,2022,1
+OU,original,season,Weeks 1-7 | -0.5 to <0.5 | >=7,1,0,0,1,1,0,1,2023,0,,1
+OU,original,season,Weeks 1-7 | -1 to <-0.5,21,0,0,2,19,2,0,2022,0,,1.20822
+OU,original,season,Weeks 1-7 | -1 to <-0.5 | 6-6.5,19,0,0,1,19,0,1,2022,0,,1
+OU,original,season,Weeks 1-7 | -1 to <-0.5 | >=7,2,0,0,1,2,0,1,2023,0,,1
+OU,original,season,Weeks 1-7 | 0.5 to <1,11,0,0,2,8,3,0,2023,0,,1.65753
+OU,original,season,Weeks 1-7 | 0.5 to <1 | 6-6.5,4,0,0,1,4,0,1,2023,0,,1
+OU,original,season,Weeks 1-7 | 0.5 to <1 | <=5.5,7,0,0,2,4,3,0,2023,0,,1.96
+OU,original,season,Weeks 1-7 | <-1,1,0,0,1,1,0,1,2023,0,,1
+OU,original,season,Weeks 1-7 | <-1 | >=7,1,0,0,1,1,0,1,2023,0,,1
+OU,union,date,Playoffs,85,1,0,40,4,81,0,2022-05-02 2022-05-03 2022-05-04 2022-05-05 2022-05-06 2022-05-07 2022-05-08 2022-05-09 2022-05-12,0,,30.23013
+OU,union,date,Playoffs | -0.5 to <0.5,24,0,0,20,2,22,0,2022-05-02 2022-05-03 2022-05-04 2022-05-05,0,,18
+OU,union,date,Playoffs | -0.5 to <0.5 | <=5.5,24,0,0,20,2,22,0,2022-05-02 2022-05-03 2022-05-04 2022-05-05,0,,18
+OU,union,date,Playoffs | -1 to <-0.5,13,0,0,13,1,12,0,2022-05-02 2022-05-04 2022-05-07 2022-05-09 2022-05-11 2022-05-12 2022-05-18 2022-05-23 2022-06-18 2022-06-20 2022-06-22 2022-06-24 2022-06-26,0,,13
+OU,union,date,Playoffs | -1 to <-0.5 | 6-6.5,12,0,0,12,1,11,0,2022-05-02 2022-05-04 2022-05-07 2022-05-09 2022-05-11 2022-05-12 2022-05-18 2022-06-18 2022-06-20 2022-06-22 2022-06-24 2022-06-26,0,,12
+OU,union,date,Playoffs | -1 to <-0.5 | <=5.5,1,0,0,1,1,0,1,2022-05-23,0,,1
+OU,union,date,Playoffs | 0.5 to <1,1,0,0,1,1,0,1,2022-05-08,0,,1
+OU,union,date,Playoffs | 0.5 to <1 | <=5.5,1,0,0,1,1,0,1,2022-05-08,0,,1
+OU,union,date,Playoffs | <-1,47,0,0,28,3,44,0,2022-05-06 2022-05-07 2022-05-08 2022-05-09 2022-05-10 2022-05-12,0,,22.7732
+OU,union,date,Playoffs | <-1 | 6-6.5,43,0,0,25,3,40,0,2022-05-06 2022-05-07 2022-05-08 2022-05-09 2022-05-10 2022-05-12,0,,20.31868
+OU,union,date,Playoffs | <-1 | >=7,4,0,0,4,1,3,0,2022-05-22 2022-05-31 2022-06-02 2022-06-04,0,,4
+OU,union,date,Week 8+ regular,883,1,0,137,14,869,0,2022-04-16 2022-04-29,0,,112.16933
+OU,union,date,Week 8+ regular | -0.5 to <0.5,574,1,0,132,10,564,0,2022-01-15,0,,106.28258
+OU,union,date,Week 8+ regular | -0.5 to <0.5 | 6-6.5,285,1,0,118,7,278,0,2022-03-24,0,,89.95017
+OU,union,date,Week 8+ regular | -0.5 to <0.5 | <=5.5,289,1,0,111,10,279,0,2022-01-15,0,,79.16682
+OU,union,date,Week 8+ regular | -1 to <-0.5,249,1,0,105,7,242,0,2022-04-19 2022-04-24,0,,79.38668
+OU,union,date,Week 8+ regular | -1 to <-0.5 | 6-6.5,249,1,0,105,7,242,0,2022-04-19 2022-04-24,0,,79.38668
+OU,union,date,Week 8+ regular | 0.5 to <1,2,0,0,2,1,1,0,2021-12-09 2022-02-09,0,,2
+OU,union,date,Week 8+ regular | 0.5 to <1 | <=5.5,2,0,0,2,1,1,0,2021-12-09 2022-02-09,0,,2
+OU,union,date,Week 8+ regular | <-1,58,1,0,41,5,53,0,2022-04-09 2022-04-29,0,,28.50847
+OU,union,date,Week 8+ regular | <-1 | 6-6.5,44,0,0,34,5,39,0,2022-04-29,0,,24.82051
+OU,union,date,Week 8+ regular | <-1 | >=7,14,0,0,13,2,12,0,2022-04-09,0,,12.25
+OU,union,date,Weeks 1-7,575,1,6,86,15,560,0,2022-11-19 2022-11-23,0,,63.18078
+OU,union,date,Weeks 1-7 | -0.5 to <0.5,542,1,0,85,15,527,0,2022-11-19 2022-11-23,0,,62.10655
+OU,union,date,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,346,1,53,78,15,331,0,2022-11-19 2022-11-23,0,,45.72804
+OU,union,date,Weeks 1-7 | -0.5 to <0.5 | <=5.5,195,1,0,44,11,184,0,2021-11-13,0,,31.92695
+OU,union,date,Weeks 1-7 | -0.5 to <0.5 | >=7,1,0,0,1,1,0,1,2022-11-12,0,,1
+OU,union,date,Weeks 1-7 | -1 to <-0.5,21,0,0,15,3,18,0,2021-10-16 2021-10-23,0,,11.91892
+OU,union,date,Weeks 1-7 | -1 to <-0.5 | 6-6.5,19,0,0,13,3,16,0,2021-10-16 2021-10-23,0,,10.31429
+OU,union,date,Weeks 1-7 | -1 to <-0.5 | >=7,2,0,0,2,1,1,0,2022-10-18 2022-11-08,0,,2
+OU,union,date,Weeks 1-7 | 0.5 to <1,11,0,0,10,2,9,0,2022-11-25,0,,9.30769
+OU,union,date,Weeks 1-7 | 0.5 to <1 | 6-6.5,4,0,0,3,2,2,0,2022-11-25,0,,2.66667
+OU,union,date,Weeks 1-7 | 0.5 to <1 | <=5.5,7,0,0,7,1,6,0,2021-10-12 2021-11-17 2021-11-26 2022-10-11 2022-10-15 2022-10-18 2022-10-29,0,,7
+OU,union,date,Weeks 1-7 | <-1,1,0,0,1,1,0,1,2022-11-22,0,,1
+OU,union,date,Weeks 1-7 | <-1 | >=7,1,0,0,1,1,0,1,2022-11-22,0,,1
+OU,union,week,Playoffs,85,1,0,8,28,57,0,2022-05-02,0,,4.6463
+OU,union,week,Playoffs | -0.5 to <0.5,24,0,0,6,9,15,0,2022-05-02,0,,4.5
+OU,union,week,Playoffs | -0.5 to <0.5 | <=5.5,24,0,0,6,9,15,0,2022-05-02,0,,4.5
+OU,union,week,Playoffs | -1 to <-0.5,13,0,0,6,4,9,0,2022-06-20,0,,4.56757
+OU,union,week,Playoffs | -1 to <-0.5 | 6-6.5,12,0,0,5,4,8,0,2022-06-20,0,,4
+OU,union,week,Playoffs | -1 to <-0.5 | <=5.5,1,0,0,1,1,0,1,2022-05-23,0,,1
+OU,union,week,Playoffs | 0.5 to <1,1,0,0,1,1,0,1,2022-05-02,0,,1
+OU,union,week,Playoffs | 0.5 to <1 | <=5.5,1,0,0,1,1,0,1,2022-05-02,0,,1
+OU,union,week,Playoffs | <-1,47,0,0,6,15,32,0,2022-05-02 2022-05-09,0,,4.02368
+OU,union,week,Playoffs | <-1 | 6-6.5,43,0,0,5,15,28,0,2022-05-02 2022-05-09,0,,3.5219
+OU,union,week,Playoffs | <-1 | >=7,4,0,0,2,3,1,0,2022-05-30,0,,1.6
+OU,union,week,Week 8+ regular,883,1,0,24,53,830,0,2021-12-06,0,,20.73696
+OU,union,week,Week 8+ regular | -0.5 to <0.5,574,1,0,24,43,531,0,2021-11-29,0,,19.98278
+OU,union,week,Week 8+ regular | -0.5 to <0.5 | 6-6.5,285,1,0,23,22,263,0,2022-03-21,0,,19.36234
+OU,union,week,Week 8+ regular | -0.5 to <0.5 | <=5.5,289,1,0,23,28,261,0,2021-11-29,0,,16.92421
+OU,union,week,Week 8+ regular | -1 to <-0.5,249,1,0,21,27,222,0,2022-04-18,0,,17.4209
+OU,union,week,Week 8+ regular | -1 to <-0.5 | 6-6.5,249,1,0,21,27,222,0,2022-04-18,0,,17.4209
+OU,union,week,Week 8+ regular | 0.5 to <1,2,0,0,2,1,1,0,2021-12-06 2022-02-07,0,,2
+OU,union,week,Week 8+ regular | 0.5 to <1 | <=5.5,2,0,0,2,1,1,0,2021-12-06 2022-02-07,0,,2
+OU,union,week,Week 8+ regular | <-1,58,1,0,15,10,48,0,2022-04-25,2,2022-04-04 2022-04-25,9.29282
+OU,union,week,Week 8+ regular | <-1 | 6-6.5,44,0,0,14,8,36,0,2022-04-25,0,,9.30769
+OU,union,week,Week 8+ regular | <-1 | >=7,14,0,0,7,4,10,0,2022-03-28,0,,5.44444
+OU,union,week,Weeks 1-7,575,1,6,14,50,525,0,2021-11-08,0,,13.62222
+OU,union,week,Weeks 1-7 | -0.5 to <0.5,542,1,0,14,49,493,0,2021-11-08,0,,13.47665
+OU,union,week,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,346,1,53,14,43,303,0,2022-10-24,0,,10.86747
+OU,union,week,Weeks 1-7 | -0.5 to <0.5 | <=5.5,195,1,0,7,37,158,0,2021-11-08,0,,6.63497
+OU,union,week,Weeks 1-7 | -0.5 to <0.5 | >=7,1,0,0,1,1,0,1,2022-11-07,0,,1
+OU,union,week,Weeks 1-7 | -1 to <-0.5,21,0,0,8,7,14,0,2021-10-18,0,,4.54639
+OU,union,week,Weeks 1-7 | -1 to <-0.5 | 6-6.5,19,0,0,6,7,12,0,2021-10-18,0,,3.8
+OU,union,week,Weeks 1-7 | -1 to <-0.5 | >=7,2,0,0,2,1,1,0,2022-10-17 2022-11-07,0,,2
+OU,union,week,Weeks 1-7 | 0.5 to <1,11,0,0,8,2,9,0,2022-10-10 2022-10-24 2022-11-21,0,,7.11765
+OU,union,week,Weeks 1-7 | 0.5 to <1 | 6-6.5,4,0,0,3,2,2,0,2022-11-21,0,,2.66667
+OU,union,week,Weeks 1-7 | 0.5 to <1 | <=5.5,7,0,0,6,2,5,0,2022-10-10,0,,5.44444
+OU,union,week,Weeks 1-7 | <-1,1,0,0,1,1,0,1,2022-11-21,0,,1
+OU,union,week,Weeks 1-7 | <-1 | >=7,1,0,0,1,1,0,1,2022-11-21,0,,1
+OU,union,season,Playoffs,85,1,0,1,85,0,1,2022,1,2022,1
+OU,union,season,Playoffs | -0.5 to <0.5,24,0,0,1,24,0,1,2022,0,,1
+OU,union,season,Playoffs | -0.5 to <0.5 | <=5.5,24,0,0,1,24,0,1,2022,0,,1
+OU,union,season,Playoffs | -1 to <-0.5,13,0,0,1,13,0,1,2022,0,,1
+OU,union,season,Playoffs | -1 to <-0.5 | 6-6.5,12,0,0,1,12,0,1,2022,0,,1
+OU,union,season,Playoffs | -1 to <-0.5 | <=5.5,1,0,0,1,1,0,1,2022,0,,1
+OU,union,season,Playoffs | 0.5 to <1,1,0,0,1,1,0,1,2022,0,,1
+OU,union,season,Playoffs | 0.5 to <1 | <=5.5,1,0,0,1,1,0,1,2022,0,,1
+OU,union,season,Playoffs | <-1,47,0,0,1,47,0,1,2022,0,,1
+OU,union,season,Playoffs | <-1 | 6-6.5,43,0,0,1,43,0,1,2022,0,,1
+OU,union,season,Playoffs | <-1 | >=7,4,0,0,1,4,0,1,2022,0,,1
+OU,union,season,Week 8+ regular,883,1,0,2,878,5,0,2022,1,2022,1.01139
+OU,union,season,Week 8+ regular | -0.5 to <0.5,574,1,0,2,569,5,0,2022,1,2022,1.01757
+OU,union,season,Week 8+ regular | -0.5 to <0.5 | 6-6.5,285,1,0,2,280,5,0,2022,1,2022,1.0357
+OU,union,season,Week 8+ regular | -0.5 to <0.5 | <=5.5,289,1,0,1,289,0,1,2022,1,2022,1
+OU,union,season,Week 8+ regular | -1 to <-0.5,249,1,0,1,249,0,1,2022,1,2022,1
+OU,union,season,Week 8+ regular | -1 to <-0.5 | 6-6.5,249,1,0,1,249,0,1,2022,1,2022,1
+OU,union,season,Week 8+ regular | 0.5 to <1,2,0,0,1,2,0,1,2022,0,,1
+OU,union,season,Week 8+ regular | 0.5 to <1 | <=5.5,2,0,0,1,2,0,1,2022,0,,1
+OU,union,season,Week 8+ regular | <-1,58,1,0,1,58,0,1,2022,1,2022,1
+OU,union,season,Week 8+ regular | <-1 | 6-6.5,44,0,0,1,44,0,1,2022,0,,1
+OU,union,season,Week 8+ regular | <-1 | >=7,14,0,0,1,14,0,1,2022,0,,1
+OU,union,season,Weeks 1-7,575,1,6,2,306,269,0,2022,0,,1.99175
+OU,union,season,Weeks 1-7 | -0.5 to <0.5,542,1,0,2,284,258,0,2022,0,,1.99541
+OU,union,season,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,346,1,53,2,257,89,0,2023,0,,1.61844
+OU,union,season,Weeks 1-7 | -0.5 to <0.5 | <=5.5,195,1,0,1,195,0,1,2022,1,2022,1
+OU,union,season,Weeks 1-7 | -0.5 to <0.5 | >=7,1,0,0,1,1,0,1,2023,0,,1
+OU,union,season,Weeks 1-7 | -1 to <-0.5,21,0,0,2,19,2,0,2022,0,,1.20822
+OU,union,season,Weeks 1-7 | -1 to <-0.5 | 6-6.5,19,0,0,1,19,0,1,2022,0,,1
+OU,union,season,Weeks 1-7 | -1 to <-0.5 | >=7,2,0,0,1,2,0,1,2023,0,,1
+OU,union,season,Weeks 1-7 | 0.5 to <1,11,0,0,2,8,3,0,2023,0,,1.65753
+OU,union,season,Weeks 1-7 | 0.5 to <1 | 6-6.5,4,0,0,1,4,0,1,2023,0,,1
+OU,union,season,Weeks 1-7 | 0.5 to <1 | <=5.5,7,0,0,2,4,3,0,2023,0,,1.96
+OU,union,season,Weeks 1-7 | <-1,1,0,0,1,1,0,1,2023,0,,1
+OU,union,season,Weeks 1-7 | <-1 | >=7,1,0,0,1,1,0,1,2023,0,,1
