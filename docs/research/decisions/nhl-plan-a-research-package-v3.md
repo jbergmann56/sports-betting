@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Complete slate and input checks](2026-12-29-nhl-complete-lines-results.md) narrow the coverage below to 23 dates and 130 games with 390 [archived two-sided markets](../reproduction/nhl-2026-12-04/complete_lines_pairs.csv). Only 126 games fall outside the first training season. No reliable advantage on 121 totals decisions under the [fixed protocol](2026-12-29-nhl-complete-lines-protocol.md). [October 2022 revisions](2026-12-29-nhl-october-drive-fields.md) left all 1,086 missing market fields unresolved.
+
 [Earlier 2021-22 audit](2026-12-29-nhl-early-boards.md) verifies 20 games across six dates. [Strength and team history checks](2026-12-29-nhl-earlier-league.md) clear 15 games, including nine on three complete dates. Only seven of those nine clear the broader screen for every prior league result. One complete board matches every original price. Workbook clock and forecast issuance remain unverified. Keep this cohort separate from the three target seasons below.
 
 | Season | Games with a six-sided board | Games on complete dates | Games on partial dates |

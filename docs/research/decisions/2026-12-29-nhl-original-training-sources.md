@@ -147,3 +147,7 @@ The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows 
 ## Regular-season strength and playoff form
 
 The [October 5 rebuild and conventions code](2026-12-29-nhl-earlier-league.md) confirms that prior playoff scores update team form while the strength calculation uses regular-season results only. Verified both inputs on the earlier 20 games. The [attribution study](2026-12-29-nhl-mean-attribution-results.md) shows why schedule-wide and archived-price comparisons must retain separate labels and coverage.
+
+## October revision checks and full-date eligibility
+
+Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model above. Compared [two 2022 workbook revisions](2026-12-29-nhl-october-drive-fields.md) with 484 mapped rows per revision from the original payload. Neither supplies missing terms or a forecast receipt. The [complete slate comparison](2026-12-29-nhl-complete-lines-results.md) preserves 2022-23 as the training season. The subsequent 126 eligible games are historical validation only. All reconstructed probabilities remain distinct from issued forecasts.

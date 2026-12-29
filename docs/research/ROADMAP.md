@@ -399,3 +399,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified 20 earlier games and separate receipts for 120 Bovada sides](decisions/2026-12-29-nhl-early-boards.md). [Tested prior-season mean calibration](decisions/2026-12-29-nhl-mean-ratio-results.md) using the [fixed design](decisions/2026-12-29-nhl-mean-ratio-protocol.md). No promotion or v0.1 replay.
 
 [Checked league-wide inputs for 20 earlier archived games](decisions/2026-12-29-nhl-earlier-league.md). [Separated sample and line changes in the 2,798-game scoring comparison](decisions/2026-12-29-nhl-mean-attribution-results.md) under a [fixed attribution design](decisions/2026-12-29-nhl-mean-attribution-protocol.md). No v0.1 replay or promotion.
+
+[Rechecked the earlier October workbook fields](decisions/2026-12-29-nhl-october-drive-fields.md). [Verified 390 market pairs on 23 complete dates](decisions/2026-12-29-nhl-complete-lines-results.md) under a [fixed calendar and calibration protocol](decisions/2026-12-29-nhl-complete-lines-protocol.md). No reliable totals improvement. Keep v0.1 blocked.
