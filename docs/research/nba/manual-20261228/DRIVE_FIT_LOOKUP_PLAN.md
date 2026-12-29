@@ -7,3 +7,10 @@ Use one connected Drive metadata-only search for NBA Python/notebook fitting/aut
 Hypothesis:a migrated original fitting/build script may exist in connected Drive independently of the Library recovery archive. Baseline:originalfit/selection execution stillunverified. Success requires concrete original executedmembership/model/clock/selection evidence;sourcecode alone isnot anexecutionreceipt.
 
 Ifnoqualifiedcandidate,record exact query/count/cursor boundary andkeepgateopen. Publish safeaggregate results/decision,refreshsamePage withmanualnote/all39tasks/lastnight andexisting6AMhandoff. Allactualcohorts/frozenR3/R4/V3/PlanA unchanged;no refit,promotion,registry,runtime,capture,tier orsizingchanges. Keep6AM scheduledclose separate.
+
+
+## Bounded continuation after empty metadata lookup
+
+The fitting-name query returnedzero/no cursor. One broader NBA Python/notebook filename query is used to distinguish a restrictive fitting-name filter from accessible code-file coverage. Neither query is a source absence proof.
+
+Follow the explicit unexamined continuation cursor from the previous unfiltered Library fitting lookup forone additional20-snippet page,same twoquerystrings andno date/file-typefilter. This is new pagination,notrepeating the initial batch. Do notopen knownsecondary catalogs/workbooks oradopt rebuiltcode asoriginalexecution. Atmosttwoqualifiedconcretecode/reference reads remain.
