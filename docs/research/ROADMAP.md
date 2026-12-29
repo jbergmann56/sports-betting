@@ -421,3 +421,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified historical quote timing and reopened pre-2023 evidence](decisions/2026-12-29-nhl-early-quotes.md). Two exact totals games inside 24 hours, neither with verified issuance. Next [reconcile exclusions by market](decisions/2026-12-29-nhl-market-coverage-protocol.md). No promotion or v0.1 replay.
 
 [Reconciled all 12,594 market combinations](decisions/2026-12-29-nhl-market-coverage.md). Zero paired forecasts with verified issue times. Next [test Day-0 coverage bias](decisions/2026-12-29-nhl-day0-coverage-protocol.md). Keep v0.1 and dependent discovery blocked.
+
+[Historical Day-0 coverage comparison](decisions/2026-12-29-nhl-day0-coverage-results.md) found opposite directions in the two evaluation seasons. Keep current authority unchanged. Next [test the existing pair normalization on archived forecasts](decisions/2026-12-29-nhl-day0-pair-protocol.md).

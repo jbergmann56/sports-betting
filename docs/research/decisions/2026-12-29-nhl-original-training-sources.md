@@ -197,3 +197,7 @@ Rechecked 78 turns across Cleanup NHL Dataset Modeling (25), Continue NHL Model 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The cleanup handoff documents an ML-only authority update and separates the 2025 retrospective test. The progress record preserves the physical game and observation distinction. The archived model record still asks for the missing frozen v0.1 definitions.
 
 [Checked original and repaired editions](2026-12-29-nhl-market-coverage.md) against all three seasons. The October 7 direct V3 master has 4,195 ML pairs in 4,198 games versus 338 ML price forecasts in the original segment package. The 217 overlapping V3 pairs come from six other books. Three are opening fallbacks. Do not treat the 10 numeric matches as proof of contemporaneous Bovada issuance. No new source found in targeted Drive or dated local filename checks.
+
+## December 29, Day-0 coverage and sampling
+
+Revisited the 25 cleanup turns, two progress turns and 27 archived NHL Model turns. The cleanup record identifies the October 7 direct ML V3 physical-game master and prior holdout. The progress handoff requires separate observations and chronological validation. The archived NHL Model record describes pending comparisons and the unresolved frozen rules. [Reproduced the rolling Day-0 fits and tested sampling differences](2026-12-29-nhl-day0-coverage-results.md) on unchanged V13 inputs. The 218 retained game IDs define coverage only. No prospective issuance inferred.

@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Day-0 comparison by archive coverage](2026-12-29-nhl-day0-coverage-results.md). For 2023-24 and 2024-25, Day-0 minus market log loss was -0.001401 on 184 games with archived quotes and +0.000490 on the other 2,438. The gap reversed between seasons. The 95% interval of -0.005690 to +0.001907 allows either direction. All scores use the original historical V13 reference.
+
 [Coverage of all 12,594 game and market combinations](2026-12-29-nhl-market-coverage.md). Of 1,010 original price forecasts, 28 coincide with a paired Bovada observation. Four selected totals and 12 across all editions passed the input and price checks, all within the week of October 7, 2024. No issuance evidence. Ten V3 moneyline prices matched both sides numerically at other books. No substitution.
 
 [Forecast timing and original quote evidence](2026-12-29-nhl-early-quotes.md). Of 272 observations, 219 cleared the historical input screen. Of those, 22 matched totals prices and lines on 12 games. Only two games matched within 24 hours and neither has a verified forecast receipt. An expanded pre-2023 search reproduced all 120 previous sides and excluded 54 conflicting sides. No change to original data or authorization.
