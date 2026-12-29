@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Day-0 totals and push risk.** [Verified November score files and compared 163 prior-season refits at archived thresholds](2026-12-29-nhl-integer-totals-results.md). The new NHL-DAY0-OU-PRIOR-SEASONS-v1 comparison is retrospective. Recovered November 11 score contents, with no new issued pairs. All seven tests were inconclusive. Keep Day-0 unchanged.
+
 - **November 6-11 history.** [Matched 494 original links, identified 64 unique candidates and verified the November 7 retry response](2026-12-29-nhl-november-linkage.md). The morning probabilities carried to later prices and the unscored V15 rows add no historical pairs. Keep all 37 games out of prospective enrollment.
 
 - **Gambling quote delivery.** [Verified a complete November 12 board and traced historical price matches across six other books](2026-12-29-nhl-book-identity.md). All 22 November 12 V15 fixture entries are unscored. Six of ten historical V3 moneyline price matches also matched other books. Preserve zero new enrollments.

@@ -51,3 +51,7 @@ The [22-row audit and complete track chronology](2026-12-29-nhl-workbook-formula
 ## November 6 training count and November 7 board comparison
 
 [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-97ca-49b504cbeaa4) items 9b1a8cd1 and f790e469 provide the reported 167 plus 94 history and later totals comparison. [Evidence check](2026-12-29-nhl-november-linkage.md) corroborates only the count of 261 prior games through November 5 and three displayed V15 values. Obtain the dated training file, feature cutoffs and original executable before treating this as a reproducible build. Never merge the November 6 prices or transfer November 7 retry IDs to a separate capture.
+
+## November 11 file recovery and integer totals
+
+[Gambling canonical fixture comparison](2026-12-29-nhl-integer-totals-results.md) restores the exact November 11 board and score file contents by recorded hash. Neither the earlier missing source-index entry nor the original forecast clock was changed. The November 6 archive confirms that the afternoon workflow explicitly copied the three V15 numbers from the morning comparison. The 261-game count alone cannot verify that morning model. Treat November ML V3 outputs labeled MARKET_ANCHOR_NO_INDEPENDENT_EDGE as the no-vig baseline. The Day-0 historical refit uses the original expanded 2021-25 controls with only earlier seasons in each fold.
