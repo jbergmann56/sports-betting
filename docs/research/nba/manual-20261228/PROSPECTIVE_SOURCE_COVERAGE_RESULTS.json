@@ -1,0 +1,225 @@
+{
+  "metadata": {
+    "checked_at": "2026-12-29T00:18:53-06:00",
+    "scope": "Connected Gambling/db_backups plus NBA daily/runs and capture folder metadata",
+    "scoped_backup_folders": 16,
+    "backup_search_next_page_token": null,
+    "latest_backup": "db_backup_20261228T160646Z",
+    "snapshot_created_utc": "2026-12-28T16:06:46.528290+00:00",
+    "model_snapshot_sha256": "cc5c0384e97f20b293f0605986ec1574f509c1830a4845d107215337165a2056",
+    "model_compressed_sha256": "e116ca07db0cf654c9f01aae53395a608403fdf9d76e374d831eca061badc66f",
+    "model_compressed_bytes": 70823064,
+    "new_capture_folders_since_snapshot": 0,
+    "capture_search_next_page_token": null,
+    "daily_NBA_run_date_folders": 23,
+    "latest_daily_NBA_date": "2026-12-28",
+    "prior_verified_live_manifests": 57,
+    "prior_target_records": 0,
+    "new_target_records_derived": 0,
+    "target_outcomes_read": 0,
+    "full_capture_folder_listing_complete": false,
+    "limitation": "Capture folder fetch hit100children. The separate timestamp-filtered folder search returned0with no cursor. Mutable current export contents were not read or used for admissions."
+  },
+  "coverage": {
+    "window_first": "2026-12-29",
+    "window_last": "2027-01-25",
+    "window_days": 28,
+    "snapshot_at": "2026-12-28T16:06:46.528290+00:00",
+    "asof_at": "2026-12-29T00:18:53-06:00",
+    "snapshot_central_date": "2026-12-28",
+    "report_central_date": "2026-12-29",
+    "snapshot_age_hours": 14.201797697222222,
+    "supplied_unique_runs": 0,
+    "exact_duplicate_records": 0,
+    "target_manifest_runs": 0,
+    "target_dates_with_manifests": 0,
+    "outside_window_runs": 0,
+    "wall_calendar_counts": {
+      "CURRENT": 1,
+      "FUTURE": 27
+    },
+    "source_coverage_counts": {
+      "BEYOND_SNAPSHOT_DATE": 28
+    },
+    "days": [
+      {
+        "slate_date": "2026-12-29",
+        "wall_calendar": "CURRENT",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2026-12-30",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2026-12-31",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-01",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-02",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-03",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-04",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-05",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-06",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-07",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-08",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-09",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-10",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-11",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-12",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-13",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-14",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-15",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-16",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-17",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-18",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-19",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-20",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-21",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-22",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-23",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-24",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      },
+      {
+        "slate_date": "2027-01-25",
+        "wall_calendar": "FUTURE",
+        "source_coverage": "BEYOND_SNAPSHOT_DATE",
+        "supplied_manifest_runs": 0
+      }
+    ],
+    "admission_evaluation": "NOT_PERFORMED",
+    "outcomes_read": 0,
+    "limitation": "Manifest presence does not prove complete game coverage, authenticated source timing, eligibility or outcomes. Unseen dates do not establish capture failure."
+  },
+  "tests": {
+    "check_groups_passed": 25,
+    "calendar_dates_exercised": 28,
+    "new_model_validation_games": 0,
+    "new_admissions": 0,
+    "outcomes_read": 0
+  }
+}
