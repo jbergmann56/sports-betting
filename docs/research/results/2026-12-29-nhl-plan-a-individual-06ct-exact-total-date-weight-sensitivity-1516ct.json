@@ -1,0 +1,2391 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "check_utc": "2026-12-29T21:16:40.546Z",
+  "checkpoint_ct": "2026-12-29 15:16 America/Chicago",
+  "verified_head_before": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 individual NHL regular-season totals, retrospective weighting sensitivity. A4 and A5 status only.",
+  "objective": "Test whether the Week 8 Structural and V15 differences relative to Day-0 on the prior December 11–19 matched NHL totals are stable when a game and a league date are alternative units of equal weight. Separate exact-line pushes and conditional direction.",
+  "release": {
+    "week8": "Week 8 Structural comparison lead, original archive label Legacy SegmentChampion (research).",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "chronology": "Pinned archive feature histories precede their league dates per original V11 sources. Resolve the December 16 refresh selected by original native receipt. Its recorded start was 14:25:57.696024 UTC on December 16, 36,242.304 seconds before the first scheduled included game. Original independent forecast dissemination and quote cutoff unavailable. Exact receipt and feature SHA-256 values are retained per date. Release roles are unchanged.",
+    "editions": [
+      {
+        "date": "2026-12-14",
+        "receipt": "NHL_V11_RESEARCH_2026-12-14_5634454602ec/scoring-pinned/native/daily_receipt.json",
+        "receipt_sha256": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84",
+        "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+        "day0_sha256": "a18a2efe4dbb64c823e86073c85841767638f1fcc10fe4717563a55480964ad7",
+        "features_sha256": "9a6aedee0145781815c8aa5332cc1b87a2ab7a8e9cf1dd237848f81205bbd3dc"
+      },
+      {
+        "date": "2026-12-15",
+        "receipt": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542/scored-15/native/daily_receipt.json",
+        "receipt_sha256": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72",
+        "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+        "day0_sha256": "86d68da8612a8aa19e447f9089b01bf4d0114baf5afd4a7f5b2c3cec920b6425",
+        "features_sha256": "ea28dc6f5f1888af9481c397b4c7f82525328a4796bd3672c8ccf7a95aaf2090"
+      },
+      {
+        "date": "2026-12-16",
+        "receipt": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892/refresh16/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0",
+        "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+        "day0_sha256": "4319de2c60057a4a16979af2f54a23ca16175b3e3c31771a24f968df076f0f15",
+        "features_sha256": "e1c0deaa2be1a4b155354a5ea9610f327fc8963e4dba4ecd691dd893b69b8b33"
+      },
+      {
+        "date": "2026-12-17",
+        "receipt": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513",
+        "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+        "day0_sha256": "94f95b9a61410eb9484e93c3dbcf41063420c203b7266e8790c3f24d6bdb4e10",
+        "features_sha256": "408f63be01a175b2e978ff211b52d62bfaffb94d6c1c62db97e2666055c0fd01"
+      },
+      {
+        "date": "2026-12-18",
+        "receipt": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd",
+        "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+        "day0_sha256": "055638dd7b5c0b6ec5799e080543850e7ed8124922768d8ce348b71e2a4a9c7b",
+        "features_sha256": "905edac5f5f1fa16d442aa9bb0a34b8112fd1b228c1ca64d708facab7c0adbc1"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-display-editions-1510ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "ebd4911a0f07930080c9a7b8b03257438812da6fdfd095c36afb4c99d8a6fa7b"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-pl-v1-results.md",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "63b46446ed75eb6b4f5f5f2b230070784a02293e7979e378eb2b46ae370aee63"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-pl-v1-validation-protocol.md",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "422ee5731d1a1f72cead471024f0b1f5fd86adae02a4d431a1c3d71952776d49"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "5014980e8e370d48c5ef5acf8a039a707c4bf00553a8260291ccd83d32d873c5"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T210229Z.csv",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "b096c936dff9185cd73be811d9adb1d6c1e94128c7dc26e356786f2c6c5bdfda"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-december-65-push-direction-1251ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "c0ca9464904fab3834d53f84e1c80f4230c41a983bdac56825e8f53428ed513a"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-official-start-and-settlement-1322ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "613717875ee420003a61ffe3d98b69100b28f0438271d13879cacc3de32e0c58"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-conditional-score-identification-1244ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "00d9cc39009bd2a124946984d9ba470948e683136b85f62657d583852e74f8ee"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_games.csv",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "d3c8781748cff92b0c3e36284ee7c60ffa908fc4b2a12930c1a9d0928e09e9e3"
+    }
+  ],
+  "sample": {
+    "start_league_date": "2026-12-11",
+    "end_league_date": "2026-12-19",
+    "official_scheduled": 66,
+    "matched_games": 65,
+    "league_dates": 9,
+    "calendar_weeks": 2,
+    "same_native_games_in_35_subset": 35,
+    "original_Git_rows": 30,
+    "actual_labels": {
+      "over": 32,
+      "push": 3,
+      "under": 30
+    },
+    "unique_new_evaluation_rows": 0,
+    "eligibility": "Chicago at Ottawa, Dec 18, ID 2026020560 lacks archived forecasts. Use only matched original lines and exclude alternate totals, superseded editions and prospective outcomes. The four source ZIPs for 30 Git fixture games are unavailable. These fixtures are archived presence evidence.",
+    "overlap": "This is the same 65 used in the existing baseline. The 35 native cases are nested, with no pooled counts added. Excluded all later games and prospective outcomes."
+  },
+  "chronology": {
+    "per_date": {
+      "2026-12-11": {
+        "run_start_utc": "2026-12-11T19:30:48.532570+00:00",
+        "first_scheduled_start_utc": "2026-12-12T00:00:00Z",
+        "n": 4
+      },
+      "2026-12-12": {
+        "run_start_utc": "2026-12-12T17:42:23.577932+00:00",
+        "first_scheduled_start_utc": "2026-12-12T18:00:00Z",
+        "n": 13
+      },
+      "2026-12-13": {
+        "run_start_utc": "2026-12-13T17:35:24.797740+00:00",
+        "first_scheduled_start_utc": "2026-12-13T18:00:00Z",
+        "n": 4
+      },
+      "2026-12-14": {
+        "run_start_utc": "2026-12-14T17:41:22.727560+00:00",
+        "first_scheduled_start_utc": "2026-12-14T19:00:00Z",
+        "n": 5
+      },
+      "2026-12-15": {
+        "run_start_utc": "2026-12-15T22:26:44.496527+00:00",
+        "first_scheduled_start_utc": "2026-12-16T00:00:00Z",
+        "n": 11
+      },
+      "2026-12-16": {
+        "run_start_utc": "2026-12-16T14:25:57.696024+00:00",
+        "first_scheduled_start_utc": "2026-12-17T00:30:00Z",
+        "n": 4
+      },
+      "2026-12-17": {
+        "run_start_utc": "2026-12-17T18:24:03.310764+00:00",
+        "first_scheduled_start_utc": "2026-12-18T00:00:00Z",
+        "n": 8
+      },
+      "2026-12-18": {
+        "run_start_utc": "2026-12-18T19:18:41.947854+00:00",
+        "first_scheduled_start_utc": "2026-12-19T00:00:00Z",
+        "n": 7
+      },
+      "2026-12-19": {
+        "run_start_utc": "2026-12-19T15:47:44.187240+00:00",
+        "first_scheduled_start_utc": "2026-12-19T17:00:00Z",
+        "n": 9
+      }
+    },
+    "archive_cutoffs_verified": "Recorded run clocks precede both scheduled starts and official actual-start minutes on all 65 joined games. Retain existing timezone and shootout sensitivity from the pinned official verification.",
+    "forecast_and_features": "Retain archived per-date run and feature cutoffs and published releases. No refit. Four historical fixture artifacts provide published forecast evidence. Original independently timed issuance and quote receipt clocks remain unavailable."
+  },
+  "method": [
+    "Rejoin the existing three-release ledger to the official fact ledger by NHL ID, date, ordered teams, exact total, archived run clock and scheduled start. Verify grade from the official total including the existing shootout settlement.",
+    "Use the frozen Over, push and Under vector. Ordered loss averages the squared Over and Under residuals. Joint log loss is the negative log archived mass on the settled outcome. Push log loss is the binary log loss on the push indicator. Conditional-direction losses are evaluated only on non-push decisions using p_over divided by p_over plus p_under. Recompute all historical scores without prices.",
+    "Use two descriptive weighting schemes. The game-weighted mean gives each matched eligible game equal weight. The date-weighted mean averages each metric over a date first and then averages the observed dates equally. For conditional direction, games that push cannot enter either denominator. Exact-line subgroups receive equal date weight only among dates that contribute observations at that exact line.",
+    "Report each model minus Day-0. For each model, metric and group verify that the difference between the estimators equals the sum of each date's paired difference times (1 divided by included dates minus that date's games divided by included games). Compute pooled, pre-existing exclusion of exact 7.0, and all exact-total groups. No interval or test p-value is assigned to the exploratory weighting choice within nine dates and two weeks."
+  ],
+  "results": {
+    "n": 65,
+    "observed_dates": 9,
+    "grade_tally": {
+      "over": 32,
+      "push": 3,
+      "under": 30
+    },
+    "score_recheck": {
+      "maxScoreErr": 6.190499224345558e-10,
+      "maxDecErr": 2.220446049250313e-16,
+      "maxMassErr": 1.000000082740371e-10
+    },
+    "splits": {
+      "6": {
+        "ordered": {
+          "n": 25,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.254580565975689,
+              "per_date": 0.2521894171099317
+            },
+            "week8": {
+              "per_game": 0.2578439176382535,
+              "per_date": 0.2540212740277816
+            },
+            "v15": {
+              "per_game": 0.25289025397580106,
+              "per_date": 0.2493569189850258
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.003263351662564473,
+              "per_date": 0.0018318569178498723,
+              "difference": -0.001431494744714601,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.025429301426176776,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.0018083058791947926
+              },
+              "weight_identity_error": 1.734723475976807e-17
+            },
+            "v15": {
+              "per_game": -0.0016903119998879501,
+              "per_date": -0.002832498124905908,
+              "difference": -0.0011421861250179577,
+              "date_positive": 3,
+              "date_negative": 6,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.022439442746402638,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.0015956937064108539
+              },
+              "weight_identity_error": 2.1467203015212988e-17
+            }
+          }
+        },
+        "joint_log": {
+          "n": 25,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.9348133840245572,
+              "per_date": 1.0194892904094859
+            },
+            "week8": {
+              "per_game": 0.9686545459535497,
+              "per_date": 1.0241854244963784
+            },
+            "v15": {
+              "per_game": 0.9514519810812953,
+              "per_date": 1.0110378966703228
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.03384116192899256,
+              "per_date": 0.004696134086892512,
+              "difference": -0.029145027842100046,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.44410825288376454,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.03158103131617881
+              },
+              "weight_identity_error": 2.0816681711721685e-16
+            },
+            "v15": {
+              "per_game": 0.01663859705673809,
+              "per_date": -0.008451393739163038,
+              "difference": -0.02508999079590113,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.38472420389596795,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.027358165610379938
+              },
+              "weight_identity_error": 2.0122792321330962e-16
+            }
+          }
+        },
+        "push_brier": {
+          "n": 25,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.0744446568064804,
+              "per_date": 0.12048835027314705
+            },
+            "week8": {
+              "per_game": 0.08139097124491389,
+              "per_date": 0.12036126429632822
+            },
+            "v15": {
+              "per_game": 0.07991985992832525,
+              "per_date": 0.11995368765795617
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.006946314438433493,
+              "per_date": -0.00012708597681883316,
+              "difference": -0.007073400415252326,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.10493518976762417,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.007462057939031051
+              },
+              "weight_identity_error": 1.1275702593849246e-17
+            },
+            "v15": {
+              "per_game": 0.005475203121844852,
+              "per_date": -0.0005346626151908895,
+              "difference": -0.006009865737035741,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.0885657331759524,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.00629800769251217
+              },
+              "weight_identity_error": 1.8214596497756474e-17
+            }
+          }
+        },
+        "push_log": {
+          "n": 25,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.28350939680129555,
+              "per_date": 0.4071965701554958
+            },
+            "week8": {
+              "per_game": 0.3120759120672373,
+              "per_date": 0.40582234378028165
+            },
+            "v15": {
+              "per_game": 0.3067128008971039,
+              "per_date": 0.4043247195046766
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.028566515265941728,
+              "per_date": -0.0013742263752141715,
+              "difference": -0.0299407416411559,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.44410825288376454,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.03158103131617881
+              },
+              "weight_identity_error": 7.632783294297951e-17
+            },
+            "v15": {
+              "per_game": 0.023203404095808344,
+              "per_date": -0.002871850650819241,
+              "difference": -0.026075254746627585,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 1,
+                "paired_delta": -0.38472420389596795,
+                "date_weight_shift": 0.0711111111111111,
+                "contribution": -0.027358165610379938
+              },
+              "weight_identity_error": 9.020562075079397e-17
+            }
+          }
+        },
+        "conditional_brier": {
+          "n": 23,
+          "dates": 8,
+          "models": {
+            "day0": {
+              "per_game": 0.25738156708883503,
+              "per_date": 0.2589637770599524
+            },
+            "week8": {
+              "per_game": 0.2601958942781153,
+              "per_date": 0.26213950843903494
+            },
+            "v15": {
+              "per_game": 0.25382278997433017,
+              "per_date": 0.25562192261799177
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0028143271892802635,
+              "per_date": 0.003175731379082558,
+              "difference": 0.0003614041898022946,
+              "date_positive": 6,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-15",
+                "games": 6,
+                "paired_delta": 0.00900695242308347,
+                "date_weight_shift": -0.1358695652173913,
+                "contribution": -0.00122377070965808
+              },
+              "weight_identity_error": 5.036119091195168e-17
+            },
+            "v15": {
+              "per_game": -0.003558777114504863,
+              "per_date": -0.003341854441960612,
+              "difference": 0.0002169226725442508,
+              "date_positive": 3,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-17",
+                "games": 2,
+                "paired_delta": -0.02796108684255827,
+                "date_weight_shift": 0.03804347826086957,
+                "contribution": -0.0010637369994451517
+              },
+              "weight_identity_error": 8.700722434196173e-18
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 23,
+          "dates": 8,
+          "models": {
+            "day0": {
+              "per_game": 0.7079391165470235,
+              "per_date": 0.7111199562343674
+            },
+            "week8": {
+              "per_game": 0.7136724281372963,
+              "per_date": 0.717596626295001
+            },
+            "v15": {
+              "per_game": 0.700803456721947,
+              "per_date": 0.7044056186851492
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.005733311590272794,
+              "per_date": 0.006476670060633571,
+              "difference": 0.0007433584703607776,
+              "date_positive": 6,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-15",
+                "games": 6,
+                "paired_delta": 0.018129220228229048,
+                "date_weight_shift": -0.1358695652173913,
+                "contribution": -0.0024632092701398164
+              },
+              "weight_identity_error": 1.6750923564901044e-16
+            },
+            "v15": {
+              "per_game": -0.007135659825076468,
+              "per_date": -0.006714337549218241,
+              "difference": 0.0004213222758582269,
+              "date_positive": 3,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-17",
+                "games": 2,
+                "paired_delta": -0.05622566514356897,
+                "date_weight_shift": 0.03804347826086957,
+                "contribution": -0.0021390198695922977
+              },
+              "weight_identity_error": 2.0599841277224584e-17
+            }
+          }
+        }
+      },
+      "7": {
+        "ordered": {
+          "n": 3,
+          "dates": 3,
+          "models": {
+            "day0": {
+              "per_game": 0.22493034770605683,
+              "per_date": 0.22493034770605683
+            },
+            "week8": {
+              "per_game": 0.23792661950200097,
+              "per_date": 0.23792661950200097
+            },
+            "v15": {
+              "per_game": 0.16099141999860553,
+              "per_date": 0.16099141999860553
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.012996271795944148,
+              "per_date": 0.012996271795944148,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 1,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.052732992211324325,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": -0.0639389277074513,
+              "per_date": -0.0639389277074513,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": -0.07661298411191297,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "joint_log": {
+          "n": 3,
+          "dates": 3,
+          "models": {
+            "day0": {
+              "per_game": 1.7192692553240214,
+              "per_date": 1.7192692553240214
+            },
+            "week8": {
+              "per_game": 1.2053403138983088,
+              "per_date": 1.2053403138983088
+            },
+            "v15": {
+              "per_game": 1.0344952396715217,
+              "per_date": 1.0344952396715217
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.5139289414257127,
+              "per_date": -0.5139289414257127,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 1,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.2633722340241976,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": -0.6847740156524997,
+              "per_date": -0.6847740156524997,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": -0.06683405843703294,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "push_brier": {
+          "n": 3,
+          "dates": 3,
+          "models": {
+            "day0": {
+              "per_game": 0.3197965973549476,
+              "per_date": 0.3197965973549476
+            },
+            "week8": {
+              "per_game": 0.25115292795277905,
+              "per_date": 0.25115292795277905
+            },
+            "v15": {
+              "per_game": 0.2585223829061379,
+              "per_date": 0.2585223829061379
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.06864366940216854,
+              "per_date": -0.06864366940216854,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 1,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.028293341807402013,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": -0.061274214448809705,
+              "per_date": -0.061274214448809705,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 1,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.020178137007699725,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 3,
+          "dates": 3,
+          "models": {
+            "day0": {
+              "per_game": 1.302435288038198,
+              "per_date": 1.302435288038198
+            },
+            "week8": {
+              "per_game": 0.7229475605476628,
+              "per_date": 0.7229475605476628
+            },
+            "v15": {
+              "per_game": 0.7514808006850698,
+              "per_date": 0.7514808006850698
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.5794877274905351,
+              "per_date": -0.5794877274905351,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 1,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.16454933815318745,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": -0.5509544873531281,
+              "per_date": -0.5509544873531281,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 1,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.13381699611636566,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "conditional_brier": {
+          "n": 2,
+          "dates": 2,
+          "models": {
+            "day0": {
+              "per_game": 0.21610762088362978,
+              "per_date": 0.21610762088362978
+            },
+            "week8": {
+              "per_game": 0.26521598932074975,
+              "per_date": 0.26521598932074975
+            },
+            "v15": {
+              "per_game": 0.11966344222422615,
+              "per_date": 0.11966344222422615
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.049108368437119965,
+              "per_date": 0.049108368437119965,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 0,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.04935997632910649,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": -0.09644417865940363,
+              "per_date": -0.09644417865940363,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": -0.0966199455463939,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 2,
+          "dates": 2,
+          "models": {
+            "day0": {
+              "per_game": 0.6252509509287352,
+              "per_date": 0.6252509509287352
+            },
+            "week8": {
+              "per_game": 0.7235891300259688,
+              "per_date": 0.7235891300259688
+            },
+            "v15": {
+              "per_game": 0.4245216584796777,
+              "per_date": 0.4245216584796777
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.09833817909723364,
+              "per_date": 0.09833817909723364,
+              "difference": 0,
+              "date_positive": 2,
+              "date_negative": 0,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": 0.09882289587101012,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": -0.20072929244905746,
+              "per_date": -0.20072929244905746,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 1,
+                "paired_delta": -0.2006510545533986,
+                "date_weight_shift": 0,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        }
+      },
+      "all": {
+        "ordered": {
+          "n": 65,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.24683506661631435,
+              "per_date": 0.2452576360305818
+            },
+            "week8": {
+              "per_game": 0.24775901710645123,
+              "per_date": 0.2442473772545783
+            },
+            "v15": {
+              "per_game": 0.24384924919046444,
+              "per_date": 0.24322964108934247
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0009239504901368822,
+              "per_date": -0.0010102587760034976,
+              "difference": -0.0019342092661403798,
+              "date_positive": 3,
+              "date_negative": 6,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 13,
+                "paired_delta": 0.012371827668796714,
+                "date_weight_shift": -0.0888888888888889,
+                "contribution": -0.0010997180150041526
+              },
+              "weight_identity_error": 3.903127820947816e-17
+            },
+            "v15": {
+              "per_game": -0.0029858174258499126,
+              "per_date": -0.002027994941239314,
+              "difference": 0.0009578224846105987,
+              "date_positive": 2,
+              "date_negative": 7,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 13,
+                "paired_delta": -0.01194828574523743,
+                "date_weight_shift": -0.0888888888888889,
+                "contribution": 0.001062069844021105
+              },
+              "weight_identity_error": 1.2793585635328952e-16
+            }
+          }
+        },
+        "joint_log": {
+          "n": 65,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.8259022748384286,
+              "per_date": 0.8767426776355235
+            },
+            "week8": {
+              "per_game": 0.8133034308575697,
+              "per_date": 0.8330655892350014
+            },
+            "v15": {
+              "per_game": 0.8018689732120221,
+              "per_date": 0.8289766661172456
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.012598843980858865,
+              "per_date": -0.04367708840052209,
+              "difference": -0.031078244419663226,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 4,
+                "paired_delta": -0.4526208537108587,
+                "date_weight_shift": 0.04957264957264956,
+                "contribution": -0.02243761497028188
+              },
+              "weight_identity_error": 1.1102230246251565e-16
+            },
+            "v15": {
+              "per_game": -0.02403330162640649,
+              "per_date": -0.04776601151827786,
+              "difference": -0.023732709891871373,
+              "date_positive": 4,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 4,
+                "paired_delta": -0.448071796373509,
+                "date_weight_shift": 0.04957264957264956,
+                "contribution": -0.022212106145011554
+              },
+              "weight_identity_error": 1.5959455978986625e-16
+            }
+          }
+        },
+        "push_brier": {
+          "n": 65,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.04339240326502851,
+              "per_date": 0.06261641947345688
+            },
+            "week8": {
+              "per_game": 0.04289589330740283,
+              "per_date": 0.05795490452129018
+            },
+            "v15": {
+              "per_game": 0.04267020995271608,
+              "per_date": 0.0583056453128514
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.0004965099576256793,
+              "per_date": -0.004661514952166698,
+              "difference": -0.004165004994541019,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 4,
+                "paired_delta": -0.05698866317234344,
+                "date_weight_shift": 0.04957264957264956,
+                "contribution": -0.002825079029056341
+              },
+              "weight_identity_error": 1.9081958235744878e-17
+            },
+            "v15": {
+              "per_game": -0.0007221933123124288,
+              "per_date": -0.004310774160605477,
+              "difference": -0.003588580848293048,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 4,
+                "paired_delta": -0.04922550038177345,
+                "date_weight_shift": 0.04957264957264956,
+                "contribution": -0.002440238480463983
+              },
+              "weight_identity_error": 9.974659986866641e-18
+            }
+          }
+        },
+        "push_log": {
+          "n": 65,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.16915447360226127,
+              "per_date": 0.2370973350195554
+            },
+            "week8": {
+              "per_game": 0.15339600743575263,
+              "per_date": 0.19209359151787586
+            },
+            "v15": {
+              "per_game": 0.15265019114588935,
+              "per_date": 0.19353252012045585
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.01575846616650864,
+              "per_date": -0.045003743501679544,
+              "difference": -0.029245277335170905,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 4,
+                "paired_delta": -0.4809760213677723,
+                "date_weight_shift": 0.04957264957264956,
+                "contribution": -0.023843255760111783
+              },
+              "weight_identity_error": 9.71445146547012e-17
+            },
+            "v15": {
+              "per_game": -0.01650428245637192,
+              "per_date": -0.04356481489909955,
+              "difference": -0.02706053244272763,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 4,
+                "paired_delta": -0.45079898851508504,
+                "date_weight_shift": 0.04957264957264956,
+                "contribution": -0.022347300285363185
+              },
+              "weight_identity_error": 7.632783294297951e-17
+            }
+          }
+        },
+        "conditional_brier": {
+          "n": 62,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.2476929906832339,
+              "per_date": 0.24620332280032928
+            },
+            "week8": {
+              "per_game": 0.24934509450798611,
+              "per_date": 0.24692536915333163
+            },
+            "v15": {
+              "per_game": 0.24390680067495799,
+              "per_date": 0.2447501186310137
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0016521038247522268,
+              "per_date": 0.0007220463530023535,
+              "difference": -0.0009300574717498733,
+              "date_positive": 4,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 3,
+                "paired_delta": 0.018917561557526136,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": 0.0011865854023537898
+              },
+              "weight_identity_error": 2.710505431213761e-17
+            },
+            "v15": {
+              "per_game": -0.0037861900082759026,
+              "per_date": -0.001453204169315575,
+              "difference": 0.0023329858389603275,
+              "date_positive": 3,
+              "date_negative": 6,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 13,
+                "paired_delta": -0.014554720928876996,
+                "date_weight_shift": -0.09856630824372761,
+                "contribution": 0.0014346051094771236
+              },
+              "weight_identity_error": 1.8648277366750676e-17
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 62,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.6885259206508207,
+              "per_date": 0.6855388753075069
+            },
+            "week8": {
+              "per_game": 0.6918384277809372,
+              "per_date": 0.686937707803813
+            },
+            "v15": {
+              "per_game": 0.6806325941015907,
+              "per_date": 0.6822495792661271
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0033125071301164377,
+              "per_date": 0.0013988324963061238,
+              "difference": -0.0019136746338103139,
+              "date_positive": 4,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 3,
+                "paired_delta": 0.037806890209218125,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": 0.002371399923517266
+              },
+              "weight_identity_error": 3.7730235602495554e-17
+            },
+            "v15": {
+              "per_game": -0.007893326549230029,
+              "per_date": -0.003289296041379841,
+              "difference": 0.0046040305078501875,
+              "date_positive": 3,
+              "date_negative": 6,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 13,
+                "paired_delta": -0.0297247786622572,
+                "date_weight_shift": -0.09856630824372761,
+                "contribution": 0.0029298616961006205
+              },
+              "weight_identity_error": 9.107298248878237e-17
+            }
+          }
+        }
+      },
+      "without_7": {
+        "ordered": {
+          "n": 62,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.24789497237003646,
+              "per_date": 0.24609950110081524
+            },
+            "week8": {
+              "per_game": 0.2482347782808601,
+              "per_date": 0.24456671275563518
+            },
+            "v15": {
+              "per_game": 0.24785849899007056,
+              "per_date": 0.24910320087065724
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0003398059108236373,
+              "per_date": -0.0015327883451800584,
+              "difference": -0.0018725942560036957,
+              "date_positive": 4,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 3,
+                "paired_delta": -0.0407712869917409,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": -0.0025573387898045366
+              },
+              "weight_identity_error": 1.457167719820518e-16
+            },
+            "v15": {
+              "per_game": -0.000036473379965901165,
+              "per_date": 0.0030036997698419943,
+              "difference": 0.0030401731498078954,
+              "date_positive": 3,
+              "date_negative": 6,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 3,
+                "paired_delta": 0.04285230025931036,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": 0.002687868295834879
+              },
+              "weight_identity_error": 4.119968255444917e-17
+            }
+          }
+        },
+        "joint_log": {
+          "n": 62,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.7826748402988033,
+              "per_date": 0.8064639652992809
+            },
+            "week8": {
+              "per_game": 0.7943339042588243,
+              "per_date": 0.8074502044861946
+            },
+            "v15": {
+              "per_game": 0.790612863544627,
+              "per_date": 0.8149594175182644
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.011659063960021032,
+              "per_date": 0.0009862391869137621,
+              "difference": -0.01067282477310727,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 3,
+                "paired_delta": -0.21309281866623608,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": -0.013366037013115166
+              },
+              "weight_identity_error": 8.673617379884035e-18
+            },
+            "v15": {
+              "per_game": 0.007938023245823711,
+              "per_date": 0.008495452218983512,
+              "difference": 0.0005574289731598014,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 3,
+                "paired_delta": 0.04250970348936434,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": 0.002666379251125003
+              },
+              "weight_identity_error": 2.482822974991805e-17
+            }
+          }
+        },
+        "push_brier": {
+          "n": 62,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.030018006776806615,
+              "per_date": 0.04357902687641513
+            },
+            "week8": {
+              "per_game": 0.03281894001811044,
+              "per_date": 0.04457522101242809
+            },
+            "v15": {
+              "per_game": 0.032225749971098894,
+              "per_date": 0.044232509126031855
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.002800933241303826,
+              "per_date": 0.0009961941360129636,
+              "difference": -0.0018047391052908625,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 3,
+                "paired_delta": -0.034978396589208066,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": -0.002193985449143875
+              },
+              "weight_identity_error": 1.3010426069826053e-18
+            },
+            "v15": {
+              "per_game": 0.0022077431942922783,
+              "per_date": 0.000653482249616727,
+              "difference": -0.0015542609446755513,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 3,
+                "paired_delta": -0.029521911058650818,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": -0.001851732772496019
+              },
+              "weight_identity_error": 3.469446951953614e-18
+            }
+          }
+        },
+        "push_log": {
+          "n": 62,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.11431830516181274,
+              "per_date": 0.1519530043243284
+            },
+            "week8": {
+              "per_game": 0.12583706131743438,
+              "per_date": 0.15581154379559572
+            },
+            "v15": {
+              "per_game": 0.1236745164907677,
+              "per_date": 0.15455983120939884
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.011518756155621646,
+              "per_date": 0.003858539471267325,
+              "difference": -0.007660216684354321,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 3,
+                "paired_delta": -0.14803608429458814,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": -0.009285417473674883
+              },
+              "weight_identity_error": 2.168404344971009e-17
+            },
+            "v15": {
+              "per_game": 0.009356211328954964,
+              "per_date": 0.00260682688507044,
+              "difference": -0.0067493844438845235,
+              "date_positive": 7,
+              "date_negative": 2,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 3,
+                "paired_delta": -0.12824140129865602,
+                "date_weight_shift": 0.06272401433691756,
+                "contribution": -0.008043815493643297
+              },
+              "weight_identity_error": 1.474514954580286e-17
+            }
+          }
+        },
+        "conditional_brier": {
+          "n": 60,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.2487458363432207,
+              "per_date": 0.24784335430891286
+            },
+            "week8": {
+              "per_game": 0.24881606468089398,
+              "per_date": 0.24459967479561284
+            },
+            "v15": {
+              "per_game": 0.24804824595664904,
+              "per_date": 0.2535117386465958
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.00007022833767328374,
+              "per_date": -0.003243679513300013,
+              "difference": -0.0033139078509732967,
+              "date_positive": 4,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 2,
+                "paired_delta": -0.04844227977452292,
+                "date_weight_shift": 0.07777777777777778,
+                "contribution": -0.003767732871351783
+              },
+              "weight_identity_error": 4.597017211338539e-17
+            },
+            "v15": {
+              "per_game": -0.0006975903865716615,
+              "per_date": 0.0056683843376829635,
+              "difference": 0.006365974724254625,
+              "date_positive": 3,
+              "date_negative": 6,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 2,
+                "paired_delta": 0.07549817176216683,
+                "date_weight_shift": 0.07777777777777778,
+                "contribution": 0.005872080025946309
+              },
+              "weight_identity_error": 3.5561831257524545e-17
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 60,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.6906350863082236,
+              "per_date": 0.6888247631712214
+            },
+            "week8": {
+              "per_game": 0.6907800710394363,
+              "per_date": 0.6822612667999236
+            },
+            "v15": {
+              "per_game": 0.6891696252889878,
+              "per_date": 0.7002117881312729
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.00014498473121271616,
+              "per_date": -0.006563496371297828,
+              "difference": -0.006708481102510544,
+              "date_positive": 4,
+              "date_negative": 5,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 2,
+                "paired_delta": -0.0975851015574718,
+                "date_weight_shift": 0.07777777777777778,
+                "contribution": -0.007589952343358918
+              },
+              "weight_identity_error": 1.0234868508263162e-16
+            },
+            "v15": {
+              "per_game": -0.0014654610192357254,
+              "per_date": 0.011387024960051506,
+              "difference": 0.012852485979287231,
+              "date_positive": 3,
+              "date_negative": 6,
+              "date_ties": 0,
+              "sign_changes": true,
+              "max_weight_contribution": {
+                "date": "2026-12-16",
+                "games": 2,
+                "paired_delta": 0.15272156772114154,
+                "date_weight_shift": 0.07777777777777778,
+                "contribution": 0.011878344156088787
+              },
+              "weight_identity_error": 3.2959746043559335e-17
+            }
+          }
+        }
+      },
+      "5.5": {
+        "ordered": {
+          "n": 6,
+          "dates": 5,
+          "models": {
+            "day0": {
+              "per_game": 0.22112402215619809,
+              "per_date": 0.21608478106308415
+            },
+            "week8": {
+              "per_game": 0.20674708146371149,
+              "per_date": 0.19826591820429654
+            },
+            "v15": {
+              "per_game": 0.19970523198296075,
+              "per_date": 0.1899879838786795
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.0143769406924866,
+              "per_date": -0.017818862858787615,
+              "difference": -0.0034419221663010147,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.02334901293341657,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.0007783004311138861
+              },
+              "weight_identity_error": 1.214306433183765e-17
+            },
+            "v15": {
+              "per_game": -0.021418790173237334,
+              "per_date": -0.026096797184404663,
+              "difference": -0.004678007011167329,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.043887125318511466,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.0014629041772837165
+              },
+              "weight_identity_error": 2.7755575615628914e-17
+            }
+          }
+        },
+        "joint_log": {
+          "n": 6,
+          "dates": 5,
+          "models": {
+            "day0": {
+              "per_game": 0.6352338252196592,
+              "per_date": 0.6251357625347405
+            },
+            "week8": {
+              "per_game": 0.6060611107500934,
+              "per_date": 0.5890058563005494
+            },
+            "v15": {
+              "per_game": 0.591609915309955,
+              "per_date": 0.5720406533637841
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.02917271446956582,
+              "per_date": -0.0361299062341911,
+              "difference": -0.006957191764625281,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.047163996156956545,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.0015721332052318858
+              },
+              "weight_identity_error": 3.729655473350135e-17
+            },
+            "v15": {
+              "per_game": -0.04362390990970422,
+              "per_date": -0.05309510917095639,
+              "difference": -0.009471199261252172,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.08917249957299,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.002972416652433002
+              },
+              "weight_identity_error": 4.683753385137379e-17
+            }
+          }
+        },
+        "push_brier": {
+          "n": 6,
+          "dates": 5,
+          "models": {
+            "day0": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "week8": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 5,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": -0.1333333333333333,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 5,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": -0.1333333333333333,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 6,
+          "dates": 5,
+          "models": {
+            "day0": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "week8": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 5,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": -0.1333333333333333,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 5,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-12",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": -0.1333333333333333,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "conditional_brier": {
+          "n": 6,
+          "dates": 5,
+          "models": {
+            "day0": {
+              "per_game": 0.2211240221561981,
+              "per_date": 0.21608478106308415
+            },
+            "week8": {
+              "per_game": 0.20674708146371149,
+              "per_date": 0.19826591820429654
+            },
+            "v15": {
+              "per_game": 0.19970523198296075,
+              "per_date": 0.1899879838786795
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.014376940692486628,
+              "per_date": -0.017818862858787615,
+              "difference": -0.003441922166300987,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.02334901293341654,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.0007783004311138851
+              },
+              "weight_identity_error": 2.1250362580715887e-17
+            },
+            "v15": {
+              "per_game": -0.021418790173237362,
+              "per_date": -0.026096797184404663,
+              "difference": -0.004678007011167301,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.043887125318511494,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.0014629041772837173
+              },
+              "weight_identity_error": 1.734723475976807e-18
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 6,
+          "dates": 5,
+          "models": {
+            "day0": {
+              "per_game": 0.6352338252196592,
+              "per_date": 0.6251357625347405
+            },
+            "week8": {
+              "per_game": 0.6060611107500934,
+              "per_date": 0.5890058563005494
+            },
+            "v15": {
+              "per_game": 0.591609915309955,
+              "per_date": 0.5720406533637841
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": -0.02917271446956582,
+              "per_date": -0.0361299062341911,
+              "difference": -0.006957191764625281,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.047163996156956545,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.0015721332052318858
+              },
+              "weight_identity_error": 3.729655473350135e-17
+            },
+            "v15": {
+              "per_game": -0.04362390990970422,
+              "per_date": -0.05309510917095639,
+              "difference": -0.009471199261252172,
+              "date_positive": 1,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-19",
+                "games": 1,
+                "paired_delta": -0.08917249957299,
+                "date_weight_shift": 0.033333333333333354,
+                "contribution": -0.002972416652433002
+              },
+              "weight_identity_error": 4.683753385137379e-17
+            }
+          }
+        }
+      },
+      "6.5": {
+        "ordered": {
+          "n": 31,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.24768483885847897,
+              "per_date": 0.24626727606328425
+            },
+            "week8": {
+              "per_game": 0.24851534915079743,
+              "per_date": 0.24844801730478513
+            },
+            "v15": {
+              "per_game": 0.2531206192287608,
+              "per_date": 0.2496364618420797
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0008305102923184537,
+              "per_date": 0.0021807412415008887,
+              "difference": 0.001350230949182435,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": 0.05251305270859086,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": 0.004140814192075264
+              },
+              "weight_identity_error": 2.7321894746634712e-17
+            },
+            "v15": {
+              "per_game": 0.005435780370281806,
+              "per_date": 0.0033691857787954416,
+              "difference": -0.002066594591486365,
+              "date_positive": 5,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": -0.04989576212059213,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": -0.003934432855387192
+              },
+              "weight_identity_error": 3.209238430557093e-17
+            }
+          }
+        },
+        "joint_log": {
+          "n": 31,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.6885194369869007,
+              "per_date": 0.6856802687671696
+            },
+            "week8": {
+              "per_game": 0.6901926371196063,
+              "per_date": 0.6899968198684122
+            },
+            "v15": {
+              "per_game": 0.6994205974475729,
+              "per_date": 0.6924163053623646
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0016732001327056656,
+              "per_date": 0.004316551101242627,
+              "difference": 0.0026433509685369616,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": 0.10521176701885748,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": 0.008296268367078367
+              },
+              "weight_identity_error": 9.063930161978817e-17
+            },
+            "v15": {
+              "per_game": 0.010901160460672243,
+              "per_date": 0.006736036595195061,
+              "difference": -0.004165123865477183,
+              "date_positive": 5,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": -0.10045531603422031,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": -0.007921207715960023
+              },
+              "weight_identity_error": 2.168404344971009e-17
+            }
+          }
+        },
+        "push_brier": {
+          "n": 31,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "week8": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 9,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-11",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": 0.04659498207885304,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 9,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-11",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": 0.04659498207885304,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "push_log": {
+          "n": 31,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "week8": {
+              "per_game": 0,
+              "per_date": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 9,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-11",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": 0.04659498207885304,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            },
+            "v15": {
+              "per_game": 0,
+              "per_date": 0,
+              "difference": 0,
+              "date_positive": 0,
+              "date_negative": 0,
+              "date_ties": 9,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-11",
+                "games": 2,
+                "paired_delta": 0,
+                "date_weight_shift": 0.04659498207885304,
+                "contribution": 0
+              },
+              "weight_identity_error": 0
+            }
+          }
+        },
+        "conditional_brier": {
+          "n": 31,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.24768483885847897,
+              "per_date": 0.2462672760632842
+            },
+            "week8": {
+              "per_game": 0.2485153491507974,
+              "per_date": 0.24844801730478513
+            },
+            "v15": {
+              "per_game": 0.25312061922876083,
+              "per_date": 0.2496364618420797
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.000830510292318426,
+              "per_date": 0.002180741241500944,
+              "difference": 0.0013502309491825182,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": 0.05251305270859094,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": 0.004140814192075271
+              },
+              "weight_identity_error": 5.377642775528102e-17
+            },
+            "v15": {
+              "per_game": 0.005435780370281862,
+              "per_date": 0.003369185778795497,
+              "difference": -0.002066594591486365,
+              "date_positive": 5,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": -0.049895762120592074,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": -0.003934432855387188
+              },
+              "weight_identity_error": 3.469446951953614e-17
+            }
+          }
+        },
+        "conditional_log": {
+          "n": 31,
+          "dates": 9,
+          "models": {
+            "day0": {
+              "per_game": 0.6885194369869007,
+              "per_date": 0.6856802687671696
+            },
+            "week8": {
+              "per_game": 0.6901926371196063,
+              "per_date": 0.6899968198684122
+            },
+            "v15": {
+              "per_game": 0.6994205974475729,
+              "per_date": 0.6924163053623646
+            }
+          },
+          "vs_day0": {
+            "week8": {
+              "per_game": 0.0016732001327056656,
+              "per_date": 0.004316551101242627,
+              "difference": 0.0026433509685369616,
+              "date_positive": 6,
+              "date_negative": 3,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": 0.10521176701885748,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": 0.008296268367078367
+              },
+              "weight_identity_error": 9.063930161978817e-17
+            },
+            "v15": {
+              "per_game": 0.010901160460672243,
+              "per_date": 0.006736036595195061,
+              "difference": -0.004165123865477183,
+              "date_positive": 5,
+              "date_negative": 4,
+              "date_ties": 0,
+              "sign_changes": false,
+              "max_weight_contribution": {
+                "date": "2026-12-13",
+                "games": 1,
+                "paired_delta": -0.10045531603422031,
+                "date_weight_shift": 0.07885304659498207,
+                "contribution": -0.007921207715960023
+              },
+              "weight_identity_error": 2.168404344971009e-17
+            }
+          }
+        }
+      }
+    },
+    "per_date_joint": [
+      {
+        "date": "2026-12-11",
+        "games": 4,
+        "avg": {
+          "day0": 0.7462602661108642,
+          "week8": 0.7845615676436377,
+          "v15": 0.7510787532819189
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "games": 13,
+        "avg": {
+          "day0": 0.7219332548203886,
+          "week8": 0.7770807056256063,
+          "v15": 0.720625272431778
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "games": 4,
+        "avg": {
+          "day0": 1.5292722573437105,
+          "week8": 1.0766514036328518,
+          "v15": 1.0812004609702015
+        }
+      },
+      {
+        "date": "2026-12-14",
+        "games": 5,
+        "avg": {
+          "day0": 0.7162657099139875,
+          "week8": 0.7413222542339526,
+          "v15": 0.7228609299068532
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "games": 11,
+        "avg": {
+          "day0": 0.7562486414153973,
+          "week8": 0.8006233717643512,
+          "v15": 0.780538239198481
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "games": 4,
+        "avg": {
+          "day0": 1.0621802734542931,
+          "week8": 0.9676081095293292,
+          "v15": 1.0254420832012876
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "games": 8,
+        "avg": {
+          "day0": 0.7370700741798352,
+          "week8": 0.7495948339562053,
+          "v15": 0.7370632247259274
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "games": 7,
+        "avg": {
+          "day0": 0.7210212138558819,
+          "week8": 0.73208501670155,
+          "v15": 0.7760454166095788
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "games": 9,
+        "avg": {
+          "day0": 0.9004324076253535,
+          "week8": 0.8680630400275281,
+          "v15": 0.8659356147291846
+        }
+      }
+    ],
+    "per_date_conditional_65": [
+      {
+        "date": "2026-12-11",
+        "games": 2,
+        "avg": {
+          "day0": 0.6825440311807489,
+          "week8": 0.6856719246039144,
+          "v15": 0.6435871138343869
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "games": 6,
+        "avg": {
+          "day0": 0.7050095447041139,
+          "week8": 0.742399487147385,
+          "v15": 0.6664285872078981
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "games": 1,
+        "avg": {
+          "day0": 0.6714061118832645,
+          "week8": 0.776617878902122,
+          "v15": 0.5709507958490442
+        }
+      },
+      {
+        "date": "2026-12-14",
+        "games": 2,
+        "avg": {
+          "day0": 0.6724015653767628,
+          "week8": 0.682628828500436,
+          "v15": 0.6606788798514114
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "games": 4,
+        "avg": {
+          "day0": 0.6846855437539343,
+          "week8": 0.6885063552749207,
+          "v15": 0.69978473255246
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "games": 2,
+        "avg": {
+          "day0": 0.6955719390006714,
+          "week8": 0.5979868374431996,
+          "v15": 0.8482935067218129
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "games": 5,
+        "avg": {
+          "day0": 0.6926424852350073,
+          "week8": 0.6757046250171681,
+          "v15": 0.7043258912041057
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "games": 5,
+        "avg": {
+          "day0": 0.6722047030987375,
+          "week8": 0.658011453934485,
+          "v15": 0.7358398505720845
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "games": 4,
+        "avg": {
+          "day0": 0.694656494671286,
+          "week8": 0.7024439879920786,
+          "v15": 0.7018573904680778
+        }
+      }
+    ]
+  },
+  "decision": {
+    "pooled": "Week 8 ordered-loss difference changes sign with equal-date weighting. Both Week 8 and V15 have lower joint log loss across the full 65 on both weightings.",
+    "exact_line": "Across 31 exact-6.5 decisions, Week 8 and V15 both trail Day-0 in conditional log loss and Brier under both weightings. Across 23 exact-6 decisions, V15 direction is better on both weightings and Week 8 direction worse on both. The exact-six push comparison is weight-sensitive.",
+    "exclusion_sensitivity": "After excluding the three exact-seven games, both models trail Day-0 on joint log loss under both weightings. Both conditional-log contrasts and both ordered-loss contrasts reverse signs with the change in weighting. On the two December 16 decisions remaining after exclusion, equal-date reweighting contributes -0.007590 for Week 8 and +0.011878 for V15 to the aggregate conditional-log contrasts.",
+    "limitation": "The date-weighted mean answers a different question than the game-weighted mean. The magnitudes give descriptive sensitivity on the same retrospective cohort. The study gives no new promotion or inference evidence."
+  },
+  "latest_schedule_watch": {
+    "latest_utc": "2026-12-29T21:02:30.979312Z",
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "n": 11,
+    "FUT": 11,
+    "changed_ids_teams_starts": 0,
+    "frozen_candidates": 11,
+    "exact_6_5": 6,
+    "feature_as_of": "2026-12-29T13:13:14Z"
+  },
+  "evidence_classes": {
+    "descriptive": "Frozen cohort weighting and cutoff diagnostics",
+    "retrospective": "65 previously verified finals, with zero new games",
+    "out_of_sample": "Unavailable as new evidence; this is a fully inspected historical cohort",
+    "prospective": "Existing December 29 candidates remain FUT and native outcomes sealed",
+    "actual_cash": "Unavailable and excluded",
+    "quote_returns": "Unavailable because original quote/issuance chronology is unresolved"
+  },
+  "cross_pr": "PR #80 established historical puck-line V1 anchor parity for its own separate cohort. Its result is read-only context and supplies zero games to this totals record. PR #94 checked for routing only.",
+  "plan_update": {
+    "A3_originals": "Structural binary and exact originals remain scorable only once original files and timestamps are recovered. The candidate in the authorized Library is still pending byte verification.",
+    "A3_push_and_direction": "Add the two weighting estimands as a sensitivity of the established retrospective 65. Keep the Week 8+ lead decision and Day-0 comparator. Preserve the exact-6.5 prospective design.",
+    "A3_external": "December 26–28 remains 25/25 verified. December 21 games 2026020588 and 2026020589 were covered in their separate external research comparison. Await eligible finals for the frozen December 29 publisher panel.",
+    "A3_native": "Eleven candidates through December 29, all FUT at the latest official watch, six exact 6.5. Sixteen candidate games across the two dates, ten exact 6.5. Existing 13:13:14 UTC December 29 feature cutoff. Verify actual starts from 18:00 CT and preserve January 17 and February 14 seals.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "At and after the 18:00 CT first scheduled group verify official actual start evidence. Continue exact archive recovery when workspace access permits. Grade the separate publisher panel only after all eligible finals pass."
+  },
+  "validation": {
+    "official_unique_ids_matched": 65,
+    "numerical_ordered_and_log_agreement": 6.190499224345558e-10,
+    "joint_probability_decomposition_abs_residual": 2.220446049250313e-16,
+    "archived_probability_total_abs_residual": 1.000000082740371e-10,
+    "latest_watch_unchanged_11": true
+  },
+  "accounting": {
+    "night_20261228_verified_slots": 9,
+    "preceding_dec28_06ct_receipt": "Missing",
+    "new_slots_this_run": 0,
+    "new_scored_games": 0
+  },
+  "delivery": "One additive PR #99 research artifact. Verify the remote bytes and exact key, and report CI separately.",
+  "commits_ahead_before": 191
+}
