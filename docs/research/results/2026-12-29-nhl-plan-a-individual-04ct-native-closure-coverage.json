@@ -1,0 +1,173 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "slot_ct": "2026-12-29T04:00:00-06:00",
+  "run_type": "04 CT work-mode addendum",
+  "scope": "A3.12 individual NHL prospective closeout readiness using synthetic cases only.",
+  "pr99_head_before": "a4c3a07958146ff41cf7ab1c9846fdc15c76e2b7",
+  "pr99_original_anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "anchor_commits_ahead": 99,
+  "reference_heads": {
+    "PR80": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-calendar-audit.json",
+      "commit": "64bf3ccdd78b6a81f1e06c16990b5fb158d769d5",
+      "sha256": "c1795644027456d761d2e7f9169483739f6a8e35f6b40f2c73c0654b3b79087b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-anchor-seasonal-calibration.json",
+      "commit": "a4c3a07958146ff41cf7ab1c9846fdc15c76e2b7",
+      "sha256": "d9e9764cb2e0f516dcf67dc20450fe35a98227655dad460de368fede540cc1b3"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_closeout_identity.py",
+      "commit": "a4c3a07958146ff41cf7ab1c9846fdc15c76e2b7",
+      "sha256": "5b7dc5371bffae36559047fc499ce16a69b9b4ee5e0e90fedee09e1044ae038b"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_windows_20261221.py",
+      "commit": "a4c3a07958146ff41cf7ab1c9846fdc15c76e2b7",
+      "sha256": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+      "sha256": "aaacc006285eacc19d8b2e17760280aa4722983ffc21192b67d1c99ffd751cd9"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    }
+  ],
+  "objective": "Verify that complete, officially adjudicated schedule membership determines the scoring denominator in both sealed native totals studies, including missing pairs, cancellations, boundary reschedules and games added to the original schedule.",
+  "baseline": "The existing scorer takes one adjudicated forecast/outcome per eligible physical game and an explicit caller-supplied coverage-closed flag. A second guard already normalizes duplicate game IDs. Both files are pinned and unchanged. The new coverage check verifies the original and reconciled schedule sets and supplies the closure flag only after coverage validation.",
+  "model_and_chronology": {
+    "Day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "V15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "authority": "Week 8 Structural is still the research lead on supported regular-season Week 8+ comparisons. The two sealed Day-0/V15 protocols retain their original roles.",
+    "requirement": "Native admission continues to require immutable pregame receipt, earlier-date feature history, exact released model and market projection, and confirmed actual start, original valid line and official final. These remain adjudicated source checks, separate from the coverage guard."
+  },
+  "populations": {
+    "ordered": {
+      "first": "2026-12-21",
+      "last": "2027-01-17",
+      "frozen_schedule_games": 191,
+      "eligibility": "Complete Day-0 and V15 pair at same original totals line"
+    },
+    "exact_6_5": {
+      "first": "2026-12-21",
+      "last": "2027-02-14",
+      "frozen_schedule_games": 344,
+      "eligibility": "Complete pair at exact 6.5"
+    },
+    "live_enrollment": {
+      "asof_ct": "2026-12-29 04:21:36 CT",
+      "today_native": [
+        0,
+        11
+      ],
+      "through_dec28": [
+        5,
+        41
+      ],
+      "exact_6_5": 4,
+      "first_scheduled_start_ct": "18:00"
+    },
+    "newly_scored_real_games": 0
+  },
+  "method": "Require every verified NHL league date including empty dates, all originally scheduled IDs represented in the reconciled final schedule, and exactly one terminal disposition per reconciled physical game. Use the verified played league date. Carry cancellations, newly scheduled games, postponed games moved outside the window and missing pairs explicitly. Only admitted games can have a scoring row, with matching physical ID and played date. `wrong_line` is a permitted exclusion only for exact 6.5. Apply the existing scorer and verify its denominator equals admitted coverage. The caller still verifies official schedule and original receipt bytes and chooses the valid earliest pair.",
+  "tests": {
+    "tested_assertions": 52,
+    "rejection_cases": 36,
+    "scenarios": [
+      {
+        "ordered": true,
+        "intact_count": 2,
+        "denominator": {
+          "games": 5,
+          "initial_games": 4,
+          "added_ids": [
+            "2099020005"
+          ],
+          "days": 28,
+          "dispositions": {
+            "admitted": 2,
+            "canceled": 1,
+            "missing_pair": 1,
+            "outside_window": 1
+          }
+        },
+        "one_game_paired_delta": -0.19999999999999996,
+        "metric_reproduced": true
+      },
+      {
+        "ordered": false,
+        "intact_count": 2,
+        "denominator": {
+          "games": 5,
+          "initial_games": 4,
+          "added_ids": [
+            "2099020005"
+          ],
+          "days": 56,
+          "dispositions": {
+            "admitted": 2,
+            "canceled": 1,
+            "missing_pair": 1,
+            "timing_failed": 1
+          }
+        },
+        "one_game_paired_delta": -0.19999999999999996,
+        "metric_reproduced": true
+      }
+    ],
+    "original_identity_sha": "5b7dc5371bffae36559047fc499ce16a69b9b4ee5e0e90fedee09e1044ae038b",
+    "original_window_sha": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383",
+    "coverage_module_sha": "692b450dfca35e05c089b44008a61b5d31a082387d803f6bc6dfc71b36f04863",
+    "fixture": "All scores, team-independent synthetic game IDs and alternate dispositions are synthetic. No real prospective outcomes or prices were read. At a one-game synthetic score of Over 6.5, P(Over) moves from 0.4 to 0.6 and each normalized score difference is -0.2, with no interval. Two synthetic opposite outcomes produce a paired mean of zero. The registered scorer agrees exactly on all original outputs after successful coverage reconciliation.",
+    "script": {
+      "path": "scripts/research/nhl_plan_a_individual_closeout_coverage.py",
+      "sha256": "692b450dfca35e05c089b44008a61b5d31a082387d803f6bc6dfc71b36f04863",
+      "call": "close(schedule_rows, adjudications, initial_ids=..., verified_league_dates=..., through=..., ordered=...)",
+      "behavior": "Read-only research function. No runner, scheduler or production dependency.",
+      "commit": "0d3366a7e3d996112ee5b137a651fa11ae354a96"
+    }
+  },
+  "interpretation": "In the synthetic fixture, the same postponed physical game is outside the January 17 window and remains in the February 14 window if officially played there. A missing row, unknown date, duplicate game or scored exclusion fails before the existing metric function. This closes a research readiness check, not a study endpoint.",
+  "plan": {
+    "A3_11": "December 29 frozen 11-game publisher panel awaits official actual starts and final results. Seven December 28 primary comparisons were graded earlier.",
+    "A3_12": "Coverage closeout check validated. The native January 17 and February 14 studies remain sealed. Continue original pregame receipts and recovery of original December 15/16 Week 8 output bytes and December 21 feature bytes. The requested December 21 games were resolved earlier.",
+    "A4": "Original approval, exposure, market timing and independent validation remain required.",
+    "A5": "Original dated v0.1 rules, dispatch order, original prices and timed issuance remain required."
+  },
+  "next": "Check new same-line Dec 29 native pairs before each scheduled start, starting at 6 PM CT. Verify actual starts and finals before grading the external panel. Use the coverage function after the registered native endpoint is reached and official receipt reconciliation is complete.",
+  "unavailable": "New native score, calibration difference, uncertainty, return or actual cash measures are unavailable. Synthetic scores verify the software gates only."
+}
