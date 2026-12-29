@@ -309,3 +309,12 @@ The [5 AM checkpoint](night-20261228/CHECKPOINT_0500.md) at 747bf5dcffd792ed2eea
 Manual04:45reference trace and04:53synthetic24-group bridge are reconciled separately,not new5AMtests or model games. Bridge exactGitHubrepeat verified31retrieved files/29imported modules;one fictional grade and zero actual grades. A later source-read failed to start after executor disconnect;5AM connection probe recovered,with no replayed suite or retroactive pass.
 
 N28-02 original execution and actualN28-04 prospective admission remain open. At6AM refresh scoped metadata and reconcile the entire night against the same plan;2AM remains unverified. Preserve all39 formal statuses,2,632 historical pairs,154 retrospective captures(65+89unpooled),four pending Dec28 finals and zero certified untouched pairs. Page retains both headings,dated manual notes and previous-night summary until close. No release,PlanA or operational change.
+
+
+## December 29 manual original-fit lookup — gate unchanged
+
+The [bounded lookup review](manual-20261228/FIT_SOURCE_LOOKUP_REVIEW.md) at f541768de98b000d4549bc7ecbbc8938da69b0c7 records two successful ranked batches of20snippets each (2 and4distinct files),zero new qualifying original execution records,andunexamined continuation pages. No source bodies/workbook/package inventories/cohorts orcompleted suites were reread/run. One file-type-filter request failed at argument binding and supplied no results; retry without it succeeded.
+
+The initial UTC creation cutoff excluded a known workbook uploadedOct8 03:19UTC,which isOct7 22:19Central. Unfiltered retry corrected scope. Library upload metadata isnotoriginal fit/selection timing;nonexhaustive search isnotabsence proof. Known workbook/secondary catalog/later betsheet/unrelated code didnotadvanceoriginal executed membership/selection,nested folds orhistoricaltiming. NamedGambling chats remain unaccessed.
+
+Manual05:05Central,not6AM. Latestverifiedscheduled5AM;sourceinventory lastobserved04:57:40unchanged;2AMunverified. At6AMrefresh scoped sources and reconcile same night,allmanualwork countedonce. Preserve all39statuses,2632historical/154retrospective(65+89unpooled)/fourpending/zerountouched andallfrozenreleases/PlanA. No newactualmetrics,tests,promotion oroperationalchange.
