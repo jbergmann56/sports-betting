@@ -2,7 +2,7 @@
   "protocol": "NBA_MIXED_HISTORY_COMPOSITION_ACCEPTANCE_V1",
   "night_id": "20261228",
   "run_kind": "MANUAL_CONNECTED_REVIEW_AFTER_3AM",
-  "specification_commit": "f8ab04e18262ab4802ee1c882f4349209d2105bc",
+  "specification_commit": "c022e589cb04cc455e529e8d66ca784b40480c25",
   "implementation_status": "NOT_IMPLEMENTED",
   "execution_status": "NOT_RUN_EXECUTOR_OFFLINE",
   "new_python_test_groups_passed": 0,
