@@ -1,0 +1,790 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T19:54:42.892Z",
+  "type": "A3 closing-slot supplement. Independent December 21 non-price feature reconstruction from twelve SHA-verified official schedule files.",
+  "verified_head_before": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 181,
+  "reference_heads": {
+    "PR80_start": "e6422eaa26fad8360abd09f6b6b1b05e59f9d9ce",
+    "PR80_latest": "c3be3084ee83203ea9869acea2a331f23acc06f2",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-history-cutoff-1345ct.json",
+      "commit": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+      "sha256": "efd2e04d77581a7631fdcabae9cb1e5e04d5b1ede740ebae5296157faed64031"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1331ct.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "5537d57c82233a1a1a2c5d50eaab657031850abe8da3c96fb9034a14d565929b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_history_schedules.zip",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "blob_sha": "711c3b50187fb51dc585ec9fd3a0b1b5d08acfb3",
+      "bytes": 111664,
+      "sha256": "11529e1db4d6ab98f3b6ed43e0b84b937343b21247b45c917b4776fc82714fb0"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_history_manifest.json",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "5e99761263ddcf5256905920d877cec2e5b051d4ec18ef9031a690fe2d7d61fe"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_features_games.csv",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "ebee1f5ee47299aa83d35f9253b03b4483a52d281ba597fdb725dce14fd13c25"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-features.md",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "e356e6400ff6c8993726196bbc6442f6626dacf1d48db59afa45fbf8075aedb2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-feature-protocol.md",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "1933bf52aa6e01e9608d13cfadc01b8b2cf421612f43ded128e685cec1e94810"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "commit": "3f9a6ae3ed34971b38eb255d40cfbb884caedc92",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-native-freeze.md",
+      "commit": "e6422eaa26fad8360abd09f6b6b1b05e59f9d9ce",
+      "sha256": "8032bb77c0940af53124d752b8e62dfa683782ebe63adc7cf0cd00a4f537dab9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_features.py",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "1fb2c9f07641c1b63acc26f8526e59dc15bebf936913b166c1f0a97a7d758c79"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage.py",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "c48f187458be7127519487262ed49cd3a1e4d2aaca58ff5ff6447e7b15a054b3"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-native-recovery.md",
+      "commit": "e6422eaa26fad8360abd09f6b6b1b05e59f9d9ce",
+      "sha256": "b43d304fa5aff78caf72f69fc9ac44c2eecba4064d721192406198b5674f9716"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/oct28_seasonal.py",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "4c410e0b1d301be691d015d7508eca77b7fb8346004a90e84221ab82266391a8"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-base-training-results.md",
+      "commit": "c3be3084ee83203ea9869acea2a331f23acc06f2",
+      "sha256": "860744ee6941383f593d09eb9f713b1df58d4198fe1b198b18d7e1e8323ee3bf"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "c3be3084ee83203ea9869acea2a331f23acc06f2",
+      "sha256": "0c2f3046edd784270e817deedde5c4d9460ea75df72e12c91e5e0d2c50eb451f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T194256Z.csv",
+      "commit": "c3be3084ee83203ea9869acea2a331f23acc06f2",
+      "sha256": "58266bae73c78a6c3c066892790365fcc9510c6dc875e79607697d5bf148b862"
+    }
+  ],
+  "objective": "Determine whether sufficient official prior-date history can reconstruct the history and calendar portion of the missing December 21 V15 feature rows, with the same feature definitions independently verified on the 35 pinned December controls. Preserve and distinguish the missing original file.",
+  "population": {
+    "recovered_schedule_inputs": 584,
+    "through_league_date": "2026-12-20",
+    "from_league_date": "2026-09-29",
+    "league_game_type": "NHL regular season, official statuses OFF or FINAL, ties disallowed after settlement",
+    "prefix_558": 558,
+    "tail_previously_independently_verified": 26,
+    "reg_ot_so": {
+      "OT": 88,
+      "REG": 451,
+      "SO": 45
+    },
+    "control_dates": "December 14–18, 2026",
+    "exact_selected_control_games": 35,
+    "control_values": 280,
+    "target_dec21_games": 5,
+    "target_team_history_windows": 10,
+    "target_last10_positions": 100,
+    "target_prior_last10_unique_ids": 87,
+    "native_target_outcomes_opened": 0,
+    "new_forecasts": 0
+  },
+  "release": {
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "scope": "Use V15 feature definitions to check only the six history-derived fields and two fixed date and contract-type flags. Compare to the exact saved V15 historical input audit rows. Day-0 comparisons and the original first-pair probabilities are retained.",
+    "feature_cutoff_exclusive": "2026-12-21",
+    "feature_file_expected_sha256": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31",
+    "original_history_expected_sha256": "c50b39b5cf13cd30bd9f8a934bb7d783d73f44e99f5397900aaf92aee99b3f6d",
+    "saved_snapshot_timestamp_utc": "2026-12-21T16:04:29.373357Z",
+    "quote_cutoff": "Unknown original quote observation time. Only the archived exact total line is carried forward. No model probability or inferred quote inputs are generated.",
+    "feature_columns": [
+      "raw10_env",
+      "scoring_accel",
+      "home_match_env",
+      "away_match_env",
+      "srs_sum",
+      "abs_srs_diff",
+      "rest_diff",
+      "b2b_count",
+      "week1_7",
+      "postseason",
+      "market_total_line",
+      "market_no_vig_over_p"
+    ],
+    "per_column_status": {
+      "raw10_env": "independent non-price reconstruction from dated NHL schedule files",
+      "scoring_accel": "independent non-price reconstruction from dated NHL schedule files",
+      "home_match_env": "independent non-price reconstruction from dated NHL schedule files",
+      "away_match_env": "independent non-price reconstruction from dated NHL schedule files",
+      "srs_sum": "original December 21 input not verified",
+      "abs_srs_diff": "original December 21 input not verified",
+      "rest_diff": "independent non-price reconstruction from dated NHL schedule files",
+      "b2b_count": "independent non-price reconstruction from dated NHL schedule files",
+      "week1_7": "independent non-price reconstruction from dated NHL schedule files",
+      "postseason": "independent non-price reconstruction from dated NHL schedule files",
+      "market_total_line": "exact original line from preserved forecast ledger",
+      "market_no_vig_over_p": "original December 21 input not verified"
+    }
+  },
+  "method": [
+    "Retrieve the already committed official weekly schedule ZIP as Base64 at the exact reference SHA. Decode locally in memory, read the archive directory, extract only the twelve manifest-named JSON members using stored or DEFLATE decoding, check SHA-256 and declared sizes and parse their official league schedules. Check number, phase, game type, dates, teams, regular-season scope, contiguous unique IDs, final states and nonnegative integer scores. Read no archive executables and write no extracted payloads.",
+    "Verify the 26-game December 18–20 bridge against the previously checked official game summaries by exact NHL ID, league date, ordered teams, ending period and final score. Use completed games on league dates strictly earlier than the target date. Apply rolling last-five and last-ten final goals, include official shootout adjustment, and compute calendar-day rest from the last played NHL league date.",
+    "`raw10_env` is the half-sum of both teams' last-ten scoring and allowance rates. `scoring_accel` is the corresponding last-five environment minus raw10_env. The two team environments average each team's last-ten goals for and the opponent's last-ten goals against. `rest_diff` is home rest minus away rest, and `b2b_count` counts teams with one day of rest. Use published week1_7/postseason conventions and confirm both flags in comparable December control rows. Validate target-team history dates independently from these eight computed fields.",
+    "Reconcile all 35 transfer-selected December 14–18 control games on ordered matchup, league date and cutoffs. The 280 stored non-price values are the reference. Then reconstruct the same eight fields for the five December 21 original fixture IDs and preserve their exact original lines. Keep independent SRS inputs and the recorded normalized market covariate unknown unless the original source is recovered.",
+    "Test treating UTC start calendar date as the history selector with official league dates retained for calculation. It removes four prior-date games whose starts cross UTC midnight; those clubs are outside the ten December 21 target teams. This sensitivity diagnoses history membership alone, and does not establish parity of other features or original bytes."
+  ],
+  "findings": {
+    "archive": {
+      "sha256": "11529e1db4d6ab98f3b6ed43e0b84b937343b21247b45c917b4776fc82714fb0",
+      "bytes": 111664,
+      "verified_members": [
+        {
+          "file": "2026-09-28.json",
+          "bytes": 71563,
+          "sha256": "f523cb2d4df60c8daeaf8b8d6ea1753d7c7dcf531ead3112597563caf6a9f6f7"
+        },
+        {
+          "file": "2026-10-05.json",
+          "bytes": 86032,
+          "sha256": "18a72c8d0fd69cb679436ad7dd233667add3ec5f2211d4cdeeeaeb75d2ccc548"
+        },
+        {
+          "file": "2026-10-12.json",
+          "bytes": 91601,
+          "sha256": "075a44d7f075ef547c708850e167108925eea9f86baca4b16ad7e2c2849144b3"
+        },
+        {
+          "file": "2026-10-19.json",
+          "bytes": 88992,
+          "sha256": "31fbc1b4c4da8586a553f69c9d3b65bd7a9264c31a70440b16cac2958f37111d"
+        },
+        {
+          "file": "2026-10-26.json",
+          "bytes": 86638,
+          "sha256": "e4c4a7000df41b7e519939c6b977568a06d9cec45134c53018aae39b8a0834c5"
+        },
+        {
+          "file": "2026-11-02.json",
+          "bytes": 93770,
+          "sha256": "048d9fc6ebd2f89752b66600394100b3e5a8fea219998f8f7b003cf1cf4d446f"
+        },
+        {
+          "file": "2026-11-09.json",
+          "bytes": 88892,
+          "sha256": "b0319de67c242786577179a7276317c2e317ecd39c1f3e8c8c854d1f68131119"
+        },
+        {
+          "file": "2026-11-16.json",
+          "bytes": 86814,
+          "sha256": "512ec25dbf93fd674f45a4ae67774073bfda8b733a04b26684e9d698e139efe9"
+        },
+        {
+          "file": "2026-11-23.json",
+          "bytes": 95307,
+          "sha256": "a6675ffa5d4ec9b662499f0b7e804759ff95d246760a63db7fb421759f7bea8c"
+        },
+        {
+          "file": "2026-11-30.json",
+          "bytes": 96747,
+          "sha256": "11020c57517b39e39485f6b61ff7c848bdfae83c394951e8690a38572919d412"
+        },
+        {
+          "file": "2026-12-07.json",
+          "bytes": 91055,
+          "sha256": "646ced5fff1db0a1dee3434b0224e96da71e1d7aeaf402f8fcec4a18218237f0"
+        },
+        {
+          "file": "2026-12-14.json",
+          "bytes": 100258,
+          "sha256": "f4e7ac8311a12cb28a08e97df3d50a096da5c20914ce3d2bcbcfe07133d390df"
+        }
+      ],
+      "canonical_normalized_schedules_sha256": "29913f2cda255a359a3af3759ad033503820a40a503f1a63ce85ba4f4ecb1baf",
+      "normalized_history_projection_definition": "JSON of sorted [id,date,away,home,away_goals,home_goals,period,scheduled] arrays plus newline. This is the new factual projection hash, not the original history file digest."
+    },
+    "controls": {
+      "count": 280,
+      "max": 1.4432899320127035e-15,
+      "fields": {
+        "raw10_env": 8.881784197001252e-16,
+        "scoring_accel": 1.4432899320127035e-15,
+        "home_match_env": 4.440892098500626e-16,
+        "away_match_env": 4.440892098500626e-16,
+        "rest_diff": 0,
+        "b2b_count": 0,
+        "week1_7": 0,
+        "postseason": 0
+      }
+    },
+    "target_feature_values": [
+      {
+        "id": "2026020585",
+        "string": "WSH @ TOR",
+        "line": 6.5,
+        "scheduled": "2026-12-21T19:00:00Z",
+        "away": "WSH",
+        "home": "TOR",
+        "baseline": {
+          "a": {
+            "team": "WSH",
+            "history_games": 33,
+            "last_id": "2026020571",
+            "last_league_date": "2026-12-19",
+            "rest": 2,
+            "b2b": 0,
+            "GF5": 2.8,
+            "GA5": 2.6,
+            "GF10": 3.7,
+            "GA10": 2.3,
+            "last10": [
+              "2026020422",
+              "2026020439",
+              "2026020456",
+              "2026020468",
+              "2026020485",
+              "2026020509",
+              "2026020524",
+              "2026020546",
+              "2026020555",
+              "2026020571"
+            ]
+          },
+          "h": {
+            "team": "TOR",
+            "history_games": 37,
+            "last_id": "2026020570",
+            "last_league_date": "2026-12-19",
+            "rest": 2,
+            "b2b": 0,
+            "GF5": 2.2,
+            "GA5": 3.4,
+            "GF10": 2,
+            "GA10": 3.1,
+            "last10": [
+              "2026020420",
+              "2026020433",
+              "2026020448",
+              "2026020471",
+              "2026020497",
+              "2026020519",
+              "2026020529",
+              "2026020544",
+              "2026020553",
+              "2026020570"
+            ]
+          },
+          "features": {
+            "raw10_env": 5.55,
+            "scoring_accel": -0.04999999999999982,
+            "home_match_env": 2.15,
+            "away_match_env": 3.4000000000000004,
+            "rest_diff": 0,
+            "b2b_count": 0,
+            "week1_7": 0,
+            "postseason": 0
+          }
+        },
+        "naiveFeatures": {
+          "raw10_env": 5.55,
+          "scoring_accel": -0.04999999999999982,
+          "home_match_env": 2.15,
+          "away_match_env": 3.4000000000000004,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        },
+        "utc_filter_effect": {
+          "raw10_env": 0,
+          "scoring_accel": 0,
+          "home_match_env": 0,
+          "away_match_env": 0,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        }
+      },
+      {
+        "id": "2026020586",
+        "string": "STL @ FLA",
+        "line": 6.5,
+        "scheduled": "2026-12-22T00:00:00Z",
+        "away": "STL",
+        "home": "FLA",
+        "baseline": {
+          "a": {
+            "team": "STL",
+            "history_games": 37,
+            "last_id": "2026020571",
+            "last_league_date": "2026-12-19",
+            "rest": 2,
+            "b2b": 0,
+            "GF5": 3.4,
+            "GA5": 4.4,
+            "GF10": 3.3,
+            "GA10": 3.4,
+            "last10": [
+              "2026020446",
+              "2026020461",
+              "2026020477",
+              "2026020491",
+              "2026020507",
+              "2026020523",
+              "2026020530",
+              "2026020542",
+              "2026020551",
+              "2026020571"
+            ]
+          },
+          "h": {
+            "team": "FLA",
+            "history_games": 36,
+            "last_id": "2026020568",
+            "last_league_date": "2026-12-19",
+            "rest": 2,
+            "b2b": 0,
+            "GF5": 3.4,
+            "GA5": 2.6,
+            "GF10": 3.5,
+            "GA10": 2.6,
+            "last10": [
+              "2026020416",
+              "2026020438",
+              "2026020448",
+              "2026020465",
+              "2026020488",
+              "2026020503",
+              "2026020521",
+              "2026020532",
+              "2026020536",
+              "2026020568"
+            ]
+          },
+          "features": {
+            "raw10_env": 6.3999999999999995,
+            "scoring_accel": 0.5000000000000009,
+            "home_match_env": 3.45,
+            "away_match_env": 2.95,
+            "rest_diff": 0,
+            "b2b_count": 0,
+            "week1_7": 0,
+            "postseason": 0
+          }
+        },
+        "naiveFeatures": {
+          "raw10_env": 6.3999999999999995,
+          "scoring_accel": 0.5000000000000009,
+          "home_match_env": 3.45,
+          "away_match_env": 2.95,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        },
+        "utc_filter_effect": {
+          "raw10_env": 0,
+          "scoring_accel": 0,
+          "home_match_env": 0,
+          "away_match_env": 0,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        }
+      },
+      {
+        "id": "2026020587",
+        "string": "CBJ @ PHI",
+        "line": 6,
+        "scheduled": "2026-12-22T00:00:00Z",
+        "away": "CBJ",
+        "home": "PHI",
+        "baseline": {
+          "a": {
+            "team": "CBJ",
+            "history_games": 34,
+            "last_id": "2026020572",
+            "last_league_date": "2026-12-19",
+            "rest": 2,
+            "b2b": 0,
+            "GF5": 3,
+            "GA5": 4.6,
+            "GF10": 3.5,
+            "GA10": 3.5,
+            "last10": [
+              "2026020432",
+              "2026020453",
+              "2026020466",
+              "2026020483",
+              "2026020505",
+              "2026020515",
+              "2026020528",
+              "2026020541",
+              "2026020556",
+              "2026020572"
+            ]
+          },
+          "h": {
+            "team": "PHI",
+            "history_games": 38,
+            "last_id": "2026020576",
+            "last_league_date": "2026-12-20",
+            "rest": 1,
+            "b2b": 1,
+            "GF5": 4.2,
+            "GA5": 1.6,
+            "GF10": 3,
+            "GA10": 2.2,
+            "last10": [
+              "2026020423",
+              "2026020433",
+              "2026020452",
+              "2026020473",
+              "2026020492",
+              "2026020511",
+              "2026020532",
+              "2026020547",
+              "2026020562",
+              "2026020576"
+            ]
+          },
+          "features": {
+            "raw10_env": 6.1,
+            "scoring_accel": 0.6000000000000005,
+            "home_match_env": 3.25,
+            "away_match_env": 2.85,
+            "rest_diff": -1,
+            "b2b_count": 1,
+            "week1_7": 0,
+            "postseason": 0
+          }
+        },
+        "naiveFeatures": {
+          "raw10_env": 6.1,
+          "scoring_accel": 0.6000000000000005,
+          "home_match_env": 3.25,
+          "away_match_env": 2.85,
+          "rest_diff": -1,
+          "b2b_count": 1,
+          "week1_7": 0,
+          "postseason": 0
+        },
+        "utc_filter_effect": {
+          "raw10_env": 0,
+          "scoring_accel": 0,
+          "home_match_env": 0,
+          "away_match_env": 0,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        }
+      },
+      {
+        "id": "2026020588",
+        "string": "UTA @ VAN",
+        "line": 6.5,
+        "scheduled": "2026-12-22T02:00:00Z",
+        "away": "UTA",
+        "home": "VAN",
+        "baseline": {
+          "a": {
+            "team": "UTA",
+            "history_games": 38,
+            "last_id": "2026020569",
+            "last_league_date": "2026-12-19",
+            "rest": 2,
+            "b2b": 0,
+            "GF5": 3,
+            "GA5": 1.8,
+            "GF10": 2.7,
+            "GA10": 2.5,
+            "last10": [
+              "2026020435",
+              "2026020447",
+              "2026020458",
+              "2026020474",
+              "2026020507",
+              "2026020522",
+              "2026020534",
+              "2026020545",
+              "2026020558",
+              "2026020569"
+            ]
+          },
+          "h": {
+            "team": "VAN",
+            "history_games": 38,
+            "last_id": "2026020575",
+            "last_league_date": "2026-12-19",
+            "rest": 2,
+            "b2b": 0,
+            "GF5": 1.8,
+            "GA5": 3.6,
+            "GF10": 2,
+            "GA10": 4,
+            "last10": [
+              "2026020429",
+              "2026020439",
+              "2026020462",
+              "2026020475",
+              "2026020485",
+              "2026020508",
+              "2026020525",
+              "2026020535",
+              "2026020549",
+              "2026020575"
+            ]
+          },
+          "features": {
+            "raw10_env": 5.6,
+            "scoring_accel": -0.5,
+            "home_match_env": 2.25,
+            "away_match_env": 3.35,
+            "rest_diff": 0,
+            "b2b_count": 0,
+            "week1_7": 0,
+            "postseason": 0
+          }
+        },
+        "naiveFeatures": {
+          "raw10_env": 5.6,
+          "scoring_accel": -0.5,
+          "home_match_env": 2.25,
+          "away_match_env": 3.35,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        },
+        "utc_filter_effect": {
+          "raw10_env": 0,
+          "scoring_accel": 0,
+          "home_match_env": 0,
+          "away_match_env": 0,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        }
+      },
+      {
+        "id": "2026020589",
+        "string": "CAR @ VGK",
+        "line": 6.5,
+        "scheduled": "2026-12-22T03:00:00Z",
+        "away": "CAR",
+        "home": "VGK",
+        "baseline": {
+          "a": {
+            "team": "CAR",
+            "history_games": 35,
+            "last_id": "2026020565",
+            "last_league_date": "2026-12-18",
+            "rest": 3,
+            "b2b": 0,
+            "GF5": 3.8,
+            "GA5": 1.8,
+            "GF10": 3.9,
+            "GA10": 1.7,
+            "last10": [
+              "2026020421",
+              "2026020431",
+              "2026020453",
+              "2026020471",
+              "2026020490",
+              "2026020512",
+              "2026020527",
+              "2026020541",
+              "2026020558",
+              "2026020565"
+            ]
+          },
+          "h": {
+            "team": "VGK",
+            "history_games": 36,
+            "last_id": "2026020566",
+            "last_league_date": "2026-12-18",
+            "rest": 3,
+            "b2b": 0,
+            "GF5": 3,
+            "GA5": 3.8,
+            "GF10": 3.4,
+            "GA10": 3.2,
+            "last10": [
+              "2026020410",
+              "2026020415",
+              "2026020444",
+              "2026020458",
+              "2026020472",
+              "2026020486",
+              "2026020501",
+              "2026020519",
+              "2026020550",
+              "2026020566"
+            ]
+          },
+          "features": {
+            "raw10_env": 6.1,
+            "scoring_accel": 0.09999999999999964,
+            "home_match_env": 2.55,
+            "away_match_env": 3.55,
+            "rest_diff": 0,
+            "b2b_count": 0,
+            "week1_7": 0,
+            "postseason": 0
+          }
+        },
+        "naiveFeatures": {
+          "raw10_env": 6.1,
+          "scoring_accel": 0.09999999999999964,
+          "home_match_env": 2.55,
+          "away_match_env": 3.55,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        },
+        "utc_filter_effect": {
+          "raw10_env": 0,
+          "scoring_accel": 0,
+          "home_match_env": 0,
+          "away_match_env": 0,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0
+        }
+      }
+    ],
+    "candidate_reconstructed_nonprice_cells": 40,
+    "retained_exact_original_total_lines": 5,
+    "missing_cells_by_field": [
+      {
+        "field": "srs_sum",
+        "n": 5
+      },
+      {
+        "field": "abs_srs_diff",
+        "n": 5
+      },
+      {
+        "field": "market_no_vig_over_p",
+        "n": 5
+      }
+    ],
+    "utc_start_date_false_exclusions": [
+      {
+        "id": "2026020581",
+        "away": "NSH",
+        "home": "NJD"
+      },
+      {
+        "id": "2026020582",
+        "away": "NYR",
+        "home": "NYI"
+      },
+      {
+        "id": "2026020583",
+        "away": "ANA",
+        "home": "EDM"
+      },
+      {
+        "id": "2026020584",
+        "away": "SEA",
+        "home": "COL"
+      }
+    ],
+    "pregame_watch": {
+      "games": 11,
+      "future": 11,
+      "check_utc": "2026-12-29T19:42:59.549564+00:00",
+      "first_scheduled_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "tests": {
+    "zip_member_hashes_match_manifest": 12,
+    "unique_verified_historical_ids": 584,
+    "dec18_20_official_reports_crosscheck": 26,
+    "control_games": 35,
+    "per_team_control_last_league_date_matches": 70,
+    "control_fields": 280,
+    "maximum_reported_numeric_difference": 1.4432899320127035e-15,
+    "first_native_archive_lines_reconciled": 5,
+    "dec21_target_outcomes_used": 0,
+    "previous_receipt_verified_byte_identical": true
+  },
+  "decision": "Forty history and calendar values are independently reconstructed for the five December 21 matchups and five original lines are preserved. The three SRS and market input fields per game lack an independently verified reconstruction here. All original values still require the exact archive for byte-level confirmation. The schedule and control rows corroborate eligibility and the proposed input calculation. Preserve the frozen probabilities and native outcome seals.",
+  "current_gates": {
+    "A3_historical": "Prior-date official history and eight columns reconstructed. Exact Dec 15/16 Week 8 raw files and Dec 21 original feature bytes remain required.",
+    "A3_external": "December 26–28 independent panel remains checked 25/25. Dec 21 external grading includes requested game IDs 2026020588 and 2026020589, without opening either native target outcome for this feature audit. December 29 separate panel awaits actual starts and finals.",
+    "A3_native": "11 Dec 29 frozen candidates, six exact 6.5. Combined 16 candidates, ten exact 6.5. Dec 29 history feature cutoff 13:13:14 UTC. January 17 and February 14 outcome seals remain.",
+    "A4": "Original approval, exposure, market timing and independent validation remain open.",
+    "A5": "Dated v0.1 rules, dispatch and independently timed original quotes and forecasts remain open.",
+    "ref_update": "Latest #80 verified the five annual base fitting archives. That remains previously inspected historical fitting evidence and does not add an A3 forecast game or alter this December input check."
+  },
+  "next": "Verify December 29 actual-start clocks only after original first scheduled start at 18:00 CT, then grade separate external publishers after accepted official finals. Reopen search for original December feature/forecast bytes only when sources change. Preserve both native date seals. Next scheduled individual-job slot is December 29 22 CT.",
+  "limits": "History-input audit only. No native outcome, forecast score, fit, pricing performance, returns, cash or synchronization measurement. Exact scheduling archive bytes are verified, while the original separate December 21 feature object and prior history serialization are still unresolved. No original quote observation time or forecast dissemination inferred.",
+  "delivery": "Closing-slot continuation with this same key. Nine scheduled receipts verified and prior night missing 06 CT flagged. Verify one allowed addition, exact receipt bytes and SHA-256 and live head, and report CI separately."
+}
