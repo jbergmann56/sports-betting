@@ -1,0 +1,568 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T12:12:28.059Z",
+  "record_kind": "A3.12 research supplement. Same 06 CT slot. Reuses all 144 previously counted historical games.",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "verified_head_before": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+  "commits_ahead_before": 112,
+  "reference_heads": {
+    "PR80": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345",
+    "PR80_integer_inputs": "c9b607f5ad87938d0ea27e682c630eba1d56f165"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-issuance-audit.json",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "edfdc8aaa4b9f26378e217b8c1d99e92ee6ecbe818b05cbded3f6ad91b219084"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2316ct.json",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "1d70a961e2dd7b192fbd96d7f3a1a7bd56c461009dd1073eb415ac49e7968713"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "f4835b1b112bf4899d0d4c023c71b4adc0263242",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/integer_totals_predictions.csv",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "b338a4ed46af240218b232349fd7cdfa5295d8acb6542abc520804baa2c25565"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_pairs.csv",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-integer-totals-protocol.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "159847d530eefff28dd521e9ba42d9f8e02b37ec9123f4c53a474e3ac54a24bb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-integer-totals-results.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "12512c1df7bd77cf9baa43512899412e788b5ee34f304e27c2e02962322ec553"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-nov22-parity.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "c27367b40f94a9dfcdd628ed8c5bcab3e9b7074cce5539a4025afabd26006947"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "6ca183f8270b3a8ef6395dd198e92edfe6fe60d6746b49ce17c4d8bf1230bca3"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "631363fd28d166230ed05071060da00214ee96e19ed2fc77b3247f72edbaead7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T114824Z.csv",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "9ab3030f023a9ea169491379469efa1975b6eb43c13b9512b69256e6dd960a5b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-nov19-recovery.md",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "75e780fb04c7e0911bc93352754446d6e3752f839b079bd79092dae5e1e4face"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "ea861777c96b03fa438aa97badcfe4f607fb5d629f70757edeefc1b6cb9886c6"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "f08165514777077f8151292c58df871d6cd7f3e8267b9c3bac4a092a7b821354"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T120018Z.csv",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "f17e7ed6843a12090dcb73b945d96eab88451f64557a39f2adf8a9d35a8d386b"
+    }
+  ],
+  "objective": "Does the concentration of TIE_EXP's joint log-loss difference at 7.0 persist under the normalized ranked probability score? Use the ordered native totals protocol's scoring definition to compare the same historical games. This is exploratory, after inspecting the earlier log-loss results.",
+  "releases": {
+    "DAY0": "NHL-DAY0-OU-PRIOR-SEASONS-v1, K=200, prior season refit",
+    "EXP": "Historical expanding structural count refit",
+    "TIE_EXP": "Same historical expanding mean with a tied-regulation adjustment",
+    "native": {
+      "day0": [
+        "NHL-ML-DAY0-V1-2026-10-25",
+        "NHL-PL-DAY0-V1-2026-10-25",
+        "NHL-OU-DAY0-V1-2026-10-25"
+      ],
+      "week8": "Frozen V11 Legacy SegmentChampion, Week 8 Structural research lead for regular-season Week 8+",
+      "V15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, totals only",
+      "original_V15_binary_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff"
+    }
+  },
+  "population": {
+    "range": [
+      "2023-11-28",
+      "2025-04-14"
+    ],
+    "locked_roster_sha256": "4217d6f7ac08abd6cd7aa1251d07fa7fa7aa08545bd0c07e3cb1ae1eba48b85b",
+    "roster_path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+    "n": 144,
+    "dates": 20,
+    "weeks": 14,
+    "pushes": 7,
+    "new_games": 0,
+    "issuance_verified": 0,
+    "selection": "Of the 163 primary historical games on #80, retain the 144 regular-season games passing the Phase 2 24-hour league input screen. Exclude 12 playoff games and seven games with late inputs. Prior-date inputs and original archived capture before scheduled and book start. Assume earlier scheduled games older than the screen are complete. Keep exact OU market, line and capture edition. Match response SHA-256, official ID and date. One physical game per model. Preserve previously inspected seasons and original chronology. Day-0 training cutoff for the 2023–24 test was November 27, 2022 (1,563 games) and for 2024–25 was March 2, 2024 (1,576 games)."
+  },
+  "method": [
+    "RPS is half the sum of squared errors for the Under and Over indicators. On integer lines it equals one quarter of the squared push-status error plus one quarter of the squared error in probability Over minus probability Under. The second term is unconditional. Half-goal pushes are structurally zero and RPS equals binary Over Brier there.",
+    "Use equal game weights. A negative candidate-minus-Day-0 difference favors the candidate. Partition the pooled difference by exact line with its sample weight. Omit one Monday-start week at a time and report descriptive ranges. These are not intervals or tests of prospective superiority."
+  ],
+  "metrics": {
+    "all": {
+      "games": 144,
+      "dates": 20,
+      "weeks": 14,
+      "pushes": 7,
+      "models": {
+        "DAY0": {
+          "RPS": 0.24998236371691426,
+          "push": 0.011040170144290325,
+          "direction": 0.23894219357262378
+        },
+        "EXP": {
+          "RPS": 0.2501289833526299,
+          "push": 0.011155517126898287,
+          "direction": 0.23897346622573157
+        },
+        "TIE_EXP": {
+          "RPS": 0.24911386934867183,
+          "push": 0.010776430506372036,
+          "direction": 0.23833743884229985
+        }
+      }
+    },
+    "byLine": {
+      "5.5": {
+        "games": 27,
+        "dates": 10,
+        "weeks": 9,
+        "pushes": 0,
+        "models": {
+          "DAY0": {
+            "RPS": 0.2550426904692931,
+            "push": 0,
+            "direction": 0.2550426904692931
+          },
+          "EXP": {
+            "RPS": 0.26383693952807696,
+            "push": 0,
+            "direction": 0.26383693952807696
+          },
+          "TIE_EXP": {
+            "RPS": 0.2590475503480138,
+            "push": 0,
+            "direction": 0.2590475503480138
+          }
+        }
+      },
+      "6.0": {
+        "games": 60,
+        "dates": 17,
+        "weeks": 12,
+        "pushes": 6,
+        "models": {
+          "DAY0": {
+            "RPS": 0.24586409052188823,
+            "push": 0.022506861366884942,
+            "direction": 0.22335722915500314
+          },
+          "EXP": {
+            "RPS": 0.2473355128170965,
+            "push": 0.0233676151308668,
+            "direction": 0.22396789768622974
+          },
+          "TIE_EXP": {
+            "RPS": 0.2466251795765198,
+            "push": 0.022520354264464033,
+            "direction": 0.22410482531205575
+          }
+        }
+      },
+      "6.5": {
+        "games": 52,
+        "dates": 18,
+        "weeks": 13,
+        "pushes": 0,
+        "models": {
+          "DAY0": {
+            "RPS": 0.2519738567041529,
+            "push": 0,
+            "direction": 0.2519738567041529
+          },
+          "EXP": {
+            "RPS": 0.2464697651331487,
+            "push": 0,
+            "direction": 0.2464697651331487
+          },
+          "TIE_EXP": {
+            "RPS": 0.2470449578687181,
+            "push": 0,
+            "direction": 0.2470449578687181
+          }
+        }
+      },
+      "7.0": {
+        "games": 5,
+        "dates": 3,
+        "weeks": 3,
+        "pushes": 1,
+        "models": {
+          "DAY0": {
+            "RPS": 0.2513643505271001,
+            "push": 0.04787456375294212,
+            "direction": 0.203489786774158
+          },
+          "EXP": {
+            "RPS": 0.2476835359142217,
+            "push": 0.0408675116842691,
+            "direction": 0.20681602422995266
+          },
+          "TIE_EXP": {
+            "RPS": 0.2468529486095709,
+            "push": 0.040116947409946216,
+            "direction": 0.20673600119962465
+          }
+        }
+      }
+    },
+    "byYear": {
+      "2024": {
+        "games": 66,
+        "dates": 9,
+        "weeks": 7,
+        "pushes": 4,
+        "models": {
+          "DAY0": {
+            "RPS": 0.25380524641918384,
+            "push": 0.013643804871435293,
+            "direction": 0.24016144154774852
+          },
+          "EXP": {
+            "RPS": 0.24808877468498514,
+            "push": 0.013228738879397087,
+            "direction": 0.23486003580558806
+          },
+          "TIE_EXP": {
+            "RPS": 0.2479855284595627,
+            "push": 0.013044697875394954,
+            "direction": 0.23494083058416781
+          }
+        }
+      },
+      "2025": {
+        "games": 78,
+        "dates": 11,
+        "weeks": 7,
+        "pushes": 3,
+        "models": {
+          "DAY0": {
+            "RPS": 0.24674761681499385,
+            "push": 0.008837094605936935,
+            "direction": 0.23791052220905684
+          },
+          "EXP": {
+            "RPS": 0.25185531376371395,
+            "push": 0.009401252567091617,
+            "direction": 0.24245406119662236
+          },
+          "TIE_EXP": {
+            "RPS": 0.25006861933176433,
+            "push": 0.008857127347968025,
+            "direction": 0.24121149198379618
+          }
+        }
+      }
+    },
+    "without_seven": {
+      "games": 139,
+      "dates": 20,
+      "weeks": 14,
+      "pushes": 6,
+      "models": {
+        "DAY0": {
+          "RPS": 0.2499326519611521,
+          "push": 0.009715191956928751,
+          "direction": 0.2402174600042233
+        },
+        "EXP": {
+          "RPS": 0.25021694908782444,
+          "push": 0.01008674034425905,
+          "direction": 0.2401302087435654
+        },
+        "TIE_EXP": {
+          "RPS": 0.2491951974328122,
+          "push": 0.00972101622926505,
+          "direction": 0.2394741812035472
+        }
+      }
+    },
+    "loo": {
+      "EXP": {
+        "delta": 0.00014661963571570137,
+        "min": -0.0035435922261228695,
+        "max": 0.002628012185876823,
+        "n_negative": 7,
+        "n": 14,
+        "by_week": [
+          [
+            "2023-11-27",
+            0.0017406410600371424
+          ],
+          [
+            "2023-12-04",
+            0.002628012185876823
+          ],
+          [
+            "2024-01-01",
+            0.0005868800489971758
+          ],
+          [
+            "2024-01-08",
+            -0.0035435922261228695
+          ],
+          [
+            "2024-01-15",
+            0.0015005775200216218
+          ],
+          [
+            "2024-02-12",
+            0.0010029007770854248
+          ],
+          [
+            "2024-03-04",
+            0.000010533942353448015
+          ],
+          [
+            "2024-09-30",
+            0.0005155633986509
+          ],
+          [
+            "2024-10-07",
+            -0.00003603664839363853
+          ],
+          [
+            "2024-11-11",
+            -0.0001627217440179217
+          ],
+          [
+            "2024-12-09",
+            -0.00031828920283620343
+          ],
+          [
+            "2024-12-23",
+            -0.0001974275424800357
+          ],
+          [
+            "2025-01-13",
+            -0.0007288367055544422
+          ],
+          [
+            "2025-04-14",
+            -0.0009990728697675054
+          ]
+        ]
+      },
+      "TIE_EXP": {
+        "delta": -0.0008684943682423069,
+        "min": -0.0031657200683767373,
+        "max": 0.0011606866093176985,
+        "n_negative": 12,
+        "n": 14,
+        "by_week": [
+          [
+            "2023-11-27",
+            0.0003772978802730556
+          ],
+          [
+            "2023-12-04",
+            0.0011606866093176985
+          ],
+          [
+            "2024-01-01",
+            -0.0006730957004445635
+          ],
+          [
+            "2024-01-08",
+            -0.0031657200683767373
+          ],
+          [
+            "2024-01-15",
+            -0.00018220914056529502
+          ],
+          [
+            "2024-02-12",
+            -0.00030023101187560665
+          ],
+          [
+            "2024-03-04",
+            -0.000836779002329556
+          ],
+          [
+            "2024-09-30",
+            -0.000653166343412541
+          ],
+          [
+            "2024-10-07",
+            -0.001118394168518804
+          ],
+          [
+            "2024-11-11",
+            -0.0011322911397370517
+          ],
+          [
+            "2024-12-09",
+            -0.0011670333188887458
+          ],
+          [
+            "2024-12-23",
+            -0.0014327090650808926
+          ],
+          [
+            "2025-01-13",
+            -0.0013389133587168557
+          ],
+          [
+            "2025-04-14",
+            -0.0017242505459058625
+          ]
+        ]
+      }
+    },
+    "details": {
+      "EXP": {
+        "5.5": 0.0016489216985219664,
+        "6.0": 0.0006130926230034695,
+        "6.5": -0.001987588622862571,
+        "7.0": -0.00012780606294716522
+      },
+      "TIE_EXP": {
+        "5.5": 0.0007509112272601333,
+        "6.0": 0.00031712043942986267,
+        "6.5": -0.0017798801350180935,
+        "7.0": -0.00015664589991420952
+      }
+    },
+    "half_line_games": 79,
+    "cells": 432,
+    "game_key_count": 144
+  },
+  "interpretation": {
+    "tie_RPS_improvement_share_at_7": 0.18036490004101657,
+    "tie_log_loss_improvement_share_at_7": 0.8835943218957314,
+    "tie_RPS_delta_without_7": -0.0007374545283398981,
+    "tie_RPS_push_fraction": 0.30367455168656415,
+    "summary": "Five games at 7.0 account for 18.04% of the RPS difference versus 88.36% of the joint log-loss difference. At 6.5 the RPS contribution is -0.001780. Changes at 5.5 and 6.0 offset most of it. The sign reverses by season and is unstable to omission of whole weeks. No release change supported."
+  },
+  "tests": {
+    "exact_unique_joins": 144,
+    "scored_vectors": 432,
+    "half_line_games": 79,
+    "independent_cumulative_score_checks": 12,
+    "maximum_abs_error": 1.6653345369377348e-16,
+    "rejected_mutations": [
+      "duplicate ID",
+      "date",
+      "total",
+      "capture time",
+      "response SHA-256"
+    ],
+    "result": "Passed original-join, probability-mass, half-line reduction, push and unconditional direction decomposition, and weighted line aggregation assertions."
+  },
+  "plan": {
+    "A3_11": "December 21 requested games resolved. December 29 external ML and projected goals share 11 games. Official actual starts and finals pending, first scheduled start 18 CT. No grades yet.",
+    "A3_12": "Historical RPS sensitivity complete on the verified 144-game cohort. Confirm original forecasts and feature files for December 15, 16 and 21 remain pending. As of the latest verified December 29 check at 06:00:28 CT, native enrollment is 0/11, first scheduled start 18 CT. Targeted saved-file search returned no new candidate. Through Dec 28 retain 5/41 verified pairs (four at 6.5). January 17 and February 14, 2027 endpoints sealed.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed.",
+    "checklist": [
+      {
+        "item": "Forecast comparison for the frozen releases",
+        "status": "Retrospective synthesis complete for available matches. Prospective validation open.",
+        "readout": "Day-0 ML/PL/OU V1 versus Week 8 Structural as the regular-season Week 8+ lead. V15 Conditional Count V6 for totals only. Exact-line push and conditional splits in the prior 23 CT references and supplement. Keep 35 games matched over five dates, overlapping 65-game ordered sample and 88 descriptive history separate. Require timestamped, release-specific original matches to extend."
+      },
+      {
+        "item": "Seasonal weights, recency and calibration",
+        "status": "Two reproducible day-50+ sensitivity studies complete",
+        "readout": "Same 2,937 games from 2023–24 through 2025–26. Home-win Brier improvement from prior-season strength 0.000780 pooled, with a reversal in 2025–26. Home margin by two improvement 0.000596, same sign all three folds. No clear totals shift. Generalization uncertain. Original Week 8 and archive labels preserved."
+      },
+      {
+        "item": "External benchmarks",
+        "status": "Dec 26–28 ML closed 25 of 25. Dec 29 enrollment open.",
+        "readout": "Earlier 22-game native/external comparison restricted to matched ML data. External total-goal projection comparison available as point MAE. Matched publisher PL and exact-total probability vectors unavailable for this panel."
+      },
+      {
+        "item": "Prospective native, ordered totals and 6.5",
+        "status": "Open and sealed",
+        "readout": "Dec 21–28 native coverage 5/41, four at 6.5. January 17 ordered Day-0/V15 window and February 14 exact-6.5 window. Later closure and original versioned evidence required. Apply protocol sparse-window rules. No new scoring."
+      },
+      {
+        "item": "Research disposition",
+        "status": "Retain existing comparison lead. A3 evidence gates open.",
+        "readout": "Independent holdout, original exact-line forecast timestamps and actual market cutoffs remain needed for a new release decision. The #80 source audit reinforces blocking worksheet-derived puck-line quotes for pricing evaluation."
+      }
+    ]
+  },
+  "unavailable": "No new issued, held-out or prospective performance. Return metrics, actual cash, synchronization and calibrated production results unavailable.",
+  "next": "Prioritize December 29 original same-run native exact-line receipts before scheduled and actual starts. Verify each actual start and official final before grading the external sample. Seek the November 19 original attachment and remaining December feature or forecast bytes only when new source evidence appears.",
+  "new_reference": "PR80 recovered a separate Nov 19 archive. All three rows of the original prior Nov 6 parity comparison used the later inputs, corroborating the previous #99 inference. Nov 19 individual V15 filled by replay was unscored in the original ledger, and the raw API attachment bytes remain unavailable. No independent paired outcomes or observations added here. Changed paths leave all 144 historical comparison inputs identical."
+}
