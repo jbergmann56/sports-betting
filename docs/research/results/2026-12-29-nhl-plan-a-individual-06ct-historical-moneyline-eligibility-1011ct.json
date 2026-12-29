@@ -1,0 +1,218 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T16:11:22.539Z",
+  "type": "Closing-slot A3 matched-market eligibility audit. Count the slot once.",
+  "verified_head_before": "03b692296d9d618d453fd31f52c120ea25ff9c86",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 156,
+  "reference_heads": {
+    "PR80": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "03b692296d9d618d453fd31f52c120ea25ff9c86",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "03b692296d9d618d453fd31f52c120ea25ff9c86",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "03b692296d9d618d453fd31f52c120ea25ff9c86",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-start-verification-preflight-1007ct.json",
+      "commit": "03b692296d9d618d453fd31f52c120ea25ff9c86",
+      "sha256": "beae4bcfbcd9c42418eb735f8602f3130f1d73ecc7f14a423147951a4a277562"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+      "sha256": "3e8df5b7fa12019a506eccc6afab8dac6594efb192fa650d39b23719857e8f11"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-early-normalization.md",
+      "commit": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+      "sha256": "a5bfbc6d68567b81a83a0d753907ab40c738e7ae2e7e9091dfce70ab105cf9f2"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/earlier_ml_counts.csv",
+      "commit": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+      "sha256": "ed6eb94f2f04bdb068a1d6166870ff55fed2bcec5cf915d5c98fb6058680e4ce"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/earlier_ml_derived.csv",
+      "commit": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+      "sha256": "7de1a2b7261312549e5b2457e2ed86e2ddfa841f48e50e4a702f9465a955224d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/october_named_sources.csv",
+      "commit": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+      "sha256": "953de40c8c6b94d61c18a15d465f897277f8f781a53ea9481720d593cd1ded7d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T155337Z.csv",
+      "commit": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+      "sha256": "45e48e56bcbb29afdc9717c361022f6472aa56cab8c8aba00d023b52c6553e99"
+    }
+  ],
+  "objective": "Verify whether the historical moneyline normalizations newly published at PR #80 supply an admissible external benchmark for A3 or time-matched evidence for A5. Validate exact math and chronology disposition separately.",
+  "population": "2,353 official game comparisons ending in 2021 and 2022 across the pinned V3/V13 historical sources, as verified in #80. The normalized research supplement is seven unique games dated June 25, 2021 through May 1, 2022, six regular-season Seattle games and one playoff game. The #80 inventory reconciles to 2,343 previously verified stored pairs, seven research-only derived pairs and three blocked cases.",
+  "method": "From original signed two-side closing terms in the pinned research ledger, map each American price to its raw implied probability and divide by the sum for that game. Use integer rational cross multiplication to verify both stored reduced exact fractions independently on each ID. Check rounded decimal agreement without rounding the source. Foreground comparisons require known eligible capture timing, matching original forecasts, exact market contract and verified official outcomes. Do not infer timing from valid arithmetic, a closing label, stored values, or a published final.",
+  "findings": {
+    "unique_ids": 7,
+    "exact_probabilities_reproduced": 14,
+    "max_decimal_difference": 4.411060405828948e-11,
+    "earliest": "2021-06-25",
+    "latest": "2022-05-01",
+    "coverage_by_type": {
+      "P": 1,
+      "R": 6
+    },
+    "dispositions": [
+      "UNSPECIFIED|UNKNOWN|BLOCKED"
+    ],
+    "counts_total": 2353,
+    "counts_by_status": {
+      "BLOCKED": 3,
+      "DERIVED_RESEARCH_ONLY": 7,
+      "VERIFIED_STORED": 2343
+    },
+    "result": [
+      {
+        "game_id": "2020030327",
+        "league_date": "2021-06-25",
+        "type": "P",
+        "decimal_difference": 7.32025551286597e-12,
+        "bookmaker": "UNSPECIFIED",
+        "capture": "UNKNOWN",
+        "replay": "BLOCKED"
+      },
+      {
+        "game_id": "2021020002",
+        "league_date": "2021-10-12",
+        "type": "R",
+        "decimal_difference": 4.411060405828948e-11,
+        "bookmaker": "UNSPECIFIED",
+        "capture": "UNKNOWN",
+        "replay": "BLOCKED"
+      },
+      {
+        "game_id": "2021020777",
+        "league_date": "2022-02-02",
+        "type": "R",
+        "decimal_difference": 2.3255841696823154e-12,
+        "bookmaker": "UNSPECIFIED",
+        "capture": "UNKNOWN",
+        "replay": "BLOCKED"
+      },
+      {
+        "game_id": "2021020902",
+        "league_date": "2022-03-08",
+        "type": "R",
+        "decimal_difference": 2.2390755916035232e-11,
+        "bookmaker": "UNSPECIFIED",
+        "capture": "UNKNOWN",
+        "replay": "BLOCKED"
+      },
+      {
+        "game_id": "2021020918",
+        "league_date": "2022-03-10",
+        "type": "R",
+        "decimal_difference": 2.6983193457397192e-11,
+        "bookmaker": "UNSPECIFIED",
+        "capture": "UNKNOWN",
+        "replay": "BLOCKED"
+      },
+      {
+        "game_id": "2021021245",
+        "league_date": "2022-04-22",
+        "type": "R",
+        "decimal_difference": 2.5622781674172757e-11,
+        "bookmaker": "UNSPECIFIED",
+        "capture": "UNKNOWN",
+        "replay": "BLOCKED"
+      },
+      {
+        "game_id": "2021021179",
+        "league_date": "2022-05-01",
+        "type": "R",
+        "decimal_difference": 3.15565351627356e-11,
+        "bookmaker": "UNSPECIFIED",
+        "capture": "UNKNOWN",
+        "replay": "BLOCKED"
+      }
+    ],
+    "watch": {
+      "total": 11,
+      "unique": 11,
+      "pregame": 11,
+      "changes": 0,
+      "latest": "2026-12-29T15:53:39.299000+00:00",
+      "first": "2026-12-30T00:00:00Z"
+    },
+    "all_search_lines_zero": true,
+    "eligible_new_comparison_pairs": 0
+  },
+  "coverage_diagnostic": {
+    "regular_season_complete_dates_before": 183,
+    "regular_season_complete_dates_if_derived_values_allowed": 189,
+    "regular_season_games_before": 1276,
+    "regular_season_games_if_derived_values_allowed": 1312,
+    "source_timing_inside_1312": {
+      "unknown_workbook_capture": 1259,
+      "bookmaker_unspecified_closing": 52,
+      "dated_multi_book_selection": 1
+    },
+    "note": "The increase is a descriptive complete-date normalization diagnostic. The seven rows add zero new original quote captures or original timed forecast matches. The original release inputs remain frozen and unfilled."
+  },
+  "native_release_clock": {
+    "release_ids": [
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    ],
+    "run": "NHL_V11_RESEARCH_2026-12-29_6796531045f2",
+    "feature_asof_utc": "2026-12-29T13:13:14Z",
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "frozen_dec29": 11,
+    "frozen_exact65_dec29": 6,
+    "across_dates": 16,
+    "across_dates_65": 10
+  },
+  "disposition": "All seven have unspecified bookmaker, unknown capture and blocked replay labels. No A3 comparison, A5 replay or independent validation observation admitted. Keep current research comparison hierarchy Week 8 Structural for regular-season Week 8+, Day-0 comparator, V15 totals only. The nine exact historical rule stems plus router search returned zero literal source matches in the reported 452 files. No completed registry recovery inferred.",
+  "plan": {
+    "a3_archival": "The original Dec 15 and 16 Week 8 forecast objects and Dec 21 original pregame feature member remain required. This source concerns early historical moneylines and adds no originals for these gaps.",
+    "a3_external": "December 26–28 publisher cohort graded 25/25; separate Dec 21 close includes 2026020588 and 2026020589. Dec 29 still has 11 publisher matches awaiting official starts and eligible finals.",
+    "a3_native": "11 unchanged Dec 29 FUT fixtures at 09:53:39 CT. Verify actual starts after 18 CT and preserve the January 17 ordered and February 14 exact-6.5 sealed endpoints.",
+    "a4": "Original approval, exposure, market timing and independent validation still required.",
+    "a5": "Original dated v0.1 rule payload, rules and dispatch chronology and issued time-matched forecast/quote receipts remain outstanding."
+  },
+  "availability": "Zero new admissible comparison pairs, scores, calibration, independent holdout or prospective observations, original quote receipts, returns or cash measures. No result of the normalization was inserted into a frozen model.",
+  "verification": "Read back latest #99 prior checkpoint unchanged. Reproduced all 14 probabilities exactly as rational numbers. Largest deviation from rounded published decimals is 4.42e-11. Summed all count groups and verified seven distinct IDs. Matched every latest Dec 29 official schedule projection row to the prior frozen identity and scheduled clock.",
+  "delivery": {
+    "previous_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52560056995
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52560056938
+      ]
+    ],
+    "current_night_nine_receipts_verified": true,
+    "previous_06_CT": "Unverified, missing receipt",
+    "next_scheduled_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Verify the 11 actual Dec 29 puck drops as official evidence becomes available after the first scheduled start. Once official finals and settlement qualify, score only the separate publisher panel. Keep both native windows sealed and wait for exact original archived members."
+}
