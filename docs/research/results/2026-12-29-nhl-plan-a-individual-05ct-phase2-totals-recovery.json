@@ -1,0 +1,502 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|05-CT",
+  "slot_ct": "2026-12-29T05:00:00-06:00",
+  "checked_utc": "2026-12-29T11:17:51.493Z",
+  "kind": "A3 work-mode supplement to the 05 CT individual slot. Count the slot once.",
+  "scope": "A3 individual NHL game totals, historical calibration and source recovery. Research only.",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "verified_head_before": "ad87fc54484bab7f3213df8b6127535412e856d0",
+  "commits_ahead_before": 107,
+  "script_commit": "2c3417dcde55e80bd95efd9676fa9f641a467827",
+  "reference_heads": {
+    "PR80_read_only": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "source_pins": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-full-panel-timing.json",
+      "commit": "ad87fc54484bab7f3213df8b6127535412e856d0",
+      "sha256": "30858cbf9c1f9458a878d46d17f2dcdcf3d4bd8be3c0624ac565264e9b9c848f"
+    },
+    {
+      "path": "scripts/research/nhl-plan-a-individual_phase2_totals_20261229.py",
+      "commit": "2c3417dcde55e80bd95efd9676fa9f641a467827",
+      "sha256": "f0cc312d370fed73c6969e1dd4e5ef60df81b476899ab779b0be152952c52e61"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-overlap.md",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "0db4db834492da427dd4d64f850da6391f629a053dd0ff73c9e62e17848a451f"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-original-training-sources.md",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "9fb1891ba40b93ddd6aa33d3ef16f223cbf6fd54c04a47d7eb3224056af8a4c2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "45cb9d154858aca4dd22d2c55c4dae3e60b35738251a779874eb77042dd328e7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_overlap_context.csv",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "a9a9f1edee3491e69c69e386c5d38a68d9902e6fef6ba7596f60ced7f0689a25"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_overlap_observations.csv",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "3822c4e60f4602dd1289abdc615ffc6e4460a67a8f2d6dbd5a5c312613f51a90"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_overlap_summary.csv",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "84a2f8e87068e2bb02d6c09864ca054f8faae97f8becab4d50c6bfef551b444f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T110154Z.csv",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "84ca24ea1b206fc494e5cbd8096114ec1cc3673cef16a3cc23b953f0a4e76e3c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_market_pairs.csv",
+      "commit": "3ef7a9ae4a2ecb1a600d92706d90bfb16b086a17",
+      "sha256": "79b2cf2195be4d63db9059fd9b5711ac36a136b6863b4018a50c34f2ac8cb419"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "ad87fc54484bab7f3213df8b6127535412e856d0",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "ad87fc54484bab7f3213df8b6127535412e856d0",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "ad87fc54484bab7f3213df8b6127535412e856d0",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "ad87fc54484bab7f3213df8b6127535412e856d0",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "ad87fc54484bab7f3213df8b6127535412e856d0",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "ad87fc54484bab7f3213df8b6127535412e856d0",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    }
+  ],
+  "research_question": "Does the saved historical seasonal adjustment to the count mean improve exact-line direction and push prediction separately? Can the original fitted inputs and test forecasts be independently reproduced from the October 28 research archive?",
+  "evidence_change": "The new #80 source lead identified the Phase 2 reference. Recovered the 25-entry NHL_PHASE2_RESEARCH_2026_10_28.zip separately from NHL_FORWARD_SCORE_AND_FREEZE_2026_10_28.zip in saved files. Their two sets of fitted parameter bytes agree. The original historic row-level input behind mu_center is v15_oos_clone_mu minus six. The saved T2 and T6 training mean for raw goals is 6.34215168208778, population SD 0.13358525804499052. The code and rows now identify that feature beyond the previous aggregate moment match.",
+  "chronology": "Historical regular-season master of 3,936. One-to-one join to 3,933 walk-forward games, with 3 unmatched master IDs excluded. Archived prior-season training boundary and game-date feature cutoff checked. Obtain scaling on the 2,621 games in seasons ending 2023 and 2024 only. Never refit on 2025. The 2024–25 test had previously been inspected. T5 and T6 were designed after inspecting early-season behavior. The primary T0 label is retained from the archive. It is a historical Poisson clone. The issued native V15 Conditional Count V6 comparison stays sealed. Original capture and pregame issuance are unverified for these historical model rows.",
+  "reproduction": "Load the pinned research module as a library via importlib.util.spec_from_file_location and call evaluate with the original Phase 2 ZIP, forward freeze ZIP, #80 day0_overlap_observations.csv and anchor_market_pairs.csv in that order. Only Python standard library required. No archive program was executed. Results are the replay object below. No private inputs redistributed.",
+  "design": [
+    "Keep the same 1,312 regular games at each fixed hypothetical threshold. T0 Poisson baseline, T1 global scale, T2 pregame features, T4 temporal trend and exploratory T5/T6 early-season adjustments. T3 only verifies archived conditional probabilities since its threshold shifts supply no joint distribution. The stored early flag includes day offsets 0 to 30 inclusive.",
+    "For each mean derive Poisson masses by recurrence. Direction is Over conditional on no push at each exact line. Score push status on all 1,312 at 6.0 and conditional direction on 1,162 decisions. Three-state loss equals push-status loss plus decided-only direction loss weighted by 1162/1312. Half-goal push mass is zero. Report binary Brier, natural log loss and predicted versus observed rates. Count score is negative log likelihood.",
+    "For the 6.0 joint score, subtract T0 per game, average and omit one entire game date at a time. The descriptive pointwise normal 95% interval uses same-date residual sums with G/(G-1) correction for 178 dates. No adjustment for model selection, multiple lines or cross-date dependence. The interval cannot establish prospective validity.",
+    "Cross-check the 326 anchor contracts on event and market IDs, original capture, both price IDs, response digest, date and game. A shared physical game across two releases has no common forecast snapshot by default. Record game overlap only. No pricing, forecast attachment or pooling."
+  ],
+  "replay": {
+    "population_overlap": {
+      "2022-23": {
+        "boards": 21,
+        "common_games": 20,
+        "anchor_games": 0,
+        "anchor_over_6_5_games": 0
+      },
+      "2023-24": {
+        "boards": 93,
+        "common_games": 85,
+        "anchor_games": 76,
+        "anchor_over_6_5_games": 41
+      },
+      "2024-25": {
+        "boards": 104,
+        "common_games": 99,
+        "anchor_games": 86,
+        "anchor_over_6_5_games": 26
+      }
+    },
+    "phase2_sha256": "87363677b59c57355d2763c5fda5cb7c156840374ec3ffbc1d8aba4da0687a42",
+    "forward_sha256": "5fcfd939ea528a281ab315c03023e6e3db786bf35c96120021b95b05f09c8ddf",
+    "member_hashes": {
+      "phase2_research.py": "5ac3dadbd23aace431291999204e669dbc89a90de9d346e6994e8fdc81059bed",
+      "seasonality_stress.py": "78de87bac3426f16104e84ed6aab2c1c7d410e4032bd67d38174240d1e7c713b",
+      "UNIFIED_NHL_GAME_MASTER.csv": "dba15b68bfaaf36e8dfc4738e5d64ce00663e148b42f96d9ddb6ce628621054b",
+      "HISTORICAL_WALK_FORWARD_RESEARCH.csv": "c7cf89895ad3dc02d7a3f3734833ef5b6b3d98b944413b53e8d61b60b32f4b43",
+      "GAME_LEVEL_RESEARCH_PREDICTIONS_2025.csv": "acf56dd42bf09c118543c2e5d5ed02f5e0bdc9c2237aa46938113b4d0cb18b20",
+      "SEASONALITY_2025_RESEARCH.csv": "6a90778231d80fb1fafa46dd2b79575a1ec3a1360ee981a43097876d99fe417c",
+      "FITTED_PARAMETERS_RESEARCH.json": "8be20b9c854cf8875435135127431c04189823a3f9569f8b5ce71629cf95f0ba",
+      "SEASONAL_SHADOW_PARAMETERS.json": "601c44f7ade66e0d3c6514594cd111ae0472c0c8df72f27007ad515667d264a0"
+    },
+    "training_by_season": {
+      "2023": 1311,
+      "2024": 1310
+    },
+    "excluded_master_ids": [
+      "2022020485",
+      "2023020691",
+      "2023021164"
+    ],
+    "test_dates": 178,
+    "test_range": [
+      "2024-10-04",
+      "2025-04-17"
+    ],
+    "historical_input_labels": {
+      "RETROSPECTIVE_DAY0_PROXY": 1253,
+      "OBSERVED_ARCHIVED": 59
+    },
+    "training_moment_checks": 20,
+    "max_moment_error": 2.220446049250313e-16,
+    "predictions_verified": 18930,
+    "max_probability_error": 8.326672684688674e-16,
+    "seasonal_summary_rows": 60,
+    "max_metric_error": 4.440892098500626e-16,
+    "pushes_at_six": 150,
+    "metrics": {
+      "T0_V15_POISSON": {
+        "TOTAL_COUNT": {
+          "n": 1312,
+          "loss": 2.2532194648378256,
+          "loss_minus_T0": 0,
+          "mean_prediction": 6.283616303375534,
+          "observed": 6.0807926829268295
+        },
+        "TOTAL_OVER_5.5": {
+          "n": 1312,
+          "loss": 0.6994613894204991,
+          "loss_minus_T0": 0,
+          "mean_prediction": 0.5985566501659962,
+          "observed": 0.5373475609756098,
+          "brier": 0.25301939673815443
+        },
+        "PUSH_6": {
+          "n": 1312,
+          "loss": 0.3637165971350779,
+          "loss_minus_T0": 0,
+          "mean_prediction": 0.15944666367068613,
+          "observed": 0.11432926829268293,
+          "brier": 0.10328478079899488
+        },
+        "JOINT_6": {
+          "n": 1312,
+          "loss": 0.98159640992715,
+          "loss_minus_T0": 0,
+          "omit_date_range": [
+            0,
+            0
+          ],
+          "pointwise_95_normal_date_cluster": [
+            0,
+            0
+          ]
+        },
+        "TOTAL_OVER_6.0": {
+          "n": 1162,
+          "loss": 0.6976405459407905,
+          "loss_minus_T0": 0,
+          "mean_prediction": 0.5225975419729091,
+          "observed": 0.4776247848537005,
+          "brier": 0.25223772565077107
+        },
+        "TOTAL_OVER_6.5": {
+          "n": 1312,
+          "loss": 0.6825658545527694,
+          "loss_minus_T0": 0,
+          "mean_prediction": 0.4391099864953101,
+          "observed": 0.42301829268292684,
+          "brier": 0.24472538548625616
+        }
+      },
+      "T1_GLOBAL_MEAN_SCALE": {
+        "TOTAL_COUNT": {
+          "n": 1312,
+          "loss": 2.2518129375243676,
+          "loss_minus_T0": -0.0014065273134581118,
+          "mean_prediction": 6.234180012373882,
+          "observed": 6.0807926829268295
+        },
+        "TOTAL_OVER_5.5": {
+          "n": 1312,
+          "loss": 0.6976491178450248,
+          "loss_minus_T0": -0.0018122715754743167,
+          "mean_prediction": 0.5909922543657773,
+          "observed": 0.5373475609756098,
+          "brier": 0.2521524614273843
+        },
+        "PUSH_6": {
+          "n": 1312,
+          "loss": 0.36383528433003476,
+          "loss_minus_T0": 0.00011868719495687204,
+          "mean_prediction": 0.15977237304627118,
+          "observed": 0.11432926829268293,
+          "brier": 0.10331657435871273
+        },
+        "JOINT_6": {
+          "n": 1312,
+          "loss": 0.9803925590172096,
+          "loss_minus_T0": -0.0012038509099404114,
+          "omit_date_range": [
+            -0.0012963006946045427,
+            -0.0010985972503413921
+          ],
+          "pointwise_95_normal_date_cluster": [
+            -0.0021420533967380978,
+            -0.00026564842314272534
+          ]
+        },
+        "TOTAL_OVER_6.0": {
+          "n": 1162,
+          "loss": 0.6961472843283765,
+          "loss_minus_T0": -0.0014932616124141453,
+          "mean_prediction": 0.5134122534353112,
+          "observed": 0.4776247848537005,
+          "brier": 0.25149495684652895
+        },
+        "TOTAL_OVER_6.5": {
+          "n": 1312,
+          "loss": 0.6821731162315269,
+          "loss_minus_T0": -0.00039273832124251214,
+          "mean_prediction": 0.4312198813195061,
+          "observed": 0.42301829268292684,
+          "brier": 0.24452995761016505
+        }
+      },
+      "T2_PREGAME_FEATURES": {
+        "TOTAL_COUNT": {
+          "n": 1312,
+          "loss": 2.251779082812308,
+          "loss_minus_T0": -0.0014403820255174122,
+          "mean_prediction": 6.287853973987442,
+          "observed": 6.0807926829268295
+        },
+        "TOTAL_OVER_5.5": {
+          "n": 1312,
+          "loss": 0.697946487821969,
+          "loss_minus_T0": -0.0015149015985301455,
+          "mean_prediction": 0.5993553065653207,
+          "observed": 0.5373475609756098,
+          "brier": 0.2523033612814209
+        },
+        "PUSH_6": {
+          "n": 1312,
+          "loss": 0.3638029139969483,
+          "loss_minus_T0": 0.00008631686187042814,
+          "mean_prediction": 0.15953192065865682,
+          "observed": 0.11432926829268293,
+          "brier": 0.10330780714780535
+        },
+        "JOINT_6": {
+          "n": 1312,
+          "loss": 0.980312305243372,
+          "loss_minus_T0": -0.0012841046837781236,
+          "omit_date_range": [
+            -0.0014551433508406162,
+            -0.0010909236250231733
+          ],
+          "pointwise_95_normal_date_cluster": [
+            -0.0031250309880414716,
+            0.0005568216204852245
+          ]
+        },
+        "TOTAL_OVER_6.0": {
+          "n": 1162,
+          "loss": 0.6960932197205746,
+          "loss_minus_T0": -0.0015473262202159192,
+          "mean_prediction": 0.5232177501575843,
+          "observed": 0.4776247848537005,
+          "brier": 0.2514713950547735
+        },
+        "TOTAL_OVER_6.5": {
+          "n": 1312,
+          "loss": 0.6817837290234026,
+          "loss_minus_T0": -0.0007821255293668343,
+          "mean_prediction": 0.43982338590666387,
+          "observed": 0.42301829268292684,
+          "brier": 0.24433781935791868
+        }
+      },
+      "T4_TEMPORAL_TREND": {
+        "TOTAL_COUNT": {
+          "n": 1312,
+          "loss": 2.2485307367287866,
+          "loss_minus_T0": -0.0046887281090390795,
+          "mean_prediction": 6.099317453316177,
+          "observed": 6.0807926829268295
+        },
+        "TOTAL_OVER_5.5": {
+          "n": 1312,
+          "loss": 0.6926033448475101,
+          "loss_minus_T0": -0.006858044572989023,
+          "mean_prediction": 0.5701374302640606,
+          "observed": 0.5373475609756098,
+          "brier": 0.24971314848648965
+        },
+        "PUSH_6": {
+          "n": 1312,
+          "loss": 0.3641037391213087,
+          "loss_minus_T0": 0.0003871419862308189,
+          "mean_prediction": 0.1604919325453141,
+          "observed": 0.11432926829268293,
+          "brier": 0.10338867237203175
+        },
+        "JOINT_6": {
+          "n": 1312,
+          "loss": 0.977352285688466,
+          "loss_minus_T0": -0.004244124238684033,
+          "omit_date_range": [
+            -0.004693654151707302,
+            -0.0037773068202449113
+          ],
+          "pointwise_95_normal_date_cluster": [
+            -0.008225551838922455,
+            -0.0002626966384456104
+          ]
+        },
+        "TOTAL_OVER_6.0": {
+          "n": 1162,
+          "loss": 0.6924114398417472,
+          "loss_minus_T0": -0.005229106099043277,
+          "mean_prediction": 0.4879770216712248,
+          "observed": 0.4776247848537005,
+          "brier": 0.24963217559466522
+        },
+        "TOTAL_OVER_6.5": {
+          "n": 1312,
+          "loss": 0.681629080979203,
+          "loss_minus_T0": -0.0009367735735663512,
+          "mean_prediction": 0.4096454977187465,
+          "observed": 0.42301829268292684,
+          "brier": 0.24425891634921543
+        }
+      },
+      "T5_SEASON_TREND_EARLY30": {
+        "TOTAL_COUNT": {
+          "n": 1312,
+          "loss": 2.2486188293189735,
+          "loss_minus_T0": -0.004600635518852468,
+          "mean_prediction": 6.08280252207126,
+          "observed": 6.0807926829268295
+        },
+        "TOTAL_OVER_5.5": {
+          "n": 1312,
+          "loss": 0.692293299047201,
+          "loss_minus_T0": -0.007168090373298068,
+          "mean_prediction": 0.5673358269613752,
+          "observed": 0.5373475609756098,
+          "brier": 0.24955615063363176
+        },
+        "PUSH_6": {
+          "n": 1312,
+          "loss": 0.36405126556828055,
+          "loss_minus_T0": 0.0003346684332026361,
+          "mean_prediction": 0.1603609723018484,
+          "observed": 0.11432926829268293,
+          "brier": 0.10337461605180213
+        },
+        "JOINT_6": {
+          "n": 1312,
+          "loss": 0.9771438095325207,
+          "loss_minus_T0": -0.004452600394629339,
+          "omit_date_range": [
+            -0.004898466322459411,
+            -0.003970379241412566
+          ],
+          "pointwise_95_normal_date_cluster": [
+            -0.008594931833485378,
+            -0.0003102689557732989
+          ]
+        },
+        "TOTAL_OVER_6.0": {
+          "n": 1162,
+          "loss": 0.6922352992091936,
+          "loss_minus_T0": -0.005405246731596861,
+          "mean_prediction": 0.4847926754958422,
+          "observed": 0.4776247848537005,
+          "brier": 0.24954468639381916
+        },
+        "TOTAL_OVER_6.5": {
+          "n": 1312,
+          "loss": 0.6815949118656739,
+          "loss_minus_T0": -0.0009709426870954923,
+          "mean_prediction": 0.40697485465952676,
+          "observed": 0.42301829268292684,
+          "brier": 0.24423767334901098
+        }
+      },
+      "T6_SEASON_TREND_EARLY30_MU": {
+        "TOTAL_COUNT": {
+          "n": 1312,
+          "loss": 2.247872084361685,
+          "loss_minus_T0": -0.005347380476140708,
+          "mean_prediction": 6.095828779228177,
+          "observed": 6.0807926829268295
+        },
+        "TOTAL_OVER_5.5": {
+          "n": 1312,
+          "loss": 0.6919101726598117,
+          "loss_minus_T0": -0.007551216760687466,
+          "mean_prediction": 0.5695635144131272,
+          "observed": 0.5373475609756098,
+          "brier": 0.24937350652199308
+        },
+        "PUSH_6": {
+          "n": 1312,
+          "loss": 0.3641034968186878,
+          "loss_minus_T0": 0.00038689968360987477,
+          "mean_prediction": 0.1604804208081031,
+          "observed": 0.11432926829268293,
+          "brier": 0.10338861190879305
+        },
+        "JOINT_6": {
+          "n": 1312,
+          "loss": 0.9766803298757546,
+          "loss_minus_T0": -0.004916080051395455,
+          "omit_date_range": [
+            -0.005385752649816658,
+            -0.0044356911306667
+          ],
+          "pointwise_95_normal_date_cluster": [
+            -0.009042566641928767,
+            -0.0007895934608621435
+          ]
+        },
+        "TOTAL_OVER_6.0": {
+          "n": 1162,
+          "loss": 0.6916530163260513,
+          "loss_minus_T0": -0.005987529614739238,
+          "mean_prediction": 0.4872582144301367,
+          "observed": 0.4776247848537005,
+          "brier": 0.24925313520936995
+        },
+        "TOTAL_OVER_6.5": {
+          "n": 1312,
+          "loss": 0.6811539088230373,
+          "loss_minus_T0": -0.0014119457297321538,
+          "mean_prediction": 0.4090830936050242,
+          "observed": 0.42301829268292684,
+          "brier": 0.24402763669199068
+        }
+      }
+    }
+  },
+  "validation": "Two independent executions of the same replay function agreed exactly. Reversed archive order failed the SHA-256 guard as expected. Both parameter files matched byte for byte. Verified 18,930 game-line-model probabilities, twenty training moments and sixty seasonal summary rows. All 792 receipt keys also matched the previously pinned edition ledger on game, market, capture, response, event, market identifier and both price IDs. Coverage is 105 of the 218 archived games in training and 99 in the inspected test. All 26 shared 2024–25 historical anchor Over 6.5 games are within that overlap. Zero prospective observations added.",
+  "interpretation": "T6 reduced mean goals from 6.28362 to 6.09583 against 6.08079 observed. Joint 6.0 loss fell by 0.004916 despite push-status loss increasing by 0.000387. Direction improved by 0.005988 on decisions. Every eligible count adjustment in this replay increased push loss. Historical timing, inspected outcomes and exploratory model design limit generalization. Keep the lead decision and prospective protocol active.",
+  "individual_plan": {
+    "A3_11": "December 21 requested games resolved. December 29 external ML and projected goals share 11 games. Official actual starts and finals pending, first scheduled start 18 CT. No grades yet.",
+    "A3_12": "Historical Phase 2 totals outputs and seasonal inputs recovered. Retain Week 8 Structural as regular-season Week 8+ research lead and Day-0 as comparator. Use V15 only for totals. Original December 15/16 Week 8 forecast vectors and December 21 native feature bytes remain missing. Native ordered coverage through December 28 is 5/41, including four 6.5 observations. December 29 0/11 at 05:02:04 CT. Preserve Jan 17 and Feb 14, 2027 endpoints and sparse-week rules.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed."
+  },
+  "unavailable": "Prospective scores, newly issued native probabilities, returns and cash results unavailable. No decision to change an application release. No operational synchronization receipt.",
+  "next": "Check first same-run native pairs before individual scheduled and actual starts. Verify Dec 29 official actual starts and finals before external scoring. Preserve the inspected Phase 2 sample as historical and require future independent evidence."
+}
