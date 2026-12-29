@@ -67,3 +67,7 @@ Rechecked the three original project conversations above. [November 19 recovery]
 ## November 21 to 23 historical benchmark
 
 Rechecked the three training sources listed above. [Benchmark reconstruction](2026-12-29-nhl-november-benchmark.md) identifies the original V11 forecast and history files for 26 games, verifies the earlier November 21 cutoff conflict and separates package timing from [NHL Betsheet OLD](https://chatgpt.com/c/6afdbaed-7a00-83ea-98a5-12a8db688a02) items e5d33fb5, 5fc63896 and 65902b63. The external database uses hashes of the boards as receipts. Keep these archived games separate from the prospective publisher and native comparisons.
+
+## November direct capture evidence
+
+The three source conversations above were rechecked. [Direct V15 audit](2026-12-29-nhl-direct-v15.md) links three sets of scoring files in Gambling/score_tests to the three private workbooks and original full event feeds. The earlier 120 market sides are already counted. The standalone records supply 40 V15 scores with no verified paired issuance. [NHL Betsheet](https://chatgpt.com/c/6b05996f-a1a0-83ea-b06e-020aac2d9bf4) items 0051dbff and 2972a689 document the two November 24 chat boards and subsequent replay. Keep the archived reference board separate.
