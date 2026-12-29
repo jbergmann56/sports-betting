@@ -325,3 +325,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Evaluate three recalibration methods and audit their archive cutoffs](decisions/2026-12-29-nhl-count-recency-results.md) and [fix the market comparison](decisions/2026-12-29-nhl-count-recency-market-protocol.md).
 
 [Compare seasonal forecasts with archived Bovada totals and verify nine Grand Salami captures](decisions/2026-12-29-nhl-count-recency-market-results.md). [Predeclare complete slate distribution tests](decisions/2026-12-29-nhl-gs-count-protocol.md).
+
+[Compare full Grand Salami distributions and audit 456 date cutoffs](decisions/2026-12-29-nhl-gs-count-results.md). [Fix the slate error decomposition](decisions/2026-12-29-nhl-gs-count-dependence-protocol.md).

@@ -35,6 +35,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Full Grand Salami distributions.** [Scored 456 dates without market lines](2026-12-29-nhl-gs-count-results.md). The tie adjustment slightly improved on Poisson. Empirical led on average with uncertain differences. Next [assess cross-game errors](2026-12-29-nhl-gs-count-dependence-protocol.md).
+
 - **Matched seasonal totals and Grand Salami.** [163 eligible games and nine complete aggregate boards](2026-12-29-nhl-count-recency-market-results.md). All seasonal adjustments trailed the parent on game-level loss. Next compare [whole-slate distributions](2026-12-29-nhl-gs-count-protocol.md).
 
 - **Seasonal results.** [The 60-day adjustment reduced mean bias](2026-12-29-nhl-count-recency-results.md) without a reliable gain in exact goal count log loss. Nine early observations would require future results. The [matched market protocol](2026-12-29-nhl-count-recency-market-protocol.md) retains all 163 previously eligible selected boards.
