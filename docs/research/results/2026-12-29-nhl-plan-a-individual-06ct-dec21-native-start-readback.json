@@ -1,0 +1,241 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:04:22.964Z",
+  "type": "A3.12 same-slot official-start adjudication for December 21 native totals receipts.",
+  "verified_head_before": "593195662576f0f73a4bc3672ce79441c60ca301",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 132,
+  "reference_heads": {
+    "PR80": "04bc8529756f9a88a258041580f9441a26429313",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Confirm that the first preserved immutable December 21 same-run Day-0 and V15 totals pairs precede official actual puck drop. Resolve the remaining four clocks without recording or grading native outcomes.",
+  "historical_release": "NHL-OU-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22. Week 8 Structural remains the regular-season Week 8+ comparison lead. Day-0 comparator and V15 totals only.",
+  "evidence": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "7e5e4565e4e9395bcb423163e5c91047c4f371c0b4fc30c908937aa28d12bf07"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-calendar-audit.json",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "c1795644027456d761d2e7f9169483739f6a8e35f6b40f2c73c0654b3b79087b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-official-clock-day0-parity.json",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "47c3c86370ae28891de9a5fafc49208c2c060b07b04faf6714fb1d6e0511d66f"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v15-hybrid-source-disposition.json",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "f80fa4884f4493569d281ace15f848133001f166fa6dd6a03bee2613c42c7a3d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-22-nhl-plan-a-individual-06ct.md",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "656b5f42701ab66585de9e164e241955243506bcb08760cb516fa3fb48bbf5f2"
+    },
+    {
+      "path": "docs/research/results/2026-12-22-nhl-plan-a-individual-06ct.json",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "d872ec41c383a1b04808b5ee035e6f599d4769062fa6d681d821d19823fec59a"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "593195662576f0f73a4bc3672ce79441c60ca301",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-wsh-tor-start.md",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "cba9f4c88a23a4d205a43404ccb22210c703fe0794fce1dcc00c9eda833efbcf"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec21_native_totals_schedule.csv",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-native-recovery.md",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "b43d304fa5aff78caf72f69fc9ac44c2eecba4064d721192406198b5674f9716"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "7077bc5b50b6c4361e5a86b735a7cdd486c14900",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-input-results.md",
+      "commit": "04bc8529756f9a88a258041580f9441a26429313",
+      "sha256": "2bf61a04501f71e00e31a7cbf31d5f37c4a6c766ffc69762a1b630bf4640e620"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "04bc8529756f9a88a258041580f9441a26429313",
+      "sha256": "4e6829f779f251dc62c7172983207ebcd0292980ab54eef2c9928584f15124a7"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "04bc8529756f9a88a258041580f9441a26429313",
+      "sha256": "52850e1418ab4f4e49951a0a46ac5c37dbadb8ab180eaa241b6245bcd6b06e48"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T135254Z.csv",
+      "commit": "04bc8529756f9a88a258041580f9441a26429313",
+      "sha256": "e4884670edde6ea2cadb29de0068ada7f3654346d489adcd1784c39e39868979"
+    }
+  ],
+  "clocks": {
+    "verified_games": 5,
+    "previous_clocks_verified": 1,
+    "new_clocks_verified": 4,
+    "exact65_verified_clocks": 4,
+    "receipt_utc": "2026-12-21T16:04:29.373357Z",
+    "receipt_hash": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+    "min_actual_margin_seconds": 11010.627,
+    "max_actual_margin_seconds": 39810.627,
+    "clocks": [
+      {
+        "league_date": "2026-12-21",
+        "game_id": "2026020585",
+        "away": "WSH",
+        "home": "TOR",
+        "exact_total": 6.5,
+        "scheduled_start_utc": "2026-12-21T19:00:00Z",
+        "reported_local_start": "2:08 EST",
+        "actual_start_utc": "2026-12-21T19:08:00.000Z",
+        "delay_minutes": 8,
+        "receipt_to_actual_seconds": 11010.627,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020585.HTM",
+        "normalized_clock_sha256": "a8c02b427862c7627919ed8ab06ea245a528f6e6ad3e0dfd125914aeea07aa55",
+        "normalized_clock_facts": "2026-12-21|2026020585|WASHINGTON CAPITALS|TORONTO MAPLE LEAFS|2:08 EST|2026-12-21T19:08:00.000Z"
+      },
+      {
+        "league_date": "2026-12-21",
+        "game_id": "2026020586",
+        "away": "STL",
+        "home": "FLA",
+        "exact_total": 6.5,
+        "scheduled_start_utc": "2026-12-22T00:00:00Z",
+        "reported_local_start": "7:09 EST",
+        "actual_start_utc": "2026-12-22T00:09:00.000Z",
+        "delay_minutes": 9,
+        "receipt_to_actual_seconds": 29070.627,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020586.HTM",
+        "normalized_clock_sha256": "c5e85c705fff42f6b64ce14d8fedad9a2693cf027459ee60b81aecdf8ead10b3",
+        "normalized_clock_facts": "2026-12-21|2026020586|ST. LOUIS BLUES|FLORIDA PANTHERS|7:09 EST|2026-12-22T00:09:00.000Z"
+      },
+      {
+        "league_date": "2026-12-21",
+        "game_id": "2026020587",
+        "away": "CBJ",
+        "home": "PHI",
+        "exact_total": 6,
+        "scheduled_start_utc": "2026-12-22T00:00:00Z",
+        "reported_local_start": "7:08 EST",
+        "actual_start_utc": "2026-12-22T00:08:00.000Z",
+        "delay_minutes": 8,
+        "receipt_to_actual_seconds": 29010.627,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020587.HTM",
+        "normalized_clock_sha256": "be7ff2fadefa4141ebab45593ee1cd14afc1504d8612721398a059219935097d",
+        "normalized_clock_facts": "2026-12-21|2026020587|COLUMBUS BLUE JACKETS|PHILADELPHIA FLYERS|7:08 EST|2026-12-22T00:08:00.000Z"
+      },
+      {
+        "league_date": "2026-12-21",
+        "game_id": "2026020588",
+        "away": "UTA",
+        "home": "VAN",
+        "exact_total": 6.5,
+        "scheduled_start_utc": "2026-12-22T02:00:00Z",
+        "reported_local_start": "7:12 PCT",
+        "actual_start_utc": "2026-12-22T02:12:00.000Z",
+        "delay_minutes": 12,
+        "receipt_to_actual_seconds": 36450.627,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020588.HTM",
+        "normalized_clock_sha256": "a20309e4c9c8386852cb37fd1493f5f23eb1f7f96c700ae74987118e74357fcd",
+        "normalized_clock_facts": "2026-12-21|2026020588|UTAH MAMMOTH|VANCOUVER CANUCKS|7:12 PCT|2026-12-22T02:12:00.000Z"
+      },
+      {
+        "league_date": "2026-12-21",
+        "game_id": "2026020589",
+        "away": "CAR",
+        "home": "VGK",
+        "exact_total": 6.5,
+        "scheduled_start_utc": "2026-12-22T03:00:00Z",
+        "reported_local_start": "7:08 PST",
+        "actual_start_utc": "2026-12-22T03:08:00.000Z",
+        "delay_minutes": 8,
+        "receipt_to_actual_seconds": 39810.627,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020589.HTM",
+        "normalized_clock_sha256": "783500d5a11c9409fbd5035a1e57d8933bdd5171ceb8147d522eb692f5841cb6",
+        "normalized_clock_facts": "2026-12-21|2026020589|CAROLINA HURRICANES|VEGAS GOLDEN KNIGHTS|7:08 PST|2026-12-22T03:08:00.000Z"
+      }
+    ],
+    "timezone_reconciliation": {
+      "source_urls": [
+        "https://news.gov.bc.ca/releases/2026AG0013-000209",
+        "https://news.gov.bc.ca/releases/2026CITZ0009-001073"
+      ],
+      "zone_offsets_hours_from_utc": {
+        "EST": -5,
+        "PST": -8,
+        "PCT": -7
+      },
+      "Vancouver_correction": "PCT is British Columbia Pacific Time at UTC−7. Treating it as PST would shift game 2026020588 by an hour."
+    }
+  },
+  "sample": "Five distinct physical December 21 regular-season games, four main totals at 6.5 and one at 6.0. All five already existed in the frozen ledger and are counted once. This check adds four official actual clocks to the previously verified one. December 29's eleven games are a separate date.",
+  "methodology": "Extract only NHL Game Summary identity, venue lead date and reported Start fields. Compare the league date, order of teams, official game ID, release and same total to the frozen schedule and receipt. Convert reported local minute to UTC using official time-zone offset and schedule to disambiguate a 12-hour clock. B.C.'s PCT offset is UTC minus seven, while Nevada remained PST at UTC minus eight. SHA-256 pins the normalized timing extract, not the original report HTTP body.",
+  "validation": "Five unique official game IDs and correct date/teams; both archived releases and exactly one shared line per game; all raw schedule strings matched. Only one local clock conversion per row is within one hour of its pinned schedule. All official starts are 8 to 12 minutes later than scheduled. The immutable receipt precedes the scheduled and actual starts for all five. No actual goals, winners, settle grades or native scores were extracted or recorded.",
+  "correction": "Earlier summary wording grouped games 2026020588 and 2026020589 into the December 26–28 25-game publisher panel. Both are December 21 games. The December 22 close separately recorded them among the five December 21 ML/PL results. Do not count them in the Dec 26–28 panel. Only their clocks were checked here.",
+  "native_status": {
+    "dec21_actual_start_verified": 5,
+    "dec21_exact65_actual_start_verified": 4,
+    "dec21_settlement_evaluated_this_run": 0,
+    "Dec29_last_verified_watch_utc": "2026-12-29T13:52:58.768751+00:00",
+    "Dec29_frozen": 11,
+    "Dec29_actual_starts_pending": 11,
+    "first_Dec29_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "cumulative_frozen_candidates": 16,
+    "cumulative_exact65_frozen": 10,
+    "scored_this_run": 0
+  },
+  "plan": {
+    "A3_historical": "No newly recovered Dec 15–16 original Week 8 scores or Dec 21 original feature bytes. Separate #80 Count V6 sensitivity changes fitted goals on already used training rows. It does not generate independent forecast validation.",
+    "A3_external": "Dec 26–28 publisher ML 25 of 25. Dec 21 five-game ML/PL comparison is separate. Dec 29 outside publisher data await actual starts and eligible official finals.",
+    "A3_native": "December 21 actual-start gate now verified 5/5. December 29 exact pairs frozen 11/11 with starts and settlement pending. Jan 17 ordered and Feb 14 exact 6.5 seals intact. Final qualifying settlement assessed at fixed-endpoint closeout.",
+    "A4": "Original approval, exposure, timing and independent validation are still missing.",
+    "A5": "Original dated rules and dispatch plus eligible timed prices and timely issuance remain missing; holdout sealed."
+  },
+  "unavailable": "Original Dec 21 raw feature bytes, native outcome scores, comparative calibration, returns, price-dependent results, cash and synchronization metrics unavailable in this clock-only test.",
+  "next": "Keep the five December 21 clock receipts pinned. Verify December 29 actual starts as they occur. Evaluate the separate publisher cohort after eligible official finals, preserve native outcome seals and continue original archive recovery only on new evidence."
+}
