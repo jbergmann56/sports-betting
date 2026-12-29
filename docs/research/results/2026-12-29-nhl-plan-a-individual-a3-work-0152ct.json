@@ -1,0 +1,2370 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+  "checkpoint": "A3.12 supplemental retrospective archive comparison on the existing 01 CT slot.",
+  "checked_utc": "2026-12-29T07:52:16.458Z",
+  "starting_head": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_since_anchor_before_record": 64,
+  "heads": {
+    "80": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+    "94": "65e00ad6547642bd34f6db3c7b279af98947de45",
+    "99": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0"
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0145ct.json",
+    "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+    "sha256": "a42edbe6e8dfc3dc0ccfd0a4f340d39ec0bcf3859af9dddd95d343e4ca1dd70b"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0145ct.json",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "a42edbe6e8dfc3dc0ccfd0a4f340d39ec0bcf3859af9dddd95d343e4ca1dd70b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0043ct.json",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "d16f8ae2703151a1198ccaf0f5c37ae47d19e8720d8e4022980f51b780f5d51d"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0138ct.json",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "90f8c2fa2f84389ca77bcd69b6c20c7e2997b3cd9381d4d01b37226237cdb8a3"
+    },
+    {
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-direction.json",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "71351a48280ad3ec322b6a37188e2a869fb152918fb21a958637c208e70290c0"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "f077cb72be217cbbcbf574a56b8ffe5800fc57d0",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-club-clock.md",
+      "commit": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+      "sha256": "233b5d3cd4679d91181f7fee9e4d7a7ed2634972e128188fd3cb09ca0114ce68"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+      "sha256": "7194be39d48724e2c2c07d3b259eb8cc55d67e0c865e144f5e6bd23cd0b162e8"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+      "sha256": "d366bcc09e03614bbd8de1961a136729f82ea97d371783b7c08204cde30a92fc"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T073930Z.csv",
+      "commit": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+      "sha256": "1b3edaf6726165fef10c4d1d0d8c7d88888c035186f3da54a83e0729294399b0"
+    }
+  ],
+  "scope": "NHL individual games only. Native historical ML, signed PL and exact-line OU. No external outcomes or quotes used. The two registered prospective totals windows stay sealed.",
+  "hypothesis": "Evaluate whether the already observed Week 8 Over probability shift at exactly 6.5 persists on an earlier December date that was absent from the original 80-game December 2–19 panel. Test model comparisons separately at each matched market and line.",
+  "chronology": {
+    "preserved_files": [
+      {
+        "name": "NHL_BETSHEET_2026-12-01(1).csv",
+        "size": 88943,
+        "created_utc": "2026-12-01T19:22:53.700063Z",
+        "modified_utc": "2026-12-01T19:22:53.700063Z",
+        "sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d"
+      },
+      {
+        "name": "NHL_BETSHEET_2026-12-01.csv",
+        "size": 88943,
+        "created_utc": "2026-12-01T19:22:20.670591Z",
+        "modified_utc": "2026-12-01T20:14:56.525745Z",
+        "sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d"
+      }
+    ],
+    "stable_selected_name": "NHL_BETSHEET_2026-12-01(1).csv",
+    "first_official_start_utc": "2026-12-02T00:00:00.000Z",
+    "seconds_earlier_than_first_start": 16626.3,
+    "decision": "Select the byte-identical copy with unchanged creation and modification timestamps. Use official scheduled UTC and date. Earlier file issuance, feature availability and quote timestamps unverified. Preserve archived role labels and Week 8 lead for regular-season Week 8+ comparisons. Comparison remains retrospective."
+  },
+  "official": {
+    "schedule_pdf": "https://media.d3.nhle.com/image/private/t_document/prd/j8tuchjitco3e5knbrl3.pdf#page=64",
+    "schedule_entries": "9 games, IDs 2026020436–2026020444 on Dec 1 Eastern and Central league date. Official assigned matchup, scheduled UTC and official final.",
+    "rows": [
+      {
+        "date": "2026-12-01",
+        "id": "2026020436",
+        "away": "CGY",
+        "home": "DET",
+        "scheduled": "2026-12-02T00:00:00Z",
+        "final": [
+          3,
+          1
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020436.HTM",
+        "local_actual": "Start 7:08 EST; End 9:40 EST"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020437",
+        "away": "SJS",
+        "home": "NJD",
+        "scheduled": "2026-12-02T00:30:00Z",
+        "final": [
+          2,
+          5
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020437.HTM",
+        "local_actual": "Start 7:38 EST; End 10:04 EST"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020438",
+        "away": "FLA",
+        "home": "NYI",
+        "scheduled": "2026-12-02T00:00:00Z",
+        "final": [
+          6,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020438.HTM",
+        "local_actual": "Start 7:08 EST; End 9:36 EST"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020439",
+        "away": "VAN",
+        "home": "WSH",
+        "scheduled": "2026-12-02T00:00:00Z",
+        "final": [
+          0,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020439.HTM",
+        "local_actual": "Start 7:12 EST; End 9:34 EST"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020440",
+        "away": "COL",
+        "home": "BOS",
+        "scheduled": "2026-12-02T01:00:00Z",
+        "final": [
+          6,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020440.HTM",
+        "local_actual": "Start 8:08 EST; End 10:40 EST"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020441",
+        "away": "BUF",
+        "home": "EDM",
+        "scheduled": "2026-12-02T01:00:00Z",
+        "final": [
+          2,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020441.HTM",
+        "local_actual": "Start 7:09 ABT; End 9:49 ABT"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020442",
+        "away": "DAL",
+        "home": "SEA",
+        "scheduled": "2026-12-02T02:40:00Z",
+        "final": [
+          4,
+          2
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020442.HTM",
+        "local_actual": "Start 6:48 PST; End 9:17 PST"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020443",
+        "away": "MIN",
+        "home": "ANA",
+        "scheduled": "2026-12-02T03:00:00Z",
+        "final": [
+          5,
+          4
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020443.HTM",
+        "local_actual": "Start 7:09 PST; End 9:41 PST"
+      },
+      {
+        "date": "2026-12-01",
+        "id": "2026020444",
+        "away": "VGK",
+        "home": "LAK",
+        "scheduled": "2026-12-02T03:00:00Z",
+        "final": [
+          3,
+          4
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020444.HTM",
+        "local_actual": "Start 7:09 PST; End 10:00 PST"
+      }
+    ],
+    "projection_sha256": "cde34845a39bb273b13c9c635449f6b58bf43463b4a014db2971a2b06f939517",
+    "projection_serialization": "UTF-8 compact JSON in ascending NHL ID. Hash is for the extracted facts, not official raw PDF or HTML."
+  },
+  "coverage": "12 distinct physical games in the preserved individual-game archive. Nine on Dec 1, all exact IDs and matchup times verified. Three Dec 2 preview games already represented in older December cohorts and excluded from Dec 1 scores. Native ML 9, PL 8, OU 9. Minnesota at Anaheim has no supported PL probabilities and stays excluded there. The forecast side allowance is 122 verified rows, 61 one-event model vectors. 36 unsupported V15 side rows and four unavailable Minnesota–Anaheim PL rows excluded. IDs disjoint from December 9–10, the original December 2–19 80, and the December 19–21 23 sensitivity.",
+  "models": [
+    {
+      "market": "ML",
+      "versions": {
+        "Day-0 Champion": "NHL-ML-DAY0-V1-2026-10-25",
+        "Week 8 Structural": "Legacy SegmentChampion (research)"
+      }
+    },
+    {
+      "market": "PL",
+      "versions": {
+        "Day-0 Champion": "NHL-PL-DAY0-V1-2026-10-25",
+        "Week 8 Structural": "Legacy SegmentChampion (research)"
+      }
+    },
+    {
+      "market": "OU",
+      "versions": {
+        "Day-0 Champion": "NHL-OU-DAY0-V1-2026-10-25",
+        "Week 8 Structural": "Legacy SegmentChampion (research)",
+        "V15 Conditional Count": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      }
+    }
+  ],
+  "method": [
+    "Join ordered teams and scheduled UTC to official December 1 league date and physical game ID. Verify exact release strings on both sides, signed opposite puck lines, exact total equality, supported main markets, finite probabilities and sum to one. Score home ML and away PL with Brier and log loss. One game per market per model; sample sizes are never added across markets.",
+    "OU uses Over, Push, Under probabilities and NHL official finishing goals including OT/SO. Report normalized ordered RPS, three-state log loss, push Brier and conditional Over Brier/log loss among decided outcomes. Half-goal lines have zero legal push. On every line keep pushes and conditional direction separate.",
+    "Brier/ranked losses lower is better. Omit each game in turn and retain equal-game weighting. No uncertainty interval from one date and no fitting. December 2 identity check uses original preview and pinned final publication versions and never grades or counts the games twice."
+  ],
+  "analysis": {
+    "result": {
+      "ML": {
+        "games": 9,
+        "score_counts": {
+          "loss": 5,
+          "win": 4
+        },
+        "means": [
+          [
+            0.18081640489205783,
+            0.546235562473981
+          ],
+          [
+            0.1783725307014008,
+            0.5424316311011049
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020436",
+            [
+              -0.0028386328673445094,
+              -0.004463505294802106
+            ]
+          ],
+          [
+            "2026020437",
+            [
+              -0.004407688067036619,
+              -0.008382212781143816
+            ]
+          ],
+          [
+            "2026020438",
+            [
+              0.00010141391440290914,
+              0.0015404938016368996
+            ]
+          ],
+          [
+            "2026020439",
+            [
+              -0.004122763193739998,
+              -0.008155839096507966
+            ]
+          ],
+          [
+            "2026020440",
+            [
+              0.0002135528062648384,
+              0.0017207086636658042
+            ]
+          ],
+          [
+            "2026020441",
+            [
+              -0.002684147709206608,
+              -0.004145768780932757
+            ]
+          ],
+          [
+            "2026020442",
+            [
+              -0.0013806246862765326,
+              -0.0012444880077127074
+            ]
+          ],
+          [
+            "2026020443",
+            [
+              -0.0003322858110674509,
+              0.0009219502855353223
+            ]
+          ],
+          [
+            "2026020444",
+            [
+              -0.00654369210190911,
+              -0.012026721145622976
+            ]
+          ]
+        ]
+      },
+      "PL": {
+        "games": 8,
+        "score_counts": {
+          "win": 5,
+          "loss": 3
+        },
+        "means": [
+          [
+            0.259237281649523,
+            0.7136918216112673
+          ],
+          [
+            0.2710009737821241,
+            0.7392886013689598
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020436",
+            [
+              0.012002522875339927,
+              0.026129458568971753
+            ]
+          ],
+          [
+            "2026020437",
+            [
+              0.009063608170433834,
+              0.02047802251690356
+            ]
+          ],
+          [
+            "2026020438",
+            [
+              0.00922996871893933,
+              0.019538886040679437
+            ]
+          ],
+          [
+            "2026020439",
+            [
+              0.009573327952875466,
+              0.02145417015647455
+            ]
+          ],
+          [
+            "2026020440",
+            [
+              0.009198801818411012,
+              0.01938242019730041
+            ]
+          ],
+          [
+            "2026020441",
+            [
+              0.01198496822149031,
+              0.02610779238713845
+            ]
+          ],
+          [
+            "2026020442",
+            [
+              0.01764434922016822,
+              0.03789534099790115
+            ]
+          ],
+          [
+            "2026020444",
+            [
+              0.015411990083151361,
+              0.03378814719617074
+            ]
+          ]
+        ]
+      },
+      "OU": {
+        "games": 9,
+        "score_counts": {
+          "loss": 3,
+          "win": 5,
+          "push": 1
+        },
+        "means": [
+          [
+            0.23578159156027256,
+            0.8703965183177709,
+            0.0908886383547692,
+            0.23879682984929462,
+            0.6706985736421288
+          ],
+          [
+            0.23219031343435553,
+            0.8479167066169561,
+            0.08592081258618894,
+            0.2352651231821034,
+            0.6635669579835671
+          ],
+          [
+            0.23686306975315072,
+            0.8565466817307913,
+            0.08634788691769807,
+            0.23958784546355288,
+            0.6716973182815021
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020436",
+            [
+              -0.007666982043004589,
+              -0.032651975667537525
+            ],
+            [
+              -0.00283216590248786,
+              -0.02380652086997126
+            ]
+          ],
+          [
+            "2026020437",
+            [
+              0.0020150970797790935,
+              -0.013138423214273498
+            ],
+            [
+              -0.005724417825770989,
+              -0.02951681136577322
+            ]
+          ],
+          [
+            "2026020438",
+            [
+              -0.0011921554176061167,
+              -0.019509083570915853
+            ],
+            [
+              0.004565816464312228,
+              -0.008774761386704188
+            ]
+          ],
+          [
+            "2026020439",
+            [
+              -0.010663989624325132,
+              -0.05799295773970925
+            ],
+            [
+              0.009040141727396478,
+              -0.011354806588702249
+            ]
+          ],
+          [
+            "2026020440",
+            [
+              -0.002601395815698404,
+              -0.028890111157008014
+            ],
+            [
+              0.000027247475745784122,
+              -0.024530819898387568
+            ]
+          ],
+          [
+            "2026020441",
+            [
+              -0.010604319480203933,
+              -0.03844125904075357
+            ],
+            [
+              0.005993640911189008,
+              -0.005984627212438087
+            ]
+          ],
+          [
+            "2026020442",
+            [
+              -0.0008539750777047661,
+              0.030330023888174185
+            ],
+            [
+              0.004022040973990004,
+              0.03251495011793981
+            ]
+          ],
+          [
+            "2026020443",
+            [
+              0.0021533163192093974,
+              -0.012882139001176629
+            ],
+            [
+              -0.00446965727111151,
+              -0.02700947536777054
+            ]
+          ],
+          [
+            "2026020444",
+            [
+              -0.00290709907369871,
+              -0.029142379804132812
+            ],
+            [
+              -0.0008893428173597506,
+              -0.02618565671100781
+            ]
+          ]
+        ]
+      }
+    },
+    "lines": {
+      "6": {
+        "games": 3,
+        "score_counts": {
+          "win": 2,
+          "push": 1
+        },
+        "means": [
+          [
+            0.21752330549417453,
+            1.2387815597854366,
+            0.2725194135927003,
+            0.22087524076060822,
+            0.6347759184264237
+          ],
+          [
+            0.20216838893985975,
+            1.1103365000060146,
+            0.24825767465192763,
+            0.20194361749172884,
+            0.5966269659333381
+          ],
+          [
+            0.21883008754374197,
+            1.1626704344798362,
+            0.2520540340126463,
+            0.23072005310121818,
+            0.6545485317534552
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020440",
+            [
+              -0.017277206527639283,
+              -0.20706888164349913
+            ],
+            [
+              -0.0027974888906175943,
+              -0.1499657029105439
+            ]
+          ],
+          [
+            "2026020442",
+            [
+              -0.01028752357566462,
+              0.029811658537230556
+            ],
+            [
+              0.013181685102359508,
+              0.07821737715476662
+            ]
+          ],
+          [
+            "2026020444",
+            [
+              -0.01850001955964045,
+              -0.20807795623199743
+            ],
+            [
+              -0.006463850063039678,
+              -0.15658505016102398
+            ]
+          ]
+        ]
+      },
+      "7": {
+        "games": 1,
+        "score_counts": {
+          "loss": 1
+        },
+        "means": [
+          [
+            0.2146141011864005,
+            0.6417474503255022,
+            0.0004395044148218469,
+            0.21377385089961176,
+            0.6205602171060582
+          ],
+          [
+            0.26760451504774824,
+            0.9033728069358443,
+            0.028514289319917594,
+            0.2626306114314974,
+            0.7184136794031454
+          ],
+          [
+            0.15202627110313205,
+            0.6079373737523063,
+            0.020968880221343685,
+            0.13201156346198828,
+            0.45151002435979937
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020439",
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        ]
+      },
+      "5.5": {
+        "games": 2,
+        "score_counts": {
+          "loss": 1,
+          "win": 1
+        },
+        "means": [
+          [
+            0.2522267067637575,
+            0.6976205455372684,
+            0,
+            0.2522267067637575,
+            0.6976205455372684
+          ],
+          [
+            0.25534175347294724,
+            0.7039464771837491,
+            0,
+            0.25534175347294724,
+            0.7039464771837491
+          ],
+          [
+            0.25502540825236325,
+            0.7032971452811556,
+            0,
+            0.25502540825236325,
+            0.7032971452811556
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020436",
+            [
+              -0.022784259792404282,
+              -0.04624563674000659
+            ],
+            [
+              -0.026793227978594597,
+              -0.05445043818918138
+            ]
+          ],
+          [
+            "2026020438",
+            [
+              0.029014353210783717,
+              0.05889750003296801
+            ],
+            [
+              0.03239063095580608,
+              0.06580363767695585
+            ]
+          ]
+        ]
+      },
+      "6.5": {
+        "games": 3,
+        "score_counts": {
+          "win": 2,
+          "loss": 1
+        },
+        "means": [
+          [
+            0.25013229761533795,
+            0.6934118147011962,
+            0,
+            0.2501322976153379,
+            0.6934118147011962
+          ],
+          [
+            0.2349732106986593,
+            0.6629916994104059,
+            0,
+            0.2349732106986593,
+            0.6629916994104059
+          ],
+          [
+            0.2710667591797573,
+            0.7354590559409987,
+            0,
+            0.2710667591797573,
+            0.7354590559409987
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020437",
+            [
+              0.001482509510725094,
+              0.002975286860387505
+            ],
+            [
+              0.00363736917559343,
+              0.007327881038018735
+            ]
+          ],
+          [
+            "2026020441",
+            [
+              -0.04899515672920718,
+              -0.09823605644553313
+            ],
+            [
+              0.050509604123433416,
+              0.10145661765135916
+            ]
+          ],
+          [
+            "2026020443",
+            [
+              0.002035386468446171,
+              0.004000423712774981
+            ],
+            [
+              0.008656411394231317,
+              0.017357225030029788
+            ]
+          ]
+        ]
+      }
+    },
+    "grade": [
+      {
+        "id": "2026020436",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.586385882569526,
+          0,
+          0.41361411743047405
+        ],
+        "selection": "DET",
+        "observed": "loss",
+        "scores": [
+          0.34384840327684185,
+          0.8828218233180336
+        ]
+      },
+      {
+        "id": "2026020436",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.6457127912300348,
+          0,
+          0.3542872087699652
+        ],
+        "selection": "CGY +1.5",
+        "observed": "win",
+        "scores": [
+          0.1255194262980129,
+          0.4374004696806122
+        ]
+      },
+      {
+        "id": "2026020436",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 5.5,
+        "p": [
+          0.5471879938518,
+          0,
+          0.45281200614820005
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.29941470061555747,
+          0.7922782370997247,
+          0,
+          0.29941470061555747,
+          0.7922782370997247
+        ]
+      },
+      {
+        "id": "2026020436",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.586994547248682,
+          0,
+          0.41300545275131795
+        ],
+        "selection": "DET",
+        "observed": "loss",
+        "scores": [
+          0.34456259849968524,
+          0.8842944833205656
+        ]
+      },
+      {
+        "id": "2026020436",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.6317455998478186,
+          0,
+          0.36825440015218136
+        ],
+        "selection": "CGY +1.5",
+        "observed": "win",
+        "scores": [
+          0.1356113032314429,
+          0.45926849775934986
+        ]
+      },
+      {
+        "id": "2026020436",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 5.5,
+        "p": [
+          0.573087300353394,
+          0,
+          0.42691269964660605
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.3284290538263412,
+          0.8511757371326927,
+          0,
+          0.3284290538263412,
+          0.8511757371326927
+        ]
+      },
+      {
+        "id": "2026020436",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 5.5,
+        "p": [
+          0.5760254608707531,
+          0,
+          0.4239745391292468
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.33180533157136355,
+          0.8580818747766805,
+          0,
+          0.33180533157136355,
+          0.8580818747766805
+        ]
+      },
+      {
+        "id": "2026020437",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.7306199576714172,
+          0,
+          0.26938004232858287
+        ],
+        "selection": "NJD",
+        "observed": "win",
+        "scores": [
+          0.07256560720494906,
+          0.3138618481703225
+        ]
+      },
+      {
+        "id": "2026020437",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.5032733221345292,
+          0,
+          0.49672667786547076
+        ],
+        "selection": "SJS +1.5",
+        "observed": "loss",
+        "scores": [
+          0.25328403677232564,
+          0.6997153480927916
+        ]
+      },
+      {
+        "id": "2026020437",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6.5,
+        "p": [
+          0.49984467230910196,
+          0,
+          0.5001553276908981
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.25015535181758963,
+          0.6934578842051203,
+          0,
+          0.25015535181758963,
+          0.6934578842051203
+        ]
+      },
+      {
+        "id": "2026020437",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.7070285952088002,
+          0,
+          0.29297140479119976
+        ],
+        "selection": "NJD",
+        "observed": "win",
+        "scores": [
+          0.08583224402532903,
+          0.34668416806358804
+        ]
+      },
+      {
+        "id": "2026020437",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.5328680105242745,
+          0,
+          0.4671319894757255
+        ],
+        "selection": "SJS +1.5",
+        "observed": "loss",
+        "scores": [
+          0.2839483166400983,
+          0.7611434285360071
+        ]
+      },
+      {
+        "id": "2026020437",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6.5,
+        "p": [
+          0.5508752155067553,
+          0,
+          0.44912478449324467
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.20171307204610348,
+          0.5962469646119748,
+          0,
+          0.20171307204610348,
+          0.5962469646119748
+        ]
+      },
+      {
+        "id": "2026020437",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6.5,
+        "p": [
+          0.4471130331074344,
+          0,
+          0.5528869668925656
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.3056839981596609,
+          0.8049438458484904,
+          0,
+          0.3056839981596609,
+          0.8049438458484904
+        ]
+      },
+      {
+        "id": "2026020438",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.44229350737420936,
+          0,
+          0.5577064926257906
+        ],
+        "selection": "NYI",
+        "observed": "loss",
+        "scores": [
+          0.1956235466653798,
+          0.583922453865277
+        ]
+      },
+      {
+        "id": "2026020438",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": -1.5,
+        "p": [
+          0.32912389207722215,
+          0,
+          0.6708761079227779
+        ],
+        "selection": "FLA -1.5",
+        "observed": "win",
+        "scores": [
+          0.4500747521816147,
+          1.1113210274387897
+        ]
+      },
+      {
+        "id": "2026020438",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 5.5,
+        "p": [
+          0.5471879938518,
+          0,
+          0.45281200614820005
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.20503871291195755,
+          0.6029628539748121,
+          0,
+          0.20503871291195755,
+          0.6029628539748121
+        ]
+      },
+      {
+        "id": "2026020438",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.4157130833089614,
+          0,
+          0.5842869166910386
+        ],
+        "selection": "NYI",
+        "observed": "loss",
+        "scores": [
+          0.1728173676342435,
+          0.5373631210962974
+        ]
+      },
+      {
+        "id": "2026020438",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": -1.5,
+        "p": [
+          0.30748681730247984,
+          0,
+          0.6925131826975202
+        ],
+        "selection": "FLA -1.5",
+        "observed": "win",
+        "scores": [
+          0.4795745082098489,
+          1.1793230632155745
+        ]
+      },
+      {
+        "id": "2026020438",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 5.5,
+        "p": [
+          0.573087300353394,
+          0,
+          0.42691269964660605
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.18225445311955327,
+          0.5567172172348055,
+          0,
+          0.18225445311955327,
+          0.5567172172348055
+        ]
+      },
+      {
+        "id": "2026020438",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 5.5,
+        "p": [
+          0.5778087104956298,
+          0,
+          0.4221912895043702
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.17824548493336295,
+          0.5485124157856307,
+          0,
+          0.17824548493336295,
+          0.5485124157856307
+        ]
+      },
+      {
+        "id": "2026020439",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.7818199742003292,
+          0,
+          0.21818002579967077
+        ],
+        "selection": "WSH",
+        "observed": "win",
+        "scores": [
+          0.047602523657945005,
+          0.24613077695972
+        ]
+      },
+      {
+        "id": "2026020439",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.44299158457908366,
+          0,
+          0.5570084154209163
+        ],
+        "selection": "VAN +1.5",
+        "observed": "loss",
+        "scores": [
+          0.19624154400788743,
+          0.5851749306933722
+        ]
+      },
+      {
+        "id": "2026020439",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 7,
+        "p": [
+          0.4526638280912145,
+          0.020964360587002098,
+          0.5263718113217833
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.2146141011864005,
+          0.6417474503255022,
+          0.0004395044148218469,
+          0.21377385089961176,
+          0.6205602171060582
+        ]
+      },
+      {
+        "id": "2026020439",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.757946779629041,
+          0,
+          0.242053220370959
+        ],
+        "selection": "WSH",
+        "observed": "win",
+        "scores": [
+          0.05858976149195204,
+          0.27714210737589917
+        ]
+      },
+      {
+        "id": "2026020439",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.47258627296882894,
+          0,
+          0.5274137270311711
+        ],
+        "selection": "VAN +1.5",
+        "observed": "loss",
+        "scores": [
+          0.2233377853985685,
+          0.6397699776595902
+        ]
+      },
+      {
+        "id": "2026020439",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 7,
+        "p": [
+          0.4259375651214206,
+          0.16886174617099514,
+          0.40520068870758424
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.26760451504774824,
+          0.9033728069358443,
+          0.028514289319917594,
+          0.2626306114314974,
+          0.7184136794031454
+        ]
+      },
+      {
+        "id": "2026020439",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 7,
+        "p": [
+          0.31072089032678984,
+          0.14480635421604843,
+          0.5444727554571613
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.15202627110313205,
+          0.6079373737523063,
+          0.020968880221343685,
+          0.13201156346198828,
+          0.45151002435979937
+        ]
+      },
+      {
+        "id": "2026020440",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.4581075845936874,
+          0,
+          0.5418924154063126
+        ],
+        "selection": "BOS",
+        "observed": "loss",
+        "scores": [
+          0.20986255906226245,
+          0.6126877928056508
+        ]
+      },
+      {
+        "id": "2026020440",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": -1.5,
+        "p": [
+          0.3240823532839803,
+          0,
+          0.6759176467160197
+        ],
+        "selection": "COL -1.5",
+        "observed": "win",
+        "scores": [
+          0.45686466514212204,
+          1.12675761868485
+        ]
+      },
+      {
+        "id": "2026020440",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.4589109287195326,
+          0.10906298003072197,
+          0.4320260912497454
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.23971196328984606,
+          0.7788991428299856,
+          0.01189473361318166,
+          0.23513969022159795,
+          0.6634176041618813
+        ]
+      },
+      {
+        "id": "2026020440",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.4314617815012479,
+          0,
+          0.5685382184987521
+        ],
+        "selection": "BOS",
+        "observed": "loss",
+        "scores": [
+          0.1861592688962306,
+          0.5646867411404402
+        ]
+      },
+      {
+        "id": "2026020440",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": -1.5,
+        "p": [
+          0.3024452785092381,
+          0,
+          0.6975547214907619
+        ],
+        "selection": "COL -1.5",
+        "observed": "win",
+        "scores": [
+          0.4865825894740544,
+          1.1958549153652873
+        ]
+      },
+      {
+        "id": "2026020440",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.4458816473878519,
+          0.167652177296947,
+          0.38646617531520105
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.22820162668218028,
+          0.8077017267787178,
+          0.028107252552406953,
+          0.2155823901760059,
+          0.6241968573901482
+        ]
+      },
+      {
+        "id": "2026020440",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.4272024857139548,
+          0.16005354756176343,
+          0.41274396672428154
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.2492272872197835,
+          0.8504971727342721,
+          0.025617138087105668,
+          0.24146726721520181,
+          0.6760800364602242
+        ]
+      },
+      {
+        "id": "2026020441",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.577449578188012,
+          0,
+          0.422550421811988
+        ],
+        "selection": "EDM",
+        "observed": "win",
+        "scores": [
+          0.17854885897348896,
+          0.5491341508949207
+        ]
+      },
+      {
+        "id": "2026020441",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.6413138188960599,
+          0,
+          0.3586861811039401
+        ],
+        "selection": "BUF +1.5",
+        "observed": "win",
+        "scores": [
+          0.12865577651492854,
+          0.44423636480427997
+        ]
+      },
+      {
+        "id": "2026020441",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6.5,
+        "p": [
+          0.48901043612275313,
+          0,
+          0.5109895638772468
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.23913120663696524,
+          0.6714061119277923,
+          0,
+          0.23913120663696522,
+          0.6714061119277923
+        ]
+      },
+      {
+        "id": "2026020441",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.5780673360224067,
+          0,
+          0.4219326639775933
+        ],
+        "selection": "EDM",
+        "observed": "win",
+        "scores": [
+          0.1780271729312287,
+          0.5480649187864984
+        ]
+      },
+      {
+        "id": "2026020441",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.6273466275138437,
+          0,
+          0.37265337248615626
+        ],
+        "selection": "BUF +1.5",
+        "observed": "win",
+        "scores": [
+          0.13887053602530594,
+          0.46625605615585153
+        ]
+      },
+      {
+        "id": "2026020441",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6.5,
+        "p": [
+          0.5400409793204065,
+          0,
+          0.4599590206795935
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.2916442593453437,
+          0.7766178789464879,
+          0,
+          0.2916442593453437,
+          0.7766178789464879
+        ]
+      },
+      {
+        "id": "2026020441",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6.5,
+        "p": [
+          0.4482358565346559,
+          0,
+          0.5517641434653441
+        ],
+        "selection": "Over",
+        "observed": "loss",
+        "scores": [
+          0.20091538308335663,
+          0.5946346003444819,
+          0,
+          0.20091538308335663,
+          0.5946346003444819
+        ]
+      },
+      {
+        "id": "2026020442",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.3514685077788562,
+          0,
+          0.6485314922211438
+        ],
+        "selection": "SEA",
+        "observed": "loss",
+        "scores": [
+          0.1235301119602959,
+          0.43304471476841155
+        ]
+      },
+      {
+        "id": "2026020442",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": -1.5,
+        "p": [
+          0.4042353518852991,
+          0,
+          0.595764648114701
+        ],
+        "selection": "DAL -1.5",
+        "observed": "win",
+        "scores": [
+          0.35493551594323347,
+          0.9057580164682645
+        ]
+      },
+      {
+        "id": "2026020442",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.4627860475832419,
+          0.10906298003072197,
+          0.4281509723860361
+        ],
+        "selection": "Over",
+        "observed": "push",
+        "scores": [
+          0.19874209049641345,
+          2.215829765167254,
+          0.7937687735517377,
+          null,
+          null
+        ]
+      },
+      {
+        "id": "2026020442",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.33552979261847216,
+          0,
+          0.6644702073815278
+        ],
+        "selection": "SEA",
+        "observed": "loss",
+        "scores": [
+          0.11258024173459494,
+          0.40876523647422874
+        ]
+      },
+      {
+        "id": "2026020442",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": -1.5,
+        "p": [
+          0.429443597474478,
+          0,
+          0.570556402525522
+        ],
+        "selection": "DAL -1.5",
+        "observed": "win",
+        "scores": [
+          0.32553460846286547,
+          0.8452648675444964
+        ]
+      },
+      {
+        "id": "2026020442",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.44813429554021017,
+          0.1701846476462818,
+          0.381681056813508
+        ],
+        "selection": "Over",
+        "observed": "push",
+        "scores": [
+          0.17325238798479836,
+          1.770871268754527,
+          0.6885935190019254,
+          null,
+          null
+        ]
+      },
+      {
+        "id": "2026020442",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.42100161187673185,
+          0.16024335749320295,
+          0.41875503063006536
+        ],
+        "selection": "Over",
+        "observed": "push",
+        "scores": [
+          0.17629906644039667,
+          1.8310616349409194,
+          0.7051912186342886,
+          null,
+          null
+        ]
+      },
+      {
+        "id": "2026020443",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.3804333073094365,
+          0,
+          0.6195666926905635
+        ],
+        "selection": "ANA",
+        "observed": "loss",
+        "scores": [
+          0.14472950131039614,
+          0.47873492803255596
+        ]
+      },
+      {
+        "id": "2026020443",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6.5,
+        "p": [
+          0.48901043612275313,
+          0,
+          0.5109895638772468
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.2611103343914589,
+          0.7153714479706759,
+          0,
+          0.2611103343914589,
+          0.7153714479706759
+        ]
+      },
+      {
+        "id": "2026020443",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.3541086275184814,
+          0,
+          0.6458913724815186
+        ],
+        "selection": "ANA",
+        "observed": "loss",
+        "scores": [
+          0.12539292008302258,
+          0.43712394339238986
+        ]
+      },
+      {
+        "id": "2026020443",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6.5,
+        "p": [
+          0.5400409793204065,
+          0,
+          0.4599590206795935
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.21156230070453072,
+          0.6161102546727552,
+          0,
+          0.21156230070453072,
+          0.6161102546727552
+        ]
+      },
+      {
+        "id": "2026020443",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6.5,
+        "p": [
+          0.4462844626559099,
+          0,
+          0.5537155373440901
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.3066008962962544,
+          0.8067987216300239,
+          0,
+          0.3066008962962544,
+          0.8067987216300239
+        ]
+      },
+      {
+        "id": "2026020444",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.44229350737420936,
+          0,
+          0.5577064926257906
+        ],
+        "selection": "LAK",
+        "observed": "win",
+        "scores": [
+          0.31103653191696107,
+          0.8157815734509365
+        ]
+      },
+      {
+        "id": "2026020444",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": -1.5,
+        "p": [
+          0.32912389207722215,
+          0,
+          0.6708761079227779
+        ],
+        "selection": "VGK -1.5",
+        "observed": "loss",
+        "scores": [
+          0.10832253633605897,
+          0.399170797027178
+        ]
+      },
+      {
+        "id": "2026020444",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.48596641064996926,
+          0.10906298003072197,
+          0.4049706093193087
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.2141158626962641,
+          0.7216157713590703,
+          0.01189473361318166,
+          0.20661079129961848,
+          0.6061342326909661
+        ]
+      },
+      {
+        "id": "2026020444",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.4157130833089614,
+          0,
+          0.5842869166910386
+        ],
+        "selection": "LAK",
+        "observed": "win",
+        "scores": [
+          0.3413912010163207,
+          0.8777599602600368
+        ]
+      },
+      {
+        "id": "2026020444",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": -1.5,
+        "p": [
+          0.30748681730247984,
+          0,
+          0.6925131826975202
+        ],
+        "selection": "VGK -1.5",
+        "observed": "loss",
+        "scores": [
+          0.09454814281480861,
+          0.3674280047155225
+        ]
+      },
+      {
+        "id": "2026020444",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.47121703049353114,
+          0.1675477615530882,
+          0.3612352079533806
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.20505115215260064,
+          0.7524365044847992,
+          0.0280722524014505,
+          0.1883048448074518,
+          0.5690570744765279
+        ]
+      },
+      {
+        "id": "2026020444",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.44643900463201536,
+          0.15922859453171337,
+          0.3943324008362709
+        ],
+        "selection": "Over",
+        "observed": "win",
+        "scores": [
+          0.23096390897104568,
+          0.8064524957643171,
+          0.02535374531654478,
+          0.21997283898723455,
+          0.6330170270466863
+        ]
+      }
+    ]
+  },
+  "conclusions": {
+    "moneyline_Week8_minus_Day0_Brier": -0.0024438741906570305,
+    "puck_line_Week8_minus_Day0_Brier": 0.011763692132601145,
+    "ordered_RPS_Week8_minus_Day0": -0.00359127812591703,
+    "ordered_RPS_V15_minus_Day0": 0.0010814781928781547,
+    "omit_one_Brier_or_RPS_range": {
+      "ML_Week8": [
+        -0.00654369210190911,
+        0.0002135528062648384
+      ],
+      "PL_Week8": [
+        0.009063608170433834,
+        0.01764434922016822
+      ],
+      "OU_Week8": [
+        -0.010663989624325132,
+        0.0021533163192093974
+      ],
+      "OU_V15": [
+        -0.005724417825770989,
+        0.009040141727396478
+      ]
+    },
+    "exact_65": "Week 8 adds 5.10305 percentage points on all three new 6.5 forecasts. Brier improves by 0.015159 here (2 Over, 1 Under) and worsens by 0.010319 in seven separately recovered Dec 9–10 games. Same directional shift, outcome-dependent score. No model change.",
+    "exact_6": "3 games with 2 Over and one push. Week 8 conditional Over Brier 0.201944 versus Day-0 0.220875 and V15 0.230720. Push Brier 0.248258 versus 0.272519 and 0.252054. Very sparse, descriptive."
+  },
+  "dec2_overlap": {
+    "edition": {
+      "name": "NHL_BETSHEET_2026-12-02.json",
+      "preserved_utc": "2026-12-02T17:30:44.340924Z",
+      "sha256": "554c2a26581c0a4a9c2f41535ecd55214cd646078aea555beed8c59c54c9ae6c"
+    },
+    "physical_games": 3,
+    "comparison_keys": 21,
+    "exact_keys_matching": 18,
+    "matching_keys_with_changed_probability": 18,
+    "altered_line": "Winnipeg at Utah OU changes from 6.5 preview to 6.0 next-day original. Three model-market combinations differ by exact line and cannot be compared as revisions at a common line.",
+    "results": [
+      {
+        "match": "PIT @ STL",
+        "market": "ML",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "max_win_delta": 0.003830565366457872
+      },
+      {
+        "match": "PIT @ STL",
+        "market": "ML",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "max_win_delta": 0.0038266675666468464
+      },
+      {
+        "match": "PIT @ STL",
+        "market": "PL",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "1.5",
+            "-1.5"
+          ],
+          [
+            "1.5",
+            "-1.5"
+          ]
+        ],
+        "max_win_delta": 0.010863542928540304
+      },
+      {
+        "match": "PIT @ STL",
+        "market": "PL",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "1.5",
+            "-1.5"
+          ],
+          [
+            "1.5",
+            "-1.5"
+          ]
+        ],
+        "max_win_delta": 0.01086354292854036
+      },
+      {
+        "match": "PIT @ STL",
+        "market": "OU",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "6.5",
+            "6.5"
+          ],
+          [
+            "6.5",
+            "6.5"
+          ]
+        ],
+        "max_win_delta": 0.010853968978922768
+      },
+      {
+        "match": "PIT @ STL",
+        "market": "OU",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "6.5",
+            "6.5"
+          ],
+          [
+            "6.5",
+            "6.5"
+          ]
+        ],
+        "max_win_delta": 0.010853968978922768
+      },
+      {
+        "match": "PIT @ STL",
+        "market": "OU",
+        "model": "V15 Conditional Count",
+        "status": "matched",
+        "lines": [
+          [
+            "6.5",
+            "6.5"
+          ],
+          [
+            "6.5",
+            "6.5"
+          ]
+        ],
+        "max_win_delta": 0.0032409881659218875
+      },
+      {
+        "match": "TBL @ MTL",
+        "market": "ML",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "max_win_delta": 0.009860497658430223
+      },
+      {
+        "match": "TBL @ MTL",
+        "market": "ML",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "max_win_delta": 0.0098504640883873
+      },
+      {
+        "match": "TBL @ MTL",
+        "market": "PL",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "-1.5",
+            "1.5"
+          ],
+          [
+            "-1.5",
+            "1.5"
+          ]
+        ],
+        "max_win_delta": 0.005041538793241762
+      },
+      {
+        "match": "TBL @ MTL",
+        "market": "PL",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "-1.5",
+            "1.5"
+          ],
+          [
+            "-1.5",
+            "1.5"
+          ]
+        ],
+        "max_win_delta": 0.005041538793241873
+      },
+      {
+        "match": "TBL @ MTL",
+        "market": "OU",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "6.0",
+            "6.0"
+          ],
+          [
+            "6.0",
+            "6.0"
+          ]
+        ],
+        "max_win_delta": 0.019273904520870133
+      },
+      {
+        "match": "TBL @ MTL",
+        "market": "OU",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "6.0",
+            "6.0"
+          ],
+          [
+            "6.0",
+            "6.0"
+          ]
+        ],
+        "max_win_delta": 0.01793189644407045
+      },
+      {
+        "match": "TBL @ MTL",
+        "market": "OU",
+        "model": "V15 Conditional Count",
+        "status": "matched",
+        "lines": [
+          [
+            "6.0",
+            "6.0"
+          ],
+          [
+            "6.0",
+            "6.0"
+          ]
+        ],
+        "max_win_delta": 0.0062518135926169505
+      },
+      {
+        "match": "WPG @ UTA",
+        "market": "ML",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "max_win_delta": 0.015121561204986644
+      },
+      {
+        "match": "WPG @ UTA",
+        "market": "ML",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "max_win_delta": 0.015106174228713853
+      },
+      {
+        "match": "WPG @ UTA",
+        "market": "PL",
+        "model": "Day-0 Champion",
+        "status": "matched",
+        "lines": [
+          [
+            "-1.5",
+            "1.5"
+          ],
+          [
+            "-1.5",
+            "1.5"
+          ]
+        ],
+        "max_win_delta": 0.010555620034164326
+      },
+      {
+        "match": "WPG @ UTA",
+        "market": "PL",
+        "model": "Week 8 Structural",
+        "status": "matched",
+        "lines": [
+          [
+            "-1.5",
+            "1.5"
+          ],
+          [
+            "-1.5",
+            "1.5"
+          ]
+        ],
+        "max_win_delta": 0.010555620034164326
+      },
+      {
+        "match": "WPG @ UTA",
+        "market": "OU",
+        "model": "Day-0 Champion",
+        "status": "line_or_selection_changed",
+        "lines": [
+          [
+            "6.5",
+            "6.5"
+          ],
+          [
+            "6.0",
+            "6.0"
+          ]
+        ],
+        "max_win_delta": null
+      },
+      {
+        "match": "WPG @ UTA",
+        "market": "OU",
+        "model": "Week 8 Structural",
+        "status": "line_or_selection_changed",
+        "lines": [
+          [
+            "6.5",
+            "6.5"
+          ],
+          [
+            "6.0",
+            "6.0"
+          ]
+        ],
+        "max_win_delta": null
+      },
+      {
+        "match": "WPG @ UTA",
+        "market": "OU",
+        "model": "V15 Conditional Count",
+        "status": "line_or_selection_changed",
+        "lines": [
+          [
+            "6.5",
+            "6.5"
+          ],
+          [
+            "6.0",
+            "6.0"
+          ]
+        ],
+        "max_win_delta": null
+      }
+    ]
+  },
+  "checks": "Independently reproduced 189 pooled, exact-line and single-game omission metrics with Python CDF formulation. Both original CSVs are byte-identical and Dec 2 JSON reproduces the prior SHA-256. Official scores and starts verified by exact ID. Exclusively original forecasts, no inferred cash, prices, newly scored prospective observations or synchronization.",
+  "plan": {
+    "A3_11": "Latest 1:39:36 CT Dec 29 #80 watch 11/11 PuckCast, no matching MomentumNHL, 0/11 native. 6 PM CT first scheduled starts. Games 2026020588/589 remain resolved. Earlier 23-game expansion and distinct 25-game publisher panel preserved.",
+    "A3_12": "Nine December 1 games added as a separate archival sensitivity, no cross-cohort overlap credit. Original Dec 15–16 integer Week 8 files and Dec 21 feature bytes remain missing. Dec 21–28 enrollment 5/41, four at 6.5. Jan 17 and Feb 14 endpoints sealed.",
+    "A4_A5": "Prior approval, exposure and independent validation, and dated rules, dispatch and timely issuance remain missing."
+  },
+  "next": "Recover the December 15–16 original output members or the exact Dec 21 feature artifact. Verify December 29 new first-snapshot eligibility before 18 CT. Preserve date and edition membership in each comparison."
+}
