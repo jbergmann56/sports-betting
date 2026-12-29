@@ -24,7 +24,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-VERSION = "gambling.ops.health/1"
+from gambling.ops import run_identity
+
+VERSION = "gambling.ops.health/2"
 SPORTS = ("NBA", "NFL", "NHL", "NCAAFB", "NCAABB", "MLB")
 DRIVE = Path(r"G:\My Drive\Analytics\Gambling\operational_status")
 PATHY = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/][^\"',;]*|/(?:home|Users|mnt|sessions)/[^\"',;]*")
@@ -68,7 +70,7 @@ def sport_health(data_dir: Path, sport: str, now: datetime) -> dict:
         return dict(out, status="UNSUPPORTED", reason="no MLB pipeline in this repository")
     if current:
         files = current.get("files") or {}
-        out.update(published_run=Path(str(current.get("run_dir") or "")).name or None,
+        out.update(published_run=run_identity(current.get("run_dir")) or None,
                    published_utc=current.get("published_utc"),
                    published_age_hours=_age_hours(current.get("published_utc"), now),
                    published_file_states=sorted({v.get("status") for v in files.values()}),
@@ -95,18 +97,35 @@ def sport_health(data_dir: Path, sport: str, now: datetime) -> dict:
         exceptions.append("no current-copy pointer")
     elif (out.get("published_age_hours") or 0) > STALE_HOURS:
         exceptions.append(f"current copy is {out['published_age_hours']} h old")
-    if current and receipt and out.get("published_run") and receipt.get("run_folder") \
-            and out["published_run"] != receipt.get("run_folder"):
+    receipt_run = receipt.get("run_folder") if receipt else None
+    if receipt_run == "daily_betsheet":            # older NCAAFB receipts stored the publish folder's name
+        receipt_run = receipt.get("run_id") or receipt_run
+    if receipt:
+        out["receipt_run"] = receipt_run
+    if current and receipt and out.get("published_run") and receipt_run and out["published_run"] != receipt_run:
         exceptions.append("current copy and newest receipt name different runs")
     if capture and capture.get("state") == "FAILED":
         exceptions.append("last capture FAILED")
+    # Fully healthy needs a PASSED publication check of this very publication, made after it was published.
     if publication:
         out.update(publication_check=publication.get("status"), publication_checked_utc=publication.get("checked_utc"),
-                   publication_checks=publication.get("checks"))
-        if publication.get("published_run") == out.get("published_run") and publication.get("status") == "FAIL":
-            exceptions += [f"publication: {x}" for x in publication.get("failures") or []]
+                   publication_checks=publication.get("checks"), publication_run=publication.get("published_run"))
     else:
         out["publication_check"] = "NOT_RUN"
+    if current:
+        checked, published = publication and publication.get("checked_utc"), out.get("published_utc")
+        if not publication:
+            exceptions.append("publication not verified yet")
+        elif publication.get("published_run") != out.get("published_run") or (
+                checked and published and _age_hours(published, now) is not None
+                and _age_hours(checked, now) is not None and _age_hours(checked, now) > _age_hours(published, now)):
+            exceptions.append(f"publication check is for {publication.get('published_run')}, not the current "
+                              f"publication {out.get('published_run')}")
+        elif publication.get("status") == "FAIL":
+            exceptions += [f"publication: {x}" for x in publication.get("failures") or []] or ["publication FAILED"]
+        elif publication.get("status") != "PASS":
+            exceptions.append(f"publication {publication.get('status')}: "
+                              + "; ".join(publication.get("unverifiable") or ["not every check could run"]))
     out["exceptions"] = exceptions
     out["status"] = "OK" if not exceptions else "ATTENTION"
     return out
@@ -169,7 +188,10 @@ def write(data_dir: Path, drive: Optional[Path] = None, now: Optional[datetime] 
             if rec:
                 _replace(local / "cash_receipts" / f"{s}_latest.json", json.dumps(sanitize(rec), indent=2, default=str))
         result["local"] = "WRITTEN"
-        target = drive if drive is not None else (DRIVE if os.name == "nt" and DRIVE.parent.exists() else None)
+        from gambling.ops import operational
+        env = os.environ.get("GAMBLING_OPERATIONAL_STATUS")
+        target = drive if drive is not None else (Path(env) if env else (
+            DRIVE if operational(data_dir) and DRIVE.parent.exists() else None))
         if target is not None:
             from gambling.ops import disk
             if disk.check(Path(data_dir)).get("status") == "BLOCKED":

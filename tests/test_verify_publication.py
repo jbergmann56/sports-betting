@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -50,7 +51,8 @@ class VerifyPublication(unittest.TestCase):
         self.d = Path(self.tmp.name)
         self.drive = self.d / "drive"
         self.drive.mkdir()
-        self.env = mock.patch.dict(os.environ, {"GAMBLING_DRIVE_DAILY": str(self.drive)})
+        self.env = mock.patch.dict(os.environ, {"GAMBLING_DRIVE_DAILY": str(self.drive),
+                                                "GAMBLING_OPERATIONAL_STATUS": str(self.d / "status-drive")})
         self.env.start()
 
     def tearDown(self):
@@ -90,7 +92,9 @@ class VerifyPublication(unittest.TestCase):
     def test_import_id_on_the_sheet_must_match_the_receipt(self):
         self.publish(make_run(self.d))
         receipt(self.d, "R1", import_id=9)
-        self.assertIn("sheet import/link run differs from the receipt", verify(self.d, "NBA", now=NOW)["failures"])
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertEqual(r["checks"]["receipt_ids"], "FAIL")
+        self.assertIn("differs from the receipt", " ".join(r["failures"]))
 
     def test_tampered_current_copy_and_missing_cash_columns_fail(self):
         run = make_run(self.d)
@@ -108,8 +112,9 @@ class VerifyPublication(unittest.TestCase):
             self.publish(make_run(self.d, "R1"))
         receipt(self.d, "R1")
         r = verify(self.d, "NBA", now=NOW)
-        self.assertEqual(r["checks"]["locked_copies"], "ATTENTION")
-        self.assertTrue(any("LOCKED, previous version kept" in w for w in r["warnings"]))
+        # P0-3 (Codex, 12/29): this was an overall PASS with a mere ATTENTION before the correction
+        self.assertEqual((r["status"], r["checks"]["current_files"]), ("FAIL", "FAIL"))
+        self.assertTrue(any("LOCKED, still the copy from R0" in x for x in r["failures"]))
 
     def test_no_pointer_is_no_publication(self):
         self.assertEqual(verify(self.d, "NHL", now=NOW)["status"], "NO_PUBLICATION")
@@ -127,6 +132,177 @@ class VerifyPublication(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Corrections20261229(VerifyPublication):
+    """Codex review of a49a4a2: each of these was reproduced as a PASS before the correction."""
+
+    def ready(self, name="R1", rows=ROWS, receipt_ids=(8, 8)):
+        run = make_run(self.d, name, rows=rows)
+        self.publish(run)
+        d = self.d / "reports" / "cash_receipts" / "NBA"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "latest.json").write_text(json.dumps({"run_folder": name, "accounts_import_id": receipt_ids[0],
+                                                   "accounts_link_run_id": receipt_ids[1]}), encoding="utf-8")
+        return run
+
+    # P0-1 originals
+    def test_missing_original_fails(self):
+        run = self.ready()
+        (run / "betsheet_v1.xlsx").unlink()
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertEqual((r["status"], r["checks"]["originals"]), ("FAIL", "FAIL"))
+        self.assertIn("missing from the run", " ".join(r["failures"]))
+
+    def test_modified_original_fails(self):
+        run = self.ready()
+        (run / "betsheet_v1.csv").write_text("x\n", encoding="utf-8")
+        self.assertEqual(verify(self.d, "NBA", now=NOW)["checks"]["originals"], "FAIL")
+
+    def test_original_differing_from_the_sealed_archive_fails(self):
+        from gambling.pipeline import run_archive
+        run = make_run(self.d)
+        run_archive.seal(run, NOW)
+        index = json.loads((run / "run_archive.json").read_text(encoding="utf-8"))
+        index["files"] = [dict(f, sha256="0" * 64) if f["path"] == "betsheet_v1.csv" else f for f in index["files"]]
+        (run / "run_archive.json").write_text(json.dumps(index), encoding="utf-8")
+        self.publish(run)
+        receipt(self.d, "R1")
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertIn("differs from the sealed archive", " ".join(r["failures"]))
+
+    def test_sealed_original_listed_with_its_hash_passes(self):
+        from gambling.pipeline import run_archive
+        run = make_run(self.d)
+        run_archive.seal(run, NOW)
+        self.publish(run)
+        receipt(self.d, "R1")
+        self.assertEqual(verify(self.d, "NBA", now=NOW)["checks"]["originals"], "PASS")
+
+    def test_run_recorded_through_another_data_path_is_found_under_this_data_folder(self):
+        from gambling.ops.verify_publication import locate_run
+        run = make_run(self.d)
+        recorded = r"C:\Github\.worktrees\Sports-Betting\runtime-main-X\data\daily\NBA\runs\R1"
+        self.assertEqual(locate_run(recorded, self.d), run)
+
+    def test_inaccessible_run_is_unverifiable_never_pass(self):
+        run = self.ready()
+        shutil.rmtree(run)
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertEqual((r["status"], r["checks"]["originals"]), ("PARTIAL", "UNVERIFIABLE"))
+
+    # P0-2 IDs
+    def test_blank_ids_on_rows_with_cash_fail(self):
+        rows = [r[:5] + ["", ""] for r in ROWS]
+        self.ready(rows=rows)
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertEqual((r["status"], r["checks"]["cash_ids"]), ("FAIL", "FAIL"))
+        self.assertIn("blank import/link IDs", " ".join(r["failures"]))
+
+    def test_mixed_ids_fail(self):
+        rows = [ROWS[0], ROWS[1][:5] + ["7", "8"]]
+        self.ready(rows=rows)
+        self.assertIn("mixed IDs", " ".join(verify(self.d, "NBA", now=NOW)["failures"]))
+
+    def test_ids_conflicting_with_the_receipt_fail(self):
+        self.ready(receipt_ids=(8, 9))
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertEqual(r["checks"]["receipt_ids"], "FAIL")
+
+    def test_stale_ids_from_an_older_link_run_fail(self):
+        self.ready(rows=[r[:6] + ["8"] for r in ROWS], receipt_ids=(8, 9))   # sheet link run 8, receipt link run 9
+        self.assertIn("differs from the receipt", " ".join(verify(self.d, "NBA", now=NOW)["failures"]))
+
+    def test_unavailable_cash_with_blank_ids_is_legitimate(self):
+        rows = [r[:3] + ["", "", "", ""] for r in ROWS]
+        self.ready(rows=rows)
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertEqual(r["checks"]["cash_ids"], "NOT_APPLICABLE")
+        self.assertEqual(r["status"], "PASS", r["failures"])
+
+    # P0-3 Drive replacement
+    def test_locked_drive_copy_fails(self):
+        run = make_run(self.d)
+        real = current_copy._swap
+        locked = lambda src, dest, wait: "LOCKED" if str(self.drive) in str(dest) and dest.suffix == ".xlsx" \
+            else real(src, dest, wait)
+        with mock.patch.object(current_copy, "_swap", side_effect=locked):
+            self.publish(run)
+        receipt(self.d, "R1")
+        r = verify(self.d, "NBA", now=NOW)
+        self.assertEqual((r["status"], r["checks"]["drive_copy"]), ("FAIL", "FAIL"))
+        self.assertIn("Drive mirror reported PARTIAL", " ".join(r["failures"]))
+
+    def test_failed_drive_pointer_is_reported(self):
+        run = make_run(self.d)
+        real = current_copy._write
+        fail = lambda dest, text, wait: "LOCKED" if str(self.drive) in str(dest) else real(dest, text, wait)
+        with mock.patch.object(current_copy, "_write", side_effect=fail):
+            rep = self.publish(run)
+        self.assertEqual((rep["drive_mirror"]["status"], rep["drive_mirror"]["pointer"]), ("POINTER_NOT_WRITTEN", "LOCKED"))
+        receipt(self.d, "R1")
+        self.assertEqual(verify(self.d, "NBA", now=NOW)["checks"]["drive_copy"], "FAIL")
+
+    # P1-1 health
+    def test_health_is_not_ok_without_a_passed_check_of_this_publication(self):
+        self.ready("R1")
+        health.write(self.d, drive=self.d / "s", now=NOW, verify_sport="NBA")       # check of R1: PASS
+        self.ready("R2")                                                             # newer publication, unchecked
+        health.write(self.d, drive=self.d / "s", now=NOW)
+        nba = next(x for x in json.loads((self.d / "s" / "health.json").read_text(encoding="utf-8"))["sports"]
+                   if x["sport"] == "NBA")
+        self.assertEqual(nba["status"], "ATTENTION")
+        self.assertIn("publication check is for R1, not the current publication R2", nba["exceptions"])
+
+    def test_health_shows_a_partial_check(self):
+        run = self.ready("R1")
+        shutil.rmtree(run)
+        health.write(self.d, drive=self.d / "s", now=NOW, verify_sport="NBA")
+        nba = next(x for x in json.loads((self.d / "s" / "health.json").read_text(encoding="utf-8"))["sports"]
+                   if x["sport"] == "NBA")
+        self.assertEqual(nba["status"], "ATTENTION")
+        self.assertTrue(any(e.startswith("publication PARTIAL") for e in nba["exceptions"]))
+
+    def test_health_ok_needs_the_pass(self):
+        self.ready("R1")
+        health.write(self.d, drive=self.d / "s", now=NOW)
+        nba = next(x for x in json.loads((self.d / "s" / "health.json").read_text(encoding="utf-8"))["sports"]
+                   if x["sport"] == "NBA")
+        self.assertIn("publication not verified yet", nba["exceptions"])
+
+
+class RunIdentity(unittest.TestCase):
+    # P1-2: the same NCAAFB publication has one identity everywhere, old receipts included
+    def test_daily_betsheet_resolves_to_its_run(self):
+        from gambling.ops import run_identity
+        self.assertEqual(run_identity(r"C:\data\daily\NCAAFB\2026-12-28\20261228T133004Z_7271d82f\daily_betsheet"),
+                         "20261228T133004Z_7271d82f")
+        self.assertEqual(run_identity("/x/NBA/runs/R1"), "R1")
+
+    def test_ncaafb_receipt_pointer_check_and_health_agree(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            run = d / "daily" / "NCAAFB" / "2026-12-28" / "R7" / "daily_betsheet"
+            run.mkdir(parents=True)
+            with open(run / "all.csv", "w", newline="", encoding="utf-8") as fh:
+                csv.writer(fh).writerows([["game", "YTD bets", "YTD P&L ($)", "Cash import", "Cash link run"],
+                                          ["A@B", "3", "1.50", "8", "9"]])
+            wb = Workbook()
+            wb.active.append(["game", "YTD bets", "YTD P&L ($)", "Cash import", "Cash link run"])
+            wb.active.append(["A@B", 3, 1.5, 8, 9])
+            wb.save(run / "standardized_betsheet.xlsx")
+            with mock.patch.dict(os.environ, {"GAMBLING_DRIVE_DAILY": str(d / "none")}):
+                current_copy.publish(d / "daily", "NCAAFB", run, wait=0)
+            rdir = d / "reports" / "cash_receipts" / "NCAAFB"
+            rdir.mkdir(parents=True)
+            (rdir / "latest.json").write_text(json.dumps({"run_folder": "daily_betsheet", "run_id": "R7",   # older form
+                                                          "accounts_import_id": 8, "accounts_link_run_id": 9}),
+                                              encoding="utf-8")
+            r = verify(d, "NCAAFB", now=NOW)
+            self.assertEqual((r["published_run"], r["receipt_run"]), ("R7", "R7"))
+            self.assertEqual(r["checks"]["workbook_equals_csv"], "PASS")
+            self.assertEqual(r["checks"]["receipt_ids"], "PASS")
+            self.assertEqual(health.sport_health(d, "NCAAFB", NOW)["published_run"], "R7")
 
 
 class WindowsDefaultsStayOnWindows(unittest.TestCase):

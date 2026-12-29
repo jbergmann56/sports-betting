@@ -263,3 +263,5 @@ Cash columns now pass the shared freshness and reconciliation check (`gambling/a
 ## Scheduled cash columns (2026-12-28)
 
 `daily NCAABB` uses the standard history config `data/accounts/ncaabb.json` when `--ncaabb-history` is not given, so the scheduled task fills verified original-V4 cash. The 4W/YTD bets, P&L, cash as-of, start and `history_note` columns are always present. Without verified history they are blank with the reason. A failure of the default config never blocks scoring; an explicit `--ncaabb-history` failure still does. Tests: `tests/test_ncaabb_both_routes.py::CaptureCash`.
+
+Cash freshness, fail closed (2026-12-29): when the shared freshness check cannot assess the accounts database the history config names, `add_cash` withholds every cash value with `SOURCE_UNAVAILABLE` and the reason. This covers a missing or stripped database, a failed integrity check, or a check that raised. Scoring and champion/challenger separation are unchanged. Tests: `tests/test_ncaabb_verified_cash.py` (`test_failed_freshness_assessment_withholds_ncaabb_cash`, `test_minimal_accounts_snapshot_is_unassessable_and_withholds_cash`).

@@ -94,8 +94,11 @@ class Fixture:
         self.history = dict(run_id=1, dq=7, fingerprint="f" * 64, span=(first, stop, year, end, complete),
                             rows=copy.deepcopy(TICKETS if tickets is None else tickets), )
 
-    def run(self, rows):
-        with patch("gambling.accounts.ncaabb_history.refresh", return_value=copy.deepcopy(self.history)):
+    def run(self, rows, freshness=None):
+        # the fixture's accounts snapshot is deliberately minimal (no ticket table), which the shared freshness check
+        # treats as unassessable (fail closed); these tests are about NCAABB windows, so its verdict is supplied
+        with patch("gambling.accounts.ncaabb_history.refresh", return_value=copy.deepcopy(self.history)), \
+                patch("gambling.accounts.freshness.blocking_reason", return_value=freshness):
             return add_cash(rows, self.config)
 
 
@@ -231,6 +234,22 @@ class AddCash(unittest.TestCase):
         for r in others:  # V5 (even with the same segment text), blocked, not evaluated, unscored
             self.assertEqual([r[k] for k in CASH_FIELDS[:-1]], [None] * 6, (r["model_release_id"], r["quote_id"]))
             self.assertTrue(r["history_note"])
+
+    def test_failed_freshness_assessment_withholds_ncaabb_cash(self):
+        summary = self.fx.run(self.rows, freshness="SOURCE_UNAVAILABLE")
+        self.assertEqual(summary["status"], "BLOCKED")
+        self.assertIn("SOURCE_UNAVAILABLE", summary["reason"])
+        row = pick(self.rows, CHAMPION, "q1o")
+        self.assertEqual([row[k] for k in ("four_bets", "four_pnl", "year_bets", "year_pnl")], [None] * 4)
+        self.assertIn("SOURCE_UNAVAILABLE", row["history_note"])
+
+    def test_minimal_accounts_snapshot_is_unassessable_and_withholds_cash(self):
+        from gambling.accounts import freshness
+        freshness._MEMO.clear()
+        with patch("gambling.accounts.ncaabb_history.refresh", return_value=copy.deepcopy(self.fx.history)):
+            summary = add_cash(self.rows, self.fx.config)        # real freshness check on the stripped snapshot
+        self.assertEqual(summary["status"], "BLOCKED")
+        self.assertIn("SOURCE_UNAVAILABLE", summary["reason"])
 
     def test_no_ticket_is_none_not_zero(self):
         self.fx.history["rows"] = [t for t in self.fx.history["rows"] if t["segment"] != "SEG_T"]

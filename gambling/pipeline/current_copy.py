@@ -83,6 +83,11 @@ def publish(daily_root: Path, sport: str, run_dir: Path, *, wait: float = 1.0,
     run_dir = Path(run_dir)
     sport_dir = Path(daily_root) / sport
     sport_dir.mkdir(parents=True, exist_ok=True)
+    manifest = sport_dir / f"{sport}_current.json"
+    try:
+        previous = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = {}
     files, done = {}, set()
     for source, target in FILES.get(sport, _STANDARD):
         src = run_dir / source
@@ -91,23 +96,55 @@ def publish(daily_root: Path, sport: str, run_dir: Path, *, wait: float = 1.0,
         done.add(target)
         dest = sport_dir / f"{sport}_{target}"
         status = _swap(src, dest, wait)
-        files[dest.name] = {"source": str(src), "sha256": _sha(src), "bytes": src.stat().st_size, "status": status}
+        entry = {"source": str(src), "sha256": _sha(src), "bytes": src.stat().st_size, "status": status}
+        if status != "UPDATED":   # the previous version stays: say which publication it belongs to and its age
+            old = (previous.get("files") or {}).get(dest.name) or {}
+            entry.update(retained_sha256=_sha(dest) if dest.is_file() else None,
+                         retained_from_run=previous.get("run_dir") if old.get("status") == "UPDATED" else
+                         old.get("retained_from_run"),
+                         retained_published_utc=previous.get("published_utc") if old.get("status") == "UPDATED"
+                         else old.get("retained_published_utc"),
+                         retained_mtime_utc=datetime.fromtimestamp(dest.stat().st_mtime, timezone.utc)
+                         .replace(microsecond=0).isoformat() if dest.is_file() else None)
+        files[dest.name] = entry
     report = {"format": "betsheet-current/1", "sport": sport, "run_dir": str(run_dir),
               "published_utc": now_utc or datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
               "files": files,
               "note": "Convenience copies of the newest sheet; the sealed run folder is the record."}
     if files:
-        report["drive_mirror"] = mirror_drive(sport_dir, sport, files, wait)
-        manifest = sport_dir / f"{sport}_current.json"
-        tmp = manifest.with_name(f".{manifest.name}.tmp")
-        tmp.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        os.replace(tmp, manifest)
-        if report["drive_mirror"].get("folder"):
-            try:
-                _swap(manifest, Path(report["drive_mirror"]["folder"]) / manifest.name, wait)
-            except OSError:
-                report["drive_mirror"]["status"] = "POINTER_NOT_WRITTEN"
+        report["drive_mirror"] = mirror = mirror_drive(sport_dir, sport, files, wait)
+        if mirror.get("folder"):
+            # the Drive pointer is written with the same content as the local one; a failure is recorded in both
+            mirror["pointer"] = "UPDATED"
+            st = _write(Path(mirror["folder"]) / manifest.name, json.dumps(report, indent=2) + "\n", wait)
+            if st != "UPDATED":
+                mirror.update(pointer=st, status="POINTER_NOT_WRITTEN")
+        st = _write(manifest, json.dumps(report, indent=2) + "\n", wait)
+        if st != "UPDATED":
+            raise OSError(f"{manifest.name} not written: {st}")
     return report
+
+
+def _write(dest: Path, text: str, wait: float) -> str:
+    """Atomic text replace with the same retries as ``_swap``; ``LOCKED`` or ``FAILED: ...`` instead of raising for
+    Drive targets, raising for the local pointer as before."""
+    tmp = dest.with_name(f".{dest.name}.{os.getpid()}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+    except OSError as exc:
+        return f"FAILED: {type(exc).__name__}"
+    for attempt in range(RETRIES):
+        try:
+            os.replace(tmp, dest)
+            return "UPDATED"
+        except PermissionError:
+            if attempt + 1 < RETRIES:
+                time.sleep(wait)
+    try:
+        tmp.unlink()
+    except OSError:
+        pass
+    return "LOCKED"
 
 
 DRIVE_DAILY = Path(r"G:\My Drive\Analytics\Gambling\run_archive\daily")
@@ -115,9 +152,10 @@ DRIVE_DAILY = Path(r"G:\My Drive\Analytics\Gambling\run_archive\daily")
 
 def mirror_drive(sport_dir: Path, sport: str, files: dict, wait: float = 1.0) -> dict:
     """Copy the fresh ``_current`` files to the Drive run-archive folder. Never raises."""
+    from gambling.ops import operational
     if os.environ.get("GAMBLING_DRIVE_DAILY"):
         root = Path(os.environ["GAMBLING_DRIVE_DAILY"])
-    elif os.name == "nt":       # a Windows drive path is a relative folder name elsewhere: never write it there
+    elif operational(sport_dir):    # only the operational data folder on the scheduler machine publishes to Drive
         root = DRIVE_DAILY
     else:
         return {"status": "NO_DRIVE_FOLDER"}

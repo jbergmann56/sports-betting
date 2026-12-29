@@ -347,3 +347,14 @@ Finding the space: `scripts\disk_report.ps1` is read-only. It lists free space, 
   - NBA (12/28 4:30 PM) and NFL (12/28): the workbook matches the CSV on 23 cash columns.
   - NCAABB (12/23 copy): FAIL, no cash columns. Fixed by #206 once deployed.
   - NHL: no published sheet since the break.
+
+**Publication check corrections (2026-12-29, Codex review of `a49a4a2`).** Overall `PASS` now requires every applicable check to pass:
+
+- Every replaced copy has its original in the run folder, with the same hash, listed in the sealed `run_archive.json` when the run is sealed. A missing, modified or unlisted original fails; an unreachable run is `UNVERIFIABLE`, so the overall result is `PARTIAL`, not `PASS`.
+- Rows that carry cash values print one populated import ID and link run, and both equal the receipt. Blank, mixed or conflicting IDs fail. Rows whose cash is unavailable may be blank.
+- No copy is `LOCKED`. A retained copy fails, with the publication it still belongs to and its age; `current_copy` now records `retained_from_run`, `retained_published_utc` and `retained_mtime_utc`.
+- The Drive mirror reported success for every file and for the pointer, the mounted Drive copies hash-equal the local ones, and the Drive pointer names the same run. A Drive pointer that cannot be written is recorded as `POINTER_NOT_WRITTEN` in both pointers.
+
+The health summary reports `OK` only with a passed check of the current publication, made after it was published. NCAAFB publications are identified by their run folder (`<run>/daily_betsheet` → `<run>`) in pointers, receipts, checks and health; older receipts that stored `daily_betsheet` are read through their `run_id`. The NCAAFB combined workbook (`betsheet_current.xlsx`) is compared with `betsheet_all_current.csv`.
+
+Cloud upload is not observable from the PC, so `cloud_sync` stays `NOT_VERIFIED`. On 2026-12-29 the Drive connector showed Google Drive for desktop had uploaded nothing published after 2026-12-28 16:10Z, while the mounted folder held the new files. Upload status has to be checked in the Drive for desktop app.

@@ -1,5 +1,19 @@
 # Migration roadmap — reproducibility before automation
 
+## Accounts · verification corrections after Codex review of `a49a4a2` · December 29, 2026
+
+- [x] Codex conditional acceptance: the reconciliation and calendar pass. Four P0 and three P1 publication-verification defects were found, and each is now covered by a regression test that fails on `a49a4a2` and passes here (72 targeted tests: 26 failed or errored before, 0 after).
+  - **P0-1:** missing, modified or unlisted originals fail; an unreachable run is `UNVERIFIABLE`.
+  - **P0-2:** blank, mixed, conflicting or stale import and link IDs fail.
+  - **P0-3:** locked local or Drive copies, and an unwritten Drive pointer, fail.
+  - **P0-4:** a failed freshness assessment withholds cash as `SOURCE_UNAVAILABLE`.
+  - **P1-1:** health is `OK` only with a passed check of the current publication.
+  - **P1-2:** NCAAFB run identity is normalized and its combined workbook is compared.
+  - **P1-3:** tests never touch operational Drive folders.
+- [x] State on 12/29, from the task inventory: every task, NCAAFB included, runs `a49a4a2` (runtime-main-20261228d). NCAABB has not run yet; its first trigger is 7:00 AM 12/29. The 12/28 23:08 CT NFL publication passed every check (accounts run 8, link run 9).
+- [ ] Owner: Google Drive for desktop uploaded nothing published after 12/28 16:10Z. Free disk is 8.6 GB. Check the app's upload queue.
+- [ ] Deploy this correction, then the next scheduled publication of each sport.
+
 ## Accounts · all-sport cash-history freshness and reconciliation · December 28, 2026
 
 - [x] `gambling/accounts/freshness.py` reads three sources, read-only: the accounts database, the newest valid backup (checked by hash and by its contents) and the newest valid weekly export (checksums verified; incomplete folders skipped). It reconciles tickets in integer cents and assigns a freshness status. `signal_links` and NCAABB `add_cash` withhold cash on `STALE_DATABASE` or `RECONCILIATION_MISMATCH`, and scoring is unaffected. NBA, NFL, NCAABB daily, the NHL morning/refresh and NCAAFB morning runs write receipts to `data/reports/cash_receipts/`, outside the sealed folders. Tests: `tests/test_accounts_freshness.py` (31).
