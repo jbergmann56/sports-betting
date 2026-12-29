@@ -59,6 +59,7 @@ def _age_hours(iso: Optional[str], now: datetime) -> Optional[float]:
 
 def sport_health(data_dir: Path, sport: str, now: datetime) -> dict:
     daily = Path(data_dir) / "daily" / sport
+    publication = _read(Path(data_dir) / "daily" / "_status" / f"publication_{sport}.json")
     receipt = _read(Path(data_dir) / "reports" / "cash_receipts" / sport / "latest.json")
     current = _read(daily / f"{sport}_current.json")
     capture = _read(daily / "capture_status.json")
@@ -99,6 +100,13 @@ def sport_health(data_dir: Path, sport: str, now: datetime) -> dict:
         exceptions.append("current copy and newest receipt name different runs")
     if capture and capture.get("state") == "FAILED":
         exceptions.append("last capture FAILED")
+    if publication:
+        out.update(publication_check=publication.get("status"), publication_checked_utc=publication.get("checked_utc"),
+                   publication_checks=publication.get("checks"))
+        if publication.get("published_run") == out.get("published_run") and publication.get("status") == "FAIL":
+            exceptions += [f"publication: {x}" for x in publication.get("failures") or []]
+    else:
+        out["publication_check"] = "NOT_RUN"
     out["exceptions"] = exceptions
     out["status"] = "OK" if not exceptions else "ATTENTION"
     return out
@@ -120,12 +128,13 @@ def build(data_dir: Path, now: Optional[datetime] = None) -> dict:
 def markdown(h: dict) -> str:
     lines = [f"# Betsheet operational health · {h['generated_utc']}", "",
              f"Free disk: {h['disk'].get('free_gb')} GB", "",
-             "| Sport | Status | Published run | Published UTC | Receipt run | Cash freshness | Export reconciliation "
-             "| Import / link run | Coverage end | Runtime | Exceptions |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "| Sport | Status | Published run | Published UTC | Publication check | Receipt run | Cash freshness "
+             "| Export reconciliation | Import / link run | Coverage end | Runtime | Exceptions |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for s in h["sports"]:
         lines.append("| " + " | ".join(str(x if x not in (None, "") else "—") for x in (
-            s["sport"], s.get("status"), s.get("published_run"), s.get("published_utc"), s.get("run_id"),
+            s["sport"], s.get("status"), s.get("published_run"), s.get("published_utc"), s.get("publication_check"),
+            s.get("run_id"),
             s.get("freshness_status"), s.get("reconciliation_status"),
             f"{s.get('accounts_import_id')} / {s.get('accounts_link_run_id')}" if s.get("accounts_import_id") else None,
             s.get("accounts_coverage_end"), (s.get("application_commit") or "")[:8] or None,
@@ -140,12 +149,19 @@ def _replace(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
-def write(data_dir: Path, drive: Optional[Path] = None, now: Optional[datetime] = None) -> dict:
-    """Write the summary locally and, when the Drive folder exists, to Drive. Never raises."""
+def write(data_dir: Path, drive: Optional[Path] = None, now: Optional[datetime] = None,
+          verify_sport: Optional[str] = None) -> dict:
+    """Write the summary locally and, when the Drive folder exists, to Drive. With ``verify_sport``, first verify that
+    sport's published files (gambling.ops.verify_publication) and keep the result. Never raises."""
     result = {"local": None, "drive": None}
     try:
-        h = build(data_dir, now)
         local = Path(data_dir) / "daily" / "_status"
+        if verify_sport:
+            from gambling.ops.verify_publication import verify
+            pub = verify(Path(data_dir), verify_sport, now=now)
+            _replace(local / f"publication_{verify_sport.upper()}.json", json.dumps(sanitize(pub), indent=2, default=str))
+            result["publication"] = {k: pub.get(k) for k in ("status", "failures")}
+        h = build(data_dir, now)
         _replace(local / "health.json", json.dumps(h, indent=2, default=str))
         _replace(local / "health.md", markdown(h))
         for s in SPORTS:
@@ -159,7 +175,8 @@ def write(data_dir: Path, drive: Optional[Path] = None, now: Optional[datetime] 
             if disk.check(Path(data_dir)).get("status") == "BLOCKED":
                 result["drive"] = "SKIPPED_DISK"
             else:
-                for p in [local / "health.json", local / "health.md", *sorted((local / "cash_receipts").glob("*.json"))]:
+                for p in [local / "health.json", local / "health.md", *sorted(local.glob("publication_*.json")),
+                          *sorted((local / "cash_receipts").glob("*.json"))]:
                     rel = p.relative_to(local)
                     _replace(Path(target) / rel, p.read_text(encoding="utf-8"))
                 result["drive"] = "WRITTEN_LOCAL_DRIVE_FOLDER (cloud sync not verified)"

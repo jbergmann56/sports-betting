@@ -1,0 +1,20 @@
+{
+  "format": "gambling.ops.verify_publication/1",
+  "sport": "NBA",
+  "checked_utc": "2026-12-29T04:03:31+00:00",
+  "checks": {
+    "pointer": "PASS",
+    "hashes": "PASS",
+    "readable": "PASS",
+    "workbook_equals_csv": "NOT_APPLICABLE",
+    "receipt": "NOT_RUN",
+    "drive_copy": "NOT_RUN"
+  },
+  "failures": [],
+  "warnings": [
+    "no cash receipt for this sport yet"
+  ],
+  "published_run": "20261222T223000Z",
+  "published_utc": "2026-12-29T04:03:31+00:00",
+  "status": "PARTIAL"
+}

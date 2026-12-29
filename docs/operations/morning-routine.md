@@ -336,3 +336,14 @@ Finding the space: `scripts\disk_report.ps1` is read-only. It lists free space, 
 - **Health summary.** After every sheet run, `gambling.ops.health` rewrites `data/daily/_status/health.json` and `health.md` from the cash receipts, current-copy pointers and capture status. Every sport is listed, with MLB as `UNSUPPORTED`. When the Drive folder exists, it also writes `G:\My Drive\Analytics\Gambling\operational_status\` (`health.json`, `health.md`, `cash_receipts/<SPORT>_latest.json`). These summaries hold no ticket references or local paths, and an absent record is never shown as success. To run it by hand: `python -m gambling.ops.health --data data`.
 - **Drive current copies.** Each publish now also writes the `_current` files and pointer to `G:\...\run_archive\daily\<SPORT>\`, hash-checked (`drive_mirror` in `<SPORT>_current.json`). Before, the only Drive copy was the 7:00 AM NBA robocopy. It ran before the 7:30 NFL and NCAAFB sheets and was skipped on a full disk, so on 12/28 Drive still showed the NCAAFB sheet of 12/26 and the NFL sheet of 12/27 while the local copies were current. `WRITTEN_LOCAL_DRIVE_FOLDER` means only that the local Drive folder holds the files; upload to the cloud is not observable here.
 - **NCAAFB runtime.** The NCAAFB task runs its own immutable copy (`.local_archive\ncaafb-scheduled\<commit>`), so it receives a fix only when `scripts\install_ncaafb_refresh.ps1 -Repository C:\Github\Sports-Betting` is run from the new runtime worktree.
+- **Publication check.** After every `_current` publish (shared CLI path and the NHL morning/refresh), `gambling.ops.verify_publication` opens the published files themselves and checks:
+  - the pointer, and the hashes of the current copies against the pointer and the sealed run;
+  - that each CSV and workbook is readable;
+  - that the all-rows workbook equals its CSV, cell by cell on every cash column, and that cash columns are present;
+  - that the newest cash receipt names the same run, and that the import and link run printed on the sheet match it;
+  - the Drive copy hashes.
+
+  A locked workbook keeps its previous version and is reported with its age, never as new. Results go to `data/daily/_status/publication_<SPORT>.json` and into the health summary on Drive. To run it by hand: `python -m gambling.ops.verify_publication --data data --write`. Read-only check of the PC files on 12/28:
+  - NBA (12/28 4:30 PM) and NFL (12/28): the workbook matches the CSV on 23 cash columns.
+  - NCAABB (12/23 copy): FAIL, no cash columns. Fixed by #206 once deployed.
+  - NHL: no published sheet since the break.
