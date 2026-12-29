@@ -12,7 +12,7 @@ The baseline is the tested 46-group partition helper. It returns **PARTITION_MAP
 
 ## Sources, coverage and method
 
-Reviewed nine source modules/scripts from GitHub: the history producer, partition helper and tests, binder, source/seal producer, registration producer, combined flow, frozen-base lineage checker and extension-receipt checker. The [composition specification](MIXED_COMPOSITION_SPEC.md) records their paths, interface requirements and approved reference pins.
+Reviewed nine source modules/scripts from GitHub: the history producer, partition helper and tests, binder, source/seal producer, registration producer, combined flow, frozen-base lineage checker and extension-receipt checker. The [composition specification](https://github.com/jbergmann56/sports-betting/blob/c022e589cb04cc455e529e8d66ca784b40480c25/docs/research/nba/manual-20261228/MIXED_COMPOSITION_SPEC.md) records their paths, interface requirements and approved reference pins.
 
 Also read verify.yml on the research head and PR merge ref, plus decoded contract-job **162397992291** logs from successful workflow **52493704256**, head a67274f26b37e45c44668ef6c2dbc357a7826c18. These are code/schema/log sources, not an NBA sample.
 
@@ -28,7 +28,7 @@ The method was static inspection of source pins, function calls, report assertio
 
 These date gaps were calculated from the existing fictional values in connected JavaScript orchestration. They are not Python test passes, actual game evidence or a failure of the earlier mapper's explicitly limited contract.
 
-The implementation sequence, raw payload, approved source authority, per-route evidence classes and **28 proposed acceptance cases, MC-01–MC-28**, are saved. Every case is **NOT_RUN** with no execution evidence in the [acceptance manifest](MIXED_COMPOSITION_ACCEPTANCE.json).
+The implementation sequence, raw payload, approved source authority, per-route evidence classes and **28 proposed acceptance cases, MC-01–MC-28**, are saved. Every case is **NOT_RUN** with no execution evidence in the [acceptance manifest](https://github.com/jbergmann56/sports-betting/blob/5ae2f6eb341f3368b653c1d26398ab0b4d95f009/docs/research/nba/manual-20261228/MIXED_COMPOSITION_ACCEPTANCE.json).
 
 | New work in this continuation | Quantity |
 |---|---:|
