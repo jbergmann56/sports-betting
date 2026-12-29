@@ -383,3 +383,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reconciled every original pre-2023 NHL gap through V3 and V13](decisions/2026-12-29-nhl-gap-editions.md). Distinguish 57 later additions from original prices. Exclude the mismatched Under contract and preserve the separate Seattle board.
 
 [Verified V13 registry identity and checked V15 sensitivity to market weights](decisions/2026-12-29-nhl-count-input-results.md) under the [separate research design](decisions/2026-12-29-nhl-count-input-protocol.md). No original price, model or tier changed.
+
+[Reconciled V13 validation counts and all 296 observed selections](decisions/2026-12-29-nhl-v13-selections.md). Only four belong to later seasons. Preserved conflicting source rows and separate capture clocks. No replay or change to authority.

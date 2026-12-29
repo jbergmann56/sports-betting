@@ -115,3 +115,7 @@ Revisited the original three conversations. [Four-season replication](2026-12-29
 ## October 8 market-completion rules and October 22 model weights
 
 [Checked all 53 hybrid inputs and the Seattle mixed pair](2026-12-29-nhl-count-input-results.md). The settings export contains the V4 market-completion description. Later V13 rows retain its identity. The V5 registry's 292 reported observed selections came from discovery and selection. V15 Count V6 reproduces with equal weights. The October 8 generator and its original training window remain unverified.
+
+## October 8 delivery and V13 validation membership
+
+[Matched 292 selections to the archived workbook sources](2026-12-29-nhl-v13-selections.md) and checked all four later observed selections separately. [NHL Betsheet OLD2](https://chatgpt.com/c/6ac7cf6c-09fc-83e9-a8eb-aa21009499ae) confirms the October 8 workbook and tiers. This delivery does not establish pregame historical forecasts or the October 7 v0.1 rule payload.

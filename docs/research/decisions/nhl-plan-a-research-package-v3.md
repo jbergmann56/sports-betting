@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **V13 totals selection history.** [Reconciled all 16 validation rows](2026-12-29-nhl-v13-selections.md). The 292 workbook selections belong to development. Four later observed selections include one push. None establishes timed issuance.
+
 - **Count V6 input sensitivity.** [Compared four historical variants](2026-12-29-nhl-count-input-results.md) under the [fixed design](2026-12-29-nhl-count-input-protocol.md). Equal weights reproduce the frozen binary. The 53 hybrids lack observed Over prices. Verify V13 selections separately.
 
 - **Pre-2023 gap reconciliation.** [Compared all 1,086 fields across the original, V3 and V13](2026-12-29-nhl-gap-editions.md). The 57 later entries include a 5.0 price attached to 5.5 and one mixed-source control. No original or timed market additions.
