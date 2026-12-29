@@ -415,3 +415,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified V15 features, 558 earlier results and three more workbook revisions](decisions/2026-12-29-nhl-v11-features.md). Next [match the original 12 source imports and market receipts](decisions/2026-12-29-nhl-v11-history-protocol.md). No change to frozen authority or the blocked v0.1 replay.
 
 [Matched all 12 result imports and 210 historical market sides](decisions/2026-12-29-nhl-v11-history.md). No new verified bookmaker quotes. Next [check the three-season schedule for coverage differences](decisions/2026-12-29-nhl-slate-composition-protocol.md). Keep v0.1 blocked.
+
+[Reconciled 4,198 games and recovered eight earlier Bovada observations](decisions/2026-12-29-nhl-slate-composition.md). All 218 selections preserved. Next [audit forecast timing and workbook matches](decisions/2026-12-29-nhl-early-quote-protocol.md). No release change.

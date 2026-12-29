@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Added eight August observations](2026-12-29-nhl-slate-composition.md) for four existing games. Combined inventory of 272 snapshots from 41 qualifying responses, 816 markets and 1,632 sides. Only six weekend games fall on complete dates. All early-season complete dates are in 2024-25. Use the original 218 boards for existing comparisons. Keep the [48 new sides](../reproduction/nhl-2026-12-04/summer_coupons_sides.csv) separate for the [forecast timing audit](2026-12-29-nhl-early-quote-protocol.md).
+
 [Three June 2022 workbook projections](../reproduction/nhl-2026-12-04/june_revisions.csv) matched the same 461 mapped rows and yielded zero fills. Ten listed revisions have no retained projection.
 
 [Earlier ML normalization and updated registry search](2026-12-29-nhl-early-normalization.md). All 2,353 official results verified. Seven research-only normalized pairs in a separate ledger, zero new quotes. No exact name hits among 452 registered sources.
@@ -23,7 +25,7 @@ The selected boards contain 1,308 bookmaker sides covering 654 ML/PL/OU markets.
 
 All 1,009 pre-2023 gap-game finals match the official club schedules. The original workbook still has 1,086 missing market fields. The secondary publisher’s two incorrect finals and its source limitations are recorded separately. [Result audit](2026-12-29-nhl-pre2023-final-discrepancies.md) · [Field-level disposition](2026-12-22-nhl-original-field-disposition.md)
 
-The [expanded snapshot inventory](2026-12-29-nhl-alternate-bovada-editions.md) supplements this selection. Across 39 original responses, it contains 264 snapshots of the same 218 games, including 32 newly indexed alternatives. Twenty games have an exact original workbook total and price pair somewhere in the archive. Twelve clear timing checks. All twelve lack verified forecast issuance. Preserve the original ten selected matches and four selected timing passes separately. No eligible replay games were added.
+The prior [expanded snapshot inventory](2026-12-29-nhl-alternate-bovada-editions.md) supplements this selection. Across 39 original responses, it contains 264 snapshots of the same 218 games, including 32 newly indexed alternatives. Twenty games have an exact original workbook total and price pair somewhere in the archive. Twelve clear timing checks. All twelve lack verified forecast issuance. Preserve the original ten selected matches and four selected timing passes separately. No eligible replay games were added.
 
 [Official schedule and capture audit](2026-12-29-nhl-club-clock.md) reconciled 4,198 games and 678 dates. A separate same-response cohort contains 168 games across the same 30 dates. It differs from the original selection on Colorado at Utah, December 27, 2024. Use the documented edition for each analysis. No new games or eligible segment forecasts.
 

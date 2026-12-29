@@ -181,3 +181,7 @@ Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the arch
 ## December 29, result source receipts
 
 Rechecked Gambling cleanup, progress and the archived NHL Model. [Recovered the 12 original result imports](2026-12-29-nhl-v11-history.md) in the V11 archive and Gambling outputs. The December 5 receipts corroborate retrieval of 16 games. Preserve all original source classifications. No independent book clock or new pricing cohort.
+
+## December 29, archived schedule composition
+
+Revisited Gambling cleanup, progress and the archived NHL Model. [Reconciled 4,198 games](2026-12-29-nhl-slate-composition.md) to analysis_week in the segment package. Using elapsed weeks would reclassify 21 unpriced 2022-23 games. Found eight earlier observations for existing games with no new forecast receipt. Distinguish the later MomentumNHL edition with market fields from the frozen display.
