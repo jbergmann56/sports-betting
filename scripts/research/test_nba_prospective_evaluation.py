@@ -165,7 +165,56 @@ def run_tests():
     no=e.evaluate(empty,[],[],[],ASOF,final_window=True)
     assert no["metrics"] is None and no["decision"]=="INCOMPLETE_NO_PRIMARY_CONCLUSION";passed+=1
     assert closed["authorization"]=="RESEARCH_ONLY_NO_PROMOTION" and closed["untouched_status"]=="NOT_CERTIFIED_BY_EVALUATOR";passed+=1
+    # Hand-calculated nonlinear total RMSE and an away-win log-loss boundary.
+    rows=[]
+    for i,total_prediction in enumerate((205.,208.)):
+        rows.append(dict(identity=("2026-12-29","Away"+str(i),"Home"+str(i)),
+            predictions={"R3":dict(margin=0.,total=total_prediction,p_home=0.),
+                         "R4":dict(margin=0.,total=204.,p_home=.5)},
+            margin=-5,total=205,home_win=0,stage="UNAVAILABLE",fatigue="UNAVAILABLE"))
+    nonlinear=e.metrics(rows)
+    assert math.isclose(nonlinear["R3"]["total_rmse"],math.sqrt(4.5),abs_tol=1e-12)
+    assert nonlinear["R3"]["log_loss"]==0 and nonlinear["R3"]["brier"]==0
+    passed+=1
+    # Unequal weeks: independently resample known cluster loss sums/counts.
+    import random
+    rows=[]
+    specifications=((-2,1,5),(2,2,-5),(0,3,1),(-2,4,5))
+    for week,(difference,count,margin) in enumerate(specifications):
+        for j in range(count):
+            rows.append(dict(identity=(records[week]["slate_date"],"Away"+str(j),"Home"+str(j)),
+                predictions=deepcopy(records[week]["predictions"]),margin=margin,total=205,
+                home_win=int(margin>0),stage="UNAVAILABLE",fatigue="UNAVAILABLE"))
+    rng=random.Random(2911)
+    means=[]
+    for _ in range(3000):
+        sampled=[rng.randrange(4) for _ in range(4)]
+        means.append(sum(specifications[i][0]*specifications[i][1] for i in sampled)/
+                     sum(specifications[i][1] for i in sampled))
+    means.sort()
+    def oracle_percentile(q):
+        index=2999*q;lo=int(index)
+        return means[lo]+(means[min(lo+1,2999)]-means[lo])*(index-lo)
+    interval=e.bootstrap(rows,"week")["intervals"]["margin_mae"]["interval"]
+    assert all(math.isclose(x,y,abs_tol=1e-12) for x,y in zip(interval,(oracle_percentile(.025),oracle_percentile(.975))))
+    assert math.isclose(e.metrics(rows)["delta_R3_minus_R4"]["margin_mae"],-.6,abs_tol=1e-12)
+    passed+=1
+    # Decision criterion covers both numerical directions and the zero boundary.
+    for forecast3,forecast4,expected in ((0.,2.,"R4_LOWER_MARGIN_ERROR_WITHIN_ADMITTED_SAMPLE"),
+                                       (0.,0.,"INCONCLUSIVE")):
+        rr=deepcopy(records)
+        for r in rr:
+            r["predictions"]["R3"]["margin"]=forecast3
+            r["predictions"]["R4"]["margin"]=forecast4
+        bb=a.assemble(rr)
+        ll=[dict(identity=d["identity"],decision_sha256=e.fingerprint(d),locked_at=d["identity"][0]+"T17:00:00Z",clock_evidence_sha256="c"*64) for d in bb["private_decisions"]]
+        assert e.evaluate(bb,rr,finals,ll,ASOF,final_window=True)["decision"]==expected
+        passed+=1
+    dirty=deepcopy(bundle);dirty["private_decisions"][0]["outcome_status"]="GRADED"
+    assert rejects(b=dirty);passed+=1
+    dirty=deepcopy(bundle);dirty["accounts"]={}
+    assert rejects(b=dirty);passed+=1
     return dict(check_groups_passed=passed,synthetic_games=4,real_games=0,new_admissions=0,
         target_outcomes_queried=0,oracle=out["metrics"],
         synthetic_primary_interval=closed["uncertainty"]["week"]["intervals"]["margin_mae"]["interval"],
-        bootstrap_draws=3000,bootstrap_seed=2911)
+        bootstrap_draws=3000,bootstrap_seed=2911,unequal_week_seeded_interval=interval,nonlinear_rmse=nonlinear['R3']['total_rmse'])
