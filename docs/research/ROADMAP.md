@@ -331,3 +331,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Separate game-level and cross-game slate errors](decisions/2026-12-29-nhl-gs-count-dependence-results.md). [Audit 24-hour timing and formula-derived handicaps](decisions/2026-12-29-nhl-edition-24h-workbook.md). [Fix the empirical comparison](decisions/2026-12-29-nhl-gs-empirical-mean-protocol.md).
 
 [Trace ambiguous markets and check the full forecast chronology](decisions/2026-12-29-nhl-workbook-formula-chronology.md). [Test mean-matched empirical goal distributions](decisions/2026-12-29-nhl-gs-empirical-mean-results.md). [Predeclare post-selection structural calibration](decisions/2026-12-29-nhl-structural-calibration-protocol.md).
+
+[Compare the historical structural model with 326 original Bovada markets and check registered releases](decisions/2026-12-29-nhl-structural-calibration-results.md). [Predeclare the comparison with both archived baselines](decisions/2026-12-29-nhl-structural-anchor-protocol.md).

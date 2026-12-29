@@ -35,6 +35,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Post-selection calibration.** [326 matches against original Bovada prices](2026-12-29-nhl-structural-calibration-results.md) yielded no consistent gain. Confirmed the three Day-0 scoring registrations. Next [compare with the two archived baselines](2026-12-29-nhl-structural-anchor-protocol.md).
+
 - **Forecast history.** [22 ambiguous rows and 13,604 forecast records](2026-12-29-nhl-workbook-formula-chronology.md) establish which records represent schema selection. [Mean-matched empirical distributions](2026-12-29-nhl-gs-empirical-mean-results.md) did not reliably improve on structural baselines. Next [compare the 326 post-selection contracts](2026-12-29-nhl-structural-calibration-protocol.md).
 
 - **Distribution and market checks.** [Game-level variance accounted for most of the slate discrepancy](2026-12-29-nhl-gs-count-dependence-results.md). [An expanded 24-hour timing audit and 12 original workbook rows](2026-12-29-nhl-edition-24h-workbook.md) verified no additional forecast issuance. Compare [mean-matched empirical forecasts](2026-12-29-nhl-gs-empirical-mean-protocol.md) next.
