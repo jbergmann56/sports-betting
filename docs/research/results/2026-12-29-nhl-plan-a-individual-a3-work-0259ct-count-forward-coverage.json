@@ -1,0 +1,583 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "checked_utc": "2026-12-29T08:59:04Z",
+  "scope": "A3.12 individual-game historical comparison cohort audit, supplemental to the 2 AM CT slot",
+  "heads": {
+    "PR99": "cae679f1bc3177a270c837103d0c587d4416386b",
+    "PR80": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0252ct-count-membership.json",
+    "commit": "cae679f1bc3177a270c837103d0c587d4416386b",
+    "sha256": "9693a6f8aef66e75dd2a594fc4cf7c46b6ffb5a396bad8a2f027c8b252bb5651"
+  },
+  "sources": [
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/selected_game_boards.csv",
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "sha256": "11a4f17b90cf8e6d68317e279fc4b329c710a0ff1d4946c5b827c6357cfe65c5"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-selected-game-boards.md",
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "sha256": "96a2cc3d0611f8c259a4ed987285883b501097bb60614e7447e5939dc445e540"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-totals-receipt-replay.md",
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "sha256": "11fe565c7e6fe493c0d33c835f124dc55e5e038c8e6863e6dc4035a39df2f8b2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-forward-protocol.md",
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "sha256": "ccd66db0774d63eca54dc9a0c9334551cb38fca362e8c502508033a84723eabb"
+    }
+  ],
+  "objective": "Establish archive coverage, chronology and week concentration before the registered season-forward structural totals comparison. The research hypothesis is whether one-season or expanding structural Poisson fits improve conditional direction log loss against the contemporaneous proportional no-vig benchmark on the same decisive games. This audit uses no outcomes, prices or model scores.",
+  "comparison": {
+    "2023": "Descriptive parity check. Both research fits use season ending 2022.",
+    "2024": "Expanding uses seasons ending 2022–23. One-season uses 2023.",
+    "2025": "Expanding uses seasons ending 2022–24. One-season uses 2024.",
+    "models": [
+      "NHL-COUNT-STRUCT-EXP-v1",
+      "NHL-COUNT-STRUCT-ONE-v1"
+    ],
+    "baseline": "Same exact archived Bovada main total and original proportional no-vig conditional direction under the #80 protocol. No baseline scores calculated here.",
+    "fit_membership_by_source_season": {
+      "2022": 1401,
+      "2023": 1400,
+      "2024": 1400,
+      "2025": 1398
+    },
+    "fit_membership_caveat": "Counts describe the recovered final-fit ledger only. Reproduce and validate actual fold members under the forward protocol before fitting. The final fit contains all 218 archived games."
+  },
+  "method": [
+    "Read original Total rows as CSV. Group by physical game ID and require one O and one U sharing exact line, quote identity and scheduled cutoff. Match to the ledger on official game ID, season end and date.",
+    "Convert the 14-digit UTC archive clock and test quote < cutoff <= scheduled individual start. Partial dates must have game start as cutoff. Require a selected game starting at the cutoff on every complete date. Preserve separate captures even within a complete date.",
+    "Group by Monday of archived NHL league date in calendar weeks. Count exact lines. Define concentration diagnostic as squared game count divided by the sum of squared week game counts. This diagnostic is neither a statistical effective sample size nor the protocol's week gate.",
+    "Remove 2022–23 from primary population as registered. Give pre-screen maxima. Subsequent completed-prior-team-game clock, original price-completeness where applicable, feature availability, official final and decisive screens still govern scoring."
+  ],
+  "archive_counts": {
+    "full": {
+      "games": 218,
+      "dates": 47,
+      "span": [
+        "2022-10-20",
+        "2025-06-04"
+      ],
+      "weeks": 27,
+      "largest_week": 24,
+      "largest_three": 67,
+      "single_game_weeks": 5,
+      "week_size_effective": 14.879,
+      "weeks_by_date": {
+        "2022-10-17": 3,
+        "2023-02-20": 3,
+        "2023-02-27": 5,
+        "2023-03-06": 2,
+        "2023-03-13": 4,
+        "2023-04-03": 3,
+        "2023-05-22": 1,
+        "2023-11-27": 16,
+        "2023-12-04": 14,
+        "2024-01-01": 10,
+        "2024-01-08": 16,
+        "2024-01-15": 21,
+        "2024-02-12": 4,
+        "2024-03-04": 1,
+        "2024-03-11": 4,
+        "2024-04-22": 3,
+        "2024-05-13": 3,
+        "2024-06-10": 1,
+        "2024-09-30": 1,
+        "2024-10-07": 22,
+        "2024-11-11": 16,
+        "2024-12-09": 24,
+        "2024-12-23": 15,
+        "2025-01-13": 15,
+        "2025-04-14": 6,
+        "2025-05-05": 4,
+        "2025-06-02": 1
+      },
+      "weeks_with_integer_lines_only": 2,
+      "lines": {
+        "6": 84,
+        "7": 7,
+        "6.5": 83,
+        "5.5": 44
+      },
+      "minutes_receipt_to_cutoff": [
+        0.633,
+        156.75,
+        6141.367
+      ],
+      "minutes_receipt_to_start": [
+        0.633,
+        230.167,
+        6141.367
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        0,
+        570
+      ]
+    },
+    "season_2023": {
+      "games": 21,
+      "dates": 9,
+      "span": [
+        "2022-10-20",
+        "2023-05-23"
+      ],
+      "weeks": 7,
+      "largest_week": 5,
+      "largest_three": 12,
+      "single_game_weeks": 1,
+      "week_size_effective": 6.041,
+      "weeks_by_date": {
+        "2022-10-17": 3,
+        "2023-02-20": 3,
+        "2023-02-27": 5,
+        "2023-03-06": 2,
+        "2023-03-13": 4,
+        "2023-04-03": 3,
+        "2023-05-22": 1
+      },
+      "weeks_with_integer_lines_only": 1,
+      "lines": {
+        "6": 7,
+        "7": 2,
+        "6.5": 10,
+        "5.5": 2
+      },
+      "minutes_receipt_to_cutoff": [
+        0.633,
+        856.3,
+        1502.433
+      ],
+      "minutes_receipt_to_start": [
+        0.633,
+        856.3,
+        1502.433
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        0,
+        120
+      ]
+    },
+    "season_2024": {
+      "games": 93,
+      "dates": 19,
+      "span": [
+        "2023-11-28",
+        "2024-06-15"
+      ],
+      "weeks": 11,
+      "largest_week": 21,
+      "largest_three": 53,
+      "single_game_weeks": 2,
+      "week_size_effective": 6.648,
+      "weeks_by_date": {
+        "2023-11-27": 16,
+        "2023-12-04": 14,
+        "2024-01-01": 10,
+        "2024-01-08": 16,
+        "2024-01-15": 21,
+        "2024-02-12": 4,
+        "2024-03-04": 1,
+        "2024-03-11": 4,
+        "2024-04-22": 3,
+        "2024-05-13": 3,
+        "2024-06-10": 1
+      },
+      "weeks_with_integer_lines_only": 0,
+      "lines": {
+        "6": 32,
+        "7": 5,
+        "6.5": 42,
+        "5.5": 14
+      },
+      "minutes_receipt_to_cutoff": [
+        11.067,
+        55.317,
+        1919.133
+      ],
+      "minutes_receipt_to_start": [
+        11.067,
+        147.9,
+        1919.133
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        0,
+        210
+      ]
+    },
+    "season_2025": {
+      "games": 104,
+      "dates": 19,
+      "span": [
+        "2024-10-04",
+        "2025-06-04"
+      ],
+      "weeks": 9,
+      "largest_week": 24,
+      "largest_three": 62,
+      "single_game_weeks": 2,
+      "week_size_effective": 5.943,
+      "weeks_by_date": {
+        "2024-09-30": 1,
+        "2024-10-07": 22,
+        "2024-11-11": 16,
+        "2024-12-09": 24,
+        "2024-12-23": 15,
+        "2025-01-13": 15,
+        "2025-04-14": 6,
+        "2025-05-05": 4,
+        "2025-06-02": 1
+      },
+      "weeks_with_integer_lines_only": 1,
+      "lines": {
+        "6": 45,
+        "6.5": 31,
+        "5.5": 28
+      },
+      "minutes_receipt_to_cutoff": [
+        16.817,
+        342.283,
+        6141.367
+      ],
+      "minutes_receipt_to_start": [
+        16.817,
+        468.733,
+        6141.367
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        30,
+        570
+      ]
+    },
+    "primary": {
+      "games": 197,
+      "dates": 38,
+      "span": [
+        "2023-11-28",
+        "2025-06-04"
+      ],
+      "weeks": 20,
+      "largest_week": 24,
+      "largest_three": 67,
+      "single_game_weeks": 4,
+      "week_size_effective": 12.435,
+      "weeks_by_date": {
+        "2023-11-27": 16,
+        "2023-12-04": 14,
+        "2024-01-01": 10,
+        "2024-01-08": 16,
+        "2024-01-15": 21,
+        "2024-02-12": 4,
+        "2024-03-04": 1,
+        "2024-03-11": 4,
+        "2024-04-22": 3,
+        "2024-05-13": 3,
+        "2024-06-10": 1,
+        "2024-09-30": 1,
+        "2024-10-07": 22,
+        "2024-11-11": 16,
+        "2024-12-09": 24,
+        "2024-12-23": 15,
+        "2025-01-13": 15,
+        "2025-04-14": 6,
+        "2025-05-05": 4,
+        "2025-06-02": 1
+      },
+      "weeks_with_integer_lines_only": 1,
+      "lines": {
+        "6": 77,
+        "7": 5,
+        "6.5": 73,
+        "5.5": 42
+      },
+      "minutes_receipt_to_cutoff": [
+        11.067,
+        120.233,
+        6141.367
+      ],
+      "minutes_receipt_to_start": [
+        11.067,
+        212.117,
+        6141.367
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        0,
+        570
+      ]
+    },
+    "primary_complete": {
+      "games": 164,
+      "dates": 28,
+      "span": [
+        "2023-11-28",
+        "2025-06-04"
+      ],
+      "weeks": 18,
+      "largest_week": 21,
+      "largest_three": 61,
+      "single_game_weeks": 3,
+      "week_size_effective": 11.169,
+      "weeks_by_date": {
+        "2023-11-27": 10,
+        "2023-12-04": 13,
+        "2024-01-08": 16,
+        "2024-01-15": 21,
+        "2024-02-12": 4,
+        "2024-03-11": 4,
+        "2024-04-22": 2,
+        "2024-05-13": 2,
+        "2024-06-10": 1,
+        "2024-09-30": 1,
+        "2024-10-07": 21,
+        "2024-11-11": 16,
+        "2024-12-09": 19,
+        "2024-12-23": 8,
+        "2025-01-13": 15,
+        "2025-04-14": 6,
+        "2025-05-05": 4,
+        "2025-06-02": 1
+      },
+      "weeks_with_integer_lines_only": 1,
+      "lines": {
+        "6": 58,
+        "7": 5,
+        "6.5": 63,
+        "5.5": 38
+      },
+      "minutes_receipt_to_cutoff": [
+        16.817,
+        288.733,
+        6141.367
+      ],
+      "minutes_receipt_to_start": [
+        16.817,
+        324.483,
+        6141.367
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        60,
+        570
+      ]
+    },
+    "primary_partial": {
+      "games": 33,
+      "dates": 10,
+      "span": [
+        "2023-12-02",
+        "2024-12-28"
+      ],
+      "weeks": 9,
+      "largest_week": 10,
+      "largest_three": 23,
+      "single_game_weeks": 5,
+      "week_size_effective": 5.065,
+      "weeks_by_date": {
+        "2023-11-27": 6,
+        "2023-12-04": 1,
+        "2024-01-01": 10,
+        "2024-03-04": 1,
+        "2024-04-22": 1,
+        "2024-05-13": 1,
+        "2024-10-07": 1,
+        "2024-12-09": 5,
+        "2024-12-23": 7
+      },
+      "weeks_with_integer_lines_only": 2,
+      "lines": {
+        "6": 19,
+        "5.5": 4,
+        "6.5": 10
+      },
+      "minutes_receipt_to_cutoff": [
+        11.067,
+        86.483,
+        4788.733
+      ],
+      "minutes_receipt_to_start": [
+        11.067,
+        86.483,
+        4788.733
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        0,
+        0
+      ]
+    },
+    "primary_integer": {
+      "games": 82,
+      "dates": 28,
+      "span": [
+        "2023-11-28",
+        "2025-06-04"
+      ],
+      "weeks": 16,
+      "largest_week": 10,
+      "largest_three": 27,
+      "single_game_weeks": 3,
+      "week_size_effective": 11.922,
+      "weeks_by_date": {
+        "2023-11-27": 7,
+        "2023-12-04": 6,
+        "2024-01-01": 5,
+        "2024-01-08": 6,
+        "2024-01-15": 8,
+        "2024-02-12": 2,
+        "2024-04-22": 1,
+        "2024-05-13": 2,
+        "2024-10-07": 10,
+        "2024-11-11": 9,
+        "2024-12-09": 8,
+        "2024-12-23": 8,
+        "2025-01-13": 5,
+        "2025-04-14": 3,
+        "2025-05-05": 1,
+        "2025-06-02": 1
+      },
+      "weeks_with_integer_lines_only": 16,
+      "lines": {
+        "6": 77,
+        "7": 5
+      },
+      "minutes_receipt_to_cutoff": [
+        11.067,
+        91.3,
+        6141.367
+      ],
+      "minutes_receipt_to_start": [
+        11.067,
+        152.917,
+        6141.367
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        0,
+        480
+      ]
+    },
+    "primary_half": {
+      "games": 115,
+      "dates": 34,
+      "span": [
+        "2023-11-28",
+        "2025-05-08"
+      ],
+      "weeks": 19,
+      "largest_week": 16,
+      "largest_three": 41,
+      "single_game_weeks": 4,
+      "week_size_effective": 12.211,
+      "weeks_by_date": {
+        "2023-11-27": 9,
+        "2023-12-04": 8,
+        "2024-01-01": 5,
+        "2024-01-08": 10,
+        "2024-01-15": 13,
+        "2024-02-12": 2,
+        "2024-03-04": 1,
+        "2024-03-11": 4,
+        "2024-04-22": 2,
+        "2024-05-13": 1,
+        "2024-06-10": 1,
+        "2024-09-30": 1,
+        "2024-10-07": 12,
+        "2024-11-11": 7,
+        "2024-12-09": 16,
+        "2024-12-23": 7,
+        "2025-01-13": 10,
+        "2025-04-14": 3,
+        "2025-05-05": 3
+      },
+      "weeks_with_integer_lines_only": 0,
+      "lines": {
+        "6.5": 73,
+        "5.5": 42
+      },
+      "minutes_receipt_to_cutoff": [
+        11.067,
+        131.067,
+        3168.733
+      ],
+      "minutes_receipt_to_start": [
+        11.067,
+        243.533,
+        3228.733
+      ],
+      "minutes_cutoff_to_start": [
+        0,
+        30,
+        570
+      ]
+    }
+  },
+  "complete_date_mixed_capture": {
+    "date": "2024-12-27",
+    "groups": [
+      {
+        "capture_utc": "20241227215946",
+        "response_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+        "n": 7,
+        "game_ids": [
+          "2024020558",
+          "2024020559",
+          "2024020560",
+          "2024020561",
+          "2024020562",
+          "2024020563",
+          "2024020565"
+        ]
+      },
+      {
+        "capture_utc": "20241227222026",
+        "response_sha256": "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169",
+        "n": 1,
+        "game_ids": [
+          "2024020564"
+        ]
+      }
+    ],
+    "cutoff": [
+      "2024-12-28T00:00:00Z"
+    ]
+  },
+  "decision": "Primary upper bound 197 games across 20 Monday weeks. Three largest weeks contain 67 games (34.0%). Partial-date-only sensitivity has at most nine weeks, below the protocol's 12-week fragility warning even before exclusions. Full primary can pass the week-count screen only after validating eligibility. At least 19 weeks have a half-goal board, which cannot push if otherwise eligible. Keep both 2024-12-27 captures with distinct receipts under the common first scheduled start and require previous team games to have finished by each game's own receipt. No held-out grade or release decision.",
+  "checks": {
+    "independent_epoch_week_count": 20,
+    "unique_games": 197,
+    "complete_dates": 30,
+    "independent_week_distribution": true,
+    "totals_pairs": 218,
+    "all_preserve_original_quote_cutoff": true,
+    "chronology_quote_validated_against_ledger_not_raw": true,
+    "scored_games": 0,
+    "new_verified_native_pairs": 0,
+    "model_metrics": "unavailable",
+    "pricing_or_return_metrics": "unavailable",
+    "sealed_native_outcomes_read": 0
+  },
+  "plan": {
+    "A3_11": "December 29 frozen external editorials 11/11; grade against verified official finals with 50% baseline when available.",
+    "A3_12": "December 29 0/11 native pairs at the latest pinned watch, first scheduled starts 6 PM CT. Prior native enrollment through December 28 is 5/41, 4 exact 6.5. January 17 and February 14 endpoints remain sealed. December 16 game 2026020547 exact 6.0 push probability, December 15 direction vectors and December 21 exact feature bytes remain missing.",
+    "A4": "Approval, exposure, timing and independent evidence outstanding.",
+    "A5": "Dated v0.1 rules and timely issuance evidence outstanding."
+  },
+  "next": "Apply per-game receipt clock and earlier-game checks before forward fitting when the necessary historical inputs can be verified. Prioritize December 29 native receipt enrollment before starts and recovery of the original A3 evidence. Preserve the sealed endpoints."
+}
