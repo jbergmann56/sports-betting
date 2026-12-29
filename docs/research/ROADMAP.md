@@ -269,3 +269,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Recover the exact V3 schedule and replay BaseStructural, OffsetLinear and both market calibrators](decisions/2026-12-29-nhl-v3-offset-replay.md).
 
 [Verify all eight V3 moneyline paths and screen all 232 historical ML price captures against V3](decisions/2026-12-29-nhl-v3-full-replay.md).
+
+[Rebuild pregame form and strength across 6,551 games and verify the October 6 shadow label](decisions/2026-12-29-nhl-v3-history-inputs.md).

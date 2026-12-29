@@ -27,6 +27,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Training inputs.** Rebuilt 46 fields per game across 6,551 games. Preserve recorded weeks and flag the week linked to Net $ for independent review. Four October 6 shadow games match both prices and input clocks. No original forecast receipt was verified. [Source history, dates and group membership](2026-12-29-nhl-v3-history-inputs.md)
+
 - **Historical V3 moneyline.** All eight historical models reproduced across 5,596 forecasts each. [Complete replay and input timing](2026-12-29-nhl-v3-full-replay.md) · [Training reconstruction](2026-12-29-nhl-v3-offset-replay.md). None of seven challengers reliably improved on the market in 2023–24. Only 10/217 pairs matched both verified Bovada prices. [Original source roles, replay and validation](2026-12-29-nhl-v3-ml-validation.md)
 
 - **Individual games.** All 32 prior-season strength ratings reproduced from 1,312 games. Five pregame Day-0 OU V1/V15 Conditional Count V6 pairs are verified for the fixed window through January 17. Keep native outcomes sealed until closeout. At the latest documented December 29 slate check, all 11 PuckCast moneylines were frozen and native enrollment was 0/11. Continue checking before the first December 29 starts at 6 p.m. Central. [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Study protocol](2026-12-20-nhl-prospective-ordered-totals.md) · [Enrollment evidence](2026-12-29-nhl-prospective-watch.md)
