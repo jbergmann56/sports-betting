@@ -237,5 +237,10 @@ def publish_daily(paths, run):
              feature_cutoff=receipt["feature_cutoff"], published_utc=published,
              files={p.name: p6.sha(p) for p in dest.iterdir()}))
         dest.rename(target)
+    from ...accounts.freshness import ct_day, record_run   # receipt outside the sealed run; never fatal
+    summary = dict(summary, cash_receipt=record_run(
+        "NCAAFB", slate_date=ct_day(summary.get("selection_utc")), run_id=Path(run).name,
+        accounts_db=accounts_db, data_dir=paths.data_dir, run_dir=target,
+        published=[p.name for p in target.iterdir()]).get("freshness_status"))
     return dict(summary, workbook=str(target / "standardized_betsheet.xlsx"),
                 interactive=str(target / "betsheet.html"), ledger=str(target / "all.csv"))

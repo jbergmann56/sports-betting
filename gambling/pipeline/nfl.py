@@ -363,4 +363,9 @@ def _run(started: datetime, loaded: dict, games: list[dict], games_csv: Path, ou
         run_dir, rows=rows, actual=actual, retro=None, previous_run_dir=previous["run_dir"] if previous else None)
     out = finish(run_dir, rows, manifest, now)
     out["archive_sha256"] = run_archive.seal(run_dir, now)     # last: every file of the run, hashed
+    if accounts_db:     # cash history freshness + reconciliation receipt, outside the sealed folder; never fatal
+        from gambling.accounts.freshness import record_run
+        out["cash_receipt"] = record_run("NFL", slate_date=label, run_id=run_id, accounts_db=Path(accounts_db),
+                                         data_dir=out_root, run_dir=run_dir,
+                                         archive_sha256=out["archive_sha256"]).get("freshness_status")
     return out

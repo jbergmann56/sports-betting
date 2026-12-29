@@ -302,6 +302,10 @@ def run(a) -> dict:
             pin = nhl_runs.pin_run(store, scored, date, f"Claude morning NHL {run_id}")
             receipt["steps"]["pin"] = {k: pin[k] for k in ("run_id", "new_pins", "excluded")}
         receipt["steps"]["current_copy"] = (current_copy.publish_quietly(data / "daily", "NHL", scored) or {}).get("files")
+        from gambling.accounts.freshness import record_run   # receipt outside the sealed run; never fatal
+        receipt["steps"]["cash_receipt"] = record_run(
+            "NHL", slate_date=date, run_id=run_id, accounts_db=accounts if accounts.is_file() else None,
+            data_dir=data, run_dir=scored).get("freshness_status")
         receipt["status"] = "COMPLETE" if status == 0 else "COMPLETE_DELIVERY_RETRYABLE"
         return receipt
     except Exception as exc:

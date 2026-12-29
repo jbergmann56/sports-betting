@@ -99,3 +99,40 @@ class CurrentCopy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DriveMirror(unittest.TestCase):
+    def test_fresh_copies_and_pointer_are_mirrored_and_hash_checked(self):
+        import json as _json
+        import os as _os
+        import tempfile as _tmp
+        from pathlib import Path as _P
+        from unittest import mock as _mock
+        from gambling.pipeline import current_copy
+        with _tmp.TemporaryDirectory() as d:
+            d = _P(d)
+            run = d / "daily" / "NBA" / "runs" / "R1"
+            run.mkdir(parents=True)
+            (run / "betsheet.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+            drive = d / "drive"
+            drive.mkdir()
+            with _mock.patch.dict(_os.environ, {"GAMBLING_DRIVE_DAILY": str(drive)}):
+                r = current_copy.publish(d / "daily", "NBA", run, wait=0)
+            self.assertEqual(r["drive_mirror"]["status"], "WRITTEN_LOCAL_DRIVE_FOLDER")
+            self.assertEqual((drive / "NBA" / "NBA_betsheet_all_current.csv").read_text(encoding="utf-8"), "a,b\n1,2\n")
+            pointer = _json.loads((drive / "NBA" / "NBA_current.json").read_text(encoding="utf-8"))
+            self.assertEqual(pointer["run_dir"], str(run))
+
+    def test_no_drive_folder_is_reported_not_failed(self):
+        import os as _os
+        import tempfile as _tmp
+        from pathlib import Path as _P
+        from unittest import mock as _mock
+        from gambling.pipeline import current_copy
+        with _tmp.TemporaryDirectory() as d:
+            run = _P(d) / "r"
+            run.mkdir()
+            (run / "betsheet.csv").write_text("x\n", encoding="utf-8")
+            with _mock.patch.dict(_os.environ, {"GAMBLING_DRIVE_DAILY": str(_P(d) / "absent")}):
+                r = current_copy.publish(_P(d) / "daily", "NFL", run, wait=0)
+            self.assertEqual(r["drive_mirror"], {"status": "NO_DRIVE_FOLDER"})

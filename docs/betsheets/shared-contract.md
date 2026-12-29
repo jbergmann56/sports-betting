@@ -521,3 +521,7 @@ NHL shared-capture intake (2026-12-26): a Bovada event whose own status is `U` (
 - NHL intake: shared-parser "duplicate main market" warnings for composite alternate or prop ids are not ambiguity when every kept quote has a numeric market id. Any other warning still blocks the event (2026-12-26).
 
 NHL partial-slate refresh (2026-12-28, owner decision): a 4:30 PM run whose official schedule is a partial update scores only the games still pregame. The excluded games, `slate_mode` (`FULL` or `PARTIAL`) and an explicit `NO_ELIGIBLE_PREGAME_GAMES` receipt are recorded. Grand Salami is never freshly scored on a partial slate. Columns and row statuses are unchanged (`BLOCKED_GAME_ALREADY_STARTED` already existed). See `docs/sports/nhl.md`.
+
+## Cash-history freshness gate (all sports) · December 28, 2026
+
+Every cash column in every sport and format comes through `signal_links` (NBA, NHL, NFL, NCAAFB) or `verified_cash.add_cash` (NCAABB). Both now apply `gambling.accounts.freshness`. When a newer backup or weekly export shows the database is stale (`STALE_DATABASE`), or the database disagrees with the latest valid export (`RECONCILIATION_MISMATCH`), the cash values are withheld and every 4W/YTD status shows that reason. Scores, EV, Kelly and authorization are unaffected. The CSV, Excel, HTML, JSON, inline and current copies all read the same sealed rows, so they inherit the same status. Each run's receipt goes to `data/reports/cash_receipts/` and stays out of the sealed folder. Details and the status table: `docs/betsheets/tracked-cash.md`.

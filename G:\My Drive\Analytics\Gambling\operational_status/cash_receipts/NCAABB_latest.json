@@ -1,0 +1,18 @@
+{
+  "version": "gambling.accounts.freshness/1",
+  "sport": "NCAABB",
+  "slate_date": "2026-12-23",
+  "run_id": "20261224T012637Z",
+  "run_folder": "20261224T012637Z",
+  "run_archive_sha256": "03c46bc30c00059e7ea16fc6b9fe5fa1bec44116ab2faa80eb4437c2fd6d2498",
+  "run_mode": "unknown",
+  "generated_at_utc": "2026-12-29T02:06:22.212719+00:00",
+  "application_commit": "e1035ecf4b3b710e024ed7a1ac34ad58ad0ce37f",
+  "cash_check_executed": false,
+  "freshness_status": "SOURCE_UNAVAILABLE",
+  "reconciliation_status": "NOT_RUN",
+  "warnings": [
+    "accounts database not supplied or not found; cash columns show a dash"
+  ],
+  "published_output_files": []
+}

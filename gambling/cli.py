@@ -851,6 +851,11 @@ def _refresh_links(paths: Paths) -> int:
         if state is None:
             print("[morning] NBA links: no link run yet; run `accounts link` once by hand", file=sys.stderr, flush=True)
             return EXIT_OK
+        from .accounts.freshness import BLOCKING
+        if state.get("blocked") in BLOCKING:   # a relink cannot fix a stale database or an export mismatch
+            print(f"[morning] NBA links: cash history {state['blocked']}; cash columns unavailable until the newest "
+                  "export is imported (see cash_reconciliation_receipt.json)", file=sys.stderr, flush=True)
+            return EXIT_OK
         late = _nba_runs_recorded_after_link(paths, accounts)
         if state.get("blocked") != "RELINK_REQUIRED" and not recorded and not late:
             print(f"[morning] NBA links current (link run {state['link_run_id']})", file=sys.stderr, flush=True)

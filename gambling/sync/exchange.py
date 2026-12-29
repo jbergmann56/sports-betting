@@ -383,7 +383,7 @@ def write_catalog(store, dest: Path) -> int:
 
 
 PRIVATE_PATH = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]|\\\\[^\\\s\"]+\\|/Users/|/home/|/mnt/|/sessions/")
-ACCOUNT_VALUE_KEYS = ("nba_cash_4w_bets", "nba_cash_4w_pnl", "nba_cash_ytd_bets", "nba_cash_ytd_pnl",
+ACCOUNT_VALUE_KEYS = ("four_week_cash_pnl", "ytd_cash_pnl", "four_week_pnl_cents", "ytd_pnl_cents", "nba_cash_4w_bets", "nba_cash_4w_pnl", "nba_cash_ytd_bets", "nba_cash_ytd_pnl",
                       "actual_cash_pnl", "cash_pnl", "cash_stake", "cash_n_bets", "cash_pnl_per_bet",
                       "cash_retro_pnl", "cash_retro_stake", "open_exposure_count", "open_exposure_risk",
                       "bovada_reference", "risk_cents", "net_pnl_cents", "payout_cents", "placed_utc")

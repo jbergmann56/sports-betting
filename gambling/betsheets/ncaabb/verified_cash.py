@@ -194,6 +194,16 @@ def _blank_fields(row: dict, note: Optional[str]) -> None:
     row["history_note"] = note
 
 
+def _freshness_block(history_config: Path) -> Optional[str]:
+    """The shared freshness verdict (gambling.accounts.freshness) for the account DB the history config names."""
+    from gambling.accounts.freshness import blocking_reason
+    try:
+        accounts = json.loads(Path(history_config).read_text(encoding="utf-8-sig")).get("accounts")
+    except (OSError, ValueError):
+        return None
+    return blocking_reason(Path(accounts)) if accounts and Path(accounts).is_file() else None
+
+
 def add_cash(rows: list[dict], history_config: Path) -> dict:
     """Add verified original-V4 four-week and tracked-YTD cash to ``rows`` in place.
 
@@ -219,6 +229,14 @@ def add_cash(rows: list[dict], history_config: Path) -> dict:
         summary["status"] = "BLOCKED"
         summary["reason"] = ("History cutoff is after the first tip of the slate" if tips
                              else "No tip times to test the history cutoff against")
+        for r in rows:
+            _blank_fields(r, "Verified cash unavailable: " + summary["reason"] + ".")
+        return summary
+
+    stale = _freshness_block(history_config)
+    if stale:
+        summary["status"] = "BLOCKED"
+        summary["reason"] = f"Cash history {stale} (see cash_reconciliation_receipt.json)"
         for r in rows:
             _blank_fields(r, "Verified cash unavailable: " + summary["reason"] + ".")
         return summary
