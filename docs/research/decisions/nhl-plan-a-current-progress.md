@@ -2,7 +2,11 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current run · December 28, 9:53 p.m. Central.** All 11 December 29 games remain pregame. MomentumNHL still displays December 28. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Current research run · December 28, 10:36 p.m. Central.** All 1,009 pre-2023 gap-game finals agree with official records. Two publisher finals conflict, including one nonnumeric score. No original price was recovered. [Discrepancy audit](2026-12-29-nhl-pre2023-final-discrepancies.md).
+
+**Night to date · December 28–29.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
+
+**Latest prospective check · December 28, 9:53 p.m. Central.** All 11 December 29 games remain pregame. MomentumNHL still displays December 28. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Historical market ledger.** One six-sided bookmaker board is available for each of 218 games. All 1,308 sides were replayed against 35 raw responses. The ledger preserves separate complete-date and per-game cutoffs. [Data and reproduction](2026-12-29-nhl-selected-game-boards.md).
 
