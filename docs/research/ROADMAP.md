@@ -259,3 +259,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify price-specific totals, push handling and two-sided training provenance across the original and V3 archives](decisions/2026-12-29-nhl-price-totals-replay.md).
 
 [Replay ML/PL forecasts and reconcile six-book selections and training populations](decisions/2026-12-29-nhl-ml-pl-editions-replay.md).
+
+[Trace all selected workbook markets to original cells and document moneyline-derived puck lines](decisions/2026-12-29-nhl-workbook-market-origins.md).
