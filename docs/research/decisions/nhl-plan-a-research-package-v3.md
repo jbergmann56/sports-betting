@@ -35,6 +35,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Seasonal results.** [The 60-day adjustment reduced mean bias](2026-12-29-nhl-count-recency-results.md) without a reliable gain in exact goal count log loss. Nine early observations would require future results. The [matched market protocol](2026-12-29-nhl-count-recency-market-protocol.md) retains all 163 previously eligible selected boards.
+
 - **Seasonal calibration.** [Recency protocol](2026-12-29-nhl-count-recency-protocol.md) freezes three rate adjustments using past forecast errors before any new results.
 
 - **Tie variants at Bovada lines.** [Matched comparison](2026-12-29-nhl-count-tie-market-results.md) found no reliable advantage on 156 decisive games across 19 calendar weeks. The original 2024-25 source split is 91 complete-date and 13 partial-date boards. The 90 eligible games remain unchanged.
