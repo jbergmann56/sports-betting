@@ -1,0 +1,1167 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "slot_ct": "2026-12-29T04:00:00-06:00",
+  "calculated_utc": "2026-12-29T10:46:35Z",
+  "run_type": "04 CT work-mode addendum",
+  "scope": "Individual NHL A3.12 historical matched-market calibration only.",
+  "pr99_start_head": "e09a9757de375f78106e27cc3ef33f767046c4c0",
+  "pr99_anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 101,
+  "reference_heads": {
+    "PR80": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-anchor-market-protocol.md",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "0c8913ff24017f02caba84383dde7c71766fdcbd60c9bd74d1968b81b17a0968"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-edition-blocks.md",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "bb8a070f65f48f89aa2e2ff2ffea7fd79ed62b839e7e66a64826f0a5d2891f05"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_quote_clock.csv",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "1bf487a5f28667941b57c42d213ccc1642e2ae3c983f1fb219c4a60d7646eedf"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_quote_clock.py",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "1d4ce2468670433c3ad0f311a8b373a3394d5d9b1a6a031506b64567a57b0385"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "ae3cbc3b47b425bfae39e7802cdecb921ee129a7fb9a510706b8238056ec8522"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_blocks_blocks.csv",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "0857ac786cd811ff28b19088aa2885134c9ae1bca716f873015db8b41863cf51"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_season_dates.csv",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "8f23937fc6b3db114696392c988da085e6401b16eabe3443e89186efc0cc243e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_season_games.csv",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "d282cfe1b955ec1eb2ba4368785b56dbba49f2cb9106e9d53ee4abe9ed37136d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_blocks_receipts.csv",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "950094f7bea951f62347f3d0ac6e14dfb4d32624f488cb65bd3a1aa6285ad550"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T103312Z.csv",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "25d97ea81340ab3edbd1f4481ea2faedb2a9bb7fa188ec5b8a66677e35f96b60"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_calibration_pairs.csv",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "561e1b89347d14159738bab08c795a66486f8a13d29f769b939c6d00470cb2f8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_pairs.csv",
+      "commit": "c4dc24cceffe8a29d92f15ec3397ed9350e0df0d",
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-anchor-seasonal-calibration.json",
+      "commit": "a4c3a07958146ff41cf7ab1c9846fdc15c76e2b7",
+      "sha256": "d9e9764cb2e0f516dcf67dc20450fe35a98227655dad460de368fede540cc1b3"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_anchor_season_20261229.py",
+      "commit": "a4275db6a4b8c61430b60c4bdf715018dbf58d74",
+      "sha256": "58ee9db0c7731f0b972f2dd334fd4736abe4e8595861d469450e1ef5289ceeeb"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+      "commit": "e09a9757de375f78106e27cc3ef33f767046c4c0",
+      "sha256": "7e5e4565e4e9395bcb423163e5c91047c4f371c0b4fc30c908937aa28d12bf07"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    }
+  ],
+  "objective": "Compare the original unpriced historical anchor and its two fixed seasonal recalibration variants to same-capture original Bovada no-vig. Keep earlier-capture dependency links without substituting any earlier prices.",
+  "reference": "Proportional two-sided no-vig from the original selected capture for each exact home-win, home −1.5, and Over 6.5 contract.",
+  "release": {
+    "original": "Archived Anchor_probability from NHL_SEGMENT_CHAMPION_CHALLENGER_PACKAGE.zip SHA-256 cf369649bcd18e23375f5903d1bcb89d38db06e0208b00d4a5539d344913ab96, prediction member SHA-256 d79c2470637b94667948698c4dabd824ee230636d16ea4121b34d651aadcf902.",
+    "variants": [
+      "NHL-ANCHOR-PRIOR-v1 uses the prior season alone.",
+      "NHL-ANCHOR-UPDATE-v1 scales the prior season to weight 100 and adds unit-weight current outcomes dated at least seven league days earlier."
+    ],
+    "authority": "Exploratory historical research, distinct from Week 8 Structural, Day-0 and V15. No production role decisions."
+  },
+  "population": {
+    "forward": {
+      "date_range": [
+        "2023-11-28",
+        "2024-06-15"
+      ],
+      "ML": 73,
+      "PL": 41,
+      "OU": 41
+    },
+    "inspected_test": {
+      "date_range": [
+        "2024-10-04",
+        "2025-06-04"
+      ],
+      "ML": 90,
+      "PL": 54,
+      "OU": 27
+    },
+    "physical_games": 174,
+    "exact_selected_contracts": 326,
+    "independent_new_games": 0,
+    "price_inclusion": "Previously selected archive only. Original schema-selection season and alternate prices excluded. Lines and sides are fixed. No pushes are possible for these exact contracts."
+  },
+  "chronology": {
+    "fit": "Exclusive league-date inputs and fixed observed-results lag. Checked original market timing, official scheduled and book deadlines, exact current calibration input count and prior-season cutoff. Latest input starts clear the quote by at least 236,318 seconds under the pinned clock screen. This is scheduled-time clearance, not a new independent publication receipt.",
+    "market_evidence": "Cross-checked all 39 normalized original receipt records and exact identities against the pinned 792 quote-pair ledger and 326 selected match ledger. The underlying response-byte audit is recorded on #80; this run did not fetch raw captures again. The verified official club score archive was read and hashed.",
+    "issuance": "Zero of 326 original forecasts have a verified issue time at capture. No verified live pricing eligibility, retrospective return or stake inference."
+  },
+  "analysis": {
+    "methods": [
+      "Join by official physical game ID, league date, market, exact line, ordered teams, response digest and original captured price pair. Confirm both club finals and preserve original replay roles.",
+      "Report observed rates, forecast bias, binary Brier, natural log loss, calibration intercept/slope and fixed market bands. Retain the forward season as descriptive.",
+      "Apply nine inspected-test comparisons. Build links among Monday weeks by original acquisition evidence including earlier retained captures. Use 8/8/6 groups, whole-game pairing, G/(G−1) clustered variance, t intervals, leave-one-group-out ranges and Holm. Monday-only intervals are sensitivity checks, not additional tests."
+    ],
+    "matches": {
+      "contracts": 326,
+      "min_fit_lead_seconds": 236318,
+      "published_forecast_max_difference": 1.2223555501122974e-13,
+      "unique_games": 174,
+      "unverified_forecast_issuances": 326,
+      "verified_receipt_records": 39
+    },
+    "results": {
+      "2023-24|ML": {
+        "contrasts": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "delta": 0.019038779339601963
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "delta": 0.020122335571897538
+          },
+          "original": {
+            "delta": 0.018641326465691065
+          }
+        },
+        "games": 73,
+        "market_bands": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "40_to_below_60": {
+              "games": 47,
+              "observed_minus_market": 0.025583695018901197,
+              "predicted_minus_market": -0.019731528391409816
+            },
+            "60_and_up": {
+              "games": 18,
+              "observed_minus_market": -0.05146046635438472,
+              "predicted_minus_market": -0.04240801138545262
+            },
+            "below_40": {
+              "games": 8,
+              "observed_minus_market": -0.11027265764131242,
+              "predicted_minus_market": -0.00043248693351807116
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "40_to_below_60": {
+              "games": 47,
+              "observed_minus_market": 0.025583695018901197,
+              "predicted_minus_market": 0.007414247663474563
+            },
+            "60_and_up": {
+              "games": 18,
+              "observed_minus_market": -0.05146046635438472,
+              "predicted_minus_market": -0.020708687699856097
+            },
+            "below_40": {
+              "games": 8,
+              "observed_minus_market": -0.11027265764131242,
+              "predicted_minus_market": 0.024955512017370708
+            }
+          },
+          "original": {
+            "40_to_below_60": {
+              "games": 47,
+              "observed_minus_market": 0.025583695018901197,
+              "predicted_minus_market": 0.0015741426529437504
+            },
+            "60_and_up": {
+              "games": 18,
+              "observed_minus_market": -0.05146046635438472,
+              "predicted_minus_market": -0.022826228437718046
+            },
+            "below_40": {
+              "games": 8,
+              "observed_minus_market": -0.11027265764131242,
+              "predicted_minus_market": 0.01901160318368759
+            }
+          }
+        },
+        "models": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "brier": 0.23438894291982085,
+            "forecast_minus_observed": -0.014906163632623093,
+            "joint_intercept_slope": [
+              0.06068109650184216,
+              1.1373069515619816
+            ],
+            "log": 0.6611903290765603,
+            "mean": 0.5056417815728563,
+            "offset_intercept": 0.0627632916836004
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "brier": 0.2348312785950289,
+            "forecast_minus_observed": 0.010704018456793585,
+            "joint_intercept_slope": [
+              -0.060253456403103,
+              1.1228130435365407
+            ],
+            "log": 0.6622738853088559,
+            "mean": 0.531251963662273,
+            "offset_intercept": -0.04510418274675538
+          },
+          "market_baseline": {
+            "brier": 0.2251957662799697,
+            "forecast_minus_observed": 0.00830186287152157,
+            "joint_intercept_slope": [
+              -0.11168833569170672,
+              1.7205012278003868
+            ],
+            "log": 0.6421515497369583,
+            "mean": 0.528849808077001,
+            "offset_intercept": -0.03482823000684848
+          },
+          "original": {
+            "brier": 0.2341017636705174,
+            "forecast_minus_observed": 0.005770430245205516,
+            "joint_intercept_slope": [
+              -0.038371245230435065,
+              1.1373069515547773
+            ],
+            "log": 0.6607928762026494,
+            "mean": 0.5263183754506849,
+            "offset_intercept": -0.02433047099593447
+          }
+        },
+        "observed": 0.5205479452054794
+      },
+      "2023-24|OU": {
+        "contrasts": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "delta": -0.008440530441677212
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "delta": -0.003929917446264586
+          },
+          "original": {
+            "delta": -0.007675468042705447
+          }
+        },
+        "games": 41,
+        "market_bands": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "40_to_below_60": {
+              "games": 41,
+              "observed_minus_market": -0.0830126657339983,
+              "predicted_minus_market": 0.00310829096653352
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 0
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "40_to_below_60": {
+              "games": 41,
+              "observed_minus_market": -0.0830126657339983,
+              "predicted_minus_market": 0.009636655700885309
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 0
+            }
+          },
+          "original": {
+            "40_to_below_60": {
+              "games": 41,
+              "observed_minus_market": -0.0830126657339983,
+              "predicted_minus_market": 0.005294738187952909
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 0
+            }
+          }
+        },
+        "models": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "brier": 0.24718851651397894,
+            "forecast_minus_observed": 0.08612095670053183,
+            "joint_intercept_slope": [
+              -0.36082633666379993,
+              2.649101227911232
+            ],
+            "log": 0.6874634965751418,
+            "mean": 0.5007551030419952,
+            "offset_intercept": -0.3488904119764213
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "brier": 0.24943225420015536,
+            "forecast_minus_observed": 0.09264932143488364,
+            "joint_intercept_slope": [
+              -0.40229040913776676,
+              1.8372702266201169
+            ],
+            "log": 0.6919741095705545,
+            "mean": 0.507283467776347,
+            "offset_intercept": -0.3750901131253596
+          },
+          "market_baseline": {
+            "brier": 0.25137353890964853,
+            "forecast_minus_observed": 0.08301266573399829,
+            "joint_intercept_slope": [
+              -0.35892697230125575,
+              -1.3585405923515348
+            ],
+            "log": 0.6959040270168191,
+            "mean": 0.4976468120754617,
+            "offset_intercept": -0.33608297627335804
+          },
+          "original": {
+            "brier": 0.24756983978258582,
+            "forecast_minus_observed": 0.08830740392195119,
+            "joint_intercept_slope": [
+              -0.3840648466486446,
+              2.649101227909346
+            ],
+            "log": 0.6882285589741136,
+            "mean": 0.5029415502634146,
+            "offset_intercept": -0.3576626362085908
+          }
+        },
+        "observed": 0.4146341463414634
+      },
+      "2023-24|PL": {
+        "contrasts": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "delta": 0.03294694821210701
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "delta": 0.02776203666859232
+          },
+          "original": {
+            "delta": 0.002827041966554073
+          }
+        },
+        "games": 41,
+        "market_bands": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "40_to_below_60": {
+              "games": 14,
+              "observed_minus_market": 0.09918099521303003,
+              "predicted_minus_market": -0.04890218650045765
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 27,
+              "observed_minus_market": 0.08799960558809304,
+              "predicted_minus_market": -0.048133831323062176
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "40_to_below_60": {
+              "games": 14,
+              "observed_minus_market": 0.09918099521303003,
+              "predicted_minus_market": -0.04162330117664413
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 27,
+              "observed_minus_market": 0.08799960558809304,
+              "predicted_minus_market": -0.03843395962430542
+            }
+          },
+          "original": {
+            "40_to_below_60": {
+              "games": 14,
+              "observed_minus_market": 0.09918099521303003,
+              "predicted_minus_market": 0.017915644205887184
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 27,
+              "observed_minus_market": 0.08799960558809304,
+              "predicted_minus_market": 0.012939641165870815
+            }
+          }
+        },
+        "models": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "brier": 0.2737643608284249,
+            "forecast_minus_observed": -0.14021383757536626,
+            "joint_intercept_slope": [
+              0.07297263963588796,
+              0.1884295202158653
+            ],
+            "log": 0.7448978851628767,
+            "mean": 0.3475910404734142,
+            "offset_intercept": 0.5982861723574853
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "brier": 0.2715719038548959,
+            "forecast_minus_observed": -0.1313406441509804,
+            "joint_intercept_slope": [
+              0.048335053871716306,
+              0.16045571914846077
+            ],
+            "log": 0.7397129736193621,
+            "mean": 0.3564642338978001,
+            "offset_intercept": 0.5573707519762423
+          },
+          "market_baseline": {
+            "brier": 0.25876008001649464,
+            "forecast_minus_observed": -0.0918176410697788,
+            "joint_intercept_slope": [
+              0.13102631000142786,
+              0.419553103365218
+            ],
+            "log": 0.7119509369507697,
+            "mean": 0.3959872369790017,
+            "offset_intercept": 0.38061229192722057
+          },
+          "original": {
+            "brier": 0.2602290558655196,
+            "forecast_minus_observed": -0.07717887691463415,
+            "joint_intercept_slope": [
+              0.02091964977811589,
+              0.18842952021586343
+            ],
+            "log": 0.7147779789173238,
+            "mean": 0.4106260011341463,
+            "offset_intercept": 0.32203970206934246
+          }
+        },
+        "observed": 0.4878048780487805
+      },
+      "2024-25|ML": {
+        "contrasts": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "delta": -0.001716682532248703,
+            "linked": {
+              "difference": -0.001716682532248703,
+              "holm_p": 1,
+              "interval": [
+                -0.022490081649048855,
+                0.019056716584551447
+              ],
+              "loo_range": [
+                -0.0068976285388450895,
+                0.004085084546686851
+              ],
+              "p": 0.8506238740465927,
+              "week_counts": {
+                "2024-09-30": 16,
+                "2024-11-11": 16,
+                "2024-12-09": 19,
+                "2024-12-23": 15,
+                "2025-01-13": 13,
+                "2025-04-14": 6,
+                "2025-05-05": 4,
+                "2025-06-02": 1
+              },
+              "weeks": 8
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.024562122651117586,
+                0.021128757586620178
+              ],
+              "omit_range": [
+                -0.0068976285388450895,
+                0.004085084546686851
+              ],
+              "weeks": 9
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "delta": -0.001624561730723778,
+            "linked": {
+              "difference": -0.001624561730723778,
+              "holm_p": 1,
+              "interval": [
+                -0.019486332619812176,
+                0.016237209158364622
+              ],
+              "loo_range": [
+                -0.006868554689205955,
+                0.0032720089804636927
+              ],
+              "p": 0.8358466964843961,
+              "week_counts": {
+                "2024-09-30": 16,
+                "2024-11-11": 16,
+                "2024-12-09": 19,
+                "2024-12-23": 15,
+                "2025-01-13": 13,
+                "2025-04-14": 6,
+                "2025-05-05": 4,
+                "2025-06-02": 1
+              },
+              "weeks": 8
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.022228642851186704,
+                0.01897951938973915
+              ],
+              "omit_range": [
+                -0.006868554689205955,
+                0.0032720089804636927
+              ],
+              "weeks": 9
+            }
+          },
+          "original": {
+            "delta": -0.00468276667942524,
+            "linked": {
+              "difference": -0.00468276667942524,
+              "holm_p": 1,
+              "interval": [
+                -0.024759201829043995,
+                0.015393668470193515
+              ],
+              "loo_range": [
+                -0.010870794095628128,
+                -0.0004368421752895853
+              ],
+              "p": 0.5984194584332067,
+              "week_counts": {
+                "2024-09-30": 16,
+                "2024-11-11": 16,
+                "2024-12-09": 19,
+                "2024-12-23": 15,
+                "2025-01-13": 13,
+                "2025-04-14": 6,
+                "2025-05-05": 4,
+                "2025-06-02": 1
+              },
+              "weeks": 8
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.027203221477216447,
+                0.017837688118365967
+              ],
+              "omit_range": [
+                -0.010870794095628128,
+                -0.0004368421752895853
+              ],
+              "weeks": 9
+            }
+          }
+        },
+        "games": 90,
+        "market_bands": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "40_to_below_60": {
+              "games": 54,
+              "observed_minus_market": -0.057057588090313686,
+              "predicted_minus_market": 0.0204335722993497
+            },
+            "60_and_up": {
+              "games": 29,
+              "observed_minus_market": -0.07538343527664688,
+              "predicted_minus_market": -0.01788704007976587
+            },
+            "below_40": {
+              "games": 7,
+              "observed_minus_market": 0.06248877157235062,
+              "predicted_minus_market": 0.02431795232599504
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "40_to_below_60": {
+              "games": 54,
+              "observed_minus_market": -0.057057588090313686,
+              "predicted_minus_market": 0.017489731550503967
+            },
+            "60_and_up": {
+              "games": 29,
+              "observed_minus_market": -0.07538343527664688,
+              "predicted_minus_market": -0.02244715640689721
+            },
+            "below_40": {
+              "games": 7,
+              "observed_minus_market": 0.06248877157235062,
+              "predicted_minus_market": 0.01512294161224899
+            }
+          },
+          "original": {
+            "40_to_below_60": {
+              "games": 54,
+              "observed_minus_market": -0.057057588090313686,
+              "predicted_minus_market": 0.007489385476352982
+            },
+            "60_and_up": {
+              "games": 29,
+              "observed_minus_market": -0.07538343527664688,
+              "predicted_minus_market": -0.029882803059405515
+            },
+            "below_40": {
+              "games": 7,
+              "observed_minus_market": 0.06248877157235062,
+              "predicted_minus_market": 0.011804441072350609
+            }
+          }
+        },
+        "models": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "brier": 0.2377151769525626,
+            "forecast_minus_observed": 0.06205247096696537,
+            "joint_intercept_slope": [
+              -0.31831653087300044,
+              1.2672442923065539
+            ],
+            "log": 0.6668255960455098,
+            "mean": 0.5509413598558542,
+            "offset_intercept": -0.2606271618100269
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "brier": 0.23781361135698378,
+            "forecast_minus_observed": 0.05810162820117987,
+            "joint_intercept_slope": [
+              -0.29080829543777975,
+              1.2341054467482486
+            ],
+            "log": 0.6669177168470348,
+            "mean": 0.5469905170900687,
+            "offset_intercept": -0.24402131889619336
+          },
+          "market_baseline": {
+            "brier": 0.23827811612386907,
+            "forecast_minus_observed": 0.05366453309881386,
+            "joint_intercept_slope": [
+              -0.2561916318217736,
+              1.1720982649145728
+            ],
+            "log": 0.6685422785777586,
+            "mean": 0.5425534219877027,
+            "offset_intercept": -0.2252214526534392
+          },
+          "original": {
+            "brier": 0.23628483445367568,
+            "forecast_minus_observed": 0.049447384371111125,
+            "joint_intercept_slope": [
+              -0.250900309197596,
+              1.267244292306671
+            ],
+            "log": 0.6638595118983333,
+            "mean": 0.53833627326,
+            "offset_intercept": -0.20742808876243626
+          }
+        },
+        "observed": 0.4888888888888889
+      },
+      "2024-25|OU": {
+        "contrasts": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "delta": 0.01208152936071157,
+            "linked": {
+              "difference": 0.01208152936071157,
+              "holm_p": 1,
+              "interval": [
+                -0.05013623473792284,
+                0.07429929345934598
+              ],
+              "loo_range": [
+                0.0005434400438107297,
+                0.03764119943958358
+              ],
+              "p": 0.6388505313353815,
+              "week_counts": {
+                "2024-09-30": 8,
+                "2024-11-11": 7,
+                "2024-12-09": 4,
+                "2024-12-23": 4,
+                "2025-01-13": 3,
+                "2025-05-05": 1
+              },
+              "weeks": 6
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.039154398811335506,
+                0.06331745753275865
+              ],
+              "omit_range": [
+                0.0005434400438107297,
+                0.03093028460016788
+              ],
+              "weeks": 7
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "delta": 0.014539845986603652,
+            "linked": {
+              "difference": 0.014539845986603652,
+              "holm_p": 1,
+              "interval": [
+                -0.055162616482201485,
+                0.0842423084554088
+              ],
+              "loo_range": [
+                0.0003659056687234004,
+                0.04154840342594196
+              ],
+              "p": 0.614793760466919,
+              "week_counts": {
+                "2024-09-30": 8,
+                "2024-11-11": 7,
+                "2024-12-09": 4,
+                "2024-12-23": 4,
+                "2025-01-13": 3,
+                "2025-05-05": 1
+              },
+              "weeks": 6
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.043973276728048266,
+                0.07305296870125556
+              ],
+              "omit_range": [
+                0.0003659056687234004,
+                0.034642128387208336
+              ],
+              "weeks": 7
+            }
+          },
+          "original": {
+            "delta": 0.014260438096324638,
+            "linked": {
+              "difference": 0.014260438096324638,
+              "holm_p": 1,
+              "interval": [
+                -0.02484147177307535,
+                0.05336234796572462
+              ],
+              "loo_range": [
+                0.00612037776328377,
+                0.029630659208002442
+              ],
+              "p": 0.3915459974772128,
+              "week_counts": {
+                "2024-09-30": 8,
+                "2024-11-11": 7,
+                "2024-12-09": 4,
+                "2024-12-23": 4,
+                "2025-01-13": 3,
+                "2025-05-05": 1
+              },
+              "weeks": 6
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.01897675340110888,
+                0.04749762959375815
+              ],
+              "omit_range": [
+                0.00612037776328377,
+                0.026220501518252975
+              ],
+              "weeks": 7
+            }
+          }
+        },
+        "games": 27,
+        "market_bands": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "40_to_below_60": {
+              "games": 27,
+              "observed_minus_market": -0.04356402542558927,
+              "predicted_minus_market": -0.04237387718546803
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 0
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "40_to_below_60": {
+              "games": 27,
+              "observed_minus_market": -0.04356402542558927,
+              "predicted_minus_market": -0.037547155340199534
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 0
+            }
+          },
+          "original": {
+            "40_to_below_60": {
+              "games": 27,
+              "observed_minus_market": -0.04356402542558927,
+              "predicted_minus_market": -0.010654416018181867
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 0
+            }
+          }
+        },
+        "models": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "brier": 0.25528913480655535,
+            "forecast_minus_observed": 0.0011901482401212582,
+            "joint_intercept_slope": [
+              -2.1703353063111397,
+              -8.554269275860602
+            ],
+            "log": 0.7038870537114469,
+            "mean": 0.4456345926845657,
+            "offset_intercept": -0.004830597009436283
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "brier": 0.2564957769036668,
+            "forecast_minus_observed": 0.006016870085389758,
+            "joint_intercept_slope": [
+              -1.743389642664512,
+              -7.358808657200723
+            ],
+            "log": 0.706345370337339,
+            "mean": 0.4504613145298342,
+            "offset_intercept": -0.024409932959624576
+          },
+          "market_baseline": {
+            "brier": 0.24933031994144642,
+            "forecast_minus_observed": 0.04356402542558929,
+            "joint_intercept_slope": [
+              -0.2542166647929037,
+              -0.645439449975957
+            ],
+            "log": 0.6918055243507354,
+            "mean": 0.4880084698700337,
+            "offset_intercept": -0.17532771910939032
+          },
+          "original": {
+            "brier": 0.2564283610474213,
+            "forecast_minus_observed": 0.03290960940740739,
+            "joint_intercept_slope": [
+              -1.0754630339814069,
+              -8.554269275871084
+            ],
+            "log": 0.70606596244706,
+            "mean": 0.4773540538518518,
+            "offset_intercept": -0.1328219235650615
+          }
+        },
+        "observed": 0.4444444444444444
+      },
+      "2024-25|PL": {
+        "contrasts": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "delta": 0.0032880994801188913,
+            "linked": {
+              "difference": 0.0032880994801188913,
+              "holm_p": 1,
+              "interval": [
+                -0.038466596994301855,
+                0.04504279595453964
+              ],
+              "loo_range": [
+                -0.011522861719764993,
+                0.012154801681042968
+              ],
+              "p": 0.8575618578240183,
+              "week_counts": {
+                "2024-09-30": 8,
+                "2024-11-11": 13,
+                "2024-12-09": 10,
+                "2024-12-23": 8,
+                "2025-01-13": 10,
+                "2025-04-14": 3,
+                "2025-05-05": 1,
+                "2025-06-02": 1
+              },
+              "weeks": 8
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.038466596994301855,
+                0.04504279595453964
+              ],
+              "omit_range": [
+                -0.011522861719764993,
+                0.012154801681042968
+              ],
+              "weeks": 8
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "delta": 0.008900895231412374,
+            "linked": {
+              "difference": 0.008900895231412374,
+              "holm_p": 1,
+              "interval": [
+                -0.034042216043335766,
+                0.051844006506160514
+              ],
+              "loo_range": [
+                -0.00448938517134733,
+                0.01888593932516938
+              ],
+              "p": 0.6390363216536816,
+              "week_counts": {
+                "2024-09-30": 8,
+                "2024-11-11": 13,
+                "2024-12-09": 10,
+                "2024-12-23": 8,
+                "2025-01-13": 10,
+                "2025-04-14": 3,
+                "2025-05-05": 1,
+                "2025-06-02": 1
+              },
+              "weeks": 8
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.034042216043335766,
+                0.051844006506160514
+              ],
+              "omit_range": [
+                -0.00448938517134733,
+                0.01888593932516938
+              ],
+              "weeks": 8
+            }
+          },
+          "original": {
+            "delta": 0.012723942843418922,
+            "linked": {
+              "difference": 0.012723942843418922,
+              "holm_p": 1,
+              "interval": [
+                -0.026841337860057914,
+                0.052289223546895754
+              ],
+              "loo_range": [
+                -0.004009605979796331,
+                0.020140503432749216
+              ],
+              "p": 0.47181900047274905,
+              "week_counts": {
+                "2024-09-30": 8,
+                "2024-11-11": 13,
+                "2024-12-09": 10,
+                "2024-12-23": 8,
+                "2025-01-13": 10,
+                "2025-04-14": 3,
+                "2025-05-05": 1,
+                "2025-06-02": 1
+              },
+              "weeks": 8
+            },
+            "monday_weeks_sensitivity": {
+              "interval": [
+                -0.026841337860057914,
+                0.052289223546895754
+              ],
+              "omit_range": [
+                -0.004009605979796331,
+                0.020140503432749216
+              ],
+              "weeks": 8
+            }
+          }
+        },
+        "games": 54,
+        "market_bands": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "40_to_below_60": {
+              "games": 23,
+              "observed_minus_market": -0.3315003264780164,
+              "predicted_minus_market": -0.025388468501226297
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 31,
+              "observed_minus_market": 0.12974434071997917,
+              "predicted_minus_market": 0.009687310411340981
+            }
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "40_to_below_60": {
+              "games": 23,
+              "observed_minus_market": -0.3315003264780164,
+              "predicted_minus_market": -0.02540889617859483
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 31,
+              "observed_minus_market": 0.12974434071997917,
+              "predicted_minus_market": 0.009057822279247485
+            }
+          },
+          "original": {
+            "40_to_below_60": {
+              "games": 23,
+              "observed_minus_market": -0.3315003264780164,
+              "predicted_minus_market": 0.004515811113287937
+            },
+            "60_and_up": {
+              "games": 0
+            },
+            "below_40": {
+              "games": 31,
+              "observed_minus_market": 0.12974434071997917,
+              "predicted_minus_market": 0.03846069303933401
+            }
+          }
+        },
+        "models": {
+          "NHL-ANCHOR-PRIOR-v1": {
+            "brier": 0.24765853466576176,
+            "forecast_minus_observed": 0.06145934803515535,
+            "joint_intercept_slope": [
+              -1.4313469741550895,
+              -1.5881172301379884
+            ],
+            "log": 0.6892930020171554,
+            "mean": 0.39479268136848866,
+            "offset_intercept": -0.27253507960910656
+          },
+          "NHL-ANCHOR-UPDATE-v1": {
+            "brier": 0.2501977842347327,
+            "forecast_minus_observed": 0.061089274541185457,
+            "joint_intercept_slope": [
+              -1.578786009499826,
+              -1.8747401269561557
+            ],
+            "log": 0.6949057977684489,
+            "mean": 0.39442260787451877,
+            "offset_intercept": -0.27111504310675044
+          },
+          "market_baseline": {
+            "brier": 0.24645313502283603,
+            "forecast_minus_observed": 0.06671172123472269,
+            "joint_intercept_slope": [
+              -1.5778432566968177,
+              -2.0093866986162867
+            ],
+            "log": 0.6860049025370365,
+            "mean": 0.400045054568056,
+            "offset_intercept": -0.2934119342541394
+          },
+          "original": {
+            "brier": 0.2524682614381932,
+            "forecast_minus_observed": 0.09071440900925926,
+            "joint_intercept_slope": [
+              -1.23426076354551,
+              -1.588117230129899
+            ],
+            "log": 0.6987288453804554,
+            "mean": 0.42404774234259257,
+            "offset_intercept": -0.396635622608578
+          }
+        },
+        "observed": 0.3333333333333333
+      }
+    }
+  },
+  "findings": "In the inspected test, all three ML variants have lower point-estimate loss than market; all PL and OU variants have higher point-estimate loss. Every linked-group interval includes zero and all nine Holm values equal 1.0. Original ML loss has the largest nominal improvement of the three ML paths. In 2023–24 all ML and PL variants trail market, while all OU variants improve the point estimate. With 6–8 linked groups and previously inspected cases, these observations do not support changing probabilities or roles.",
+  "validation": {
+    "full_digest": "08eae18082a0ac48b8e03b96df582ce4204f6651ad1a0b9db8df3a7f07320bca",
+    "probability_scores": 18,
+    "cluster_tests": 9,
+    "monday_sensitivity": 9,
+    "negative_receipt_checks": 2,
+    "independent_loss_error": 3.470140841344005e-14,
+    "deterministic": true,
+    "script": {
+      "path": "scripts/research/nhl_plan_a_individual_anchor_market_20261229.py",
+      "sha256": "6f12f12d24292c4f74e7984822db5fbb7167fd9a3ec626f9562c585e8dc8bad1",
+      "function": "analyze(paths)",
+      "dependencies": [
+        "scripts/research/nhl_plan_a_individual_anchor_season_20261229.py",
+        "scripts/research/nhl_plan_a_individual_historical_calibration_20261229.py"
+      ],
+      "serialization": "Full result digest is computed from UTF-8 sorted-key JSON, indent=2, trailing newline for the object with results and audit keys.",
+      "inputs": {
+        "predictions_zip": "original pinned Library archive",
+        "official_zip": "original official club schedule archive",
+        "official_receipts": "official club member receipts",
+        "games_csv": "structural_anchor_games.csv",
+        "selected_pairs": "structural_calibration_pairs.csv",
+        "forecast_ledger": "anchor_season_games.csv",
+        "clock": "anchor_quote_clock.csv",
+        "groups": "edition_blocks_blocks.csv",
+        "receipts": "edition_blocks_receipts.csv",
+        "daily_fits": "anchor_season_dates.csv",
+        "all_pairs": "edition_market_pairs.csv"
+      },
+      "commit": "f672771a3e5d6f37b33751647f1a93ff0fa77073"
+    },
+    "reproduced": "18 probability-score contrasts independently recalculated including Brier and natural log loss. Independently calculated all nine linked-group intervals and week-only sensitivity. Missing capture link and modified timestamp failed. Maximum independently replayed loss difference 3.48e-14 or less. Repeated result identical."
+  },
+  "plan": {
+    "A3_11": "December 29 11 frozen publisher pairs await official actual starts and finals.",
+    "A3_12": "The fixed quote-matched seasonal-anchor comparison is complete. Native coverage 0/11 at PR #80's 4:33:22 AM CT check, 5/41 through December 28, including four exact 6.5. Both sealed endpoints remain closed to interim scoring. Original December 15/16 Week 8 prediction output bytes and December 21 feature bytes remain unresolved.",
+    "A4": "Original approval, exposure, market timing and independent validation still required.",
+    "A5": "Original dated v0.1 rules, dispatch and timely issuance remain required."
+  },
+  "unavailable": "No new prospective or actual cash results and no verified pre-quote issuance. No approval or deployment decision.",
+  "next": "Verify newly issued same-line Day-0 and V15 pairs before each scheduled December 29 start. First start 6 PM CT. Grade the frozen external comparison only after verifying official starts and results."
+}
