@@ -223,9 +223,14 @@
   "groups_passed": 33,
   "new_actual_games": 0,
   "reproduction": {
-    "saved_source_repeat_exact": true,
-    "source_sha256": "54adeedc4836592a9917057f4b53dad64762e221eef34e0f0de451cd7a7c270a",
-    "groups_passed": 33
+    "saved_source_repeat_exact": false,
+    "groups_passed": 33,
+    "executed_cache_sha256": "54adeedc4836592a9917057f4b53dad64762e221eef34e0f0de451cd7a7c270a",
+    "github_source_sha256": "0fbaaf82efcf0884d5dcaf8ceccdb5922819b6196e798b070aff198498ce95bb",
+    "executed_cache_difference": "one additional final LF in the executed repeat cache",
+    "gitHub_derived_repeat_results_match": true,
+    "byte_exact_GitHub_repeat_verified": false,
+    "post_disconnect_repeat_status": "NOT_STARTED_NO_EXECUTOR_RESULT"
   },
   "source_commit": "faf3b9248613ed3e7bae455ec0a9887be9ae230d"
 }
