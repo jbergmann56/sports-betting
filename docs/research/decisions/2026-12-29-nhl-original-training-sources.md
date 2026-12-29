@@ -185,3 +185,9 @@ Rechecked Gambling cleanup, progress and the archived NHL Model. [Recovered the 
 ## December 29, archived schedule composition
 
 Revisited Gambling cleanup, progress and the archived NHL Model. [Reconciled 4,198 games](2026-12-29-nhl-slate-composition.md) to analysis_week in the segment package. Using elapsed weeks would reclassify 21 unpriced 2022-23 games. Found eight earlier observations for existing games with no new forecast receipt. Distinguish the later MomentumNHL edition with market fields from the frozen display.
+
+## December 29, opening games and forecast timing
+
+Rechecked 78 turns across Cleanup NHL Dataset Modeling (25), Continue NHL Model Progress (2), archived NHL Model (27) and NHL Bet Model Old (24), with a 20,000-character limit per message. Searched for game IDs 2024020001, 2024020003, 2024020004 and 2024020005, events 13792049, 13792050, 13792053 and 13792054, August 3 and 21 and October 4 and 8, 2024, and segment_router. The router reference was a v0.2 proposal. No original v0.1 dispatcher or dated issuance recovered in the returned material or targeted Drive search. The 479-file registry screen was unchanged.
+
+[Downloaded and verified the original cleanup workbook](2026-12-29-nhl-early-quotes.md) against its exact archive hash. Reproduced the prior-year inputs for the four season openers and distinguished blank source cells from later formulas. The wider 2020-22 book archive search produced no additional eligible game. Keep original training, later reconstruction and prospective records separate.
