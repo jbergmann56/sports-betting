@@ -252,13 +252,19 @@
     "valid_source_endpoint": true
   },
   "verification": {
-    "exact_source_evaluation_repeat": true,
+    "exact_source_evaluation_repeat": false,
     "prior_endpoint_metrics_unchanged_after_overlap_field": true,
-    "source_sha256": "55e473949e024beb3ee3e9c21546508c33f0cee2e3bac7554b2914f2b26ef451",
     "independent_fraction_settlements": 3,
     "bound_input_rejections": 3,
     "selected_unique_contracts": 1,
-    "final_saved_source_all_three_objects_match": true
+    "final_saved_source_all_three_objects_match": false,
+    "executed_cache_sha256": "55e473949e024beb3ee3e9c21546508c33f0cee2e3bac7554b2914f2b26ef451",
+    "github_source_sha256": "fa351bac162f40dec5992a0e408e9887630ea61e617eaebe38c48c09edb75b62",
+    "executed_cache_difference": "GitHub source plus one final LF;all other bytes match",
+    "byte_exact_GitHub_repeat_verified": false,
+    "gitHub_derived_repeat_results_match": true,
+    "post_disconnect_repeat_status": "NOT_STARTED_NO_EXECUTOR_RESULT",
+    "derived_source_all_three_objects_match": true
   },
   "source_commit": "49f20df04cb85a50f3ac2abe7fd50af02dd1c290",
   "source_admission_commit": "0ee92339497b46ea9f00a258704412e8ae7e9d17",
